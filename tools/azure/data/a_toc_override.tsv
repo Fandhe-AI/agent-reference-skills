@@ -1,0 +1,8 @@
+landing_url	toc_url	basis
+https://learn.microsoft.com/en-us/azure/spring-apps/	https://learn.microsoft.com/en-us/azure/spring-apps/basic-standard/toc.json	landing toc 404; toc_rel of first child article in the landing page
+https://learn.microsoft.com/en-us/azure/azure-resource-manager/	https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/toc.json	landing toc 404; toc_rel of first child article in the landing page
+https://learn.microsoft.com/en-us/azure/defender-for-iot/	https://learn.microsoft.com/en-us/azure/defender-for-iot/organizations/toc.json	landing toc 404; toc_rel of first child article in the landing page
+https://learn.microsoft.com/en-us/azure/key-vault/	https://learn.microsoft.com/en-us/azure/key-vault/general/toc.json	landing toc 404; toc_rel of first child article in the landing page
+https://learn.microsoft.com/en-us/azure/storage/	https://learn.microsoft.com/en-us/azure/storage/blobs/toc.json	landing toc 404; toc_rel of first child article in the landing page
+https://learn.microsoft.com/en-us/azure/security/	https://learn.microsoft.com/en-us/azure/security/fundamentals/toc.json	landing toc 404; toc_rel of first child article in the landing page
+https://learn.microsoft.com/en-us/power-bi	https://learn.microsoft.com/en-us/power-bi/fundamentals/toc.json	landing toc 404; toc_rel of first child article in the landing page

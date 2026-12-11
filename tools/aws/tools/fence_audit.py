@@ -1,0 +1,250 @@
+#!/usr/bin/env python3
+"""機械生成ページの fence を全件分類する（試行 PR の準備、2026-12-01）。
+
+使い方: python3 -I fence_audit.py <生成物のルート> [--show N] --models <api-models-aws dir> --twins <data/iam-twins dir>
+2026-12-01 改訂（ユーザー決定 6・7）:
+- 対象は references/ 配下のページだけ（LICENSE.md・SKILL.md は生成物ではないので数えない）。
+- A に docs twin の snippet を追加: 「Snippet taken from https://docs.aws.amazon.com/...」は --twins の manifest.tsv で
+  実効 URL から保存した twin を引き、前置きの行番号の範囲と本文がバイト単位で一致するときだけ A（引けなければ C）。
+- SAR JSON（servicereference.us-east-1.amazonaws.com）を出典とする snippet は公開しない決定なので C。--sar は廃止。
+- smithy.api#examples の判定: 例の開始行から上へ、8 空白の "smithy.api#examples": [ に、配列を閉じる 8 空白の ] や
+  shape の開始行より先に当たるときだけ trait の中とする（以前は 400 行前までしか見ず、長い operation の後半の例を
+  取りこぼした）。
+fail-closed（2026-12-01 改訂）: 出典ファイルを解決できない fence、前置きの行番号と本文が一致しない fence は C。
+B はモデルから要求行を独立に計算し直して（gen_ops.py を import しない）完全一致したときだけ B。
+  <ルート> 配下の *.md（README.md を含む）の全 fence について、直前の非空行と本文を見て分類する。
+分類（brief-trial-prep.md の Task 1）:
+  A  公式例の verbatim。モデルの smithy.api#examples、または出典ファイルの連続行（Snippet taken from）。
+     --models を渡すと、fence 本文の各行がモデルファイルの連続行として存在するか（verbatim か）も確かめる
+  B  ユーザー決定の範囲内の要求行（Generated example (not in the official docs) + メソッド・URI・X-Amz-Target・
+     query 系の Action / Version だけで、値・本文が無い）
+  C  それ以外（値・本文・ヘッダー値・切り詰めた JSON・組み立てた行など）。理由のラベルを付ける
+出力: 分類 × ページ種別（operations / shapes / iam / readme）の件数と、--show N 件の例。終了コードは C>0 で 1。"""
+import sys, os, re, glob, collections, csv
+
+root = sys.argv[1]
+show = int(sys.argv[sys.argv.index('--show') + 1]) if '--show' in sys.argv else 0
+models = sys.argv[sys.argv.index('--models') + 1] if '--models' in sys.argv else None
+twins = sys.argv[sys.argv.index('--twins') + 1] if '--twins' in sys.argv else None
+TWIN = {}
+if twins:
+    import csv
+    for r in csv.DictReader(open(os.path.join(twins, 'manifest.tsv'), encoding='utf-8'), delimiter='\t'):
+        if r['http_code'] == '200' and 'markdown' in r['content_type']:
+            TWIN[r['effective_url']] = os.path.join(twins, 'tw', r['file'])
+import json
+
+# B として許す行（ユーザー決定 2026-12-01: method / URI / X-Amz-Target / query 系の Action・Version のみ、値なし）
+B_LINE = [re.compile(r'^(GET|POST|PUT|DELETE|PATCH|HEAD) /\S* HTTP/1\.1$'),
+          re.compile(r'^X-Amz-Target: [A-Za-z0-9_.]+$'),
+          re.compile(r'^Action=[A-Za-z0-9]+&Version=[0-9-]+$'),
+          re.compile(r'^$')]
+
+
+def kind(p):
+    b = os.path.basename(p)
+    if '/iam-actions/' in p:
+        return 'readme' if b == 'README.md' else 'iam'
+    if b.startswith('operations-'):
+        return 'operations'
+    if b.startswith('shapes-'):
+        return 'shapes'
+    return 'readme' if b == 'README.md' else 'other'
+
+
+_model_lines = {}
+
+
+def model_lines(src_url):
+    # GitHub URL（.../blob/<sha>/models/...）からローカルのモデルファイル、servicereference の URL から SAR JSON を引く
+    m = re.search(r'/blob/[0-9a-f]+/(models/[^\s#)]+\.json)', src_url or '')
+    if models and m:
+        f = os.path.join(models, m.group(1))
+    elif src_url and src_url.startswith('https://docs.aws.amazon.com/') and src_url in TWIN:
+        f = TWIN[src_url]
+    else:
+        return None
+    if f not in _model_lines:
+        _model_lines[f] = open(f, encoding='utf-8').read().split('\n') if os.path.exists(f) else None
+    return _model_lines[f]
+
+
+def contiguous(body, lines):
+    # body の行列が lines の連続部分列として（インデントを含め）そのまま現れるか
+    if not lines or not body:
+        return False
+    n = len(body)
+    first = body[0]
+    for i, l in enumerate(lines):
+        if l == first and lines[i:i + n] == body:
+            return True
+    return False
+
+
+def expected_request(src, op):
+    """モデルから要求行を独立に計算する（ユーザー決定の範囲: method・URI・X-Amz-Target・Action / Version）。"""
+    ml = model_lines(src)
+    if ml is None:
+        return None
+    d = json.loads('\n'.join(ml))
+    sh = d['shapes']
+    sid = next(k for k, v in sh.items() if v['type'] == 'service')
+    tr = sh[sid].get('traits', {})
+    o = next((k for k in sh if k.split('#')[1] == op and sh[k]['type'] == 'operation'), None)
+    if o is None:
+        return None
+    t = sh[o].get('traits', {})
+    if 'smithy.api#http' in t:
+        return [f"{t['smithy.api#http']['method']} {t['smithy.api#http']['uri']} HTTP/1.1"]
+    if any(k.startswith('aws.protocols#awsJson') for k in tr):
+        return ['POST / HTTP/1.1', f"X-Amz-Target: {sid.split('#')[1]}.{op}"]
+    if 'aws.protocols#awsQuery' in tr or 'aws.protocols#ec2Query' in tr:
+        return ['POST / HTTP/1.1', '', f"Action={op}&Version={sh[sid].get('version', '')}"]
+    if 'smithy.protocols#rpcv2Cbor' in tr:
+        return [f"POST /service/{sid.split('#')[1]}/operation/{op} HTTP/1.1"]
+    return None
+
+
+def inside_examples(ml, start):
+    """1 始まりの start 行が smithy.api#examples 配列の中か（上へ辿って trait の開始に、配列の終わりや shape の開始より先に当たるか）。"""
+    for i in range(start - 2, -1, -1):
+        l = ml[i]
+        if l == '        "smithy.api#examples": [':
+            return True
+        if re.match(r'^        \](,)?$', l) or re.match(r'^    "[^"]+": \{$', l):
+            return False
+    return False
+
+
+def stated_range(prev):
+    m = re.search(r'lines (\d+)-(\d+) of (the|its)', prev)
+    return (int(m.group(1)), int(m.group(2))) if m else None
+
+
+def classify_adapted(before, adl, body, src):
+    """公式例を直した fence（2026-12-03、data/example_fixes.tsv）: 直前の Adapted 行の前が「Example from the model」の見出しで、
+    その行範囲のモデルの行に example_fixes.tsv の行（Adapted の文が一致するもの）の置き換えを当てた結果が本文と一致するときだけ A。"""
+    ne = [x for x in before if x.strip()]
+    head = ne[-2] if len(ne) >= 2 else ''
+    if not head.startswith('Example from the model (`smithy.api#examples`'):
+        return 'C', 'adapted fence without an Example from the model heading'
+    ml = model_lines(src)
+    rg = stated_range(head)
+    if ml is None or not rg:
+        return 'C', 'adapted example: model file or line range not resolvable (fail-closed)'
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'example_fixes.tsv')
+    rows = [r for r in csv.DictReader(open(path, encoding='utf-8'), delimiter='\t')] if os.path.exists(path) else []
+    rows = [r for r in rows if adl == 'Adapted (not in the official docs): ' + r['adapted']]
+    if len(rows) != 1:
+        return 'C', 'adapted example: no single matching row in data/example_fixes.tsv'
+    orig = '\n'.join(ml[rg[0] - 1:rg[1]])
+    if orig.count(rows[0]['old']) != int(rows[0].get('count') or 1) or orig.replace(rows[0]['old'], rows[0]['new']).split('\n') != body:
+        return 'C', 'adapted example: body differs from the model lines with the example_fixes.tsv replacement'
+    if not inside_examples(ml, rg[0]):
+        return 'C', 'adapted example: lines are not inside a smithy.api#examples trait'
+    return 'A', 'smithy.api#examples, model lines with the data/example_fixes.tsv replacement (Adapted)'
+
+
+def classify(prev, lang, body, src):
+    if prev.startswith('Generated example (not in the official docs)'):
+        bad = [l for l in body if not any(r.match(l) for r in B_LINE)]
+        if not bad:
+            mo = re.search(r'the request line of `([A-Za-z0-9_]+)`', prev)
+            exp = expected_request(src, mo.group(1)) if mo else None
+            if exp is None:
+                return 'C', 'request line not recomputable from the model (fail-closed)'
+            return ('B', '') if exp == body else ('C', 'request line differs from the one recomputed from the model')
+        lab = []
+        for l in bad:
+            if l.startswith('Content-Type:'):
+                lab.append('header Content-Type (value)')
+            elif l.startswith('Smithy-Protocol:'):
+                lab.append('header Smithy-Protocol (value)')
+            else:
+                lab.append('other line: ' + l[:40])
+        return 'C', '; '.join(sorted(set(lab)))
+    if prev.startswith('Example from the model (`smithy.api#examples`'):
+        ml = model_lines(src)
+        if ml is None:
+            return 'C', 'examples: model file not resolvable (fail-closed)'
+        rg = stated_range(prev)
+        if rg and ml[rg[0] - 1:rg[1]] != body:
+            return 'C', 'examples: stated line range does not match the body'
+        if not contiguous(body, ml):
+            return 'C', 'examples re-serialized (wrapper {input, output} built by the generator, not contiguous in the model)'
+        if not rg or not inside_examples(ml, rg[0]):
+            return 'C', 'examples: lines are not inside a smithy.api#examples trait'
+        return 'A', 'smithy.api#examples, contiguous lines of the model (stated range checked)'
+    if prev.startswith('Snippet taken from'):
+        url = re.search(r'of its Markdown twin (https://\S+?),', prev) or re.search(r'https://\S+', prev)
+        if url and 'servicereference.us-east-1.amazonaws.com' in url.group(0):
+            return 'C', 'snippet from the SAR JSON (not published, user decision 6)'
+        ml = model_lines((url.group(1) if url.re.groups else url.group(0)).split('#')[0] if url else None)
+        if ml is None:
+            return 'C', 'snippet: source not resolvable to a local copy (fail-closed)'
+        rg = stated_range(prev)
+        if not rg:
+            return 'C', 'snippet: no stated line range (fail-closed)'
+        if ml[rg[0] - 1:rg[1]] != body:
+            return 'C', 'snippet: stated line range does not match the body'
+        if not contiguous(body, ml):
+            return 'C', 'snippet not contiguous in the source'
+        kindsrc = 'docs twin' if (url.group(1) if url.re.groups else url.group(0)).startswith('https://docs.aws.amazon.com/') else 'model'
+        return 'A', f'snippet, contiguous lines of the {kindsrc} (stated range checked)'
+    if prev.startswith('Shape definition from the model'):
+        return 'C', 'shape JSON re-serialized without traits and cut at 1500 chars'
+    if prev.startswith('Use `') and 'Resource ARN formats' in prev:
+        return 'C', 'ARN list assembled as "<resource>: <ARN>" lines (and invented text when no resources)'
+    return 'C', 'unknown preface: ' + prev[:60]
+
+
+cnt = collections.Counter()
+reasons = collections.Counter()
+examples = collections.defaultdict(list)
+pages_without = collections.Counter()
+pages = collections.Counter()
+for p in sorted(glob.glob(os.path.join(root, '**', '*.md'), recursive=True)):
+    if os.sep + 'references' + os.sep not in p:
+        continue
+    t = open(p, encoding='utf-8').read()
+    k = kind(p)
+    pages[k] += 1
+    src = (re.search(r'^source:\s*(\S+)', t, re.M) or [None, None])[1]
+    L = t.split('\n')
+    i, nf = 0, 0
+    while i < len(L):
+        m = re.match(r'^(```+|~~~+)(\S*)\s*$', L[i])
+        if not m:
+            i += 1
+            continue
+        fence, lang = m.group(1), m.group(2)
+        j = i + 1
+        while j < len(L) and L[j].strip() != fence:
+            j += 1
+        prev = next((x for x in reversed(L[:i]) if x.strip()), '')
+        body = L[i + 1:j]
+        if prev.startswith('Adapted (not in the official docs): '):
+            c, why = classify_adapted(L[:i], prev, body, src)
+        else:
+            c, why = classify(prev, lang, body, src)
+        cnt[(c, k)] += 1
+        reasons[(c, k, why)] += 1
+        if len(examples[(c, k, why)]) < max(show, 1):
+            examples[(c, k, why)].append((os.path.relpath(p, root), prev, lang, body[:8]))
+        nf += 1
+        i = j + 1
+    if nf == 0 and k in ('operations', 'shapes', 'iam'):
+        pages_without[k] += 1
+
+print('pages', dict(pages))
+print('pages without fence', dict(pages_without))
+for c in 'ABC':
+    tot = sum(v for (cc, _), v in cnt.items() if cc == c)
+    print(f'class {c}: {tot}', {k: v for (cc, k), v in sorted(cnt.items()) if cc == c})
+for (c, k, why), v in sorted(reasons.items()):
+    print(f'  {c} {k:10} {v:6}  {why}')
+    for rel, prev, lang, body in examples[(c, k, why)][:show]:
+        print(f'      e.g. {rel}\n        prev: {prev[:150]}\n        ```{lang}')
+        for l in body:
+            print('        ' + l[:150])
+sys.exit(1 if any(c == 'C' for (c, _) in cnt) else 0)

@@ -1,0 +1,5 @@
+path	kind	reason
+azure-ai-search-services/references/rest/cognitiveservices-translatortext-data-plane/operations-1.md	ja	verbatim spec text: TranslatorText.json (stable/v3.0) description quotes JSON with nativeName values in Japanese (checked 2026-12-02 by grep)
+azure-analytics/references/cli/synapse/integration-runtime.md	ja	verbatim az reference YAML synapse/integration-runtime.yml contains a fullwidth comma (U+FF0C)
+azure-virtual-machines/references/rest/batch/types-1.md	ja	verbatim spec text: Microsoft.Batch openapi.json description contains a fullwidth comma (U+FF0C)
+azure-sql-relational/references/cli/dms/project.md	locale	verbatim az reference YAML dms/project/task.yml example comment links docs.microsoft.com/th-th

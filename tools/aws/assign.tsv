@@ -1,0 +1,923 @@
+kind	name	skill	ops	legacy	confirm
+model	abuse-signal	aws-governance-ops	3		新サービス。aws-governance-ops に仮置き
+model	accessanalyzer	aws-iam	39		
+model	account-access-runtime	aws-iam	2		新サービス / 認証系。aws-iam に仮置き
+model	account-access	aws-iam	11		新サービス / 認証系。aws-iam に仮置き
+model	account	aws-governance-ops	18		
+model	acm-pca	aws-security	23		
+model	acm	aws-security	55		
+model	agent-discovery	aws-bedrock	1		新サービス。Agent 系を aws-bedrock、opensearchmemory を aws-analytics に仮置き
+model	agent-registry-control	aws-bedrock	24		新サービス。Agent 系を aws-bedrock、opensearchmemory を aws-analytics に仮置き
+model	agent-registry	aws-bedrock	3		新サービス。Agent 系を aws-bedrock、opensearchmemory を aws-analytics に仮置き
+model	aiops	aws-observability	11		新サービス。observability / governance-ops に仮置き
+model	amp	aws-observability	44		
+model	amplify	aws-amplify	37		
+model	amplifybackend	aws-amplify	31		
+model	amplifyuibuilder	aws-amplify	28		
+model	api-gateway	aws-apis-graphql	124		
+model	apigatewaymanagementapi	aws-apis-graphql	3		
+model	apigatewayv2	aws-apis-graphql	103		
+model	apiportal	aws-apis-graphql	46		新サービス（API の発見・開発者ポータル）。aws-apis-graphql に仮置き
+model	app-mesh	aws-containers	38		
+model	appconfig	aws-governance-ops	56		
+model	appconfigcloudextension	OUT	2		新サービス（ホスト上の WebAssembly 拡張）。OUT に仮置き
+model	appconfigdata	aws-governance-ops	2		
+model	appfabric	OUT	26		
+model	appflow	aws-app-integration	25		Application Integration 分類。aws-app-integration を提案
+model	appintegrations	aws-app-integration	23		Application Integration 分類。aws-app-integration を提案
+model	application-auto-scaling	aws-ec2-compute	14		
+model	application-discovery-service	OUT	28		
+model	application-insights	aws-observability	33		
+model	application-signals	aws-observability	30		
+model	applicationcostprofiler	aws-cost-billing	6	SAR に対応 action が無い（0 mapped）	
+model	appmonetization	OUT	48		新サービス。アプリ課金 / 広告取引として OUT にした
+model	apprunner	aws-containers	37		
+model	appstream	OUT	90		
+model	appsync	aws-apis-graphql	74		
+model	arc-region-switch	aws-networking	22		
+model	arc-zonal-shift	aws-networking	15		
+model	artifact	aws-governance-ops	17		
+model	athena	aws-analytics	75		
+model	auditmanager	aws-governance-ops	62		
+model	auto-scaling-plans	aws-ec2-compute	6	scaling plans（旧）	
+model	auto-scaling	aws-ec2-compute	68		
+model	b2bi	aws-app-integration	30		Application Integration 分類。aws-app-integration を提案
+model	backup-external	aws-storage-other	31		新サービス。s3files は S3 の UG にあるか未確認
+model	backup-gateway	aws-storage-other	25		
+model	backup	aws-storage-other	116		
+model	backupsearch	aws-storage-other	12		
+model	batch	aws-ec2-compute	48		
+model	bcm-dashboards	aws-cost-billing	15		
+model	bcm-data-exports	aws-cost-billing	12		
+model	bcm-pricing-calculator	OUT	37		
+model	bcm-recommended-actions	aws-cost-billing	1		
+model	bedrock-agent-runtime	aws-bedrock	35		
+model	bedrock-agent	aws-bedrock	86		
+model	bedrock-agentcore-control	aws-bedrock	175		aws-bedrock（計画）。257 ops で aws-bedrock を分割する場合の候補
+model	bedrock-agentcore	aws-bedrock	82		aws-bedrock（計画）。257 ops で aws-bedrock を分割する場合の候補
+model	bedrock-data-automation-runtime	aws-bedrock	6		
+model	bedrock-data-automation	aws-bedrock	27		
+model	bedrock-runtime	aws-bedrock	11		
+model	bedrock	aws-bedrock	133		
+model	billing	aws-cost-billing	34		
+model	billingconductor	aws-cost-billing	34		
+model	braket	OUT	17		
+model	budgets	aws-cost-billing	26		
+model	chatbot	aws-governance-ops	34		
+model	chime-sdk-identity	OUT	30		
+model	chime-sdk-media-pipelines	OUT	31		
+model	chime-sdk-meetings	OUT	16		
+model	chime-sdk-messaging	OUT	51		
+model	chime-sdk-voice	OUT	96		
+model	chime	OUT	62		
+model	cleanrooms	aws-analytics	103		
+model	cleanroomsml	aws-analytics	59		
+model	cloud9	aws-devtools-cicd	13	Cloud9（新規受付終了）	
+model	cloudcontrol	aws-cloudformation	8		
+model	clouddirectory	aws-databases-other	66		
+model	cloudextensions	OUT	16		新サービス（ホスト上の WebAssembly 拡張）。OUT に仮置き
+model	cloudformation	aws-cloudformation	92		
+model	cloudfront-keyvaluestore	aws-networking	6		CloudFront Functions は aws-networking（計画）。Lambda@Edge は aws-lambda のガイドのみ（モデルは lambda）
+model	cloudfront	aws-networking	167		CloudFront Functions は aws-networking（計画）。Lambda@Edge は aws-lambda のガイドのみ（モデルは lambda）
+model	cloudhsm-v2	aws-security	18		
+model	cloudhsm	aws-security	20	CloudHSM Classic	
+model	cloudsearch-domain	aws-analytics	3		
+model	cloudsearch	aws-analytics	26		
+model	cloudtrail-data	aws-observability	1		
+model	cloudtrail	aws-observability	60		
+model	cloudwatch-events	aws-app-integration	51	eventbridge の旧名モデル（同じ operation 集合）	
+model	cloudwatch-logs	aws-observability	118		
+model	cloudwatch	aws-observability	59		
+model	cloudwatchomni	aws-observability	90		新サービス。observability / governance-ops に仮置き
+model	codeartifact	aws-devtools-cicd	48		
+model	codebuild	aws-devtools-cicd	59		
+model	codecatalyst	aws-devtools-cicd	38		
+model	codecommit	aws-devtools-cicd	80	CodeCommit（新規受付終了後に再開。要確認）	
+model	codeconnections	aws-devtools-cicd	27		
+model	codedeploy	aws-devtools-cicd	47		
+model	codeguru-reviewer	aws-devtools-cicd	14		
+model	codeguru-security	aws-devtools-cicd	13		
+model	codeguruprofiler	aws-devtools-cicd	23		
+model	codepipeline	aws-devtools-cicd	44		
+model	codestar-connections	aws-devtools-cicd	27	codeconnections の旧名	
+model	codestar-notifications	aws-devtools-cicd	13		
+model	cognito-identity-provider	aws-cognito	153		
+model	cognito-identity	aws-cognito	23		
+model	cognito-sync	aws-cognito	17	AppSync 推奨の旧 API	
+model	comprehend	aws-ml-services	85		
+model	comprehendmedical	OUT	26		
+model	compute-optimizer-automation	aws-cost-billing	27		
+model	compute-optimizer	aws-cost-billing	28		
+model	config-service	aws-governance-ops	102		
+model	connect-contact-lens	OUT	1		
+model	connect	OUT	405		
+model	connectcampaigns	OUT	22		
+model	connectcampaignsv2	OUT	37		
+model	connectcases	OUT	47		
+model	connecthealth	OUT	23		
+model	connectparticipant	OUT	11		
+model	connectscheduling	OUT	6		
+model	continuum	aws-security	33		新サービス。aws-security に仮置き
+model	controlcatalog	aws-governance-ops	6		
+model	controltower	aws-governance-ops	28		
+model	cost-and-usage-report-service	aws-cost-billing	7		
+model	cost-explorer	aws-cost-billing	47		
+model	cost-optimization-hub	aws-cost-billing	8		
+model	credentialbroker-control	aws-iam	13		新サービス / 認証系。aws-iam に仮置き
+model	credentialbroker	aws-iam	4		新サービス / 認証系。aws-iam に仮置き
+model	customer-profiles	OUT	120		
+model	data-pipeline	aws-analytics	19	Data Pipeline（新規受付終了）	
+model	database-migration-service	aws-databases-other	119		Migration 分類だが DB 寄り。aws-databases-other を提案（OUT も可）
+model	databrew	aws-analytics	44		
+model	dataexchange	aws-analytics	37		
+model	datasync	aws-storage-other	53		
+model	datazone	aws-analytics	196		
+model	dax	aws-dynamodb	21		
+model	deadline	OUT	127		Deadline Cloud（レンダーファーム）を Media として OUT にした
+model	detective	aws-security	29		
+model	device-farm	aws-devtools-cicd	77		
+model	devops-agent	aws-governance-ops	65		新サービス。observability / governance-ops に仮置き
+model	devops-guru	aws-observability	31		
+model	direct-connect	aws-networking	73		
+model	directory-service-data	aws-security	17		
+model	directory-service	aws-security	80		
+model	dlm	aws-ec2-compute	8		
+model	docdb-elastic	aws-databases-other	19		
+model	docdb	aws-databases-other	56		
+model	drs	aws-storage-other	70		Elastic Disaster Recovery。aws-storage-other（Backup と同居）を提案
+model	dsql	aws-rds-aurora	16		計画どおり aws-rds-aurora（Aurora DSQL）。DynamoDB 系ではない
+model	dynamodb-streams	aws-dynamodb	4		
+model	dynamodb	aws-dynamodb	62		
+model	ebs	aws-ec2-compute	6		
+model	ec2-instance-connect	aws-ec2-compute	2		
+model	ec2	aws-ec2-compute	861		VPC の operation もモデル上は ec2。aws-ec2-compute が持ち aws-networking はガイドのみ（GCP の load-balancing 先例）
+model	ecr-public	aws-containers	42		aws-containers（計画）。aws-eks からは距離線
+model	ecr	aws-containers	62		aws-containers（計画）。aws-eks からは距離線
+model	ecs	aws-containers	88		
+model	efs	aws-storage-other	32		
+model	eks-auth	aws-eks	1		
+model	eks	aws-eks	70		
+model	elastic-beanstalk	aws-ec2-compute	47		
+model	elastic-load-balancing-v2	aws-ec2-compute	51		
+model	elastic-load-balancing	aws-ec2-compute	29		
+model	elasticache	aws-databases-other	77		
+model	elasticsearch-service	aws-analytics	52	opensearch の旧 API（2021 年に改称）	
+model	elb-proxy	aws-ec2-compute	18		新サービス。ネットワーク系に仮置き
+model	elementalinference	OUT	37		
+model	emr-containers	aws-analytics	25		
+model	emr-serverless	aws-analytics	22		
+model	emr	aws-analytics	67		
+model	endusermessaging	OUT	27		
+model	entityresolution	aws-analytics	38		
+model	eventbridge	aws-app-integration	57		
+model	eventbridgev2	aws-app-integration	26		
+model	evs	aws-ec2-compute	24		VMware / Oracle on AWS。仮に ec2-compute / databases-other。OUT も可
+model	firehose	aws-analytics	12		
+model	fis	aws-governance-ops	26		
+model	fms	aws-security	42		
+model	forecast	aws-ml-services	63		
+model	forecastquery	aws-ml-services	2		
+model	frauddetector	aws-ml-services	73		
+model	freetier	aws-cost-billing	5		
+model	fsx	aws-storage-other	68		
+model	gamelift	OUT	120		
+model	gameliftstreams	OUT	30		
+model	geo-maps	OUT	5		Amazon Location Service。計画に記載なし。GCP の Maps 先例で OUT を提案
+model	geo-places	OUT	7		Amazon Location Service。計画に記載なし。GCP の Maps 先例で OUT を提案
+model	geo-routes	OUT	5		Amazon Location Service。計画に記載なし。GCP の Maps 先例で OUT を提案
+model	glacier	aws-storage-other	33		
+model	global-accelerator	aws-networking	56		
+model	glue	aws-analytics	318		
+model	grafana	aws-observability	25		
+model	greengrass	OUT	92		
+model	greengrassv2	OUT	29		
+model	groundstation	OUT	40		
+model	guardduty	aws-security	103		
+model	health	aws-governance-ops	27		
+model	healthlake	OUT	26		
+model	iam-toolbox	aws-iam	2		新サービス / 認証系。aws-iam に仮置き
+model	iam	aws-iam	181		
+model	identitystore	aws-iam	22		
+model	imagebuilder	aws-ec2-compute	77		
+model	inspector-scan	aws-security	1		
+model	inspector	aws-security	37	Inspector Classic（inspector2 が後継）	
+model	inspector2	aws-security	84		
+model	interconnect	aws-networking	13		新サービス。ネットワーク系に仮置き
+model	internetmonitor	aws-networking	16		
+model	invoicing	aws-cost-billing	21		
+model	iot-data-plane	OUT	11		
+model	iot-jobs-data-plane	OUT	5		
+model	iot-managed-integrations	OUT	83		
+model	iot-wireless	OUT	112		
+model	iot	OUT	272		
+model	iotdeviceadvisor	OUT	14		
+model	iotfleetwise	OUT	57		
+model	iotsecuretunneling	OUT	8		
+model	iotsitewise	OUT	149		
+model	iotthingsgraph	OUT	35		
+model	iottwinmaker	OUT	40		
+model	ivs-realtime	OUT	40		
+model	ivs	OUT	46		
+model	ivschat	OUT	17		
+model	kafka	aws-analytics	73		
+model	kafkaconnect	aws-analytics	21		
+model	kendra-ranking	aws-ml-services	9		
+model	kendra	aws-ml-services	66		
+model	keyspaces	aws-databases-other	19		
+model	keyspacesstreams	aws-databases-other	4		
+model	kinesis-analytics-v2	aws-analytics	41		
+model	kinesis-analytics	aws-analytics	20	kinesis-analytics-v2 の前身	
+model	kinesis-video-archived-media	OUT	6		Kinesis Video Streams を Media として OUT にした（aws-analytics に入れる案もある）
+model	kinesis-video-media	OUT	1		Kinesis Video Streams を Media として OUT にした（aws-analytics に入れる案もある）
+model	kinesis-video-signaling	OUT	2		Kinesis Video Streams を Media として OUT にした（aws-analytics に入れる案もある）
+model	kinesis-video-webrtc-storage	OUT	2		Kinesis Video Streams を Media として OUT にした（aws-analytics に入れる案もある）
+model	kinesis-video	OUT	32		Kinesis Video Streams を Media として OUT にした（aws-analytics に入れる案もある）
+model	kinesis	aws-analytics	57		
+model	kms	aws-security	56		
+model	lakeformation	aws-analytics	71		
+model	lambda-core	aws-lambda	22		新サービス（モデルの documentation のみで確認）。aws-lambda に仮置き
+model	lambda-microvms	aws-lambda	24		新サービス（モデルの documentation のみで確認）。aws-lambda に仮置き
+model	lambda-web	aws-lambda	20		新サービス（モデルの documentation のみで確認）。aws-lambda に仮置き
+model	lambda	aws-lambda	91		
+model	launch-wizard	OUT	15		
+model	lex-model-building-service	aws-ml-services	42	Lex V1（lex-models-v2 が後継）	
+model	lex-models-v2	aws-ml-services	107		
+model	lex-runtime-service	aws-ml-services	5	Lex V1	
+model	lex-runtime-v2	aws-ml-services	6		
+model	license-manager-linux-subscriptions	aws-governance-ops	11		
+model	license-manager-user-subscriptions	aws-governance-ops	17		
+model	license-manager	aws-governance-ops	62		
+model	lightsail	aws-ec2-compute	167		
+model	location	OUT	64		Amazon Location Service。計画に記載なし。GCP の Maps 先例で OUT を提案
+model	lookoutequipment	aws-ml-services	49		
+model	m2	OUT	37		
+model	machine-learning	aws-ml-services	28	Amazon Machine Learning（旧）	
+model	macie2	aws-security	81		
+model	mailmanager	aws-app-integration	60		SES はコンソール分類では Business Applications。開発用途が多いため aws-app-integration を提案
+model	managedblockchain-query	OUT	9		
+model	managedblockchain	OUT	27		
+model	marketplace-agreement	OUT	36		
+model	marketplace-catalog	OUT	16		
+model	marketplace-commerce-analytics	OUT	2		
+model	marketplace-deployment	OUT	8		
+model	marketplace-discovery	OUT	10		
+model	marketplace-entitlement-service	OUT	1		
+model	marketplace-metering	OUT	4		
+model	marketplace-reporting	OUT	1		
+model	mediaconnect	OUT	96		
+model	mediaconvert	OUT	34		
+model	medialive	OUT	123		
+model	mediapackage-vod	OUT	17		
+model	mediapackage	OUT	19		
+model	mediapackagev2	OUT	30		
+model	mediastore-data	OUT	5		
+model	mediastore	OUT	21		
+model	mediatailor	OUT	48		
+model	medical-imaging	OUT	18		
+model	memorydb	aws-databases-other	45		
+model	mgn	OUT	106		
+model	migration-hub-refactor-spaces	OUT	24		
+model	migration-hub	OUT	21		
+model	migrationhub-config	OUT	4		
+model	migrationhuborchestrator	OUT	31		
+model	migrationhubstrategy	OUT	22		
+model	mpa	aws-governance-ops	22		計画どおり aws-governance-ops。SCP / RCP の文法は aws-iam が担当（距離線）
+model	mq	aws-app-integration	25		
+model	mturk	OUT	39		
+model	mwaa-serverless	aws-analytics	16		Managed Airflow は aws-analytics（GCP は Composer を data-pipelines に置いた先例）
+model	mwaa	aws-analytics	12		Managed Airflow は aws-analytics（GCP は Composer を data-pipelines に置いた先例）
+model	neptune-graph	aws-databases-other	34		
+model	neptune	aws-databases-other	71		
+model	neptunedata	aws-databases-other	48		
+model	network-firewall	aws-networking	72		
+model	network-security-manager	aws-security	48		新サービス。aws-security に仮置き
+model	networkflowmonitor	aws-networking	35		
+model	networkmanager	aws-networking	122		
+model	networkmonitor	aws-networking	12		
+model	notifications	aws-governance-ops	40		
+model	notificationscontacts	aws-governance-ops	9		
+model	nova-act	aws-bedrock	16		新サービス。Agent 系を aws-bedrock、opensearchmemory を aws-analytics に仮置き
+model	oam	aws-observability	15		
+model	observabilityadmin	aws-observability	58		
+model	odb	aws-databases-other	88		VMware / Oracle on AWS。仮に ec2-compute / databases-other。OUT も可
+model	omics	OUT	107		
+model	opensearch	aws-analytics	103		
+model	opensearchmemory	aws-analytics	20		新サービス。Agent 系を aws-bedrock、opensearchmemory を aws-analytics に仮置き
+model	opensearchserverless	aws-analytics	54		
+model	organizations	aws-governance-ops	63		計画どおり aws-governance-ops。SCP / RCP の文法は aws-iam が担当（距離線）
+model	osis	aws-analytics	22		
+model	outposts	OUT	45		
+model	partnercentral-account	OUT	34		
+model	partnercentral-benefits	OUT	17		
+model	partnercentral-channel	OUT	21		
+model	partnercentral-marketing	OUT	23		
+model	partnercentral-revenue-measurement	OUT	19		
+model	partnercentral-selling	OUT	63		
+model	payment-cryptography-data	aws-security	15		
+model	payment-cryptography	aws-security	32		
+model	payments	aws-cost-billing	6		新サービス。aws-cost-billing に仮置き
+model	pca-connector-ad	aws-security	25		
+model	pca-connector-scep	aws-security	12		
+model	pcs	aws-ec2-compute	19		
+model	personalize-events	aws-ml-services	5		
+model	personalize-runtime	aws-ml-services	3		
+model	personalize	aws-ml-services	71		
+model	pi	aws-rds-aurora	14		
+model	pinpoint-email	aws-app-integration	42	sesv2 の前身	SES はコンソール分類では Business Applications。開発用途が多いため aws-app-integration を提案
+model	pinpoint-sms-voice-v2	OUT	110		
+model	pinpoint-sms-voice	OUT	8		
+model	pinpoint	OUT	122		
+model	pipes	aws-app-integration	10		EventBridge Scheduler / Pipes は aws-app-integration に同居
+model	polly	aws-ml-services	16		
+model	pricing-plan-manager	aws-cost-billing	9		新サービス。aws-cost-billing に仮置き
+model	pricing	aws-cost-billing	5		
+model	proton	aws-devtools-cicd	87		
+model	qapps	aws-ml-services	35		Amazon Q Business は aws-ml-services に仮置き（Business Apps として OUT も可）
+model	qbusiness	aws-ml-services	83		Amazon Q Business は aws-ml-services に仮置き（Business Apps として OUT も可）
+model	qconnect	OUT	96		
+model	quicksight	aws-analytics	327		
+model	ram	aws-governance-ops	36		
+model	rbin	aws-ec2-compute	10		
+model	rds-data	aws-rds-aurora	6		
+model	rds	aws-rds-aurora	168		
+model	redshift-data	aws-analytics	12		
+model	redshift-serverless	aws-analytics	65		
+model	redshift	aws-analytics	146		
+model	rekognition	aws-ml-services	75		
+model	repostspace	OUT	19		
+model	resiliencehub	aws-governance-ops	63		
+model	resiliencehubv2	aws-governance-ops	73		
+model	resource-explorer-2	aws-governance-ops	32		
+model	resource-groups-tagging-api	aws-governance-ops	9		
+model	resource-groups	aws-governance-ops	23		
+model	rolesanywhere	aws-iam	30		
+model	route-53-domains	aws-networking	36		
+model	route-53	aws-networking	83		
+model	route53-recovery-cluster	aws-networking	4		
+model	route53-recovery-control-config	aws-networking	25		
+model	route53-recovery-readiness	aws-networking	32		
+model	route53globalresolver	aws-networking	53		新サービス。ネットワーク系に仮置き
+model	route53profiles	aws-networking	17		
+model	route53resolver	aws-networking	73		
+model	rtbfabric	OUT	43		新サービス。アプリ課金 / 広告取引として OUT にした
+model	rum	aws-observability	20		
+model	s3-control	aws-s3	97		
+model	s3	aws-s3	115		
+model	s3files	aws-s3	22		新サービス。s3files は S3 の UG にあるか未確認
+model	s3outposts	OUT	5		
+model	s3tables	aws-s3	64		
+model	s3vectors	aws-s3	22		
+model	sagemaker-a2i-runtime	aws-ml-services	5		
+model	sagemaker-edge	aws-ml-services	3		
+model	sagemaker-featurestore-runtime	aws-ml-services	7		
+model	sagemaker-gateway-runtime	aws-ml-services	2		
+model	sagemaker-geospatial	aws-ml-services	19		
+model	sagemaker-inference-router-runtime	aws-ml-services	2		
+model	sagemaker-metrics	aws-ml-services	2		
+model	sagemaker-runtime-http2	aws-ml-services	1		
+model	sagemaker-runtime	aws-ml-services	3		
+model	sagemaker	aws-ml-services	453		計画どおり aws-ml-services。453 ops で単独 1 スキル級
+model	sagemakerjobruntime	aws-ml-services	4		
+model	sagemakertrainingsessionruntime	aws-ml-services	6		
+model	savingsplans	aws-cost-billing	10		
+model	scheduler	aws-app-integration	12		EventBridge Scheduler / Pipes は aws-app-integration に同居
+model	schemas	aws-app-integration	31		
+model	secrets-manager	aws-security	26		aws-security（計画の例示どおり）。Parameter Store は ssm → aws-governance-ops
+model	security-ir	aws-security	25		
+model	securityagent	aws-security	97		新サービス。aws-security に仮置き
+model	securityhub	aws-security	126		
+model	securitylake	aws-security	31		
+model	serverlessapplicationrepository	aws-sam	14		
+model	service-catalog-appregistry	aws-governance-ops	24		
+model	service-catalog	aws-governance-ops	90		
+model	service-quotas	aws-governance-ops	26		
+model	servicediscovery	aws-networking	30		
+model	ses	aws-app-integration	71		SES はコンソール分類では Business Applications。開発用途が多いため aws-app-integration を提案
+model	sesv2	aws-app-integration	117		SES はコンソール分類では Business Applications。開発用途が多いため aws-app-integration を提案
+model	sfn	aws-app-integration	37		計画どおり aws-app-integration（Step Functions）
+model	shield	aws-security	36		
+model	signer-data	aws-security	1		
+model	signer	aws-security	19		
+model	signin	aws-iam	16		新サービス / 認証系。aws-iam に仮置き
+model	simpledbv2	aws-databases-other	3	SimpleDB	
+model	snow-device-management	aws-storage-other	13		
+model	snowball	aws-storage-other	27		
+model	sns	aws-app-integration	42		
+model	socialmessaging	OUT	38		
+model	sqs	aws-app-integration	23		
+model	ssm-contacts	aws-governance-ops	39		
+model	ssm-guiconnect	aws-governance-ops	3		
+model	ssm-incidents	aws-governance-ops	31		
+model	ssm-quicksetup	aws-governance-ops	14		
+model	ssm-sap	OUT	27		
+model	ssm	aws-governance-ops	154		
+model	sso-admin	aws-iam	79		
+model	sso-oidc	aws-iam	4		
+model	sso	aws-iam	4		
+model	storage-gateway	aws-storage-other	96		
+model	sts	aws-iam	12		
+model	supplychain	OUT	30		
+model	support-app	aws-governance-ops	10		
+model	support	aws-governance-ops	20		
+model	supportauthz	aws-governance-ops	11		新サービス。aws-governance-ops に仮置き
+model	sustainability	aws-cost-billing	4		新サービス。aws-cost-billing に仮置き
+model	swf	aws-app-integration	39		
+model	synthetics	aws-observability	22		
+model	taxsettings	aws-cost-billing	16		
+model	textract	aws-ml-services	38		
+model	timestream-influxdb	aws-databases-other	24		
+model	timestream-query	aws-databases-other	15		
+model	timestream-write	aws-databases-other	19		
+model	transcribe-streaming	aws-ml-services	5		
+model	transcribe	aws-ml-services	45		
+model	transfer	aws-storage-other	71		
+model	translate	aws-ml-services	19		
+model	trustedadvisor	aws-governance-ops	12		
+model	uxc	aws-governance-ops	3		新サービス。aws-governance-ops に仮置き
+model	verifiedpermissions	aws-security	34		
+model	voice-id	OUT	29		
+model	vpc-lattice	aws-networking	73		
+model	waf-regional	aws-security	81	wafv2 の Classic 版	
+model	waf	aws-security	77	wafv2 の Classic 版	
+model	wafv2	aws-security	64		
+model	wellarchitected	aws-well-architected	112		
+model	wickr	OUT	44		
+model	wisdom	OUT	41		
+model	workdocs	OUT	44		
+model	workmail	OUT	92		
+model	workmailmessageflow	OUT	2		
+model	workspaces-instances	OUT	14		
+model	workspaces-thin-client	OUT	16		
+model	workspaces-web	OUT	75		
+model	workspaces	OUT	128		
+model	xray	aws-observability	38		
+prefix	a2c	OUT			
+prefix	a4b	OUT			
+prefix	abuse	aws-governance-ops			
+prefix	access-analyzer	aws-iam			
+prefix	account	aws-governance-ops			
+prefix	account-access	aws-iam			新サービス / 認証系。aws-iam に仮置き
+prefix	acm	aws-security			
+prefix	acm-pca	aws-security			
+prefix	aco-automation	aws-cost-billing			
+prefix	action-recommendations	aws-governance-ops			
+prefix	activate	OUT			
+prefix	agent-discovery	aws-bedrock			新サービス。Agent 系を aws-bedrock、opensearchmemory を aws-analytics に仮置き
+prefix	agent-registry	aws-bedrock			新サービス。Agent 系を aws-bedrock、opensearchmemory を aws-analytics に仮置き
+prefix	agentaccess-mcp	OUT			
+prefix	aidevops	aws-governance-ops			
+prefix	aiops	aws-observability			新サービス。observability / governance-ops に仮置き
+prefix	airflow	aws-analytics			
+prefix	airflow-serverless	aws-analytics			
+prefix	amplify	aws-amplify			
+prefix	amplifybackend	aws-amplify			
+prefix	amplifygen3	aws-amplify			
+prefix	amplifyuibuilder	aws-amplify			
+prefix	aoss	aws-analytics			
+prefix	apex	OUT			
+prefix	apigateway	aws-apis-graphql			
+prefix	apiportal	aws-apis-graphql			新サービス（API の発見・開発者ポータル）。aws-apis-graphql に仮置き
+prefix	app-integrations	aws-app-integration			
+prefix	appconfig	aws-governance-ops			
+prefix	appfabric	OUT			
+prefix	appflow	aws-app-integration			Application Integration 分類。aws-app-integration を提案
+prefix	application-autoscaling	aws-ec2-compute			
+prefix	application-signals	aws-observability			
+prefix	application-signals-mcp	aws-observability			
+prefix	application-transformation	aws-devtools-cicd			
+prefix	applicationinsights	aws-observability			
+prefix	appmesh	aws-containers			
+prefix	appmesh-preview	aws-containers			
+prefix	apprunner	aws-containers			
+prefix	appstream	OUT			
+prefix	appstudio	OUT			
+prefix	appsync	aws-apis-graphql			
+prefix	apptest	OUT			
+prefix	aps	aws-observability			
+prefix	arc-region-switch	aws-networking			
+prefix	arc-zonal-shift	aws-networking			
+prefix	arsenal	OUT			
+prefix	artifact	aws-governance-ops			
+prefix	assurance	OUT			
+prefix	athena	aws-analytics			
+prefix	auditmanager	aws-governance-ops			
+prefix	autoscaling	aws-ec2-compute			
+prefix	autoscaling-plans	aws-ec2-compute			
+prefix	aws-catalog	aws-analytics			
+prefix	aws-external-anthropic	aws-bedrock			
+prefix	aws-marketplace	OUT			
+prefix	aws-marketplace-management	OUT			
+prefix	aws-portal	aws-cost-billing			
+prefix	awsconnector	OUT			
+prefix	b2bi	aws-app-integration			Application Integration 分類。aws-app-integration を提案
+prefix	backup	aws-storage-other			
+prefix	backup-external	aws-storage-other			新サービス。s3files は S3 の UG にあるか未確認
+prefix	backup-gateway	aws-storage-other			
+prefix	backup-search	aws-storage-other			
+prefix	backup-storage	aws-storage-other			
+prefix	batch	aws-ec2-compute			
+prefix	bcm-dashboards	aws-cost-billing			
+prefix	bcm-data-exports	aws-cost-billing			
+prefix	bcm-data-hub	aws-cost-billing			
+prefix	bcm-pricing-calculator	OUT			
+prefix	bcm-recommended-actions	aws-cost-billing			
+prefix	bedrock	aws-bedrock			
+prefix	bedrock-agentcore	aws-bedrock			aws-bedrock（計画）。257 ops で aws-bedrock を分割する場合の候補
+prefix	bedrock-mantle	aws-bedrock			
+prefix	bedrock-websearch	aws-bedrock			
+prefix	billing	aws-cost-billing			
+prefix	billingconductor	aws-cost-billing			
+prefix	braket	OUT			
+prefix	budgets	aws-cost-billing			
+prefix	bugbust	OUT			
+prefix	cases	OUT			
+prefix	cassandra	aws-databases-other			
+prefix	ce	aws-cost-billing			
+prefix	chatbot	aws-governance-ops			
+prefix	chime	OUT			
+prefix	cleanrooms	aws-analytics			
+prefix	cleanrooms-ml	aws-analytics			
+prefix	cloud9	aws-devtools-cicd			
+prefix	clouddirectory	aws-databases-other			
+prefix	cloudformation	aws-cloudformation			
+prefix	cloudfront	aws-networking			CloudFront Functions は aws-networking（計画）。Lambda@Edge は aws-lambda のガイドのみ（モデルは lambda）
+prefix	cloudfront-keyvaluestore	aws-networking			CloudFront Functions は aws-networking（計画）。Lambda@Edge は aws-lambda のガイドのみ（モデルは lambda）
+prefix	cloudhsm	aws-security			
+prefix	cloudsearch	aws-analytics			
+prefix	cloudshell	aws-governance-ops			
+prefix	cloudtrail	aws-observability			
+prefix	cloudtrail-data	aws-observability			
+prefix	cloudwatch	aws-observability			
+prefix	codeartifact	aws-devtools-cicd			
+prefix	codebuild	aws-devtools-cicd			
+prefix	codecatalyst	aws-devtools-cicd			
+prefix	codecommit	aws-devtools-cicd			
+prefix	codeconnections	aws-devtools-cicd			
+prefix	codedeploy	aws-devtools-cicd			
+prefix	codedeploy-commands-secure	aws-devtools-cicd			
+prefix	codeguru	aws-devtools-cicd			
+prefix	codeguru-profiler	aws-devtools-cicd			
+prefix	codeguru-reviewer	aws-devtools-cicd			
+prefix	codeguru-security	aws-devtools-cicd			
+prefix	codepipeline	aws-devtools-cicd			
+prefix	codestar-connections	aws-devtools-cicd			
+prefix	codestar-notifications	aws-devtools-cicd			
+prefix	codewhisperer	aws-devtools-cicd			
+prefix	cognito-identity	aws-cognito			
+prefix	cognito-idp	aws-cognito			
+prefix	cognito-sync	aws-cognito			
+prefix	comprehend	aws-ml-services			
+prefix	comprehendmedical	OUT			
+prefix	compute-optimizer	aws-cost-billing			
+prefix	config	aws-governance-ops			
+prefix	connect	OUT			
+prefix	connect-campaigns	OUT			
+prefix	consoleapp	aws-governance-ops			
+prefix	consolidatedbilling	aws-cost-billing			
+prefix	continuum	aws-security			新サービス。aws-security に仮置き
+prefix	controlcatalog	aws-governance-ops			
+prefix	controltower	aws-governance-ops			
+prefix	cost-optimization-hub	aws-cost-billing			
+prefix	credentialbroker	aws-iam			新サービス / 認証系。aws-iam に仮置き
+prefix	cur	aws-cost-billing			
+prefix	customer-verification	OUT			
+prefix	databrew	aws-analytics			
+prefix	dataexchange	aws-analytics			
+prefix	datapipeline	aws-analytics			
+prefix	datasync	aws-storage-other			
+prefix	datazone	aws-analytics			
+prefix	dax	aws-dynamodb			
+prefix	dbqms	aws-analytics			
+prefix	deadline	OUT			Deadline Cloud（レンダーファーム）を Media として OUT にした
+prefix	detective	aws-security			
+prefix	devicefarm	aws-devtools-cicd			
+prefix	devops-guru	aws-observability			
+prefix	directconnect	aws-networking			
+prefix	discovery	OUT			
+prefix	dlm	aws-ec2-compute			
+prefix	dms	aws-databases-other			
+prefix	docdb-elastic	aws-databases-other			
+prefix	drs	aws-storage-other			Elastic Disaster Recovery。aws-storage-other（Backup と同居）を提案
+prefix	ds	aws-security			
+prefix	ds-data	aws-security			
+prefix	dsql	aws-rds-aurora			計画どおり aws-rds-aurora（Aurora DSQL）。DynamoDB 系ではない
+prefix	dynamodb	aws-dynamodb			
+prefix	ebs	aws-ec2-compute			
+prefix	ec2	aws-ec2-compute			VPC の operation もモデル上は ec2。aws-ec2-compute が持ち aws-networking はガイドのみ（GCP の load-balancing 先例）
+prefix	ec2-instance-connect	aws-ec2-compute			
+prefix	ec2messages	aws-ec2-compute			
+prefix	ecr	aws-containers			aws-containers（計画）。aws-eks からは距離線
+prefix	ecr-public	aws-containers			aws-containers（計画）。aws-eks からは距離線
+prefix	ecs	aws-containers			
+prefix	ecs-mcp	aws-containers			
+prefix	eks	aws-eks			
+prefix	eks-auth	aws-eks			
+prefix	eks-mcp	aws-eks			
+prefix	elasticache	aws-databases-other			
+prefix	elasticbeanstalk	aws-ec2-compute			
+prefix	elasticfilesystem	aws-storage-other			
+prefix	elasticfilesystem-endpoint	aws-storage-other			
+prefix	elasticloadbalancing	aws-ec2-compute			
+prefix	elasticmapreduce	aws-analytics			
+prefix	elastictranscoder	OUT			
+prefix	elemental-activations	OUT			
+prefix	elemental-appliances-software	OUT			
+prefix	elemental-inference	OUT			
+prefix	elemental-support-cases	OUT			
+prefix	elemental-support-content	OUT			
+prefix	emr-containers	aws-analytics			
+prefix	emr-serverless	aws-analytics			
+prefix	end-user-messaging	OUT			
+prefix	entityresolution	aws-analytics			
+prefix	es	aws-analytics			
+prefix	events	aws-app-integration			
+prefix	eventsbilltoaws	aws-cost-billing			
+prefix	evs	aws-ec2-compute			VMware / Oracle on AWS。仮に ec2-compute / databases-other。OUT も可
+prefix	execute-api	aws-apis-graphql			
+prefix	finops-agent	aws-cost-billing			
+prefix	finspace	OUT			
+prefix	finspace-api	OUT			
+prefix	firehose	aws-analytics			
+prefix	fis	aws-governance-ops			
+prefix	fms	aws-security			
+prefix	forecast	aws-ml-services			
+prefix	frauddetector	aws-ml-services			
+prefix	freertos	OUT			
+prefix	freetier	aws-cost-billing			
+prefix	fsx	aws-storage-other			
+prefix	gamelift	OUT			
+prefix	gameliftstreams	OUT			
+prefix	geo	OUT			
+prefix	geo-maps	OUT			Amazon Location Service。計画に記載なし。GCP の Maps 先例で OUT を提案
+prefix	geo-places	OUT			Amazon Location Service。計画に記載なし。GCP の Maps 先例で OUT を提案
+prefix	geo-routes	OUT			Amazon Location Service。計画に記載なし。GCP の Maps 先例で OUT を提案
+prefix	glacier	aws-storage-other			
+prefix	globalaccelerator	aws-networking			
+prefix	glue	aws-analytics			
+prefix	grafana	aws-observability			
+prefix	greengrass	OUT			
+prefix	groundstation	OUT			
+prefix	groundtruthlabeling	aws-ml-services			
+prefix	guardduty	aws-security			
+prefix	health	aws-governance-ops			
+prefix	health-agent	OUT			
+prefix	healthlake	OUT			
+prefix	honeycode	OUT			
+prefix	iam	aws-iam			
+prefix	identity-sync	aws-iam			
+prefix	identitystore	aws-iam			
+prefix	identitystore-auth	aws-iam			
+prefix	imagebuilder	aws-ec2-compute			
+prefix	importexport	OUT			
+prefix	inspector	aws-security			
+prefix	inspector-scan	aws-security			
+prefix	inspector2	aws-security			
+prefix	inspector2-telemetry	aws-security			
+prefix	interconnect	aws-networking			新サービス。ネットワーク系に仮置き
+prefix	internetmonitor	aws-networking			
+prefix	invoicing	aws-cost-billing			
+prefix	iot	OUT			
+prefix	iot-device-tester	OUT			
+prefix	iotanalytics	OUT			
+prefix	iotdeviceadvisor	OUT			
+prefix	iotfleethub	OUT			
+prefix	iotfleetwise	OUT			
+prefix	iotjobsdata	OUT			
+prefix	iotmanagedintegrations	OUT			
+prefix	iotsitewise	OUT			
+prefix	iottwinmaker	OUT			
+prefix	iotwireless	OUT			
+prefix	iq	OUT			
+prefix	iq-permission	OUT			
+prefix	ivs	OUT			
+prefix	ivschat	OUT			
+prefix	kafka	aws-analytics			
+prefix	kafka-cluster	aws-analytics			
+prefix	kafkaconnect	aws-analytics			
+prefix	kendra	aws-ml-services			
+prefix	kendra-ranking	aws-ml-services			
+prefix	kinesis	aws-analytics			
+prefix	kinesisanalytics	aws-analytics			
+prefix	kinesisvideo	OUT			
+prefix	kms	aws-security			
+prefix	lakeformation	aws-analytics			
+prefix	lambda	aws-lambda			
+prefix	launchwizard	OUT			
+prefix	lex	aws-ml-services			
+prefix	license-manager	aws-governance-ops			
+prefix	license-manager-linux-subscriptions	aws-governance-ops			
+prefix	license-manager-user-subscriptions	aws-governance-ops			
+prefix	lightsail	aws-ec2-compute			
+prefix	logs	aws-observability			
+prefix	lookoutequipment	aws-ml-services			
+prefix	lookoutmetrics	OUT			
+prefix	lookoutvision	OUT			
+prefix	m2	OUT			
+prefix	machinelearning	aws-ml-services			
+prefix	macie2	aws-security			
+prefix	managedblockchain	OUT			
+prefix	managedblockchain-query	OUT			
+prefix	mapcredits	aws-cost-billing			
+prefix	marketplacecommerceanalytics	OUT			
+prefix	mechanicalturk	OUT			
+prefix	mediaconnect	OUT			
+prefix	mediaconvert	OUT			
+prefix	mediaimport	OUT			
+prefix	medialive	OUT			
+prefix	mediapackage	OUT			
+prefix	mediapackage-vod	OUT			
+prefix	mediapackagev2	OUT			
+prefix	mediastore	OUT			
+prefix	mediatailor	OUT			
+prefix	medical-imaging	OUT			
+prefix	memorydb	aws-databases-other			
+prefix	mgh	OUT			
+prefix	mgn	OUT			
+prefix	migrationhub-orchestrator	OUT			
+prefix	migrationhub-strategy	OUT			
+prefix	mobileanalytics	OUT			
+prefix	mobiletargeting	OUT			
+prefix	monitron	OUT			
+prefix	mpa	aws-governance-ops			計画どおり aws-governance-ops。SCP / RCP の文法は aws-iam が担当（距離線）
+prefix	mq	aws-app-integration			
+prefix	neptune-db	aws-databases-other			
+prefix	neptune-graph	aws-databases-other			
+prefix	network-firewall	aws-networking			
+prefix	network-security-director	aws-networking			
+prefix	network-security-manager	aws-security			新サービス。aws-security に仮置き
+prefix	networkflowmonitor	aws-networking			
+prefix	networkmanager	aws-networking			
+prefix	networkmanager-chat	aws-networking			
+prefix	networkmonitor	aws-networking			
+prefix	nimble	OUT			
+prefix	notifications	aws-governance-ops			
+prefix	notifications-contacts	aws-governance-ops			
+prefix	nova-act	aws-bedrock			新サービス。Agent 系を aws-bedrock、opensearchmemory を aws-analytics に仮置き
+prefix	oam	aws-observability			
+prefix	observabilityadmin	aws-observability			
+prefix	odb	aws-databases-other			VMware / Oracle on AWS。仮に ec2-compute / databases-other。OUT も可
+prefix	omics	OUT			
+prefix	one	OUT			
+prefix	opensearch	aws-analytics			
+prefix	opsworks	OUT			
+prefix	opsworks-cm	OUT			
+prefix	organizations	aws-governance-ops			計画どおり aws-governance-ops。SCP / RCP の文法は aws-iam が担当（距離線）
+prefix	osis	aws-analytics			
+prefix	osm	aws-analytics			
+prefix	outposts	OUT			
+prefix	panorama	OUT			
+prefix	partnercentral	OUT			
+prefix	partnercentral-account-management	OUT			
+prefix	payment-cryptography	aws-security			
+prefix	payments	aws-cost-billing			新サービス。aws-cost-billing に仮置き
+prefix	pca-connector-ad	aws-security			
+prefix	pca-connector-scep	aws-security			
+prefix	pcs	aws-ec2-compute			
+prefix	personalize	aws-ml-services			
+prefix	pi	aws-rds-aurora			
+prefix	pipes	aws-app-integration			EventBridge Scheduler / Pipes は aws-app-integration に同居
+prefix	polly	aws-ml-services			
+prefix	pricing	aws-cost-billing			
+prefix	pricingplanmanager	aws-cost-billing			
+prefix	private-networks	OUT			
+prefix	profile	OUT			
+prefix	proton	aws-devtools-cicd			
+prefix	purchase-orders	aws-cost-billing			
+prefix	q	aws-devtools-cicd			
+prefix	qapps	aws-ml-services			Amazon Q Business は aws-ml-services に仮置き（Business Apps として OUT も可）
+prefix	qbusiness	aws-ml-services			Amazon Q Business は aws-ml-services に仮置き（Business Apps として OUT も可）
+prefix	qdeveloper	aws-devtools-cicd			
+prefix	qldb	OUT			
+prefix	quicksight	aws-analytics			
+prefix	ram	aws-governance-ops			
+prefix	rbin	aws-ec2-compute			
+prefix	rds	aws-rds-aurora			
+prefix	rds-data	aws-rds-aurora			
+prefix	rds-db	aws-rds-aurora			
+prefix	redshift	aws-analytics			
+prefix	redshift-data	aws-analytics			
+prefix	redshift-serverless	aws-analytics			
+prefix	refactor-spaces	OUT			
+prefix	rekognition	aws-ml-services			
+prefix	repostspace	OUT			
+prefix	researchstudio	OUT			
+prefix	resiliencehub	aws-governance-ops			
+prefix	resource-explorer	aws-governance-ops			
+prefix	resource-explorer-2	aws-governance-ops			
+prefix	resource-groups	aws-governance-ops			
+prefix	rhelkb	OUT			
+prefix	robomaker	OUT			
+prefix	rolesanywhere	aws-iam			
+prefix	route53	aws-networking			
+prefix	route53-recovery-cluster	aws-networking			
+prefix	route53-recovery-control-config	aws-networking			
+prefix	route53-recovery-readiness	aws-networking			
+prefix	route53domains	aws-networking			
+prefix	route53globalresolver	aws-networking			新サービス。ネットワーク系に仮置き
+prefix	route53profiles	aws-networking			
+prefix	route53resolver	aws-networking			
+prefix	rtbfabric	OUT			新サービス。アプリ課金 / 広告取引として OUT にした
+prefix	rum	aws-observability			
+prefix	s3	aws-s3			
+prefix	s3-object-lambda	aws-s3			
+prefix	s3-outposts	OUT			
+prefix	s3express	aws-s3			
+prefix	s3files	aws-s3			新サービス。s3files は S3 の UG にあるか未確認
+prefix	s3files-endpoint	aws-s3			
+prefix	s3tables	aws-s3			
+prefix	s3vectors	aws-s3			
+prefix	sagemaker	aws-ml-services			計画どおり aws-ml-services。453 ops で単独 1 スキル級
+prefix	sagemaker-data-science-assistant	aws-ml-services			
+prefix	sagemaker-geospatial	aws-ml-services			
+prefix	sagemaker-mlflow	aws-ml-services			
+prefix	sagemaker-unified-studio-mcp	OUT			
+prefix	savingsplans	aws-cost-billing			
+prefix	scheduler	aws-app-integration			EventBridge Scheduler / Pipes は aws-app-integration に同居
+prefix	schemas	aws-app-integration			
+prefix	scn	OUT			
+prefix	sdb	aws-databases-other			
+prefix	secretsmanager	aws-security			
+prefix	security-ir	aws-security			
+prefix	securityagent	aws-security			新サービス。aws-security に仮置き
+prefix	securityhub	aws-security			
+prefix	securitylake	aws-security			
+prefix	serverlessrepo	aws-sam			
+prefix	servicecatalog	aws-governance-ops			
+prefix	servicediscovery	aws-networking			
+prefix	serviceextract	OUT			
+prefix	servicequotas	aws-governance-ops			
+prefix	ses	aws-app-integration			SES はコンソール分類では Business Applications。開発用途が多いため aws-app-integration を提案
+prefix	shield	aws-security			
+prefix	signer	aws-security			
+prefix	signin	aws-iam			新サービス / 認証系。aws-iam に仮置き
+prefix	simspaceweaver	OUT			
+prefix	sms	OUT			
+prefix	sms-voice	OUT			
+prefix	snow-device-management	aws-storage-other			
+prefix	snowball	aws-storage-other			
+prefix	sns	aws-app-integration			
+prefix	social-messaging	OUT			
+prefix	sqlworkbench	aws-analytics			
+prefix	sqs	aws-app-integration			
+prefix	ssm	aws-governance-ops			
+prefix	ssm-contacts	aws-governance-ops			
+prefix	ssm-guiconnect	aws-governance-ops			
+prefix	ssm-incidents	aws-governance-ops			
+prefix	ssm-quicksetup	aws-governance-ops			
+prefix	ssm-sap	OUT			
+prefix	ssmmessages	aws-governance-ops			
+prefix	sso	aws-iam			
+prefix	sso-directory	aws-iam			
+prefix	sso-oauth	aws-iam			
+prefix	startups	OUT			
+prefix	states	aws-app-integration			
+prefix	storagegateway	aws-storage-other			
+prefix	sts	aws-iam			
+prefix	support	aws-governance-ops			
+prefix	support-console	aws-governance-ops			
+prefix	supportapp	aws-governance-ops			
+prefix	supportauthz	aws-governance-ops			新サービス。aws-governance-ops に仮置き
+prefix	supportplans	aws-governance-ops			
+prefix	sustainability	aws-cost-billing			新サービス。aws-cost-billing に仮置き
+prefix	swf	aws-app-integration			
+prefix	synthetics	aws-observability			
+prefix	tag	aws-governance-ops			
+prefix	tax	aws-cost-billing			
+prefix	textract	aws-ml-services			
+prefix	thinclient	OUT			
+prefix	timestream	aws-databases-other			
+prefix	timestream-influxdb	aws-databases-other			
+prefix	tiros	OUT			
+prefix	tnb	OUT			
+prefix	transcribe	aws-ml-services			
+prefix	transfer	aws-storage-other			
+prefix	transform	aws-devtools-cicd			
+prefix	transform-custom	aws-devtools-cicd			
+prefix	translate	aws-ml-services			
+prefix	trustedadvisor	aws-governance-ops			
+prefix	ts	aws-governance-ops			
+prefix	user-subscriptions	aws-iam			
+prefix	uxc	aws-governance-ops			新サービス。aws-governance-ops に仮置き
+prefix	vendor-insights	OUT			
+prefix	verified-access	aws-networking			
+prefix	verifiedpermissions	aws-security			
+prefix	voiceid	OUT			
+prefix	vpc-lattice	aws-networking			
+prefix	vpc-lattice-svcs	aws-networking			
+prefix	vpce	aws-networking			
+prefix	waf	aws-security			
+prefix	waf-regional	aws-security			
+prefix	wafv2	aws-security			
+prefix	wam	OUT			
+prefix	wellarchitected	aws-well-architected			
+prefix	wickr	OUT			
+prefix	wisdom	OUT			
+prefix	workdocs	OUT			
+prefix	worklink	OUT			
+prefix	workload-telemetry	aws-observability			
+prefix	workmail	OUT			
+prefix	workmailmessageflow	OUT			
+prefix	workspaces	OUT			
+prefix	workspaces-instances	OUT			
+prefix	workspaces-web	OUT			
+prefix	xray	aws-observability			

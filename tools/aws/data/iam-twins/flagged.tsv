@@ -1,0 +1,15 @@
+url	fence_start_lines
+https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ExamplePolicies_EC2.md	1056,1185
+https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_understand-policy-summary.md	102
+https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.md	41
+https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_delegate-permissions_examples.md	116
+https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-single-vs-multi-valued-context-keys.md	52
+https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_aws_my-sec-creds-self-manage-mfa-only.md	33
+https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_aws_my-sec-creds-self-manage.md	38
+https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_iam_multiple-services-console.md	25
+https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_s3_deny-except-bucket.md	18
+https://docs.aws.amazon.com/IAM/latest/UserGuide/security-iam-awsmanpol.md	58
+https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_policies.md	231,309
+https://docs.aws.amazon.com/eks/latest/userguide/security-iam-id-based-policy-examples.md	122,155
+https://docs.aws.amazon.com/organizations/latest/userguide/security_iam_resource-based-policy-examples.md	86
+https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_id-based-policy-examples.md	92,156

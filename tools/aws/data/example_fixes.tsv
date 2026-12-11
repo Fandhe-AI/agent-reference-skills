@@ -1,0 +1,2 @@
+model	operation	title	old	new	adapted	note	count
+s3	GetBucketPolicy	To get bucket policy	\"2008-10-17\",&TCX5-2025-waiver;\"Id\"	\"2008-10-17\",\"Id\"	the model file has a stray entity-like token (TCX5-2025-waiver) between `Version` and `Id` in the `Policy` string, which is removed here so the string is valid JSON.	in `GetBucketPolicy`, the stray entity-like token `TCX5-2025-waiver` between `Version` and `Id` in the model's example `Policy` string is removed so that the string is valid JSON (see the `Adapted` line before that example).	1

@@ -2,5 +2,5 @@
 
 | Name | Description | Path |
 |---|---|---|
-| Backup and DR Service API (backupdr) part 1 | 129 schemas, `AbandonBackupRequest` … `ManagementServer` | [backupdr-1.md](./backupdr-1.md) |
-| Backup and DR Service API (backupdr) part 2 | 60 schemas, `ManagementURI` … `WorkforceIdentityBasedOAuth2ClientID` | [backupdr-2.md](./backupdr-2.md) |
+| Backup and DR Service API (backupdr) part 1 | 126 schema definitions (123 types; a type that differs by version has one definition per version), `AbandonBackupRequest` … `ListRestoreVerificationPlansResponse` | [backupdr-1.md](./backupdr-1.md) |
+| Backup and DR Service API (backupdr) part 2 | 63 schemas, `Location` … `WorkforceIdentityBasedOAuth2ClientID` | [backupdr-2.md](./backupdr-2.md) |
