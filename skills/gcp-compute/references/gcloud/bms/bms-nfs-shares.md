@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud bms nfs-shares create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NETWORK`, `NETWORK_2`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NETWORK`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -32,7 +32,7 @@ EXAMPLES
         $ gcloud bms nfs-shares create my-share --region=us-central1 \
             --size-gib=256 --storage-type=SSD \
             --allowed-client=network=NETWORK,network-project-id=some-other-project,cidr=10.130.240.24/29,mount-permissions=READ_ONLY,allow-dev=yes,allow-suid=no,enable-root-squash=yes \
-            --allowed-client=network=NETWORK_2,cidr=10.130.240.26/28,mount-permissions=READ_WRITE,allow-dev=yes,allow-suid=yes,enable-root-squash=no \
+            --allowed-client=network=NETWORK,cidr=10.130.240.26/28,mount-permissions=READ_WRITE,allow-dev=yes,allow-suid=yes,enable-root-squash=no \
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
@@ -653,9 +653,42 @@ SYNOPSIS
         [--clear-labels | --remove-labels=[KEY,...]] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud bms nfs-shares create` | `NFS_SHARE` | POSITIONAL ARGUMENTS | ID of the nfs\_share or fully qualified identifier for the nfs\_share. |
+| `gcloud bms nfs-shares create` | `--region=REGION` | POSITIONAL ARGUMENTS | Region of the resource. |
+| `gcloud bms nfs-shares create` | `--allowed-client=[PROPERTY=VALUE,...]` | REQUIRED FLAGS | Adds an allowed client to the NFS share. |
+| `gcloud bms nfs-shares create` | `--size-gib=SIZE_GIB` | REQUIRED FLAGS | The requested size of the NFS share in GiB |
+| `gcloud bms nfs-shares create` | `--storage-type=STORAGE_TYPE` | REQUIRED FLAGS | Specifies the storage type of the underlying volume which will be created for the NFS share. |
+| `gcloud bms nfs-shares create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud bms nfs-shares create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud bms nfs-shares delete` | `NFS_SHARE` | POSITIONAL ARGUMENTS | ID of the nfs\_share or fully qualified identifier for the nfs\_share. |
+| `gcloud bms nfs-shares delete` | `--region=REGION` | POSITIONAL ARGUMENTS | Region of the resource. |
+| `gcloud bms nfs-shares delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud bms nfs-shares describe` | `NFS_SHARE` | POSITIONAL ARGUMENTS | ID of the nfs\_share or fully qualified identifier for the nfs\_share. |
+| `gcloud bms nfs-shares describe` | `--region=REGION` | POSITIONAL ARGUMENTS | Region of the resource. |
+| `gcloud bms nfs-shares list` | `--region=REGION` | FLAGS | ID of the region or fully qualified identifier for the region. |
+| `gcloud bms nfs-shares list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud bms nfs-shares list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud bms nfs-shares rename` | `NFS_SHARE` | POSITIONAL ARGUMENTS | ID of the nfs\_share or fully qualified identifier for the nfs\_share. |
+| `gcloud bms nfs-shares rename` | `--region=REGION` | POSITIONAL ARGUMENTS | Region of the resource. |
+| `gcloud bms nfs-shares rename` | `--new-name=NEW_NAME` | REQUIRED FLAGS | New nfs-share name for renaming an already existing nfs-share. |
+| `gcloud bms nfs-shares update` | `NFS_SHARE` | POSITIONAL ARGUMENTS | ID of the nfs\_share or fully qualified identifier for the nfs\_share. |
+| `gcloud bms nfs-shares update` | `--region=REGION` | POSITIONAL ARGUMENTS | Region of the resource. |
+| `gcloud bms nfs-shares update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud bms nfs-shares update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud bms nfs-shares update` | `--add-allowed-client=[PROPERTY=VALUE,...]` | FLAGS | Adds an allowed client to the NFS share. |
+| `gcloud bms nfs-shares update` | `--clear-allowed-clients` | FLAGS | Removes all IP range reservations in the network. |
+| `gcloud bms nfs-shares update` | `--remove-allowed-client=[PROPERTY=VALUE,...]` | FLAGS | Removes an allowed client for the NFS share given its network name and cidr. |
+| `gcloud bms nfs-shares update` | `--clear-labels` | FLAGS | Remove all labels. |
+| `gcloud bms nfs-shares update` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+
 ## Notes
 
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `rename` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is), including the values of keys such as `name` and `network` in `--allowed-client=key=value,...` are written as placeholders (`NETWORK`, `NETWORK_2`, `NFS_SHARE_ID`), also in their descriptions. The two `--allowed-client` values of the `create` example name different networks (`my-network` and `my-network2` in `gcloud help`), written as `NETWORK` and `NETWORK_2`.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `rename` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is), including the values of keys such as `name` and `network` in `--allowed-client=key=value,...` are written as placeholders (`NETWORK`, `NFS_SHARE_ID`), also in their descriptions.
 - Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud bms nfs-shares update` (added: `NFS_SHARE_ID --region=REGION --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
