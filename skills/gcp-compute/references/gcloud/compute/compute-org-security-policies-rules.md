@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute org-security-policies rules add-preconfig-waf-exclusion
 
-Adapted (not in the official docs): in this help text, the `add-preconfig-waf-exclusion` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PRIORITY_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `add-preconfig-waf-exclusion` example names the existing resources with placeholders (`PRIORITY_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -50,8 +50,7 @@ EXAMPLES
             --request-header-to-exclude='op=EQUALS,val=abc' \
             --request-header-to-exclude='op=STARTS_WITH,val=xyz' \
             --request-uri-to-exclude='op=EQUALS_ANY' \
-            --request-body-to-exclude='op=CONTAINS,val=bad_data' \
-            --project=PROJECT_ID
+            --request-body-to-exclude='op=CONTAINS,val=bad_data'
 
     To add specific request field exclusions that are associated with the
     target of 'sqli-stable': [], run:
@@ -59,8 +58,7 @@ EXAMPLES
         $ gcloud compute org-security-policies rules \
             add-preconfig-waf-exclusion PRIORITY_ID --security-policy=1234567890 \
             --target-rule-set=sqli-stable \
-            --request-cookie-to-exclude='op=EQUALS_ANY' \
-            --project=PROJECT_ID
+            --request-cookie-to-exclude='op=EQUALS_ANY'
 
 POSITIONAL ARGUMENTS
      PRIORITY
@@ -176,7 +174,7 @@ NOTES
 
 ### gcloud compute org-security-policies rules create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PRIORITY_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the existing resources with placeholders (`PRIORITY_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -204,8 +202,7 @@ EXAMPLES
 
         $ gcloud compute org-security-policies rules create PRIORITY_ID \
             --security-policy=123456789 --action=allow \
-            --description=example-rule --cloud-armor \
-            --project=PROJECT_ID
+            --description=example-rule --cloud-armor
 
 POSITIONAL ARGUMENTS
      PRIORITY
@@ -305,7 +302,7 @@ NOTES
 
 ### gcloud compute org-security-policies rules delete
 
-Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PRIORITY_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `delete` example names the existing resources with placeholders (`PRIORITY_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -326,8 +323,7 @@ EXAMPLES
     ID 123456789, run:
 
         $ gcloud compute org-security-policies rules delete PRIORITY_ID \
-            --security-policy=123456789 \
-            --project=PROJECT_ID
+            --security-policy=123456789
 
 POSITIONAL ARGUMENTS
      PRIORITY
@@ -361,7 +357,7 @@ NOTES
 
 ### gcloud compute org-security-policies rules describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PRIORITY_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example names the existing resources with placeholders (`PRIORITY_ID`), for checking a resource before a change (give it the same ID and organization as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -382,8 +378,7 @@ EXAMPLES
     ID 123456789, run:
 
         $ gcloud compute org-security-policies rules describe PRIORITY_ID \
-            --security-policy=123456789 \
-            --project=PROJECT_ID
+            --security-policy=123456789
 
 POSITIONAL ARGUMENTS
      PRIORITY
@@ -417,7 +412,7 @@ NOTES
 
 ### gcloud compute org-security-policies rules remove-preconfig-waf-exclusion
 
-Adapted (not in the official docs): in this help text, the `remove-preconfig-waf-exclusion` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PRIORITY_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `remove-preconfig-waf-exclusion` example names the existing resources with placeholders (`PRIORITY_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -465,8 +460,7 @@ EXAMPLES
             --request-header-to-exclude='op=EQUALS,val=abc' \
             --request-header-to-exclude='op=STARTS_WITH,val=xyz' \
             --request-uri-to-exclude='op=EQUALS_ANY' \
-            --request-body-to-exclude='op=CONTAINS,val=bad_data' \
-            --project=PROJECT_ID
+            --request-body-to-exclude='op=CONTAINS,val=bad_data'
 
     To remove all the request field exclusions that are associated with the
     target of 'sqli-stable': ['owasp-crs-v030001-id942110-sqli',
@@ -475,24 +469,21 @@ EXAMPLES
         $ gcloud compute org-security-policies rules \
             remove-preconfig-waf-exclusion PRIORITY_ID \
             --security-policy=1234567890 --target-rule-set=sqli-stable \
-            --target-rule-ids='owasp-crs-v030001-id942110-sqli','owasp-crs-v030001-id942120-sqli' \
-            --project=PROJECT_ID
+            --target-rule-ids='owasp-crs-v030001-id942110-sqli','owasp-crs-v030001-id942120-sqli'
 
     To remove all the request field exclusions that are associated with the
     target of 'sqli-stable': [], run:
 
         $ gcloud compute org-security-policies rules \
             remove-preconfig-waf-exclusion PRIORITY_ID \
-            --security-policy=1234567890 --target-rule-set=sqli-stable \
-            --project=PROJECT_ID
+            --security-policy=1234567890 --target-rule-set=sqli-stable
 
     To remove all the request field exclusions that are configured under the
     security policy rule, regardless of the target, run:
 
         $ gcloud compute org-security-policies rules \
             remove-preconfig-waf-exclusion PRIORITY_ID \
-            --security-policy=1234567890 --target-rule-set=* \
-            --project=PROJECT_ID
+            --security-policy=1234567890 --target-rule-set=*
 
 POSITIONAL ARGUMENTS
      PRIORITY
@@ -601,7 +592,7 @@ NOTES
 
 ### gcloud compute org-security-policies rules update
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PRIORITY_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the existing resources with placeholders (`PRIORITY_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -631,8 +622,7 @@ EXAMPLES
 
         $ gcloud compute org-security-policies rules update PRIORITY_ID \
             --security-policy=123456789 --action=allow \
-            --description=new-example-rule \
-            --project=PROJECT_ID
+            --description=new-example-rule
 
 POSITIONAL ARGUMENTS
      PRIORITY
@@ -1011,8 +1001,8 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `add-preconfig-waf-exclusion` / `create` / `delete` / `remove-preconfig-waf-exclusion` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`PRIORITY_ID`), also in their descriptions.
-- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `add-preconfig-waf-exclusion` / `create` / `delete` / `remove-preconfig-waf-exclusion` / `update` examples in `gcloud help` name existing resources with fixed IDs, so a copied command could act on a same-named resource. These commands are scoped by the policy ID or `--organization`, not by `--project`, so no `--project` is added. Replace the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same ID and organization as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`PRIORITY_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use placeholders for resource IDs, for checking a resource before a change. Organization security policies are scoped by the policy ID or `--organization`, so no `--project` is added. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same ID and organization as the change. Other read-only examples keep the project as the help gives it.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute org-security-policies rules create --action deny`: "(DEPRECATED) Only used for Hierarchical Firewalls."; `gcloud compute org-security-policies rules update --action deny`: "(DEPRECATED) Only used for Hierarchical Firewalls.".
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.

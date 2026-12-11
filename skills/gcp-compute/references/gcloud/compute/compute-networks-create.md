@@ -235,8 +235,28 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute networks create` | `NAME` | POSITIONAL ARGUMENTS | Name of the network to create. |
+| `gcloud compute networks create` | `--bgp-routing-mode=MODE` | FLAGS | The BGP routing mode for this network. Default: "regional". |
+| `gcloud compute networks create` | `--description=DESCRIPTION` | FLAGS | An optional, textual description for the network. |
+| `gcloud compute networks create` | `--[no-]enable-ula-internal-ipv6` | FLAGS | Enable/disable ULA internal IPv6 on this network. |
+| `gcloud compute networks create` | `--internal-ipv6-range=INTERNAL_IPV6_RANGE` | FLAGS | When enabling ULA internal IPv6, caller can optionally specify the /48 range they want from the google defined ULA prefix fd20::/20. |
+| `gcloud compute networks create` | `--mtu=MTU` | FLAGS | Maximum transmission unit (MTU) is the size of the largest IP packet that can be transmitted on this network. |
+| `gcloud compute networks create` | `--network-firewall-policy-enforcement-order=NETWORK_FIREWALL_POLICY_ENFORCEMENT_ORDER` | FLAGS | The Network Firewall Policy enforcement order of this network. |
+| `gcloud compute networks create` | `--network-profile=NETWORK_PROFILE` | FLAGS | The network profile to apply to this network. |
+| `gcloud compute networks create` | `--range=RANGE` | FLAGS | Specifies the IPv4 address range of legacy mode networks. (Deprecated in the help: "Using legacy networks is \*\*DEPRECATED\*\*, given that many newer Google Cloud Platform features are not supported on legacy networks."; see the Deprecated line in Notes.) |
+| `gcloud compute networks create` | `--resource-manager-tags=[KEY=VALUE,...]` | FLAGS | A comma-separated list of Resource Manager tags to apply to the network. |
+| `gcloud compute networks create` | `--subnet-mode=MODE` | FLAGS | The subnet mode of the network. |
+| `gcloud compute networks create` | `--bgp-best-path-selection-mode=BGP_BEST_PATH_SELECTION_MODE` | FLAGS | The BGP best path selection algorithm to be employed. |
+| `gcloud compute networks create` | `--[no-]bgp-bps-always-compare-med` | FLAGS | Enables/disables the comparison of MED across routes with different Neighbor ASNs. |
+| `gcloud compute networks create` | `--bgp-bps-inter-region-cost=BGP_BPS_INTER_REGION_COST` | FLAGS | Defines the preferred approach for handling inter-region cost in the selection process. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute networks create --subnet-mode legacy`: "[Deprecated] Create an old style network that has a range and cannot have subnets. This is not recommended for new networks."; `gcloud compute networks create --range`: "Using legacy networks is **DEPRECATED**, given that many newer Google Cloud Platform features are not supported on legacy networks. Please be advised that legacy networks may not be supported in the future.".
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
