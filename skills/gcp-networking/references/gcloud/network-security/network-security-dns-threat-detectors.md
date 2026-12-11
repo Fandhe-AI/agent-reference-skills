@@ -140,7 +140,7 @@ NOTES
 
 ### gcloud network-security dns-threat-detectors delete
 
-Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resource with a placeholder (`DNS_THREAT_DETECTOR_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -155,10 +155,10 @@ DESCRIPTION
     Delete a DnsThreatDetector resource.
 
 EXAMPLES
-    To delete DnsThreatDetector resource my-dns-threat-detector, run:
+    To delete DnsThreatDetector resource DNS_THREAT_DETECTOR_ID, run:
 
         $ gcloud network-security dns-threat-detectors delete \
-            --location=global my-dns-threat-detector \
+            --location=global DNS_THREAT_DETECTOR_ID \
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
@@ -215,7 +215,7 @@ NOTES
 
 ### gcloud network-security dns-threat-detectors describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resource with a placeholder (`DNS_THREAT_DETECTOR_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -230,10 +230,10 @@ DESCRIPTION
     Gets details of a DnsThreatDetector resource.
 
 EXAMPLES
-    To get details of DnsThreatDetector resource my-dns-threat-detector, run:
+    To get details of DnsThreatDetector resource DNS_THREAT_DETECTOR_ID, run:
 
         $ gcloud network-security dns-threat-detectors describe \
-            --location=global my-dns-threat-detector \
+            --location=global DNS_THREAT_DETECTOR_ID \
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
@@ -381,7 +381,7 @@ NOTES
 
 ### gcloud network-security dns-threat-detectors update
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NETWORK_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NETWORK_ID`, `DNS_THREAT_DETECTOR_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -403,12 +403,12 @@ DESCRIPTION
     Update a DnsThreatDetector resource.
 
 EXAMPLES
-    To update DnsThreatDetector resource my-dns-threat-detector with an
+    To update DnsThreatDetector resource DNS_THREAT_DETECTOR_ID with an
     additional excluded network, run:
 
         $ gcloud network-security dns-threat-detectors update \
             --location=global \
-            --add-excluded-networks=projects/.../global/networks/NETWORK_ID my-dns-threat-detector \
+            --add-excluded-networks=projects/.../global/networks/NETWORK_ID DNS_THREAT_DETECTOR_ID \
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
@@ -796,7 +796,7 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`NETWORK_ID`), also in their descriptions.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`NETWORK_ID`, `DNS_THREAT_DETECTOR_ID`), also in their descriptions.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
