@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud edge-cloud zones describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ZONE_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud edge-cloud zones describe - describe a Google Distributed Cloud zone
@@ -23,17 +25,17 @@ DESCRIPTION
     Displays details about a specific Google Distributed Cloud zone.
 
 EXAMPLES
-    To describe a zone named my-zone in organization 1234567890 and location
+    To describe a zone named ZONE_ID in organization 1234567890 and location
     us-central1, run:
 
-        $ gcloud edge-cloud zones describe my-zone --location=us-central1 \
+        $ gcloud edge-cloud zones describe ZONE_ID --location=us-central1 \
             --organization=1234567890
 
-    To describe a zone named another-zone in project my-sample-project and
+    To describe a zone named another-zone in project PROJECT_ID and
     location us-central1, run:
 
         $ gcloud edge-cloud zones describe another-zone \
-            --location=us-central1 --project=my-sample-project
+            --location=us-central1 --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      ZONE
@@ -71,6 +73,8 @@ NOTES
 
 ### gcloud edge-cloud zones get-iam-policy
 
+Adapted (not in the official docs): in this help text, the `get-iam-policy` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud edge-cloud zones get-iam-policy - get IAM policy for a project on
@@ -85,11 +89,11 @@ DESCRIPTION
     Gets the IAM policy for a project on the Google Distributed Cloud zone.
 
 EXAMPLES
-    To get the IAM policy for a project called sample-project on the Google
+    To get the IAM policy for a project called PROJECT_ID on the Google
     Distributed Cloud zone sample-zone in location us-central1, run:
 
         $ gcloud edge-cloud zones get-iam-policy sample-zone \
-            --project=sample-project --location=us-central1
+            --project=PROJECT_ID --location=us-central1
 
 POSITIONAL ARGUMENTS
      Zone resource - Google Distributed Cloud zone. The arguments in this group
@@ -432,6 +436,15 @@ NOTES
         $ gcloud alpha edge-cloud zones set-iam-policy
 ```
 
+Adapted (not in the official docs): read-only example in place of the removed `set-iam-policy` example; it shows the current IAM policy of the same resource and changes nothing (see Notes).
+
+```bash
+gcloud edge-cloud zones get-iam-policy \
+    --project=PROJECT_ID \
+    --location=us-central1 \
+    --zone=sample-zone
+```
+
 ### gcloud alpha edge-cloud zones describe
 
 ```text
@@ -497,11 +510,46 @@ SYNOPSIS
         (--zone=ZONE : --location=LOCATION) [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud edge-cloud zones describe` | `ZONE` | POSITIONAL ARGUMENTS | Google Distributed Cloud zone name to describe. |
+| `gcloud edge-cloud zones describe` | `--location=LOCATION` | REQUIRED FLAGS | Google Cloud Platform location. |
+| `gcloud edge-cloud zones describe` | `--organization=ORGANIZATION` | REQUIRED FLAGS | Google Distributed Cloud organization number for the zone. |
+| `gcloud edge-cloud zones describe` | `--project=PROJECT` | REQUIRED FLAGS | Google Cloud Platform project ID for the zone. |
+| `gcloud edge-cloud zones get-iam-policy` | `ZONE` | POSITIONAL ARGUMENTS | ID of the zone or fully qualified identifier for the zone. |
+| `gcloud edge-cloud zones get-iam-policy` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The global location name. |
+| `gcloud edge-cloud zones get-iam-policy` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud edge-cloud zones get-iam-policy` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud edge-cloud zones get-iam-policy` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud edge-cloud zones get-iam-policy` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud edge-cloud zones list` | `--location=LOCATION` | REQUIRED FLAGS | Google Cloud Platform location. |
+| `gcloud edge-cloud zones list` | `--organization=ORGANIZATION` | REQUIRED FLAGS | Google Distributed Cloud organization number to list zones for. |
+| `gcloud edge-cloud zones list` | `--project=PROJECT` | REQUIRED FLAGS | Google Cloud Platform project ID to list zones for. |
+| `gcloud edge-cloud zones list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud edge-cloud zones list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud edge-cloud zones list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud edge-cloud zones list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud edge-cloud zones list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud edge-cloud zones roles list` | `--zone=ZONE` | REQUIRED FLAGS | ID of the zone or fully qualified identifier for the zone. |
+| `gcloud edge-cloud zones roles list` | `--location=LOCATION` | REQUIRED FLAGS | The global location name. |
+| `gcloud edge-cloud zones roles list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud edge-cloud zones roles list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud edge-cloud zones roles list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud edge-cloud zones roles list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud edge-cloud zones roles list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud edge-cloud zones set-iam-policy` | `POLICY_FILE` | POSITIONAL ARGUMENTS | Path to a local JSON or YAML formatted file containing a valid policy. |
+| `gcloud edge-cloud zones set-iam-policy` | `--zone=ZONE` | REQUIRED FLAGS | ID of the zone or fully qualified identifier for the zone. |
+| `gcloud edge-cloud zones set-iam-policy` | `--location=LOCATION` | REQUIRED FLAGS | The global location name. |
+
 ## Notes
 
-- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To see the current policy, use the `get-iam-policy` command of the same group where it exists. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`.
-- Text taken verbatim (except the examples marked Adapted (see the Removed line above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Removed line above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. The read-only `get-iam-policy` example after the help text shows the current policy of the same resource.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` / `get-iam-policy` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/edge-cloud/zones (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
