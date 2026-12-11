@@ -24,8 +24,6 @@ Signature={{[User pool RSA signature]}}
 
 Your user then returns to your `saml2/logout` endpoint with a `LogoutResponse` from their IdP. Your IdP must send the `LogoutResponse` in an `HTTP POST` request. Amazon Cognito then redirects them to the redirect destination from their initial sign-out request.
 
-Your SAML provider might send a `LogoutResponse` with more than one `AuthnStatement` in it. The `sessionIndex` in the first `AuthnStatement` in a response of this type must match the `sessionIndex` in the SAML response that originally authenticated the user. If the `sessionIndex` is in any other `AuthnStatement`, Amazon Cognito won’t recognize the session and your user won’t be signed out.
-
 ### AWS Management Console
 
 **To configure SAML sign-out**
@@ -65,6 +63,7 @@ Adapted (not in the official docs): the duplicated comma after `"IDPSignout" : "
 - Adapted (not in the official docs): in the sign-out request example, the source writes `SigAlg=http://www.w3.org/2001/04/xmldsig-more#rsa-sha256` unencoded; it is percent-encoded (`http%3A%2F%2Fwww.w3.org%2F2001%2F04%2Fxmldsig-more%23rsa-sha256`) because an unencoded `#` starts the URI fragment, so `rsa-sha256` and the following `Signature` parameter would not be part of the query (URI syntax, RFC 3986 sections 3.4 and 3.5).
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; the wording is unchanged.
 - Adapted (not in the official docs): the source writes `"IDPSignout" : "{{true}}",,` with two commas; one comma is removed because a JSON object member list allows only one comma between members (JSON syntax, RFC 8259 section 4).
+- Omitted: the paragraph that starts "Your SAML provider might send a `LogoutResponse` with more than one `AuthnStatement` in it." (three sentences about matching the `sessionIndex` of the `AuthnStatement` in a `LogoutResponse`), because the statement that a `LogoutResponse` carries `AuthnStatement` elements could not be confirmed in the Amazon Cognito documentation or the pinned API model.
 - Omitted: the figures (images) of the source page are not reproduced; the sentences that refer to them are kept.
 - Distinction: this page describes Amazon Cognito user pools as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
 

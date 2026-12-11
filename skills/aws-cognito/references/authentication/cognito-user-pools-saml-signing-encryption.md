@@ -21,7 +21,7 @@ The following is an overview of the flow of an encrypted SAML sign-in.
 
 1. Your user starts sign-in and chooses their SAML IdP.
 
-1. Your user pool [Authorize endpoint](https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.html) redirects your user to their SAML IdP with a SAML sign-in request. Your user pool can optionally accompany this request with a signature that enables integrity verification by the IdP. When you want to sign SAML requests, you must configure your IdP to accept requests that your user pool has signed with the public key in the signing certificate.
+1. Your user pool [Authorize endpoint](https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.html) redirects your user to their SAML IdP with a SAML sign-in request. Your user pool can optionally accompany this request with a signature that enables integrity verification by the IdP.
 
 1. The SAML IdP signs in your user and generates a SAML response. The IdP encrypts the response with the public key and redirects your user to your user pool `/saml2/idpresponse` endpoint. The IdP must encrypt the response as defined by the SAML 2.0 specification. For more information, see `Element <EncryptedAssertion>` in [Assertions and Protocols for the OASIS Security Assertion Markup Language (SAML) V2.0](https://docs.oasis-open.org/security/saml/v2.0/saml-core-2.0-os.pdf).
 
@@ -64,7 +64,9 @@ To get the encryption certificate from your user pool, make a [DescribeIdentityP
 
 ### Signing SAML requests
 
-The ability to prove the integrity of SAML 2.0 requests to your IdP is a security advantage of Amazon Cognito SP-initiated SAML sign-in. Each user pool with a domain receives a user pool X.509 signing certificate. With the public key in this certificate, user pools apply a cryptographic signature to the *sign-out requests* that your user pool generates when your users select a SAML IdP. You can optionally configure your app client to sign SAML *sign-in requests*. When you sign your SAML requests, your IdP can check that the signature in the XML metadata of your requests matches the public key in the user pool certificate that you provide.
+The ability to prove the integrity of SAML 2.0 requests to your IdP is a security advantage of Amazon Cognito SP-initiated SAML sign-in. Each user pool with a domain receives a user pool X.509 signing certificate.
+
+You can optionally configure your app client to sign SAML *sign-in requests*. When you sign your SAML requests, your IdP can check that the signature in the XML metadata of your requests matches the public key in the user pool certificate that you provide.
 
 #### AWS Management Console
 
@@ -98,6 +100,8 @@ Configure request signing with the `RequestSigningAlgorithm` parameter of a [Cre
 
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-SAML-signing-encryption.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-SAML-signing-encryption.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
+- Omitted: the sentences "When you want to sign SAML requests, you must configure your IdP to accept requests that your user pool has signed with the public key in the signing certificate." and "With the public key in this certificate, user pools apply a cryptographic signature to the *sign-out requests* that your user pool generates when your users select a SAML IdP.", because the statement that the signature is made with the public key could not be confirmed in the Amazon Cognito documentation or the pinned API model.
+- Mechanical change: after the second omitted sentence is removed, the rest of that paragraph in "Signing SAML requests" is written as two paragraphs at the point of the omission; the wording is unchanged.
 - Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists at the start of pages and sections are omitted; tabs are written as sub-headings; callouts are written as GitHub alerts; the wording is unchanged.
 - Callout labels in "SAML signing and encryption" were restored from the rendered page (the Markdown twin dropped them).
 - Distinction: this page describes Amazon Cognito user pools as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
