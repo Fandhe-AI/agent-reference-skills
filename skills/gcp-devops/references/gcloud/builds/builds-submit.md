@@ -296,11 +296,13 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 ```bash
 gcloud builds submit "projects/PROJECT_ID/locations/us-west1/connections/CONNECTION_ID/repositories/REPOSITORY_ID" \
     --revision=main \
-    --region=us-west1
+    --region=us-west1 \
+    --project=PROJECT_ID
 
 gcloud builds submit "projects/PROJECT_ID/locations/us-west1/connections/CONNECTION_ID/gitRepositoryLinks/GIT_REPOSITORY_LINK_ID" \
     --revision=main \
-    --region=us-west1
+    --region=us-west1 \
+    --project=PROJECT_ID
 ```
 
 ### gcloud beta builds submit
@@ -386,6 +388,7 @@ SYNOPSIS
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the repository examples omit `--region`; the `--region` description on this page says that without it (and without the `builds/region` property) the region is `global`, and that a region must be specified for 2nd gen repositories ("global is not supported"); the runnable form adds `--region=us-west1`, the location in the resource name.
+- Corrected from the official docs (runnable form only): the two repository examples leave the project to the `core/project` property, so the build would run in whichever project that names, not necessarily the `PROJECT_ID` in the resource name; the runnable form adds `--project=PROJECT_ID`.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.

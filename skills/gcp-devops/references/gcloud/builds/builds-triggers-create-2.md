@@ -260,7 +260,7 @@ EXAMPLES
             --branch=my-branch \
             --project=PROJECT_ID
 
-    To create a Pub/Sub trigger that listens to topic my-topic and builds off
+    To create a Pub/Sub trigger that listens to topic TOPIC_ID and builds off
     branch my-branch in a 2nd-gen GitHub repository resource:
 
         $ gcloud builds triggers create pubsub --name=my-pubsub-trigger \
