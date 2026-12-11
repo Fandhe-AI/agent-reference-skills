@@ -590,8 +590,39 @@ SYNOPSIS
         (--region=REGION | --zone=ZONE) [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute advice calendar-mode` | `--chip-count=CHIP_COUNT` | REQUIRED FLAGS | The number of chips to check for availability. |
+| `gcloud compute advice calendar-mode` | `--tpu-version=TPU_VERSION` | REQUIRED FLAGS | The version of Cloud TPU to reserve. |
+| `gcloud compute advice calendar-mode` | `--workload-type=WORKLOAD_TYPE` | REQUIRED FLAGS | Type of the workload that will be running on the reserved TPUs. |
+| `gcloud compute advice calendar-mode` | `--machine-type=MACHINE_TYPE` | REQUIRED FLAGS | The predefined machine type for which you want to view the future availability. |
+| `gcloud compute advice calendar-mode` | `--vm-count=VM_COUNT` | REQUIRED FLAGS | The number of instances to check for availability. |
+| `gcloud compute advice calendar-mode` | `--local-ssd=[interface=INTERFACE],[size=SIZE]` | REQUIRED FLAGS | Manage the size and the interface of local SSD to use. |
+| `gcloud compute advice calendar-mode` | `--duration-range=[max=MAX],[min=MIN]` | OPTIONAL FLAGS | A duration range for the duration of the Future Reservation. |
+| `gcloud compute advice calendar-mode` | `--location-policy=[ZONE=POLICY,...]` | OPTIONAL FLAGS | Policy for which zones to include or exclude when looking for the optimal time window and zone for Future Reservations within a region. |
+| `gcloud compute advice calendar-mode` | `--region=REGION` | OPTIONAL FLAGS | Region of the resources to get advice on. |
+| `gcloud compute advice calendar-mode` | `--start-time-range=[from=FROM],[to=TO]` | OPTIONAL FLAGS | A time range for the start time of the Future Reservation. |
+| `gcloud compute advice capacity` | `--provisioning-model=PROVISIONING_MODEL` | REQUIRED FLAGS | Specifies the provisioning model. |
+| `gcloud compute advice capacity` | `--size=SIZE` | REQUIRED FLAGS | The total number of VMs being requested in the capacity query. |
+| `gcloud compute advice capacity` | `--target-distribution-shape=TARGET_DISTRIBUTION_SHAPE` | REQUIRED FLAGS | Defines the distribution requirement for the requested VMs. |
+| `gcloud compute advice capacity` | `--instance-flexibility-policy=[INSTANCE_FLEXIBILITY_POLICY,...]` | REQUIRED FLAGS | Specifies the instance flexibility policy. |
+| `gcloud compute advice capacity` | `--instance-selection=INSTANCE_SELECTION` | REQUIRED FLAGS | Named selection of machine types. |
+| `gcloud compute advice capacity` | `--instance-selection-machine-types=[MACHINE_TYPE,...]` | REQUIRED FLAGS | Specifies a comma-separated list of preferred machine types for creating virtual machines. |
+| `gcloud compute advice capacity` | `--accelerator-topology=ACCELERATOR_TOPOLOGY` | OPTIONAL FLAGS | Topology required to create a partition for VMs that have interconnected GPUs or TPUs. |
+| `gcloud compute advice capacity` | `--max-run-duration=MAX_RUN_DURATION` | OPTIONAL FLAGS | Maximum duration for which the requested VMs can run. |
+| `gcloud compute advice capacity` | `--region=REGION` | OPTIONAL FLAGS | Region of the resources to get advice on. |
+| `gcloud compute advice capacity` | `--zones=[ZONE,...]` | OPTIONAL FLAGS | A comma-separated list of zones to query within the specified region, for example, us-central1-a,us-central1-b. |
+| `gcloud compute advice capacity-history` | `--machine-type=MACHINE_TYPE` | REQUIRED FLAGS | The machine type for the VM, such as n2-standard-4. |
+| `gcloud compute advice capacity-history` | `--provisioning-model=PROVISIONING_MODEL` | REQUIRED FLAGS | Specifies the provisioning model. |
+| `gcloud compute advice capacity-history` | `--types=HISTORY_TYPE,[...]` | REQUIRED FLAGS | Specifies types of the request query. |
+| `gcloud compute advice capacity-history` | `--region=REGION` | REQUIRED FLAGS | Region of the advice to get history. |
+| `gcloud compute advice capacity-history` | `--zone=ZONE` | REQUIRED FLAGS | The zone to query within the specified region, for example, us-central1-a. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `calendar-mode` / `capacity` / `capacity-history` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is), including the values of keys such as `name` and `network` in `--instance-selection=key=value,...` are written as placeholders (`INSTANCE_SELECTION_NAME`), also in their descriptions.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.

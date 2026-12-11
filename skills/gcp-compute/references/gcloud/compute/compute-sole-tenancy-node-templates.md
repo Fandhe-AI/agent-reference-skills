@@ -1128,8 +1128,53 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute sole-tenancy node-templates add-iam-policy-binding` | `NODE_TEMPLATE` | POSITIONAL ARGUMENTS | ID of the node\_template or fully qualified identifier for the node\_template. |
+| `gcloud compute sole-tenancy node-templates add-iam-policy-binding` | `--region=REGION` | POSITIONAL ARGUMENTS | The name of the Google Compute Engine region. |
+| `gcloud compute sole-tenancy node-templates add-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | The principal to add the binding for. |
+| `gcloud compute sole-tenancy node-templates add-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | Role name to assign to the principal. |
+| `gcloud compute sole-tenancy node-templates create` | `NAME` | POSITIONAL ARGUMENTS | Name of the node templates to operate on. |
+| `gcloud compute sole-tenancy node-templates create` | `--node-requirements=[localSSD=LOCALSSD],[memory=MEMORY],[vCPU=VCPU]` | REQUIRED FLAGS | The requirements for nodes. |
+| `gcloud compute sole-tenancy node-templates create` | `--node-type=NODE_TYPE` | REQUIRED FLAGS | The node type to use for nodes in node groups using this template. |
+| `gcloud compute sole-tenancy node-templates create` | `--accelerator=[count=COUNT],[type=TYPE]` | OPTIONAL FLAGS | Attaches accelerators (e.g. GPUs) to the node template. |
+| `gcloud compute sole-tenancy node-templates create` | `--cpu-overcommit-type=CPU_OVERCOMMIT_TYPE` | OPTIONAL FLAGS | CPU overcommit type for nodes created based on this template. |
+| `gcloud compute sole-tenancy node-templates create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | An optional description of this resource. |
+| `gcloud compute sole-tenancy node-templates create` | `--disk=[count=COUNT],[size=SIZE],[type=TYPE]` | OPTIONAL FLAGS | Option to specify disk properties. |
+| `gcloud compute sole-tenancy node-templates create` | `--node-affinity-labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | Labels to use for node affinity, which will be used in instance scheduling. |
+| `gcloud compute sole-tenancy node-templates create` | `--region=REGION` | OPTIONAL FLAGS | Region of the node templates to operate on. |
+| `gcloud compute sole-tenancy node-templates create` | `--server-binding=SERVER_BINDING` | OPTIONAL FLAGS | The server binding policy for nodes using this template, which determines where the nodes should restart following a maintenance event. Default: "restart-node-on-any-server". |
+| `gcloud compute sole-tenancy node-templates delete` | `NAME` | POSITIONAL ARGUMENTS | Name of the node templates to operate on. |
+| `gcloud compute sole-tenancy node-templates delete` | `--region=REGION` | FLAGS | Region of the node templates to operate on. |
+| `gcloud compute sole-tenancy node-templates describe` | `NAME` | POSITIONAL ARGUMENTS | Name of the node templates to operate on. |
+| `gcloud compute sole-tenancy node-templates describe` | `--region=REGION` | FLAGS | Region of the node templates to operate on. |
+| `gcloud compute sole-tenancy node-templates get-iam-policy` | `NODE_TEMPLATE` | POSITIONAL ARGUMENTS | ID of the node\_template or fully qualified identifier for the node\_template. |
+| `gcloud compute sole-tenancy node-templates get-iam-policy` | `--region=REGION` | POSITIONAL ARGUMENTS | The name of the Google Compute Engine region. |
+| `gcloud compute sole-tenancy node-templates get-iam-policy` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud compute sole-tenancy node-templates get-iam-policy` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud compute sole-tenancy node-templates get-iam-policy` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud compute sole-tenancy node-templates get-iam-policy` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud compute sole-tenancy node-templates list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud compute sole-tenancy node-templates list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud compute sole-tenancy node-templates list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud compute sole-tenancy node-templates list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud compute sole-tenancy node-templates list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud compute sole-tenancy node-templates remove-iam-policy-binding` | `NODE_TEMPLATE` | POSITIONAL ARGUMENTS | ID of the node\_template or fully qualified identifier for the node\_template. |
+| `gcloud compute sole-tenancy node-templates remove-iam-policy-binding` | `--region=REGION` | POSITIONAL ARGUMENTS | The name of the Google Compute Engine region. |
+| `gcloud compute sole-tenancy node-templates remove-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | The principal to remove the binding for. |
+| `gcloud compute sole-tenancy node-templates remove-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | The role to remove the principal from. |
+| `gcloud compute sole-tenancy node-templates set-iam-policy` | `NODE_TEMPLATE` | POSITIONAL ARGUMENTS | ID of the node\_template or fully qualified identifier for the node\_template. |
+| `gcloud compute sole-tenancy node-templates set-iam-policy` | `--region=REGION` | POSITIONAL ARGUMENTS | The name of the Google Compute Engine region. |
+| `gcloud compute sole-tenancy node-templates set-iam-policy` | `POLICY_FILE` | POSITIONAL ARGUMENTS | Path to a local JSON or YAML formatted file containing a valid policy. |
+| `gcloud compute sole-tenancy node-templates test-iam-permissions` | `NODE_TEMPLATE` | POSITIONAL ARGUMENTS | ID of the node\_template or fully qualified identifier for the node\_template. |
+| `gcloud compute sole-tenancy node-templates test-iam-permissions` | `--region=REGION` | POSITIONAL ARGUMENTS | The name of the Google Compute Engine region. |
+| `gcloud compute sole-tenancy node-templates test-iam-permissions` | `--permissions=[PERMISSIONS,...]` | REQUIRED FLAGS | Permissions to be tested. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (IAM policy examples): the `add-iam-policy-binding` / `remove-iam-policy-binding` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and a same-named resource in another project could get the binding changed; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name). Existing resources that these examples name with fixed names (such as `my-auth-provider`) are written as placeholders (`NODE_TEMPLATE_ID`), also in their descriptions.
 - Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. The read-only `get-iam-policy` example after the help text shows the current policy of the same resource.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`NAME_ID`), also in their descriptions.

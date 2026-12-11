@@ -1190,6 +1190,12 @@ NOTES
         $ gcloud beta compute backend-services create
 ```
 
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud compute backend-services create BACKEND_SERVICE_NAME_ID
+```
+
 ### gcloud compute backend-services delete
 
 ```text
@@ -1233,6 +1239,12 @@ NOTES
         $ gcloud alpha compute backend-services delete
 
         $ gcloud beta compute backend-services delete
+```
+
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud compute backend-services delete BACKEND_SERVICE_NAME_ID
 ```
 
 ### gcloud compute backend-services delete-signed-url-key
@@ -1291,7 +1303,16 @@ NOTES
         $ gcloud beta compute backend-services delete-signed-url-key
 ```
 
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud compute backend-services delete-signed-url-key BACKEND_SERVICE_NAME_ID \
+    --key-name=KEY_NAME
+```
+
 ### gcloud compute backend-services describe
+
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -1309,12 +1330,14 @@ DESCRIPTION
 EXAMPLES
     To get details about a global backend service, run:
 
-        $ gcloud compute backend-services describe --global
+        $ gcloud compute backend-services describe --global \
+            --project=PROJECT_ID
 
     To get details about a regional backend service in the us-central1 regions,
     run:
 
-        $ gcloud compute backend-services describe --region=us-central1
+        $ gcloud compute backend-services describe --region=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      BACKEND_SERVICE_NAME
@@ -1400,7 +1423,15 @@ NOTES
         $ gcloud beta compute backend-services edit
 ```
 
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud compute backend-services edit BACKEND_SERVICE_NAME_ID
+```
+
 ### gcloud compute backend-services export
+
+Adapted (not in the official docs): in this help text, the `export` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -1419,7 +1450,8 @@ EXAMPLES
     A backend service can be exported by running:
 
         $ gcloud compute backend-services export NAME \
-            --destination=<path-to-file> --global
+            --destination=<path-to-file> --global \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      BACKEND_SERVICE_NAME
@@ -1462,15 +1494,136 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 ```bash
 gcloud compute backend-services export NAME \
     --destination=PATH_TO_FILE \
-    --global
+    --global \
+    --project=PROJECT_ID
 ```
+
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute backend-services create` | `BACKEND_SERVICE_NAME` | POSITIONAL ARGUMENTS | Name of the backend service to create. |
+| `gcloud compute backend-services create` | `--affinity-cookie-name=AFFINITY_COOKIE_NAME` | FLAGS | If --session-affinity is set to HTTP\_COOKIE or STRONG\_COOKIE\_AFFINITY, this flag sets the name of the cookie. |
+| `gcloud compute backend-services create` | `--affinity-cookie-path=AFFINITY_COOKIE_PATH` | FLAGS | If --session-affinity is set to HTTP\_COOKIE or STRONG\_COOKIE\_AFFINITY, this flag sets the path of the cookie. |
+| `gcloud compute backend-services create` | `--affinity-cookie-ttl=AFFINITY_COOKIE_TTL` | FLAGS | If --session-affinity is set to GENERATED\_COOKIE, HTTP\_COOKIE, or STRONG\_COOKIE\_AFFINITY, this flag sets the TTL, in seconds, of the resulting cookie. |
+| `gcloud compute backend-services create` | `--bypass-cache-on-request-headers=BYPASS_CACHE_ON_REQUEST_HEADERS` | FLAGS | Bypass the cache when the specified request headers are matched - e.g. Pragma or Authorization headers. |
+| `gcloud compute backend-services create` | `--cache-key-include-host` | FLAGS | Enable including host in cache key. |
+| `gcloud compute backend-services create` | `--cache-key-include-http-header=[HEADER_FIELD_NAME,...]` | FLAGS | Specifies a comma-separated list of HTTP headers, by field name, to include in cache keys. |
+| `gcloud compute backend-services create` | `--cache-key-include-named-cookie=[NAMED_COOKIE,...]` | FLAGS | Specifies a comma-separated list of HTTP cookie names to include in cache keys. |
+| `gcloud compute backend-services create` | `--cache-key-include-protocol` | FLAGS | Enable including protocol in cache key. |
+| `gcloud compute backend-services create` | `--cache-key-include-query-string` | FLAGS | Enable including query string in cache key. |
+| `gcloud compute backend-services create` | `--cache-mode=CACHE_MODE` | FLAGS | Specifies the cache setting for all responses from this backend. |
+| `gcloud compute backend-services create` | `--client-ttl=CLIENT_TTL` | FLAGS | Specifies a separate client (for example, browser client) TTL, separate from the TTL for Cloud CDN's edge caches. |
+| `gcloud compute backend-services create` | `--compression-mode=COMPRESSION_MODE` | FLAGS | Compress text responses using Brotli or gzip compression, based on the client's Accept-Encoding header. |
+| `gcloud compute backend-services create` | `--connection-drain-on-failover` | FLAGS | Applicable only for backend service-based external and internal passthrough Network Load Balancers as part of a connection tracking policy. |
+| `gcloud compute backend-services create` | `--connection-draining-timeout=CONNECTION_DRAINING_TIMEOUT` | FLAGS | Connection draining timeout to be used during removal of VMs from instance groups. |
+| `gcloud compute backend-services create` | `--connection-persistence-on-unhealthy-backends=CONNECTION_PERSISTENCE_ON_UNHEALTHY_BACKENDS` | FLAGS | Specifies connection persistence when backends are unhealthy. |
+| `gcloud compute backend-services create` | `--consistent-hash-http-header-name=CONSISTENT_HASH_HTTP_HEADER_NAME` | FLAGS | The HTTP header name to use for the hash key when session affinity is set to HEADER\_FIELD. |
+| `gcloud compute backend-services create` | `--consistent-hash-minimum-ring-size=CONSISTENT_HASH_MINIMUM_RING_SIZE` | FLAGS | The minimum number of virtual nodes to use for the hash ring when a consistent hash load balancing policy or subsetting policy is in use. |
+| `gcloud compute backend-services create` | `--custom-request-header=CUSTOM_REQUEST_HEADER` | FLAGS | Specifies a HTTP Header to be added by your load balancer. |
+| `gcloud compute backend-services create` | `--custom-response-header=CUSTOM_RESPONSE_HEADER` | FLAGS | Custom headers that the external Application Load Balancer adds to proxied responses. |
+| `gcloud compute backend-services create` | `--default-ttl=DEFAULT_TTL` | FLAGS | Specifies the default TTL for cached content served by this origin for responses that do not have an existing valid TTL (max-age or s-maxage). |
+| `gcloud compute backend-services create` | `--description=DESCRIPTION` | FLAGS | An optional, textual description for the backend service. |
+| `gcloud compute backend-services create` | `--drop-traffic-if-unhealthy` | FLAGS | Applicable only for backend service-based external and internal passthrough Network Load Balancers as part of a connection tracking policy. |
+| `gcloud compute backend-services create` | `--[no-]enable-cdn` | FLAGS | Enable or disable Cloud CDN for the backend service. |
+| `gcloud compute backend-services create` | `--[no-]enable-logging` | FLAGS | The logging options for the load balancer traffic served by this backend service. |
+| `gcloud compute backend-services create` | `--[no-]enable-strong-affinity` | FLAGS | Enable or disable strong session affinity. |
+| `gcloud compute backend-services create` | `--failover-ratio=FAILOVER_RATIO` | FLAGS | Applicable only to backend service-based external passthrough Network load balancers and internal passthrough Network load balancers as part of a failover policy. |
+| `gcloud compute backend-services create` | `--ha-policy-fast-ip-move=HA_POLICY_FAST_IP_MOVE` | FLAGS | Fast IP move policy for high availability (HA). |
+| `gcloud compute backend-services create` | `--health-checks=HEALTH_CHECK,[...]` | FLAGS | Specifies a list of health check objects for checking the health of the backend service. |
+| `gcloud compute backend-services create` | `--http-health-checks=HTTP_HEALTH_CHECK,[...]` | FLAGS | Specifies a list of legacy HTTP health check objects for checking the health of the backend service. |
+| `gcloud compute backend-services create` | `--https-health-checks=HTTPS_HEALTH_CHECK,[...]` | FLAGS | Specifies a list of legacy HTTPS health check objects for checking the health of the backend service. |
+| `gcloud compute backend-services create` | `--iap=disabled\|enabled,[oauth2-client-id=OAUTH2-CLIENT-ID,oauth2-client-secret=OAUTH2-CLIENT-SECRET]` | FLAGS | Configure Identity Aware Proxy (IAP) for external HTTP(S) load balancing. |
+| `gcloud compute backend-services create` | `--idle-timeout-sec=IDLE_TIMEOUT_SEC` | FLAGS | Specifies how long to keep a connection tracking table entry while there is no matching traffic (in seconds). |
+| `gcloud compute backend-services create` | `--ip-address-selection-policy=IP_ADDRESS_SELECTION_POLICY` | FLAGS | Specifies a preference for traffic sent from the proxy to the backend (or from the client to the backend for proxyless gRPC). |
+| `gcloud compute backend-services create` | `--load-balancing-scheme=LOAD_BALANCING_SCHEME` | FLAGS | Specifies the load balancer type. Default: "EXTERNAL". |
+| `gcloud compute backend-services create` | `--locality-lb-policy=LOCALITY_LB_POLICY` | FLAGS | The load balancing algorithm used within the scope of the locality, specified as a single string enum value. |
+| `gcloud compute backend-services create` | `--logging-http-request-headers=[LOGGING_HTTP_REQUEST_HEADERS,...]` | FLAGS | This field can only be specified if logging is enabled for the backend service. |
+| `gcloud compute backend-services create` | `--logging-http-response-headers=[LOGGING_HTTP_RESPONSE_HEADERS,...]` | FLAGS | This field can only be specified if logging is enabled for the backend service. |
+| `gcloud compute backend-services create` | `--logging-optional=LOGGING_OPTIONAL` | FLAGS | This field can only be specified if logging is enabled for the backend service. |
+| `gcloud compute backend-services create` | `--logging-optional-fields=[LOGGING_OPTIONAL_FIELDS,...]` | FLAGS | This field can only be specified if logging is enabled for the backend service and "--logging-optional" was set to CUSTOM. |
+| `gcloud compute backend-services create` | `--logging-sample-rate=LOGGING_SAMPLE_RATE` | FLAGS | This field can only be specified if logging is enabled for the backend service. |
+| `gcloud compute backend-services create` | `--max-stream-duration=MAX_STREAM_DURATION` | FLAGS | Specifies the default maximum duration (timeout) for streams on this service. |
+| `gcloud compute backend-services create` | `--max-ttl=MAX_TTL` | FLAGS | Specifies the maximum allowed TTL for cached content served by this origin. |
+| `gcloud compute backend-services create` | `--[no-]negative-caching` | FLAGS | Negative caching allows per-status code cache TTLs to be set, in order to apply fine-grained caching for common errors or redirects. |
+| `gcloud compute backend-services create` | `--negative-caching-policy=[[CODE=TTL],...]` | FLAGS | Sets a cache TTL for the specified HTTP status code. |
+| `gcloud compute backend-services create` | `--network=NETWORK` | FLAGS | Network that this backend service applies to. |
+| `gcloud compute backend-services create` | `--port-name=PORT_NAME` | FLAGS | Backend services for Application Load Balancers and proxy Network Load Balancers must reference exactly one named port if using instance group backends. |
+| `gcloud compute backend-services create` | `--protocol=PROTOCOL` | FLAGS | Protocol for incoming requests. |
+| `gcloud compute backend-services create` | `--[no-]request-coalescing` | FLAGS | Enables request coalescing to the backend (recommended). |
+| `gcloud compute backend-services create` | `--resource-manager-tags=[KEY=VALUE,...]` | FLAGS | A comma-separated list of Resource Manager tags to apply to the backend service. |
+| `gcloud compute backend-services create` | `--serve-while-stale=SERVE_WHILE_STALE` | FLAGS | Serve existing content from the cache (if available) when revalidating content with the origin; this allows content to be served more quickly, and also allows content to continue to be served if the backend is down or reporting errors. |
+| `gcloud compute backend-services create` | `--service-bindings=SERVICE_BINDING,[...]` | FLAGS | List of service bindings to be attached to this backend service. |
+| `gcloud compute backend-services create` | `--service-lb-policy=SERVICE_LOAD_BALANCING_POLICY` | FLAGS | The name or URI of the service load balancing policy to apply to this backend service, specified as a single string identifier rather than a complex configuration object or list. |
+| `gcloud compute backend-services create` | `--session-affinity=SESSION_AFFINITY` | FLAGS | The type of session affinity to use. |
+| `gcloud compute backend-services create` | `--signed-url-cache-max-age=SIGNED_URL_CACHE_MAX_AGE` | FLAGS | The amount of time up to which the response to a signed URL request will be cached in the CDN. |
+| `gcloud compute backend-services create` | `--subsetting-policy=SUBSETTING_POLICY` | FLAGS | The algorithm used for subsetting, provided as a single string keyword rather than a complex object. Default: "NONE". |
+| `gcloud compute backend-services create` | `--timeout=TIMEOUT` | FLAGS | Applicable to all load balancing products except passthrough Network Load Balancers. Default: "30s". |
+| `gcloud compute backend-services create` | `--tracking-mode=TRACKING_MODE` | FLAGS | Specifies the connection key used for connection tracking. |
+| `gcloud compute backend-services create` | `--zonal-affinity-spillover=ZONAL_AFFINITY_SPILLOVER` | FLAGS | Specifies whether zonal affinity is enabled or not. |
+| `gcloud compute backend-services create` | `--zonal-affinity-spillover-ratio=ZONAL_AFFINITY_SPILLOVER_RATIO` | FLAGS | The value of the field can range from 0.0 to 1.0, inclusive. |
+| `gcloud compute backend-services create` | `--cache-key-query-string-blacklist=[QUERY_STRING,...]` | FLAGS | A comma-separated list of query string parameters to exclude from cache keys (for example, session\_id,utm\_campaign). |
+| `gcloud compute backend-services create` | `--cache-key-query-string-whitelist=QUERY_STRING,[...]` | FLAGS | A comma-separated list of query string parameters (for example, campaign,source) to include in cache keys. |
+| `gcloud compute backend-services create` | `--circuit-breakers-max-connections=CIRCUIT_BREAKERS_MAX_CONNECTIONS` | FLAGS | The maximum number of connections to the backend service. |
+| `gcloud compute backend-services create` | `--circuit-breakers-max-pending-requests=CIRCUIT_BREAKERS_MAX_PENDING_REQUESTS` | FLAGS | The maximum number of pending requests allowed to the backend service. |
+| `gcloud compute backend-services create` | `--circuit-breakers-max-requests=CIRCUIT_BREAKERS_MAX_REQUESTS` | FLAGS | The maximum number of parallel requests that are allowed to the backend service. |
+| `gcloud compute backend-services create` | `--circuit-breakers-max-requests-per-connection=CIRCUIT_BREAKERS_MAX_REQUESTS_PER_CONNECTION` | FLAGS | Maximum requests for a single connection to the backend service. |
+| `gcloud compute backend-services create` | `--circuit-breakers-max-retries=CIRCUIT_BREAKERS_MAX_RETRIES` | FLAGS | The maximum number of parallel retries allowed to the backend cluster. |
+| `gcloud compute backend-services create` | `--custom-metrics=[CUSTOM_METRICS,...]` | FLAGS | List of custom metrics that are used for WEIGHTED\_ROUND\_ROBIN locality load balancing policy. |
+| `gcloud compute backend-services create` | `--custom-metrics-file=[CUSTOM_METRICS,...]` | FLAGS | The path to a JSON or YAML file, an inline JSON array, or a shorthand key-value list defining the custom metrics used for the WEIGHTED\_ROUND\_ROBIN locality load balancing policy. |
+| `gcloud compute backend-services create` | `--global` | FLAGS | If set, the backend service is global. |
+| `gcloud compute backend-services create` | `--region=REGION` | FLAGS | Region of the backend service to create. |
+| `gcloud compute backend-services create` | `--global-health-checks` | FLAGS | The geographic scope designation for the associated health checks. |
+| `gcloud compute backend-services create` | `--health-checks-region=HEALTH_CHECKS_REGION` | FLAGS | Region of the health checks to operate on. |
+| `gcloud compute backend-services create` | `--identity=IDENTITY` | FLAGS | Assigns the Managed Identity for the BackendService Workload. |
+| `gcloud compute backend-services create` | `--tls-settings=[authenticationConfig=AUTHENTICATIONCONFIG],[sni=SNI]` | FLAGS | Configuration for Backend Authenticated TLS and mTLS. |
+| `gcloud compute backend-services create` | `--network-endpoint-group=NETWORK_ENDPOINT_GROUP` | FLAGS | Name of the network endpoint group to create the backend service. |
+| `gcloud compute backend-services create` | `--global-network-endpoint-group` | FLAGS | If set, the network endpoint group is global. |
+| `gcloud compute backend-services create` | `--network-endpoint-group-region=NETWORK_ENDPOINT_GROUP_REGION` | FLAGS | Region of the network endpoint group to create the backend service. |
+| `gcloud compute backend-services create` | `--network-endpoint-group-zone=NETWORK_ENDPOINT_GROUP_ZONE` | FLAGS | Zone of the network endpoint group to create the backend service. |
+| `gcloud compute backend-services create` | `--outlier-detection-base-ejection-time=OUTLIER_DETECTION_BASE_EJECTION_TIME` | FLAGS | The base time during which a backend endpoint is ejected. |
+| `gcloud compute backend-services create` | `--outlier-detection-consecutive-errors=OUTLIER_DETECTION_CONSECUTIVE_ERRORS` | FLAGS | Number of consecutive errors before a backend endpoint is ejected from the load balancing pool. |
+| `gcloud compute backend-services create` | `--outlier-detection-consecutive-gateway-failure=OUTLIER_DETECTION_CONSECUTIVE_GATEWAY_FAILURE` | FLAGS | The number of consecutive gateway failures (502, 503, 504) before a consecutive gateway failure ejection occurs. |
+| `gcloud compute backend-services create` | `--outlier-detection-enforcing-consecutive-errors=OUTLIER_DETECTION_ENFORCING_CONSECUTIVE_ERRORS` | FLAGS | The percentage chance that a backend endpoint will be ejected when an outlier status is detected through consecutive 5xx. |
+| `gcloud compute backend-services create` | `--outlier-detection-enforcing-consecutive-gateway-failure=OUTLIER_DETECTION_ENFORCING_CONSECUTIVE_GATEWAY_FAILURE` | FLAGS | The percentage chance that a backend endpoint will be ejected when an outlier status is detected through consecutive gateway failures. |
+| `gcloud compute backend-services create` | `--outlier-detection-enforcing-success-rate=OUTLIER_DETECTION_ENFORCING_SUCCESS_RATE` | FLAGS | The percentage chance that a backend endpoint will be ejected when an outlier status is detected through success rate statistics. |
+| `gcloud compute backend-services create` | `--outlier-detection-interval=OUTLIER_DETECTION_INTERVAL` | FLAGS | Time interval between ejection analysis sweeps. |
+| `gcloud compute backend-services create` | `--outlier-detection-max-ejection-percent=OUTLIER_DETECTION_MAX_EJECTION_PERCENT` | FLAGS | Maximum percentage of backend endpoints in the load balancing pool that can be ejected if the ejection conditions are met. |
+| `gcloud compute backend-services create` | `--outlier-detection-success-rate-minimum-hosts=OUTLIER_DETECTION_SUCCESS_RATE_MINIMUM_HOSTS` | FLAGS | The number of backend endpoints in the load balancing pool that must have enough request volume to detect success rate outliers. |
+| `gcloud compute backend-services create` | `--outlier-detection-success-rate-request-volume=OUTLIER_DETECTION_SUCCESS_RATE_REQUEST_VOLUME` | FLAGS | The minimum number of total requests that must be collected in one interval to include this backend endpoint in success rate based outlier detection. |
+| `gcloud compute backend-services create` | `--outlier-detection-success-rate-stdev-factor=OUTLIER_DETECTION_SUCCESS_RATE_STDEV_FACTOR` | FLAGS | This factor is used to determine the ejection threshold for success rate outlier ejection. |
+| `gcloud compute backend-services create` | `--security-settings-aws-v4-access-key=SECURITY_SETTINGS_AWS_V4_ACCESS_KEY` | FLAGS | The access key used for AWS Signature Version 4 S3 bucket authentication. |
+| `gcloud compute backend-services create` | `--security-settings-aws-v4-access-key-id=SECURITY_SETTINGS_AWS_V4_ACCESS_KEY_ID` | FLAGS | The identifier of an access key used for AWS Signature Version 4 s3 bucket authentication. |
+| `gcloud compute backend-services create` | `--security-settings-aws-v4-access-key-version=SECURITY_SETTINGS_AWS_V4_ACCESS_KEY_VERSION` | FLAGS | The optional version identifier for the AWS Signature Version 4 access key. |
+| `gcloud compute backend-services create` | `--security-settings-aws-v4-origin-region=SECURITY_SETTINGS_AWS_V4_ORIGIN_REGION` | FLAGS | The name of the cloud region of your origin for AWS Signature Version 4 authentication (e.g., 'us-east-1'). |
+| `gcloud compute backend-services create` | `--security-settings-client-tls-policy=SECURITY_SETTINGS_CLIENT_TLS_POLICY` | FLAGS | This URL refers to a network security.ClientTlsPolicy resource describing how clients should authenticate on backends for this service. |
+| `gcloud compute backend-services create` | `--security-settings-subject-alt-names=[SUBJECT_ALT_NAME,...]` | FLAGS | Comma-separated list of Subject Alternative Names (SANs) verified by the client during mutual TLS handshake with a server/endpoint for this backend service. |
+| `gcloud compute backend-services delete` | `BACKEND_SERVICE_NAME [BACKEND_SERVICE_NAME ...]` | POSITIONAL ARGUMENTS | Names of the backend services to delete. |
+| `gcloud compute backend-services delete` | `--global` | FLAGS | If set, the backend services are global. |
+| `gcloud compute backend-services delete` | `--region=REGION` | FLAGS | Region of the backend services to delete. |
+| `gcloud compute backend-services delete-signed-url-key` | `BACKEND_SERVICE_NAME` | POSITIONAL ARGUMENTS | Name of the backend service to operate on. |
+| `gcloud compute backend-services delete-signed-url-key` | `--key-name=KEY_NAME` | REQUIRED FLAGS | Name of the Cloud CDN Signed URL key. |
+| `gcloud compute backend-services describe` | `BACKEND_SERVICE_NAME` | POSITIONAL ARGUMENTS | Name of the backend service to describe. |
+| `gcloud compute backend-services describe` | `--global` | FLAGS | If set, the backend service is global. |
+| `gcloud compute backend-services describe` | `--region=REGION` | FLAGS | Region of the backend service to describe. |
+| `gcloud compute backend-services edit` | `BACKEND_SERVICE_NAME` | POSITIONAL ARGUMENTS | Name of the backend service to operate on. |
+| `gcloud compute backend-services edit` | `--global` | FLAGS | If set, the backend service is global. |
+| `gcloud compute backend-services edit` | `--region=REGION` | FLAGS | Region of the backend service to operate on. |
+| `gcloud compute backend-services export` | `BACKEND_SERVICE_NAME` | POSITIONAL ARGUMENTS | Name of the backend service to export. |
+| `gcloud compute backend-services export` | `--destination=DESTINATION` | FLAGS | Path to a YAML file where the configuration will be exported. |
+| `gcloud compute backend-services export` | `--global` | FLAGS | If set, the backend service is global. |
+| `gcloud compute backend-services export` | `--region=REGION` | FLAGS | Region of the backend service to export. |
 
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Adapted from the official docs: the help of `gcloud compute backend-services create` / `gcloud compute backend-services delete` / `gcloud compute backend-services delete-signed-url-key` / `gcloud compute backend-services edit` have no EXAMPLES in any release track on this page; this page adds a minimal example after each help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values); optional arguments are left out. Before running `gcloud compute backend-services create` / `gcloud compute backend-services delete` / `gcloud compute backend-services delete-signed-url-key` / `gcloud compute backend-services edit`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `export` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): angle-bracket placeholders such as `<service-name>` are shell redirections when pasted into bash; the runnable form writes them as upper-case placeholders (`SERVICE_NAME`).
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): angle-bracket placeholders such as `<service-name>` are shell redirections when pasted into bash; the runnable form writes them as upper-case placeholders (`SERVICE_NAME`).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/backend-services (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

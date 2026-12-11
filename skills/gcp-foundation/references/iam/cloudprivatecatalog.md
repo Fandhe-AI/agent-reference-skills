@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/cloudprivatecat
 
 ## Signature / Usage
 
-Predefined roles of `cloudprivatecatalog` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `cloudprivatecatalog` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `cloudprivatecatalog.*`, `cloudprivatecatalogproducer.*` namespaces). Roles can also include permissions of other services (for example `resourcemanager.projects.get` in `roles/cloudprivatecatalog.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Roles
 
@@ -58,15 +58,17 @@ Predefined roles of `cloudprivatecatalog` (role ID, description, included permis
 - Can manage catalog org settings.
 - Permissions (44): `cloudprivatecatalog.targets.get`, `cloudprivatecatalogproducer.associations.create`, `cloudprivatecatalogproducer.associations.delete`, `cloudprivatecatalogproducer.associations.get`, `cloudprivatecatalogproducer.associations.list`, `cloudprivatecatalogproducer.catalogAssociations.create`, `cloudprivatecatalogproducer.catalogAssociations.delete`, `cloudprivatecatalogproducer.catalogAssociations.get`, `cloudprivatecatalogproducer.catalogAssociations.list`, `cloudprivatecatalogproducer.catalogs.create`, `cloudprivatecatalogproducer.catalogs.delete`, `cloudprivatecatalogproducer.catalogs.get`, `cloudprivatecatalogproducer.catalogs.getIamPolicy`, `cloudprivatecatalogproducer.catalogs.list`, `cloudprivatecatalogproducer.catalogs.setIamPolicy`, `cloudprivatecatalogproducer.catalogs.undelete`, `cloudprivatecatalogproducer.catalogs.update`, `cloudprivatecatalogproducer.producerCatalogs.attachProduct`, `cloudprivatecatalogproducer.producerCatalogs.create`, `cloudprivatecatalogproducer.producerCatalogs.delete`, `cloudprivatecatalogproducer.producerCatalogs.detachProduct`, `cloudprivatecatalogproducer.producerCatalogs.get`, `cloudprivatecatalogproducer.producerCatalogs.getIamPolicy`, `cloudprivatecatalogproducer.producerCatalogs.list`, `cloudprivatecatalogproducer.producerCatalogs.setIamPolicy`, `cloudprivatecatalogproducer.producerCatalogs.update`, `cloudprivatecatalogproducer.products.create`, `cloudprivatecatalogproducer.products.delete`, `cloudprivatecatalogproducer.products.get`, `cloudprivatecatalogproducer.products.getIamPolicy`, `cloudprivatecatalogproducer.products.list`, `cloudprivatecatalogproducer.products.setIamPolicy`, `cloudprivatecatalogproducer.products.update`, `cloudprivatecatalogproducer.settings.get`, `cloudprivatecatalogproducer.settings.update`, `cloudprivatecatalogproducer.targets.associate`, `cloudprivatecatalogproducer.targets.unassociate`, `commerceorggovernance.organizationSettings.get`, `commerceorggovernance.organizationSettings.update`, `resourcemanager.folders.get`, `resourcemanager.folders.list`, `resourcemanager.organizations.get`, `resourcemanager.projects.get`, `resourcemanager.projects.list`
 
-### Example: grant a role
+### Example: inspect a role
 
-Generated example (not in the official docs) granting the first role on this page on a whole project (the role entry on this page does not list the lowest-level resources where it can be granted; granting it on a narrower resource, where the role supports that, limits the scope):
+Generated example (not in the official docs) describing the first role on this page; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud projects add-iam-policy-binding PROJECT_ID \
-  --member="user:EMAIL_ADDRESS" \
-  --role="roles/cloudprivatecatalog.admin"
+gcloud iam roles describe roles/cloudprivatecatalog.admin
 ```
+
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it on the narrowest resource the role supports (this role entry does not list its lowest-level resources). To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+
+## Options / Props
 
 ### Permissions and the roles that contain them
 

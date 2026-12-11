@@ -1576,8 +1576,81 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute sole-tenancy node-groups add-iam-policy-binding` | `NODE_GROUP` | POSITIONAL ARGUMENTS | ID of the node\_group or fully qualified identifier for the node\_group. |
+| `gcloud compute sole-tenancy node-groups add-iam-policy-binding` | `--zone=ZONE` | POSITIONAL ARGUMENTS | The name of the Google Compute Engine zone. |
+| `gcloud compute sole-tenancy node-groups add-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | The principal to add the binding for. |
+| `gcloud compute sole-tenancy node-groups add-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | Role name to assign to the principal. |
+| `gcloud compute sole-tenancy node-groups create` | `NAME` | POSITIONAL ARGUMENTS | Name of the node group to operate on. |
+| `gcloud compute sole-tenancy node-groups create` | `--node-template=NODE_TEMPLATE` | REQUIRED FLAGS | The name of the node template resource to be set for this node group. |
+| `gcloud compute sole-tenancy node-groups create` | `--target-size=TARGET_SIZE` | REQUIRED FLAGS | The target initial number of nodes in the node group. |
+| `gcloud compute sole-tenancy node-groups create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | An optional description of this resource. |
+| `gcloud compute sole-tenancy node-groups create` | `--maintenance-interval=MAINTENANCE_INTERVAL` | OPTIONAL FLAGS | Specifies the frequency of planned maintenance events. |
+| `gcloud compute sole-tenancy node-groups create` | `--maintenance-policy=MAINTENANCE_POLICY` | OPTIONAL FLAGS | Determines the maintenance behavior during host maintenance events. |
+| `gcloud compute sole-tenancy node-groups create` | `--maintenance-window-start-time=START_TIME` | OPTIONAL FLAGS | The time (in GMT) when planned maintenance operations window begins. |
+| `gcloud compute sole-tenancy node-groups create` | `--zone=ZONE` | OPTIONAL FLAGS | Zone of the node group to operate on. |
+| `gcloud compute sole-tenancy node-groups create` | `--autoscaler-mode=AUTOSCALER_MODE` | OPTIONAL FLAGS | Set the mode of an autoscaler for a node group. |
+| `gcloud compute sole-tenancy node-groups create` | `--max-nodes=MAX_NODES` | OPTIONAL FLAGS | The maximum size of the node group. |
+| `gcloud compute sole-tenancy node-groups create` | `--min-nodes=MIN_NODES` | OPTIONAL FLAGS | The minimum size of the node group. |
+| `gcloud compute sole-tenancy node-groups create` | `--share-setting=SHARE_SETTING` | OPTIONAL FLAGS | Specify if this node group is shared; and if so, the type of sharing: share with specific projects or folders. |
+| `gcloud compute sole-tenancy node-groups create` | `--share-with=PROJECT,[PROJECT,...]` | OPTIONAL FLAGS | A list of specific projects this node group should be shared with. |
+| `gcloud compute sole-tenancy node-groups delete` | `NAME` | POSITIONAL ARGUMENTS | Name of the node group to operate on. |
+| `gcloud compute sole-tenancy node-groups delete` | `--zone=ZONE` | FLAGS | Zone of the node group to operate on. |
+| `gcloud compute sole-tenancy node-groups describe` | `NAME` | POSITIONAL ARGUMENTS | Name of the node group to operate on. |
+| `gcloud compute sole-tenancy node-groups describe` | `--zone=ZONE` | FLAGS | Zone of the node group to operate on. |
+| `gcloud compute sole-tenancy node-groups get-iam-policy` | `NODE_GROUP` | POSITIONAL ARGUMENTS | ID of the node\_group or fully qualified identifier for the node\_group. |
+| `gcloud compute sole-tenancy node-groups get-iam-policy` | `--zone=ZONE` | POSITIONAL ARGUMENTS | The name of the Google Compute Engine zone. |
+| `gcloud compute sole-tenancy node-groups get-iam-policy` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud compute sole-tenancy node-groups get-iam-policy` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud compute sole-tenancy node-groups get-iam-policy` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud compute sole-tenancy node-groups get-iam-policy` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud compute sole-tenancy node-groups list` | `--share-settings` | FLAGS | If provided, shows details for the share setting |
+| `gcloud compute sole-tenancy node-groups list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud compute sole-tenancy node-groups list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud compute sole-tenancy node-groups list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud compute sole-tenancy node-groups list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud compute sole-tenancy node-groups list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud compute sole-tenancy node-groups list-nodes` | `NAME` | POSITIONAL ARGUMENTS | Name of the node group to operate on. |
+| `gcloud compute sole-tenancy node-groups list-nodes` | `--zone=ZONE` | FLAGS | Zone of the node group to operate on. |
+| `gcloud compute sole-tenancy node-groups list-nodes` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud compute sole-tenancy node-groups list-nodes` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud compute sole-tenancy node-groups list-nodes` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud compute sole-tenancy node-groups list-nodes` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud compute sole-tenancy node-groups perform-maintenance` | `NAME` | POSITIONAL ARGUMENTS | Name of the node group to operate on. |
+| `gcloud compute sole-tenancy node-groups perform-maintenance` | `--nodes=NODE,[NODE,...]` | REQUIRED FLAGS | The names of the nodes to perform maintenance on. |
+| `gcloud compute sole-tenancy node-groups perform-maintenance` | `--start-time=START_TIME` | OPTIONAL FLAGS | The requested time for the maintenance window to start. |
+| `gcloud compute sole-tenancy node-groups perform-maintenance` | `--zone=ZONE` | OPTIONAL FLAGS | Zone of the node group to operate on. |
+| `gcloud compute sole-tenancy node-groups remove-iam-policy-binding` | `NODE_GROUP` | POSITIONAL ARGUMENTS | ID of the node\_group or fully qualified identifier for the node\_group. |
+| `gcloud compute sole-tenancy node-groups remove-iam-policy-binding` | `--zone=ZONE` | POSITIONAL ARGUMENTS | The name of the Google Compute Engine zone. |
+| `gcloud compute sole-tenancy node-groups remove-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | The principal to remove the binding for. |
+| `gcloud compute sole-tenancy node-groups remove-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | The role to remove the principal from. |
+| `gcloud compute sole-tenancy node-groups set-iam-policy` | `NODE_GROUP` | POSITIONAL ARGUMENTS | ID of the node\_group or fully qualified identifier for the node\_group. |
+| `gcloud compute sole-tenancy node-groups set-iam-policy` | `--zone=ZONE` | POSITIONAL ARGUMENTS | The name of the Google Compute Engine zone. |
+| `gcloud compute sole-tenancy node-groups set-iam-policy` | `POLICY_FILE` | POSITIONAL ARGUMENTS | Path to a local JSON or YAML formatted file containing a valid policy. |
+| `gcloud compute sole-tenancy node-groups simulate-maintenance-event` | `NAME` | POSITIONAL ARGUMENTS | Name of the node group to operate on. |
+| `gcloud compute sole-tenancy node-groups simulate-maintenance-event` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud compute sole-tenancy node-groups simulate-maintenance-event` | `--nodes=[NODE,...]` | FLAGS | The names of the nodes to simulate maintenance event. |
+| `gcloud compute sole-tenancy node-groups simulate-maintenance-event` | `--zone=ZONE` | FLAGS | Zone of the node group to operate on. |
+| `gcloud compute sole-tenancy node-groups test-iam-permissions` | `NODE_GROUP` | POSITIONAL ARGUMENTS | ID of the node\_group or fully qualified identifier for the node\_group. |
+| `gcloud compute sole-tenancy node-groups test-iam-permissions` | `--zone=ZONE` | POSITIONAL ARGUMENTS | The name of the Google Compute Engine zone. |
+| `gcloud compute sole-tenancy node-groups test-iam-permissions` | `--permissions=[PERMISSIONS,...]` | REQUIRED FLAGS | The permissions to test. |
+| `gcloud compute sole-tenancy node-groups update` | `NAME` | POSITIONAL ARGUMENTS | Name of the node group to operate on. |
+| `gcloud compute sole-tenancy node-groups update` | `--node-template=NODE_TEMPLATE` | FLAGS | The name of the node template resource to be set for this node group. |
+| `gcloud compute sole-tenancy node-groups update` | `--zone=ZONE` | FLAGS | Zone of the node group to operate on. |
+| `gcloud compute sole-tenancy node-groups update` | `--add-nodes=ADD_NODES` | FLAGS | The number of nodes to add to the node group. |
+| `gcloud compute sole-tenancy node-groups update` | `--delete-nodes=[NODE,...]` | FLAGS | The names of the nodes to remove from the group. |
+| `gcloud compute sole-tenancy node-groups update` | `--autoscaler-mode=AUTOSCALER_MODE` | FLAGS | Set the mode of an autoscaler for a node group. |
+| `gcloud compute sole-tenancy node-groups update` | `--max-nodes=MAX_NODES` | FLAGS | The maximum size of the node group. |
+| `gcloud compute sole-tenancy node-groups update` | `--min-nodes=MIN_NODES` | FLAGS | The minimum size of the node group. |
+| `gcloud compute sole-tenancy node-groups update` | `--share-setting=SHARE_SETTING` | FLAGS | Specify if this node group is shared; and if so, the type of sharing: share with specific projects or folders. |
+| `gcloud compute sole-tenancy node-groups update` | `--share-with=PROJECT,[PROJECT,...]` | FLAGS | A list of specific projects this node group should be shared with. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (IAM policy examples): the `add-iam-policy-binding` / `remove-iam-policy-binding` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and a same-named resource in another project could get the binding changed; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name). Existing resources that these examples name with fixed names (such as `my-auth-provider`) are written as placeholders (`NODE_GROUP_ID`), also in their descriptions.
 - Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. The read-only `get-iam-policy` example after the help text shows the current policy of the same resource.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `perform-maintenance` / `simulate-maintenance-event` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; the name that a `create` example gives to the new resource is also written as a placeholder) are written as placeholders (`NAME_ID`), also in their descriptions.

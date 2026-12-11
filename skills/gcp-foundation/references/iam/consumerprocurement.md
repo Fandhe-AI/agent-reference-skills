@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/consumerprocure
 
 ## Signature / Usage
 
-Predefined roles of `consumerprocurement` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `consumerprocurement` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `consumerprocurement.*` namespace). Roles can also include permissions of other services (for example `commerceoffercatalog.offers.get` in `roles/consumerprocurement.entitlementManager`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Roles
 
@@ -55,15 +55,17 @@ Predefined roles of `consumerprocurement` (role ID, description, included permis
 - Allows inspecting purchases, consents and entitlements and service states for a consumer project.
 - Permissions (40): `billing.accounts.get`, `billing.accounts.getIamPolicy`, `billing.accounts.list`, `billing.credits.list`, `commerceoffercatalog.agreements.get`, `commerceoffercatalog.agreements.list`, `commerceoffercatalog.documents.get`, `commerceoffercatalog.documents.list`, `commerceoffercatalog.offers.get`, `consumerprocurement.accounts.get`, `consumerprocurement.accounts.list`, `consumerprocurement.consents.check`, `consumerprocurement.consents.list`, `consumerprocurement.entitlements.get`, `consumerprocurement.entitlements.list`, `consumerprocurement.freeTrials.get`, `consumerprocurement.freeTrials.list`, `consumerprocurement.licensePools.enumerateLicensedUsers`, `consumerprocurement.licensePools.get`, `consumerprocurement.orderAttributions.get`, `consumerprocurement.orderAttributions.list`, `consumerprocurement.orders.get`, `consumerprocurement.orders.list`, `discoveryengine.billingAccountLicenseConfigs.get`, `discoveryengine.billingAccountLicenseConfigs.list`, `orgpolicy.policy.get`, `resourcemanager.projects.get`, `resourcemanager.projects.list`, `serviceusage.catalogs.listMembers`, `serviceusage.consumerpolicy.analyze`, `serviceusage.consumerpolicy.get`, `serviceusage.effectivepolicy.get`, `serviceusage.groups.list`, `serviceusage.groups.listExpandedMembers`, `serviceusage.groups.listMembers`, `serviceusage.services.get`, `serviceusage.services.list`, `serviceusage.services.listApis`, `serviceusage.services.listDependentServices`, `serviceusage.values.test`
 
-### Example: grant a role
+### Example: inspect a role
 
-Generated example (not in the official docs) granting the first role on this page on a whole project (the role entry on this page does not list the lowest-level resources where it can be granted; granting it on a narrower resource, where the role supports that, limits the scope):
+Generated example (not in the official docs) describing the first role on this page; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud projects add-iam-policy-binding PROJECT_ID \
-  --member="user:EMAIL_ADDRESS" \
-  --role="roles/consumerprocurement.entitlementManager"
+gcloud iam roles describe roles/consumerprocurement.entitlementManager
 ```
+
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it on the narrowest resource the role supports (this role entry does not list its lowest-level resources). To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+
+## Options / Props
 
 ### Permissions and the roles that contain them
 

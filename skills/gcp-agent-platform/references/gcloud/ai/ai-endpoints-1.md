@@ -376,7 +376,7 @@ NOTES
 
 ### gcloud ai endpoints describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ENDPOINT_ID`), so that it checks a resource before a change with the same project, location and ID as the change (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ENDPOINT_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -1005,6 +1005,15 @@ NOTES
         $ gcloud beta ai endpoints raw-predict
 ```
 
+Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined and the corrections listed in Notes are applied.
+
+```bash
+gcloud ai endpoints raw-predict ENDPOINT_ID \
+    --project=PROJECT_ID \
+    --region=us-central1 \
+    --request='{ "instances": [ { "values": [1, 2, 3, 4], "key": 1 }, { "values": [5, 6, 7, 8], "key": 2 } ] }'
+```
+
 ### gcloud ai endpoints stream-direct-predict
 
 Adapted (not in the official docs): in this help text, the `stream-direct-predict` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ENDPOINT_ID`), also in its description; the rest of the help text is verbatim (see Notes).
@@ -1288,6 +1297,15 @@ NOTES
         $ gcloud alpha ai endpoints stream-raw-predict
 
         $ gcloud beta ai endpoints stream-raw-predict
+```
+
+Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined and the corrections listed in Notes are applied.
+
+```bash
+gcloud ai endpoints stream-raw-predict ENDPOINT_ID \
+    --project=PROJECT_ID \
+    --region=us-central1 \
+    --request='{ "instances": [ { "values": [1, 2, 3, 4], "key": 1 }, { "values": [5, 6, 7, 8], "key": 2 } ] }'
 ```
 
 ### gcloud ai endpoints undeploy-model
@@ -1626,7 +1644,8 @@ SYNOPSIS
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `deploy-model` / `direct-predict` / `direct-raw-predict` / `explain` / `predict` / `raw-predict` / `stream-direct-predict` / `stream-direct-raw-predict` / `stream-raw-predict` / `undeploy-model` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. The `direct-predict` / `direct-raw-predict` / `explain` / `predict` / `raw-predict` / `stream-direct-predict` / `stream-direct-raw-predict` / `stream-raw-predict` examples are included because they send a request (from a local file or the command line) to the endpoint they name. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`DEPLOYED_MODEL_ID`, `ENDPOINT_ID`, `MODEL_ID`), also in their descriptions.
 - Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud ai endpoints update` (added: `ENDPOINT_ID --region=REGION --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
 - Corrected from the official docs: the `undeploy-model` example passes `--deployed-model-id=456`, the value that the `deploy-model` example uses as the Model Registry model ID (`--model=456`), while the flag takes the ID of the deployed model on the endpoint; this page writes the placeholder `DEPLOYED_MODEL_ID` in the example and its description (Adapted). The value is the `deployedModels[].id` in the output of `gcloud ai endpoints describe` (`GoogleCloudAiplatformV1Endpoint.deployedModels` and `GoogleCloudAiplatformV1DeployedModel.id` in the Discovery document of the Agent Platform API, `aiplatform` v1, retrieved 2026-11-14).
-- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` and the same placeholders for the resources as the examples that change them, so that they check the resource that a change acts on; specify the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.

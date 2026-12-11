@@ -633,8 +633,52 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute instance-groups managed create` | `NAME` | POSITIONAL ARGUMENTS | Name of the managed instance group to create. |
+| `gcloud compute instance-groups managed create` | `--size=SIZE` | REQUIRED FLAGS | Initial number of instances you want in this group. |
+| `gcloud compute instance-groups managed create` | `--template=TEMPLATE` | REQUIRED FLAGS | Specifies the instance template to use when creating new instances. |
+| `gcloud compute instance-groups managed create` | `--action-on-vm-failed-health-check=ACTION_ON_FAILED_HEALTH_CHECK` | OPTIONAL FLAGS | Specifies the action that a MIG performs on an unhealthy VM. |
+| `gcloud compute instance-groups managed create` | `--base-instance-name=BASE_INSTANCE_NAME` | OPTIONAL FLAGS | Base name to use for the Compute Engine instances that will be created with the managed instance group. |
+| `gcloud compute instance-groups managed create` | `--default-action-on-vm-failure=ACTION_ON_VM_FAILURE` | OPTIONAL FLAGS | Specifies the action that a MIG performs on a failed VM. |
+| `gcloud compute instance-groups managed create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | An optional description for this group. |
+| `gcloud compute instance-groups managed create` | `--[no-]force-update-on-repair` | OPTIONAL FLAGS | Specifies whether to apply the group's latest configuration when repairing a VM. |
+| `gcloud compute instance-groups managed create` | `--initial-delay=INITIAL_DELAY` | OPTIONAL FLAGS | Specifies the number of seconds that a new VM takes to initialize and run its startup script. |
+| `gcloud compute instance-groups managed create` | `--list-managed-instances-results=MODE` | OPTIONAL FLAGS | Pagination behavior for the group's listManagedInstances API method. |
+| `gcloud compute instance-groups managed create` | `--on-repair-allow-changing-zone=ON_REPAIR_ALLOW_CHANGING_ZONE` | OPTIONAL FLAGS | Specifies whether the MIG can change a VM's zone during a repair. |
+| `gcloud compute instance-groups managed create` | `--stopped-size=STOPPED_SIZE` | OPTIONAL FLAGS | Specifies the target size of stopped VMs in the group. |
+| `gcloud compute instance-groups managed create` | `--suspended-size=SUSPENDED_SIZE` | OPTIONAL FLAGS | Specifies the target size of suspended VMs in the group. |
+| `gcloud compute instance-groups managed create` | `--target-pool=[TARGET_POOL,...]` | OPTIONAL FLAGS | Specifies any target pools you want the instances of this managed instance group to be part of. |
+| `gcloud compute instance-groups managed create` | `--target-size-policy-mode=TARGET_SIZE_POLICY_MODE` | OPTIONAL FLAGS | Specifies the mode in which the MIG creates VMs in the group. |
+| `gcloud compute instance-groups managed create` | `--workload-policy=WORKLOAD_POLICY` | OPTIONAL FLAGS | Specifies the workload policy for the managed instance group. |
+| `gcloud compute instance-groups managed create` | `--zones=ZONE,[ZONE,...]` | OPTIONAL FLAGS | If this flag is specified a regional managed instance group will be created. |
+| `gcloud compute instance-groups managed create` | `--health-check=HEALTH_CHECK` | OPTIONAL FLAGS | Name of the health check to operate on. |
+| `gcloud compute instance-groups managed create` | `--http-health-check=HTTP_HEALTH_CHECK` | OPTIONAL FLAGS | (DEPRECATED) HTTP health check object used for autohealing instances in this group. |
+| `gcloud compute instance-groups managed create` | `--https-health-check=HTTPS_HEALTH_CHECK` | OPTIONAL FLAGS | (DEPRECATED) HTTPS health check object used for autohealing instances in this group. |
+| `gcloud compute instance-groups managed create` | `--instance-flexibility-policy=[INSTANCE_FLEXIBILITY_POLICY,...]` | OPTIONAL FLAGS | Instance flexibility configuration containing the named selections of machine types with optional ranks. |
+| `gcloud compute instance-groups managed create` | `--instance-selection=name=NAME,machine-type=MACHINE_TYPE[,machine-type=MACHINE_TYPE...][,rank=RANK][,min-cpu-platform=MIN_CPU_PLATFORM]` | OPTIONAL FLAGS | Named selection of machine types with optional rank. |
+| `gcloud compute instance-groups managed create` | `--instance-selection-machine-types=[MACHINE_TYPE,...]` | OPTIONAL FLAGS | A single selection of machine types. |
+| `gcloud compute instance-groups managed create` | `--instance-redistribution-type=TYPE` | OPTIONAL FLAGS | Specifies the type of the instance redistribution policy. |
+| `gcloud compute instance-groups managed create` | `--target-distribution-shape=SHAPE` | OPTIONAL FLAGS | Specifies how a regional managed instance group distributes its instances across zones within the region. |
+| `gcloud compute instance-groups managed create` | `--region=REGION` | OPTIONAL FLAGS | Region of the managed instance group to create. |
+| `gcloud compute instance-groups managed create` | `--zone=ZONE` | OPTIONAL FLAGS | Zone of the managed instance group to create. |
+| `gcloud compute instance-groups managed create` | `--standby-policy-initial-delay=STANDBY_POLICY_INITIAL_DELAY` | OPTIONAL FLAGS | Specifies the number of seconds that the MIG should wait before suspending or stopping a VM. |
+| `gcloud compute instance-groups managed create` | `--standby-policy-mode=STANDBY_POLICY_MODE` | OPTIONAL FLAGS | Defines how a MIG resumes or starts VMs from a standby pool when the group scales out. |
+| `gcloud compute instance-groups managed create` | `--stateful-disk=[auto-delete=AUTO-DELETE],[device-name=DEVICE-NAME]` | OPTIONAL FLAGS | Disks considered stateful by the instance group. |
+| `gcloud compute instance-groups managed create` | `--stateful-external-ip=[enabled],[auto-delete=AUTO-DELETE],[interface-name=INTERFACE-NAME]` | OPTIONAL FLAGS | External IPs considered stateful by the instance group. |
+| `gcloud compute instance-groups managed create` | `--stateful-internal-ip=[enabled],[auto-delete=AUTO-DELETE],[interface-name=INTERFACE-NAME]` | OPTIONAL FLAGS | Internal IPs considered stateful by the instance group. |
+| `gcloud compute instance-groups managed create` | `--update-policy-max-surge=MAX_SURGE` | OPTIONAL FLAGS | Maximum additional number of VMs that can be created during the update process. |
+| `gcloud compute instance-groups managed create` | `--update-policy-max-unavailable=MAX_UNAVAILABLE` | OPTIONAL FLAGS | Maximum number of VMs that can be unavailable during the update process. |
+| `gcloud compute instance-groups managed create` | `--update-policy-minimal-action=UPDATE_POLICY_MINIMAL_ACTION` | OPTIONAL FLAGS | Use this flag to minimize disruption as much as possible or to apply a more disruptive action than is strictly necessary. |
+| `gcloud compute instance-groups managed create` | `--update-policy-most-disruptive-action=UPDATE_POLICY_MOST_DISRUPTIVE_ACTION` | OPTIONAL FLAGS | Use this flag to prevent an update if it requires more disruption than you can afford. |
+| `gcloud compute instance-groups managed create` | `--update-policy-replacement-method=UPDATE_POLICY_REPLACEMENT_METHOD` | OPTIONAL FLAGS | Type of replacement method. |
+| `gcloud compute instance-groups managed create` | `--update-policy-type=UPDATE_TYPE` | OPTIONAL FLAGS | Specifies the type of update process. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute instance-groups managed create --http-health-check`: "HttpHealthCheck is deprecated. Use --health-check instead."; `gcloud compute instance-groups managed create --https-health-check`: "HttpsHealthCheck is deprecated. Use --health-check instead.".

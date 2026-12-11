@@ -339,8 +339,43 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute routers add-bgp-peer` | `NAME` | POSITIONAL ARGUMENTS | Name of the router to operate on. |
+| `gcloud compute routers add-bgp-peer` | `--interface=INTERFACE` | REQUIRED FLAGS | The name of the interface for this BGP peer. |
+| `gcloud compute routers add-bgp-peer` | `--peer-asn=PEER_ASN` | REQUIRED FLAGS | The BGP autonomous system number (ASN) for this BGP peer. |
+| `gcloud compute routers add-bgp-peer` | `--peer-name=PEER_NAME` | REQUIRED FLAGS | The name of the new BGP peer being added. |
+| `gcloud compute routers add-bgp-peer` | `--advertised-route-priority=ADVERTISED_ROUTE_PRIORITY` | OPTIONAL FLAGS | The priority of routes advertised to this BGP peer. |
+| `gcloud compute routers add-bgp-peer` | `--advertisement-mode=MODE` | OPTIONAL FLAGS | The new advertisement mode for this peer. |
+| `gcloud compute routers add-bgp-peer` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud compute routers add-bgp-peer` | `--custom-learned-route-priority=PRIORITY` | OPTIONAL FLAGS | An integral value 0 \<= priority \<= 65535, to be applied to all custom learned route IP address ranges for this peer. |
+| `gcloud compute routers add-bgp-peer` | `--[no-]enable-ipv4` | OPTIONAL FLAGS | If IPv4 is enabled, the peer connection can be established with IPv4 route exchange. |
+| `gcloud compute routers add-bgp-peer` | `--[no-]enable-ipv6` | OPTIONAL FLAGS | If IPv6 is enabled, the peer connection can be established with IPv6 route exchange. |
+| `gcloud compute routers add-bgp-peer` | `--[no-]enabled` | OPTIONAL FLAGS | If enabled, the peer connection can be established with routing information. |
+| `gcloud compute routers add-bgp-peer` | `--export-policies=[EXPORT_POLICY,...]` | OPTIONAL FLAGS | Comma-separated list of export policies. |
+| `gcloud compute routers add-bgp-peer` | `--import-policies=[IMPORT_POLICY,...]` | OPTIONAL FLAGS | Comma-separated list of import policies. |
+| `gcloud compute routers add-bgp-peer` | `--instance=INSTANCE` | OPTIONAL FLAGS | Router appliance instance of the BGP peer being added. |
+| `gcloud compute routers add-bgp-peer` | `--instance-zone=INSTANCE_ZONE` | OPTIONAL FLAGS | Zone of the instance to operate on. |
+| `gcloud compute routers add-bgp-peer` | `--ipv4-nexthop-address=IPV4_NEXTHOP_ADDRESS` | OPTIONAL FLAGS | If IPv4 route exchange is enabled for IPv6-based BGP, the IPv4 next hop address of the Cloud Router interface for this BGP peer. |
+| `gcloud compute routers add-bgp-peer` | `--ipv6-nexthop-address=IPV6_NEXTHOP_ADDRESS` | OPTIONAL FLAGS | If IPv6 route exchange is enabled for IPv4-based BGP, the IPv6 next hop address of the Cloud Router interface for this BGP peer. |
+| `gcloud compute routers add-bgp-peer` | `--md5-authentication-key=MD5_AUTHENTICATION_KEY` | OPTIONAL FLAGS | The MD5 authentication key for this BGP peer. |
+| `gcloud compute routers add-bgp-peer` | `--peer-ip-address=PEER_IP_ADDRESS` | OPTIONAL FLAGS | The address of the peer router. |
+| `gcloud compute routers add-bgp-peer` | `--peer-ipv4-nexthop-address=PEER_IPV4_NEXTHOP_ADDRESS` | OPTIONAL FLAGS | If IPv4 route exchange is enabled for IPv6-based BGP, the IPv4 next hop address of the peer router. |
+| `gcloud compute routers add-bgp-peer` | `--peer-ipv6-nexthop-address=PEER_IPV6_NEXTHOP_ADDRESS` | OPTIONAL FLAGS | If IPv6 route exchange is enabled for IPv4-based BGP, the IPv6 next hop address of the peer router. |
+| `gcloud compute routers add-bgp-peer` | `--region=REGION` | OPTIONAL FLAGS | Region of the router to operate on. |
+| `gcloud compute routers add-bgp-peer` | `--set-advertisement-groups=[GROUP,...]` | OPTIONAL FLAGS | The list of pre-defined groups of IP ranges to dynamically advertise on this peer. |
+| `gcloud compute routers add-bgp-peer` | `--set-advertisement-ranges=[CIDR_RANGE=DESC,...]` | OPTIONAL FLAGS | The list of individual IP ranges, in CIDR format, to dynamically advertise on this peer. |
+| `gcloud compute routers add-bgp-peer` | `--set-custom-learned-route-ranges=[CIDR_RANGE,...]` | OPTIONAL FLAGS | The list of user-defined custom learned route IP address ranges for this peer. |
+| `gcloud compute routers add-bgp-peer` | `--bfd-min-receive-interval=BFD_MIN_RECEIVE_INTERVAL` | OPTIONAL FLAGS | The minimum receive interval between BFD control packets. |
+| `gcloud compute routers add-bgp-peer` | `--bfd-min-transmit-interval=BFD_MIN_TRANSMIT_INTERVAL` | OPTIONAL FLAGS | The minimum transmit interval between BFD control packets. |
+| `gcloud compute routers add-bgp-peer` | `--bfd-multiplier=BFD_MULTIPLIER` | OPTIONAL FLAGS | The number of consecutive BFD control packets that must be missed before BFD declares that a peer is unavailable. |
+| `gcloud compute routers add-bgp-peer` | `--bfd-session-initialization-mode=BFD_SESSION_INITIALIZATION_MODE` | OPTIONAL FLAGS | The BFD session initialization mode for this BGP peer. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (the help text above is verbatim): the `--peer-asn` description ends with "for example --asn=64512", but this command has no `--asn` flag; the example value is for `--peer-asn` (`--peer-asn=64512`).
 - Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.

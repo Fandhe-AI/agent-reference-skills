@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute ssh
 
+Adapted (not in the official docs): in this help text, the `ssh` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute ssh - SSH into a virtual machine instance
@@ -53,13 +55,15 @@ DESCRIPTION
 EXAMPLES
     To SSH into 'example-instance' in zone us-central1-a, run:
 
-        $ gcloud compute ssh example-instance --zone=us-central1-a
+        $ gcloud compute ssh example-instance --zone=us-central1-a \
+            --project=PROJECT_ID
 
     You can also run a command on the virtual machine. For example, to get a
     snapshot of the guest's process tree, run:
 
         $ gcloud compute ssh example-instance --zone=us-central1-a \
-            --command="ps -ejH"
+            --command="ps -ejH" \
+            --project=PROJECT_ID
 
     When running a command on a virtual machine, a non-interactive shell will
     typically be used. (See the INVOCATION section of
@@ -69,29 +73,33 @@ EXAMPLES
     variables set during an interactive session, run:
 
         $ gcloud compute ssh example-instance --zone=us-central1-a \
-            --command="bash -i -c env" -- -t
+            --command="bash -i -c env" --project=PROJECT_ID -- -t
 
     If you are using the Google Container-Optimized virtual machine image, you
     can SSH into one of your containers with:
 
         $ gcloud compute ssh example-instance --zone=us-central1-a \
-            --container=CONTAINER
+            --container=CONTAINER \
+            --project=PROJECT_ID
 
     You can limit the allowed time to ssh. For example, to allow a key to be
     used through 2019:
 
         $ gcloud compute ssh example-instance --zone=us-central1-a \
-            --ssh-key-expiration="2020-01-01T00:00:00:00Z"
+            --ssh-key-expiration="2020-01-01T00:00:00:00Z" \
+            --project=PROJECT_ID
 
     Or alternatively, allow access for the next two minutes:
 
         $ gcloud compute ssh example-instance --zone=us-central1-a \
-            --ssh-key-expire-after=2m
+            --ssh-key-expire-after=2m \
+            --project=PROJECT_ID
 
     To use the IP address of your remote VM (eg, for on-prem), you must also
     specify the --region and --network flags:
 
-        $ gcloud compute ssh 10.1.2.3 --region=us-central1 --network=default
+        $ gcloud compute ssh 10.1.2.3 --region=us-central1 --network=default \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      [USER@]INSTANCE
@@ -308,10 +316,36 @@ SYNOPSIS
         [-- SSH_ARGS ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute ssh` | `[USER@]INSTANCE` | POSITIONAL ARGUMENTS | Specifies the instance to SSH into. |
+| `gcloud compute ssh` | `[-- SSH_ARGS ...]` | POSITIONAL ARGUMENTS | Flags and positionals passed to the underlying ssh implementation. |
+| `gcloud compute ssh` | `--command=COMMAND` | FLAGS | A command to run on the virtual machine. |
+| `gcloud compute ssh` | `--container=CONTAINER` | FLAGS | The name or ID of a container inside of the virtual machine instance to connect to. |
+| `gcloud compute ssh` | `--dry-run` | FLAGS | Print the equivalent scp/ssh command that would be run to stdout, instead of executing it. |
+| `gcloud compute ssh` | `--force-key-file-overwrite` | FLAGS | If enabled, the gcloud command-line tool will regenerate and overwrite the files associated with a broken SSH key without asking for confirmation in both interactive and non-interactive environments. |
+| `gcloud compute ssh` | `--plain` | FLAGS | Suppress the automatic addition of ssh(1)/scp(1) flags. |
+| `gcloud compute ssh` | `--ssh-flag=SSH_FLAG` | FLAGS | Additional flags to be passed to ssh(1). |
+| `gcloud compute ssh` | `--ssh-key-file=SSH_KEY_FILE` | FLAGS | The path to the SSH key file. |
+| `gcloud compute ssh` | `--strict-host-key-checking=STRICT_HOST_KEY_CHECKING` | FLAGS | Override the default behavior of StrictHostKeyChecking for the connection. |
+| `gcloud compute ssh` | `--troubleshoot` | FLAGS | If you can't connect to a virtual machine (VM) instance using SSH, you can investigate the problem using the --troubleshoot flag |
+| `gcloud compute ssh` | `--zone=ZONE` | FLAGS | Zone of the instance to connect to. |
+| `gcloud compute ssh` | `--internal-ip` | FLAGS | Connect to instances using their internal IP addresses rather than their external IP addresses. |
+| `gcloud compute ssh` | `--tunnel-through-iap` | FLAGS | Tunnel the ssh connection through Cloud Identity-Aware Proxy for TCP forwarding. |
+| `gcloud compute ssh` | `--network=NETWORK` | FLAGS | Configures the VPC network to use when connecting via IP address or FQDN. |
+| `gcloud compute ssh` | `--region=REGION` | FLAGS | Configures the region to use when connecting via IP address or FQDN. |
+| `gcloud compute ssh` | `--dest-group=DEST_GROUP` | FLAGS | Configures the destination group to use when connecting via IP address or FQDN. |
+| `gcloud compute ssh` | `--ssh-key-expiration=SSH_KEY_EXPIRATION` | FLAGS | The time when the ssh key will be valid until, such as "2017-08-29T18:52:51.142Z." This is only valid if the instance is not using OS Login. |
+| `gcloud compute ssh` | `--ssh-key-expire-after=SSH_KEY_EXPIRE_AFTER` | FLAGS | The maximum length of time an SSH key is valid for once created and installed, e.g. 2m for 2 minutes. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `ssh` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/ssh (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

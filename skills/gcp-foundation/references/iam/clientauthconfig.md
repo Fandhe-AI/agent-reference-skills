@@ -6,15 +6,17 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/clientauthconfi
 
 ## Signature / Usage
 
-Predefined roles of `clientauthconfig` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `clientauthconfig` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `clientauthconfig.*` namespace).
 
 ### Example: inspect a role that contains these permissions
 
-Generated example (not in the official docs) describing the first predefined role listed in the table below:
+Generated example (not in the official docs) describing `roles/oauthconfig.editor`, the first predefined role listed in the table below; it reads the role definition and does not change any IAM policy:
 
 ```bash
 gcloud iam roles describe roles/oauthconfig.editor
 ```
+
+## Options / Props
 
 ### Permissions and the roles that contain them
 

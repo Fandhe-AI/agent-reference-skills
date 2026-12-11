@@ -1140,8 +1140,65 @@ SYNOPSIS
         [--global | --region=REGION | --zone=ZONE] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute network-endpoint-groups create` | `NAME` | POSITIONAL ARGUMENTS | Name of the network endpoint group to operate on. |
+| `gcloud compute network-endpoint-groups create` | `--default-port=DEFAULT_PORT` | FLAGS | The default port to use if the port number is not specified in the network endpoint. |
+| `gcloud compute network-endpoint-groups create` | `--network=NETWORK` | FLAGS | Name of the network in which the NEG is created. |
+| `gcloud compute network-endpoint-groups create` | `--network-endpoint-type=NETWORK_ENDPOINT_TYPE` | FLAGS | Determines the spec of endpoints attached to this group. Default: "gce-vm-ip-port". |
+| `gcloud compute network-endpoint-groups create` | `--producer-port=PRODUCER_PORT` | FLAGS | The producer port to use when a consumer PSC NEG connects to a producer's internal network load balancer. |
+| `gcloud compute network-endpoint-groups create` | `--psc-target-service=PSC_TARGET_SERVICE` | FLAGS | PSC target service name to add to the private service connect network endpoint groups (NEG). |
+| `gcloud compute network-endpoint-groups create` | `--subnet=SUBNET` | FLAGS | Name of the subnet to which all network endpoints belong. |
+| `gcloud compute network-endpoint-groups create` | `--cloud-function-name=CLOUD_FUNCTION_NAME` | FLAGS | Cloud Function name to add to the Serverless NEG. |
+| `gcloud compute network-endpoint-groups create` | `--cloud-function-url-mask=CLOUD_FUNCTION_URL_MASK` | FLAGS | A template to parse function field from a request URL. |
+| `gcloud compute network-endpoint-groups create` | `--cloud-run-service=CLOUD_RUN_SERVICE` | FLAGS | Cloud Run service name to add to the Serverless network endpoint groups (NEG). |
+| `gcloud compute network-endpoint-groups create` | `--cloud-run-tag=CLOUD_RUN_TAG` | FLAGS | Cloud Run tag represents the "named revision" to provide additional fine-grained traffic routing configuration. |
+| `gcloud compute network-endpoint-groups create` | `--cloud-run-url-mask=CLOUD_RUN_URL_MASK` | FLAGS | A template to parse service and tag fields from a request URL. |
+| `gcloud compute network-endpoint-groups create` | `--[no-]app-engine-app` | FLAGS | If set, the default routing is used. |
+| `gcloud compute network-endpoint-groups create` | `--app-engine-service=APP_ENGINE_SERVICE` | FLAGS | Optional serving service to add to the Serverless NEG. |
+| `gcloud compute network-endpoint-groups create` | `--app-engine-url-mask=APP_ENGINE_URL_MASK` | FLAGS | A template to parse service and version fields from a request URL. |
+| `gcloud compute network-endpoint-groups create` | `--app-engine-version=APP_ENGINE_VERSION` | FLAGS | Optional serving version to add to the Serverless NEG. |
+| `gcloud compute network-endpoint-groups create` | `--global` | FLAGS | If set, the network endpoint group is global. |
+| `gcloud compute network-endpoint-groups create` | `--region=REGION` | FLAGS | Region of the network endpoint group to operate on. |
+| `gcloud compute network-endpoint-groups create` | `--zone=ZONE` | FLAGS | Zone of the network endpoint group to operate on. |
+| `gcloud compute network-endpoint-groups delete` | `NAME` | POSITIONAL ARGUMENTS | Name of the network endpoint group to operate on. |
+| `gcloud compute network-endpoint-groups delete` | `--global` | FLAGS | If set, the network endpoint group is global. |
+| `gcloud compute network-endpoint-groups delete` | `--region=REGION` | FLAGS | Region of the network endpoint group to operate on. |
+| `gcloud compute network-endpoint-groups delete` | `--zone=ZONE` | FLAGS | Zone of the network endpoint group to operate on. |
+| `gcloud compute network-endpoint-groups describe` | `NAME` | POSITIONAL ARGUMENTS | Name of the network endpoint group to operate on. |
+| `gcloud compute network-endpoint-groups describe` | `--global` | FLAGS | If set, the network endpoint group is global. |
+| `gcloud compute network-endpoint-groups describe` | `--region=REGION` | FLAGS | Region of the network endpoint group to operate on. |
+| `gcloud compute network-endpoint-groups describe` | `--zone=ZONE` | FLAGS | Zone of the network endpoint group to operate on. |
+| `gcloud compute network-endpoint-groups list` | `[NAME ...]` | POSITIONAL ARGUMENTS | (DEPRECATED) If provided, show details for the specified names and/or URIs of resources. |
+| `gcloud compute network-endpoint-groups list` | `--regexp=REGEXP, -r REGEXP` | FLAGS | (DEPRECATED) Regular expression to filter the names of the results on. |
+| `gcloud compute network-endpoint-groups list` | `--global` | FLAGS | If provided, only global resources are shown. |
+| `gcloud compute network-endpoint-groups list` | `--regions=[REGION,...]` | FLAGS | If provided, only regional resources are shown. |
+| `gcloud compute network-endpoint-groups list` | `--zones=[ZONE,...]` | FLAGS | If provided, only zonal resources are shown. |
+| `gcloud compute network-endpoint-groups list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud compute network-endpoint-groups list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud compute network-endpoint-groups list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud compute network-endpoint-groups list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud compute network-endpoint-groups list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud compute network-endpoint-groups list-network-endpoints` | `NAME` | POSITIONAL ARGUMENTS | Name of the network endpoint group to operate on. |
+| `gcloud compute network-endpoint-groups list-network-endpoints` | `--global` | FLAGS | If set, the network endpoint group is global. |
+| `gcloud compute network-endpoint-groups list-network-endpoints` | `--region=REGION` | FLAGS | Region of the network endpoint group to operate on. |
+| `gcloud compute network-endpoint-groups list-network-endpoints` | `--zone=ZONE` | FLAGS | Zone of the network endpoint group to operate on. |
+| `gcloud compute network-endpoint-groups list-network-endpoints` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud compute network-endpoint-groups list-network-endpoints` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud compute network-endpoint-groups list-network-endpoints` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud compute network-endpoint-groups list-network-endpoints` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud compute network-endpoint-groups update` | `NAME` | POSITIONAL ARGUMENTS | Name of the network endpoint group to operate on. |
+| `gcloud compute network-endpoint-groups update` | `--add-endpoint=[client-destination-port=CLIENT-DESTINATION-PORT],[fqdn=FQDN],[instance=INSTANCE],[ip=IP],[ipv6=IPV6],[port=PORT]` | REQUIRED FLAGS | The network endpoint to add to the network endpoint group. |
+| `gcloud compute network-endpoint-groups update` | `--remove-endpoint=[client-destination-port=CLIENT-DESTINATION-PORT],[fqdn=FQDN],[instance=INSTANCE],[ip=IP],[ipv6=IPV6],[port=PORT]` | REQUIRED FLAGS | The network endpoint to detach from the network endpoint group. |
+| `gcloud compute network-endpoint-groups update` | `--global` | OPTIONAL FLAGS | If set, the network endpoint group is global. |
+| `gcloud compute network-endpoint-groups update` | `--region=REGION` | OPTIONAL FLAGS | Region of the network endpoint group to operate on. |
+| `gcloud compute network-endpoint-groups update` | `--zone=ZONE` | OPTIONAL FLAGS | Zone of the network endpoint group to operate on. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; the name that a `create` example gives to the new resource is also written as a placeholder), including the values of keys such as `name` and `network` in `--add-endpoint=key=value,...` / `--remove-endpoint=key=value,...` are written as placeholders (`INSTANCE`, `NAME_ID`), also in their descriptions.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute network-endpoint-groups list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute network-endpoint-groups list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".

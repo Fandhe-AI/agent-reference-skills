@@ -488,8 +488,34 @@ SYNOPSIS
         [--clear-labels | --remove-labels=[KEY,...]] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud bms networks describe` | `NETWORK` | POSITIONAL ARGUMENTS | ID of the network or fully qualified identifier for the network. |
+| `gcloud bms networks describe` | `--region=REGION` | POSITIONAL ARGUMENTS | Region of the resource. |
+| `gcloud bms networks list` | `--region=REGION` | FLAGS | ID of the region or fully qualified identifier for the region. |
+| `gcloud bms networks list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud bms networks list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud bms networks list-ip-reservations` | `--region=REGION` | FLAGS | ID of the region or fully qualified identifier for the region. |
+| `gcloud bms networks list-ip-reservations` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud bms networks list-ip-reservations` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud bms networks rename` | `NETWORK` | POSITIONAL ARGUMENTS | ID of the network or fully qualified identifier for the network. |
+| `gcloud bms networks rename` | `--region=REGION` | POSITIONAL ARGUMENTS | Region of the resource. |
+| `gcloud bms networks rename` | `--new-name=NEW_NAME` | REQUIRED FLAGS | New network name for renaming an already existing network. |
+| `gcloud bms networks update` | `NETWORK` | POSITIONAL ARGUMENTS | ID of the network or fully qualified identifier for the network. |
+| `gcloud bms networks update` | `--region=REGION` | POSITIONAL ARGUMENTS | Region of the resource. |
+| `gcloud bms networks update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud bms networks update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud bms networks update` | `--add-ip-range-reservation=[PROPERTY=VALUE,...]` | FLAGS | Add a reservation of a range of IP addresses in the network. |
+| `gcloud bms networks update` | `--clear-ip-range-reservations` | FLAGS | Removes all IP range reservations in the network. |
+| `gcloud bms networks update` | `--remove-ip-range-reservation=[PROPERTY=VALUE,...]` | FLAGS | Remove a reservation of a range of IP addresses in the network. |
+| `gcloud bms networks update` | `--clear-labels` | FLAGS | Remove all labels. |
+| `gcloud bms networks update` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `rename` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`NETWORK_ID`), also in their descriptions.
 - Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud bms networks update` (added: `NETWORK_ID --region=REGION --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.

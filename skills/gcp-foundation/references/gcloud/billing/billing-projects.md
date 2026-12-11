@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud billing projects describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the existing resources with placeholders (`PROJECT_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud billing projects describe - show detailed billing information for a
@@ -27,9 +29,9 @@ DESCRIPTION
       o The active user does not have permission to access the given project.
 
 EXAMPLES
-    To see detailed billing information for a project my-project, run:
+    To see detailed billing information for a project PROJECT_ID, run:
 
-        $ gcloud billing projects describe my-project
+        $ gcloud billing projects describe PROJECT_ID
 
 POSITIONAL ARGUMENTS
      PROJECT_ID
@@ -56,6 +58,8 @@ NOTES
 ```
 
 ### gcloud billing projects link
+
+Adapted (not in the official docs): in this help text, the `link` example names the existing resources with placeholders (`PROJECT_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -84,10 +88,10 @@ DESCRIPTION
     https://cloud.google.com/billing/docs/how-to/verify-billing-enabled#billing_account_status
 
 EXAMPLES
-    To link a billing account 0X0X0X-0X0X0X-0X0X0X with a project my-project,
+    To link a billing account 0X0X0X-0X0X0X-0X0X0X with a project PROJECT_ID,
     run:
 
-        $ gcloud billing projects link my-project \
+        $ gcloud billing projects link PROJECT_ID \
             --billing-account=0X0X0X-0X0X0X-0X0X0X
 
 POSITIONAL ARGUMENTS
@@ -191,6 +195,8 @@ NOTES
 
 ### gcloud billing projects unlink
 
+Adapted (not in the official docs): in this help text, the `unlink` example names the existing project with the `PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud billing projects unlink - unlink the account (if any) linked with a
@@ -210,9 +216,9 @@ DESCRIPTION
     projects link command. You do not need to unlink the project first.
 
 EXAMPLES
-    To unlink the project my-project from its linked billing account, run:
+    To unlink the project PROJECT_ID from its linked billing account, run:
 
-        $ gcloud billing projects unlink my-project
+        $ gcloud billing projects unlink PROJECT_ID
 
 POSITIONAL ARGUMENTS
      PROJECT_ID
@@ -332,10 +338,26 @@ SYNOPSIS
     gcloud alpha billing projects unlink PROJECT_ID [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud billing projects describe` | `PROJECT_ID` | POSITIONAL ARGUMENTS | Specify a project id. |
+| `gcloud billing projects link` | `PROJECT_ID` | POSITIONAL ARGUMENTS | Specify a project id. |
+| `gcloud billing projects link` | `--billing-account=ACCOUNT_ID` | REQUIRED FLAGS | Specify a billing account ID. |
+| `gcloud billing projects list` | `--billing-account=ACCOUNT_ID` | REQUIRED FLAGS | Specify a billing account ID. |
+| `gcloud billing projects list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud billing projects list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud billing projects list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud billing projects list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud billing projects unlink` | `PROJECT_ID` | POSITIONAL ARGUMENTS | Specify a project id. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (placeholders in the `describe` / `link` / `unlink` examples): those examples in `gcloud help` name an existing project with a fixed ID, so a copied command could read or change the billing of a real project; the examples here write it as the `PROJECT_ID` placeholder, also in the descriptions. The target project of these commands is the positional `PROJECT_ID` argument (not `--project` or the `core/project` property); check it first with `gcloud billing projects describe PROJECT_ID`.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/billing/projects (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

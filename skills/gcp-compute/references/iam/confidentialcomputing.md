@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/confidentialcom
 
 ## Signature / Usage
 
-Predefined roles of `confidentialcomputing` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `confidentialcomputing` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `confidentialcomputing.*` namespace). Roles can also include permissions of other services (for example `resourcemanager.projects.get` in `roles/confidentialcomputing.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Roles
 
@@ -30,15 +30,17 @@ Predefined roles of `confidentialcomputing` (role ID, description, included perm
 - Grants the ability to generate an attestation token and run a workload in a VM. Intended for service accounts that run on Confidential Space VMs.
 - Permissions (5): `confidentialcomputing.challenges.create`, `confidentialcomputing.challenges.verify`, `confidentialcomputing.locations.get`, `confidentialcomputing.locations.list`, `logging.logEntries.create`
 
-### Example: grant a role
+### Example: inspect a role
 
-Generated example (not in the official docs) granting the first role on this page on a whole project (the role entry on this page does not list the lowest-level resources where it can be granted; granting it on a narrower resource, where the role supports that, limits the scope):
+Generated example (not in the official docs) describing the first role on this page; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud projects add-iam-policy-binding PROJECT_ID \
-  --member="user:EMAIL_ADDRESS" \
-  --role="roles/confidentialcomputing.admin"
+gcloud iam roles describe roles/confidentialcomputing.admin
 ```
+
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it on the narrowest resource the role supports (this role entry does not list its lowest-level resources). To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+
+## Options / Props
 
 ### Permissions and the roles that contain them
 

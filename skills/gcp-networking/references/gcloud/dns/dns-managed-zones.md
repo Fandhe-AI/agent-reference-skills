@@ -6,9 +6,11 @@ source: https://docs.cloud.google.com/sdk/gcloud/reference/dns/managed-zones
 
 ## Signature / Usage
 
-GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS (use `gcloud alpha|beta <command> --help` for the rest).
+GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS, plus EXAMPLES for commands that have no GA version, shown under one track only (the beta command when it exists, otherwise the alpha command; use `gcloud alpha|beta <command> --help` for the rest).
 
 ### gcloud dns managed-zones create
+
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ZONE_NAME_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -35,21 +37,24 @@ DESCRIPTION
 EXAMPLES
     To create a managed-zone, run:
 
-        $ gcloud dns managed-zones create my-zone --dns-name=my.zone.com. \
-            --description="My zone!"
+        $ gcloud dns managed-zones create ZONE_NAME_ID --dns-name=my.zone.com. \
+            --description="My zone!" \
+            --project=PROJECT_ID
 
     To create a managed-zone with DNSSEC, run:
 
-        $ gcloud dns managed-zones create my-zone-2 \
+        $ gcloud dns managed-zones create ZONE_NAME_ID \
             --description="Signed Zone" --dns-name=myzone.example \
-            --dnssec-state=on
+            --dnssec-state=on \
+            --project=PROJECT_ID
 
         To create a zonal managed-zone scoped to a GKE Cluster in us-east1-a, run:
 
-        $ gcloud dns managed-zones create my-zonal-zone \
+        $ gcloud dns managed-zones create ZONE_NAME_ID \
             --description="Signed Zone" --dns-name=cluster.local \
             --visibility=private --gkeclusters=cluster1 \
-            --location=us-east1-a
+            --location=us-east1-a \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      ZONE_NAME
@@ -170,6 +175,8 @@ NOTES
 
 ### gcloud dns managed-zones delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ZONE_NAME_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud dns managed-zones delete - delete an empty Cloud DNS managed-zone
@@ -185,11 +192,13 @@ DESCRIPTION
 EXAMPLES
     To delete an empty managed-zone, run:
 
-        $ gcloud dns managed-zones delete my-zone
+        $ gcloud dns managed-zones delete ZONE_NAME_ID \
+            --project=PROJECT_ID
 
     To delete an empty zonal managed-zone in us-east1-c, run:
 
-        $ gcloud dns managed-zones delete my-zone --location=us-east1-c
+        $ gcloud dns managed-zones delete ZONE_NAME_ID --location=us-east1-c \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      ZONE_NAME
@@ -219,6 +228,8 @@ NOTES
 
 ### gcloud dns managed-zones describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ZONE_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud dns managed-zones describe - view the details of a Cloud DNS
@@ -234,12 +245,14 @@ DESCRIPTION
 EXAMPLES
     To display the details of your managed-zone, run:
 
-        $ gcloud dns managed-zones describe my-zone
+        $ gcloud dns managed-zones describe ZONE_ID \
+            --project=PROJECT_ID
 
     To display the details of a zonal managed-zone in Zonal Cloud DNS service
     in us-east1-c, run:
 
-        $ gcloud dns managed-zones describe my-zone --location=us-east1-c
+        $ gcloud dns managed-zones describe ZONE_ID --location=us-east1-c \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Zone resource - The name of the managed-zone to be described. This
@@ -284,6 +297,8 @@ NOTES
 
 ### gcloud dns managed-zones get-iam-policy
 
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the `get-iam-policy` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ZONE_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud dns managed-zones get-iam-policy - get the IAM policy for a Cloud
@@ -298,7 +313,8 @@ DESCRIPTION
 EXAMPLES
     To view the details of your managed-zone IAM policy , run:
 
-        $ gcloud dns managed-zones get-iam-policy my-zone
+        $ gcloud dns managed-zones get-iam-policy ZONE_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Zone resource - The name of the managed-zone to get the IAM policy for.
@@ -472,9 +488,16 @@ NOTES
         $ gcloud beta dns managed-zones set-iam-policy
 ```
 
+Adapted (not in the official docs): read-only example in place of the removed `set-iam-policy` example; it shows the current IAM policy of the same resource and changes nothing (see Notes).
+
+```bash
+gcloud dns managed-zones get-iam-policy ZONE_ID \
+    --project=PROJECT_ID
+```
+
 ### gcloud dns managed-zones update
 
-Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires (`ZONE`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`ZONE --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ZONE_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -501,13 +524,15 @@ DESCRIPTION
 EXAMPLES
     To change the description of a managed-zone, run:
 
-        $ gcloud dns managed-zones update my-zone \
-            --description="Hello, world!"
+        $ gcloud dns managed-zones update ZONE_ID \
+            --description="Hello, world!" \
+            --project=PROJECT_ID
 
     To change the description of a zonal managed-zone in us-east1-a, run:
 
-        $ gcloud dns managed-zones update my-zone \
-            --description="Hello, world!" --location=us-east1-a
+        $ gcloud dns managed-zones update ZONE_ID \
+            --description="Hello, world!" --location=us-east1-a \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Zone resource - The name of the managed-zone to be updated. This
@@ -616,11 +641,11 @@ FLAGS
 
           For example, to remove all labels:
 
-              $ gcloud dns managed-zones update ZONE --clear-labels
+              $ gcloud dns managed-zones update ZONE --project=PROJECT_ID --clear-labels
 
           To remove all existing labels and create two new labels, foo and baz:
 
-              $ gcloud dns managed-zones update ZONE --clear-labels \
+              $ gcloud dns managed-zones update ZONE --project=PROJECT_ID --clear-labels \
                 --update-labels foo=bar,baz=qux
 
        --remove-labels=[KEY,...]
@@ -761,6 +786,8 @@ SYNOPSIS
 
 ### gcloud alpha dns managed-zones config export
 
+Adapted (not in the official docs): in this help text, the `export` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud alpha dns managed-zones config export - export the configuration for
@@ -770,6 +797,30 @@ SYNOPSIS
     gcloud alpha dns managed-zones config export ([MANAGED_ZONE]] --all)
         [--path=PATH; default="-"] [--resource-format=RESOURCE_FORMAT]
         [GCLOUD_WIDE_FLAG ...]
+
+EXAMPLES
+    To export the configuration for a managed zone, run:
+
+        $ gcloud alpha dns managed-zones config export my-managed-zone \
+            --project=PROJECT_ID
+
+    To export the configuration for a managed zone to a file, run:
+
+        $ gcloud alpha dns managed-zones config export my-managed-zone \
+            --path=/path/to/dir/ \
+            --project=PROJECT_ID
+
+    To export the configuration for a managed zone in Terraform HCL format,
+    run:
+
+        $ gcloud alpha dns managed-zones config export my-managed-zone \
+            --resource-format=terraform \
+            --project=PROJECT_ID
+
+    To export the configurations for all managed zones within a project, run:
+
+        $ gcloud alpha dns managed-zones config export --all \
+            --project=PROJECT_ID
 ```
 
 ### gcloud alpha dns managed-zones create
@@ -879,11 +930,80 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud dns managed-zones create` | `ZONE_NAME` | POSITIONAL ARGUMENTS | The name of the managed-zone to be created. |
+| `gcloud dns managed-zones create` | `--dns-name=DNS_NAME` | REQUIRED FLAGS | The DNS name suffix that will be managed with the created zone. |
+| `gcloud dns managed-zones create` | `--denial-of-existence=DENIAL_OF_EXISTENCE` | OPTIONAL FLAGS | Requires DNSSEC enabled. |
+| `gcloud dns managed-zones create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Short description for the managed zone. |
+| `gcloud dns managed-zones create` | `--dnssec-state=DNSSEC_STATE` | OPTIONAL FLAGS | The DNSSEC state for this managed zone. |
+| `gcloud dns managed-zones create` | `--forwarding-targets=[IP_ADDRESSES,...]` | OPTIONAL FLAGS | List of IPv4/IPv6 addresses or one domain name of the target name server that the zone will forward queries to. |
+| `gcloud dns managed-zones create` | `--gkeclusters=[GKECLUSTERS,...]` | OPTIONAL FLAGS | List of GKE clusters that the zone should be visible in if the zone visibility is \[private\]. |
+| `gcloud dns managed-zones create` | `--ksk-algorithm=KSK_ALGORITHM` | OPTIONAL FLAGS | String mnemonic specifying the DNSSEC algorithm of the key-signing key. |
+| `gcloud dns managed-zones create` | `--ksk-key-length=KSK_KEY_LENGTH` | OPTIONAL FLAGS | Length of the key-signing key in bits. |
+| `gcloud dns managed-zones create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud dns managed-zones create` | `--location=LOCATION` | OPTIONAL FLAGS | Specifies the desired service location the request is sent to. |
+| `gcloud dns managed-zones create` | `--[no-]log-dns-queries` | OPTIONAL FLAGS | Specifies whether to enable query logging. |
+| `gcloud dns managed-zones create` | `--managed-reverse-lookup` | OPTIONAL FLAGS | Specifies whether this zone is a managed reverse lookup zone, required for Cloud DNS to correctly resolve Non-RFC1918 PTR records. |
+| `gcloud dns managed-zones create` | `--networks=[NETWORK,...]` | OPTIONAL FLAGS | List of networks that the zone should be visible in if the zone visibility is \[private\]. |
+| `gcloud dns managed-zones create` | `--private-forwarding-targets=[IP_ADDRESSES,...]` | OPTIONAL FLAGS | List of IPv4/IPv6 addresses or one domain name of the target name server that the zone will forward queries to. |
+| `gcloud dns managed-zones create` | `--service-directory-namespace=SERVICE_DIRECTORY_NAMESPACE` | OPTIONAL FLAGS | The fully qualified URL of the service directory namespace that should be associated with the zone. |
+| `gcloud dns managed-zones create` | `--visibility=VISIBILITY` | OPTIONAL FLAGS | Visibility of the zone. Default: "public". |
+| `gcloud dns managed-zones create` | `--zsk-algorithm=ZSK_ALGORITHM` | OPTIONAL FLAGS | String mnemonic specifying the DNSSEC algorithm of the key-signing key. |
+| `gcloud dns managed-zones create` | `--zsk-key-length=ZSK_KEY_LENGTH` | OPTIONAL FLAGS | Length of the zone-signing key in bits. |
+| `gcloud dns managed-zones create` | `--target-network=TARGET_NETWORK` | OPTIONAL FLAGS | Network ID of the Google Compute Engine private network to forward queries to. |
+| `gcloud dns managed-zones create` | `--target-project=TARGET_PROJECT` | OPTIONAL FLAGS | Project ID of the Google Compute Engine private network to forward queries to. |
+| `gcloud dns managed-zones delete` | `ZONE_NAME` | POSITIONAL ARGUMENTS | The name of the empty managed-zone to be deleted. |
+| `gcloud dns managed-zones delete` | `--location=LOCATION` | FLAGS | Specifies the desired service location the request is sent to. |
+| `gcloud dns managed-zones describe` | `ZONE` | POSITIONAL ARGUMENTS | ID of the zone or fully qualified identifier for the zone. |
+| `gcloud dns managed-zones describe` | `--location=LOCATION` | FLAGS | Specifies the desired service location the request is sent to. |
+| `gcloud dns managed-zones get-iam-policy` | `ZONE` | POSITIONAL ARGUMENTS | ID of the zone or fully qualified identifier for the zone. |
+| `gcloud dns managed-zones list` | `--location=LOCATION` | FLAGS | Specifies the desired service location the request is sent to. |
+| `gcloud dns managed-zones list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud dns managed-zones list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud dns managed-zones list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud dns managed-zones list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud dns managed-zones list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud dns managed-zones set-iam-policy` | `ZONE` | POSITIONAL ARGUMENTS | ID of the zone or fully qualified identifier for the zone. |
+| `gcloud dns managed-zones set-iam-policy` | `--policy-file=POLICY_FILE` | REQUIRED FLAGS | JSON or YAML file with the IAM policy |
+| `gcloud dns managed-zones update` | `ZONE` | POSITIONAL ARGUMENTS | ID of the zone or fully qualified identifier for the zone. |
+| `gcloud dns managed-zones update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud dns managed-zones update` | `--denial-of-existence=DENIAL_OF_EXISTENCE` | FLAGS | Requires DNSSEC enabled. |
+| `gcloud dns managed-zones update` | `--description=DESCRIPTION` | FLAGS | Short description for the managed zone. |
+| `gcloud dns managed-zones update` | `--dnssec-state=DNSSEC_STATE` | FLAGS | The DNSSEC state for this managed zone. |
+| `gcloud dns managed-zones update` | `--forwarding-targets=[IP_ADDRESSES,...]` | FLAGS | List of IPv4/IPv6 addresses or one domain name of the target name server that the zone will forward queries to. |
+| `gcloud dns managed-zones update` | `--gkeclusters=[GKECLUSTERS,...]` | FLAGS | List of GKE clusters that the zone should be visible in if the zone visibility is \[private\]. |
+| `gcloud dns managed-zones update` | `--ksk-algorithm=KSK_ALGORITHM` | FLAGS | String mnemonic specifying the DNSSEC algorithm of the key-signing key. |
+| `gcloud dns managed-zones update` | `--ksk-key-length=KSK_KEY_LENGTH` | FLAGS | Length of the key-signing key in bits. |
+| `gcloud dns managed-zones update` | `--location=LOCATION` | FLAGS | Specifies the desired service location the request is sent to. |
+| `gcloud dns managed-zones update` | `--[no-]log-dns-queries` | FLAGS | Specifies whether to enable query logging. |
+| `gcloud dns managed-zones update` | `--managed-reverse-lookup` | FLAGS | Specifies whether this zone is a managed reverse lookup zone, required for Cloud DNS to correctly resolve Non-RFC1918 PTR records. |
+| `gcloud dns managed-zones update` | `--networks=[NETWORK,...]` | FLAGS | List of networks that the zone should be visible in if the zone visibility is \[private\]. |
+| `gcloud dns managed-zones update` | `--private-forwarding-targets=[IP_ADDRESSES,...]` | FLAGS | List of IPv4/IPv6 addresses or one domain name of the target name server that the zone will forward queries to. |
+| `gcloud dns managed-zones update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud dns managed-zones update` | `--zsk-algorithm=ZSK_ALGORITHM` | FLAGS | String mnemonic specifying the DNSSEC algorithm of the key-signing key. |
+| `gcloud dns managed-zones update` | `--zsk-key-length=ZSK_KEY_LENGTH` | FLAGS | Length of the zone-signing key in bits. |
+| `gcloud dns managed-zones update` | `--clear-labels` | FLAGS | Remove all labels. |
+| `gcloud dns managed-zones update` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+| `gcloud dns managed-zones update` | `--target-network=TARGET_NETWORK` | FLAGS | Network ID of the Google Compute Engine private network to forward queries to. |
+| `gcloud dns managed-zones update` | `--target-project=TARGET_PROJECT` | FLAGS | Project ID of the Google Compute Engine private network to forward queries to. |
+| `gcloud alpha dns managed-zones config export` | `MANAGED_ZONE` | POSITIONAL ARGUMENTS | ID of the managed\_zone or fully qualified identifier for the managed\_zone. |
+| `gcloud alpha dns managed-zones config export` | `--all` | POSITIONAL ARGUMENTS | Retrieve all resources within the project. |
+| `gcloud alpha dns managed-zones config export` | `--path=PATH` | FLAGS | Path of the directory or file to output configuration(s). Default: "-". |
+| `gcloud alpha dns managed-zones config export` | `--resource-format=RESOURCE_FORMAT` | FLAGS | Format of the configuration to export. |
+
 ## Notes
 
-- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To see the current policy, use the `get-iam-policy` command of the same group where it exists. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`.
-- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud dns managed-zones update` (added: `ZONE`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders. Replace them with your values.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. The read-only `get-iam-policy` example after the help text shows the current policy of the same resource.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `export` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`ZONE_ID`, `ZONE_NAME_ID`), also in their descriptions.
+- Corrected from the official docs (IAM policy examples): the `get-iam-policy` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
+- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud dns managed-zones update` (added: `ZONE --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` / `get-iam-policy` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the examples and flag descriptions marked Adapted (see the Corrected and Removed lines above).
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/dns/managed-zones (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
