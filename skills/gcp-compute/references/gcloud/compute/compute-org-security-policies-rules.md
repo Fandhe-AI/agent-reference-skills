@@ -946,8 +946,71 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute org-security-policies rules add-preconfig-waf-exclusion` | `PRIORITY` | POSITIONAL ARGUMENTS | Priority of the security policy rule to add preconfig WAF exclusion. |
+| `gcloud compute org-security-policies rules add-preconfig-waf-exclusion` | `--security-policy=SECURITY_POLICY` | REQUIRED FLAGS | short name of the security policy into which the rule should be updated. |
+| `gcloud compute org-security-policies rules add-preconfig-waf-exclusion` | `--target-rule-set=TARGET_RULE_SET` | REQUIRED FLAGS | Target WAF rule set where the request field exclusions being added would apply. |
+| `gcloud compute org-security-policies rules add-preconfig-waf-exclusion` | `--organization=ORGANIZATION` | OPTIONAL FLAGS | Organization which the organization security policy belongs to. |
+| `gcloud compute org-security-policies rules add-preconfig-waf-exclusion` | `--request-body-to-exclude=[op=OP],[val=VAL]` | OPTIONAL FLAGS | Adds a request body to the request field exclusions associated with the rule set and rule IDs (if provided). |
+| `gcloud compute org-security-policies rules add-preconfig-waf-exclusion` | `--request-cookie-to-exclude=[op=OP],[val=VAL]` | OPTIONAL FLAGS | Adds a request cookie to the request field exclusions associated with the rule set and rule IDs (if given). |
+| `gcloud compute org-security-policies rules add-preconfig-waf-exclusion` | `--request-header-to-exclude=[op=OP],[val=VAL]` | OPTIONAL FLAGS | Adds a request header to the request field exclusions associated with the rule set and rule IDs (if given). |
+| `gcloud compute org-security-policies rules add-preconfig-waf-exclusion` | `--request-query-param-to-exclude=[op=OP],[val=VAL]` | OPTIONAL FLAGS | Adds a request query parameter to the request field exclusions associated with the rule set and rule IDs (if given). |
+| `gcloud compute org-security-policies rules add-preconfig-waf-exclusion` | `--request-uri-to-exclude=[op=OP],[val=VAL]` | OPTIONAL FLAGS | Adds a request URI to the request field exclusions associated with the rule set and rule IDs (if given). |
+| `gcloud compute org-security-policies rules add-preconfig-waf-exclusion` | `--target-rule-ids=[RULE_ID,...]` | OPTIONAL FLAGS | A comma-separated list of target rule IDs under the WAF rule set where the request field exclusions being added would apply. |
+| `gcloud compute org-security-policies rules create` | `PRIORITY` | POSITIONAL ARGUMENTS | Priority of the security policy rule to create. |
+| `gcloud compute org-security-policies rules create` | `--action=ACTION` | REQUIRED FLAGS | Action to take if the request matches the match condition. |
+| `gcloud compute org-security-policies rules create` | `--security-policy=SECURITY_POLICY` | REQUIRED FLAGS | short name of the security policy into which the rule should be inserted. |
+| `gcloud compute org-security-policies rules create` | `--cloud-armor` | OPTIONAL FLAGS | Specified for Hierarchical Cloud Armor rules. |
+| `gcloud compute org-security-policies rules create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | An optional, textual description for the rule. |
+| `gcloud compute org-security-policies rules create` | `--dest-ip-ranges=[DEST_IP_RANGE,...]` | OPTIONAL FLAGS | Destination IP ranges to match for this rule. |
+| `gcloud compute org-security-policies rules create` | `--direction=DIRECTION` | OPTIONAL FLAGS | Direction of the traffic the rule is applied. |
+| `gcloud compute org-security-policies rules create` | `--[no-]enable-logging` | OPTIONAL FLAGS | Use this flag to enable logging of connections that allowed or denied by this rule. |
+| `gcloud compute org-security-policies rules create` | `--layer4-configs=[LAYER4_CONFIG,...]` | OPTIONAL FLAGS | A list of destination protocols and ports to which the firewall rule will apply. |
+| `gcloud compute org-security-policies rules create` | `--organization=ORGANIZATION` | OPTIONAL FLAGS | Organization which the organization security policy belongs to. |
+| `gcloud compute org-security-policies rules create` | `--preview` | OPTIONAL FLAGS | If specified, the action will not be enforced. |
+| `gcloud compute org-security-policies rules create` | `--target-resources=[TARGET_RESOURCES,...]` | OPTIONAL FLAGS | List of URLs of target resources to which the rule is applied. |
+| `gcloud compute org-security-policies rules create` | `--target-service-accounts=[TARGET_SERVICE_ACCOUNTS,...]` | OPTIONAL FLAGS | List of target service accounts for the rule. |
+| `gcloud compute org-security-policies rules create` | `--expression=EXPRESSION` | OPTIONAL FLAGS | The Cloud Armor rules language expression to match for this rule. |
+| `gcloud compute org-security-policies rules create` | `--src-ip-ranges=[SRC_IP_RANGE,...]` | OPTIONAL FLAGS | The source IPs/IP ranges to match for this rule. |
+| `gcloud compute org-security-policies rules delete` | `PRIORITY` | POSITIONAL ARGUMENTS | Priority of the security policy rule to delete. |
+| `gcloud compute org-security-policies rules delete` | `--security-policy=SECURITY_POLICY` | REQUIRED FLAGS | short name of the security policy into which the rule should be deleted. |
+| `gcloud compute org-security-policies rules delete` | `--organization=ORGANIZATION` | OPTIONAL FLAGS | Organization which the organization security policy belongs to. |
+| `gcloud compute org-security-policies rules describe` | `PRIORITY` | POSITIONAL ARGUMENTS | Priority of the security policy rule to describe. |
+| `gcloud compute org-security-policies rules describe` | `--security-policy=SECURITY_POLICY` | REQUIRED FLAGS | short name of the security policy into which the rule should be described. |
+| `gcloud compute org-security-policies rules describe` | `--organization=ORGANIZATION` | OPTIONAL FLAGS | Organization which the organization security policy belongs to. |
+| `gcloud compute org-security-policies rules remove-preconfig-waf-exclusion` | `PRIORITY` | POSITIONAL ARGUMENTS | Priority of the security policy rule to remove preconfig WAF exclusion. |
+| `gcloud compute org-security-policies rules remove-preconfig-waf-exclusion` | `--security-policy=SECURITY_POLICY` | REQUIRED FLAGS | short name of the security policy into which the rule should be updated. |
+| `gcloud compute org-security-policies rules remove-preconfig-waf-exclusion` | `--target-rule-set=TARGET_RULE_SET` | REQUIRED FLAGS | Target WAF rule set from where to remove the request field exclusions. |
+| `gcloud compute org-security-policies rules remove-preconfig-waf-exclusion` | `--organization=ORGANIZATION` | OPTIONAL FLAGS | Organization which the organization security policy belongs to. |
+| `gcloud compute org-security-policies rules remove-preconfig-waf-exclusion` | `--request-body-to-exclude=[op=OP],[val=VAL]` | OPTIONAL FLAGS | Removes a request body from the existing request field exclusions associated with the rule set and rule IDs (if provided). |
+| `gcloud compute org-security-policies rules remove-preconfig-waf-exclusion` | `--request-cookie-to-exclude=[op=OP],[val=VAL]` | OPTIONAL FLAGS | Removes a request cookie from the existing request field exclusions associated with the rule set and rule IDs (if given). |
+| `gcloud compute org-security-policies rules remove-preconfig-waf-exclusion` | `--request-header-to-exclude=[op=OP],[val=VAL]` | OPTIONAL FLAGS | Removes a request header from the existing request field exclusions associated with the rule set and rule IDs (if given). |
+| `gcloud compute org-security-policies rules remove-preconfig-waf-exclusion` | `--request-query-param-to-exclude=[op=OP],[val=VAL]` | OPTIONAL FLAGS | Removes a request query parameter from the existing request field exclusions associated with the rule set and rule IDs (if given). |
+| `gcloud compute org-security-policies rules remove-preconfig-waf-exclusion` | `--request-uri-to-exclude=[op=OP],[val=VAL]` | OPTIONAL FLAGS | Removes a request URI from the existing request field exclusions associated with the rule set and rule IDs (if given). |
+| `gcloud compute org-security-policies rules remove-preconfig-waf-exclusion` | `--target-rule-ids=[RULE_ID,...]` | OPTIONAL FLAGS | A comma-separated list of target rule IDs under the WAF rule set from where to remove the request field exclusions. |
+| `gcloud compute org-security-policies rules update` | `PRIORITY` | POSITIONAL ARGUMENTS | Priority of the security policy rule to update. |
+| `gcloud compute org-security-policies rules update` | `--security-policy=SECURITY_POLICY` | REQUIRED FLAGS | short name of the security policy into which the rule should be updated. |
+| `gcloud compute org-security-policies rules update` | `--action=ACTION` | OPTIONAL FLAGS | Action to take if the request matches the match condition. |
+| `gcloud compute org-security-policies rules update` | `--cloud-armor` | OPTIONAL FLAGS | Specified for Hierarchical Cloud Armor rules. |
+| `gcloud compute org-security-policies rules update` | `--description=DESCRIPTION` | OPTIONAL FLAGS | An optional, textual description for the rule. |
+| `gcloud compute org-security-policies rules update` | `--dest-ip-ranges=[DEST_IP_RANGE,...]` | OPTIONAL FLAGS | Destination IP ranges to match for this rule. |
+| `gcloud compute org-security-policies rules update` | `--direction=DIRECTION` | OPTIONAL FLAGS | Direction of the traffic the rule is applied. |
+| `gcloud compute org-security-policies rules update` | `--[no-]enable-logging` | OPTIONAL FLAGS | Use this flag to enable logging of connections that allowed or denied by this rule. |
+| `gcloud compute org-security-policies rules update` | `--layer4-configs=[LAYER4_CONFIG,...]` | OPTIONAL FLAGS | A list of destination protocols and ports to which the firewall rule will apply. |
+| `gcloud compute org-security-policies rules update` | `--new-priority=NEW_PRIORITY` | OPTIONAL FLAGS | New priority for the rule to update. |
+| `gcloud compute org-security-policies rules update` | `--organization=ORGANIZATION` | OPTIONAL FLAGS | Organization which the organization security policy belongs to. |
+| `gcloud compute org-security-policies rules update` | `--[no-]preview` | OPTIONAL FLAGS | If specified, the action will not be enforced. |
+| `gcloud compute org-security-policies rules update` | `--target-resources=[TARGET_RESOURCES,...]` | OPTIONAL FLAGS | List of URLs of target resources to which the rule is applied. |
+| `gcloud compute org-security-policies rules update` | `--target-service-accounts=[TARGET_SERVICE_ACCOUNTS,...]` | OPTIONAL FLAGS | List of target service accounts for the rule. |
+| `gcloud compute org-security-policies rules update` | `--expression=EXPRESSION` | OPTIONAL FLAGS | The Cloud Armor rules language expression to match for this rule. |
+| `gcloud compute org-security-policies rules update` | `--src-ip-ranges=[SRC_IP_RANGE,...]` | OPTIONAL FLAGS | The source IPs/IP ranges to match for this rule. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `add-preconfig-waf-exclusion` / `create` / `delete` / `remove-preconfig-waf-exclusion` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`PRIORITY_ID`), also in their descriptions.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).

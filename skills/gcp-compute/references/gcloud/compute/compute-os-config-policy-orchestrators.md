@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute os-config policy-orchestrators create
 
+Adapted (not in the official docs): in this help text, the `create` example names the existing resources with placeholders (`FOLDER_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute os-config policy-orchestrators create - create a policy
@@ -29,19 +31,19 @@ DESCRIPTION
     Create a policy orchestrator.
 
 EXAMPLES
-    To create a policy orchestrator my-orchestrator in folder 123456 for OS
+    To create a policy orchestrator my-orchestrator in folder FOLDER_ID for OS
     policy assignment with config file /path/to/file/config.yaml, run:
 
         $ gcloud compute os-config policy-orchestrators create \
-            my-orchestrator --folder=123456 \
+            my-orchestrator --folder=FOLDER_ID \
             --policy-type os_policy_assignment_v1 \
             --policy-file=/path/to/file/config.yaml
 
-    To create a policy orchestrator my-orchestrator in folder 123456 that
+    To create a policy orchestrator my-orchestrator in folder FOLDER_ID that
     deletes OS Policy assignments with id my-policy, run:
 
         $ gcloud compute os-config policy-orchestrators create \
-            my-orchestrator --folder=123456 \
+            my-orchestrator --folder=FOLDER_ID \
             --policy-type os_policy_assignment_v1 --action delete \
             --policy-id my-policy
 
@@ -165,6 +167,8 @@ NOTES
 
 ### gcloud compute os-config policy-orchestrators delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the existing resources with placeholders (`FOLDER_ID`, `POLICY_ORCHESTRATOR_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute os-config policy-orchestrators delete - delete a policy
@@ -179,10 +183,10 @@ DESCRIPTION
     Delete a policy orchestrator and cancel ongoing rollouts (best-effort).
 
 EXAMPLES
-    To delete a policy orchestrator my-orchestrator in the folder 123456:
+    To delete a policy orchestrator POLICY_ORCHESTRATOR_ID in the folder FOLDER_ID:
 
         $ gcloud compute os-config policy-orchestrators delete \
-            my-orchestrator --folder=123456
+            POLICY_ORCHESTRATOR_ID --folder=FOLDER_ID
 
 POSITIONAL ARGUMENTS
      Policy orchestrator resource - policy orchestrator to delete. The
@@ -255,6 +259,8 @@ NOTES
 
 ### gcloud compute os-config policy-orchestrators describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`POLICY_ORCHESTRATOR_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute os-config policy-orchestrators describe - describe a policy
@@ -269,10 +275,11 @@ DESCRIPTION
     Get the details of a policy orchestrator.
 
 EXAMPLES
-    To describe a policy orchestrator my-orchestrator:
+    To describe a policy orchestrator POLICY_ORCHESTRATOR_ID:
 
         $ gcloud compute os-config policy-orchestrators describe \
-            my-orchestrator
+            POLICY_ORCHESTRATOR_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Policy orchestrator resource - The policy orchestrator to describe. The
@@ -440,6 +447,8 @@ NOTES
 
 ### gcloud compute os-config policy-orchestrators update
 
+Adapted (not in the official docs): in this help text, the `update` example names the existing resources with placeholders (`FOLDER_ID`, `POLICY_ORCHESTRATOR_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute os-config policy-orchestrators update - update a policy
@@ -459,18 +468,18 @@ DESCRIPTION
     Update a policy orchestrator.
 
 EXAMPLES
-    To update an policy orchestrator my-orchestrator in folder 123456 with
+    To update an policy orchestrator POLICY_ORCHESTRATOR_ID in folder FOLDER_ID with
     config file /path/to/file/config.yaml, run:
 
         $ gcloud compute os-config policy-orchestrators update \
-            my-orchestrator --folder=123456 \
+            POLICY_ORCHESTRATOR_ID --folder=FOLDER_ID \
             --policy-file=/path/to/file/config.yaml
 
-    To update an policy orchestrator my-orchestrator in folder 123456 with
+    To update an policy orchestrator POLICY_ORCHESTRATOR_ID in folder FOLDER_ID with
     state STOPPED, run:
 
         $ gcloud compute os-config policy-orchestrators update \
-            my-orchestrator --folder=123456 --state=stopped
+            POLICY_ORCHESTRATOR_ID --folder=FOLDER_ID --state=stopped
 
 POSITIONAL ARGUMENTS
      Policy orchestrator resource - Policy orchestrator to update. The
@@ -759,10 +768,59 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute os-config policy-orchestrators create` | `POLICY_ORCHESTRATOR` | POSITIONAL ARGUMENTS | ID of the policy\_orchestrator or fully qualified identifier for the policy\_orchestrator. |
+| `gcloud compute os-config policy-orchestrators create` | `--folder=FOLDER` | POSITIONAL ARGUMENTS | Folder of the policy\_orchestrator. |
+| `gcloud compute os-config policy-orchestrators create` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | Organization of the policy\_orchestrator. |
+| `gcloud compute os-config policy-orchestrators create` | `--policy-type=POLICY_TYPE` | REQUIRED FLAGS | Policy type to use. |
+| `gcloud compute os-config policy-orchestrators create` | `--action=ACTION` | OPTIONAL FLAGS | Action to be taken on policy. Default: "upsert". |
+| `gcloud compute os-config policy-orchestrators create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud compute os-config policy-orchestrators create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Description of the policy orchestrator. |
+| `gcloud compute os-config policy-orchestrators create` | `--include-folders=INCLUDE_FOLDERS` | OPTIONAL FLAGS | Applies policy to selected folders. |
+| `gcloud compute os-config policy-orchestrators create` | `--include-locations=INCLUDE_LOCATIONS` | OPTIONAL FLAGS | Applies policy to selected locations, e.g. us-central1-a. |
+| `gcloud compute os-config policy-orchestrators create` | `--include-projects=INCLUDE_PROJECTS` | OPTIONAL FLAGS | Applies policy to selected projects. |
+| `gcloud compute os-config policy-orchestrators create` | `--policy-file=POLICY_FILE` | OPTIONAL FLAGS | Absolute path to the OS policy assignment file on your local client. |
+| `gcloud compute os-config policy-orchestrators create` | `--policy-id=POLICY_ID` | OPTIONAL FLAGS | Policy id. |
+| `gcloud compute os-config policy-orchestrators create` | `--state=STATE` | OPTIONAL FLAGS | State of the policy orchestrator. Default: "ACTIVE". |
+| `gcloud compute os-config policy-orchestrators delete` | `POLICY_ORCHESTRATOR` | POSITIONAL ARGUMENTS | ID of the policy\_orchestrator or fully qualified identifier for the policy\_orchestrator. |
+| `gcloud compute os-config policy-orchestrators delete` | `--folder=FOLDER` | POSITIONAL ARGUMENTS | Folder of the policy\_orchestrator. |
+| `gcloud compute os-config policy-orchestrators delete` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | Organization of the policy\_orchestrator. |
+| `gcloud compute os-config policy-orchestrators delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud compute os-config policy-orchestrators describe` | `POLICY_ORCHESTRATOR` | POSITIONAL ARGUMENTS | ID of the policy\_orchestrator or fully qualified identifier for the policy\_orchestrator. |
+| `gcloud compute os-config policy-orchestrators describe` | `--folder=FOLDER` | POSITIONAL ARGUMENTS | Folder of the policy\_orchestrator. |
+| `gcloud compute os-config policy-orchestrators describe` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | Organization of the policy\_orchestrator. |
+| `gcloud compute os-config policy-orchestrators list` | `--folder=FOLDER` | FLAGS | ID of the project\_folder\_organization or fully qualified identifier for the project\_folder\_organization. |
+| `gcloud compute os-config policy-orchestrators list` | `--organization=ORGANIZATION` | FLAGS | ID of the project\_folder\_organization or fully qualified identifier for the project\_folder\_organization. |
+| `gcloud compute os-config policy-orchestrators list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud compute os-config policy-orchestrators list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud compute os-config policy-orchestrators list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud compute os-config policy-orchestrators list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud compute os-config policy-orchestrators list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud compute os-config policy-orchestrators update` | `POLICY_ORCHESTRATOR` | POSITIONAL ARGUMENTS | ID of the policy\_orchestrator or fully qualified identifier for the policy\_orchestrator. |
+| `gcloud compute os-config policy-orchestrators update` | `--folder=FOLDER` | POSITIONAL ARGUMENTS | Folder of the policy\_orchestrator. |
+| `gcloud compute os-config policy-orchestrators update` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | Organization of the policy\_orchestrator. |
+| `gcloud compute os-config policy-orchestrators update` | `--action=ACTION` | FLAGS | Action to be taken on policy. |
+| `gcloud compute os-config policy-orchestrators update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud compute os-config policy-orchestrators update` | `--description=DESCRIPTION` | FLAGS | Description of the policy orchestrator. |
+| `gcloud compute os-config policy-orchestrators update` | `--policy-file=POLICY_FILE` | FLAGS | Absolute path to the OS policy assignment file on your local client. |
+| `gcloud compute os-config policy-orchestrators update` | `--policy-id=POLICY_ID` | FLAGS | Policy id. |
+| `gcloud compute os-config policy-orchestrators update` | `--state=STATE` | FLAGS | State of the policy orchestrator. |
+| `gcloud compute os-config policy-orchestrators update` | `--clear-folders` | FLAGS | Clears included folders from policy orchestrator selectors. |
+| `gcloud compute os-config policy-orchestrators update` | `--include-folders=INCLUDE_FOLDERS` | FLAGS | Applies policy to selected folders only. |
+| `gcloud compute os-config policy-orchestrators update` | `--clear-locations` | FLAGS | Clears included locations from policy orchestrator selectors. |
+| `gcloud compute os-config policy-orchestrators update` | `--include-locations=INCLUDE_LOCATIONS` | FLAGS | Applies policy to selected locations only. |
+| `gcloud compute os-config policy-orchestrators update` | `--clear-projects` | FLAGS | Clears included projects from policy orchestrator selectors. |
+| `gcloud compute os-config policy-orchestrators update` | `--include-projects=INCLUDE_PROJECTS` | FLAGS | Applies policy to selected projects only. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/os-config/policy-orchestrators (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
