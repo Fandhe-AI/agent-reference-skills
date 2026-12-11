@@ -715,7 +715,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | This field should contain the name of the enterprise config resource. For example. Format for this method (from its `flatPath`): `projects/{projectsId}/githubEnterpriseConfigs/{githubEnterpriseConfigsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | This field should contain the name of the enterprise config resource. Format for this method (from its `flatPath`): `projects/{projectsId}/githubEnterpriseConfigs/{githubEnterpriseConfigsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `configId` | query | string | no | Unique identifier of the `GitHubEnterpriseConfig` |
 | `projectId` | query | string | no | ID of the project |
 
@@ -723,7 +723,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | This field should contain the name of the enterprise config resource. For example. Format for this method (from its `flatPath`): `projects/{projectsId}/githubEnterpriseConfigs/{githubEnterpriseConfigsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | This field should contain the name of the enterprise config resource. Format for this method (from its `flatPath`): `projects/{projectsId}/githubEnterpriseConfigs/{githubEnterpriseConfigsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `configId` | query | string | no | Unique identifier of the `GitHubEnterpriseConfig` |
 | `projectId` | query | string | no | ID of the project |
 
@@ -738,7 +738,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Identifier. The full resource name for the GitHubEnterpriseConfig For example. Format for this method (from its `flatPath`): `projects/{projectsId}/githubEnterpriseConfigs/{githubEnterpriseConfigsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Identifier. The full resource name for the GitHubEnterpriseConfig. Format for this method (from its `flatPath`): `projects/{projectsId}/githubEnterpriseConfigs/{githubEnterpriseConfigsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `updateMask` | query | string (google-fieldmask) | no | Update mask for the resource. If this is set, the server will only update the fields specified in the field mask. Otherwise, a full update of the mutable resource fields will be performed. |
 
 ### `cloudbuild.projects.locations.bitbucketServerConfigs.connectedRepositories.batchCreate` parameters
@@ -799,7 +799,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Name of the target build. For example. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/builds/{buildsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Required. Name of the target build. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/builds/{buildsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `cloudbuild.projects.locations.builds.cancel` parameters
 
@@ -1133,7 +1133,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Required in the URL: names the resource that this method acts on. The resource name of the `WorkerPool`, with format `projects/{project}/locations/{location}/workerPools/{worker_pool}`. The value of `{worker_pool}` is provided by `worker_pool_id` in `CreateWorkerPool` request and the value of `{location}` is determined by the endpoint accessed. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workerPools/{workerPoolsId}`. |
-| `updateMask` | query | string (google-fieldmask) | no | Optional. A mask specifying which fields in `worker_pool` to update. In the REST URL, send each path in lowerCamelCase: `workerPool` (see Notes). |
+| `updateMask` | query | string (google-fieldmask) | no | Optional. A mask specifying which fields in `worker_pool` to update. |
 | `validateOnly` | query | boolean | no | If set, validate the request and preview the response, but do not actually post it. |
 
 ### `cloudbuild.projects.triggers.create` parameters
