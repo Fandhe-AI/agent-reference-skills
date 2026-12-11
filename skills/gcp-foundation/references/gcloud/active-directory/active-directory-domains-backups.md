@@ -190,7 +190,7 @@ NOTES
 
 ### gcloud active-directory domains backups describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`BACKUP_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`BACKUP_ID`), also in its description, for checking a resource before a change (give it the same project, location and ID as the change; Notes); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -214,7 +214,7 @@ DESCRIPTION
 
 EXAMPLES
     To display all metadata associated with an AD domain backup with the name
-    BACKUP_ID under the domain my-domain in project my-project, run:
+    BACKUP_ID under the domain my-domain in project PROJECT_ID, run:
 
         $ gcloud active-directory domains backups describe \
             projects/PROJECT_ID/locations/global/domains/my-domain.com/backups/BACKUP_ID

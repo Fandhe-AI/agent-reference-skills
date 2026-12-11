@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud billing projects describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PROJECT_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example names the existing resources with placeholders (`PROJECT_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -31,8 +31,7 @@ DESCRIPTION
 EXAMPLES
     To see detailed billing information for a project PROJECT_ID, run:
 
-        $ gcloud billing projects describe PROJECT_ID \
-            --project=PROJECT_ID
+        $ gcloud billing projects describe PROJECT_ID
 
 POSITIONAL ARGUMENTS
      PROJECT_ID
@@ -93,8 +92,7 @@ EXAMPLES
     run:
 
         $ gcloud billing projects link PROJECT_ID \
-            --billing-account=0X0X0X-0X0X0X-0X0X0X \
-            --project=PROJECT_ID
+            --billing-account=0X0X0X-0X0X0X-0X0X0X
 
 POSITIONAL ARGUMENTS
      PROJECT_ID
@@ -197,7 +195,7 @@ NOTES
 
 ### gcloud billing projects unlink
 
-Adapted (not in the official docs): in this help text, the `unlink` example names the target project with the `PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `unlink` example names the existing project with the `PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -220,8 +218,7 @@ DESCRIPTION
 EXAMPLES
     To unlink the project PROJECT_ID from its linked billing account, run:
 
-        $ gcloud billing projects unlink PROJECT_ID \
-            --project=PROJECT_ID
+        $ gcloud billing projects unlink PROJECT_ID
 
 POSITIONAL ARGUMENTS
      PROJECT_ID
@@ -358,8 +355,7 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `unlink` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`PROJECT_ID`), also in their descriptions.
-- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `link` / `unlink` examples in `gcloud help` name an existing project with a fixed ID, so a copied command could change the billing of a real project; the examples here write it as the `PROJECT_ID` placeholder, also in the descriptions. The target project of these commands is the positional `PROJECT_ID` argument (not `--project` or the `core/project` property); check it first with `gcloud billing projects describe PROJECT_ID`.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
