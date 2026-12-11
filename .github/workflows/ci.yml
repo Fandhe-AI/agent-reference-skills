@@ -14,6 +14,49 @@ concurrency:
 
 jobs:
   # --------------------------------------------------
+  # 保管 PR の変更範囲の検査（全 PR / push 共通。必須チェック）
+  # --------------------------------------------------
+  # ai-review.yml の skip-branch-prefixes で AI レビューを免除する chore/archive- の PR は、
+  # 手元のツールを tools/ 配下へ保管するだけの PR に限る。免除がブランチ名だけで決まるため、
+  # この接頭辞の PR が tools/ と lint の除外設定以外を変えていたら失敗させる。
+  # 他の PR と main への push では何もせず成功する（必須チェックとして常に結果を出すため）。
+  archive-scope:
+    name: Archive PR scope check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: chore/archive- の PR の変更パスを検査する
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_REF: ${{ github.head_ref }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          case "${HEAD_REF}" in
+            chore/archive-*) ;;
+            *) echo "chore/archive- の PR ではないため検査しない"; exit 0 ;;
+          esac
+          # 変更ファイル（rename 前のパスを含む）を全ページ取得する。取得に失敗したら失敗にする（fail-closed）
+          files="$(gh api --paginate "repos/${REPO}/pulls/${PR_NUMBER}/files" \
+            --jq '.[] | .filename, (.previous_filename // empty)')"
+          if [ -z "${files}" ]; then
+            echo "::error::変更ファイルを取得できない"; exit 1
+          fi
+          bad=0
+          while IFS= read -r f; do
+            case "${f}" in
+              tools/*|.editorconfig|.markdownlintignore) ;;
+              *) echo "::error::保管 PR が許可外のパスを変更している: ${f}"; bad=1 ;;
+            esac
+          done <<< "${files}"
+          if [ "${bad}" -ne 0 ]; then exit 1; fi
+          echo "変更はすべて tools/ と lint の除外設定の中"
+
+  # --------------------------------------------------
   # スキル構造検証（依存なし・全 PR / push 共通）
   # --------------------------------------------------
   # 各 skills/<name>/SKILL.md の frontmatter (name / description / user-invocable)、
