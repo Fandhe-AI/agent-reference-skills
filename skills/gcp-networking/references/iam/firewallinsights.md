@@ -6,13 +6,14 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/firewallinsight
 
 ## Signature / Usage
 
-Predefined roles of `firewallinsights` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `firewallinsights` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it.
 
 ### Roles
 
 #### Cloud Firewall Insights Service Agent (`roles/firewallinsights.serviceAgent`)
 
-- Gives Cloud Firewall Insights service agent permissions to retrieve Firewall, VM and route resources on user behalf. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Gives Cloud Firewall Insights service agent permissions to retrieve Firewall, VM and route resources on user behalf.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (27): `compute.backendServices.list`, `compute.firewalls.get`, `compute.firewalls.list`, `compute.forwardingRules.list`, `compute.healthChecks.list`, `compute.httpHealthChecks.list`, `compute.httpsHealthChecks.list`, `compute.instanceGroups.list`, `compute.instances.get`, `compute.instances.list`, `compute.networks.getEffectiveFirewalls`, `compute.networks.list`, `compute.projects.get`, `compute.regionTargetTcpProxies.list`, `compute.routers.list`, `compute.routes.get`, `compute.routes.list`, `compute.subnetworks.list`, `compute.targetHttpProxies.list`, `compute.targetHttpsProxies.list`, `compute.targetPools.list`, `compute.targetSslProxies.list`, `compute.targetTcpProxies.list`, `compute.targetVpnGateways.list`, `compute.urlMaps.list`, `compute.vpnGateways.list`, `compute.vpnTunnels.list`
 
 ### Example: inspect a role

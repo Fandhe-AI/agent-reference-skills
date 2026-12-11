@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/networksecurity
 
 ## Signature / Usage
 
-Predefined roles of `networksecurity` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `networksecurity` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `networksecurity.*` namespace). Roles can also include permissions of other services (for example `resourcemanager.projects.get` in `roles/networksecurity.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Roles
 
@@ -133,18 +133,21 @@ Predefined roles of `networksecurity` (role ID, description, included permission
 
 #### Network Security Authz Service Agent (`roles/networksecurity.authzServiceAgent`)
 
-- Allows the Network Security service to access dependent resources > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Allows the Network Security service to access dependent resources
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (6): `compute.forwardingRules.list`, `compute.forwardingRules.update`, `compute.globalForwardingRules.list`, `compute.globalForwardingRules.update`, `networkservices.authzExtensions.list`, `networkservices.authzExtensions.use`
 
-### Example: grant a role
+### Example: inspect a role
 
-Generated example (not in the official docs) granting the first role on this page on a whole project (the role entry on this page does not list the lowest-level resources where it can be granted; granting it on a narrower resource, where the role supports that, limits the scope):
+Generated example (not in the official docs) describing the first role on this page; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud projects add-iam-policy-binding PROJECT_ID \
-  --member="user:EMAIL_ADDRESS" \
-  --role="roles/networksecurity.admin"
+gcloud iam roles describe roles/networksecurity.admin
 ```
+
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it on the narrowest resource the role supports (this role entry does not list its lowest-level resources). To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+
+## Options / Props
 
 ### Permissions and the roles that contain them
 
