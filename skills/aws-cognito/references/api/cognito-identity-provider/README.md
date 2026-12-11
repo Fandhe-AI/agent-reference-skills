@@ -87,5 +87,51 @@
 | `GetDevice` | Given a device key, returns information about a remembered device for the current user. | [operations-2.md](operations-2.md#getdevice) |
 | `GetGroup` | Given a user pool ID and a group name, returns information about the user group. | [operations-2.md](operations-2.md#getgroup) |
 | `GetIdentityProviderByIdentifier` | Given the identifier of an identity provider (IdP), for example `examplecorp`, returns information about the user pool ... | [operations-2.md](operations-2.md#getidentityproviderbyidentifier) |
+| `GetLogDeliveryConfiguration` | Given a user pool ID, returns the logging configuration. | [operations-3.md](operations-3.md#getlogdeliveryconfiguration) |
+| `GetProvisionedLimit` | Returns the current provisioned limit for a specific API category. | [operations-3.md](operations-3.md#getprovisionedlimit) |
+| `GetSigningCertificate` | Given a user pool ID, returns the signing certificate for SAML 2.0 federation. | [operations-3.md](operations-3.md#getsigningcertificate) |
+| `GetTokensFromRefreshToken` | Given a refresh token, issues new ID, access, and optionally refresh tokens for the user who owns the submitted token. | [operations-3.md](operations-3.md#gettokensfromrefreshtoken) |
+| `GetUICustomization` | Given a user pool ID or app client, returns information about classic hosted UI branding that you applied, if any. | [operations-3.md](operations-3.md#getuicustomization) |
+| `GetUser` | Gets user attributes and and MFA settings for the currently signed-in user. | [operations-3.md](operations-3.md#getuser) |
+| `GetUserAttributeVerificationCode` | Given an attribute name, sends a user attribute verification code for the specified attribute name to the currently ... | [operations-3.md](operations-3.md#getuserattributeverificationcode) |
+| `GetUserAuthFactors` | Lists the authentication options for the currently signed-in user. | [operations-3.md](operations-3.md#getuserauthfactors) |
+| `GetUserPoolClientSessionConfiguration` | Retrieves the session configuration for a user pool app client. | [operations-3.md](operations-3.md#getuserpoolclientsessionconfiguration) |
+| `GetUserPoolMfaConfig` | Given a user pool ID, returns configuration for sign-in with WebAuthn authenticators and for multi-factor ... | [operations-3.md](operations-3.md#getuserpoolmfaconfig) |
+| `GetUserPoolSessionConfiguration` | Retrieves the session tracking configuration for a user pool, including whether session tracking is enabled and the ... | [operations-3.md](operations-3.md#getuserpoolsessionconfiguration) |
+| `GlobalSignOut` | Invalidates the identity, access, and refresh tokens that Amazon Cognito issued to a user. | [operations-3.md](operations-3.md#globalsignout) |
+| `InitiateAuth` | Declares an authentication flow and initiates sign-in for a user in the Amazon Cognito user directory. | [operations-3.md](operations-3.md#initiateauth) |
+| `InitiatePointInTimeRecovery` | Initiates a point-in-time recovery of a user pool to a time in the past that you specify. | [operations-3.md](operations-3.md#initiatepointintimerecovery) |
+| `ListCIMDPolicies` | Lists the Client ID Metadata Document (CIMD) policies in a user pool. | [operations-3.md](operations-3.md#listcimdpolicies) |
+| `ListClientMetadataURLs` | Lists the client ID metadata document URLs that Amazon Cognito has received for a Client ID Metadata Document (CIMD) ... | [operations-3.md](operations-3.md#listclientmetadataurls) |
+| `ListDevices` | Lists the devices that Amazon Cognito has registered to the currently signed-in user. | [operations-3.md](operations-3.md#listdevices) |
+| `ListGroups` | Given a user pool ID, returns user pool groups and their details. | [operations-3.md](operations-3.md#listgroups) |
+| `ListIdentityProviders` | Given a user pool ID, returns information about configured identity providers (IdPs). | [operations-3.md](operations-3.md#listidentityproviders) |
+| `ListPointInTimeRecoveries` | Lists the point-in-time recoveries of a user pool, including the active recovery and past recoveries. | [operations-3.md](operations-3.md#listpointintimerecoveries) |
+| `ListResourceServers` | Given a user pool ID, returns all resource servers and their details. | [operations-3.md](operations-3.md#listresourceservers) |
+| `ListTagsForResource` | Lists the tags that are assigned to an Amazon Cognito user pool. | [operations-3.md](operations-3.md#listtagsforresource) |
+| `ListTerms` | Returns details about all terms documents for the requested user pool. | [operations-3.md](operations-3.md#listterms) |
+| `ListUserImportJobs` | Given a user pool ID, returns user import jobs and their details. | [operations-3.md](operations-3.md#listuserimportjobs) |
+| `ListUserPoolClientSecrets` | Lists all client secrets associated with a user pool app client. | [operations-3.md](operations-3.md#listuserpoolclientsecrets) |
+| `ListUserPoolClients` | Given a user pool ID, lists app clients. | [operations-3.md](operations-3.md#listuserpoolclients) |
+| `ListUserPoolReplicas` | Lists all replicas for a user pool, including both primary and secondary replicas. | [operations-3.md](operations-3.md#listuserpoolreplicas) |
+| `ListUserPools` | Lists user pools and their details in the current Amazon Web Services account. | [operations-3.md](operations-3.md#listuserpools) |
+| `ListUserSessions` | Lists the active sessions for the currently signed-in user. | [operations-3.md](operations-3.md#listusersessions) |
+| `ListUsers` | Given a user pool ID, returns a list of users and their basic details in a user pool. | [operations-3.md](operations-3.md#listusers) |
+| `ListUsersInGroup` | Given a user pool ID and a group name, returns a list of users in the group. | [operations-3.md](operations-3.md#listusersingroup) |
+| `ListWebAuthnCredentials` | Generates a list of the currently signed-in user's registered passkey, or WebAuthn, credentials. | [operations-3.md](operations-3.md#listwebauthncredentials) |
+| `ResendConfirmationCode` | Resends the code that confirms a new account for a user who has signed up in your user pool. | [operations-3.md](operations-3.md#resendconfirmationcode) |
+| `RespondToAuthChallenge` | Some API operations in a user pool generate a challenge, like a prompt for an MFA code, for device authentication that ... | [operations-3.md](operations-3.md#respondtoauthchallenge) |
+| `RevokeToken` | Revokes all of the access tokens generated by, and at the same time as, the specified refresh token. | [operations-3.md](operations-3.md#revoketoken) |
+| `RevokeUserSession` | Revokes a specific session for the currently signed-in user. | [operations-3.md](operations-3.md#revokeusersession) |
+| `SetLogDeliveryConfiguration` | Sets up or modifies the logging configuration of a user pool. | [operations-3.md](operations-3.md#setlogdeliveryconfiguration) |
+| `SetRiskConfiguration` | Configures threat protection for a user pool or app client. | [operations-3.md](operations-3.md#setriskconfiguration) |
+| `SetUICustomization` | Configures UI branding settings for domains with the hosted UI (classic) branding version. | [operations-3.md](operations-3.md#setuicustomization) |
+| `SetUserMFAPreference` | Set the user's multi-factor authentication (MFA) method preference, including which MFA factors are activated and if ... | [operations-3.md](operations-3.md#setusermfapreference) |
+| `SetUserPoolClientSessionConfiguration` | Sets the session configuration for a user pool app client. | [operations-3.md](operations-3.md#setuserpoolclientsessionconfiguration) |
+| `SetUserPoolMfaConfig` | Sets user pool multi-factor authentication (MFA) and passkey configuration. | [operations-3.md](operations-3.md#setuserpoolmfaconfig) |
+| `SetUserPoolSessionConfiguration` | Enables or disables session tracking for a user pool, and sets the pool-wide maximum number of active token sessions ... | [operations-3.md](operations-3.md#setuserpoolsessionconfiguration) |
+| `SetUserSettings` | This action is no longer supported. | [operations-3.md](operations-3.md#setusersettings) |
+| `SignUp` | Registers a user with an app client and requests a user name, password, and user attributes in the user pool. | [operations-3.md](operations-3.md#signup) |
+| `StartPointInTimeRecovery` | Applies a point-in-time recovery to a user pool. | [operations-3.md](operations-3.md#startpointintimerecovery) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `cognito-identity-provider`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `cognito-identity-provider`. | [shapes-2.md](shapes-2.md) |

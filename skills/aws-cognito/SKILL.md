@@ -1,7 +1,7 @@
 ---
 name: aws-cognito
 description: >
-  AWS (Amazon Web Services) の Amazon Cognito user pools API (cognito-identity-provider) の operation 一部 (AdminInitiateAuth・AdminCreateUser・ConfirmSignUp・CreateUserPool・GetGroup)・データ型・エラー型 (UserPoolType・UserPoolClientType・UserType・AuthenticationResultType・ChallengeNameType・AuthFlowType・NotAuthorizedException・UsernameExistsException)。IAM アクション・cognito-identity (identity pools)・cognito-sync・ガイドは今後追加。
+  AWS (Amazon Web Services) の Amazon Cognito user pools API (cognito-identity-provider) の operation 一部 (AdminInitiateAuth・AdminCreateUser・ConfirmSignUp・CreateUserPool・GetGroup・SignUp)・データ型・エラー型 (UserPoolType・UserPoolClientType・UserType・AuthenticationResultType・ChallengeNameType・AuthFlowType・NotAuthorizedException)。IAM アクション・cognito-identity (identity pools)・cognito-sync・ガイド未収録
 user-invocable: false
 ---
 
@@ -10,8 +10,8 @@ user-invocable: false
 AWS (Amazon Web Services) の Amazon Cognito 系スキル。**現時点で収録しているのは `cognito-identity-provider`（Amazon Cognito user pools）の operation の一部とデータ型**。
 
 - 収録済み: `cognito-identity-provider` モデルのデータ型・エラー型（`shapes-1.md`・`shapes-2.md`、Smithy モデル由来）
-- 収録済み（一部）: `cognito-identity-provider` の operation のうち `operations-1.md`（part 1/4、`AddCustomAttributes`〜`CreateUserImportJob`）と `operations-2.md`（part 2/4、`CreateUserPool`〜`GetIdentityProviderByIdentifier`）。各 operation に HTTP の要求行・CLI 名・boto3 メソッド名・対応する IAM アクションの行がある
-- 未収録（今後追加）: `cognito-identity-provider` の残りの operation（part 3〜4）、`cognito-identity`（identity pools / Federated Identities）、`cognito-sync`、IAM アクション一覧（`references/iam-actions/`）、Amazon Cognito Developer Guide の手書きガイド
+- 収録済み（一部）: `cognito-identity-provider` の operation のうち `operations-1.md`（part 1/4、`AddCustomAttributes`〜`CreateUserImportJob`）、`operations-2.md`（part 2/4、`CreateUserPool`〜`GetIdentityProviderByIdentifier`）、`operations-3.md`（part 3/4、`GetLogDeliveryConfiguration`〜`StartPointInTimeRecovery`）。各 operation に HTTP の要求行・CLI 名・boto3 メソッド名・対応する IAM アクションの行がある
+- 未収録（今後追加）: `cognito-identity-provider` の残りの operation（part 4）、`cognito-identity`（identity pools / Federated Identities）、`cognito-sync`、IAM アクション一覧（`references/iam-actions/`）、Amazon Cognito Developer Guide の手書きガイド
 
 参照本文は英語（Smithy モデルからの生成物）。
 
@@ -28,6 +28,7 @@ skills/aws-cognito/
         README.md                 # operation（一部）・データ型
         operations-1.md           # operation（part 1/4）
         operations-2.md           # operation（part 2/4）
+        operations-3.md           # operation（part 3/4）
         shapes-1.md               # データ型・エラー型（part 1/2）
         shapes-2.md               # データ型・エラー型（part 2/2）
 ```
@@ -45,14 +46,14 @@ skills/aws-cognito/
 補足:
 
 - データ型・エラー型 → `references/api/cognito-identity-provider/README.md` から `shapes-1.md` / `shapes-2.md` へ。型は `### <型名>` 見出しで引ける
-- operation → 同 README で名前を探して `operations-1.md` / `operations-2.md` を開く。operation 名の見出しで引ける。part 3/4 以降はまだ収録していない
+- operation → 同 README で名前を探して `operations-1.md` / `operations-2.md` / `operations-3.md` を開く。operation 名の見出しで引ける。part 4/4 はまだ収録していない
 
 ## タスク → カテゴリ マッピング
 
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
 | 収録済みのモデルから目的のものを探したい | api | [references/api/README.md](references/api/README.md) |
-| user pool の operation（ユーザー管理 `AdminCreateUser`、サインイン `AdminInitiateAuth`、サインアップ確認 `ConfirmSignUp`、user pool 作成 `CreateUserPool`、パスワードリセット `ForgotPassword` 等）と、app client・ユーザー・認証結果・チャレンジ・認証フローのデータ型、エラー型（構造体・列挙型）を知りたい | api (cognito-identity-provider) | [references/api/cognito-identity-provider/README.md](references/api/cognito-identity-provider/README.md) |
+| user pool の operation（ユーザー管理 `AdminCreateUser`、サインイン `AdminInitiateAuth`、サインアップ確認 `ConfirmSignUp`、user pool 作成 `CreateUserPool`、パスワードリセット `ForgotPassword`、サインアップ `SignUp`、ユーザー一覧 `ListUsers`、トークン取り消し `RevokeToken` 等）と、app client・ユーザー・認証結果・チャレンジ・認証フローのデータ型、エラー型（構造体・列挙型）を知りたい | api (cognito-identity-provider) | [references/api/cognito-identity-provider/README.md](references/api/cognito-identity-provider/README.md) |
 
 ## 他スキルとの使い分け
 
