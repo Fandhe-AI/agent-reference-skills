@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud billing accounts add-iam-policy-binding
 
-Adapted (not in the official docs): in this help text, the email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -31,7 +31,8 @@ EXAMPLES
 
         $ gcloud billing accounts add-iam-policy-binding \
             123456-789876-543210 --member='user:someone@example.com' \
-            --role='roles/billing.admin'
+            --role='roles/billing.admin' \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Account resource - Name of the Cloud Billing account for which to add the
@@ -88,6 +89,8 @@ NOTES
 
 ### gcloud billing accounts describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud billing accounts describe - show metadata for a billing account
@@ -106,7 +109,8 @@ DESCRIPTION
 EXAMPLES
     To see details for billing account 0X0X0X-0X0X0X-0X0X0X, run:
 
-        $ gcloud billing accounts describe 0X0X0X-0X0X0X-0X0X0X
+        $ gcloud billing accounts describe 0X0X0X-0X0X0X-0X0X0X \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      ACCOUNT_ID
@@ -136,7 +140,7 @@ NOTES
 
 ### gcloud billing accounts get-iam-policy
 
-Adapted (not in the official docs): in this help text, the `get-iam-policy` example names the existing resources with placeholders (`ACCOUNT_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the `get-iam-policy` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ACCOUNT_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -159,7 +163,8 @@ DESCRIPTION
 EXAMPLES
     To print the IAM policy for a given Cloud Billing account, run:
 
-        $ gcloud billing accounts get-iam-policy ACCOUNT_ID
+        $ gcloud billing accounts get-iam-policy ACCOUNT_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Account resource - The Cloud Billing account for which to display the IAM
@@ -294,7 +299,7 @@ NOTES
 
 ### gcloud billing accounts remove-iam-policy-binding
 
-Adapted (not in the official docs): in this help text, the email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -315,7 +320,8 @@ EXAMPLES
 
         $ gcloud billing accounts remove-iam-policy-binding \
             123456-789876-543210 --member='user:someone@example.com' \
-            --role='roles/billing.admin'
+            --role='roles/billing.admin' \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Account resource - Name of the Cloud Billing account for which to remove
@@ -433,6 +439,13 @@ NOTES
         $ gcloud alpha billing accounts set-iam-policy
 
         $ gcloud beta billing accounts set-iam-policy
+```
+
+Adapted (not in the official docs): read-only example in place of the removed `set-iam-policy` example; it shows the current IAM policy of the same resource and changes nothing (see Notes).
+
+```bash
+gcloud billing accounts get-iam-policy 123456-789876-543210 \
+    --project=PROJECT_ID
 ```
 
 ### gcloud beta billing accounts add-iam-policy-binding
@@ -556,7 +569,7 @@ SYNOPSIS
 
 ### gcloud alpha billing accounts projects describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the existing resources with placeholders (`PROJECT_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PROJECT_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -570,7 +583,8 @@ SYNOPSIS
 EXAMPLES
     To see detailed billing information for a project PROJECT_ID, run:
 
-        $ gcloud alpha billing accounts projects describe PROJECT_ID
+        $ gcloud alpha billing accounts projects describe PROJECT_ID \
+            --project=PROJECT_ID
 ```
 
 ### gcloud alpha billing accounts projects link
@@ -592,7 +606,8 @@ EXAMPLES
     run:
 
         $ gcloud alpha billing accounts projects link PROJECT_ID \
-            --billing-account=0X0X0X-0X0X0X-0X0X0X
+            --billing-account=0X0X0X-0X0X0X-0X0X0X \
+            --project=PROJECT_ID
 ```
 
 ### gcloud alpha billing accounts projects list
@@ -616,7 +631,7 @@ EXAMPLES
 
 ### gcloud alpha billing accounts projects unlink
 
-Adapted (not in the official docs): in this help text, the `unlink` example names the existing project with the `PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `unlink` example names the target project with the `PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -630,7 +645,8 @@ SYNOPSIS
 EXAMPLES
     To unlink the project PROJECT_ID from its linked billing account, run:
 
-        $ gcloud alpha billing accounts projects unlink PROJECT_ID
+        $ gcloud alpha billing accounts projects unlink PROJECT_ID \
+            --project=PROJECT_ID
 ```
 
 ### gcloud alpha billing accounts remove-iam-policy-binding
@@ -695,9 +711,12 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`.
-- Corrected from the official docs (placeholders in the `get-iam-policy` example and in the `alpha billing accounts projects describe` / `link` / `unlink` examples): those examples in `gcloud help` name existing resources with fixed IDs, so a copied command could read or change a real account or project; the examples here write them as the `ACCOUNT_ID` / `PROJECT_ID` placeholders, also in the descriptions. The target project of `link` / `unlink` is the positional `PROJECT_ID` argument (not `--project` or the `core/project` property); check it first with `gcloud billing projects describe PROJECT_ID`. Billing-account IAM commands take the billing account as their `ACCOUNT` argument (a billing account is not scoped by `--project`), so replace the account ID in the examples with yours.
+- Corrected from the official docs (IAM policy examples): the `add-iam-policy-binding` / `remove-iam-policy-binding` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and a same-named resource in another project could get the binding changed; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
+- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. The read-only `get-iam-policy` example after the help text shows the current policy of the same resource.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `unlink` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`PROJECT_ID`), also in their descriptions.
+- Corrected from the official docs (IAM policy examples): the `get-iam-policy` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
 - Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `test-user@gmail.com`, `test123@example.domain.com`, `domain:example.domain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `test-user@example.com` for `test-user@gmail.com`, `SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com` for `test123@example.domain.com`, `domain:example.com` for `domain:example.domain.com`.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` / `get-iam-policy` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the examples and flag descriptions marked Adapted (see the Corrected and Removed lines above).
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
 - Deprecated alpha / beta commands (the 593.0.0 help marks them `(DEPRECATED)` at the start of the DESCRIPTION, which this page leaves out for alpha and beta commands; quoted verbatim): `gcloud alpha billing accounts projects describe`: "The gcloud alpha billing accounts projects group has been moved to gcloud billing projects. Please use the new, shorter commands instead."; `gcloud alpha billing accounts projects link`: "The gcloud alpha billing accounts projects group has been moved to gcloud billing projects. Please use the new, shorter commands instead."; `gcloud alpha billing accounts projects list`: "List all active projects associated with the specified billing account."; `gcloud alpha billing accounts projects unlink`: "The gcloud alpha billing accounts projects group has been moved to gcloud billing projects. Please use the new, shorter commands instead.". Do not start new work with them; use the command that the quote names, where it names one.
