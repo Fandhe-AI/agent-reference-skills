@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud managed-kafka topics create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud managed-kafka topics create - create a Managed Service for Apache
@@ -29,7 +31,8 @@ EXAMPLES
     the following:
 
         $ gcloud managed-kafka topics create mytopic --cluster=mycluster \
-            --location=us-central1 --partitions=1 --replication-factor=3
+            --location=us-central1 --partitions=1 --replication-factor=3 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Topic resource - Identifies the name of the topic that this command
@@ -115,6 +118,8 @@ NOTES
 
 ### gcloud managed-kafka topics delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud managed-kafka topics delete - delete a Managed Service for Apache
@@ -132,7 +137,8 @@ EXAMPLES
     the following:
 
         $ gcloud managed-kafka topics delete mytopic --cluster=mycluster \
-            --location=us-central1
+            --location=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Topic resource - Identifies the topic for deletion. The arguments in this
@@ -199,6 +205,8 @@ NOTES
 
 ### gcloud managed-kafka topics describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud managed-kafka topics describe - describe a Managed Service for
@@ -216,7 +224,8 @@ EXAMPLES
     run the following:
 
         $ gcloud managed-kafka topics describe mytopic --cluster=mycluster \
-            --location=us-central1
+            --location=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Topic resource - The describe command displays properties of the topic
@@ -386,6 +395,8 @@ NOTES
 
 ### gcloud managed-kafka topics update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud managed-kafka topics update - update a Managed Service for Apache
@@ -405,7 +416,8 @@ EXAMPLES
     named mycluster located in us-central1, run the following:
 
         $ gcloud managed-kafka topics update mytopic --cluster=mycluster \
-            --location=us-central1 --partitions=3
+            --location=us-central1 --partitions=3 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Topic resource - Identifies the topic to be updated. The arguments in this
@@ -622,10 +634,42 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud managed-kafka topics create` | `TOPIC` | POSITIONAL ARGUMENTS | ID of the topic or fully qualified identifier for the topic. |
+| `gcloud managed-kafka topics create` | `--cluster=CLUSTER` | POSITIONAL ARGUMENTS | The cluster name. |
+| `gcloud managed-kafka topics create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | ID of the location of the Managed Service for Apache Kafka resource. |
+| `gcloud managed-kafka topics create` | `--partitions=PARTITIONS` | REQUIRED FLAGS | The number of partitions in a topic. |
+| `gcloud managed-kafka topics create` | `--replication-factor=REPLICATION_FACTOR` | REQUIRED FLAGS | The number of replicas of each partition. |
+| `gcloud managed-kafka topics create` | `--configs=[KEY=VALUE,...]` | OPTIONAL FLAGS | Configuration for the topic that are overridden from the cluster defaults. |
+| `gcloud managed-kafka topics delete` | `TOPIC` | POSITIONAL ARGUMENTS | ID of the topic or fully qualified identifier for the topic. |
+| `gcloud managed-kafka topics delete` | `--cluster=CLUSTER` | POSITIONAL ARGUMENTS | The cluster name. |
+| `gcloud managed-kafka topics delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | ID of the location of the Managed Service for Apache Kafka resource. |
+| `gcloud managed-kafka topics describe` | `TOPIC` | POSITIONAL ARGUMENTS | ID of the topic or fully qualified identifier for the topic. |
+| `gcloud managed-kafka topics describe` | `--cluster=CLUSTER` | POSITIONAL ARGUMENTS | The cluster name. |
+| `gcloud managed-kafka topics describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | ID of the location of the Managed Service for Apache Kafka resource. |
+| `gcloud managed-kafka topics list` | `CLUSTER` | POSITIONAL ARGUMENTS | ID of the cluster or fully qualified identifier for the cluster. |
+| `gcloud managed-kafka topics list` | `--location=LOCATION` | POSITIONAL ARGUMENTS | ID of the location of the Managed Service for Apache Kafka resource. |
+| `gcloud managed-kafka topics list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud managed-kafka topics list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud managed-kafka topics list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud managed-kafka topics list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud managed-kafka topics update` | `TOPIC` | POSITIONAL ARGUMENTS | ID of the topic or fully qualified identifier for the topic. |
+| `gcloud managed-kafka topics update` | `--cluster=CLUSTER` | POSITIONAL ARGUMENTS | The cluster name. |
+| `gcloud managed-kafka topics update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | ID of the location of the Managed Service for Apache Kafka resource. |
+| `gcloud managed-kafka topics update` | `--partitions=PARTITIONS` | REQUIRED FLAGS | The number of partitions in a topic. |
+| `gcloud managed-kafka topics update` | `--clear-configs` | REQUIRED FLAGS | Remove all the configurations for the topic. |
+| `gcloud managed-kafka topics update` | `--configs=[KEY=VALUE,...]` | REQUIRED FLAGS | Configuration for the topic that are overridden from the cluster defaults. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/managed-kafka/topics (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
