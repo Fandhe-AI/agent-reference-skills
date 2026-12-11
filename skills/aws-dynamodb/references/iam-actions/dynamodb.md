@@ -12,7 +12,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction
 
 ```json
 {
-  "Version":"2012-10-17",		 	 	 
+  "Version":"2012-10-17",
   "Statement": {
     "Effect": "Allow",
     "Action": "dynamodb:*",
