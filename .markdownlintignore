@@ -4,3 +4,5 @@ _/
 .claude/skills/
 .agents/skills/
 node_modules/
+# _/tools/azure/ の無加工スナップショット（イシュー #2280）。保管したメモは書き換えない
+tools/azure/

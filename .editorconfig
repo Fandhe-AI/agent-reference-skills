@@ -27,3 +27,10 @@ indent_size = unset
 [{Makefile,makefile,GNUmakefile,*.mk}]
 indent_style = tab
 indent_size = unset
+
+# tools/azure/ は _/tools/azure/ の作業ツールを無加工で保管したスナップショット（イシュー #2280）。
+# TSV の空の末尾列（行末のタブ）と Python の継続行インデントをそのまま保持するため検査しない
+[tools/azure/**]
+trim_trailing_whitespace = false
+indent_style = unset
+indent_size = unset
