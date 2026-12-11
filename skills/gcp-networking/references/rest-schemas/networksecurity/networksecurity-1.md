@@ -1937,6 +1937,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - Deprecated: `InterceptEndpointGroupAssociation.locationsDetails` (v1, v1beta1) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `MirroringDeploymentGroup.nestedDeployments` (v1, v1beta1) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `MirroringEndpointGroupAssociation.locationsDetails` (v1, v1beta1) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
+- Added to the Discovery description: the `nextPageToken` rows of the `List*Response` types end with the sentence "In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name)."; this sentence is not in the Discovery document, whose text stops before it and says only to call the method again using `next_page_token` as `page_token`. It restates the `pageToken` query parameter that the list methods define in the same Discovery document.
 - Source: https://networksecurity.googleapis.com/$discovery/rest?version=v1, https://networksecurity.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
 
 ## Related
