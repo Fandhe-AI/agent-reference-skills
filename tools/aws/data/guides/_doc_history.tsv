@@ -1,0 +1,25 @@
+guide_base	doc_history_url	http	content_type	latest_date	retrieved
+https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/	https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/doc-history.md	200	text/markdown; charset=utf-8	2026-11-25	2026-12-02
+https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/	https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/doc-history.md	200	text/markdown; charset=utf-8	2026-11-29	2026-12-02
+https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/	https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/WhatsNew.md	200	text/markdown; charset=utf-8	2026-11-19	2026-12-02
+https://docs.aws.amazon.com/AmazonS3/latest/developerguide/	https://docs.aws.amazon.com/AmazonS3/latest/developerguide/DocHistory.md	200	text/markdown; charset=utf-8	2026-06-15	2026-12-02
+https://docs.aws.amazon.com/AmazonS3/latest/userguide/	https://docs.aws.amazon.com/AmazonS3/latest/userguide/WhatsNew.md	200	text/markdown; charset=utf-8	2026-11-29	2026-12-02
+https://docs.aws.amazon.com/IAM/latest/UserGuide/	https://docs.aws.amazon.com/IAM/latest/UserGuide/document-history.md	200	text/markdown; charset=utf-8	2026-12-01	2026-12-02
+https://docs.aws.amazon.com/amazon-s3-encryption-client/latest/developerguide/	https://docs.aws.amazon.com/amazon-s3-encryption-client/latest/developerguide/doc-history.md	200	text/markdown; charset=utf-8	2026-04-07	2026-12-02
+https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/	https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DocumentHistory.md	200	text/markdown; charset=utf-8	2026-11-20	2026-12-02
+https://docs.aws.amazon.com/cdk/blocks/devguide/	https://docs.aws.amazon.com/cdk/blocks/devguide/doc-history.md	404	text/html		2026-12-02
+https://docs.aws.amazon.com/cdk/v2/guide/	https://docs.aws.amazon.com/cdk/v2/guide/doc-history.md	200	text/markdown; charset=utf-8	2026-10-10	2026-12-02
+https://docs.aws.amazon.com/cfn-guard/latest/ug/	https://docs.aws.amazon.com/cfn-guard/latest/ug/doc-history.md	200	text/markdown; charset=utf-8	2025-07-30	2026-12-02
+https://docs.aws.amazon.com/cli/latest/userguide/	https://docs.aws.amazon.com/cli/latest/userguide/document-history.md	200	text/markdown; charset=utf-8	2025-03-20	2026-12-02
+https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/	https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/doc-history.md	200	text/markdown; charset=utf-8	2025-12-16	2026-12-02
+https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/	https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/doc-history.md	200	text/markdown; charset=utf-8	2026-11-29	2026-12-02
+https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/	https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/doc-history.md	200	text/markdown; charset=utf-8	2023-12-08	2026-12-02
+https://docs.aws.amazon.com/lambda/latest/dg/	https://docs.aws.amazon.com/lambda/latest/dg/lambda-releases.md	200	text/markdown; charset=utf-8	2026-11-20	2026-12-02
+https://docs.aws.amazon.com/organizations/latest/userguide/	https://docs.aws.amazon.com/organizations/latest/userguide/document-history.md	200	text/markdown; charset=utf-8	2026-09-25	2026-12-02
+https://docs.aws.amazon.com/rolesanywhere/latest/userguide/	https://docs.aws.amazon.com/rolesanywhere/latest/userguide/doc-history.md	200	text/markdown; charset=utf-8	2026-11-04	2026-12-02
+https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/	https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/doc-history.md	200	text/markdown; charset=utf-8	2025-04-10	2026-12-02
+https://docs.aws.amazon.com/sdk-for-rust/latest/dg/	https://docs.aws.amazon.com/sdk-for-rust/latest/dg/document-history.md	200	text/markdown; charset=utf-8	2026-11-10	2026-12-02
+https://docs.aws.amazon.com/sdkref/latest/guide/	https://docs.aws.amazon.com/sdkref/latest/guide/doc-history.md	200	text/markdown; charset=utf-8	2026-08-14	2026-12-02
+https://docs.aws.amazon.com/signin/latest/userguide/	https://docs.aws.amazon.com/signin/latest/userguide/signin-doc-history.md	200	text/markdown; charset=utf-8	2026-11-10	2026-12-02
+https://docs.aws.amazon.com/singlesignon/latest/developerguide/	https://docs.aws.amazon.com/singlesignon/latest/developerguide/document-history.md	200	text/markdown; charset=utf-8	2024-02-07	2026-12-02
+https://docs.aws.amazon.com/singlesignon/latest/userguide/	https://docs.aws.amazon.com/singlesignon/latest/userguide/doc-history.md	200	text/markdown; charset=utf-8	2026-11-13	2026-12-02
