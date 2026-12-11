@@ -14,15 +14,13 @@ Before you can load data from a DynamoDB table, you must first create an Amazon 
 
 - DynamoDB data types do not correspond directly with those of Amazon Redshift. You need to make sure that each column in the Amazon Redshift table is of the correct data type and size to accommodate the data from DynamoDB.
 
-Here is an example COPY command from Amazon Redshift SQL:
+Snippet taken from https://docs.aws.amazon.com/redshift/latest/dg/t_Loading-data-from-dynamodb.html
 
+```sql
+COPY favoritemovies FROM 'dynamodb://my-favorite-movies-table'
+IAM_ROLE 'arn:aws:iam::0123456789012:role/MyRedshiftRole'
+READRATIO 50;
 ```
-copy favoritemovies from 'dynamodb://my-favorite-movies-table'
-credentials 'aws_access_key_id=<Your-Access-Key-ID>;aws_secret_access_key=<Your-Secret-Access-Key>'
-readratio 50;
-```
-
-In this example, the source table in DynamoDB is `my-favorite-movies-table`. The target table in Amazon Redshift is `favoritemovies`. The `readratio 50` clause regulates the percentage of provisioned throughput that is consumed; in this case, the COPY command will use no more than 50 percent of the read capacity units provisioned for `my-favorite-movies-table`. We highly recommend setting this ratio to a value less than the average unused provisioned throughput.
 
 For detailed instructions on loading data from DynamoDB into Amazon Redshift, refer to the following sections in the [*Amazon Redshift Database Developer Guide*](https://docs.aws.amazon.com/redshift/latest/dg/):
 
@@ -33,10 +31,10 @@ For detailed instructions on loading data from DynamoDB into Amazon Redshift, re
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/RedshiftforDynamoDB-copy-data.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/RedshiftforDynamoDB-copy-data.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- The `credentials` value in the COPY example (`<Your-Access-Key-ID>`, `<Your-Secret-Access-Key>`) is the page's own placeholder. Never write real access keys into a command or script; the source links to the Amazon Redshift documentation for the COPY command and its authorization options.
 - Omitted: the source's list item on table names ("DynamoDB table names can contain up to 255 characters, ... cannot conflict with any Amazon Redshift reserved words."), because its statement that Amazon Redshift table names "cannot contain dots or dashes and are not case-sensitive" conflicts with the Amazon Redshift Database Developer Guide (https://docs.aws.amazon.com/redshift/latest/dg/r_names.html, retrieved 2026-12-09), which states that a delimited identifier "can contain any standard UTF-8 printable characters other than the double quotation mark itself".
 - Omitted: the source's list item on NULL ("DynamoDB does not support the SQL concept of NULL. ... treating them either as NULLs or as empty fields."), because https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.NamingRulesDataTypes.html (retrieved 2026-12-09) states "The scalar types are number, string, binary, Boolean, and null."
-- A COPY from a DynamoDB table consumes that table's read capacity (stated in the source); `readratio` limits the share of provisioned read capacity used.
+- Omitted: the source's example COPY command and the paragraph that explains it ("Here is an example COPY command from Amazon Redshift SQL:" ... "In this example, the source table in DynamoDB is `my-favorite-movies-table`. ..."), because the command passes an access key ID and secret access key in its `credentials` clause; https://docs.aws.amazon.com/redshift/latest/dg/copy-usage_notes-access-permissions.html (retrieved 2026-12-11): "To safeguard your AWS credentials and sensitive data, we strongly recommend using role-based authentication."
+- Snippet taken from https://docs.aws.amazon.com/redshift/latest/dg/t_Loading-data-from-dynamodb.html (Markdown twin https://docs.aws.amazon.com/redshift/latest/dg/t_Loading-data-from-dynamodb.md, retrieved 2026-12-11): the Amazon Redshift Database Developer Guide page that the source links to as "Loading data from a DynamoDB table"; the trailing spaces at the end of its first two lines are not copied.
 
 ## Related
 
