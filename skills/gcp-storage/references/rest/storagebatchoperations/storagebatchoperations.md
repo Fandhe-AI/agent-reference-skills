@@ -28,7 +28,7 @@ Base URL: `https://storagebatchoperations.googleapis.com`. Methods are listed by
 
 - Versions: v1
 - `GET https://storagebatchoperations.googleapis.com/v1/{+parent}/bucketOperations`
-- Lists BucketOperations in the parent `projects/{projectsId}/locations/{locationsId}/jobs/{jobsId}`. (Corrected from the Discovery document; the original description is quoted in Notes.)
+- Lists BucketOperations in the parent `projects/{projectsId}/locations/{locationsId}/jobs/{jobsId}` and job. (Corrected from the Discovery document; the original description is quoted in Notes.)
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListBucketOperationsResponse`
 
