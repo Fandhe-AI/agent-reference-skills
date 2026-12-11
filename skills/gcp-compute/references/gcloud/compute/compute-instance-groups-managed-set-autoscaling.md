@@ -310,6 +310,13 @@ NOTES
         $ gcloud beta compute instance-groups managed set-autoscaling
 ```
 
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud compute instance-groups managed set-autoscaling NAME_ID \
+    --max-num-replicas=MAX_NUM_REPLICAS
+```
+
 ### gcloud beta compute instance-groups managed set-autoscaling
 
 ```text
@@ -387,11 +394,46 @@ SYNOPSIS
           --schedule-time-zone=TIME_ZONE] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute instance-groups managed set-autoscaling` | `NAME` | POSITIONAL ARGUMENTS | Name of the managed instance group to operate on. |
+| `gcloud compute instance-groups managed set-autoscaling` | `--max-num-replicas=MAX_NUM_REPLICAS` | REQUIRED FLAGS | Maximum number of replicas Autoscaler can set. |
+| `gcloud compute instance-groups managed set-autoscaling` | `--cool-down-period=COOL_DOWN_PERIOD` | OPTIONAL FLAGS | The number of seconds that your application takes to initialize on a VM instance. |
+| `gcloud compute instance-groups managed set-autoscaling` | `--cpu-utilization-predictive-method=CPU_UTILIZATION_PREDICTIVE_METHOD` | OPTIONAL FLAGS | Indicates whether to use a predictive algorithm when scaling based on CPU. |
+| `gcloud compute instance-groups managed set-autoscaling` | `--custom-metric-utilization=[metric=METRIC],[utilization-target=UTILIZATION-TARGET],[utilization-target-type=UTILIZATION-TARGET-TYPE]` | OPTIONAL FLAGS | Adds a target metric value for the Autoscaler to use. |
+| `gcloud compute instance-groups managed set-autoscaling` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Notes about Autoscaler. |
+| `gcloud compute instance-groups managed set-autoscaling` | `--min-num-replicas=MIN_NUM_REPLICAS` | OPTIONAL FLAGS | Minimum number of replicas Autoscaler can set. |
+| `gcloud compute instance-groups managed set-autoscaling` | `--mode=MODE` | OPTIONAL FLAGS | Set the mode of an autoscaler for a managed instance group. |
+| `gcloud compute instance-groups managed set-autoscaling` | `--remove-stackdriver-metric=METRIC` | OPTIONAL FLAGS | Stackdriver metric to remove from autoscaling configuration. |
+| `gcloud compute instance-groups managed set-autoscaling` | `--scale-based-on-cpu` | OPTIONAL FLAGS | Autoscaler will be based on CPU utilization. |
+| `gcloud compute instance-groups managed set-autoscaling` | `--scale-based-on-load-balancing` | OPTIONAL FLAGS | Use autoscaling based on load balancing utilization. |
+| `gcloud compute instance-groups managed set-autoscaling` | `--scale-in-control=[max-scaled-in-replicas=MAX-SCALED-IN-REPLICAS],[max-scaled-in-replicas-percent=MAX-SCALED-IN-REPLICAS-PERCENT],[time-window=TIME-WINDOW]` | OPTIONAL FLAGS | Configuration that allows slower scale in so that even if Autoscaler recommends an abrupt scale in of a managed instance group, it will be throttled as specified by the parameters. |
+| `gcloud compute instance-groups managed set-autoscaling` | `--set-schedule=SCHEDULE_NAME` | OPTIONAL FLAGS | Unique name for the scaling schedule. |
+| `gcloud compute instance-groups managed set-autoscaling` | `--stabilization-period=STABILIZATION_PERIOD` | OPTIONAL FLAGS | The number of seconds that the autoscaler waits for load stabilization before making scale-in decisions. |
+| `gcloud compute instance-groups managed set-autoscaling` | `--stackdriver-metric-filter=FILTER` | OPTIONAL FLAGS | Expression for filtering samples used to autoscale, see https://cloud.google.com/monitoring/api/v3/filters. |
+| `gcloud compute instance-groups managed set-autoscaling` | `--stackdriver-metric-single-instance-assignment=ASSIGNMENT` | OPTIONAL FLAGS | Value that indicates the amount of work that each instance is expected to handle. |
+| `gcloud compute instance-groups managed set-autoscaling` | `--stackdriver-metric-utilization-target=TARGET` | OPTIONAL FLAGS | Value of the metric Autoscaler aims to maintain. |
+| `gcloud compute instance-groups managed set-autoscaling` | `--stackdriver-metric-utilization-target-type=TARGET_TYPE` | OPTIONAL FLAGS | Value of the metric Autoscaler aims to maintain. |
+| `gcloud compute instance-groups managed set-autoscaling` | `--target-cpu-utilization=TARGET_CPU_UTILIZATION` | OPTIONAL FLAGS | Autoscaler aims to maintain CPU utilization at target level (0.0 to 1.0). |
+| `gcloud compute instance-groups managed set-autoscaling` | `--target-load-balancing-utilization=TARGET_LOAD_BALANCING_UTILIZATION` | OPTIONAL FLAGS | Autoscaler aims to maintain the load balancing utilization level (greater than 0.0). |
+| `gcloud compute instance-groups managed set-autoscaling` | `--update-stackdriver-metric=METRIC` | OPTIONAL FLAGS | Stackdriver metric to use as an input for autoscaling. |
+| `gcloud compute instance-groups managed set-autoscaling` | `--region=REGION` | OPTIONAL FLAGS | Region of the managed instance group to operate on. |
+| `gcloud compute instance-groups managed set-autoscaling` | `--zone=ZONE` | OPTIONAL FLAGS | Zone of the managed instance group to operate on. |
+| `gcloud compute instance-groups managed set-autoscaling` | `--schedule-cron=CRON_EXPRESSION` | OPTIONAL FLAGS | Start time of the scaling schedule in cron format. |
+| `gcloud compute instance-groups managed set-autoscaling` | `--schedule-description=DESCRIPTION` | OPTIONAL FLAGS | A verbose description of the scaling schedule. |
+| `gcloud compute instance-groups managed set-autoscaling` | `--schedule-duration-sec=DURATION` | OPTIONAL FLAGS | How long should the scaling schedule be active, measured in seconds. |
+| `gcloud compute instance-groups managed set-autoscaling` | `--schedule-min-required-replicas=MIN_REQUIRED_REPLICAS` | OPTIONAL FLAGS | How many VMs the autoscaler should provision for the duration of this scaling schedule. |
+| `gcloud compute instance-groups managed set-autoscaling` | `--schedule-time-zone=TIME_ZONE` | OPTIONAL FLAGS | Name of the timezone that the scaling schedule's start time is in. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Adapted from the official docs: the help of `gcloud compute instance-groups managed set-autoscaling` has no EXAMPLES in any release track on this page; this page adds a minimal example after its help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values); optional arguments are left out. Before running `gcloud compute instance-groups managed set-autoscaling`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute instance-groups managed set-autoscaling --mode only-up`: "Value only-up is deprecated. Use --mode only-scale-out instead.".
 - Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/instance-groups/managed/set-autoscaling (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
