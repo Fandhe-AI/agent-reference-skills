@@ -357,7 +357,7 @@ NOTES
 
 ### gcloud alloydb clusters create-secondary
 
-Adapted (not in the official docs): in this help text, the `create-secondary` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create-secondary` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`, `PRIMARY_CLUSTER_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -390,7 +390,7 @@ EXAMPLES
 
         $ gcloud alloydb clusters create-secondary CLUSTER_ID \
             --region=us-central1 \
-            --primary-cluster=projects/12345/locations/us-central1/clusters/cluster1 \
+            --primary-cluster=projects/PROJECT_ID/locations/us-central1/clusters/PRIMARY_CLUSTER_ID \
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
@@ -1563,7 +1563,7 @@ NOTES
 | `gcloud alloydb clusters export` | `--schema-only` | REQUIRED FLAGS | Export only schema of the database. |
 | `gcloud alloydb clusters export` | `--tables=TABLES` | REQUIRED FLAGS | Comma-separated list of table names which need to be exported. |
 | `gcloud alloydb clusters export` | `--clean-target-objects` | REQUIRED FLAGS | If true, output commands to DROP all the dumped database objects prior to outputting the commands for creating them. |
-| `gcloud alloydb clusters export` | `--if-exist-target-objects` | REQUIRED FLAGS | If true, use DROP ... |
+| `gcloud alloydb clusters export` | `--if-exist-target-objects` | REQUIRED FLAGS | If true, use DROP ... IF EXISTS commands to check for the object's existence before dropping it in clean_target_objects mode. |
 | `gcloud alloydb clusters export` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
 | `gcloud alloydb clusters import` | `CLUSTER` | POSITIONAL ARGUMENTS | AlloyDB cluster ID |
 | `gcloud alloydb clusters import` | `--gcs-uri=GCS_URI` | REQUIRED FLAGS | Path to the Google Cloud Storage file from which import has to be done. |
@@ -1636,7 +1636,7 @@ NOTES
 - Corrected from the official docs: the value examples in the `--network` flag descriptions name a fixed project (such as `fake-project`) and fixed numeric IDs in full resource names; this page writes the placeholders `PROJECT_ID` there (Adapted). Replace them with your values.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `import` example ends with a stray double quote after `--user=my-user`, which opens a quoted string that is never closed (the shell waits for more input); the runnable form removes it.
-- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `migrate-cloud-sql` example passes `--cloud-sql-backup-id=my-cloud-sql-backup-id`, but gcloud 593.0.0 parses the flag as an integer ("invalid int value"), and it omits `--password`, which the SYNOPSIS and REQUIRED FLAGS list as required ("argument --password: Must be specified"); the runnable form passes the numeric sample ID `1234567890` (use the ID of the Cloud SQL backup) and `--password=PASSWORD` (the initial `postgres` user password).
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `migrate-cloud-sql` example passes `--cloud-sql-backup-id=my-cloud-sql-backup-id`, but gcloud 593.0.0 parses the flag as an integer ("invalid int value"), and it omits `--password`, which the SYNOPSIS and REQUIRED FLAGS list as required ("argument --password: Must be specified"); the runnable form passes the placeholder `CLOUD_SQL_BACKUP_ID` (replace it with the numeric ID of the Cloud SQL backup) and `--password=PASSWORD` (the initial `postgres` user password).
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
