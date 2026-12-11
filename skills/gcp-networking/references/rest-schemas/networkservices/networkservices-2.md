@@ -236,32 +236,6 @@ version: 3
 - Details of a `WasmPluginVersion` resource to be inlined in the `WasmPlugin` resource.
 - Version: v1 (same fields in v1beta1)
 
-### Shape of `Policy`
-
-Generated from the Discovery schema (not in the official docs); values show each field type, and the JSON shows the shape only (not a request to send as is):
-
-```json
-{
-  "auditConfigs": "array<AuditConfig>",
-  "bindings": "array<Binding>",
-  "etag": "string (byte)",
-  "version": "integer (int32)"
-}
-```
-
-### Example `Policy` value
-
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
-
-```json
-{
-  "auditConfigs": [],
-  "bindings": [],
-  "etag": "",
-  "version": 0
-}
-```
-
 ## Options / Props
 
 ### `Policy` fields
