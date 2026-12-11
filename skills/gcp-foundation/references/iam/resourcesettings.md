@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/resourcesetting
 
 ## Signature / Usage
 
-Predefined roles of `resourcesettings` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `resourcesettings` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `resourcesettings.*` namespace).
 
 ### Roles
 
@@ -20,15 +20,17 @@ Predefined roles of `resourcesettings` (role ID, description, included permissio
 - Provides capabilities to view Resource Settings and Resource Setting Values on resources.
 - Permissions (2): `resourcesettings.settings.get`, `resourcesettings.settings.list`
 
-### Example: grant a role
+### Example: inspect a role
 
-Generated example (not in the official docs) granting the first role on this page at its lowest-level resource (Organization):
+Generated example (not in the official docs) describing the first role on this page; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud organizations add-iam-policy-binding ORGANIZATION_ID \
-  --member="user:EMAIL_ADDRESS" \
-  --role="roles/resourcesettings.admin"
+gcloud iam roles describe roles/resourcesettings.admin
 ```
+
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it at its lowest-level resource (Organization) with `gcloud organizations add-iam-policy-binding`. To check whether a role can be granted on a specific resource narrower than the organization, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+
+## Options / Props
 
 ### Permissions and the roles that contain them
 
