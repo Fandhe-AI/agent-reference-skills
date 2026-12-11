@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud network-security security-profile-groups create
 
+Adapted (not in the official docs): in this help text, example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud network-security security-profile-groups create - create a new
@@ -35,8 +37,7 @@ EXAMPLES
         $ gcloud network-security security-profile-groups create \
           my-security-profile-group --organization=1234 \
           --location=global \
-          --threat-prevention-profile=`organizations/1234/locations/\
-        global/securityProfiles/my-security-profile` \
+          --threat-prevention-profile=`organizations/1234/locations/global/securityProfiles/my-security-profile` \
             --description='optional description'
 
 POSITIONAL ARGUMENTS
@@ -405,9 +406,9 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 
 ```bash
 gcloud network-security security-profile-groups create my-security-profile-group \
-    --organization=1234 \
+    --organization=ORGANIZATION_ID \
     --location=global \
-    --threat-prevention-profile='organizations/1234/locations/global/securityProfiles/my-security-profile' \
+    --threat-prevention-profile='organizations/ORGANIZATION_ID/locations/global/securityProfiles/SECURITY_PROFILE_ID' \
     --description='optional description'
 ```
 
@@ -687,6 +688,8 @@ NOTES
 
 ### gcloud network-security security-profile-groups update
 
+Adapted (not in the official docs): in this help text, example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud network-security security-profile-groups update - update a Security
@@ -720,8 +723,7 @@ EXAMPLES
         $ gcloud network-security security-profile-groups update \
           my-security-profile-group --organization=1234 \
           --location=global \
-          --threat-prevention-profile=`organizations/1234/locations/\
-        global/securityProfiles/my-new-security-profile` \
+          --threat-prevention-profile=`organizations/1234/locations/global/securityProfiles/my-new-security-profile` \
             --description='New Security Profile of type threat prevention'
 
 POSITIONAL ARGUMENTS
@@ -1018,10 +1020,10 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined and the corrections listed in Notes are applied.
 
 ```bash
-gcloud network-security security-profile-groups update my-security-profile-group \
-    --organization=1234 \
+gcloud network-security security-profile-groups update SECURITY_PROFILE_GROUP_ID \
+    --organization=ORGANIZATION_ID \
     --location=global \
-    --threat-prevention-profile='organizations/1234/locations/global/securityProfiles/my-new-security-profile' \
+    --threat-prevention-profile='organizations/ORGANIZATION_ID/locations/global/securityProfiles/SECURITY_PROFILE_ID' \
     --description='New Security Profile of type threat prevention'
 ```
 
@@ -1199,12 +1201,83 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud network-security security-profile-groups create` | `SECURITY_PROFILE_GROUP` | POSITIONAL ARGUMENTS | ID of the security\_profile\_group or fully qualified identifier for the security\_profile\_group. |
+| `gcloud network-security security-profile-groups create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | location of the security\_profile\_group - Global. |
+| `gcloud network-security security-profile-groups create` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | Organization ID of Security Profile Group |
+| `gcloud network-security security-profile-groups create` | `--custom-intercept-profile=CUSTOM_INTERCEPT_PROFILE` | REQUIRED FLAGS | ID of the custom\_intercept\_profile or fully qualified identifier for the custom\_intercept\_profile. |
+| `gcloud network-security security-profile-groups create` | `--custom-intercept-profile-location=CUSTOM_INTERCEPT_PROFILE_LOCATION` | REQUIRED FLAGS | Location of the custom\_intercept\_profile. |
+| `gcloud network-security security-profile-groups create` | `--custom-intercept-profile-organization=CUSTOM_INTERCEPT_PROFILE_ORGANIZATION` | REQUIRED FLAGS | Organization ID of the Security Profile. |
+| `gcloud network-security security-profile-groups create` | `--custom-intercept-profile-project=CUSTOM_INTERCEPT_PROFILE_PROJECT` | REQUIRED FLAGS | Project ID of the custom\_intercept\_profile. |
+| `gcloud network-security security-profile-groups create` | `--custom-mirroring-profile=CUSTOM_MIRRORING_PROFILE` | REQUIRED FLAGS | ID of the custom\_mirroring\_profile or fully qualified identifier for the custom\_mirroring\_profile. |
+| `gcloud network-security security-profile-groups create` | `--custom-mirroring-profile-location=CUSTOM_MIRRORING_PROFILE_LOCATION` | REQUIRED FLAGS | Location of the custom\_mirroring\_profile. |
+| `gcloud network-security security-profile-groups create` | `--custom-mirroring-profile-organization=CUSTOM_MIRRORING_PROFILE_ORGANIZATION` | REQUIRED FLAGS | Organization ID of the Security Profile. |
+| `gcloud network-security security-profile-groups create` | `--custom-mirroring-profile-project=CUSTOM_MIRRORING_PROFILE_PROJECT` | REQUIRED FLAGS | Project ID of the custom\_mirroring\_profile. |
+| `gcloud network-security security-profile-groups create` | `--threat-prevention-profile=THREAT_PREVENTION_PROFILE` | REQUIRED FLAGS | ID of the threat\_prevention\_profile or fully qualified identifier for the threat\_prevention\_profile. |
+| `gcloud network-security security-profile-groups create` | `--threat-prevention-profile-location=THREAT_PREVENTION_PROFILE_LOCATION` | REQUIRED FLAGS | Location of the threat\_prevention\_profile. |
+| `gcloud network-security security-profile-groups create` | `--threat-prevention-profile-organization=THREAT_PREVENTION_PROFILE_ORGANIZATION` | REQUIRED FLAGS | Organization ID of the Security Profile. |
+| `gcloud network-security security-profile-groups create` | `--threat-prevention-profile-project=THREAT_PREVENTION_PROFILE_PROJECT` | REQUIRED FLAGS | Project ID of the threat\_prevention\_profile. |
+| `gcloud network-security security-profile-groups create` | `--url-filtering-profile=URL_FILTERING_PROFILE` | REQUIRED FLAGS | ID of the url\_filtering\_profile or fully qualified identifier for the url\_filtering\_profile. |
+| `gcloud network-security security-profile-groups create` | `--url-filtering-profile-location=URL_FILTERING_PROFILE_LOCATION` | REQUIRED FLAGS | Location of the url\_filtering\_profile. |
+| `gcloud network-security security-profile-groups create` | `--url-filtering-profile-organization=URL_FILTERING_PROFILE_ORGANIZATION` | REQUIRED FLAGS | Organization ID of the Security Profile. |
+| `gcloud network-security security-profile-groups create` | `--url-filtering-profile-project=URL_FILTERING_PROFILE_PROJECT` | REQUIRED FLAGS | Project ID of the url\_filtering\_profile. |
+| `gcloud network-security security-profile-groups create` | `--wildfire-analysis-profile=WILDFIRE_ANALYSIS_PROFILE` | REQUIRED FLAGS | ID of the wildfire\_analysis\_profile or fully qualified identifier for the wildfire\_analysis\_profile. |
+| `gcloud network-security security-profile-groups create` | `--wildfire-analysis-profile-location=WILDFIRE_ANALYSIS_PROFILE_LOCATION` | REQUIRED FLAGS | Location of the wildfire\_analysis\_profile. |
+| `gcloud network-security security-profile-groups create` | `--wildfire-analysis-profile-organization=WILDFIRE_ANALYSIS_PROFILE_ORGANIZATION` | REQUIRED FLAGS | Organization ID of the Security Profile. |
+| `gcloud network-security security-profile-groups create` | `--wildfire-analysis-profile-project=WILDFIRE_ANALYSIS_PROFILE_PROJECT` | REQUIRED FLAGS | Project ID of the wildfire\_analysis\_profile. |
+| `gcloud network-security security-profile-groups create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-security security-profile-groups create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Brief description of the security profile group |
+| `gcloud network-security security-profile-groups create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud network-security security-profile-groups delete` | `SECURITY_PROFILE_GROUP` | POSITIONAL ARGUMENTS | ID of the security\_profile\_group or fully qualified identifier for the security\_profile\_group. |
+| `gcloud network-security security-profile-groups delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | location of the security\_profile\_group - Global. |
+| `gcloud network-security security-profile-groups delete` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | Organization ID of Security Profile Group |
+| `gcloud network-security security-profile-groups delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-security security-profile-groups describe` | `SECURITY_PROFILE_GROUP` | POSITIONAL ARGUMENTS | ID of the security\_profile\_group or fully qualified identifier for the security\_profile\_group. |
+| `gcloud network-security security-profile-groups describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | location of the security\_profile\_group - Global. |
+| `gcloud network-security security-profile-groups describe` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | Organization ID of Security Profile Group |
+| `gcloud network-security security-profile-groups list` | `--location=LOCATION` | REQUIRED FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud network-security security-profile-groups list` | `--organization=ORGANIZATION` | REQUIRED FLAGS | Organization ID of the location. |
+| `gcloud network-security security-profile-groups list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud network-security security-profile-groups list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud network-security security-profile-groups list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud network-security security-profile-groups list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud network-security security-profile-groups list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud network-security security-profile-groups update` | `SECURITY_PROFILE_GROUP` | POSITIONAL ARGUMENTS | ID of the security\_profile\_group or fully qualified identifier for the security\_profile\_group. |
+| `gcloud network-security security-profile-groups update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | location of the security\_profile\_group - Global. |
+| `gcloud network-security security-profile-groups update` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | Organization ID of Security Profile Group |
+| `gcloud network-security security-profile-groups update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-security security-profile-groups update` | `--description=DESCRIPTION` | FLAGS | Brief description of the security profile group |
+| `gcloud network-security security-profile-groups update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud network-security security-profile-groups update` | `--clear-labels` | FLAGS | Remove all labels. |
+| `gcloud network-security security-profile-groups update` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+| `gcloud network-security security-profile-groups update` | `--clear-threat-prevention-profile` | FLAGS | Clear the threat-prevention-profile field. |
+| `gcloud network-security security-profile-groups update` | `--threat-prevention-profile=THREAT_PREVENTION_PROFILE` | FLAGS | ID of the threat\_prevention\_profile or fully qualified identifier for the threat\_prevention\_profile. |
+| `gcloud network-security security-profile-groups update` | `--threat-prevention-profile-location=THREAT_PREVENTION_PROFILE_LOCATION` | FLAGS | Location of the threat\_prevention\_profile. |
+| `gcloud network-security security-profile-groups update` | `--threat-prevention-profile-organization=THREAT_PREVENTION_PROFILE_ORGANIZATION` | FLAGS | Organization ID of the Security Profile. |
+| `gcloud network-security security-profile-groups update` | `--threat-prevention-profile-project=THREAT_PREVENTION_PROFILE_PROJECT` | FLAGS | Project ID of the threat\_prevention\_profile. |
+| `gcloud network-security security-profile-groups update` | `--clear-url-filtering-profile` | FLAGS | Clear the url-filtering-profile field. |
+| `gcloud network-security security-profile-groups update` | `--url-filtering-profile=URL_FILTERING_PROFILE` | FLAGS | ID of the url\_filtering\_profile or fully qualified identifier for the url\_filtering\_profile. |
+| `gcloud network-security security-profile-groups update` | `--url-filtering-profile-location=URL_FILTERING_PROFILE_LOCATION` | FLAGS | Location of the url\_filtering\_profile. |
+| `gcloud network-security security-profile-groups update` | `--url-filtering-profile-organization=URL_FILTERING_PROFILE_ORGANIZATION` | FLAGS | Organization ID of the Security Profile. |
+| `gcloud network-security security-profile-groups update` | `--url-filtering-profile-project=URL_FILTERING_PROFILE_PROJECT` | FLAGS | Project ID of the url\_filtering\_profile. |
+| `gcloud network-security security-profile-groups update` | `--clear-wildfire-analysis-profile` | FLAGS | Clear the wildfire-analysis-profile field. |
+| `gcloud network-security security-profile-groups update` | `--wildfire-analysis-profile=WILDFIRE_ANALYSIS_PROFILE` | FLAGS | ID of the wildfire\_analysis\_profile or fully qualified identifier for the wildfire\_analysis\_profile. |
+| `gcloud network-security security-profile-groups update` | `--wildfire-analysis-profile-location=WILDFIRE_ANALYSIS_PROFILE_LOCATION` | FLAGS | Location of the wildfire\_analysis\_profile. |
+| `gcloud network-security security-profile-groups update` | `--wildfire-analysis-profile-organization=WILDFIRE_ANALYSIS_PROFILE_ORGANIZATION` | FLAGS | Organization ID of the Security Profile. |
+| `gcloud network-security security-profile-groups update` | `--wildfire-analysis-profile-project=WILDFIRE_ANALYSIS_PROFILE_PROJECT` | FLAGS | Project ID of the wildfire\_analysis\_profile. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs: existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`ORGANIZATION_ID`, `SECURITY_PROFILE_GROUP_ID`, `SECURITY_PROFILE_ID`), also in their descriptions; replace them with your values.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the example wraps flag values in backticks (for example `` --instance=`my-instance` ``), which the shell runs as command substitutions; the runnable form passes the values in single quotes.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/network-security/security-profile-groups (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

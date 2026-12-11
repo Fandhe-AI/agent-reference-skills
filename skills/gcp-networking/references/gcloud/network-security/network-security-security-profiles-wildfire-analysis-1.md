@@ -565,8 +565,8 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud network-security security-profiles wildfire-analysis create my-wildfire-security-profile \
-    --organization=1234 \
+gcloud network-security security-profiles wildfire-analysis create SECURITY_PROFILE_ID \
+    --organization=ORGANIZATION_ID \
     --location=global \
     --description="New WildFire Security Profile"
 ```
@@ -662,8 +662,8 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud network-security security-profiles wildfire-analysis delete my-security-profile \
-    --organization=1234 \
+gcloud network-security security-profiles wildfire-analysis delete SECURITY_PROFILE_ID \
+    --organization=ORGANIZATION_ID \
     --location=global
 ```
 
@@ -1479,12 +1479,109 @@ NOTES
             update
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud network-security security-profiles wildfire-analysis add-inline-cloud-analysis-rule` | `SECURITY_PROFILE` | POSITIONAL ARGUMENTS | ID of the security\_profile or fully qualified identifier for the security\_profile. |
+| `gcloud network-security security-profiles wildfire-analysis add-inline-cloud-analysis-rule` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the security profile. |
+| `gcloud network-security security-profiles wildfire-analysis add-inline-cloud-analysis-rule` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | Organization ID to which the changes should apply. |
+| `gcloud network-security security-profiles wildfire-analysis add-inline-cloud-analysis-rule` | `--action=ACTION` | REQUIRED FLAGS | Action to take when Inline Cloud Analysis detects a threat. |
+| `gcloud network-security security-profiles wildfire-analysis add-inline-cloud-analysis-rule` | `--direction=DIRECTION` | REQUIRED FLAGS | Direction of traffic that will be checked for files to submit to WildFire. |
+| `gcloud network-security security-profiles wildfire-analysis add-inline-cloud-analysis-rule` | `--file-types=[FILE_TYPE,...]` | REQUIRED FLAGS | Types of files that will be submitted to WildFire for analysis. |
+| `gcloud network-security security-profiles wildfire-analysis add-inline-cloud-analysis-rule` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-security security-profiles wildfire-analysis add-inline-ml-exception` | `SECURITY_PROFILE` | POSITIONAL ARGUMENTS | ID of the security\_profile or fully qualified identifier for the security\_profile. |
+| `gcloud network-security security-profiles wildfire-analysis add-inline-ml-exception` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the security profile. |
+| `gcloud network-security security-profiles wildfire-analysis add-inline-ml-exception` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | Organization ID to which the changes should apply. |
+| `gcloud network-security security-profiles wildfire-analysis add-inline-ml-exception` | `--partial-hash=PARTIAL_HASH` | REQUIRED FLAGS | Machine learning partial hash of the file. |
+| `gcloud network-security security-profiles wildfire-analysis add-inline-ml-exception` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-security security-profiles wildfire-analysis add-inline-ml-exception` | `--filename=FILENAME` | OPTIONAL FLAGS | Name of the file. |
+| `gcloud network-security security-profiles wildfire-analysis add-override` | `SECURITY_PROFILE` | POSITIONAL ARGUMENTS | ID of the security\_profile or fully qualified identifier for the security\_profile. |
+| `gcloud network-security security-profiles wildfire-analysis add-override` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the security profile. |
+| `gcloud network-security security-profiles wildfire-analysis add-override` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | Organization ID to which the changes should apply. |
+| `gcloud network-security security-profiles wildfire-analysis add-override` | `--action=ACTION` | REQUIRED FLAGS | The action to take for this override. |
+| `gcloud network-security security-profiles wildfire-analysis add-override` | `--threat-ids=[THREAT_ID,...]` | REQUIRED FLAGS | Comma-separated list of WildFire Signature IDs to override the action for. |
+| `gcloud network-security security-profiles wildfire-analysis add-override` | `--wildfire=[PROTOCOL,...]` | REQUIRED FLAGS | Comma-separated list of protocols to override the action for WildFire threats. |
+| `gcloud network-security security-profiles wildfire-analysis add-override` | `--wildfire-inline-ml=[PROTOCOL,...]` | REQUIRED FLAGS | Comma-separated list of protocols to override the action for WildFire Inline ML threats. |
+| `gcloud network-security security-profiles wildfire-analysis add-override` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-security security-profiles wildfire-analysis add-submission-rule` | `SECURITY_PROFILE` | POSITIONAL ARGUMENTS | ID of the security\_profile or fully qualified identifier for the security\_profile. |
+| `gcloud network-security security-profiles wildfire-analysis add-submission-rule` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the security profile. |
+| `gcloud network-security security-profiles wildfire-analysis add-submission-rule` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | Organization ID to which the changes should apply. |
+| `gcloud network-security security-profiles wildfire-analysis add-submission-rule` | `--direction=DIRECTION` | REQUIRED FLAGS | Direction of traffic that will be checked for files to submit to WildFire. |
+| `gcloud network-security security-profiles wildfire-analysis add-submission-rule` | `--file-types=[FILE_TYPE,...]` | REQUIRED FLAGS | Types of files that will be submitted to WildFire for analysis. |
+| `gcloud network-security security-profiles wildfire-analysis add-submission-rule` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-security security-profiles wildfire-analysis create` | `SECURITY_PROFILE` | POSITIONAL ARGUMENTS | ID of the security\_profile or fully qualified identifier for the security\_profile. |
+| `gcloud network-security security-profiles wildfire-analysis create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the security profile. |
+| `gcloud network-security security-profiles wildfire-analysis create` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | Organization ID to which the changes should apply. |
+| `gcloud network-security security-profiles wildfire-analysis create` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-security security-profiles wildfire-analysis create` | `--description=DESCRIPTION` | FLAGS | Brief description of the security profile |
+| `gcloud network-security security-profiles wildfire-analysis create` | `--labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud network-security security-profiles wildfire-analysis delete` | `SECURITY_PROFILE` | POSITIONAL ARGUMENTS | ID of the security\_profile or fully qualified identifier for the security\_profile. |
+| `gcloud network-security security-profiles wildfire-analysis delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the security profile. |
+| `gcloud network-security security-profiles wildfire-analysis delete` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | Organization ID to which the changes should apply. |
+| `gcloud network-security security-profiles wildfire-analysis delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-security security-profiles wildfire-analysis delete-inline-cloud-analysis-rule` | `SECURITY_PROFILE` | POSITIONAL ARGUMENTS | ID of the security\_profile or fully qualified identifier for the security\_profile. |
+| `gcloud network-security security-profiles wildfire-analysis delete-inline-cloud-analysis-rule` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the security profile. |
+| `gcloud network-security security-profiles wildfire-analysis delete-inline-cloud-analysis-rule` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | Organization ID to which the changes should apply. |
+| `gcloud network-security security-profiles wildfire-analysis delete-inline-cloud-analysis-rule` | `--action=ACTION` | REQUIRED FLAGS | Action to take when Inline Cloud Analysis detects a threat. |
+| `gcloud network-security security-profiles wildfire-analysis delete-inline-cloud-analysis-rule` | `--direction=DIRECTION` | REQUIRED FLAGS | Direction of traffic that will be checked for files to submit to WildFire. |
+| `gcloud network-security security-profiles wildfire-analysis delete-inline-cloud-analysis-rule` | `--file-types=[FILE_TYPE,...]` | REQUIRED FLAGS | Types of files that will be submitted to WildFire for analysis. |
+| `gcloud network-security security-profiles wildfire-analysis delete-inline-cloud-analysis-rule` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-security security-profiles wildfire-analysis delete-inline-ml-exception` | `SECURITY_PROFILE` | POSITIONAL ARGUMENTS | ID of the security\_profile or fully qualified identifier for the security\_profile. |
+| `gcloud network-security security-profiles wildfire-analysis delete-inline-ml-exception` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the security profile. |
+| `gcloud network-security security-profiles wildfire-analysis delete-inline-ml-exception` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | Organization ID to which the changes should apply. |
+| `gcloud network-security security-profiles wildfire-analysis delete-inline-ml-exception` | `--partial-hash=PARTIAL_HASH` | REQUIRED FLAGS | Machine learning partial hash of the file. |
+| `gcloud network-security security-profiles wildfire-analysis delete-inline-ml-exception` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-security security-profiles wildfire-analysis delete-inline-ml-exception` | `--filename=FILENAME` | OPTIONAL FLAGS | Name of the file. |
+| `gcloud network-security security-profiles wildfire-analysis delete-override` | `SECURITY_PROFILE` | POSITIONAL ARGUMENTS | ID of the security\_profile or fully qualified identifier for the security\_profile. |
+| `gcloud network-security security-profiles wildfire-analysis delete-override` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the security profile. |
+| `gcloud network-security security-profiles wildfire-analysis delete-override` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | Organization ID to which the changes should apply. |
+| `gcloud network-security security-profiles wildfire-analysis delete-override` | `--threat-ids=[THREAT_ID,...]` | REQUIRED FLAGS | Comma-separated list of WildFire Signature IDs to delete the override for. |
+| `gcloud network-security security-profiles wildfire-analysis delete-override` | `--wildfire=[PROTOCOL,...]` | REQUIRED FLAGS | Comma-separated list of protocols to delete the override for WildFire threats. |
+| `gcloud network-security security-profiles wildfire-analysis delete-override` | `--wildfire-inline-ml=[PROTOCOL,...]` | REQUIRED FLAGS | Comma-separated list of protocols to delete the override for WildFire Inline ML threats. |
+| `gcloud network-security security-profiles wildfire-analysis delete-override` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-security security-profiles wildfire-analysis delete-submission-rule` | `SECURITY_PROFILE` | POSITIONAL ARGUMENTS | ID of the security\_profile or fully qualified identifier for the security\_profile. |
+| `gcloud network-security security-profiles wildfire-analysis delete-submission-rule` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the security profile. |
+| `gcloud network-security security-profiles wildfire-analysis delete-submission-rule` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | Organization ID to which the changes should apply. |
+| `gcloud network-security security-profiles wildfire-analysis delete-submission-rule` | `--direction=DIRECTION` | REQUIRED FLAGS | Direction of traffic that will be checked for files to submit to WildFire. |
+| `gcloud network-security security-profiles wildfire-analysis delete-submission-rule` | `--file-types=[FILE_TYPE,...]` | REQUIRED FLAGS | Types of files that will be submitted to WildFire for analysis. |
+| `gcloud network-security security-profiles wildfire-analysis delete-submission-rule` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-security security-profiles wildfire-analysis describe` | `SECURITY_PROFILE` | POSITIONAL ARGUMENTS | ID of the security\_profile or fully qualified identifier for the security\_profile. |
+| `gcloud network-security security-profiles wildfire-analysis describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the security profile. |
+| `gcloud network-security security-profiles wildfire-analysis describe` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | Organization ID to which the changes should apply. |
+| `gcloud network-security security-profiles wildfire-analysis list` | `--location=LOCATION` | REQUIRED FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud network-security security-profiles wildfire-analysis list` | `--organization=ORGANIZATION` | REQUIRED FLAGS | Organization ID of the location. |
+| `gcloud network-security security-profiles wildfire-analysis list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud network-security security-profiles wildfire-analysis list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud network-security security-profiles wildfire-analysis list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud network-security security-profiles wildfire-analysis list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud network-security security-profiles wildfire-analysis list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud network-security security-profiles wildfire-analysis update` | `SECURITY_PROFILE` | POSITIONAL ARGUMENTS | ID of the security\_profile or fully qualified identifier for the security\_profile. |
+| `gcloud network-security security-profiles wildfire-analysis update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the security profile. |
+| `gcloud network-security security-profiles wildfire-analysis update` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | Organization ID to which the changes should apply. |
+| `gcloud network-security security-profiles wildfire-analysis update` | `--[no-]analyze-elf` | FLAGS | Enable machine learning engine to dynamically detect malicious ELF files. |
+| `gcloud network-security security-profiles wildfire-analysis update` | `--[no-]analyze-macho` | FLAGS | Enable machine learning engine to dynamically detect malicious Mach-O files. |
+| `gcloud network-security security-profiles wildfire-analysis update` | `--[no-]analyze-ms-office` | FLAGS | Enable machine learning engine to dynamically detect malicious MSOffice (97-03) files. |
+| `gcloud network-security security-profiles wildfire-analysis update` | `--[no-]analyze-ooxml` | FLAGS | Enable machine learning engine to dynamically detect malicious OOXML files. |
+| `gcloud network-security security-profiles wildfire-analysis update` | `--[no-]analyze-powershell-script-1` | FLAGS | Enable machine learning engine to dynamically identify malicious PowerShell scripts with known length. |
+| `gcloud network-security security-profiles wildfire-analysis update` | `--[no-]analyze-powershell-script-2` | FLAGS | Enable machine learning engine to dynamically identify malicious PowerShell script without known length. |
+| `gcloud network-security security-profiles wildfire-analysis update` | `--[no-]analyze-shell` | FLAGS | Enable machine learning engine to dynamically detect malicious Shell files. |
+| `gcloud network-security security-profiles wildfire-analysis update` | `--[no-]analyze-windows-executables` | FLAGS | Enable machine learning engine to dynamically detect malicious PE files. |
+| `gcloud network-security security-profiles wildfire-analysis update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-security security-profiles wildfire-analysis update` | `--description=DESCRIPTION` | FLAGS | Brief description of the security profile |
+| `gcloud network-security security-profiles wildfire-analysis update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud network-security security-profiles wildfire-analysis update` | `--[no-]wildfire-realtime-lookup` | FLAGS | Hold the transfer of a file while the WildFire real-time signature cloud performs a signature lookup. |
+| `gcloud network-security security-profiles wildfire-analysis update` | `--clear-labels` | FLAGS | Remove all labels. |
+| `gcloud network-security security-profiles wildfire-analysis update` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs: existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`ORGANIZATION_ID`, `SECURITY_PROFILE_ID`), also in their descriptions; replace them with your values.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the example gives only the security profile name; the SYNOPSIS is `(SECURITY_PROFILE : --location=LOCATION --organization=ORGANIZATION)`, and gcloud 593.0.0 fails with "[security_profile] resource missing required data" because `--location` is set only by a fully specified name or the flag (and `--organization` only by a fully specified name or the flag); the runnable form adds `--organization=1234 --location=global`, values that other examples on this page use.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above is verbatim): the example gives only the security profile name; the SYNOPSIS is `(SECURITY_PROFILE : --location=LOCATION --organization=ORGANIZATION)`, and gcloud 593.0.0 fails with "[security_profile] resource missing required data" because `--location` is set only by a fully specified name or the flag (and `--organization` only by a fully specified name or the flag); the runnable form adds `--organization=ORGANIZATION_ID --location=global`, the placeholder organization ID and the location of the other examples on this page.
+- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Examples are verbatim from `gcloud help`, except the runnable forms marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/network-security/security-profiles/wildfire-analysis (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
