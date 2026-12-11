@@ -83,15 +83,25 @@ Fandhe-AI/actions の reusable workflow を `@latest` で呼び出す wrapper）
   利用者の値や本文は入れない）を `Generated example (not in the official docs): ...` 行付きで fence にしてよい。
   `references/rbac/` と `azure-services-index` のページは、公式例が無ければ fence を省いてよい。どちらも免除するのは
   fence の有無だけで、無関係なページからの借用は P1、範囲を超える生成と捏造は P0 のまま
-  `gcp-*` にも 1 つの例外がある（2026-12-11 のユーザー判断）。機械生成ページのうち `references/rest-schemas/**` は、
+  `gcp-*` にも 4 つの例外がある（2026-12-11 のユーザー判断。(1)〜(4) の範囲だけで、これ以外の生成は P0）。
+  (1) 機械生成ページのうち `references/rest-schemas/**` は、
   公式にコード例が無いスキーマ型について、Discovery document のフィールド型から生成した JSON を fence にしてよい。
   範囲は `### Shape of <Type>`（フィールドの型を値に見立てた形）と `### Example <Type> value`（型から機械的に決めた
   ダミー値入りの例）の 2 節だけで、各 fence の直前に `Generated from the Discovery schema (not in the official docs): ...` または
   `Generated from the field types (not in the official docs): ...` の行を置く。値は型から決める（空文字列・`0`・`false`・
   空の配列とオブジェクト・enum の先頭値・必須の文字列にはフィールド名由来の大文字のプレースホルダー）もので、
   実在する値・資格情報・秘密は入れない。JSON の形を示すだけで、そのまま送る要求ではない（行の文言にも書く）。
-  表の型の定義に無いフィールド・値は作らない。この範囲を超える生成（`rest-schemas`
-  以外のページ、メソッドの要求本文・応答の作り込み等）は P0、無関係なページからの借用は P1 のまま
+  表の型の定義に無いフィールド・値は作らない。
+  続く (2)〜(4) も公式例が無い場合に限り fence にしてよく、公式例がある場合は公式例を優先し、生成例は足さない。
+  (2) `references/rest/**` の `### Example request`: Discovery document から組んだ HTTP の要求行（メソッド・パス・
+  Host・`Authorization` の `ACCESS_TOKEN` だけで、値・本文は入れない）。直前に `Generated from the Discovery entry of
+  <method id> (not in the official docs); ...` の行を置く。(3) `references/iam/**` の生成例（ロール定義を読む `gcloud iam roles describe <role>` と、そのページのロールを
+  プロジェクト・組織・サービス固有リソースに付与する `add-iam-policy-binding` の 2 形だけ。生成元はそのページの IAM ロール表）: 直前に
+  `Generated example (not in the official docs) ...` の行を置き、メンバー・対象 ID はプレースホルダーにする。(4) `references/gcloud/**`（`gcp-cli` は `references/commands/**`）のうち、公式 `gcloud help` に
+  EXAMPLES が無いコマンドの、SYNOPSIS から組んだ最小例: 直前に `Adapted (not in the official docs): minimal example built
+  from the SYNOPSIS (the help has no EXAMPLES); ...` の行を置き（既存ページの書式に揃える。公式 help に無い例である旨を行が明示する）、SYNOPSIS が必須とする引数・フラグだけをプレースホルダーで渡す。
+  いずれも値・資格情報・秘密・本文は入れない。範囲外の生成は、メンテナーのローカルツール `_/tools/gcp/check_gcp_skills.py`（`.gitignore` 対象で CI には無い）で検出する。
+  範囲を超える生成（値・本文の作り込み等）は P0、無関係なページからの借用は P1 のまま
 - **言語規約（P1）**: description・エージェント定義は日本語、リファレンス本文は
   出典公式ドキュメントの言語（通常は英語。fandhe-frontend / fandhe-backend は日本語）
 - **キーワード衝突の棲み分け（P1）**: 同名 API を持つスキル間（ark-ui / chakra-ui /
