@@ -8,6 +8,31 @@ source: https://aiplatform.googleapis.com/$discovery/rest?version=v1
 
 Message types referenced by the methods listed under `references/rest/aiplatform/`.
 
+### `GoogleCloudAiplatformV1EvaluationInstanceMapInstance`
+
+- Instance data specified as a map.
+- Version: v1
+
+### `GoogleCloudAiplatformV1EvaluationItem`
+
+- EvaluationItem is a single evaluation request or result. The content of an EvaluationItem is immutable - it cannot be updated once created. EvaluationItems can be deleted when no longer needed.
+- Version: v1
+
+### `GoogleCloudAiplatformV1EvaluationMetric`
+
+- EvaluationMetric is a resource that represents a reusable metric configuration.
+- Version: v1
+
+### `GoogleCloudAiplatformV1EvaluationParserConfig`
+
+- Config for parsing LLM responses. It can be used to parse the LLM response to be evaluated, or the LLM response from LLM-based metrics/Autoraters.
+- Version: v1
+
+### `GoogleCloudAiplatformV1EvaluationParserConfigCustomCodeParserConfig`
+
+- Configuration for parsing the LLM response using custom code.
+- Version: v1
+
 ### `GoogleCloudAiplatformV1EvaluationPrompt`
 
 - Prompt to be evaluated. This can represent a single-turn prompt or a multi-turn conversation for agent evaluations.
@@ -172,6 +197,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Spec for exact match metric - returns 1 if prediction and reference exactly matches, otherwise 0.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1Examples`
 
@@ -332,6 +358,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Response message for FeaturestoreService.ExportFeatureValues.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1ExportFilterSplit`
 
@@ -367,6 +394,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Response message of ModelService.ExportModel operation.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1ExportTensorboardTimeSeriesDataRequest`
 
@@ -392,6 +420,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - The search parameters to use for SIMPLE_SEARCH spec.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1Fact`
 
@@ -464,6 +493,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Optimized storage type
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1FeatureSelector`
 
@@ -563,6 +593,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Configuration options for using brute force search.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1FeatureViewIndexConfigTreeAHConfig`
 
@@ -704,70 +735,74 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - Input for fluency metric.
 - Version: v1
 
-### `GoogleCloudAiplatformV1FluencyInstance`
+### Shape of `GoogleCloudAiplatformV1EvaluationInstanceMapInstance`
 
-- Spec for fluency instance.
-- Version: v1
-
-### `GoogleCloudAiplatformV1FluencyResult`
-
-- Spec for fluency result.
-- Version: v1
-
-### `GoogleCloudAiplatformV1FluencySpec`
-
-- Spec for fluency score metric.
-- Version: v1
-
-### `GoogleCloudAiplatformV1FractionSplit`
-
-- Assigns the input data to training, validation, and test sets as per the given fractions. Any of `training_fraction`, `validation_fraction` and `test_fraction` may optionally be provided, they must sum to up to 1. If the provided ones sum to less than 1, the remainder is assigned to sets as decided by Vertex AI. If none of the fractions are set, by default roughly 80% of data is used for training, 10% for validation, and 10% for test.
-- Version: v1
-
-### `GoogleCloudAiplatformV1FulfillmentInput`
-
-- Input for fulfillment metric.
-- Version: v1
-
-### `GoogleCloudAiplatformV1FulfillmentInstance`
-
-- Spec for fulfillment instance.
-- Version: v1
-
-### `GoogleCloudAiplatformV1FulfillmentResult`
-
-- Spec for fulfillment result.
-- Version: v1
-
-### Shape of `GoogleCloudAiplatformV1EvaluationPrompt`
-
-Generated from the Discovery schema (not in the official docs); values show each field type:
+Generated from the Discovery schema (not in the official docs); values show each field type, and the JSON shows the shape only (not a request to send as is):
 
 ```json
 {
-  "agentData": "GoogleCloudAiplatformV1AgentData",
-  "promptTemplateData": "GoogleCloudAiplatformV1EvaluationPromptPromptTemplateData",
-  "text": "string",
-  "userScenario": "GoogleCloudAiplatformV1EvaluationPromptUserScenario",
-  "value": "any"
+  "mapInstance": "map<string, GoogleCloudAiplatformV1EvaluationInstanceInstanceData>"
 }
 ```
 
-### Example `GoogleCloudAiplatformV1EvaluationPrompt` value
+### Example `GoogleCloudAiplatformV1EvaluationInstanceMapInstance` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED`. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
 
 ```json
 {
-  "agentData": {},
-  "promptTemplateData": {},
-  "text": "",
-  "userScenario": {},
-  "value": null
+  "mapInstance": {}
 }
 ```
 
 ## Options / Props
+
+### `GoogleCloudAiplatformV1EvaluationInstanceMapInstance` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `mapInstance` | `map<string, GoogleCloudAiplatformV1EvaluationInstanceInstanceData>` | Optional. Map of instance data. |
+
+### `GoogleCloudAiplatformV1EvaluationItem` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `createTime` | string (google-datetime) | Output only. Timestamp when this item was created. |
+| `displayName` | string | Required. The display name of the EvaluationItem. |
+| `error` | GoogleRpcStatus | Output only. Error for the evaluation item. |
+| `evaluationItemType` | string enum | Required. The type of the EvaluationItem. Values: `EVALUATION_ITEM_TYPE_UNSPECIFIED`, `REQUEST`, `RESULT`. |
+| `evaluationRequest` | GoogleCloudAiplatformV1EvaluationRequest | The request to evaluate. |
+| `evaluationResponse` | GoogleCloudAiplatformV1EvaluationResult | Output only. The response from evaluation. |
+| `gcsUri` | string | The Cloud Storage object where the request or response is stored. |
+| `labels` | `map<string, string>` | Optional. Labels for the EvaluationItem. |
+| `metadata` | any | Optional. Metadata for the EvaluationItem. |
+| `name` | string | Identifier. The resource name of the EvaluationItem. Format: `projects/{project}/locations/{location}/evaluationItems/{evaluation_item}` |
+
+### `GoogleCloudAiplatformV1EvaluationMetric` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `createTime` | string (google-datetime) | Output only. The time when the EvaluationMetric was created. |
+| `description` | string | Optional. A description of the EvaluationMetric. |
+| `displayName` | string | Required. The user-friendly display name for the EvaluationMetric. |
+| `encryptionSpec` | GoogleCloudAiplatformV1EncryptionSpec | Optional. Customer-managed encryption key spec for this EvaluationMetric. If set, this EvaluationMetric will be secured by this key. |
+| `gcsUri` | string | Optional. The Google Cloud Storage URI that stores the metric specification.. |
+| `labels` | `map<string, string>` | Optional. Labels for the evaluation metric. |
+| `metric` | GoogleCloudAiplatformV1Metric | Optional. The metric configuration. Only LLMMetric and CustomCodeExecutionMetric are supported. |
+| `name` | string | Identifier. The resource name of the EvaluationMetric. Format: `projects/{project}/locations/{location}/evaluationMetrics/{evaluation_metric}` |
+| `updateTime` | string (google-datetime) | Output only. The time when the EvaluationMetric was last updated. |
+
+### `GoogleCloudAiplatformV1EvaluationParserConfig` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `customCodeParserConfig` | GoogleCloudAiplatformV1EvaluationParserConfigCustomCodeParserConfig | Optional. Use custom code to parse the LLM response. |
+
+### `GoogleCloudAiplatformV1EvaluationParserConfigCustomCodeParserConfig` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `parsingFunction` | string | Required. Python function for parsing results. The function should be defined within this string. The function takes a list of strings (LLM responses) and should return either a list of dictionaries (for rubrics) or a single dictionary (for a metric result). Example function signature: def parse(responses: list\[str\]) -> list\[dict\[str, Any\]\] \| dict\[str, Any\]: When parsing rubrics, return a list of dictionaries, where each dictionary represents a Rubric. Example for rubrics: \[ { "content": {"property": {"description": "The response is factual."}}, "type": "FACTUALITY", "importance": "HIGH" }, { "content": {"property": {"description": "The response is fluent."}}, "type": "FLUENCY", "importance": "MEDIUM" } \] When parsing critique results, return a dictionary representing a MetricResult. Example for a metric result: { "score": 0.8, "explanation": "The model followed most instructions.", "rubric_verdicts": \[...\] } ... code for result extraction and aggregation |
 
 ### `GoogleCloudAiplatformV1EvaluationPrompt` fields
 
@@ -1389,7 +1424,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `apiAuth` | GoogleCloudAiplatformV1ApiAuth | The authentication config to access the API. Deprecated. Please use auth_config instead. REST JSON field name: `authConfig` (`auth_config` in the description). |
+| `apiAuth` | GoogleCloudAiplatformV1ApiAuth | The authentication config to access the API. Deprecated. Please use auth_config instead. REST JSON field name of the replacement (a separate field with its own type; see its row): `authConfig` (`auth_config` in the description). |
 | `apiSpec` | string enum | The API spec that the external API implements. Values: `API_SPEC_UNSPECIFIED`, `SIMPLE_SEARCH`, `ELASTIC_SEARCH`. |
 | `authConfig` | GoogleCloudAiplatformV1AuthConfig | The authentication config to access the API. |
 | `elasticSearchParams` | GoogleCloudAiplatformV1ExternalApiElasticSearchParams | Parameters for the elastic search API. |
@@ -1916,61 +1951,12 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `instance` | GoogleCloudAiplatformV1FluencyInstance | Required. Fluency instance. |
 | `metricSpec` | GoogleCloudAiplatformV1FluencySpec | Required. Spec for fluency score metric. |
 
-### `GoogleCloudAiplatformV1FluencyInstance` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `prediction` | string | Required. Output of the evaluated model. |
-
-### `GoogleCloudAiplatformV1FluencyResult` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `confidence` | number (float) | Output only. Confidence for fluency score. |
-| `explanation` | string | Output only. Explanation for fluency score. |
-| `score` | number (float) | Output only. Fluency score. |
-
-### `GoogleCloudAiplatformV1FluencySpec` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `version` | integer (int32) | Optional. Which version to use for evaluation. |
-
-### `GoogleCloudAiplatformV1FractionSplit` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `testFraction` | number (double) | The fraction of the input data that is to be used to evaluate the Model. |
-| `trainingFraction` | number (double) | The fraction of the input data that is to be used to train the Model. |
-| `validationFraction` | number (double) | The fraction of the input data that is to be used to validate the Model. |
-
-### `GoogleCloudAiplatformV1FulfillmentInput` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `instance` | GoogleCloudAiplatformV1FulfillmentInstance | Required. Fulfillment instance. |
-| `metricSpec` | GoogleCloudAiplatformV1FulfillmentSpec | Required. Spec for fulfillment score metric. |
-
-### `GoogleCloudAiplatformV1FulfillmentInstance` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `instruction` | string | Required. Inference instruction prompt to compare prediction with. |
-| `prediction` | string | Required. Output of the evaluated model. |
-
-### `GoogleCloudAiplatformV1FulfillmentResult` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `confidence` | number (float) | Output only. Confidence for fulfillment score. |
-| `explanation` | string | Output only. Explanation for fulfillment score. |
-| `score` | number (float) | Output only. Fulfillment score. |
-
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Descriptions not marked as corrected are verbatim from Discovery, which drops angle-bracket placeholders of the source comments (on this page: `GoogleCloudAiplatformV1FeatureStatsAnomaly.anomalyUri`, `GoogleCloudAiplatformV1FeatureStatsAnomaly.statsUri`): a format such as `projects//locations/global` stands for `projects/{project}/locations/global` (likewise `"@.iam.gserviceaccount.com"` lost the account ID before `@`, and a name format ending in a collection such as `projects/*/locations/*/registrations/` lost its last ID), and an expression such as `... && in labels` lost its left operand (for example `'label_value' in labels`). Check the method or field in the product's REST reference before relying on such a format.
-- Deprecated: `GoogleCloudAiplatformV1ExternalApi.apiAuth` (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Please use auth_config instead." REST JSON field name: `authConfig` (`auth_config` in the description).
+- A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
+- Deprecated: `GoogleCloudAiplatformV1ExternalApi.apiAuth` (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Please use auth_config instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `authConfig` (`auth_config` in the description).
 - Deprecated: `GoogleCloudAiplatformV1Fact.vectorDistance` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Source: https://aiplatform.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)
 
