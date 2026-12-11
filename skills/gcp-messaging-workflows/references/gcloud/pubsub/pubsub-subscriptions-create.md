@@ -376,7 +376,6 @@ Adapted (not in the official docs): minimal example built from the SYNOPSIS (the
 ```bash
 gcloud pubsub subscriptions create SUBSCRIPTION_ID \
     --topic=TOPIC \
-    --topic-project=TOPIC_PROJECT \
     --project=PROJECT_ID
 ```
 

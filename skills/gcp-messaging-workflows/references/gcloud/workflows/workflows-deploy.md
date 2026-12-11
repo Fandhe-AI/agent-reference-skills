@@ -237,7 +237,10 @@ cat > env_vars.yaml <<'EOF'
 policy: global
 retry_count: 5
 EOF
-gcloud workflows deploy "${workflow_name}" --env-vars-file=env_vars.yaml
+gcloud workflows deploy "${workflow_name}" \
+    --env-vars-file=env_vars.yaml \
+    --project=PROJECT_ID \
+    --location=LOCATION
 
 gcloud workflows deploy "${workflow_name}" \
     --remove-env-vars=policy,retry_count \
