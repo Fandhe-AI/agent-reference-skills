@@ -81,7 +81,7 @@ To set up managed login, complete these prerequisites in order:
 
 1. Add a user pool domain (a prefix domain or a custom domain). See [Configuring a user pool domain](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-assign-domain.html).
 
-1. Create an app client and set its branding version and return URL. See [User pool managed login](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html).
+1. Create an app client and set its return URL. The branding version (`ManagedLoginVersion`) is set on the user pool domain, and the branding style is assigned per app client. See [User pool managed login](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html).
 
 **Related topics**
 - [User pool managed login](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html)
@@ -131,6 +131,7 @@ https://{{<your domain>}}/oauth2/authorize?response_type={{code}}&client_id={{<y
 - Distinction: this page describes Amazon Cognito user pools as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
 - Distinction: IAM, IAM Identity Center and AWS STS are covered by the `aws-iam` skill; this page covers only the Amazon Cognito side.
 - Distinction: AWS Lambda itself is covered by the `aws-lambda` skill; this page covers only how Amazon Cognito uses it.
+- Corrected from the official docs: this page said the branding version is set when creating an app client; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateManagedLoginBranding.html and `ManagedLoginVersion` in `UpdateUserPoolDomain` (retrieved 2026-12-11) show the version belongs to the domain, while styles are per app client.
 
 ## Related
 

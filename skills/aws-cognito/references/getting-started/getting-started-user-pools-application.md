@@ -52,16 +52,16 @@ Amazon Cognito makes some default configurations in this process that you can't 
 | Preferred username | User pool doesn't accept the preferred\_username attribute as an alias. | Create a user pool programmatically with an AWS SDK. | [Customizing sign-in attributes](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-attributes.html#user-pool-settings-aliases) | 
 | Case sensitivity | User pool usernames are case insensitive, for example JohnD is considered to be the same user as johnd. | Create a user pool programmatically with an AWS SDK. | [User pool case sensitivity](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-case-sensitivity.html) | 
 
-Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/getting-started-user-pools-application-other-options.html
+Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/tutorial-create-user-pool-social-idp.html
 
 ```
-npm run dev
+https://{{mydomain.auth.us-east-1.amazoncognito.com}}/login?response_type=code&client_id={{1example23456789}}&redirect_uri={{https://www.example.com}}
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/getting-started-user-pools-application.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/getting-started-user-pools-application.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
-- Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/getting-started-user-pools-application-other-options.html (retrieved 2026-12-11): the source page has no code, so the command that launches the example application, one of the code examples that the "Set up your application" page offers is borrowed.
+- Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/tutorial-create-user-pool-social-idp.html (retrieved 2026-12-11): the source page has no code, so the managed login sign-in URL that the application sign-in flow opens is borrowed.
 - Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-`; the wording is unchanged.
 - Distinction: this page describes Amazon Cognito user pools as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
 - Distinction: IAM, IAM Identity Center and AWS STS are covered by the `aws-iam` skill; this page covers only the Amazon Cognito side.

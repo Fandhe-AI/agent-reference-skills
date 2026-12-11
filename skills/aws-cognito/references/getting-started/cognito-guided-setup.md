@@ -29,10 +29,10 @@ You might want to evaluate the features of Amazon Cognito in a structured, guide
 - [How to set up Amazon Cognito for federated authentication using Azure AD](https://aws.amazon.com/blogs/security/how-to-set-up-amazon-cognito-for-federated-authentication-using-azure-ad/)
 - [Simplify web app authentication: A guide to AD FS federation with Amazon Cognito user pools](https://aws.amazon.com/blogs/security/simplify-web-app-authentication-a-guide-to-ad-fs-federation-with-amazon-cognito-user-pools/)
 
-Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/getting-started-user-pools-application-other-options.html
+Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/tutorial-create-user-pool-social-idp.html
 
 ```
-npm create vite@latest frontend-client -- --template react-ts
+https://{{mydomain.auth.us-east-1.amazoncognito.com}}/login?response_type=code&client_id={{1example23456789}}&redirect_uri={{https://www.example.com}}
 ```
 
 ## Options / Props
@@ -46,7 +46,7 @@ npm create vite@latest frontend-client -- --template react-ts
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-guided-setup.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-guided-setup.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
-- Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/getting-started-user-pools-application-other-options.html (retrieved 2026-12-11): the source page has no code, so the command that creates the React single page application, one of the example applications that the guided setup options point to is borrowed.
+- Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/tutorial-create-user-pool-social-idp.html (retrieved 2026-12-11): the source page has no code, so the managed login sign-in URL that the guided applications open is borrowed.
 - Mechanical change: heading levels are shifted under the template sections; definition lists are written as a table under Options / Props (the term in the first column, its definition in the second); list markers `+` are written as `-`; the wording is unchanged.
 - Distinction: IAM, IAM Identity Center and AWS STS are covered by the `aws-iam` skill; this page covers only the Amazon Cognito side.
 
