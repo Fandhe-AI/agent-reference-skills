@@ -33,7 +33,7 @@ EXAMPLES
 
         $ gcloud database-migration conversion-workspaces apply \
           CONVERSION_WORKSPACE_ID --region=us-central1 \
-          --destination-connection-profile=projects/1234/locations/us-central1/connectionProfiles/destination-connection-profile-name \
+          --destination-connection-profile=projects/PROJECT_ID/locations/us-central1/connectionProfiles/destination-connection-profile-name \
           --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
@@ -1459,8 +1459,106 @@ REGIONAL ENDPOINTS
     regional/endpoint_mode regional-preferred.
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud database-migration conversion-workspaces apply` | `CONVERSION_WORKSPACE` | POSITIONAL ARGUMENTS | ID of the conversion\_workspace or fully qualified identifier for the conversion\_workspace. |
+| `gcloud database-migration conversion-workspaces apply` | `--region=REGION` | POSITIONAL ARGUMENTS | The Cloud region for the conversion\_workspace. |
+| `gcloud database-migration conversion-workspaces apply` | `--destination-connection-profile=DESTINATION_CONNECTION_PROFILE` | REQUIRED FLAGS | ID of the connection\_profile or fully qualified identifier for the connection\_profile. |
+| `gcloud database-migration conversion-workspaces apply` | `--no-async` | OPTIONAL FLAGS | Waits for the operation in progress to complete before returning. |
+| `gcloud database-migration conversion-workspaces apply` | `--dry-run` | OPTIONAL FLAGS | Only validates the apply process, but doesn't change the destination database. |
+| `gcloud database-migration conversion-workspaces apply` | `--endpoint-mode=ENDPOINT_MODE` | OPTIONAL FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud database-migration conversion-workspaces apply` | `--filter=FILTER` | OPTIONAL FLAGS | Filter the entities based on AIP-160 (https://google.aip.dev/160) standard. |
+| `gcloud database-migration conversion-workspaces commit` | `CONVERSION_WORKSPACE` | POSITIONAL ARGUMENTS | ID of the conversion\_workspace or fully qualified identifier for the conversion\_workspace. |
+| `gcloud database-migration conversion-workspaces commit` | `--region=REGION` | POSITIONAL ARGUMENTS | The Cloud region for the conversion\_workspace. |
+| `gcloud database-migration conversion-workspaces commit` | `--no-async` | FLAGS | Waits for the operation in progress to complete before returning. |
+| `gcloud database-migration conversion-workspaces commit` | `--commit-name=COMMIT_NAME` | FLAGS | A user-friendly name for the conversion workspace commit. |
+| `gcloud database-migration conversion-workspaces commit` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud database-migration conversion-workspaces convert` | `CONVERSION_WORKSPACE` | POSITIONAL ARGUMENTS | ID of the conversion\_workspace or fully qualified identifier for the conversion\_workspace. |
+| `gcloud database-migration conversion-workspaces convert` | `--region=REGION` | POSITIONAL ARGUMENTS | The Cloud region for the conversion\_workspace. |
+| `gcloud database-migration conversion-workspaces convert` | `--no-async` | FLAGS | Waits for the operation in progress to complete before returning. |
+| `gcloud database-migration conversion-workspaces convert` | `--[no-]auto-commit` | FLAGS | Auto-commit the conversion workspace (default: True). |
+| `gcloud database-migration conversion-workspaces convert` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud database-migration conversion-workspaces convert` | `--filter=FILTER` | FLAGS | Filter the entities based on AIP-160 (https://google.aip.dev/160) standard. |
+| `gcloud database-migration conversion-workspaces create` | `CONVERSION_WORKSPACE` | POSITIONAL ARGUMENTS | ID of the conversion\_workspace or fully qualified identifier for the conversion\_workspace. |
+| `gcloud database-migration conversion-workspaces create` | `--region=REGION` | POSITIONAL ARGUMENTS | The Cloud region for the conversion\_workspace. |
+| `gcloud database-migration conversion-workspaces create` | `--destination-database-engine=DESTINATION_DATABASE_ENGINE` | REQUIRED FLAGS | Destination database engine type. |
+| `gcloud database-migration conversion-workspaces create` | `--source-database-engine=SOURCE_DATABASE_ENGINE` | REQUIRED FLAGS | Source database engine type. |
+| `gcloud database-migration conversion-workspaces create` | `--no-async` | OPTIONAL FLAGS | Waits for the operation in progress to complete before returning. |
+| `gcloud database-migration conversion-workspaces create` | `--destination-database-provider=DESTINATION_DATABASE_PROVIDER` | OPTIONAL FLAGS | Destination database provider. Default: "CLOUDSQL". |
+| `gcloud database-migration conversion-workspaces create` | `--destination-database-version=DESTINATION_DATABASE_VERSION` | OPTIONAL FLAGS | Version number for the database engine. Default: "unspecified". |
+| `gcloud database-migration conversion-workspaces create` | `--display-name=DISPLAY_NAME` | OPTIONAL FLAGS | A user-friendly name for the conversion workspace. |
+| `gcloud database-migration conversion-workspaces create` | `--endpoint-mode=ENDPOINT_MODE` | OPTIONAL FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud database-migration conversion-workspaces create` | `--global-settings=[KEY=VALUE,...]` | OPTIONAL FLAGS | A generic list of settings for the workspace. |
+| `gcloud database-migration conversion-workspaces create` | `--source-database-provider=SOURCE_DATABASE_PROVIDER` | OPTIONAL FLAGS | Source database provider. Default: "UNSPECIFIED". |
+| `gcloud database-migration conversion-workspaces create` | `--source-database-version=SOURCE_DATABASE_VERSION` | OPTIONAL FLAGS | Version number for the database engine. Default: "unspecified". |
+| `gcloud database-migration conversion-workspaces create` | `--[no-]auto-conversion` | OPTIONAL FLAGS | Whether to enable Gemini auto-conversion. |
+| `gcloud database-migration conversion-workspaces create` | `--ai-processing-location=AI_PROCESSING_LOCATION` | OPTIONAL FLAGS | The location where Gemini features process the conversion workspace data, which can be outside of the conversion workspace region. |
+| `gcloud database-migration conversion-workspaces create` | `--[no-]quality-assessment` | OPTIONAL FLAGS | Whether to enable Gemini quality assessment. |
+| `gcloud database-migration conversion-workspaces create` | `--[no-]conversion-assistance` | OPTIONAL FLAGS | Whether to enable Gemini conversion assistance. |
+| `gcloud database-migration conversion-workspaces create` | `--[no-]pattern-matching` | OPTIONAL FLAGS | Whether to enable Gemini pattern matching. |
+| `gcloud database-migration conversion-workspaces delete` | `CONVERSION_WORKSPACE` | POSITIONAL ARGUMENTS | ID of the conversion\_workspace or fully qualified identifier for the conversion\_workspace. |
+| `gcloud database-migration conversion-workspaces delete` | `--region=REGION` | POSITIONAL ARGUMENTS | The Cloud region for the conversion\_workspace. |
+| `gcloud database-migration conversion-workspaces delete` | `--no-async` | FLAGS | Waits for the operation in progress to complete before returning. |
+| `gcloud database-migration conversion-workspaces delete` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud database-migration conversion-workspaces describe` | `CONVERSION_WORKSPACE` | POSITIONAL ARGUMENTS | ID of the conversion\_workspace or fully qualified identifier for the conversion\_workspace. |
+| `gcloud database-migration conversion-workspaces describe` | `--region=REGION` | POSITIONAL ARGUMENTS | The name of the region. |
+| `gcloud database-migration conversion-workspaces describe` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud database-migration conversion-workspaces describe-ddls` | `CONVERSION_WORKSPACE` | POSITIONAL ARGUMENTS | ID of the conversion\_workspace or fully qualified identifier for the conversion\_workspace. |
+| `gcloud database-migration conversion-workspaces describe-ddls` | `--region=REGION` | POSITIONAL ARGUMENTS | The Cloud region for the conversion\_workspace. |
+| `gcloud database-migration conversion-workspaces describe-ddls` | `--commit-id=COMMIT_ID` | FLAGS | Request a specific commit id. |
+| `gcloud database-migration conversion-workspaces describe-ddls` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud database-migration conversion-workspaces describe-ddls` | `--tree-type=TREE_TYPE` | FLAGS | Tree type for database entities. Default: "DRAFT". |
+| `gcloud database-migration conversion-workspaces describe-ddls` | `--uncommitted` | FLAGS | Whether to retrieve the latest committed version of the entities or the latest version. |
+| `gcloud database-migration conversion-workspaces describe-ddls` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud database-migration conversion-workspaces describe-ddls` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud database-migration conversion-workspaces describe-ddls` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. Default: 100. |
+| `gcloud database-migration conversion-workspaces describe-ddls` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud database-migration conversion-workspaces describe-ddls` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud database-migration conversion-workspaces describe-entities` | `CONVERSION_WORKSPACE` | POSITIONAL ARGUMENTS | ID of the conversion\_workspace or fully qualified identifier for the conversion\_workspace. |
+| `gcloud database-migration conversion-workspaces describe-entities` | `--region=REGION` | POSITIONAL ARGUMENTS | The Cloud region for the conversion\_workspace. |
+| `gcloud database-migration conversion-workspaces describe-entities` | `--tree-type=TREE_TYPE` | REQUIRED FLAGS | Tree type for database entities. |
+| `gcloud database-migration conversion-workspaces describe-entities` | `--commit-id=COMMIT_ID` | FLAGS | Request a specific commit id. |
+| `gcloud database-migration conversion-workspaces describe-entities` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud database-migration conversion-workspaces describe-entities` | `--uncommitted` | FLAGS | Whether to retrieve the latest committed version of the entities or the latest version. |
+| `gcloud database-migration conversion-workspaces describe-entities` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud database-migration conversion-workspaces describe-entities` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud database-migration conversion-workspaces describe-entities` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. Default: 100. |
+| `gcloud database-migration conversion-workspaces describe-entities` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud database-migration conversion-workspaces describe-entities` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud database-migration conversion-workspaces describe-issues` | `CONVERSION_WORKSPACE` | POSITIONAL ARGUMENTS | ID of the conversion\_workspace or fully qualified identifier for the conversion\_workspace. |
+| `gcloud database-migration conversion-workspaces describe-issues` | `--region=REGION` | POSITIONAL ARGUMENTS | The Cloud region for the conversion\_workspace. |
+| `gcloud database-migration conversion-workspaces describe-issues` | `--commit-id=COMMIT_ID` | FLAGS | Request a specific commit id. |
+| `gcloud database-migration conversion-workspaces describe-issues` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud database-migration conversion-workspaces describe-issues` | `--uncommitted` | FLAGS | Whether to retrieve the latest committed version of the entities or the latest version. |
+| `gcloud database-migration conversion-workspaces describe-issues` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud database-migration conversion-workspaces describe-issues` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud database-migration conversion-workspaces describe-issues` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. Default: 100. |
+| `gcloud database-migration conversion-workspaces describe-issues` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud database-migration conversion-workspaces describe-issues` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud database-migration conversion-workspaces import-rules` | `CONVERSION_WORKSPACE` | POSITIONAL ARGUMENTS | ID of the conversion\_workspace or fully qualified identifier for the conversion\_workspace. |
+| `gcloud database-migration conversion-workspaces import-rules` | `--region=REGION` | POSITIONAL ARGUMENTS | The Cloud region for the conversion\_workspace. |
+| `gcloud database-migration conversion-workspaces import-rules` | `--config-files=CONFIG_FILE,[CONFIG_FILE,...]` | REQUIRED FLAGS | A list of files to import rules from. |
+| `gcloud database-migration conversion-workspaces import-rules` | `--[no-]auto-commit` | OPTIONAL FLAGS | Auto-commit the conversion workspace (default: True). |
+| `gcloud database-migration conversion-workspaces import-rules` | `--endpoint-mode=ENDPOINT_MODE` | OPTIONAL FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud database-migration conversion-workspaces import-rules` | `--file-format=FILE_FORMAT` | OPTIONAL FLAGS | File format type to import rules from. Default: "ORA2PG". |
+| `gcloud database-migration conversion-workspaces list` | `--region=REGION` | REQUIRED FLAGS | ID of the region or fully qualified identifier for the region. |
+| `gcloud database-migration conversion-workspaces list` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud database-migration conversion-workspaces list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud database-migration conversion-workspaces list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud database-migration conversion-workspaces list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud database-migration conversion-workspaces list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud database-migration conversion-workspaces list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud database-migration conversion-workspaces list-background-jobs` | `CONVERSION_WORKSPACE` | POSITIONAL ARGUMENTS | ID of the conversion\_workspace or fully qualified identifier for the conversion\_workspace. |
+| `gcloud database-migration conversion-workspaces list-background-jobs` | `--region=REGION` | POSITIONAL ARGUMENTS | The name of the region. |
+| `gcloud database-migration conversion-workspaces list-background-jobs` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud database-migration conversion-workspaces list-background-jobs` | `--max-size=MAX_SIZE` | FLAGS | The maximum number of jobs to return. |
+| `gcloud database-migration conversion-workspaces list-background-jobs` | `--most-recent-per-job-type` | FLAGS | Returns only the most recent job per job type. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `apply` / `commit` / `convert` / `create` / `delete` / `import-rules` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`CONVERSION_WORKSPACE_ID`), also in their descriptions.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` / `describe-ddls` / `describe-entities` / `describe-issues` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
