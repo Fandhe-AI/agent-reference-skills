@@ -601,8 +601,6 @@ SYNOPSIS
 | `gcloud app instances list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
 | `gcloud app instances list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
 | `gcloud app instances list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
-| `gcloud app instances scp` | `[INSTANCE:]SRC [[INSTANCE:]SRC ...]` | POSITIONAL ARGUMENTS | Specifies the files to copy. |
-| `gcloud app instances scp` | `[INSTANCE:]DEST` | POSITIONAL ARGUMENTS | Specifies a destination for the source files. |
 | `gcloud app instances scp` | `--compress` | FLAGS | Enable compression. |
 | `gcloud app instances scp` | `--recurse` | FLAGS | Upload directories recursively. |
 | `gcloud app instances scp` | `--service=SERVICE` | FLAGS | The service ID. |
