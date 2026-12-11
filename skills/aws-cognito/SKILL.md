@@ -1,7 +1,7 @@
 ---
 name: aws-cognito
 description: >
-  AWS (Amazon Web Services) の Amazon Cognito user pools API(cognito-identity-provider) operation(AdminInitiateAuth・AdminCreateUser・ConfirmSignUp・CreateUserPool・GetGroup・SignUp・GetUser)・データ型・エラー型(UserPoolType・UserPoolClientType・UserType・AuthenticationResultType・ChallengeNameType・AuthFlowType・NotAuthorizedException・UsernameExistsException)。IAM アクション・cognito-identity(identity pools)・cognito-sync・ガイド未収録
+  AWS (Amazon Web Services) の Amazon Cognito user pools API (cognito-identity-provider) の operation 一部 (AdminInitiateAuth・AdminCreateUser・ConfirmSignUp・CreateUserPool・GetGroup・SignUp)・データ型・エラー型 (UserPoolType・UserPoolClientType・UserType・AuthenticationResultType・ChallengeNameType・AuthFlowType・NotAuthorizedException)。IAM アクション・cognito-identity (identity pools)・cognito-sync・ガイド未収録
 user-invocable: false
 ---
 
