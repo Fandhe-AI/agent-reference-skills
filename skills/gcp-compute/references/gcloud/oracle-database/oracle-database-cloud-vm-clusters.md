@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud oracle-database cloud-vm-clusters create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ODB_DNS_ZONE_ID`, `ODB_NETWORK_ID`, `ODB_SUBNET_ID_1`, `ODB_SUBNET_ID_2`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database cloud-vm-clusters create - create a new
@@ -70,49 +72,41 @@ EXAMPLES
 
         $ gcloud oracle-database cloud-vm-clusters create my-instance \
             --location=us-east4 --display-name="my instance" \
-            --odb-network=projects/network-project/locations/us-east4/\
-        odbNetworks/my-odbnetwork \
-            --odb-subnet=projects/network-project/locations/us-east4/\
-        odbNetworks/my-odbnetwork/odbSubnets/my-odbsubnet \
-            --backup-odb-subnet=projects/network-project/locations/\
-        us-east4/odbNetworks/my-odbnetwork/odbSubnets/my-backup-odbsubnet \
+            --odb-network=projects/PROJECT_ID/locations/us-east4/odbNetworks/ODB_NETWORK_ID \
+            --odb-subnet=projects/PROJECT_ID/locations/us-east4/odbNetworks/ODB_NETWORK_ID/odbSubnets/ODB_SUBNET_ID_1 \
+            --backup-odb-subnet=projects/PROJECT_ID/locations/us-east4/odbNetworks/ODB_NETWORK_ID/odbSubnets/ODB_SUBNET_ID_2 \
             --properties-license-type=LICENSE_INCLUDED \
-            --properties-ssh-public-keys="VtTxzlPJtIivthmLOmWdRDFy5l27pKUTwL\
-        p02" --properties-gi-version=xx.0.0.0 \
+            --properties-ssh-public-keys="VtTxzlPJtIivthmLOmWdRDFy5l27pKUTwLp02" --properties-gi-version=xx.0.0.0 \
             --properties-hostname-prefix=hostname1 \
-            --properties-cpu-core-count=4
+            --properties-cpu-core-count=4 \
+            --project=PROJECT_ID
 
     To use a custom domain name for the CloudVmCluster, create an OdbDnsZone
     under the same OdbNetwork and pass it with --odb-dns-zone:
 
         $ gcloud oracle-database cloud-vm-clusters create my-instance \
             --location=us-east4 --display-name="my instance" \
-            --odb-network=projects/network-project/locations/us-east4/\
-        odbNetworks/my-odbnetwork \
-            --odb-subnet=projects/network-project/locations/us-east4/\
-        odbNetworks/my-odbnetwork/odbSubnets/my-odbsubnet \
-            --backup-odb-subnet=projects/network-project/locations/\
-        us-east4/odbNetworks/my-odbnetwork/odbSubnets/my-backup-odbsubnet \
-            --odb-dns-zone=projects/network-project/locations/us-east4/\
-        odbNetworks/my-odbnetwork/odbDnsZones/my-odb-dns-zone \
+            --odb-network=projects/PROJECT_ID/locations/us-east4/odbNetworks/ODB_NETWORK_ID \
+            --odb-subnet=projects/PROJECT_ID/locations/us-east4/odbNetworks/ODB_NETWORK_ID/odbSubnets/ODB_SUBNET_ID_1 \
+            --backup-odb-subnet=projects/PROJECT_ID/locations/us-east4/odbNetworks/ODB_NETWORK_ID/odbSubnets/ODB_SUBNET_ID_2 \
+            --odb-dns-zone=projects/PROJECT_ID/locations/us-east4/odbNetworks/ODB_NETWORK_ID/odbDnsZones/ODB_DNS_ZONE_ID \
             --properties-license-type=LICENSE_INCLUDED \
-            --properties-ssh-public-keys="VtTxzlPJtIivthmLOmWdRDFy5l27pKUTwL\
-        p02" --properties-gi-version=xx.0.0.0 \
+            --properties-ssh-public-keys="VtTxzlPJtIivthmLOmWdRDFy5l27pKUTwLp02" --properties-gi-version=xx.0.0.0 \
             --properties-hostname-prefix=hostname1 \
-            --properties-cpu-core-count=4
+            --properties-cpu-core-count=4 \
+            --project=PROJECT_ID
 
     Network and CIDR based configuration:
 
         $ gcloud oracle-database cloud-vm-clusters create my-instance \
             --location=us-east4 --display-name="my instance" \
             --cidr=10.1.0.0/24 \
-            --network=projects/my-project/locations/global/networks/\
-        default --backup-subnet-cidr=10.2.0.0/24 \
+            --network=projects/PROJECT_ID/locations/global/networks/default --backup-subnet-cidr=10.2.0.0/24 \
             --properties-license-type=LICENSE_INCLUDED \
-            --properties-ssh-public-keys="VtTxzlPJtIivthmLOmWdRDFy5l27pKUTwL\
-        p02" --properties-gi-version=xx.0.0.0 \
+            --properties-ssh-public-keys="VtTxzlPJtIivthmLOmWdRDFy5l27pKUTwLp02" --properties-gi-version=xx.0.0.0 \
             --properties-hostname-prefix=hostname1 \
-            --properties-cpu-core-count=4
+            --properties-cpu-core-count=4 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CloudVmCluster resource - Identifier. The name of the VM Cluster resource
@@ -492,44 +486,47 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 
 ```bash
 gcloud oracle-database cloud-vm-clusters create my-instance \
-    --exadata-infrastructure=my-exadata-infrastructure \
+    --exadata-infrastructure=EXADATA_INFRASTRUCTURE_ID \
     --location=us-east4 \
     --display-name="my instance" \
-    --odb-network=projects/network-project/locations/us-east4/odbNetworks/my-odbnetwork \
-    --odb-subnet=projects/network-project/locations/us-east4/odbNetworks/my-odbnetwork/odbSubnets/my-odbsubnet \
-    --backup-odb-subnet=projects/network-project/locations/us-east4/odbNetworks/my-odbnetwork/odbSubnets/my-backup-odbsubnet \
+    --odb-network=projects/PROJECT_ID/locations/us-east4/odbNetworks/ODB_NETWORK_ID \
+    --odb-subnet=projects/PROJECT_ID/locations/us-east4/odbNetworks/ODB_NETWORK_ID/odbSubnets/ODB_SUBNET_ID_1 \
+    --backup-odb-subnet=projects/PROJECT_ID/locations/us-east4/odbNetworks/ODB_NETWORK_ID/odbSubnets/ODB_SUBNET_ID_2 \
     --properties-license-type=license-included \
     --properties-ssh-public-keys="VtTxzlPJtIivthmLOmWdRDFy5l27pKUTwLp02" \
     --properties-gi-version=xx.0.0.0 \
     --properties-hostname-prefix=hostname1 \
-    --properties-cpu-core-count=4
+    --properties-cpu-core-count=4 \
+    --project=PROJECT_ID
 
 gcloud oracle-database cloud-vm-clusters create my-instance \
-    --exadata-infrastructure=my-exadata-infrastructure \
+    --exadata-infrastructure=EXADATA_INFRASTRUCTURE_ID \
     --location=us-east4 \
     --display-name="my instance" \
-    --odb-network=projects/network-project/locations/us-east4/odbNetworks/my-odbnetwork \
-    --odb-subnet=projects/network-project/locations/us-east4/odbNetworks/my-odbnetwork/odbSubnets/my-odbsubnet \
-    --backup-odb-subnet=projects/network-project/locations/us-east4/odbNetworks/my-odbnetwork/odbSubnets/my-backup-odbsubnet \
-    --odb-dns-zone=projects/network-project/locations/us-east4/odbNetworks/my-odbnetwork/odbDnsZones/my-odb-dns-zone \
+    --odb-network=projects/PROJECT_ID/locations/us-east4/odbNetworks/ODB_NETWORK_ID \
+    --odb-subnet=projects/PROJECT_ID/locations/us-east4/odbNetworks/ODB_NETWORK_ID/odbSubnets/ODB_SUBNET_ID_1 \
+    --backup-odb-subnet=projects/PROJECT_ID/locations/us-east4/odbNetworks/ODB_NETWORK_ID/odbSubnets/ODB_SUBNET_ID_2 \
+    --odb-dns-zone=projects/PROJECT_ID/locations/us-east4/odbNetworks/ODB_NETWORK_ID/odbDnsZones/ODB_DNS_ZONE_ID \
     --properties-license-type=license-included \
     --properties-ssh-public-keys="VtTxzlPJtIivthmLOmWdRDFy5l27pKUTwLp02" \
     --properties-gi-version=xx.0.0.0 \
     --properties-hostname-prefix=hostname1 \
-    --properties-cpu-core-count=4
+    --properties-cpu-core-count=4 \
+    --project=PROJECT_ID
 
 gcloud oracle-database cloud-vm-clusters create my-instance \
-    --exadata-infrastructure=my-exadata-infrastructure \
+    --exadata-infrastructure=EXADATA_INFRASTRUCTURE_ID \
     --location=us-east4 \
     --display-name="my instance" \
     --cidr=10.1.0.0/24 \
-    --network=projects/my-project/global/networks/default \
+    --network=projects/PROJECT_ID/global/networks/default \
     --backup-subnet-cidr=10.2.0.0/24 \
     --properties-license-type=license-included \
     --properties-ssh-public-keys="VtTxzlPJtIivthmLOmWdRDFy5l27pKUTwLp02" \
     --properties-gi-version=xx.0.0.0 \
     --properties-hostname-prefix=hostname1 \
-    --properties-cpu-core-count=4
+    --properties-cpu-core-count=4 \
+    --project=PROJECT_ID
 ```
 
 ### gcloud oracle-database cloud-vm-clusters db-nodes list
@@ -644,6 +641,8 @@ API REFERENCE
 
 ### gcloud oracle-database cloud-vm-clusters delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLOUD_VM_CLUSTER_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database cloud-vm-clusters delete - delete a CloudVmCluster
@@ -657,11 +656,12 @@ DESCRIPTION
     Delete a CloudVmCluster.
 
 EXAMPLES
-    To delete a CloudVmCluster with id my-instance in the location us-east4,
+    To delete a CloudVmCluster with id CLOUD_VM_CLUSTER_ID in the location us-east4,
     run:
 
-        $ gcloud oracle-database cloud-vm-clusters delete my-instance \
-            --location=us-east4
+        $ gcloud oracle-database cloud-vm-clusters delete CLOUD_VM_CLUSTER_ID \
+            --location=us-east4 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CloudVmCluster resource - The name of the Cloud VM Cluster in the
@@ -732,6 +732,8 @@ API REFERENCE
 
 ### gcloud oracle-database cloud-vm-clusters describe
 
+Adapted (not in the official docs): in this help text, the `gcloud oracle-database cloud-vm-clusters describe` example adds the arguments that the SYNOPSIS requires (`CLOUD_VM_CLUSTER --location=LOCATION`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database cloud-vm-clusters describe - describe
@@ -747,7 +749,7 @@ DESCRIPTION
 EXAMPLES
     To describe the cloudVmCluster, run:
 
-        $ gcloud oracle-database cloud-vm-clusters describe
+        $ gcloud oracle-database cloud-vm-clusters describe CLOUD_VM_CLUSTER --location=LOCATION --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CloudVmCluster resource - The name of the Cloud VM Cluster in the
@@ -798,6 +800,8 @@ API REFERENCE
 
 ### gcloud oracle-database cloud-vm-clusters disable-identity-connector
 
+Adapted (not in the official docs): in this help text, the `disable-identity-connector` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLOUD_VM_CLUSTER_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database cloud-vm-clusters disable-identity-connector -
@@ -813,10 +817,11 @@ DESCRIPTION
 
 EXAMPLES
     To disable the Workload Identity Connector for a Cloud VM Cluster with id
-    my-cluster in the location us-east4, run:
+    CLOUD_VM_CLUSTER_ID in the location us-east4, run:
 
         $ gcloud oracle-database cloud-vm-clusters \
-            disable-identity-connector my-cluster --location=us-east4
+            disable-identity-connector CLOUD_VM_CLUSTER_ID --location=us-east4 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CloudVmCluster resource - The name of the Cloud VM Cluster in the
@@ -872,6 +877,8 @@ API REFERENCE
 
 ### gcloud oracle-database cloud-vm-clusters enable-identity-connector
 
+Adapted (not in the official docs): in this help text, the `enable-identity-connector` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLOUD_VM_CLUSTER_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database cloud-vm-clusters enable-identity-connector - enable
@@ -887,10 +894,11 @@ DESCRIPTION
 
 EXAMPLES
     To enable the Workload Identity Connector for a Cloud VM Cluster with id
-    my-cluster in the location us-east4, run:
+    CLOUD_VM_CLUSTER_ID in the location us-east4, run:
 
         $ gcloud oracle-database cloud-vm-clusters \
-            enable-identity-connector my-cluster --location=us-east4
+            enable-identity-connector CLOUD_VM_CLUSTER_ID --location=us-east4 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CloudVmCluster resource - The name of the Cloud VM Cluster in the
@@ -1030,6 +1038,8 @@ API REFERENCE
 
 ### gcloud oracle-database cloud-vm-clusters update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLOUD_VM_CLUSTER_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database cloud-vm-clusters update - update labels of a
@@ -1049,21 +1059,24 @@ DESCRIPTION
     them.
 
 EXAMPLES
-    To add or update labels on a CloudVmCluster with id my-instance in the
+    To add or update labels on a CloudVmCluster with id CLOUD_VM_CLUSTER_ID in the
     location us-east4, run:
 
-        $ gcloud oracle-database cloud-vm-clusters update my-instance \
-            --location=us-east4 --update-labels=env=prod,team=oasis
+        $ gcloud oracle-database cloud-vm-clusters update CLOUD_VM_CLUSTER_ID \
+            --location=us-east4 --update-labels=env=prod,team=oasis \
+            --project=PROJECT_ID
 
     To remove the label team from the CloudVmCluster, run:
 
-        $ gcloud oracle-database cloud-vm-clusters update my-instance \
-            --location=us-east4 --remove-labels=team
+        $ gcloud oracle-database cloud-vm-clusters update CLOUD_VM_CLUSTER_ID \
+            --location=us-east4 --remove-labels=team \
+            --project=PROJECT_ID
 
     To clear all labels from the CloudVmCluster, run:
 
-        $ gcloud oracle-database cloud-vm-clusters update my-instance \
-            --location=us-east4 --clear-labels
+        $ gcloud oracle-database cloud-vm-clusters update CLOUD_VM_CLUSTER_ID \
+            --location=us-east4 --clear-labels \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CloudVmCluster resource - Identifier. The name of the VM Cluster resource
@@ -1202,14 +1215,99 @@ API REFERENCE
     this API can be found at: https://cloud.google.com/oracle/database/docs
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud oracle-database cloud-vm-clusters create` | `CLOUD_VM_CLUSTER` | POSITIONAL ARGUMENTS | ID of the cloudVmCluster or fully qualified identifier for the cloudVmCluster. |
+| `gcloud oracle-database cloud-vm-clusters create` | `--exadata-infrastructure=EXADATA_INFRASTRUCTURE` | REQUIRED FLAGS | ID of the cloudExadataInfrastructure or fully qualified identifier for the cloudExadataInfrastructure. |
+| `gcloud oracle-database cloud-vm-clusters create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud oracle-database cloud-vm-clusters create` | `--backup-odb-subnet=BACKUP_ODB_SUBNET` | OPTIONAL FLAGS | ID of the odbSubnet or fully qualified identifier for the odbSubnet. |
+| `gcloud oracle-database cloud-vm-clusters create` | `--backup-subnet-cidr=BACKUP_SUBNET_CIDR` | OPTIONAL FLAGS | CIDR range of the backup subnet. |
+| `gcloud oracle-database cloud-vm-clusters create` | `--cidr=CIDR` | OPTIONAL FLAGS | Network settings. |
+| `gcloud oracle-database cloud-vm-clusters create` | `--display-name=DISPLAY_NAME` | OPTIONAL FLAGS | User friendly name for this resource. |
+| `gcloud oracle-database cloud-vm-clusters create` | `--exascale-db-storage-vault=EXASCALE_DB_STORAGE_VAULT` | OPTIONAL FLAGS | ID of the exascaleDbStorageVault or fully qualified identifier for the exascaleDbStorageVault. |
+| `gcloud oracle-database cloud-vm-clusters create` | `--identity-connector-disabled` | OPTIONAL FLAGS | If set to true, disables the automatic provisioning of the Workload Identity Connector during creation. |
+| `gcloud oracle-database cloud-vm-clusters create` | `--labels=[LABELS,...]` | OPTIONAL FLAGS | Labels or tags associated with the VM Cluster. |
+| `gcloud oracle-database cloud-vm-clusters create` | `--location=LOCATION` | OPTIONAL FLAGS | For resources \[backup-odb-subnet, cloud\_vm\_cluster, exadata-infrastructure, exascale-db-storage-vault, odb-dns-zone, odb-network, odb-subnet\], provides fallback value for resource location attribute. |
+| `gcloud oracle-database cloud-vm-clusters create` | `--network=NETWORK` | OPTIONAL FLAGS | ID of the network or fully qualified identifier for the network. |
+| `gcloud oracle-database cloud-vm-clusters create` | `--odb-dns-zone=ODB_DNS_ZONE` | OPTIONAL FLAGS | ID of the odbDnsZone or fully qualified identifier for the odbDnsZone. |
+| `gcloud oracle-database cloud-vm-clusters create` | `--odb-network=ODB_NETWORK` | OPTIONAL FLAGS | For resources \[backup-odb-subnet, odb-dns-zone, odb-network, odb-subnet\], provides fallback value for resource odb-network attribute. |
+| `gcloud oracle-database cloud-vm-clusters create` | `--odb-subnet=ODB_SUBNET` | OPTIONAL FLAGS | ID of the odbSubnet or fully qualified identifier for the odbSubnet. |
+| `gcloud oracle-database cloud-vm-clusters create` | `--request-id=REQUEST_ID` | OPTIONAL FLAGS | An optional ID to identify the request. |
+| `gcloud oracle-database cloud-vm-clusters create` | `--properties-cpu-core-count=PROPERTIES_CPU_CORE_COUNT` | OPTIONAL FLAGS | Number of enabled CPU cores. |
+| `gcloud oracle-database cloud-vm-clusters create` | `--properties-license-type=PROPERTIES_LICENSE_TYPE` | OPTIONAL FLAGS | License type of VM Cluster. |
+| `gcloud oracle-database cloud-vm-clusters create` | `--properties-cluster-name=PROPERTIES_CLUSTER_NAME` | OPTIONAL FLAGS | OCI Cluster name. |
+| `gcloud oracle-database cloud-vm-clusters create` | `--properties-data-storage-size-tb=PROPERTIES_DATA_STORAGE_SIZE_TB` | OPTIONAL FLAGS | The data disk group size to be allocated in TBs. |
+| `gcloud oracle-database cloud-vm-clusters create` | `--properties-db-node-storage-size-gb=PROPERTIES_DB_NODE_STORAGE_SIZE_GB` | OPTIONAL FLAGS | Local storage per VM. |
+| `gcloud oracle-database cloud-vm-clusters create` | `--properties-db-server-ocids=[PROPERTIES_DB_SERVER_OCIDS,...]` | OPTIONAL FLAGS | OCID of database servers. |
+| `gcloud oracle-database cloud-vm-clusters create` | `--properties-disk-redundancy=PROPERTIES_DISK_REDUNDANCY` | OPTIONAL FLAGS | The type of redundancy. |
+| `gcloud oracle-database cloud-vm-clusters create` | `--properties-gi-version=PROPERTIES_GI_VERSION` | OPTIONAL FLAGS | Grid Infrastructure Version. |
+| `gcloud oracle-database cloud-vm-clusters create` | `--properties-hostname-prefix=PROPERTIES_HOSTNAME_PREFIX` | OPTIONAL FLAGS | Prefix for VM cluster host names. |
+| `gcloud oracle-database cloud-vm-clusters create` | `--properties-local-backup-enabled` | OPTIONAL FLAGS | Use local backup. |
+| `gcloud oracle-database cloud-vm-clusters create` | `--properties-memory-size-gb=PROPERTIES_MEMORY_SIZE_GB` | OPTIONAL FLAGS | Memory allocated in GBs. |
+| `gcloud oracle-database cloud-vm-clusters create` | `--properties-node-count=PROPERTIES_NODE_COUNT` | OPTIONAL FLAGS | Number of database servers. |
+| `gcloud oracle-database cloud-vm-clusters create` | `--properties-ocpu-count=PROPERTIES_OCPU_COUNT` | OPTIONAL FLAGS | OCPU count per VM. |
+| `gcloud oracle-database cloud-vm-clusters create` | `--properties-scan-listener-port-tcp=PROPERTIES_SCAN_LISTENER_PORT_TCP` | OPTIONAL FLAGS | SCAN listener port - TCP |
+| `gcloud oracle-database cloud-vm-clusters create` | `--properties-scan-listener-port-tcp-ssl=PROPERTIES_SCAN_LISTENER_PORT_TCP_SSL` | OPTIONAL FLAGS | SCAN listener port - TLS |
+| `gcloud oracle-database cloud-vm-clusters create` | `--properties-sparse-diskgroup-enabled` | OPTIONAL FLAGS | Use exadata sparse snapshots. |
+| `gcloud oracle-database cloud-vm-clusters create` | `--properties-ssh-public-keys=[PROPERTIES_SSH_PUBLIC_KEYS,...]` | OPTIONAL FLAGS | SSH public keys to be stored with cluster. |
+| `gcloud oracle-database cloud-vm-clusters create` | `--properties-system-version=PROPERTIES_SYSTEM_VERSION` | OPTIONAL FLAGS | Operating system version of the image. |
+| `gcloud oracle-database cloud-vm-clusters create` | `--properties-vm-backup-storage-type=PROPERTIES_VM_BACKUP_STORAGE_TYPE` | OPTIONAL FLAGS | Specifies whether VM backups are stored on local DB server storage or Exascale storage. |
+| `gcloud oracle-database cloud-vm-clusters create` | `--properties-vm-file-system-storage-type=PROPERTIES_VM_FILE_SYSTEM_STORAGE_TYPE` | OPTIONAL FLAGS | Specifies whether VM file system storage / VM images are stored on local DB server storage or Exascale storage. |
+| `gcloud oracle-database cloud-vm-clusters create` | `--diagnostics-data-collection-options-events-enabled` | OPTIONAL FLAGS | Indicates whether diagnostic collection is enabled for the VM cluster |
+| `gcloud oracle-database cloud-vm-clusters create` | `--diagnostics-data-collection-options-health-monitoring-enabled` | OPTIONAL FLAGS | Indicates whether health monitoring is enabled for the VM cluster |
+| `gcloud oracle-database cloud-vm-clusters create` | `--diagnostics-data-collection-options-incident-logs-enabled` | OPTIONAL FLAGS | Indicates whether incident logs and trace collection are enabled for the VM cluster |
+| `gcloud oracle-database cloud-vm-clusters create` | `--time-zone-id=TIME_ZONE_ID` | OPTIONAL FLAGS | IANA Time Zone Database time zone. |
+| `gcloud oracle-database cloud-vm-clusters create` | `--time-zone-version=TIME_ZONE_VERSION` | OPTIONAL FLAGS | IANA Time Zone Database version number. |
+| `gcloud oracle-database cloud-vm-clusters db-nodes list` | `--cloud-vm-cluster=CLOUD_VM_CLUSTER` | FLAGS | ID of the cloudVmClusterOrExadbVmCluster or fully qualified identifier for the cloudVmClusterOrExadbVmCluster. |
+| `gcloud oracle-database cloud-vm-clusters db-nodes list` | `--exadb-vm-cluster=EXADB_VM_CLUSTER` | FLAGS | ID of the cloudVmClusterOrExadbVmCluster or fully qualified identifier for the cloudVmClusterOrExadbVmCluster. |
+| `gcloud oracle-database cloud-vm-clusters db-nodes list` | `--location=LOCATION` | FLAGS | The location id of the cloudVmClusterOrExadbVmCluster resource. |
+| `gcloud oracle-database cloud-vm-clusters db-nodes list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud oracle-database cloud-vm-clusters db-nodes list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud oracle-database cloud-vm-clusters db-nodes list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud oracle-database cloud-vm-clusters db-nodes list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud oracle-database cloud-vm-clusters db-nodes list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud oracle-database cloud-vm-clusters delete` | `CLOUD_VM_CLUSTER` | POSITIONAL ARGUMENTS | ID of the cloudVmCluster or fully qualified identifier for the cloudVmCluster. |
+| `gcloud oracle-database cloud-vm-clusters delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the cloudVmCluster resource. |
+| `gcloud oracle-database cloud-vm-clusters delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud oracle-database cloud-vm-clusters delete` | `--force` | FLAGS | If set to true, all child resources for the VM Cluster will be deleted. |
+| `gcloud oracle-database cloud-vm-clusters delete` | `--request-id=REQUEST_ID` | FLAGS | An optional ID to identify the request. |
+| `gcloud oracle-database cloud-vm-clusters describe` | `CLOUD_VM_CLUSTER` | POSITIONAL ARGUMENTS | ID of the cloudVmCluster or fully qualified identifier for the cloudVmCluster. |
+| `gcloud oracle-database cloud-vm-clusters describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the cloudVmCluster resource. |
+| `gcloud oracle-database cloud-vm-clusters disable-identity-connector` | `CLOUD_VM_CLUSTER` | POSITIONAL ARGUMENTS | ID of the cloudVmCluster or fully qualified identifier for the cloudVmCluster. |
+| `gcloud oracle-database cloud-vm-clusters disable-identity-connector` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the cloudVmCluster resource. |
+| `gcloud oracle-database cloud-vm-clusters disable-identity-connector` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud oracle-database cloud-vm-clusters enable-identity-connector` | `CLOUD_VM_CLUSTER` | POSITIONAL ARGUMENTS | ID of the cloudVmCluster or fully qualified identifier for the cloudVmCluster. |
+| `gcloud oracle-database cloud-vm-clusters enable-identity-connector` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the cloudVmCluster resource. |
+| `gcloud oracle-database cloud-vm-clusters enable-identity-connector` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud oracle-database cloud-vm-clusters list` | `--location=LOCATION` | REQUIRED FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud oracle-database cloud-vm-clusters list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud oracle-database cloud-vm-clusters list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud oracle-database cloud-vm-clusters list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud oracle-database cloud-vm-clusters list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud oracle-database cloud-vm-clusters list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud oracle-database cloud-vm-clusters update` | `CLOUD_VM_CLUSTER` | POSITIONAL ARGUMENTS | ID of the cloudVmCluster or fully qualified identifier for the cloudVmCluster. |
+| `gcloud oracle-database cloud-vm-clusters update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the cloudVmCluster resource. |
+| `gcloud oracle-database cloud-vm-clusters update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud oracle-database cloud-vm-clusters update` | `--request-id=REQUEST_ID` | FLAGS | An optional ID to identify the request. |
+| `gcloud oracle-database cloud-vm-clusters update` | `--labels=[LABELS,...]` | FLAGS | Set labels to new value. |
+| `gcloud oracle-database cloud-vm-clusters update` | `--update-labels=[UPDATE_LABELS,...]` | FLAGS | Update labels value or add key value pair. |
+| `gcloud oracle-database cloud-vm-clusters update` | `--clear-labels` | FLAGS | Clear labels value and set to empty map. |
+| `gcloud oracle-database cloud-vm-clusters update` | `--remove-labels=REMOVE_LABELS` | FLAGS | Remove existing value from map labels. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `disable-identity-connector` / `enable-identity-connector` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`CLOUD_VM_CLUSTER_ID`, `EXADATA_INFRASTRUCTURE_ID`, `ODB_DNS_ZONE_ID`, `ODB_NETWORK_ID`, `ODB_SUBNET_ID_1`, `ODB_SUBNET_ID_2`), also in their descriptions.
+- Corrected from the official docs (examples that give only the command): the example of `gcloud oracle-database cloud-vm-clusters describe` (added: `CLOUD_VM_CLUSTER --location=LOCATION`) in `gcloud help` gives only the command, without the arguments that the SYNOPSIS requires; the example here adds them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `create` examples omit `--exadata-infrastructure`, which the SYNOPSIS requires (gcloud 593.0.0: "argument --exadata-infrastructure: Must be specified."); the runnable form adds `--exadata-infrastructure=my-exadata-infrastructure` (an example ID; the flag takes the ID or the fully qualified name of an existing Exadata Infrastructure in the same `--location`). The resource format line in the help spells the collection `cloudExadataInfrastuctures/{cloud_extradata_infrastructure}`; the REST resource name is `projects/{project}/locations/{location}/cloudExadataInfrastructures/{cloud_exadata_infrastructure}`.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the example gives the VPC network as `projects/my-project/locations/global/networks/default`, but the `--network` resource format in the same help is `projects/{project}/global/networks/{network}`; the runnable form uses `projects/my-project/global/networks/default`.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the example passes the API enum name in uppercase (for example `LICENSE_INCLUDED`, `DW`, `GOOGLE_MANAGED`, `SMART_STORAGE`), while the flag description lists the choices in lowercase (`license-included`, `dw`, `google-managed`, `smart-storage`); the runnable form uses the documented lowercase choices (gcloud 593.0.0 also accepts the uppercase names).
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `create` examples omit `--exadata-infrastructure`, which the SYNOPSIS requires (gcloud 593.0.0: "argument --exadata-infrastructure: Must be specified."); the runnable form adds `--exadata-infrastructure=my-exadata-infrastructure` (an example ID; the flag takes the ID or the fully qualified name of an existing Exadata Infrastructure in the same `--location`). The resource format line in the help spells the collection `cloudExadataInfrastuctures/{cloud_extradata_infrastructure}`; the REST resource name is `projects/{project}/locations/{location}/cloudExadataInfrastructures/{cloud_exadata_infrastructure}`.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the example gives the VPC network as `projects/my-project/locations/global/networks/default`, but the `--network` resource format in the same help is `projects/{project}/global/networks/{network}`; the runnable form uses `projects/my-project/global/networks/default`.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the example passes the API enum name in uppercase (for example `LICENSE_INCLUDED`, `DW`, `GOOGLE_MANAGED`, `SMART_STORAGE`), while the flag description lists the choices in lowercase (`license-included`, `dw`, `google-managed`, `smart-storage`); the runnable form uses the documented lowercase choices (gcloud 593.0.0 also accepts the uppercase names).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them); the examples that gave only the command add the SYNOPSIS placeholders (see the Corrected line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/oracle-database/cloud-vm-clusters (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
