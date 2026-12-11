@@ -69,7 +69,7 @@ Base URL: `https://parametermanager.googleapis.com`. Methods are listed by `id`;
 
 - Versions: v1
 - `POST https://parametermanager.googleapis.com/v1/{+parent}/versions`
-- Creates a new ParameterVersion in the parent `projects/{projectsId}/locations/{locationsId}/parameters/{parametersId}`, location, and parameter. (Corrected from the Discovery document; the original description is quoted in Notes.)
+- Creates a new ParameterVersion in a given project, location, and parameter.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `ParameterVersion`; Response: `ParameterVersion`
 
@@ -93,7 +93,7 @@ Base URL: `https://parametermanager.googleapis.com`. Methods are listed by `id`;
 
 - Versions: v1
 - `GET https://parametermanager.googleapis.com/v1/{+parent}/versions`
-- Lists ParameterVersions in the parent `projects/{projectsId}/locations/{locationsId}/parameters/{parametersId}`, location, and parameter. (Corrected from the Discovery document; the original description is quoted in Notes.)
+- Lists ParameterVersions in a given project, location, and parameter.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListParameterVersionsResponse`
 
@@ -157,7 +157,7 @@ Base URL: `https://parametermanager.googleapis.com`. Methods are listed by `id`;
 
 - Versions: v1
 - `POST https://parametermanager.googleapis.com/v1/{+parent}/versions`
-- Creates a new TemplateVersion in the parent `projects/{projectsId}/locations/{locationsId}/templates/{templatesId}`, location, and template. (Corrected from the Discovery document; the original description is quoted in Notes.)
+- Creates a new TemplateVersion in a given project, location, and template.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `TemplateVersion`; Response: `TemplateVersion`
 
@@ -181,7 +181,7 @@ Base URL: `https://parametermanager.googleapis.com`. Methods are listed by `id`;
 
 - Versions: v1
 - `GET https://parametermanager.googleapis.com/v1/{+parent}/versions`
-- Lists TemplateVersions in the parent `projects/{projectsId}/locations/{locationsId}/templates/{templatesId}`, location, and template. (Corrected from the Discovery document; the original description is quoted in Notes.)
+- Lists TemplateVersions in a given project, location, and template.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListTemplateVersionsResponse`
 
@@ -405,10 +405,6 @@ Authorization: Bearer ACCESS_TOKEN
 - Generated from the Discovery document(s) v1 of `parametermanager` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/parametermanager.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20260923) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/parametermanager.v1.json). Resources on this page: projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/parametermanager/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
-- Corrected from the Discovery document: the description of `parametermanager.projects.locations.parameters.versions.create` is "Creates a new ParameterVersion in a given project, location, and parameter.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/parameters/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
-- Corrected from the Discovery document: the description of `parametermanager.projects.locations.parameters.versions.list` is "Lists ParameterVersions in a given project, location, and parameter.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/parameters/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
-- Corrected from the Discovery document: the description of `parametermanager.projects.locations.templates.versions.create` is "Creates a new TemplateVersion in a given project, location, and template.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/templates/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
-- Corrected from the Discovery document: the description of `parametermanager.projects.locations.templates.versions.list` is "Lists TemplateVersions in a given project, location, and template.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/templates/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
 - Regional endpoints: the Discovery document (`parametermanager` v1, revision 20260923) also lists 46 endpoints of the form `https://parametermanager.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `africa-south1`, `asia-east1`, `asia-east2`, `asia-northeast1`, `asia-northeast2`, `asia-northeast3`, `asia-south1`, `asia-south2`, `asia-southeast1`, `asia-southeast2`, `australia-southeast1`, `australia-southeast2`, `ca`, `eu`, `europe-central2`, `europe-north1`, `europe-north2`, `europe-southwest1`, `europe-west1`, `europe-west10`, `europe-west12`, `europe-west2`, `europe-west3`, `europe-west4`, `europe-west6`, `europe-west8`, `europe-west9`, `in`, `me-central1`, `me-central2`, `me-west1`, `northamerica-northeast1`, `northamerica-northeast2`, `northamerica-south1`, `southamerica-east1`, `southamerica-west1`, `us`, `us-central1`, `us-east1`, `us-east4`, `us-east5`, `us-south1`, `us-west1`, `us-west2`, `us-west3`, `us-west4`. The method URLs above use the global host `https://parametermanager.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://parametermanager.us-central1.rep.googleapis.com/`) and keep the path.
 - Source: https://parametermanager.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)
 

@@ -184,7 +184,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Name of the brand to be fetched. In the following format. Format for this method (from its `flatPath`): `projects/{projectsId}/brands/{brandsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Required. Name of the brand to be fetched. In the following format: projects/{project_number/id}/brands/{brand}. |
 
 ### `iap.projects.brands.identityAwareProxyClients.create` parameters
 
@@ -196,13 +196,13 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Name of the Identity Aware Proxy client to be deleted. In the following format. Format for this method (from its `flatPath`): `projects/{projectsId}/brands/{brandsId}/identityAwareProxyClients/{identityAwareProxyClientsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Required. Name of the Identity Aware Proxy client to be deleted. In the following format: projects/{project_number/id}/brands/{brand}/identityAwareProxyClients/{client_id}. |
 
 ### `iap.projects.brands.identityAwareProxyClients.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Name of the Identity Aware Proxy client to be fetched. In the following format. Format for this method (from its `flatPath`): `projects/{projectsId}/brands/{brandsId}/identityAwareProxyClients/{identityAwareProxyClientsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Required. Name of the Identity Aware Proxy client to be fetched. In the following format: projects/{project_number/id}/brands/{brand}/identityAwareProxyClients/{client_id}. |
 
 ### `iap.projects.brands.identityAwareProxyClients.list` parameters
 
@@ -235,13 +235,13 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Name of the TunnelDestGroup to delete. In the following format. Format for this method (from its `flatPath`): `projects/{projectsId}/iap_tunnel/locations/{locationsId}/destGroups/{destGroupsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Required. Name of the TunnelDestGroup to delete. In the following format: `projects/{project_number/id}/iap_tunnel/locations/{location}/destGroups/{dest_group}`. |
 
 ### `iap.projects.iap_tunnel.locations.destGroups.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Name of the TunnelDestGroup to be fetched. In the following format. Format for this method (from its `flatPath`): `projects/{projectsId}/iap_tunnel/locations/{locationsId}/destGroups/{destGroupsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Required. Name of the TunnelDestGroup to be fetched. In the following format: `projects/{project_number/id}/iap_tunnel/locations/{location}/destGroups/{dest_group}`. |
 
 ### `iap.projects.iap_tunnel.locations.destGroups.list` parameters
 
@@ -301,7 +301,6 @@ Authorization: Bearer ACCESS_TOKEN
 - Generated from the Discovery document(s) v1, v1beta1 of `iap` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/iap.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20260428) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/iap.v1.json, v1beta1 (revision 20240701) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/iap.v1beta1.json). Resources on this page: projects, v1.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/iap/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
-- Shortened from the Discovery document: the path variables marked "Shortened from the Discovery description, which gives the resource-name format of another route" have a description whose resource-name format is that of another route of the API; the table omits that format and shows the format from the method's `flatPath`, which is the route that the method's URL takes. The original descriptions are in the Discovery documents under Source.
 - Source: https://iap.googleapis.com/$discovery/rest?version=v1, https://iap.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
 
 ## Related
