@@ -1533,14 +1533,122 @@ NOTES
         $ gcloud beta compute instance-templates list
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute instance-templates create-with-container` | `NAME` | POSITIONAL ARGUMENTS | Name of the instance template to create. |
+| `gcloud compute instance-templates create-with-container` | `--boot-disk-auto-delete` | FLAGS | Automatically delete boot disks when their instances are deleted. |
+| `gcloud compute instance-templates create-with-container` | `--boot-disk-device-name=BOOT_DISK_DEVICE_NAME` | FLAGS | The name the guest operating system will see for the boot disk. |
+| `gcloud compute instance-templates create-with-container` | `--boot-disk-interface=BOOT_DISK_INTERFACE` | FLAGS | Indicates the interface to use for the boot disk. |
+| `gcloud compute instance-templates create-with-container` | `--boot-disk-provisioned-iops=BOOT_DISK_PROVISIONED_IOPS` | FLAGS | Indicates how many IOPS to provision for the disk. |
+| `gcloud compute instance-templates create-with-container` | `--boot-disk-provisioned-throughput=BOOT_DISK_PROVISIONED_THROUGHPUT` | FLAGS | Indicates how much throughput to provision for the disk. |
+| `gcloud compute instance-templates create-with-container` | `--boot-disk-size=BOOT_DISK_SIZE` | FLAGS | The size of the boot disk. |
+| `gcloud compute instance-templates create-with-container` | `--boot-disk-type=BOOT_DISK_TYPE` | FLAGS | The type of the boot disk. |
+| `gcloud compute instance-templates create-with-container` | `--can-ip-forward` | FLAGS | If provided, allows the instances to send and receive packets with non-matching destination or source IP addresses. |
+| `gcloud compute instance-templates create-with-container` | `--container-arg=CONTAINER_ARG` | FLAGS | Argument to append to container entrypoint or to override container CMD. |
+| `gcloud compute instance-templates create-with-container` | `--container-command=CONTAINER_COMMAND` | FLAGS | Specifies what executable to run when the container starts (overrides default entrypoint), eg. nc. |
+| `gcloud compute instance-templates create-with-container` | `--container-env=[KEY=VALUE, ...,...]` | FLAGS | Declare environment variables KEY with value VALUE passed to container. |
+| `gcloud compute instance-templates create-with-container` | `--container-env-file=CONTAINER_ENV_FILE` | FLAGS | Declare environment variables in a file. |
+| `gcloud compute instance-templates create-with-container` | `--container-image=CONTAINER_IMAGE` | FLAGS | Full container image name, which should be pulled onto VM instance, eg. docker.io/tomcat. |
+| `gcloud compute instance-templates create-with-container` | `--container-mount-disk=[mode=MODE],[mount-path=MOUNT-PATH],[name=NAME],[partition=PARTITION]` | FLAGS | Mounts a disk to the specified mount path in the container. |
+| `gcloud compute instance-templates create-with-container` | `--container-mount-host-path=[host-path=HOSTPATH,mount-path=MOUNTPATH[,mode=MODE],...]` | FLAGS | Mounts a volume by using host-path. |
+| `gcloud compute instance-templates create-with-container` | `--container-mount-tmpfs=[mount-path=MOUNTPATH,...]` | FLAGS | Mounts empty tmpfs into container at MOUNTPATH. |
+| `gcloud compute instance-templates create-with-container` | `--container-privileged` | FLAGS | Specify whether to run container in privileged mode. |
+| `gcloud compute instance-templates create-with-container` | `--container-restart-policy=POLICY` | FLAGS | Specify whether to restart a container on exit. Default: "always". |
+| `gcloud compute instance-templates create-with-container` | `--container-stdin` | FLAGS | Keep container STDIN open even if not attached. |
+| `gcloud compute instance-templates create-with-container` | `--container-tty` | FLAGS | Allocate a pseudo-TTY for the container. |
+| `gcloud compute instance-templates create-with-container` | `--create-disk=[PROPERTY=VALUE,...]` | FLAGS | Creates and attaches persistent disks to the instances. |
+| `gcloud compute instance-templates create-with-container` | `--description=DESCRIPTION` | FLAGS | Specifies a textual description for the instance template. |
+| `gcloud compute instance-templates create-with-container` | `--disk=[auto-delete=AUTO-DELETE],[boot=BOOT],[device-name=DEVICE-NAME],[interface=INTERFACE],[mode=MODE],[name=NAME]` | FLAGS | Attaches an existing disk to the instances. |
+| `gcloud compute instance-templates create-with-container` | `--external-ipv6-address=EXTERNAL_IPV6_ADDRESS` | FLAGS | Assigns the given external IPv6 address to the instance that is created. |
+| `gcloud compute instance-templates create-with-container` | `--external-ipv6-prefix-length=EXTERNAL_IPV6_PREFIX_LENGTH` | FLAGS | The prefix length of the external IPv6 address range. |
+| `gcloud compute instance-templates create-with-container` | `--identity=IDENTITY` | FLAGS | The workload identity to use for the instance. |
+| `gcloud compute instance-templates create-with-container` | `--[no-]identity-certificate` | FLAGS | Enables or disables managed workload identity certificates on a VM. |
+| `gcloud compute instance-templates create-with-container` | `--identity-type=IDENTITY_TYPE` | FLAGS | Configures the identity type to use for the instance. |
+| `gcloud compute instance-templates create-with-container` | `--internal-ipv6-address=INTERNAL_IPV6_ADDRESS` | FLAGS | Assigns the given internal IPv6 address or range to the instance that is created. |
+| `gcloud compute instance-templates create-with-container` | `--internal-ipv6-prefix-length=INTERNAL_IPV6_PREFIX_LENGTH` | FLAGS | Optional field that indicates the prefix length of the internal IPv6 address range. |
+| `gcloud compute instance-templates create-with-container` | `--ipv6-network-tier=IPV6_NETWORK_TIER` | FLAGS | Specifies the IPv6 network tier that will be used to configure the instance network interface IPv6 access config. |
+| `gcloud compute instance-templates create-with-container` | `--labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud compute instance-templates create-with-container` | `--machine-type=MACHINE_TYPE` | FLAGS | Specifies the machine type used for the instances. |
+| `gcloud compute instance-templates create-with-container` | `--maintenance-policy=MAINTENANCE_POLICY` | FLAGS | Specifies the behavior of the VMs when their host machines undergo maintenance. |
+| `gcloud compute instance-templates create-with-container` | `--metadata=KEY=VALUE,[KEY=VALUE,...]` | FLAGS | Metadata to be made available to the guest operating system running on the instances. |
+| `gcloud compute instance-templates create-with-container` | `--metadata-from-file=KEY=LOCAL_FILE_PATH,[...]` | FLAGS | Same as --metadata except that the value for the entry will be read from a local file. |
+| `gcloud compute instance-templates create-with-container` | `--min-cpu-platform=PLATFORM` | FLAGS | When specified, the VM will be scheduled on host with specified CPU architecture or a newer one. |
+| `gcloud compute instance-templates create-with-container` | `--network=NETWORK` | FLAGS | Specifies the network that the VM instances are a part of. |
+| `gcloud compute instance-templates create-with-container` | `--network-interface=[PROPERTY=VALUE,...]` | FLAGS | Adds a network interface to the instance. |
+| `gcloud compute instance-templates create-with-container` | `--network-tier=NETWORK_TIER` | FLAGS | Specifies the network tier that will be used to configure the instance. |
+| `gcloud compute instance-templates create-with-container` | `--preemptible` | FLAGS | If provided, instances will be preemptible and time-limited. |
+| `gcloud compute instance-templates create-with-container` | `--private-ipv6-google-access-type=PRIVATE_IPV6_GOOGLE_ACCESS_TYPE` | FLAGS | The private IPv6 Google access type for the VM. |
+| `gcloud compute instance-templates create-with-container` | `--private-network-ip=PRIVATE_NETWORK_IP` | FLAGS | Specifies the internal IPv4 address to assign to the instance. |
+| `gcloud compute instance-templates create-with-container` | `--provisioning-model=PROVISIONING_MODEL` | FLAGS | Specifies the provisioning model for your VM instances. |
+| `gcloud compute instance-templates create-with-container` | `--region=REGION` | FLAGS | Region of the instance template to create. |
+| `gcloud compute instance-templates create-with-container` | `--resource-policies=[RESOURCE_POLICY,...]` | FLAGS | A list of resource policy names (not URLs) to be added to each instance created using this instance template. |
+| `gcloud compute instance-templates create-with-container` | `--restart-on-failure` | FLAGS | The instances will be restarted if they are terminated by Compute Engine. |
+| `gcloud compute instance-templates create-with-container` | `--shielded-integrity-monitoring` | FLAGS | Enables monitoring and attestation of the boot integrity of the instance. |
+| `gcloud compute instance-templates create-with-container` | `--shielded-secure-boot` | FLAGS | The instance boots with secure boot enabled. |
+| `gcloud compute instance-templates create-with-container` | `--shielded-vtpm` | FLAGS | The instance boots with the TPM (Trusted Platform Module) enabled. |
+| `gcloud compute instance-templates create-with-container` | `--[no-]skip-guest-os-shutdown` | FLAGS | If enabled, then, when the instance is stopped or deleted, the instance is immediately stopped without giving time to the guest OS to cleanly shut down. |
+| `gcloud compute instance-templates create-with-container` | `--stack-type=STACK_TYPE` | FLAGS | Specifies whether IPv6 is enabled on the default network interface. |
+| `gcloud compute instance-templates create-with-container` | `--subnet=SUBNET` | FLAGS | Specifies the subnet that the VM instances are a part of. |
+| `gcloud compute instance-templates create-with-container` | `--tags=TAG,[TAG,...]` | FLAGS | Specifies a list of tags to apply to the instance. |
+| `gcloud compute instance-templates create-with-container` | `--address=ADDRESS` | FLAGS | Assigns the given external IP address to the instance that is created. |
+| `gcloud compute instance-templates create-with-container` | `--no-address` | FLAGS | If provided, the instances are not assigned external IP addresses. |
+| `gcloud compute instance-templates create-with-container` | `--confidential-compute` | FLAGS | (DEPRECATED) The instance boots with Confidential Computing enabled. |
+| `gcloud compute instance-templates create-with-container` | `--confidential-compute-type=CONFIDENTIAL_COMPUTE_TYPE` | FLAGS | The instance boots with Confidential Computing enabled. |
+| `gcloud compute instance-templates create-with-container` | `--custom-cpu=CUSTOM_CPU` | FLAGS | A whole number value specifying the number of cores that are needed in the custom machine type. |
+| `gcloud compute instance-templates create-with-container` | `--custom-memory=CUSTOM_MEMORY` | FLAGS | A whole number value indicating how much memory is desired in the custom machine type. |
+| `gcloud compute instance-templates create-with-container` | `--custom-extensions` | FLAGS | Use the extended custom machine type. |
+| `gcloud compute instance-templates create-with-container` | `--custom-vm-type=CUSTOM_VM_TYPE` | FLAGS | Specifies a custom machine type. |
+| `gcloud compute instance-templates create-with-container` | `--image-project=IMAGE_PROJECT` | FLAGS | The Google Cloud project against which all image and image family references will be resolved. |
+| `gcloud compute instance-templates create-with-container` | `--image=IMAGE` | FLAGS | Specifies the boot image for the instances. |
+| `gcloud compute instance-templates create-with-container` | `--image-family=IMAGE_FAMILY` | FLAGS | The image family for the operating system that the boot disk will be initialized with. |
+| `gcloud compute instance-templates create-with-container` | `--reservation=RESERVATION` | FLAGS | The name of the reservation, required when --reservation-affinity=specific. |
+| `gcloud compute instance-templates create-with-container` | `--reservation-affinity=RESERVATION_AFFINITY` | FLAGS | The type of reservation for instances created from this template. Default: "any". |
+| `gcloud compute instance-templates create-with-container` | `--scopes=[SCOPE,...]` | FLAGS | If not provided, the instance will be assigned the default scopes, described below. |
+| `gcloud compute instance-templates create-with-container` | `--no-scopes` | FLAGS | Create instance without scopes |
+| `gcloud compute instance-templates create-with-container` | `--service-account=SERVICE_ACCOUNT` | FLAGS | A service account is an identity attached to the instance. |
+| `gcloud compute instance-templates create-with-container` | `--no-service-account` | FLAGS | Create instance without service account |
+| `gcloud compute instance-templates delete` | `NAME [NAME ...]` | POSITIONAL ARGUMENTS | Names of the instance templates to delete. |
+| `gcloud compute instance-templates delete` | `--global` | FLAGS | If set, the instance templates are global. |
+| `gcloud compute instance-templates delete` | `--region=REGION` | FLAGS | Region of the instance templates to delete. |
+| `gcloud compute instance-templates describe` | `NAME` | POSITIONAL ARGUMENTS | Name of the instance template to describe. |
+| `gcloud compute instance-templates describe` | `--global` | FLAGS | If set, the instance template is global. |
+| `gcloud compute instance-templates describe` | `--region=REGION` | FLAGS | Region of the instance template to describe. |
+| `gcloud compute instance-templates export` | `NAME` | POSITIONAL ARGUMENTS | Name of the instance template to export. |
+| `gcloud compute instance-templates export` | `--destination=DESTINATION` | FLAGS | Path to a YAML file where the configuration will be exported. |
+| `gcloud compute instance-templates export` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud compute instance-templates export` | `--global` | FLAGS | If set, the instance template is global. |
+| `gcloud compute instance-templates export` | `--region=REGION` | FLAGS | Region of the instance template to export. |
+| `gcloud compute instance-templates get-iam-policy` | `INSTANCE_TEMPLATE` | POSITIONAL ARGUMENTS | ID of the instance\_template or fully qualified identifier for the instance\_template. |
+| `gcloud compute instance-templates get-iam-policy` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud compute instance-templates get-iam-policy` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud compute instance-templates get-iam-policy` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud compute instance-templates get-iam-policy` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud compute instance-templates import` | `NAME` | POSITIONAL ARGUMENTS | Name of the instance template to import. |
+| `gcloud compute instance-templates import` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud compute instance-templates import` | `--source=SOURCE` | FLAGS | Path to a YAML file containing configuration export data. |
+| `gcloud compute instance-templates import` | `--global` | FLAGS | If set, the instance template is global. |
+| `gcloud compute instance-templates import` | `--region=REGION` | FLAGS | Region of the instance template to import. |
+| `gcloud compute instance-templates list` | `[NAME ...]` | POSITIONAL ARGUMENTS | (DEPRECATED) If provided, show details for the specified names and/or URIs of resources. |
+| `gcloud compute instance-templates list` | `--regexp=REGEXP, -r REGEXP` | FLAGS | (DEPRECATED) Regular expression to filter the names of the results on. |
+| `gcloud compute instance-templates list` | `--global` | FLAGS | If provided, only global resources are shown. |
+| `gcloud compute instance-templates list` | `--regions=[REGION,...]` | FLAGS | If provided, only regional resources are shown. |
+| `gcloud compute instance-templates list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud compute instance-templates list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud compute instance-templates list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud compute instance-templates list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud compute instance-templates list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create-with-container` / `delete` / `export` / `import` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. The `$ gcloud` examples inside the flag descriptions and the command descriptions of the help text do not name the project (this page does not add `--project` to them); add `--project` with the ID of the target project (and your resource IDs) when you run one.
 - Corrected from the official docs (IAM policy examples): the `get-iam-policy` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` / `get-iam-policy` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute instance-templates create-with-container`: "The option to deploy a container during VM creation using the container startup agent is deprecated. Use alternative services to run containers on your VMs. Learn more at https://cloud.google.com/compute/docs/containers/migrate-containers."; `gcloud compute instance-templates create-with-container --confidential-compute`: "The --confidential-compute flag will soon be deprecated. Please use --confidential-compute-type=SEV instead"; `gcloud compute instance-templates create-with-container --scopes`: "DEPRECATION WARNING: https://www.googleapis.com/auth/sqlservice account scope and sql alias do not provide SQL instance management capabilities and have been deprecated. Please, use https://www.googleapis.com/auth/sqlservice.admin or sql-admin to manage your Google SQL Service instances."; `gcloud compute instance-templates list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute instance-templates list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): angle-bracket placeholders such as `<path-to-file>` are shell redirections when pasted into bash. In a shell, `<` and `>` are redirections, so a pasted example fails with "No such file or directory" (tested with bash and zsh), and if a file of that name exists, the command runs without the value and writes its output to a file named by the word after `>` (such as the next flag, which the command then does not receive). The runnable form writes them as upper-case placeholders (`PATH_TO_FILE`), and a Caution line before the help text points to it.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): angle-bracket placeholders such as `<path-to-file>` are shell redirections when pasted into bash. In a shell, `<` and `>` are redirections, so a pasted example fails with "No such file or directory" (tested with bash and zsh), and if a file of that name exists, the command runs without the value and writes its output to a file named by the word after `>` (such as the next flag, which the command then does not receive). The runnable form writes them as upper-case placeholders (`PATH_TO_FILE`), and a Caution line before the help text points to it.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.

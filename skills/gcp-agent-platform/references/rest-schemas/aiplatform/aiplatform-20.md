@@ -8,6 +8,80 @@ source: https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1
 
 Message types referenced by the methods listed under `references/rest/aiplatform/`.
 
+### `GoogleCloudAiplatformV1beta1ModelDeploymentMonitoringJob`
+
+- Represents a job that runs periodically to monitor the deployed models in an endpoint. It will analyze the logged training & prediction data to detect any abnormal behaviors.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1ModelDeploymentMonitoringJobLatestMonitoringPipelineMetadata`
+
+- All metadata of most recent monitoring pipelines.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1ModelDeploymentMonitoringObjectiveConfig`
+
+- ModelDeploymentMonitoringObjectiveConfig contains the pair of deployed_model_id to ModelMonitoringObjectiveConfig.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1ModelDeploymentMonitoringScheduleConfig`
+
+- The config for scheduling monitoring job.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1ModelEvaluation`
+
+- A collection of metrics calculated by comparing Model's predictions on all of the test data against annotations from the test data.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1ModelEvaluationBiasConfig`
+
+- Configuration for bias detection.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1ModelEvaluationModelEvaluationExplanationSpec`
+
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1ModelEvaluationSlice`
+
+- A collection of metrics calculated by comparing Model's predictions on a slice of the test data against ground truth annotations.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1ModelEvaluationSliceSlice`
+
+- Definition of a slice.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1ModelEvaluationSliceSliceSliceSpec`
+
+- Specification for how the data should be sliced.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1ModelEvaluationSliceSliceSliceSpecRange`
+
+- A range of values for slice(s). `low` is inclusive, `high` is exclusive.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1ModelEvaluationSliceSliceSliceSpecSliceConfig`
+
+- Specification message containing the config for this SliceSpec. When `kind` is selected as `value` and/or `range`, only a single slice will be computed. When `all_values` is present, a separate slice will be computed for each possible label/value for the corresponding key in `config`. Examples, with feature zip_code with values 12345, 23334, 88888 and feature country with values "US", "Canada", "Mexico" in the dataset: Example 1: { "zip_code": { "value": { "float_value": 12345.0 } } } A single slice for any data with zip_code 12345 in the dataset. Example 2: { "zip_code": { "range": { "low": 12345, "high": 20000 } } } A single slice containing data where the zip_codes between 12345 and 20000 For this example, data with the zip_code of 12345 will be in this slice. Example 3: { "zip_code": { "range": { "low": 10000, "high": 20000 } }, "country": { "value": { "string_value": "US" } } } A single slice containing data where the zip_codes between 10000 and 20000 has the country "US". For this example, data with the zip_code of 12345 and country "US" will be in this slice. Example 4: { "country": {"all_values": { "value": true } } } Three slices are computed, one for each unique country in the dataset. Example 5: { "country": { "all_values": { "value": true } }, "zip_code": { "value": { "float_value": 12345.0 } } } Three slices are computed, one for each unique country in the dataset where the zip_code is also 12345. For this example, data with zip_code 12345 and country "US" will be in one slice, zip_code 12345 and country "Canada" in another slice, and zip_code 12345 and country "Mexico" in another slice, totaling 3 slices.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1ModelEvaluationSliceSliceSliceSpecValue`
+
+- Single value that supports strings and floats.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1ModelExplanation`
+
+- Aggregated explanation metrics for a Model over a set of instances.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1ModelExportFormat`
+
+- Represents export format supported by the Model. All formats export to Google Cloud Storage.
+- Version: v1beta1
+
 ### `GoogleCloudAiplatformV1beta1ModelGardenSource`
 
 - Contains information about the source of the models generated from Model Garden.
@@ -636,101 +710,215 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - Spec for pairwise summarization quality instance.
 - Version: v1beta1
 
-### `GoogleCloudAiplatformV1beta1PairwiseSummarizationQualityResult`
+### Shape of `GoogleCloudAiplatformV1beta1ModelDeploymentMonitoringJob`
 
-- Spec for pairwise summarization quality result.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1PairwiseSummarizationQualitySpec`
-
-- Spec for pairwise summarization quality score metric.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1Part`
-
-- A datatype containing media that is part of a multi-part Content message. A `Part` consists of data which has an associated datatype. A `Part` must contain one of the accepted types in `Part.data`. For media types that are not text, `Part` must have a fixed IANA MIME type identifying the type and subtype of the media if `inline_data` or `file_data` field is filled with raw bytes.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1PartMediaResolution`
-
-- per part media resolution. Media resolution for the input media.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1PartialArg`
-
-- Partial argument value of the function call.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1PartnerModelTuningSpec`
-
-- Tuning spec for Partner models.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1PauseModelDeploymentMonitoringJobRequest`
-
-- Request message for JobService.PauseModelDeploymentMonitoringJob.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1PauseSandboxEnvironmentRequest`
-
-- Request message for SandboxEnvironmentService.PauseSandboxEnvironment.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1PauseScheduleRequest`
-
-- Request message for ScheduleService.PauseSchedule.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1PersistentDiskSpec`
-
-- Represents the spec of persistent disk and hyperdisk options.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1PersistentResource`
-
-- Represents long-lasting resources that are dedicated to users to runs custom workloads. A PersistentResource can have multiple node pools and each node pool can have its own machine spec.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1Persona`
-
-- The persona (presentation) of an agent.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1PipelineJob`
-
-- An instance of a machine learning PipelineJob.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1PipelineJobDetail`
-
-- The runtime detail of PipelineJob.
-- Version: v1beta1
-
-### Shape of `GoogleCloudAiplatformV1beta1ModelGardenSource`
-
-Generated from the Discovery schema (not in the official docs); values show each field type:
+Generated from the Discovery schema (not in the official docs); values show each field type, and the JSON shows the shape only (not a request to send as is):
 
 ```json
 {
-  "publicModelName": "string",
-  "skipHfModelCache": "boolean",
-  "versionId": "string"
+  "analysisInstanceSchemaUri": "string",
+  "bigqueryTables": "array<GoogleCloudAiplatformV1beta1ModelDeploymentMonitoringBigQueryTable>",
+  "createTime": "string (google-datetime)",
+  "displayName": "string",
+  "enableMonitoringPipelineLogs": "boolean",
+  "encryptionSpec": "GoogleCloudAiplatformV1beta1EncryptionSpec",
+  "endpoint": "string",
+  "error": "GoogleRpcStatus",
+  "labels": "map<string, string>",
+  "latestMonitoringPipelineMetadata": "GoogleCloudAiplatformV1beta1ModelDeploymentMonitoringJobLatestMonitoringPipelineMetadata",
+  "logTtl": "string (google-duration)",
+  "loggingSamplingStrategy": "GoogleCloudAiplatformV1beta1SamplingStrategy",
+  "modelDeploymentMonitoringObjectiveConfigs": "array<GoogleCloudAiplatformV1beta1ModelDeploymentMonitoringObjectiveConfig>",
+  "modelDeploymentMonitoringScheduleConfig": "GoogleCloudAiplatformV1beta1ModelDeploymentMonitoringScheduleConfig",
+  "modelMonitoringAlertConfig": "GoogleCloudAiplatformV1beta1ModelMonitoringAlertConfig",
+  "name": "string",
+  "nextScheduleTime": "string (google-datetime)",
+  "predictInstanceSchemaUri": "string",
+  "samplePredictInstance": "any",
+  "satisfiesPzi": "boolean",
+  "satisfiesPzs": "boolean",
+  "scheduleState": "string enum",
+  "state": "string enum",
+  "statsAnomaliesBaseDirectory": "GoogleCloudAiplatformV1beta1GcsDestination",
+  "updateTime": "string (google-datetime)"
 }
 ```
 
-### Example `GoogleCloudAiplatformV1beta1ModelGardenSource` value
+### Example `GoogleCloudAiplatformV1beta1ModelDeploymentMonitoringJob` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED`. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests). A required string field (`Required.` in its description) takes a placeholder in capitals named after the field, for example `DISPLAY_NAME`; replace it with your value.
 
 ```json
 {
-  "publicModelName": "",
-  "skipHfModelCache": false,
-  "versionId": ""
+  "analysisInstanceSchemaUri": "",
+  "bigqueryTables": [],
+  "createTime": "",
+  "displayName": "DISPLAY_NAME",
+  "enableMonitoringPipelineLogs": false,
+  "encryptionSpec": {},
+  "endpoint": "ENDPOINT",
+  "error": {},
+  "labels": {},
+  "latestMonitoringPipelineMetadata": {},
+  "logTtl": "0s",
+  "loggingSamplingStrategy": {},
+  "modelDeploymentMonitoringObjectiveConfigs": [],
+  "modelDeploymentMonitoringScheduleConfig": {},
+  "modelMonitoringAlertConfig": {},
+  "name": "",
+  "nextScheduleTime": "",
+  "predictInstanceSchemaUri": "",
+  "samplePredictInstance": null,
+  "satisfiesPzi": false,
+  "satisfiesPzs": false,
+  "scheduleState": "MONITORING_SCHEDULE_STATE_UNSPECIFIED",
+  "state": "JOB_STATE_UNSPECIFIED",
+  "statsAnomaliesBaseDirectory": {},
+  "updateTime": ""
 }
 ```
 
 ## Options / Props
+
+### `GoogleCloudAiplatformV1beta1ModelDeploymentMonitoringJob` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `analysisInstanceSchemaUri` | string | YAML schema file uri describing the format of a single instance that you want Tensorflow Data Validation (TFDV) to analyze. If this field is empty, all the feature data types are inferred from predict_instance_schema_uri, meaning that TFDV will use the data in the exact format(data type) as prediction request/response. If there are any data type differences between predict instance and TFDV instance, this field can be used to override the schema. For models trained with Vertex AI, this field must be set as all the fields in predict instance formatted as string. |
+| `bigqueryTables` | `array<GoogleCloudAiplatformV1beta1ModelDeploymentMonitoringBigQueryTable>` | Output only. The created bigquery tables for the job under customer project. Customer could do their own query & analysis. There could be 4 log tables in maximum: 1. Training data logging predict request/response 2. Serving data logging predict request/response |
+| `createTime` | string (google-datetime) | Output only. Timestamp when this ModelDeploymentMonitoringJob was created. |
+| `displayName` | string | Required. The user-defined name of the ModelDeploymentMonitoringJob. The name can be up to 128 characters long and can consist of any UTF-8 characters. Display name of a ModelDeploymentMonitoringJob. |
+| `enableMonitoringPipelineLogs` | boolean | If true, the scheduled monitoring pipeline logs are sent to Google Cloud Logging, including pipeline status and anomalies detected. Please note the logs incur cost, which are subject to Cloud Logging pricing (https://cloud.google.com/logging#pricing). |
+| `encryptionSpec` | GoogleCloudAiplatformV1beta1EncryptionSpec | Customer-managed encryption key spec for a ModelDeploymentMonitoringJob. If set, this ModelDeploymentMonitoringJob and all sub-resources of this ModelDeploymentMonitoringJob will be secured by this key. |
+| `endpoint` | string | Required. Endpoint resource name. Format: `projects/{project}/locations/{location}/endpoints/{endpoint}` |
+| `error` | GoogleRpcStatus | Output only. Only populated when the job's state is `JOB_STATE_FAILED` or `JOB_STATE_CANCELLED`. |
+| `labels` | `map<string, string>` | The labels with user-defined metadata to organize your ModelDeploymentMonitoringJob. Label keys and values can be no longer than 64 characters (Unicode codepoints), can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. See https://goo.gl/xmQnxf for more information and examples of labels. |
+| `latestMonitoringPipelineMetadata` | GoogleCloudAiplatformV1beta1ModelDeploymentMonitoringJobLatestMonitoringPipelineMetadata | Output only. Latest triggered monitoring pipeline metadata. |
+| `logTtl` | string (google-duration) | The TTL of BigQuery tables in user projects which stores logs. A day is the basic unit of the TTL and we take the ceil of TTL/86400(a day). e.g. { second: 3600} indicates ttl = 1 day. |
+| `loggingSamplingStrategy` | GoogleCloudAiplatformV1beta1SamplingStrategy | Required. Sample Strategy for logging. |
+| `modelDeploymentMonitoringObjectiveConfigs` | `array<GoogleCloudAiplatformV1beta1ModelDeploymentMonitoringObjectiveConfig>` | Required. The config for monitoring objectives. This is a per DeployedModel config. Each DeployedModel needs to be configured separately. |
+| `modelDeploymentMonitoringScheduleConfig` | GoogleCloudAiplatformV1beta1ModelDeploymentMonitoringScheduleConfig | Required. Schedule config for running the monitoring job. |
+| `modelMonitoringAlertConfig` | GoogleCloudAiplatformV1beta1ModelMonitoringAlertConfig | Alert config for model monitoring. |
+| `name` | string | Output only. Resource name of a ModelDeploymentMonitoringJob. |
+| `nextScheduleTime` | string (google-datetime) | Output only. Timestamp when this monitoring pipeline will be scheduled to run for the next round. |
+| `predictInstanceSchemaUri` | string | YAML schema file uri describing the format of a single instance, which are given to format this Endpoint's prediction (and explanation). If not set, we will generate predict schema from collected predict requests. |
+| `samplePredictInstance` | any | Sample Predict instance, same format as PredictRequest.instances, this can be set as a replacement of ModelDeploymentMonitoringJob.predict_instance_schema_uri. If not set, we will generate predict schema from collected predict requests. |
+| `satisfiesPzi` | boolean | Output only. Reserved for future use. |
+| `satisfiesPzs` | boolean | Output only. Reserved for future use. |
+| `scheduleState` | string enum | Output only. Schedule state when the monitoring job is in Running state. Values: `MONITORING_SCHEDULE_STATE_UNSPECIFIED`, `PENDING`, `OFFLINE`, `RUNNING`. |
+| `state` | string enum | Output only. The detailed state of the monitoring job. When the job is still creating, the state will be 'PENDING'. Once the job is successfully created, the state will be 'RUNNING'. Pause the job, the state will be 'PAUSED'. Resume the job, the state will return to 'RUNNING'. Values: `JOB_STATE_UNSPECIFIED`, `JOB_STATE_QUEUED`, `JOB_STATE_PENDING`, `JOB_STATE_RUNNING`, `JOB_STATE_SUCCEEDED`, `JOB_STATE_FAILED`, `JOB_STATE_CANCELLING`, `JOB_STATE_CANCELLED`, `JOB_STATE_PAUSED`, `JOB_STATE_EXPIRED`, `JOB_STATE_UPDATING`, `JOB_STATE_PARTIALLY_SUCCEEDED`. |
+| `statsAnomaliesBaseDirectory` | GoogleCloudAiplatformV1beta1GcsDestination | Stats anomalies base folder path. |
+| `updateTime` | string (google-datetime) | Output only. Timestamp when this ModelDeploymentMonitoringJob was updated most recently. |
+
+### `GoogleCloudAiplatformV1beta1ModelDeploymentMonitoringJobLatestMonitoringPipelineMetadata` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `runTime` | string (google-datetime) | The time that most recent monitoring pipelines that is related to this run. |
+| `status` | GoogleRpcStatus | The status of the most recent monitoring pipeline. |
+
+### `GoogleCloudAiplatformV1beta1ModelDeploymentMonitoringObjectiveConfig` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `deployedModelId` | string | The DeployedModel ID of the objective config. |
+| `objectiveConfig` | GoogleCloudAiplatformV1beta1ModelMonitoringObjectiveConfig | The objective config of for the modelmonitoring job of this deployed model. |
+
+### `GoogleCloudAiplatformV1beta1ModelDeploymentMonitoringScheduleConfig` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `monitorInterval` | string (google-duration) | Required. The model monitoring job scheduling interval. It will be rounded up to next full hour. This defines how often the monitoring jobs are triggered. |
+| `monitorWindow` | string (google-duration) | The time window of the prediction data being included in each prediction dataset. This window specifies how long the data should be collected from historical model results for each run. If not set, ModelDeploymentMonitoringScheduleConfig.monitor_interval will be used. e.g. If currently the cutoff time is 2022-01-08 14:30:00 and the monitor_window is set to be 3600, then data from 2022-01-08 13:30:00 to 2022-01-08 14:30:00 will be retrieved and aggregated to calculate the monitoring statistics. |
+
+### `GoogleCloudAiplatformV1beta1ModelEvaluation` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `biasConfigs` | GoogleCloudAiplatformV1beta1ModelEvaluationBiasConfig | Specify the configuration for bias detection. |
+| `createTime` | string (google-datetime) | Output only. Timestamp when this ModelEvaluation was created. |
+| `displayName` | string | The display name of the ModelEvaluation. |
+| `explanationSpecs` | `array<GoogleCloudAiplatformV1beta1ModelEvaluationModelEvaluationExplanationSpec>` | Describes the values of ExplanationSpec that are used for explaining the predicted values on the evaluated data. |
+| `metadata` | any | The metadata of the ModelEvaluation. For the ModelEvaluation uploaded from Managed Pipeline, metadata contains a structured value with keys of "pipeline_job_id", "evaluation_dataset_type", "evaluation_dataset_path", "row_based_metrics_path". |
+| `metrics` | any | Evaluation metrics of the Model. The schema of the metrics is stored in metrics_schema_uri |
+| `metricsSchemaUri` | string | Points to a YAML file stored on Google Cloud Storage describing the metrics of this ModelEvaluation. The schema is defined as an OpenAPI 3.0.2 Schema Object (https://github.com/OAI/OpenAPI-Specification/blob/main/versions/3.0.2.md#schemaObject). |
+| `modelExplanation` | GoogleCloudAiplatformV1beta1ModelExplanation | Aggregated explanation metrics for the Model's prediction output over the data this ModelEvaluation uses. This field is populated only if the Model is evaluated with explanations, and only for AutoML tabular Models. |
+| `name` | string | Output only. The resource name of the ModelEvaluation. |
+| `sliceDimensions` | `array<string>` | All possible dimensions of ModelEvaluationSlices. The dimensions can be used as the filter of the ModelService.ListModelEvaluationSlices request, in the form of `slice.dimension = `. |
+
+### `GoogleCloudAiplatformV1beta1ModelEvaluationBiasConfig` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `biasSlices` | GoogleCloudAiplatformV1beta1ModelEvaluationSliceSliceSliceSpec | Specification for how the data should be sliced for bias. It contains a list of slices, with limitation of two slices. The first slice of data will be the slice_a. The second slice in the list (slice_b) will be compared against the first slice. If only a single slice is provided, then slice_a will be compared against "not slice_a". Below are examples with feature "education" with value "low", "medium", "high" in the dataset: Example 1: bias_slices = \[{'education': 'low'}\] A single slice provided. In this case, slice_a is the collection of data with 'education' equals 'low', and slice_b is the collection of data with 'education' equals 'medium' or 'high'. Example 2: bias_slices = \[{'education': 'low'}, {'education': 'high'}\] Two slices provided. In this case, slice_a is the collection of data with 'education' equals 'low', and slice_b is the collection of data with 'education' equals 'high'. |
+| `labels` | `array<string>` | Positive labels selection on the target field. |
+
+### `GoogleCloudAiplatformV1beta1ModelEvaluationModelEvaluationExplanationSpec` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `explanationSpec` | GoogleCloudAiplatformV1beta1ExplanationSpec | Explanation spec details. |
+| `explanationType` | string | Explanation type. For AutoML Image Classification models, possible values are: \* `image-integrated-gradients` \* `image-xrai` |
+
+### `GoogleCloudAiplatformV1beta1ModelEvaluationSlice` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `createTime` | string (google-datetime) | Output only. Timestamp when this ModelEvaluationSlice was created. |
+| `metrics` | any | Output only. Sliced evaluation metrics of the Model. The schema of the metrics is stored in metrics_schema_uri |
+| `metricsSchemaUri` | string | Output only. Points to a YAML file stored on Google Cloud Storage describing the metrics of this ModelEvaluationSlice. The schema is defined as an OpenAPI 3.0.2 Schema Object (https://github.com/OAI/OpenAPI-Specification/blob/main/versions/3.0.2.md#schemaObject). |
+| `modelExplanation` | GoogleCloudAiplatformV1beta1ModelExplanation | Output only. Aggregated explanation metrics for the Model's prediction output over the data this ModelEvaluation uses. This field is populated only if the Model is evaluated with explanations, and only for tabular Models. |
+| `name` | string | Output only. The resource name of the ModelEvaluationSlice. |
+| `slice` | GoogleCloudAiplatformV1beta1ModelEvaluationSliceSlice | Output only. The slice of the test data that is used to evaluate the Model. |
+
+### `GoogleCloudAiplatformV1beta1ModelEvaluationSliceSlice` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `dimension` | string | Output only. The dimension of the slice. Well-known dimensions are: \* `annotationSpec`: This slice is on the test data that has either ground truth or prediction with AnnotationSpec.display_name equals to value. \* `slice`: This slice is a user customized slice defined by its SliceSpec. |
+| `sliceSpec` | GoogleCloudAiplatformV1beta1ModelEvaluationSliceSliceSliceSpec | Output only. Specification for how the data was sliced. |
+| `value` | string | Output only. The value of the dimension in this slice. |
+
+### `GoogleCloudAiplatformV1beta1ModelEvaluationSliceSliceSliceSpec` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `configs` | `map<string, GoogleCloudAiplatformV1beta1ModelEvaluationSliceSliceSliceSpecSliceConfig>` | Mapping configuration for this SliceSpec. The key is the name of the feature. By default, the key will be prefixed by "instance" as a dictionary prefix for Vertex Batch Predictions output format. |
+
+### `GoogleCloudAiplatformV1beta1ModelEvaluationSliceSliceSliceSpecRange` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `high` | number (float) | Exclusive high value for the range. |
+| `low` | number (float) | Inclusive low value for the range. |
+
+### `GoogleCloudAiplatformV1beta1ModelEvaluationSliceSliceSliceSpecSliceConfig` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `allValues` | boolean | If all_values is set to true, then all possible labels of the keyed feature will have another slice computed. Example: `{"all_values":{"value":true}}` |
+| `range` | GoogleCloudAiplatformV1beta1ModelEvaluationSliceSliceSliceSpecRange | A range of values for a numerical feature. Example: `{"range":{"low":10000.0,"high":50000.0}}` will capture 12345 and 23334 in the slice. |
+| `value` | GoogleCloudAiplatformV1beta1ModelEvaluationSliceSliceSliceSpecValue | A unique specific value for a given feature. Example: `{ "value": { "string_value": "12345" } }` |
+
+### `GoogleCloudAiplatformV1beta1ModelEvaluationSliceSliceSliceSpecValue` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `floatValue` | number (float) | Float type. |
+| `stringValue` | string | String type. |
+
+### `GoogleCloudAiplatformV1beta1ModelExplanation` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `meanAttributions` | `array<GoogleCloudAiplatformV1beta1Attribution>` | Output only. Aggregated attributions explaining the Model's prediction outputs over the set of instances. The attributions are grouped by outputs. For Models that predict only one output, such as regression Models that predict only one score, there is only one attibution that explains the predicted output. For Models that predict multiple outputs, such as multiclass Models that predict multiple classes, each element explains one specific item. Attribution.output_index can be used to identify which output this attribution is explaining. The baselineOutputValue, instanceOutputValue and featureAttributions fields are averaged over the test data. NOTE: Currently AutoML tabular classification Models produce only one attribution, which averages attributions over all the classes it predicts. Attribution.approximation_error is not populated. |
+
+### `GoogleCloudAiplatformV1beta1ModelExportFormat` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `exportableContents` | `array<string enum>` | Output only. The content of this Model that may be exported. Values: `EXPORTABLE_CONTENT_UNSPECIFIED`, `ARTIFACT`, `IMAGE`. |
+| `id` | string | Output only. The ID of the export format. The possible format IDs are: \* `tflite` Used for Android mobile devices. \* `edgetpu-tflite` Used for Edge TPU (https://cloud.google.com/edge-tpu/) devices. \* `tf-saved-model` A tensorflow model in SavedModel format. \* `tf-js` A TensorFlow.js (https://www.tensorflow.org/js) model that can be used in the browser and in Node.js using JavaScript. \* `core-ml` Used for iOS mobile devices. \* `custom-trained` A Model that was uploaded or trained by custom code. \* `genie` A tuned Model Garden model. |
 
 ### `GoogleCloudAiplatformV1beta1ModelGardenSource` fields
 
@@ -1224,7 +1412,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `metric` | GoogleCloudAiplatformV1beta1NasJobSpecMultiTrialAlgorithmSpecMetricSpec | Metric specs for the NAS job. Validation for this field is done at `multi_trial_algorithm_spec` field. |
-| `multiTrialAlgorithm` | string enum | The multi-trial Neural Architecture Search (NAS) algorithm type. Defaults to `REINFORCEMENT_LEARNING`. Values: `MULTI_TRIAL_ALGORITHM_UNSPECIFIED`, `REINFORCEMENT_LEARNING`, `GRID_SEARCH`. |
+| `multiTrialAlgorithm` | string enum | The multi-trial Neural Architecture Search (NAS) algorithm type. Defaults to `REINFORCEMENT_LEARNING`. Values: `MULTI_TRIAL_ALGORITHM_UNSPECIFIED`, `REINFORCEMENT_LEARNING`, `GRID_SEARCH`. `MULTI_TRIAL_ALGORITHM_UNSPECIFIED` defaults to `REINFORCEMENT_LEARNING`. |
 | `searchTrialSpec` | GoogleCloudAiplatformV1beta1NasJobSpecMultiTrialAlgorithmSpecSearchTrialSpec | Required. Spec for search trials. |
 | `trainTrialSpec` | GoogleCloudAiplatformV1beta1NasJobSpecMultiTrialAlgorithmSpecTrainTrialSpec | Spec for train trials. Top N \[TrainTrialSpec.max_parallel_trial_count\] search trials will be trained for every M \[TrainTrialSpec.frequency\] trials searched. |
 
@@ -1511,7 +1699,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `networkSpec` | GoogleCloudAiplatformV1beta1NetworkSpec | Output only. Network spec of the notebook runtime. |
 | `networkTags` | `array<string>` | Optional. The Compute Engine tags to add to runtime (see Tagging instances (https://cloud.google.com/vpc/docs/add-remove-network-tags)). |
 | `notebookRuntimeTemplateRef` | GoogleCloudAiplatformV1beta1NotebookRuntimeTemplateRef | Output only. The pointer to NotebookRuntimeTemplate this NotebookRuntime is created from. |
-| `notebookRuntimeType` | string enum | Output only. The type of the notebook runtime. Values: `NOTEBOOK_RUNTIME_TYPE_UNSPECIFIED`, `USER_DEFINED`, `ONE_CLICK`. |
+| `notebookRuntimeType` | string enum | Output only. The type of the notebook runtime. Values: `NOTEBOOK_RUNTIME_TYPE_UNSPECIFIED`, `USER_DEFINED`, `ONE_CLICK`. `NOTEBOOK_RUNTIME_TYPE_UNSPECIFIED` defaults to `USER_DEFINED`. |
 | `proxyUri` | string | Output only. The proxy endpoint used to access the NotebookRuntime. |
 | `reservationAffinity` | GoogleCloudAiplatformV1beta1NotebookReservationAffinity | Output only. Reservation Affinity of the notebook runtime. |
 | `runtimeState` | string enum | Output only. The runtime (instance) state of the NotebookRuntime. Values: `RUNTIME_STATE_UNSPECIFIED`, `RUNNING`, `BEING_STARTED`, `BEING_STOPPED`, `STOPPED`, `BEING_UPGRADED`, `ERROR`, `INVALID`. |
@@ -1536,15 +1724,15 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `etag` | string | Used to perform consistent read-modify-write updates. If not set, a blind "overwrite" update happens. |
 | `eucConfig` | GoogleCloudAiplatformV1beta1NotebookEucConfig | EUC configuration of the NotebookRuntimeTemplate. |
 | `idleShutdownConfig` | GoogleCloudAiplatformV1beta1NotebookIdleShutdownConfig | The idle shutdown configuration of NotebookRuntimeTemplate. This config will only be set when idle shutdown is enabled. |
-| `isDefault` | boolean | Output only. Deprecated: This field has no behavior. Use notebook_runtime_type = 'ONE_CLICK' instead. The default template to use if not specified. REST JSON field name: `notebookRuntimeType` (`notebook_runtime_type` in the description). |
+| `isDefault` | boolean | Output only. Deprecated: This field has no behavior. Use notebook_runtime_type = 'ONE_CLICK' instead. The default template to use if not specified. REST JSON field name of the replacement (a separate field with its own type; see its row): `notebookRuntimeType` (`notebook_runtime_type` in the description). |
 | `labels` | `map<string, string>` | The labels with user-defined metadata to organize the NotebookRuntimeTemplates. Label keys and values can be no longer than 64 characters (Unicode codepoints), can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. See https://goo.gl/xmQnxf for more information and examples of labels. |
 | `machineSpec` | GoogleCloudAiplatformV1beta1MachineSpec | Optional. Immutable. The specification of a single machine for the template. |
 | `name` | string | The resource name of the NotebookRuntimeTemplate. |
 | `networkSpec` | GoogleCloudAiplatformV1beta1NetworkSpec | Optional. Network spec. |
 | `networkTags` | `array<string>` | Optional. The Compute Engine tags to add to runtime (see Tagging instances (https://cloud.google.com/vpc/docs/add-remove-network-tags)). |
-| `notebookRuntimeType` | string enum | Optional. Immutable. The type of the notebook runtime template. Values: `NOTEBOOK_RUNTIME_TYPE_UNSPECIFIED`, `USER_DEFINED`, `ONE_CLICK`. |
+| `notebookRuntimeType` | string enum | Optional. Immutable. The type of the notebook runtime template. Values: `NOTEBOOK_RUNTIME_TYPE_UNSPECIFIED`, `USER_DEFINED`, `ONE_CLICK`. `NOTEBOOK_RUNTIME_TYPE_UNSPECIFIED` defaults to `USER_DEFINED`. |
 | `reservationAffinity` | GoogleCloudAiplatformV1beta1NotebookReservationAffinity | Optional. Reservation Affinity of the notebook runtime template. |
-| `serviceAccount` | string | Deprecated: This field is ignored and the "Vertex AI Notebook Service Account" (service-PROJECT_NUMBER@gcp-sa-aiplatform-vm.iam.gserviceaccount.com) is used for the runtime workload identity. See https://cloud.google.com/iam/docs/service-agents#vertex-ai-notebook-service-account for more details. For NotebookExecutionJob, use NotebookExecutionJob.service_account instead. The service account that the runtime workload runs as. You can use any service account within the same project, but you must have the service account user permission to use the instance. If not specified, the Compute Engine default service account (https://cloud.google.com/compute/docs/access/service-accounts#default_service_account) is used. REST JSON field name: `serviceAccount` (`service_account` in the description). |
+| `serviceAccount` | string | Deprecated: This field is ignored and the "Vertex AI Notebook Service Account" (service-PROJECT_NUMBER@gcp-sa-aiplatform-vm.iam.gserviceaccount.com) is used for the runtime workload identity. See https://cloud.google.com/iam/docs/service-agents#vertex-ai-notebook-service-account for more details. For NotebookExecutionJob, use NotebookExecutionJob.service_account instead. The service account that the runtime workload runs as. You can use any service account within the same project, but you must have the service account user permission to use the instance. If not specified, the Compute Engine default service account (https://cloud.google.com/compute/docs/access/service-accounts#default_service_account) is used. |
 | `shieldedVmConfig` | GoogleCloudAiplatformV1beta1ShieldedVmConfig | Optional. Immutable. Runtime Shielded VM spec. |
 | `softwareConfig` | GoogleCloudAiplatformV1beta1NotebookSoftwareConfig | Optional. The notebook software configuration of the notebook runtime. |
 | `updateTime` | string (google-datetime) | Output only. Timestamp when this NotebookRuntimeTemplate was most recently updated. |
@@ -1685,7 +1873,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `content` | GoogleCloudAiplatformV1beta1Content | Required. The content of the prompt to optimize. |
-| `optimizationTarget` | string enum | Optional. The optimization strategy to use. Values: `OPTIMIZATION_TARGET_UNSPECIFIED`, `OPTIMIZATION_TARGET_GENERAL`, `OPTIMIZATION_TARGET_GEMINI_NANO`, `OPTIMIZATION_TARGET_FEW_SHOT_RUBRICS`, `OPTIMIZATION_TARGET_FEW_SHOT_TARGET_RESPONSE`. |
+| `optimizationTarget` | string enum | Optional. The optimization strategy to use. Values: `OPTIMIZATION_TARGET_UNSPECIFIED`, `OPTIMIZATION_TARGET_GENERAL`, `OPTIMIZATION_TARGET_GEMINI_NANO`, `OPTIMIZATION_TARGET_FEW_SHOT_RUBRICS`, `OPTIMIZATION_TARGET_FEW_SHOT_TARGET_RESPONSE`. `OPTIMIZATION_TARGET_UNSPECIFIED` defaults to `OPTIMIZATION_TARGET_GENERAL`. |
 
 ### `GoogleCloudAiplatformV1beta1OptimizePromptResponse` fields
 
@@ -1704,7 +1892,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `fieldName` | string | Required. The name of this field in the generated synthetic data, such as "email_subject" or "customer_review". |
-| `fieldType` | string enum | Optional. The data type of the field. Defaults to CONTENT if not set. Values: `FIELD_TYPE_UNSPECIFIED`, `CONTENT`, `TEXT`, `IMAGE`, `AUDIO`. |
+| `fieldType` | string enum | Optional. The data type of the field. Defaults to CONTENT if not set. Values: `FIELD_TYPE_UNSPECIFIED`, `CONTENT`, `TEXT`, `IMAGE`, `AUDIO`. `FIELD_TYPE_UNSPECIFIED` defaults to `CONTENT`. |
 | `guidance` | string | Optional. Specific instructions for the large language model on how to generate content for this particular field. While the LLM can sometimes infer content from the field name, providing explicit guidance is preferred. For example, for a field named "review", the guidance could be "A positive review about a coffee maker." |
 
 ### `GoogleCloudAiplatformV1beta1OutputInfo` fields
@@ -1805,150 +1993,18 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `prediction` | string | Required. Output of the candidate model. |
 | `reference` | string | Optional. Ground truth used to compare against the prediction. |
 
-### `GoogleCloudAiplatformV1beta1PairwiseSummarizationQualityResult` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `confidence` | number (float) | Output only. Confidence for summarization quality score. |
-| `explanation` | string | Output only. Explanation for summarization quality score. |
-| `pairwiseChoice` | string enum | Output only. Pairwise summarization prediction choice. Values: `PAIRWISE_CHOICE_UNSPECIFIED`, `BASELINE`, `CANDIDATE`, `TIE`. |
-
-### `GoogleCloudAiplatformV1beta1PairwiseSummarizationQualitySpec` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `useReference` | boolean | Optional. Whether to use instance.reference to compute pairwise summarization quality. |
-| `version` | integer (int32) | Optional. Which version to use for evaluation. |
-
-### `GoogleCloudAiplatformV1beta1Part` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `audioTranscription` | GoogleCloudAiplatformV1beta1AudioTranscription | Optional. Audio (input or output) transcription. This is only set when this `Part` contains audio data. |
-| `codeExecutionResult` | GoogleCloudAiplatformV1beta1CodeExecutionResult | Optional. The result of executing the ExecutableCode. |
-| `executableCode` | GoogleCloudAiplatformV1beta1ExecutableCode | Optional. Code generated by the model that is intended to be executed. |
-| `fileData` | GoogleCloudAiplatformV1beta1FileData | Optional. The URI-based data of the part. This can be used to include files from Google Cloud Storage. |
-| `functionCall` | GoogleCloudAiplatformV1beta1FunctionCall | Optional. A predicted function call returned from the model. This contains the name of the function to call and the arguments to pass to the function. |
-| `functionResponse` | GoogleCloudAiplatformV1beta1FunctionResponse | Optional. The result of a function call. This is used to provide the model with the result of a function call that it predicted. |
-| `inlineData` | GoogleCloudAiplatformV1beta1Blob | Optional. The inline data content of the part. This can be used to include images, audio, or video in a request. |
-| `mediaProcessing` | string enum | Optional. How the model processes this part's media for understanding. Only meaningful for video parts (`inline_data` or `file_data` with video mime). Non-video parts ignore this field. Values: `MEDIA_PROCESSING_UNSPECIFIED`, `STATIC`, `AGENTIC`. |
-| `mediaResolution` | GoogleCloudAiplatformV1beta1PartMediaResolution | per part media resolution. Media resolution for the input media. |
-| `speechMetadata` | GoogleCloudAiplatformV1beta1SpeechMetadata | Optional. Turn-level metadata for speech generation (e.g. Daikon speaker/style). May be set alongside `text` to attach speaker and style information to a text part. |
-| `text` | string | Optional. The text content of the part. When sent from the VSCode Gemini Code Assist extension, references to @mentioned items will be converted to markdown boldface text. For example `@my-repo` will be converted to and sent as `**my-repo**` by the IDE agent. |
-| `thought` | boolean | Optional. Indicates whether the `part` represents the model's thought process or reasoning. |
-| `thoughtSignature` | string (byte) | Optional. An opaque signature for the thought so it can be reused in subsequent requests. |
-| `videoMetadata` | GoogleCloudAiplatformV1beta1VideoMetadata | Optional. Video metadata. The metadata should only be specified while the video data is presented in inline_data or file_data. |
-
-### `GoogleCloudAiplatformV1beta1PartMediaResolution` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `level` | string enum | The tokenization quality used for given media. Values: `MEDIA_RESOLUTION_UNSPECIFIED`, `MEDIA_RESOLUTION_LOW`, `MEDIA_RESOLUTION_MEDIUM`, `MEDIA_RESOLUTION_HIGH`, `MEDIA_RESOLUTION_ULTRA_HIGH`. |
-
-### `GoogleCloudAiplatformV1beta1PartialArg` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `boolValue` | boolean | Optional. Represents a boolean value. |
-| `jsonPath` | string | Required. A JSON Path (RFC 9535) to the argument being streamed. https://datatracker.ietf.org/doc/html/rfc9535. e.g. "$.foo.bar\[0\].data". |
-| `nullValue` | string enum | Optional. Represents a null value. Values: `NULL_VALUE`. |
-| `numberValue` | number (double) | Optional. Represents a double value. |
-| `stringValue` | string | Optional. Represents a string value. |
-| `willContinue` | boolean | Optional. Whether this is not the last part of the same json_path. If true, another PartialArg message for the current json_path is expected to follow. |
-
-### `GoogleCloudAiplatformV1beta1PartnerModelTuningSpec` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `hyperParameters` | `map<string, any>` | Hyperparameters for tuning. The accepted hyper_parameters and their valid range of values will differ depending on the base model. |
-| `trainingDatasetUri` | string | Required. Cloud Storage path to file containing training dataset for tuning. The dataset must be formatted as a JSONL file. |
-| `validationDatasetUri` | string | Optional. Cloud Storage path to file containing validation dataset for tuning. The dataset must be formatted as a JSONL file. |
-
-### `GoogleCloudAiplatformV1beta1PersistentDiskSpec` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `diskSizeGb` | string (int64) | Size in GB of the disk (default is 100GB). |
-| `diskType` | string | Type of the disk (default is "pd-standard"). Valid values: "pd-ssd" (Persistent Disk Solid State Drive) "pd-standard" (Persistent Disk Hard Disk Drive) "pd-balanced" (Balanced Persistent Disk) "pd-extreme" (Extreme Persistent Disk) "hyperdisk-balanced" (Hyperdisk Balanced) "hyperdisk-extreme" (Hyperdisk Extreme) "hyperdisk-balanced-high-availability" (Hyperdisk Balanced High Availability) "hyperdisk-ml" (Hyperdisk ML) "hyperdisk-throughput" (Hyperdisk Throughput) |
-
-### `GoogleCloudAiplatformV1beta1PersistentResource` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `createTime` | string (google-datetime) | Output only. Time when the PersistentResource was created. |
-| `displayName` | string | Optional. The display name of the PersistentResource. The name can be up to 128 characters long and can consist of any UTF-8 characters. |
-| `encryptionSpec` | GoogleCloudAiplatformV1beta1EncryptionSpec | Optional. Customer-managed encryption key spec for a PersistentResource. If set, this PersistentResource and all sub-resources of this PersistentResource will be secured by this key. |
-| `error` | GoogleRpcStatus | Output only. Only populated when persistent resource's state is `STOPPING` or `ERROR`. |
-| `labels` | `map<string, string>` | Optional. The labels with user-defined metadata to organize PersistentResource. Label keys and values can be no longer than 64 characters (Unicode codepoints), can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. See https://goo.gl/xmQnxf for more information and examples of labels. |
-| `name` | string | Immutable. Resource name of a PersistentResource. |
-| `network` | string | Optional. The full name of the Compute Engine network to peered with Vertex AI to host the persistent resources. For example, `projects/12345/global/networks/myVPC`. Format is of the form `projects/{project}/global/networks/{network}`. Where {project} is a project number, as in `12345`, and {network} is a network name. To specify this field, you must have already configured VPC Network Peering for Vertex AI (https://cloud.google.com/vertex-ai/docs/general/vpc-peering). If this field is left unspecified, the resources aren't peered with any network. |
-| `pscInterfaceConfig` | GoogleCloudAiplatformV1beta1PscInterfaceConfig | Optional. Configuration for PSC-I for PersistentResource. |
-| `reservedIpRanges` | `array<string>` | Optional. A list of names for the reserved IP ranges under the VPC network that can be used for this persistent resource. If set, we will deploy the persistent resource within the provided IP ranges. Otherwise, the persistent resource is deployed to any IP ranges under the provided VPC network. Example: \['vertex-ai-ip-range'\]. |
-| `resourcePools` | `array<GoogleCloudAiplatformV1beta1ResourcePool>` | Required. The spec of the pools of different resources. |
-| `resourceRuntime` | GoogleCloudAiplatformV1beta1ResourceRuntime | Output only. Runtime information of the Persistent Resource. |
-| `resourceRuntimeSpec` | GoogleCloudAiplatformV1beta1ResourceRuntimeSpec | Optional. Persistent Resource runtime spec. For example, used for Ray cluster configuration. |
-| `satisfiesPzi` | boolean | Output only. Reserved for future use. |
-| `satisfiesPzs` | boolean | Output only. Reserved for future use. |
-| `startTime` | string (google-datetime) | Output only. Time when the PersistentResource for the first time entered the `RUNNING` state. |
-| `state` | string enum | Output only. The detailed state of a Study. Values: `STATE_UNSPECIFIED`, `PROVISIONING`, `RUNNING`, `STOPPING`, `ERROR`, `REBOOTING`, `UPDATING`. |
-| `updateTime` | string (google-datetime) | Output only. Time when the PersistentResource was most recently updated. |
-
-### `GoogleCloudAiplatformV1beta1Persona` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `avatarUrl` | string | Optional. The URL of the agent's avatar. |
-| `displayName` | string | Required. The display name of the agent. |
-| `personality` | string | Optional. The personality style or behavioral trait of the agent. |
-| `role` | string | Optional. The role of the agent (e.g., "Financial Analyst"). |
-
-### `GoogleCloudAiplatformV1beta1PipelineJob` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `createTime` | string (google-datetime) | Output only. Pipeline creation time. |
-| `displayName` | string | The display name of the Pipeline. The name can be up to 128 characters long and can consist of any UTF-8 characters. |
-| `encryptionSpec` | GoogleCloudAiplatformV1beta1EncryptionSpec | Customer-managed encryption key spec for a pipelineJob. If set, this PipelineJob and all of its sub-resources will be secured by this key. |
-| `endTime` | string (google-datetime) | Output only. Pipeline end time. |
-| `error` | GoogleRpcStatus | Output only. The error that occurred during pipeline execution. Only populated when the pipeline's state is FAILED or CANCELLED. |
-| `jobDetail` | GoogleCloudAiplatformV1beta1PipelineJobDetail | Output only. The details of pipeline run. Not available in the list view. |
-| `labels` | `map<string, string>` | The labels with user-defined metadata to organize PipelineJob. Label keys and values can be no longer than 64 characters (Unicode codepoints), can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. See https://goo.gl/xmQnxf for more information and examples of labels. Note there is some reserved label key for Vertex AI Pipelines. - `vertex-ai-pipelines-run-billing-id`, user set value will get overrided. |
-| `name` | string | Output only. The resource name of the PipelineJob. |
-| `network` | string | The full name of the Compute Engine network to which the Pipeline Job's workload should be peered. For example, `projects/12345/global/networks/myVPC`. Format is of the form `projects/{project}/global/networks/{network}`. Where {project} is a project number, as in `12345`, and {network} is a network name. Private services access must already be configured for the network. Pipeline job will apply the network configuration to the Google Cloud resources being launched, if applied, such as Vertex AI Training or Dataflow job. If left unspecified, the workload is not peered with any network. |
-| `originalPipelineJobId` | string (int64) | Optional. The original pipeline job id if this pipeline job is a rerun of a previous pipeline job. |
-| `pipelineSpec` | `map<string, any>` | A compiled definition of a pipeline, represented as a `JSON` object. Defines the structure of the pipeline, including its components, tasks, and parameters. This specification is generated by compiling a pipeline function defined in `Python` using the `Kubeflow Pipelines SDK`. |
-| `pipelineTaskRerunConfigs` | `array<GoogleCloudAiplatformV1beta1PipelineTaskRerunConfig>` | Optional. The rerun configs for each task in the pipeline job. By default, the rerun will: 1. Use the same input artifacts as the original run. 2. Use the same input parameters as the original run. 3. Skip all the tasks that are already succeeded in the original run. 4. Rerun all the tasks that are not succeeded in the original run. By providing this field, users can override the default behavior and specify the rerun config for each task. |
-| `preflightValidations` | boolean | Optional. Whether to do component level validations before job creation. |
-| `pscInterfaceConfig` | GoogleCloudAiplatformV1beta1PscInterfaceConfig | Optional. Configuration for PSC-I for PipelineJob. |
-| `reservedIpRanges` | `array<string>` | A list of names for the reserved ip ranges under the VPC network that can be used for this Pipeline Job's workload. If set, we will deploy the Pipeline Job's workload within the provided ip ranges. Otherwise, the job will be deployed to any ip ranges under the provided VPC network. Example: \['vertex-ai-ip-range'\]. |
-| `runtimeConfig` | GoogleCloudAiplatformV1beta1PipelineJobRuntimeConfig | Runtime config of the pipeline. |
-| `satisfiesPzi` | boolean | Output only. Reserved for future use. |
-| `satisfiesPzs` | boolean | Output only. Reserved for future use. |
-| `scheduleName` | string | Output only. The schedule resource name. Only returned if the Pipeline is created by Schedule API. |
-| `serviceAccount` | string | The service account that the pipeline workload runs as. If not specified, the Compute Engine default service account in the project will be used. See https://cloud.google.com/compute/docs/access/service-accounts#default_service_account Users starting the pipeline must have the `iam.serviceAccounts.actAs` permission on this service account. |
-| `startTime` | string (google-datetime) | Output only. Pipeline start time. |
-| `state` | string enum | Output only. The detailed state of the job. Values: `PIPELINE_STATE_UNSPECIFIED`, `PIPELINE_STATE_QUEUED`, `PIPELINE_STATE_PENDING`, `PIPELINE_STATE_RUNNING`, `PIPELINE_STATE_SUCCEEDED`, `PIPELINE_STATE_FAILED`, `PIPELINE_STATE_CANCELLING`, `PIPELINE_STATE_CANCELLED`, `PIPELINE_STATE_PAUSED`. |
-| `templateMetadata` | GoogleCloudAiplatformV1beta1PipelineTemplateMetadata | Output only. Pipeline template metadata. Will fill up fields if PipelineJob.template_uri is from supported template registry. |
-| `templateUri` | string | A template uri from where the PipelineJob.pipeline_spec, if empty, will be downloaded. Currently, only uri from Vertex Template Registry & Gallery is supported. Reference to https://cloud.google.com/vertex-ai/docs/pipelines/create-pipeline-template. |
-| `updateTime` | string (google-datetime) | Output only. Timestamp when this PipelineJob was most recently updated. |
-
-### `GoogleCloudAiplatformV1beta1PipelineJobDetail` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `pipelineContext` | GoogleCloudAiplatformV1beta1Context | Output only. The context of the pipeline. |
-| `pipelineRunContext` | GoogleCloudAiplatformV1beta1Context | Output only. The context of the current pipeline run. |
-| `taskDetails` | `array<GoogleCloudAiplatformV1beta1PipelineTaskDetail>` | Output only. The runtime details of the tasks under the pipeline. |
-
 ## Notes
 
-- Generated from the Discovery document(s) v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Corrected from the Discovery document: the `sliceDimensions` description of `ModelEvaluation` gives the filter as `slice.dimension = `, with the value dropped; the proto comment (`ModelEvaluation.slice_dimensions` in https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1/model_evaluation.proto and https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1beta1/model_evaluation.proto) gives `slice.dimension = <dimension>`.
+- Source inconsistency: the `allValues` description of `ModelEvaluationSlice.Slice.SliceSpec.SliceConfig` gives the example `{"all_values":{"value":true}}`, and Examples 4 and 5 of the `SliceConfig` schema description write `"all_values": { "value": true }`; the proto comments (https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1/model_evaluation_slice.proto and https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1beta1/model_evaluation_slice.proto) have the same examples, and the field is `google.protobuf.BoolValue all_values = 3`. The Discovery type of `allValues` is boolean, and protobuf's `wrappers.proto` (tag v33.1, https://github.com/protocolbuffers/protobuf/blob/v33.1/src/google/protobuf/wrappers.proto) says "The JSON representation for `BoolValue` is JSON `true` and `false`.", so in a REST JSON request the field is `"allValues": true`. The descriptions in the table are verbatim.
 - Corrected from the Discovery document: the link https://cloud.google.com//compute/docs/networks-and-firewalls#networks has a double slash after the host name; this page shows it as https://cloud.google.com/compute/docs/networks-and-firewalls#networks.
 - Descriptions not marked as corrected are verbatim from Discovery, which drops angle-bracket placeholders of the source comments (on this page: `GoogleCloudAiplatformV1beta1ModelMonitoringAlertConfig.notificationChannels`, `GoogleCloudAiplatformV1beta1ModelMonitoringNotificationSpecNotificationChannelConfig.notificationChannel`): a format such as `projects//locations/global` stands for `projects/{project}/locations/global` (likewise `"@.iam.gserviceaccount.com"` lost the account ID before `@`, and a name format ending in a collection such as `projects/*/locations/*/registrations/` lost its last ID), and an expression such as `... && in labels` lost its left operand (for example `'label_value' in labels`). Check the method or field in the product's REST reference before relying on such a format.
+- A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
 - Deprecated: `GoogleCloudAiplatformV1beta1NasJob.enableRestrictedImageTraining` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudAiplatformV1beta1NotebookRuntime.serviceAccount` (its Discovery description). Replacement or status stated in the description: "Deprecated: This field is no longer used and the "Vertex AI Notebook Service Account" (service-PROJECT_NUMBER@gcp-sa-aiplatform-vm.iam.gserviceaccount.com) is used for the runtime workload identity."
-- Deprecated: `GoogleCloudAiplatformV1beta1NotebookRuntimeTemplate.isDefault` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Use notebook_runtime_type = 'ONE_CLICK' instead." "The default template to use if not specified." REST JSON field name: `notebookRuntimeType` (`notebook_runtime_type` in the description).
-- Deprecated: `GoogleCloudAiplatformV1beta1NotebookRuntimeTemplate.serviceAccount` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "For NotebookExecutionJob, use NotebookExecutionJob.service_account instead." "You can use any service account within the same project, but you must have the service account user permission to use the instance." REST JSON field name: `serviceAccount` (`service_account` in the description).
+- Deprecated: `GoogleCloudAiplatformV1beta1NotebookRuntimeTemplate.isDefault` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Use notebook_runtime_type = 'ONE_CLICK' instead." "The default template to use if not specified." REST JSON field name of the replacement (a separate field with its own type; see its row): `notebookRuntimeType` (`notebook_runtime_type` in the description).
+- Deprecated: `GoogleCloudAiplatformV1beta1NotebookRuntimeTemplate.serviceAccount` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "For NotebookExecutionJob, use NotebookExecutionJob.service_account instead." "You can use any service account within the same project, but you must have the service account user permission to use the instance."
 - Source: https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
 
 ## Related

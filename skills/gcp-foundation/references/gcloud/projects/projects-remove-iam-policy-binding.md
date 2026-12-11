@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud projects remove-iam-policy-binding
 
-Adapted (not in the official docs): in this help text, the IAM policy examples use placeholders for principals on real email domains and use the `ROLE_ID` placeholder, also in their descriptions, for role IDs that are not in the IAM roles reference (Notes); the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the IAM policy examples name the project with the `PROJECT_ID` placeholder, also in their descriptions, use placeholders for principals on real email domains and use the `ROLE_ID` placeholder, also in their descriptions, for role IDs that are not in the IAM roles reference (Notes); the other email addresses and domains on real email domains use the reserved `example.com` domain; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -30,34 +30,33 @@ DESCRIPTION
 
 EXAMPLES
     To remove an IAM policy binding for the role of ROLE_ID for the user
-    PRINCIPAL_EMAIL on project with identifier example-project-id-1, run:
+    PRINCIPAL_EMAIL on project with identifier PROJECT_ID, run:
 
-        $ gcloud projects remove-iam-policy-binding example-project-id-1 \
+        $ gcloud projects remove-iam-policy-binding PROJECT_ID \
             --member='user:PRINCIPAL_EMAIL' --role='ROLE_ID'
 
     To remove an IAM policy binding for the role of ROLE_ID from all
-    authenticated users on project example-project-id-1, run:
+    authenticated users on project PROJECT_ID, run:
 
-        $ gcloud projects remove-iam-policy-binding example-project-id-1 \
+        $ gcloud projects remove-iam-policy-binding PROJECT_ID \
             --member='allAuthenticatedUsers' --role='ROLE_ID'
 
     To remove an IAM policy binding with a condition of
     expression='request.time < timestamp("2019-01-01T00:00:00Z")',
     title='expires_end_of_2018', and description=Expires at midnight on
     2018-12-31 for the role of ROLE_ID for the user PRINCIPAL_EMAIL
-    on project with identifier example-project-id-1, run:
+    on project with identifier PROJECT_ID, run:
 
-        $ gcloud projects remove-iam-policy-binding example-project-id-1 \
+        $ gcloud projects remove-iam-policy-binding PROJECT_ID \
             --member='user:PRINCIPAL_EMAIL' --role='ROLE_ID' \
             --condition='expression=request.time <
-         timestamp("2019-01-01T00:00:00Z"),title=expires_end_of_2018,descrip\
-        tion=Expires at midnight on 2018-12-31'
+         timestamp("2019-01-01T00:00:00Z"),title=expires_end_of_2018,description=Expires at midnight on 2018-12-31'
 
     To remove all IAM policy bindings regardless of the condition for the role
     of ROLE_ID and for the user PRINCIPAL_EMAIL on project with
-    identifier example-project-id-1, run:
+    identifier PROJECT_ID, run:
 
-        $ gcloud projects remove-iam-policy-binding example-project-id-1 \
+        $ gcloud projects remove-iam-policy-binding PROJECT_ID \
             --member='user:PRINCIPAL_EMAIL' --role='ROLE_ID' --all
 
     See https://cloud.google.com/iam/docs/managing-policies for details of
@@ -163,7 +162,7 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined and the corrections listed in Notes are applied.
 
 ```bash
-gcloud projects remove-iam-policy-binding example-project-id-1 \
+gcloud projects remove-iam-policy-binding PROJECT_ID \
     --member='user:PRINCIPAL_EMAIL' \
     --role='ROLE_ID' \
     --condition='expression=request.time < timestamp("2019-01-01T00:00:00Z"),title=expires_end_of_2018,description=Expires at midnight on 2018-12-31'
@@ -197,14 +196,28 @@ SYNOPSIS
           | --condition-from-file=PATH_TO_FILE] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud projects remove-iam-policy-binding` | `PROJECT_ID` | POSITIONAL ARGUMENTS | ID of the project or fully qualified identifier for the project. |
+| `gcloud projects remove-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | The principal to remove the binding for. |
+| `gcloud projects remove-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | The role to remove the principal from. |
+| `gcloud projects remove-iam-policy-binding` | `--all` | OPTIONAL FLAGS | Remove all bindings with this role and principal, irrespective of any conditions. |
+| `gcloud projects remove-iam-policy-binding` | `--condition=[KEY=VALUE,...]` | OPTIONAL FLAGS | The condition of the binding that you want to remove. |
+| `gcloud projects remove-iam-policy-binding` | `--condition-from-file=PATH_TO_FILE` | OPTIONAL FLAGS | Path to a local JSON or YAML file that defines the condition. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands that change a project): the examples in `gcloud help` name the project with a valid-looking project ID (such as `example-foo-bar-1`), so a copied command could act on a same-named project that you can access; the examples here use the `PROJECT_ID` placeholder, also in their descriptions. Replace it with the ID of the project to change, and check the target first with `gcloud projects describe PROJECT_ID`.
 - Role ID: `gcloud help` writes `roles/browser` in the example and its description, but it is not listed in the IAM roles reference pages of the gcp-* skills (generated from the roles-permissions pages retrieved 2026-11-14), so this page uses the `ROLE_ID` placeholder in both (Adapted); replace it with the ID of the role to grant or to remove.
 - Role ID: `gcloud help` writes `roles/editor` in the example and its description, but it is not listed in the IAM roles reference pages of the gcp-* skills (generated from the roles-permissions pages retrieved 2026-11-14), so this page uses the `ROLE_ID` placeholder in both (Adapted); replace it with the ID of the role to grant or to remove.
 - Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `test-user@gmail.com`, `test123@example.domain.com`, `domain:example.domain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `test-user@example.com` for `test-user@gmail.com`, `SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com` for `test123@example.domain.com`, `domain:example.com` for `domain:example.domain.com`.
 - Corrected from the official docs (IAM policy examples): the IAM examples in `gcloud help` use `test-user@gmail.com`, an address on a real email domain rather than a reserved example domain, so running them unchanged `remove-iam-policy-binding` would remove a matching existing binding, revoking the account's access; the examples here use `PRINCIPAL_EMAIL` for `test-user@gmail.com` (replace it with the principal you have approval to change).
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/projects/remove-iam-policy-binding (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

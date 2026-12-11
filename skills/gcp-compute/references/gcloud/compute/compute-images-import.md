@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute images import
 
+Adapted (not in the official docs): in this help text, the `import` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute images import - import an image into Compute Engine
@@ -77,12 +79,14 @@ EXAMPLES
     To import a centos-7 VMDK file, run:
 
         $ gcloud compute images import myimage-name --os=centos-7 \
-            --source-file=mysourcefile
+            --source-file=mysourcefile \
+            --project=PROJECT_ID
 
     To import a data disk without operating system, run:
 
         $ gcloud compute images import myimage-name --data-disk \
-            --source-file=mysourcefile
+            --source-file=mysourcefile \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      IMAGE_NAME
@@ -350,12 +354,14 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 gcloud compute images import myimage-name \
     --cmd-deprecated \
     --os=centos-7 \
-    --source-file=mysourcefile
+    --source-file=mysourcefile \
+    --project=PROJECT_ID
 
 gcloud compute images import myimage-name \
     --cmd-deprecated \
     --data-disk \
-    --source-file=mysourcefile
+    --source-file=mysourcefile \
+    --project=PROJECT_ID
 ```
 
 ### gcloud beta compute images import
@@ -408,14 +414,50 @@ SYNOPSIS
         [--data-disk | --byol --os=OS] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute images import` | `IMAGE_NAME` | POSITIONAL ARGUMENTS | Name of the disk image to create. |
+| `gcloud compute images import` | `--cmd-deprecated` | REQUIRED FLAGS | The command you're using is deprecated and will be removed by December 31, 2025. |
+| `gcloud compute images import` | `--source-file=SOURCE_FILE` | REQUIRED FLAGS | A local file, or the Cloud Storage URI of the virtual disk file to import. |
+| `gcloud compute images import` | `--source-image=SOURCE_IMAGE` | REQUIRED FLAGS | An existing Compute Engine image from which to import. |
+| `gcloud compute images import` | `--aws-access-key-id=AWS_ACCESS_KEY_ID` | REQUIRED FLAGS | Access key ID for a temporary AWS credential. |
+| `gcloud compute images import` | `--aws-region=AWS_REGION` | REQUIRED FLAGS | AWS region of the image that you want to import. |
+| `gcloud compute images import` | `--aws-secret-access-key=AWS_SECRET_ACCESS_KEY` | REQUIRED FLAGS | Secret access key for a temporary AWS credential. |
+| `gcloud compute images import` | `--aws-session-token=AWS_SESSION_TOKEN` | REQUIRED FLAGS | Session token for a temporary AWS credential. |
+| `gcloud compute images import` | `--aws-source-ami-file-path=AWS_SOURCE_AMI_FILE_PATH` | REQUIRED FLAGS | S3 resource path of the exported image file that you want to import. |
+| `gcloud compute images import` | `--aws-ami-export-location=AWS_AMI_EXPORT_LOCATION` | REQUIRED FLAGS | An AWS S3 bucket location where the converted image file can be temporarily exported to before the import to Cloud Storage. |
+| `gcloud compute images import` | `--aws-ami-id=AWS_AMI_ID` | REQUIRED FLAGS | AWS AMI ID of the image to import. |
+| `gcloud compute images import` | `--no-address` | OPTIONAL FLAGS | Temporary VMs are created in your project during image import. |
+| `gcloud compute images import` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud compute images import` | `--cloudbuild-service-account=CLOUDBUILD_SERVICE_ACCOUNT` | OPTIONAL FLAGS | Image import and export tools use Cloud Build to import and export images to and from your project. |
+| `gcloud compute images import` | `--compute-service-account=COMPUTE_SERVICE_ACCOUNT` | OPTIONAL FLAGS | A temporary virtual machine instance is created in your project during image import. |
+| `gcloud compute images import` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Description to set for the imported image. |
+| `gcloud compute images import` | `--family=FAMILY` | OPTIONAL FLAGS | Family to set for the imported image. |
+| `gcloud compute images import` | `--guest-environment` | OPTIONAL FLAGS | Installs the guest environment on the image. |
+| `gcloud compute images import` | `--guest-os-features=[GUEST_OS_FEATURE,...]` | OPTIONAL FLAGS | Enables one or more features for VM instances that use the image for their boot disks. |
+| `gcloud compute images import` | `--log-location=LOG_LOCATION` | OPTIONAL FLAGS | Directory in Cloud Storage to hold build logs. |
+| `gcloud compute images import` | `--network=NETWORK` | OPTIONAL FLAGS | Name of the network in your project to use for the image import. |
+| `gcloud compute images import` | `--storage-location=STORAGE_LOCATION` | OPTIONAL FLAGS | Specifies a Cloud Storage location, either regional or multi-regional, where image content is to be stored. |
+| `gcloud compute images import` | `--subnet=SUBNET` | OPTIONAL FLAGS | Name of the subnetwork in your project to use for the image import. |
+| `gcloud compute images import` | `--timeout=TIMEOUT` | OPTIONAL FLAGS | Maximum time an import can last before it fails as "TIMEOUT". Default: "2h". |
+| `gcloud compute images import` | `--zone=ZONE` | OPTIONAL FLAGS | Zone to use when importing the image. |
+| `gcloud compute images import` | `--data-disk` | OPTIONAL FLAGS | Specifies that the disk has no bootable OS installed on it. |
+| `gcloud compute images import` | `--byol` | OPTIONAL FLAGS | Specifies that you want to import an image with an existing license. |
+| `gcloud compute images import` | `--os=OS` | OPTIONAL FLAGS | Specifies the OS of the disk image being imported. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `import` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute images import`: "This command is being deprecated. Instead, use the gcloud migration vms image-imports command. For more information, see https://cloud.google.com/migrate/virtual-machines/docs/5.0/migrate/image_import.".
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (the help text above is verbatim): the `--cloudbuild-service-account` description says "You must specify the --logs-location flag when you set a user-managed service account", but this command has no `--logs-location` flag; the flag in the SYNOPSIS and FLAGS is `--log-location`.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the examples omit `--cmd-deprecated`, which the SYNOPSIS requires (gcloud 593.0.0: "argument --cmd-deprecated: Must be specified."); the runnable form adds it.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the examples omit `--cmd-deprecated`, which the SYNOPSIS requires (gcloud 593.0.0: "argument --cmd-deprecated: Must be specified."); the runnable form adds it.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Deprecated alpha / beta commands (the 593.0.0 help marks them `(DEPRECATED)` at the start of the DESCRIPTION, which this page leaves out for alpha and beta commands; quoted verbatim): `gcloud beta compute images import`: "This command is being deprecated. Instead, use the gcloud migration vms image-imports command. For more information, see https://cloud.google.com/migrate/virtual-machines/docs/5.0/migrate/image_import."; `gcloud alpha compute images import`: "This command is being deprecated. Instead, use the gcloud migration vms image-imports command. For more information, see https://cloud.google.com/migrate/virtual-machines/docs/5.0/migrate/image_import.". Do not start new work with them; use the command that the quote names, where it names one.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/images/import (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

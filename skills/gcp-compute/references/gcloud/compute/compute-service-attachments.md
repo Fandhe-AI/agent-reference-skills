@@ -6,9 +6,11 @@ source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/service-attac
 
 ## Signature / Usage
 
-GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS (use `gcloud alpha|beta <command> --help` for the rest).
+GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS, plus EXAMPLES for commands that have no GA version, shown under one track only (the beta command when it exists, otherwise the alpha command; use `gcloud alpha|beta <command> --help` for the rest).
 
 ### gcloud compute service-attachments create
+
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -49,7 +51,8 @@ EXAMPLES
             SERVICE_ATTACHMENT_NAME --region=us-central1 \
             --producer-forwarding-rule=MY_ILB \
             --connection-preference=ACCEPT_AUTOMATIC \
-            --nat-subnets=MY_SUBNET1,MY_SUBNET2
+            --nat-subnets=MY_SUBNET1,MY_SUBNET2 \
+            --project=PROJECT_ID
 
     To create a service attachment with a textual description, run:
 
@@ -58,7 +61,8 @@ EXAMPLES
             --producer-forwarding-rule=MY_ILB \
             --connection-preference=ACCEPT_AUTOMATIC \
             --nat-subnets=MY_SUBNET1,MY_SUBNET2 \
-            --description='default service attachment'
+            --description='default service attachment' \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -224,6 +228,8 @@ NOTES
 
 ### gcloud compute service-attachments delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute service-attachments delete - delete one or more Google
@@ -240,7 +246,8 @@ EXAMPLES
     To delete a service attachment, run:
 
         $ gcloud compute service-attachments delete \
-          SERVICE_ATTACHMENT_NAME --region=us-central1
+          SERVICE_ATTACHMENT_NAME --region=us-central1 \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME [NAME ...]
@@ -285,6 +292,8 @@ NOTES
 
 ### gcloud compute service-attachments describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute service-attachments describe - display details about a
@@ -301,7 +310,8 @@ EXAMPLES
     To describe a service attachment, run:
 
         $ gcloud compute service-attachments describe \
-          SERVICE_ATTACHMENT_NAME --region=us-central1
+          SERVICE_ATTACHMENT_NAME --region=us-central1 \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -536,6 +546,8 @@ NOTES
 
 ### gcloud compute service-attachments update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute service-attachments update - update a Google Compute Engine
@@ -567,7 +579,8 @@ EXAMPLES
 
         $ gcloud compute service-attachments update \
             SERVICE_ATTACHMENT_NAME --region=us-central1 \
-            --connection-preference=ACCEPT_MANUAL
+            --connection-preference=ACCEPT_MANUAL \
+            --project=PROJECT_ID
 
     To update all supported fields of a service attachment, run:
 
@@ -576,7 +589,8 @@ EXAMPLES
             --connection-preference=ACCEPT_AUTOMATIC \
             --nat-subnets=MY_SUBNET1,MY_SUBNET2 --enable-proxy-protocol \
             --consumer-reject-list=PROJECT_ID1,PROJECT_ID2 \
-            --consumer-accept-list=PROJECT_ID3=10,PROJECT_ID4=20
+            --consumer-accept-list=PROJECT_ID3=10,PROJECT_ID4=20 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -807,6 +821,8 @@ SYNOPSIS
 
 ### gcloud beta compute service-attachments test-iam-permissions
 
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`) and the region is written as the `REGION` placeholder (the help has it in backticks, `` `_REGION_` ``, which a shell runs as a command substitution); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud beta compute service-attachments test-iam-permissions - test IAM
@@ -816,6 +832,15 @@ SYNOPSIS
     gcloud beta compute service-attachments test-iam-permissions
         (SERVICE_ATTACHMENT : --region=REGION) --permissions=[PERMISSIONS,...]
         [GCLOUD_WIDE_FLAG ...]
+
+EXAMPLES
+    To test if the caller has compute.serviceAttachments.get permission on a
+    service attachment, run:
+
+        $ gcloud beta compute service-attachments test-iam-permissions \
+            my-service-attachment --region=REGION \
+            --permissions=compute.serviceAttachments.get \
+            --project=PROJECT_ID
 ```
 
 ### gcloud beta compute service-attachments update
@@ -955,12 +980,72 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute service-attachments create` | `NAME` | POSITIONAL ARGUMENTS | Name of the service attachment to create. |
+| `gcloud compute service-attachments create` | `--nat-subnets=NAT_SUBNETS,[NAT_SUBNETS,...]` | REQUIRED FLAGS | The subnetworks provided by service producer to use for NAT |
+| `gcloud compute service-attachments create` | `--producer-forwarding-rule=PRODUCER_FORWARDING_RULE` | REQUIRED FLAGS | Target forwarding rule that receives forwarded traffic. |
+| `gcloud compute service-attachments create` | `--target-service=TARGET_SERVICE` | REQUIRED FLAGS | URL of the target service that receives forwarded traffic. |
+| `gcloud compute service-attachments create` | `--connection-preference=CONNECTION_PREFERENCE` | OPTIONAL FLAGS | This defines the service attachment's connection preference. Default: "ACCEPT\_AUTOMATIC". |
+| `gcloud compute service-attachments create` | `--consumer-accept-list=[PROJECT_OR_NETWORK=LIMIT,...]` | OPTIONAL FLAGS | Specifies which consumer projects or networks are allowed to connect to the service attachment. |
+| `gcloud compute service-attachments create` | `--consumer-reject-list=[REJECT_LIST,...]` | OPTIONAL FLAGS | Specifies a comma-separated list of projects/networks/endpoints that are not allowed to connect to this service attachment. |
+| `gcloud compute service-attachments create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | An optional, textual description for the service attachment. |
+| `gcloud compute service-attachments create` | `--domain-names=[DOMAIN_NAMES,...]` | OPTIONAL FLAGS | Specifies a comma separated list of DNS domain names that are used during DNS integration on PSC connected endpoints. |
+| `gcloud compute service-attachments create` | `--enable-proxy-protocol` | OPTIONAL FLAGS | If True, then enable the proxy protocol which is for supplying client TCP/IP address data in TCP connections that traverse proxies on their way to destination servers. |
+| `gcloud compute service-attachments create` | `--nat-ips-per-endpoint=NAT_IPS_PER_ENDPOINT` | OPTIONAL FLAGS | The number of NAT IP addresses to be allocated per connected endpoint. |
+| `gcloud compute service-attachments create` | `--nat-subnets-region=NAT_SUBNETS_REGION` | OPTIONAL FLAGS | Region of the subnetworks to operate on. |
+| `gcloud compute service-attachments create` | `--propagated-connection-limit=PROPAGATED_CONNECTION_LIMIT` | OPTIONAL FLAGS | The number of consumer spokes that connected Private Service Connect endpoints can be propagated to through Network Connectivity Center. |
+| `gcloud compute service-attachments create` | `--reconcile-connections` | OPTIONAL FLAGS | Determines whether to apply changes to consumer accept or reject lists to existing connections or only to new connections. |
+| `gcloud compute service-attachments create` | `--region=REGION` | OPTIONAL FLAGS | Region of the service attachment to create. |
+| `gcloud compute service-attachments create` | `--global-producer-forwarding-rule` | OPTIONAL FLAGS | If set, the forwarding rule is global. |
+| `gcloud compute service-attachments create` | `--producer-forwarding-rule-region=PRODUCER_FORWARDING_RULE_REGION` | OPTIONAL FLAGS | Region of the forwarding rule to operate on. |
+| `gcloud compute service-attachments delete` | `NAME [NAME ...]` | POSITIONAL ARGUMENTS | Names of the service attachments to delete. |
+| `gcloud compute service-attachments delete` | `--region=REGION` | FLAGS | Region of the service attachments to delete. |
+| `gcloud compute service-attachments describe` | `NAME` | POSITIONAL ARGUMENTS | Name of the service attachment to describe. |
+| `gcloud compute service-attachments describe` | `--region=REGION` | FLAGS | Region of the service attachment to describe. |
+| `gcloud compute service-attachments describe` | `--show-nat-ips` | FLAGS | Determines whether to include the NAT IPs of connected endpoints in the service attachment output. |
+| `gcloud compute service-attachments list` | `[NAME ...]` | POSITIONAL ARGUMENTS | (DEPRECATED) If provided, show details for the specified names and/or URIs of resources. |
+| `gcloud compute service-attachments list` | `--regexp=REGEXP, -r REGEXP` | FLAGS | (DEPRECATED) Regular expression to filter the names of the results on. |
+| `gcloud compute service-attachments list` | `--regions=REGION,[REGION,...]` | FLAGS | If provided, only resources from the given regions are queried. |
+| `gcloud compute service-attachments list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud compute service-attachments list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud compute service-attachments list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud compute service-attachments list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud compute service-attachments list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud compute service-attachments set-iam-policy` | `SERVICE_ATTACHMENT` | POSITIONAL ARGUMENTS | ID of the service attachment or fully qualified identifier for the service attachment. |
+| `gcloud compute service-attachments set-iam-policy` | `--region=REGION` | POSITIONAL ARGUMENTS | The name of the Google Compute Engine region. |
+| `gcloud compute service-attachments set-iam-policy` | `POLICY_FILE` | POSITIONAL ARGUMENTS | Path to a local JSON or YAML formatted file containing a valid policy. |
+| `gcloud compute service-attachments update` | `NAME` | POSITIONAL ARGUMENTS | Name of the service attachment to update. |
+| `gcloud compute service-attachments update` | `--connection-preference=CONNECTION_PREFERENCE` | FLAGS | This defines the service attachment's connection preference. |
+| `gcloud compute service-attachments update` | `--consumer-accept-list=[PROJECT_OR_NETWORK_OR_ENDPOINT=LIMIT,...]` | FLAGS | Specifies which consumer projects/networks/endpoints are allowed to connect to the service attachment. |
+| `gcloud compute service-attachments update` | `--consumer-reject-list=[REJECT_LIST,...]` | FLAGS | Specifies a comma-separated list of projects/networks/endpoints that are not allowed to connect to this service attachment. |
+| `gcloud compute service-attachments update` | `--description=DESCRIPTION` | FLAGS | An optional, textual description for the service attachment. |
+| `gcloud compute service-attachments update` | `--[no-]enable-proxy-protocol` | FLAGS | If True, then enable the proxy protocol which is for supplying client TCP/IP address data in TCP connections that traverse proxies on their way to destination servers. |
+| `gcloud compute service-attachments update` | `--nat-ips-per-endpoint=NAT_IPS_PER_ENDPOINT` | FLAGS | The number of NAT IP addresses to be allocated per connected endpoint. |
+| `gcloud compute service-attachments update` | `--nat-subnets=NAT_SUBNETS,[NAT_SUBNETS,...]` | FLAGS | The subnetworks provided by service producer to use for NAT |
+| `gcloud compute service-attachments update` | `--nat-subnets-region=NAT_SUBNETS_REGION` | FLAGS | Region of the subnetworks to operate on. |
+| `gcloud compute service-attachments update` | `--propagated-connection-limit=PROPAGATED_CONNECTION_LIMIT` | FLAGS | The number of consumer spokes that connected Private Service Connect endpoints can be propagated to through Network Connectivity Center. |
+| `gcloud compute service-attachments update` | `--[no-]reconcile-connections` | FLAGS | Determines whether to apply changes to consumer accept or reject lists to existing connections or only to new connections. |
+| `gcloud compute service-attachments update` | `--region=REGION` | FLAGS | Region of the service attachment to update. |
+| `gcloud compute service-attachments update` | `--remove-obsolete-endpoint-accept-reject-entries` | FLAGS | If set to true, this flag cleans up the service attachment's consumer accept and reject lists by removing entries for Private Service Connect endpoints that are no longer connected. |
+| `gcloud compute service-attachments update` | `--target-service=TARGET_SERVICE` | FLAGS | URL of the target service that receives forwarded traffic. |
+| `gcloud beta compute service-attachments test-iam-permissions` | `SERVICE_ATTACHMENT` | POSITIONAL ARGUMENTS | ID of the service attachment or fully qualified identifier for the service attachment. |
+| `gcloud beta compute service-attachments test-iam-permissions` | `--region=REGION` | POSITIONAL ARGUMENTS | The name of the Google Compute Engine region. |
+| `gcloud beta compute service-attachments test-iam-permissions` | `--permissions=[PERMISSIONS,...]` | REQUIRED FLAGS | Permissions to be tested. |
+
 ## Notes
 
-- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To see the current policy, use the `get-iam-policy` command of the same group where it exists. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. This command group has no `get-iam-policy` command in any release track, so no read-only example replaces the removed one.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (IAM policy examples): the `test-iam-permissions` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` / `get-iam-policy` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute service-attachments list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute service-attachments list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
-- Text taken verbatim (except the examples marked Adapted (see the Removed line above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Removed line above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the examples marked Adapted (see the Corrected and Removed lines above).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/service-attachments (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

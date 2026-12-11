@@ -8,6 +8,16 @@ source: https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1
 
 Message types referenced by the methods listed under `references/rest/aiplatform/`.
 
+### `GenaiVertexV1beta1AudioContent`
+
+- An audio content block.
+- Version: v1beta1
+
+### `GenaiVertexV1beta1AudioData`
+
+- Audio payload used for voice creation.
+- Version: v1beta1
+
 ### `GenaiVertexV1beta1AudioDelta`
 
 - Version: v1beta1
@@ -21,6 +31,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - A tool that can be used by the model to execute code.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GenaiVertexV1beta1CodeExecutionCallContentCodeExecutionCallArguments`
 
@@ -109,6 +120,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Response for InteractionService.DeleteInteraction.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GenaiVertexV1beta1DocumentContent`
 
@@ -176,16 +188,19 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 ### `GenaiVertexV1beta1FileSearchCallDelta`
 
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GenaiVertexV1beta1FileSearchCallStep`
 
 - File Search call step.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GenaiVertexV1beta1FileSearchResultContentFileSearchResult`
 
 - The result of the File Search.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GenaiVertexV1beta1FileSearchResultDelta`
 
@@ -195,6 +210,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - File Search result step.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GenaiVertexV1beta1Function`
 
@@ -380,6 +396,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Configuration for an environment that lives on the client connection rather than in a server-managed sandbox. When set (via Interaction.local_environment), the agent's filesystem and shell are treated as living on the client: the agent's built-in environment operations (e.g. reading/listing/editing files and running commands) are suspended on the server and yielded back to the client to execute, with their results returned on a subsequent turn. This is mutually exclusive with a server-managed `EnvironmentConfig` (remote_environment), since the environment is either on the client or in a server sandbox, never both. This governs only the agent's built-in environment. Client-declared function tools are always executed on the client regardless of this field.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GenaiVertexV1beta1McpServer`
 
@@ -428,21 +445,25 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Streaming delta for a server-initiated media processing step.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GenaiVertexV1beta1ProcessingCallStep`
 
 - A server-initiated processing step for media analysis (e.g. video understanding).
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GenaiVertexV1beta1ProcessingResultDelta`
 
 - Streaming delta for the result of a server-initiated media processing step.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GenaiVertexV1beta1ProcessingResultStep`
 
 - The result of a server-initiated media processing step.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GenaiVertexV1beta1RagStoreConfig`
 
@@ -651,6 +672,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - A tool that can be used by the model to fetch URL context.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GenaiVertexV1beta1UrlContextCallContentUrlContextCallArguments`
 
@@ -742,51 +764,52 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - Parameters for prompted voice generation. Required in `CreateVoice` when `type` is `"prompted"`. Returned in `CreateVoice`, `GetVoice`, and `ListVoices` responses for prompted voices.
 - Version: v1beta1
 
-### `GenaiVertexV1beta1VoiceReplicatedVoice`
+### Shape of `GenaiVertexV1beta1AudioContent`
 
-- Input only. Parameters for replicated voice generation. Required on input when `type` is `"replicated"`. Not returned in responses.
-- Version: v1beta1
-
-### `GenaiVertexV1beta1WordInfo`
-
-- Word-level ASR annotation for transcription output. Carries the word text, optional timing, and optional speaker attribution.
-- Version: v1beta1
-
-### `GenaiVideoContent`
-
-- A video content block.
-- Version: v1beta1
-
-### Shape of `GenaiVertexV1beta1AudioDelta`
-
-Generated from the Discovery schema (not in the official docs); values show each field type:
+Generated from the Discovery schema (not in the official docs); values show each field type, and the JSON shows the shape only (not a request to send as is):
 
 ```json
 {
   "channels": "integer (int32)",
   "data": "string (byte)",
-  "mimeType": "string enum",
-  "rate": "integer (int32)",
+  "mimeTypeString": "string",
   "sampleRate": "integer (int32)",
   "uri": "string"
 }
 ```
 
-### Example `GenaiVertexV1beta1AudioDelta` value
+### Example `GenaiVertexV1beta1AudioContent` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED`. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests). Deprecated fields are left out (`rate`; see the table and Notes).
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
 
 ```json
 {
   "channels": 0,
   "data": "",
-  "mimeType": "TYPE_WAV",
+  "mimeTypeString": "",
   "sampleRate": 0,
   "uri": ""
 }
 ```
 
 ## Options / Props
+
+### `GenaiVertexV1beta1AudioContent` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `channels` | integer (int32) | The number of audio channels. |
+| `data` | string (byte) | The audio content. |
+| `mimeTypeString` | string | Flexible MIME type string of the audio, superseding mime_type = 1. Note: Bespoke logic in the GAOS parser/serializer maps this to the "mime_type" JSON key. |
+| `sampleRate` | integer (int32) | The sample rate of the audio. |
+| `uri` | string | The URI of the audio. |
+
+### `GenaiVertexV1beta1AudioData` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `data` | string (byte) | Required. The raw audio bytes. |
+| `mimeType` | string | Required. The IANA MIME type of the audio data (for example, `audio/wav` or `audio/mpeg`). |
 
 ### `GenaiVertexV1beta1AudioDelta` fields
 
@@ -795,7 +818,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `channels` | integer (int32) | The number of audio channels. |
 | `data` | string (byte) | — |
 | `mimeType` | string enum | — Values: `TYPE_UNSPECIFIED`, `TYPE_WAV`, `TYPE_MP3`, `TYPE_AIFF`, `TYPE_AAC`, `TYPE_OGG`, `TYPE_FLAC`, `TYPE_MPEG`, `TYPE_M4A`, `TYPE_L16`, `TYPE_OPUS`, `TYPE_ALAW`, `TYPE_MULAW`, `TYPE_WEBM`. |
-| `rate` | integer (int32) | Deprecated. Use sample_rate instead. The value is ignored. REST JSON field name: `sampleRate` (`sample_rate` in the description). |
+| `rate` | integer (int32) | Deprecated. Use sample_rate instead. The value is ignored. REST JSON field name of the replacement (a separate field with its own type; see its row): `sampleRate` (`sample_rate` in the description). |
 | `sampleRate` | integer (int32) | The sample rate of the audio. |
 | `uri` | string | — |
 
@@ -935,7 +958,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `collaborativePlanning` | boolean | Enables human-in-the-loop planning for the Deep Research agent. If set to true, the Deep Research agent will provide a research plan in its response. The agent will then proceed only if the user confirms the plan in the next turn. |
 | `enableBigqueryTool` | boolean | Enables bigquery tool for the Deep Research agent. |
 | `thinkingSummaries` | string enum | Whether to include thought summaries in the response. Values: `THINKING_SUMMARIES_UNSPECIFIED`, `THINKING_SUMMARIES_AUTO`, `THINKING_SUMMARIES_NONE`. |
-| `visualization` | string enum | Whether to include visualizations in the response. Values: `UNSPECIFIED`, `OFF`, `AUTO`. |
+| `visualization` | string enum | Whether to include visualizations in the response. Values: `UNSPECIFIED`, `OFF`, `AUTO`. `UNSPECIFIED` defaults to `AUTO`. |
 
 ### `GenaiVertexV1beta1DocumentContent` fields
 
@@ -1283,7 +1306,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `responseModalities` | `array<string enum>` | The requested modalities of the response (TEXT, IMAGE, AUDIO). Deprecated (`deprecated: true` in the Discovery document; see Notes). Values: `RESPONSE_MODALITY_UNSPECIFIED`, `TEXT`, `IMAGE`, `AUDIO`, `VIDEO`, `DOCUMENT`. |
 | `safetySettings` | `array<GenaiVertexV1beta1SafetySetting>` | Safety settings for the interaction. |
 | `serviceTier` | string enum | The service tier for the interaction. Values: `SERVICE_TIER_UNSPECIFIED`, `SERVICE_TIER_FLEX`, `SERVICE_TIER_STANDARD`, `SERVICE_TIER_PRIORITY`, `SERVICE_TIER_DEFERRED`. |
-| `status` | string enum | Required. Output only. The status of the interaction. Values: `UNSPECIFIED`, `IN_PROGRESS`, `REQUIRES_ACTION`, `COMPLETED`, `FAILED`, `CANCELLED`, `INCOMPLETE`, `BUDGET_EXCEEDED`, `QUEUED`, `REQUIRES_CONTINUATION`. |
+| `status` | string enum | Required. Output only. The status of the interaction. Values: `UNSPECIFIED`, `IN_PROGRESS`, `REQUIRES_ACTION`, `COMPLETED`, `FAILED`, `CANCELLED`, `INCOMPLETE`, `BUDGET_EXCEEDED` (deprecated, see Notes), `QUEUED`, `REQUIRES_CONTINUATION`. |
 | `stepList` | GenaiVertexV1beta1StepList | Input only. The steps for the interaction. |
 | `steps` | `array<GenaiVertexV1beta1Step>` | Required. Output only. The steps that make up the interaction, when included in the response. |
 | `stringContent` | string | A string input for the interaction, it will be processed as a single text input. |
@@ -1310,7 +1333,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `continuationToken` | string (byte) | An optional opaque continuation token used to resume decoding from the latest checkpoint after a disconnected stream. |
 | `interactionId` | string | — |
-| `status` | string enum | — Values: `UNSPECIFIED`, `IN_PROGRESS`, `REQUIRES_ACTION`, `COMPLETED`, `FAILED`, `CANCELLED`, `INCOMPLETE`, `BUDGET_EXCEEDED`, `QUEUED`, `REQUIRES_CONTINUATION`. |
+| `status` | string enum | — Values: `UNSPECIFIED`, `IN_PROGRESS`, `REQUIRES_ACTION`, `COMPLETED`, `FAILED`, `CANCELLED`, `INCOMPLETE`, `BUDGET_EXCEEDED` (deprecated, see Notes), `QUEUED`, `REQUIRES_CONTINUATION`. |
 | `usage` | GenaiVertexV1beta1InteractionUsage | Model usage statistics up to this checkpoint. |
 
 ### `GenaiVertexV1beta1InteractionStreamingEvent` fields
@@ -1557,7 +1580,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `method` | string enum | Optional. The method for blocking content. If not specified, the default behavior is to use the probability score. Values: `HARM_BLOCK_METHOD_UNSPECIFIED`, `SEVERITY`, `PROBABILITY`. |
 | `threshold` | string enum | Required. The threshold for blocking content. If the harm probability exceeds this threshold, the content will be blocked. Values: `HARM_BLOCK_THRESHOLD_UNSPECIFIED`, `BLOCK_LOW_AND_ABOVE`, `BLOCK_MEDIUM_AND_ABOVE`, `BLOCK_ONLY_HIGH`, `BLOCK_NONE`, `OFF`. |
-| `type` | string enum | Required. The type of harm category to be blocked. Values: `HARM_CATEGORY_UNSPECIFIED`, `HARM_CATEGORY_HATE_SPEECH`, `HARM_CATEGORY_DANGEROUS_CONTENT`, `HARM_CATEGORY_HARASSMENT`, `HARM_CATEGORY_SEXUALLY_EXPLICIT`, `HARM_CATEGORY_CIVIC_INTEGRITY`, `HARM_CATEGORY_IMAGE_HATE`, `HARM_CATEGORY_IMAGE_DANGEROUS_CONTENT`, `HARM_CATEGORY_IMAGE_HARASSMENT`, `HARM_CATEGORY_IMAGE_SEXUALLY_EXPLICIT`, `HARM_CATEGORY_JAILBREAK`. |
+| `type` | string enum | Required. The type of harm category to be blocked. Values: `HARM_CATEGORY_UNSPECIFIED`, `HARM_CATEGORY_HATE_SPEECH`, `HARM_CATEGORY_DANGEROUS_CONTENT`, `HARM_CATEGORY_HARASSMENT`, `HARM_CATEGORY_SEXUALLY_EXPLICIT`, `HARM_CATEGORY_CIVIC_INTEGRITY` (deprecated, see Notes), `HARM_CATEGORY_IMAGE_HATE`, `HARM_CATEGORY_IMAGE_DANGEROUS_CONTENT`, `HARM_CATEGORY_IMAGE_HARASSMENT`, `HARM_CATEGORY_IMAGE_SEXUALLY_EXPLICIT`, `HARM_CATEGORY_JAILBREAK`. |
 
 ### `GenaiVertexV1beta1ServerToolCallDelta` fields
 
@@ -1953,38 +1976,12 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `input` | string | Required. The natural-language prompt describing the desired voice, e.g. "A deep, booming male voice of a massive evil ogre in his middle years." |
 
-### `GenaiVertexV1beta1VoiceReplicatedVoice` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `consentAudio` | GenaiVertexV1beta1AudioData | Required. Audio recording of the same speaker reading the required consent phrase, confirming authorization to replicate the voice. |
-| `sourceAudio` | GenaiVertexV1beta1AudioData | Required. The reference audio sample of the speaker's voice to replicate. Must be an unmodified recording of an adult human voice. |
-
-### `GenaiVertexV1beta1WordInfo` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `endOffset` | string (google-duration) | End offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word". |
-| `speaker` | string | Optional. Speaker label for this word (e.g. "spk_1", "spk_2"). Present when diarization_mode is set in TranscriptionConfig. |
-| `startOffset` | string (google-duration) | Start offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word". |
-| `text` | string | The transcribed word. |
-
-### `GenaiVideoContent` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `data` | string (byte) | The video content. |
-| `mimeTypeString` | string | Flexible MIME type string of the video, superseding mime_type = 1. Note: Bespoke logic in the GAOS parser/serializer maps this to the "mime_type" JSON key. |
-| `name` | string | A user-defined name for this content block. Can be referenced by the model in the final response. |
-| `processingConfig` | GenaiVideoContentMediaProcessing | — |
-| `processingType` | string enum | — Values: `PROCESSING_UNSPECIFIED`, `STATIC`, `AGENTIC`. |
-| `resolution` | string enum | The resolution of the media. Values: `MEDIA_RESOLUTION_UNSPECIFIED`, `LOW`, `MEDIUM`, `HIGH`, `ULTRA_HIGH`. |
-| `uri` | string | The URI of the video. |
-
 ## Notes
 
-- Generated from the Discovery document(s) v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
-- Deprecated: `GenaiVertexV1beta1AudioDelta.rate` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Use sample_rate instead." REST JSON field name: `sampleRate` (`sample_rate` in the description).
+- Generated from the Discovery document(s) v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
+- A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
+- Deprecated: `GenaiVertexV1beta1AudioDelta.rate` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Use sample_rate instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `sampleRate` (`sample_rate` in the description).
 - Deprecated: `GenaiVertexV1beta1GenerationConfig.imageConfig` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GenaiVertexV1beta1GenerationConfig.temperature` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GenaiVertexV1beta1GenerationConfig.topP` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.

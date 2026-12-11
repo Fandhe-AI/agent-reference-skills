@@ -8,6 +8,66 @@ source: https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1
 
 Message types referenced by the methods listed under `references/rest/aiplatform/`.
 
+### `GoogleCloudAiplatformV1beta1DeployModelResponse`
+
+- Response message for EndpointService.DeployModel.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1DeployPublisherModelRequest`
+
+- Request message for ModelGardenService.DeployPublisherModel.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1DeployRequest`
+
+- Request message for ModelGardenService.Deploy.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1DeployRequestCustomModel`
+
+- The custom model to deploy from model weights in a Google Cloud Storage URI or Model Registry model.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1DeployRequestDeployConfig`
+
+- The deploy config to use for the deployment.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1DeployRequestEndpointConfig`
+
+- The endpoint config to use for the deployment.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1DeployRequestModelConfig`
+
+- The model config to use for the deployment.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1DeploySolverOperationMetadata`
+
+- Runtime operation information for SolverService.DeploySolver.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1DeployedIndex`
+
+- A deployment of an Index. IndexEndpoints contain one or more DeployedIndexes.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1DeployedIndexAuthConfig`
+
+- Used to set up the auth on the DeployedIndex's private endpoint.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1DeployedIndexAuthConfigAuthProvider`
+
+- Configuration for an authentication provider, including support for JSON Web Token (JWT) (https://tools.ietf.org/html/draft-ietf-oauth-json-web-token-32).
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1DeployedIndexRef`
+
+- Points to a DeployedIndex.
+- Version: v1beta1
+
 ### `GoogleCloudAiplatformV1beta1DeployedModel`
 
 - A deployment of a Model. Endpoints contain one or more DeployedModels.
@@ -66,16 +126,19 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - The input content is encapsulated and uploaded in the request.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1DisableDetectorRequest`
 
 - Request message for AgentAnomalyDetectionService.DisableDetector.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1DisableMonitoredAgentRequest`
 
 - Request message for AgentAnomalyDetectionService.DisableMonitoredAgent.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1DisableXmanagerOperationMetadata`
 
@@ -121,6 +184,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Response message for ClaudeFileService.DownloadFile.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1DynamicRetrievalConfig`
 
@@ -166,6 +230,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Request message for AgentAnomalyDetectionService.EnableMonitoredAgent.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1EnableXmanagerOperationMetadata`
 
@@ -531,6 +596,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Spec for exact match metric - returns 1 if prediction and reference exactly matches, otherwise 0.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1Example`
 
@@ -611,136 +677,140 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - Instance of a general execution.
 - Version: v1beta1
 
-### `GoogleCloudAiplatformV1beta1ExplainRequest`
+### Shape of `GoogleCloudAiplatformV1beta1DeployModelResponse`
 
-- Request message for PredictionService.Explain.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1ExplainResponse`
-
-- Response message for PredictionService.Explain.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1ExplainResponseConcurrentExplanation`
-
-- This message is a wrapper grouping Concurrent Explanations.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1Explanation`
-
-- Explanation of a prediction (provided in PredictResponse.predictions) produced by the Model on a given instance.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1ExplanationMetadata`
-
-- Metadata describing the Model's input and output for explanation.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1ExplanationMetadataInputMetadata`
-
-- Metadata of the input of a feature. Fields other than InputMetadata.input_baselines are applicable only for Models that are using Vertex AI-provided images for Tensorflow.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1ExplanationMetadataInputMetadataFeatureValueDomain`
-
-- Domain details of the input feature value. Provides numeric information about the feature, such as its range (min, max). If the feature has been pre-processed, for example with z-scoring, then it provides information about how to recover the original feature. For example, if the input feature is an image and it has been pre-processed to obtain 0-mean and stddev = 1 values, then original_mean, and original_stddev refer to the mean and stddev of the original feature (e.g. image tensor) from which input feature (with mean = 0 and stddev = 1) was obtained.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1ExplanationMetadataInputMetadataVisualization`
-
-- Visualization configurations for image explanation.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1ExplanationMetadataOutputMetadata`
-
-- Metadata of the prediction output to be explained.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1ExplanationMetadataOverride`
-
-- The ExplanationMetadata entries that can be overridden at online explanation time.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1ExplanationMetadataOverrideInputMetadataOverride`
-
-- The input metadata entries to be overridden.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1ExplanationParameters`
-
-- Parameters to configure explaining for Model's predictions.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1ExplanationSpec`
-
-- Specification of Model explanation.
-- Version: v1beta1
-
-### Shape of `GoogleCloudAiplatformV1beta1DeployedModel`
-
-Generated from the Discovery schema (not in the official docs); values show each field type:
+Generated from the Discovery schema (not in the official docs); values show each field type, and the JSON shows the shape only (not a request to send as is):
 
 ```json
 {
-  "automaticResources": "GoogleCloudAiplatformV1beta1AutomaticResources",
-  "checkpointId": "string",
-  "createTime": "string (google-datetime)",
-  "dedicatedResources": "GoogleCloudAiplatformV1beta1DedicatedResources",
-  "disableContainerLogging": "boolean",
-  "disableExplanations": "boolean",
-  "displayName": "string",
-  "enableAccessLogging": "boolean",
-  "enableContainerLogging": "boolean",
-  "explanationSpec": "GoogleCloudAiplatformV1beta1ExplanationSpec",
-  "fasterDeploymentConfig": "GoogleCloudAiplatformV1beta1FasterDeploymentConfig",
-  "fullFineTunedResources": "GoogleCloudAiplatformV1beta1FullFineTunedResources",
-  "gdcConnectedModel": "string",
-  "id": "string",
-  "model": "string",
-  "modelVersionId": "string",
-  "privateEndpoints": "GoogleCloudAiplatformV1beta1PrivateEndpoints",
-  "rolloutOptions": "GoogleCloudAiplatformV1beta1RolloutOptions",
-  "serviceAccount": "string",
-  "sharedResources": "string",
-  "speculativeDecodingSpec": "GoogleCloudAiplatformV1beta1SpeculativeDecodingSpec",
-  "status": "GoogleCloudAiplatformV1beta1DeployedModelStatus",
-  "systemLabels": "map<string, string>"
+  "deployedModel": "GoogleCloudAiplatformV1beta1DeployedModel"
 }
 ```
 
-### Example `GoogleCloudAiplatformV1beta1DeployedModel` value
+### Example `GoogleCloudAiplatformV1beta1DeployModelResponse` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED`. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
 
 ```json
 {
-  "automaticResources": {},
-  "checkpointId": "",
-  "createTime": "2026-01-01T00:00:00Z",
-  "dedicatedResources": {},
-  "disableContainerLogging": false,
-  "disableExplanations": false,
-  "displayName": "",
-  "enableAccessLogging": false,
-  "enableContainerLogging": false,
-  "explanationSpec": {},
-  "fasterDeploymentConfig": {},
-  "fullFineTunedResources": {},
-  "gdcConnectedModel": "",
-  "id": "",
-  "model": "",
-  "modelVersionId": "",
-  "privateEndpoints": {},
-  "rolloutOptions": {},
-  "serviceAccount": "",
-  "sharedResources": "",
-  "speculativeDecodingSpec": {},
-  "status": {},
-  "systemLabels": {}
+  "deployedModel": {}
 }
 ```
 
 ## Options / Props
+
+### `GoogleCloudAiplatformV1beta1DeployModelResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `deployedModel` | GoogleCloudAiplatformV1beta1DeployedModel | The DeployedModel that had been deployed in the Endpoint. |
+
+### `GoogleCloudAiplatformV1beta1DeployPublisherModelRequest` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `acceptEula` | boolean | Optional. Whether the user accepts the End User License Agreement (EULA) for the model. |
+| `dedicatedResources` | GoogleCloudAiplatformV1beta1DedicatedResources | Optional. The dedicated resources to use for the endpoint. If not set, the default resources will be used. |
+| `endpointDisplayName` | string | Optional. The user-specified display name of the endpoint. If not set, a default name will be used. |
+| `huggingFaceAccessToken` | string | Optional. The Hugging Face read access token used to access the model artifacts of gated models. |
+| `model` | string | Required. The model to deploy. Format: 1. `publishers/{publisher}/models/{publisher_model}@{version_id}`, or `publishers/hf-{hugging-face-author}/models/{hugging-face-model-name}@001`. 2. Hugging Face model ID like `google/gemma-2-2b-it`. 3. Custom model Google Cloud Storage URI like `gs://bucket`. 4. Custom model zip file like `https://example.com/a.zip`. |
+| `modelDisplayName` | string | Optional. The user-specified display name of the uploaded model. If not set, a default name will be used. |
+
+### `GoogleCloudAiplatformV1beta1DeployRequest` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `customModel` | GoogleCloudAiplatformV1beta1DeployRequestCustomModel | The custom model to deploy from a Google Cloud Storage URI. |
+| `deployConfig` | GoogleCloudAiplatformV1beta1DeployRequestDeployConfig | Optional. The deploy config to use for the deployment. If not specified, the default deploy config will be used. |
+| `endpointConfig` | GoogleCloudAiplatformV1beta1DeployRequestEndpointConfig | Optional. The endpoint config to use for the deployment. If not specified, the default endpoint config will be used. |
+| `huggingFaceModelId` | string | The Hugging Face model to deploy. Format: Hugging Face model ID like `google/gemma-2-2b-it`. |
+| `modelConfig` | GoogleCloudAiplatformV1beta1DeployRequestModelConfig | Optional. The model config to use for the deployment. If not specified, the default model config will be used. |
+| `publisherModelName` | string | The Model Garden model to deploy. Format: `publishers/{publisher}/models/{publisher_model}@{version_id}`, or `publishers/hf-{hugging-face-author}/models/{hugging-face-model-name}@001`. |
+
+### `GoogleCloudAiplatformV1beta1DeployRequestCustomModel` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `gcsUri` | string | Immutable. The Google Cloud Storage URI of the custom model, storing weights and config files (which can be used to infer the base model). |
+| `modelId` | string | Optional. Deprecated. Use ModelConfig.model_user_id instead. |
+
+### `GoogleCloudAiplatformV1beta1DeployRequestDeployConfig` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `dedicatedResources` | GoogleCloudAiplatformV1beta1DedicatedResources | Optional. The dedicated resources to use for the endpoint. If not set, the default resources will be used. |
+| `fastTryoutEnabled` | boolean | Optional. If true, enable the QMT fast tryout feature for this model if possible. |
+| `serviceAccount` | string | Optional. The service account that the container of the deployed model runs as. Specify the email address of the service account. If not specified, the container runs as a service account that has no access to the resource project. Users deploying the model must have the `iam.serviceAccounts.actAs` permission on this service account. |
+| `systemLabels` | `map<string, string>` | Optional. System labels for Model Garden deployments. These labels are managed by Google and for tracking purposes only. |
+
+### `GoogleCloudAiplatformV1beta1DeployRequestEndpointConfig` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `dedicatedEndpointDisabled` | boolean | Optional. By default, if dedicated endpoint is enabled and private service connect config is not set, the endpoint will be exposed through a dedicated DNS \[Endpoint.dedicated_endpoint_dns\]. If private service connect config is set, the endpoint will be exposed through private service connect. Your request to the dedicated DNS will be isolated from other users' traffic and will have better performance and reliability. Note: Once you enabled dedicated endpoint, you won't be able to send request to the shared DNS {region}-aiplatform.googleapis.com. The limitations will be removed soon. If this field is set to true, the dedicated endpoint will be disabled and the deployed model will be exposed through the shared DNS {region}-aiplatform.googleapis.com. |
+| `dedicatedEndpointEnabled` | boolean | Optional. Deprecated. Use dedicated_endpoint_disabled instead. If true, the endpoint will be exposed through a dedicated DNS \[Endpoint.dedicated_endpoint_dns\]. Your request to the dedicated DNS will be isolated from other users' traffic and will have better performance and reliability. Note: Once you enabled dedicated endpoint, you won't be able to send request to the shared DNS {region}-aiplatform.googleapis.com. The limitations will be removed soon. REST JSON field name of the replacement (a separate field with its own type; see its row): `dedicatedEndpointDisabled` (`dedicated_endpoint_disabled` in the description). |
+| `endpointDisplayName` | string | Optional. The user-specified display name of the endpoint. If not set, a default name will be used. |
+| `endpointUserId` | string | Optional. Immutable. The ID to use for endpoint, which will become the final component of the endpoint resource name. If not provided, Vertex AI will generate a value for this ID. If the first character is a letter, this value may be up to 63 characters, and valid characters are `[a-z0-9-]`. The last character must be a letter or number. If the first character is a number, this value may be up to 9 characters, and valid characters are `[0-9]` with no leading zeros. When using HTTP/JSON, this field is populated based on a query string argument, such as `?endpoint_id=12345`. This is the fallback for fields that are not included in either the URI or the body. |
+| `labels` | `map<string, string>` | Optional. The labels with user-defined metadata to organize your Endpoints. Label keys and values can be no longer than 64 characters (Unicode codepoints), can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. See https://goo.gl/xmQnxf for more information and examples of labels. |
+| `privateServiceConnectConfig` | GoogleCloudAiplatformV1beta1PrivateServiceConnectConfig | Optional. Configuration for private service connect. If set, the endpoint will be exposed through private service connect. |
+
+### `GoogleCloudAiplatformV1beta1DeployRequestModelConfig` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `acceptEula` | boolean | Optional. Whether the user accepts the End User License Agreement (EULA) for the model. |
+| `containerSpec` | GoogleCloudAiplatformV1beta1ModelContainerSpec | Optional. The specification of the container that is to be used when deploying. If not set, the default container spec will be used. |
+| `huggingFaceAccessToken` | string | Optional. The Hugging Face read access token used to access the model artifacts of gated models. |
+| `huggingFaceCacheEnabled` | boolean | Optional. If true, the model will deploy with a cached version instead of directly downloading the model artifacts from Hugging Face. This is suitable for VPC-SC users with limited internet access. |
+| `modelDisplayName` | string | Optional. The user-specified display name of the uploaded model. If not set, a default name will be used. |
+| `modelUserId` | string | Optional. The ID to use for the uploaded Model, which will become the final component of the model resource name. When not provided, Vertex AI will generate a value for this ID. When Model Registry model is provided, this field will be ignored. This value may be up to 63 characters, and valid characters are `[a-z0-9_-]`. The first character cannot be a number or hyphen. |
+
+### `GoogleCloudAiplatformV1beta1DeploySolverOperationMetadata` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `genericMetadata` | GoogleCloudAiplatformV1beta1GenericOperationMetadata | The generic operation information. |
+
+### `GoogleCloudAiplatformV1beta1DeployedIndex` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `automaticResources` | GoogleCloudAiplatformV1beta1AutomaticResources | Optional. A description of resources that the DeployedIndex uses, which to large degree are decided by Vertex AI, and optionally allows only a modest additional configuration. If min_replica_count is not set, the default value is 2 (we don't provide SLA when min_replica_count=1). If max_replica_count is not set, the default value is min_replica_count. The max allowed replica count is 1000. |
+| `createTime` | string (google-datetime) | Output only. Timestamp when the DeployedIndex was created. |
+| `dedicatedResources` | GoogleCloudAiplatformV1beta1DedicatedResources | Optional. A description of resources that are dedicated to the DeployedIndex, and that need a higher degree of manual configuration. The field min_replica_count must be set to a value strictly greater than 0, or else validation will fail. We don't provide SLA when min_replica_count=1. If max_replica_count is not set, the default value is min_replica_count. The max allowed replica count is 1000. Available machine types for SMALL shard: e2-standard-2 and all machine types available for MEDIUM and LARGE shard. Available machine types for MEDIUM shard: e2-standard-16 and all machine types available for LARGE shard. Available machine types for LARGE shard: e2-highmem-16, n2d-standard-32. n1-standard-16 and n1-standard-32 are still available, but we recommend e2-standard-16 and e2-highmem-16 for cost efficiency. |
+| `deployedIndexAuthConfig` | GoogleCloudAiplatformV1beta1DeployedIndexAuthConfig | Optional. If set, the authentication is enabled for the private endpoint. |
+| `deploymentGroup` | string | Optional. The deployment group can be no longer than 64 characters (eg: 'test', 'prod'). If not set, we will use the 'default' deployment group. Creating `deployment_groups` with `reserved_ip_ranges` is a recommended practice when the peered network has multiple peering ranges. This creates your deployments from predictable IP spaces for easier traffic administration. Also, one deployment_group (except 'default') can only be used with the same reserved_ip_ranges which means if the deployment_group has been used with reserved_ip_ranges: \[a, b, c\], using it with \[a, b\] or \[d, e\] is disallowed. Note: we only support up to 5 deployment groups(not including 'default'). |
+| `deploymentTier` | string enum | Optional. The deployment tier that the index is deployed to. DEPLOYMENT_TIER_UNSPECIFIED will use a system-chosen default tier. Values: `DEPLOYMENT_TIER_UNSPECIFIED`, `STORAGE`. |
+| `displayName` | string | The display name of the DeployedIndex. If not provided upon creation, the Index's display_name is used. |
+| `enableAccessLogging` | boolean | Optional. If true, private endpoint's access logs are sent to Cloud Logging. These logs are like standard server access logs, containing information like timestamp and latency for each MatchRequest. Note that logs may incur a cost, especially if the deployed index receives a high queries per second rate (QPS). Estimate your costs before enabling this option. |
+| `enableDatapointUpsertLogging` | boolean | Optional. If true, logs to Cloud Logging errors relating to datapoint upserts. Under normal operation conditions, these log entries should be very rare. However, if incompatible datapoint updates are being uploaded to an index, a high volume of log entries may be generated in a short period of time. Note that logs may incur a cost, especially if the deployed index receives a high volume of datapoint upserts. Estimate your costs before enabling this option. |
+| `id` | string | Required. The user specified ID of the DeployedIndex. The ID can be up to 128 characters long and must start with a letter and only contain letters, numbers, and underscores. The ID must be unique within the project it is created in. |
+| `index` | string | Required. The name of the Index this is the deployment of. We may refer to this Index as the DeployedIndex's "original" Index. |
+| `indexSyncTime` | string (google-datetime) | Output only. The DeployedIndex may depend on various data on its original Index. Additionally when certain changes to the original Index are being done (e.g. when what the Index contains is being changed) the DeployedIndex may be asynchronously updated in the background to reflect these changes. If this timestamp's value is at least the Index.update_time of the original Index, it means that this DeployedIndex and the original Index are in sync. If this timestamp is older, then to see which updates this DeployedIndex already contains (and which it does not), one must list the operations that are running on the original Index. Only the successfully completed Operations with update_time equal or before this sync time are contained in this DeployedIndex. |
+| `privateEndpoints` | GoogleCloudAiplatformV1beta1IndexPrivateEndpoints | Output only. Provides paths for users to send requests directly to the deployed index services running on Cloud via private services access. This field is populated if network is configured. |
+| `pscAutomationConfigs` | `array<GoogleCloudAiplatformV1beta1PSCAutomationConfig>` | Optional. If set for PSC deployed index, PSC connection will be automatically created after deployment is done and the endpoint information is populated in private_endpoints.psc_automated_endpoints. |
+| `reservedIpRanges` | `array<string>` | Optional. A list of reserved ip ranges under the VPC network that can be used for this DeployedIndex. If set, we will deploy the index within the provided ip ranges. Otherwise, the index might be deployed to any ip ranges under the provided VPC network. The value should be the name of the address (https://cloud.google.com/compute/docs/reference/rest/v1/addresses) Example: \['vertex-ai-ip-range'\]. For more information about subnets and network IP ranges, please see https://cloud.google.com/vpc/docs/subnets#manually_created_subnet_ip_ranges. |
+
+### `GoogleCloudAiplatformV1beta1DeployedIndexAuthConfig` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `authProvider` | GoogleCloudAiplatformV1beta1DeployedIndexAuthConfigAuthProvider | Defines the authentication provider that the DeployedIndex uses. |
+
+### `GoogleCloudAiplatformV1beta1DeployedIndexAuthConfigAuthProvider` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `allowedIssuers` | `array<string>` | A list of allowed JWT issuers. Each entry must be a valid Google service account, in the following format: `service-account-name@project-id.iam.gserviceaccount.com` |
+| `audiences` | `array<string>` | The list of JWT audiences (https://tools.ietf.org/html/draft-ietf-oauth-json-web-token-32#section-4.1.3). that are allowed to access. A JWT containing any of these audiences will be accepted. |
+
+### `GoogleCloudAiplatformV1beta1DeployedIndexRef` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `deployedIndexId` | string | Immutable. The ID of the DeployedIndex in the above IndexEndpoint. |
+| `displayName` | string | Output only. The display name of the DeployedIndex. |
+| `indexEndpoint` | string | Immutable. A resource name of the IndexEndpoint. |
 
 ### `GoogleCloudAiplatformV1beta1DeployedModel` fields
 
@@ -927,12 +997,12 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `autoTruncate` | boolean | Optional. Deprecated: Please use EmbedContentConfig.auto_truncate instead. Whether to silently truncate the input content if it's longer than the maximum sequence length. REST JSON field name: `autoTruncate` (`auto_truncate` in the description). |
+| `autoTruncate` | boolean | Optional. Deprecated: Please use EmbedContentConfig.auto_truncate instead. Whether to silently truncate the input content if it's longer than the maximum sequence length. |
 | `content` | GoogleCloudAiplatformV1beta1Content | Required. The content to be embedded. |
 | `embedContentConfig` | GoogleCloudAiplatformV1beta1EmbedContentRequestEmbedContentConfig | Optional. Configuration for the EmbedContent request. |
 | `model` | string | Required. The name of the publisher model requested to serve the prediction. Format: `projects/{project}/locations/{location}/publishers/*/models/*` |
-| `outputDimensionality` | integer (int32) | Optional. Deprecated: Please use EmbedContentConfig.output_dimensionality instead. Reduced dimension for the output embedding. If set, excessive values in the output embedding are truncated from the end. REST JSON field name: `outputDimensionality` (`output_dimensionality` in the description). |
-| `taskType` | string enum | Optional. Deprecated: Please use EmbedContentConfig.task_type instead. The task type of the embedding. REST JSON field name: `taskType` (`task_type` in the description). Values: `UNSPECIFIED`, `RETRIEVAL_QUERY`, `RETRIEVAL_DOCUMENT`, `SEMANTIC_SIMILARITY`, `CLASSIFICATION`, `CLUSTERING`, `QUESTION_ANSWERING`, `FACT_VERIFICATION`, `CODE_RETRIEVAL_QUERY`. |
+| `outputDimensionality` | integer (int32) | Optional. Deprecated: Please use EmbedContentConfig.output_dimensionality instead. Reduced dimension for the output embedding. If set, excessive values in the output embedding are truncated from the end. |
+| `taskType` | string enum | Optional. Deprecated: Please use EmbedContentConfig.task_type instead. The task type of the embedding. Values: `UNSPECIFIED`, `RETRIEVAL_QUERY`, `RETRIEVAL_DOCUMENT`, `SEMANTIC_SIMILARITY`, `CLASSIFICATION`, `CLUSTERING`, `QUESTION_ANSWERING`, `FACT_VERIFICATION`, `CODE_RETRIEVAL_QUERY`. |
 | `title` | string | Optional. Deprecated: Please use EmbedContentConfig.title instead. The title for the text. |
 
 ### `GoogleCloudAiplatformV1beta1EmbedContentRequestEmbedContentConfig` fields
@@ -1003,7 +1073,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `deployedModels` | `array<GoogleCloudAiplatformV1beta1DeployedModel>` | Output only. The models deployed in this Endpoint. To add or remove DeployedModels use EndpointService.DeployModel and EndpointService.UndeployModel respectively. |
 | `description` | string | The description of the Endpoint. |
 | `displayName` | string | Required. The display name of the Endpoint. The name can be up to 128 characters long and can consist of any UTF-8 characters. |
-| `enablePrivateServiceConnect` | boolean | Deprecated: If true, expose the Endpoint via private service connect. Only one of the fields, network or enable_private_service_connect, can be set. REST JSON field name: `enablePrivateServiceConnect` (`enable_private_service_connect` in the description). |
+| `enablePrivateServiceConnect` | boolean | Deprecated: If true, expose the Endpoint via private service connect. Only one of the fields, network or enable_private_service_connect, can be set. |
 | `encryptionSpec` | GoogleCloudAiplatformV1beta1EncryptionSpec | Customer-managed encryption key spec for an Endpoint. If set, this Endpoint and all sub-resources of this Endpoint will be secured by this key. |
 | `etag` | string | Used to perform consistent read-modify-write updates. If not set, a blind "overwrite" update happens. |
 | `gdcConfig` | GoogleCloudAiplatformV1beta1GdcConfig | Configures the Google Distributed Cloud (GDC) environment for online prediction. Only set this field when the Endpoint is to be deployed in a GDC environment. |
@@ -1097,7 +1167,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `error` | GoogleRpcStatus | Output only. The error of the evaluation run if any. |
 | `evaluateDatasetResponse` | GoogleCloudAiplatformV1beta1EvaluateDatasetResponse | Output only. Results for EvaluationService. |
 | `evaluationRun` | string | Output only. The resource name of the evaluation run. Format: `projects/{project}/locations/{location}/evaluationRuns/{evaluation_run_id}`. |
-| `operationName` | string | Output only. Deprecated: The updated architecture uses evaluation_run instead. REST JSON field name: `evaluationRun` (`evaluation_run` in the description). |
+| `operationName` | string | Output only. Deprecated: The updated architecture uses evaluation_run instead. REST JSON field name of the replacement (a separate field with its own type; see its row): `evaluationRun` (`evaluation_run` in the description). |
 
 ### `GoogleCloudAiplatformV1beta1EvaluateInstancesRequest` fields
 
@@ -1232,7 +1302,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `agentData` | GoogleCloudAiplatformV1beta1EvaluationInstanceDeprecatedAgentData | Optional. Deprecated: Use `agent_eval_data` instead. Data used for agent evaluation. REST JSON field name: `agentEvalData` (`agent_eval_data` in the description). |
+| `agentData` | GoogleCloudAiplatformV1beta1EvaluationInstanceDeprecatedAgentData | Optional. Deprecated: Use `agent_eval_data` instead. Data used for agent evaluation. REST JSON field name of the replacement (a separate field with its own type; see its row): `agentEvalData` (`agent_eval_data` in the description). |
 | `agentEvalData` | GoogleCloudAiplatformV1beta1AgentData | Optional. Data used for agent evaluation. |
 | `interactionsDataSource` | GoogleCloudAiplatformV1beta1EvaluationInstanceInteractionsDataSource | Optional. Source for populating `AgentData` from an Interactions API interaction. If set, no other agent data source fields (`cloud_trace_agent_data_source`, `agent_eval_data`, `agent_data`) may be set. The request will be rejected with INVALID_ARGUMENT if multiple agent data sources are provided. |
 | `otherData` | GoogleCloudAiplatformV1beta1EvaluationInstanceMapInstance | Optional. Other data used to populate placeholders based on their key. If a key conflicts with a field in the EvaluationInstance (e.g. `prompt`), the value of the field will take precedence over the value in other_data. |
@@ -1265,7 +1335,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `agentConfig` | GoogleCloudAiplatformV1beta1EvaluationInstanceDeprecatedAgentConfig | Optional. Deprecated: Use `agent_eval_data` instead. Agent configuration. |
 | `agents` | `map<string, GoogleCloudAiplatformV1beta1EvaluationInstanceDeprecatedAgentConfig>` | Optional. The static Agent Configuration. This map defines the graph structure of the agent system. Key: agent_id (matches the `author` field in events). Value: The static configuration of the agent (tools, instructions, sub-agents). |
-| `developerInstruction` | GoogleCloudAiplatformV1beta1EvaluationInstanceInstanceData | Optional. Deprecated: Use `agents.developer_instruction` or `turns.events.active_instruction` instead. A field containing instructions from the developer for the agent. REST JSON field name: `developerInstruction` (`developer_instruction` in the description). |
+| `developerInstruction` | GoogleCloudAiplatformV1beta1EvaluationInstanceInstanceData | Optional. Deprecated: Use `agents.developer_instruction` or `turns.events.active_instruction` instead. A field containing instructions from the developer for the agent. |
 | `events` | GoogleCloudAiplatformV1beta1EvaluationInstanceDeprecatedAgentDataEvents | A list of events. |
 | `tools` | GoogleCloudAiplatformV1beta1EvaluationInstanceDeprecatedAgentDataTools | List of tools. Deprecated (`deprecated: true` in the Discovery document; see Notes). |
 | `toolsText` | string | A JSON string containing a list of tools available to an agent with info such as name, description, parameters and required parameters. Deprecated (`deprecated: true` in the Discovery document; see Notes). |
@@ -1842,146 +1912,33 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `state` | string enum | The state of this Execution. This is a property of the Execution, and does not imply or capture any ongoing process. This property is managed by clients (such as Vertex AI Pipelines) and the system does not prescribe or check the validity of state transitions. Values: `STATE_UNSPECIFIED`, `NEW`, `RUNNING`, `COMPLETE`, `FAILED`, `CACHED`, `CANCELLED`. |
 | `updateTime` | string (google-datetime) | Output only. Timestamp when this Execution was last updated. |
 
-### `GoogleCloudAiplatformV1beta1ExplainRequest` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `concurrentExplanationSpecOverride` | `map<string, GoogleCloudAiplatformV1beta1ExplanationSpecOverride>` | Optional. This field is the same as the one above, but supports multiple explanations to occur in parallel. The key can be any string. Each override will be run against the model, then its explanations will be grouped together. Note - these explanations are run \*\*In Addition\*\* to the default Explanation in the deployed model. |
-| `deployedModelId` | string | If specified, this ExplainRequest will be served by the chosen DeployedModel, overriding Endpoint.traffic_split. |
-| `explanationSpecOverride` | GoogleCloudAiplatformV1beta1ExplanationSpecOverride | If specified, overrides the explanation_spec of the DeployedModel. Can be used for explaining prediction results with different configurations, such as: - Explaining top-5 predictions results as opposed to top-1; - Increasing path count or step count of the attribution methods to reduce approximate errors; - Using different baselines for explaining the prediction results. |
-| `instances` | `array<any>` | Required. The instances that are the input to the explanation call. A DeployedModel may have an upper limit on the number of instances it supports per request, and when it is exceeded the explanation call errors in case of AutoML Models, or, in case of customer created Models, the behaviour is as documented by that Model. The schema of any single instance may be specified via Endpoint's DeployedModels' Model's PredictSchemata's instance_schema_uri. |
-| `parameters` | any | The parameters that govern the prediction. The schema of the parameters may be specified via Endpoint's DeployedModels' Model's PredictSchemata's parameters_schema_uri. |
-
-### `GoogleCloudAiplatformV1beta1ExplainResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `concurrentExplanations` | `map<string, GoogleCloudAiplatformV1beta1ExplainResponseConcurrentExplanation>` | This field stores the results of the explanations run in parallel with The default explanation strategy/method. |
-| `deployedModelId` | string | ID of the Endpoint's DeployedModel that served this explanation. |
-| `explanations` | `array<GoogleCloudAiplatformV1beta1Explanation>` | The explanations of the Model's PredictResponse.predictions. It has the same number of elements as instances to be explained. |
-| `predictions` | `array<any>` | The predictions that are the output of the predictions call. Same as PredictResponse.predictions. |
-
-### `GoogleCloudAiplatformV1beta1ExplainResponseConcurrentExplanation` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `explanations` | `array<GoogleCloudAiplatformV1beta1Explanation>` | The explanations of the Model's PredictResponse.predictions. It has the same number of elements as instances to be explained. |
-
-### `GoogleCloudAiplatformV1beta1Explanation` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `attributions` | `array<GoogleCloudAiplatformV1beta1Attribution>` | Output only. Feature attributions grouped by predicted outputs. For Models that predict only one output, such as regression Models that predict only one score, there is only one attibution that explains the predicted output. For Models that predict multiple outputs, such as multiclass Models that predict multiple classes, each element explains one specific item. Attribution.output_index can be used to identify which output this attribution is explaining. By default, we provide Shapley values for the predicted class. However, you can configure the explanation request to generate Shapley values for any other classes too. For example, if a model predicts a probability of `0.4` for approving a loan application, the model's decision is to reject the application since `p(reject) = 0.6 > p(approve) = 0.4`, and the default Shapley values would be computed for rejection decision and not approval, even though the latter might be the positive class. If users set ExplanationParameters.top_k, the attributions are sorted by instance_output_value in descending order. If ExplanationParameters.output_indices is specified, the attributions are stored by Attribution.output_index in the same order as they appear in the output_indices. |
-| `neighbors` | `array<GoogleCloudAiplatformV1beta1Neighbor>` | Output only. List of the nearest neighbors for example-based explanations. For models deployed with the examples explanations feature enabled, the attributions field is empty and instead the neighbors field is populated. |
-
-### `GoogleCloudAiplatformV1beta1ExplanationMetadata` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `featureAttributionsSchemaUri` | string | Points to a YAML file stored on Google Cloud Storage describing the format of the feature attributions. The schema is defined as an OpenAPI 3.0.2 Schema Object (https://github.com/OAI/OpenAPI-Specification/blob/main/versions/3.0.2.md#schemaObject). AutoML tabular Models always have this field populated by Vertex AI. Note: The URI given on output may be different, including the URI scheme, than the one given on input. The output URI will point to a location where the user only has a read access. |
-| `inputs` | `map<string, GoogleCloudAiplatformV1beta1ExplanationMetadataInputMetadata>` | Required. Map from feature names to feature input metadata. Keys are the name of the features. Values are the specification of the feature. An empty InputMetadata is valid. It describes a text feature which has the name specified as the key in ExplanationMetadata.inputs. The baseline of the empty feature is chosen by Vertex AI. For Vertex AI-provided Tensorflow images, the key can be any friendly name of the feature. Once specified, featureAttributions are keyed by this key (if not grouped with another feature). For custom images, the key must match with the key in instance. |
-| `latentSpaceSource` | string | Name of the source to generate embeddings for example based explanations. |
-| `outputs` | `map<string, GoogleCloudAiplatformV1beta1ExplanationMetadataOutputMetadata>` | Required. Map from output names to output metadata. For Vertex AI-provided Tensorflow images, keys can be any user defined string that consists of any UTF-8 characters. For custom images, keys are the name of the output field in the prediction to be explained. Currently only one key is allowed. |
-
-### `GoogleCloudAiplatformV1beta1ExplanationMetadataInputMetadata` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `denseShapeTensorName` | string | Specifies the shape of the values of the input if the input is a sparse representation. Refer to Tensorflow documentation for more details: https://www.tensorflow.org/api_docs/python/tf/sparse/SparseTensor. |
-| `encodedBaselines` | `array<any>` | A list of baselines for the encoded tensor. The shape of each baseline should match the shape of the encoded tensor. If a scalar is provided, Vertex AI broadcasts to the same shape as the encoded tensor. |
-| `encodedTensorName` | string | Encoded tensor is a transformation of the input tensor. Must be provided if choosing Integrated Gradients attribution or XRAI attribution and the input tensor is not differentiable. An encoded tensor is generated if the input tensor is encoded by a lookup table. |
-| `encoding` | string enum | Defines how the feature is encoded into the input tensor. Defaults to IDENTITY. Values: `ENCODING_UNSPECIFIED`, `IDENTITY`, `BAG_OF_FEATURES`, `BAG_OF_FEATURES_SPARSE`, `INDICATOR`, `COMBINED_EMBEDDING`, `CONCAT_EMBEDDING`. |
-| `featureValueDomain` | GoogleCloudAiplatformV1beta1ExplanationMetadataInputMetadataFeatureValueDomain | The domain details of the input feature value. Like min/max, original mean or standard deviation if normalized. |
-| `groupName` | string | Name of the group that the input belongs to. Features with the same group name will be treated as one feature when computing attributions. Features grouped together can have different shapes in value. If provided, there will be one single attribution generated in Attribution.feature_attributions, keyed by the group name. |
-| `indexFeatureMapping` | `array<string>` | A list of feature names for each index in the input tensor. Required when the input InputMetadata.encoding is BAG_OF_FEATURES, BAG_OF_FEATURES_SPARSE, INDICATOR. |
-| `indicesTensorName` | string | Specifies the index of the values of the input tensor. Required when the input tensor is a sparse representation. Refer to Tensorflow documentation for more details: https://www.tensorflow.org/api_docs/python/tf/sparse/SparseTensor. |
-| `inputBaselines` | `array<any>` | Baseline inputs for this feature. If no baseline is specified, Vertex AI chooses the baseline for this feature. If multiple baselines are specified, Vertex AI returns the average attributions across them in Attribution.feature_attributions. For Vertex AI-provided Tensorflow images (both 1.x and 2.x), the shape of each baseline must match the shape of the input tensor. If a scalar is provided, we broadcast to the same shape as the input tensor. For custom images, the element of the baselines must be in the same format as the feature's input in the instance\[\]. The schema of any single instance may be specified via Endpoint's DeployedModels' Model's PredictSchemata's instance_schema_uri. |
-| `inputTensorName` | string | Name of the input tensor for this feature. Required and is only applicable to Vertex AI-provided images for Tensorflow. |
-| `modality` | string | Modality of the feature. Valid values are: numeric, image. Defaults to numeric. |
-| `visualization` | GoogleCloudAiplatformV1beta1ExplanationMetadataInputMetadataVisualization | Visualization configurations for image explanation. |
-
-### `GoogleCloudAiplatformV1beta1ExplanationMetadataInputMetadataFeatureValueDomain` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `maxValue` | number (float) | The maximum permissible value for this feature. |
-| `minValue` | number (float) | The minimum permissible value for this feature. |
-| `originalMean` | number (float) | If this input feature has been normalized to a mean value of 0, the original_mean specifies the mean value of the domain prior to normalization. |
-| `originalStddev` | number (float) | If this input feature has been normalized to a standard deviation of 1.0, the original_stddev specifies the standard deviation of the domain prior to normalization. |
-
-### `GoogleCloudAiplatformV1beta1ExplanationMetadataInputMetadataVisualization` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `clipPercentLowerbound` | number (float) | Excludes attributions below the specified percentile, from the highlighted areas. Defaults to 62. |
-| `clipPercentUpperbound` | number (float) | Excludes attributions above the specified percentile from the highlighted areas. Using the clip_percent_upperbound and clip_percent_lowerbound together can be useful for filtering out noise and making it easier to see areas of strong attribution. Defaults to 99.9. |
-| `colorMap` | string enum | The color scheme used for the highlighted areas. Defaults to PINK_GREEN for Integrated Gradients attribution, which shows positive attributions in green and negative in pink. Defaults to VIRIDIS for XRAI attribution, which highlights the most influential regions in yellow and the least influential in blue. Values: `COLOR_MAP_UNSPECIFIED`, `PINK_GREEN`, `VIRIDIS`, `RED`, `GREEN`, `RED_GREEN`, `PINK_WHITE_GREEN`. |
-| `overlayType` | string enum | How the original image is displayed in the visualization. Adjusting the overlay can help increase visual clarity if the original image makes it difficult to view the visualization. Defaults to NONE. Values: `OVERLAY_TYPE_UNSPECIFIED`, `NONE`, `ORIGINAL`, `GRAYSCALE`, `MASK_BLACK`. |
-| `polarity` | string enum | Whether to only highlight pixels with positive contributions, negative or both. Defaults to POSITIVE. Values: `POLARITY_UNSPECIFIED`, `POSITIVE`, `NEGATIVE`, `BOTH`. |
-| `type` | string enum | Type of the image visualization. Only applicable to Integrated Gradients attribution. OUTLINES shows regions of attribution, while PIXELS shows per-pixel attribution. Defaults to OUTLINES. Values: `TYPE_UNSPECIFIED`, `PIXELS`, `OUTLINES`. |
-
-### `GoogleCloudAiplatformV1beta1ExplanationMetadataOutputMetadata` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `displayNameMappingKey` | string | Specify a field name in the prediction to look for the display name. Use this if the prediction contains the display names for the outputs. The display names in the prediction must have the same shape of the outputs, so that it can be located by Attribution.output_index for a specific output. |
-| `indexDisplayNameMapping` | any | Static mapping between the index and display name. Use this if the outputs are a deterministic n-dimensional array, e.g. a list of scores of all the classes in a pre-defined order for a multi-classification Model. It's not feasible if the outputs are non-deterministic, e.g. the Model produces top-k classes or sort the outputs by their values. The shape of the value must be an n-dimensional array of strings. The number of dimensions must match that of the outputs to be explained. The Attribution.output_display_name is populated by locating in the mapping with Attribution.output_index. |
-| `outputTensorName` | string | Name of the output tensor. Required and is only applicable to Vertex AI provided images for Tensorflow. |
-
-### `GoogleCloudAiplatformV1beta1ExplanationMetadataOverride` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `inputs` | `map<string, GoogleCloudAiplatformV1beta1ExplanationMetadataOverrideInputMetadataOverride>` | Required. Overrides the input metadata of the features. The key is the name of the feature to be overridden. The keys specified here must exist in the input metadata to be overridden. If a feature is not specified here, the corresponding feature's input metadata is not overridden. |
-
-### `GoogleCloudAiplatformV1beta1ExplanationMetadataOverrideInputMetadataOverride` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `inputBaselines` | `array<any>` | Baseline inputs for this feature. This overrides the `input_baseline` field of the ExplanationMetadata.InputMetadata object of the corresponding feature's input metadata. If it's not specified, the original baselines are not overridden. |
-
-### `GoogleCloudAiplatformV1beta1ExplanationParameters` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `examples` | GoogleCloudAiplatformV1beta1Examples | Example-based explanations that returns the nearest neighbors from the provided dataset. |
-| `integratedGradientsAttribution` | GoogleCloudAiplatformV1beta1IntegratedGradientsAttribution | An attribution method that computes Aumann-Shapley values taking advantage of the model's fully differentiable structure. Refer to this paper for more details: https://arxiv.org/abs/1703.01365 |
-| `outputIndices` | `array<any>` | If populated, only returns attributions that have output_index contained in output_indices. It must be an ndarray of integers, with the same shape of the output it's explaining. If not populated, returns attributions for top_k indices of outputs. If neither top_k nor output_indices is populated, returns the argmax index of the outputs. Only applicable to Models that predict multiple outputs (e,g, multi-class Models that predict multiple classes). |
-| `sampledShapleyAttribution` | GoogleCloudAiplatformV1beta1SampledShapleyAttribution | An attribution method that approximates Shapley values for features that contribute to the label being predicted. A sampling strategy is used to approximate the value rather than considering all subsets of features. Refer to this paper for model details: https://arxiv.org/abs/1306.4265. |
-| `topK` | integer (int32) | If populated, returns attributions for top K indices of outputs (defaults to 1). Only applies to Models that predicts more than one outputs (e,g, multi-class Models). When set to -1, returns explanations for all outputs. |
-| `xraiAttribution` | GoogleCloudAiplatformV1beta1XraiAttribution | An attribution method that redistributes Integrated Gradients attribution to segmented regions, taking advantage of the model's fully differentiable structure. Refer to this paper for more details: https://arxiv.org/abs/1906.02825 XRAI currently performs better on natural images, like a picture of a house or an animal. If the images are taken in artificial environments, like a lab or manufacturing line, or from diagnostic equipment, like x-rays or quality-control cameras, use Integrated Gradients instead. |
-
-### `GoogleCloudAiplatformV1beta1ExplanationSpec` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `metadata` | GoogleCloudAiplatformV1beta1ExplanationMetadata | Optional. Metadata describing the Model's input and output for explanation. |
-| `parameters` | GoogleCloudAiplatformV1beta1ExplanationParameters | Required. Parameters that configure explaining of the Model's predictions. |
-
 ## Notes
 
-- Generated from the Discovery document(s) v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Corrected from the Discovery document: the link https://cloud.google.com//compute/docs/networks-and-firewalls#networks has a double slash after the host name; this page shows it as https://cloud.google.com/compute/docs/networks-and-firewalls#networks.
+- A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
+- Deprecated: `GoogleCloudAiplatformV1beta1DeployRequestCustomModel.modelId` (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Use ModelConfig.model_user_id instead."
+- Deprecated: `GoogleCloudAiplatformV1beta1DeployRequestEndpointConfig.dedicatedEndpointEnabled` (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Use dedicated_endpoint_disabled instead." "The limitations will be removed soon." REST JSON field name of the replacement (a separate field with its own type; see its row): `dedicatedEndpointDisabled` (`dedicated_endpoint_disabled` in the description).
 - Deprecated: `GoogleCloudAiplatformV1beta1DistillationSpec.pipelineRootDirectory` (`deprecated: true` in the Discovery document and its description). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudAiplatformV1beta1DistillationSpec.studentModel` (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Use base_model instead."
 - Deprecated: `GoogleCloudAiplatformV1beta1DistillationSpec.trainingDatasetUri` (`deprecated: true` in the Discovery document and its description). The Discovery document states no replacement.
-- Deprecated: `GoogleCloudAiplatformV1beta1EmbedContentRequest.autoTruncate` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Please use EmbedContentConfig.auto_truncate instead." REST JSON field name: `autoTruncate` (`auto_truncate` in the description).
-- Deprecated: `GoogleCloudAiplatformV1beta1EmbedContentRequest.outputDimensionality` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Please use EmbedContentConfig.output_dimensionality instead." REST JSON field name: `outputDimensionality` (`output_dimensionality` in the description).
-- Deprecated: `GoogleCloudAiplatformV1beta1EmbedContentRequest.taskType` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Please use EmbedContentConfig.task_type instead." REST JSON field name: `taskType` (`task_type` in the description).
+- Deprecated: `GoogleCloudAiplatformV1beta1EmbedContentRequest.autoTruncate` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Please use EmbedContentConfig.auto_truncate instead."
+- Deprecated: `GoogleCloudAiplatformV1beta1EmbedContentRequest.outputDimensionality` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Please use EmbedContentConfig.output_dimensionality instead."
+- Deprecated: `GoogleCloudAiplatformV1beta1EmbedContentRequest.taskType` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Please use EmbedContentConfig.task_type instead."
 - Deprecated: `GoogleCloudAiplatformV1beta1EmbedContentRequest.title` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Please use EmbedContentConfig.title instead."
 - Deprecated: `GoogleCloudAiplatformV1beta1EnableModelRequest.service` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
-- Deprecated: `GoogleCloudAiplatformV1beta1Endpoint.enablePrivateServiceConnect` (`deprecated: true` in the Discovery document and its description). The Discovery document states no replacement. REST JSON field name: `enablePrivateServiceConnect` (`enable_private_service_connect` in the description).
-- Deprecated: `GoogleCloudAiplatformV1beta1EvaluateDatasetRun.operationName` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: The updated architecture uses evaluation_run instead." REST JSON field name: `evaluationRun` (`evaluation_run` in the description).
-- Deprecated: `GoogleCloudAiplatformV1beta1EvaluationInstance.agentData` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `agent_eval_data` instead." REST JSON field name: `agentEvalData` (`agent_eval_data` in the description).
+- Deprecated: `GoogleCloudAiplatformV1beta1Endpoint.enablePrivateServiceConnect` (`deprecated: true` in the Discovery document and its description). The Discovery document states no replacement.
+- Deprecated: `GoogleCloudAiplatformV1beta1EvaluateDatasetRun.operationName` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: The updated architecture uses evaluation_run instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `evaluationRun` (`evaluation_run` in the description).
+- Deprecated: `GoogleCloudAiplatformV1beta1EvaluationInstance.agentData` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `agent_eval_data` instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `agentEvalData` (`agent_eval_data` in the description).
+- Deprecated: `GoogleCloudAiplatformV1beta1EvaluationInstanceDeprecatedAgentConfig` (the schema; its Discovery description). Replacement or status stated in the description: "Deprecated: Use `google.cloud.aiplatform.master.AgentConfig` in `agent_eval_data` instead."
+- Deprecated: `GoogleCloudAiplatformV1beta1EvaluationInstanceDeprecatedAgentData` (the schema; its Discovery description). Replacement or status stated in the description: "Deprecated: Use `agent_eval_data` instead."
 - Deprecated: `GoogleCloudAiplatformV1beta1EvaluationInstanceDeprecatedAgentData.agentConfig` (its Discovery description). Replacement or status stated in the description: "Deprecated: Use `agent_eval_data` instead."
-- Deprecated: `GoogleCloudAiplatformV1beta1EvaluationInstanceDeprecatedAgentData.developerInstruction` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `agents.developer_instruction` or `turns.events.active_instruction` instead." REST JSON field name: `developerInstruction` (`developer_instruction` in the description).
+- Deprecated: `GoogleCloudAiplatformV1beta1EvaluationInstanceDeprecatedAgentData.developerInstruction` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `agents.developer_instruction` or `turns.events.active_instruction` instead."
 - Deprecated: `GoogleCloudAiplatformV1beta1EvaluationInstanceDeprecatedAgentData.tools` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudAiplatformV1beta1EvaluationInstanceDeprecatedAgentData.toolsText` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudAiplatformV1beta1EvaluationInstanceDeprecatedAgentDataTools` (the schema; its Discovery description). Replacement or status stated in the description: "Deprecated: Use `agent_eval_data` instead."
 - Deprecated: `GoogleCloudAiplatformV1beta1EvaluationInstanceDeprecatedAgentDataTools.tool` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudAiplatformV1beta1EvaluationRunInferenceConfig.agentConfig` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `agents` instead."
-- Deprecated: `GoogleCloudAiplatformV1beta1EvaluationInstanceDeprecatedAgentConfig` (the schema; its Discovery description). Replacement or status stated in the description: "Deprecated: Use `google.cloud.aiplatform.master.AgentConfig` in `agent_eval_data` instead."
-- Deprecated: `GoogleCloudAiplatformV1beta1EvaluationInstanceDeprecatedAgentData` (the schema; its Discovery description). Replacement or status stated in the description: "Deprecated: Use `agent_eval_data` instead."
 - Source: https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
 
 ## Related

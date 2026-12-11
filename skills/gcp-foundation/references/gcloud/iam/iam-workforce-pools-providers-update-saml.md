@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud iam workforce-pools providers update-saml
 
+Adapted (not in the official docs): in this help text, the `update-saml` example names the existing resources with placeholders (`PROVIDER_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud iam workforce-pools providers update-saml - update a new SAML
@@ -35,11 +37,11 @@ DESCRIPTION
 
 EXAMPLES
     The following command updates the SAML workforce pool provider with the ID
-    my-workforce-pool-provider. Explicit values for all required and optional
+    PROVIDER_ID. Explicit values for all required and optional
     parameters are provided.
 
         $ gcloud iam workforce-pools providers update-saml \
-            my-workforce-pool-provider \
+            PROVIDER_ID \
             --workforce-pool="my-workforce-pool" --location="global" \
             --display-name="My Workforce Pool Provider" \
             --description="My workforce pool provider description." \
@@ -380,7 +382,7 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud iam workforce-pools providers update-saml my-workforce-pool-provider \
+gcloud iam workforce-pools providers update-saml PROVIDER_ID \
     --workforce-pool="my-workforce-pool" \
     --location="global" \
     --display-name="My Workforce Pool Provider" \
@@ -438,13 +440,46 @@ SYNOPSIS
         [--clear-scim-usage | --scim-usage=SCIM_USAGE] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud iam workforce-pools providers update-saml` | `PROVIDER` | POSITIONAL ARGUMENTS | ID of the workforce pool provider or fully qualified identifier for the workforce pool provider. |
+| `gcloud iam workforce-pools providers update-saml` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location for the workforce pool. |
+| `gcloud iam workforce-pools providers update-saml` | `--workforce-pool=WORKFORCE_POOL` | POSITIONAL ARGUMENTS | The ID to use for the workforce pool, which becomes the final component of the resource name. |
+| `gcloud iam workforce-pools providers update-saml` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud iam workforce-pools providers update-saml` | `--attribute-condition=ATTRIBUTE_CONDITION` | FLAGS | A Common Expression Language (https://opensource.google/projects/cel) expression, in plain text, to restrict which otherwise valid authentication credentials issued by the provider should be accepted. |
+| `gcloud iam workforce-pools providers update-saml` | `--attribute-mapping=[KEY=VALUE,...]` | FLAGS | Maps claims from the authentication credentials issued by the Identity Provider into Google Cloud IAM attributes, e.g. subject, segment. |
+| `gcloud iam workforce-pools providers update-saml` | `--description=DESCRIPTION` | FLAGS | A description for the workforce pool provider. |
+| `gcloud iam workforce-pools providers update-saml` | `--detailed-audit-logging` | FLAGS | Enables detailed audit logging for this provider, which populates additional debug information in STS Cloud Audit Logs. |
+| `gcloud iam workforce-pools providers update-saml` | `--disabled` | FLAGS | Disables the workforce pool provider. |
+| `gcloud iam workforce-pools providers update-saml` | `--display-name=DISPLAY_NAME` | FLAGS | A display name for the workforce pool provider. |
+| `gcloud iam workforce-pools providers update-saml` | `--idp-metadata-path=PATH_TO_FILE` | FLAGS | XML file with configuration metadata for the SAML identity provider. |
+| `gcloud iam workforce-pools providers update-saml` | `--vendor-type=VENDOR_TYPE` | FLAGS | The vendor type of the third-party identity provider. |
+| `gcloud iam workforce-pools providers update-saml` | `--clear-extended-attributes-config` | FLAGS | Clear the extended attributes configuration. |
+| `gcloud iam workforce-pools providers update-saml` | `--extended-attributes-client-id=EXTENDED_ATTRIBUTES_CLIENT_ID` | FLAGS | The OAuth 2.0 client ID for retrieving extended attributes from the identity provider. |
+| `gcloud iam workforce-pools providers update-saml` | `--extended-attributes-client-secret-value=EXTENDED_ATTRIBUTES_CLIENT_SECRET_VALUE` | FLAGS | The OAuth 2.0 client secret for retrieving extended attributes from the identity provider. |
+| `gcloud iam workforce-pools providers update-saml` | `--extended-attributes-filter=EXTENDED_ATTRIBUTES_FILTER` | FLAGS | The filter used to request specific records from the IdP. |
+| `gcloud iam workforce-pools providers update-saml` | `--extended-attributes-issuer-uri=EXTENDED_ATTRIBUTES_ISSUER_URI` | FLAGS | OIDC identity provider's issuer URI. |
+| `gcloud iam workforce-pools providers update-saml` | `--extended-attributes-type=EXTENDED_ATTRIBUTES_TYPE` | FLAGS | Represents the identity provider and type of claims that should be fetched. |
+| `gcloud iam workforce-pools providers update-saml` | `--clear-extra-attributes-config` | FLAGS | Clear the extra attributes configuration. |
+| `gcloud iam workforce-pools providers update-saml` | `--extra-attributes-client-id=EXTRA_ATTRIBUTES_CLIENT_ID` | FLAGS | The OAuth 2.0 client ID for retrieving extra attributes from the identity provider. |
+| `gcloud iam workforce-pools providers update-saml` | `--extra-attributes-client-secret-value=EXTRA_ATTRIBUTES_CLIENT_SECRET_VALUE` | FLAGS | The OAuth 2.0 client secret for retrieving extra attributes from the identity provider. |
+| `gcloud iam workforce-pools providers update-saml` | `--extra-attributes-filter=EXTRA_ATTRIBUTES_FILTER` | FLAGS | The filter used to request specific records from the IdP. |
+| `gcloud iam workforce-pools providers update-saml` | `--extra-attributes-issuer-uri=EXTRA_ATTRIBUTES_ISSUER_URI` | FLAGS | OIDC identity provider's issuer URI. |
+| `gcloud iam workforce-pools providers update-saml` | `--extra-attributes-type=EXTRA_ATTRIBUTES_TYPE` | FLAGS | Represents the identity provider and type of claims that should be fetched. |
+| `gcloud iam workforce-pools providers update-saml` | `--clear-scim-usage` | FLAGS | Clear the SCIM usage configuration, resetting it to unspecified. |
+| `gcloud iam workforce-pools providers update-saml` | `--scim-usage=SCIM_USAGE` | FLAGS | Specifies whether the workforce identity pool provider uses SCIM-managed groups instead of the google.groups attribute mapping for authorization checks. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update-saml` examples in `gcloud help` name resources with fixed IDs, so a copied command could act on a same-named resource; workforce pools are organization-level resources (their resource names, `locations/LOCATION/workforcePools/WORKFORCE_POOL_ID/...`, have no project), so the examples here have no `--project`. Replace the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`PROVIDER_ID`), also in their descriptions.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (the help text above is verbatim): the `--attribute-mapping` description shows `{"google.subject": "assertion.sub"}` for SAML; in a SAML assertion the NameID is `assertion.subject`, so map `google.subject` to `assertion.subject`.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the SAML example maps `google.subject=assertion.sub`, which is the OIDC claim form; in a SAML assertion the NameID is `assertion.subject`, so the runnable form uses `google.subject=assertion.subject`.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the SAML example maps `google.subject=assertion.sub`, which is the OIDC claim form; in a SAML assertion the NameID is `assertion.subject`, so the runnable form uses `google.subject=assertion.subject`.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/iam/workforce-pools/providers/update-saml (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

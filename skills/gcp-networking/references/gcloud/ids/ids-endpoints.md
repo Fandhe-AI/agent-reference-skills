@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud ids endpoints create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud ids endpoints create - create a Cloud IDS endpoint
@@ -33,14 +35,14 @@ EXAMPLES
     us-central1-a, alerting on LOW threats or higher, run:
 
         $ gcloud ids endpoints create my-endpoint --network=my-net \
-            --zone=us-central1-a --project=my-project --severity=LOW
+            --zone=us-central1-a --project=PROJECT_ID --severity=LOW
 
     To create an endpoint called my-endpoint for VPC network my-net, in zone
     us-central1-a, alerting on LOW threats or higher, excluding threat IDs 1000
     and 2000, run:
 
         $ gcloud ids endpoints create my-endpoint --network=my-net \
-            --zone=us-central1-a --project=my-project --severity=LOW \
+            --zone=us-central1-a --project=PROJECT_ID --severity=LOW \
             --threat-exceptions=1000,2000
 
 POSITIONAL ARGUMENTS
@@ -131,6 +133,8 @@ NOTES
 
 ### gcloud ids endpoints delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ENDPOINT_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud ids endpoints delete - delete a Cloud IDS endpoint
@@ -143,16 +147,16 @@ DESCRIPTION
     Delete a Cloud IDS endpoint.
 
 EXAMPLES
-    To delete an endpoint called my-ep in project my-project and zone
+    To delete an endpoint called ENDPOINT_ID in project PROJECT_ID and zone
     us-central1-a, run:
 
-        $ gcloud ids endpoints delete my-ep --project=my-project \
+        $ gcloud ids endpoints delete ENDPOINT_ID --project=PROJECT_ID \
             --zone=us-central1-a
 
     OR
 
         $ gcloud ids endpoints delete \
-            projects/myproject/locations/us-central1-a/endpoints/my-ep
+            projects/PROJECT_ID/locations/us-central1-a/endpoints/ENDPOINT_ID
 
 POSITIONAL ARGUMENTS
      Endpoint resource - endpoint. The arguments in this group can be used to
@@ -214,6 +218,8 @@ NOTES
 
 ### gcloud ids endpoints describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ENDPOINT_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud ids endpoints describe - describe a Cloud IDS endpoint
@@ -226,16 +232,16 @@ DESCRIPTION
     Describe a Cloud IDS endpoint.
 
 EXAMPLES
-    To get a description of a endpoint called my-ep in project my-project and
+    To get a description of a endpoint called ENDPOINT_ID in project PROJECT_ID and
     zone us-central1-a, run:
 
-        $ gcloud ids endpoints describe my-ep --project=my-project \
+        $ gcloud ids endpoints describe ENDPOINT_ID --project=PROJECT_ID \
             --zone=us-central1-a
 
     OR
 
         $ gcloud ids endpoints describe \
-            projects/myproject/locations/us-central1-a/endpoints/my-ep
+            projects/PROJECT_ID/locations/us-central1-a/endpoints/ENDPOINT_ID
 
 POSITIONAL ARGUMENTS
      Endpoint resource - endpoint. The arguments in this group can be used to
@@ -366,6 +372,8 @@ NOTES
 
 ### gcloud ids endpoints update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ENDPOINT_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud ids endpoints update - update an existing Cloud IDS endpoint
@@ -382,16 +390,18 @@ DESCRIPTION
     For more examples, refer to the EXAMPLES section below.
 
 EXAMPLES
-    To update an endpoint called my-endpoint, excluding threat IDs 1000 and
+    To update an endpoint called ENDPOINT_ID, excluding threat IDs 1000 and
     2000, run:
 
-        $ gcloud ids endpoints update my-endpoint \
-            --threat-exceptions=1000,2000
+        $ gcloud ids endpoints update ENDPOINT_ID \
+            --threat-exceptions=1000,2000 \
+            --project=PROJECT_ID
 
-    To update an endpoint called my-endpoint, clearing the excluded threat
+    To update an endpoint called ENDPOINT_ID, clearing the excluded threat
     list, run:
 
-        $ gcloud ids endpoints update my-endpoint --threat-exceptions=
+        $ gcloud ids endpoints update ENDPOINT_ID --threat-exceptions= \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Endpoint resource - endpoint. The arguments in this group can be used to
@@ -575,10 +585,45 @@ SYNOPSIS
         [--threat-exceptions=[exc1,exc2,...,...]] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud ids endpoints create` | `ENDPOINT` | POSITIONAL ARGUMENTS | ID of the endpoint or fully qualified identifier for the endpoint. |
+| `gcloud ids endpoints create` | `--zone=ZONE` | POSITIONAL ARGUMENTS | Zone of the endpoint. |
+| `gcloud ids endpoints create` | `--network=NETWORK` | REQUIRED FLAGS | Name of the VPC network to monitor |
+| `gcloud ids endpoints create` | `--severity=SEVERITY` | REQUIRED FLAGS | Minimum severity of threats to report on. |
+| `gcloud ids endpoints create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud ids endpoints create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Description of the endpoint. |
+| `gcloud ids endpoints create` | `--enable-traffic-logs` | OPTIONAL FLAGS | Whether to enable traffic logs on the endpoint. |
+| `gcloud ids endpoints create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud ids endpoints create` | `--max-wait=MAX_WAIT` | OPTIONAL FLAGS | Time to synchronously wait for the operation to complete, after which the operation continues asynchronously. Default: "60m". |
+| `gcloud ids endpoints create` | `--threat-exceptions=[exc1,exc2,...,...]` | OPTIONAL FLAGS | List of threat IDs to be excepted from alerting. |
+| `gcloud ids endpoints delete` | `ENDPOINT` | POSITIONAL ARGUMENTS | ID of the endpoint or fully qualified identifier for the endpoint. |
+| `gcloud ids endpoints delete` | `--zone=ZONE` | POSITIONAL ARGUMENTS | Zone of the endpoint. |
+| `gcloud ids endpoints delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud ids endpoints delete` | `--max-wait=MAX_WAIT` | FLAGS | Time to synchronously wait for the operation to complete, after which the operation continues asynchronously. Default: "60m". |
+| `gcloud ids endpoints describe` | `ENDPOINT` | POSITIONAL ARGUMENTS | ID of the endpoint or fully qualified identifier for the endpoint. |
+| `gcloud ids endpoints describe` | `--zone=ZONE` | POSITIONAL ARGUMENTS | Zone of the endpoint. |
+| `gcloud ids endpoints list` | `--project=PROJECT_ID` | COMMONLY USED FLAGS | The Google Cloud project ID to use for this invocation. |
+| `gcloud ids endpoints list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud ids endpoints list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud ids endpoints list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud ids endpoints list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud ids endpoints list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud ids endpoints update` | `ENDPOINT` | POSITIONAL ARGUMENTS | ID of the endpoint or fully qualified identifier for the endpoint. |
+| `gcloud ids endpoints update` | `--zone=ZONE` | POSITIONAL ARGUMENTS | Zone of the endpoint. |
+| `gcloud ids endpoints update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud ids endpoints update` | `--max-wait=MAX_WAIT` | FLAGS | Time to synchronously wait for the operation to complete, after which the operation continues asynchronously. Default: "60m". |
+| `gcloud ids endpoints update` | `--threat-exceptions=[exc1,exc2,...,...]` | FLAGS | List of threat IDs to be excepted from alerting. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`ENDPOINT_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/ids/endpoints (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

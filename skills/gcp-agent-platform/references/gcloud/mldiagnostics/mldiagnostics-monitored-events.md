@@ -73,6 +73,8 @@ EXAMPLES
 
 ### gcloud alpha mldiagnostics monitored-events list
 
+Adapted (not in the official docs): in this help text, example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud alpha mldiagnostics monitored-events list - list monitored events
@@ -90,8 +92,7 @@ EXAMPLES
         $ gcloud alpha mldiagnostics monitored-events list \
           --location=us-central1 --machine-learning-run=my-run-123 \
           --limit=1 \
-          --filter="type=PERFORMANCE_DEGRADATION AND start_time > \
-        '2026-05-18T10:00:00Z'" --sort-by="~start_time"
+          --filter="type=PERFORMANCE_DEGRADATION AND start_time > '2026-05-18T10:00:00Z'" --sort-by="~start_time"
 
         Sample output:
           ---

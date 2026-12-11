@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud edge-cloud networking networks create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud edge-cloud networking networks create - create a Distributed Cloud
@@ -29,7 +31,8 @@ EXAMPLES
     edge zone 'us-central1-edge-den1', run:
 
         $ gcloud edge-cloud networking networks create my-network \
-            --location=us-central1 --zone=us-central1-edge-den1 --mtu=9000
+            --location=us-central1 --zone=us-central1-edge-den1 --mtu=9000 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Network resource - Distributed Cloud Edge Network network to create. The
@@ -111,6 +114,8 @@ NOTES
 
 ### gcloud edge-cloud networking networks delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NETWORK_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud edge-cloud networking networks delete - delete a Distributed Cloud
@@ -125,11 +130,12 @@ DESCRIPTION
     Delete a Distributed Cloud Edge Network network.
 
 EXAMPLES
-    To delete a Distributed Cloud Edge Network network called 'my-network' in
+    To delete a Distributed Cloud Edge Network network called 'NETWORK_ID' in
     edge zone 'us-central1-edge-den1', run:
 
-        $ gcloud edge-cloud networking networks delete my-network \
-            --location=us-central1 --zone=us-central1-edge-den1
+        $ gcloud edge-cloud networking networks delete NETWORK_ID \
+            --location=us-central1 --zone=us-central1-edge-den1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Network resource - Distributed Cloud Edge Network network to delete. The
@@ -195,6 +201,8 @@ NOTES
 
 ### gcloud edge-cloud networking networks describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NETWORK_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud edge-cloud networking networks describe - show details about the
@@ -208,11 +216,12 @@ DESCRIPTION
     Show details about the Distributed Cloud Edge Network network.
 
 EXAMPLES
-    To show details about a network called 'my-network' in edge zone
+    To show details about a network called 'NETWORK_ID' in edge zone
     'us-central1-edge-den1', run:
 
-        $ gcloud edge-cloud networking networks describe my-network \
-            --location=us-central1 --zone=us-central1-edge-den1
+        $ gcloud edge-cloud networking networks describe NETWORK_ID \
+            --location=us-central1 --zone=us-central1-edge-den1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Network resource - The Distributed Cloud Edge Network network you want to
@@ -515,10 +524,42 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud edge-cloud networking networks create` | `NETWORK` | POSITIONAL ARGUMENTS | ID of the network or fully qualified identifier for the network. |
+| `gcloud edge-cloud networking networks create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The global location name. |
+| `gcloud edge-cloud networking networks create` | `--zone=ZONE` | POSITIONAL ARGUMENTS | The name of the Google Distributed Cloud Edge zone. |
+| `gcloud edge-cloud networking networks create` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud edge-cloud networking networks create` | `--description=DESCRIPTION` | FLAGS | An optional, textual description for the network. |
+| `gcloud edge-cloud networking networks create` | `--labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud edge-cloud networking networks create` | `--mtu=MTU` | FLAGS | Maximum transmission unit (MTU) is the size of the largest IP packet that can be transmitted on this network. |
+| `gcloud edge-cloud networking networks delete` | `NETWORK` | POSITIONAL ARGUMENTS | ID of the network or fully qualified identifier for the network. |
+| `gcloud edge-cloud networking networks delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The global location name. |
+| `gcloud edge-cloud networking networks delete` | `--zone=ZONE` | POSITIONAL ARGUMENTS | The name of the Google Distributed Cloud Edge zone. |
+| `gcloud edge-cloud networking networks delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud edge-cloud networking networks describe` | `NETWORK` | POSITIONAL ARGUMENTS | ID of the network or fully qualified identifier for the network. |
+| `gcloud edge-cloud networking networks describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The global location name. |
+| `gcloud edge-cloud networking networks describe` | `--zone=ZONE` | POSITIONAL ARGUMENTS | The name of the Google Distributed Cloud Edge zone. |
+| `gcloud edge-cloud networking networks get-status` | `NETWORK` | POSITIONAL ARGUMENTS | ID of the network or fully qualified identifier for the network. |
+| `gcloud edge-cloud networking networks get-status` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The Cloud location for the network. |
+| `gcloud edge-cloud networking networks get-status` | `--zone=ZONE` | POSITIONAL ARGUMENTS | The zone of the network. |
+| `gcloud edge-cloud networking networks list` | `--zone=ZONE` | REQUIRED FLAGS | ID of the zone or fully qualified identifier for the zone. |
+| `gcloud edge-cloud networking networks list` | `--location=LOCATION` | REQUIRED FLAGS | The global location name. |
+| `gcloud edge-cloud networking networks list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud edge-cloud networking networks list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud edge-cloud networking networks list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud edge-cloud networking networks list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud edge-cloud networking networks list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`NETWORK_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/edge-cloud/networking/networks (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

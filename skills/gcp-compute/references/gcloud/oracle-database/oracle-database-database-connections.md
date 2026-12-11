@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud oracle-database database-connections create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ODB_NETWORK_ID`, `SECRET_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ODB_NETWORK_ID`, `SECRET_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -33,9 +33,9 @@ EXAMPLES
     To create a DatabaseConnection with id my-connection in the location
     us-east4 with display-name my connection, connection-string
     my-db-host.example.com:1521/my-service, username admin,
-    password-secret-version projects/my-project/secrets/my-secret/versions/1,
+    password-secret-version projects/PROJECT_ID/secrets/SECRET_ID/versions/1,
     and odb-network
-    projects/my-project/locations/us-east4/odbNetworks/my-odbnetwork, run:
+    projects/PROJECT_ID/locations/us-east4/odbNetworks/ODB_NETWORK_ID, run:
 
         $ gcloud oracle-database database-connections create my-connection \
             --location=us-east4 --display-name="my connection" \
@@ -384,7 +384,7 @@ API REFERENCE
 
 ### gcloud oracle-database database-connections execute-sql
 
-Adapted (not in the official docs): in this help text, the `execute-sql` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`DATABASE_CONNECTION_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `execute-sql` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`DATABASE_CONNECTION_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -417,8 +417,7 @@ EXAMPLES
 
         $ gcloud oracle-database database-connections execute-sql \
             DATABASE_CONNECTION_ID --location=us-east4 \
-            --sql-statement="SELECT * FROM employees WHERE department_id = \
-        :dept_id AND status = :status" --params='name=dept_id,value=10' \
+            --sql-statement="SELECT * FROM employees WHERE department_id = :dept_id AND status = :status" --params='name=dept_id,value=10' \
             --params='name=status,value="ACTIVE"' \
             --project=PROJECT_ID
 
@@ -920,8 +919,56 @@ API REFERENCE
     this API can be found at: https://cloud.google.com/oracle/database/docs
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud oracle-database database-connections create` | `DATABASE_CONNECTION` | POSITIONAL ARGUMENTS | ID of the databaseConnection or fully qualified identifier for the databaseConnection. |
+| `gcloud oracle-database database-connections create` | `--connection-string=CONNECTION_STRING` | REQUIRED FLAGS | Oracle Easy Connect or TNS connection string. |
+| `gcloud oracle-database database-connections create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud oracle-database database-connections create` | `--display-name=DISPLAY_NAME` | OPTIONAL FLAGS | User-friendly display name for the connection. |
+| `gcloud oracle-database database-connections create` | `--labels=[LABELS,...]` | OPTIONAL FLAGS | Optional: Labels as key-value pairs to organize the resource. |
+| `gcloud oracle-database database-connections create` | `--location=LOCATION` | OPTIONAL FLAGS | For resources \[database\_connection, odb-network\], provides fallback value for resource location attribute. |
+| `gcloud oracle-database database-connections create` | `--odb-network=ODB_NETWORK` | OPTIONAL FLAGS | ID of the odbNetwork or fully qualified identifier for the odbNetwork. |
+| `gcloud oracle-database database-connections create` | `--password-secret-version=PASSWORD_SECRET_VERSION` | OPTIONAL FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+| `gcloud oracle-database database-connections create` | `--request-id=REQUEST_ID` | OPTIONAL FLAGS | An optional ID to identify the request. |
+| `gcloud oracle-database database-connections create` | `--secret=SECRET` | OPTIONAL FLAGS | For resources \[password-secret-version, wallet-secret-version\], provides fallback value for resource secret attribute. |
+| `gcloud oracle-database database-connections create` | `--username=USERNAME` | OPTIONAL FLAGS | The default database username to use for connections. |
+| `gcloud oracle-database database-connections create` | `--wallet-secret-version=WALLET_SECRET_VERSION` | OPTIONAL FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+| `gcloud oracle-database database-connections delete` | `DATABASE_CONNECTION` | POSITIONAL ARGUMENTS | ID of the databaseConnection or fully qualified identifier for the databaseConnection. |
+| `gcloud oracle-database database-connections delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the databaseConnection resource. |
+| `gcloud oracle-database database-connections delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud oracle-database database-connections delete` | `--request-id=REQUEST_ID` | FLAGS | An optional ID to identify the request. |
+| `gcloud oracle-database database-connections describe` | `DATABASE_CONNECTION` | POSITIONAL ARGUMENTS | ID of the databaseConnection or fully qualified identifier for the databaseConnection. |
+| `gcloud oracle-database database-connections describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the databaseConnection resource. |
+| `gcloud oracle-database database-connections execute-sql` | `DATABASE_CONNECTION` | POSITIONAL ARGUMENTS | ID of the databaseConnection or fully qualified identifier for the databaseConnection. |
+| `gcloud oracle-database database-connections execute-sql` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the databaseConnection resource. |
+| `gcloud oracle-database database-connections execute-sql` | `--sql-statement=SQL_STATEMENT` | REQUIRED FLAGS | The SQL statement to execute. |
+| `gcloud oracle-database database-connections execute-sql` | `--params=[name=NAME],[typeName=TYPENAME],[value=VALUE]` | OPTIONAL FLAGS | Optional: Bind variables (parameters) to be used with the SQL statement. |
+| `gcloud oracle-database database-connections list` | `--location=LOCATION` | REQUIRED FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud oracle-database database-connections list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud oracle-database database-connections list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud oracle-database database-connections list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud oracle-database database-connections list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud oracle-database database-connections list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud oracle-database database-connections test` | `DATABASE_CONNECTION` | POSITIONAL ARGUMENTS | ID of the databaseConnection or fully qualified identifier for the databaseConnection. |
+| `gcloud oracle-database database-connections test` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the databaseConnection resource. |
+| `gcloud oracle-database database-connections update` | `DATABASE_CONNECTION` | POSITIONAL ARGUMENTS | ID of the databaseConnection or fully qualified identifier for the databaseConnection. |
+| `gcloud oracle-database database-connections update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the databaseConnection resource. |
+| `gcloud oracle-database database-connections update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud oracle-database database-connections update` | `--password-secret-version=PASSWORD_SECRET_VERSION` | FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+| `gcloud oracle-database database-connections update` | `--request-id=REQUEST_ID` | FLAGS | An optional ID to identify the request. |
+| `gcloud oracle-database database-connections update` | `--secret=SECRET` | FLAGS | For resources \[password-secret-version, wallet-secret-version\], provides fallback value for resource secret attribute. |
+| `gcloud oracle-database database-connections update` | `--clear-wallet-secret-version` | FLAGS | Clear wallet\_secret\_version value and set to null. |
+| `gcloud oracle-database database-connections update` | `--wallet-secret-version=WALLET_SECRET_VERSION` | FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+| `gcloud oracle-database database-connections update` | `--labels=[LABELS,...]` | FLAGS | Set labels to new value. |
+| `gcloud oracle-database database-connections update` | `--update-labels=[UPDATE_LABELS,...]` | FLAGS | Update labels value or add key value pair. |
+| `gcloud oracle-database database-connections update` | `--clear-labels` | FLAGS | Clear labels value and set to empty map. |
+| `gcloud oracle-database database-connections update` | `--remove-labels=REMOVE_LABELS` | FLAGS | Remove existing value from map labels. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `execute-sql` / `test` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`DATABASE_CONNECTION_ID`, `ODB_NETWORK_ID`, `SECRET_ID`), also in their descriptions.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).

@@ -10,6 +10,96 @@ source:
 
 Message types referenced by the methods listed under `references/rest/aiplatform/`.
 
+### `GoogleCloudAiplatformV1beta1TrajectorySingleToolUseMetricValue`
+
+- TrajectorySingleToolUse metric value for an instance.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1TrajectorySingleToolUseResults`
+
+- Results for TrajectorySingleToolUse metric.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1TrajectorySingleToolUseSpec`
+
+- Spec for TrajectorySingleToolUse metric - returns 1 if tool is present in the predicted trajectory, else 0.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1Transcription`
+
+- Audio transcription in Server Content.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1TranslationConfig`
+
+- Config for translation features.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1Trial`
+
+- A message representing a Trial. A Trial contains a unique set of Parameters that has been or will be evaluated, along with the objective metrics got by running the Trial.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1TrialContext`
+
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1TrialParameter`
+
+- A message representing a parameter to be tuned.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1TrustedParticipant`
+
+- A participant granted access to a CollaborativeProject.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1TunedModel`
+
+- The Model Registry Model and Online Prediction Endpoint associated with this TuningJob.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1TunedModelCheckpoint`
+
+- TunedModelCheckpoint for the Tuned Model of a Tuning Job.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1TunedModelRef`
+
+- TunedModel Reference for legacy model migration.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1TuningDataStats`
+
+- The tuning data statistic values for TuningJob.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1TuningJob`
+
+- Represents a TuningJob that runs with Google owned models.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1TuningJobMetadata`
+
+- Tuning job metadata.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1UndeployIndexOperationMetadata`
+
+- Runtime operation information for IndexEndpointService.UndeployIndex.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1UndeployIndexRequest`
+
+- Request message for IndexEndpointService.UndeployIndex.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1UndeployIndexResponse`
+
+- Response message for IndexEndpointService.UndeployIndex.
+- Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
+
 ### `GoogleCloudAiplatformV1beta1UndeployModelOperationMetadata`
 
 - Runtime operation information for EndpointService.UndeployModel.
@@ -24,6 +114,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Response message for EndpointService.UndeployModel.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1UndeploySolverOperationMetadata`
 
@@ -59,6 +150,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Response message of ModelService.UpdateExplanationDataset operation.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1UpdateFeatureGroupOperationMetadata`
 
@@ -129,6 +221,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Request message for NotebookService.UpgradeNotebookRuntime.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1UploadArtifactRequest`
 
@@ -179,6 +272,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Response message for IndexService.UpsertDatapoints
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1UpsertExamplesRequest`
 
@@ -199,6 +293,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Tool to support URL context.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1UrlContextMetadata`
 
@@ -344,6 +439,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Response message for FeaturestoreOnlineServingService.WriteFeatureValues.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1WriteTensorboardExperimentDataRequest`
 
@@ -354,6 +450,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Response message for TensorboardService.WriteTensorboardExperimentData.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1WriteTensorboardRunDataRequest`
 
@@ -364,6 +461,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Response message for TensorboardService.WriteTensorboardRunData.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1XmanagerAuthConfig`
 
@@ -393,17 +491,17 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 ### `GoogleCloudLocationListLocationsResponse`
 
 - The response message for Locations.ListLocations.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudLocationLocation`
 
 - A resource that represents a Google Cloud location.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleIamV1Binding`
 
 - Associates `members`, or principals, with a `role`.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleIamV1GetIamPolicyRequest`
 
@@ -418,9 +516,9 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 ### `GoogleIamV1Policy`
 
 - An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the IAM documentation (https://cloud.google.com/iam/help/conditions/resource-policies). The JSON and YAML examples of this description are shown below. For a description of IAM and its features, see the IAM documentation (https://cloud.google.com/iam/docs/).
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
-Adapted (not in the official docs): the JSON example of the Discovery `Policy` description, quoted as a JSON block; only the trailing comma after the `condition.expression` value is removed, so that the block is valid JSON (see Notes).
+Adapted (not in the official docs): the JSON example of the Discovery `Policy` description, quoted as a JSON block; only the trailing comma after the `condition.expression` value is removed, so that the block is valid JSON, and the `domain:google.com` member is written as `domain:example.com` (see Notes).
 
 ```json
 {
@@ -430,7 +528,7 @@ Adapted (not in the official docs): the JSON example of the Discovery `Policy` d
       "members": [
         "user:mike@example.com",
         "group:admins@example.com",
-        "domain:google.com",
+        "domain:example.com",
         "serviceAccount:my-project-id@appspot.gserviceaccount.com"
       ]
     },
@@ -451,14 +549,14 @@ Adapted (not in the official docs): the JSON example of the Discovery `Policy` d
 }
 ```
 
-YAML example from the description (line breaks and indentation restored from the source proto; see Notes):
+Adapted (not in the official docs): the YAML example of the description, with line breaks and indentation restored from the source proto and the `domain:google.com` member written as `domain:example.com` (see Notes).
 
 ```yaml
 bindings:
 - members:
   - user:mike@example.com
   - group:admins@example.com
-  - domain:google.com
+  - domain:example.com
   - serviceAccount:my-project-id@appspot.gserviceaccount.com
   role: roles/resourcemanager.organizationAdmin
 - members:
@@ -475,7 +573,7 @@ version: 3
 ### `GoogleIamV1SetIamPolicyRequest`
 
 - Request message for `SetIamPolicy` method.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleIamV1TestIamPermissionsRequest`
 
@@ -485,7 +583,7 @@ version: 3
 ### `GoogleIamV1TestIamPermissionsResponse`
 
 - Response message for `TestIamPermissions` method.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleLearningVertexApiInteractionsV1beta1CreateVoiceHttpTranscoderRequest`
 
@@ -501,6 +599,7 @@ version: 3
 
 - Response message for `VoicesService.DeleteVoice`.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleLearningVertexApiInteractionsV1beta1ListVoicesResponse`
 
@@ -510,74 +609,237 @@ version: 3
 ### `GoogleLongrunningListOperationsResponse`
 
 - The response message for Operations.ListOperations.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleLongrunningOperation`
 
 - This resource represents a long-running operation that is the result of a network API call.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleProtobufEmpty`
 
 - A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); }
-- Version: v1
+- Version: v1 (same fields in v1beta1)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleRpcStatus`
 
 - The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by gRPC (https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the API Design Guide (https://cloud.google.com/apis/design/errors).
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleTypeColor`
 
 - Represents a color in the RGBA color space. This representation is designed for simplicity of conversion to and from color representations in various languages over compactness. For example, the fields of this representation can be trivially provided to the constructor of `java.awt.Color` in Java; it can also be trivially provided to UIColor's `+colorWithRed:green:blue:alpha` method in iOS; and, with just a little work, it can be easily formatted into a CSS `rgba()` string in JavaScript. This reference page doesn't have information about the absolute color space that should be used to interpret the RGB value—for example, sRGB, Adobe RGB, DCI-P3, and BT.2020. By default, applications should assume the sRGB color space. When color equality needs to be decided, implementations, unless documented otherwise, treat two colors as equal if all their red, green, blue, and alpha values each differ by at most `1e-5`. Example (Java): import com.google.type.Color; // ... public static java.awt.Color fromProto(Color protocolor) { float alpha = protocolor.hasAlpha() ? protocolor.getAlpha().getValue() : 1.0; return new java.awt.Color( protocolor.getRed(), protocolor.getGreen(), protocolor.getBlue(), alpha); } public static Color toProto(java.awt.Color color) { float red = (float) color.getRed(); float green = (float) color.getGreen(); float blue = (float) color.getBlue(); float denominator = 255.0; Color.Builder resultBuilder = Color .newBuilder() .setRed(red / denominator) .setGreen(green / denominator) .setBlue(blue / denominator); int alpha = color.getAlpha(); if (alpha != 255) { result.setAlpha( FloatValue .newBuilder() .setValue(((float) alpha) / denominator) .build()); } return resultBuilder.build(); } // ... Example (iOS / Obj-C): // ... static UIColor\* fromProto(Color\* protocolor) { float red = \[protocolor red\]; float green = \[protocolor green\]; float blue = \[protocolor blue\]; FloatValue\* alpha_wrapper = \[protocolor alpha\]; float alpha = 1.0; if (alpha_wrapper != nil) { alpha = \[alpha_wrapper value\]; } return \[UIColor colorWithRed:red green:green blue:blue alpha:alpha\]; } static Color\* toProto(UIColor\* color) { CGFloat red, green, blue, alpha; if (!\[color getRed:&red green:&green blue:&blue alpha:&alpha\]) { return nil; } Color\* result = \[\[Color alloc\] init\]; \[result setRed:red\]; \[result setGreen:green\]; \[result setBlue:blue\]; if (alpha <= 0.9999) { \[result setAlpha:floatWrapperWithValue(alpha)\]; } \[result autorelease\]; return result; } // ... Example (JavaScript): // ... var protoToCssColor = function(rgb_color) { var redFrac = rgb_color.red || 0.0; var greenFrac = rgb_color.green || 0.0; var blueFrac = rgb_color.blue || 0.0; var red = Math.floor(redFrac \* 255); var green = Math.floor(greenFrac \* 255); var blue = Math.floor(blueFrac \* 255); if (!('alpha' in rgb_color)) { return rgbToCssColor(red, green, blue); } var alphaFrac = rgb_color.alpha.value || 0.0; var rgbParams = \[red, green, blue\].join(','); return \['rgba(', rgbParams, ',', alphaFrac, ')'\].join(''); }; var rgbToCssColor = function(red, green, blue) { var rgbNumber = new Number((red << 16) | (green << 8) | blue); var hexString = rgbNumber.toString(16); var missingZeros = 6 - hexString.length; var resultBuilder = \['#'\]; for (var i = 0; i < missingZeros; i++) { resultBuilder.push('0'); } resultBuilder.push(hexString); return resultBuilder.join(''); }; // ...
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleTypeDate`
 
 - Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: \* A full date, with non-zero year, month, and day values. \* A month and day, with a zero year (for example, an anniversary). \* A year on its own, with a zero month and a zero day. \* A year and month, with a zero day (for example, a credit card expiration date). Related types: \* google.type.TimeOfDay \* google.type.DateTime \* google.protobuf.Timestamp
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleTypeExpr`
 
 - Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleTypeInterval`
 
 - Represents a time interval, encoded as a Timestamp start (inclusive) and a Timestamp end (exclusive). The start must be less than or equal to the end. When the start equals the end, the interval is empty (matches no time). When both start and end are unspecified, the interval matches any time.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleTypeLatLng`
 
 - An object that represents a latitude/longitude pair. This is expressed as a pair of doubles to represent degrees latitude and degrees longitude. Unless specified otherwise, this object must conform to the WGS84 standard. Values must be within normalized ranges.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleTypeMoney`
 
 - Represents an amount of money with its currency type.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
-### Shape of `GoogleCloudAiplatformV1beta1UndeployModelOperationMetadata`
+### Shape of `GoogleCloudAiplatformV1beta1TrajectorySingleToolUseMetricValue`
 
-Generated from the Discovery schema (not in the official docs); values show each field type:
+Generated from the Discovery schema (not in the official docs); values show each field type, and the JSON shows the shape only (not a request to send as is):
 
 ```json
 {
-  "genericMetadata": "GoogleCloudAiplatformV1beta1GenericOperationMetadata"
+  "score": "number (float)"
 }
 ```
 
-### Example `GoogleCloudAiplatformV1beta1UndeployModelOperationMetadata` value
+### Example `GoogleCloudAiplatformV1beta1TrajectorySingleToolUseMetricValue` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED`. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
 
 ```json
 {
-  "genericMetadata": {}
+  "score": 0
 }
 ```
 
 ## Options / Props
+
+### `GoogleCloudAiplatformV1beta1TrajectorySingleToolUseMetricValue` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `score` | number (float) | Output only. TrajectorySingleToolUse score. |
+
+### `GoogleCloudAiplatformV1beta1TrajectorySingleToolUseResults` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `trajectorySingleToolUseMetricValues` | `array<GoogleCloudAiplatformV1beta1TrajectorySingleToolUseMetricValue>` | Output only. TrajectorySingleToolUse metric values. |
+
+### `GoogleCloudAiplatformV1beta1TrajectorySingleToolUseSpec` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `toolName` | string | Required. Spec for tool name to be checked for in the predicted trajectory. |
+
+### `GoogleCloudAiplatformV1beta1Transcription` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `finished` | boolean | Optional. The bool indicates the end of the transcription. |
+| `text` | string | Optional. Transcription text. |
+
+### `GoogleCloudAiplatformV1beta1TranslationConfig` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `echoTargetLanguage` | boolean | Optional. If `true`, the model will generate audio when the target language is spoken, essentially it will parrot the input. If `false`, we will not produce audio for the target language. |
+| `targetLanguageCode` | string | Required. The target language for translation. Supported values are BCP-47 language codes (e.g. "en", "es", "fr"). |
+
+### `GoogleCloudAiplatformV1beta1Trial` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `clientId` | string | Output only. The identifier of the client that originally requested this Trial. Each client is identified by a unique client_id. When a client asks for a suggestion, Vertex AI Vizier will assign it a Trial. The client should evaluate the Trial, complete it, and report back to Vertex AI Vizier. If suggestion is asked again by same client_id before the Trial is completed, the same Trial will be returned. Multiple clients with different client_ids can ask for suggestions simultaneously, each of them will get their own Trial. |
+| `customJob` | string | Output only. The CustomJob name linked to the Trial. It's set for a HyperparameterTuningJob's Trial. |
+| `endTime` | string (google-datetime) | Output only. Time when the Trial's status changed to `SUCCEEDED` or `INFEASIBLE`. |
+| `finalMeasurement` | GoogleCloudAiplatformV1beta1Measurement | Output only. The final measurement containing the objective value. |
+| `id` | string | Output only. The identifier of the Trial assigned by the service. |
+| `infeasibleReason` | string | Output only. A human readable string describing why the Trial is infeasible. This is set only if Trial state is `INFEASIBLE`. |
+| `measurements` | `array<GoogleCloudAiplatformV1beta1Measurement>` | Output only. A list of measurements that are strictly lexicographically ordered by their induced tuples (steps, elapsed_duration). These are used for early stopping computations. |
+| `name` | string | Output only. Resource name of the Trial assigned by the service. |
+| `parameters` | `array<GoogleCloudAiplatformV1beta1TrialParameter>` | Output only. The parameters of the Trial. |
+| `startTime` | string (google-datetime) | Output only. Time when the Trial was started. |
+| `state` | string enum | Output only. The detailed state of the Trial. Values: `STATE_UNSPECIFIED`, `REQUESTED`, `ACTIVE`, `STOPPING`, `SUCCEEDED`, `INFEASIBLE`. |
+| `webAccessUris` | `map<string, string>` | Output only. URIs for accessing interactive shells (https://cloud.google.com/vertex-ai/docs/training/monitor-debug-interactive-shell) (one URI for each training node). Only available if this trial is part of a HyperparameterTuningJob and the job's trial_job_spec.enable_web_access field is `true`. The keys are names of each node used for the trial; for example, `workerpool0-0` for the primary node, `workerpool1-0` for the first node in the second worker pool, and `workerpool1-1` for the second node in the second worker pool. The values are the URIs for each node's interactive shell. |
+
+### `GoogleCloudAiplatformV1beta1TrialContext` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `description` | string | A human-readable field which can store a description of this context. This will become part of the resulting Trial's description field. |
+| `parameters` | `array<GoogleCloudAiplatformV1beta1TrialParameter>` | If/when a Trial is generated or selected from this Context, its Parameters will match any parameters specified here. (I.e. if this context specifies parameter name:'a' int_value:3, then a resulting Trial will have int_value:3 for its parameter named 'a'.) Note that we first attempt to match existing REQUESTED Trials with contexts, and if there are no matches, we generate suggestions in the subspace defined by the parameters specified here. NOTE: a Context without any Parameters matches the entire feasible search space. |
+
+### `GoogleCloudAiplatformV1beta1TrialParameter` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `parameterId` | string | Output only. The ID of the parameter. The parameter should be defined in StudySpec's Parameters. |
+| `value` | any | Output only. The value of the parameter. `number_value` will be set if a parameter defined in StudySpec is in type 'INTEGER', 'DOUBLE' or 'DISCRETE'. `string_value` will be set if a parameter defined in StudySpec is in type 'CATEGORICAL'. |
+
+### `GoogleCloudAiplatformV1beta1TrustedParticipant` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `identifier` | string | Required. The participant's identity. For `AGENT`, the agent's SPIFFE ID without the `principal://` prefix, the same value as the agent's `effective_identity`. |
+| `participantType` | string enum | Required. The type of the participant. Values: `PARTICIPANT_TYPE_UNSPECIFIED`, `AGENT`. |
+
+### `GoogleCloudAiplatformV1beta1TunedModel` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `checkpoints` | `array<GoogleCloudAiplatformV1beta1TunedModelCheckpoint>` | Output only. The checkpoints associated with this TunedModel. This field is only populated for tuning jobs that enable intermediate checkpoints. |
+| `endpoint` | string | Output only. A resource name of an Endpoint. Format: `projects/{project}/locations/{location}/endpoints/{endpoint}`. |
+| `model` | string | Output only. The resource name of the TunedModel. Format: `projects/{project}/locations/{location}/models/{model}@{version_id}` When tuning from a base model, the version ID will be 1. For continuous tuning, if the provided tuned_model_display_name is set and different from parent model's display name, the tuned model will have a new parent model with version 1. Otherwise the version id will be incremented by 1 from the last version ID in the parent model. E.g., `projects/{project}/locations/{location}/models/{model}@{last_version_id + 1}` |
+
+### `GoogleCloudAiplatformV1beta1TunedModelCheckpoint` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `checkpointId` | string | The ID of the checkpoint. |
+| `endpoint` | string | The Endpoint resource name that the checkpoint is deployed to. Format: `projects/{project}/locations/{location}/endpoints/{endpoint}`. |
+| `epoch` | string (int64) | The epoch of the checkpoint. |
+| `step` | string (int64) | The step of the checkpoint. |
+
+### `GoogleCloudAiplatformV1beta1TunedModelRef` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `pipelineJob` | string | Support migration from tuning job list page, from bison model to gemini model. |
+| `tunedModel` | string | Support migration from model registry. |
+| `tuningJob` | string | Support migration from tuning job list page, from gemini-1.0-pro-002 to 1.5 and above. |
+
+### `GoogleCloudAiplatformV1beta1TuningDataStats` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `distillationDataStats` | GoogleCloudAiplatformV1beta1DistillationDataStats | Output only. Statistics for distillation prompt dataset. These statistics do not include the responses sampled from the teacher model. |
+| `preferenceOptimizationDataStats` | GoogleCloudAiplatformV1beta1PreferenceOptimizationDataStats | Output only. Statistics for preference optimization. |
+| `reinforcementTuningDataStats` | GoogleCloudAiplatformV1beta1DatasetStats | Output only. Statistics for reinforcement tuning. |
+| `supervisedTuningDataStats` | GoogleCloudAiplatformV1beta1SupervisedTuningDataStats | The SFT Tuning data stats. |
+
+### `GoogleCloudAiplatformV1beta1TuningJob` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `baseModel` | string | The base model that is being tuned. See Supported models (https://cloud.google.com/vertex-ai/generative-ai/docs/model-reference/tuning#supported_models). |
+| `createTime` | string (google-datetime) | Output only. Time when the TuningJob was created. |
+| `customBaseModel` | string | Optional. The user-provided path to custom model weights. Set this field to tune a custom model. The path must be a Cloud Storage directory that contains the model weights in .safetensors format along with associated model metadata files. If this field is set, the base_model field must still be set to indicate which base model the custom model is derived from. This feature is only available for open source models. |
+| `description` | string | Optional. The description of the TuningJob. |
+| `distillationSpec` | GoogleCloudAiplatformV1beta1DistillationSpec | Tuning Spec for Distillation. |
+| `encryptionSpec` | GoogleCloudAiplatformV1beta1EncryptionSpec | Customer-managed encryption key options for a TuningJob. If this is set, then all resources created by the TuningJob will be encrypted with the provided encryption key. |
+| `endTime` | string (google-datetime) | Output only. Time when the TuningJob entered any of the following JobStates: `JOB_STATE_SUCCEEDED`, `JOB_STATE_FAILED`, `JOB_STATE_CANCELLED`, `JOB_STATE_EXPIRED`. |
+| `error` | GoogleRpcStatus | Output only. Only populated when job's state is `JOB_STATE_FAILED` or `JOB_STATE_CANCELLED`. |
+| `evaluateDatasetRuns` | `array<GoogleCloudAiplatformV1beta1EvaluateDatasetRun>` | Output only. Evaluation runs for the Tuning Job. |
+| `experiment` | string | Output only. The Experiment associated with this TuningJob. |
+| `fullFineTuningSpec` | GoogleCloudAiplatformV1beta1FullFineTuningSpec | Tuning Spec for Full Fine Tuning. |
+| `gcsMetricsUri` | string | Output only. The Cloud Storage metrics URI associated with this TuningJob. |
+| `labels` | `map<string, string>` | Optional. The labels with user-defined metadata to organize TuningJob and generated resources such as Model and Endpoint. Label keys and values can be no longer than 64 characters (Unicode codepoints), can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. See https://goo.gl/xmQnxf for more information and examples of labels. |
+| `name` | string | Output only. Identifier. Resource name of a TuningJob. Format: `projects/{project}/locations/{location}/tuningJobs/{tuning_job}` |
+| `outputUri` | string | Optional. Cloud Storage path to the directory where tuning job outputs are written to. This field is only available and required for open source models. |
+| `partnerModelTuningSpec` | GoogleCloudAiplatformV1beta1PartnerModelTuningSpec | Tuning Spec for open sourced and third party Partner models. |
+| `pipelineJob` | string | Output only. The resource name of the PipelineJob associated with the TuningJob. Format: `projects/{project}/locations/{location}/pipelineJobs/{pipeline_job}`. Deprecated (`deprecated: true` in the Discovery document; see Notes). |
+| `preTunedModel` | GoogleCloudAiplatformV1beta1PreTunedModel | The pre-tuned model for continuous tuning. |
+| `preferenceOptimizationSpec` | GoogleCloudAiplatformV1beta1PreferenceOptimizationSpec | Tuning Spec for Preference Optimization. |
+| `reinforcementTuningSpec` | GoogleCloudAiplatformV1beta1ReinforcementTuningSpec | Tuning Spec for Reinforcement Tuning. |
+| `satisfiesPzi` | boolean | Output only. Reserved for future use. |
+| `satisfiesPzs` | boolean | Output only. Reserved for future use. |
+| `serviceAccount` | string | The service account that the tuningJob workload runs as. If not specified, the Vertex AI Secure Fine-Tuned Service Agent in the project will be used. See https://cloud.google.com/iam/docs/service-agents#vertex-ai-secure-fine-tuning-service-agent Users starting the pipeline must have the `iam.serviceAccounts.actAs` permission on this service account. |
+| `startTime` | string (google-datetime) | Output only. Time when the TuningJob for the first time entered the `JOB_STATE_RUNNING` state. |
+| `state` | string enum | Output only. The detailed state of the job. Values: `JOB_STATE_UNSPECIFIED`, `JOB_STATE_QUEUED`, `JOB_STATE_PENDING`, `JOB_STATE_RUNNING`, `JOB_STATE_SUCCEEDED`, `JOB_STATE_FAILED`, `JOB_STATE_CANCELLING`, `JOB_STATE_CANCELLED`, `JOB_STATE_PAUSED`, `JOB_STATE_EXPIRED`, `JOB_STATE_UPDATING`, `JOB_STATE_PARTIALLY_SUCCEEDED`. |
+| `supervisedTuningSpec` | GoogleCloudAiplatformV1beta1SupervisedTuningSpec | Tuning Spec for Supervised Fine Tuning. |
+| `tunedModel` | GoogleCloudAiplatformV1beta1TunedModel | Output only. The tuned model resources associated with this TuningJob. |
+| `tunedModelDisplayName` | string | Optional. The display name of the TunedModel. The name can be up to 128 characters long and can consist of any UTF-8 characters. For continuous tuning, tuned_model_display_name will by default use the same display name as the pre-tuned model. If a new display name is provided, the tuning job will create a new model instead of a new version. |
+| `tuningDataStats` | GoogleCloudAiplatformV1beta1TuningDataStats | Output only. The tuning data statistics associated with this TuningJob. |
+| `tuningJobMetadata` | GoogleCloudAiplatformV1beta1TuningJobMetadata | Output only. Tuning Job metadata. |
+| `tuningJobState` | string enum | Output only. The detail state of the tuning job (while the overall `JobState` is running). Values: `TUNING_JOB_STATE_UNSPECIFIED`, `TUNING_JOB_STATE_WAITING_FOR_QUOTA`, `TUNING_JOB_STATE_PROCESSING_DATASET`, `TUNING_JOB_STATE_WAITING_FOR_CAPACITY`, `TUNING_JOB_STATE_TUNING`, `TUNING_JOB_STATE_POST_PROCESSING`. |
+| `updateTime` | string (google-datetime) | Output only. Time when the TuningJob was most recently updated. |
+| `veoLoraTuningSpec` | GoogleCloudAiplatformV1beta1VeoLoraTuningSpec | Tuning Spec for Veo LoRA Tuning. |
+| `veoTuningSpec` | GoogleCloudAiplatformV1beta1VeoTuningSpec | Tuning Spec for Veo Tuning. |
+
+### `GoogleCloudAiplatformV1beta1TuningJobMetadata` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `completedEpochCount` | string (int64) | Output only. The number of epochs that have been completed. |
+| `completedStepCount` | string (int64) | Output only. The number of steps that have been completed. Set for Multi-Step RL. |
+
+### `GoogleCloudAiplatformV1beta1UndeployIndexOperationMetadata` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `genericMetadata` | GoogleCloudAiplatformV1beta1GenericOperationMetadata | The operation generic information. |
+
+### `GoogleCloudAiplatformV1beta1UndeployIndexRequest` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `deployedIndexId` | string | Required. The ID of the DeployedIndex to be undeployed from the IndexEndpoint. |
 
 ### `GoogleCloudAiplatformV1beta1UndeployModelOperationMetadata` fields
 
@@ -870,10 +1132,10 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `error` | string | Output only. Deprecated: Use error_status instead. In case of an error, this field will be populated with a detailed error message to help with debugging. REST JSON field name: `errorStatus` (`error_status` in the description). |
+| `error` | string | Output only. Deprecated: Use error_status instead. In case of an error, this field will be populated with a detailed error message to help with debugging. REST JSON field name of the replacement (a separate field with its own type; see its row): `errorStatus` (`error_status` in the description). |
 | `errorStatus` | GoogleRpcStatus | Output only. In case of an error, this field will be populated with a detailed error message for overall rewards to help with debugging. |
 | `overallReward` | number (float) | Output only. The overall weighted reward. For a CompositeReinforcementTuningRewardConfig, this is the weighted average of all rewards. For a SingleReinforcementTuningRewardConfig, this will be the value of the single reward. |
-| `rewardDetails` | `map<string, number (float)>` | Output only. Deprecated: Use reward_info_details instead. A map from reward name to the calculated reward for the reward function. This field will only be populated when a CompositeReinforcementTuningRewardConfig is provided in the request. It will not be set for a SingleReinforcementTuningRewardConfig. REST JSON field name: `rewardInfoDetails` (`reward_info_details` in the description). |
+| `rewardDetails` | `map<string, number (float)>` | Output only. Deprecated: Use reward_info_details instead. A map from reward name to the calculated reward for the reward function. This field will only be populated when a CompositeReinforcementTuningRewardConfig is provided in the request. It will not be set for a SingleReinforcementTuningRewardConfig. REST JSON field name of the replacement (a separate field with its own type; see its row): `rewardInfoDetails` (`reward_info_details` in the description). |
 | `rewardInfoDetails` | `map<string, GoogleCloudAiplatformV1beta1ReinforcementTuningRewardInfo>` | A map from reward name to reward info. |
 
 ### `GoogleCloudAiplatformV1beta1Value` fields
@@ -891,7 +1153,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `adapterSize` | string enum | Optional. The adapter size for LoRA tuning. Values: `ADAPTER_SIZE_UNSPECIFIED`, `ADAPTER_SIZE_EIGHT`, `ADAPTER_SIZE_SIXTEEN`, `ADAPTER_SIZE_THIRTY_TWO`. |
 | `epochCount` | string (int64) | Optional. Number of complete passes the model makes over the entire training dataset during training. |
 | `learningRateMultiplier` | number (double) | Optional. Multiplier for adjusting the default learning rate. |
-| `tuningSpeed` | string enum | The speed of the tuning job. Only supported for Veo 3.0 models. Values: `TUNING_SPEED_UNSPECIFIED`, `REGULAR`, `FAST`. |
+| `tuningSpeed` | string enum | The speed of the tuning job. Only supported for Veo 3.0 models. Values: `TUNING_SPEED_UNSPECIFIED`, `REGULAR`, `FAST`. `TUNING_SPEED_UNSPECIFIED` defaults to `FAST`. |
 | `tuningTask` | string enum | The tuning task for Veo. Values: `TUNING_TASK_UNSPECIFIED`, `TUNING_TASK_I2V`, `TUNING_TASK_T2V`, `TUNING_TASK_R2V`. |
 | `veoDataMixtureRatio` | number (double) | Optional. The ratio of Google internal dataset to use in the training mixture, in range of `[0, 1)`. If `0.2`, it means 20% of Google internal dataset and 80% of user dataset will be used for training. If not set, the default value is 0.1. |
 
@@ -962,7 +1224,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `ragCorpora` | `array<string>` | Optional. Deprecated. Please use rag_resources instead. REST JSON field name: `ragResources` (`rag_resources` in the description). |
+| `ragCorpora` | `array<string>` | Optional. Deprecated. Please use rag_resources instead. REST JSON field name of the replacement (a separate field with its own type; see its row): `ragResources` (`rag_resources` in the description). |
 | `ragResources` | `array<GoogleCloudAiplatformV1beta1VertexRagStoreRagResource>` | Optional. The representation of the rag source. It can be used to specify corpus only or ragfiles. Currently only support one corpus or multiple files from one corpus. In the future we may open up multiple corpora support. |
 | `ragRetrievalConfig` | GoogleCloudAiplatformV1beta1RagRetrievalConfig | Optional. The retrieval config for the Rag query. |
 | `similarityTopK` | integer (int32) | Optional. Number of top k results to return from the selected corpora. Deprecated (`deprecated: true` in the Discovery document; see Notes). |
@@ -1106,7 +1368,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `displayName` | string | The friendly name for this location, typically a nearby city name. For example, "Tokyo". |
 | `labels` | `map<string, string>` | Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} |
 | `locationId` | string | The canonical id for this location. For example: `"us-east1"`. |
-| `metadata` | `map<string, any>` | Service-specific metadata. For example the available capacity at the given location. |
+| `metadata` | `map<string, any>` | Service-specific metadata. For example the available capacity at the given location. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 | `name` | string | Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` |
 
 ### `GoogleIamV1Binding` fields
@@ -1189,16 +1451,16 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `done` | boolean | If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. |
 | `error` | GoogleRpcStatus | The error result of the operation in case of failure or cancellation. |
-| `metadata` | `map<string, any>` | Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. |
+| `metadata` | `map<string, any>` | Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 | `name` | string | The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. |
-| `response` | `map<string, any>` | The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. |
+| `response` | `map<string, any>` | The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 
 ### `GoogleRpcStatus` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `code` | integer (int32) | The status code, which should be an enum value of google.rpc.Code. |
-| `details` | `array<map<string, any>>` | A list of messages that carry the error details. There is a common set of message types for APIs to use. |
+| `details` | `array<map<string, any>>` | A list of messages that carry the error details. There is a common set of message types for APIs to use. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 | `message` | string | A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. |
 
 ### `GoogleTypeColor` fields
@@ -1251,14 +1513,18 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1.json, v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1.json, v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Adapted from the Discovery document: the JSON and YAML examples of the `Policy` description grant `roles/resourcemanager.organizationAdmin` to `domain:google.com`, a real domain; this page writes that member as `domain:example.com`, a domain reserved for examples (RFC 2606). The examples show the policy format only: do not apply them as they are, and grant each principal only the narrowest role it needs on the target resource.
 - Corrected from the Discovery document: the JSON example in the `Policy` description (the `google.iam.v1` text shared by the IAM methods) has a trailing comma after the `condition.expression` value (`"expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } }`), which is not valid JSON; the same comma is in the proto comment. This page shows the example as a JSON block without that comma. The Discovery text of the YAML example has lost its line breaks and indentation, so the YAML block is taken from the proto comment (`google/iam/v1/policy.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/iam/v1/policy.proto, commit `5ce0245`, retrieved 2026-11-21).
 - Corrected from the Discovery document: the `TestIamPermissionsResponse.permissions` description reads "A subset of `TestPermissionsRequest.permissions` that the caller is allowed."; the same text is in the `google.iam.v1` proto, where the request message of `TestIamPermissions` is `TestIamPermissionsRequest` (`google/iam/v1/iam_policy.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/iam/v1/iam_policy.proto, commit `5ce0245`, retrieved 2026-11-21).
+- A field marked `google.protobuf.Any` is `map<string, any>` in the Discovery document, whose definition says "Contains field @type with type URL". The protobuf JSON mapping (https://protobuf.dev/programming-guides/json/) writes it as an object with `@type` and the fields of the embedded message; a message with a special JSON form (such as `Duration`) goes in a `value` field next to `@type`.
+- A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
+- Deprecated: `GoogleCloudAiplatformV1beta1TuningJob.pipelineJob` (v1beta1) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudAiplatformV1beta1UploadRagFileConfig.ragFileChunkingConfig` (v1beta1) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudAiplatformV1beta1UploadRagFileConfig.ragFileMetadataConfig` (v1beta1) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Not in use."
-- Deprecated: `GoogleCloudAiplatformV1beta1ValidateReinforcementTuningRewardResponse.error` (v1beta1) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use error_status instead." REST JSON field name: `errorStatus` (`error_status` in the description).
-- Deprecated: `GoogleCloudAiplatformV1beta1ValidateReinforcementTuningRewardResponse.rewardDetails` (v1beta1) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use reward_info_details instead." REST JSON field name: `rewardInfoDetails` (`reward_info_details` in the description).
-- Deprecated: `GoogleCloudAiplatformV1beta1VertexRagStore.ragCorpora` (v1beta1) (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Please use rag_resources instead." REST JSON field name: `ragResources` (`rag_resources` in the description).
+- Deprecated: `GoogleCloudAiplatformV1beta1ValidateReinforcementTuningRewardResponse.error` (v1beta1) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use error_status instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `errorStatus` (`error_status` in the description).
+- Deprecated: `GoogleCloudAiplatformV1beta1ValidateReinforcementTuningRewardResponse.rewardDetails` (v1beta1) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use reward_info_details instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `rewardInfoDetails` (`reward_info_details` in the description).
+- Deprecated: `GoogleCloudAiplatformV1beta1VertexRagStore.ragCorpora` (v1beta1) (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Please use rag_resources instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `ragResources` (`rag_resources` in the description).
 - Deprecated: `GoogleCloudAiplatformV1beta1VertexRagStore.similarityTopK` (v1beta1) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudAiplatformV1beta1VertexRagStore.vectorDistanceThreshold` (v1beta1) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Source: https://aiplatform.googleapis.com/$discovery/rest?version=v1, https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)

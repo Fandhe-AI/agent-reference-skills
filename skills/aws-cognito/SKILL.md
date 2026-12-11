@@ -1,21 +1,22 @@
 ---
 name: aws-cognito
 description: >
-  AWS (Amazon Web Services) の Amazon Cognito の operation・データ型・エラー型・IAM アクション。cognito-identity-provider (user pools: AdminInitiateAuth・AdminCreateUser・ConfirmSignUp・CreateUserPool・SignUp、型 UserPoolType・UserPoolClientType・UserType・AuthenticationResultType・ChallengeNameType・NotAuthorizedException)・cognito-identity (identity pools: GetId・GetCredentialsForIdentity、cognito-identity: IAM)・cognito-sync
+  AWS (Amazon Web Services) の Amazon Cognito の operation・データ型・エラー型・IAM アクション。cognito-identity-provider(user pools: AdminInitiateAuth・AdminCreateUser・ConfirmSignUp・CreateUserPool・SignUp、型UserPoolType・UserPoolClientType・UserType・AuthenticationResultType・ChallengeNameType・NotAuthorizedException)・cognito-identity(identity pools: GetId・GetCredentialsForIdentity、cognito-identity: IAM)・cognito-sync・SAML
 user-invocable: false
 ---
 
 # aws-cognito
 
-AWS (Amazon Web Services) の Amazon Cognito 系スキル。**現時点で収録しているのは `cognito-identity-provider`（user pools）・`cognito-identity`（identity pools）・`cognito-sync` の operation とデータ型、および `cognito-idp:`・`cognito-identity:`・`cognito-sync:` の IAM アクション**。
+AWS (Amazon Web Services) の Amazon Cognito 系スキル。**現時点で収録しているのは `cognito-identity-provider`（user pools）・`cognito-identity`（identity pools）・`cognito-sync` の operation とデータ型、`cognito-idp:`・`cognito-identity:`・`cognito-sync:` の IAM アクション、および Developer Guide の手書きガイドの一部**。
 
 - 収録済み: `cognito-identity-provider` の全 operation（`operations-1.md`〜`operations-4.md`、part 1/4〜4/4）とデータ型・エラー型（`shapes-1.md`・`shapes-2.md`、Smithy モデル由来）。各 operation に HTTP の要求行・CLI 名・boto3 メソッド名・対応する IAM アクションの行がある
 - 収録済み: `cognito-identity`（Amazon Cognito Identity = identity pools / Federated Identities）の全 operation（`operations-1.md`）とデータ型（`shapes-1.md`）
 - 収録済み: `cognito-sync`（Amazon Cognito Sync）の全 operation（`operations-1.md`）とデータ型（`shapes-1.md`）
 - 収録済み: IAM アクション（`references/iam-actions/cognito-idp.md`〔Amazon Cognito User Pools〕・`cognito-identity.md`・`cognito-sync.md`）
-- 未収録（今後追加）: Amazon Cognito Developer Guide の手書きガイド
+- 収録済み: Developer Guide の手書きガイド（概要、Getting started、設計、サインイン画面、認証、feature plan）
+- 未収録（今後追加）: Developer Guide の残りのカテゴリ
 
-参照本文は英語（Smithy モデル・Service Authorization Reference からの生成物）。
+参照本文は英語（Smithy モデル・Service Authorization Reference からの生成物、および Developer Guide の Markdown twin の転記）。
 
 ## ディレクトリ構成
 
@@ -24,6 +25,12 @@ skills/aws-cognito/
   SKILL.md
   LICENSE.md                      # ライセンス・帰属表示（CC BY-SA 4.0 / MIT-0 / Apache-2.0）
   references/
+    what-is-amazon-cognito/       # 手書きガイド（各 README.md + ページ）
+    getting-started/
+    planning-your-design/
+    setting-up-your-sign-in-surface/
+    authenticating-users/
+    user-pool-feature-plans/
     api/                          # 機械生成: api-models-aws の Smithy モデル
       README.md
       cognito-identity-provider/
@@ -65,15 +72,22 @@ skills/aws-cognito/
 - operation → 同 README で名前を探して `operations-1.md`〜`operations-4.md` を開く。operation 名の見出しで引ける
 - identity pools（`cognito-identity`）・Cognito Sync（`cognito-sync`）→ 各 `README.md` から `operations-1.md` / `shapes-1.md` へ
 - IAM アクション・リソース型・condition key → `references/iam-actions/README.md` からプレフィックスごとに `cognito-idp.md` / `cognito-identity.md` / `cognito-sync.md` へ
+- 手書きガイド → 各カテゴリの README.md から。次の見出しは別ページに統合済み（独立ページを持たない）: "Getting started with AWS" → `what-is-amazon-cognito.md`、"Getting started with Amazon Cognito" → `get-started-first-sign-in.md`、"Planning your Amazon Cognito design"・"Common Amazon Cognito scenarios" → `cognito-authentication-approach.md`、"Setting up your sign-in surface"・"Migrating from the classic hosted UI to managed login" → `cognito-user-pools-managed-login.md`、"Turning off features to change feature plans" → `cognito-sign-in-feature-plans.md`
 
 ## タスク → カテゴリ マッピング
 
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
 | 収録済みのモデルから目的のものを探したい | api | [references/api/README.md](references/api/README.md) |
-| user pool の operation（ユーザー管理 `AdminCreateUser`、サインイン `AdminInitiateAuth`、サインアップ確認 `ConfirmSignUp`、user pool 作成 `CreateUserPool`、パスワードリセット `ForgotPassword`、サインアップ `SignUp`、ユーザー一覧 `ListUsers`、トークン取り消し `RevokeToken` 等）と、app client・ユーザー・認証結果・チャレンジ・認証フローのデータ型、エラー型（構造体・列挙型）を知りたい | api (cognito-identity-provider) | [references/api/cognito-identity-provider/README.md](references/api/cognito-identity-provider/README.md) |
+| user pool の operation（`AdminCreateUser`・`AdminInitiateAuth`・`ConfirmSignUp`・`CreateUserPool`・`ForgotPassword`・`SignUp`・`ListUsers`・`RevokeToken` 等）と、app client・ユーザー・認証結果・チャレンジ・認証フローのデータ型、エラー型（構造体・列挙型）を知りたい | api (cognito-identity-provider) | [references/api/cognito-identity-provider/README.md](references/api/cognito-identity-provider/README.md) |
 | identity pools（Federated Identities）の operation（`GetId`・`GetCredentialsForIdentity`・`GetOpenIdToken`・`SetIdentityPoolRoles` 等）とデータ型 | api (cognito-identity) | [references/api/cognito-identity/README.md](references/api/cognito-identity/README.md) |
 | Cognito Sync の operation（`ListRecords`・`UpdateRecords`・`BulkPublish` 等）とデータ型 | api (cognito-sync) | [references/api/cognito-sync/README.md](references/api/cognito-sync/README.md) |
+| Amazon Cognito の概要（user pools と identity pools の違い・機能比較）、AWS アカウントの準備、用語（app client・managed login・feature plan 等） | what-is-amazon-cognito | [references/what-is-amazon-cognito/README.md](references/what-is-amazon-cognito/README.md) |
+| コンソールで user pool とアプリを作る、React / Android のサンプル、社会 IdP（Google・Facebook・Apple 等）や SAML 2.0 IdP の追加、最初のサインインの流れ | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
+| 認証方式（managed login・user pools API・外部 IdP）の選択、代表的なシナリオ、複数テナント設計の導線 | planning-your-design | [references/planning-your-design/README.md](references/planning-your-design/README.md) |
+| managed login・classic hosted UI、user pool domain（prefix domain・custom domain）、ブランディングエディタ、classic からの移行 | setting-up-your-sign-in-surface | [references/setting-up-your-sign-in-surface/README.md](references/setting-up-your-sign-in-surface/README.md) |
+| user pool での認証の全体像（サインイン・フェデレーション・M2M・app client） | authenticating-users | [references/authenticating-users/README.md](references/authenticating-users/README.md) |
+| feature plan（Lite / Essentials / Plus）の比較・選択（`UserPoolTier`）、プラン変更時に無効化する機能 | user-pool-feature-plans | [references/user-pool-feature-plans/README.md](references/user-pool-feature-plans/README.md) |
 | `cognito-idp:`・`cognito-identity:`・`cognito-sync:` の IAM アクション・リソース型・condition key と operation の対応 | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
 
 ## 他スキルとの使い分け
@@ -91,15 +105,15 @@ skills/aws-cognito/
 - operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_cognito-idp.html`・`list_cognito-identity.html`・`list_cognito-sync.html`。`references/iam-actions/` の 3 ページの出典）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `cognito-idp` / `cognito-identity` / `cognito-sync` の `service-2.json` から `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `cognito-idp` / `cognito-identity` / `cognito-sync` ページに載るコマンドのみ
-- 手書きガイド（Amazon Cognito Developer Guide）由来の内容は未収録
+- 手書きガイド: Amazon Cognito Developer Guide（`https://docs.aws.amazon.com/cognito/latest/developerguide/`）の Markdown twin、取得 2026-12-11、ガイドの Document history の最新 2026-11-10（CC BY-SA 4.0、コードは MIT-0）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
-- AWS ドキュメントの本文由来の内容は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する（現在の収録ページでは `references/api/` の `IAM actions` 行と `references/iam-actions/` が該当）
-- AWS ドキュメントのコードは MIT-0（現在の収録ページに AWS ドキュメント由来のポリシー例・コード例は無い。`references/iam-actions/` の 3 ページ（`cognito-idp.md`・`cognito-identity.md`・`cognito-sync.md`）の Notes にも No policy example と記載。ページ中の JSON は Smithy モデルの `smithy.api#examples`）
+- AWS ドキュメントの本文由来の内容は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する（現在の収録ページでは `references/api/` の `IAM actions` 行、`references/iam-actions/`、および手書きガイドが該当）
+- AWS ドキュメントのコードは MIT-0（手書きガイドのコード例・IAM ポリシー例が該当。`references/iam-actions/` の 3 ページ（`cognito-idp.md`・`cognito-identity.md`・`cognito-sync.md`）の Notes には No policy example と記載。`references/api/` 中の JSON は Smithy モデルの `smithy.api#examples`）
 - Smithy モデル由来の `references/api/`（`smithy.api#examples` の例を含む）と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 
-改変内容: 抜粋、トピック単位のページへの再構成、`Snippet taken from` による転記、Markdown 表への変換（Smithy JSON AST の変換、`smithy.api#documentation` の HTML の Markdown 化を含む）。
+改変内容: 抜粋、トピック単位のページへの再構成、`Snippet taken from` による転記、Markdown 表への変換（Smithy JSON AST の変換、`smithy.api#documentation` の HTML の Markdown 化を含む）、手書きガイドでの短いページの統合・定義リストの表化・自ページ内リンクの絶対 URL 化・タブの小節化・callout の GitHub alert 化・見出し階層の調整・破壊的な例の省略（各ページの `## Notes` に記載）。
 
 本スキルは Amazon Web Services, Inc. またはその関連会社による承認・推奨を受けていない（AWS does not endorse this skill）。
