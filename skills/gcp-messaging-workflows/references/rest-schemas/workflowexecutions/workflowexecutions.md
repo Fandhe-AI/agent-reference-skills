@@ -1,5 +1,7 @@
 ---
-source: https://workflowexecutions.googleapis.com/$discovery/rest?version=v1
+source:
+  - https://workflowexecutions.googleapis.com/$discovery/rest?version=v1
+  - https://workflowexecutions.googleapis.com/$discovery/rest?version=v1beta
 ---
 
 # Workflow Executions API message schemas (workflowexecutions)
@@ -13,32 +15,162 @@ Message types referenced by the methods listed under `references/rest/workflowex
 - An instance of a Callback created by an execution.
 - Version: v1
 
-| Field | Type | Description |
-|---|---|---|
-| `availablePayloads` | array<string> | Output only. The payloads received by the callback that have not been processed by a waiting execution step. |
-| `method` | string | Output only. The method accepted by the callback. For example: GET, POST, PUT. |
-| `name` | string | Output only. The resource name of the callback. Format: projects/{project}/locations/{location}/workflows/{workflow}/executions/{execution}/callback/{callback} |
-| `waiters` | string (int64) | Output only. Number of execution steps waiting on this callback. |
-
 ### `CancelExecutionRequest`
 
 - Request for the CancelExecution method.
-- Version: v1
+- Version: v1 (same fields in v1beta)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `DeleteExecutionHistoryRequest`
 
 - Request for the DeleteExecutionHistory method.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `Empty`
 
 - A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); }
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `Error`
 
 - Error describes why the execution was abnormally terminated.
+- Version: v1 (same fields in v1beta)
+
+### `Exception`
+
+- Exception describes why the step entry failed.
 - Version: v1
+
+### `Execution`
+
+- A running instance of a Workflow.
+- Version: v1
+
+### `Execution` (v1beta)
+
+- A running instance of a Workflow.
+- Version: v1beta
+
+### `ExportDataResponse`
+
+- Response for the ExportData method.
+- Version: v1
+
+### `ListCallbacksResponse`
+
+- RPC response object for the ListCallbacks method.
+- Version: v1
+
+### `ListExecutionsResponse`
+
+- Response for the ListExecutions method.
+- Version: v1 (same fields in v1beta)
+
+### `ListStepEntriesResponse`
+
+- Response message for ExecutionHistory.ListStepEntries.
+- Version: v1
+
+### `NavigationInfo`
+
+- NavigationInfo describes what steps if any come before or after this step, or what steps are parents or children of this step.
+- Version: v1
+
+### `Position`
+
+- Position contains source position information about the stack trace element such as line number, column number and length of the code block in bytes.
+- Version: v1 (same fields in v1beta)
+
+### `PubsubMessage`
+
+- A message that is published by publishers and consumed by subscribers. The message must contain either a non-empty data field or at least one attribute. Note that client libraries represent this object differently depending on the language. See the corresponding client library documentation (https://cloud.google.com/pubsub/docs/reference/libraries) for more information. See \[quotas and limits\]( https://cloud.google.com/pubsub/quotas) for more information about message limits.
+- Version: v1
+
+### `StackTrace`
+
+- A collection of stack elements (frames) where an error occurred.
+- Version: v1 (same fields in v1beta)
+
+### `StackTraceElement`
+
+- A single stack element (frame) where an error occurred.
+- Version: v1 (same fields in v1beta)
+
+### `StateError`
+
+- Describes an error related to the current state of the Execution resource.
+- Version: v1
+
+### `Status`
+
+- Represents the current status of this execution.
+- Version: v1 (same fields in v1beta)
+
+### `Step`
+
+- Represents a step of the workflow this execution is running.
+- Version: v1 (same fields in v1beta)
+
+### `StepEntry`
+
+- An StepEntry contains debugging information for a step transition in a workflow execution.
+- Version: v1
+
+### `StepEntryMetadata`
+
+- StepEntryMetadata contains metadata information about this step.
+- Version: v1
+
+### `TriggerPubsubExecutionRequest`
+
+- Request for the TriggerPubsubExecution method.
+- Version: v1
+
+### `VariableData`
+
+- VariableData contains the variable data for this step.
+- Version: v1
+
+### Shape of `Callback`
+
+Generated from the Discovery schema (not in the official docs); values show each field type:
+
+```json
+{
+  "availablePayloads": "array<string>",
+  "method": "string",
+  "name": "string",
+  "waiters": "string (int64)"
+}
+```
+
+### Example `Callback` value
+
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
+
+```json
+{
+  "availablePayloads": [],
+  "method": "",
+  "name": "",
+  "waiters": "0"
+}
+```
+
+## Options / Props
+
+### `Callback` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `availablePayloads` | `array<string>` | Output only. The payloads received by the callback that have not been processed by a waiting execution step. |
+| `method` | string | Output only. The method accepted by the callback. For example: GET, POST, PUT. |
+| `name` | string | Output only. The resource name of the callback. Format: projects/{project}/locations/{location}/workflows/{workflow}/executions/{execution}/callback/{callback} |
+| `waiters` | string (int64) | Output only. Number of execution steps waiting on this callback. |
+
+### `Error` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -46,19 +178,13 @@ Message types referenced by the methods listed under `references/rest/workflowex
 | `payload` | string | Error message and data returned represented as a JSON string. |
 | `stackTrace` | StackTrace | Stack trace with detailed information of where error was generated. |
 
-### `Exception`
-
-- Exception describes why the step entry failed.
-- Version: v1
+### `Exception` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `payload` | string | Error message represented as a JSON string. |
 
-### `Execution`
-
-- A running instance of a Workflow.
-- Version: v1
+### `Execution` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -70,7 +196,7 @@ Message types referenced by the methods listed under `references/rest/workflowex
 | `endTime` | string (google-datetime) | Output only. Marks the end of execution, successful or not. |
 | `error` | Error | Output only. The error which caused the execution to finish prematurely. The value is only present if the execution's state is `FAILED` or `CANCELLED`. |
 | `executionHistoryLevel` | string enum | Optional. Describes the execution history level to apply to this execution. If not specified, the execution history level is determined by its workflow's execution history level. If the levels are different, the executionHistoryLevel overrides the workflow's execution history level for this execution. Values: `EXECUTION_HISTORY_LEVEL_UNSPECIFIED`, `EXECUTION_HISTORY_BASIC`, `EXECUTION_HISTORY_DETAILED`. |
-| `labels` | object | Labels associated with this execution. Labels can contain at most 64 entries. Keys and values can be no longer than 63 characters and can only contain lowercase letters, numeric characters, underscores, and dashes. Label keys must start with a letter. International characters are allowed. By default, labels are inherited from the workflow but are overridden by any labels associated with the execution. |
+| `labels` | `map<string, string>` | Labels associated with this execution. Labels can contain at most 64 entries. Keys and values can be no longer than 63 characters and can only contain lowercase letters, numeric characters, underscores, and dashes. Label keys must start with a letter. International characters are allowed. By default, labels are inherited from the workflow but are overridden by any labels associated with the execution. |
 | `name` | string | Output only. The resource name of the execution. Format: projects/{project}/locations/{location}/workflows/{workflow}/executions/{execution} |
 | `result` | string | Output only. Output of the execution represented as a JSON string. The value can only be present if the execution's state is `SUCCEEDED`. |
 | `startTime` | string (google-datetime) | Output only. Marks the beginning of execution. Note that this will be the same as `createTime` for executions that start immediately. |
@@ -79,10 +205,7 @@ Message types referenced by the methods listed under `references/rest/workflowex
 | `status` | Status | Output only. Status tracks the current steps and progress data of this execution. |
 | `workflowRevisionId` | string | Output only. Revision of the workflow this execution is using. |
 
-### `Execution` (v1beta)
-
-- A running instance of a Workflow.
-- Version: v1beta
+### `Execution` (v1beta) fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -97,62 +220,44 @@ Message types referenced by the methods listed under `references/rest/workflowex
 | `status` | Status | Output only. Status tracks the current steps and progress data of this execution. |
 | `workflowRevisionId` | string | Output only. Revision of the workflow this execution is using. |
 
-### `ExportDataResponse`
-
-- Response for the ExportData method.
-- Version: v1
+### `ExportDataResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `data` | string | The JSON string with customer data and metadata for an execution with the given name |
 
-### `ListCallbacksResponse`
-
-- RPC response object for the ListCallbacks method.
-- Version: v1
+### `ListCallbacksResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `callbacks` | array<Callback> | The callbacks which match the request. |
-| `nextPageToken` | string | A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. |
+| `callbacks` | `array<Callback>` | The callbacks which match the request. |
+| `nextPageToken` | string | A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
-### `ListExecutionsResponse`
-
-- Response for the ListExecutions method.
-- Version: v1
+### `ListExecutionsResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `executions` | array<Execution> | The executions which match the request. |
-| `nextPageToken` | string | A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. |
+| `executions` | `array<Execution>` (definitions by version: [`Execution` (v1)](#execution), [`Execution` (v1beta)](#execution-v1beta)) | The executions which match the request. |
+| `nextPageToken` | string | A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
-### `ListStepEntriesResponse`
-
-- Response message for ExecutionHistory.ListStepEntries.
-- Version: v1
+### `ListStepEntriesResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `nextPageToken` | string | A token to retrieve next page of results. Pass this value in the ListStepEntriesRequest.page_token field in the subsequent call to `ListStepEntries` method to retrieve the next page of results. |
-| `stepEntries` | array<StepEntry> | The list of entries. |
+| `nextPageToken` | string | A token to retrieve next page of results. Pass this value in the ListStepEntriesRequest.page_token field in the subsequent call to `ListStepEntries` method to retrieve the next page of results. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
+| `stepEntries` | `array<StepEntry>` | The list of entries. |
 | `totalSize` | integer (int32) | Indicates the total number of StepEntries that matched the request filter. For running executions, this number shows the number of StepEntries that are executed thus far. |
 
-### `NavigationInfo`
-
-- NavigationInfo describes what steps if any come before or after this step, or what steps are parents or children of this step.
-- Version: v1
+### `NavigationInfo` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `children` | array<string> | Step entries that can be reached by "stepping into" e.g. a subworkflow call. |
+| `children` | `array<string (int64)>` | Step entries that can be reached by "stepping into" e.g. a subworkflow call. |
 | `next` | string (int64) | The index of the next step in the current workflow, if any. |
 | `parent` | string (int64) | The step entry, if any, that can be reached by "stepping out" of the current workflow being executed. |
 | `previous` | string (int64) | The index of the previous step in the current workflow, if any. |
 
-### `Position`
-
-- Position contains source position information about the stack trace element such as line number, column number and length of the code block in bytes.
-- Version: v1
+### `Position` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -160,32 +265,23 @@ Message types referenced by the methods listed under `references/rest/workflowex
 | `length` | string (int64) | The number of bytes of source code making up this stack trace element. |
 | `line` | string (int64) | The source code line number the current instruction was generated from. |
 
-### `PubsubMessage`
-
-- A message that is published by publishers and consumed by subscribers. The message must contain either a non-empty data field or at least one attribute. Note that client libraries represent this object differently depending on the language. See the corresponding client library documentation (https://cloud.google.com/pubsub/docs/reference/libraries) for more information. See \[quotas and limits\]( https://cloud.google.com/pubsub/quotas) for more information about message limits.
-- Version: v1
+### `PubsubMessage` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `attributes` | object | Optional. Attributes for this message. If this field is empty, the message must contain non-empty data. This can be used to filter messages on the subscription. |
+| `attributes` | `map<string, string>` | Optional. Attributes for this message. If this field is empty, the message must contain non-empty data. This can be used to filter messages on the subscription. |
 | `data` | string (byte) | Optional. The message data field. If this field is empty, the message must contain at least one attribute. |
 | `messageId` | string | ID of this message, assigned by the server when the message is published. Guaranteed to be unique within the topic. This value may be read by a subscriber that receives a `PubsubMessage` via a `Pull` call or a push delivery. It must not be populated by the publisher in a `Publish` call. |
 | `orderingKey` | string | Optional. If non-empty, identifies related messages for which publish order should be respected. If a `Subscription` has `enable_message_ordering` set to `true`, messages published with the same non-empty `ordering_key` value will be delivered to subscribers in the order in which they are received by the Pub/Sub system. All `PubsubMessage`s published in a given `PublishRequest` must specify the same `ordering_key` value. For more information, see ordering messages (https://cloud.google.com/pubsub/docs/ordering). |
 | `publishTime` | string (google-datetime) | The time at which the message was published, populated by the server when it receives the `Publish` call. It must not be populated by the publisher in a `Publish` call. |
 
-### `StackTrace`
-
-- A collection of stack elements (frames) where an error occurred.
-- Version: v1
+### `StackTrace` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `elements` | array<StackTraceElement> | An array of stack elements. |
+| `elements` | `array<StackTraceElement>` | An array of stack elements. |
 
-### `StackTraceElement`
-
-- A single stack element (frame) where an error occurred.
-- Version: v1
+### `StackTraceElement` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -193,39 +289,27 @@ Message types referenced by the methods listed under `references/rest/workflowex
 | `routine` | string | The routine where the error occurred. |
 | `step` | string | The step the error occurred at. |
 
-### `StateError`
-
-- Describes an error related to the current state of the Execution resource.
-- Version: v1
+### `StateError` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `details` | string | Provides specifics about the error. |
 | `type` | string enum | The type of this state error. Values: `TYPE_UNSPECIFIED`, `KMS_ERROR`. |
 
-### `Status`
-
-- Represents the current status of this execution.
-- Version: v1
+### `Status` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `currentSteps` | array<Step> | A list of currently executing or last executed step names for the workflow execution currently running. If the workflow has succeeded or failed, this is the last attempted or executed step. Presently, if the current step is inside a subworkflow, the list only includes that step. In the future, the list will contain items for each step in the call stack, starting with the outermost step in the `main` subworkflow, and ending with the most deeply nested step. |
+| `currentSteps` | `array<Step>` | A list of currently executing or last executed step names for the workflow execution currently running. If the workflow has succeeded or failed, this is the last attempted or executed step. Presently, if the current step is inside a subworkflow, the list only includes that step. In the future, the list will contain items for each step in the call stack, starting with the outermost step in the `main` subworkflow, and ending with the most deeply nested step. |
 
-### `Step`
-
-- Represents a step of the workflow this execution is running.
-- Version: v1
+### `Step` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `routine` | string | Name of a routine within the workflow. |
 | `step` | string | Name of a step within the routine. |
 
-### `StepEntry`
-
-- An StepEntry contains debugging information for a step transition in a workflow execution.
-- Version: v1
+### `StepEntry` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -242,10 +326,7 @@ Message types referenced by the methods listed under `references/rest/workflowex
 | `updateTime` | string (google-datetime) | Output only. The most recently updated time of the step entry. |
 | `variableData` | VariableData | Output only. The VariableData associated with this step. |
 
-### `StepEntryMetadata`
-
-- StepEntryMetadata contains metadata information about this step.
-- Version: v1
+### `StepEntryMetadata` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -254,10 +335,7 @@ Message types referenced by the methods listed under `references/rest/workflowex
 | `progressType` | string enum | Progress type of this step entry. Values: `PROGRESS_TYPE_UNSPECIFIED`, `PROGRESS_TYPE_FOR`, `PROGRESS_TYPE_SWITCH`, `PROGRESS_TYPE_RETRY`, `PROGRESS_TYPE_PARALLEL_FOR`, `PROGRESS_TYPE_PARALLEL_BRANCH`. |
 | `threadId` | string | Child thread id that this step entry belongs to. |
 
-### `TriggerPubsubExecutionRequest`
-
-- Request for the TriggerPubsubExecution method.
-- Version: v1
+### `TriggerPubsubExecutionRequest` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -266,31 +344,16 @@ Message types referenced by the methods listed under `references/rest/workflowex
 | `message` | PubsubMessage | Required. The message of the Pub/Sub push notification. |
 | `subscription` | string | Required. The subscription of the Pub/Sub push notification. Format: projects/{project}/subscriptions/{sub} |
 
-### `VariableData`
-
-- VariableData contains the variable data for this step.
-- Version: v1
+### `VariableData` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `variables` | object | Variables that are associated with this step. |
-
-### Shape of `Callback`
-
-Generated from the Discovery schema (not in the official docs); values show each field type:
-
-```json
-{
-  "availablePayloads": "array<string>",
-  "method": "string",
-  "name": "string",
-  "waiters": "string (int64)"
-}
-```
+| `variables` | `map<string, any>` | Variables that are associated with this step. |
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta of `workflowexecutions` (retrieved 2026-11-14); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1beta of `workflowexecutions` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/workflowexecutions.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261020) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/workflowexecutions.v1.json, v1beta (revision 20260825) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/workflowexecutions.v1beta.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
 - Source: https://workflowexecutions.googleapis.com/$discovery/rest?version=v1, https://workflowexecutions.googleapis.com/$discovery/rest?version=v1beta (https://developers.google.com/discovery)
 
 ## Related
