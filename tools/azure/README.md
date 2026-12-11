@@ -99,6 +99,13 @@ pin の一覧は `tools/gen_all.sh` の `test "$(git -C ... rev-parse HEAD)" = .
 - `tools/secret_gate.py` の `allowlisted_only()` / `matched_values()` は AWS 由来の規則（`key` / `akid` / `secret40`）だけを見て、Azure の規則（`azkey88` / `connstr` / `entra_secret` / `jwt`）は見ない。`scan_line()` は Azure の規則も見るが、この 2 関数を例示値の公開判定に使うと Azure の資格情報の形を見落とすため、再開時は Azure の規則の一致値にも同じ判定を足すか、AWS 専用として使う
 - `tools/a_services.py` は公開ミラーのリポジトリ一覧に名前があるだけで tier 1 と判定し、ライセンス列（none や空）を見ない。`tools/doc_sources.py` はこの場合を tier 2 とするため判定が食い違いうる。再開時は `data/services.tsv` の tier 1 の行のライセンスを手で確かめる
 - `tools/check_skills.py` は出典 URL が分類表（`data/services.tsv`）のどの接頭辞にも一致しないと tier を None にし、ライセンス検査を通す（tier 不明は転記しないという契約に反する）。再開時は分類表に無い出典を持つページが無いことを別に確かめる
+- `tools/secret_review.py` は要確認の一覧に、鍵名付きの値（`key`）と接続文字列（`connstr`）のヒットだけを載せる。`azkey88` / `entra_secret` / `jwt` / `akid` / `secret40` のヒットは `scan_line()` で検出しても一覧から落ちるため、再開時は `secret_gate.py` の `REVIEW` 行と突き合わせる
+- `tools/guide_fetch.py` は取得後の最終 URL のロケール（en-us）は確かめるが、リダイレクト先のホストが learn.microsoft.com かどうかは確かめない。再開時は取得ログ（`final_url` 列）のホストを確かめる
+- `tools/guide_check_unit.py` はフェンスの言語名に `#` を含めないため ```` ```c# ```` を `c` と読み、対象外言語の検査をすり抜ける。また出典 URL を比べる前にクエリ（`?view=`）を落とすため版指定の欠落・食い違いを検出せず、`No official example` 行があれば入力範囲に残すべきコードがあっても通す
+- `tools/guide_clean_page.py` は `--moniker` だけを指定すると、`::: zone pivot` の開始マーカーを出したまま閉じマーカー（`<!-- end -->`）を出さないことがある。後段の `guide_scope_lines.py` の範囲判定がずれるため、版付きページは整形結果を目で確かめる
+- `tools/guide_units.py` は長いページを分割するとき、コードブロックの閉じフェンスの直前で切ることがある（閉じフェンスだけが次の part に入る）
+- `tools/gen_rest.py` は `allOf` / `oneOf` / `anyOf` の要素にあるインラインの object を同じ名前で登録するため、複数あると最初の型だけが残り、後続の型のプロパティが生成ページから落ちる
+- `tools/selftest_gen_checks.py` の `SPEC_ROOT` はプレースホルダー（`<SCRATCH>`）のため、復元手順で置き換えるまで自己テストは動かない
 
 ## 秘密情報ゲートについて
 
