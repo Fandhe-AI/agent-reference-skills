@@ -1563,7 +1563,7 @@ NOTES
 | `gcloud alloydb clusters export` | `--schema-only` | REQUIRED FLAGS | Export only schema of the database. |
 | `gcloud alloydb clusters export` | `--tables=TABLES` | REQUIRED FLAGS | Comma-separated list of table names which need to be exported. |
 | `gcloud alloydb clusters export` | `--clean-target-objects` | REQUIRED FLAGS | If true, output commands to DROP all the dumped database objects prior to outputting the commands for creating them. |
-| `gcloud alloydb clusters export` | `--if-exist-target-objects` | REQUIRED FLAGS | If true, use DROP ... |
+| `gcloud alloydb clusters export` | `--if-exist-target-objects` | REQUIRED FLAGS | If true, use DROP ... IF EXISTS commands to check for the object's existence before dropping it in clean_target_objects mode. |
 | `gcloud alloydb clusters export` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
 | `gcloud alloydb clusters import` | `CLUSTER` | POSITIONAL ARGUMENTS | AlloyDB cluster ID |
 | `gcloud alloydb clusters import` | `--gcs-uri=GCS_URI` | REQUIRED FLAGS | Path to the Google Cloud Storage file from which import has to be done. |

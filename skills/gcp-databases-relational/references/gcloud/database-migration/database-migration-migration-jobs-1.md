@@ -1521,7 +1521,7 @@ NOTES
 | `gcloud database-migration migration-jobs delete` | `MIGRATION_JOB` | POSITIONAL ARGUMENTS | ID of the migration\_job or fully qualified identifier for the migration\_job. |
 | `gcloud database-migration migration-jobs delete` | `--region=REGION` | POSITIONAL ARGUMENTS | The name of the region. |
 | `gcloud database-migration migration-jobs delete` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
-| `gcloud database-migration migration-jobs delete` | `--force` | FLAGS | The destination Cloud SQL connection profile is always deleted with the migration job. |
+| `gcloud database-migration migration-jobs delete` | `--force` | FLAGS | The destination Cloud SQL connection profile is always deleted with the migration job. In case of force delete, the destination Cloud SQL replica database is also deleted. |
 | `gcloud database-migration migration-jobs demote-destination` | `MIGRATION_JOB` | POSITIONAL ARGUMENTS | ID of the migration\_job or fully qualified identifier for the migration\_job. |
 | `gcloud database-migration migration-jobs demote-destination` | `--region=REGION` | POSITIONAL ARGUMENTS | The name of the region. |
 | `gcloud database-migration migration-jobs demote-destination` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |

@@ -419,7 +419,7 @@ SYNOPSIS
 | `gcloud database-migration connection-profiles update` | `--username=USERNAME` | FLAGS | Username that Database Migration Service uses to connect to the database. |
 | `gcloud database-migration connection-profiles update` | `--clear-labels` | FLAGS | Remove all labels. |
 | `gcloud database-migration connection-profiles update` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
-| `gcloud database-migration connection-profiles update` | `--disable-iam-authentication` | FLAGS | Use IAM database authentication to connect to the database. |
+| `gcloud database-migration connection-profiles update` | `--disable-iam-authentication` | FLAGS | Disable IAM database authentication for the profile (the official help text repeats the `--enable-iam-authentication` description; see Notes). |
 | `gcloud database-migration connection-profiles update` | `--enable-iam-authentication` | FLAGS | Use IAM database authentication to connect to the database. |
 | `gcloud database-migration connection-profiles update` | `--gcs-bucket=GCS_BUCKET` | FLAGS | Cloud Storage bucket for the source SQL Server connection profile where the backups are stored. |
 | `gcloud database-migration connection-profiles update` | `--gcs-prefix=GCS_PREFIX` | FLAGS | Cloud Storage prefix path within the bucket for the source SQL Server connection profile where the backups are stored. |
