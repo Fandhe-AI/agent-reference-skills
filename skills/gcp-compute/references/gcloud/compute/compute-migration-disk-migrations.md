@@ -75,7 +75,7 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To delete my-disk-migration resource in us-central1 in the AWS source
+    To delete DISK_MIGRATION_ID resource in us-central1 in the AWS source
     SOURCE_ID in the default project, run:
 
         $ gcloud alpha compute migration disk-migrations delete \

@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud alpha compute interconnects attachments test-iam-permissions
 
-Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the region in the example is written `--region=REGION` where the help has `--region=\`_REGION_\``, whose backticks a shell runs as a command substitution; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -27,7 +27,7 @@ EXAMPLES
     on an interconnect attachment, run:
 
         $ gcloud alpha compute interconnects attachments \
-            test-iam-permissions my-attachment --region=`_REGION_` \
+            test-iam-permissions my-attachment --region=REGION \
             --permissions=compute.interconnectAttachments.get \
             --project=PROJECT_ID
 ```

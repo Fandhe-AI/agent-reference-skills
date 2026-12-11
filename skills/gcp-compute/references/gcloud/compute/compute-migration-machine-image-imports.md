@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute migration machine-image-imports create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`IMAGE_IMPORT_NAME_ID`, `TARGET_PROJECT_ID`), also in its description; the example starts on its own line instead of after "Run:" (Notes); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resource with a placeholder (`TARGET_PROJECT_ID`; the name `my-image-import` that the example creates is left as it is), also in its description; the example starts on its own line instead of after "Run:" (Notes); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -50,7 +50,7 @@ EXAMPLES
     Run:
 
         $ gcloud compute migration machine-image-imports create \
-            IMAGE_IMPORT_NAME_ID \
+            my-image-import \
             --source-file=gs://my-images-bucket/ub-14.04.5.ova \
             --image-name=my-ubuntu-machine-image --location=us-central1 \
             --target-project=projects/PROJECT_ID/locations/global/targetProjects/TARGET_PROJECT_ID --project=PROJECT_ID
@@ -225,7 +225,7 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined and the corrections listed in Notes are applied.
 
 ```bash
-gcloud compute migration machine-image-imports create IMAGE_IMPORT_NAME_ID \
+gcloud compute migration machine-image-imports create my-image-import \
     --source-file=gs://my-images-bucket/ub-14.04.5.ova \
     --machine-image-name=my-ubuntu-machine-image \
     --location=us-central1 \
