@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/billing
 
 ## Signature / Usage
 
-Predefined roles of `billing` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `billing` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `billing.*` namespace). Roles can also include permissions of other services (for example `chroniclesm.contracts.get` in `roles/billing.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Roles
 
@@ -55,15 +55,17 @@ Predefined roles of `billing` (role ID, description, included permissions) and, 
 - When granted in conjunction with the Project Owner role or Project Billing Manager role, provides access to associate projects with billing accounts. Lowest-level resources where you can grant this role: - Billing Account
 - Permissions (6): `billing.accounts.get`, `billing.accounts.getIamPolicy`, `billing.accounts.list`, `billing.accounts.redeemPromotion`, `billing.credits.list`, `billing.resourceAssociations.create`
 
-### Example: grant a role
+### Example: inspect a role
 
-Generated example (not in the official docs) granting the first role on this page at its lowest-level resource (Billing Account):
+Generated example (not in the official docs) describing the first role on this page; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud billing accounts add-iam-policy-binding BILLING_ACCOUNT_ID \
-  --member="user:EMAIL_ADDRESS" \
-  --role="roles/billing.admin"
+gcloud iam roles describe roles/billing.admin
 ```
+
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it at the lowest-level resource listed for that role (for example a Billing Account with `gcloud billing accounts add-iam-policy-binding`; roles whose lowest level is a project or an organization use the matching command of that resource). To check whether a role can be granted on a specific resource, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+
+## Options / Props
 
 ### Permissions and the roles that contain them
 

@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/databasecenter
 
 ## Signature / Usage
 
-Predefined roles of `databasecenter` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `databasecenter` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `databasecenter.*` namespace). Roles can also include permissions of other services (for example `cloudaicompanion.entitlements.get` in `roles/databasecenter.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Roles
 
@@ -20,15 +20,17 @@ Predefined roles of `databasecenter` (role ID, description, included permissions
 - Viewer role for Database Center resource data
 - Permissions (17): `cloudaicompanion.entitlements.get`, `databasecenter.databaseGroups.list`, `databasecenter.fleetHealthStats.list`, `databasecenter.fleetInsights.list`, `databasecenter.fleetStats.list`, `databasecenter.locations.list`, `databasecenter.products.list`, `databasecenter.queryStats.list`, `databasecenter.reportConfigs.get`, `databasecenter.reportConfigs.list`, `databasecenter.userLabels.list`, `databasecenter.userTags.list`, `databasesconsole.databaseCenterViews.search`, `databasesconsole.locations.get`, `databasesconsole.locations.list`, `resourcemanager.projects.get`, `resourcemanager.projects.list`
 
-### Example: grant a role
+### Example: inspect a role
 
-Generated example (not in the official docs) granting the first role on this page on a whole project (the role entry on this page does not list the lowest-level resources where it can be granted; granting it on a narrower resource, where the role supports that, limits the scope):
+Generated example (not in the official docs) describing the first role on this page; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud projects add-iam-policy-binding PROJECT_ID \
-  --member="user:EMAIL_ADDRESS" \
-  --role="roles/databasecenter.admin"
+gcloud iam roles describe roles/databasecenter.admin
 ```
+
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it on the narrowest resource the role supports (this role entry does not list its lowest-level resources). To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+
+## Options / Props
 
 ### Permissions and the roles that contain them
 
