@@ -669,6 +669,15 @@ EXAMPLES
             --project=PROJECT_ID
 ```
 
+Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
+
+```bash
+gcloud alpha compute vpn-tunnels test-iam-permissions my-vpn-tunnel \
+    --region=REGION \
+    --permissions=compute.vpnTunnels.get \
+    --project=PROJECT_ID
+```
+
 ### gcloud alpha compute vpn-tunnels update
 
 ```text

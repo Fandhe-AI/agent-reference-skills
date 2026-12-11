@@ -653,6 +653,13 @@ EXAMPLES
             --zone=<zone>
 ```
 
+Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
+
+```bash
+gcloud alpha compute zone-vm-extension-policies extensions list \
+    --zone=ZONE
+```
+
 ### gcloud alpha compute zone-vm-extension-policies list
 
 ```text
