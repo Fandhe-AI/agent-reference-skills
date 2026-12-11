@@ -8,7 +8,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `aiplatform.projects.locations.models.mergeVersionAliases`
 
@@ -185,7 +185,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+name}:cancel`
 - Cancels a NasJob. Starts asynchronous cancellation on the NasJob. The server makes a best effort to cancel the job, but success is not guaranteed. Clients can use JobService.GetNasJob or other methods to check whether the cancellation succeeded or whether the job completed despite cancellation. On successful cancellation, the NasJob is not deleted; instead it becomes a job with a NasJob.error value with a google.rpc.Status.code of 1, corresponding to `Code.CANCELLED`, and NasJob.state is set to `CANCELLED`.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1CancelNasJobRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1cancelnasjobrequest), [`GoogleCloudAiplatformV1beta1CancelNasJobRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-14.md#googlecloudaiplatformv1beta1cancelnasjobrequest); Response: `GoogleProtobufEmpty`
+- Request: [`GoogleCloudAiplatformV1CancelNasJobRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1cancelnasjobrequest), [`GoogleCloudAiplatformV1beta1CancelNasJobRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-15.md#googlecloudaiplatformv1beta1cancelnasjobrequest); Response: `GoogleProtobufEmpty`
 
 ### `aiplatform.projects.locations.nasJobs.create`
 
@@ -225,7 +225,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets a NasTrialDetail.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1NasTrialDetail` (v1)](../../rest-schemas/aiplatform/aiplatform-8.md#googlecloudaiplatformv1nastrialdetail), [`GoogleCloudAiplatformV1beta1NasTrialDetail` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-20.md#googlecloudaiplatformv1beta1nastrialdetail)
+- Request: —; Response: [`GoogleCloudAiplatformV1NasTrialDetail` (v1)](../../rest-schemas/aiplatform/aiplatform-9.md#googlecloudaiplatformv1nastrialdetail), [`GoogleCloudAiplatformV1beta1NasTrialDetail` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-20.md#googlecloudaiplatformv1beta1nastrialdetail)
 
 ### `aiplatform.projects.locations.nasJobs.nasTrialDetails.list`
 
@@ -689,7 +689,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+parent}/persistentResources`
 - Creates a PersistentResource.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1PersistentResource` (v1)](../../rest-schemas/aiplatform/aiplatform-9.md#googlecloudaiplatformv1persistentresource), [`GoogleCloudAiplatformV1beta1PersistentResource` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-20.md#googlecloudaiplatformv1beta1persistentresource); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudAiplatformV1PersistentResource` (v1)](../../rest-schemas/aiplatform/aiplatform-9.md#googlecloudaiplatformv1persistentresource), [`GoogleCloudAiplatformV1beta1PersistentResource` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-21.md#googlecloudaiplatformv1beta1persistentresource); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.persistentResources.delete`
 
@@ -705,7 +705,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets a PersistentResource.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1PersistentResource` (v1)](../../rest-schemas/aiplatform/aiplatform-9.md#googlecloudaiplatformv1persistentresource), [`GoogleCloudAiplatformV1beta1PersistentResource` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-20.md#googlecloudaiplatformv1beta1persistentresource)
+- Request: —; Response: [`GoogleCloudAiplatformV1PersistentResource` (v1)](../../rest-schemas/aiplatform/aiplatform-9.md#googlecloudaiplatformv1persistentresource), [`GoogleCloudAiplatformV1beta1PersistentResource` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-21.md#googlecloudaiplatformv1beta1persistentresource)
 
 ### `aiplatform.projects.locations.persistentResources.list`
 
@@ -761,7 +761,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `PATCH https://aiplatform.googleapis.com/v1/{+name}`
 - Updates a PersistentResource.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1PersistentResource` (v1)](../../rest-schemas/aiplatform/aiplatform-9.md#googlecloudaiplatformv1persistentresource), [`GoogleCloudAiplatformV1beta1PersistentResource` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-20.md#googlecloudaiplatformv1beta1persistentresource); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudAiplatformV1PersistentResource` (v1)](../../rest-schemas/aiplatform/aiplatform-9.md#googlecloudaiplatformv1persistentresource), [`GoogleCloudAiplatformV1beta1PersistentResource` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-21.md#googlecloudaiplatformv1beta1persistentresource); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.persistentResources.reboot`
 
@@ -793,7 +793,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+name}:cancel`
 - Cancels a PipelineJob. Starts asynchronous cancellation on the PipelineJob. The server makes a best effort to cancel the pipeline, but success is not guaranteed. Clients can use PipelineService.GetPipelineJob or other methods to check whether the cancellation succeeded or whether the pipeline completed despite cancellation. On successful cancellation, the PipelineJob is not deleted; instead it becomes a pipeline with a PipelineJob.error value with a google.rpc.Status.code of 1, corresponding to `Code.CANCELLED`, and PipelineJob.state is set to `CANCELLED`.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1CancelPipelineJobRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1cancelpipelinejobrequest), [`GoogleCloudAiplatformV1beta1CancelPipelineJobRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-14.md#googlecloudaiplatformv1beta1cancelpipelinejobrequest); Response: `GoogleProtobufEmpty`
+- Request: [`GoogleCloudAiplatformV1CancelPipelineJobRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1cancelpipelinejobrequest), [`GoogleCloudAiplatformV1beta1CancelPipelineJobRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-15.md#googlecloudaiplatformv1beta1cancelpipelinejobrequest); Response: `GoogleProtobufEmpty`
 
 ### `aiplatform.projects.locations.pipelineJobs.create`
 
@@ -801,7 +801,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+parent}/pipelineJobs`
 - Creates a PipelineJob. A PipelineJob will run immediately when created.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1PipelineJob` (v1)](../../rest-schemas/aiplatform/aiplatform-9.md#googlecloudaiplatformv1pipelinejob), [`GoogleCloudAiplatformV1beta1PipelineJob` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-20.md#googlecloudaiplatformv1beta1pipelinejob); Response: [`GoogleCloudAiplatformV1PipelineJob` (v1)](../../rest-schemas/aiplatform/aiplatform-9.md#googlecloudaiplatformv1pipelinejob), [`GoogleCloudAiplatformV1beta1PipelineJob` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-20.md#googlecloudaiplatformv1beta1pipelinejob)
+- Request: [`GoogleCloudAiplatformV1PipelineJob` (v1)](../../rest-schemas/aiplatform/aiplatform-9.md#googlecloudaiplatformv1pipelinejob), [`GoogleCloudAiplatformV1beta1PipelineJob` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-21.md#googlecloudaiplatformv1beta1pipelinejob); Response: [`GoogleCloudAiplatformV1PipelineJob` (v1)](../../rest-schemas/aiplatform/aiplatform-9.md#googlecloudaiplatformv1pipelinejob), [`GoogleCloudAiplatformV1beta1PipelineJob` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-21.md#googlecloudaiplatformv1beta1pipelinejob)
 - Request body fields that not every version has (Discovery documents): `originalPipelineJobId`, `pipelineTaskRerunConfigs`, `satisfiesPzi`, `satisfiesPzs` (v1beta1 only). Send only the fields of the version you call.
 
 ### `aiplatform.projects.locations.pipelineJobs.delete`
@@ -818,7 +818,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets a PipelineJob.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1PipelineJob` (v1)](../../rest-schemas/aiplatform/aiplatform-9.md#googlecloudaiplatformv1pipelinejob), [`GoogleCloudAiplatformV1beta1PipelineJob` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-20.md#googlecloudaiplatformv1beta1pipelinejob)
+- Request: —; Response: [`GoogleCloudAiplatformV1PipelineJob` (v1)](../../rest-schemas/aiplatform/aiplatform-9.md#googlecloudaiplatformv1pipelinejob), [`GoogleCloudAiplatformV1beta1PipelineJob` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-21.md#googlecloudaiplatformv1beta1pipelinejob)
 
 ### `aiplatform.projects.locations.pipelineJobs.list`
 
@@ -898,7 +898,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+parent}/publishers/{publishersId}/files`
 - Lists the files owned by the requesting project and location. Supports two mutually exclusive modes: paginated listing via an opaque `page` cursor, or batch fetch by `ids`. See `ListFilesRequest`.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1ListFilesResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1listfilesresponse), [`GoogleCloudAiplatformV1beta1ListFilesResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-19.md#googlecloudaiplatformv1beta1listfilesresponse)
+- Request: —; Response: [`GoogleCloudAiplatformV1ListFilesResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-8.md#googlecloudaiplatformv1listfilesresponse), [`GoogleCloudAiplatformV1beta1ListFilesResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-19.md#googlecloudaiplatformv1beta1listfilesresponse)
 
 ### `aiplatform.projects.locations.publishers.files.upload`
 
@@ -924,7 +924,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+endpoint}:computeTokens`
 - Return a list of tokens based on the input text.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1ComputeTokensRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1computetokensrequest), [`GoogleCloudAiplatformV1beta1ComputeTokensRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-15.md#googlecloudaiplatformv1beta1computetokensrequest); Response: [`GoogleCloudAiplatformV1ComputeTokensResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1computetokensresponse), [`GoogleCloudAiplatformV1beta1ComputeTokensResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-15.md#googlecloudaiplatformv1beta1computetokensresponse)
+- Request: [`GoogleCloudAiplatformV1ComputeTokensRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-5.md#googlecloudaiplatformv1computetokensrequest), [`GoogleCloudAiplatformV1beta1ComputeTokensRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-15.md#googlecloudaiplatformv1beta1computetokensrequest); Response: [`GoogleCloudAiplatformV1ComputeTokensResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-5.md#googlecloudaiplatformv1computetokensresponse), [`GoogleCloudAiplatformV1beta1ComputeTokensResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-15.md#googlecloudaiplatformv1beta1computetokensresponse)
 
 ### `aiplatform.projects.locations.publishers.models.countTokens`
 
@@ -972,7 +972,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+model}:generateContent`
 - Generate content with multimodal inputs.
 - Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-platform.read-only`
-- Request: [`GoogleCloudAiplatformV1GenerateContentRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1generatecontentrequest), [`GoogleCloudAiplatformV1beta1GenerateContentRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-17.md#googlecloudaiplatformv1beta1generatecontentrequest); Response: [`GoogleCloudAiplatformV1GenerateContentResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1generatecontentresponse), [`GoogleCloudAiplatformV1beta1GenerateContentResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-17.md#googlecloudaiplatformv1beta1generatecontentresponse)
+- Request: [`GoogleCloudAiplatformV1GenerateContentRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1generatecontentrequest), [`GoogleCloudAiplatformV1beta1GenerateContentRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-18.md#googlecloudaiplatformv1beta1generatecontentrequest); Response: [`GoogleCloudAiplatformV1GenerateContentResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1generatecontentresponse), [`GoogleCloudAiplatformV1beta1GenerateContentResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-18.md#googlecloudaiplatformv1beta1generatecontentresponse)
 
 ### `aiplatform.projects.locations.publishers.models.getIamPolicy`
 
@@ -1012,7 +1012,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+endpoint}:rawPredict`
 - Perform an online prediction with an arbitrary HTTP payload. The response includes the following HTTP headers: \* `X-Vertex-AI-Endpoint-Id`: ID of the Endpoint that served this prediction. \* `X-Vertex-AI-Deployed-Model-Id`: ID of the Endpoint's DeployedModel that served this prediction.
 - Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-platform.read-only`
-- Request: [`GoogleCloudAiplatformV1RawPredictRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1rawpredictrequest), [`GoogleCloudAiplatformV1beta1RawPredictRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-21.md#googlecloudaiplatformv1beta1rawpredictrequest); Response: `GoogleApiHttpBody`
+- Request: [`GoogleCloudAiplatformV1RawPredictRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1rawpredictrequest), [`GoogleCloudAiplatformV1beta1RawPredictRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-22.md#googlecloudaiplatformv1beta1rawpredictrequest); Response: `GoogleApiHttpBody`
 
 ### `aiplatform.projects.locations.publishers.models.serverStreamingPredict`
 
@@ -1066,7 +1066,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | The standard list filter. |
 | `pageSize` | query | integer (int32) | no | The standard list page size. |
 | `pageToken` | query | string | no | The standard list page token. In the REST JSON response the field is `nextPageToken` (`GoogleLongrunningListOperationsResponse`); pass its value as `pageToken`. |
-| `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `name` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`.) |
+| `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`. The generic example `projects/example/locations/-` of the text is omitted because `name` on this route takes the form above; whether this route supports reading across collections is not documented, see Notes.) |
 
 ### `aiplatform.projects.locations.models.operations.wait` parameters
 
@@ -1246,7 +1246,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the resource requesting the OAuth2 token. Format: `projects/{project}/locations/{location}/notebookRuntimes/{notebook_runtime}` `projects/{project}/locations/{location}/notebookExecutionJobs/{notebook_execution_job}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/notebookExecutionJobs/{notebookExecutionJobsId}`. |
+| `name` | path | string | yes | Required. The name of the resource requesting the OAuth2 token. Format: `projects/{project}/locations/{location}/notebookRuntimes/{notebook_runtime}` `projects/{project}/locations/{location}/notebookExecutionJobs/{notebook_execution_job}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/notebookExecutionJobs/{notebookExecutionJobsId}`. In the text, `projects/{project}/locations/{location}/notebookRuntimes/{notebook_runtime}` (route of `aiplatform.projects.locations.notebookRuntimes.generateAccessToken`) names another route, not this method (see Notes). |
 
 ### `aiplatform.projects.locations.notebookExecutionJobs.get` parameters
 
@@ -1292,7 +1292,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | The standard list filter. |
 | `pageSize` | query | integer (int32) | no | The standard list page size. |
 | `pageToken` | query | string | no | The standard list page token. In the REST JSON response the field is `nextPageToken` (`GoogleLongrunningListOperationsResponse`); pass its value as `pageToken`. |
-| `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `name` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`.) |
+| `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`. The generic example `projects/example/locations/-` of the text is omitted because `name` on this route takes the form above; whether this route supports reading across collections is not documented, see Notes.) |
 
 ### `aiplatform.projects.locations.notebookExecutionJobs.operations.wait` parameters
 
@@ -1370,7 +1370,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | The standard list filter. |
 | `pageSize` | query | integer (int32) | no | The standard list page size. |
 | `pageToken` | query | string | no | The standard list page token. In the REST JSON response the field is `nextPageToken` (`GoogleLongrunningListOperationsResponse`); pass its value as `pageToken`. |
-| `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `name` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`.) |
+| `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`. The generic example `projects/example/locations/-` of the text is omitted because `name` on this route takes the form above; whether this route supports reading across collections is not documented, see Notes.) |
 
 ### `aiplatform.projects.locations.notebookRuntimeTemplates.operations.wait` parameters
 
@@ -1384,7 +1384,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | The resource name of the NotebookRuntimeTemplate. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/notebookRuntimeTemplates/{notebookRuntimeTemplatesId}`. |
-| `updateMask` | query | string (google-fieldmask) | yes | Required. The update mask applies to the resource. For the `FieldMask` definition, see google.protobuf.FieldMask. Input format: `{paths: "${updated_field}"}` Updatable fields: \* `encryption_spec.kms_key_name` \* `display_name` \* `software_config.post_startup_script_config.post_startup_script` \* `software_config.post_startup_script_config.post_startup_script_url` \* `software_config.post_startup_script_config.post_startup_script_behavior` \* `software_config.env` \* `software_config.colab_image.release_name` \* `software_config.custom_container_config.image_uri` |
+| `updateMask` | query | string (google-fieldmask) | yes | Required. The update mask applies to the resource. For the `FieldMask` definition, see google.protobuf.FieldMask. Input format: `{paths: "${updated_field}"}` Updatable fields: \* `encryption_spec.kms_key_name` \* `display_name` \* `software_config.post_startup_script_config.post_startup_script` \* `software_config.post_startup_script_config.post_startup_script_url` \* `software_config.post_startup_script_config.post_startup_script_behavior` \* `software_config.env` \* `software_config.colab_image.release_name` \* `software_config.custom_container_config.image_uri`. In the REST URL, send each path in lowerCamelCase: `encryptionSpec.kmsKeyName`, `displayName`, `softwareConfig.postStartupScriptConfig.postStartupScript`, `softwareConfig.postStartupScriptConfig.postStartupScriptUrl`, `softwareConfig.postStartupScriptConfig.postStartupScriptBehavior`, `softwareConfig.env`, `softwareConfig.colabImage.releaseName`, `softwareConfig.customContainerConfig.imageUri` (see Notes). |
 
 ### `aiplatform.projects.locations.notebookRuntimeTemplates.setDefault` parameters
 
@@ -1421,7 +1421,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the resource requesting the OAuth2 token. Format: `projects/{project}/locations/{location}/notebookRuntimes/{notebook_runtime}` `projects/{project}/locations/{location}/notebookExecutionJobs/{notebook_execution_job}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/notebookRuntimes/{notebookRuntimesId}`. |
+| `name` | path | string | yes | Required. The name of the resource requesting the OAuth2 token. Format: `projects/{project}/locations/{location}/notebookRuntimes/{notebook_runtime}` `projects/{project}/locations/{location}/notebookExecutionJobs/{notebook_execution_job}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/notebookRuntimes/{notebookRuntimesId}`. In the text, `projects/{project}/locations/{location}/notebookExecutionJobs/{notebook_execution_job}` (route of `aiplatform.projects.locations.notebookExecutionJobs.generateAccessToken`) names another route, not this method (see Notes). |
 
 ### `aiplatform.projects.locations.notebookRuntimes.get` parameters
 
@@ -1466,7 +1466,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | The standard list filter. |
 | `pageSize` | query | integer (int32) | no | The standard list page size. |
 | `pageToken` | query | string | no | The standard list page token. In the REST JSON response the field is `nextPageToken` (`GoogleLongrunningListOperationsResponse`); pass its value as `pageToken`. |
-| `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `name` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`.) |
+| `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`. The generic example `projects/example/locations/-` of the text is omitted because `name` on this route takes the form above; whether this route supports reading across collections is not documented, see Notes.) |
 
 ### `aiplatform.projects.locations.notebookRuntimes.operations.wait` parameters
 
@@ -1515,13 +1515,13 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the OnlineEvaluator to delete. Format: projects/{project}/locations/{location}/onlineEvaluators/{id}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/onlineEvaluators/{onlineEvaluatorsId}`. |
+| `name` | path | string | yes | Required. The name of the OnlineEvaluator to delete. Format: projects/{project}/locations/{location}/onlineEvaluators/{id}. |
 
 ### `aiplatform.projects.locations.onlineEvaluators.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the OnlineEvaluator to retrieve. Format: projects/{project}/locations/{location}/onlineEvaluators/{id}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/onlineEvaluators/{onlineEvaluatorsId}`. |
+| `name` | path | string | yes | Required. The name of the OnlineEvaluator to retrieve. Format: projects/{project}/locations/{location}/onlineEvaluators/{id}. |
 
 ### `aiplatform.projects.locations.onlineEvaluators.list` parameters
 
@@ -1559,7 +1559,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | The standard list filter. |
 | `pageSize` | query | integer (int32) | no | The standard list page size. |
 | `pageToken` | query | string | no | The standard list page token. In the REST JSON response the field is `nextPageToken` (`GoogleLongrunningListOperationsResponse`); pass its value as `pageToken`. |
-| `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `name` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`.) |
+| `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`. The generic example `projects/example/locations/-` of the text is omitted because `name` on this route takes the form above; whether this route supports reading across collections is not documented, see Notes.) |
 
 ### `aiplatform.projects.locations.onlineEvaluators.operations.wait` parameters
 
@@ -1572,7 +1572,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Identifier. The resource name of the OnlineEvaluator. Format: projects/{project}/locations/{location}/onlineEvaluators/{id}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/onlineEvaluators/{onlineEvaluatorsId}`. |
+| `name` | path | string | yes | Identifier. The resource name of the OnlineEvaluator. Format: projects/{project}/locations/{location}/onlineEvaluators/{id}. |
 | `updateMask` | query | string (google-fieldmask) | no | Optional. Field mask is used to control which fields get updated. If the mask is not present, all fields will be updated. |
 
 ### `aiplatform.projects.locations.onlineEvaluators.suspend` parameters
@@ -1607,7 +1607,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | The standard list filter. |
 | `pageSize` | query | integer (int32) | no | The standard list page size. |
 | `pageToken` | query | string | no | The standard list page token. In the REST JSON response the field is `nextPageToken` (`GoogleLongrunningListOperationsResponse`); pass its value as `pageToken`. |
-| `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `name` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`.) |
+| `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `name` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`.) The example `projects/example/locations/-` is the common `google.longrunning` text; whether this API supports `-` (reading across locations) is not documented, see Notes. |
 
 ### `aiplatform.projects.locations.operations.wait` parameters
 
@@ -1669,7 +1669,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | The standard list filter. |
 | `pageSize` | query | integer (int32) | no | The standard list page size. |
 | `pageToken` | query | string | no | The standard list page token. In the REST JSON response the field is `nextPageToken` (`GoogleLongrunningListOperationsResponse`); pass its value as `pageToken`. |
-| `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `name` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`.) |
+| `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`. The generic example `projects/example/locations/-` of the text is omitted because `name` on this route takes the form above; whether this route supports reading across collections is not documented, see Notes.) |
 
 ### `aiplatform.projects.locations.persistentResources.operations.wait` parameters
 
@@ -1765,7 +1765,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | The standard list filter. |
 | `pageSize` | query | integer (int32) | no | The standard list page size. |
 | `pageToken` | query | string | no | The standard list page token. In the REST JSON response the field is `nextPageToken` (`GoogleLongrunningListOperationsResponse`); pass its value as `pageToken`. |
-| `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `name` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`.) |
+| `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`. The generic example `projects/example/locations/-` of the text is omitted because `name` on this route takes the form above; whether this route supports reading across collections is not documented, see Notes.) |
 
 ### `aiplatform.projects.locations.pipelineJobs.operations.wait` parameters
 
@@ -1824,7 +1824,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `endpoint` | path | string | yes | Required. The name of the Endpoint requested to perform token counting. Format: `projects/{project}/locations/{location}/endpoints/{endpoint}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/publishers/{publishersId}/models/{modelsId}`. |
+| `endpoint` | path | string | yes | Required. The name of the Endpoint requested to perform token counting. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/publishers/{publishersId}/models/{modelsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `aiplatform.projects.locations.publishers.models.embedContent` parameters
 
@@ -1843,7 +1843,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `endpoint` | path | string | yes | Required. The name of the Endpoint requested to serve the prediction. Format: `projects/{project}/locations/{location}/endpoints/{endpoint}` or `projects/{project}/locations/{location}/publishers/{publisher}/models/{model}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/publishers/{publishersId}/models/{modelsId}`. |
+| `endpoint` | path | string | yes | Required. The name of the Endpoint requested to serve the prediction. Format: `projects/{project}/locations/{location}/endpoints/{endpoint}` or `projects/{project}/locations/{location}/publishers/{publisher}/models/{model}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/publishers/{publishersId}/models/{modelsId}`. In the text, `projects/{project}/locations/{location}/endpoints/{endpoint}` (route of `aiplatform.projects.locations.endpoints.fetchPredictOperation`) names another route, not this method (see Notes). |
 
 ### `aiplatform.projects.locations.publishers.models.fetchPublisherModelConfig` parameters
 
@@ -1855,7 +1855,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `model` | path | string | yes | Required. The fully qualified name of the publisher model or tuned model endpoint to use. Publisher model format: `projects/{project}/locations/{location}/publishers/*/models/*` Tuned model endpoint format: `projects/{project}/locations/{location}/endpoints/{endpoint}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/publishers/{publishersId}/models/{modelsId}`. |
+| `model` | path | string | yes | Required. The fully qualified name of the publisher model or tuned model endpoint to use. Publisher model format: `projects/{project}/locations/{location}/publishers/*/models/*` Tuned model endpoint format: `projects/{project}/locations/{location}/endpoints/{endpoint}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/publishers/{publishersId}/models/{modelsId}`. In the text, `projects/{project}/locations/{location}/endpoints/{endpoint}` (route of `aiplatform.projects.locations.endpoints.generateContent`) names another route, not this method (see Notes). |
 
 ### `aiplatform.projects.locations.publishers.models.getIamPolicy` parameters
 
@@ -1875,25 +1875,25 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `endpoint` | path | string | yes | Required. The name of the Endpoint requested to serve the prediction. Format: `projects/{project}/locations/{location}/endpoints/{endpoint}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/publishers/{publishersId}/models/{modelsId}`. |
+| `endpoint` | path | string | yes | Required. The name of the Endpoint requested to serve the prediction. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/publishers/{publishersId}/models/{modelsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `aiplatform.projects.locations.publishers.models.predictLongRunning` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `endpoint` | path | string | yes | Required. The name of the Endpoint requested to serve the prediction. Format: `projects/{project}/locations/{location}/endpoints/{endpoint}` or `projects/{project}/locations/{location}/publishers/{publisher}/models/{model}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/publishers/{publishersId}/models/{modelsId}`. |
+| `endpoint` | path | string | yes | Required. The name of the Endpoint requested to serve the prediction. Format: `projects/{project}/locations/{location}/endpoints/{endpoint}` or `projects/{project}/locations/{location}/publishers/{publisher}/models/{model}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/publishers/{publishersId}/models/{modelsId}`. In the text, `projects/{project}/locations/{location}/endpoints/{endpoint}` (route of `aiplatform.projects.locations.endpoints.predictLongRunning`) names another route, not this method (see Notes). |
 
 ### `aiplatform.projects.locations.publishers.models.rawPredict` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `endpoint` | path | string | yes | Required. The name of the Endpoint requested to serve the prediction. Format: `projects/{project}/locations/{location}/endpoints/{endpoint}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/publishers/{publishersId}/models/{modelsId}`. |
+| `endpoint` | path | string | yes | Required. The name of the Endpoint requested to serve the prediction. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/publishers/{publishersId}/models/{modelsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `aiplatform.projects.locations.publishers.models.serverStreamingPredict` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `endpoint` | path | string | yes | Required. The name of the Endpoint requested to serve the prediction. Format: `projects/{project}/locations/{location}/endpoints/{endpoint}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/publishers/{publishersId}/models/{modelsId}`. |
+| `endpoint` | path | string | yes | Required. The name of the Endpoint requested to serve the prediction. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/publishers/{publishersId}/models/{modelsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ## Notes
 
@@ -1906,6 +1906,11 @@ Authorization: Bearer ACCESS_TOKEN
 - Corrected from the Discovery document: the description of `endpoint` in `aiplatform.projects.locations.publishers.models.rawPredict` gives the resource name format `projects/{project}/locations/{location}/endpoints/{endpoint}`, but the path pattern of `endpoint` is `^projects/[^/]+/locations/[^/]+/publishers/[^/]+/models/[^/]+$`; a value must match the pattern to reach the route.
 - Corrected from the Discovery document: the description of `endpoint` in `aiplatform.projects.locations.publishers.models.serverStreamingPredict` gives the resource name format `projects/{project}/locations/{location}/endpoints/{endpoint}`, but the path pattern of `endpoint` is `^projects/[^/]+/locations/[^/]+/publishers/[^/]+/models/[^/]+$`; a value must match the pattern to reach the route.
 - Regional endpoints: the Discovery documents (`aiplatform` v1 revision 20261106, v1beta1 revision 20261106) each list 50 endpoints of the form `https://LOCATION-aiplatform.googleapis.com/` (Locational Endpoint) for LOCATION in `africa-south1`, `asia-east1`, `asia-east2`, `asia-northeast1`, `asia-northeast2`, `asia-northeast3`, `asia-south1`, `asia-south2`, `asia-southeast1`, `asia-southeast2`, `asia-southeast3`, `australia-southeast1`, `australia-southeast2`, `europe-central2`, `europe-north1`, `europe-north2`, `europe-southwest1`, `europe-west1`, `europe-west10`, `europe-west12`, `europe-west15`, `europe-west2`, `europe-west3`, `europe-west4`, `europe-west6`, `europe-west8`, `europe-west9`, `me-central1`, `me-central2`, `me-west1`, `northamerica-northeast1`, `northamerica-northeast2`, `southamerica-east1`, `southamerica-west1`, `us-central1`, `us-central2`, `us-east1`, `us-east4`, `us-east5`, `us-east7`, `us-south1`, `us-west1`, `us-west2`, `us-west3`, `us-west4`, `us-west8`, `https://aiplatform.LOCATION.rep.googleapis.com/` (Regional Endpoint) for LOCATION in `eu`, `us` and `https://aiplatform-preprod.LOCATION.rep.googleapis.com/` (Regional Endpoint) for LOCATION in `eu`, `us`. The method URLs above use the global host `https://aiplatform.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://africa-south1-aiplatform.googleapis.com/`) and keep the path.
+- Shortened from the Discovery document: the `returnPartialSuccess` description of the `operations.list` methods marked "The generic example `projects/example/locations/-` of the text is omitted" is the common `google.longrunning` text, which says "This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`." On those routes the example value does not match the method's `flatPath` (the form of `name` in the table), so it does not fit the route, and neither the Discovery document nor the official docs used here say whether these routes support reading across collections; leave `returnPartialSuccess` unset there unless the product documentation says otherwise (the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise").
+- Not confirmed: the `returnPartialSuccess` description of the `operations.list` methods marked "is the common `google.longrunning` text" keeps the example `projects/example/locations/-` because it matches the method's `flatPath`, but the example comes from the common `google.longrunning` text, and neither the Discovery document nor the official docs used here say whether this API supports `-` in place of a location; the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise".
+- Shortened from the Discovery document: the path variables marked "Shortened from the Discovery description, which gives the resource-name format of another route" have a description whose resource-name format is that of another route of the API; the table omits that format and shows the format from the method's `flatPath`, which is the route that the method's URL takes. The original descriptions are in the Discovery documents under Source.
+- Clarified from the Discovery document: where a path variable's description lists resource-name forms of several routes, the sentence "In the text, `X` names another route, not this method" names the forms whose collections differ from the method's `flatPath`; where every form in the description belongs to another route, the cell starts with the format for this method and quotes the Discovery description after it ("The Discovery description reads ..."); substituting such a form into this method's URL sends the request to the other route. The method ID in parentheses is the one method of this Discovery document whose `flatPath` has those collections and that has the same resource and verb (or the same verb, or for a single resource such as `cmekConfig` the matching `get...` / `update...` method); without one, use only the format for this method.
+- Field masks in a REST URL: the descriptions list proto field names in snake_case. In a REST URL the field mask is the JSON form, and the protobuf `field_mask.proto` (tag v33.1, https://github.com/protocolbuffers/protobuf/blob/v33.1/src/google/protobuf/field_mask.proto) says under "JSON Encoding of Field Masks": "In JSON, a field mask is encoded as a single string where paths are separated by a comma. Fields name in each path are converted to/from lower-camel naming conventions.".
 - Google-internal links in the Discovery descriptions (short links `go/`, `b/`, `cs/`, `google3/` and `yaqs/`, their `http://` forms such as `http://go/...`, and links to Google-internal hosts such as `*.corp.google.com` and `*.googleplex.com`, with or without a scheme) are replaced with `(internal link)`; they are not reachable outside Google.
 - Source: https://aiplatform.googleapis.com/$discovery/rest?version=v1, https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
 
