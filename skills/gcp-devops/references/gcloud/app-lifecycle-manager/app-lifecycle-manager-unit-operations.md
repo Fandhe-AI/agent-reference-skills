@@ -39,7 +39,7 @@ DESCRIPTION
     operations can be requested and scheduled, but only one runs at a time.
 
 EXAMPLES
-    To create a unit operation named UNIT_ID-operation in location us-central1
+    To create a unit operation named my-unit-operation in location us-central1
     that provisions the unit UNIT_ID with the release PROVISION_RELEASE_ID, run:
 
         $ gcloud app-lifecycle-manager unit-operations create \
@@ -47,7 +47,7 @@ EXAMPLES
             --provision --provision-release=PROVISION_RELEASE_ID \
             --project=PROJECT_ID
 
-    To create a unit operation named UNIT_ID-operation that deprovisions the
+    To create a unit operation named my-unit-operation that deprovisions the
     unit UNIT_ID, run:
 
         $ gcloud app-lifecycle-manager unit-operations create \
@@ -55,7 +55,7 @@ EXAMPLES
             --deprovision \
             --project=PROJECT_ID
 
-    To create a unit operation named UNIT_ID-operation that upgrades the unit
+    To create a unit operation named my-unit-operation that upgrades the unit
     UNIT_ID to the release UPGRADE_RELEASE_ID with the input variable instance_name
     set to VALUE, scheduled to start at 2099-01-01T10:00:00Z, run:
 
