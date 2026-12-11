@@ -25,15 +25,6 @@ With API Gateway token caching, your app can scale in response to events larger 
 
 You can cache the access tokens so that your app only requests a new access token if a cached token is expired. Otherwise, your caching endpoint returns a token from the cache. This prevents an additional call to an Amazon Cognito API endpoint. When you use Amazon API Gateway as a proxy to the [Token endpoint](https://docs.aws.amazon.com/cognito/latest/developerguide/token-endpoint.html), your API responds to the majority of requests that would otherwise contribute to your request quota, avoiding unsuccessful requests as a result of rate limiting.
 
-The following API Gateway-based solution offers a low-latency, low-code/no-code implementation of token caching. API Gateway APIs are encrypted in transit, and optionally at rest. An API Gateway cache is ideal for the OAuth 2.0 [client credentials grant](https://datatracker.ietf.org/doc/html/rfc6749#section-4.4), a frequently high-volume grant type that produces access tokens to authorize machine-to-machine and microservice sessions. In an event like a traffic surge that causes your microservices to horizontally scale, you can end up with many systems using the same client credentials at a volume that exceeds the AWS request-rate limit of your user pool or app client. To preserve app availability and low latency, a caching solution is best practice in such scenarios.
-
-In this solution, you define a cache in your API to store a separate access token for each combination of OAuth scopes and app client that you want to request in your app. When your app makes a request that matches the cache key, your API responds with an access token that Amazon Cognito issued to the first request that matched the cache key. When your cache key duration expires, your API forwards the request to your token endpoint and caches a new access token.
-
-> [!NOTE]
-> Your cache key duration must be shorter than the access token duration of your app client.
-
-The cache key is a combination of the OAuth scopes that you request in the `scope` parameter in the request body and the `Authorization` header in the request. The `Authorization` header contains your app client ID and client secret. You don't need to implement additional logic in your app to implement this solution. You must only update your configuration to change the path to your user pool token endpoint.
-
 You can also implement token caching with [ElastiCache (Redis OSS)](https://docs.aws.amazon.com/elasticache/index.html). For fine-grained control with AWS Identity and Access Management (IAM) policies, consider an [Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/authentication-and-access-control.html#authentication) cache.
 
 > [!NOTE]
@@ -54,7 +45,7 @@ aws cognito-idp get-client-token \
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; callouts are written as GitHub alerts; list markers `+` are written as `-`; links to anchors within the page are written with the page URL; the wording is unchanged.
 - Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-define-resource-servers.html (retrieved 2026-12-11): the source page has no code, so the `aws cognito-idp get-client-token` request is borrowed; this page describes caching of tokens that the `GetClientToken` operation and the token endpoint issue to machine-to-machine clients.
-- Omitted: the procedure "To set up a caching proxy with API Gateway", because it keys the cache on the `scope` query string parameter while the token request carries `scope` in the request body, so the cache key and the scope that is actually requested are not guaranteed to match, and a cached token issued for a different scope could be returned. The sentences that describe the solution are kept.
+- Omitted: the procedure "To set up a caching proxy with API Gateway", because it keys the cache on the `scope` query string parameter while the token request carries `scope` in the request body, so the cache key and the scope that is actually requested are not guaranteed to match, and a cached token issued for a different scope could be returned. The paragraphs that introduce and describe the procedure's solution (the cache definition and the cache key) are omitted as well, because they refer to steps that are not transcribed and the source describes the cache key's scope as coming from the request body, which the procedure contradicts.
 - Omitted: the diagram of an API Gateway that maintains a cache of access tokens for M2M, because the page is transcribed as text only; the sentences that refer to it are kept.
 
 ## Related
