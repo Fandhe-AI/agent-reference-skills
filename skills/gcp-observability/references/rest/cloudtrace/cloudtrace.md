@@ -93,7 +93,7 @@ Base URL: `https://cloudtrace.googleapis.com`. Methods are listed by `id`; the `
 
 ### Example request
 
-Generated from the Discovery entry of `cloudtrace.projects.traces.batchWrite` (not in the official docs); replace the upper-case placeholders (path variables from the method's `flatPath`; URL-encode query values) and `ACCESS_TOKEN`. `ACCESS_TOKEN` is an OAuth 2.0 access token for a principal allowed to call the method; the Google Cloud client libraries (the gcp-client-libraries skill) obtain and send it. This request line has no body: the method requires a JSON request body of type `BatchWriteSpansRequest` (field `spans`, see `references/rest-schemas/cloudtrace/`), so add `Content-Type: application/json` and that body before sending:
+Generated from the Discovery entry of `cloudtrace.projects.traces.batchWrite` (not in the official docs); replace the upper-case placeholders (path variables from the method's `flatPath`; URL-encode query values) and `ACCESS_TOKEN`. `ACCESS_TOKEN` is an OAuth 2.0 access token for a principal allowed to call the method; the Google Cloud client libraries (the gcp-client-libraries skill) obtain and send it:
 
 ```http
 POST /v2/projects/PROJECT/traces:batchWrite HTTP/1.1
@@ -140,7 +140,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Required. The full resource name of the sink to update, including the parent resource and the sink identifier: "projects/\[PROJECT_NUMBER\]/traceSinks/\[SINK_ID\]" Example: `"projects/12345/traceSinks/my-sink-id"`. |
-| `updateMask` | query | string (google-fieldmask) | yes | Required. Field mask that specifies the fields in `trace_sink` that are to be updated. A sink field is overwritten if, and only if, it is in the update mask. `name` and `writer_identity` fields cannot be updated. An empty `update_mask` is considered an error. For a detailed `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask Example: `updateMask=output_config`. In the REST URL, send each path in lowerCamelCase: `outputConfig`. |
+| `updateMask` | query | string (google-fieldmask) | yes | Required. Field mask that specifies the fields in `trace_sink` that are to be updated. A sink field is overwritten if, and only if, it is in the update mask. `name` and `writer_identity` fields cannot be updated. An empty `update_mask` is considered an error. For a detailed `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask Example: `updateMask=output_config`. In the REST URL, send each path in lowerCamelCase: `traceSink`, `writerIdentity` (see Notes). |
 
 ### `cloudtrace.projects.traces.batchWrite` parameters
 
