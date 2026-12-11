@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud data-catalog tag-templates fields create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, and adds `--location=LOCATION`, `--tag-template=TAG_TEMPLATE`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, and drops the repeated `create` from the first example, and adds `--location=LOCATION`, `--tag-template=TAG_TEMPLATE`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -31,9 +31,11 @@ DESCRIPTION
 EXAMPLES
     Create a string tag template field:
 
-        $ gcloud data-catalog tag-templates fields create create FIELD \
+        $ gcloud data-catalog tag-templates fields create FIELD \
             --display-name=DISPLAY --type=string \
-            --project=PROJECT_ID
+            --project=PROJECT_ID \
+            --location=LOCATION \
+            --tag-template=TAG_TEMPLATE
 
     Create an enum tag template field with values 'A' and 'B':
 
@@ -774,7 +776,7 @@ SYNOPSIS
 - Deprecated: the Data Catalog deprecations page lists Data Catalog with deprecated date "February 3, 2025" and shutdown date "June 1, 2026", and says "This deprecation applies to Data Catalog metadata search and cataloging features (such as custom entries, entry groups, and tag templates). The Policy Tag Manager service (taxonomies and policy tags), which is used for column-level access control and dynamic data masking in BigQuery, isn't deprecated and continues to be served under the `datacatalog.googleapis.com` API endpoint. The `datacatalog.googleapis.com` API must remain enabled for projects that use BigQuery policy tags."; for metadata search and cataloging it points to Knowledge Catalog (https://docs.cloud.google.com/dataplex/docs/transition-to-dataplex-catalog) (https://docs.cloud.google.com/data-catalog/docs/deprecations, retrieved 2026-11-19). The commands on this page belong to the deprecated metadata search and cataloging features; they are still in the gcloud 593.0.0 help.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the examples give only the `ENUM_VALUE` placeholder; the SYNOPSIS requires `(ENUM_VALUE : --field=FIELD --location=LOCATION --tag-template=TAG_TEMPLATE)` and gcloud 593.0.0 rejects the example with "Error parsing [enum_value]", so the runnable form adds `--field=FIELD --tag-template=TEMPLATE --location=us-central1`.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the examples give only the `FIELD` placeholder; the SYNOPSIS requires `(FIELD : --location=LOCATION --tag-template=TAG_TEMPLATE)` and gcloud 593.0.0 rejects the example with "Error parsing [field]", so the runnable form adds `--tag-template=TEMPLATE --location=us-central1`.
-- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the first `create` example repeats the word `create` (`fields create create FIELD`); gcloud 593.0.0 rejects it with "unrecognized arguments: FIELD", so the runnable form drops the second `create`.
+- Corrected from the official docs (the first `create` example above is Adapted): the official example repeats the word `create` (`fields create create FIELD`); gcloud 593.0.0 rejects it with "unrecognized arguments: FIELD", so the example above drops the second `create`.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Deprecated alpha / beta commands (the 593.0.0 help marks them `(DEPRECATED)` at the start of the DESCRIPTION, which this page leaves out for alpha and beta commands; quoted verbatim): `gcloud beta data-catalog tag-templates fields create`: "This command is deprecated. Please use gcloud dataplex aspect-types instead."; `gcloud beta data-catalog tag-templates fields delete`: "This command is deprecated. Please use gcloud dataplex aspect-types instead."; `gcloud beta data-catalog tag-templates fields enum-values rename`: "This command is deprecated. Please use gcloud dataplex aspect-types instead."; `gcloud beta data-catalog tag-templates fields rename`: "This command is deprecated. Please use gcloud dataplex aspect-types instead."; `gcloud beta data-catalog tag-templates fields update`: "This command is deprecated. Please use gcloud dataplex aspect-types instead."; `gcloud alpha data-catalog tag-templates fields create`: "This command is deprecated. Please use gcloud dataplex aspect-types instead."; `gcloud alpha data-catalog tag-templates fields delete`: "This command is deprecated. Please use gcloud dataplex aspect-types instead."; `gcloud alpha data-catalog tag-templates fields enum-values rename`: "This command is deprecated. Please use gcloud dataplex aspect-types instead."; `gcloud alpha data-catalog tag-templates fields rename`: "This command is deprecated. Please use gcloud dataplex aspect-types instead."; `gcloud alpha data-catalog tag-templates fields update`: "This command is deprecated. Please use gcloud dataplex aspect-types instead.". Do not start new work with them; use the command that the quote names, where it names one.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
