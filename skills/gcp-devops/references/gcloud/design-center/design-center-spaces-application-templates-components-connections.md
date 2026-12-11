@@ -546,7 +546,7 @@ EXAMPLES
 
         $ gcloud design-center spaces application-templates components \
             connections list \
-            --component=projects/my-project/locations/us-central1/spaces/SPACE_ID/applicationTemplates/APPLICATION_TEMPLATE_ID/components/my-component
+            --component=projects/my-project/locations/us-central1/spaces/my-space/applicationTemplates/my-app-template/components/my-component
 
 REQUIRED FLAGS
      Component resource - The parent resource from which to request a list of
