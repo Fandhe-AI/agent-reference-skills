@@ -76,11 +76,11 @@ Configure your profile using one of the following methods
 #### Configure your profile with the `aws configure sso` wizard
 
 The `sso-session` section of the `config` file is used to group configuration variables for acquiring SSO access tokens, which can then be used to acquire AWS credentials. The following settings are used:
-- **(Required)** `sso\_start\_url`
-- **(Required unless using a vanity URL that resolves to a region-carrying endpoint)** `sso\_region`
-- `sso\_account\_id`
-- `sso\_role\_name`
-- `sso\_registration\_scopes`
+- **(Required)** `sso_start_url`
+- **(Required unless using a vanity URL that resolves to a region-carrying endpoint)** `sso_region`
+- `sso_account_id`
+- `sso_role_name`
+- `sso_registration_scopes`
 
 You define an `sso-session` section and associate it to a profile. The `sso_region` and `sso_start_url` settings must be set within the `sso-session` section. Typically, `sso_account_id` and `sso_role_name` must be set in the `profile` section so that the SDK can request SSO credentials.
 
@@ -124,11 +124,11 @@ $ aws configure sso {{--use-device-code}}
 #### Manual configuration using the `config` file
 
 The `sso-session` section of the `config` file is used to group configuration variables for acquiring SSO access tokens, which can then be used to acquire AWS credentials. The following settings are used:
-- **(Required)** `sso\_start\_url`
-- **(Required unless using a vanity URL that resolves to a region-carrying endpoint)** `sso\_region`
-- `sso\_account\_id`
-- `sso\_role\_name`
-- `sso\_registration\_scopes`
+- **(Required)** `sso_start_url`
+- **(Required unless using a vanity URL that resolves to a region-carrying endpoint)** `sso_region`
+- `sso_account_id`
+- `sso_role_name`
+- `sso_registration_scopes`
 
 You define an `sso-session` section and associate it to a profile. `sso_region` and `sso_start_url` must be set within the `sso-session` section. Typically, `sso_account_id` and `sso_role_name` must be set in the `profile` section so that the SDK can request SSO credentials.
 
@@ -230,6 +230,7 @@ Additional resources are as follows.
 - Mechanical change: the source's bold callout labels (Note, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Scope: this page covers AWS IAM Identity Center (successor to AWS Single Sign-On) for the AWS CLI; it is unrelated to GitHub OIDC (see `github-docs`) and to the SSO / identity features of `anthropic-admin-platform` and `openai-platform-ops`.
 - Corrected from the official docs: the source says "$ aws s3 ls"; https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html (retrieved 2026-12-03) shows that "If no profile is explicitly defined, the default profile is used. To use a named profile, add the --profile profile-name option to your command."; the example adds `--profile {{my-dev-profile}}`, the profile created in this tutorial.
+- Mechanical change: the backslash escapes that the Markdown twin puts inside code spans (a backslash before `_`) are removed, because a code span shows them literally (the rendered page has none); the text is unchanged.
 
 ## Related
 

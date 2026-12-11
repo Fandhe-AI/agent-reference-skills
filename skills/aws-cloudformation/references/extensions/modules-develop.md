@@ -8,7 +8,7 @@ source: https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/modules-
 
 Follow these basic steps to develop and register a module project.
 
-1. In the CFN-CLI, use the `[init](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-cli-init.html)` command to create a new project. The `init` command creates a `fragments` folder containing a sample fragment file named `sample.json`.
+1. In the CFN-CLI, use the [`init`](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-cli-init.html) command to create a new project. The `init` command creates a `fragments` folder containing a sample fragment file named `sample.json`.
 
    Follow the prompts. Specify that you want to create a **module(m)**, and enter the module name.
 
@@ -30,14 +30,14 @@ Follow these basic steps to develop and register a module project.
 
    For more information, see [Creating a module template fragment](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/modules-structure.html#modules-template-fragment).
 
-1. Use `[validate](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-cli-validate.html)` to validate your project. Fix any issues reported.
+1. Use [`validate`](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-cli-validate.html) to validate your project. Fix any issues reported.
 
    The `validate` command regenerates the module schema, based on the template fragment you included in the `fragments` folder. The module schema is located in the root folder, and named `schema.json`.
 
-1. Use `[submit](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-cli-submit.html)` to register the module with CloudFormation, in the specified region. Registering a module makes it available for inclusion in CloudFormation templates.
+1. Use [`submit`](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-cli-submit.html) to register the module with CloudFormation, in the specified region. Registering a module makes it available for inclusion in CloudFormation templates.
 
 > [!NOTE]
-> When you register your module using `submit`, CloudFormation regenerates your module schema based on the template fragment in your project. You can't specify a schema file directly. To specify a module schema file when registering a module, use `[RegisterType](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_RegisterType.html)` in the CloudFormation API.
+> When you register your module using `submit`, CloudFormation regenerates your module schema based on the template fragment in your project. You can't specify a schema file directly. To specify a module schema file when registering a module, use [`RegisterType`](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_RegisterType.html) in the CloudFormation API.
 
 For information about using modules in CloudFormation templates, see [Create reusable resource configurations with modules](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/modules.html) in the *CloudFormation Users Guide*.
 
@@ -45,6 +45,7 @@ For information about using modules in CloudFormation templates, see [Create reu
 
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/modules-develop.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/modules-develop.md; retrieved 2026-12-02; guide Document history latest entry 2023-12-08)
 - The `{{...}}` markers in the code block are placeholders from the source (values to replace), so the block is not valid as written until the markers are replaced.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

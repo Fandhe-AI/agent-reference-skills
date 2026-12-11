@@ -14,7 +14,7 @@ For an introduction to AWS environments, see [Environments for the AWS CDK](http
 
 ### Where you can specify environments from
 
-You can specify environments in credentials and configuration files, or by using the ` [env](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.Stack.html#env) ` property of the `Stack` construct from the AWS Construct Library.
+You can specify environments in credentials and configuration files, or by using the [`env`](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.Stack.html#env) property of the `Stack` construct from the AWS Construct Library.
 
 #### Credentials and configuration files
 
@@ -28,7 +28,7 @@ Once you have your `credentials` and `config` files configured, you can specify 
 
 #### env property of the Stack construct
 
-You can specify the environment for each stack by using the ` [env](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.Stack.html#env) ` property of the `Stack` construct. This property defines an account and Region to use. You can pass hard-coded values to this property or pass environment variables that are offered by the CDK.
+You can specify the environment for each stack by using the [`env`](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.Stack.html#env) property of the `Stack` construct. This property defines an account and Region to use. You can pass hard-coded values to this property or pass environment variables that are offered by the CDK.
 
 To pass environment variables, use the `CDK_DEFAULT_ACCOUNT` and `CDK_DEFAULT_REGION` environment variables. These environment variables can pass values from your `credentials` and `config` files. You can also use logic within your CDK code to determine the values of these environment variables.
 
@@ -66,7 +66,7 @@ If you don’t specify a profile when deploying an environment-agnostic template
 
 If environment information is not available at deployment, AWS CloudFormation will attempt to resolve environment information at deployment through environment-related attributes such as `stack.account`, `stack.region`, and `stack.availabilityZones`.
 
-For environment-agnostic stacks, constructs within the stack cannot use environment information and you cannot use logic that requires environment information. For example, you cannot write code like `if (stack.region ==== 'us-east-1')` or use construct methods that require environment information such as ` [Vpc.fromLookup](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_ec2.Vpc.html#static-fromwbrlookupscope-id-options) `. To use these features, you must specify an environment with the `env` property.
+For environment-agnostic stacks, constructs within the stack cannot use environment information and you cannot use logic that requires environment information. For example, you cannot write code like `if (stack.region ==== 'us-east-1')` or use construct methods that require environment information such as [`Vpc.fromLookup`](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_ec2.Vpc.html#static-fromwbrlookupscope-id-options). To use these features, you must specify an environment with the `env` property.
 
 For environment-agnostic stacks, any construct that uses Availability Zones will see two Availability Zones, allowing the stack to be deployed to any Region.
 
@@ -356,6 +356,7 @@ call cdk-deploy-to 245813579012 eu-west-1 %*
 - Adapted from the official docs: the Windows wrapper double-quotes its paths and passes the script with `-File`; the `.bat` examples call `cdk-deploy-to` with `call` so that control returns to the calling batch file.
 - Corrected from the official docs: the Python `aws_cdk` package has no `Construct`; the example uses `scope: Construct` with `from constructs import Construct`.
 - Corrected from the official docs: the source uses the account IDs `2383838383`, `8373873873`, `123457689`, `135792469`, `135792468`, `246813579` and `245813579`; the AWS Account Management reference (https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-identifiers.html, retrieved 2026-12-03) defines the AWS account ID as "A 12-digit number, such as 012345678901", so the examples use 12-digit placeholders (replace them with your own account IDs).
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

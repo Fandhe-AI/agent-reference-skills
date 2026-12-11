@@ -40,28 +40,30 @@ The sample bucket has only the `sample.jpg` object at the root level. To list on
 
 **Example**  
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```xml
- 1. <ListBucketResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
- 2.   <Name>{{amzn-s3-demo-bucket}}</Name>
- 3.   <Prefix></Prefix>
- 4.   <Marker></Marker>
- 5.   <MaxKeys>1000</MaxKeys>
- 6.   <Delimiter>/</Delimiter>
- 7.   <IsTruncated>false</IsTruncated>
- 8.   <Contents>
- 9.     <Key>sample.jpg</Key>
-10.     <LastModified>2011-07-24T19:39:30.000Z</LastModified>
-11.     <ETag>&quot;d1a7fb5eab1c16cb4f7cf341cf188c3d&quot;</ETag>
-12.     <Size>6</Size>
-13.     <Owner>
-14.       <ID>75cc57f09aa0c8caeab4f8c24e99d10f8e7faeebf76c078efc7c6caea54ba06a</ID>
-15.     </Owner>
-16.     <StorageClass>STANDARD</StorageClass>
-17.   </Contents>
-18.   <CommonPrefixes>
-19.     <Prefix>photos/</Prefix>
-20.   </CommonPrefixes>
-21. </ListBucketResult>
+<ListBucketResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
+  <Name>{{amzn-s3-demo-bucket}}</Name>
+  <Prefix></Prefix>
+  <Marker></Marker>
+  <MaxKeys>1000</MaxKeys>
+  <Delimiter>/</Delimiter>
+  <IsTruncated>false</IsTruncated>
+  <Contents>
+    <Key>sample.jpg</Key>
+    <LastModified>2011-07-24T19:39:30.000Z</LastModified>
+    <ETag>&quot;d1a7fb5eab1c16cb4f7cf341cf188c3d&quot;</ETag>
+    <Size>6</Size>
+    <Owner>
+      <ID>75cc57f09aa0c8caeab4f8c24e99d10f8e7faeebf76c078efc7c6caea54ba06a</ID>
+    </Owner>
+    <StorageClass>STANDARD</StorageClass>
+  </Contents>
+  <CommonPrefixes>
+    <Prefix>photos/</Prefix>
+  </CommonPrefixes>
+</ListBucketResult>
 ```
 
 For more information about listing object keys programmatically, see [Listing object keys programmatically](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ListingKeysUsingAPIs.html).
@@ -69,6 +71,7 @@ For more information about listing object keys programmatically, see [Listing ob
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-prefixes.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-prefixes.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 1 code block; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 
 ## Related
 

@@ -19,11 +19,13 @@ To use this operation, you must have permission to perform the `s3:GetLifecycleC
 
 #### Syntax
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```http
-1. GET /?lifecycle HTTP/1.1
-2. Host: {{bucketname}}.s3.amazonaws.com
-3. Date: {{date}}
-4. Authorization: {{authorization string}} (see Authenticating Requests (AWS Signature Version 4))
+GET /?lifecycle HTTP/1.1
+Host: {{bucketname}}.s3.amazonaws.com
+Date: {{date}}
+Authorization: {{authorization string}} (see Authenticating Requests (AWS Signature Version 4))
 ```
 
 #### Request Parameters
@@ -83,42 +85,46 @@ This example is a GET request to retrieve the `lifecycle` subresource from the s
 
 ##### Sample Request
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```http
-1. GET /?lifecycle HTTP/1.1
-2. Host: examplebucket.s3.amazonaws.com
-3. x-amz-date: Thu, 15 Nov 2012 00:17:21 GMT
-4. Authorization: {{signatureValue}}
+GET /?lifecycle HTTP/1.1
+Host: examplebucket.s3.amazonaws.com
+x-amz-date: Thu, 15 Nov 2012 00:17:21 GMT
+Authorization: {{signatureValue}}
 ```
 
 ##### Sample Response
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```http
- 1. HTTP/1.1 200 OK
- 2. x-amz-id-2: ITnGT1y4RyTmXa3rPi4hklTXouTf0hccUjo0iCPjz6FnfIutBj3M7fPGlWO2SEWp
- 3. x-amz-request-id: 51991C342C575321
- 4. Date: Thu, 15 Nov 2012 00:17:23 GMT
- 5. Server: AmazonS3
- 6. Content-Length: 358
- 7. 
- 8. <?xml version="1.0" encoding="UTF-8"?>
- 9. <LifecycleConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
-10.     <Rule>
-11.         <ID>Archive and then delete rule</ID>
-12.         <Prefix>projectdocs/</Prefix>
-13.         <Status>Enabled</Status>
-14.        <Transition>
-15.            <Days>30</Days>
-16.            <StorageClass>STANDARD_IA</StorageClass>
-17.         </Transition>
-18.         <Transition>
-19.            <Days>365</Days>
-20.            <StorageClass>GLACIER</StorageClass>
-21.         </Transition>
-22.         <Expiration>
-23.            <Days>3650</Days>
-24.         </Expiration>
-25.     </Rule>
-26. </LifecycleConfiguration>
+HTTP/1.1 200 OK
+x-amz-id-2: ITnGT1y4RyTmXa3rPi4hklTXouTf0hccUjo0iCPjz6FnfIutBj3M7fPGlWO2SEWp
+x-amz-request-id: 51991C342C575321
+Date: Thu, 15 Nov 2012 00:17:23 GMT
+Server: AmazonS3
+Content-Length: 358
+
+<?xml version="1.0" encoding="UTF-8"?>
+<LifecycleConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
+    <Rule>
+        <ID>Archive and then delete rule</ID>
+        <Prefix>projectdocs/</Prefix>
+        <Status>Enabled</Status>
+       <Transition>
+           <Days>30</Days>
+           <StorageClass>STANDARD_IA</StorageClass>
+        </Transition>
+        <Transition>
+           <Days>365</Days>
+           <StorageClass>GLACIER</StorageClass>
+        </Transition>
+        <Expiration>
+           <Days>3650</Days>
+        </Expiration>
+    </Rule>
+</LifecycleConfiguration>
 ```
 
 ### Related Resources
@@ -129,6 +135,7 @@ This example is a GET request to retrieve the `lifecycle` subresource from the s
 
 <!-- markdownlint-configure-file { "MD037": false } -->
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/v1-rel-RESTBucketGETlifecycle.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/v1-rel-RESTBucketGETlifecycle.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
+- Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 3 code blocks; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - The source has spaces inside some emphasis markers (for example `** X **`); they are kept verbatim and markdownlint rule MD037 is disabled for this file.
 - Deprecated API: the source points to `GetBucketLifecycleConfiguration` as the updated version and says this topic is provided for backward compatibility.
 

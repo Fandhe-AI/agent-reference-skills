@@ -1,0 +1,291 @@
+group	n_commands	n_core	n_extension	n_preview	n_experimental	n_deprecated	source	extensions
+acat	18	0	18	0	0	0	extension	acat
+account	42	28	14	1	7	0	core+extension	account
+acr	163	143	20	53	0	9	core+extension	acrcssc,acrtransfer
+ad	58	52	6	0	6	0	core+extension	ad
+advisor	6	6	0	0	0	0	core	
+afd	92	0	92	6	0	0	extension	cdn
+agentfabric	23	0	23	0	0	0	extension	agentfabric
+ai-examples	1	0	1	1	0	0	extension	ai-examples
+aiinfraoptimization	1	0	1	0	1	0	extension	aiinfraoptimization
+aimanager	31	0	31	31	0	0	extension	aimanager
+aks	257	165	182	67	0	6	core+extension	aks-preview,deploy-to-azure
+aksarc	27	0	27	2	0	1	extension	aksarc
+aldo	4	0	4	0	0	0	extension	edgeoperator
+alerts-management	5	0	5	0	0	0	extension	alertsmanagement
+alias	6	0	6	0	0	0	extension	alias
+amlfs	34	0	34	0	0	0	extension	amlfs
+ams	100	100	0	0	0	0	core	
+aosm	25	0	25	25	0	0	extension	aosm
+apic	51	0	51	8	0	0	extension	apic-extension
+apim	74	74	0	0	0	0	core	
+appconfig	57	57	0	9	0	0	core	
+appnet	13	0	13	13	0	0	extension	appnet-preview
+appservice	46	46	0	10	0	0	core	
+apr	47	0	47	41	0	0	extension	apr
+arc-multicloud	17	0	17	0	0	0	extension	multicloud-connector
+arcappliance	42	0	42	4	0	0	extension	arcappliance
+arcdata	26	0	26	0	0	0	extension	arcdata
+arcgateway	6	0	6	0	0	0	extension	arcgateway
+aro	33	33	33	33	0	0	core+extension	
+artifact-signing	12	0	12	12	0	0	extension	artifact-signing
+artifacts	2	0	2	0	0	0	extension	azure-devops
+attestation	13	0	13	0	13	0	extension	attestation
+automanage	35	0	35	0	0	0	extension	automanage
+automation	77	0	77	0	22	0	extension	automation
+backup	66	66	0	0	0	0	core	
+baremetalinstance	8	0	8	0	0	0	extension	baremetal-infrastructure
+baremetalstorageinstance	5	0	5	0	0	0	extension	baremetal-infrastructure
+batch	96	96	0	0	0	1	core	
+bicep	16	16	0	0	0	0	core	
+billing	63	63	0	53	0	0	core	
+billing-benefits	15	0	15	0	0	0	extension	billing-benefits
+blueprint	34	0	34	18	0	0	extension	blueprint
+boards	31	0	31	0	0	0	extension	azure-devops
+bot	42	42	0	31	0	0	core	
+cache	4	4	0	0	0	0	core	
+capacity	11	11	0	5	0	0	core	
+carbon	2	0	2	0	0	0	extension	carbon
+cdn	58	0	58	13	0	0	extension	cdn
+change-analysis	2	0	2	2	0	0	extension	change-analysis
+changesafety	15	0	15	0	0	0	extension	azure-changesafety
+chaos	38	0	38	34	0	0	extension	chaos
+cli-translator	1	0	1	0	1	0	extension	cli-translator
+cloud	7	7	0	0	0	0	core	
+cloud-service	31	0	31	0	31	0	extension	cloud-service
+cloudhsm	9	0	9	9	0	0	extension	cloudhsm
+cognitiveservices	93	93	0	46	0	11	core	
+command-change	2	0	2	0	0	0	extension	command-change
+communication	74	0	74	43	0	5	extension	communication
+compute-fleet	12	12	0	6	0	0	core	
+compute-recommender	1	1	0	0	0	0	core	
+computelimit	8	0	8	0	0	0	extension	computelimit
+computeschedule	9	0	9	0	0	0	extension	computeschedule
+confcom	9	0	9	4	0	0	extension	confcom
+confidentialledger	13	0	13	6	0	0	extension	managedccfs
+config	7	7	0	0	0	0	core	
+configure	1	1	0	0	0	0	core	
+confluent	47	0	47	6	0	0	extension	confluent
+connectedk8s	10	0	10	3	0	0	extension	connectedk8s
+connectedmachine	64	0	64	6	0	0	extension	connectedmachine
+connectedvmware	55	0	55	0	0	0	extension	connectedvmware
+connection	79	79	3	0	0	0	core+extension	
+consumption	14	14	0	14	0	0	core	
+container	18	17	1	1	0	0	core+extension	deploy-to-azure
+containerapp	313	197	155	95	0	4	core+extension	containerapp
+cosmosdb	306	217	148	80	0	0	core+extension	cosmosdb-preview
+costmanagement	6	0	6	0	0	0	extension	costmanagement
+cu	27	0	27	27	0	0	extension	content-understanding
+custom-providers	5	0	5	0	5	0	extension	custom-providers
+customlocation	7	0	7	0	0	0	extension	customlocation
+data-boundary	3	3	0	0	0	0	core	
+data-transfer	22	0	22	22	0	0	extension	data-transfer
+databox	10	0	10	0	0	0	extension	databox
+databoxedge	53	53	0	0	0	0	core	
+databricks	27	0	27	0	0	0	extension	databricks
+datadog	37	0	37	37	0	0	extension	datadog
+datafactory	79	0	79	9	0	0	extension	datafactory
+datamigration	36	0	36	0	0	0	extension	datamigration
+dataprotection	69	0	69	0	0	0	extension	dataprotection
+datashare	58	0	58	0	58	0	extension	datashare
+dedicated-hsm	7	0	7	0	0	0	extension	hardware-security-modules
+dell	5	0	5	0	0	0	extension	dell
+dependency-map	12	0	12	0	0	0	extension	dependency-map
+deployment	44	44	0	0	0	0	core	
+deployment-scripts	4	4	0	0	0	0	core	
+desktopvirtualization	16	0	16	0	0	0	extension	desktopvirtualization
+devcenter	188	0	188	0	0	0	extension	devcenter
+devops	78	0	78	0	0	0	extension	azure-devops
+discovery	70	0	70	0	0	0	extension	discovery
+disk	9	9	0	0	0	0	core	
+disk-access	6	6	0	0	0	0	core	
+disk-encryption-set	10	10	0	0	0	0	core	
+disk-pool	18	0	18	0	0	0	extension	diskpool
+dls	36	36	0	36	0	0	core	
+dms	24	22	5	0	0	0	core+extension	
+dnc	12	0	12	12	0	0	extension	dnc
+dns-resolver	63	0	63	0	0	0	extension	dns-resolver
+documentdb	29	0	29	29	0	0	extension	documentdb
+dt	63	0	63	0	0	0	extension	azure-iot
+durabletask	39	0	39	3	0	0	extension	durabletask
+dynatrace	34	0	34	0	0	0	extension	dynatrace
+edge-action	22	0	22	0	0	0	extension	edge-action
+edge-zones	4	0	4	4	0	0	extension	edgezones
+edgeorder	19	0	19	0	0	0	extension	edgeorder
+elastic	49	0	49	0	0	0	extension	elastic
+elastic-san	27	0	27	1	0	0	extension	elastic-san
+eventgrid	148	96	52	52	0	4	core+extension	eventgrid
+eventhubs	101	101	0	0	0	0	core	
+extension	7	7	0	0	0	0	core	
+fabric	11	0	11	0	0	0	extension	microsoft-fabric
+feature	8	8	0	0	0	0	core	
+feedback	1	1	0	0	0	0	core	
+fileshare	31	0	31	0	0	0	extension	fileshare
+find	1	1	0	0	0	0	core	
+firmwareanalysis	21	0	21	0	0	0	extension	firmwareanalysis
+fleet	66	0	66	14	0	7	extension	fleet
+fluid-relay	10	0	10	0	0	0	extension	fluid-relay
+footprint	20	0	20	0	20	0	extension	footprint
+functionapp	164	162	6	4	0	4	core+extension	deploy-to-azure,functionapp
+fzf	4	0	4	0	0	0	extension	fzf
+gallery	5	0	5	0	0	0	extension	gallery-service-artifact
+grafana	53	0	53	5	0	0	extension	amg
+graph	5	0	5	0	4	0	extension	resource-graph
+graph-services	6	0	6	0	0	0	extension	graphservices
+group	13	13	0	0	0	0	core	
+guestconfig	16	0	16	0	16	0	extension	guestconfig
+hack	2	0	2	0	0	0	extension	hack
+hdinsight	45	45	0	0	0	0	core	
+healthbot	6	0	6	0	6	0	extension	healthbot
+healthcareapis	67	0	67	0	0	0	extension	healthcareapis
+horizondb	41	0	41	41	0	0	extension	horizondb
+hpc-cache	19	0	19	0	0	0	extension	hpc-cache
+identity	12	12	0	0	0	0	core	
+image	43	42	1	0	0	0	core+extension	
+import-export	8	0	8	0	8	0	extension	import-export
+informatica	5	0	5	0	0	0	extension	informatica
+init	1	0	1	0	1	0	extension	
+interactive	1	1	0	1	0	0	core	
+interconnect-block	6	0	6	0	0	0	extension	interconnect
+interconnect-group	8	0	8	0	0	0	extension	interconnect
+internet-analyzer	13	0	13	0	0	0	extension	internet-analyzer
+iot	830	70	814	240	7	0	core+extension	azure-iot,azure-iot-ops
+k8s-configuration	15	0	15	0	0	3	extension	k8s-configuration
+k8s-extension	14	0	14	9	0	0	extension	k8s-extension
+k8s-runtime	20	0	20	0	0	0	extension	k8s-runtime
+keyvault	120	120	5	7	0	2	core+extension	
+koreai	17	0	17	17	0	0	extension	koreai-artemis
+kusto	78	0	78	0	78	0	extension	kusto
+lab	40	40	0	40	0	0	core	
+large-instance	8	0	8	0	0	0	extension	azurelargeinstance
+large-storage-instance	5	0	5	0	0	0	extension	azurelargeinstance
+load	55	0	55	49	0	0	extension	load
+lock	5	5	0	0	0	0	core	
+logic	40	0	40	0	0	0	extension	logic
+logicapp	72	13	59	0	0	0	core+extension	logicapp
+login	1	1	0	0	0	0	core	
+logout	1	1	0	0	0	0	core	
+maintenance	37	0	37	4	9	0	extension	maintenance
+managed-cassandra	16	14	13	2	0	0	core+extension	cosmosdb-preview
+managedapp	9	9	0	0	0	0	core	
+managedcleanroom	62	0	62	0	0	0	extension	managedcleanroom
+managedservices	10	10	0	0	0	0	core	
+managementpartner	4	0	4	0	0	0	extension	managementpartner
+maps	8	8	0	0	0	0	core	
+mariadb	40	40	0	0	0	0	core	
+mcc	11	0	11	0	0	0	extension	mcc
+mdp	9	0	9	1	0	0	extension	mdp
+mesh	26	0	26	26	0	0	extension	mesh
+migrate	39	0	39	39	0	0	extension	migrate
+mission	64	0	64	0	0	0	extension	mission
+ml	279	0	279	37	0	1	extension	azure-cli-ml,ml
+mongo-db	19	0	19	0	0	0	extension	mongo-db
+monitor	361	206	155	98	0	0	core+extension	alertsmanagement,application-insights,health-models,log-analytics-solution,monitor-control-service,monitor-pipeline-group,scheduled-query
+mysql	111	109	2	1	0	0	core+extension	
+napster	9	0	9	0	0	0	extension	napster
+netappfiles	152	152	31	27	0	0	core+extension	
+network	1447	957	490	144	25	4	core+extension	alb,azure-firewall,bastion,express-route-cross-connection,front-door,ip-group,nsp,virtual-network-manager,virtual-network-tap,virtual-wan
+network-analytics	8	0	8	0	0	0	extension	network-analytics
+network-function	12	0	12	0	0	0	extension	traffic-collector
+networkcloud	144	0	144	110	0	0	extension	networkcloud
+networkfabric	158	0	158	0	0	4	extension	managednetworkfabric
+neuroshield	24	0	24	0	0	0	extension	neuroshield
+new-relic	34	0	34	0	0	0	extension	new-relic
+next	1	0	1	0	1	0	extension	
+nexusidentity	1	0	1	0	0	0	extension	nexusidentity
+nginx	32	0	32	0	0	0	extension	nginx
+notification-hub	32	0	32	0	31	0	extension	notification-hub
+offazure	20	0	20	0	20	0	extension	offazure
+oracle-database	129	0	129	0	0	0	extension	oracle-database
+orbital	21	0	21	0	0	0	extension	orbital
+palo-alto	59	0	59	0	0	0	extension	palo-alto-networks
+partnercenter	32	0	32	32	0	0	extension	partnercenter
+peering	35	0	35	0	0	0	extension	peering
+pipelines	51	0	51	0	0	0	extension	azure-devops
+planetarycomputer	10	0	10	0	0	0	extension	planetarycomputer
+policy	60	60	0	0	0	0	core	
+portal	6	0	6	0	0	0	extension	portal
+postgres	84	82	2	0	0	0	core+extension	
+powerbi	8	0	8	7	0	0	extension	powerbidedicated
+ppg	5	5	0	0	0	0	core	
+private-link	4	4	0	0	0	0	core	
+prototype	25	0	25	25	0	0	extension	prototype
+provider	7	7	0	0	0	0	core	
+providerhub	65	0	65	0	0	0	extension	providerhub
+pscloud	9	0	9	0	0	0	extension	pscloud
+purview	11	0	11	11	0	0	extension	purview
+quantum	35	0	35	35	0	0	extension	quantum
+qumulo	10	0	10	0	0	0	extension	qumulo
+quota	11	0	11	0	0	0	extension	quota
+redis	37	37	0	0	0	0	core	
+redisenterprise	37	0	37	30	0	0	extension	redisenterprise
+relationship	19	0	19	0	0	0	extension	relationship
+relay	60	60	0	0	0	0	core	
+remote-rendering-account	7	0	7	7	0	0	extension	mixed-reality
+repos	46	0	46	0	0	0	extension	azure-devops
+reservations	23	0	23	23	0	0	extension	reservation
+resiliency	78	0	78	0	0	0	extension	resiliency
+resource	20	20	0	0	0	0	core	
+resource-mover	19	0	19	0	0	0	extension	resource-mover
+resourcemanagement	4	4	0	0	0	0	core	
+rest	1	1	0	0	0	0	core	
+restore-point	11	11	0	0	0	0	core	
+role	14	14	0	0	0	0	core	
+scenario	1	0	1	0	0	0	extension	scenario-guide
+scvmm	63	0	63	0	0	0	extension	scvmm
+search	46	46	0	0	0	0	core	
+security	155	155	0	61	2	1	core	
+self-help	21	0	21	21	0	0	extension	self-help
+sentinel	107	0	107	0	106	0	extension	sentinel
+serial-console	6	0	6	0	0	0	extension	serial-console
+service-group	5	0	5	5	0	0	extension	servicegroup
+servicebus	90	90	0	0	0	0	core	
+sf	80	80	0	0	0	0	core	
+sftp	2	0	2	0	0	0	extension	sftp
+sig	65	65	7	0	5	0	core+extension	
+signalr	42	42	0	0	0	0	core	
+site	10	0	10	5	0	0	extension	site
+site-recovery	80	0	80	0	0	0	extension	site-recovery
+snapshot	8	8	0	0	0	0	core	
+sphere	90	0	90	0	0	0	extension	azure-sphere
+spring	260	63	197	15	0	260	core+extension	spring
+sql	300	266	34	31	0	0	core+extension	arcdata
+ssh	4	0	4	0	0	0	extension	ssh
+sshkey	5	5	0	0	0	0	core	
+stack	18	18	0	0	0	0	core	
+stack-hci	25	0	25	0	0	0	extension	stack-hci
+stack-hci-vm	112	0	112	6	0	0	extension	stack-hci-vm
+stack-whatif	12	12	0	0	0	0	core	
+standby-container-group-pool	7	0	7	0	0	0	extension	standbypool
+standby-vm-pool	7	0	7	0	0	0	extension	standbypool
+staticwebapp	39	36	3	3	0	0	core+extension	staticwebapp
+storage	328	313	58	45	0	0	core+extension	storage-blob-preview,storage-preview
+storage-actions	9	0	9	0	0	0	extension	storage-actions
+storage-discovery	5	0	5	0	0	0	extension	storage-discovery
+storage-mover	56	0	56	0	0	0	extension	storage-mover
+storagesync	26	0	26	0	0	0	extension	storagesync
+stream-analytics	47	0	47	0	0	0	extension	stream-analytics
+support	32	0	32	0	0	0	extension	support
+survey	1	1	0	0	0	0	core	
+synapse	246	246	0	0	35	5	core	
+tag	6	6	0	0	0	0	core	
+term	2	2	0	0	2	0	core	
+terraform	1	0	1	1	0	0	extension	terraform
+trustedsigning	12	0	12	12	0	0	extension	trustedsigning
+ts	6	6	0	0	0	0	core	
+tsi	24	0	24	0	0	0	extension	timeseriesinsights
+upgrade	1	1	0	1	0	0	core	
+validate	1	0	1	1	0	0	extension	
+version	1	1	0	0	0	0	core	
+vi	4	0	4	4	0	0	extension	vi
+vm	127	117	10	5	0	2	core+extension	aem,vm-repair
+vme	4	0	4	0	0	0	extension	vme
+vmss	69	69	0	11	0	0	core	
+vmware	170	0	170	0	0	0	extension	vmware
+webapp	234	207	33	34	0	4	core+extension	authV2,webapp
+webpubsub	55	0	55	0	0	0	extension	webpubsub
+workload-manager	25	0	25	0	0	0	extension	workload-manager
+workload-orchestration	80	0	80	1	0	1	extension	workload-orchestration
+workload-orchestration-preview	68	0	68	1	0	0	extension	workload-orchestration-preview
+workloads	43	0	43	16	0	0	extension	workloads
+zones	1	0	1	1	0	0	extension	zones

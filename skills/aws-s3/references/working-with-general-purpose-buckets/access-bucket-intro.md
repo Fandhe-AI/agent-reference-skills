@@ -54,14 +54,17 @@ If you make direct REST API calls in your application, you must write the code t
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```http
-1. GET /homepage.html HTTP/1.1
-2. Host: amzn-s3-demo-bucket1.s3.eu-west-1.amazonaws.com
+GET /homepage.html HTTP/1.1
+Host: amzn-s3-demo-bucket1.s3.eu-west-1.amazonaws.com
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-bucket-intro.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-bucket-intro.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): the Markdown twin of the page that the snippet is taken from puts display line numbers (`1.`, `2.`, ...) at the start of every line of 1 code block; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because this page introduces how to access a bucket, and the borrowed request addresses a bucket with virtual-hosted-style..
 
 ## Related

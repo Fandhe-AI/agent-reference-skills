@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud beyondcorp security-gateways update
 
+Adapted (not in the official docs): in this help text, the `gcloud beyondcorp security-gateways update` example adds the arguments that the SYNOPSIS requires and a field to change (`SECURITY_GATEWAY --location=LOCATION --display-name=DISPLAY_NAME`) and the target project (`--project=PROJECT_ID`), and its description is changed to match those arguments; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud beyondcorp security-gateways update - update securityGateways
@@ -41,9 +43,9 @@ DESCRIPTION
     Update a securityGateway
 
 EXAMPLES
-    To update the securityGateway, run:
+    To update the display name of the securityGateway, run:
 
-        $ gcloud beyondcorp security-gateways update
+        $ gcloud beyondcorp security-gateways update SECURITY_GATEWAY --location=LOCATION --display-name=DISPLAY_NAME --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      SecurityGateway resource - Identifier. Name of the resource. The arguments
@@ -444,11 +446,47 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud beyondcorp security-gateways update` | `SECURITY_GATEWAY` | POSITIONAL ARGUMENTS | ID of the securityGateway or fully qualified identifier for the securityGateway. |
+| `gcloud beyondcorp security-gateways update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the securityGateway resource. |
+| `gcloud beyondcorp security-gateways update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud beyondcorp security-gateways update` | `--display-name=DISPLAY_NAME` | FLAGS | An arbitrary user-provided name for the SecurityGateway. |
+| `gcloud beyondcorp security-gateways update` | `--request-id=REQUEST_ID` | FLAGS | An optional request ID to identify requests. |
+| `gcloud beyondcorp security-gateways update` | `--clear-proxy-protocol-config` | FLAGS | Set googleCloudBeyondcorpSecuritygatewaysV1SecurityGateway.proxyProtocolConfig back to default value. |
+| `gcloud beyondcorp security-gateways update` | `--[no-]proxy-protocol-config-client-ip` | FLAGS | Client IP configuration. |
+| `gcloud beyondcorp security-gateways update` | `--proxy-protocol-config-gateway-identity=PROXY_PROTOCOL_CONFIG_GATEWAY_IDENTITY` | FLAGS | The security gateway identity configuration. |
+| `gcloud beyondcorp security-gateways update` | `--contextual-headers-output-type=CONTEXTUAL_HEADERS_OUTPUT_TYPE` | FLAGS | Default output type for all enabled headers. |
+| `gcloud beyondcorp security-gateways update` | `--device-info-output-type=DEVICE_INFO_OUTPUT_TYPE` | FLAGS | The output type details for the delegated device. |
+| `gcloud beyondcorp security-gateways update` | `--dispatch-info-output-type=DISPATCH_INFO_OUTPUT_TYPE` | FLAGS | The output type details for the delegated dispatch information. |
+| `gcloud beyondcorp security-gateways update` | `--group-info-output-type=GROUP_INFO_OUTPUT_TYPE` | FLAGS | The output type of the delegated group information. |
+| `gcloud beyondcorp security-gateways update` | `--user-info-output-type=USER_INFO_OUTPUT_TYPE` | FLAGS | The delegated user's information. |
+| `gcloud beyondcorp security-gateways update` | `--proxy-protocol-config-allowed-client-headers=[PROXY_PROTOCOL_CONFIG_ALLOWED_CLIENT_HEADERS,...]` | FLAGS | Set proxy\_protocol\_config\_allowed\_client\_headers to new value. |
+| `gcloud beyondcorp security-gateways update` | `--add-proxy-protocol-config-allowed-client-headers=[ADD_PROXY_PROTOCOL_CONFIG_ALLOWED_CLIENT_HEADERS,...]` | FLAGS | Add new value to proxy\_protocol\_config\_allowed\_client\_headers list. |
+| `gcloud beyondcorp security-gateways update` | `--clear-proxy-protocol-config-allowed-client-headers` | FLAGS | Clear proxy\_protocol\_config\_allowed\_client\_headers value and set to empty list. |
+| `gcloud beyondcorp security-gateways update` | `--remove-proxy-protocol-config-allowed-client-headers=[REMOVE_PROXY_PROTOCOL_CONFIG_ALLOWED_CLIENT_HEADERS,...]` | FLAGS | Remove existing value from proxy\_protocol\_config\_allowed\_client\_headers list. |
+| `gcloud beyondcorp security-gateways update` | `--proxy-protocol-config-metadata-headers=[PROXY_PROTOCOL_CONFIG_METADATA_HEADERS,...]` | FLAGS | Set proxy\_protocol\_config\_metadata\_headers to new value. |
+| `gcloud beyondcorp security-gateways update` | `--update-proxy-protocol-config-metadata-headers=[UPDATE_PROXY_PROTOCOL_CONFIG_METADATA_HEADERS,...]` | FLAGS | Update proxy\_protocol\_config\_metadata\_headers value or add key value pair. |
+| `gcloud beyondcorp security-gateways update` | `--clear-proxy-protocol-config-metadata-headers` | FLAGS | Clear proxy\_protocol\_config\_metadata\_headers value and set to empty map. |
+| `gcloud beyondcorp security-gateways update` | `--remove-proxy-protocol-config-metadata-headers=REMOVE_PROXY_PROTOCOL_CONFIG_METADATA_HEADERS` | FLAGS | Remove existing value from map proxy\_protocol\_config\_metadata\_headers. |
+| `gcloud beyondcorp security-gateways update` | `--hubs=[HUBS,...]` | FLAGS | Set hubs to new value. |
+| `gcloud beyondcorp security-gateways update` | `--update-hubs=[UPDATE_HUBS,...]` | FLAGS | Update hubs value or add key value pair. |
+| `gcloud beyondcorp security-gateways update` | `--clear-hubs` | FLAGS | Clear hubs value and set to empty map. |
+| `gcloud beyondcorp security-gateways update` | `--remove-hubs=REMOVE_HUBS` | FLAGS | Remove existing value from map hubs. |
+| `gcloud beyondcorp security-gateways update` | `--service-discovery=[apiGateway=APIGATEWAY]` | FLAGS | Settings related to the Service Discovery. |
+| `gcloud beyondcorp security-gateways update` | `--clear-service-discovery` | FLAGS | Set googleCloudBeyondcorpSecuritygatewaysV1SecurityGateway.serviceDiscovery back to default value. |
+| `gcloud beyondcorp security-gateways update` | `--resource-override-path=RESOURCE_OVERRIDE_PATH` | FLAGS | Contains the URI path fragment where HTTP request is sent. |
+
 ## Notes
 
-- Incomplete example: the example gives only the command; gcloud 593.0.0 fails with "argument (SECURITY_GATEWAY : --location=LOCATION): Must be specified.". Add the required arguments (see SYNOPSIS and FLAGS on this page).
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples that give only the command): the example of `gcloud beyondcorp security-gateways update` (added: `SECURITY_GATEWAY --location=LOCATION --display-name=DISPLAY_NAME`) in `gcloud help` gives only the command, without the arguments that the SYNOPSIS requires; the example here adds them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
+- Corrected from the official docs (update example): the `gcloud beyondcorp security-gateways update` example names no field to change; the example here adds `--display-name=DISPLAY_NAME`, the first update flag in the SYNOPSIS that takes a single value, and its description says which field it changes. Use the update flags on this page for other fields.
+- Corrected from the official docs (example description): the description of the `gcloud beyondcorp security-gateways update` example in `gcloud help` ("To update the securityGateway, run:") does not match the arguments that the example now passes; this page writes "To update the display name of the securityGateway, run:" (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/beyondcorp/security-gateways/update (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

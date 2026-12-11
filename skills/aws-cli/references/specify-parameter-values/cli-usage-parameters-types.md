@@ -32,7 +32,7 @@ Acceptable formats include:
 
 By default, the AWS CLI version 2 translates all ***response*** DateTime values to ISO 8601 format.
 
-You can set the timestamp format by using the `cli\_timestamp\_format` file setting.
+You can set the timestamp format by using the `cli_timestamp_format` file setting.
 
 ### List
 
@@ -80,10 +80,10 @@ $ aws kms encrypt \
 ```
 
 > [!NOTE]
-> For backwards compatibility, you can use the `file://` prefix. There are two formats used based on the file setting `cli\_binary\_format` or `--cli-binary-format` command line option:
+> For backwards compatibility, you can use the `file://` prefix. There are two formats used based on the file setting `cli_binary_format` or `--cli-binary-format` command line option:
 > Default for the AWS CLI version 2. If the setting's value is `base64`, files referenced using the `file://` prefix are treated as base64-encoded text.
 > Default for the AWS CLI version 1. If the setting's value is `raw-in-base64-out`, files referenced using the `file://` prefix is read as text and then the AWS CLI attempts to encode it to binary.
-> For more information, see the file setting `cli\_binary\_format` or `--cli-binary-format` command line option.
+> For more information, see the file setting `cli_binary_format` or `--cli-binary-format` command line option.
 
 #### Streaming blob
 
@@ -189,6 +189,7 @@ Adapted (not in the official docs): the second example adds the `}` that closes 
 - Corrected from the official docs: the source says "An unsigned, whole number."; https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_IpPermission.html (retrieved 2026-12-03) shows that the Integer `FromPort` "is the ICMP type or -1 (all ICMP types)", so the text says that the accepted range depends on each parameter's constraints.
 - Corrected from the official docs: the source says "validates the query with the service"; https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeSpotPriceHistory.html (retrieved 2026-12-03) shows that `DryRun` "Checks whether you have the required permissions for the action, without actually making the request" and returns `DryRunOperation` or `UnauthorizedOperation`.
 - Corrected from the official docs: the source says "{"value5": "value6"}'}}"; at the end of the second Object example this leaves the outer JSON object unclosed; `}` is added after `"key6": {"value5": "value6"}`.
+- Mechanical change: the backslash escapes that the Markdown twin puts inside code spans (a backslash before `_`) are removed, because a code span shows them literally (the rendered page has none); the text is unchanged.
 
 ## Related
 

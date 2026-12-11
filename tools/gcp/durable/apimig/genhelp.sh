@@ -1,0 +1,4 @@
+#!/bin/bash
+export HOME=<SCRATCH>/apimig/hh CLOUDSDK_CONFIG=<SCRATCH>/apimig/hc CLOUDSDK_CORE_DISABLE_PROMPTS=1 CLOUDSDK_COMPONENT_MANAGER_DISABLE_UPDATE_CHECK=1 CLOUDSDK_CORE_DISABLE_USAGE_REPORTING=true CLOUDSDK_SURVEY_DISABLE_PROMPTS=1 CLOUDSDK_PYTHON=<SCRATCH>/gcp/sdk/venv2/bin/python CLOUDSDK_PYTHON_SITEPACKAGES=1
+/opt/homebrew/bin/timeout 3000 <SCRATCH>/gcp/sdk593r8/google-cloud-sdk/bin/gcloud meta generate-help-docs --help-text-dir=<REPO_ROOT>/_/tools/gcp/durable/apimig/help  gcloud.apigee gcloud.alpha.apigee gcloud.beta.apigee gcloud.apihub gcloud.alpha.apihub gcloud.beta.apihub gcloud.api-gateway gcloud.alpha.api-gateway gcloud.beta.api-gateway gcloud.endpoints gcloud.alpha.endpoints gcloud.beta.endpoints gcloud.vmware gcloud.alpha.vmware gcloud.beta.vmware gcloud.migration gcloud.alpha.migration gcloud.beta.migration gcloud.device-run gcloud.alpha.device-run gcloud.beta.device-run < /dev/null
+echo "rc=$?"

@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud design-center spaces application-templates components create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`APPLICATION_TEMPLATE_ID`, `SHARED_TEMPLATE_ID`, `SPACE_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud design-center spaces application-templates components create -
@@ -40,143 +42,122 @@ DESCRIPTION
 
 EXAMPLES
     To create the component my-component in application template
-    my-app-template, space my-space, project my-project and location
+    APPLICATION_TEMPLATE_ID, space SPACE_ID, project PROJECT_ID and location
     us-central1 using a shared template revision, run:
 
         $ gcloud design-center spaces application-templates components \
-            create my-component --application-template=my-app-template \
-            --space=my-space --project=my-project --location=us-central1 \
-            --shared-template-revision-uri=projects/my-project/locations/\
-        us-central1/spaces/my-space/sharedTemplates/my-shared-template/\
-        revisions/rev1
+            create my-component --application-template=APPLICATION_TEMPLATE_ID \
+            --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
+            --shared-template-revision-uri=projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/sharedTemplates/SHARED_TEMPLATE_ID/revisions/rev1
 
     Or run:
 
         $ gcloud design-center spaces application-templates components \
             create \
-            projects/my-project/locations/us-central1/spaces/my-space/\
-        applicationTemplates/my-app-template/components/my-component \
-            --shared-template-revision-uri=projects/my-project/locations/\
-        us-central1/spaces/my-space/sharedTemplates/my-shared-template/\
-        revisions/rev1
+            projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/applicationTemplates/APPLICATION_TEMPLATE_ID/components/my-component \
+            --shared-template-revision-uri=projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/sharedTemplates/SHARED_TEMPLATE_ID/revisions/rev1
 
     To create the component my-component in application template
-    my-app-template, space my-space, project my-project and location
+    APPLICATION_TEMPLATE_ID, space SPACE_ID, project PROJECT_ID and location
     us-central1 using a google shared template google-shared-template and
     revision rev1, run:
 
         $ gcloud design-center spaces application-templates components \
-            create my-component --application-template=my-app-template \
-            --space=my-space --project=my-project --location=us-central1 \
-            --shared-template-revision-uri=google/google-shared-template/\
-        revisions/rev1
+            create my-component --application-template=APPLICATION_TEMPLATE_ID \
+            --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
+            --shared-template-revision-uri=google/google-shared-template/revisions/rev1
 
     To create the component my-component in application template
-    my-app-template, space my-space, project my-project and location
+    APPLICATION_TEMPLATE_ID, space SPACE_ID, project PROJECT_ID and location
     us-central1 using a google shared template google-shared-template with its
     latest revision, run:
 
         $ gcloud design-center spaces application-templates components \
-            create my-component --application-template=my-app-template \
-            --space=my-space --project=my-project --location=us-central1 \
+            create my-component --application-template=APPLICATION_TEMPLATE_ID \
+            --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
             --shared-template-revision-uri=google/google-shared-template
 
     To create the component my-component in application template
-    my-app-template, space my-space, project my-project and location
-    us-central1 using a shared template my-shared-template and revision rev1
+    APPLICATION_TEMPLATE_ID, space SPACE_ID, project PROJECT_ID and location
+    us-central1 using a shared template SHARED_TEMPLATE_ID and revision rev1
     present in the same space, run:
 
         $ gcloud design-center spaces application-templates components \
-            create my-component --application-template=my-app-template \
-            --space=my-space --project=my-project --location=us-central1 \
-            --shared-template-revision-uri=my-shared-template/revisions/rev1
+            create my-component --application-template=APPLICATION_TEMPLATE_ID \
+            --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
+            --shared-template-revision-uri=SHARED_TEMPLATE_ID/revisions/rev1
 
     To create the component my-component in application template
-    my-app-template, space my-space, project my-project and location
-    us-central1 using a shared template my-shared-template with its latest
+    APPLICATION_TEMPLATE_ID, space SPACE_ID, project PROJECT_ID and location
+    us-central1 using a shared template SHARED_TEMPLATE_ID with its latest
     revision present in the same space, run:
 
         $ gcloud design-center spaces application-templates components \
-            create my-component --application-template=my-app-template \
-            --space=my-space --project=my-project --location=us-central1 \
-            --shared-template-revision-uri=my-shared-template
+            create my-component --application-template=APPLICATION_TEMPLATE_ID \
+            --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
+            --shared-template-revision-uri=SHARED_TEMPLATE_ID
 
     To create the component my-component with a display name My Component in
-    application template my-app-template, space my-space, project my-project
+    application template APPLICATION_TEMPLATE_ID, space SPACE_ID, project PROJECT_ID
     and location us-central1 using a shared template revision, run:
 
         $ gcloud design-center spaces application-templates components \
-            create my-component --application-template=my-app-template \
-            --space=my-space --project=my-project --location=us-central1 \
-            --shared-template-revision-uri=projects/my-project/locations/\
-        us-central1/spaces/my-space/sharedTemplates/my-shared-template/\
-        revisions/rev1 --display-name="My Component"
+            create my-component --application-template=APPLICATION_TEMPLATE_ID \
+            --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
+            --shared-template-revision-uri=projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/sharedTemplates/SHARED_TEMPLATE_ID/revisions/rev1 --display-name="My Component"
 
     To create the component my-component with parameter key value pair of
-    region:us-central1 in application template my-app-template, space my-space,
-    project my-project and location us-central1, run the following shorthand
+    region:us-central1 in application template APPLICATION_TEMPLATE_ID, space SPACE_ID,
+    project PROJECT_ID and location us-central1, run the following shorthand
     example:
 
         $ gcloud design-center spaces application-templates components \
-            create my-component --application-template=my-app-template \
-            --space=my-space --project=my-project --location=us-central1 \
-            --shared-template-revision-uri=projects/my-project/locations/\
-        us-central1/spaces/my-space/sharedTemplates/my-shared-template/\
-        revisions/rev1 --parameters=key=region,value=us-central1
+            create my-component --application-template=APPLICATION_TEMPLATE_ID \
+            --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
+            --shared-template-revision-uri=projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/sharedTemplates/SHARED_TEMPLATE_ID/revisions/rev1 --parameters=key=region,value=us-central1
 
     Or run the following JSON example:
 
         $ gcloud design-center spaces application-templates components \
-            create my-component --application-template=my-app-template \
-            --space=my-space --project=my-project --location=us-central1 \
-            --shared-template-revision-uri=projects/my-project/locations/\
-        us-central1/spaces/my-space/sharedTemplates/my-shared-template/\
-        revisions/rev1 \
+            create my-component --application-template=APPLICATION_TEMPLATE_ID \
+            --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
+            --shared-template-revision-uri=projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/sharedTemplates/SHARED_TEMPLATE_ID/revisions/rev1 \
             --parameters='[{"key": "region", "value": "us-central1"}]'
 
     Or create a YAML or JSON file with the parameters and run the following
     file example:
 
         $ gcloud design-center spaces application-templates components \
-            create my-component --application-template=my-app-template \
-            --space=my-space --project=my-project --location=us-central1 \
-            --shared-template-revision-uri=projects/my-project/locations/\
-        us-central1/spaces/my-space/sharedTemplates/my-shared-template/\
-        revisions/rev1 --parameters=my-parameters.yaml
+            create my-component --application-template=APPLICATION_TEMPLATE_ID \
+            --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
+            --shared-template-revision-uri=projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/sharedTemplates/SHARED_TEMPLATE_ID/revisions/rev1 --parameters=my-parameters.yaml
 
     To create the component my-component in application template
-    my-app-template, space my-space, project my-project and location
+    APPLICATION_TEMPLATE_ID, space SPACE_ID, project PROJECT_ID and location
     us-central1 as a separate root module, run:
 
         $ gcloud design-center spaces application-templates components \
-            create my-component --application-template=my-app-template \
-            --space=my-space --project=my-project --location=us-central1 \
-            --shared-template-revision-uri=projects/my-project/locations/\
-        us-central1/spaces/my-space/sharedTemplates/my-shared-template/\
-        revisions/rev1 --use-as-root-module
+            create my-component --application-template=APPLICATION_TEMPLATE_ID \
+            --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
+            --shared-template-revision-uri=projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/sharedTemplates/SHARED_TEMPLATE_ID/revisions/rev1 --use-as-root-module
 
     To create the component my-component with input variable alias mapping of
     variable=db_password,alias=database_password in application template
-    my-app-template, space my-space, project my-project and location
+    APPLICATION_TEMPLATE_ID, space SPACE_ID, project PROJECT_ID and location
     us-central1, run the following shorthand example:
 
         $ gcloud design-center spaces application-templates components \
-            create my-component --application-template=my-app-template \
-            --space=my-space --project=my-project --location=us-central1 \
-            --shared-template-revision-uri=projects/my-project/locations/\
-        us-central1/spaces/my-space/sharedTemplates/my-shared-template/\
-        revisions/rev1 \
-            --input-variable-aliases=variable=db_password,\
-        alias=database_password
+            create my-component --application-template=APPLICATION_TEMPLATE_ID \
+            --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
+            --shared-template-revision-uri=projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/sharedTemplates/SHARED_TEMPLATE_ID/revisions/rev1 \
+            --input-variable-aliases=variable=db_password,alias=database_password
 
     Or run the following JSON example:
 
         $ gcloud design-center spaces application-templates components \
-            create my-component --application-template=my-app-template \
-            --space=my-space --project=my-project --location=us-central1 \
-            --shared-template-revision-uri=projects/my-project/locations/\
-        us-central1/spaces/my-space/sharedTemplates/my-shared-template/\
-        revisions/rev1 \
+            create my-component --application-template=APPLICATION_TEMPLATE_ID \
+            --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
+            --shared-template-revision-uri=projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/sharedTemplates/SHARED_TEMPLATE_ID/revisions/rev1 \
             --input-variable-aliases='[{"variable": "db_password", "alias":
          "database_password"}]'
 
@@ -184,11 +165,9 @@ EXAMPLES
     following file example:
 
         $ gcloud design-center spaces application-templates components \
-            create my-component --application-template=my-app-template \
-            --space=my-space --project=my-project --location=us-central1 \
-            --shared-template-revision-uri=projects/my-project/locations/\
-        us-central1/spaces/my-space/sharedTemplates/my-shared-template/\
-        revisions/rev1 --input-variable-aliases=my-aliases.yaml
+            create my-component --application-template=APPLICATION_TEMPLATE_ID \
+            --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
+            --shared-template-revision-uri=projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/sharedTemplates/SHARED_TEMPLATE_ID/revisions/rev1 --input-variable-aliases=my-aliases.yaml
 
 POSITIONAL ARGUMENTS
      Component resource - Identifier. The component name. The arguments in this
@@ -475,88 +454,88 @@ NOTES
             components create
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
+Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined and the corrections listed in Notes are applied.
 
 ```bash
 gcloud design-center spaces application-templates components create my-component \
-    --application-template=my-app-template \
-    --space=my-space \
-    --project=my-project \
+    --application-template=APPLICATION_TEMPLATE_ID \
+    --space=SPACE_ID \
+    --project=PROJECT_ID \
     --location=us-central1 \
-    --shared-template-revision-uri=projects/my-project/locations/us-central1/spaces/my-space/sharedTemplates/my-shared-template/revisions/rev1
+    --shared-template-revision-uri=projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/sharedTemplates/SHARED_TEMPLATE_ID/revisions/rev1
 
-gcloud design-center spaces application-templates components create projects/my-project/locations/us-central1/spaces/my-space/applicationTemplates/my-app-template/components/my-component \
-    --shared-template-revision-uri=projects/my-project/locations/us-central1/spaces/my-space/sharedTemplates/my-shared-template/revisions/rev1
+gcloud design-center spaces application-templates components create projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/applicationTemplates/APPLICATION_TEMPLATE_ID/components/my-component \
+    --shared-template-revision-uri=projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/sharedTemplates/SHARED_TEMPLATE_ID/revisions/rev1
 
 gcloud design-center spaces application-templates components create my-component \
-    --application-template=my-app-template \
-    --space=my-space \
-    --project=my-project \
+    --application-template=APPLICATION_TEMPLATE_ID \
+    --space=SPACE_ID \
+    --project=PROJECT_ID \
     --location=us-central1 \
     --shared-template-revision-uri=google/google-shared-template/revisions/rev1
 
 gcloud design-center spaces application-templates components create my-component \
-    --application-template=my-app-template \
-    --space=my-space \
-    --project=my-project \
+    --application-template=APPLICATION_TEMPLATE_ID \
+    --space=SPACE_ID \
+    --project=PROJECT_ID \
     --location=us-central1 \
-    --shared-template-revision-uri=projects/my-project/locations/us-central1/spaces/my-space/sharedTemplates/my-shared-template/revisions/rev1 \
+    --shared-template-revision-uri=projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/sharedTemplates/SHARED_TEMPLATE_ID/revisions/rev1 \
     --display-name="My Component"
 
 gcloud design-center spaces application-templates components create my-component \
-    --application-template=my-app-template \
-    --space=my-space \
-    --project=my-project \
+    --application-template=APPLICATION_TEMPLATE_ID \
+    --space=SPACE_ID \
+    --project=PROJECT_ID \
     --location=us-central1 \
-    --shared-template-revision-uri=projects/my-project/locations/us-central1/spaces/my-space/sharedTemplates/my-shared-template/revisions/rev1 \
+    --shared-template-revision-uri=projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/sharedTemplates/SHARED_TEMPLATE_ID/revisions/rev1 \
     --parameters=key=region,value=us-central1
 
 gcloud design-center spaces application-templates components create my-component \
-    --application-template=my-app-template \
-    --space=my-space \
-    --project=my-project \
+    --application-template=APPLICATION_TEMPLATE_ID \
+    --space=SPACE_ID \
+    --project=PROJECT_ID \
     --location=us-central1 \
-    --shared-template-revision-uri=projects/my-project/locations/us-central1/spaces/my-space/sharedTemplates/my-shared-template/revisions/rev1 \
+    --shared-template-revision-uri=projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/sharedTemplates/SHARED_TEMPLATE_ID/revisions/rev1 \
     --parameters='[{"key": "region", "value": "us-central1"}]'
 
 gcloud design-center spaces application-templates components create my-component \
-    --application-template=my-app-template \
-    --space=my-space \
-    --project=my-project \
+    --application-template=APPLICATION_TEMPLATE_ID \
+    --space=SPACE_ID \
+    --project=PROJECT_ID \
     --location=us-central1 \
-    --shared-template-revision-uri=projects/my-project/locations/us-central1/spaces/my-space/sharedTemplates/my-shared-template/revisions/rev1 \
+    --shared-template-revision-uri=projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/sharedTemplates/SHARED_TEMPLATE_ID/revisions/rev1 \
     --parameters=my-parameters.yaml
 
 gcloud design-center spaces application-templates components create my-component \
-    --application-template=my-app-template \
-    --space=my-space \
-    --project=my-project \
+    --application-template=APPLICATION_TEMPLATE_ID \
+    --space=SPACE_ID \
+    --project=PROJECT_ID \
     --location=us-central1 \
-    --shared-template-revision-uri=projects/my-project/locations/us-central1/spaces/my-space/sharedTemplates/my-shared-template/revisions/rev1 \
+    --shared-template-revision-uri=projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/sharedTemplates/SHARED_TEMPLATE_ID/revisions/rev1 \
     --use-as-root-module
 
 gcloud design-center spaces application-templates components create my-component \
-    --application-template=my-app-template \
-    --space=my-space \
-    --project=my-project \
+    --application-template=APPLICATION_TEMPLATE_ID \
+    --space=SPACE_ID \
+    --project=PROJECT_ID \
     --location=us-central1 \
-    --shared-template-revision-uri=projects/my-project/locations/us-central1/spaces/my-space/sharedTemplates/my-shared-template/revisions/rev1 \
+    --shared-template-revision-uri=projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/sharedTemplates/SHARED_TEMPLATE_ID/revisions/rev1 \
     --input-variable-aliases=variable=db_password,alias=database_password
 
 gcloud design-center spaces application-templates components create my-component \
-    --application-template=my-app-template \
-    --space=my-space \
-    --project=my-project \
+    --application-template=APPLICATION_TEMPLATE_ID \
+    --space=SPACE_ID \
+    --project=PROJECT_ID \
     --location=us-central1 \
-    --shared-template-revision-uri=projects/my-project/locations/us-central1/spaces/my-space/sharedTemplates/my-shared-template/revisions/rev1 \
+    --shared-template-revision-uri=projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/sharedTemplates/SHARED_TEMPLATE_ID/revisions/rev1 \
     --input-variable-aliases='[{"variable": "db_password", "alias": "database_password"}]'
 
 gcloud design-center spaces application-templates components create my-component \
-    --application-template=my-app-template \
-    --space=my-space \
-    --project=my-project \
+    --application-template=APPLICATION_TEMPLATE_ID \
+    --space=SPACE_ID \
+    --project=PROJECT_ID \
     --location=us-central1 \
-    --shared-template-revision-uri=projects/my-project/locations/us-central1/spaces/my-space/sharedTemplates/my-shared-template/revisions/rev1 \
+    --shared-template-revision-uri=projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/sharedTemplates/SHARED_TEMPLATE_ID/revisions/rev1 \
     --input-variable-aliases=my-aliases.yaml
 ```
 
@@ -588,12 +567,41 @@ SYNOPSIS
           : --environment=ENVIRONMENT]]] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud design-center spaces application-templates components create` | `COMPONENT` | POSITIONAL ARGUMENTS | ID of the component or fully qualified identifier for the component. |
+| `gcloud design-center spaces application-templates components create` | `--application-template=APPLICATION_TEMPLATE` | POSITIONAL ARGUMENTS | The applicationTemplate id of the component resource. |
+| `gcloud design-center spaces application-templates components create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the component resource. |
+| `gcloud design-center spaces application-templates components create` | `--space=SPACE` | POSITIONAL ARGUMENTS | The space id of the component resource. |
+| `gcloud design-center spaces application-templates components create` | `--shared-template-revision-uri=SHARED_TEMPLATE_REVISION_URI` | REQUIRED FLAGS | The shared template used to generate the component. |
+| `gcloud design-center spaces application-templates components create` | `--display-name=DISPLAY_NAME` | OPTIONAL FLAGS | The component display name. |
+| `gcloud design-center spaces application-templates components create` | `--input-variable-aliases=[alias=ALIAS],[variable=VARIABLE]` | OPTIONAL FLAGS | Input variable aliases defined on this live component. |
+| `gcloud design-center spaces application-templates components create` | `--parameters=[key=KEY],[value=VALUE]` | OPTIONAL FLAGS | The component parameters. |
+| `gcloud design-center spaces application-templates components create` | `--use-as-root-module` | OPTIONAL FLAGS | Whether the component is exported as a separate terraform root module in a composite application template. |
+| `gcloud design-center spaces application-templates components create` | `--application-info-apphub-id=APPLICATION_INFO_APPHUB_ID` | OPTIONAL FLAGS | The application ID of the apphub application. |
+| `gcloud design-center spaces application-templates components create` | `--application-info-deployment-region=APPLICATION_INFO_DEPLOYMENT_REGION` | OPTIONAL FLAGS | Deployment region for the component. |
+| `gcloud design-center spaces application-templates components create` | `--application-info-display-name=APPLICATION_INFO_DISPLAY_NAME` | OPTIONAL FLAGS | Display name for the application. |
+| `gcloud design-center spaces application-templates components create` | `--scope-type=SCOPE_TYPE` | OPTIONAL FLAGS | Scope Type. |
+| `gcloud design-center spaces application-templates components create` | `--attributes-business-owners=[channel=CHANNEL],[displayName=DISPLAYNAME],[email=EMAIL]` | OPTIONAL FLAGS | Business team that ensures user needs are met and value is delivered. |
+| `gcloud design-center spaces application-templates components create` | `--attributes-developer-owners=[channel=CHANNEL],[displayName=DISPLAYNAME],[email=EMAIL]` | OPTIONAL FLAGS | Developer team that owns development and coding. |
+| `gcloud design-center spaces application-templates components create` | `--attributes-operator-owners=[channel=CHANNEL],[displayName=DISPLAYNAME],[email=EMAIL]` | OPTIONAL FLAGS | Operator team that ensures runtime and operations. |
+| `gcloud design-center spaces application-templates components create` | `--criticality-type=CRITICALITY_TYPE` | OPTIONAL FLAGS | Criticality Type. |
+| `gcloud design-center spaces application-templates components create` | `--criticality-level=CRITICALITY_LEVEL` | OPTIONAL FLAGS | Criticality level. |
+| `gcloud design-center spaces application-templates components create` | `--criticality-mission-critical` | OPTIONAL FLAGS | Indicates mission-critical Application, Service, or Workload. |
+| `gcloud design-center spaces application-templates components create` | `--environment-type=ENVIRONMENT_TYPE` | OPTIONAL FLAGS | Environment Type. |
+| `gcloud design-center spaces application-templates components create` | `--environment=ENVIRONMENT` | OPTIONAL FLAGS | Environment name. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`APPLICATION_TEMPLATE_ID`, `SHARED_TEMPLATE_ID`, `SPACE_ID`), also in their descriptions.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Deprecated flags: the help text marks `--criticality-level`, `--criticality-mission-critical` (`--[no-]criticality-mission-critical` in `update`) and `--environment` as deprecated ("Deprecated: Please refer to type instead."); use `--criticality-type` (`high`, `low`, `medium` or `mission-critical`) and `--environment-type` instead.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/design-center/spaces/application-templates/components/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

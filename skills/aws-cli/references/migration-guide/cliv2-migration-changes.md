@@ -71,7 +71,7 @@ In the AWS CLI, some commands required [base64](https://wikipedia.org/wiki/Base6
 
 By default, the AWS CLI version 2 passes all binary input and binary output parameters as the base64-encoded string `blobs` (binary large object). For more information, see [Blob](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-parameters-types.html#parameter-type-blob).
 
-To revert to the AWS CLI version 1 behavior, use the `cli\_binary\_format` file configuration or the `--cli-binary-format` parameter.
+To revert to the AWS CLI version 1 behavior, use the `cli_binary_format` file configuration or the `--cli-binary-format` parameter.
 
 #### Improved Amazon S3 handling of file properties and tags for multipart copies
 
@@ -118,7 +118,7 @@ You can configure the AWS CLI version 2 to use a different paging program or non
 
 By default, the AWS CLI version 2 returns all timestamp response values in the [ISO 8601 format](https://wikipedia.org/wiki/ISO_8601). In AWS CLI version 1, commands returned timestamp values in whatever format was returned by the HTTP API response, which could vary from service to service. 
 
-To see timestamps in the format returned by the HTTP API response, use the `wire` value in your `config` file. For more information, see `cli\_timestamp\_format`.
+To see timestamps in the format returned by the HTTP API response, use the `wire` value in your `config` file. For more information, see `cli_timestamp_format`.
 
 #### Improved handling of CloudFormation deployments that result in no changes
 
@@ -239,6 +239,7 @@ For more information, see [AWS CLI version 2 Amazon S3 FAQ](https://docs.aws.ama
 - Corrected from the official docs: the source writes `-–no-fail-on-empty-changeset` (en dash) and `‐‐cli-input-json` (Unicode hyphens); both are written here with ASCII `--` so they can be copied and run. The `put-parameter` example in the source ends with a stray `2` after `--type String`; it is removed.
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/cliv2-migration-changes.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cliv2-migration-changes.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list-marker and link-text spacing is normalized to satisfy markdownlint, and the Topics list is omitted; the text is unchanged.
+- Mechanical change: the backslash escapes that the Markdown twin puts inside code spans (a backslash before `_`) are removed, because a code span shows them literally (the rendered page has none); the text is unchanged.
 
 ## Related
 

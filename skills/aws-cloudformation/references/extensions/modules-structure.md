@@ -13,7 +13,7 @@ A module consists of two main pieces:
 ### Creating the module template fragment
 
 The starting point for developing a module is the template fragment. The template fragment is a file that contains the information that defines the resources for CloudFormation to provision during stack operations, including:
-- A `[Resources](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resources-section-structure.html)` section that defines the resources to be provisioned.
+- A [`Resources`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resources-section-structure.html) section that defines the resources to be provisioned.
 
   The `Resources` section is required.
 - Additional other template sections related for the provisioning of the resources as necessary, such as [Outputs](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/outputs-section-structure.html) and [Conditions](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/conditions-section-structure.html).
@@ -132,7 +132,7 @@ For more information on resource policies, see [Resource attribute reference](ht
 
 The module schema is generated from the template fragment, and defines the contract to which the module adheres, including defining the input it accepts and the possible resources it resolves to when included in a template.
 
-To generate the module schema, use the `[validate](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-cli-validate.html)` command once you've authored your template fragment.
+To generate the module schema, use the [`validate`](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-cli-validate.html) command once you've authored your template fragment.
 
 For example, suppose you created a module package and used the template fragment above. The `validate` command would result in the following module schema:
 
@@ -211,6 +211,7 @@ Resources:
 
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/modules-structure.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/modules-structure.md; retrieved 2026-12-02; guide Document history latest entry 2023-12-08)
 - Distance: the `aws-cdk` skill covers AWS CDK constructs; this page covers CloudFormation module templates developed with the CloudFormation CLI.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

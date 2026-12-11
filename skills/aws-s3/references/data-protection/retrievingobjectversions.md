@@ -82,11 +82,13 @@ For examples of listing the version of objects using AWS SDKs for .NET and Rust,
 **Example — Retrieving a versioned object**  
 The following request retrieves version `L4kqtJlcpXroDTDmpUMLUo` of `my-image.jpg`.  
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```http
-1. GET /my-image.jpg?versionId=L4kqtJlcpXroDTDmpUMLUo HTTP/1.1
-2. Host: bucket.s3.amazonaws.com
-3. Date: Wed, 28 Oct 2009 22:32:00 GMT
-4. Authorization: AWS AKIAIOSFODNN7EXAMPLE:0RQf4/cRonhpaBX5sCYVf1bNRuU=
+GET /my-image.jpg?versionId=L4kqtJlcpXroDTDmpUMLUo HTTP/1.1
+Host: bucket.s3.amazonaws.com
+Date: Wed, 28 Oct 2009 22:32:00 GMT
+Authorization: AWS AKIAIOSFODNN7EXAMPLE:0RQf4/cRonhpaBX5sCYVf1bNRuU=
 ```
 
 You can retrieve just the metadata of an object (not the content). For information, see [Retrieving the metadata of an object version](https://docs.aws.amazon.com/AmazonS3/latest/userguide/RetMetaOfObjVersion.html).
@@ -96,6 +98,7 @@ For information about restoring a previous object version, see [Restoring previo
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/RetrievingObjectVersions.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/RetrievingObjectVersions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 1 code block; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - Omitted: the diagram images, because this skill does not keep images.
 - The `Note` in the console section says "For an example, see the AWS CLI tab"; the page has no tabs, and the AWS CLI example that copies a previous version in place is on [Restoring previous versions](./restoringpreviousversions.md).
 - Distance: this page is about retrieving object versions in Amazon S3; for Cloudflare R2 see cloudflare-storage, for Google Cloud Storage see gcp-storage, and for Supabase Storage see supabase.

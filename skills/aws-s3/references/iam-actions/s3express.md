@@ -12,7 +12,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-expr
 
 ```json
 {
-    "Version":"2012-10-17",		 	 	 
+    "Version":"2012-10-17",
     "Statement": [
         {
             "Sid": "CrossAccount",

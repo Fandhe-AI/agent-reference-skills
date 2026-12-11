@@ -4,3 +4,9 @@ _/
 .claude/skills/
 .agents/skills/
 node_modules/
+# _/tools/gcp/ のスナップショット（tools/azure/ と同じ扱い）。保管したメモは書き換えない
+tools/gcp/
+# _/tools/azure/ の無加工スナップショット（イシュー #2280）。保管したメモは書き換えない
+tools/azure/
+# _/tools/aws/ のスナップショット（tools/azure/ と同じ扱い）。保管したメモは書き換えない
+tools/aws/

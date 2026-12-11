@@ -68,14 +68,17 @@ To schedule a backup, follow these steps.
 
 Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/UsageNotesAWS.html
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```
-1. "dynamodb:StartAwsBackupJob", 
-2. "dynamodb:RestoreTableFromAwsBackup"
+"dynamodb:StartAwsBackupJob", 
+"dynamodb:RestoreTableFromAwsBackup"
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/CreateBackupAWS.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/CreateBackupAWS.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Adapted (not in the official docs): the Markdown twin of the page that the snippet is taken from puts display line numbers (`1.`, `2.`, ...) at the start of every line of 1 code block; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/UsageNotesAWS.html (retrieved 2026-12-02): `dynamodb:StartAwsBackupJob`, which a backup with AWS Backup features needs.
 - Images and the "Topics" link lists of the source are not reproduced.
 

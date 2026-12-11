@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud alloydb clusters create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the example in the `--network` description names the project and the existing resources with placeholders (`PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud alloydb clusters create - create a new AlloyDB cluster within a
@@ -48,7 +50,8 @@ EXAMPLES
     To create a new cluster, run:
 
         $ gcloud alloydb clusters create my-cluster --region=us-central1 \
-            --password=postgres
+            --password=postgres \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CLUSTER
@@ -98,7 +101,7 @@ OPTIONAL FLAGS
         specify using a network with a shared VPC, use the full URL of the
         network. For an example host project, testproject, and shared network,
         testsharednetwork, this would be of the
-        form:--network=projects/testproject/global/networks/testsharednetwork
+        form:--network=projects/PROJECT_ID/global/networks/testsharednetwork
 
      --subscription-type=SUBSCRIPTION_TYPE
         Subscription type of the cluster. SUBSCRIPTION_TYPE must be one of:
@@ -354,6 +357,8 @@ NOTES
 
 ### gcloud alloydb clusters create-secondary
 
+Adapted (not in the official docs): in this help text, the `create-secondary` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`, `PRIMARY_CLUSTER_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud alloydb clusters create-secondary - create a new AlloyDB SECONDARY
@@ -383,10 +388,10 @@ DESCRIPTION
 EXAMPLES
     To create a new cluster, run:
 
-        $ gcloud alloydb clusters create-secondary my-cluster \
+        $ gcloud alloydb clusters create-secondary CLUSTER_ID \
             --region=us-central1 \
-            --primary-cluster=projects/12345/locations/us-central1/\
-        clusters/cluster1
+            --primary-cluster=projects/PROJECT_ID/locations/us-central1/clusters/PRIMARY_CLUSTER_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CLUSTER
@@ -616,15 +621,9 @@ NOTES
         $ gcloud beta alloydb clusters create-secondary
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud alloydb clusters create-secondary my-cluster \
-    --region=us-central1 \
-    --primary-cluster=projects/12345/locations/us-central1/clusters/cluster1
-```
-
 ### gcloud alloydb clusters delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -641,7 +640,8 @@ DESCRIPTION
 EXAMPLES
     To delete a cluster, run:
 
-        $ gcloud alloydb clusters delete my-cluster --region=us-central1
+        $ gcloud alloydb clusters delete CLUSTER_ID --region=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CLUSTER
@@ -684,6 +684,8 @@ NOTES
 
 ### gcloud alloydb clusters describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud alloydb clusters describe - describe an AlloyDB cluster in a given
@@ -699,7 +701,8 @@ DESCRIPTION
 EXAMPLES
     To describe a cluster, run:
 
-        $ gcloud alloydb clusters describe my-cluster --region=us-central1
+        $ gcloud alloydb clusters describe CLUSTER_ID --region=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CLUSTER
@@ -728,6 +731,8 @@ NOTES
 
 ### gcloud alloydb clusters export
 
+Adapted (not in the official docs): in this help text, the `export` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud alloydb clusters export - export data from an AlloyDB cluster to
@@ -748,10 +753,11 @@ DESCRIPTION
 EXAMPLES
     To export a cluster, run:
 
-        $ gcloud alloydb clusters export my-cluster --region=us-central1 \
+        $ gcloud alloydb clusters export CLUSTER_ID --region=us-central1 \
             --database=my-database \
             --gcs-uri=gs://my-bucket/my-export-file-path --csv \
-            --select-query="SELECT * FROM my-table"
+            --select-query="SELECT * FROM my-table" \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CLUSTER
@@ -849,6 +855,8 @@ NOTES
 
 ### gcloud alloydb clusters import
 
+Adapted (not in the official docs): in this help text, the `import` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud alloydb clusters import - import data into an AlloyDB cluster from
@@ -869,6 +877,7 @@ EXAMPLES
 
         $ gcloud alloydb clusters import my-cluster --region=us-central1 \
             --database=my-database \
+            --project=PROJECT_ID \
             --gcs-uri=gs://my-bucket/source-file-path --sql --user=my-user"
 
 POSITIONAL ARGUMENTS
@@ -958,7 +967,8 @@ gcloud alloydb clusters import my-cluster \
     --database=my-database \
     --gcs-uri=gs://my-bucket/source-file-path \
     --sql \
-    --user=my-user
+    --user=my-user \
+    --project=PROJECT_ID
 ```
 
 ### gcloud alloydb clusters list
@@ -1038,6 +1048,8 @@ NOTES
 
 ### gcloud alloydb clusters migrate-cloud-sql
 
+Adapted (not in the official docs): in this help text, the `migrate-cloud-sql` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLOUD_SQL_BACKUP_ID`, `CLOUD_SQL_INSTANCE_ID`, `CLOUD_SQL_PROJECT_ID`, `CLUSTER_ID`); the example in the `--network` description names the project and the existing resources with placeholders (`PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud alloydb clusters migrate-cloud-sql - migrate Cloud SQL instance to
@@ -1078,11 +1090,12 @@ DESCRIPTION
 EXAMPLES
     To migrate a Cloud SQL instance to an AlloyDB cluster from a backup, run:
 
-        $ gcloud alloydb clusters migrate-cloud-sql my-alloydb-cluster \
+        $ gcloud alloydb clusters migrate-cloud-sql CLUSTER_ID \
           --region=us-central1 \
-          --cloud-sql-project-id=my-cloud-sql-project-id \
-          --cloud-sql-instance-id=my-cloud-sql-cluster-id \
-          --cloud-sql-backup-id=my-cloud-sql-backup-id
+          --cloud-sql-project-id=CLOUD_SQL_PROJECT_ID \
+          --cloud-sql-instance-id=CLOUD_SQL_INSTANCE_ID \
+          --cloud-sql-backup-id=CLOUD_SQL_BACKUP_ID \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CLUSTER
@@ -1145,7 +1158,7 @@ OPTIONAL FLAGS
         specify using a network with a shared VPC, use the full URL of the
         network. For an example host project, testproject, and shared network,
         testsharednetwork, this would be of the
-        form:--network=projects/testproject/global/networks/testsharednetwork
+        form:--network=projects/PROJECT_ID/global/networks/testsharednetwork
 
      --subscription-type=SUBSCRIPTION_TYPE
         Subscription type of the cluster. SUBSCRIPTION_TYPE must be one of:
@@ -1402,15 +1415,18 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud alloydb clusters migrate-cloud-sql my-alloydb-cluster \
+gcloud alloydb clusters migrate-cloud-sql CLUSTER_ID \
     --region=us-central1 \
-    --cloud-sql-project-id=my-cloud-sql-project-id \
-    --cloud-sql-instance-id=my-cloud-sql-cluster-id \
-    --cloud-sql-backup-id=1234567890 \
-    --password=PASSWORD
+    --cloud-sql-project-id=CLOUD_SQL_PROJECT_ID \
+    --cloud-sql-instance-id=CLOUD_SQL_INSTANCE_ID \
+    --cloud-sql-backup-id=CLOUD_SQL_BACKUP_ID \
+    --password=PASSWORD \
+    --project=PROJECT_ID
 ```
 
 ### gcloud alloydb clusters promote
+
+Adapted (not in the official docs): in this help text, the `promote` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -1427,7 +1443,8 @@ DESCRIPTION
 EXAMPLES
     To promote a cluster, run:
 
-        $ gcloud alloydb clusters promote my-cluster --region=us-central1
+        $ gcloud alloydb clusters promote CLUSTER_ID --region=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CLUSTER
@@ -1459,13 +1476,169 @@ NOTES
         $ gcloud beta alloydb clusters promote
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud alloydb clusters create` | `CLUSTER` | POSITIONAL ARGUMENTS | AlloyDB cluster ID |
+| `gcloud alloydb clusters create` | `--password=PASSWORD` | REQUIRED FLAGS | Initial postgres user password to set up during cluster creation. |
+| `gcloud alloydb clusters create` | `--region=REGION` | REQUIRED FLAGS | Regional location (e.g. asia-east1, us-east1). |
+| `gcloud alloydb clusters create` | `--allocated-ip-range-name=ALLOCATED_IP_RANGE_NAME` | OPTIONAL FLAGS | Name of the allocated IP range for the private IP AlloyDB cluster, for example: "google-managed-services-default". |
+| `gcloud alloydb clusters create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud alloydb clusters create` | `--backupdr-backup-plan=BACKUPDR_BACKUP_PLAN` | OPTIONAL FLAGS | The resource name of the BackupDR backup plan to associate with the cluster. |
+| `gcloud alloydb clusters create` | `--database-version=DATABASE_VERSION` | OPTIONAL FLAGS | Database version of the cluster. |
+| `gcloud alloydb clusters create` | `--[no-]enable-dataplex-integration` | OPTIONAL FLAGS | Enable or disable Dataplex integration for this cluster (Enabled by default). |
+| `gcloud alloydb clusters create` | `--enable-private-service-connect` | OPTIONAL FLAGS | Enable Private Service Connect (PSC) connectivity for the cluster. |
+| `gcloud alloydb clusters create` | `--network=NETWORK` | OPTIONAL FLAGS | Network in the current project that the instance will be part of. |
+| `gcloud alloydb clusters create` | `--subscription-type=SUBSCRIPTION_TYPE` | OPTIONAL FLAGS | Subscription type of the cluster. |
+| `gcloud alloydb clusters create` | `--tags=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of tags KEY=VALUE pairs to bind. |
+| `gcloud alloydb clusters create` | `--continuous-backup-recovery-window-days=RECOVERY_PERIOD` | OPTIONAL FLAGS | Recovery window of the log files and backups saved to support Continuous Backups. |
+| `gcloud alloydb clusters create` | `--enable-continuous-backup` | OPTIONAL FLAGS | Enables Continuous Backups on the cluster. |
+| `gcloud alloydb clusters create` | `--continuous-backup-encryption-key=CONTINUOUS_BACKUP_ENCRYPTION_KEY` | OPTIONAL FLAGS | ID of the key or fully qualified identifier for the key. |
+| `gcloud alloydb clusters create` | `--continuous-backup-encryption-key-keyring=CONTINUOUS_BACKUP_ENCRYPTION_KEY_KEYRING` | OPTIONAL FLAGS | The KMS keyring of the key. |
+| `gcloud alloydb clusters create` | `--continuous-backup-encryption-key-location=CONTINUOUS_BACKUP_ENCRYPTION_KEY_LOCATION` | OPTIONAL FLAGS | The Google Cloud location for the key. |
+| `gcloud alloydb clusters create` | `--continuous-backup-encryption-key-project=CONTINUOUS_BACKUP_ENCRYPTION_KEY_PROJECT` | OPTIONAL FLAGS | The Google Cloud project for the key. |
+| `gcloud alloydb clusters create` | `--deny-maintenance-period-end-date=DENY_MAINTENANCE_PERIOD_END_DATE` | OPTIONAL FLAGS | Date when the deny maintenance period ends, that is 2020-11-01 or 11-01 for recurring. |
+| `gcloud alloydb clusters create` | `--deny-maintenance-period-start-date=DENY_MAINTENANCE_PERIOD_START_DATE` | OPTIONAL FLAGS | Date when the deny maintenance period begins, that is 2020-11-01 or 11-01 for recurring. |
+| `gcloud alloydb clusters create` | `--deny-maintenance-period-time=DENY_MAINTENANCE_PERIOD_TIME` | OPTIONAL FLAGS | Time when the deny maintenance period starts and ends, for example 05:00, in UTC time zone. |
+| `gcloud alloydb clusters create` | `--disable-automated-backup` | OPTIONAL FLAGS | Disables automated backups on the cluster. |
+| `gcloud alloydb clusters create` | `--automated-backup-days-of-week=[DAYS_OF_WEEK,...]` | OPTIONAL FLAGS | Comma-separated list of days of the week to perform a backup. |
+| `gcloud alloydb clusters create` | `--automated-backup-start-times=[START_TIMES,...]` | OPTIONAL FLAGS | Comma-separated list of times during the day to start a backup. |
+| `gcloud alloydb clusters create` | `--automated-backup-window=TIMEOUT_PERIOD` | OPTIONAL FLAGS | Length of the time window beginning at start time during which a backup can be taken. |
+| `gcloud alloydb clusters create` | `--automated-backup-encryption-key=AUTOMATED_BACKUP_ENCRYPTION_KEY` | OPTIONAL FLAGS | ID of the key or fully qualified identifier for the key. |
+| `gcloud alloydb clusters create` | `--automated-backup-encryption-key-keyring=AUTOMATED_BACKUP_ENCRYPTION_KEY_KEYRING` | OPTIONAL FLAGS | The KMS keyring of the key. |
+| `gcloud alloydb clusters create` | `--automated-backup-encryption-key-location=AUTOMATED_BACKUP_ENCRYPTION_KEY_LOCATION` | OPTIONAL FLAGS | The Google Cloud location for the key. |
+| `gcloud alloydb clusters create` | `--automated-backup-encryption-key-project=AUTOMATED_BACKUP_ENCRYPTION_KEY_PROJECT` | OPTIONAL FLAGS | The Google Cloud project for the key. |
+| `gcloud alloydb clusters create` | `--automated-backup-retention-count=RETENTION_COUNT` | OPTIONAL FLAGS | Number of most recent successful backups retained. |
+| `gcloud alloydb clusters create` | `--automated-backup-retention-period=RETENTION_PERIOD` | OPTIONAL FLAGS | Retention period of the backup relative to creation time. |
+| `gcloud alloydb clusters create` | `--kms-key=KMS_KEY` | OPTIONAL FLAGS | ID of the key or fully qualified identifier for the key. |
+| `gcloud alloydb clusters create` | `--kms-keyring=KMS_KEYRING` | OPTIONAL FLAGS | The KMS keyring of the key. |
+| `gcloud alloydb clusters create` | `--kms-location=KMS_LOCATION` | OPTIONAL FLAGS | The Google Cloud location for the key. |
+| `gcloud alloydb clusters create` | `--kms-project=KMS_PROJECT` | OPTIONAL FLAGS | The Google Cloud project for the key. |
+| `gcloud alloydb clusters create` | `--maintenance-window-day=MAINTENANCE_WINDOW_DAY` | OPTIONAL FLAGS | Day of week for maintenance window, in UTC time zone. |
+| `gcloud alloydb clusters create` | `--maintenance-window-hour=MAINTENANCE_WINDOW_HOUR` | OPTIONAL FLAGS | Hour of day for maintenance window, in UTC time zone. |
+| `gcloud alloydb clusters create-secondary` | `CLUSTER` | POSITIONAL ARGUMENTS | AlloyDB cluster ID |
+| `gcloud alloydb clusters create-secondary` | `--primary-cluster=PRIMARY_CLUSTER` | REQUIRED FLAGS | AlloyDB primary cluster ID |
+| `gcloud alloydb clusters create-secondary` | `--region=REGION` | REQUIRED FLAGS | Regional location (e.g. asia-east1, us-east1). |
+| `gcloud alloydb clusters create-secondary` | `--allocated-ip-range-name=ALLOCATED_IP_RANGE_NAME` | OPTIONAL FLAGS | Name of the allocated IP range for the private IP AlloyDB cluster, for example: "google-managed-services-default". |
+| `gcloud alloydb clusters create-secondary` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud alloydb clusters create-secondary` | `--[no-]enable-dataplex-integration` | OPTIONAL FLAGS | Enable or disable Dataplex integration for this cluster (Enabled by default). |
+| `gcloud alloydb clusters create-secondary` | `--tags=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of tags KEY=VALUE pairs to bind. |
+| `gcloud alloydb clusters create-secondary` | `--automated-backup-days-of-week=[DAYS_OF_WEEK,...]` | OPTIONAL FLAGS | Comma-separated list of days of the week to perform a backup. |
+| `gcloud alloydb clusters create-secondary` | `--automated-backup-start-times=[START_TIMES,...]` | OPTIONAL FLAGS | Comma-separated list of times during the day to start a backup. |
+| `gcloud alloydb clusters create-secondary` | `--automated-backup-window=TIMEOUT_PERIOD` | OPTIONAL FLAGS | The length of the time window beginning at start time during which a backup can be taken. |
+| `gcloud alloydb clusters create-secondary` | `--enable-automated-backup` | OPTIONAL FLAGS | Enables Automated Backups on the cluster. |
+| `gcloud alloydb clusters create-secondary` | `--automated-backup-encryption-key=AUTOMATED_BACKUP_ENCRYPTION_KEY` | OPTIONAL FLAGS | ID of the key or fully qualified identifier for the key. |
+| `gcloud alloydb clusters create-secondary` | `--automated-backup-encryption-key-keyring=AUTOMATED_BACKUP_ENCRYPTION_KEY_KEYRING` | OPTIONAL FLAGS | The KMS keyring of the key. |
+| `gcloud alloydb clusters create-secondary` | `--automated-backup-encryption-key-location=AUTOMATED_BACKUP_ENCRYPTION_KEY_LOCATION` | OPTIONAL FLAGS | The Google Cloud location for the key. |
+| `gcloud alloydb clusters create-secondary` | `--automated-backup-encryption-key-project=AUTOMATED_BACKUP_ENCRYPTION_KEY_PROJECT` | OPTIONAL FLAGS | The Google Cloud project for the key. |
+| `gcloud alloydb clusters create-secondary` | `--automated-backup-retention-count=RETENTION_COUNT` | OPTIONAL FLAGS | Number of most recent successful backups retained. |
+| `gcloud alloydb clusters create-secondary` | `--automated-backup-retention-period=RETENTION_PERIOD` | OPTIONAL FLAGS | Retention period of the backup relative to creation time. |
+| `gcloud alloydb clusters create-secondary` | `--continuous-backup-recovery-window-days=RECOVERY_PERIOD` | OPTIONAL FLAGS | Recovery window of the log files and backups saved to support Continuous Backups. |
+| `gcloud alloydb clusters create-secondary` | `--enable-continuous-backup` | OPTIONAL FLAGS | Enables Continuous Backups on the cluster. |
+| `gcloud alloydb clusters create-secondary` | `--continuous-backup-encryption-key=CONTINUOUS_BACKUP_ENCRYPTION_KEY` | OPTIONAL FLAGS | ID of the key or fully qualified identifier for the key. |
+| `gcloud alloydb clusters create-secondary` | `--continuous-backup-encryption-key-keyring=CONTINUOUS_BACKUP_ENCRYPTION_KEY_KEYRING` | OPTIONAL FLAGS | The KMS keyring of the key. |
+| `gcloud alloydb clusters create-secondary` | `--continuous-backup-encryption-key-location=CONTINUOUS_BACKUP_ENCRYPTION_KEY_LOCATION` | OPTIONAL FLAGS | The Google Cloud location for the key. |
+| `gcloud alloydb clusters create-secondary` | `--continuous-backup-encryption-key-project=CONTINUOUS_BACKUP_ENCRYPTION_KEY_PROJECT` | OPTIONAL FLAGS | The Google Cloud project for the key. |
+| `gcloud alloydb clusters create-secondary` | `--kms-key=KMS_KEY` | OPTIONAL FLAGS | ID of the key or fully qualified identifier for the key. |
+| `gcloud alloydb clusters create-secondary` | `--kms-keyring=KMS_KEYRING` | OPTIONAL FLAGS | The KMS keyring of the key. |
+| `gcloud alloydb clusters create-secondary` | `--kms-location=KMS_LOCATION` | OPTIONAL FLAGS | The Google Cloud location for the key. |
+| `gcloud alloydb clusters create-secondary` | `--kms-project=KMS_PROJECT` | OPTIONAL FLAGS | The Google Cloud project for the key. |
+| `gcloud alloydb clusters delete` | `CLUSTER` | POSITIONAL ARGUMENTS | AlloyDB cluster ID |
+| `gcloud alloydb clusters delete` | `--region=REGION` | REQUIRED FLAGS | Regional location (e.g. asia-east1, us-east1). |
+| `gcloud alloydb clusters delete` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud alloydb clusters delete` | `--force` | OPTIONAL FLAGS | Default value is false. |
+| `gcloud alloydb clusters describe` | `CLUSTER` | POSITIONAL ARGUMENTS | AlloyDB cluster ID |
+| `gcloud alloydb clusters describe` | `--region=REGION` | REQUIRED FLAGS | Regional location (e.g. asia-east1, us-east1). |
+| `gcloud alloydb clusters export` | `CLUSTER` | POSITIONAL ARGUMENTS | AlloyDB cluster ID |
+| `gcloud alloydb clusters export` | `--database=DATABASE` | REQUIRED FLAGS | Database name. |
+| `gcloud alloydb clusters export` | `--gcs-uri=GCS_URI` | REQUIRED FLAGS | Path to the Google Cloud Storage file to which export has to be done. |
+| `gcloud alloydb clusters export` | `--region=REGION` | REQUIRED FLAGS | Regional location (e.g. asia-east1, us-east1). |
+| `gcloud alloydb clusters export` | `--csv` | REQUIRED FLAGS | Specifies destination file type. |
+| `gcloud alloydb clusters export` | `--select-query=SELECT_QUERY` | REQUIRED FLAGS | Select query to be used for export. |
+| `gcloud alloydb clusters export` | `--escape-character=ESCAPE_CHARACTER` | REQUIRED FLAGS | Escape character to be used for export. |
+| `gcloud alloydb clusters export` | `--field-delimiter=FIELD_DELIMITER` | REQUIRED FLAGS | Field delimiter to be used for export. |
+| `gcloud alloydb clusters export` | `--quote-character=QUOTE_CHARACTER` | REQUIRED FLAGS | Quote character to be used for export. |
+| `gcloud alloydb clusters export` | `--sql` | REQUIRED FLAGS | Specifies destination file type. |
+| `gcloud alloydb clusters export` | `--schema-only` | REQUIRED FLAGS | Export only schema of the database. |
+| `gcloud alloydb clusters export` | `--tables=TABLES` | REQUIRED FLAGS | Comma-separated list of table names which need to be exported. |
+| `gcloud alloydb clusters export` | `--clean-target-objects` | REQUIRED FLAGS | If true, output commands to DROP all the dumped database objects prior to outputting the commands for creating them. |
+| `gcloud alloydb clusters export` | `--if-exist-target-objects` | REQUIRED FLAGS | If true, use DROP ... IF EXISTS commands to check for the object's existence before dropping it in clean_target_objects mode. |
+| `gcloud alloydb clusters export` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud alloydb clusters import` | `CLUSTER` | POSITIONAL ARGUMENTS | AlloyDB cluster ID |
+| `gcloud alloydb clusters import` | `--gcs-uri=GCS_URI` | REQUIRED FLAGS | Path to the Google Cloud Storage file from which import has to be done. |
+| `gcloud alloydb clusters import` | `--region=REGION` | REQUIRED FLAGS | Regional location (e.g. asia-east1, us-east1). |
+| `gcloud alloydb clusters import` | `--sql` | REQUIRED FLAGS | Specify source file type. |
+| `gcloud alloydb clusters import` | `--csv` | REQUIRED FLAGS | Specify source file type. |
+| `gcloud alloydb clusters import` | `--table=TABLE` | REQUIRED FLAGS | Table name to which the data has to be imported. |
+| `gcloud alloydb clusters import` | `--columns=COLUMNS` | REQUIRED FLAGS | Comma-separated list of column names to be used for import. |
+| `gcloud alloydb clusters import` | `--escape-character=ESCAPE_CHARACTER` | REQUIRED FLAGS | Escape character in the source file. |
+| `gcloud alloydb clusters import` | `--field-delimiter=FIELD_DELIMITER` | REQUIRED FLAGS | Field delimiter in the source file. |
+| `gcloud alloydb clusters import` | `--quote-character=QUOTE_CHARACTER` | REQUIRED FLAGS | Quote character in the source file. |
+| `gcloud alloydb clusters import` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud alloydb clusters import` | `--database=DATABASE` | OPTIONAL FLAGS | Database name. |
+| `gcloud alloydb clusters import` | `--user=USER` | OPTIONAL FLAGS | Database user for the import. |
+| `gcloud alloydb clusters list` | `--region=REGION` | FLAGS | Regional location (e.g. asia-east1, us-east1). Default: "-". |
+| `gcloud alloydb clusters list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud alloydb clusters list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud alloydb clusters list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud alloydb clusters list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud alloydb clusters list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud alloydb clusters migrate-cloud-sql` | `CLUSTER` | POSITIONAL ARGUMENTS | AlloyDB cluster ID |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--cloud-sql-backup-id=CLOUD_SQL_BACKUP_ID` | REQUIRED FLAGS | CloudSQL backup ID to migrate from. |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--cloud-sql-instance-id=CLOUD_SQL_INSTANCE_ID` | REQUIRED FLAGS | CloudSQL instance ID to migrate from. |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--cloud-sql-project-id=CLOUD_SQL_PROJECT_ID` | REQUIRED FLAGS | CloudSQL project to migrate from. |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--password=PASSWORD` | REQUIRED FLAGS | Initial postgres user password to set up during cluster creation. |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--region=REGION` | REQUIRED FLAGS | Regional location (e.g. asia-east1, us-east1). |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--allocated-ip-range-name=ALLOCATED_IP_RANGE_NAME` | OPTIONAL FLAGS | Name of the allocated IP range for the private IP AlloyDB cluster, for example: "google-managed-services-default". |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--database-version=DATABASE_VERSION` | OPTIONAL FLAGS | Database version of the cluster. |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--[no-]enable-dataplex-integration` | OPTIONAL FLAGS | Enable or disable Dataplex integration for this cluster (Enabled by default). |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--enable-private-service-connect` | OPTIONAL FLAGS | Enable Private Service Connect (PSC) connectivity for the cluster. |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--network=NETWORK` | OPTIONAL FLAGS | Network in the current project that the instance will be part of. |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--subscription-type=SUBSCRIPTION_TYPE` | OPTIONAL FLAGS | Subscription type of the cluster. |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--tags=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of tags KEY=VALUE pairs to bind. |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--continuous-backup-recovery-window-days=RECOVERY_PERIOD` | OPTIONAL FLAGS | Recovery window of the log files and backups saved to support Continuous Backups. |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--enable-continuous-backup` | OPTIONAL FLAGS | Enables Continuous Backups on the cluster. |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--continuous-backup-encryption-key=CONTINUOUS_BACKUP_ENCRYPTION_KEY` | OPTIONAL FLAGS | ID of the key or fully qualified identifier for the key. |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--continuous-backup-encryption-key-keyring=CONTINUOUS_BACKUP_ENCRYPTION_KEY_KEYRING` | OPTIONAL FLAGS | The KMS keyring of the key. |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--continuous-backup-encryption-key-location=CONTINUOUS_BACKUP_ENCRYPTION_KEY_LOCATION` | OPTIONAL FLAGS | The Google Cloud location for the key. |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--continuous-backup-encryption-key-project=CONTINUOUS_BACKUP_ENCRYPTION_KEY_PROJECT` | OPTIONAL FLAGS | The Google Cloud project for the key. |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--deny-maintenance-period-end-date=DENY_MAINTENANCE_PERIOD_END_DATE` | OPTIONAL FLAGS | Date when the deny maintenance period ends, that is 2020-11-01 or 11-01 for recurring. |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--deny-maintenance-period-start-date=DENY_MAINTENANCE_PERIOD_START_DATE` | OPTIONAL FLAGS | Date when the deny maintenance period begins, that is 2020-11-01 or 11-01 for recurring. |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--deny-maintenance-period-time=DENY_MAINTENANCE_PERIOD_TIME` | OPTIONAL FLAGS | Time when the deny maintenance period starts and ends, for example 05:00, in UTC time zone. |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--disable-automated-backup` | OPTIONAL FLAGS | Disables automated backups on the cluster. |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--automated-backup-days-of-week=[DAYS_OF_WEEK,...]` | OPTIONAL FLAGS | Comma-separated list of days of the week to perform a backup. |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--automated-backup-start-times=[START_TIMES,...]` | OPTIONAL FLAGS | Comma-separated list of times during the day to start a backup. |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--automated-backup-window=TIMEOUT_PERIOD` | OPTIONAL FLAGS | Length of the time window beginning at start time during which a backup can be taken. |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--automated-backup-encryption-key=AUTOMATED_BACKUP_ENCRYPTION_KEY` | OPTIONAL FLAGS | ID of the key or fully qualified identifier for the key. |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--automated-backup-encryption-key-keyring=AUTOMATED_BACKUP_ENCRYPTION_KEY_KEYRING` | OPTIONAL FLAGS | The KMS keyring of the key. |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--automated-backup-encryption-key-location=AUTOMATED_BACKUP_ENCRYPTION_KEY_LOCATION` | OPTIONAL FLAGS | The Google Cloud location for the key. |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--automated-backup-encryption-key-project=AUTOMATED_BACKUP_ENCRYPTION_KEY_PROJECT` | OPTIONAL FLAGS | The Google Cloud project for the key. |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--automated-backup-retention-count=RETENTION_COUNT` | OPTIONAL FLAGS | Number of most recent successful backups retained. |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--automated-backup-retention-period=RETENTION_PERIOD` | OPTIONAL FLAGS | Retention period of the backup relative to creation time. |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--kms-key=KMS_KEY` | OPTIONAL FLAGS | ID of the key or fully qualified identifier for the key. |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--kms-keyring=KMS_KEYRING` | OPTIONAL FLAGS | The KMS keyring of the key. |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--kms-location=KMS_LOCATION` | OPTIONAL FLAGS | The Google Cloud location for the key. |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--kms-project=KMS_PROJECT` | OPTIONAL FLAGS | The Google Cloud project for the key. |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--maintenance-window-day=MAINTENANCE_WINDOW_DAY` | OPTIONAL FLAGS | Day of week for maintenance window, in UTC time zone. |
+| `gcloud alloydb clusters migrate-cloud-sql` | `--maintenance-window-hour=MAINTENANCE_WINDOW_HOUR` | OPTIONAL FLAGS | Hour of day for maintenance window, in UTC time zone. |
+| `gcloud alloydb clusters promote` | `CLUSTER` | POSITIONAL ARGUMENTS | AlloyDB cluster ID |
+| `gcloud alloydb clusters promote` | `--region=REGION` | REQUIRED FLAGS | Regional location (e.g. asia-east1, us-east1). |
+| `gcloud alloydb clusters promote` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `create-secondary` / `delete` / `export` / `import` / `migrate-cloud-sql` / `promote` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`CLOUD_SQL_BACKUP_ID`, `CLOUD_SQL_INSTANCE_ID`, `CLOUD_SQL_PROJECT_ID`, `CLUSTER_ID`, `PRIMARY_CLUSTER_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Corrected from the official docs: the value examples in the `--network` flag descriptions name a fixed project (such as `fake-project`) and fixed numeric IDs in full resource names; this page writes the placeholders `PROJECT_ID` there (Adapted). Replace them with your values.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `import` example ends with a stray double quote after `--user=my-user`, which opens a quoted string that is never closed (the shell waits for more input); the runnable form removes it.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `migrate-cloud-sql` example passes `--cloud-sql-backup-id=my-cloud-sql-backup-id`, but gcloud 593.0.0 parses the flag as an integer ("invalid int value"), and it omits `--password`, which the SYNOPSIS and REQUIRED FLAGS list as required ("argument --password: Must be specified"); the runnable form passes the numeric sample ID `1234567890` (use the ID of the Cloud SQL backup) and `--password=PASSWORD` (the initial `postgres` user password).
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above keeps the official example): the `import` example ends with a stray double quote after `--user=my-user`, which opens a quoted string that is never closed (the shell waits for more input); the runnable form removes it.
+- Corrected from the official docs (runnable form only; the help text above keeps the official example): the `migrate-cloud-sql` example passes `--cloud-sql-backup-id=my-cloud-sql-backup-id`, but gcloud 593.0.0 parses the flag as an integer ("invalid int value"), and it omits `--password`, which the SYNOPSIS and REQUIRED FLAGS list as required ("argument --password: Must be specified"); the runnable form keeps the placeholder `CLOUD_SQL_BACKUP_ID` (replace it with the numeric ID of the Cloud SQL backup, such as `1234567890`) and `--password=PASSWORD` (the initial `postgres` user password).
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/alloydb/clusters (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

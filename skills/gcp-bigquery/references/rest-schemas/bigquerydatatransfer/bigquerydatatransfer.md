@@ -12,6 +12,7 @@ Message types referenced by the methods listed under `references/rest/bigqueryda
 
 - A request to determine whether the user has valid credentials. This method is used to limit the number of OAuth popups in the user interface. The user id is inferred from the API call context. If the data source has the Google+ authorization type, this method returns false, as it cannot be determined whether the credentials are already valid merely based on the user id.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `CheckValidCredsResponse`
 
@@ -42,6 +43,7 @@ Message types referenced by the methods listed under `references/rest/bigqueryda
 
 - A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); }
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `EncryptionConfiguration`
 
@@ -102,6 +104,7 @@ Message types referenced by the methods listed under `references/rest/bigqueryda
 
 - Options customizing manual transfers schedule.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `MetadataDestination`
 
@@ -230,7 +233,7 @@ Generated from the Discovery schema (not in the official docs); values show each
 
 ### Example `CheckValidCredsResponse` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED`. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
 
 ```json
 {
@@ -287,7 +290,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `repeated` | boolean | Deprecated. This field has no effect. |
 | `required` | boolean | Is parameter required. |
 | `secretManagerAllowed` | boolean | Output only. If true, the parameter value can be provided through Secret Manager. |
-| `type` | string enum | Parameter type. Values: `TYPE_UNSPECIFIED`, `STRING`, `INTEGER`, `DOUBLE`, `BOOLEAN`, `RECORD`, `PLUS_PAGE`, `LIST`. |
+| `type` | string enum | Parameter type. Values: `TYPE_UNSPECIFIED`, `STRING`, `INTEGER`, `DOUBLE`, `BOOLEAN`, `RECORD` (deprecated, see Notes), `PLUS_PAGE`, `LIST`. |
 | `validationDescription` | string | Description of the requirements for this field, in case the user input does not fulfill the regex pattern or min/max values. |
 | `validationHelpUrl` | string | URL to a help document to further explain the naming requirements. |
 | `validationRegex` | string | Regular expression which can be used for parameter validation. |
@@ -334,7 +337,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `dataSources` | `array<DataSource>` | List of supported data sources and their transfer settings. |
-| `nextPageToken` | string | Output only. The next-pagination token. For multiple-page list results, this token can be used as the `ListDataSourcesRequest.page_token` to request the next page of list results. |
+| `nextPageToken` | string | Output only. The next-pagination token. For multiple-page list results, this token can be used as the `ListDataSourcesRequest.page_token` to request the next page of list results. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
 ### `ListLocationsResponse` fields
 
@@ -347,7 +350,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `nextPageToken` | string | Output only. The next-pagination token. For multiple-page list results, this token can be used as the `ListTransferConfigsRequest.page_token` to request the next page of list results. |
+| `nextPageToken` | string | Output only. The next-pagination token. For multiple-page list results, this token can be used as the `ListTransferConfigsRequest.page_token` to request the next page of list results. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 | `transferConfigs` | `array<TransferConfig>` | Output only. The stored pipeline transfer configurations. |
 
 ### `ListTransferLogsResponse` fields
@@ -368,7 +371,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `nextPageToken` | string | Output only. The next-pagination token. For multiple-page list results, this token can be used as the `ListTransferRunsRequest.page_token` to request the next page of list results. |
+| `nextPageToken` | string | Output only. The next-pagination token. For multiple-page list results, this token can be used as the `ListTransferRunsRequest.page_token` to request the next page of list results. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 | `transferRuns` | `array<TransferRun>` | Output only. The stored pipeline transfer runs. |
 
 ### `Location` fields
@@ -378,7 +381,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `displayName` | string | The friendly name for this location, typically a nearby city name. For example, "Tokyo". |
 | `labels` | `map<string, string>` | Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} |
 | `locationId` | string | The canonical id for this location. For example: `"us-east1"`. |
-| `metadata` | `map<string, any>` | Service-specific metadata. For example the available capacity at the given location. |
+| `metadata` | `map<string, any>` | Service-specific metadata. For example the available capacity at the given location. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 | `name` | string | Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` |
 
 ### `MetadataDestination` fields
@@ -446,7 +449,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `code` | integer (int32) | The status code, which should be an enum value of google.rpc.Code. |
-| `details` | `array<map<string, any>>` | A list of messages that carry the error details. There is a common set of message types for APIs to use. |
+| `details` | `array<map<string, any>>` | A list of messages that carry the error details. There is a common set of message types for APIs to use. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 | `message` | string | A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. |
 
 ### `TableDetail` fields
@@ -483,7 +486,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `emailPreferences` | EmailPreferences | Email notifications will be sent according to these preferences to the email address of the user who owns this transfer config. |
 | `encryptionConfiguration` | EncryptionConfiguration | The encryption configuration part. Currently, it is only used for the optional KMS key name. The BigQuery service account of your project must be granted permissions to use the key. Read methods will return the key name applied in effect. Write methods will apply the key if it is present, or otherwise try to apply project default keys if it is absent. |
 | `error` | Status | Output only. Error code with detailed information about reason of the latest config failure. |
-| `managedTableType` | string enum | The classification of the destination table. Values: `MANAGED_TABLE_TYPE_UNSPECIFIED`, `NATIVE`, `BIGLAKE`. |
+| `managedTableType` | string enum | The classification of the destination table. Values: `MANAGED_TABLE_TYPE_UNSPECIFIED`, `NATIVE`, `BIGLAKE`. `MANAGED_TABLE_TYPE_UNSPECIFIED` defaults to `NATIVE`. |
 | `metadataDestination` | MetadataDestination | The metadata destination of the transfer config. |
 | `name` | string | Identifier. The resource name of the transfer config. Transfer config names have the form either `projects/{project_id}/locations/{region}/transferConfigs/{config_id}` or `projects/{project_id}/transferConfigs/{config_id}`, where `config_id` is usually a UUID, even though it is not guaranteed or required. The name is ignored when creating a transfer config. |
 | `nextRunTime` | string (google-datetime) | Output only. Next time when data transfer will run. |
@@ -587,10 +590,12 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `bigquerydatatransfer` (retrieved 2026-11-14); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1 of `bigquerydatatransfer` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/bigquerydatatransfer.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261024) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/bigquerydatatransfer.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - Corrected from the Discovery document: the `ListTransferRunsResponse` description reads "The returned list of pipelines in the project.", the text of `ListTransferConfigsResponse`; the same text is in the proto. The message holds `transferRuns` (`array<TransferRun>`) and is the response of `transferConfigs.runs.list`, which lists the runs of one transfer config (`google/cloud/bigquery/datatransfer/v1/datatransfer.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/bigquery/datatransfer/v1/datatransfer.proto, commit `5ce0245`, retrieved 2026-11-21).
 - Corrected from the official docs: the `TransferRunBrief.run` description gives the format `projects/{project}/locations/{location}/transferConfigs/{transfer_config}/run/{run}`; the collection is `runs` (the bigquerydatatransfer.v1 Discovery path pattern of `projects.locations.transferConfigs.runs.get` is `projects/[^/]+/locations/[^/]+/transferConfigs/[^/]+/runs/[^/]+`), so the value has the form `projects/{project}/locations/{location}/transferConfigs/{transfer_config}/runs/{run}`.
 - Corrected from the Discovery document: the `nextPageToken` description of `ListTransferLogsResponse` says the token "can be used as the `GetTransferRunLogRequest.page_token`"; the same text is in the proto. There is no `GetTransferRunLogRequest` message or method in the proto or the Discovery document. The response is returned by `transferLogs.list` (with and without `locations` in the path), whose request message is `ListTransferLogsRequest`, and its `page_token` ("Pagination token ... Use the `page_token` value to request the next page of list results") is the `pageToken` query parameter of those methods (`google/cloud/bigquery/datatransfer/v1/datatransfer.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/bigquery/datatransfer/v1/datatransfer.proto, commit `5ce0245`, retrieved 2026-11-21).
+- A field marked `google.protobuf.Any` is `map<string, any>` in the Discovery document, whose definition says "Contains field @type with type URL". The protobuf JSON mapping (https://protobuf.dev/programming-guides/json/) writes it as an object with `@type` and the fields of the embedded message; a message with a special JSON form (such as `Duration`) goes in a `value` field next to `@type`.
 - Deprecated: `DataSource.supportsMultipleTransfers` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "This field has no effect."
 - Deprecated: `DataSource.transferType` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "This field has no effect."
 - Deprecated: `DataSourceParameter.fields` (its Discovery description). Replacement or status stated in the description: "This field has no effect."

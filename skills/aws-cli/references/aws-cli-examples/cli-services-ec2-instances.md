@@ -21,7 +21,7 @@ To run the `ec2` commands in this topic, you need to:
 
 ### Launch your instance
 
-To launch an Amazon EC2 instance using the AMI you selected, use the `[aws ec2 run-instances](https://docs.aws.amazon.com/cli/latest/reference/ec2/run-instances.html)` command. You can launch the instance into a virtual private cloud (VPC).
+To launch an Amazon EC2 instance using the AMI you selected, use the [`aws ec2 run-instances`](https://docs.aws.amazon.com/cli/latest/reference/ec2/run-instances.html) command. You can launch the instance into a virtual private cloud (VPC).
 
 Initially, your instance appears in the `pending` state, but changes to the `running` state after a few minutes.
 
@@ -176,7 +176,7 @@ For more information, see [Block Device Mapping](https://docs.aws.amazon.com/AWS
 
 A tag is a label that you assign to an AWS resource. It enables you to add metadata to your resources that you can use for a variety of purposes. For more information, see [Tagging Your Resources](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_Tags.html) in the *Amazon EC2 User Guide*.
 
-The following example shows how to add a tag with the key name "`Name`" and the value "`MyInstance`" to the specified instance, by using the `[aws ec2 create-tags](https://docs.aws.amazon.com/cli/latest/reference/ec2/create-tags.html)` command.
+The following example shows how to add a tag with the key name "`Name`" and the value "`MyInstance`" to the specified instance, by using the [`aws ec2 create-tags`](https://docs.aws.amazon.com/cli/latest/reference/ec2/create-tags.html) command.
 
 ```
 $ aws ec2 create-tags --resources {{i-5203422c}} --tags Key={{Name}},Value={{MyInstance}}
@@ -190,7 +190,7 @@ When your instance is running, you can connect to it and use it just as you'd us
 
 You can use the AWS CLI to list your instances and view information about them. You can list all your instances, or filter the results based on the instances that you're interested in.
 
-The following examples show how to use the `[aws ec2 describe-instances](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-instances.html)` command.
+The following examples show how to use the [`aws ec2 describe-instances`](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-instances.html) command.
 
 The following command lists all your instances.
 
@@ -230,7 +230,7 @@ You can use the AWS CLI to terminate (delete) an Amazon EC2 instance when you no
 
 As soon as the state of the instance changes to `shutting-down` or `terminated`, you stop incurring charges for that instance. If you want to reconnect to an instance later, use [stop-instances](https://docs.aws.amazon.com/cli/v1/reference/ec2/stop-instances.html) instead of `terminate-instances`. For more information, see [Terminate Your Instance](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/terminating-instances.html) in the *Amazon EC2 User Guide*.
 
-The following example shows how to delete an instance using the `[aws ec2 terminate-instances](https://docs.aws.amazon.com/cli/latest/reference/ec2/terminate-instances.html)` command.
+The following example shows how to delete an instance using the [`aws ec2 terminate-instances`](https://docs.aws.amazon.com/cli/latest/reference/ec2/terminate-instances.html) command.
 
 ```
 $ aws ec2 terminate-instances --instance-ids {{i-5203422c}}
@@ -254,11 +254,11 @@ $ aws ec2 terminate-instances --instance-ids {{i-5203422c}}
 ### References
 
 **AWS CLI reference:**
-- `[aws ec2](https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html)`
-- `[aws ec2 create-tags](https://docs.aws.amazon.com/cli/latest/reference/ec2/create-tags.html)`
-- `[aws ec2 describe-instances](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-instances.html)`
-- `[aws ec2 run-instances](https://docs.aws.amazon.com/cli/latest/reference/ec2/run-instances.html)`
-- `[aws ec2 terminate-instances](https://docs.aws.amazon.com/cli/latest/reference/ec2/terminate-instances.html)`
+- [`aws ec2`](https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html)
+- [`aws ec2 create-tags`](https://docs.aws.amazon.com/cli/latest/reference/ec2/create-tags.html)
+- [`aws ec2 describe-instances`](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-instances.html)
+- [`aws ec2 run-instances`](https://docs.aws.amazon.com/cli/latest/reference/ec2/run-instances.html)
+- [`aws ec2 terminate-instances`](https://docs.aws.amazon.com/cli/latest/reference/ec2/terminate-instances.html)
 
 **Other reference:**
 - [Amazon Elastic Compute Cloud Documentation](https://docs.aws.amazon.com/ec2/)
@@ -272,6 +272,7 @@ $ aws ec2 terminate-instances --instance-ids {{i-5203422c}}
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list-marker and link-text spacing is normalized to satisfy markdownlint, and the Topics list is omitted; the text is unchanged.
 - `aws ec2 terminate-instances` permanently deletes the instance (see the Important callout above); verify the instance ID before running it and back up the data you need first.
 - The commands in this page are examples run against your own AWS account and incur the usual charges. Resource names, IDs, and ARNs in the examples are placeholders; replace them with your own values and run the commands only in an account and Region where changes are acceptable.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

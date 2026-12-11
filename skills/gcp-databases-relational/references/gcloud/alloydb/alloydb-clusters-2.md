@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud alloydb clusters restore
 
+Adapted (not in the official docs): in this help text, the `restore` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`); the example in the `--network` description names the project and the existing resources with placeholders (`PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud alloydb clusters restore - restore an AlloyDB cluster from a given
@@ -35,14 +37,16 @@ DESCRIPTION
 EXAMPLES
     To restore a cluster from a backup, run:
 
-        $ gcloud alloydb clusters restore my-cluster --region=us-central1 \
-          --backup=my-backup
+        $ gcloud alloydb clusters restore CLUSTER_ID --region=us-central1 \
+          --backup=my-backup \
+          --project=PROJECT_ID
 
     To restore a cluster from a source cluster and a timestamp, run:
 
-        $ gcloud alloydb clusters restore my-cluster --region=us-central1 \
+        $ gcloud alloydb clusters restore CLUSTER_ID --region=us-central1 \
           --source-cluster=old-cluster \
-          --point-in-time=2012-11-15T16:19:00.094Z
+          --point-in-time=2012-11-15T16:19:00.094Z \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CLUSTER
@@ -122,7 +126,7 @@ OPTIONAL FLAGS
         specify using a network with a shared VPC, use the full URL of the
         network. For an example host project, testproject, and shared network,
         testsharednetwork, this would be of the
-        form:--network=projects/testproject/global/networks/testsharednetwork
+        form:--network=projects/PROJECT_ID/global/networks/testsharednetwork
 
      --tags=[KEY=VALUE,...]
         List of tags KEY=VALUE pairs to bind. Each item must be expressed as
@@ -188,6 +192,8 @@ NOTES
 
 ### gcloud alloydb clusters switchover
 
+Adapted (not in the official docs): in this help text, the `switchover` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud alloydb clusters switchover - switchover an AlloyDB SECONDARY
@@ -203,7 +209,8 @@ DESCRIPTION
 EXAMPLES
     To switchover a cluster, run:
 
-        $ gcloud alloydb clusters switchover my-cluster --region=us-central1
+        $ gcloud alloydb clusters switchover CLUSTER_ID --region=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CLUSTER
@@ -236,6 +243,8 @@ NOTES
 ```
 
 ### gcloud alloydb clusters update
+
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -270,10 +279,11 @@ DESCRIPTION
 EXAMPLES
     To update a cluster, run:
 
-        $ gcloud alloydb clusters update my-cluster --region=us-central1 \
+        $ gcloud alloydb clusters update CLUSTER_ID --region=us-central1 \
             --automated-backup-start-times=12:00 \
             --automated-backup-days-of-week=MONDAY \
-            --automated-backup-retention-count=10
+            --automated-backup-retention-count=10 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CLUSTER
@@ -531,6 +541,8 @@ NOTES
 
 ### gcloud alloydb clusters upgrade
 
+Adapted (not in the official docs): in this help text, the `upgrade` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud alloydb clusters upgrade - upgrade an AlloyDB cluster within a given
@@ -546,8 +558,9 @@ DESCRIPTION
 EXAMPLES
     To upgrade a cluster, run:
 
-        $ gcloud alloydb clusters upgrade my-cluster --region=us-central1 \
-            --version=POSTGRES_15
+        $ gcloud alloydb clusters upgrade CLUSTER_ID --region=us-central1 \
+            --version=POSTGRES_15 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CLUSTER
@@ -1089,11 +1102,74 @@ SYNOPSIS
         --version=VERSION [--async] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud alloydb clusters restore` | `CLUSTER` | POSITIONAL ARGUMENTS | AlloyDB cluster ID |
+| `gcloud alloydb clusters restore` | `--region=REGION` | REQUIRED FLAGS | Regional location (e.g. asia-east1, us-east1). |
+| `gcloud alloydb clusters restore` | `--backup=BACKUP` | REQUIRED FLAGS | AlloyDB backup to restore from. |
+| `gcloud alloydb clusters restore` | `--backupdr-backup=BACKUPDR_BACKUP` | REQUIRED FLAGS | Backup DR backup to restore from. |
+| `gcloud alloydb clusters restore` | `--point-in-time=POINT_IN_TIME` | REQUIRED FLAGS | Point in time to restore to, in RFC 3339 format. |
+| `gcloud alloydb clusters restore` | `--backupdr-data-source=BACKUPDR_DATA_SOURCE` | REQUIRED FLAGS | Backup DR data source to restore from. |
+| `gcloud alloydb clusters restore` | `--source-cluster=SOURCE_CLUSTER` | REQUIRED FLAGS | AlloyDB source cluster to restore from. |
+| `gcloud alloydb clusters restore` | `--allocated-ip-range-name=ALLOCATED_IP_RANGE_NAME` | OPTIONAL FLAGS | Name of the allocated IP range for the private IP AlloyDB cluster, for example: "google-managed-services-default". |
+| `gcloud alloydb clusters restore` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud alloydb clusters restore` | `--[no-]enable-dataplex-integration` | OPTIONAL FLAGS | Enable or disable Dataplex integration for this cluster (Enabled by default). |
+| `gcloud alloydb clusters restore` | `--enable-private-service-connect` | OPTIONAL FLAGS | Enable Private Service Connect (PSC) connectivity for the cluster. |
+| `gcloud alloydb clusters restore` | `--network=NETWORK` | OPTIONAL FLAGS | Network in the current project that the instance will be part of. |
+| `gcloud alloydb clusters restore` | `--tags=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of tags KEY=VALUE pairs to bind. |
+| `gcloud alloydb clusters restore` | `--kms-key=KMS_KEY` | OPTIONAL FLAGS | ID of the key or fully qualified identifier for the key. |
+| `gcloud alloydb clusters restore` | `--kms-keyring=KMS_KEYRING` | OPTIONAL FLAGS | The KMS keyring of the key. |
+| `gcloud alloydb clusters restore` | `--kms-location=KMS_LOCATION` | OPTIONAL FLAGS | The Google Cloud location for the key. |
+| `gcloud alloydb clusters restore` | `--kms-project=KMS_PROJECT` | OPTIONAL FLAGS | The Google Cloud project for the key. |
+| `gcloud alloydb clusters switchover` | `CLUSTER` | POSITIONAL ARGUMENTS | AlloyDB cluster ID |
+| `gcloud alloydb clusters switchover` | `--region=REGION` | REQUIRED FLAGS | Regional location (e.g. asia-east1, us-east1). |
+| `gcloud alloydb clusters switchover` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud alloydb clusters update` | `CLUSTER` | POSITIONAL ARGUMENTS | AlloyDB cluster ID |
+| `gcloud alloydb clusters update` | `--region=REGION` | REQUIRED FLAGS | Regional location (e.g. asia-east1, us-east1). |
+| `gcloud alloydb clusters update` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud alloydb clusters update` | `--[no-]enable-dataplex-integration` | OPTIONAL FLAGS | Enable or disable Dataplex integration for this cluster (Enabled by default). |
+| `gcloud alloydb clusters update` | `--maintenance-version=MAINTENANCE_VERSION` | OPTIONAL FLAGS | Maintenance version to update the cluster to. |
+| `gcloud alloydb clusters update` | `--subscription-type=SUBSCRIPTION_TYPE` | OPTIONAL FLAGS | Subscription type of the cluster. |
+| `gcloud alloydb clusters update` | `--clear-automated-backup` | OPTIONAL FLAGS | Clears the automated backup policy on the cluster. |
+| `gcloud alloydb clusters update` | `--disable-automated-backup` | OPTIONAL FLAGS | Disables automated backups on the cluster. |
+| `gcloud alloydb clusters update` | `--automated-backup-days-of-week=[DAYS_OF_WEEK,...]` | OPTIONAL FLAGS | Comma-separated list of days of the week to perform a backup. |
+| `gcloud alloydb clusters update` | `--automated-backup-start-times=[START_TIMES,...]` | OPTIONAL FLAGS | Comma-separated list of times during the day to start a backup. |
+| `gcloud alloydb clusters update` | `--automated-backup-window=TIMEOUT_PERIOD` | OPTIONAL FLAGS | Length of the time window beginning at start time during which a backup can be taken. |
+| `gcloud alloydb clusters update` | `--automated-backup-encryption-key=AUTOMATED_BACKUP_ENCRYPTION_KEY` | OPTIONAL FLAGS | ID of the key or fully qualified identifier for the key. |
+| `gcloud alloydb clusters update` | `--automated-backup-encryption-key-keyring=AUTOMATED_BACKUP_ENCRYPTION_KEY_KEYRING` | OPTIONAL FLAGS | The KMS keyring of the key. |
+| `gcloud alloydb clusters update` | `--automated-backup-encryption-key-location=AUTOMATED_BACKUP_ENCRYPTION_KEY_LOCATION` | OPTIONAL FLAGS | The Google Cloud location for the key. |
+| `gcloud alloydb clusters update` | `--automated-backup-encryption-key-project=AUTOMATED_BACKUP_ENCRYPTION_KEY_PROJECT` | OPTIONAL FLAGS | The Google Cloud project for the key. |
+| `gcloud alloydb clusters update` | `--automated-backup-retention-count=RETENTION_COUNT` | OPTIONAL FLAGS | Number of most recent successful backups retained. |
+| `gcloud alloydb clusters update` | `--automated-backup-retention-period=RETENTION_PERIOD` | OPTIONAL FLAGS | Retention period of the backup relative to creation time. |
+| `gcloud alloydb clusters update` | `--continuous-backup-recovery-window-days=RECOVERY_PERIOD` | OPTIONAL FLAGS | Recovery window of the log files and backups saved to support Continuous Backups. |
+| `gcloud alloydb clusters update` | `--enable-continuous-backup` | OPTIONAL FLAGS | Enables Continuous Backups on the cluster. |
+| `gcloud alloydb clusters update` | `--clear-continuous-backup-encryption-key` | OPTIONAL FLAGS | Clears the encryption configuration for Continuous Backups. |
+| `gcloud alloydb clusters update` | `--continuous-backup-encryption-key=CONTINUOUS_BACKUP_ENCRYPTION_KEY` | OPTIONAL FLAGS | ID of the key or fully qualified identifier for the key. |
+| `gcloud alloydb clusters update` | `--continuous-backup-encryption-key-keyring=CONTINUOUS_BACKUP_ENCRYPTION_KEY_KEYRING` | OPTIONAL FLAGS | The KMS keyring of the key. |
+| `gcloud alloydb clusters update` | `--continuous-backup-encryption-key-location=CONTINUOUS_BACKUP_ENCRYPTION_KEY_LOCATION` | OPTIONAL FLAGS | The Google Cloud location for the key. |
+| `gcloud alloydb clusters update` | `--continuous-backup-encryption-key-project=CONTINUOUS_BACKUP_ENCRYPTION_KEY_PROJECT` | OPTIONAL FLAGS | The Google Cloud project for the key. |
+| `gcloud alloydb clusters update` | `--maintenance-window-any` | OPTIONAL FLAGS | Remove the user-specified maintenance window. |
+| `gcloud alloydb clusters update` | `--maintenance-window-day=MAINTENANCE_WINDOW_DAY` | OPTIONAL FLAGS | Day of week for maintenance window, in UTC time zone. |
+| `gcloud alloydb clusters update` | `--maintenance-window-hour=MAINTENANCE_WINDOW_HOUR` | OPTIONAL FLAGS | Hour of day for maintenance window, in UTC time zone. |
+| `gcloud alloydb clusters update` | `--remove-deny-maintenance-period` | OPTIONAL FLAGS | Remove the deny maintenance period. |
+| `gcloud alloydb clusters update` | `--deny-maintenance-period-end-date=DENY_MAINTENANCE_PERIOD_END_DATE` | OPTIONAL FLAGS | Date when the deny maintenance period ends, that is 2020-11-01 or 11-01 for recurring. |
+| `gcloud alloydb clusters update` | `--deny-maintenance-period-start-date=DENY_MAINTENANCE_PERIOD_START_DATE` | OPTIONAL FLAGS | Date when the deny maintenance period begins, that is 2020-11-01 or 11-01 for recurring. |
+| `gcloud alloydb clusters update` | `--deny-maintenance-period-time=DENY_MAINTENANCE_PERIOD_TIME` | OPTIONAL FLAGS | Time when the deny maintenance period starts and ends, for example 05:00, in UTC time zone. |
+| `gcloud alloydb clusters upgrade` | `CLUSTER` | POSITIONAL ARGUMENTS | AlloyDB cluster ID |
+| `gcloud alloydb clusters upgrade` | `--region=REGION` | REQUIRED FLAGS | Regional location (e.g. asia-east1, us-east1). |
+| `gcloud alloydb clusters upgrade` | `--version=VERSION` | REQUIRED FLAGS | Target database version for the upgrade. |
+| `gcloud alloydb clusters upgrade` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+
 ## Notes
 
-- Corrected from the official docs (the help text above is verbatim): the `restore` help (GA and beta) describes the full `--source-cluster` name as `projects/myProject/locations/us-central1/backups/myCluster`, which is a backup path; a cluster name has the form `projects/myProject/locations/us-central1/clusters/myCluster` (the cluster ID `myCluster` alone also works when the project and location match the restored cluster).
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `restore` / `switchover` / `update` / `upgrade` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`CLUSTER_ID`), also in their descriptions.
+- Corrected from the official docs: the value examples in the `--network` flag descriptions name a fixed project (such as `fake-project`) and fixed numeric IDs in full resource names; this page writes the placeholders `PROJECT_ID` there (Adapted). Replace them with your values.
+- Corrected from the official docs (the help text above differs only where marked Adapted): the `restore` help (GA and beta) describes the full `--source-cluster` name as `projects/myProject/locations/us-central1/backups/myCluster`, which is a backup path; a cluster name has the form `projects/myProject/locations/us-central1/clusters/myCluster` (the cluster ID `myCluster` alone also works when the project and location match the restored cluster).
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/alloydb/clusters (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

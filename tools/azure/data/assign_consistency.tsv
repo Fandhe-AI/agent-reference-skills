@@ -1,0 +1,11 @@
+namespace	service_name	docs_path	service_skill	provider_skills	allowed_reason
+Microsoft.DataLakeStore	Azure Data Lake Storage Gen2	/azure/storage/blobs/data-lake-storage-introduction	azure-storage-account	OUT	RP page labels it Gen2, but the namespace is Gen1 (retired); Gen2 is Microsoft.Storage
+Microsoft.DevTestLab	Azure Lab Services	/azure/lab-services	OUT	azure-developer-tools	RP page links Lab Services, but the namespace is DevTest Labs (live)
+Microsoft.HanaOnAzure	SAP HANA on Azure Large Instances	/azure/virtual-machines	azure-virtual-machines	azure-enterprise-workloads	RP page link is under /azure/virtual-machines; HANA Large Instances -> azure-enterprise-workloads
+Microsoft.RedHatOpenShift	Azure Red Hat OpenShift	/azure/virtual-machines	azure-virtual-machines	azure-aks	RP page link is under /azure/virtual-machines; ARO -> azure-aks
+Microsoft.Cache	Azure Managed Redis	/azure/redis	azure-redis	OUT,azure-redis	split: redis (Azure Cache for Redis, retiring -> OUT) / redisenterprise (Managed Redis)
+Microsoft.KubernetesConfiguration	Azure Arc-enabled Kubernetes	/azure/azure-arc	OUT	azure-aks	Flux / extensions shared by AKS and Arc; AKS side kept
+Microsoft.HealthcareApis	Azure API for FHIR	/azure/healthcare-apis/azure-api-for-fhir	OUT	azure-health-data-services	one namespace for FHIR service (live) and Azure API for FHIR (deprecated)
+Microsoft.Authorization	Azure Resource Manager	/azure/azure-resource-manager	azure-bicep-arm	azure-bicep-arm,azure-governance-cost,azure-rbac-identity	split by spec dir: roleAssignments etc. -> azure-rbac-identity, locks / privatelinks -> azure-bicep-arm, policy -> azure-governance-cost
+Microsoft.Intune	Azure Monitor	/azure/azure-monitor	azure-monitor-insights	OUT	RP page lists it under Monitoring; Microsoft 365 is OUT
+Microsoft.HardwareSecurityModules	Azure Dedicated HSM	/azure/dedicated-hsm	OUT	azure-key-vault-security	one namespace for Dedicated HSM (retiring) and Cloud HSM / Payment HSM

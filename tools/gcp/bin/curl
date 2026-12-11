@@ -1,0 +1,10 @@
+#!/bin/bash
+# getaddrinfo 不調の回避: URL のホストを dig @8.8.8.8 で解決して --resolve に渡す
+real=/usr/bin/curl; args=("$@"); hosts=()
+for a in "$@"; do [[ "$a" =~ ^https://([^/:]+) ]] && hosts+=("${BASH_REMATCH[1]}"); done
+res=()
+for h in $(printf '%s\n' "${hosts[@]}" | sort -u); do
+  ip=$(dig +short +time=3 +tries=2 @8.8.8.8 "$h" | grep -E '^[0-9.]+$' | head -1)
+  [ -n "$ip" ] && res+=(--resolve "$h:443:$ip")
+done
+exec $real "${res[@]}" "${args[@]}"

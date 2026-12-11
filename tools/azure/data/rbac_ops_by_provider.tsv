@@ -1,0 +1,153 @@
+provider	category	azure_service	n_actions	n_data_actions
+Microsoft.AAD	identity	Microsoft Entra Domain Services	16	0
+microsoft.aadiam	identity	Azure Active Directory	28	0
+Microsoft.Addons	general	core	6	0
+Microsoft.ADHybridHealthService	identity	Microsoft Entra ID	71	0
+Microsoft.Advisor	management-and-governance	Azure Advisor	29	0
+Microsoft.AlertsManagement	monitor	Azure Monitor	38	0
+Microsoft.AnalysisServices	analytics	Azure Analysis Services	17	0
+Microsoft.ApiCenter	integration	Azure API Center	155	9
+Microsoft.ApiManagement	integration	API Management	512	2
+microsoft.app	compute	Azure Container Apps	209	91
+Microsoft.AppComplianceAutomation	security	App Compliance Automation Tool for Microsoft 365	40	0
+Microsoft.AppConfiguration	integration	Azure App Configuration	46	9
+Microsoft.AppPlatform	compute	Azure Spring Apps	162	16
+Microsoft.Attestation	security	Azure Attestation Service	23	0
+Microsoft.Authorization	management-and-governance	Azure Policy, Azure RBAC, Azure Resource Manager	75	0
+Microsoft.Automation	management-and-governance	Automation	136	0
+Microsoft.AVS	compute	Azure VMware Solution	78	0
+Microsoft.AzureActiveDirectory	identity	Azure Active Directory B2C	21	0
+Microsoft.AzureFleet	compute	Azure Compute Fleet	13	0
+Microsoft.AzureSphere	internet-of-things	Azure Sphere	49	0
+Microsoft.AzureStack	hybrid-multicloud	Azure Stack	25	0
+Microsoft.AzureStackHCI	hybrid-multicloud	Azure Local	165	3
+Microsoft.Batch	compute	Batch	63	6
+Microsoft.Billing	management-and-governance	Cost Management + Billing	248	0
+Microsoft.BillingBenefits	management-and-governance	Azure savings plans	36	0
+Microsoft.Blueprint	management-and-governance	Azure Blueprints	16	0
+Microsoft.BotService	ai-machine-learning	Azure Bot Service	66	0
+Microsoft.Cache	databases	Azure Managed Redis, Azure Cache for Redis	78	0
+Microsoft.Capacity	general	core	40	0
+Microsoft.Carbon	management-and-governance	Azure carbon optimization	6	0
+Microsoft.Cdn	networking	Content Delivery Network	209	0
+Microsoft.CertificateRegistration	web-and-mobile	App Service Certificates	19	0
+Microsoft.Chaos	devops	Azure Chaos Studio	38	0
+Microsoft.CognitiveServices	ai-machine-learning	Cognitive Services	144	1600
+Microsoft.Commerce	general	core	4	0
+Microsoft.Communication	integration	Azure Communication Services	54	0
+Microsoft.Compute	compute	Virtual Machines, Virtual Machine Scale Sets	296	7
+Microsoft.ComputeLimit	compute	Microsoft Compute Limit	11	0
+Microsoft.ComputeSchedule	compute	Azure Virtual Desktop	57	0
+microsoft.connectedvmwarevsphere	compute	Azure Arc-enabled VMware vSphere	63	1
+Microsoft.Consumption	management-and-governance	Cost Management	28	0
+Microsoft.ContainerInstance	containers	Container Instances	39	0
+Microsoft.ContainerRegistry	containers	Container Registry	114	14
+Microsoft.ContainerService	containers	Azure Kubernetes Service (AKS)	157	1370
+Microsoft.CostManagement	management-and-governance	Cost Management	55	0
+Microsoft.CustomerLockbox	management-and-governance	Customer Lockbox for Microsoft Azure	11	0
+Microsoft.Dashboard	monitor	Azure Managed Grafana	38	4
+Microsoft.DataBox	migration	Azure Data Box	22	0
+Microsoft.DataBoxEdge	migration	Azure Stack Edge	81	0
+Microsoft.Databricks	analytics	Azure Databricks	33	0
+Microsoft.DataFactory	analytics	Data Factory	169	1
+Microsoft.DataLakeAnalytics	analytics	Data Lake Analytics	38	0
+Microsoft.DataLakeStore	analytics	Azure Data Lake Storage Gen2	36	0
+Microsoft.DataMigration	migration	Azure Database Migration Service	60	0
+Microsoft.DataProtection	security	Data Protection	66	0
+Microsoft.DataShare	storage	Azure Data Share	50	0
+Microsoft.DBforMariaDB	databases	Azure Database for MariaDB	75	0
+Microsoft.DBforMySQL	databases	Azure Database for MySQL	152	0
+Microsoft.DBforPostgreSQL	databases	Azure Database for PostgreSQL	115	0
+Microsoft.DesktopVirtualization	compute	Azure Virtual Desktop	118	2
+Microsoft.DevCenter	devops	Azure Deployment Environments	122	37
+Microsoft.DeviceRegistry	internet-of-things	Microsoft.DeviceRegistry	105	1
+Microsoft.Devices	internet-of-things	IoT Hub, IoT Hub Device Provisioning Service	83	28
+Microsoft.DeviceUpdate	internet-of-things	Device Update for IoT Hub	31	7
+Microsoft.DevOpsInfrastructure	devops	Managed DevOps Pools	15	0
+Microsoft.DevTestLab	devops	Azure Lab Services	114	0
+Microsoft.DigitalTwins	internet-of-things	Azure Digital Twins	31	23
+Microsoft.DocumentDB	databases	Azure Cosmos DB	341	143
+Microsoft.DomainRegistration	web-and-mobile	App Service	24	0
+Microsoft.DurableTask	integration	Durable Functions	25	5
+Microsoft.Edge	internet-of-things	Microsoft.Edge	329	0
+Microsoft.EdgeMarketPlace	internet-of-things	Microsoft.EdgeMarketplace	14	0
+Microsoft.ElasticSan	storage	Azure Elastic SAN	33	2
+Microsoft.EventGrid	integration	Event Grid	197	4
+Microsoft.EventHub	integration	Event Hubs	89	7
+Microsoft.ExtendedLocation	hybrid-multicloud	Custom locations	14	0
+Microsoft.Fabric	analytics	Microsoft Fabric	21	0
+Microsoft.Features	management-and-governance	Azure Resource Manager	10	0
+Microsoft.GuestConfiguration	management-and-governance	Azure Policy	7	0
+Microsoft.HDInsight	analytics	HDInsight	74	0
+Microsoft.HealthBot	ai-machine-learning	Azure AI Health Bot	4	75
+Microsoft.HealthcareApis	integration	Azure API for FHIR	63	39
+Microsoft.HealthDataAIServices	integration	Azure Health Data Services	11	13
+Microsoft.HybridCompute	hybrid-multicloud	Azure Arc	66	6
+Microsoft.HybridConnectivity	hybrid-multicloud	Microsoft.HybridConnectivity	38	0
+Microsoft.HybridContainerService	hybrid-multicloud	Microsoft.HybridContainerService	60	0
+Microsoft.InferenceService	databases	Microsoft Inference Service	6	1
+Microsoft.Insights	monitor	Azure Monitor	493	4
+Microsoft.Intune	management-and-governance	Microsoft Monitoring Insights	4	0
+Microsoft.IoTCentral	internet-of-things	IoT Central	21	0
+Microsoft.IoTFirmwareDefense	internet-of-things	Microsoft Defender for IoT	68	0
+Microsoft.IoTSecurity	internet-of-things	IoT security	45	0
+Microsoft.KeyVault	security	Key Vault	70	53
+Microsoft.Kubernetes	hybrid-multicloud	Azure Arc-enabled Kubernetes	12	310
+Microsoft.KubernetesConfiguration	hybrid-multicloud	Azure Arc-enabled Kubernetes	29	0
+Microsoft.Kusto	analytics	Azure Data Explorer	85	0
+Microsoft.LabServices	devops	Azure Lab Services	78	1
+Microsoft.LoadTestService	devops	Azure Load Testing	26	12
+Microsoft.Logic	integration	Logic Apps	136	0
+Microsoft.MachineLearningServices	ai-machine-learning	Machine Learning	324	0
+Microsoft.Maintenance	management-and-governance	Azure Maintenance, Azure Update Manager	19	0
+Microsoft.ManagedIdentity	identity	Managed identities for Azure resources	12	0
+Microsoft.ManagedOps	management-and-governance	Microsoft.ManagedOps	10	0
+Microsoft.ManagedServices	management-and-governance	Azure Lighthouse	11	0
+Microsoft.Management	management-and-governance	Management Groups	25	0
+Microsoft.Maps	web-and-mobile	Azure Maps	29	19
+Microsoft.Marketplace	general	core	44	0
+Microsoft.MarketplaceOrdering	general	core	7	0
+Microsoft.Migrate	migration	Azure Catalyst	347	0
+microsoft.monitor	monitor	Azure Monitor	52	2
+Microsoft.NetApp	storage	Azure NetApp Files	162	0
+Microsoft.Network	networking	Application Gateway, Azure Bastion, Azure DDoS Protection, Azure DNS, Azure ExpressRoute, Azure Firewall, Azure Front Door Service, Azure Private Link, Azure Route Server, Load Balancer, Network Watcher, Traffic Manager, Virtual Network, Virtual Network NAT, Virtual Network Manager, Virtual WAN, VPN Gateway	1103	0
+Microsoft.NotificationHubs	integration	Notification Hubs	44	0
+Microsoft.OffAzure	migration	Azure Catalyst	171	0
+Microsoft.OperationalInsights	monitor	Azure Monitor	1036	2
+Microsoft.OperationsManagement	monitor	Azure Monitor	11	0
+Microsoft.PolicyInsights	management-and-governance	Azure Policy	27	2
+Microsoft.Portal	management-and-governance	Azure portal	13	0
+Microsoft.PowerBIDedicated	analytics	Power BI Embedded	31	0
+Microsoft.Purview	analytics	Microsoft Purview	35	12
+Microsoft.Quantum	compute	Azure Quantum	15	2
+Microsoft.Quota	general	Azure Quotas	18	0
+Microsoft.RecoveryServices	management-and-governance	Site Recovery	282	0
+Microsoft.RedHatOpenShift	containers	Azure Red Hat OpenShift	11	0
+Microsoft.Relay	integration	Azure Relay	62	2
+Microsoft.ResourceConnector	hybrid-multicloud	Microsoft ResourceConnector	12	0
+Microsoft.ResourceGraph	management-and-governance	Azure Resource Graph	8	0
+Microsoft.ResourceHealth	management-and-governance	Azure Service Health	16	0
+Microsoft.ResourceNotifications	integration	Azure Event Grid	12	0
+Microsoft.Resources	management-and-governance	Azure Resource Manager	72	0
+Microsoft.SCVMM	hybrid-multicloud	Azure Arc-enabled System Center Virtual Machine Manager (SCVMM)	42	0
+Microsoft.Search	ai-machine-learning	Azure AI Search	67	4
+Microsoft.Security	security	Security Center	209	0
+Microsoft.SecurityInsights	security	Microsoft Sentinel	151	0
+Microsoft.ServiceBus	integration	Service Bus	99	4
+Microsoft.ServiceFabric	compute	Service Fabric	45	0
+Microsoft.ServicesHub	integration	Services Hub	6	0
+Microsoft.SignalRService	web-and-mobile	Azure SignalR Service	110	43
+Microsoft.Solutions	management-and-governance	Azure Managed Applications	28	0
+Microsoft.Sql	databases	Azure SQL Database, Azure SQL Managed Instance, Azure Synapse Analytics	606	0
+Microsoft.SqlVirtualMachine	databases	SQL Server on Azure Virtual Machines	23	0
+Microsoft.Storage	storage	Storage	209	34
+Microsoft.StorageCache	storage	Azure HPC Cache, Azure Managed Lustre	60	0
+Microsoft.StorageSync	storage	Storage	44	0
+Microsoft.StreamAnalytics	internet-of-things	Stream Analytics	56	0
+Microsoft.Subscription	general	core	13	0
+Microsoft.Support	general	core	12	0
+Microsoft.Synapse	analytics	Azure Synapse Analytics	190	0
+Microsoft.VideoIndexer	ai-machine-learning	Azure AI Video Indexer	25	0
+Microsoft.VisualStudio	devops	Azure DevOps	13	0
+microsoft.web	web-and-mobile	App Service, Azure Functions	682	0
+Microsoft.Workloads	management-and-governance	SAP on Azure	110	0

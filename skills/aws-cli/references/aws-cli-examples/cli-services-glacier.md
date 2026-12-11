@@ -15,7 +15,7 @@ aws glacier help
 ```
 
 > [!NOTE]
-> For command reference and additional examples, see `[aws glacier](https://docs.aws.amazon.com/cli/latest/reference/glacier/index.html)` in the *AWS CLI Command Reference*.
+> For command reference and additional examples, see [`aws glacier`](https://docs.aws.amazon.com/cli/latest/reference/glacier/index.html) in the *AWS CLI Command Reference*.
 
 ### Prerequisites
 
@@ -25,7 +25,7 @@ To run the `glacier` commands, you need to:
 
 ### Create an Amazon Glacier vault
 
-Create a vault with the `[create-vault](https://docs.aws.amazon.com/cli/latest/reference/glacier/create-vault.html)` command.
+Create a vault with the [`create-vault`](https://docs.aws.amazon.com/cli/latest/reference/glacier/create-vault.html) command.
 
 ```
 $ aws glacier create-vault --account-id - --vault-name {{myvault}}
@@ -69,7 +69,7 @@ $ split -b 1048576 {{largefile}} chunk
 
 ### Initiate a multipart upload and upload files
 
-Create a multipart upload in Amazon Glacier by using the `[initiate-multipart-upload](https://docs.aws.amazon.com/cli/latest/reference/glacier/initiate-multipart-upload.html)` command.
+Create a multipart upload in Amazon Glacier by using the [`initiate-multipart-upload`](https://docs.aws.amazon.com/cli/latest/reference/glacier/initiate-multipart-upload.html) command.
 
 ```
 $ aws glacier initiate-multipart-upload --account-id - --archive-description "{{multipart upload test}}" --part-size 1048576 --vault-name {{myvault}}
@@ -95,7 +95,7 @@ C:\> set UPLOADID="{{19gaRezEXAMPLES6Ry5YYdqthHOC_kGRCT03L9yetr220UmPtBYKk-OssZt
 
 Adapted (not in the official docs): `$UPLOADID` is written as `"${UPLOADID}"` in the commands below.
 
-Next, use the `[upload-multipart-part](https://docs.aws.amazon.com/cli/latest/reference/glacier/upload-multipart-part.html)` command to upload each of the three parts.
+Next, use the [`upload-multipart-part`](https://docs.aws.amazon.com/cli/latest/reference/glacier/upload-multipart-part.html) command to upload each of the three parts.
 
 ```
 $ aws glacier upload-multipart-part --upload-id "${UPLOADID}" --body {{chunkaa}} --range 'bytes 0-1048575/*' --account-id - --vault-name {{myvault}}
@@ -164,7 +164,7 @@ The key to calculating a tree hash correctly when using command line utilities i
 
 Adapted (not in the official docs): `$UPLOADID` and `$TREEHASH` are written as `"${UPLOADID}"` and `"${TREEHASH}"`.
 
-Finally, complete the upload with the `[complete-multipart-upload](https://docs.aws.amazon.com/cli/latest/reference/glacier/complete-multipart-upload.html)` command. This command takes the original file's size in bytes, the final tree hash value in hexadecimal, and your account ID and vault name.
+Finally, complete the upload with the [`complete-multipart-upload`](https://docs.aws.amazon.com/cli/latest/reference/glacier/complete-multipart-upload.html) command. This command takes the original file's size in bytes, the final tree hash value in hexadecimal, and your account ID and vault name.
 
 ```
 $ aws glacier complete-multipart-upload --checksum "${TREEHASH}" --archive-size 3145728 --upload-id "${UPLOADID}" --account-id - --vault-name myvault
@@ -175,7 +175,7 @@ $ aws glacier complete-multipart-upload --checksum "${TREEHASH}" --archive-size 
 }
 ```
 
-You can also check the status of the vault using the `[describe-vault](https://docs.aws.amazon.com/cli/latest/reference/glacier/describe-vault.html)` command.
+You can also check the status of the vault using the [`describe-vault`](https://docs.aws.amazon.com/cli/latest/reference/glacier/describe-vault.html) command.
 
 ```
 $ aws glacier describe-vault --account-id - --vault-name myvault
@@ -205,11 +205,11 @@ For more information on multipart uploads, see [Uploading Large Archives in Part
 ### Resources
 
 **AWS CLI reference:**
-- `[aws glacier](https://docs.aws.amazon.com/cli/latest/reference/glacier/index.html)`
-- `[aws glacier complete-multipart-upload](https://docs.aws.amazon.com/cli/latest/reference/glacier/complete-multipart-upload.html)`
-- `[aws glacier create-vault](https://docs.aws.amazon.com/cli/latest/reference/glacier/create-vault.html)`
-- `[aws glacier describe-vault](https://docs.aws.amazon.com/cli/latest/reference/glacier/describe-vault.html)`
-- `[aws glacier initiate-multipart-upload](https://docs.aws.amazon.com/cli/latest/reference/glacier/initiate-multipart-upload.html)`
+- [`aws glacier`](https://docs.aws.amazon.com/cli/latest/reference/glacier/index.html)
+- [`aws glacier complete-multipart-upload`](https://docs.aws.amazon.com/cli/latest/reference/glacier/complete-multipart-upload.html)
+- [`aws glacier create-vault`](https://docs.aws.amazon.com/cli/latest/reference/glacier/create-vault.html)
+- [`aws glacier describe-vault`](https://docs.aws.amazon.com/cli/latest/reference/glacier/describe-vault.html)
+- [`aws glacier initiate-multipart-upload`](https://docs.aws.amazon.com/cli/latest/reference/glacier/initiate-multipart-upload.html)
 
 **Service reference:**
 - [Amazon Glacier Developer Guide](https://docs.aws.amazon.com/amazonglacier/latest/dev/)
@@ -227,6 +227,7 @@ For more information on multipart uploads, see [Uploading Large Archives in Part
 - The cleanup step lists the temporary files created by the tutorial explicitly (the source uses `rm chunk* hash*`, whose wildcards can match unrelated files); run it in the directory where you created them.
 - The source uses GNU `split --verbose` / `--bytes=`, which the BSD `split` on macOS does not support; this page uses the portable `split -b`.
 - The commands in this page are examples run against your own AWS account and incur the usual charges. Resource names, IDs, and ARNs in the examples are placeholders; replace them with your own values and run the commands only in an account and Region where changes are acceptable.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

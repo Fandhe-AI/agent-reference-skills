@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud workstations configs create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, and adds `--cluster=CLUSTER`, `--region=REGION`, which the SYNOPSIS requires; the example starts on its own line instead of after "run:" (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud workstations configs create - create a workstation configuration
@@ -68,19 +70,30 @@ EXAMPLES
 
         $ gcloud workstations configs create CONFIG \
             --machine-type=e2-standard-8 \
-            --container-predefined-image=intellij
+            --container-predefined-image=intellij \
+            --project=PROJECT_ID \
+            --cluster=CLUSTER \
+            --region=REGION
 
     To create a configuration with a Shielded VM instance that enables Secure
     Boot, virtual trusted platform module (vTPM) and integrity monitoring, run:
 
         $ gcloud workstations configs create CONFIG \
             --machine-type=e2-standard-4 --shielded-secure-boot \
-            --shielded-vtpm --shielded-integrity-monitoring
+            --shielded-vtpm --shielded-integrity-monitoring \
+            --project=PROJECT_ID \
+            --cluster=CLUSTER \
+            --region=REGION
 
     To create a configuration with a non-default persistent disk containing
-    10GB of PD SSD storage, run:        $ gcloud workstations configs create CONFIG \
+    10GB of PD SSD storage, run:
+
+        $ gcloud workstations configs create CONFIG \
             --machine-type=e2-standard-4 --pd-disk-type=pd-ssd \
-            --pd-disk-size=10
+            --pd-disk-size=10 \
+            --project=PROJECT_ID \
+            --cluster=CLUSTER \
+            --region=REGION
 
 POSITIONAL ARGUMENTS
      Config resource - The group of arguments defining a config The arguments
@@ -537,6 +550,8 @@ NOTES
 
 ### gcloud workstations configs delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder, and adds `--cluster=CLUSTER`, `--region=REGION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud workstations configs delete - delete a workstation configuration
@@ -552,7 +567,10 @@ DESCRIPTION
 EXAMPLES
     To delete a configuration, run:
 
-        $ gcloud workstations configs delete WORKSTATION
+        $ gcloud workstations configs delete WORKSTATION \
+            --project=PROJECT_ID \
+            --cluster=CLUSTER \
+            --region=REGION
 
 POSITIONAL ARGUMENTS
      Config resource - The name of the configuration to delete. The arguments
@@ -646,6 +664,8 @@ NOTES
 
 ### gcloud workstations configs describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, and adds `--cluster=CLUSTER`, `--region=REGION`, which the SYNOPSIS requires with the short ID, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud workstations configs describe - describe a config
@@ -661,7 +681,10 @@ DESCRIPTION
 EXAMPLES
     To describe a config, run:
 
-        $ gcloud workstations configs describe CONFIG
+        $ gcloud workstations configs describe CONFIG \
+            --project=PROJECT_ID \
+            --cluster=CLUSTER \
+            --region=REGION
 
 POSITIONAL ARGUMENTS
      Config resource - The name of the config to display. The arguments in this
@@ -751,6 +774,8 @@ NOTES
 
 ### gcloud workstations configs get-iam-policy
 
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`) and add `--cluster=CLUSTER`, `--region=REGION`, which the SYNOPSIS requires with the short ID (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud workstations configs get-iam-policy - get the IAM policy for a
@@ -773,7 +798,10 @@ DESCRIPTION
 EXAMPLES
     To get the IAM policy for a given configuration, run:
 
-        $ gcloud workstations configs get-iam-policy CONFIG
+        $ gcloud workstations configs get-iam-policy CONFIG \
+            --project=PROJECT_ID \
+            --cluster=CLUSTER \
+            --region=REGION
 
 POSITIONAL ARGUMENTS
      Config resource - The configuration for which to display the IAM policy.
@@ -1126,12 +1154,116 @@ NOTES
         $ gcloud beta workstations configs set-iam-policy
 ```
 
+Adapted (not in the official docs): read-only example in place of the removed `set-iam-policy` example; it shows the current IAM policy of the same resource and changes nothing (see Notes).
+
+```bash
+gcloud workstations configs get-iam-policy CONFIG \
+    --project=PROJECT_ID \
+    --cluster=CLUSTER \
+    --region=REGION
+```
+
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud workstations configs create` | `CONFIG` | POSITIONAL ARGUMENTS | ID of the config or fully qualified identifier for the config. |
+| `gcloud workstations configs create` | `--cluster=CLUSTER` | POSITIONAL ARGUMENTS | The cluster for the config. |
+| `gcloud workstations configs create` | `--region=REGION` | POSITIONAL ARGUMENTS | The region for the config. |
+| `gcloud workstations configs create` | `--allowed-ports=[ALLOWED_PORTS,...]` | FLAGS | A Single or Range of ports externally accessible in the workstation. |
+| `gcloud workstations configs create` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud workstations configs create` | `--boot-disk-size=BOOT_DISK_SIZE` | FLAGS | Size of the boot disk in GB. Default: 50. |
+| `gcloud workstations configs create` | `--container-args=[CONTAINER_ARGS,...]` | FLAGS | Arguments passed to the entrypoint. |
+| `gcloud workstations configs create` | `--container-command=[CONTAINER_COMMAND,...]` | FLAGS | If set, overrides the default ENTRYPOINT specified by the image. |
+| `gcloud workstations configs create` | `--container-env=[CONTAINER_ENV,...]` | FLAGS | Environment variables passed to the container. |
+| `gcloud workstations configs create` | `--container-run-as-user=CONTAINER_RUN_AS_USER` | FLAGS | If set, overrides the USER specified in the image with the given uid. |
+| `gcloud workstations configs create` | `--container-working-dir=CONTAINER_WORKING_DIR` | FLAGS | If set, overrides the default DIR specified by the image. |
+| `gcloud workstations configs create` | `--disable-public-ip-addresses` | FLAGS | Default value is false. |
+| `gcloud workstations configs create` | `--disable-ssh-to-vm` | FLAGS | (DEPRECATED) Default value is False. |
+| `gcloud workstations configs create` | `--disable-tcp-connections` | FLAGS | Default value is false. |
+| `gcloud workstations configs create` | `--enable-audit-agent` | FLAGS | Whether to enable Linux auditd logging on the workstation. |
+| `gcloud workstations configs create` | `--enable-confidential-compute` | FLAGS | Default value is false. |
+| `gcloud workstations configs create` | `--enable-nested-virtualization` | FLAGS | Default value is false. |
+| `gcloud workstations configs create` | `--enable-ssh-to-vm` | FLAGS | Default value is False. |
+| `gcloud workstations configs create` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud workstations configs create` | `--ephemeral-directory=[PROPERTY=VALUE,...]` | FLAGS | Ephemeral directory which won't persist across workstation sessions. |
+| `gcloud workstations configs create` | `--grant-workstation-admin-role-on-create` | FLAGS | Default value is false. |
+| `gcloud workstations configs create` | `--idle-timeout=IDLE_TIMEOUT` | FLAGS | How long (in seconds) to wait before automatically stopping an instance that hasn't received any user traffic. Default: 7200. |
+| `gcloud workstations configs create` | `--instance-metadata=[INSTANCE_METADATA,...]` | FLAGS | Custom metadata to apply to Compute Engine instances. |
+| `gcloud workstations configs create` | `--labels=[LABELS,...]` | FLAGS | Labels that are applied to the configuration and propagated to the underlying Compute Engine resources. |
+| `gcloud workstations configs create` | `--machine-type=MACHINE_TYPE` | FLAGS | Machine type determines the specifications of the Compute Engine machines that the workstations created under this configuration will run on. Default: "e2-standard-4". |
+| `gcloud workstations configs create` | `--max-usable-workstations-count=MAX_USABLE_WORKSTATIONS_COUNT` | FLAGS | Maximum number of workstations under this configuration a user can have workstations.workstation.use permission on. |
+| `gcloud workstations configs create` | `--network-tags=[NETWORK_TAGS,...]` | FLAGS | Network tags to add to the Google Compute Engine machines backing the Workstations. |
+| `gcloud workstations configs create` | `--pool-size=POOL_SIZE` | FLAGS | Number of instances to pool for faster Workstation startup. Default: 1. |
+| `gcloud workstations configs create` | `--replica-zones=[REPLICA_ZONES,...]` | FLAGS | Specifies the zones the VM and disk resources will be replicated within the region. |
+| `gcloud workstations configs create` | `--running-timeout=RUNNING_TIMEOUT` | FLAGS | How long (in seconds) to wait before automatically stopping a workstation after it started. Default: 7200. |
+| `gcloud workstations configs create` | `--service-account=SERVICE_ACCOUNT` | FLAGS | Email address of the service account that will be used on VM instances used to support this config. |
+| `gcloud workstations configs create` | `--service-account-scopes=[SERVICE_ACCOUNT_SCOPES,...]` | FLAGS | Scopes to grant to the service\_account. |
+| `gcloud workstations configs create` | `--shielded-integrity-monitoring` | FLAGS | Default value is false. |
+| `gcloud workstations configs create` | `--shielded-secure-boot` | FLAGS | Default value is false. |
+| `gcloud workstations configs create` | `--shielded-vtpm` | FLAGS | Default value is false. |
+| `gcloud workstations configs create` | `--startup-script-uri=STARTUP_SCRIPT_URI` | FLAGS | Link to the startup script stored in Cloud Storage. |
+| `gcloud workstations configs create` | `--vm-tags=[VM_TAGS,...]` | FLAGS | Resource manager tags to be bound to the instance. |
+| `gcloud workstations configs create` | `--accelerator-count=ACCELERATOR_COUNT` | FLAGS | The number of accelerator cards exposed to the instance. |
+| `gcloud workstations configs create` | `--accelerator-type=ACCELERATOR_TYPE` | FLAGS | The type of accelerator resource to attach to the instance, for example, "nvidia-tesla-p100". |
+| `gcloud workstations configs create` | `--container-custom-image=CONTAINER_CUSTOM_IMAGE` | FLAGS | A docker image for the workstation. |
+| `gcloud workstations configs create` | `--container-predefined-image=CONTAINER_PREDEFINED_IMAGE` | FLAGS | Code editor on base images. Default: "codeoss". |
+| `gcloud workstations configs create` | `--kms-key=KMS_KEY` | FLAGS | The customer-managed encryption key to use for this config. |
+| `gcloud workstations configs create` | `--kms-key-service-account=KMS_KEY_SERVICE_ACCOUNT` | FLAGS | The service account associated with the provided customer-managed encryption key. |
+| `gcloud workstations configs create` | `--no-persistent-storage` | FLAGS | If set, workstations under this configuration will not have a persistent directory. |
+| `gcloud workstations configs create` | `--disk-archive-timeout=DISK_ARCHIVE_TIMEOUT` | FLAGS | Number of seconds to wait after initially creating or subsequently shutting down the workstation before converting its disk into a snapshot to save costs. |
+| `gcloud workstations configs create` | `--disk-provisioned-iops=DISK_PROVISIONED_IOPS` | FLAGS | Number of I/O operations per second that the disk can handle. |
+| `gcloud workstations configs create` | `--disk-provisioned-throughput=DISK_PROVISIONED_THROUGHPUT` | FLAGS | Throughput in MB per second that the disk can handle. |
+| `gcloud workstations configs create` | `--disk-reclaim-policy=DISK_RECLAIM_POLICY` | FLAGS | What should happen to the disk after the Workstation is deleted. Default: "delete". |
+| `gcloud workstations configs create` | `--disk-type=DISK_TYPE` | FLAGS | Type of the persistent directory. |
+| `gcloud workstations configs create` | `--disk-size=DISK_SIZE` | FLAGS | Size of the persistent directory in GB. |
+| `gcloud workstations configs create` | `--disk-source-snapshot=DISK_SOURCE_SNAPSHOT` | FLAGS | Name of the snapshot to use as the source for the home disk. |
+| `gcloud workstations configs create` | `--pd-disk-type=PD_DISK_TYPE` | FLAGS | Type of the persistent directory. Default: "pd-standard". |
+| `gcloud workstations configs create` | `--pd-reclaim-policy=PD_RECLAIM_POLICY` | FLAGS | What should happen to the disk after the Workstation is deleted. Default: "delete". |
+| `gcloud workstations configs create` | `--pd-disk-size=PD_DISK_SIZE` | FLAGS | Size of the persistent directory in GB. Default: 200. |
+| `gcloud workstations configs create` | `--pd-source-snapshot=PD_SOURCE_SNAPSHOT` | FLAGS | Name of the snapshot to use as the source for the home disk. |
+| `gcloud workstations configs delete` | `CONFIG` | POSITIONAL ARGUMENTS | ID of the config or fully qualified identifier for the config. |
+| `gcloud workstations configs delete` | `--cluster=CLUSTER` | POSITIONAL ARGUMENTS | The name of the cluster containing the config. |
+| `gcloud workstations configs delete` | `--region=REGION` | POSITIONAL ARGUMENTS | The name of the region of the config. |
+| `gcloud workstations configs delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud workstations configs delete` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud workstations configs describe` | `CONFIG` | POSITIONAL ARGUMENTS | ID of the config or fully qualified identifier for the config. |
+| `gcloud workstations configs describe` | `--cluster=CLUSTER` | POSITIONAL ARGUMENTS | The name of the cluster containing the config. |
+| `gcloud workstations configs describe` | `--region=REGION` | POSITIONAL ARGUMENTS | The name of the region of the config. |
+| `gcloud workstations configs describe` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud workstations configs get-iam-policy` | `CONFIG` | POSITIONAL ARGUMENTS | ID of the config or fully qualified identifier for the config. |
+| `gcloud workstations configs get-iam-policy` | `--cluster=CLUSTER` | POSITIONAL ARGUMENTS | The name of the cluster containing the config. |
+| `gcloud workstations configs get-iam-policy` | `--region=REGION` | POSITIONAL ARGUMENTS | The name of the region of the config. |
+| `gcloud workstations configs get-iam-policy` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud workstations configs get-iam-policy` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud workstations configs get-iam-policy` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud workstations configs get-iam-policy` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud workstations configs get-iam-policy` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud workstations configs list` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud workstations configs list` | `--cluster=CLUSTER` | FLAGS | ID of the cluster or fully qualified identifier for the cluster. |
+| `gcloud workstations configs list` | `--region=REGION` | FLAGS | The name of the region of the cluster. |
+| `gcloud workstations configs list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud workstations configs list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud workstations configs list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud workstations configs list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud workstations configs set-iam-policy` | `CONFIG` | POSITIONAL ARGUMENTS | ID of the config or fully qualified identifier for the config. |
+| `gcloud workstations configs set-iam-policy` | `--cluster=CLUSTER` | POSITIONAL ARGUMENTS | The name of the cluster containing the config. |
+| `gcloud workstations configs set-iam-policy` | `--region=REGION` | POSITIONAL ARGUMENTS | The name of the region of the config. |
+| `gcloud workstations configs set-iam-policy` | `POLICY_FILE` | POSITIONAL ARGUMENTS | Path to a local JSON or YAML formatted file containing a valid policy. |
+| `gcloud workstations configs set-iam-policy` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+
 ## Notes
 
-- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To see the current policy, use the `get-iam-policy` command of the same group where it exists. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. The read-only `get-iam-policy` example after the help text shows the current policy of the same resource.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Examples that omit the `--cluster` / `--region` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--cluster=CLUSTER`, `--region=REGION`.
+- Corrected from the official docs (IAM policy examples): the `get-iam-policy` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it. Those that omit the `--cluster` / `--region` that the SYNOPSIS requires with the short ID (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--cluster=CLUSTER`, `--region=REGION`.
+- Corrected from the official docs (IAM policy examples): the `gcloud workstations configs get-iam-policy` example names the resource by a short ID and omits `--cluster` / `--region`, which the SYNOPSIS requires with it (the "To set the ... attribute" list of the help gives only a fully specified name, the flag or a property, and no default); the example here adds `--cluster=CLUSTER`, `--region=REGION` (Adapted).
+- Corrected from the official docs: the help puts the `gcloud workstations configs create` example on the same line as the sentence before it ("... run:        $ gcloud workstations configs create ..."); this page starts the example on its own line, so that it is shown and adapted as the other examples are (Adapted).
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud workstations configs create --disable-ssh-to-vm`: "The --disable-ssh-to-vm option is deprecated; use --enable-ssh-to-vm instead.".
-- Text taken verbatim (except the examples marked Adapted (see the Removed line above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Removed line above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/workstations/configs (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

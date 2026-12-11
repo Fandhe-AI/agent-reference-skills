@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud pubsub lite-topics create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud pubsub lite-topics create - create a Pub/Sub Lite topic
@@ -31,7 +33,8 @@ EXAMPLES
 
         $ gcloud pubsub lite-topics create mytopic \
           --location=us-central1-a --partitions=1 \
-          --per-partition-bytes=30GiB --message-retention-period=2w
+          --per-partition-bytes=30GiB --message-retention-period=2w \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      TOPIC
@@ -107,6 +110,8 @@ NOTES
 
 ### gcloud pubsub lite-topics delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud pubsub lite-topics delete - delete a Pub/Sub Lite topic
@@ -121,7 +126,8 @@ DESCRIPTION
 EXAMPLES
     To delete a Pub/Sub Lite topic, run:
 
-        $ gcloud pubsub lite-topics delete mytopic --location=us-central1-a
+        $ gcloud pubsub lite-topics delete mytopic --location=us-central1-a \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Topic resource - Topic to delete. The arguments in this group can be used
@@ -176,6 +182,8 @@ NOTES
 
 ### gcloud pubsub lite-topics describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud pubsub lite-topics describe - describe a Pub/Sub Lite topic
@@ -190,7 +198,8 @@ DESCRIPTION
 EXAMPLES
     To describe a Pub/Sub Lite topic, run:
 
-        $ gcloud pubsub lite-topics describe mytopic --location=us-central1-a
+        $ gcloud pubsub lite-topics describe mytopic --location=us-central1-a \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Topic resource - Topic to describe. The arguments in this group can be
@@ -429,6 +438,8 @@ NOTES
 
 ### gcloud pubsub lite-topics publish
 
+Adapted (not in the official docs): in this help text, the `publish` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud pubsub lite-topics publish - publish Pub/Sub Lite messages
@@ -454,20 +465,23 @@ EXAMPLES
     To publish a message to a Pub/Sub Lite topic, run:
 
         $ gcloud pubsub lite-topics publish mytopic \
-            --location=us-central1-a --message="Hello World!"
+            --location=us-central1-a --message="Hello World!" \
+            --project=PROJECT_ID
 
     To publish a message to a Pub/Sub Lite topic with an ordering key and
     attributes, run:
 
         $ gcloud pubsub lite-topics publish mytopic \
             --location=us-central1-a --message="Hello World!" \
-            --ordering-key="key" --attributes=KEY1=VAL1,KEY2=VAL2
+            --ordering-key="key" --attributes=KEY1=VAL1,KEY2=VAL2 \
+            --project=PROJECT_ID
 
     To publish a message to a Pub/Sub Lite topic with an event time, run:
 
         $ gcloud pubsub lite-topics publish mytopic \
             --location=us-central1-a --message="Hello World!" \
-            --event-time="2021-01-01T12:00:00Z"
+            --event-time="2021-01-01T12:00:00Z" \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Topic resource - The pubsub lite topic to publish to. The arguments in
@@ -545,6 +559,8 @@ export CLOUDSDK_PYTHON_SITEPACKAGES=1
 
 ### gcloud pubsub lite-topics update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud pubsub lite-topics update - update a Pub/Sub Lite topic
@@ -565,7 +581,8 @@ EXAMPLES
     To update a Pub/Sub Lite topic, run:
 
         $ gcloud pubsub lite-topics update mytopic \
-          --location=us-central1-a --per-partition-publish-mib=10
+          --location=us-central1-a --per-partition-publish-mib=10 \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Topic resource - Topic to update. The arguments in this group can be used
@@ -832,13 +849,58 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud pubsub lite-topics create` | `TOPIC` | POSITIONAL ARGUMENTS | Topic ID. |
+| `gcloud pubsub lite-topics create` | `--partitions=PARTITIONS` | REQUIRED FLAGS | Number of partitions in the topic. |
+| `gcloud pubsub lite-topics create` | `--per-partition-bytes=PER_PARTITION_BYTES` | REQUIRED FLAGS | Provisioned storage, in bytes, per partition. |
+| `gcloud pubsub lite-topics create` | `--location=LOCATION` | OPTIONAL FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud pubsub lite-topics create` | `--message-retention-period=MESSAGE_RETENTION_PERIOD` | OPTIONAL FLAGS | How long a published message is retained. |
+| `gcloud pubsub lite-topics create` | `--per-partition-publish-mib=PER_PARTITION_PUBLISH_MIB` | OPTIONAL FLAGS | Topic partition publish throughput capacity in MiB/s. |
+| `gcloud pubsub lite-topics create` | `--per-partition-subscribe-mib=PER_PARTITION_SUBSCRIBE_MIB` | OPTIONAL FLAGS | Topic partition subscribe throughput capacity in MiB/s. |
+| `gcloud pubsub lite-topics create` | `--throughput-reservation=THROUGHPUT_RESERVATION` | OPTIONAL FLAGS | Reservation ID to use for topic throughput. |
+| `gcloud pubsub lite-topics delete` | `TOPIC` | POSITIONAL ARGUMENTS | ID of the topic or fully qualified identifier for the topic. |
+| `gcloud pubsub lite-topics delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | ID of the location of the Pub/Sub Lite resource. |
+| `gcloud pubsub lite-topics describe` | `TOPIC` | POSITIONAL ARGUMENTS | ID of the topic or fully qualified identifier for the topic. |
+| `gcloud pubsub lite-topics describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | ID of the location of the Pub/Sub Lite resource. |
+| `gcloud pubsub lite-topics list` | `--location=LOCATION` | FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud pubsub lite-topics list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud pubsub lite-topics list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud pubsub lite-topics list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud pubsub lite-topics list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud pubsub lite-topics list-subscriptions` | `TOPIC` | POSITIONAL ARGUMENTS | ID of the topic or fully qualified identifier for the topic. |
+| `gcloud pubsub lite-topics list-subscriptions` | `--location=LOCATION` | POSITIONAL ARGUMENTS | ID of the location of the Pub/Sub Lite resource. |
+| `gcloud pubsub lite-topics list-subscriptions` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud pubsub lite-topics list-subscriptions` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud pubsub lite-topics list-subscriptions` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud pubsub lite-topics list-subscriptions` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud pubsub lite-topics publish` | `TOPIC` | POSITIONAL ARGUMENTS | ID of the topic or fully qualified identifier for the topic. |
+| `gcloud pubsub lite-topics publish` | `--location=LOCATION` | POSITIONAL ARGUMENTS | ID of the location of the Pub/Sub Lite resource. |
+| `gcloud pubsub lite-topics publish` | `--attributes=[KEY=VALUE,...]` | FLAGS | Comma-separated list of attributes. |
+| `gcloud pubsub lite-topics publish` | `--event-time=DATETIME` | FLAGS | A user-specified event time. |
+| `gcloud pubsub lite-topics publish` | `--message=MESSAGE` | FLAGS | The body of the message to publish to the given topic name. |
+| `gcloud pubsub lite-topics publish` | `--ordering-key=ORDERING_KEY` | FLAGS | A string key, used for ordering delivery to subscribers. |
+| `gcloud pubsub lite-topics update` | `TOPIC` | POSITIONAL ARGUMENTS | ID of the topic or fully qualified identifier for the topic. |
+| `gcloud pubsub lite-topics update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | ID of the location of the Pub/Sub Lite resource. |
+| `gcloud pubsub lite-topics update` | `--message-retention-period=MESSAGE_RETENTION_PERIOD` | REQUIRED FLAGS | How long a published message is retained. |
+| `gcloud pubsub lite-topics update` | `--partitions=PARTITIONS` | REQUIRED FLAGS | Number of partitions in the topic. |
+| `gcloud pubsub lite-topics update` | `--per-partition-bytes=PER_PARTITION_BYTES` | REQUIRED FLAGS | Provisioned storage, in bytes, per partition. |
+| `gcloud pubsub lite-topics update` | `--per-partition-publish-mib=PER_PARTITION_PUBLISH_MIB` | REQUIRED FLAGS | Topic partition publish throughput capacity in MiB/s. |
+| `gcloud pubsub lite-topics update` | `--per-partition-subscribe-mib=PER_PARTITION_SUBSCRIBE_MIB` | REQUIRED FLAGS | Topic partition subscribe throughput capacity in MiB/s. |
+| `gcloud pubsub lite-topics update` | `--throughput-reservation=THROUGHPUT_RESERVATION` | REQUIRED FLAGS | Reservation ID to use for topic throughput. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `publish` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Deprecated: the Pub/Sub Lite documentation says "Pub/Sub Lite is deprecated. Effective January 31, 2027, Pub/Sub Lite will be turned down.", "Pub/Sub Lite is no longer available for new customers after September 24, 2024." and that projects that did not use Pub/Sub Lite between April 15, 2025 and July 15, 2025 cannot access it starting on July 15, 2025; it recommends migrating to Google Cloud Managed Service for Apache Kafka (https://docs.cloud.google.com/pubsub/lite/docs/migrate-pubsub-lite-to-managed-service-for-apache-kafka) or Pub/Sub (https://docs.cloud.google.com/pubsub/lite/docs/migrate-pubsub-lite-to-pubsub) (https://docs.cloud.google.com/pubsub/lite/docs, retrieved 2026-11-18). The `gcloud pubsub lite-*` commands are still in the gcloud 593.0.0 help.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the DESCRIPTION of `gcloud pubsub lite-topics publish` installs the gRPC client library with `sudo pip3 install grpcio`, which installs a third-party package into the system Python as root; the runnable form installs it into a virtual environment created from the interpreter that gcloud already uses (`gcloud info --format='value(basic.python_location)'`, so the Python version matches, as `gcloud topic startup` requires for `CLOUDSDK_PYTHON` on macOS archived installs) and points gcloud at it with `CLOUDSDK_PYTHON`. Tested with gcloud 593.0.0 on macOS (Python 3.14): `grpcio` alone was not enough, because the bundled Pub/Sub Lite library imports `pkg_resources`, which setuptools 81 and later no longer provide (its warning says "Refrain from using this package or pin to Setuptools<81"), so the runnable form also installs `setuptools<81`. `gcloud topic startup` says that configuring the interpreter is only supported in specific scenarios; on installs where gcloud manages its own Python, follow that topic.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the DESCRIPTION of `gcloud pubsub lite-topics publish` installs the gRPC client library with `sudo pip3 install grpcio`, which installs a third-party package into the system Python as root; the runnable form installs it into a virtual environment created from the interpreter that gcloud already uses (`gcloud info --format='value(basic.python_location)'`, so the Python version matches, as `gcloud topic startup` requires for `CLOUDSDK_PYTHON` on macOS archived installs) and points gcloud at it with `CLOUDSDK_PYTHON`. Tested with gcloud 593.0.0 on macOS (Python 3.14): `grpcio` alone was not enough, because the bundled Pub/Sub Lite library imports `pkg_resources`, which setuptools 81 and later no longer provide (its warning says "Refrain from using this package or pin to Setuptools<81"), so the runnable form also installs `setuptools<81`. `gcloud topic startup` says that configuring the interpreter is only supported in specific scenarios; on installs where gcloud manages its own Python, follow that topic.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/pubsub/lite-topics (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

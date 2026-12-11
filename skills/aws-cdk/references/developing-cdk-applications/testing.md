@@ -453,7 +453,7 @@ Our Lambda function test asserts that two particular properties of the function 
 Our Amazon SNS assertion asserts that the synthesized template contains a subscription, but nothing about the subscription itself. We included this assertion mainly to illustrate how to assert on resource counts. The `Template` class offers more specific methods to write assertions against the `Resources`, `Outputs`, and `Mapping` sections of the CloudFormation template.
 
  **Matchers**
-The default partial matching behavior of `hasResourceProperties` can be changed using *matchers* from the ` [Match](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.assertions.Match.html#methods) ` class.
+The default partial matching behavior of `hasResourceProperties` can be changed using *matchers* from the [`Match`](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.assertions.Match.html#methods) class.
 Matchers range from lenient (`Match.anyValue`) to strict (`Match.objectEquals`). They can be nested to apply different matching methods to different parts of the resource properties. Using `Match.objectEquals` and `Match.anyValue` together, for example, we can test the state machine’s IAM role more fully, while not requiring specific values for properties that may change.
 
 **Example**
@@ -573,7 +573,7 @@ For example, Step Functions state machines are defined using a string in the JSO
 ```
 
  **Capturing**
-It’s often useful to test properties to make sure they follow specific formats, or have the same value as another property, without needing to know their exact values ahead of time. The `assertions` module provides this capability in its ` [Capture](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.assertions.Capture.html) ` class.
+It’s often useful to test properties to make sure they follow specific formats, or have the same value as another property, without needing to know their exact values ahead of time. The `assertions` module provides this capability in its [`Capture`](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.assertions.Capture.html) class.
 By specifying a `Capture` instance in place of a value in `hasResourceProperties`, that value is retained in the `Capture` object. The actual captured value can be retrieved using the object’s `as` methods, including `asNumber()`, `asString()`, and `asObject`, and subjected to test. Use `Capture` with a matcher to specify the exact location of the value to be captured within the resource’s properties, including serialized JSON properties.
 The following example tests to make sure that the starting state of our state machine has a name beginning with `Start`. It also tests that this state is present within the list of states in the machine.
 
@@ -782,6 +782,7 @@ Don’t try to do too much in one test. Preferably, a test should test one and o
 - Corrected from the official docs: Python `aws_cdk` has no `Construct` (use `from constructs import Construct`); the Python import name is `aws_cdk`, not `aws_cdk_lib`; the JavaScript test variable is `stateMachineStack` so it does not shadow the class; the expected runtime is `nodejs18.x` to match the stack's `NODEJS_18_X`; the Python import path follows the file location `state_machine/state_machine_stack.py`; the snapshot test is named `test_snapshot` so pytest collects it, and `snapshot` is a fixture argument supplied by the `syrupy` pytest plugin (`pip install syrupy`; pytest itself does not provide it); the `DeadLetterQueue` import path follows the file location `state_machine/dead_letter_queue.py`, not `app`.
 - Corrected from the official docs: the source says "save the following code in `start-state-machines/index.js`"; the folder created in the previous step and the `lambda.Code.fromAsset("./start-state-machine")` call of the stack on this page show that the path is `start-state-machine/index.js`.
 - Corrected from the official docs: the source says "Add a new `jest` top-level key with a `moduleFileExtensions` declaration"; the `cdk init` templates of aws-cdk-cli (tag `@aws-cdk-testing/cli-integ@v3.45.2`, commit c3b0413b0202cc73f8e8c5f8dd065230858cafac, https://github.com/aws/aws-cdk-cli/tree/c3b0413b0202cc73f8e8c5f8dd065230858cafac/packages/aws-cdk/lib/init-templates/app, retrieved 2026-12-03) generate a `jest.config.js` for TypeScript and JavaScript apps, and Jest stops with "Multiple configurations found" when both a config file and a `jest` key in `package.json` exist (https://github.com/jestjs/jest/blob/aa88f7cf0bfc7a3a2efbfcab97914886b22d4454/packages/jest-config/src/resolveConfigPath.ts). The TypeScript steps keep the generated `jest.config.js` (its `testMatch` is `**/*.test.ts`), and the JavaScript steps put `moduleFileExtensions` into it.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

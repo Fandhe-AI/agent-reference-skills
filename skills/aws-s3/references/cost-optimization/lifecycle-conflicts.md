@@ -25,29 +25,31 @@ The following example configuration has two rules that specify overlapping prefi
 - The second rule specifies a key name prefix (`logs/`), indicating only a subset of objects.
 Rule 1 requests Amazon S3 to delete all objects one year after creation. Rule 2 requests Amazon S3 to transition a subset of objects to the S3 Standard-IA storage class 30 days after creation.  
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```xml
- 1. <LifecycleConfiguration>
- 2.   <Rule>
- 3.     <ID>Rule 1</ID>
- 4.     <Filter>
- 5.     </Filter>
- 6.     <Status>Enabled</Status>
- 7.     <Expiration>
- 8.       <Days>365</Days>
- 9.     </Expiration>
-10.   </Rule>
-11.   <Rule>
-12.     <ID>Rule 2</ID>
-13.     <Filter>
-14.       <Prefix>logs/</Prefix>
-15.     </Filter>
-16.     <Status>Enabled</Status>
-17.     <Transition>
-18.       <StorageClass>STANDARD_IA</StorageClass>
-19.       <Days>30</Days>
-20.     </Transition>
-21.    </Rule>
-22. </LifecycleConfiguration>
+<LifecycleConfiguration>
+  <Rule>
+    <ID>Rule 1</ID>
+    <Filter>
+    </Filter>
+    <Status>Enabled</Status>
+    <Expiration>
+      <Days>365</Days>
+    </Expiration>
+  </Rule>
+  <Rule>
+    <ID>Rule 2</ID>
+    <Filter>
+      <Prefix>logs/</Prefix>
+    </Filter>
+    <Status>Enabled</Status>
+    <Transition>
+      <StorageClass>STANDARD_IA</StorageClass>
+      <Days>30</Days>
+    </Transition>
+   </Rule>
+</LifecycleConfiguration>
 ```
 Since there is no conflict in this case, Amazon S3 will transition the objects with the `logs/` prefix to the S3 Standard-IA storage class 30 days after creation. When any object reaches one year after creation, it will be deleted.
 
@@ -126,6 +128,7 @@ If an object has both tags, then Amazon S3 has to decide which rule to follow. I
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-conflicts.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-conflicts.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 1 code block; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - Caution: the Lifecycle configurations on this page include `Expiration`, `NoncurrentVersionExpiration`, `ExpiredObjectDeleteMarker` or `AbortIncompleteMultipartUpload` actions that delete (expire) the objects they match once applied to a bucket, and an empty or missing prefix matches every object in the bucket; applying a configuration with `put-bucket-lifecycle-configuration` replaces the bucket's existing Lifecycle configuration.
 - Omitted: Example 3 ("Overlapping prefixes resulting in conflicting lifecycle actions"), because it transitions objects to STANDARD_IA 10 days after creation and the official docs give no explicit basis to correct the value.
 

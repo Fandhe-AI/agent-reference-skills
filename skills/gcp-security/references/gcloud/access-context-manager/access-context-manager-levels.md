@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/sdk/gcloud/reference/access-context-manage
 
 ## Signature / Usage
 
-GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS (use `gcloud alpha|beta <command> --help` for the rest).
+GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS, plus EXAMPLES for commands that have no GA version, shown under one track only (the beta command when it exists, otherwise the alpha command; use `gcloud alpha|beta <command> --help` for the rest).
 
 ### gcloud access-context-manager levels conditions list
 
@@ -68,6 +68,14 @@ NOTES
         $ gcloud alpha access-context-manager levels conditions list
 
         $ gcloud beta access-context-manager levels conditions list
+```
+
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders.
+
+```bash
+gcloud access-context-manager levels conditions list \
+    --level=LEVEL \
+    --policy=POLICY
 ```
 
 ### gcloud access-context-manager levels create
@@ -183,6 +191,15 @@ NOTES
         $ gcloud beta access-context-manager levels create
 ```
 
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; for each required choice it uses the first alternative (`--custom-level-spec=CUSTOM_LEVEL_SPEC`); check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud access-context-manager levels create LEVEL_ID \
+    --policy=POLICY \
+    --title=TITLE \
+    --custom-level-spec=CUSTOM_LEVEL_SPEC
+```
+
 ### gcloud access-context-manager levels delete
 
 ```text
@@ -248,7 +265,16 @@ NOTES
         $ gcloud beta access-context-manager levels delete
 ```
 
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud access-context-manager levels delete LEVEL_ID \
+    --policy=POLICY
+```
+
 ### gcloud access-context-manager levels describe
+
+Adapted (not in the official docs): in this help text, the `describe` example names the existing resources with placeholders (`LEVEL_ID`), and adds `--policy=POLICY`, which the SYNOPSIS requires with the short ID, for checking a resource before a change (give it the same access policy, organization and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -263,9 +289,10 @@ DESCRIPTION
     Show details about an access level in a given access policy.
 
 EXAMPLES
-    To show the details of the access policy my-policy, run:
+    To show the details of the access level LEVEL_ID, run:
 
-        $ gcloud access-context-manager levels describe my-policy
+        $ gcloud access-context-manager levels describe LEVEL_ID \
+            --policy=POLICY
 
 POSITIONAL ARGUMENTS
      Level resource - The access level you want to show details about. The
@@ -389,7 +416,15 @@ NOTES
         $ gcloud beta access-context-manager levels list
 ```
 
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders.
+
+```bash
+gcloud access-context-manager levels list
+```
+
 ### gcloud access-context-manager levels replace-all
+
+Adapted (not in the official docs): in this help text, the `replace-all` example does not add `--project`, because the target of an Access Context Manager command is set by the access policy or organization, not by the project; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -409,15 +444,13 @@ EXAMPLES
 
         $ gcloud access-context-manager levels replace-all \
             my-policy-number \
-            --source-file=path-to-file-containing-all-replacement-access-lev\
-        els.yaml --etag=optional-latest-etag-of-policy
+            --source-file=path-to-file-containing-all-replacement-access-levels.yaml --etag=optional-latest-etag-of-policy
 
     To replace all levels within a policy, without using etag:
 
         $ gcloud access-context-manager levels replace-all \
             my-policy-number \
-            --source-file=path-to-file-containing-all-replacement-access-lev\
-        els.yaml
+            --source-file=path-to-file-containing-all-replacement-access-levels.yaml
 
 POSITIONAL ARGUMENTS
      Policy resource - The access policy that contains the levels you want to
@@ -488,17 +521,6 @@ NOTES
         $ gcloud alpha access-context-manager levels replace-all
 
         $ gcloud beta access-context-manager levels replace-all
-```
-
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud access-context-manager levels replace-all my-policy-number \
-    --source-file=path-to-file-containing-all-replacement-access-levels.yaml \
-    --etag=optional-latest-etag-of-policy
-
-gcloud access-context-manager levels replace-all my-policy-number \
-    --source-file=path-to-file-containing-all-replacement-access-levels.yaml
 ```
 
 ### gcloud access-context-manager levels update
@@ -596,6 +618,14 @@ NOTES
         $ gcloud alpha access-context-manager levels update
 
         $ gcloud beta access-context-manager levels update
+```
+
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; it also passes `--description=DESCRIPTION`, the first update flag in the SYNOPSIS that takes a single value, as the field to change; check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud access-context-manager levels update LEVEL_ID \
+    --policy=POLICY \
+    --description=DESCRIPTION
 ```
 
 ### gcloud beta access-context-manager levels conditions list
@@ -710,6 +740,27 @@ SYNOPSIS
     gcloud alpha access-context-manager levels config export
         ([LEVEL : --policy=POLICY] --all) [--path=PATH; default="-"]
         [--resource-format=RESOURCE_FORMAT] [GCLOUD_WIDE_FLAG ...]
+
+EXAMPLES
+    To export the configuration for an access level, run:
+
+        $ gcloud alpha access-context-manager levels config export \
+            my-access-level
+
+    To export the configuration for an access level to a file, run:
+
+        $ gcloud alpha access-context-manager levels config export \
+            my-access-level --path=/path/to/dir/
+
+    To export the configuration for an access level in Terraform HCL format,
+    run:
+
+        $ gcloud alpha access-context-manager levels config export \
+            my-access-level --resource-format=terraform
+
+    To export the configurations for all access levels within a project, run:
+
+        $ gcloud alpha access-context-manager levels config export --all
 ```
 
 ### gcloud alpha access-context-manager levels create
@@ -789,12 +840,57 @@ SYNOPSIS
           --combine-function=COMBINE_FUNCTION] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud access-context-manager levels conditions list` | `--level=LEVEL` | REQUIRED FLAGS | ID of the level or fully qualified identifier for the level. |
+| `gcloud access-context-manager levels conditions list` | `--policy=POLICY` | REQUIRED FLAGS | The ID of the access policy. |
+| `gcloud access-context-manager levels create` | `LEVEL` | POSITIONAL ARGUMENTS | ID of the level or fully qualified identifier for the level. |
+| `gcloud access-context-manager levels create` | `--policy=POLICY` | POSITIONAL ARGUMENTS | The ID of the access policy. |
+| `gcloud access-context-manager levels create` | `--title=TITLE` | REQUIRED FLAGS | Short human-readable title of the access level. |
+| `gcloud access-context-manager levels create` | `--custom-level-spec=CUSTOM_LEVEL_SPEC` | REQUIRED FLAGS | Path to a file representing an expression that represents an access level. |
+| `gcloud access-context-manager levels create` | `--basic-level-spec=BASIC_LEVEL_SPEC` | REQUIRED FLAGS | Path to a file containing a list of basic access level conditions. |
+| `gcloud access-context-manager levels create` | `--combine-function=COMBINE_FUNCTION` | REQUIRED FLAGS | For a basic level, determines how conditions are combined. Default: "and". |
+| `gcloud access-context-manager levels create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud access-context-manager levels create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Long-form description of access level. |
+| `gcloud access-context-manager levels delete` | `LEVEL` | POSITIONAL ARGUMENTS | ID of the level or fully qualified identifier for the level. |
+| `gcloud access-context-manager levels delete` | `--policy=POLICY` | POSITIONAL ARGUMENTS | The ID of the access policy. |
+| `gcloud access-context-manager levels delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud access-context-manager levels describe` | `LEVEL` | POSITIONAL ARGUMENTS | ID of the level or fully qualified identifier for the level. |
+| `gcloud access-context-manager levels describe` | `--policy=POLICY` | POSITIONAL ARGUMENTS | The ID of the access policy. |
+| `gcloud access-context-manager levels list` | `--policy=POLICY` | FLAGS | ID of the policy or fully qualified identifier for the policy. |
+| `gcloud access-context-manager levels list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud access-context-manager levels list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud access-context-manager levels list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud access-context-manager levels list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud access-context-manager levels replace-all` | `[POLICY]` | POSITIONAL ARGUMENTS | ID of the policy or fully qualified identifier for the policy. |
+| `gcloud access-context-manager levels replace-all` | `--source-file=SOURCE_FILE` | REQUIRED FLAGS | Path to a file containing a list of access levels. |
+| `gcloud access-context-manager levels replace-all` | `--etag=ETAG` | OPTIONAL FLAGS | An etag which specifies the version of the Access Policy. |
+| `gcloud access-context-manager levels update` | `LEVEL` | POSITIONAL ARGUMENTS | ID of the level or fully qualified identifier for the level. |
+| `gcloud access-context-manager levels update` | `--policy=POLICY` | POSITIONAL ARGUMENTS | The ID of the access policy. |
+| `gcloud access-context-manager levels update` | `--description=DESCRIPTION` | FLAGS | Long-form description of access level. |
+| `gcloud access-context-manager levels update` | `--title=TITLE` | FLAGS | Short human-readable title of the access level. |
+| `gcloud access-context-manager levels update` | `--custom-level-spec=CUSTOM_LEVEL_SPEC` | FLAGS | Path to a file representing an expression for an access level. |
+| `gcloud access-context-manager levels update` | `--basic-level-spec=BASIC_LEVEL_SPEC` | FLAGS | Path to a file containing a list of basic access level conditions. |
+| `gcloud access-context-manager levels update` | `--combine-function=COMBINE_FUNCTION` | FLAGS | For a basic level, determines how conditions are combined. |
+| `gcloud alpha access-context-manager levels config export` | `LEVEL` | POSITIONAL ARGUMENTS | ID of the level or fully qualified identifier for the level. |
+| `gcloud alpha access-context-manager levels config export` | `--policy=POLICY` | POSITIONAL ARGUMENTS | The ID of the access policy. |
+| `gcloud alpha access-context-manager levels config export` | `--all` | POSITIONAL ARGUMENTS | Retrieve all resources within the project. |
+| `gcloud alpha access-context-manager levels config export` | `--path=PATH` | FLAGS | Path of the directory or file to output configuration(s). Default: "-". |
+| `gcloud alpha access-context-manager levels config export` | `--resource-format=RESOURCE_FORMAT` | FLAGS | Format of the configuration to export. |
+
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (the help text above is verbatim): the `describe` EXAMPLES say "To show the details of the access policy my-policy, run: $ gcloud access-context-manager levels describe my-policy", but the positional argument of `levels describe` is LEVEL (SYNOPSIS: `(LEVEL : --policy=POLICY)`), so `my-policy` is read as an access level name; to show an access level, run `gcloud access-context-manager levels describe my-level --policy=my-policy` (access policies are shown with `gcloud access-context-manager policies describe`). In addition, the `replace-all` `--source-file` example writes `- members` without a colon and the member `user1:user1@example.com`; `members` is a list field of the condition (Discovery document `Condition`), and members use the `user:` prefix as in the `create` and `update` examples on this page. Write the condition as `- members:` followed by the list item `- user:user1@example.com`, indented two spaces further than `members`.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Adapted from the official docs: the help of `gcloud access-context-manager levels conditions list` / `gcloud access-context-manager levels create` / `gcloud access-context-manager levels delete` / `gcloud access-context-manager levels list` / `gcloud access-context-manager levels update` have no EXAMPLES in any release track on this page; this page adds a minimal example after each help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values); optional arguments are left out. Before running `gcloud access-context-manager levels create` / `gcloud access-context-manager levels delete` / `gcloud access-context-manager levels update`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same access policy, organization and ID as the change. The minimal example of `gcloud access-context-manager levels update` also passes `--description=DESCRIPTION`, the first update flag in the SYNOPSIS that takes a single value, as the field to change; use the update flags on this page for other fields.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `replace-all` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here do not add `--project`: an Access Context Manager resource belongs to an access policy or an organization, so `--project` does not select the target (a short ID resolves through `--policy`, `--organization`, or the `access_context_manager/policy` / `access_context_manager/organization` property, which can name a different organization than the one you mean; pass the policy or organization explicitly, or a full resource name). Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same access policy, organization and ID as the change.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use placeholders for resource IDs, for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same access policy, organization and ID as the change. Other read-only examples keep the project as the help gives it. Those that omit the `--policy` that the SYNOPSIS requires with the short ID (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--policy=POLICY`.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Corrected from the official docs (the help text above differs only where marked Adapted): the `describe` EXAMPLES say "To show the details of the access policy my-policy, run: $ gcloud access-context-manager levels describe my-policy", but the positional argument of `levels describe` is LEVEL (SYNOPSIS: `(LEVEL : --policy=POLICY)`), so `my-policy` is read as an access level name; to show an access level, run `gcloud access-context-manager levels describe my-level --policy=my-policy` (access policies are shown with `gcloud access-context-manager policies describe`). In addition, the `replace-all` `--source-file` example writes `- members` without a colon and the member `user1:user1@example.com`; `members` is a list field of the condition (Discovery document `Condition`), and members use the `user:` prefix as in the `create` and `update` examples on this page. Write the condition as `- members:` followed by the list item `- user:user1@example.com`, indented two spaces further than `members`.
+- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the examples marked Adapted (see the Corrected lines above).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/access-context-manager/levels (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

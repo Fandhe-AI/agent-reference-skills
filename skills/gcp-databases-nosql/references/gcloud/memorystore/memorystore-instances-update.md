@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud memorystore instances update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the instance with the `INSTANCE_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud memorystore instances update - update the configuration of a
@@ -59,17 +61,17 @@ DESCRIPTION
     Update the configuration of a Memorystore instance.
 
 EXAMPLES
-    To update Memorystore instance my-instance in project my-project and
+    To update Memorystore instance INSTANCE_ID in project PROJECT_ID and
     location us-central1 to six shards, run:
 
-        $ gcloud memorystore instances update `my-instance` \
-            --project=my-project --location=us-central1 --shard-count=6
+        $ gcloud memorystore instances update `INSTANCE_ID` \
+            --project=PROJECT_ID --location=us-central1 --shard-count=6
 
-    To update Memorystore instance my-instance in project my-project and
+    To update Memorystore instance INSTANCE_ID in project PROJECT_ID and
     location us-central1 to use a maxmemory-policy of allkeys-lru, run:
 
-        $ gcloud memorystore instances update `my-instance` \
-            --project=my-project --location=us-central1 \
+        $ gcloud memorystore instances update `INSTANCE_ID` \
+            --project=PROJECT_ID --location=us-central1 \
             --update-engine-configs=maxmemory-policy=allkeys-lru
 
 POSITIONAL ARGUMENTS
@@ -1009,13 +1011,13 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud memorystore instances update my-instance \
-    --project=my-project \
+gcloud memorystore instances update INSTANCE_ID \
+    --project=PROJECT_ID \
     --location=us-central1 \
     --shard-count=6
 
-gcloud memorystore instances update my-instance \
-    --project=my-project \
+gcloud memorystore instances update INSTANCE_ID \
+    --project=PROJECT_ID \
     --location=us-central1 \
     --update-engine-configs=maxmemory-policy=allkeys-lru
 ```
@@ -1116,13 +1118,78 @@ SYNOPSIS
           | --remove-labels=REMOVE_LABELS] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud memorystore instances update` | `INSTANCE` | POSITIONAL ARGUMENTS | ID of the instance or fully qualified identifier for the instance. |
+| `gcloud memorystore instances update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud memorystore instances update` | `--[no-]async-instance-endpoints-deletion-enabled` | FLAGS | If true, instance endpoints that are created and registered by customers can be deleted asynchronously. |
+| `gcloud memorystore instances update` | `--authorization-mode=AUTHORIZATION_MODE` | FLAGS | Authorization mode of the instance. |
+| `gcloud memorystore instances update` | `--[no-]deletion-protection-enabled` | FLAGS | If set to true deletion of the instance will fail. |
+| `gcloud memorystore instances update` | `--engine-version=ENGINE_VERSION` | FLAGS | Engine version of the instance. |
+| `gcloud memorystore instances update` | `--location=LOCATION` | FLAGS | For resources \[instance, acl-policy, kms-key, primary-instance\], provides fallback value for resource location attribute. |
+| `gcloud memorystore instances update` | `--maintenance-version=MAINTENANCE_VERSION` | FLAGS | This field can be used to trigger self service update to indicate the desired maintenance version. |
+| `gcloud memorystore instances update` | `--mode=MODE` | FLAGS | The mode config for the instance. |
+| `gcloud memorystore instances update` | `--node-type=NODE_TYPE` | FLAGS | Machine type for individual nodes of the instance. |
+| `gcloud memorystore instances update` | `--[no-]ondemand-maintenance` | FLAGS | Ondemand maintenance for the instance. |
+| `gcloud memorystore instances update` | `--replica-count=REPLICA_COUNT` | FLAGS | Number of replica nodes per shard. |
+| `gcloud memorystore instances update` | `--request-id=REQUEST_ID` | FLAGS | An optional request ID to identify requests. |
+| `gcloud memorystore instances update` | `--[no-]rotate-server-certificate` | FLAGS | Rotate the server certificates. |
+| `gcloud memorystore instances update` | `--shard-count=SHARD_COUNT` | FLAGS | Number of shards for the instance. |
+| `gcloud memorystore instances update` | `--[no-]simulate-maintenance-event` | FLAGS | Simulate a maintenance event. |
+| `gcloud memorystore instances update` | `--acl-policy=ACL_POLICY` | FLAGS | ID of the aclPolicy or fully qualified identifier for the aclPolicy. |
+| `gcloud memorystore instances update` | `--clear-acl-policy` | FLAGS | Clear acl\_policy value and set to null. |
+| `gcloud memorystore instances update` | `--aof-config-append-fsync=AOF_CONFIG_APPEND_FSYNC` | FLAGS | The fsync mode. |
+| `gcloud memorystore instances update` | `--clear-persistence-config` | FLAGS | Set instance.persistenceConfig back to default value. |
+| `gcloud memorystore instances update` | `--persistence-config-mode=PERSISTENCE_CONFIG_MODE` | FLAGS | Current persistence mode. |
+| `gcloud memorystore instances update` | `--rdb-config-snapshot-period=RDB_CONFIG_SNAPSHOT_PERIOD` | FLAGS | Period between RDB snapshots. |
+| `gcloud memorystore instances update` | `--rdb-config-snapshot-start-time=RDB_CONFIG_SNAPSHOT_START_TIME` | FLAGS | Time that the first snapshot was/will be attempted, and to which future snapshots will be aligned. |
+| `gcloud memorystore instances update` | `--automated-backup-config-mode=AUTOMATED_BACKUP_CONFIG_MODE` | FLAGS | The automated backup mode. |
+| `gcloud memorystore instances update` | `--automated-backup-config-retention=AUTOMATED_BACKUP_CONFIG_RETENTION` | FLAGS | How long to keep automated backups before the backups are deleted. |
+| `gcloud memorystore instances update` | `--clear-automated-backup-config` | FLAGS | Set instance.automatedBackupConfig back to default value. |
+| `gcloud memorystore instances update` | `--fixed-frequency-schedule-start-time-hours=FIXED_FREQUENCY_SCHEDULE_START_TIME_HOURS` | FLAGS | Hours of a day in 24 hour format. |
+| `gcloud memorystore instances update` | `--fixed-frequency-schedule-start-time-minutes=FIXED_FREQUENCY_SCHEDULE_START_TIME_MINUTES` | FLAGS | Minutes of an hour. |
+| `gcloud memorystore instances update` | `--fixed-frequency-schedule-start-time-nanos=FIXED_FREQUENCY_SCHEDULE_START_TIME_NANOS` | FLAGS | Fractions of seconds, in nanoseconds. |
+| `gcloud memorystore instances update` | `--fixed-frequency-schedule-start-time-seconds=FIXED_FREQUENCY_SCHEDULE_START_TIME_SECONDS` | FLAGS | Seconds of a minute. |
+| `gcloud memorystore instances update` | `--clear-cross-instance-replication-config` | FLAGS | Set instance.crossInstanceReplicationConfig back to default value. |
+| `gcloud memorystore instances update` | `--cross-instance-replication-config-role=CROSS_INSTANCE_REPLICATION_CONFIG_ROLE` | FLAGS | The role of the instance in cross instance replication. |
+| `gcloud memorystore instances update` | `--clear-primary-instance` | FLAGS | Clear primary\_instance value and set to null. |
+| `gcloud memorystore instances update` | `--primary-instance=PRIMARY_INSTANCE` | FLAGS | ID of the instance or fully qualified identifier for the instance. |
+| `gcloud memorystore instances update` | `--cross-instance-replication-config-secondary-instances=[instance=INSTANCE]` | FLAGS | Set cross\_instance\_replication\_config\_secondary\_instances to new value. |
+| `gcloud memorystore instances update` | `--add-cross-instance-replication-config-secondary-instances=[instance=INSTANCE]` | FLAGS | Add new value to cross\_instance\_replication\_config\_secondary\_instances list. |
+| `gcloud memorystore instances update` | `--clear-cross-instance-replication-config-secondary-instances` | FLAGS | Clear cross\_instance\_replication\_config\_secondary\_instances value and set to empty list. |
+| `gcloud memorystore instances update` | `--remove-cross-instance-replication-config-secondary-instances=[instance=INSTANCE]` | FLAGS | Remove existing value from cross\_instance\_replication\_config\_secondary\_instances list. |
+| `gcloud memorystore instances update` | `--clear-maintenance-policy` | FLAGS | Set instance.maintenancePolicy back to default value. |
+| `gcloud memorystore instances update` | `--maintenance-policy-weekly-window=[day=DAY],[startTime=STARTTIME]` | FLAGS | Set maintenance\_policy\_weekly\_window to new value. |
+| `gcloud memorystore instances update` | `--add-maintenance-policy-weekly-window=[day=DAY],[startTime=STARTTIME]` | FLAGS | Add new value to maintenance\_policy\_weekly\_window list. |
+| `gcloud memorystore instances update` | `--clear-maintenance-policy-weekly-window` | FLAGS | Clear maintenance\_policy\_weekly\_window value and set to empty list. |
+| `gcloud memorystore instances update` | `--remove-maintenance-policy-weekly-window=[day=DAY],[startTime=STARTTIME]` | FLAGS | Remove existing value from maintenance\_policy\_weekly\_window list. |
+| `gcloud memorystore instances update` | `--endpoints=[connections=CONNECTIONS]` | FLAGS | Set endpoints to new value. |
+| `gcloud memorystore instances update` | `--add-endpoints=[connections=CONNECTIONS]` | FLAGS | Add new value to endpoints list. |
+| `gcloud memorystore instances update` | `--clear-endpoints` | FLAGS | Clear endpoints value and set to empty list. |
+| `gcloud memorystore instances update` | `--remove-endpoints=[connections=CONNECTIONS]` | FLAGS | Remove existing value from endpoints list. |
+| `gcloud memorystore instances update` | `--engine-configs=[ENGINE_CONFIGS,...]` | FLAGS | Set engine\_configs to new value. |
+| `gcloud memorystore instances update` | `--update-engine-configs=[UPDATE_ENGINE_CONFIGS,...]` | FLAGS | Update engine\_configs value or add key value pair. |
+| `gcloud memorystore instances update` | `--clear-engine-configs` | FLAGS | Clear engine\_configs value and set to empty map. |
+| `gcloud memorystore instances update` | `--remove-engine-configs=REMOVE_ENGINE_CONFIGS` | FLAGS | Remove existing value from map engine\_configs. |
+| `gcloud memorystore instances update` | `--key-ring=KEY_RING` | FLAGS | The keyRing id of the cryptoKey resource. |
+| `gcloud memorystore instances update` | `--clear-kms-key` | FLAGS | Clear kms\_key value and set to null. |
+| `gcloud memorystore instances update` | `--kms-key=KMS_KEY` | FLAGS | ID of the cryptoKey or fully qualified identifier for the cryptoKey. |
+| `gcloud memorystore instances update` | `--labels=[LABELS,...]` | FLAGS | Set labels to new value. |
+| `gcloud memorystore instances update` | `--update-labels=[UPDATE_LABELS,...]` | FLAGS | Update labels value or add key value pair. |
+| `gcloud memorystore instances update` | `--clear-labels` | FLAGS | Clear labels value and set to empty map. |
+| `gcloud memorystore instances update` | `--remove-labels=REMOVE_LABELS` | FLAGS | Remove existing value from map labels. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`INSTANCE_ID`), also in their descriptions.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud memorystore instances update --mode standalone`: "Deprecated: Use CLUSTER_DISABLED instead.".
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the examples wrap the instance name in backticks (`` `my-instance` ``), which the shell runs as a command substitution, so the INSTANCE argument is not passed; the runnable form passes `my-instance` without backticks.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the examples wrap the instance name in backticks (`` `my-instance` `` in the original help), which the shell runs as a command substitution, so the INSTANCE argument is not passed; the runnable form passes `INSTANCE_ID` without backticks.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/memorystore/instances/update (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

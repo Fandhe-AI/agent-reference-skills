@@ -55,24 +55,29 @@ Use the following steps to recover deleted objects that are not folders from you
 **Example — Removing a delete marker**  
 The following example removes the delete marker for `photo.gif` version 4857693.  
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```http
-1. DELETE /photo.gif?versionId=4857693 HTTP/1.1
-2. Host: bucket.s3.amazonaws.com
-3. Date: Wed, 28 Oct 2009 22:32:00 GMT
-4. Authorization: AWS AKIAIOSFODNN7EXAMPLE:0RQf4/cRonhpaBX5sCYVf1bNRuU=
+DELETE /photo.gif?versionId=4857693 HTTP/1.1
+Host: bucket.s3.amazonaws.com
+Date: Wed, 28 Oct 2009 22:32:00 GMT
+Authorization: AWS AKIAIOSFODNN7EXAMPLE:0RQf4/cRonhpaBX5sCYVf1bNRuU=
 ```
 
 When you delete a delete marker, Amazon S3 includes the following in the response.
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```
-1. 204 NoContent 
-2. x-amz-version-id: {{versionID}} 
-3. x-amz-delete-marker: true
+204 NoContent 
+x-amz-version-id: {{versionID}} 
+x-amz-delete-marker: true
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ManagingDelMarkers.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/ManagingDelMarkers.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 2 code blocks; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - Omitted: the diagram images, because this skill does not keep images.
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
 - Omitted: the "Using the AWS SDKs" section (the Python tab with `revive_object` and the paragraph that introduces it), because `list_object_versions(..., Prefix=object_key, MaxKeys=1)` returns the latest entry among every key that begins with `object_key` (the ListObjectVersions `Prefix` selects "only those keys that begin with the specified prefix", see `../api/s3/operations-3.md`), so the example can delete the delete marker of a different key; fixing it would need code that the source does not show.

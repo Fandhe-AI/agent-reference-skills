@@ -1,38 +1,154 @@
-# Migration guide for Storybook 10
+# Migration guide for Storybook 11
 
-Guide for upgrading from Storybook 9.x to 10, followed by the 10.x minor-version migration notes (10.0 to 10.6) from the repository's `MIGRATION.md`. Storybook 10 is a breaking maintenance release focused on ESM-only package distribution, with a CSF Next preview (better type safety and autocompletion) and improved tags-based filtering.
+Guide for upgrading from Storybook 10.x to 11. Storybook 11 is agent-ready for React, Vue, Angular, Web Components, and Svelte: automated setup and upgrade, optimized docgen and code examples, typesafe stories, fast component testing, and agentic UI review. The 10.x minor-version migration notes (10.0 to 10.6) from `MIGRATION.md` are retained under Notes.
 
 ## Signature / Usage
 
 ```bash
-npx storybook@latest upgrade
+npx storybook@next upgrade
 ```
 
-Run it at the repository root. It finds all Storybook projects, checks that no breaking change applies (otherwise prints instructions), upgrades dependencies, and runs automigrations (check, explain, ask approval, apply). To add Storybook 10 to a new project, use `npm create storybook@latest`.
+Run it at the repository root (official snippet `storybook-upgrade-prerelease`, which uses the `next` tag; pnpm: `pnpm --allow-build=esbuild dlx storybook@next upgrade`, yarn: `yarn dlx storybook@next upgrade`). It finds all Storybook projects, checks that no blocking requirement applies (otherwise prints instructions), upgrades dependencies, and runs automigrations (check, explain, ask approval, apply). To add Storybook 11 to a new project:
 
-## Major breaking changes (9.x to 10)
+```bash
+npm create storybook@next
+```
 
-- Main configuration (`.storybook/main.js|ts`) and other presets must be valid ESM
-- Node 20.19+ or 22.12+ is now required
+Migration steps: (1) check the new requirements, (2) run the upgrade command, (3) make the manual changes that apply, (4) consider optional migrations. Using a version older than 10: first upgrade to Storybook 10 (see the 9.x to 10 guide). The Storybook 11 upgrade does not include the automigrations for Storybook 10 and earlier, so upgrading directly leaves the old configuration unchanged and the project broken.
 
-If a blocker applies, stay on Storybook 8.x/9.x. See the `MIGRATION.md` section "From version 9.x to 10.0.0" for the exhaustive list.
+## Options / Props
 
-## Troubleshooting
+### Minimum versions
+
+| Dependency | Minimum version |
+|------------|-----------------|
+| Node.js | 22.12 |
+| TypeScript | 5.9 (5.9 or 6.x; TypeScript 7.0 cannot be used for docgen) |
+| Vite | 6.3 |
+| Webpack | 5.101 |
+| Vitest (for `@storybook/addon-vitest`) | 4.0 |
+| React | 18 |
+| Preact | 10.9.0 |
+| Next.js | 15 |
+| Angular | 21 |
+| SvelteKit | 3 |
+| Chromatic CLI (for TurboSnap with Vite) | 18.13.1 |
+| Visual Tests addon (`@chromatic-com/storybook`) | 5.5.0 |
+| Browsers for the Storybook UI | Chrome 147, Edge 150, Firefox 152, Safari 26.5 |
+
+### Removed support
+
+- Create React App preset: `@storybook/preset-create-react-app` is no longer published and the upgrade stops while it is installed. Use `@storybook/react-vite`.
+- Yarn Plug'n'Play: set `nodeLinker: node-modules` in `.yarnrc.yml` and run `yarn install`.
+- Test runner: `@storybook/test-runner` is incompatible with Storybook 11. Migrate to `addon-vitest` (Webpack-based frameworks: switch to Vite first).
+- Community addons and builders that import `storybook/internal/babel` stop loading until they publish a release for Storybook 11.
+
+If any of these block the project, keep using Storybook 10.x.
+
+### Automigrations (new in Storybook 11)
+
+Run one again later with `npx storybook automigrate <id>`.
+
+| Automigration | What it changes |
+|---------------|-----------------|
+| `addon-svelte-csf-to-core` | Replaces `@storybook/addon-svelte-csf` with imports from your Svelte framework |
+| `argtypes-default-value` | Deletes `argTypes.<name>.defaultValue`, which has not set an arg's value since Storybook 7 |
+| `component-subtitle` | Moves `parameters.componentSubtitle` to `parameters.docs.subtitle` |
+| `csf-next-mocked-args` | Wraps mock API calls on args in `mocked()` in CSF 4 (aka CSF Next) stories |
+| `docgen-server` | Renames `features.experimentalDocgenServer` to `docgenServer` |
+| `globaltypes-default-value` | Moves `globalTypes.<name>.defaultValue` to `initialGlobals`, preserving existing initial values |
+| `remove-change-detection-flag` | Deletes the removed `features.changeDetection` flag |
+| `remove-experimental-review` | Deletes the removed `features.experimentalReview` flag |
+| `remove-legacy-feature-flags` | Deletes the removed `features.argTypeTargetsV7` and `features.disallowImplicitActionsInRenderV8` flags |
+| `set-config-layout` | Moves top-level `addons.setConfig` options into `layout` and `ui` |
+| `skills` | Replaces the `stories` agent skill with `component-docs`, `write-stories`, `test-stories` and `ui-review` |
+| `story-sort-to-main` | Moves `parameters.options.storySort` from the preview to `storySorts` in main |
+| `tag-filter-api` | Renames the tag options `excludeFromSidebar` and `excludeFromDocsStories`, and `experimental_setFilter(s)` |
+| `typescript-dependency` | Adds `typescript@^6` when your project has no TypeScript |
+| `vitest-setup-file` | Removes `setProjectAnnotations` calls from Vitest setup files |
+| `web-components-runtime-manifest` | Replaces `setCustomElementsManifest()` with `framework.options.customElementsManifest` |
+
+An automigration stops when it cannot safely edit a file; it prints manual instructions and lists affected files in `automigrations-summary.md`.
+
+### Manual migrations: configuration
+
+| If you... | Do this |
+|-----------|---------|
+| Pass `--preview-url` or `--force-build-preview` to `storybook dev` / `storybook build` | Remove them. There is no replacement |
+| Embed a `storybook dev` server in an `<iframe>` on a page served from an origin other than `localhost` / `127.0.0.1` | Embed a built Storybook instead, or set `security.insecureRemoteIframeEmbed` in the embedded Storybook |
+| Compose a `storybook dev` server from an origin other than `localhost` / `127.0.0.1` | Compose a built Storybook instead, or set both `security.insecureRemoteIframeEmbed` and `security.insecureIframeMessaging` in the composed Storybook |
+| Run `storybook ai setup` | Run `storybook skills setup` instead |
+| Set `framework.options.legacyRootApi` in `.storybook/main` | Delete it. The upgrade stops until you do |
+| Set `features.legacyDecoratorFileOrder` in `.storybook/main` | Delete it, then check that your preview decorators still work |
+| Have `globalTypes` defaults the automigration cannot move, or undocumented keys in a toolbar entry | Move the remaining defaults to `initialGlobals` and the undocumented keys out of the entry |
+| Set `parameters.viewport.defaultViewport` or import `responsiveViewport` in `.storybook/preview` | Set `initialGlobals.viewport.value` instead and remove the import |
+| Set `sidebar.filters` in `.storybook/manager` | Use the `hideFromSidebar` tag option or `setFilter` |
+
+### Manual migrations: stories and tests
+
+| If you... | Do this |
+|-----------|---------|
+| Set meta args in CSF 4 that are not component props | Declare them with `preview.type<{ args }>()` |
+| Read `argTypes` from the story context (render, decorator, play) | Read `args` instead; for component metadata use the framework's reflection API. Reading `argTypes` from the context throws |
+| Read `kind` or `story` from a story context, or use the `LinkTo` `kind` / `story` props | Use `title` and `name`; replace removed type aliases such as `PlayFunctionContext` |
+| Set annotations on `Story.story` | Move each field onto the story itself (for a function story, `name` becomes `storyName`) |
+| Use Flow syntax in story files | Convert those files to TypeScript or JavaScript |
+| Pass custom annotations to `setProjectAnnotations` in a Vitest setup file | Move them into `.storybook/preview.js` / `.ts` and delete the call |
+| Use `mockChannel` in tests | Use `new Channel({})` from `storybook/internal/channels` |
+| Use `ExternalDocs` or `ExternalDocsContainer` | Write MDX docs that Storybook renders |
+
+### Manual migrations: frameworks
+
+- Next.js (Webpack-only): importing a Node.js built-in such as `path` or `url` from a story or component makes `storybook build` fail with `Module not found`. Remove the import or add a browser polyfill in `webpackFinal`.
+- Angular (`@storybook/angular-vite`): `BrowserAnimationsModule` / `NoopAnimationsModule` in `moduleMetadata.imports` are no longer converted. Add `provideAnimations()` or `provideNoopAnimations()` to the `providers` of the `applicationConfig` decorator.
+- Svelte / SvelteKit: Svelte CSF supports only stories defined with `defineMeta` (Svelte CSF 3) or `preview.meta` (Svelte CSF 4); migrate `<Meta>`, `<Template>`, `let:args`, and the `id` / `autodocs` / `source` props on `<Story>` by hand. A stories file that needs a preprocessor outside `<style>` (for example TypeScript enums) must move that code to a separate module. With SvelteKit 3 replace `$app/stores` with `$app/state`. `parameters.sveltekit_experimental` is removed and a story that sets it fails: set up the SvelteKit mocks in `beforeEach` (import `goto` etc. from `$app/navigation`, set `page` from `$app/state`, use `link`, `setAfterNavigate` and `formAction` from `@storybook/sveltekit/navigation.mock` and `@storybook/sveltekit/forms.mock`).
+- Web Components: add the category suffix to `argTypes` keys for events, slots, and CSS parts (for example `my-change-event` instead of `my-change`); custom `render` functions read the same suffixed keys. Stories without `render` no longer log events by themselves: pass `fn()` as the `<name>-event` arg for each event to appear in the Actions panel. Remove `@wc-toolkit/storybook-helpers`; Storybook now does the same work.
+- Custom tooling on `storybook/internal/*`: `storybook/internal/babel` is removed, `csf-tools` uses ESTree nodes, and several internal APIs changed or became private (see `MIGRATION.md`, "Changes for tooling that imports Storybook's internal entry points").
+
+### Optional migrations
+
+- CSF 3 to CSF 4 (previously CSF Next): the recommended story format in Storybook 11 for React, Vue, Angular, Web Components, and Svelte. CSF 3 stories still work and can be upgraded one file at a time. Upgrade all CSF 3 stories with `npx storybook automigrate csf-factories` (monorepo and manual steps: "Upgrade to CSF 4" in the official docs, `https://storybook.js.org/docs/writing-stories/csf/upgrade`).
+- Builder docgen to server-side docgen: builder docgen (React `react-docgen` / `react-docgen-typescript`, the Vue 3 Vite `docgen` option, the Svelte `docgen` option) is deprecated, runs only with `features.docgenServer: false` (and prints a deprecation warning), and will be removed in Storybook 12. React projects on TypeScript 7.0 also fall back to it until Storybook supports TypeScript 7.1. React no longer installs the builder docgen packages: with `docgenServer: false`, add `react-docgen` (or, for `typescript.reactDocgen: 'react-docgen-typescript'`, the plugin for your builder and `react-docgen-typescript`) to devDependencies.
+- Next.js Webpack to Next.js Vite: `@storybook/nextjs` is deprecated. Migrate to `@storybook/nextjs-vite` or run `npx storybook automigrate nextjs-to-nextjs-vite`. The automigration does not change `webpackFinal`: move custom Webpack configuration to `viteFinal` and add Vite's `?raw` suffix to direct `.md` imports.
+- Web Components runtime manifest API: `setCustomElementsManifest()` and `setCustomElements()` are deprecated. Remove the call from `.storybook/preview` and, to keep a self-generated manifest, set its path in `framework.options.customElementsManifest` in main (the `web-components-runtime-manifest` automigration does both).
+
+## Notes
+
+### What changes after you upgrade
+
+These changes need no action but can affect the project.
+
+- Server-side docgen is on by default (`features.docgenServer`) for `@storybook/angular-vite`, `nextjs`, `nextjs-vite`, `react-native-web-vite`, `react-vite`, `react-webpack5`, `svelte-vite`, `sveltekit`, `tanstack-react`, `vue3-vite`, and `web-components-vite`. Storybook reads component props on the server with the TypeScript compiler API to generate manifests, Controls, story snippets, and code panels. It replaces React's `typescript.reactDocgen` and Vue's `framework.options.docgen`. Check Controls, docs pages, and args tables after upgrading: builder options such as `propFilter` have no equivalent (prop types are now read from `node_modules` by default, with heuristics against unnecessary types); React props come from TypeScript types (defaults from destructuring and `defaultProps`, destructuring winning) and `propTypes` are no longer read; Web Components event / slot / part argType keys get a suffix; Svelte `Snippet` and callback props move to the slots and events categories. Keep builder docgen with `features.docgenServer: false`.
+- `typescript` is now a required peer dependency of the React, Vue 3, Svelte, and Web Components renderers and frameworks (also for JavaScript projects), because server-side docgen uses it. TypeScript 7.0 lacks the compiler API Storybook uses, so TypeScript 5.9 or 6.x is required. Yarn does not install a missing peer dependency; npm and pnpm install TypeScript 7, which docgen cannot use. If the project has no `typescript`, run `npx storybook@next automigrate typescript-dependency` (adds `typescript@^6`). To use TypeScript 6 for Storybook and 7 for `tsc`:
+
+```json
+{
+  "devDependencies": {
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
+  }
+}
+```
+
+- `storybook dev` no longer opens a browser (it prints the local URL). Add `--open` to the `storybook dev` script, or set `"open": true` in the Angular builder options.
+- The Code panel is on whenever `@storybook/addon-docs` is installed. Hide it with `parameters.docs.codePanel: false`.
+- Change detection and agentic review are always on in `storybook dev` (new and modified stories and the Review button in the sidebar); they cannot be turned off.
+- Standalone MDX docs pages are single sidebar entries and are no longer wrapped in a component with one `Docs` child; check custom `sidebar.renderLabel` functions and sidebar filters.
+
+### Troubleshooting
 
 1. Run `storybook doctor` (duplicate dependencies, incompatible addons, mismatched versions).
 2. If using `dev`, try `build`; its errors are sometimes more legible.
-3. Check the full migration notes in `MIGRATION.md`.
+3. Check the full migration notes in `MIGRATION.md` ("From version 10.x to 11.0.0").
 4. Search / file GitHub issues.
-5. Remove non-`@storybook` addons to isolate incompatible community addons.
-6. Bisect prereleases (for example `10.0.0-alpha.0` is nearly identical to `9.1.x`).
+5. Remove non-`@storybook` addons to isolate incompatible community addons (keep the `storybook` package).
+6. Bisect prereleases (for example `11.0.0-alpha.0` is nearly identical to `10.6.x`).
 
-## Optional migrations
+### Storybook 10.x minor migrations (retained from MIGRATION.md at v10.6.2)
 
-`test-runner` to `addon-vitest`: `addon-vitest` and the Storybook Test experience are designed to supersede the `test-runner`. Consider migrating if the project uses React, Vue, or Svelte and is built with Vite.
+Not part of the Storybook 11 docs page; kept as history for projects still moving through 10.x. Statements below about changes "planned for Storybook 11" (server-side docgen as the default, removal of deprecated components, mandatory `ariaLabel`) describe the 10.x announcements; Storybook 11 behavior is documented above. Flag names in those 10.x notes changed in Storybook 11: `features.experimentalDocgenServer` is now `docgenServer` (on by default), and `features.experimentalReview` and `features.changeDetection` are removed (always on).
 
-## 10.x minor migrations (from MIGRATION.md)
-
-### From 10.5.x to 10.6.0
+#### From 10.5.x to 10.6.0
 
 **Vue 3: `vue-docgen-api` is deprecated.** It is the docgen engine `@storybook/vue3-vite` uses; it will be removed in the next major version, leaving `vue-component-meta` as the only engine. `vue-docgen-api` is still the default and logs the deprecation. Recommended: server-side docgen (becomes the default in Storybook 11):
 
@@ -162,11 +278,11 @@ export default {
 
 Direct imports of `@storybook/csf-plugin` in custom builders or standalone Vite/Webpack configs are no longer supported; there is no public replacement package.
 
-### From 10.4.0 to 10.5.0
+#### From 10.4.0 to 10.5.0
 
 **`ExternalDocs` and `ExternalDocsContainer` are deprecated.** These `@storybook/addon-docs` components (render docs pages outside the Storybook UI) will be removed in Storybook 11. Open an issue describing your use case if you rely on them.
 
-### From 10.3.0 to 10.4.0
+#### From 10.3.0 to 10.4.0
 
 **React Native: on-device addons moved to `deviceAddons`.** In `.rnstorybook/main.ts`, entries that used to live under `addons` must now be under `deviceAddons` (listing them under `addons` made `storybook extract` fail, because Core evaluates every `addons` entry as a Node.js preset). The automigration `rn-ondevice-addons-to-device-addons` renames the key automatically; it only acts on React Native main configs (detected by the `.rnstorybook` directory name or a `framework` of `@storybook/react-native`) and leaves a paired web `.storybook/main.ts` untouched.
 
@@ -234,7 +350,7 @@ export const Default: StoryObj<typeof meta> = {};
 
 `parameters.tanstack.router` also accepts `path`, `params`, `query`, `routeOverrides`, and `useRouterContext`. A project-wide default route can be set by passing `route` to `definePreview` in `.storybook/preview.*`.
 
-### From 10.0.0 to 10.1.0 (Storybook UI component API changes)
+#### From 10.0.0 to 10.1.0 (Storybook UI component API changes)
 
 **Button:** added `ariaLabel` (becomes mandatory in Storybook 11; pass `false` only for text children that do not rely on visual context, otherwise a short label starting with an action verb); added `shortcut` (internal; appends a human-readable shortcut and sets `aria-keyshortcuts`); a tooltip is shown whenever `ariaLabel` or `shortcut` is set (customizable via `tooltip`); `active` is deprecated and will be removed in Storybook 11 (use ToggleButton for enabled-state toggles, Select for open/selected-value states).
 
@@ -260,15 +376,15 @@ export const Default: StoryObj<typeof meta> = {};
 
 **Link `isButton`** is deprecated: Link renders as an HTML `button` with keyboard focus when no `href` is given; `isButton` still forces a `button` role in Storybook 10 but is removed in Storybook 11.
 
-## Notes
+### Notes on this page
 
-- Migrating from a version prior to 9: first follow the 8.x to 9.1 guide, then return here.
-- Minor-migration sections above come from `MIGRATION.md` at tag v10.6.2, lines 532-986; the "From version 9.x to 10.0.0" detail (from line 987) is not reproduced here.
-- Several items refer to changes planned for Storybook 11 (for example `ariaLabel` becoming mandatory, server-side docgen becoming the default, removal of deprecated components); these are announcements, not current behavior.
-- Source: https://storybook.js.org/docs/releases/migration-guide and https://github.com/storybookjs/storybook/blob/v10.6.2/MIGRATION.md (Storybook v10.6.2).
+- Migrating from a version prior to 10: first follow the 9.x to 10 guide (`./migration-guide-from-older-version.md`), then return here. The Storybook 11 guide above is distilled from the docs page; the linked `MIGRATION.md` sections give per-item detail and were not reproduced.
+- The official snippets for the Storybook 11 upgrade and new-project commands use the `next` tag (`storybook@next`, `create storybook@next`) as of the v11.0.3 docs.
+- Retained 10.x minor-migration sections come from `MIGRATION.md` at tag v10.6.2, lines 532-986; the "From version 9.x to 10.0.0" detail is not reproduced here.
+- Source: https://storybook.js.org/docs/releases/migration-guide (Storybook v11.0.3; retained 10.x notes from https://github.com/storybookjs/storybook/blob/v10.6.2/MIGRATION.md).
 
 ## Related
 
-- [Migration guide from Storybook 8.x to 9.1](./migration-guide-from-older-version.md)
+- [Migration guide from Storybook 9.x to 10.6](./migration-guide-from-older-version.md)
 - [Upgrading Storybook](./upgrading.md)
 - [Feature lifecycle](./feature-lifecycle.md)

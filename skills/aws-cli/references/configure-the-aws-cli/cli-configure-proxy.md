@@ -39,7 +39,7 @@ Using [`setx`](https://learn.microsoft.com/en-us/windows-server/administration/w
 
 **To set for current session only**
 
-Using `[set](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/set_1)` to set an environment variable changes the value used until the end of the current command prompt session, or until you set the variable to a different value.
+Using [`set`](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/set_1) to set an environment variable changes the value used until the end of the current command prompt session, or until you set the variable to a different value.
 
 ```
 C:\> set HTTP_PROXY=http://{{10.15.20.25:1234}}
@@ -114,6 +114,7 @@ If you come across issues with the AWS CLI, see [Troubleshooting errors for the 
 - Mechanical change: the source's bold callout labels (Note, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - The proxy URL in the examples is a placeholder; credentials in a proxy URL remain in environment variables and shell history in plain text, so do not write real values into scripts or repositories.
 - Corrected from the official docs: the source says `setx` changes the value in the current command prompt session; it does not. `setx` takes effect only in sessions started afterwards, so use `set` for the current session.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

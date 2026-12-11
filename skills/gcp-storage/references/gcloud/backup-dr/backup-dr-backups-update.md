@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud backup-dr backups update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`BACKUP_ID`), and adds `--data-source=DATA_SOURCE`, which the SYNOPSIS requires, also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud backup-dr backups update - update the specified Backup
@@ -28,29 +30,35 @@ DESCRIPTION
 
 EXAMPLES
     To update the enforced retention of a backup sample-backup in backup vault
-    sample-vault, data source sample-ds, project sample-project and location
+    sample-vault, data source sample-ds, project PROJECT_ID and location
     us-central1, run:
 
         $ gcloud backup-dr backups update sample-backup \
             --backup-vault=sample-vault --data-source=sample-ds \
-            --project=sample-project --location=us-central1 \
+            --project=PROJECT_ID --location=us-central1 \
             --enforced-retention-end-time="2025-02-14T01:10:20Z"
 
-    To update the labels on a backup named my-backup in the test-bv vault and
+    To update the labels on a backup named BACKUP_ID in the test-bv vault and
     us-central1 location, run:
 
-        $ gcloud backup-dr backups update my-backup --backup-vault=test-bv \
-          --location=us-central1 --update-labels=env=prod,team=storage
+        $ gcloud backup-dr backups update BACKUP_ID --backup-vault=test-bv \
+          --location=us-central1 --update-labels=env=prod,team=storage \
+          --project=PROJECT_ID \
+          --data-source=DATA_SOURCE
 
     To remove the env label from the same backup, run:
 
-        $ gcloud backup-dr backups update my-backup --backup-vault=test-bv \
-          --location=us-central1 --remove-labels=env
+        $ gcloud backup-dr backups update BACKUP_ID --backup-vault=test-bv \
+          --location=us-central1 --remove-labels=env \
+          --project=PROJECT_ID \
+          --data-source=DATA_SOURCE
 
     To clear all labels from the backup, run:
 
-        $ gcloud backup-dr backups update my-backup --backup-vault=test-bv \
-          --location=us-central1 --clear-labels
+        $ gcloud backup-dr backups update BACKUP_ID --backup-vault=test-bv \
+          --location=us-central1 --clear-labels \
+          --project=PROJECT_ID \
+          --data-source=DATA_SOURCE
 
 POSITIONAL ARGUMENTS
      Backup resource - Name of the backup to update. The arguments in this
@@ -195,10 +203,27 @@ SYNOPSIS
           --expire-time=EXPIRE_TIME] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud backup-dr backups update` | `BACKUP` | POSITIONAL ARGUMENTS | ID of the Backup or fully qualified identifier for the Backup. |
+| `gcloud backup-dr backups update` | `--backup-vault=BACKUP_VAULT` | POSITIONAL ARGUMENTS | The ID of the Backup Vault. |
+| `gcloud backup-dr backups update` | `--data-source=DATA_SOURCE` | POSITIONAL ARGUMENTS | The ID of the Data Source. |
+| `gcloud backup-dr backups update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the Backup. |
+| `gcloud backup-dr backups update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud backup-dr backups update` | `--clear-labels` | FLAGS | Remove all labels from the backup. |
+| `gcloud backup-dr backups update` | `--remove-labels=KEY,[KEY,...]` | FLAGS | A list of label keys to remove from the backup. |
+| `gcloud backup-dr backups update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | A list of labels to apply to the backup. |
+| `gcloud backup-dr backups update` | `--enforced-retention-end-time=ENFORCED_RETENTION_END_TIME` | FLAGS | Backups cannot be deleted until this time or later. |
+| `gcloud backup-dr backups update` | `--expire-time=EXPIRE_TIME` | FLAGS | The date when this backup is automatically expired. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`BACKUP_ID`), also in their descriptions. Examples that omit the `--data-source` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--data-source=DATA_SOURCE`.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/backup-dr/backups/update (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

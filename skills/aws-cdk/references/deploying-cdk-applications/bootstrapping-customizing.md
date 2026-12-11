@@ -106,7 +106,7 @@ For your CDK apps to properly deploy, the CloudFormation templates produced duri
 
 During synthesis, the CDK CLI doesn’t know specifically how your AWS environment has been bootstrapped. Instead, the CDK CLI produces CloudFormation templates based on the synthesizer that you configure. Therefore, when you customize bootstrapping, you may need to customize synthesis. For instructions on customizing synthesis, see [Customize CDK stack synthesis](https://docs.aws.amazon.com/cdk/v2/guide/configure-synth.html#bootstrapping-custom-synth). The purpose is to ensure that your synthesized CloudFormation templates are compatible with your bootstrapped environment. This compatibility is referred to as the *bootstrap contract*.
 
-The simplest method to customize stack synthesis is by modifying the `DefaultStackSynthesizer` class in your `Stack` instance. If you require customization beyond what this class can offer, you can write your own synthesizer as a class that implements ` [IStackSynthesizer](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.IStackSynthesizer.html) ` (perhaps deriving from `DefaultStackSynthesizer`).
+The simplest method to customize stack synthesis is by modifying the `DefaultStackSynthesizer` class in your `Stack` instance. If you require customization beyond what this class can offer, you can write your own synthesizer as a class that implements [`IStackSynthesizer`](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.IStackSynthesizer.html) (perhaps deriving from `DefaultStackSynthesizer`).
 
 When you customize bootstrapping, follow the bootstrap template contract to remain compatible with `DefaultStackSynthesizer`. If you modify bootstrapping beyond the bootstrap template contract, you will need to write your own synthesizer.
 
@@ -152,6 +152,7 @@ The bootstrap template is versioned and evolves over time with the AWS CDK itsel
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/bootstrapping-customizing.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/bootstrapping-customizing.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
 - Caution: the `AdministratorAccess` execution policy (the default) and the `--trust` account lists in the examples are intentionally broad; for real use, narrow `--cloudformation-execution-policies` to a least-privilege managed policy and trust only the accounts that must deploy. Re-specify existing trusted accounts when you re-bootstrap, as the page describes.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

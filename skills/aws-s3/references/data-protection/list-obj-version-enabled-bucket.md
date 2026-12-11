@@ -39,11 +39,13 @@ To list all the versions of all the objects in a bucket, you use the `versions` 
 Amazon S3 returns object versions in the order in which they were stored, with the most recently stored returned first.  
 In a `GET Bucket` request, include the `versions` subresource.  
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```http
-1. GET /?versions HTTP/1.1
-2. Host: {{bucketName}}.s3.amazonaws.com
-3. Date: Wed, 28 Oct 2009 22:32:00 +0000
-4. Authorization: AWS {{AKIAIOSFODNN7EXAMPLE:0RQf4/cRonhpaBX5sCYVf1bNRuU=}}
+GET /?versions HTTP/1.1
+Host: {{bucketName}}.s3.amazonaws.com
+Date: Wed, 28 Oct 2009 22:32:00 +0000
+Authorization: AWS {{AKIAIOSFODNN7EXAMPLE:0RQf4/cRonhpaBX5sCYVf1bNRuU=}}
 ```
 
 **Example — Retrieving all versions of a key**  
@@ -58,11 +60,13 @@ In a `GET Bucket` request, include the `versions` subresource.
 **Example — Retrieving objects using a prefix**  
 The following example retrieves objects whose key is or begins with `myObject`.  
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```http
-1. GET /?versions&prefix=myObject HTTP/1.1
-2. Host: bucket.s3.amazonaws.com
-3. Date: Wed, 28 Oct 2009 22:32:00 GMT
-4. Authorization: AWS AKIAIOSFODNN7EXAMPLE:0RQf4/cRonhpaBX5sCYVf1bNRuU=
+GET /?versions&prefix=myObject HTTP/1.1
+Host: bucket.s3.amazonaws.com
+Date: Wed, 28 Oct 2009 22:32:00 GMT
+Authorization: AWS AKIAIOSFODNN7EXAMPLE:0RQf4/cRonhpaBX5sCYVf1bNRuU=
 ```
 You can use the other request parameters to retrieve a subset of all versions of the object. For more information, see [GET Bucket](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTBucketGET.html) in the *Amazon Simple Storage Service API Reference*.
 
@@ -76,11 +80,13 @@ The following are additional responses that satisfy the original `GET` request:
 
 **Example — Retrieving objects starting with a specified key and version ID**  
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```http
-1. GET /?versions&key-marker=myObject&version-id-marker=298459348571 HTTP/1.1
-2. Host: bucket.s3.amazonaws.com
-3. Date: Wed, 28 Oct 2009 22:32:00 GMT
-4. Authorization: AWS AKIAIOSFODNN7EXAMPLE:0RQf4/cRonhpaBX5sCYVf1bNRuU=
+GET /?versions&key-marker=myObject&version-id-marker=298459348571 HTTP/1.1
+Host: bucket.s3.amazonaws.com
+Date: Wed, 28 Oct 2009 22:32:00 GMT
+Authorization: AWS AKIAIOSFODNN7EXAMPLE:0RQf4/cRonhpaBX5sCYVf1bNRuU=
 ```
 
 ### Using the AWS CLI
@@ -96,6 +102,7 @@ For more information about `list-object-versions` see [list-object-versions](htt
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/list-obj-version-enabled-bucket.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/list-obj-version-enabled-bucket.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 3 code blocks; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - Dropped languages: Java, .NET (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Corrected from the official docs: the source says "<isTruncated>true</isTruncated>"; https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3/service/2006-03-01/s3-2006-03-01.json (api-models-aws commit `5f67801`, retrieved 2026-11-30) names the `ListObjectVersions` response member `IsTruncated` (XML element `<IsTruncated>`).
 - Omitted: the "Using the AWS SDKs" section (the pagination introduction, its note and the Java and .NET examples), because it has no code left after the dropped languages and its text describes only those examples.

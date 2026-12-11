@@ -225,7 +225,7 @@ command not found: aws
 If the `aws` command cannot be found after first installing or updating the AWS CLI, it might not have been fully installed. Try reinstalling by following the steps for your platform in [Installing or updating to the latest version of the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html).  
 
 **Possible cause: The AWS CLI does not have permissions (Linux)**  
-If the `aws` command cannot be found after first installing or updating the AWS CLI on Linux, it might not have `execute` permissions for the folder it installed in. Check whether `aws` is found on your `PATH` and the permissions of your AWS CLI installation, then use `[chmod](https://en.wikipedia.org/wiki/Chmod)` only on the file or directory that lacks `execute` permission:  
+If the `aws` command cannot be found after first installing or updating the AWS CLI on Linux, it might not have `execute` permissions for the folder it installed in. Check whether `aws` is found on your `PATH` and the permissions of your AWS CLI installation, then use [`chmod`](https://en.wikipedia.org/wiki/Chmod) only on the file or directory that lacks `execute` permission:  
 
 Adapted (not in the official docs): the recursive `sudo chmod -R 755 {{/usr/local/aws-cli/}}` is replaced by checking `PATH` and the permissions first and running a non-recursive `chmod 755` only on the directory or file that lacks `execute` permission; run only the `chmod` line you need and replace the example paths with your own.
 
@@ -580,6 +580,7 @@ For additional help with your AWS CLI issues, visit the [AWS CLI community](http
 - Corrected from the official docs: the source says "Possible cause: Your TLS version needs to be updated **"; the space before the closing `**` is removed so that the bold text renders (markdownlint MD037).
 - Adapted (not in the official docs): the source says "Run the following command with the `PATH` to your AWS CLI installation,to provide `[chmod](https://en.wikipedia.org/wiki/Chmod)` permissions to the AWS CLI:"; its `sudo chmod -R 755` changes every file under the installation directory, so the example checks `PATH` (`command -v aws`) and the permissions (`ls -ld`) first and runs a non-recursive `chmod 755` only on the directory or file that lacks `execute` permission. Replace the example paths with your own installation.
 - Safety: the `ntpd` / `ntpdate` commands operate the system time service as root.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

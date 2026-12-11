@@ -220,11 +220,11 @@ For more information and additional authorization and credential methods see, se
 #### Section type: `sso-session`
 
 The `sso-session` section of the `config` file is used to group configuration variables for acquiring SSO access tokens, which can then be used to acquire AWS credentials. The following settings are used:
-- **(Required)** `sso\_start\_url`
-- **(Required)** `sso\_region`
-- `sso\_account\_id`
-- `sso\_role\_name`
-- `sso\_registration\_scopes`
+- **(Required)** `sso_start_url`
+- **(Required)** `sso_region`
+- `sso_account_id`
+- `sso_role_name`
+- `sso_registration_scopes`
 
 You define an `sso-session` section and associate it to a profile. `sso_region` and `sso_start_url` must be set within the `sso-session` section. Typically, `sso_account_id` and `sso_role_name` must be set in the `profile` section so that the SDK can request SSO credentials.
 
@@ -352,7 +352,7 @@ $ export AWS_PROFILE=user1
 C:\> setx AWS_PROFILE user1
 ```
 
-Using `[set](https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/set_1)` to set an environment variable changes the value used until the end of the current command prompt session, or until you set the variable to a different value.
+Using [`set`](https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/set_1) to set an environment variable changes the value used until the end of the current command prompt session, or until you set the variable to a different value.
 
 Using [`setx`](https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/setx) to set an environment variable changes the value in all command shells that you create after running the command. It does ***not*** affect any command shell that is already running at the time you run the command. Close and restart the command shell to see the effects of the change.
 
@@ -362,7 +362,7 @@ Setting the environment variable changes the default profile until the end of yo
 
 There are several ways to view and set your configuration settings using commands.
 
-**`[aws configure](https://docs.aws.amazon.com/cli/v1/reference/configure/index.html)`**  
+**[`aws configure`](https://docs.aws.amazon.com/cli/v1/reference/configure/index.html)**  
 Run this command to quickly set and view your credentials, Region, and output format. The following example shows sample values.  
 
 ```
@@ -373,7 +373,7 @@ Default region name [None]: {{us-west-2}}
 Default output format [None]: {{json}}
 ```
 
-**`[aws configure set](https://docs.aws.amazon.com/cli/v1/reference/configure/set.html)`**  
+**[`aws configure set`](https://docs.aws.amazon.com/cli/v1/reference/configure/set.html)**  
 You can set any credentials or configuration settings using `aws configure set`. Specify the profile that you want to view or modify with the `--profile` setting.
 For example, the following command sets the `region` in the profile named `integ`.  
 
@@ -653,7 +653,7 @@ This setting can be set to the following:
 - **(default)** **`preferred`** – The endpoint should include account ID if available.
 - **`disabled`** – A resolved endpoint doesn't include account ID.
 - **`required`** – The endpoint must include account ID. If the account ID isn't available, the SDK throws an error.
-Can be overridden by the `AWS\_ACCOUNT\_ID\_ENDPOINT\_MODE` environment variable. To use account-based endpoints, the ID must be set in the `AWS\_ACCOUNT\_ID` environment variable or `aws\_account\_id` setting.  
+Can be overridden by the `AWS_ACCOUNT_ID_ENDPOINT_MODE` environment variable. To use account-based endpoints, the ID must be set in the `AWS_ACCOUNT_ID` environment variable or `aws_account_id` setting.  
 
 ```
 account_id_endpoint_mode = {{preferred}}
@@ -671,7 +671,7 @@ aws_access_key_id = {{AKIAIOSFODNN7EXAMPLE}}
 
 **`aws_account_id`**  
 Specifies the AWS account-based endpoint ID to use for calls to supported AWS services. For more information on account-based endpoints, see [Account-based endpoints](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-endpoints.html#endpoints-accountid).  
-Can be overridden by the `AWS\_ACCOUNT\_ID` environment variable. The `AWS\_ACCOUNT\_ID\_ENDPOINT\_MODE` environment variable or `account\_id\_endpoint\_mode` setting must be set to `preferred` or `required` to use this setting.  
+Can be overridden by the `AWS_ACCOUNT_ID` environment variable. The `AWS_ACCOUNT_ID_ENDPOINT_MODE` environment variable or `account_id_endpoint_mode` setting must be set to `preferred` or `required` to use this setting.  
 
 ```
 aws_account_id = {{123456789EXAMPLE}}
@@ -697,7 +697,7 @@ aws_session_token = {{AQoEXAMPLEH4aoAH0gNCAPyJxz4BlCFFxWNE1OPTgk5TthT+FvwqnKwRcO
 
 **`ca_bundle`**  
 Specifies a CA certificate bundle (a file with the `.pem` extension) that is used to verify SSL certificates.  
-Can be overridden by the `AWS\_CA\_BUNDLE` environment variable or the `--ca-bundle` command line option.
+Can be overridden by the `AWS_CA_BUNDLE` environment variable or the `--ca-bundle` command line option.
 
 ```
 ca_bundle = {{dev/apps/ca-certs/cabundle-2019mar05.pem}}
@@ -777,7 +777,7 @@ This setting does not have an equivalent environment variable or command line op
 cli_timestamp_format = iso8601
 ```
 
-**`credential\_process`**  
+**`credential_process`**  
 Specifies an external command that the AWS CLI runs to generate or retrieve authentication credentials to use for this command. The command must return the credentials in a specific format. For more information about how to use this setting, see [Sourcing credentials with an external process in the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sourcing-external.html).  
 This entry does not have an equivalent environment variable or command line option.  
 
@@ -785,7 +785,7 @@ This entry does not have an equivalent environment variable or command line opti
 credential_process = {{/opt/bin/awscreds-retriever --username susan}}
 ```
 
-**`credential\_source`**  
+**`credential_source`**  
 Used within Amazon EC2 instances or containers to specify where the AWS CLI can find credentials to use to assume the role you specified with the `role_arn` parameter. You cannot specify both `source_profile` and `credential_source` in the same profile.  
 This parameter can have one of three values:  
 - **Environment** – Specifies that the AWS CLI is to retrieve source credentials from environment variables.
@@ -824,10 +824,10 @@ ignore_configured_endpoint_urls = true
 **Endpoint precedence**  
 Endpoint configuration settings are located in multiple places, such as the system or user environment variables, local AWS configuration files, or explicitly declared on the command line as a parameter. The AWS CLI checks these endpoint settings in a particular order, and uses the endpoint setting with the highest precedence. For the endpoint precedence list, see [Endpoint configuration and settings precedence](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-endpoints.html#endpoints-precedence).
 
-**`external\_id`**  
+**`external_id`**  
 Specifies a unique identifier that is used by third parties to assume a role in their customers' accounts. This maps to the `ExternalId` parameter in the `AssumeRole` operation. This parameter is needed only if the trust policy for the role specifies a value for `ExternalId`. For more information, see [How to use an external ID when granting access to your AWS resources to a third party](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-user_externalid.html) in the *IAM User Guide*.
 
-**`max\_attempts`**  
+**`max_attempts`**  
 Specifies a value of maximum retry attempts the AWS CLI retry handler uses, where the initial call counts toward the `max_attempts` value that you provide.
 You can override this value by using the `AWS_MAX_ATTEMPTS` environment variable.  
 
@@ -835,7 +835,7 @@ You can override this value by using the `AWS_MAX_ATTEMPTS` environment variable
 max_attempts = {{3}}
 ```
 
-**`mfa\_serial`**  
+**`mfa_serial`**  
 The identification number of an MFA device to use when assuming a role. This is mandatory only if the trust policy of the role being assumed includes a condition that requires MFA authentication. The value can be either a serial number for a hardware device (such as `GAHT12345678`) or an Amazon Resource Name (ARN) for a virtual MFA device (such as `arn:aws:iam::123456789012:mfa/{{user}}`).
 
 **`output`**  
@@ -892,7 +892,7 @@ response_checksum_validation = {{when_supported}}
 ```
 The environment variable [`AWS_RESPONSE_CHECKSUM_VALIDATION`](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-envvars.html#envvars-list-AWS_RESPONSE_CHECKSUM_VALIDATION) overrides this setting.
 
-**`retry\_mode`**  
+**`retry_mode`**  
 Specifies which retry mode AWS CLI uses. There are three retry modes available: `standard`, `legacy`, and `adaptive`. The default is `standard` for the AWS CLI version 2 and `legacy` for the AWS CLI version 1. For more information on retries, see [AWS CLI retries in the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-retries.html).  
 You can override this value by using the `AWS_RETRY_MODE` environment variable.  
 
@@ -900,7 +900,7 @@ You can override this value by using the `AWS_RETRY_MODE` environment variable.
 retry_mode = {{standard}}
 ```
 
-**`role\_arn`**  
+**`role_arn`**  
 Specifies the Amazon Resource Name (ARN) of an IAM role that you want to use to run the AWS CLI commands. You must also specify one of the following parameters to identify the credentials that have permission to assume this role:  
 - source\_profile
 - credential\_source
@@ -911,7 +911,7 @@ role_arn = arn:aws:iam::{{123456789012}}:role/{{role-name}}
 For web identity (`web_identity_token_file`), the environment variable [`AWS_ROLE_ARN`](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-envvars.html#envvars-list-AWS_ROLE_ARN) overrides this setting. It does not apply to `AssumeRole` that uses `source_profile` or `credential_source`.  
 For more information on using web identities, see [Assume role with web identity](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-role.html#cli-configure-role-oidc).
 
-**`role\_session\_name`**  
+**`role_session_name`**  
 Specifies the name to attach to the role session. This value is provided to the `RoleSessionName` parameter when the AWS CLI calls the `AssumeRole` operation, and becomes part of the assumed role user ARN: ` arn:aws:sts::{{123456789012}}:assumed-role/{{role_name}}/{{role_session_name}}`. This is an optional parameter. If you do not provide this value, a session name is generated automatically. This name appears in AWS CloudTrail logs for entries associated with this session.  
 
 ```
@@ -952,14 +952,14 @@ sigv4a_signing_region_set = {{us-west-2, us-east-1}}
 For more information on SigV4a, see [AWS Signature Version 4 for API requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html) in the *IAM User Guide*  
 This setting can be overwritten by using the [`AWS_SIGV4A_SIGNING_REGION_SET`](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-envvars.html#envvars-list-AWS_SIGV4A_SIGNING_REGION_SET) environment variable. You can't set this value as a command line parameter.
 
-**`source\_profile`**  
+**`source_profile`**  
 Specifies a named profile with long-term credentials that the AWS CLI can use to assume a role that you specified with the `role_arn` parameter. You cannot specify both `source_profile` and `credential_source` in the same profile.  
 
 ```
 source_profile = {{production-profile}}
 ```
 
-**`sso\_account\_id`**  
+**`sso_account_id`**  
 Specifies the AWS account ID that contains the IAM role with the permission that you want to grant to the associated IAM Identity Center user.  
 This setting does not have an environment variable or command line option.  
 
@@ -967,7 +967,7 @@ This setting does not have an environment variable or command line option.
 sso_account_id = 123456789012
 ```
 
-**`sso\_region`**  
+**`sso_region`**  
 Specifies the AWS Region that contains the AWS access portal host. This is separate from, and can be a different Region than the default CLI `region` parameter.  
 This setting does not have an environment variable or command line option.  
 
@@ -975,14 +975,14 @@ This setting does not have an environment variable or command line option.
 sso_region = us-west-2
 ```
 
-**`sso\_registration\_scopes`**  
+**`sso_registration_scopes`**  
 A comma-delimited list of scopes to be authorized for the `sso-session`. Scopes authorize access to IAM Identity Center bearer token authorized endpoints. A valid scope is a string, such as `sso:account:access`. This setting isn't applicable to the legacy non-refreshable configuration.  
 
 ```
 sso_registration_scopes = sso:account:access
 ```
 
-**`sso\_role\_name`**  
+**`sso_role_name`**  
 Specifies the friendly name of the IAM role that defines the user's permissions when using this profile.
 This setting does not have an environment variable or command line option.  
 
@@ -990,7 +990,7 @@ This setting does not have an environment variable or command line option.
 sso_role_name = ReadAccess
 ```
 
-**`sso\_start\_url`**  
+**`sso_start_url`**  
 Specifies the URL that points to the organization's AWS access portal. The AWS CLI uses this URL to establish a session with the IAM Identity Center service to authenticate its users. To find your AWS access portal URL, use one of the following:  
 - Open your invitation email, the AWS access portal URL is listed.
 - Open the AWS IAM Identity Center console at [https://console.aws.amazon.com/singlesignon/](https://console.aws.amazon.com/singlesignon/). The AWS access portal URL is listed in your settings.
@@ -1012,9 +1012,9 @@ If this setting is enabled, but a FIPS endpoint does not exist for the service i
 **Endpoint precedence**  
 Endpoint configuration settings are located in multiple places, such as the system or user environment variables, local AWS configuration files, or explicitly declared on the command line as a parameter. The AWS CLI checks these endpoint settings in a particular order, and uses the endpoint setting with the highest precedence. For the endpoint precedence list, see [Endpoint configuration and settings precedence](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-endpoints.html#endpoints-precedence).
 
-**`web\_identity\_token\_file`**  
+**`web_identity_token_file`**  
 Specifies the path to a file that contains an OAuth 2.0 access token or OpenID Connect ID token that is provided by an identity provider. The AWS CLI loads the contents of this file and passes it as the `WebIdentityToken` argument to the `AssumeRoleWithWebIdentity` operation.  
-The environment variable `AWS\_WEB\_IDENTITY\_TOKEN\_FILE` overrides this setting.  
+The environment variable `AWS_WEB_IDENTITY_TOKEN_FILE` overrides this setting.  
 For more information on using web identities, see [Assume role with web identity](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-role.html#cli-configure-role-oidc).
 
 **`tcp_keepalive`**  
@@ -1068,7 +1068,7 @@ Enables the use of dual-stack endpoints to send `s3` and `s3api` requests. To le
 
 **`disable_s3_express_session_auth`**  
 Whether to disable Amazon S3 Express session authentication for `s3` and `s3api` commands. The value must be a boolean. Defaults to false. If set to true, client will NOT use Amazon S3 Express session authentication. If set to false, default behavior will be used for determining whether to use Amazon S3 Express session authentication.  
-You can override this setting by using the ` AWS\_S3\_DISABLE\_EXPRESS\_SESSION\_AUTH` environment variable.
+You can override this setting by using the ` AWS_S3_DISABLE_EXPRESS_SESSION_AUTH` environment variable.
 
 The following settings apply only to commands in the `s3` namespace command set.
 
@@ -1120,6 +1120,8 @@ When uploading, downloading, or copying a file, the Amazon S3 commands switch to
 - Corrected from the official docs: the source writes the `config` file setting as `ignore_configure_endpoint_urls`, but the valid name is `ignore_configured_endpoint_urls` (matching `AWS_IGNORE_CONFIGURED_ENDPOINT_URLS`); the setting name is corrected in the description and example.
 - Corrected from the official docs: the `region` setting writes the global endpoint value as `aws_global`; the value is `aws-global` (hyphen).
 - Corrected from the official docs: the `cli_auto_prompt` description writes the environment variable as lowercase `aws_cli_auto_prompt`; the variable is `AWS_CLI_AUTO_PROMPT`.
+- Mechanical change: the backslash escapes that the Markdown twin puts inside code spans (a backslash before `_`) are removed, because a code span shows them literally (the rendered page has none); the text is unchanged.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

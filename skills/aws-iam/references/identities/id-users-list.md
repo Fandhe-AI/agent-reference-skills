@@ -23,12 +23,12 @@ The console displays the IAM users in your AWS account.
 #### AWS CLI
 
 Run the following command:
-- `[aws iam list-users](https://docs.aws.amazon.com/cli/latest/reference/iam/list-users.html)`
+- [`aws iam list-users`](https://docs.aws.amazon.com/cli/latest/reference/iam/list-users.html)
 
 #### API
 
 Call the following operation:
-- `[ListUsers](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListUsers.html)`
+- [`ListUsers`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListUsers.html)
 
 ### To list the IAM users in an IAM group
 
@@ -47,12 +47,12 @@ The IAM users that are members of the group are listed on the **Users** tab.
 #### AWS CLI
 
 Run the following command:
-- `[aws iam get-group](https://docs.aws.amazon.com/cli/latest/reference/iam/get-group.html)`
+- [`aws iam get-group`](https://docs.aws.amazon.com/cli/latest/reference/iam/get-group.html)
 
 #### API
 
 Call the following operation:
-- `[GetGroup](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetGroup.html)`
+- [`GetGroup`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetGroup.html)
 
 ### To list all the IAM groups that a user is in
 
@@ -71,12 +71,12 @@ Call the following operation:
 #### AWS CLI
 
 Run the following command:
-- `[aws iam list-groups-for-user](https://docs.aws.amazon.com/cli/latest/reference/iam/list-groups-for-user.html)`
+- [`aws iam list-groups-for-user`](https://docs.aws.amazon.com/cli/latest/reference/iam/list-groups-for-user.html)
 
 #### API
 
 Call the following operation:
-- `[ListGroupsForUser](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListGroupsForUser.html)`
+- [`ListGroupsForUser`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListGroupsForUser.html)
 
 Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_rename.html
 
@@ -88,6 +88,7 @@ arn:aws:iam::111122223333:user/division_abc/subdivision_xyz/Richard
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_list.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_list.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_rename.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the page covers listing and managing IAM users, and the borrowed fence is an IAM user ARN that includes a path.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 
