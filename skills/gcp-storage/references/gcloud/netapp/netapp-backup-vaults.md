@@ -686,7 +686,8 @@ EXAMPLES
         $ gcloud netapp backup-vaults create BACKUP_VAULT \
           --location=LOCATION --async --description="test" The following \
           command creates a Backup Vault named CMEK_BACKUP_VAULT with a \
-          KMS config:
+          KMS config: \
+          --project=PROJECT_ID
 
         $ gcloud netapp backup-vaults create CMEK_BACKUP_VAULT \
           --location=LOCATION \
