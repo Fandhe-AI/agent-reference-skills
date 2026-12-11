@@ -480,7 +480,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 {
   "groupByResults": [],
   "nextPageToken": "",
-  "readTime": "2026-01-01T00:00:00Z"
+  "readTime": ""
 }
 ```
 
