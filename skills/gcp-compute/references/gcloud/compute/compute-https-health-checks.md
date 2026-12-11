@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/https-health-
 
 ## Signature / Usage
 
-GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS (use `gcloud alpha|beta <command> --help` for the rest).
+GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS, plus EXAMPLES for commands that have no GA version, shown under one track only (the beta command when it exists, otherwise the alpha command; use `gcloud alpha|beta <command> --help` for the rest).
 
 ### gcloud compute https-health-checks create
 
@@ -99,6 +99,12 @@ NOTES
         $ gcloud beta compute https-health-checks create
 ```
 
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud compute https-health-checks create NAME_ID
+```
+
 ### gcloud compute https-health-checks delete
 
 ```text
@@ -133,6 +139,12 @@ NOTES
         $ gcloud beta compute https-health-checks delete
 ```
 
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud compute https-health-checks delete NAME_ID
+```
+
 ### gcloud compute https-health-checks describe
 
 ```text
@@ -165,6 +177,12 @@ NOTES
         $ gcloud alpha compute https-health-checks describe
 
         $ gcloud beta compute https-health-checks describe
+```
+
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders.
+
+```bash
+gcloud compute https-health-checks describe NAME_ID
 ```
 
 ### gcloud compute https-health-checks list
@@ -336,6 +354,13 @@ NOTES
         $ gcloud beta compute https-health-checks update
 ```
 
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; it also passes `--check-interval=CHECK_INTERVAL`, the first update flag in the SYNOPSIS that takes a single value, as the field to change; check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud compute https-health-checks update NAME_ID \
+    --check-interval=CHECK_INTERVAL
+```
+
 ### gcloud beta compute https-health-checks create
 
 ```text
@@ -464,6 +489,8 @@ SYNOPSIS
 
 ### gcloud alpha compute https-health-checks test-iam-permissions
 
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud alpha compute https-health-checks test-iam-permissions - test IAM
@@ -473,6 +500,14 @@ SYNOPSIS
     gcloud alpha compute https-health-checks test-iam-permissions
         HTTPS_HEALTH_CHECK --permissions=[PERMISSIONS,...]
         [GCLOUD_WIDE_FLAG ...]
+
+EXAMPLES
+    To test if the caller has 'compute.httpsHealthChecks.get' permission on an
+    HTTPS health check my-health-check, run:
+
+        $ gcloud alpha compute https-health-checks test-iam-permissions \
+            my-health-check --permissions=compute.httpsHealthChecks.get \
+            --project=PROJECT_ID
 ```
 
 ### gcloud alpha compute https-health-checks update
@@ -490,11 +525,49 @@ SYNOPSIS
         [--unhealthy-threshold=UNHEALTHY_THRESHOLD] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute https-health-checks create` | `NAME` | POSITIONAL ARGUMENTS | Name of the HTTPS health check to create. |
+| `gcloud compute https-health-checks create` | `--check-interval=CHECK_INTERVAL` | FLAGS | How often to perform a health check for an instance. Default: "5s". |
+| `gcloud compute https-health-checks create` | `--description=DESCRIPTION` | FLAGS | An optional, textual description for the HTTPS health check. |
+| `gcloud compute https-health-checks create` | `--healthy-threshold=HEALTHY_THRESHOLD` | FLAGS | The number of consecutive successful health checks before an unhealthy instance is marked as healthy. Default: 2. |
+| `gcloud compute https-health-checks create` | `--host=HOST` | FLAGS | The value of the host header used in this HTTPS health check request. |
+| `gcloud compute https-health-checks create` | `--port=PORT` | FLAGS | The TCP port number that this health check monitors. Default: 443. |
+| `gcloud compute https-health-checks create` | `--request-path=REQUEST_PATH` | FLAGS | The request path that this health check monitors. Default: "/". |
+| `gcloud compute https-health-checks create` | `--timeout=TIMEOUT` | FLAGS | If Compute Engine doesn't receive an HTTPS 200 response from the instance by the time specified by the value of this flag, the health check request is considered a failure. Default: "5s". |
+| `gcloud compute https-health-checks create` | `--unhealthy-threshold=UNHEALTHY_THRESHOLD` | FLAGS | The number of consecutive health check failures before a healthy instance is marked as unhealthy. Default: 2. |
+| `gcloud compute https-health-checks delete` | `NAME [NAME ...]` | POSITIONAL ARGUMENTS | Names of the HTTPS health checks to delete. |
+| `gcloud compute https-health-checks describe` | `NAME` | POSITIONAL ARGUMENTS | Name of the HTTPS health check to describe. |
+| `gcloud compute https-health-checks list` | `[NAME ...]` | POSITIONAL ARGUMENTS | (DEPRECATED) If provided, show details for the specified names and/or URIs of resources. |
+| `gcloud compute https-health-checks list` | `--regexp=REGEXP, -r REGEXP` | FLAGS | (DEPRECATED) Regular expression to filter the names of the results on. |
+| `gcloud compute https-health-checks list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud compute https-health-checks list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud compute https-health-checks list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud compute https-health-checks list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud compute https-health-checks list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud compute https-health-checks update` | `NAME` | POSITIONAL ARGUMENTS | Name of the HTTPS health check to update. |
+| `gcloud compute https-health-checks update` | `--check-interval=CHECK_INTERVAL` | FLAGS | How often to perform a health check for an instance. |
+| `gcloud compute https-health-checks update` | `--description=DESCRIPTION` | FLAGS | A textual description for the HTTPS health check. |
+| `gcloud compute https-health-checks update` | `--healthy-threshold=HEALTHY_THRESHOLD` | FLAGS | The number of consecutive successful health checks before an unhealthy instance is marked as healthy. |
+| `gcloud compute https-health-checks update` | `--host=HOST` | FLAGS | The value of the host header used in this HTTPS health check request. |
+| `gcloud compute https-health-checks update` | `--port=PORT` | FLAGS | The TCP port number that this health check monitors. |
+| `gcloud compute https-health-checks update` | `--request-path=REQUEST_PATH` | FLAGS | The request path that this health check monitors. |
+| `gcloud compute https-health-checks update` | `--timeout=TIMEOUT` | FLAGS | If Compute Engine doesn't receive an HTTPS 200 response from the instance by the time specified by the value of this flag, the health check request is considered a failure. |
+| `gcloud compute https-health-checks update` | `--unhealthy-threshold=UNHEALTHY_THRESHOLD` | FLAGS | The number of consecutive health check failures before a healthy instance is marked as unhealthy. |
+| `gcloud alpha compute https-health-checks test-iam-permissions` | `HTTPS_HEALTH_CHECK` | POSITIONAL ARGUMENTS | ID of the https health check or fully qualified identifier for the https health check. |
+| `gcloud alpha compute https-health-checks test-iam-permissions` | `--permissions=[PERMISSIONS,...]` | REQUIRED FLAGS | Permissions to test. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Adapted from the official docs: the help of `gcloud compute https-health-checks create` / `gcloud compute https-health-checks delete` / `gcloud compute https-health-checks describe` / `gcloud compute https-health-checks update` have no EXAMPLES in any release track on this page; this page adds a minimal example after each help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values); optional arguments are left out. Before running `gcloud compute https-health-checks create` / `gcloud compute https-health-checks delete` / `gcloud compute https-health-checks update`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change. The minimal example of `gcloud compute https-health-checks update` also passes `--check-interval=CHECK_INTERVAL`, the first update flag in the SYNOPSIS that takes a single value, as the field to change; use the update flags on this page for other fields.
+- Corrected from the official docs (IAM policy examples): the `test-iam-permissions` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute https-health-checks list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute https-health-checks list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the IAM policy examples marked Adapted (see the Corrected lines above).
+- Text taken verbatim (except the IAM policy examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the IAM policy examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/https-health-checks (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

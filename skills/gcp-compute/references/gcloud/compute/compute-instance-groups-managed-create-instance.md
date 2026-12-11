@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute instance-groups managed create-instance
 
+Adapted (not in the official docs): in this help text, the `create-instance` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ADDRESS_ID`, `MY_KEY`, `NAME_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute instance-groups managed create-instance - create a new
@@ -44,29 +46,27 @@ DESCRIPTION
     'zones/ZONE/instances/INSTANCE_NAME').
 
 EXAMPLES
-    To create an instance instance-1 in my-group (in region europe-west4) with
+    To create an instance instance-1 in NAME_ID (in region europe-west4) with
     metadata my-key: my-value, a disk disk-1 attached to it as the device
     device-1, stateful internal IP 192.168.0.10 on the default interface
-    (nic0), and existing address reservation my-address for stateful external
+    (nic0), and existing address reservation ADDRESS_ID for stateful external
     IP on interface nic1, run:
 
-        $ gcloud compute instance-groups managed create-instance my-group \
+        $ gcloud compute instance-groups managed create-instance NAME_ID \
           --region=europe-west4 --instance=instance-1 \
-          --stateful-disk='device-name=foo,source=https://compute.googleap\
-        is.com/compute/alpha/projects/my-project/zones/europe-west4/disks/di\
-        sk-1,mode=rw,auto-delete=on-permanent-instance-deletion' \
-            --stateful-metadata='my-key=my-value' \
-            --stateful-internal-ip=address=192.168.0.10,\
-        auto-delete=on-permanent-instance-deletion \
-            --stateful-external-ip=address=/projects/example-project/\
-        regions/europe-west4/addresses/my-address,interface-name=nic1
+          --stateful-disk='device-name=foo,source=https://compute.googleapis.com/compute/alpha/projects/PROJECT_ID/zones/europe-west4/disks/disk-1,mode=rw,auto-delete=on-permanent-instance-deletion' \
+            --stateful-metadata='my-key=MY_KEY' \
+            --stateful-internal-ip=address=192.168.0.10,auto-delete=on-permanent-instance-deletion \
+            --stateful-external-ip=address=/projects/PROJECT_ID/regions/europe-west4/addresses/ADDRESS_ID,interface-name=nic1 \
+            --project=PROJECT_ID
 
-    To create an instance instance-1 in my-group (in region europe-west4) in a
+    To create an instance instance-1 in NAME_ID (in region europe-west4) in a
     specific zone europe-west4-b, run:
 
-        $ gcloud compute instance-groups managed create-instance my-group \
+        $ gcloud compute instance-groups managed create-instance NAME_ID \
           --region=europe-west4 \
-          --instance=zones/europe-west4-b/instances/instance-1
+          --instance=zones/europe-west4-b/instances/instance-1 \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -246,13 +246,14 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined and the corrections listed in Notes are applied.
 
 ```bash
-gcloud compute instance-groups managed create-instance my-group \
+gcloud compute instance-groups managed create-instance NAME_ID \
     --region=europe-west4 \
     --instance=instance-1 \
-    --stateful-disk='device-name=foo,source=https://compute.googleapis.com/compute/alpha/projects/my-project/zones/europe-west4-a/disks/disk-1,mode=rw,auto-delete=on-permanent-instance-deletion' \
-    --stateful-metadata='my-key=my-value' \
+    --stateful-disk='device-name=foo,source=https://compute.googleapis.com/compute/alpha/projects/PROJECT_ID/zones/europe-west4-a/disks/disk-1,mode=rw,auto-delete=on-permanent-instance-deletion' \
+    --stateful-metadata='my-key=MY_KEY' \
     --stateful-internal-ip=address=192.168.0.10,auto-delete=on-permanent-instance-deletion \
-    --stateful-external-ip=address=/projects/example-project/regions/europe-west4/addresses/my-address,interface-name=nic1
+    --stateful-external-ip=address=/projects/PROJECT_ID/regions/europe-west4/addresses/ADDRESS_ID,interface-name=nic1 \
+    --project=PROJECT_ID
 ```
 
 ### gcloud beta compute instance-groups managed create-instance
@@ -297,12 +298,28 @@ SYNOPSIS
         [--region=REGION | --zone=ZONE] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute instance-groups managed create-instance` | `NAME` | POSITIONAL ARGUMENTS | Name of the managed instance group to create instance in. |
+| `gcloud compute instance-groups managed create-instance` | `--instance=INSTANCE` | REQUIRED FLAGS | Name of the new instance to create. |
+| `gcloud compute instance-groups managed create-instance` | `--stateful-disk=[auto-delete=AUTO-DELETE],[device-name=DEVICE-NAME],[mode=MODE],[source=SOURCE]` | OPTIONAL FLAGS | Disks considered stateful by the instance group. |
+| `gcloud compute instance-groups managed create-instance` | `--stateful-external-ip=[address=ADDRESS],[auto-delete=AUTO-DELETE],[interface-name=INTERFACE-NAME]` | OPTIONAL FLAGS | Managed instance groups preserve stateful IPs on VM autohealing, update, and recreate events. |
+| `gcloud compute instance-groups managed create-instance` | `--stateful-internal-ip=[address=ADDRESS],[auto-delete=AUTO-DELETE],[interface-name=INTERFACE-NAME]` | OPTIONAL FLAGS | Managed instance groups preserve stateful IPs on VM autohealing, update, and recreate events. |
+| `gcloud compute instance-groups managed create-instance` | `--stateful-metadata=KEY=VALUE,[KEY=VALUE,...]` | OPTIONAL FLAGS | Additional metadata to be made available to the guest operating system in addition to the metadata defined in the instance template. |
+| `gcloud compute instance-groups managed create-instance` | `--region=REGION` | OPTIONAL FLAGS | Region of the managed instance group to create instance in. |
+| `gcloud compute instance-groups managed create-instance` | `--zone=ZONE` | OPTIONAL FLAGS | Zone of the managed instance group. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create-instance` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is), including the values of keys such as `name` and `network` in `--stateful-metadata=key=value,...` are written as placeholders (`ADDRESS_ID`, `MY_KEY`, `NAME_ID`, `PROJECT_ID`), also in their descriptions.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the disk URL in `--stateful-disk` uses `zones/europe-west4`, which is a region, not a zone; the runnable form uses `zones/europe-west4-a` (use the zone of the disk, which must be in the group's region `europe-west4`).
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the disk URL in `--stateful-disk` uses `zones/europe-west4`, which is a region, not a zone; the runnable form uses `zones/europe-west4-a` (use the zone of the disk, which must be in the group's region `europe-west4`).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/instance-groups/managed/create-instance (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
