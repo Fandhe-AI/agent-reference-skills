@@ -487,8 +487,51 @@ SYNOPSIS
           | --source-disk-zone=SOURCE_DISK_ZONE] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute disks create` | `DISK_NAME [DISK_NAME ...]` | POSITIONAL ARGUMENTS | Names of the disks to create. |
+| `gcloud compute disks create` | `--access-mode=ACCESS_MODE` | FLAGS | Specifies how VMs attached to the disk can access the data on the disk. |
+| `gcloud compute disks create` | `--architecture=ARCHITECTURE` | FLAGS | Specifies the architecture or processor type that this disk can support. |
+| `gcloud compute disks create` | `--confidential-compute` | FLAGS | Creates the disk with confidential compute mode enabled. |
+| `gcloud compute disks create` | `--csek-key-file=FILE` | FLAGS | (DEPRECATED) Path to a Customer-Supplied Encryption Key (CSEK) key file that maps Compute Engine resources to user managed keys to be used when creating, mounting, or taking snapshots of disks. |
+| `gcloud compute disks create` | `--description=DESCRIPTION` | FLAGS | An optional, textual description for the disks being created. |
+| `gcloud compute disks create` | `--guest-os-features=[GUEST_OS_FEATURE,...]` | FLAGS | Enables one or more features for VM instances that use the image for their boot disks. |
+| `gcloud compute disks create` | `--labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud compute disks create` | `--licenses=[LICENSE,...]` | FLAGS | A list of URIs to license resources. |
+| `gcloud compute disks create` | `--primary-disk-project=PRIMARY_DISK_PROJECT` | FLAGS | Project of the primary disk for asynchronous replication. |
+| `gcloud compute disks create` | `--provisioned-iops=PROVISIONED_IOPS` | FLAGS | Provisioned IOPS of disk to create. |
+| `gcloud compute disks create` | `--provisioned-throughput=PROVISIONED_THROUGHPUT` | FLAGS | Provisioned throughput of disk to create. |
+| `gcloud compute disks create` | `--replica-zones=ZONE,ZONE` | FLAGS | A comma-separated list of exactly 2 zones that a regional disk will be replicated to. |
+| `gcloud compute disks create` | `--require-csek-key-create` | FLAGS | (DEPRECATED) Refuse to create resources not protected by a user managed key in the key file when --csek-key-file is given. |
+| `gcloud compute disks create` | `--resource-manager-tags=[KEY=VALUE,...]` | FLAGS | A comma-separated list of Resource Manager tags to apply to the disk. |
+| `gcloud compute disks create` | `--resource-policies=[RESOURCE_POLICY,...]` | FLAGS | A list of resource policy names to be added to the disk. |
+| `gcloud compute disks create` | `--size=SIZE` | FLAGS | Size of the disks. |
+| `gcloud compute disks create` | `--storage-pool=STORAGE_POOL` | FLAGS | Specifies the URI of the storage pool in which the disk is created. |
+| `gcloud compute disks create` | `--type=TYPE` | FLAGS | Specifies the type of disk to create. |
+| `gcloud compute disks create` | `--image-family-scope=IMAGE_FAMILY_SCOPE` | FLAGS | Sets the scope for the --image-family flag. |
+| `gcloud compute disks create` | `--image-project=IMAGE_PROJECT` | FLAGS | The Google Cloud project against which all image and image family references will be resolved. |
+| `gcloud compute disks create` | `--image=IMAGE` | FLAGS | An image to apply to the disks being created. |
+| `gcloud compute disks create` | `--image-family=IMAGE_FAMILY` | FLAGS | The image family for the operating system that the boot disk will be initialized with. |
+| `gcloud compute disks create` | `--primary-disk=PRIMARY_DISK` | FLAGS | Primary disk for asynchronous replication. |
+| `gcloud compute disks create` | `--source-disk=SOURCE_DISK` | FLAGS | Source disk used to create the disk(s). |
+| `gcloud compute disks create` | `--source-instant-snapshot=SOURCE_INSTANT_SNAPSHOT` | FLAGS | Name of the source instant snapshot used to create the disks. |
+| `gcloud compute disks create` | `--source-snapshot=SOURCE_SNAPSHOT` | FLAGS | Source snapshot used to create the disks. |
+| `gcloud compute disks create` | `--kms-key=KMS_KEY` | FLAGS | ID of the key or fully qualified identifier for the key. |
+| `gcloud compute disks create` | `--kms-keyring=KMS_KEYRING` | FLAGS | The KMS keyring of the key. |
+| `gcloud compute disks create` | `--kms-location=KMS_LOCATION` | FLAGS | The Google Cloud location for the key. |
+| `gcloud compute disks create` | `--kms-project=KMS_PROJECT` | FLAGS | The Google Cloud project for the key. |
+| `gcloud compute disks create` | `--primary-disk-region=PRIMARY_DISK_REGION` | FLAGS | Region of the primary disk for asynchronous replication. |
+| `gcloud compute disks create` | `--primary-disk-zone=PRIMARY_DISK_ZONE` | FLAGS | Zone of the primary disk for asynchronous replication. |
+| `gcloud compute disks create` | `--region=REGION` | FLAGS | Region of the disks to create. |
+| `gcloud compute disks create` | `--zone=ZONE` | FLAGS | Zone of the disks to create. |
+| `gcloud compute disks create` | `--source-disk-region=SOURCE_DISK_REGION` | FLAGS | Region of the source disk. |
+| `gcloud compute disks create` | `--source-disk-zone=SOURCE_DISK_ZONE` | FLAGS | Zone of the source disk. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute disks create --csek-key-file`: "The --csek-key-file flag is deprecated."; `gcloud compute disks create --require-csek-key-create`: "The --require-csek-key-create flag is deprecated. Enabled by default, use --no-require-csek-key-create to disable.".
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.

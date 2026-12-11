@@ -6,7 +6,7 @@ source: https://datalabeling.googleapis.com/$discovery/rest?version=v1beta1
 
 ## Signature / Usage
 
-Base URL: `https://datalabeling.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1beta1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://datalabeling.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1beta1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `datalabeling.projects.annotationSpecSets.create`
 
@@ -427,13 +427,13 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the data item to get, format: projects/{project_id}/datasets/{dataset_id}/dataItems/{data_item_id} Format for this method (from its `flatPath`): `projects/{projectsId}/datasets/{datasetsId}/annotatedDatasets/{annotatedDatasetsId}/dataItems/{dataItemsId}`. |
+| `name` | path | string | yes | Required. The name of the data item to get. Format for this method (from its `flatPath`): `projects/{projectsId}/datasets/{datasetsId}/annotatedDatasets/{annotatedDatasetsId}/dataItems/{dataItemsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `datalabeling.projects.datasets.annotatedDatasets.dataItems.list` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. Name of the dataset to list data items, format: projects/{project_id}/datasets/{dataset_id} Format for this method (from its `flatPath`): `projects/{projectsId}/datasets/{datasetsId}/annotatedDatasets/{annotatedDatasetsId}`. |
+| `parent` | path | string | yes | Required. Name of the dataset to list data items. Format for this method (from its `flatPath`): `projects/{projectsId}/datasets/{datasetsId}/annotatedDatasets/{annotatedDatasetsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `filter` | query | string | no | Optional. Filter is not supported at this moment. |
 | `pageSize` | query | integer (int32) | no | Optional. Requested page size. Server may return fewer results than requested. Default value is 100. |
 | `pageToken` | query | string | no | Optional. A token identifying a page of results for the server to return. Typically obtained by ListDataItemsResponse.next_page_token of the previous \[DataLabelingService.ListDataItems\] call. Return first page if empty. In the REST JSON response the field is `nextPageToken` (`GoogleCloudDatalabelingV1beta1ListDataItemsResponse`); pass its value as `pageToken`. |
@@ -442,13 +442,13 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Name of the annotated dataset to delete, format: projects/{project_id}/datasets/{dataset_id}/annotatedDatasets/ {annotated_dataset_id} Format for this method (from its `flatPath`): `projects/{projectsId}/datasets/{datasetsId}/annotatedDatasets/{annotatedDatasetsId}`. |
+| `name` | path | string | yes | Required. Name of the annotated dataset to delete, format: projects/{project_id}/datasets/{dataset_id}/annotatedDatasets/{annotated_dataset_id}. Format for this method (from its `flatPath`): `projects/{projectsId}/datasets/{datasetsId}/annotatedDatasets/{annotatedDatasetsId}`. |
 
 ### `datalabeling.projects.datasets.annotatedDatasets.examples.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Name of example, format: projects/{project_id}/datasets/{dataset_id}/annotatedDatasets/ {annotated_dataset_id}/examples/{example_id} Format for this method (from its `flatPath`): `projects/{projectsId}/datasets/{datasetsId}/annotatedDatasets/{annotatedDatasetsId}/examples/{examplesId}`. |
+| `name` | path | string | yes | Required. Name of example, format: projects/{project_id}/datasets/{dataset_id}/annotatedDatasets/{annotated_dataset_id}/examples/{example_id}. Format for this method (from its `flatPath`): `projects/{projectsId}/datasets/{datasetsId}/annotatedDatasets/{annotatedDatasetsId}/examples/{examplesId}`. |
 | `filter` | query | string | no | Optional. An expression for filtering Examples. Filter by annotation_spec.display_name is supported. Format "annotation_spec.display_name = {display_name}" |
 
 ### `datalabeling.projects.datasets.annotatedDatasets.examples.list` parameters
@@ -510,7 +510,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Name of the annotated dataset to get, format: projects/{project_id}/datasets/{dataset_id}/annotatedDatasets/ {annotated_dataset_id} Format for this method (from its `flatPath`): `projects/{projectsId}/datasets/{datasetsId}/annotatedDatasets/{annotatedDatasetsId}`. |
+| `name` | path | string | yes | Required. Name of the annotated dataset to get, format: projects/{project_id}/datasets/{dataset_id}/annotatedDatasets/{annotated_dataset_id}. Format for this method (from its `flatPath`): `projects/{projectsId}/datasets/{datasetsId}/annotatedDatasets/{annotatedDatasetsId}`. |
 
 ### `datalabeling.projects.datasets.annotatedDatasets.list` parameters
 
@@ -558,7 +558,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Name of the evaluation. Format: "projects/{project_id}/datasets/ {dataset_id}/evaluations/{evaluation_id}' Format for this method (from its `flatPath`): `projects/{projectsId}/datasets/{datasetsId}/evaluations/{evaluationsId}`. |
+| `name` | path | string | yes | Required. Name of the evaluation. Format: "projects/{project_id}/datasets/{dataset_id}/evaluations/{evaluation_id}" Format for this method (from its `flatPath`): `projects/{projectsId}/datasets/{datasetsId}/evaluations/{evaluationsId}`. |
 
 ### `datalabeling.projects.datasets.exportData` parameters
 
@@ -621,7 +621,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Name of the evaluation job. Format: "projects/{project_id} /evaluationJobs/{evaluation_job_id}" Format for this method (from its `flatPath`): `projects/{projectsId}/evaluationJobs/{evaluationJobsId}`. |
+| `name` | path | string | yes | Required. Name of the evaluation job. Format: "projects/{project_id}/evaluationJobs/{evaluation_job_id}" Format for this method (from its `flatPath`): `projects/{projectsId}/evaluationJobs/{evaluationJobsId}`. |
 
 ### `datalabeling.projects.evaluationJobs.list` parameters
 
@@ -713,7 +713,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | The standard list filter. |
 | `pageSize` | query | integer (int32) | no | The standard list page size. |
 | `pageToken` | query | string | no | The standard list page token. In the REST JSON response the field is `nextPageToken` (`GoogleLongrunningListOperationsResponse`); pass its value as `pageToken`. |
-| `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `name` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`.) |
+| `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`. The generic example `projects/example/locations/-` of the text is omitted because `name` on this route takes the form above; whether this route supports reading across collections is not documented, see Notes.) |
 
 ## Notes
 
@@ -723,6 +723,8 @@ Authorization: Bearer ACCESS_TOKEN
 - Path variables whose description starts with "Output only" are still required in the URL: they name the resource that the method acts on, so they are `yes` in the Required column: `name` in `datalabeling.projects.evaluationJobs.patch`. The Discovery document gives them the description of the resource field of the same name, and "Output only" applies to that field of the resource, not to the URL. In the parameter tables their description starts with "Required in the URL" in place of the leading "Output only".
 - Corrected from the Discovery document: the description of `name` in `datalabeling.projects.datasets.annotatedDatasets.dataItems.get` gives the resource name format `projects/{project_id}/datasets/{dataset_id}/dataItems/{data_item_id}`, but the path pattern of `name` is `^projects/[^/]+/datasets/[^/]+/annotatedDatasets/[^/]+/dataItems/[^/]+$`; a value must match the pattern to reach the route.
 - Corrected from the Discovery document: the description of `parent` in `datalabeling.projects.datasets.annotatedDatasets.dataItems.list` gives the resource name format `projects/{project_id}/datasets/{dataset_id}`, but the path pattern of `parent` is `^projects/[^/]+/datasets/[^/]+/annotatedDatasets/[^/]+$`; a value must match the pattern to reach the route.
+- Shortened from the Discovery document: the `returnPartialSuccess` description of the `operations.list` methods marked "The generic example `projects/example/locations/-` of the text is omitted" is the common `google.longrunning` text, which says "This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`." On those routes the example value does not match the method's `flatPath` (the form of `name` in the table), so it does not fit the route, and neither the Discovery document nor the official docs used here say whether these routes support reading across collections; leave `returnPartialSuccess` unset there unless the product documentation says otherwise (the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise").
+- Shortened from the Discovery document: the path variables marked "Shortened from the Discovery description, which gives the resource-name format of another route" have a description whose resource-name format is that of another route of the API; the table omits that format and shows the format from the method's `flatPath`, which is the route that the method's URL takes. The original descriptions are in the Discovery documents under Source.
 - Source: https://datalabeling.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
 
 ## Related

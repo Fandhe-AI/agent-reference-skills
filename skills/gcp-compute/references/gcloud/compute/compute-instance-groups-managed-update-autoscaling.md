@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute instance-groups managed update-autoscaling
 
+Adapted (not in the official docs): in this help text, the `update-autoscaling` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute instance-groups managed update-autoscaling - update
@@ -54,7 +56,8 @@ EXAMPLES
     To update an existing instance group:
 
         $ gcloud compute instance-groups managed update-autoscaling \
-          --mode=only-scale-out
+          --mode=only-scale-out \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -344,11 +347,38 @@ SYNOPSIS
           --schedule-time-zone=TIME_ZONE] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute instance-groups managed update-autoscaling` | `NAME` | POSITIONAL ARGUMENTS | Name of the managed instance group to operate on. |
+| `gcloud compute instance-groups managed update-autoscaling` | `--cpu-utilization-predictive-method=CPU_UTILIZATION_PREDICTIVE_METHOD` | FLAGS | Indicates whether to use a predictive algorithm when scaling based on CPU. |
+| `gcloud compute instance-groups managed update-autoscaling` | `--max-num-replicas=MAX_NUM_REPLICAS` | FLAGS | Maximum number of replicas Autoscaler can set. |
+| `gcloud compute instance-groups managed update-autoscaling` | `--min-num-replicas=MIN_NUM_REPLICAS` | FLAGS | Minimum number of replicas Autoscaler can set. |
+| `gcloud compute instance-groups managed update-autoscaling` | `--mode=MODE` | FLAGS | Set the mode of an autoscaler for a managed instance group. |
+| `gcloud compute instance-groups managed update-autoscaling` | `--stabilization-period=STABILIZATION_PERIOD` | FLAGS | The number of seconds that the autoscaler waits for load stabilization before making scale-in decisions. |
+| `gcloud compute instance-groups managed update-autoscaling` | `--clear-scale-in-control` | FLAGS | If specified, the scale-in-control field will be cleared. |
+| `gcloud compute instance-groups managed update-autoscaling` | `--scale-in-control=[max-scaled-in-replicas=MAX-SCALED-IN-REPLICAS],[max-scaled-in-replicas-percent=MAX-SCALED-IN-REPLICAS-PERCENT],[time-window=TIME-WINDOW]` | FLAGS | Configuration that allows slower scale in so that even if Autoscaler recommends an abrupt scale in of a managed instance group, it will be throttled as specified by the parameters. |
+| `gcloud compute instance-groups managed update-autoscaling` | `--disable-schedule=SCHEDULE_NAME` | FLAGS | Name of the scaling schedule to be disabled. |
+| `gcloud compute instance-groups managed update-autoscaling` | `--enable-schedule=SCHEDULE_NAME` | FLAGS | Name of the scaling schedule to be enabled. |
+| `gcloud compute instance-groups managed update-autoscaling` | `--remove-schedule=SCHEDULE_NAME` | FLAGS | Name of the scaling schedule to be removed. |
+| `gcloud compute instance-groups managed update-autoscaling` | `--set-schedule=SCHEDULE_NAME` | FLAGS | A unique name for the scaling schedule to be configured. |
+| `gcloud compute instance-groups managed update-autoscaling` | `--update-schedule=SCHEDULE_NAME` | FLAGS | Name of the scaling schedule to be updated. |
+| `gcloud compute instance-groups managed update-autoscaling` | `--region=REGION` | FLAGS | Region of the managed instance group to operate on. |
+| `gcloud compute instance-groups managed update-autoscaling` | `--zone=ZONE` | FLAGS | Zone of the managed instance group to operate on. |
+| `gcloud compute instance-groups managed update-autoscaling` | `--schedule-cron=CRON_EXPRESSION` | FLAGS | Start time of the scaling schedule in cron format. |
+| `gcloud compute instance-groups managed update-autoscaling` | `--schedule-description=DESCRIPTION` | FLAGS | A verbose description of the scaling schedule. |
+| `gcloud compute instance-groups managed update-autoscaling` | `--schedule-duration-sec=DURATION` | FLAGS | How long should the scaling schedule be active, measured in seconds. |
+| `gcloud compute instance-groups managed update-autoscaling` | `--schedule-min-required-replicas=MIN_REQUIRED_REPLICAS` | FLAGS | How many VMs the autoscaler should provision for the duration of this scaling schedule. |
+| `gcloud compute instance-groups managed update-autoscaling` | `--schedule-time-zone=TIME_ZONE` | FLAGS | Name of the timezone that the scaling schedule's start time is in. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update-autoscaling` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute instance-groups managed update-autoscaling --mode only-up`: "Value only-up is deprecated. Use --mode only-scale-out instead.".
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/instance-groups/managed/update-autoscaling (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

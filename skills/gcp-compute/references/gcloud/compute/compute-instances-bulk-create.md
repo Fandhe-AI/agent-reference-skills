@@ -1465,8 +1465,110 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute instances bulk create` | `--name-pattern=NAME_PATTERN` | REQUIRED FLAGS | Name pattern for generating instance names. |
+| `gcloud compute instances bulk create` | `--predefined-names=[INSTANCE_NAME,...]` | REQUIRED FLAGS | List of predefined names for the Compute Engine virtual machines being created. |
+| `gcloud compute instances bulk create` | `--region=REGION` | REQUIRED FLAGS | Region in which to create the Compute Engine virtual machines. |
+| `gcloud compute instances bulk create` | `--zone=ZONE` | REQUIRED FLAGS | Zone in which to create the Compute Engine virtual machines. |
+| `gcloud compute instances bulk create` | `--accelerator=[count=COUNT],[type=TYPE]` | OPTIONAL FLAGS | Attaches accelerators (e.g. GPUs) to the instances. |
+| `gcloud compute instances bulk create` | `--no-address` | OPTIONAL FLAGS | If provided, the instances are not assigned external IP addresses. |
+| `gcloud compute instances bulk create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud compute instances bulk create` | `--boot-disk-auto-delete` | OPTIONAL FLAGS | Automatically delete boot disks when their instances are deleted. |
+| `gcloud compute instances bulk create` | `--boot-disk-device-name=BOOT_DISK_DEVICE_NAME` | OPTIONAL FLAGS | The name the guest operating system will see for the boot disk. |
+| `gcloud compute instances bulk create` | `--boot-disk-interface=BOOT_DISK_INTERFACE` | OPTIONAL FLAGS | Indicates the interface to use for the boot disk. |
+| `gcloud compute instances bulk create` | `--boot-disk-provisioned-iops=BOOT_DISK_PROVISIONED_IOPS` | OPTIONAL FLAGS | Indicates how many IOPS to provision for the disk. |
+| `gcloud compute instances bulk create` | `--boot-disk-provisioned-throughput=BOOT_DISK_PROVISIONED_THROUGHPUT` | OPTIONAL FLAGS | Indicates how much throughput to provision for the disk. |
+| `gcloud compute instances bulk create` | `--boot-disk-size=BOOT_DISK_SIZE` | OPTIONAL FLAGS | The size of the boot disk. |
+| `gcloud compute instances bulk create` | `--boot-disk-type=BOOT_DISK_TYPE` | OPTIONAL FLAGS | The type of the boot disk. |
+| `gcloud compute instances bulk create` | `--can-ip-forward` | OPTIONAL FLAGS | If provided, allows the instances to send and receive packets with non-matching destination or source IP addresses. |
+| `gcloud compute instances bulk create` | `--count=COUNT` | OPTIONAL FLAGS | Number of Compute Engine virtual machines to create. |
+| `gcloud compute instances bulk create` | `--create-disk=[PROPERTY=VALUE,...]` | OPTIONAL FLAGS | Creates and attaches persistent disks to the instances. |
+| `gcloud compute instances bulk create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Specifies a textual description of the instances. |
+| `gcloud compute instances bulk create` | `--discard-local-ssds-at-termination-timestamp=DISCARD_LOCAL_SSDS_AT_TERMINATION_TIMESTAMP` | OPTIONAL FLAGS | Required to be set to true and only allowed for VMs that have one or more local SSDs, use --instance-termination-action=STOP, and use either --max-run-duration or --termination-time. |
+| `gcloud compute instances bulk create` | `--disk=[boot=BOOT],[device-name=DEVICE-NAME],[name=NAME],[scope=SCOPE]` | OPTIONAL FLAGS | Attaches persistent disks to the instances. |
+| `gcloud compute instances bulk create` | `--[no-]enable-nested-virtualization` | OPTIONAL FLAGS | If set to true, enables nested virtualization for the instance. |
+| `gcloud compute instances bulk create` | `--[no-]enable-uefi-networking` | OPTIONAL FLAGS | If set to true, enables UEFI networking for the instance creation. |
+| `gcloud compute instances bulk create` | `--erase-windows-vss-signature` | OPTIONAL FLAGS | Specifies whether the disk restored from source snapshots or source machine image should erase Windows specific VSS signature. |
+| `gcloud compute instances bulk create` | `--[no-]expose-host-topology` | OPTIONAL FLAGS | If true, exposes the hashed physical host ID in the VM's ResourceStatus. |
+| `gcloud compute instances bulk create` | `--graceful-shutdown` | OPTIONAL FLAGS | Enables graceful shutdown for the instance. |
+| `gcloud compute instances bulk create` | `--graceful-shutdown-max-duration=GRACEFUL_SHUTDOWN_MAX_DURATION` | OPTIONAL FLAGS | Specifies the maximum time for the graceful shutdown. |
+| `gcloud compute instances bulk create` | `--host-error-timeout-seconds=HOST_ERROR_TIMEOUT_SECONDS` | OPTIONAL FLAGS | The timeout in seconds for host error detection. |
+| `gcloud compute instances bulk create` | `--identity=IDENTITY` | OPTIONAL FLAGS | The workload identity to use for the instance. |
+| `gcloud compute instances bulk create` | `--[no-]identity-certificate` | OPTIONAL FLAGS | Enables or disables managed workload identity certificates on a VM. |
+| `gcloud compute instances bulk create` | `--identity-type=IDENTITY_TYPE` | OPTIONAL FLAGS | Configures the identity type to use for the instance. |
+| `gcloud compute instances bulk create` | `--instance-termination-action=INSTANCE_TERMINATION_ACTION` | OPTIONAL FLAGS | Specifies the termination action that will be taken upon VM preemption (--provisioning-model=SPOT) or automatic instance termination (--max-run-duration or --termination-time). |
+| `gcloud compute instances bulk create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud compute instances bulk create` | `--local-ssd=[device-name=DEVICE-NAME],[interface=INTERFACE],[size=SIZE]` | OPTIONAL FLAGS | Attaches a local SSD to the instances. |
+| `gcloud compute instances bulk create` | `--local-ssd-recovery-timeout=LOCAL_SSD_RECOVERY_TIMEOUT` | OPTIONAL FLAGS | Specifies the maximum amount of time a Local Ssd Vm should wait while recovery of the Local Ssd state is attempted. |
+| `gcloud compute instances bulk create` | `--location-policy=[ZONE=POLICY,...]` | OPTIONAL FLAGS | Policy for which zones to include or exclude during bulk instance creation within a region. |
+| `gcloud compute instances bulk create` | `--machine-type=MACHINE_TYPE` | OPTIONAL FLAGS | Specifies the machine type used for the instances. |
+| `gcloud compute instances bulk create` | `--max-count-per-zone=[ZONE=MAX_COUNT_PER_ZONE,...]` | OPTIONAL FLAGS | Maximum number of instances per zone specified as key-value pairs. |
+| `gcloud compute instances bulk create` | `--max-run-duration=MAX_RUN_DURATION` | OPTIONAL FLAGS | Limits how long this VM instance can run, specified as a duration relative to the last time when the VM began running. |
+| `gcloud compute instances bulk create` | `--metadata=KEY=VALUE,[KEY=VALUE,...]` | OPTIONAL FLAGS | Metadata to be made available to the guest operating system running on the instances. |
+| `gcloud compute instances bulk create` | `--metadata-from-file=KEY=LOCAL_FILE_PATH,[...]` | OPTIONAL FLAGS | Same as --metadata except that the value for the entry will be read from a local file. |
+| `gcloud compute instances bulk create` | `--min-count=MIN_COUNT` | OPTIONAL FLAGS | The minimum number of Compute Engine virtual machines that must be successfully created for the operation to be considered a success. |
+| `gcloud compute instances bulk create` | `--min-cpu-platform=PLATFORM` | OPTIONAL FLAGS | When specified, the VM will be scheduled on host with specified CPU architecture or a newer one. |
+| `gcloud compute instances bulk create` | `--min-node-cpu=MIN_NODE_CPU` | OPTIONAL FLAGS | Minimum number of virtual CPUs this instance will consume when running on a sole-tenant node. |
+| `gcloud compute instances bulk create` | `--network=NETWORK` | OPTIONAL FLAGS | Specifies the network that the VM instances are a part of. |
+| `gcloud compute instances bulk create` | `--network-interface=[PROPERTY=VALUE,...]` | OPTIONAL FLAGS | Adds a network interface to the instance. |
+| `gcloud compute instances bulk create` | `--network-performance-configs=[PROPERTY=VALUE,...]` | OPTIONAL FLAGS | Configures network performance settings for the instance. |
+| `gcloud compute instances bulk create` | `--network-tier=NETWORK_TIER` | OPTIONAL FLAGS | Specifies the network tier that will be used to configure the instance. |
+| `gcloud compute instances bulk create` | `--performance-monitoring-unit=PERFORMANCE_MONITORING_UNIT` | OPTIONAL FLAGS | The type of performance monitoring counters (PMCs) to enable in the instance. |
+| `gcloud compute instances bulk create` | `--post-key-revocation-action-type=POLICY` | OPTIONAL FLAGS | Specifies the behavior of the instance when the KMS key of one of its attached disks is revoked. |
+| `gcloud compute instances bulk create` | `--preemptible` | OPTIONAL FLAGS | If provided, instances will be preemptible and time-limited. |
+| `gcloud compute instances bulk create` | `--preemption-notice-duration=PREEMPTION_NOTICE_DURATION` | OPTIONAL FLAGS | Only allowed with --provisioning-model=SPOT. |
+| `gcloud compute instances bulk create` | `--provisioning-model=PROVISIONING_MODEL` | OPTIONAL FLAGS | Specifies the provisioning model for your VM instances. |
+| `gcloud compute instances bulk create` | `--resource-manager-tags=[KEY=VALUE,...]` | OPTIONAL FLAGS | Specifies a list of resource manager tags to apply to the instance. |
+| `gcloud compute instances bulk create` | `--resource-policies=[RESOURCE_POLICY,...]` | OPTIONAL FLAGS | A list of resource policy names to be added to the instance. |
+| `gcloud compute instances bulk create` | `--restart-on-failure` | OPTIONAL FLAGS | The instances will be restarted if they are terminated by Compute Engine. |
+| `gcloud compute instances bulk create` | `--shielded-integrity-monitoring` | OPTIONAL FLAGS | Enables monitoring and attestation of the boot integrity of the instance. |
+| `gcloud compute instances bulk create` | `--shielded-secure-boot` | OPTIONAL FLAGS | The instance boots with secure boot enabled. |
+| `gcloud compute instances bulk create` | `--shielded-vtpm` | OPTIONAL FLAGS | The instance boots with the TPM (Trusted Platform Module) enabled. |
+| `gcloud compute instances bulk create` | `--[no-]skip-guest-os-shutdown` | OPTIONAL FLAGS | If enabled, then, when the instance is stopped or deleted, the instance is immediately stopped without giving time to the guest OS to cleanly shut down. |
+| `gcloud compute instances bulk create` | `--source-instance-template=SOURCE_INSTANCE_TEMPLATE` | OPTIONAL FLAGS | The name of the instance template that the instance will be created from. |
+| `gcloud compute instances bulk create` | `--stack-type=STACK_TYPE` | OPTIONAL FLAGS | Specifies whether IPv6 is enabled on the default network interface. |
+| `gcloud compute instances bulk create` | `--subnet=SUBNET` | OPTIONAL FLAGS | Specifies the subnet that the VM instances are a part of. |
+| `gcloud compute instances bulk create` | `--svsm-config=[PROPERTY=VALUE,...]` | OPTIONAL FLAGS | Secure VM Service Module (SVSM) is supported on AMD Secure Nested Paging (SEV-SNP) VMs for additional security. |
+| `gcloud compute instances bulk create` | `--tags=TAG,[TAG,...]` | OPTIONAL FLAGS | Specifies a list of tags to apply to the instance. |
+| `gcloud compute instances bulk create` | `--target-distribution-shape=SHAPE` | OPTIONAL FLAGS | Specifies whether and how to distribute VMs across multiple zones in a region or to enforce placement of VMs in a single zone. |
+| `gcloud compute instances bulk create` | `--termination-time=TERMINATION_TIME` | OPTIONAL FLAGS | Limits how long this VM instance can run, specified as a time. |
+| `gcloud compute instances bulk create` | `--threads-per-core=THREADS_PER_CORE` | OPTIONAL FLAGS | The number of visible threads per physical core. |
+| `gcloud compute instances bulk create` | `--turbo-mode=TURBO_MODE` | OPTIONAL FLAGS | Turbo mode to use for the instance. |
+| `gcloud compute instances bulk create` | `--visible-core-count=VISIBLE_CORE_COUNT` | OPTIONAL FLAGS | The number of physical cores to expose to the instance's guest operating system. |
+| `gcloud compute instances bulk create` | `--boot-disk-kms-key=BOOT_DISK_KMS_KEY` | OPTIONAL FLAGS | ID of the key or fully qualified identifier for the key. |
+| `gcloud compute instances bulk create` | `--boot-disk-kms-keyring=BOOT_DISK_KMS_KEYRING` | OPTIONAL FLAGS | The KMS keyring of the key. |
+| `gcloud compute instances bulk create` | `--boot-disk-kms-location=BOOT_DISK_KMS_LOCATION` | OPTIONAL FLAGS | The Google Cloud location for the key. |
+| `gcloud compute instances bulk create` | `--boot-disk-kms-project=BOOT_DISK_KMS_PROJECT` | OPTIONAL FLAGS | The Google Cloud project for the key. |
+| `gcloud compute instances bulk create` | `--confidential-compute` | OPTIONAL FLAGS | (DEPRECATED) The instance boots with Confidential Computing enabled. |
+| `gcloud compute instances bulk create` | `--confidential-compute-type=CONFIDENTIAL_COMPUTE_TYPE` | OPTIONAL FLAGS | The instance boots with Confidential Computing enabled. |
+| `gcloud compute instances bulk create` | `--custom-cpu=CUSTOM_CPU` | OPTIONAL FLAGS | A whole number value specifying the number of cores that are needed in the custom machine type. |
+| `gcloud compute instances bulk create` | `--custom-memory=CUSTOM_MEMORY` | OPTIONAL FLAGS | A whole number value indicating how much memory is desired in the custom machine type. |
+| `gcloud compute instances bulk create` | `--custom-extensions` | OPTIONAL FLAGS | Use the extended custom machine type. |
+| `gcloud compute instances bulk create` | `--custom-vm-type=CUSTOM_VM_TYPE` | OPTIONAL FLAGS | Specifies a custom machine type. |
+| `gcloud compute instances bulk create` | `--image-project=IMAGE_PROJECT` | OPTIONAL FLAGS | The Google Cloud project against which all image and image family references will be resolved. |
+| `gcloud compute instances bulk create` | `--image=IMAGE` | OPTIONAL FLAGS | Specifies the boot image for the instances. |
+| `gcloud compute instances bulk create` | `--image-family=IMAGE_FAMILY` | OPTIONAL FLAGS | The image family for the operating system that the boot disk will be initialized with. |
+| `gcloud compute instances bulk create` | `--source-snapshot=SOURCE_SNAPSHOT` | OPTIONAL FLAGS | The name of the source disk snapshot that the instance boot disk will be created from. |
+| `gcloud compute instances bulk create` | `--instance-flexibility-policy=[INSTANCE_FLEXIBILITY_POLICY,...]` | OPTIONAL FLAGS | Instance flexibility configuration containing the named selections of machine types with optional ranks. |
+| `gcloud compute instances bulk create` | `--instance-selection=name=NAME,machine-type=MACHINE_TYPE[,machine-type=MACHINE_TYPE...][,rank=RANK][,min-cpu-platform=MIN_CPU_PLATFORM]` | OPTIONAL FLAGS | Named selection of machine types with optional rank. |
+| `gcloud compute instances bulk create` | `--instance-selection-machine-types=[MACHINE_TYPE,...]` | OPTIONAL FLAGS | A single selection of machine types. |
+| `gcloud compute instances bulk create` | `--maintenance-policy=MAINTENANCE_POLICY` | OPTIONAL FLAGS | (DEPRECATED) Specifies the behavior of the VMs when their host machines undergo maintenance. |
+| `gcloud compute instances bulk create` | `--on-host-maintenance=MAINTENANCE_POLICY` | OPTIONAL FLAGS | Specifies the behavior of the VMs when their host machines undergo maintenance. |
+| `gcloud compute instances bulk create` | `--public-dns` | OPTIONAL FLAGS | Assigns a public DNS name to the instance. |
+| `gcloud compute instances bulk create` | `--no-public-dns` | OPTIONAL FLAGS | If provided, the instance will not be assigned a public DNS name. |
+| `gcloud compute instances bulk create` | `--reservation=RESERVATION` | OPTIONAL FLAGS | The name of the reservation, required when --reservation-affinity=specific. |
+| `gcloud compute instances bulk create` | `--reservation-affinity=RESERVATION_AFFINITY` | OPTIONAL FLAGS | The type of reservation for the instance. Default: "any". |
+| `gcloud compute instances bulk create` | `--scopes=[SCOPE,...]` | OPTIONAL FLAGS | If not provided, the instance will be assigned the default scopes, described below. |
+| `gcloud compute instances bulk create` | `--no-scopes` | OPTIONAL FLAGS | Create instance without scopes |
+| `gcloud compute instances bulk create` | `--service-account=SERVICE_ACCOUNT` | OPTIONAL FLAGS | A service account is an identity attached to the instance. |
+| `gcloud compute instances bulk create` | `--no-service-account` | OPTIONAL FLAGS | Create instance without service account |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute instances bulk create --confidential-compute`: "The --confidential-compute flag will soon be deprecated. Please use --confidential-compute-type=SEV instead"; `gcloud compute instances bulk create --maintenance-policy`: "The --maintenance-policy flag is now deprecated. Please use --on-host-maintenance instead."; `gcloud compute instances bulk create --scopes`: "DEPRECATION WARNING: https://www.googleapis.com/auth/sqlservice account scope and sql alias do not provide SQL instance management capabilities and have been deprecated. Please, use https://www.googleapis.com/auth/sqlservice.admin or sql-admin to manage your Google SQL Service instances.".

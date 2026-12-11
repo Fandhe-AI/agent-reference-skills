@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud network-connectivity spokes linked-router-appliances create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`HUB_ID`, `SPOKE_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud network-connectivity spokes linked-router-appliances create - create
@@ -36,15 +38,11 @@ EXAMPLES
     router appliance instances, run:
 
         $ gcloud network-connectivity spokes linked-router-appliances \
-            create my-spoke \
-            --hub="https://www.googleapis.com/networkconnectivity/v1/project\
-        s/my-project/locations/global/hubs/my-hub" --region=us-central1 \
-            --router-appliance=instance=https://www.googleapis.com/compute/\
-        v1/projects/my-project/zones/us-central1-a/instances/vm1,\
-        ip=10.10.0.1 \
-            --router-appliance=instance=https://www.googleapis.com/compute/\
-        v1/projects/my-project/zones/us-central1-a/instances/vm2,\
-        ip=10.10.0.2 --site-to-site-data-transfer
+            create SPOKE_ID \
+            --hub="https://www.googleapis.com/networkconnectivity/v1/projects/PROJECT_ID/locations/global/hubs/HUB_ID" --region=us-central1 \
+            --router-appliance=instance=https://www.googleapis.com/compute/v1/projects/PROJECT_ID/zones/us-central1-a/instances/vm1,ip=10.10.0.1 \
+            --router-appliance=instance=https://www.googleapis.com/compute/v1/projects/PROJECT_ID/zones/us-central1-a/instances/vm2,ip=10.10.0.2 --site-to-site-data-transfer \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Spoke resource - Name of the spoke to be created. The arguments in this
@@ -156,18 +154,9 @@ NOTES
             create
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud network-connectivity spokes linked-router-appliances create my-spoke \
-    --hub="https://www.googleapis.com/networkconnectivity/v1/projects/my-project/locations/global/hubs/my-hub" \
-    --region=us-central1 \
-    --router-appliance=instance=https://www.googleapis.com/compute/v1/projects/my-project/zones/us-central1-a/instances/vm1,ip=10.10.0.1 \
-    --router-appliance=instance=https://www.googleapis.com/compute/v1/projects/my-project/zones/us-central1-a/instances/vm2,ip=10.10.0.2 \
-    --site-to-site-data-transfer
-```
-
 ### gcloud network-connectivity spokes linked-router-appliances update
+
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SPOKE_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -189,23 +178,21 @@ DESCRIPTION
     Update the details of a Router appliance spoke.
 
 EXAMPLES
-    To update the description of a Router appliance spoke named my-spoke, run:
+    To update the description of a Router appliance spoke named SPOKE_ID, run:
 
         $ gcloud network-connectivity spokes linked-router-appliances \
-            update my-spoke --region=us-central1 \
-            --description="new spoke description"
+            update SPOKE_ID --region=us-central1 \
+            --description="new spoke description" \
+            --project=PROJECT_ID
 
     To replace the router appliance instances linked to a spoke with two new
     instances, run:
 
         $ gcloud network-connectivity spokes linked-router-appliances \
-            update my-spoke --region=us-central1 \
-            --router-appliance=instance=https://www.googleapis.com/compute/\
-        v1/projects/my-project/zones/us-central1-a/instances/vm1,\
-        ip=10.10.0.1 \
-            --router-appliance=instance=https://www.googleapis.com/compute/\
-        v1/projects/my-project/zones/us-central1-a/instances/vm2,\
-        ip=10.10.0.2
+            update SPOKE_ID --region=us-central1 \
+            --router-appliance=instance=https://www.googleapis.com/compute/v1/projects/PROJECT_ID/zones/us-central1-a/instances/vm1,ip=10.10.0.1 \
+            --router-appliance=instance=https://www.googleapis.com/compute/v1/projects/PROJECT_ID/zones/us-central1-a/instances/vm2,ip=10.10.0.2 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Spoke resource - Name of the spoke to update. The arguments in this group
@@ -326,15 +313,6 @@ NOTES
             update
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud network-connectivity spokes linked-router-appliances update my-spoke \
-    --region=us-central1 \
-    --router-appliance=instance=https://www.googleapis.com/compute/v1/projects/my-project/zones/us-central1-a/instances/vm1,ip=10.10.0.1 \
-    --router-appliance=instance=https://www.googleapis.com/compute/v1/projects/my-project/zones/us-central1-a/instances/vm2,ip=10.10.0.2
-```
-
 ### gcloud beta network-connectivity spokes linked-router-appliances create
 
 ```text
@@ -374,11 +352,43 @@ SYNOPSIS
         [--clear-labels | --remove-labels=[KEY,...]] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud network-connectivity spokes linked-router-appliances create` | `SPOKE` | POSITIONAL ARGUMENTS | ID of the spoke or fully qualified identifier for the spoke. |
+| `gcloud network-connectivity spokes linked-router-appliances create` | `--region=REGION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud network-connectivity spokes linked-router-appliances create` | `--hub=HUB` | REQUIRED FLAGS | Hub that the spoke will attach to. |
+| `gcloud network-connectivity spokes linked-router-appliances create` | `--router-appliance=[instance=INSTANCE],[ip=IP]` | REQUIRED FLAGS | Router appliance instance(s) that the spoke provides connectivity to. |
+| `gcloud network-connectivity spokes linked-router-appliances create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-connectivity spokes linked-router-appliances create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Description of the spoke to create. |
+| `gcloud network-connectivity spokes linked-router-appliances create` | `--exclude-export-ranges=[EXCLUDE_EXPORT_RANGES,...]` | OPTIONAL FLAGS | Dynamic routes overlapped/encompassed by exclude export ranges are excluded during export to hub. |
+| `gcloud network-connectivity spokes linked-router-appliances create` | `--exclude-import-ranges=[EXCLUDE_IMPORT_RANGES,...]` | OPTIONAL FLAGS | Hub routes overlapped/encompassed by exclude import ranges are excluded during import from hub. |
+| `gcloud network-connectivity spokes linked-router-appliances create` | `--group=GROUP` | OPTIONAL FLAGS | The group that the spoke will be added to. |
+| `gcloud network-connectivity spokes linked-router-appliances create` | `--include-export-ranges=[INCLUDE_EXPORT_RANGES,...]` | OPTIONAL FLAGS | Dynamic routes fully encompassed by include export ranges are included during export to hub. |
+| `gcloud network-connectivity spokes linked-router-appliances create` | `--include-import-ranges=[INCLUDE_IMPORT_RANGES,...]` | OPTIONAL FLAGS | Hub routes fully encompassed by include import ranges are included during import from hub. |
+| `gcloud network-connectivity spokes linked-router-appliances create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud network-connectivity spokes linked-router-appliances create` | `--site-to-site-data-transfer` | OPTIONAL FLAGS | Whether to enable site-to-site data transfer for this spoke. |
+| `gcloud network-connectivity spokes linked-router-appliances update` | `SPOKE` | POSITIONAL ARGUMENTS | ID of the spoke or fully qualified identifier for the spoke. |
+| `gcloud network-connectivity spokes linked-router-appliances update` | `--region=REGION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud network-connectivity spokes linked-router-appliances update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-connectivity spokes linked-router-appliances update` | `--description=DESCRIPTION` | FLAGS | New description of the spoke. |
+| `gcloud network-connectivity spokes linked-router-appliances update` | `--exclude-export-ranges=[EXCLUDE_EXPORT_RANGES,...]` | FLAGS | Dynamic routes overlapped/encompassed by exclude export ranges are excluded during export to hub. |
+| `gcloud network-connectivity spokes linked-router-appliances update` | `--exclude-import-ranges=[EXCLUDE_IMPORT_RANGES,...]` | FLAGS | Hub routes overlapped/encompassed by exclude import ranges are excluded during import from hub. |
+| `gcloud network-connectivity spokes linked-router-appliances update` | `--include-export-ranges=[INCLUDE_EXPORT_RANGES,...]` | FLAGS | Dynamic routes fully encompassed by include export ranges are included during export to hub. |
+| `gcloud network-connectivity spokes linked-router-appliances update` | `--include-import-ranges=[INCLUDE_IMPORT_RANGES,...]` | FLAGS | Hub routes fully encompassed by include import ranges are included during import from hub. |
+| `gcloud network-connectivity spokes linked-router-appliances update` | `--router-appliance=[instance=INSTANCE],[ip=IP]` | FLAGS | Router appliance instance(s) with which to replace the set of instances already linked to this spoke. |
+| `gcloud network-connectivity spokes linked-router-appliances update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud network-connectivity spokes linked-router-appliances update` | `--clear-labels` | FLAGS | Remove all labels. |
+| `gcloud network-connectivity spokes linked-router-appliances update` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`HUB_ID`, `PROJECT_ID`, `SPOKE_ID`), also in their descriptions.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/network-connectivity/spokes/linked-router-appliances (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

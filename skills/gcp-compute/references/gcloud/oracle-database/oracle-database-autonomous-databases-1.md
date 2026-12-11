@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud oracle-database autonomous-databases create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ODB_NETWORK_ID`, `ODB_SUBNET_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database autonomous-databases create - create a new
@@ -55,21 +57,20 @@ EXAMPLES
             --properties-db-version=19c \
             --properties-license-type=LICENSE_INCLUDED \
             --properties-db-workload=DW \
-            --odb-network=projects/network-project/locations/us-east4/\
-        odbNetworks/my-odbnetwork \
-            --odb-subnet=projects/network-project/locations/us-east4/\
-        odbNetworks/my-odbnetwork/odbSubnets/my-odbsubnet
+            --odb-network=projects/PROJECT_ID/locations/us-east4/odbNetworks/ODB_NETWORK_ID \
+            --odb-subnet=projects/PROJECT_ID/locations/us-east4/odbNetworks/ODB_NETWORK_ID/odbSubnets/ODB_SUBNET_ID \
+            --project=PROJECT_ID
 
     Network and CIDR based configuration:
 
         $ gcloud oracle-database autonomous-databases create my-instance \
             --location=us-east4 --display-name="my instance" \
-            --network=projects/my-project/locations/global/networks/\
-        default --cidr=12.2.0.0/24 --location=us-east4 --database=testadb \
+            --network=projects/PROJECT_ID/locations/global/networks/default --cidr=12.2.0.0/24 --location=us-east4 --database=testadb \
             --admin-password=123Abpassdord --properties-compute-count=2 \
             --properties-db-version=19c \
             --properties-license-type=LICENSE_INCLUDED \
-            --properties-db-workload=DW
+            --properties-db-workload=DW \
+            --project=PROJECT_ID
 
     To create an AutonomousDatabase with the Lakehouse workload type (LH) using
     an OdbNetwork configuration in the location us-east4, run:
@@ -81,10 +82,9 @@ EXAMPLES
             --properties-db-version=19c \
             --properties-license-type=LICENSE_INCLUDED \
             --properties-db-workload=LH \
-            --odb-network=projects/network-project/locations/us-east4/\
-        odbNetworks/my-odbnetwork \
-            --odb-subnet=projects/network-project/locations/us-east4/\
-        odbNetworks/my-odbnetwork/odbSubnets/my-odbsubnet
+            --odb-network=projects/PROJECT_ID/locations/us-east4/odbNetworks/ODB_NETWORK_ID \
+            --odb-subnet=projects/PROJECT_ID/locations/us-east4/odbNetworks/ODB_NETWORK_ID/odbSubnets/ODB_SUBNET_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      AutonomousDatabase resource - Identifier. The name of the Autonomous
@@ -600,13 +600,14 @@ gcloud oracle-database autonomous-databases create my-instance \
     --properties-db-version=19c \
     --properties-license-type=license-included \
     --properties-db-workload=dw \
-    --odb-network=projects/network-project/locations/us-east4/odbNetworks/my-odbnetwork \
-    --odb-subnet=projects/network-project/locations/us-east4/odbNetworks/my-odbnetwork/odbSubnets/my-odbsubnet
+    --odb-network=projects/PROJECT_ID/locations/us-east4/odbNetworks/ODB_NETWORK_ID \
+    --odb-subnet=projects/PROJECT_ID/locations/us-east4/odbNetworks/ODB_NETWORK_ID/odbSubnets/ODB_SUBNET_ID \
+    --project=PROJECT_ID
 
 gcloud oracle-database autonomous-databases create my-instance \
     --location=us-east4 \
     --display-name="my instance" \
-    --network=projects/my-project/global/networks/default \
+    --network=projects/PROJECT_ID/global/networks/default \
     --cidr=12.2.0.0/24 \
     --location=us-east4 \
     --database=testadb \
@@ -614,7 +615,8 @@ gcloud oracle-database autonomous-databases create my-instance \
     --properties-compute-count=2 \
     --properties-db-version=19c \
     --properties-license-type=license-included \
-    --properties-db-workload=dw
+    --properties-db-workload=dw \
+    --project=PROJECT_ID
 
 gcloud oracle-database autonomous-databases create my-lh-instance \
     --location=us-east4 \
@@ -625,11 +627,14 @@ gcloud oracle-database autonomous-databases create my-lh-instance \
     --properties-db-version=19c \
     --properties-license-type=license-included \
     --properties-db-workload=lh \
-    --odb-network=projects/network-project/locations/us-east4/odbNetworks/my-odbnetwork \
-    --odb-subnet=projects/network-project/locations/us-east4/odbNetworks/my-odbnetwork/odbSubnets/my-odbsubnet
+    --odb-network=projects/PROJECT_ID/locations/us-east4/odbNetworks/ODB_NETWORK_ID \
+    --odb-subnet=projects/PROJECT_ID/locations/us-east4/odbNetworks/ODB_NETWORK_ID/odbSubnets/ODB_SUBNET_ID \
+    --project=PROJECT_ID
 ```
 
 ### gcloud oracle-database autonomous-databases delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`AUTONOMOUS_DATABASE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -645,11 +650,12 @@ DESCRIPTION
     Delete an AutonomousDatabase.
 
 EXAMPLES
-    To delete an AutonomousDatabase with id my-instance in the location
+    To delete an AutonomousDatabase with id AUTONOMOUS_DATABASE_ID in the location
     us-east4, run:
 
-        $ gcloud oracle-database autonomous-databases delete my-instance \
-            --location=us-east4
+        $ gcloud oracle-database autonomous-databases delete AUTONOMOUS_DATABASE_ID \
+            --location=us-east4 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      AutonomousDatabase resource - The name of the resource in the following
@@ -715,6 +721,8 @@ API REFERENCE
 
 ### gcloud oracle-database autonomous-databases describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`AUTONOMOUS_DATABASE_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database autonomous-databases describe - get details of an
@@ -728,11 +736,12 @@ DESCRIPTION
     Get details of an AutonomousDatabase.
 
 EXAMPLES
-    To get an AutonomousDatabase with id my-instance in the location us-east4,
+    To get an AutonomousDatabase with id AUTONOMOUS_DATABASE_ID in the location us-east4,
     run:
 
-        $ gcloud oracle-database autonomous-databases describe my-instance \
-            --location=us-east4
+        $ gcloud oracle-database autonomous-databases describe AUTONOMOUS_DATABASE_ID \
+            --location=us-east4 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      AutonomousDatabase resource - The name of the Autonomous Database in the
@@ -783,6 +792,8 @@ API REFERENCE
 
 ### gcloud oracle-database autonomous-databases failover
 
+Adapted (not in the official docs): in this help text, the `failover` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`AUTONOMOUS_DATABASE_ID`, `PEER_AUTONOMOUS_DATABASE_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database autonomous-databases failover - failovers a standby
@@ -798,15 +809,15 @@ DESCRIPTION
     Failovers an AutonomousDatabase from a standby database to a new primary.
 
 EXAMPLES
-    To failover an AutonomousDatabase with id my-instance in the location
+    To failover an AutonomousDatabase with id AUTONOMOUS_DATABASE_ID in the location
     us-east4 with primary database name as
-    'projects/project-id/locations/us-west3/autonomousDatabases/my-peer-instance'
+    'projects/PROJECT_ID/locations/us-west3/autonomousDatabases/PEER_AUTONOMOUS_DATABASE_ID'
     run:
 
-        $ gcloud oracle-database autonomous-databases failover my-instance \
+        $ gcloud oracle-database autonomous-databases failover AUTONOMOUS_DATABASE_ID \
             --location=us-east4 \
-            --peer-autonomous-database=projects/project-id/locations/\
-        us-west3/autonomousDatabases/my-peer-instance
+            --peer-autonomous-database=projects/PROJECT_ID/locations/us-west3/autonomousDatabases/PEER_AUTONOMOUS_DATABASE_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      AutonomousDatabase resource - The name of the Autonomous Database in the
@@ -883,15 +894,9 @@ API REFERENCE
     this API can be found at: https://cloud.google.com/oracle/database/docs
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud oracle-database autonomous-databases failover my-instance \
-    --location=us-east4 \
-    --peer-autonomous-database=projects/project-id/locations/us-west3/autonomousDatabases/my-peer-instance
-```
-
 ### gcloud oracle-database autonomous-databases generate-wallet
+
+Adapted (not in the official docs): in this help text, the `generate-wallet` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`AUTONOMOUS_DATABASE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -908,12 +913,13 @@ DESCRIPTION
     archive.
 
 EXAMPLES
-    To generate wallet for an AutonomousDatabase with id my-instance with
+    To generate wallet for an AutonomousDatabase with id AUTONOMOUS_DATABASE_ID with
     password 123Abpassword, to encrypt the keys inside the wallet in the
     location us-east4, run:
 
         $ gcloud oracle-database autonomous-databases generate-wallet \
-            my-instance --location=us-east4 --password=123Abpassword
+            AUTONOMOUS_DATABASE_ID --location=us-east4 --password=123Abpassword \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      AutonomousDatabase resource - The name of the Autonomous Database in the
@@ -983,6 +989,8 @@ API REFERENCE
 
 ### gcloud oracle-database autonomous-databases get-refreshable-clones
 
+Adapted (not in the official docs): in this help text, the example starts on its own line instead of after "run:" (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database autonomous-databases get-refreshable-clones - get
@@ -997,7 +1005,9 @@ DESCRIPTION
 
 EXAMPLES
     To get all refreshable clones for an AutonomousDatabase with id
-    my-instance, run:        $ gcloud oracle-database autonomous-databases \
+    my-instance, run:
+
+        $ gcloud oracle-database autonomous-databases \
             get-refreshable-clones my-instance --location=us-east4
 
 POSITIONAL ARGUMENTS
@@ -1135,6 +1145,8 @@ API REFERENCE
 
 ### gcloud oracle-database autonomous-databases refresh
 
+Adapted (not in the official docs): in this help text, the `refresh` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`AUTONOMOUS_DATABASE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database autonomous-databases refresh - refresh an
@@ -1150,11 +1162,12 @@ DESCRIPTION
     Refresh an AutonomousDatabase clone to data from a specified point-in-time.
 
 EXAMPLES
-    To refresh an AutonomousDatabase clone with id my-instance in location
+    To refresh an AutonomousDatabase clone with id AUTONOMOUS_DATABASE_ID in location
     us-east4 to data from point-in-time 2026-01-24T12:00:00Z, run:
 
-        $ gcloud oracle-database autonomous-databases refresh my-instance \
-            --location=us-east4 --refresh-cutoff-time=2026-01-24T12:00:00Z
+        $ gcloud oracle-database autonomous-databases refresh AUTONOMOUS_DATABASE_ID \
+            --location=us-east4 --refresh-cutoff-time=2026-01-24T12:00:00Z \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      AutonomousDatabase resource - The name of the AutonomousDatabase resource.
@@ -1216,6 +1229,8 @@ API REFERENCE
 
 ### gcloud oracle-database autonomous-databases restart
 
+Adapted (not in the official docs): in this help text, the `restart` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`AUTONOMOUS_DATABASE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database autonomous-databases restart - restarts an
@@ -1230,11 +1245,12 @@ DESCRIPTION
     Restarts an AutonomousDatabase which is in Running state.
 
 EXAMPLES
-    To restart an AutonomousDatabase with id my-instance in the location
+    To restart an AutonomousDatabase with id AUTONOMOUS_DATABASE_ID in the location
     us-east4, run:
 
-        $ gcloud oracle-database autonomous-databases restart my-instance \
-            --location=us-east4
+        $ gcloud oracle-database autonomous-databases restart AUTONOMOUS_DATABASE_ID \
+            --location=us-east4 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      AutonomousDatabase resource - The name of the Autonomous Database in the
@@ -1290,6 +1306,8 @@ API REFERENCE
 
 ### gcloud oracle-database autonomous-databases restore
 
+Adapted (not in the official docs): in this help text, the `restore` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`AUTONOMOUS_DATABASE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database autonomous-databases restore - restore an
@@ -1304,12 +1322,13 @@ DESCRIPTION
     Restore an AutonomousDatabase to the state at specified restore-time.
 
 EXAMPLES
-    To restore an AutonomousDatabase with id my-instance at restore-time
+    To restore an AutonomousDatabase with id AUTONOMOUS_DATABASE_ID at restore-time
     2024-05-01T00:00:00.000Z in the location us-east4 , The restore-time is the
     'endTime' property of a backup. run:
 
-        $ gcloud oracle-database autonomous-databases restore my-instance \
-            --location=us-east4 --restore-time=2024-05-01T00:00:00.000Z
+        $ gcloud oracle-database autonomous-databases restore AUTONOMOUS_DATABASE_ID \
+            --location=us-east4 --restore-time=2024-05-01T00:00:00.000Z \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      AutonomousDatabase resource - The name of the Autonomous Database in the
@@ -1369,6 +1388,8 @@ API REFERENCE
 
 ### gcloud oracle-database autonomous-databases start
 
+Adapted (not in the official docs): in this help text, the `start` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`AUTONOMOUS_DATABASE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database autonomous-databases start - starts an
@@ -1383,11 +1404,12 @@ DESCRIPTION
     Starts an AutonomousDatabase which is in Stopped state.
 
 EXAMPLES
-    To start an AutonomousDatabase with id my-instance in the location
+    To start an AutonomousDatabase with id AUTONOMOUS_DATABASE_ID in the location
     us-east4, run:
 
-        $ gcloud oracle-database autonomous-databases start my-instance \
-            --location=us-east4
+        $ gcloud oracle-database autonomous-databases start AUTONOMOUS_DATABASE_ID \
+            --location=us-east4 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      AutonomousDatabase resource - The name of the Autonomous Database in the
@@ -1443,6 +1465,8 @@ API REFERENCE
 
 ### gcloud oracle-database autonomous-databases stop
 
+Adapted (not in the official docs): in this help text, the `stop` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`AUTONOMOUS_DATABASE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database autonomous-databases stop - stops an
@@ -1457,11 +1481,12 @@ DESCRIPTION
     Stops an AutonomousDatabase which is in Running state.
 
 EXAMPLES
-    To stop an AutonomousDatabase with id my-instance in the location us-east4,
+    To stop an AutonomousDatabase with id AUTONOMOUS_DATABASE_ID in the location us-east4,
     run:
 
-        $ gcloud oracle-database autonomous-databases stop my-instance \
-            --location=us-east4
+        $ gcloud oracle-database autonomous-databases stop AUTONOMOUS_DATABASE_ID \
+            --location=us-east4 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      AutonomousDatabase resource - The name of the Autonomous Database in the
@@ -1515,13 +1540,115 @@ API REFERENCE
     this API can be found at: https://cloud.google.com/oracle/database/docs
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud oracle-database autonomous-databases create` | `AUTONOMOUS_DATABASE` | POSITIONAL ARGUMENTS | ID of the autonomousDatabase or fully qualified identifier for the autonomousDatabase. |
+| `gcloud oracle-database autonomous-databases create` | `--admin-password=ADMIN_PASSWORD` | FLAGS | The password for the default ADMIN user. |
+| `gcloud oracle-database autonomous-databases create` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud oracle-database autonomous-databases create` | `--cidr=CIDR` | FLAGS | The subnet CIDR range for the Autonomous Database. |
+| `gcloud oracle-database autonomous-databases create` | `--database=DATABASE` | FLAGS | The name of the Autonomous Database. |
+| `gcloud oracle-database autonomous-databases create` | `--display-name=DISPLAY_NAME` | FLAGS | The display name for the Autonomous Database. |
+| `gcloud oracle-database autonomous-databases create` | `--labels=[LABELS,...]` | FLAGS | The labels or tags associated with the Autonomous Database. |
+| `gcloud oracle-database autonomous-databases create` | `--location=LOCATION` | FLAGS | For resources \[autonomous\_database, encryption-key-kms, odb-network, odb-subnet, source-config-autonomous-database, source-config-autonomous-database-backup\], provides fallback value for resource location attribute. |
+| `gcloud oracle-database autonomous-databases create` | `--network=NETWORK` | FLAGS | ID of the network or fully qualified identifier for the network. |
+| `gcloud oracle-database autonomous-databases create` | `--odb-network=ODB_NETWORK` | FLAGS | For resources \[odb-network, odb-subnet\], provides fallback value for resource odb-network attribute. |
+| `gcloud oracle-database autonomous-databases create` | `--odb-subnet=ODB_SUBNET` | FLAGS | ID of the odbSubnet or fully qualified identifier for the odbSubnet. |
+| `gcloud oracle-database autonomous-databases create` | `--request-id=REQUEST_ID` | FLAGS | An optional ID to identify the request. |
+| `gcloud oracle-database autonomous-databases create` | `--admin-password-secret-version=ADMIN_PASSWORD_SECRET_VERSION` | FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+| `gcloud oracle-database autonomous-databases create` | `--secret=SECRET` | FLAGS | The secret id of the secretVersion resource. |
+| `gcloud oracle-database autonomous-databases create` | `--properties-db-workload=PROPERTIES_DB_WORKLOAD` | FLAGS | The workload type of the Autonomous Database. |
+| `gcloud oracle-database autonomous-databases create` | `--properties-license-type=PROPERTIES_LICENSE_TYPE` | FLAGS | The license type used for the Autonomous Database. |
+| `gcloud oracle-database autonomous-databases create` | `--properties-allowlisted-ips=[PROPERTIES_ALLOWLISTED_IPS,...]` | FLAGS | The list of allowlisted IP addresses for the Autonomous Database. |
+| `gcloud oracle-database autonomous-databases create` | `--properties-backup-retention-period-days=PROPERTIES_BACKUP_RETENTION_PERIOD_DAYS` | FLAGS | The retention period for the Autonomous Database. |
+| `gcloud oracle-database autonomous-databases create` | `--properties-character-set=PROPERTIES_CHARACTER_SET` | FLAGS | The character set for the Autonomous Database. |
+| `gcloud oracle-database autonomous-databases create` | `--properties-compute-count=PROPERTIES_COMPUTE_COUNT` | FLAGS | The number of compute servers for the Autonomous Database. |
+| `gcloud oracle-database autonomous-databases create` | `--properties-cpu-core-count=PROPERTIES_CPU_CORE_COUNT` | FLAGS | The number of CPU cores to be made available to the database. |
+| `gcloud oracle-database autonomous-databases create` | `--properties-customer-contacts=[email=EMAIL]` | FLAGS | The list of customer contacts. |
+| `gcloud oracle-database autonomous-databases create` | `--properties-data-storage-size-gb=PROPERTIES_DATA_STORAGE_SIZE_GB` | FLAGS | The size of the data stored in the database, in gigabytes. |
+| `gcloud oracle-database autonomous-databases create` | `--properties-data-storage-size-tb=PROPERTIES_DATA_STORAGE_SIZE_TB` | FLAGS | The size of the data stored in the database, in terabytes. |
+| `gcloud oracle-database autonomous-databases create` | `--properties-db-edition=PROPERTIES_DB_EDITION` | FLAGS | The edition of the Autonomous Databases. |
+| `gcloud oracle-database autonomous-databases create` | `--properties-db-version=PROPERTIES_DB_VERSION` | FLAGS | The Oracle Database version for the Autonomous Database. |
+| `gcloud oracle-database autonomous-databases create` | `--properties-is-auto-scaling-enabled` | FLAGS | This field indicates if auto scaling is enabled for the Autonomous Database CPU core count. |
+| `gcloud oracle-database autonomous-databases create` | `--properties-is-storage-auto-scaling-enabled` | FLAGS | This field indicates if auto scaling is enabled for the Autonomous Database storage. |
+| `gcloud oracle-database autonomous-databases create` | `--properties-local-adg-auto-failover-max-data-loss-limit-duration=PROPERTIES_LOCAL_ADG_AUTO_FAILOVER_MAX_DATA_LOSS_LIMIT_DURATION` | FLAGS | This field indicates the maximum data loss limit for an Autonomous Database, in seconds. |
+| `gcloud oracle-database autonomous-databases create` | `--properties-local-data-guard-enabled` | FLAGS | Indicates whether the Autonomous Database has a local (in-region) standby database. |
+| `gcloud oracle-database autonomous-databases create` | `--properties-maintenance-schedule-type=PROPERTIES_MAINTENANCE_SCHEDULE_TYPE` | FLAGS | The maintenance schedule of the Autonomous Database. |
+| `gcloud oracle-database autonomous-databases create` | `--properties-mtls-connection-required` | FLAGS | This field specifies if the Autonomous Database requires mTLS connections. |
+| `gcloud oracle-database autonomous-databases create` | `--properties-n-character-set=PROPERTIES_N_CHARACTER_SET` | FLAGS | The national character set for the Autonomous Database. |
+| `gcloud oracle-database autonomous-databases create` | `--properties-private-endpoint-ip=PROPERTIES_PRIVATE_ENDPOINT_IP` | FLAGS | The private endpoint IP address for the Autonomous Database. |
+| `gcloud oracle-database autonomous-databases create` | `--properties-private-endpoint-label=PROPERTIES_PRIVATE_ENDPOINT_LABEL` | FLAGS | The private endpoint label for the Autonomous Database. |
+| `gcloud oracle-database autonomous-databases create` | `--properties-refreshable-clone` | FLAGS | Indicates if the Autonomous Database is a refreshable clone. |
+| `gcloud oracle-database autonomous-databases create` | `--properties-secret-id=PROPERTIES_SECRET_ID` | FLAGS | The ID of the Oracle Cloud Infrastructure vault secret. |
+| `gcloud oracle-database autonomous-databases create` | `--properties-vault-id=PROPERTIES_VAULT_ID` | FLAGS | The ID of the Oracle Cloud Infrastructure vault. |
+| `gcloud oracle-database autonomous-databases create` | `--encryption-key-provider=ENCRYPTION_KEY_PROVIDER` | FLAGS | The provider of the encryption key. |
+| `gcloud oracle-database autonomous-databases create` | `--encryption-key-kms=ENCRYPTION_KEY_KMS` | FLAGS | ID of the cryptoKey or fully qualified identifier for the cryptoKey. |
+| `gcloud oracle-database autonomous-databases create` | `--key-ring=KEY_RING` | FLAGS | The keyRing id of the cryptoKey resource. |
+| `gcloud oracle-database autonomous-databases create` | `--source-config-auto-refresh-frequency-seconds=SOURCE_CONFIG_AUTO_REFRESH_FREQUENCY_SECONDS` | FLAGS | The frequency in seconds a refreshable clone is refreshed after auto-refresh is enabled. |
+| `gcloud oracle-database autonomous-databases create` | `--source-config-auto-refresh-point-lag-seconds=SOURCE_CONFIG_AUTO_REFRESH_POINT_LAG_SECONDS` | FLAGS | The time, in seconds, the data of the automatic refreshable clone lags the primary database at the point of refresh. |
+| `gcloud oracle-database autonomous-databases create` | `--source-config-auto-refresh-start-time=SOURCE_CONFIG_AUTO_REFRESH_START_TIME` | FLAGS | The date and time that auto-refreshing will begin for an Autonomous Database refreshable clone. |
+| `gcloud oracle-database autonomous-databases create` | `--source-config-automatic-backups-replication-enabled` | FLAGS | This field specifies if the replication of automatic backups is enabled when creating a Data Guard. |
+| `gcloud oracle-database autonomous-databases create` | `--source-config-autonomous-database=SOURCE_CONFIG_AUTONOMOUS_DATABASE` | FLAGS | ID of the autonomousDatabase or fully qualified identifier for the autonomousDatabase. |
+| `gcloud oracle-database autonomous-databases create` | `--source-config-autonomous-database-backup=SOURCE_CONFIG_AUTONOMOUS_DATABASE_BACKUP` | FLAGS | ID of the autonomousDatabaseBackup or fully qualified identifier for the autonomousDatabaseBackup. |
+| `gcloud oracle-database autonomous-databases create` | `--source-config-backup-time=SOURCE_CONFIG_BACKUP_TIME` | FLAGS | The timestamp specified for the point-in-time clone of the source Autonomous Database. |
+| `gcloud oracle-database autonomous-databases create` | `--source-config-clone-type=SOURCE_CONFIG_CLONE_TYPE` | FLAGS | The clone type of the Autonomous Database. |
+| `gcloud oracle-database autonomous-databases create` | `--source-config-refreshable-mode=SOURCE_CONFIG_REFRESHABLE_MODE` | FLAGS | The refresh mode of the clone. |
+| `gcloud oracle-database autonomous-databases create` | `--source-config-type=SOURCE_CONFIG_TYPE` | FLAGS | The source type of the Autonomous Database. |
+| `gcloud oracle-database autonomous-databases create` | `--source-config-use-latest-available-backup` | FLAGS | Clone from latest available backup timestamp. |
+| `gcloud oracle-database autonomous-databases delete` | `AUTONOMOUS_DATABASE` | POSITIONAL ARGUMENTS | ID of the autonomousDatabase or fully qualified identifier for the autonomousDatabase. |
+| `gcloud oracle-database autonomous-databases delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the autonomousDatabase resource. |
+| `gcloud oracle-database autonomous-databases delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud oracle-database autonomous-databases delete` | `--request-id=REQUEST_ID` | FLAGS | An optional ID to identify the request. |
+| `gcloud oracle-database autonomous-databases describe` | `AUTONOMOUS_DATABASE` | POSITIONAL ARGUMENTS | ID of the autonomousDatabase or fully qualified identifier for the autonomousDatabase. |
+| `gcloud oracle-database autonomous-databases describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the autonomousDatabase resource. |
+| `gcloud oracle-database autonomous-databases failover` | `AUTONOMOUS_DATABASE` | POSITIONAL ARGUMENTS | ID of the autonomousDatabase or fully qualified identifier for the autonomousDatabase. |
+| `gcloud oracle-database autonomous-databases failover` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud oracle-database autonomous-databases failover` | `--location=LOCATION` | FLAGS | For resources \[autonomous\_database, peer-autonomous-database\], provides fallback value for resource location attribute. |
+| `gcloud oracle-database autonomous-databases failover` | `--peer-autonomous-database=PEER_AUTONOMOUS_DATABASE` | FLAGS | ID of the autonomousDatabase or fully qualified identifier for the autonomousDatabase. |
+| `gcloud oracle-database autonomous-databases generate-wallet` | `AUTONOMOUS_DATABASE` | POSITIONAL ARGUMENTS | ID of the autonomousDatabase or fully qualified identifier for the autonomousDatabase. |
+| `gcloud oracle-database autonomous-databases generate-wallet` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the autonomousDatabase resource. |
+| `gcloud oracle-database autonomous-databases generate-wallet` | `--password=PASSWORD` | REQUIRED FLAGS | The password used to encrypt the keys inside the wallet. |
+| `gcloud oracle-database autonomous-databases generate-wallet` | `--is-regional` | OPTIONAL FLAGS | True when requesting regional connection strings in PDB connect info, applicable to cross-region Data Guard only. |
+| `gcloud oracle-database autonomous-databases generate-wallet` | `--type=TYPE` | OPTIONAL FLAGS | The type of wallet generation for the Autonomous Database. |
+| `gcloud oracle-database autonomous-databases get-refreshable-clones` | `AUTONOMOUS_DATABASE` | POSITIONAL ARGUMENTS | ID of the autonomousDatabase or fully qualified identifier for the autonomousDatabase. |
+| `gcloud oracle-database autonomous-databases get-refreshable-clones` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the autonomousDatabase resource. |
+| `gcloud oracle-database autonomous-databases list` | `--location=LOCATION` | REQUIRED FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud oracle-database autonomous-databases list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud oracle-database autonomous-databases list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud oracle-database autonomous-databases list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud oracle-database autonomous-databases list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud oracle-database autonomous-databases list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud oracle-database autonomous-databases refresh` | `AUTONOMOUS_DATABASE` | POSITIONAL ARGUMENTS | ID of the autonomousDatabase or fully qualified identifier for the autonomousDatabase. |
+| `gcloud oracle-database autonomous-databases refresh` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the autonomousDatabase resource. |
+| `gcloud oracle-database autonomous-databases refresh` | `--refresh-cutoff-time=REFRESH_CUTOFF_TIME` | REQUIRED FLAGS | The timestamp to which the Autonomous Database refreshable clone will be refreshed. |
+| `gcloud oracle-database autonomous-databases refresh` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud oracle-database autonomous-databases restart` | `AUTONOMOUS_DATABASE` | POSITIONAL ARGUMENTS | ID of the autonomousDatabase or fully qualified identifier for the autonomousDatabase. |
+| `gcloud oracle-database autonomous-databases restart` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the autonomousDatabase resource. |
+| `gcloud oracle-database autonomous-databases restart` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud oracle-database autonomous-databases restore` | `AUTONOMOUS_DATABASE` | POSITIONAL ARGUMENTS | ID of the autonomousDatabase or fully qualified identifier for the autonomousDatabase. |
+| `gcloud oracle-database autonomous-databases restore` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the autonomousDatabase resource. |
+| `gcloud oracle-database autonomous-databases restore` | `--restore-time=RESTORE_TIME` | REQUIRED FLAGS | The time and date to restore the database to. |
+| `gcloud oracle-database autonomous-databases restore` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud oracle-database autonomous-databases start` | `AUTONOMOUS_DATABASE` | POSITIONAL ARGUMENTS | ID of the autonomousDatabase or fully qualified identifier for the autonomousDatabase. |
+| `gcloud oracle-database autonomous-databases start` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the autonomousDatabase resource. |
+| `gcloud oracle-database autonomous-databases start` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud oracle-database autonomous-databases stop` | `AUTONOMOUS_DATABASE` | POSITIONAL ARGUMENTS | ID of the autonomousDatabase or fully qualified identifier for the autonomousDatabase. |
+| `gcloud oracle-database autonomous-databases stop` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the autonomousDatabase resource. |
+| `gcloud oracle-database autonomous-databases stop` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `failover` / `generate-wallet` / `refresh` / `restart` / `restore` / `start` / `stop` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`AUTONOMOUS_DATABASE_ID`, `PEER_AUTONOMOUS_DATABASE_ID`, `ODB_NETWORK_ID`, `ODB_SUBNET_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: the help puts the `gcloud oracle-database autonomous-databases get-refreshable-clones` example on the same line as the sentence before it ("... run:        $ gcloud oracle-database autonomous-databases get-refreshable-clones ..."); this page starts the example on its own line, so that it is shown and adapted as the other examples are (Adapted).
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the example gives the VPC network as `projects/my-project/locations/global/networks/default`, but the `--network` resource format in the same help is `projects/{project}/global/networks/{network}`; the runnable form uses `projects/my-project/global/networks/default`.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the example passes the API enum name in uppercase (for example `LICENSE_INCLUDED`, `DW`, `GOOGLE_MANAGED`, `SMART_STORAGE`), while the flag description lists the choices in lowercase (`license-included`, `dw`, `google-managed`, `smart-storage`); the runnable form uses the documented lowercase choices (gcloud 593.0.0 also accepts the uppercase names).
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the example gives the VPC network as `projects/my-project/locations/global/networks/default`, but the `--network` resource format in the same help is `projects/{project}/global/networks/{network}`; the runnable form uses `projects/PROJECT_ID/global/networks/default`.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the example passes the API enum name in uppercase (for example `LICENSE_INCLUDED`, `DW`, `GOOGLE_MANAGED`, `SMART_STORAGE`), while the flag description lists the choices in lowercase (`license-included`, `dw`, `google-managed`, `smart-storage`); the runnable form uses the documented lowercase choices (gcloud 593.0.0 also accepts the uppercase names).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/oracle-database/autonomous-databases (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

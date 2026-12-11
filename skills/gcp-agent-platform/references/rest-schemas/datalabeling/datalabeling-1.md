@@ -11,117 +11,117 @@ Message types referenced by the methods listed under `references/rest/datalabeli
 ### `GoogleCloudDatalabelingV1alpha1CreateInstructionMetadata`
 
 - Metadata of a CreateInstruction operation.
-- Version: v1beta1
+- Version: v1beta1 (the Discovery document version; the type name carries `V1alpha1`, see Notes)
 
 ### `GoogleCloudDatalabelingV1alpha1ExportDataOperationMetadata`
 
 - Metadata of an ExportData operation.
-- Version: v1beta1
+- Version: v1beta1 (the Discovery document version; the type name carries `V1alpha1`, see Notes)
 
 ### `GoogleCloudDatalabelingV1alpha1ExportDataOperationResponse`
 
 - Response used for ExportDataset longrunning operation.
-- Version: v1beta1
+- Version: v1beta1 (the Discovery document version; the type name carries `V1alpha1`, see Notes)
 
 ### `GoogleCloudDatalabelingV1alpha1GcsDestination`
 
 - Export destination of the data.Only gcs path is allowed in output_uri.
-- Version: v1beta1
+- Version: v1beta1 (the Discovery document version; the type name carries `V1alpha1`, see Notes)
 
 ### `GoogleCloudDatalabelingV1alpha1GcsFolderDestination`
 
 - Export folder destination of the data.
-- Version: v1beta1
+- Version: v1beta1 (the Discovery document version; the type name carries `V1alpha1`, see Notes)
 
 ### `GoogleCloudDatalabelingV1alpha1HumanAnnotationConfig`
 
 - Configuration for how human labeling task should be done.
-- Version: v1beta1
+- Version: v1beta1 (the Discovery document version; the type name carries `V1alpha1`, see Notes)
 
 ### `GoogleCloudDatalabelingV1alpha1ImportDataOperationMetadata`
 
 - Metadata of an ImportData operation.
-- Version: v1beta1
+- Version: v1beta1 (the Discovery document version; the type name carries `V1alpha1`, see Notes)
 
 ### `GoogleCloudDatalabelingV1alpha1ImportDataOperationResponse`
 
 - Response used for ImportData longrunning operation.
-- Version: v1beta1
+- Version: v1beta1 (the Discovery document version; the type name carries `V1alpha1`, see Notes)
 
 ### `GoogleCloudDatalabelingV1alpha1LabelImageBoundingBoxOperationMetadata`
 
 - Details of a LabelImageBoundingBox operation metadata.
-- Version: v1beta1
+- Version: v1beta1 (the Discovery document version; the type name carries `V1alpha1`, see Notes)
 
 ### `GoogleCloudDatalabelingV1alpha1LabelImageBoundingPolyOperationMetadata`
 
 - Details of LabelImageBoundingPoly operation metadata.
-- Version: v1beta1
+- Version: v1beta1 (the Discovery document version; the type name carries `V1alpha1`, see Notes)
 
 ### `GoogleCloudDatalabelingV1alpha1LabelImageClassificationOperationMetadata`
 
 - Metadata of a LabelImageClassification operation.
-- Version: v1beta1
+- Version: v1beta1 (the Discovery document version; the type name carries `V1alpha1`, see Notes)
 
 ### `GoogleCloudDatalabelingV1alpha1LabelImageOrientedBoundingBoxOperationMetadata`
 
 - Details of a LabelImageOrientedBoundingBox operation metadata.
-- Version: v1beta1
+- Version: v1beta1 (the Discovery document version; the type name carries `V1alpha1`, see Notes)
 
 ### `GoogleCloudDatalabelingV1alpha1LabelImagePolylineOperationMetadata`
 
 - Details of LabelImagePolyline operation metadata.
-- Version: v1beta1
+- Version: v1beta1 (the Discovery document version; the type name carries `V1alpha1`, see Notes)
 
 ### `GoogleCloudDatalabelingV1alpha1LabelImageSegmentationOperationMetadata`
 
 - Details of a LabelImageSegmentation operation metadata.
-- Version: v1beta1
+- Version: v1beta1 (the Discovery document version; the type name carries `V1alpha1`, see Notes)
 
 ### `GoogleCloudDatalabelingV1alpha1LabelOperationMetadata`
 
 - Metadata of a labeling operation, such as LabelImage or LabelVideo. Next tag: 23
-- Version: v1beta1
+- Version: v1beta1 (the Discovery document version; the type name carries `V1alpha1`, see Notes)
 
 ### `GoogleCloudDatalabelingV1alpha1LabelStats`
 
 - Statistics about annotation specs.
-- Version: v1beta1
+- Version: v1beta1 (the Discovery document version; the type name carries `V1alpha1`, see Notes)
 
 ### `GoogleCloudDatalabelingV1alpha1LabelTextClassificationOperationMetadata`
 
 - Details of a LabelTextClassification operation metadata.
-- Version: v1beta1
+- Version: v1beta1 (the Discovery document version; the type name carries `V1alpha1`, see Notes)
 
 ### `GoogleCloudDatalabelingV1alpha1LabelTextEntityExtractionOperationMetadata`
 
 - Details of a LabelTextEntityExtraction operation metadata.
-- Version: v1beta1
+- Version: v1beta1 (the Discovery document version; the type name carries `V1alpha1`, see Notes)
 
 ### `GoogleCloudDatalabelingV1alpha1LabelVideoClassificationOperationMetadata`
 
 - Details of a LabelVideoClassification operation metadata.
-- Version: v1beta1
+- Version: v1beta1 (the Discovery document version; the type name carries `V1alpha1`, see Notes)
 
 ### `GoogleCloudDatalabelingV1alpha1LabelVideoEventOperationMetadata`
 
 - Details of a LabelVideoEvent operation metadata.
-- Version: v1beta1
+- Version: v1beta1 (the Discovery document version; the type name carries `V1alpha1`, see Notes)
 
 ### `GoogleCloudDatalabelingV1alpha1LabelVideoObjectDetectionOperationMetadata`
 
 - Details of a LabelVideoObjectDetection operation metadata.
-- Version: v1beta1
+- Version: v1beta1 (the Discovery document version; the type name carries `V1alpha1`, see Notes)
 
 ### `GoogleCloudDatalabelingV1alpha1LabelVideoObjectTrackingOperationMetadata`
 
 - Details of a LabelVideoObjectTracking operation metadata.
-- Version: v1beta1
+- Version: v1beta1 (the Discovery document version; the type name carries `V1alpha1`, see Notes)
 
 ### `GoogleCloudDatalabelingV1alpha1OutputConfig`
 
 - The configuration of output data.
-- Version: v1beta1
+- Version: v1beta1 (the Discovery document version; the type name carries `V1alpha1`, see Notes)
 
 ### `GoogleCloudDatalabelingV1beta1AnnotatedDataset`
 
@@ -568,6 +568,7 @@ Message types referenced by the methods listed under `references/rest/datalabeli
 
 - Metadata describing the feedback from the operator.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudDatalabelingV1beta1OperatorMetadata`
 
@@ -583,6 +584,7 @@ Message types referenced by the methods listed under `references/rest/datalabeli
 
 - Request message for PauseEvaluationJob.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudDatalabelingV1beta1PdfInstruction`
 
@@ -607,11 +609,13 @@ Message types referenced by the methods listed under `references/rest/datalabeli
 
 - Metadata describing the feedback from the labeling task requester.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudDatalabelingV1beta1ResumeEvaluationJobRequest`
 
 - Request message ResumeEvaluationJob.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudDatalabelingV1beta1Row`
 
@@ -770,7 +774,7 @@ Message types referenced by the methods listed under `references/rest/datalabeli
 
 ### Shape of `GoogleCloudDatalabelingV1alpha1CreateInstructionMetadata`
 
-Generated from the Discovery schema (not in the official docs); values show each field type:
+Generated from the Discovery schema (not in the official docs); values show each field type, and the JSON shows the shape only (not a request to send as is):
 
 ```json
 {
@@ -782,11 +786,11 @@ Generated from the Discovery schema (not in the official docs); values show each
 
 ### Example `GoogleCloudDatalabelingV1alpha1CreateInstructionMetadata` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED`. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
 
 ```json
 {
-  "createTime": "2026-01-01T00:00:00Z",
+  "createTime": "",
   "instruction": "",
   "partialFailures": []
 }
@@ -1983,10 +1987,12 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1beta1 of `datalabeling` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/datalabeling.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1beta1 (revision 20260201) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/datalabeling.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1beta1 of `datalabeling` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/datalabeling.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1beta1 (revision 20260201) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/datalabeling.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Type names and versions: the `Version` line of a type names the Discovery document it was taken from. A type name carries the API version the type belongs to (for example `V1`, `V1alpha` or `V1beta`), and a Discovery document can also define types of other versions, so a `v1` document can contain a type whose name carries `V1beta`. A method uses the exact type name its request or response names in the REST reference; search this category's pages for that exact type name (README.md lists only the first and last type of each page), if it is not there, search the `schemas` of the pinned Discovery document that the referencing type came from (its `Version` line and the `Generated from` line) for the full `$ref` name, and do not assume that a type of another version applies to the method.
+- A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
+- Deprecated: `GoogleCloudDatalabelingV1beta1CsvInstruction` (the schema; its Discovery description). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudDatalabelingV1beta1Instruction.csvInstruction` (`deprecated: true` in the Discovery document and its description). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudDatalabelingV1beta1TextClassificationConfig.sentimentConfig` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
-- Deprecated: `GoogleCloudDatalabelingV1beta1CsvInstruction` (the schema; its Discovery description). The Discovery document states no replacement.
 - Source: https://datalabeling.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
 
 ## Related

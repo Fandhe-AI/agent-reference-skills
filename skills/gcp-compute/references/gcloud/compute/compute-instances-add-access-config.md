@@ -175,8 +175,24 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute instances add-access-config` | `INSTANCE_NAME` | POSITIONAL ARGUMENTS | Name of the instance to operate on. |
+| `gcloud compute instances add-access-config` | `--access-config-name=ACCESS_CONFIG_NAME` | FLAGS | Specifies the name of the new access configuration. external-nat is used as the default if this flag is not provided. Default: "external-nat". |
+| `gcloud compute instances add-access-config` | `--address=ADDRESS` | FLAGS | Specifies the external IP address of the new access configuration. |
+| `gcloud compute instances add-access-config` | `--network-interface=NETWORK_INTERFACE` | FLAGS | Specifies the name of the network interface which contains the access configuration. Default: "nic0". |
+| `gcloud compute instances add-access-config` | `--network-tier=NETWORK_TIER` | FLAGS | Specifies the network tier of the access configuration. |
+| `gcloud compute instances add-access-config` | `--zone=ZONE` | FLAGS | Zone of the instance to operate on. |
+| `gcloud compute instances add-access-config` | `--public-ptr` | FLAGS | Creates a DNS PTR record for the external IP in the access configuration. |
+| `gcloud compute instances add-access-config` | `--no-public-ptr` | FLAGS | If provided, no DNS PTR record is created for the external IP in the access configuration. |
+| `gcloud compute instances add-access-config` | `--public-ptr-domain=PUBLIC_PTR_DOMAIN` | FLAGS | Assigns a custom PTR domain for the external IP in the access configuration. |
+| `gcloud compute instances add-access-config` | `--no-public-ptr-domain` | FLAGS | If both this flag and --public-ptr are specified, creates a DNS PTR record for the external IP in the access configuration with the PTR domain name being the DNS name of the instance. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `add-access-config` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.

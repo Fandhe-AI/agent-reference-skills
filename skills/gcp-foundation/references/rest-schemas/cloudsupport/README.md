@@ -2,4 +2,4 @@
 
 | Name | Description | Path |
 |---|---|---|
-| Google Cloud Support API (cloudsupport) | 37 schemas | [cloudsupport.md](./cloudsupport.md) |
+| Google Cloud Support API (cloudsupport) | 37 schema definitions (35 types; a type that differs by version has one definition per version) | [cloudsupport.md](./cloudsupport.md) |

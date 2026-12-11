@@ -8,7 +8,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `aiplatform.projects.locations.voices.list`
 
@@ -998,10 +998,10 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 
 ### Example request
 
-Generated from the Discovery entry of `aiplatform.projects.locations.voices.list` (not in the official docs); replace the upper-case placeholders (path variables from the method's `flatPath`; URL-encode query values) and `ACCESS_TOKEN`. `ACCESS_TOKEN` is an OAuth 2.0 access token for a principal allowed to call the method; the Google Cloud client libraries (the gcp-client-libraries skill) obtain and send it:
+Generated from the Discovery entry of `aiplatform.publishers.models.get` (not in the official docs); replace the upper-case placeholders (path variables from the method's `flatPath`; URL-encode query values) and `ACCESS_TOKEN`. `ACCESS_TOKEN` is an OAuth 2.0 access token for a principal allowed to call the method; the Google Cloud client libraries (the gcp-client-libraries skill) obtain and send it:
 
 ```http
-GET /v1beta1/projects/PROJECT/locations/LOCATION/voices:list HTTP/1.1
+GET /v1/publishers/PUBLISHER/models/MODEL HTTP/1.1
 Host: aiplatform.googleapis.com
 Authorization: Bearer ACCESS_TOKEN
 ```
@@ -1018,7 +1018,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `gender` | query | repeated string | no | Optional. Filter by gender presentation (e.g. "female", "male", "neutral"). Case-insensitive exact match. If multiple values are specified, matches voices with any of the specified genders (OR). |
 | `languageCode` | query | repeated string | no | Optional. Filter by BCP-47 language code (e.g. "en-US"). Case-insensitive exact match. If multiple values are specified, matches voices with any of the specified language codes (OR). |
 | `pageSize` | query | integer (int32) | no | Optional. The maximum number of voices to return per page. The service may return fewer than this value. If unspecified, at most 50 voices are returned. The maximum value is 1000; values above 1000 are coerced to 1000. |
-| `pageToken` | query | string | no | A page token, received from a previous `ListVoices` call. Provide this to retrieve the subsequent page. When paginating, all filter query parameters (`language_code`, `region_code`, `accent`, `persona`, `context`, `gender`, `pitch`, `type`, and `search`) must match the call that returned this token; otherwise the request fails with `INVALID_ARGUMENT`. `page_size` may change between pages. In the REST JSON response the field is `nextPageToken` (`GoogleLearningVertexApiInteractionsV1beta1ListVoicesResponse`); pass its value as `pageToken`. |
+| `pageToken` | query | string | no | A page token, received from a previous `ListVoices` call. Provide this to retrieve the subsequent page. When paginating, all filter query parameters (`language_code`, `region_code`, `accent`, `persona`, `context`, `gender`, `pitch`, `type`, and `search`) must match the call that returned this token; otherwise the request fails with `INVALID_ARGUMENT`. `page_size` may change between pages. In the REST JSON response the field is `nextPageToken` (`GoogleLearningVertexApiInteractionsV1beta1ListVoicesResponse`); pass its value as `pageToken`. `page_size` in the description is the `pageSize` parameter. |
 | `persona` | query | repeated string | no | Optional. Filter by vocal persona (e.g. "Warm, Friendly"). Case-insensitive exact match. If multiple values are specified, matches voices with any of the specified personas (OR). |
 | `pitch` | query | repeated string | no | Optional. Filter by vocal pitch. Accepts `"low"`, `"medium"`, `"high"` (case-insensitive). If multiple values are specified, matches voices with any of the specified pitches (OR). |
 | `regionCode` | query | repeated string | no | Optional. Filter by ISO 3166-1 alpha-2 or UN M.49 region code (e.g. "US", "001"). Case-insensitive exact match. If multiple values are specified, matches voices with any of the specified region codes (OR). |
@@ -1055,7 +1055,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Identifier. Name of the cache config. Format: - `projects/{project}/cacheConfig`. Format for this method (from its `flatPath`): `projects/{projectsId}/cacheConfig`. |
-| `updateMask` | query | string (google-fieldmask) | no | Optional. The list of fields of `cache_config` to update. Supported paths are `disable_cache`, `retention_config` (and its subfields such as `retention_config.retention_type`), and the special value `*`; any other path returns `INVALID_ARGUMENT`. Fields not covered by the mask keep their stored value. If the mask is omitted, it is treated as an implied mask covering the fields populated in `cache_config`, so updating one field never clears another. `retention_config` is covered only when the request carries it. `disable_cache` is always covered: it is a bare `bool`, so the server cannot tell a request that omits it from one that sets it to `false`. `*` requests full replacement of the resource: every settable field is written from the request, clearing `retention_config` when the request omits it. It cannot be combined with other paths. Prefer naming fields explicitly -- a caller that sends `*` without knowing about a field added to `CacheConfig` later would silently reset that field. |
+| `updateMask` | query | string (google-fieldmask) | no | Optional. The list of fields of `cache_config` to update. Supported paths are `disable_cache`, `retention_config` (and its subfields such as `retention_config.retention_type`), and the special value `*`; any other path returns `INVALID_ARGUMENT`. Fields not covered by the mask keep their stored value. If the mask is omitted, it is treated as an implied mask covering the fields populated in `cache_config`, so updating one field never clears another. `retention_config` is covered only when the request carries it. `disable_cache` is always covered: it is a bare `bool`, so the server cannot tell a request that omits it from one that sets it to `false`. `*` requests full replacement of the resource: every settable field is written from the request, clearing `retention_config` when the request omits it. It cannot be combined with other paths. Prefer naming fields explicitly -- a caller that sends `*` without knowing about a field added to `CacheConfig` later would silently reset that field. In the REST URL, send each path in lowerCamelCase: `disableCache`, `retentionConfig`, `retentionConfig.retentionType` (see Notes). |
 
 ### `aiplatform.publishers.models.computeTokens` parameters
 
@@ -1067,19 +1067,19 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `endpoint` | path | string | yes | Required. The name of the Endpoint requested to perform token counting. Format: `projects/{project}/locations/{location}/endpoints/{endpoint}` Format for this method (from its `flatPath`): `publishers/{publishersId}/models/{modelsId}`. |
+| `endpoint` | path | string | yes | Required. The name of the Endpoint requested to perform token counting. Format for this method (from its `flatPath`): `publishers/{publishersId}/models/{modelsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `aiplatform.publishers.models.fetchPredictOperation` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `endpoint` | path | string | yes | Required. The name of the Endpoint requested to serve the prediction. Format: `projects/{project}/locations/{location}/endpoints/{endpoint}` or `projects/{project}/locations/{location}/publishers/{publisher}/models/{model}` Format for this method (from its `flatPath`): `publishers/{publishersId}/models/{modelsId}`. |
+| `endpoint` | path | string | yes | Required. The name of the Endpoint requested to serve the prediction. Format for this method (from its `flatPath`): `publishers/{publishersId}/models/{modelsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `aiplatform.publishers.models.generateContent` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `model` | path | string | yes | Required. The fully qualified name of the publisher model or tuned model endpoint to use. Publisher model format: `projects/{project}/locations/{location}/publishers/*/models/*` Tuned model endpoint format: `projects/{project}/locations/{location}/endpoints/{endpoint}` Format for this method (from its `flatPath`): `publishers/{publishersId}/models/{modelsId}`. |
+| `model` | path | string | yes | Required. The fully qualified name of the publisher model or tuned model endpoint to use. Format for this method (from its `flatPath`): `publishers/{publishersId}/models/{modelsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `aiplatform.publishers.models.get` parameters
 
@@ -1108,19 +1108,19 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `endpoint` | path | string | yes | Required. The name of the Endpoint requested to serve the prediction. Format: `projects/{project}/locations/{location}/endpoints/{endpoint}` Format for this method (from its `flatPath`): `publishers/{publishersId}/models/{modelsId}`. |
+| `endpoint` | path | string | yes | Required. The name of the Endpoint requested to serve the prediction. Format for this method (from its `flatPath`): `publishers/{publishersId}/models/{modelsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `aiplatform.publishers.models.predictLongRunning` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `endpoint` | path | string | yes | Required. The name of the Endpoint requested to serve the prediction. Format: `projects/{project}/locations/{location}/endpoints/{endpoint}` or `projects/{project}/locations/{location}/publishers/{publisher}/models/{model}` Format for this method (from its `flatPath`): `publishers/{publishersId}/models/{modelsId}`. |
+| `endpoint` | path | string | yes | Required. The name of the Endpoint requested to serve the prediction. Format for this method (from its `flatPath`): `publishers/{publishersId}/models/{modelsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `aiplatform.publishers.models.streamGenerateContent` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `model` | path | string | yes | Required. The fully qualified name of the publisher model or tuned model endpoint to use. Publisher model format: `projects/{project}/locations/{location}/publishers/*/models/*` Tuned model endpoint format: `projects/{project}/locations/{location}/endpoints/{endpoint}` Format for this method (from its `flatPath`): `publishers/{publishersId}/models/{modelsId}`. |
+| `model` | path | string | yes | Required. The fully qualified name of the publisher model or tuned model endpoint to use. Format for this method (from its `flatPath`): `publishers/{publishersId}/models/{modelsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `aiplatform.ragCorpora.operations.cancel` parameters
 
@@ -1148,7 +1148,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | The standard list filter. |
 | `pageSize` | query | integer (int32) | no | The standard list page size. |
 | `pageToken` | query | string | no | The standard list page token. In the REST JSON response the field is `nextPageToken` (`GoogleLongrunningListOperationsResponse`); pass its value as `pageToken`. |
-| `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `name` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`.) |
+| `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`. The generic example `projects/example/locations/-` of the text is omitted because `name` on this route takes the form above; whether this route supports reading across collections is not documented, see Notes.) |
 
 ### `aiplatform.ragCorpora.operations.wait` parameters
 
@@ -1183,7 +1183,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | The standard list filter. |
 | `pageSize` | query | integer (int32) | no | The standard list page size. |
 | `pageToken` | query | string | no | The standard list page token. In the REST JSON response the field is `nextPageToken` (`GoogleLongrunningListOperationsResponse`); pass its value as `pageToken`. |
-| `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `name` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`.) |
+| `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`. The generic example `projects/example/locations/-` of the text is omitted because `name` on this route takes the form above; whether this route supports reading across collections is not documented, see Notes.) |
 
 ### `aiplatform.ragCorpora.ragFiles.operations.wait` parameters
 
@@ -1214,11 +1214,11 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | The name of the operation's parent resource. |
+| `name` | path | string | yes | The name of the operation's parent resource. Format for this method (from its `flatPath`): `ragEngineConfig`. |
 | `filter` | query | string | no | The standard list filter. |
 | `pageSize` | query | integer (int32) | no | The standard list page size. |
 | `pageToken` | query | string | no | The standard list page token. In the REST JSON response the field is `nextPageToken` (`GoogleLongrunningListOperationsResponse`); pass its value as `pageToken`. |
-| `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `name` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`.) |
+| `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`. The generic example `projects/example/locations/-` of the text is omitted because `name` on this route takes the form above; whether this route supports reading across collections is not documented, see Notes.) |
 
 ### `aiplatform.ragEngineConfig.operations.wait` parameters
 
@@ -1231,7 +1231,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123` |
 | `historyLength` | query | string | no | Optional. The optional query parameter for the getTask endpoint. Mapped from "?history_length=". This indicates how many turns of history to return. If not set, the default value is 0, which means all the history will be returned. |
 
@@ -1239,7 +1239,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123` |
 | `historyLength` | query | string | no | Optional. The optional query parameter for the getTask endpoint. Mapped from "?history_length=". This indicates how many turns of history to return. If not set, the default value is 0, which means all the history will be returned. |
 
@@ -1247,21 +1247,21 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. |
 | `a2aEndpoint` | path | string | yes | Required. The a2a endpoint path, captured from the URL. e.g., v1/message:send |
 
 ### `aiplatform.reasoningEngines.a2a.message.stream` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. |
 | `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. e.g., v1/message:stream. |
 
 ### `aiplatform.reasoningEngines.a2a.tasks` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123` |
 | `historyLength` | query | string | no | Optional. The optional query parameter for the getTask endpoint. Mapped from "?history_length=". This indicates how many turns of history to return. If not set, the default value is 0, which means all the history will be returned. |
 
@@ -1269,45 +1269,45 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` |
-| `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123` |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123` Format for this method (from its `flatPath`): `tasks/{tasksId}`. |
 | `historyLength` | query | string | no | Optional. The optional query parameter for the getTask endpoint. Mapped from "?history_length=". This indicates how many turns of history to return. If not set, the default value is 0, which means all the history will be returned. |
 
 ### `aiplatform.reasoningEngines.a2a.tasks.cancel` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. |
-| `a2aEndpoint` | path | string | yes | Required. The a2a endpoint path, captured from the URL. e.g., v1/message:send |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. |
+| `a2aEndpoint` | path | string | yes | Required. The a2a endpoint path, captured from the URL. e.g., v1/message:send Format for this method (from its `flatPath`): `tasks/{tasksId}`. |
 
 ### `aiplatform.reasoningEngines.a2a.tasks.pushNotificationConfigs` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` |
-| `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123` |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123` Format for this method (from its `flatPath`): `tasks/{tasksId}/pushNotificationConfigs`. |
 | `historyLength` | query | string | no | Optional. The optional query parameter for the getTask endpoint. Mapped from "?history_length=". This indicates how many turns of history to return. If not set, the default value is 0, which means all the history will be returned. |
 
 ### `aiplatform.reasoningEngines.a2a.tasks.pushNotificationConfigs.a2aGetReasoningEngine` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` |
-| `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123` |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123` Format for this method (from its `flatPath`): `tasks/{tasksId}/pushNotificationConfigs/{pushNotificationConfigsId}`. |
 | `historyLength` | query | string | no | Optional. The optional query parameter for the getTask endpoint. Mapped from "?history_length=". This indicates how many turns of history to return. If not set, the default value is 0, which means all the history will be returned. |
 
 ### `aiplatform.reasoningEngines.a2a.tasks.subscribe` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. |
-| `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123:subscribe`. |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. |
+| `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123:subscribe`. Format for this method (from its `flatPath`): `tasks/{tasksId}`. |
 
 ### `aiplatform.reasoningEngines.a2a.v1.card` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123` |
 | `historyLength` | query | string | no | Optional. The optional query parameter for the getTask endpoint. Mapped from "?history_length=". This indicates how many turns of history to return. If not set, the default value is 0, which means all the history will be returned. |
 
@@ -1315,7 +1315,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123` |
 | `historyLength` | query | string | no | Optional. The optional query parameter for the getTask endpoint. Mapped from "?history_length=". This indicates how many turns of history to return. If not set, the default value is 0, which means all the history will be returned. |
 
@@ -1323,21 +1323,21 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. |
 | `a2aEndpoint` | path | string | yes | Required. The a2a endpoint path, captured from the URL. e.g., v1/message:send |
 
 ### `aiplatform.reasoningEngines.a2a.v1.message.stream` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. |
 | `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. e.g., v1/message:stream. |
 
 ### `aiplatform.reasoningEngines.a2a.v1.tasks` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123` |
 | `historyLength` | query | string | no | Optional. The optional query parameter for the getTask endpoint. Mapped from "?history_length=". This indicates how many turns of history to return. If not set, the default value is 0, which means all the history will be returned. |
 
@@ -1345,51 +1345,51 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` |
-| `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123` |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123` Format for this method (from its `flatPath`): `v1/tasks/{tasksId}`. |
 | `historyLength` | query | string | no | Optional. The optional query parameter for the getTask endpoint. Mapped from "?history_length=". This indicates how many turns of history to return. If not set, the default value is 0, which means all the history will be returned. |
 
 ### `aiplatform.reasoningEngines.a2a.v1.tasks.cancel` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. |
-| `a2aEndpoint` | path | string | yes | Required. The a2a endpoint path, captured from the URL. e.g., v1/message:send |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. |
+| `a2aEndpoint` | path | string | yes | Required. The a2a endpoint path, captured from the URL. e.g., v1/message:send Format for this method (from its `flatPath`): `v1/tasks/{tasksId}`. |
 
 ### `aiplatform.reasoningEngines.a2a.v1.tasks.pushNotificationConfigs` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` |
-| `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123` |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123` Format for this method (from its `flatPath`): `v1/tasks/{tasksId}/pushNotificationConfigs`. |
 | `historyLength` | query | string | no | Optional. The optional query parameter for the getTask endpoint. Mapped from "?history_length=". This indicates how many turns of history to return. If not set, the default value is 0, which means all the history will be returned. |
 
 ### `aiplatform.reasoningEngines.a2a.v1.tasks.pushNotificationConfigs.a2aGetReasoningEngine` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` |
-| `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123` |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123` Format for this method (from its `flatPath`): `v1/tasks/{tasksId}/pushNotificationConfigs/{pushNotificationConfigsId}`. |
 | `historyLength` | query | string | no | Optional. The optional query parameter for the getTask endpoint. Mapped from "?history_length=". This indicates how many turns of history to return. If not set, the default value is 0, which means all the history will be returned. |
 
 ### `aiplatform.reasoningEngines.a2a.v1.tasks.subscribe` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. |
-| `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123:subscribe`. |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. |
+| `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123:subscribe`. Format for this method (from its `flatPath`): `v1/tasks/{tasksId}`. |
 
 ### `aiplatform.reasoningEngines.asyncQuery` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the ReasoningEngine resource to use. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. |
+| `name` | path | string | yes | Required. The name of the ReasoningEngine resource to use. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `aiplatform.reasoningEngines.cancelAsyncQuery` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the ReasoningEngine resource to use. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. |
+| `name` | path | string | yes | Required. The name of the ReasoningEngine resource to use. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `aiplatform.reasoningEngines.create` parameters
 
@@ -1401,7 +1401,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the ReasoningEngine resource to be deleted. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. |
+| `name` | path | string | yes | Required. The name of the ReasoningEngine resource to be deleted. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `force` | query | boolean | no | Optional. If set to true, child resources of this reasoning engine will also be deleted. Otherwise, the request will fail with FAILED_PRECONDITION error when the reasoning engine has undeleted child resources. |
 
 ### `aiplatform.reasoningEngines.examples.operations.cancel` parameters
@@ -1433,7 +1433,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name of the sandbox environment to execute. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. |
+| `name` | path | string | yes | Required. The resource name of the sandbox environment to execute. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `aiplatform.reasoningEngines.feedbackEntries.operations.cancel` parameters
 
@@ -1461,7 +1461,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | The standard list filter. |
 | `pageSize` | query | integer (int32) | no | The standard list page size. |
 | `pageToken` | query | string | no | The standard list page token. In the REST JSON response the field is `nextPageToken` (`GoogleLongrunningListOperationsResponse`); pass its value as `pageToken`. |
-| `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `name` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`.) |
+| `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`. The generic example `projects/example/locations/-` of the text is omitted because `name` on this route takes the form above; whether this route supports reading across collections is not documented, see Notes.) |
 
 ### `aiplatform.reasoningEngines.feedbackEntries.operations.wait` parameters
 
@@ -1474,7 +1474,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the ReasoningEngine resource. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. |
+| `name` | path | string | yes | Required. The name of the ReasoningEngine resource. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `aiplatform.reasoningEngines.list` parameters
 
@@ -1489,26 +1489,26 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The resource name of the ReasoningEngine to create the Memory under. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. |
+| `parent` | path | string | yes | Required. The resource name of the ReasoningEngine to create the Memory under. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `memoryId` | query | string | no | Optional. The user defined ID to use for memory, which will become the final component of the memory resource name. If not provided, Vertex AI will generate a value for this ID. This value may be up to 63 characters, and valid characters are `[a-z0-9-]`. The first character must be a letter, and the last character must be a letter or number. |
 
 ### `aiplatform.reasoningEngines.memories.delete` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name of the Memory to delete. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}/memories/{memory}` Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/memories/{memoriesId}`. |
+| `name` | path | string | yes | Required. The resource name of the Memory to delete. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/memories/{memoriesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `aiplatform.reasoningEngines.memories.generate` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The resource name of the ReasoningEngine to generate memories for. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. |
+| `parent` | path | string | yes | Required. The resource name of the ReasoningEngine to generate memories for. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `aiplatform.reasoningEngines.memories.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name of the Memory. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}/memories/{memory}` Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/memories/{memoriesId}`. |
+| `name` | path | string | yes | Required. The resource name of the Memory. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/memories/{memoriesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `aiplatform.reasoningEngines.memories.ingestEvents` parameters
 
@@ -1520,7 +1520,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The resource name of the ReasoningEngine to list the Memories under. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. |
+| `parent` | path | string | yes | Required. The resource name of the ReasoningEngine to list the Memories under. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `filter` | query | string | no | Optional. The standard list filter. More detail in AIP-160 (https://google.aip.dev/160). Supported fields: \* `scope` (as a JSON string with equality match only) \* `topics` (i.e. `topics.custom_memory_topic_label: "example topic" OR topics.managed_memory_topic: USER_PREFERENCES`) |
 | `orderBy` | query | string | no | Optional. The standard list order by string. If not specified, the default order is `create_time desc`. If specified, the default sorting order of provided fields is ascending. More detail in AIP-132 (https://google.aip.dev/132). Supported fields: \* `create_time` \* `update_time` |
 | `pageSize` | query | integer (int32) | no | Optional. The standard list page size. |
@@ -1552,7 +1552,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | The standard list filter. |
 | `pageSize` | query | integer (int32) | no | The standard list page size. |
 | `pageToken` | query | string | no | The standard list page token. In the REST JSON response the field is `nextPageToken` (`GoogleLongrunningListOperationsResponse`); pass its value as `pageToken`. |
-| `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `name` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`.) |
+| `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`. The generic example `projects/example/locations/-` of the text is omitted because `name` on this route takes the form above; whether this route supports reading across collections is not documented, see Notes.) |
 
 ### `aiplatform.reasoningEngines.memories.operations.wait` parameters
 
@@ -1565,38 +1565,38 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Identifier. Represents the resource name of the Memory. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}/memories/{memory}` Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/memories/{memoriesId}`. |
-| `updateMask` | query | string (google-fieldmask) | no | Optional. Mask specifying which fields to update. The following fields are immutable: \* `scope` \* `memory_type` |
+| `name` | path | string | yes | Identifier. Represents the resource name of the Memory. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/memories/{memoriesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `updateMask` | query | string (google-fieldmask) | no | Optional. Mask specifying which fields to update. The following fields are immutable: \* `scope` \* `memory_type`. |
 
 ### `aiplatform.reasoningEngines.memories.purge` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The resource name of the ReasoningEngine to purge memories from. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. |
+| `parent` | path | string | yes | Required. The resource name of the ReasoningEngine to purge memories from. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `aiplatform.reasoningEngines.memories.retrieve` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The resource name of the ReasoningEngine to retrieve memories from. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. |
+| `parent` | path | string | yes | Required. The resource name of the ReasoningEngine to retrieve memories from. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `aiplatform.reasoningEngines.memories.retrieveProfiles` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The resource name of the ReasoningEngine to retrieve profiles from. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. |
+| `parent` | path | string | yes | Required. The resource name of the ReasoningEngine to retrieve profiles from. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `aiplatform.reasoningEngines.memories.revisions.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name of the Memory Revision to retrieve. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}/memories/{memory}/revisions/{revision}` Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/memories/{memoriesId}/revisions/{revisionsId}`. |
+| `name` | path | string | yes | Required. The resource name of the Memory Revision to retrieve. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/memories/{memoriesId}/revisions/{revisionsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `aiplatform.reasoningEngines.memories.revisions.list` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The resource name of the Memory to list revisions for. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}/memories/{memory}` Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/memories/{memoriesId}`. |
+| `parent` | path | string | yes | Required. The resource name of the Memory to list revisions for. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/memories/{memoriesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `filter` | query | string | no | Optional. The standard list filter. More detail in AIP-160 (https://google.aip.dev/160). Supported fields (equality match only): \* `labels` |
 | `pageSize` | query | integer (int32) | no | Optional. The standard list page size. |
 | `pageToken` | query | string | no | Optional. The standard list page token. In the REST JSON response the field is `nextPageToken` (`GoogleCloudAiplatformV1beta1ListMemoryRevisionsResponse`); pass its value as `pageToken`. |
@@ -1605,7 +1605,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name of the Memory to rollback. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}/memories/{memory}` Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/memories/{memoriesId}`. |
+| `name` | path | string | yes | Required. The resource name of the Memory to rollback. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/memories/{memoriesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `aiplatform.reasoningEngines.operations.cancel` parameters
 
@@ -1633,7 +1633,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | The standard list filter. |
 | `pageSize` | query | integer (int32) | no | The standard list page size. |
 | `pageToken` | query | string | no | The standard list page token. In the REST JSON response the field is `nextPageToken` (`GoogleLongrunningListOperationsResponse`); pass its value as `pageToken`. |
-| `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `name` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`.) |
+| `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`. The generic example `projects/example/locations/-` of the text is omitted because `name` on this route takes the form above; whether this route supports reading across collections is not documented, see Notes.) |
 
 ### `aiplatform.reasoningEngines.operations.wait` parameters
 
@@ -1646,20 +1646,20 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Identifier. The resource name of the ReasoningEngine. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. |
+| `name` | path | string | yes | Identifier. The resource name of the ReasoningEngine. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `updateMask` | query | string (google-fieldmask) | no | Optional. Mask specifying which fields to update. |
 
 ### `aiplatform.reasoningEngines.query` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the ReasoningEngine resource to use. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. |
+| `name` | path | string | yes | Required. The name of the ReasoningEngine resource to use. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `aiplatform.reasoningEngines.runtimeRevisions.a2a.card` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/runtimeRevisions/{runtimeRevisionsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123` |
 | `historyLength` | query | string | no | Optional. The optional query parameter for the getTask endpoint. Mapped from "?history_length=". This indicates how many turns of history to return. If not set, the default value is 0, which means all the history will be returned. |
 
@@ -1667,7 +1667,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/runtimeRevisions/{runtimeRevisionsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123` |
 | `historyLength` | query | string | no | Optional. The optional query parameter for the getTask endpoint. Mapped from "?history_length=". This indicates how many turns of history to return. If not set, the default value is 0, which means all the history will be returned. |
 
@@ -1675,21 +1675,21 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/runtimeRevisions/{runtimeRevisionsId}`. |
 | `a2aEndpoint` | path | string | yes | Required. The a2a endpoint path, captured from the URL. e.g., v1/message:send |
 
 ### `aiplatform.reasoningEngines.runtimeRevisions.a2a.message.stream` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/runtimeRevisions/{runtimeRevisionsId}`. |
 | `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. e.g., v1/message:stream. |
 
 ### `aiplatform.reasoningEngines.runtimeRevisions.a2a.tasks` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/runtimeRevisions/{runtimeRevisionsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123` |
 | `historyLength` | query | string | no | Optional. The optional query parameter for the getTask endpoint. Mapped from "?history_length=". This indicates how many turns of history to return. If not set, the default value is 0, which means all the history will be returned. |
 
@@ -1697,45 +1697,45 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` |
-| `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123` |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/runtimeRevisions/{runtimeRevisionsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123` Format for this method (from its `flatPath`): `tasks/{tasksId}`. |
 | `historyLength` | query | string | no | Optional. The optional query parameter for the getTask endpoint. Mapped from "?history_length=". This indicates how many turns of history to return. If not set, the default value is 0, which means all the history will be returned. |
 
 ### `aiplatform.reasoningEngines.runtimeRevisions.a2a.tasks.cancel` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. |
-| `a2aEndpoint` | path | string | yes | Required. The a2a endpoint path, captured from the URL. e.g., v1/message:send |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/runtimeRevisions/{runtimeRevisionsId}`. |
+| `a2aEndpoint` | path | string | yes | Required. The a2a endpoint path, captured from the URL. e.g., v1/message:send Format for this method (from its `flatPath`): `tasks/{tasksId}`. |
 
 ### `aiplatform.reasoningEngines.runtimeRevisions.a2a.tasks.pushNotificationConfigs` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` |
-| `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123` |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/runtimeRevisions/{runtimeRevisionsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123` Format for this method (from its `flatPath`): `tasks/{tasksId}/pushNotificationConfigs`. |
 | `historyLength` | query | string | no | Optional. The optional query parameter for the getTask endpoint. Mapped from "?history_length=". This indicates how many turns of history to return. If not set, the default value is 0, which means all the history will be returned. |
 
 ### `aiplatform.reasoningEngines.runtimeRevisions.a2a.tasks.pushNotificationConfigs.a2aGetReasoningEngine` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` |
-| `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123` |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/runtimeRevisions/{runtimeRevisionsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123` Format for this method (from its `flatPath`): `tasks/{tasksId}/pushNotificationConfigs/{pushNotificationConfigsId}`. |
 | `historyLength` | query | string | no | Optional. The optional query parameter for the getTask endpoint. Mapped from "?history_length=". This indicates how many turns of history to return. If not set, the default value is 0, which means all the history will be returned. |
 
 ### `aiplatform.reasoningEngines.runtimeRevisions.a2a.tasks.subscribe` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. |
-| `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123:subscribe`. |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/runtimeRevisions/{runtimeRevisionsId}`. |
+| `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123:subscribe`. Format for this method (from its `flatPath`): `tasks/{tasksId}`. |
 
 ### `aiplatform.reasoningEngines.runtimeRevisions.a2a.v1.card` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/runtimeRevisions/{runtimeRevisionsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123` |
 | `historyLength` | query | string | no | Optional. The optional query parameter for the getTask endpoint. Mapped from "?history_length=". This indicates how many turns of history to return. If not set, the default value is 0, which means all the history will be returned. |
 
@@ -1743,7 +1743,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/runtimeRevisions/{runtimeRevisionsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123` |
 | `historyLength` | query | string | no | Optional. The optional query parameter for the getTask endpoint. Mapped from "?history_length=". This indicates how many turns of history to return. If not set, the default value is 0, which means all the history will be returned. |
 
@@ -1751,21 +1751,21 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/runtimeRevisions/{runtimeRevisionsId}`. |
 | `a2aEndpoint` | path | string | yes | Required. The a2a endpoint path, captured from the URL. e.g., v1/message:send |
 
 ### `aiplatform.reasoningEngines.runtimeRevisions.a2a.v1.message.stream` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/runtimeRevisions/{runtimeRevisionsId}`. |
 | `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. e.g., v1/message:stream. |
 
 ### `aiplatform.reasoningEngines.runtimeRevisions.a2a.v1.tasks` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/runtimeRevisions/{runtimeRevisionsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123` |
 | `historyLength` | query | string | no | Optional. The optional query parameter for the getTask endpoint. Mapped from "?history_length=". This indicates how many turns of history to return. If not set, the default value is 0, which means all the history will be returned. |
 
@@ -1773,39 +1773,39 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` |
-| `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123` |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/runtimeRevisions/{runtimeRevisionsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123` Format for this method (from its `flatPath`): `v1/tasks/{tasksId}`. |
 | `historyLength` | query | string | no | Optional. The optional query parameter for the getTask endpoint. Mapped from "?history_length=". This indicates how many turns of history to return. If not set, the default value is 0, which means all the history will be returned. |
 
 ### `aiplatform.reasoningEngines.runtimeRevisions.a2a.v1.tasks.cancel` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. |
-| `a2aEndpoint` | path | string | yes | Required. The a2a endpoint path, captured from the URL. e.g., v1/message:send |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/runtimeRevisions/{runtimeRevisionsId}`. |
+| `a2aEndpoint` | path | string | yes | Required. The a2a endpoint path, captured from the URL. e.g., v1/message:send Format for this method (from its `flatPath`): `v1/tasks/{tasksId}`. |
 
 ### `aiplatform.reasoningEngines.runtimeRevisions.a2a.v1.tasks.pushNotificationConfigs` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` |
-| `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123` |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/runtimeRevisions/{runtimeRevisionsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123` Format for this method (from its `flatPath`): `v1/tasks/{tasksId}/pushNotificationConfigs`. |
 | `historyLength` | query | string | no | Optional. The optional query parameter for the getTask endpoint. Mapped from "?history_length=". This indicates how many turns of history to return. If not set, the default value is 0, which means all the history will be returned. |
 
 ### `aiplatform.reasoningEngines.runtimeRevisions.a2a.v1.tasks.pushNotificationConfigs.a2aGetReasoningEngine` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` |
-| `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123` |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/runtimeRevisions/{runtimeRevisionsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123` Format for this method (from its `flatPath`): `v1/tasks/{tasksId}/pushNotificationConfigs/{pushNotificationConfigsId}`. |
 | `historyLength` | query | string | no | Optional. The optional query parameter for the getTask endpoint. Mapped from "?history_length=". This indicates how many turns of history to return. If not set, the default value is 0, which means all the history will be returned. |
 
 ### `aiplatform.reasoningEngines.runtimeRevisions.a2a.v1.tasks.subscribe` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. |
-| `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123:subscribe`. |
+| `name` | path | string | yes | Required. The full resource path of the reasoning engine, captured from the URL. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/runtimeRevisions/{runtimeRevisionsId}`. |
+| `a2aEndpoint` | path | string | yes | Required. The http endpoint extracted from the URL path. i.e. `v1/tasks/123:subscribe`. Format for this method (from its `flatPath`): `v1/tasks/{tasksId}`. |
 
 ### `aiplatform.reasoningEngines.runtimeRevisions.operations.cancel` parameters
 
@@ -1833,7 +1833,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | The standard list filter. |
 | `pageSize` | query | integer (int32) | no | The standard list page size. |
 | `pageToken` | query | string | no | The standard list page token. In the REST JSON response the field is `nextPageToken` (`GoogleLongrunningListOperationsResponse`); pass its value as `pageToken`. |
-| `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `name` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`.) |
+| `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`. The generic example `projects/example/locations/-` of the text is omitted because `name` on this route takes the form above; whether this route supports reading across collections is not documented, see Notes.) |
 
 ### `aiplatform.reasoningEngines.runtimeRevisions.operations.wait` parameters
 
@@ -1846,31 +1846,31 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the ReasoningEngine resource to use. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/runtimeRevisions/{runtimeRevisionsId}`. |
+| `name` | path | string | yes | Required. The name of the ReasoningEngine resource to use. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/runtimeRevisions/{runtimeRevisionsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `aiplatform.reasoningEngines.runtimeRevisions.streamQuery` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the ReasoningEngine resource to use. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/runtimeRevisions/{runtimeRevisionsId}`. |
+| `name` | path | string | yes | Required. The name of the ReasoningEngine resource to use. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/runtimeRevisions/{runtimeRevisionsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `aiplatform.reasoningEngines.sandboxEnvironmentSnapshots.delete` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name of the SandboxEnvironmentSnapshot to delete. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}/sandboxEnvironmentSnapshots/{sandbox_environment_snapshot}` Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/sandboxEnvironmentSnapshots/{sandboxEnvironmentSnapshotsId}`. |
+| `name` | path | string | yes | Required. The resource name of the SandboxEnvironmentSnapshot to delete. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/sandboxEnvironmentSnapshots/{sandboxEnvironmentSnapshotsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `aiplatform.reasoningEngines.sandboxEnvironmentSnapshots.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name of the sandbox environment snapshot. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}/sandboxEnvironmentSnapshots/{sandbox_environment_snapshot}` Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/sandboxEnvironmentSnapshots/{sandboxEnvironmentSnapshotsId}`. |
+| `name` | path | string | yes | Required. The resource name of the sandbox environment snapshot. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/sandboxEnvironmentSnapshots/{sandboxEnvironmentSnapshotsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `aiplatform.reasoningEngines.sandboxEnvironmentSnapshots.list` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The resource name of the reasoning engine to list sandbox environments from. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. |
+| `parent` | path | string | yes | Required. The resource name of the reasoning engine to list sandbox environments from. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `filter` | query | string | no | Optional. The standard list filter. More detail in AIP-160 (https://google.aip.dev/160). |
 | `pageSize` | query | integer (int32) | no | Optional. The maximum number of SandboxEnvironmentSnapshots to return. The service may return fewer than this value. If unspecified, at most 100 SandboxEnvironmentSnapshots will be returned. Values above 100 will be coerced to 100. |
 | `pageToken` | query | string | no | Optional. The standard list page token, received from a previous `ListSandboxEnvironmentSnapshots` call. Provide this to retrieve the subsequent page. In the REST JSON response the field is `nextPageToken` (`GoogleCloudAiplatformV1ListSandboxEnvironmentSnapshotsResponse`); pass its value as `pageToken`. |
@@ -1949,7 +1949,10 @@ Authorization: Bearer ACCESS_TOKEN
 - Corrected from the Discovery document: the description of `name` in `aiplatform.reasoningEngines.sandboxEnvironmentSnapshots.get` gives the resource name format `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}/sandboxEnvironmentSnapshots/{sandbox_environment_snapshot}`, but the path pattern of `name` is `^reasoningEngines/[^/]+/sandboxEnvironmentSnapshots/[^/]+$`; a value must match the pattern to reach the route.
 - Corrected from the Discovery document: the description of `parent` in `aiplatform.reasoningEngines.sandboxEnvironmentSnapshots.list` gives the resource name format `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}`, but the path pattern of `parent` is `^reasoningEngines/[^/]+$`; a value must match the pattern to reach the route.
 - Regional endpoints: the Discovery documents (`aiplatform` v1 revision 20261106, v1beta1 revision 20261106) each list 50 endpoints of the form `https://LOCATION-aiplatform.googleapis.com/` (Locational Endpoint) for LOCATION in `africa-south1`, `asia-east1`, `asia-east2`, `asia-northeast1`, `asia-northeast2`, `asia-northeast3`, `asia-south1`, `asia-south2`, `asia-southeast1`, `asia-southeast2`, `asia-southeast3`, `australia-southeast1`, `australia-southeast2`, `europe-central2`, `europe-north1`, `europe-north2`, `europe-southwest1`, `europe-west1`, `europe-west10`, `europe-west12`, `europe-west15`, `europe-west2`, `europe-west3`, `europe-west4`, `europe-west6`, `europe-west8`, `europe-west9`, `me-central1`, `me-central2`, `me-west1`, `northamerica-northeast1`, `northamerica-northeast2`, `southamerica-east1`, `southamerica-west1`, `us-central1`, `us-central2`, `us-east1`, `us-east4`, `us-east5`, `us-east7`, `us-south1`, `us-west1`, `us-west2`, `us-west3`, `us-west4`, `us-west8`, `https://aiplatform.LOCATION.rep.googleapis.com/` (Regional Endpoint) for LOCATION in `eu`, `us` and `https://aiplatform-preprod.LOCATION.rep.googleapis.com/` (Regional Endpoint) for LOCATION in `eu`, `us`. The method URLs above use the global host `https://aiplatform.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://africa-south1-aiplatform.googleapis.com/`) and keep the path.
-- Corrected from the Discovery document: the `a2aEndpoint` descriptions of the a2a methods give examples ("e.g., v1/message:send", "e.g., v1/message:stream.", "i.e. `v1/tasks/123`" and "i.e. `v1/tasks/123:subscribe`.") that do not match the URL of each method. Its `path` ends with `/a2a/{+a2aEndpoint}` followed by a fixed suffix for some methods (such as `:send`), so a value that ends with the suffix repeats it in the URL (`...:send:send`), and its `flatPath` gives the endpoint itself. The value of `a2aEndpoint`, taken from the `flatPath` (the part after `/a2a/`, without the suffix that `path` adds), is: `aiplatform.reasoningEngines.a2a.card`: `card`; `aiplatform.reasoningEngines.a2a.extendedAgentCard`: `extendedAgentCard`; `aiplatform.reasoningEngines.a2a.message.send`: `message`; `aiplatform.reasoningEngines.a2a.message.stream`: `message`; `aiplatform.reasoningEngines.a2a.tasks`: `tasks`; `aiplatform.reasoningEngines.a2a.tasks.a2aGetReasoningEngine`: `tasks/{tasksId}`; `aiplatform.reasoningEngines.a2a.tasks.cancel`: `tasks/{tasksId}`; `aiplatform.reasoningEngines.a2a.tasks.pushNotificationConfigs`: `tasks/{tasksId}/pushNotificationConfigs`; `aiplatform.reasoningEngines.a2a.tasks.pushNotificationConfigs.a2aGetReasoningEngine`: `tasks/{tasksId}/pushNotificationConfigs/{pushNotificationConfigsId}`; `aiplatform.reasoningEngines.a2a.tasks.subscribe`: `tasks/{tasksId}`; `aiplatform.reasoningEngines.a2a.v1.card`: `v1/card`; `aiplatform.reasoningEngines.a2a.v1.extendedAgentCard`: `v1/extendedAgentCard`; `aiplatform.reasoningEngines.a2a.v1.message.send`: `v1/message`; `aiplatform.reasoningEngines.a2a.v1.message.stream`: `v1/message`; `aiplatform.reasoningEngines.a2a.v1.tasks`: `v1/tasks`; `aiplatform.reasoningEngines.a2a.v1.tasks.cancel`: `v1/tasks/{tasksId}`; `aiplatform.reasoningEngines.a2a.v1.tasks.pushNotificationConfigs`: `v1/tasks/{tasksId}/pushNotificationConfigs`; `aiplatform.reasoningEngines.a2a.v1.tasks.pushNotificationConfigs.a2aGetReasoningEngine`: `v1/tasks/{tasksId}/pushNotificationConfigs/{pushNotificationConfigsId}`; `aiplatform.reasoningEngines.runtimeRevisions.a2a.card`: `card`; `aiplatform.reasoningEngines.runtimeRevisions.a2a.extendedAgentCard`: `extendedAgentCard`; `aiplatform.reasoningEngines.runtimeRevisions.a2a.message.send`: `message`; `aiplatform.reasoningEngines.runtimeRevisions.a2a.message.stream`: `message`; `aiplatform.reasoningEngines.runtimeRevisions.a2a.tasks`: `tasks`; `aiplatform.reasoningEngines.runtimeRevisions.a2a.tasks.a2aGetReasoningEngine`: `tasks/{tasksId}`; `aiplatform.reasoningEngines.runtimeRevisions.a2a.tasks.cancel`: `tasks/{tasksId}`; `aiplatform.reasoningEngines.runtimeRevisions.a2a.tasks.pushNotificationConfigs`: `tasks/{tasksId}/pushNotificationConfigs`; `aiplatform.reasoningEngines.runtimeRevisions.a2a.tasks.pushNotificationConfigs.a2aGetReasoningEngine`: `tasks/{tasksId}/pushNotificationConfigs/{pushNotificationConfigsId}`; `aiplatform.reasoningEngines.runtimeRevisions.a2a.tasks.subscribe`: `tasks/{tasksId}`; `aiplatform.reasoningEngines.runtimeRevisions.a2a.v1.card`: `v1/card`; `aiplatform.reasoningEngines.runtimeRevisions.a2a.v1.extendedAgentCard`: `v1/extendedAgentCard`; `aiplatform.reasoningEngines.runtimeRevisions.a2a.v1.message.send`: `v1/message`; `aiplatform.reasoningEngines.runtimeRevisions.a2a.v1.message.stream`: `v1/message`; `aiplatform.reasoningEngines.runtimeRevisions.a2a.v1.tasks`: `v1/tasks`; `aiplatform.reasoningEngines.runtimeRevisions.a2a.v1.tasks.cancel`: `v1/tasks/{tasksId}`; `aiplatform.reasoningEngines.runtimeRevisions.a2a.v1.tasks.pushNotificationConfigs`: `v1/tasks/{tasksId}/pushNotificationConfigs`; `aiplatform.reasoningEngines.runtimeRevisions.a2a.v1.tasks.pushNotificationConfigs.a2aGetReasoningEngine`: `v1/tasks/{tasksId}/pushNotificationConfigs/{pushNotificationConfigsId}`. The descriptions in the table are verbatim.
+- Shortened from the Discovery document: the `returnPartialSuccess` description of the `operations.list` methods marked "The generic example `projects/example/locations/-` of the text is omitted" is the common `google.longrunning` text, which says "This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`." On those routes the example value does not match the method's `flatPath` (the form of `name` in the table), so it does not fit the route, and neither the Discovery document nor the official docs used here say whether these routes support reading across collections; leave `returnPartialSuccess` unset there unless the product documentation says otherwise (the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise").
+- Shortened from the Discovery document: the path variables marked "Shortened from the Discovery description, which gives the resource-name format of another route" have a description whose resource-name format is that of another route of the API; the table omits that format and shows the format from the method's `flatPath`, which is the route that the method's URL takes. The original descriptions are in the Discovery documents under Source.
+- Field masks in a REST URL: the descriptions list proto field names in snake_case. In a REST URL the field mask is the JSON form, and the protobuf `field_mask.proto` (tag v33.1, https://github.com/protocolbuffers/protobuf/blob/v33.1/src/google/protobuf/field_mask.proto) says under "JSON Encoding of Field Masks": "In JSON, a field mask is encoded as a single string where paths are separated by a comma. Fields name in each path are converted to/from lower-camel naming conventions.".
+- Corrected from the Discovery document: the `a2aEndpoint` descriptions of the a2a methods give examples ("e.g., v1/message:send", "e.g., v1/message:stream.", "i.e. `v1/tasks/123`" and "i.e. `v1/tasks/123:subscribe`.") that do not match the URL of each method. Its `path` ends with `/a2a/{+a2aEndpoint}` followed by a fixed suffix for some methods (such as `:send`), so a value that ends with the suffix repeats it in the URL (`...:send:send`), and its `flatPath` gives the endpoint itself. The value of `a2aEndpoint`, taken from the `flatPath` (the part after `/a2a/`, without the suffix that `path` adds), is: `aiplatform.reasoningEngines.a2a.card`: `card`; `aiplatform.reasoningEngines.a2a.extendedAgentCard`: `extendedAgentCard`; `aiplatform.reasoningEngines.a2a.message.send`: `message`; `aiplatform.reasoningEngines.a2a.message.stream`: `message`; `aiplatform.reasoningEngines.a2a.tasks`: `tasks`; `aiplatform.reasoningEngines.a2a.tasks.a2aGetReasoningEngine`: `tasks/{tasksId}`; `aiplatform.reasoningEngines.a2a.tasks.cancel`: `tasks/{tasksId}`; `aiplatform.reasoningEngines.a2a.tasks.pushNotificationConfigs`: `tasks/{tasksId}/pushNotificationConfigs`; `aiplatform.reasoningEngines.a2a.tasks.pushNotificationConfigs.a2aGetReasoningEngine`: `tasks/{tasksId}/pushNotificationConfigs/{pushNotificationConfigsId}`; `aiplatform.reasoningEngines.a2a.tasks.subscribe`: `tasks/{tasksId}`; `aiplatform.reasoningEngines.a2a.v1.card`: `v1/card`; `aiplatform.reasoningEngines.a2a.v1.extendedAgentCard`: `v1/extendedAgentCard`; `aiplatform.reasoningEngines.a2a.v1.message.send`: `v1/message`; `aiplatform.reasoningEngines.a2a.v1.message.stream`: `v1/message`; `aiplatform.reasoningEngines.a2a.v1.tasks`: `v1/tasks`; `aiplatform.reasoningEngines.a2a.v1.tasks.cancel`: `v1/tasks/{tasksId}`; `aiplatform.reasoningEngines.a2a.v1.tasks.pushNotificationConfigs`: `v1/tasks/{tasksId}/pushNotificationConfigs`; `aiplatform.reasoningEngines.a2a.v1.tasks.pushNotificationConfigs.a2aGetReasoningEngine`: `v1/tasks/{tasksId}/pushNotificationConfigs/{pushNotificationConfigsId}`; `aiplatform.reasoningEngines.runtimeRevisions.a2a.card`: `card`; `aiplatform.reasoningEngines.runtimeRevisions.a2a.extendedAgentCard`: `extendedAgentCard`; `aiplatform.reasoningEngines.runtimeRevisions.a2a.message.send`: `message`; `aiplatform.reasoningEngines.runtimeRevisions.a2a.message.stream`: `message`; `aiplatform.reasoningEngines.runtimeRevisions.a2a.tasks`: `tasks`; `aiplatform.reasoningEngines.runtimeRevisions.a2a.tasks.a2aGetReasoningEngine`: `tasks/{tasksId}`; `aiplatform.reasoningEngines.runtimeRevisions.a2a.tasks.cancel`: `tasks/{tasksId}`; `aiplatform.reasoningEngines.runtimeRevisions.a2a.tasks.pushNotificationConfigs`: `tasks/{tasksId}/pushNotificationConfigs`; `aiplatform.reasoningEngines.runtimeRevisions.a2a.tasks.pushNotificationConfigs.a2aGetReasoningEngine`: `tasks/{tasksId}/pushNotificationConfigs/{pushNotificationConfigsId}`; `aiplatform.reasoningEngines.runtimeRevisions.a2a.tasks.subscribe`: `tasks/{tasksId}`; `aiplatform.reasoningEngines.runtimeRevisions.a2a.v1.card`: `v1/card`; `aiplatform.reasoningEngines.runtimeRevisions.a2a.v1.extendedAgentCard`: `v1/extendedAgentCard`; `aiplatform.reasoningEngines.runtimeRevisions.a2a.v1.message.send`: `v1/message`; `aiplatform.reasoningEngines.runtimeRevisions.a2a.v1.message.stream`: `v1/message`; `aiplatform.reasoningEngines.runtimeRevisions.a2a.v1.tasks`: `v1/tasks`; `aiplatform.reasoningEngines.runtimeRevisions.a2a.v1.tasks.cancel`: `v1/tasks/{tasksId}`; `aiplatform.reasoningEngines.runtimeRevisions.a2a.v1.tasks.pushNotificationConfigs`: `v1/tasks/{tasksId}/pushNotificationConfigs`; `aiplatform.reasoningEngines.runtimeRevisions.a2a.v1.tasks.pushNotificationConfigs.a2aGetReasoningEngine`: `v1/tasks/{tasksId}/pushNotificationConfigs/{pushNotificationConfigsId}`. The descriptions in the table are verbatim, except that some `a2aEndpoint` cells end with an appended "Format for this method (from its `flatPath`): ..." sentence taken from the `flatPath`.
 - Source: https://aiplatform.googleapis.com/$discovery/rest?version=v1, https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
 
 ## Related
