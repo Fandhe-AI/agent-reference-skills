@@ -55,7 +55,7 @@ A token exchange never issues a refresh token. The issued token is short lived a
 Amazon Cognito validates the subject token's signature and expiration, and checks it for revocation, for example from a global sign-out. The user that the subject token represents must be enabled and confirmed.
 
 **Audience and resource**  
-You can bind the issued token to a single audience and a single resource. Amazon Cognito validates each against a registered resource server in your user pool.
+You can bind the issued token to a single audience or a single resource, but not both in the same request. Amazon Cognito validates the value against a registered resource server in your user pool.
 
 > [!NOTE]
 > Amazon Cognito doesn't currently issue or evaluate the RFC 8693 `may_act` claim, which an original token issuer would use to declare in advance which actors can act on a subject's behalf.
@@ -204,6 +204,7 @@ A delegation exchange returns a token whose decoded payload includes an `act` cl
 
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-token-exchange.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-token-exchange.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
+- Corrected from the official docs: the source says "You can bind the issued token to a single audience and a single resource"; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_GetDerivedToken.html (retrieved 2026-12-11) shows that for `GetDerivedToken` you can't request both `Audiences` and `Resources` in the same request, and each list accepts at most one value.
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; callouts are written as GitHub alerts; list markers `+` are written as `-`; links to anchors within the page are written with the page URL; the wording is unchanged.
 
 ## Related
