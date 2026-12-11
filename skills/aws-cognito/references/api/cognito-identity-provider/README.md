@@ -48,5 +48,44 @@
 | `CreateResourceServer` | Creates a new OAuth2.0 resource server and defines custom scopes within it. | [operations-1.md](operations-1.md#createresourceserver) |
 | `CreateTerms` | Creates terms documents for the requested app client. | [operations-1.md](operations-1.md#createterms) |
 | `CreateUserImportJob` | Creates a user import job. | [operations-1.md](operations-1.md#createuserimportjob) |
+| `CreateUserPool` | Creates a new Amazon Cognito user pool. | [operations-2.md](operations-2.md#createuserpool) |
+| `CreateUserPoolClient` | Creates an app client in a user pool. | [operations-2.md](operations-2.md#createuserpoolclient) |
+| `CreateUserPoolDomain` | A user pool domain hosts managed login, an authorization server and web server for authentication in your application. | [operations-2.md](operations-2.md#createuserpooldomain) |
+| `CreateUserPoolReplica` | Creates a replica of an existing user pool in a specified Amazon Web Services Region. | [operations-2.md](operations-2.md#createuserpoolreplica) |
+| `DeleteCIMDPolicy` | Deletes a Client ID Metadata Document (CIMD) policy. | [operations-2.md](operations-2.md#deletecimdpolicy) |
+| `DeleteGroup` | Deletes a group from the specified user pool. | [operations-2.md](operations-2.md#deletegroup) |
+| `DeleteIdentityProvider` | Deletes a user pool identity provider (IdP). | [operations-2.md](operations-2.md#deleteidentityprovider) |
+| `DeleteManagedLoginBranding` | Deletes a managed login branding style. | [operations-2.md](operations-2.md#deletemanagedloginbranding) |
+| `DeleteResourceServer` | Deletes a resource server. | [operations-2.md](operations-2.md#deleteresourceserver) |
+| `DeleteTerms` | Deletes the terms documents with the requested ID from your app client. | [operations-2.md](operations-2.md#deleteterms) |
+| `DeleteUser` | Deletes the profile of the currently signed-in user. | [operations-2.md](operations-2.md#deleteuser) |
+| `DeleteUserAttributes` | Deletes attributes from the currently signed-in user. | [operations-2.md](operations-2.md#deleteuserattributes) |
+| `DeleteUserPool` | Deletes a user pool. | [operations-2.md](operations-2.md#deleteuserpool) |
+| `DeleteUserPoolClient` | Deletes a user pool app client. | [operations-2.md](operations-2.md#deleteuserpoolclient) |
+| `DeleteUserPoolClientSecret` | Deletes a specific client secret from a user pool app client. | [operations-2.md](operations-2.md#deleteuserpoolclientsecret) |
+| `DeleteUserPoolDomain` | Given a user pool ID and domain identifier, deletes a user pool domain. | [operations-2.md](operations-2.md#deleteuserpooldomain) |
+| `DeleteUserPoolReplica` | Deletes a secondary replica user pool. | [operations-2.md](operations-2.md#deleteuserpoolreplica) |
+| `DeleteWebAuthnCredential` | Deletes a registered passkey, or WebAuthn, authenticator for the currently signed-in user. | [operations-2.md](operations-2.md#deletewebauthncredential) |
+| `DescribeCIMDPolicy` | Returns the configuration of a Client ID Metadata Document (CIMD) policy. | [operations-2.md](operations-2.md#describecimdpolicy) |
+| `DescribeIdentityProvider` | Given a user pool ID and identity provider (IdP) name, returns details about the IdP. | [operations-2.md](operations-2.md#describeidentityprovider) |
+| `DescribeManagedLoginBranding` | Given the ID of a managed login branding style, returns detailed information about the style. | [operations-2.md](operations-2.md#describemanagedloginbranding) |
+| `DescribeManagedLoginBrandingByClient` | Given the ID of a user pool app client, returns detailed information about the style assigned to the app client. | [operations-2.md](operations-2.md#describemanagedloginbrandingbyclient) |
+| `DescribePointInTimeRecovery` | Returns details about a point-in-time recovery of a user pool, including its status and the point in time that it ... | [operations-2.md](operations-2.md#describepointintimerecovery) |
+| `DescribeResourceServer` | Describes a resource server. | [operations-2.md](operations-2.md#describeresourceserver) |
+| `DescribeRiskConfiguration` | Given an app client or user pool ID where threat protection is configured, describes the risk configuration. | [operations-2.md](operations-2.md#describeriskconfiguration) |
+| `DescribeTerms` | Returns details for the requested terms documents ID. | [operations-2.md](operations-2.md#describeterms) |
+| `DescribeTermsByClient` | Returns details for the terms documents that are associated with an app client, identified by the app client ID, user ... | [operations-2.md](operations-2.md#describetermsbyclient) |
+| `DescribeUserImportJob` | Describes a user import job. | [operations-2.md](operations-2.md#describeuserimportjob) |
+| `DescribeUserPool` | Given a user pool ID, returns configuration information. | [operations-2.md](operations-2.md#describeuserpool) |
+| `DescribeUserPoolClient` | Given an app client ID, returns configuration information. | [operations-2.md](operations-2.md#describeuserpoolclient) |
+| `DescribeUserPoolDomain` | Given a user pool domain name, returns information about the domain configuration. | [operations-2.md](operations-2.md#describeuserpooldomain) |
+| `ForgetDevice` | Given a device key, deletes a remembered device as the currently signed-in user. | [operations-2.md](operations-2.md#forgetdevice) |
+| `ForgotPassword` | Sends a password-reset confirmation code to the email address or phone number of the requested username. | [operations-2.md](operations-2.md#forgotpassword) |
+| `GetCSVHeader` | Given a user pool ID, generates a comma-separated value (CSV) list populated with available user attributes in the user ... | [operations-2.md](operations-2.md#getcsvheader) |
+| `GetClientToken` | Issues an access token for machine-to-machine (M2M) authorization. | [operations-2.md](operations-2.md#getclienttoken) |
+| `GetDerivedToken` | Exchanges an existing token for a new token that is scoped and audience-bound for a specific downstream service, ... | [operations-2.md](operations-2.md#getderivedtoken) |
+| `GetDevice` | Given a device key, returns information about a remembered device for the current user. | [operations-2.md](operations-2.md#getdevice) |
+| `GetGroup` | Given a user pool ID and a group name, returns information about the user group. | [operations-2.md](operations-2.md#getgroup) |
+| `GetIdentityProviderByIdentifier` | Given the identifier of an identity provider (IdP), for example `examplecorp`, returns information about the user pool ... | [operations-2.md](operations-2.md#getidentityproviderbyidentifier) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `cognito-identity-provider`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `cognito-identity-provider`. | [shapes-2.md](shapes-2.md) |
