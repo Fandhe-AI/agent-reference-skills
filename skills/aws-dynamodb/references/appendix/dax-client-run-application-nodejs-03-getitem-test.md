@@ -77,7 +77,6 @@ for (var i = 0; i < iterations; i++) {
 
 - End of support: AWS SDK for JavaScript v2 and Node.js 12 (used by this sample) have reached end of support; do not use these versions for new work.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.run-application-nodejs.03-getitem-test.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.run-application-nodejs.03-getitem-test.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- These programs use `amazon-dax-client` with the AWS SDK for JavaScript v2 (`aws-sdk`), as in the source code; see "Node.js and DAX" for how to run them.
 - Timing caveat: the end time is taken right after the requests are dispatched, before the asynchronous callbacks complete, so the printed times measure request dispatch only and cannot be used to compare DAX with DynamoDB (the timing code in samples 03-05 behaves the same way). Verbatim from the source.
 
 ## Related

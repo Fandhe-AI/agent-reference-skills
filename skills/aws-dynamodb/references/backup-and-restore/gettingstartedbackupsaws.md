@@ -81,14 +81,17 @@ All backup and restore console and API actions are captured and recorded in AWS 
 
 Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/UsageNotesAWS.html
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```
-1. "dynamodb:StartAwsBackupJob", 
-2. "dynamodb:RestoreTableFromAwsBackup"
+"dynamodb:StartAwsBackupJob", 
+"dynamodb:RestoreTableFromAwsBackup"
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GettingStartedBackupsAWS.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GettingStartedBackupsAWS.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Adapted (not in the official docs): the Markdown twin of the page that the snippet is taken from puts display line numbers (`1.`, `2.`, ...) at the start of every line of 1 code block; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/UsageNotesAWS.html (retrieved 2026-12-02): the IAM permissions that DynamoDB needs for backups and restores managed by AWS Backup.
 - Images and the "Topics" link lists of the source are not reproduced.
 - Omitted: the source's sentence that backups made with AWS Backup, "Unlike DynamoDB backups", are "not instantaneous", because the CreateBackup API reference (https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_CreateBackup.html, retrieved 2026-12-08) states that DynamoDB on-demand backups are created asynchronously and "become available for restore within minutes".

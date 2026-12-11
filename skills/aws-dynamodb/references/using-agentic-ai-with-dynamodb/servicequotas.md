@@ -189,7 +189,7 @@ DynamoDB supports up to 50 concurrent restores totaling 50 TB through DynamoDB o
 
 ### Contributor Insights
 
-When you enable Customer Insights on your DynamoDB table, you're still subject to Contributor Insights rules limits. For more information, see [CloudWatch service quotas](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_limits.html).
+When you enable Contributor Insights on your DynamoDB table, you're still subject to Contributor Insights rules limits. For more information, see [CloudWatch service quotas](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_limits.html).
 
 Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotasRevised.html
 
@@ -231,6 +231,7 @@ $ aws service-quotas list-aws-default-service-quotas \
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotasRevised.html (retrieved 2026-12-02): the source page has no code; the `list-aws-default-service-quotas` command lists the default DynamoDB quotas described by this page.
 - Caution: the sample output of the borrowed command is truncated in the source (it ends with `}......`) and is not valid JSON.
 - Links to sections of the same page (`#fragment`) are written as links to the source page URL with the same fragment, because the fragment targets are not headings of this page.
+- Corrected from the official docs: the source says "When you enable Customer Insights on your DynamoDB table"; the same section of the same page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html, retrieved 2026-12-02) is headed "Contributor Insights" and the sentence goes on to name "Contributor Insights rules limits".
 
 ## Related
 
