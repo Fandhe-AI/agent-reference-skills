@@ -86,7 +86,7 @@ EXAMPLES
 
     To create a one-time, immediate transfer job to move data from a directory
     with absolute path "/foo/bar/" in the filesystem associated with agent pool
-    SOURCE_AGENT_POOL_ID into Google Cloud Storage bucket "example-bucket", run:
+    "my-pool" into Google Cloud Storage bucket "example-bucket", run:
 
         $ gcloud transfer jobs create posix:///foo/bar/ \
             gs://example-bucket --source-agent-pool=SOURCE_AGENT_POOL_ID \
