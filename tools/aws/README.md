@@ -39,6 +39,8 @@ for p in pathlib.Path(os.environ["REPO_ROOT"], "_/tools/aws").rglob("*"):
 PY
 ```
 
+このアーカイブは分割 PR #2422〜#2427（1/6〜6/6）と、README の追記 1 本で投入した。
+
 その後、下記「除外したもの」の再取得・再生成を行う。
 
 ## パスのプレースホルダー
@@ -48,7 +50,7 @@ PY
 | プレースホルダー | 意味 |
 | --- | --- |
 | `<REPO_ROOT>` | リポジトリのルート（メモ中の `R`）。`A` は `<REPO_ROOT>/_/tools/aws` |
-| `<SCRATCH>` | セッション用の scratchpad（メモ中の `S`）。セッションごとに別のディレクトリだったものを 1 つにまとめた |
+| `<SCRATCH>` | セッション用の scratchpad（メモ中の `S`）。大きな clone・取得物を置いた |
 | `<HOME>` | 作業者のホームディレクトリ |
 
 プレースホルダーを含むファイル: `a-case-override.tsv`、`brief-gen-fix.md`、`brief-guides.md`、`brief-phase0-common.md`、`brief-trial-prep.md`、`phase0-A.md`、`tools/gen_index.py`（`A` の定義）、`tools/unit_tree.py`。
@@ -121,6 +123,17 @@ PY
 - `tools/run_checks.sh` の `base` / `prev` 引数は比較の基準になる過去の生成物（`out/base13-reference` など）を前提にする。保管していないため、初回は main の `skills/aws-*` の写しなどを基準に渡す
 - `tools/secret_gate.py` をこのファイル自身に通すと、`NOT_SECRET_TOKEN = {...` の行（43 行目）が鍵名の規則に 1 件当たる（誤検出）。`tools/azure/` の同じ扱いで、利用者の判断で許容している
 - 試行 PR のメモ `trial-prep.md`・`trial-rounds.md` は上記のとおり収録していない。`tools/gen_ops.py`・`tools/unit_tree.py`・`tools/fence_audit.py`・`tools/cli_ref_list.py`・`tools/make_trial_tree.py` と指示書（`brief-*.md`）にはこれらへの参照が残る
+- `tools/secret_gate.py` は未定義のオプションを受けると stdin モードへ流れ、標準入力が空なら未検査のまま終了コード 0 になる。`--root` に複数のパスを渡しても最初のパスしか検査しない（docstring の「不正な引数は exit 2」と食い違う）
+- `tools/fetch_twins.sh` は出力ディレクトリ `$out` を `bash -c` の文字列へ直接埋め込むため、`"`・`$`・`` ` `` を含むパスを渡すと子シェルで評価される。`curl` の URL の前に `--` が無く、manifest の取得日の列は `2026-12-01` に固定されている（再取得したら書き換える）
+- `tools/run_checks.sh` はスキル名の列挙に `$(ls ...)` の未クォート展開を使う（空白・グロブ文字を含む名前で分割される）
+- `tools/guide_scope_v2.py` は `guide_cli_measure.py` の `role="subcommand-missing"` の行を除外せず、未取得の raw を `clean_twin.py` に渡して停止する
+- `tools/check_errata.py` は `shape="*"` の行で文字どおりの `### *` 見出しを探すため、`--partial` では対象のシェイプがあっても E3 の検査を飛ばす
+- `tools/guide_fetch.py` の保存名の衝突判定は今回の未取得 URL だけを見る。別の実行で取得済みの URL と大文字小文字の違い・180 文字の切り詰めで衝突すると、既存の本文を上書きする
+- `tools/make_trial_trees_pr.py` は改行で終わる差分の末尾の空要素を不正な行とみなし、差分の最後のファイルが SKILL.md だと SystemExit で止まる
+- `tools/simulate_units.py` は unit に載るページが生成物に無いとき黙って検査対象から外し、そのページへのリンクも解決済みと数える
+- `tools/check_doc_tokens.py` は docstring では終了タグも集めるとするが `handle_endtag` が無く、終了タグだけが消えた生成物を検出しない
+- `tools/xcheck_refined_iam.py` は NO-ROW・MULTI-UNMARKED・NG を数えても終了コード 0 で終わり、`tools/fence_audit.py` は存在しないルートや Markdown の無いディレクトリを渡しても終了コード 0 で終わる
+- `tools/gen_ops.py` は operation ごとの追加権限の一覧で変数 `named` を上書きするため、`generate()` が返す型数（標準出力と計測 TSV の `shapes` 列）が最後の operation の追加権限数になる
 
 ## ファイル一覧
 
