@@ -139,7 +139,7 @@ EXAMPLES
     'disk-1', run:
 
         $ gcloud compute instances create instance-1 \
-            --source-snapshot=https://compute.googleapis.com/compute/v1/projects/PROJECT_ID/global/snapshots/instance-snapshot \
+            --source-snapshot=https://compute.googleapis.com/compute/v1/projects/myproject/global/snapshots/instance-snapshot \
             --zone=us-central1-a --disk=name=disk1,scope=regional \
             --project=PROJECT_ID
 
@@ -1553,8 +1553,129 @@ NOTES
         $ gcloud beta compute instances create
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute instances create` | `INSTANCE_NAMES [INSTANCE_NAMES ...]` | POSITIONAL ARGUMENTS | Names of the instances to create. |
+| `gcloud compute instances create` | `--accelerator=[count=COUNT],[type=TYPE]` | FLAGS | Attaches accelerators (e.g. GPUs) to the instances. |
+| `gcloud compute instances create` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud compute instances create` | `--availability-domain=AVAILABILITY_DOMAIN` | FLAGS | Specifies the availability domain that this VM instance should be scheduled on. |
+| `gcloud compute instances create` | `--boot-disk-auto-delete` | FLAGS | Automatically delete boot disks when their instances are deleted. |
+| `gcloud compute instances create` | `--boot-disk-device-name=BOOT_DISK_DEVICE_NAME` | FLAGS | The name the guest operating system will see for the boot disk. |
+| `gcloud compute instances create` | `--boot-disk-interface=BOOT_DISK_INTERFACE` | FLAGS | Indicates the interface to use for the boot disk. |
+| `gcloud compute instances create` | `--boot-disk-provisioned-iops=BOOT_DISK_PROVISIONED_IOPS` | FLAGS | Indicates how many IOPS to provision for the disk. |
+| `gcloud compute instances create` | `--boot-disk-provisioned-throughput=BOOT_DISK_PROVISIONED_THROUGHPUT` | FLAGS | Indicates how much throughput to provision for the disk. |
+| `gcloud compute instances create` | `--boot-disk-size=BOOT_DISK_SIZE` | FLAGS | The size of the boot disk. |
+| `gcloud compute instances create` | `--boot-disk-type=BOOT_DISK_TYPE` | FLAGS | The type of the boot disk. |
+| `gcloud compute instances create` | `--can-ip-forward` | FLAGS | If provided, allows the instances to send and receive packets with non-matching destination or source IP addresses. |
+| `gcloud compute instances create` | `--create-disk=[PROPERTY=VALUE,...]` | FLAGS | Creates and attaches persistent disks to the instances. |
+| `gcloud compute instances create` | `--csek-key-file=FILE` | FLAGS | (DEPRECATED) Path to a Customer-Supplied Encryption Key (CSEK) key file that maps Compute Engine resources to user managed keys to be used when creating, mounting, or taking snapshots of disks. |
+| `gcloud compute instances create` | `--deletion-protection` | FLAGS | Enables deletion protection for the instance. |
+| `gcloud compute instances create` | `--description=DESCRIPTION` | FLAGS | Specifies a textual description of the instances. |
+| `gcloud compute instances create` | `--discard-local-ssds-at-termination-timestamp=DISCARD_LOCAL_SSDS_AT_TERMINATION_TIMESTAMP` | FLAGS | Required to be set to true and only allowed for VMs that have one or more local SSDs, use --instance-termination-action=STOP, and use either --max-run-duration or --termination-time. |
+| `gcloud compute instances create` | `--disk=[auto-delete=AUTO-DELETE],[boot=BOOT],[device-name=DEVICE-NAME],[force-attach=FORCE-ATTACH],[interface=INTERFACE],[mode=MODE],[name=NAME],[scope=SCOPE]` | FLAGS | Attaches an existing disk to the instances. |
+| `gcloud compute instances create` | `--enable-display-device` | FLAGS | Enable a display device on VM instances. |
+| `gcloud compute instances create` | `--[no-]enable-nested-virtualization` | FLAGS | If set to true, enables nested virtualization for the instance. |
+| `gcloud compute instances create` | `--[no-]enable-uefi-networking` | FLAGS | If set to true, enables UEFI networking for the instance creation. |
+| `gcloud compute instances create` | `--erase-windows-vss-signature` | FLAGS | Specifies whether the disk restored from source snapshots or source machine image should erase Windows specific VSS signature. |
+| `gcloud compute instances create` | `--[no-]expose-host-topology` | FLAGS | If true, exposes the hashed physical host ID in the VM's ResourceStatus. |
+| `gcloud compute instances create` | `--external-ipv6-address=EXTERNAL_IPV6_ADDRESS` | FLAGS | Assigns the given external IPv6 address to the instance that is created. |
+| `gcloud compute instances create` | `--external-ipv6-prefix-length=EXTERNAL_IPV6_PREFIX_LENGTH` | FLAGS | The prefix length of the external IPv6 address range. |
+| `gcloud compute instances create` | `--graceful-shutdown` | FLAGS | Enables graceful shutdown for the instance. |
+| `gcloud compute instances create` | `--graceful-shutdown-max-duration=GRACEFUL_SHUTDOWN_MAX_DURATION` | FLAGS | Specifies the maximum time for the graceful shutdown. |
+| `gcloud compute instances create` | `--host-error-timeout-seconds=HOST_ERROR_TIMEOUT_SECONDS` | FLAGS | The timeout in seconds for host error detection. |
+| `gcloud compute instances create` | `--hostname=HOSTNAME` | FLAGS | Specify the hostname of the instance to be created. |
+| `gcloud compute instances create` | `--identity=IDENTITY` | FLAGS | The workload identity to use for the instance. |
+| `gcloud compute instances create` | `--[no-]identity-certificate` | FLAGS | Enables or disables managed workload identity certificates on a VM. |
+| `gcloud compute instances create` | `--identity-type=IDENTITY_TYPE` | FLAGS | Configures the identity type to use for the instance. |
+| `gcloud compute instances create` | `--instance-termination-action=INSTANCE_TERMINATION_ACTION` | FLAGS | Specifies the termination action that will be taken upon VM preemption (--provisioning-model=SPOT) or automatic instance termination (--max-run-duration or --termination-time). |
+| `gcloud compute instances create` | `--internal-ipv6-address=INTERNAL_IPV6_ADDRESS` | FLAGS | Assigns the given internal IPv6 address or range to the instance that is created. |
+| `gcloud compute instances create` | `--internal-ipv6-prefix-length=INTERNAL_IPV6_PREFIX_LENGTH` | FLAGS | Optional field that indicates the prefix length of the internal IPv6 address range. |
+| `gcloud compute instances create` | `--ipv6-network-tier=IPV6_NETWORK_TIER` | FLAGS | Specifies the IPv6 network tier that will be used to configure the instance network interface IPv6 access config. |
+| `gcloud compute instances create` | `--ipv6-public-ptr-domain=IPV6_PUBLIC_PTR_DOMAIN` | FLAGS | Assigns a custom PTR domain for the external IPv6 in the IPv6 access configuration of instance. |
+| `gcloud compute instances create` | `--key-revocation-action-type=POLICY` | FLAGS | Specifies the behavior of the instance when the KMS key of one of its attached disks is revoked. |
+| `gcloud compute instances create` | `--labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud compute instances create` | `--local-ssd=[device-name=DEVICE-NAME],[interface=INTERFACE],[size=SIZE]` | FLAGS | Attaches a local SSD to the instances. |
+| `gcloud compute instances create` | `--local-ssd-encryption-mode=LOCAL_SSD_ENCRYPTION_MODE` | FLAGS | Specifies which method should be used for encrypting the Local SSDs attached to the VM. |
+| `gcloud compute instances create` | `--local-ssd-recovery-timeout=LOCAL_SSD_RECOVERY_TIMEOUT` | FLAGS | Specifies the maximum amount of time a Local Ssd Vm should wait while recovery of the Local Ssd state is attempted. |
+| `gcloud compute instances create` | `--machine-type=MACHINE_TYPE` | FLAGS | Specifies the machine type used for the instances. |
+| `gcloud compute instances create` | `--maintenance-policy=MAINTENANCE_POLICY` | FLAGS | Specifies the behavior of the VMs when their host machines undergo maintenance. |
+| `gcloud compute instances create` | `--max-run-duration=MAX_RUN_DURATION` | FLAGS | Limits how long this VM instance can run, specified as a duration relative to the last time when the VM began running. |
+| `gcloud compute instances create` | `--metadata=KEY=VALUE,[KEY=VALUE,...]` | FLAGS | Metadata to be made available to the guest operating system running on the instances. |
+| `gcloud compute instances create` | `--metadata-from-file=KEY=LOCAL_FILE_PATH,[...]` | FLAGS | Same as --metadata except that the value for the entry will be read from a local file. |
+| `gcloud compute instances create` | `--min-cpu-platform=PLATFORM` | FLAGS | When specified, the VM will be scheduled on host with specified CPU architecture or a newer one. |
+| `gcloud compute instances create` | `--min-node-cpu=MIN_NODE_CPU` | FLAGS | Minimum number of virtual CPUs this instance will consume when running on a sole-tenant node. |
+| `gcloud compute instances create` | `--network=NETWORK` | FLAGS | Specifies the network that the VM instances are a part of. |
+| `gcloud compute instances create` | `--network-interface=[PROPERTY=VALUE,...]` | FLAGS | Adds a network interface to the instance. |
+| `gcloud compute instances create` | `--network-performance-configs=[PROPERTY=VALUE,...]` | FLAGS | Configures network performance settings for the instance. |
+| `gcloud compute instances create` | `--network-tier=NETWORK_TIER` | FLAGS | Specifies the network tier that will be used to configure the instance. |
+| `gcloud compute instances create` | `--node-project=NODE_PROJECT` | FLAGS | The name of the project with shared sole tenant node groups to create an instance in. |
+| `gcloud compute instances create` | `--performance-monitoring-unit=PERFORMANCE_MONITORING_UNIT` | FLAGS | The type of performance monitoring counters (PMCs) to enable in the instance. |
+| `gcloud compute instances create` | `--preemptible` | FLAGS | If provided, instances will be preemptible and time-limited. |
+| `gcloud compute instances create` | `--preemption-notice-duration=PREEMPTION_NOTICE_DURATION` | FLAGS | Only allowed with --provisioning-model=SPOT. |
+| `gcloud compute instances create` | `--private-ipv6-google-access-type=PRIVATE_IPV6_GOOGLE_ACCESS_TYPE` | FLAGS | The private IPv6 Google access type for the VM. |
+| `gcloud compute instances create` | `--private-network-ip=PRIVATE_NETWORK_IP` | FLAGS | Specifies the internal IPv4 address to assign to the instance. |
+| `gcloud compute instances create` | `--provisioning-model=PROVISIONING_MODEL` | FLAGS | Specifies the provisioning model for your VM instances. |
+| `gcloud compute instances create` | `--request-valid-for-duration=REQUEST_VALID_FOR_DURATION` | FLAGS | When you create an instance by using the FLEX\_START provisioning model, you can specify the duration to wait for available resources. |
+| `gcloud compute instances create` | `--require-csek-key-create` | FLAGS | (DEPRECATED) Refuse to create resources not protected by a user managed key in the key file when --csek-key-file is given. |
+| `gcloud compute instances create` | `--resource-manager-tags=[KEY=VALUE,...]` | FLAGS | Specifies a list of resource manager tags to apply to the instance. |
+| `gcloud compute instances create` | `--resource-policies=[RESOURCE_POLICY,...]` | FLAGS | A list of resource policy names to be added to the instance. |
+| `gcloud compute instances create` | `--restart-on-failure` | FLAGS | The instances will be restarted if they are terminated by Compute Engine. |
+| `gcloud compute instances create` | `--shielded-integrity-monitoring` | FLAGS | Enables monitoring and attestation of the boot integrity of the instance. |
+| `gcloud compute instances create` | `--shielded-secure-boot` | FLAGS | The instance boots with secure boot enabled. |
+| `gcloud compute instances create` | `--shielded-vtpm` | FLAGS | The instance boots with the TPM (Trusted Platform Module) enabled. |
+| `gcloud compute instances create` | `--[no-]skip-guest-os-shutdown` | FLAGS | If enabled, then, when the instance is stopped or deleted, the instance is immediately stopped without giving time to the guest OS to cleanly shut down. |
+| `gcloud compute instances create` | `--source-instance-template=SOURCE_INSTANCE_TEMPLATE` | FLAGS | The name of the instance template that the instance will be created from. |
+| `gcloud compute instances create` | `--source-machine-image=SOURCE_MACHINE_IMAGE` | FLAGS | The name of the machine image that the instance will be created from. |
+| `gcloud compute instances create` | `--source-machine-image-csek-key-file=FILE` | FLAGS | (DEPRECATED) Path to a Customer-Supplied Encryption Key (CSEK) key file, mapping resources to user managed keys which were used to encrypt the source machine-image. |
+| `gcloud compute instances create` | `--stack-type=STACK_TYPE` | FLAGS | Specifies whether IPv6 is enabled on the default network interface. |
+| `gcloud compute instances create` | `--subnet=SUBNET` | FLAGS | Specifies the subnet that the VM instances are a part of. |
+| `gcloud compute instances create` | `--svsm-config=[PROPERTY=VALUE,...]` | FLAGS | Secure VM Service Module (SVSM) is supported on AMD Secure Nested Paging (SEV-SNP) VMs for additional security. |
+| `gcloud compute instances create` | `--tags=TAG,[TAG,...]` | FLAGS | Specifies a list of tags to apply to the instance. |
+| `gcloud compute instances create` | `--termination-time=TERMINATION_TIME` | FLAGS | Limits how long this VM instance can run, specified as a time. |
+| `gcloud compute instances create` | `--threads-per-core=THREADS_PER_CORE` | FLAGS | The number of visible threads per physical core. |
+| `gcloud compute instances create` | `--turbo-mode=TURBO_MODE` | FLAGS | Turbo mode to use for the instance. |
+| `gcloud compute instances create` | `--visible-core-count=VISIBLE_CORE_COUNT` | FLAGS | The number of physical cores to expose to the instance's guest operating system. |
+| `gcloud compute instances create` | `--zone=ZONE` | FLAGS | Zone of the instances to create. |
+| `gcloud compute instances create` | `--address=ADDRESS` | FLAGS | Assigns the given external address to the instance that is created. |
+| `gcloud compute instances create` | `--no-address` | FLAGS | If provided, the instances are not assigned external IP addresses. |
+| `gcloud compute instances create` | `--boot-disk-kms-key=BOOT_DISK_KMS_KEY` | FLAGS | ID of the key or fully qualified identifier for the key. |
+| `gcloud compute instances create` | `--boot-disk-kms-keyring=BOOT_DISK_KMS_KEYRING` | FLAGS | The KMS keyring of the key. |
+| `gcloud compute instances create` | `--boot-disk-kms-location=BOOT_DISK_KMS_LOCATION` | FLAGS | The Google Cloud location for the key. |
+| `gcloud compute instances create` | `--boot-disk-kms-project=BOOT_DISK_KMS_PROJECT` | FLAGS | The Google Cloud project for the key. |
+| `gcloud compute instances create` | `--confidential-compute` | FLAGS | (DEPRECATED) The instance boots with Confidential Computing enabled. |
+| `gcloud compute instances create` | `--confidential-compute-type=CONFIDENTIAL_COMPUTE_TYPE` | FLAGS | The instance boots with Confidential Computing enabled. |
+| `gcloud compute instances create` | `--custom-cpu=CUSTOM_CPU` | FLAGS | A whole number value specifying the number of cores that are needed in the custom machine type. |
+| `gcloud compute instances create` | `--custom-memory=CUSTOM_MEMORY` | FLAGS | A whole number value indicating how much memory is desired in the custom machine type. |
+| `gcloud compute instances create` | `--custom-extensions` | FLAGS | Use the extended custom machine type. |
+| `gcloud compute instances create` | `--custom-vm-type=CUSTOM_VM_TYPE` | FLAGS | Specifies a custom machine type. |
+| `gcloud compute instances create` | `--image-family-scope=IMAGE_FAMILY_SCOPE` | FLAGS | Sets the scope for the --image-family flag. |
+| `gcloud compute instances create` | `--image-project=IMAGE_PROJECT` | FLAGS | The Google Cloud project against which all image and image family references will be resolved. |
+| `gcloud compute instances create` | `--image=IMAGE` | FLAGS | Specifies the boot image for the instances. |
+| `gcloud compute instances create` | `--image-family=IMAGE_FAMILY` | FLAGS | The image family for the operating system that the boot disk will be initialized with. |
+| `gcloud compute instances create` | `--source-snapshot=SOURCE_SNAPSHOT` | FLAGS | The name of the source disk snapshot that the instance boot disk will be created from. |
+| `gcloud compute instances create` | `--instance-kms-key=INSTANCE_KMS_KEY` | FLAGS | ID of the key or fully qualified identifier for the key. |
+| `gcloud compute instances create` | `--instance-kms-keyring=INSTANCE_KMS_KEYRING` | FLAGS | The KMS keyring of the key. |
+| `gcloud compute instances create` | `--instance-kms-location=INSTANCE_KMS_LOCATION` | FLAGS | The Google Cloud location for the key. |
+| `gcloud compute instances create` | `--instance-kms-project=INSTANCE_KMS_PROJECT` | FLAGS | The Google Cloud project for the key. |
+| `gcloud compute instances create` | `--node=NODE` | FLAGS | The name of the node to schedule this instance on. |
+| `gcloud compute instances create` | `--node-affinity-file=PATH_TO_FILE` | FLAGS | The JSON/YAML file containing the configuration of desired nodes onto which this instance could be scheduled. |
+| `gcloud compute instances create` | `--node-group=NODE_GROUP` | FLAGS | The name of the node group to schedule this instance on. |
+| `gcloud compute instances create` | `--public-ptr` | FLAGS | Creates a DNS PTR record for the external IP of the instance. |
+| `gcloud compute instances create` | `--no-public-ptr` | FLAGS | If provided, no DNS PTR record is created for the external IP of the instance. |
+| `gcloud compute instances create` | `--public-ptr-domain=PUBLIC_PTR_DOMAIN` | FLAGS | Assigns a custom PTR domain for the external IP of the instance. |
+| `gcloud compute instances create` | `--no-public-ptr-domain` | FLAGS | If both this flag and --public-ptr are specified, creates a DNS PTR record for the external IP of the instance with the PTR domain name being the DNS name of the instance. |
+| `gcloud compute instances create` | `--reservation=RESERVATION` | FLAGS | The name of the reservation, required when --reservation-affinity=specific. |
+| `gcloud compute instances create` | `--reservation-affinity=RESERVATION_AFFINITY` | FLAGS | The type of reservation for the instance. Default: "any". |
+| `gcloud compute instances create` | `--scopes=[SCOPE,...]` | FLAGS | If not provided, the instance will be assigned the default scopes, described below. |
+| `gcloud compute instances create` | `--no-scopes` | FLAGS | Create instance without scopes |
+| `gcloud compute instances create` | `--service-account=SERVICE_ACCOUNT` | FLAGS | A service account is an identity attached to the instance. |
+| `gcloud compute instances create` | `--no-service-account` | FLAGS | Create instance without service account |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute instances create --csek-key-file`: "The --csek-key-file flag is deprecated."; `gcloud compute instances create --require-csek-key-create`: "The --require-csek-key-create flag is deprecated. Enabled by default, use --no-require-csek-key-create to disable."; `gcloud compute instances create --source-machine-image-csek-key-file`: "The --source-machine-image-csek-key-file flag is deprecated."; `gcloud compute instances create --confidential-compute`: "The --confidential-compute flag will soon be deprecated. Please use --confidential-compute-type=SEV instead"; `gcloud compute instances create --scopes`: "DEPRECATION WARNING: https://www.googleapis.com/auth/sqlservice account scope and sql alias do not provide SQL instance management capabilities and have been deprecated. Please, use https://www.googleapis.com/auth/sqlservice.admin or sql-admin to manage your Google SQL Service instances.".

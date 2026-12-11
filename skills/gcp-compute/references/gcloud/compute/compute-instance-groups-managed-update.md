@@ -550,6 +550,13 @@ NOTES
         $ gcloud beta compute instance-groups managed update
 ```
 
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; it also passes `--description=DESCRIPTION`, the first update flag in the SYNOPSIS that takes a single value, as the field to change; check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud compute instance-groups managed update NAME_ID \
+    --description=DESCRIPTION
+```
+
 ### gcloud beta compute instance-groups managed update
 
 ```text
@@ -652,11 +659,59 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute instance-groups managed update` | `NAME` | POSITIONAL ARGUMENTS | Name of the managed instance group to update. |
+| `gcloud compute instance-groups managed update` | `--action-on-vm-failed-health-check=ACTION_ON_FAILED_HEALTH_CHECK` | FLAGS | Specifies the action that a MIG performs on an unhealthy VM. |
+| `gcloud compute instance-groups managed update` | `--default-action-on-vm-failure=ACTION_ON_VM_FAILURE` | FLAGS | Specifies the action that a MIG performs on a failed VM. |
+| `gcloud compute instance-groups managed update` | `--description=DESCRIPTION` | FLAGS | An optional description for this group. |
+| `gcloud compute instance-groups managed update` | `--[no-]force-update-on-repair` | FLAGS | Specifies whether to apply the group's latest configuration when repairing a VM. |
+| `gcloud compute instance-groups managed update` | `--list-managed-instances-results=MODE` | FLAGS | Pagination behavior for the group's listManagedInstances API method. |
+| `gcloud compute instance-groups managed update` | `--on-repair-allow-changing-zone=ON_REPAIR_ALLOW_CHANGING_ZONE` | FLAGS | Specifies whether the MIG can change a VM's zone during a repair. |
+| `gcloud compute instance-groups managed update` | `--size=SIZE` | FLAGS | Target number of running instances in managed instance group. |
+| `gcloud compute instance-groups managed update` | `--stopped-size=STOPPED_SIZE` | FLAGS | Specifies the target size of stopped VMs in the group. |
+| `gcloud compute instance-groups managed update` | `--suspended-size=SUSPENDED_SIZE` | FLAGS | Specifies the target size of suspended VMs in the group. |
+| `gcloud compute instance-groups managed update` | `--template=TEMPLATE` | FLAGS | Specifies the instance template that will replace the existing template used by the MIG. |
+| `gcloud compute instance-groups managed update` | `--clear-autohealing` | FLAGS | Clears all autohealing policy fields for the managed instance group. |
+| `gcloud compute instance-groups managed update` | `--initial-delay=INITIAL_DELAY` | FLAGS | Specifies the number of seconds that a new VM takes to initialize and run its startup script. |
+| `gcloud compute instance-groups managed update` | `--health-check=HEALTH_CHECK` | FLAGS | Name of the health check to operate on. |
+| `gcloud compute instance-groups managed update` | `--http-health-check=HTTP_HEALTH_CHECK` | FLAGS | (DEPRECATED) HTTP health check object used for autohealing instances in this group. |
+| `gcloud compute instance-groups managed update` | `--https-health-check=HTTPS_HEALTH_CHECK` | FLAGS | (DEPRECATED) HTTPS health check object used for autohealing instances in this group. |
+| `gcloud compute instance-groups managed update` | `--instance-flexibility-policy=[INSTANCE_FLEXIBILITY_POLICY,...]` | FLAGS | Instance flexibility configuration containing the named selections of machine types with optional ranks. |
+| `gcloud compute instance-groups managed update` | `--instance-selection=name=NAME,machine-type=MACHINE_TYPE[,machine-type=MACHINE_TYPE...][,rank=RANK][,min-cpu-platform=MIN_CPU_PLATFORM]` | FLAGS | Named selection of machine types with optional rank. |
+| `gcloud compute instance-groups managed update` | `--instance-selection-machine-types=[MACHINE_TYPE,...]` | FLAGS | A single selection of machine types. |
+| `gcloud compute instance-groups managed update` | `--remove-instance-selections=[INSTANCE_SELECTION_NAME,...]` | FLAGS | Remove specific instance selections from the instance flexibility policy. |
+| `gcloud compute instance-groups managed update` | `--remove-instance-selections-all` | FLAGS | Remove all instance selections from the instance flexibility policy. |
+| `gcloud compute instance-groups managed update` | `--instance-redistribution-type=TYPE` | FLAGS | Specifies the type of the instance redistribution policy. |
+| `gcloud compute instance-groups managed update` | `--target-distribution-shape=SHAPE` | FLAGS | Specifies how a regional managed instance group distributes its instances across zones within the region. |
+| `gcloud compute instance-groups managed update` | `--region=REGION` | FLAGS | Region of the managed instance group to update. |
+| `gcloud compute instance-groups managed update` | `--zone=ZONE` | FLAGS | Zone of the managed instance group to update. |
+| `gcloud compute instance-groups managed update` | `--remove-stateful-disks=DEVICE_NAME,[DEVICE_NAME,...]` | FLAGS | Remove stateful configuration for the specified disks. |
+| `gcloud compute instance-groups managed update` | `--remove-stateful-external-ips=INTERFACE_NAME,[...]` | FLAGS | Remove stateful configuration for the specified interfaces for external IPs. |
+| `gcloud compute instance-groups managed update` | `--remove-stateful-internal-ips=INTERFACE_NAME,[...]` | FLAGS | Remove stateful configuration for the specified interfaces for internal IPs. |
+| `gcloud compute instance-groups managed update` | `--stateful-disk=[auto-delete=AUTO-DELETE],[device-name=DEVICE-NAME]` | FLAGS | Disks considered stateful by the instance group. |
+| `gcloud compute instance-groups managed update` | `--stateful-external-ip=[enabled],[auto-delete=AUTO-DELETE],[interface-name=INTERFACE-NAME]` | FLAGS | Managed instance groups preserve stateful IPs on VM autohealing, update, and recreate events. |
+| `gcloud compute instance-groups managed update` | `--stateful-internal-ip=[enabled],[auto-delete=AUTO-DELETE],[interface-name=INTERFACE-NAME]` | FLAGS | Managed instance groups preserve stateful IPs on VM autohealing, update, and recreate events. |
+| `gcloud compute instance-groups managed update` | `--remove-workload-policy` | FLAGS | Detaches the workload policy from the managed instance group. |
+| `gcloud compute instance-groups managed update` | `--workload-policy=WORKLOAD_POLICY` | FLAGS | Specifies the workload policy for the managed instance group. |
+| `gcloud compute instance-groups managed update` | `--standby-policy-initial-delay=STANDBY_POLICY_INITIAL_DELAY` | FLAGS | Specifies the number of seconds that the MIG should wait before suspending or stopping a VM. |
+| `gcloud compute instance-groups managed update` | `--standby-policy-mode=STANDBY_POLICY_MODE` | FLAGS | Defines how a MIG resumes or starts VMs from a standby pool when the group scales out. |
+| `gcloud compute instance-groups managed update` | `--update-policy-max-surge=MAX_SURGE` | FLAGS | Maximum additional number of VMs that can be created during the update process. |
+| `gcloud compute instance-groups managed update` | `--update-policy-max-unavailable=MAX_UNAVAILABLE` | FLAGS | Maximum number of VMs that can be unavailable during the update process. |
+| `gcloud compute instance-groups managed update` | `--update-policy-minimal-action=UPDATE_POLICY_MINIMAL_ACTION` | FLAGS | Use this flag to minimize disruption as much as possible or to apply a more disruptive action than is strictly necessary. |
+| `gcloud compute instance-groups managed update` | `--update-policy-most-disruptive-action=UPDATE_POLICY_MOST_DISRUPTIVE_ACTION` | FLAGS | Use this flag to prevent an update if it requires more disruption than you can afford. |
+| `gcloud compute instance-groups managed update` | `--update-policy-replacement-method=UPDATE_POLICY_REPLACEMENT_METHOD` | FLAGS | Type of replacement method. |
+| `gcloud compute instance-groups managed update` | `--update-policy-type=UPDATE_TYPE` | FLAGS | Specifies the type of update process. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Adapted from the official docs: the help of `gcloud compute instance-groups managed update` has no EXAMPLES in any release track on this page; this page adds a minimal example after its help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values); optional arguments are left out. Before running `gcloud compute instance-groups managed update`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change. The minimal example of `gcloud compute instance-groups managed update` also passes `--description=DESCRIPTION`, the first update flag in the SYNOPSIS that takes a single value, as the field to change; use the update flags on this page for other fields.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute instance-groups managed update --http-health-check`: "HttpHealthCheck is deprecated. Use --health-check instead."; `gcloud compute instance-groups managed update --https-health-check`: "HttpsHealthCheck is deprecated. Use --health-check instead.".
 - Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/instance-groups/managed/update (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
