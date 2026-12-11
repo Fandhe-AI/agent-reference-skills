@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud network-security firewall-endpoint-associations create
 
+Adapted (not in the official docs): in this help text, example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud network-security firewall-endpoint-associations create - create a
@@ -40,8 +42,7 @@ EXAMPLES
 
         $ gcloud network-security firewall-endpoint-associations create \
           --network=projects/my-project/networks/global/myNetwork \
-          --endpoint=organizations/1234/locations/us-central1-a/\
-        firewallEndpoints/my-endpoint --zone=us-central1-a \
+          --endpoint=organizations/1234/locations/us-central1-a/firewallEndpoints/my-endpoint --zone=us-central1-a \
             --project=my-project
 
 POSITIONAL ARGUMENTS
@@ -189,13 +190,15 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 
 ```bash
 gcloud network-security firewall-endpoint-associations create \
-    --network=projects/my-project/global/networks/myNetwork \
-    --endpoint=organizations/1234/locations/us-central1-a/firewallEndpoints/my-endpoint \
+    --network=projects/PROJECT_ID/global/networks/myNetwork \
+    --endpoint=organizations/1234/locations/us-central1-a/firewallEndpoints/FIREWALL_ENDPOINT_ID \
     --zone=us-central1-a \
-    --project=my-project
+    --project=PROJECT_ID
 ```
 
 ### gcloud network-security firewall-endpoint-associations delete
+
+Adapted (not in the official docs): in this help text, the example sentences and commands are separated onto their own lines (the alternatives are separated by a line `OR`, and no prose stays on a command line); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -219,10 +222,12 @@ EXAMPLES
     To unassociate a network from a firewall, run:
 
         $ gcloud network-security firewall-endpoint-associations delete \
-            my-assoc --zone=us-central1-a --project=my-project OR
+            my-assoc --zone=us-central1-a --project=my-project
+
+    OR
+
         $ gcloud network-security firewall-endpoint-associations delete \
-            projects/my-project/locations/us-central1-a/\
-        firewallEndpointAssociations/my-association
+            projects/my-project/locations/us-central1-a/firewallEndpointAssociations/my-association
 
 POSITIONAL ARGUMENTS
      Firewall endpoint association resource - Firewall Plus. The arguments in
@@ -292,14 +297,16 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined and the corrections listed in Notes are applied.
 
 ```bash
-gcloud network-security firewall-endpoint-associations delete my-assoc \
+gcloud network-security firewall-endpoint-associations delete FIREWALL_ENDPOINT_ASSOCIATION_ID \
     --zone=us-central1-a \
-    --project=my-project
+    --project=PROJECT_ID
 
-gcloud network-security firewall-endpoint-associations delete projects/my-project/locations/us-central1-a/firewallEndpointAssociations/my-association
+gcloud network-security firewall-endpoint-associations delete projects/PROJECT_ID/locations/us-central1-a/firewallEndpointAssociations/FIREWALL_ENDPOINT_ASSOCIATION_ID
 ```
 
 ### gcloud network-security firewall-endpoint-associations describe
+
+Adapted (not in the official docs): in this help text, the example sentences and commands are separated onto their own lines (the alternatives are separated by a line `OR`, and no prose stays on a command line); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -321,10 +328,12 @@ EXAMPLES
     my-association, run:
 
         $ gcloud network-security firewall-endpoint-associations describe \
-            my-association --zone=us-central1-a --project=my-project OR
+            my-association --zone=us-central1-a --project=my-project
+
+    OR
+
         $ gcloud network-security firewall-endpoint-associations describe \
-            projects/my-project/locations/us-central1-a/\
-        firewallEndpointAssociations/my-association
+            projects/my-project/locations/us-central1-a/firewallEndpointAssociations/my-association
 
 POSITIONAL ARGUMENTS
      Firewall endpoint association resource - Firewall Plus. The arguments in
@@ -385,11 +394,11 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined and the corrections listed in Notes are applied.
 
 ```bash
-gcloud network-security firewall-endpoint-associations describe my-association \
+gcloud network-security firewall-endpoint-associations describe FIREWALL_ENDPOINT_ASSOCIATION_ID \
     --zone=us-central1-a \
-    --project=my-project
+    --project=PROJECT_ID
 
-gcloud network-security firewall-endpoint-associations describe projects/my-project/locations/us-central1-a/firewallEndpointAssociations/my-association
+gcloud network-security firewall-endpoint-associations describe projects/PROJECT_ID/locations/us-central1-a/firewallEndpointAssociations/FIREWALL_ENDPOINT_ASSOCIATION_ID
 ```
 
 ### gcloud network-security firewall-endpoint-associations list
@@ -837,13 +846,64 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud network-security firewall-endpoint-associations create` | `[ASSOCIATION_ID]` | POSITIONAL ARGUMENTS | Name to give the association. (When it is omitted, the help says: "If not specified, an auto-generated UUID will be used.") |
+| `gcloud network-security firewall-endpoint-associations create` | `--network=NETWORK` | REQUIRED FLAGS | ID of the network or fully qualified identifier for the network. |
+| `gcloud network-security firewall-endpoint-associations create` | `--endpoint=ENDPOINT` | REQUIRED FLAGS | ID of the firewall endpoint or fully qualified identifier for the firewall endpoint. |
+| `gcloud network-security firewall-endpoint-associations create` | `--endpoint-zone=ENDPOINT_ZONE` | REQUIRED FLAGS | Zone of the firewall endpoint. |
+| `gcloud network-security firewall-endpoint-associations create` | `--organization=ORGANIZATION` | REQUIRED FLAGS | Organization ID to which the changes should apply. |
+| `gcloud network-security firewall-endpoint-associations create` | `--location=LOCATION` | REQUIRED FLAGS | Location of the firewall endpoint association |
+| `gcloud network-security firewall-endpoint-associations create` | `--zone=ZONE` | REQUIRED FLAGS | Zone of the firewall endpoint association |
+| `gcloud network-security firewall-endpoint-associations create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-security firewall-endpoint-associations create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud network-security firewall-endpoint-associations create` | `--max-wait=MAX_WAIT` | OPTIONAL FLAGS | Time to synchronously wait for the operation to complete, after which the operation continues asynchronously. Default: "60m". |
+| `gcloud network-security firewall-endpoint-associations create` | `--tls-inspection-policy=TLS_INSPECTION_POLICY` | OPTIONAL FLAGS | ID of the TLS Inspection Policy or fully qualified identifier for the TLS Inspection Policy. |
+| `gcloud network-security firewall-endpoint-associations create` | `--tls-inspection-policy-project=TLS_INSPECTION_POLICY_PROJECT` | OPTIONAL FLAGS | Project of the TLS Inspection Policy. |
+| `gcloud network-security firewall-endpoint-associations create` | `--tls-inspection-policy-region=TLS_INSPECTION_POLICY_REGION` | OPTIONAL FLAGS | Region of the TLS Inspection Policy. |
+| `gcloud network-security firewall-endpoint-associations delete` | `FIREWALL_ENDPOINT_ASSOCIATION` | POSITIONAL ARGUMENTS | ID of the firewall endpoint association or fully qualified identifier for the firewall endpoint association. |
+| `gcloud network-security firewall-endpoint-associations delete` | `--zone=ZONE` | POSITIONAL ARGUMENTS | Zone of the firewall endpoint association. |
+| `gcloud network-security firewall-endpoint-associations delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-security firewall-endpoint-associations delete` | `--location=LOCATION` | FLAGS | Location of the firewall endpoint association |
+| `gcloud network-security firewall-endpoint-associations delete` | `--max-wait=MAX_WAIT` | FLAGS | Time to synchronously wait for the operation to complete, after which the operation continues asynchronously. Default: "60m". |
+| `gcloud network-security firewall-endpoint-associations describe` | `FIREWALL_ENDPOINT_ASSOCIATION` | POSITIONAL ARGUMENTS | ID of the firewall endpoint association or fully qualified identifier for the firewall endpoint association. |
+| `gcloud network-security firewall-endpoint-associations describe` | `--zone=ZONE` | POSITIONAL ARGUMENTS | Zone of the firewall endpoint association. |
+| `gcloud network-security firewall-endpoint-associations describe` | `--location=LOCATION` | FLAGS | Location of the firewall endpoint association |
+| `gcloud network-security firewall-endpoint-associations list` | `--location=LOCATION` | FLAGS | Location of the firewall endpoint association |
+| `gcloud network-security firewall-endpoint-associations list` | `--zone=ZONE` | FLAGS | Zone of the firewall endpoint association |
+| `gcloud network-security firewall-endpoint-associations list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud network-security firewall-endpoint-associations list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud network-security firewall-endpoint-associations list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud network-security firewall-endpoint-associations list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud network-security firewall-endpoint-associations list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud network-security firewall-endpoint-associations update` | `FIREWALL_ENDPOINT_ASSOCIATION` | POSITIONAL ARGUMENTS | ID of the firewall endpoint association or fully qualified identifier for the firewall endpoint association. |
+| `gcloud network-security firewall-endpoint-associations update` | `--zone=ZONE` | POSITIONAL ARGUMENTS | Zone of the firewall endpoint association. |
+| `gcloud network-security firewall-endpoint-associations update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-security firewall-endpoint-associations update` | `--location=LOCATION` | FLAGS | Location of the firewall endpoint association |
+| `gcloud network-security firewall-endpoint-associations update` | `--max-wait=MAX_WAIT` | FLAGS | Time to synchronously wait for the operation to complete, after which the operation continues asynchronously. Default: "60m". |
+| `gcloud network-security firewall-endpoint-associations update` | `--disabled` | FLAGS | Disable a firewall endpoint association. |
+| `gcloud network-security firewall-endpoint-associations update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud network-security firewall-endpoint-associations update` | `--clear-labels` | FLAGS | Remove all labels. |
+| `gcloud network-security firewall-endpoint-associations update` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+| `gcloud network-security firewall-endpoint-associations update` | `--no-tls-inspection-policy` | FLAGS | Remove TLS inspection policy from this association. |
+| `gcloud network-security firewall-endpoint-associations update` | `--tls-inspection-policy=TLS_INSPECTION_POLICY` | FLAGS | ID of the TLS Inspection Policy or fully qualified identifier for the TLS Inspection Policy. |
+| `gcloud network-security firewall-endpoint-associations update` | `--tls-inspection-policy-project=TLS_INSPECTION_POLICY_PROJECT` | FLAGS | Project of the TLS Inspection Policy. |
+| `gcloud network-security firewall-endpoint-associations update` | `--tls-inspection-policy-region=TLS_INSPECTION_POLICY_REGION` | FLAGS | Region of the TLS Inspection Policy. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`FIREWALL_ENDPOINT_ASSOCIATION_ID`, `FIREWALL_ENDPOINT_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: the help of the `gcloud network-security firewall-endpoint-associations delete`, `gcloud network-security firewall-endpoint-associations describe` commands puts an example command on the same line as the sentence before it, or joins the alternatives with a prose `OR` (or a sentence such as "To list ...") on a command line; this page puts the sentences, the `OR` separators and each command on separate lines, so a copied command does not carry prose as extra arguments (Adapted).
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `create` example writes the network as `projects/my-project/networks/global/myNetwork`; `--network` is a `compute.networks` resource, whose path is `projects/{project}/global/networks/{network}` (gcloud 593.0.0 `association_flags.py` and the compute v1 resource registry), so the runnable form uses `projects/my-project/global/networks/myNetwork`.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the first `delete` and `describe` examples end with `OR`, which introduces the fully specified form that follows; gcloud 593.0.0 rejects it as an argument ("unrecognized arguments: OR"), so the runnable form drops it.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/network-security/firewall-endpoint-associations (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

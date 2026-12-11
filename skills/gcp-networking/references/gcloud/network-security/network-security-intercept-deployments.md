@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud network-security intercept-deployments create
 
+Adapted (not in the official docs): in this help text, the example starts on its own line instead of after "run:" (Notes); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud network-security intercept-deployments create - create an Intercept
@@ -34,7 +36,9 @@ DESCRIPTION
 
 EXAMPLES
     To create an intercept deployment called my-deployment, in project ID
-    my-project and zone us-central1-a, run:        $ gcloud network-security intercept-deployments create \
+    my-project and zone us-central1-a, run:
+
+        $ gcloud network-security intercept-deployments create \
             my-deployment --project=my-project --location=us-central1-a \
             --deployment-group-location=global \
             --forwarding-rule=my-forwarding-rule \
@@ -45,30 +49,22 @@ EXAMPLES
 
         $ gcloud network-security intercept-deployments create \
             my-deployment --project=my-project --location=us-central1-a \
-            --forwarding-rule=projects/my-project/regions/us-central1/\
-        forwardingRules/my-forwarding-rule \
-            --intercept-deployment-group=projects/my-project/locations/\
-        global/interceptDeploymentGroups/my-deployment-group
+            --forwarding-rule=projects/my-project/regions/us-central1/forwardingRules/my-forwarding-rule \
+            --intercept-deployment-group=projects/my-project/locations/global/interceptDeploymentGroups/my-deployment-group
 
     OR
 
         $ gcloud network-security intercept-deployments create \
-            projects/my-project/locations/us-central1/interceptDeployments/\
-        my-deployment \
-            --forwarding-rule=projects/my-project/regions/us-central1/\
-        forwardingRules/my-forwarding-rule \
-            --intercept-deployment-group=projects/my-project/locations/\
-        global/interceptDeploymentGroups/my-deployment-group
+            projects/my-project/locations/us-central1/interceptDeployments/my-deployment \
+            --forwarding-rule=projects/my-project/regions/us-central1/forwardingRules/my-forwarding-rule \
+            --intercept-deployment-group=projects/my-project/locations/global/interceptDeploymentGroups/my-deployment-group
 
     OR
 
         $ gcloud network-security intercept-deployments create \
-            projects/my-project/locations/us-central1/interceptDeployments/\
-        my-deployment \
-            --forwarding-rule=projects/my-project/regions/us-central1/\
-        forwardingRules/my-forwarding-rule \
-            --intercept-deployment-group=projects/my-project/locations/\
-        global/interceptDeploymentGroups/my-deployment-group \
+            projects/my-project/locations/us-central1/interceptDeployments/my-deployment \
+            --forwarding-rule=projects/my-project/regions/us-central1/forwardingRules/my-forwarding-rule \
+            --intercept-deployment-group=projects/my-project/locations/global/interceptDeploymentGroups/my-deployment-group \
             --description="my-description"
 
 POSITIONAL ARGUMENTS
@@ -215,26 +211,26 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 
 ```bash
 gcloud network-security intercept-deployments create my-deployment \
-    --project=my-project \
+    --project=PROJECT_ID \
     --location=us-central1-a \
     --intercept-deployment-group-location=global \
-    --forwarding-rule=my-forwarding-rule \
+    --forwarding-rule=FORWARDING_RULE_ID \
     --forwarding-rule-location=us-central1 \
     --intercept-deployment-group=my-deployment-group
 
 gcloud network-security intercept-deployments create my-deployment \
-    --project=my-project \
+    --project=PROJECT_ID \
     --location=us-central1-a \
-    --forwarding-rule=projects/my-project/regions/us-central1/forwardingRules/my-forwarding-rule \
-    --intercept-deployment-group=projects/my-project/locations/global/interceptDeploymentGroups/my-deployment-group
+    --forwarding-rule=projects/PROJECT_ID/regions/us-central1/forwardingRules/FORWARDING_RULE_ID \
+    --intercept-deployment-group=projects/PROJECT_ID/locations/global/interceptDeploymentGroups/INTERCEPT_DEPLOYMENT_GROUP_ID
 
-gcloud network-security intercept-deployments create projects/my-project/locations/us-central1-a/interceptDeployments/my-deployment \
-    --forwarding-rule=projects/my-project/regions/us-central1/forwardingRules/my-forwarding-rule \
-    --intercept-deployment-group=projects/my-project/locations/global/interceptDeploymentGroups/my-deployment-group
+gcloud network-security intercept-deployments create projects/PROJECT_ID/locations/us-central1-a/interceptDeployments/my-deployment \
+    --forwarding-rule=projects/PROJECT_ID/regions/us-central1/forwardingRules/FORWARDING_RULE_ID \
+    --intercept-deployment-group=projects/PROJECT_ID/locations/global/interceptDeploymentGroups/INTERCEPT_DEPLOYMENT_GROUP_ID
 
-gcloud network-security intercept-deployments create projects/my-project/locations/us-central1-a/interceptDeployments/my-deployment \
-    --forwarding-rule=projects/my-project/regions/us-central1/forwardingRules/my-forwarding-rule \
-    --intercept-deployment-group=projects/my-project/locations/global/interceptDeploymentGroups/my-deployment-group \
+gcloud network-security intercept-deployments create projects/PROJECT_ID/locations/us-central1-a/interceptDeployments/my-deployment \
+    --forwarding-rule=projects/PROJECT_ID/regions/us-central1/forwardingRules/FORWARDING_RULE_ID \
+    --intercept-deployment-group=projects/PROJECT_ID/locations/global/interceptDeploymentGroups/INTERCEPT_DEPLOYMENT_GROUP_ID \
     --description="my-description"
 ```
 
@@ -325,6 +321,8 @@ NOTES
 
 ### gcloud network-security intercept-deployments describe
 
+Adapted (not in the official docs): in this help text, example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud network-security intercept-deployments describe - describe an
@@ -349,8 +347,7 @@ EXAMPLES
     OR
 
         $ gcloud network-security intercept-deployments describe \
-            projects/my-project/locations/us-central1-a/\
-        interceptDeployments/my-deployment
+            projects/my-project/locations/us-central1-a/interceptDeployments/my-deployment
 
 POSITIONAL ARGUMENTS
      Intercept deployment resource - Intercept Deployment. The arguments in
@@ -398,12 +395,6 @@ NOTES
         $ gcloud alpha network-security intercept-deployments describe
 
         $ gcloud beta network-security intercept-deployments describe
-```
-
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud network-security intercept-deployments describe projects/my-project/locations/us-central1-a/interceptDeployments/my-deployment
 ```
 
 ### gcloud network-security intercept-deployments list
@@ -505,7 +496,7 @@ NOTES
 
 ### gcloud network-security intercept-deployments update
 
-Adapted (not in the official docs): in this help text, the `--clear-labels` example in the flag descriptions that `gcloud help` writes on one line with the command adds the arguments that the SYNOPSIS requires (`INTERCEPT_DEPLOYMENT --location=LOCATION`); the other `--clear-labels` example is left verbatim (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `--clear-labels` example in the flag descriptions that `gcloud help` writes on one line with the command adds the arguments that the SYNOPSIS requires (`INTERCEPT_DEPLOYMENT_ID --location=LOCATION`); the other `--clear-labels` example is left verbatim (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -614,7 +605,7 @@ FLAGS
 
           For example, to remove all labels:
 
-              $ gcloud network-security intercept-deployments update INTERCEPT_DEPLOYMENT --location=LOCATION --clear-labels
+              $ gcloud network-security intercept-deployments update INTERCEPT_DEPLOYMENT_ID --location=LOCATION --clear-labels
 
           To remove all existing labels and create two new labels, foo and baz:
 
@@ -786,14 +777,53 @@ SYNOPSIS
         [--clear-labels | --remove-labels=[KEY,...]] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud network-security intercept-deployments create` | `INTERCEPT_DEPLOYMENT` | POSITIONAL ARGUMENTS | ID of the intercept deployment or fully qualified identifier for the intercept deployment. |
+| `gcloud network-security intercept-deployments create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the intercept deployment. |
+| `gcloud network-security intercept-deployments create` | `--forwarding-rule=FORWARDING_RULE` | REQUIRED FLAGS | ID of the forwardingRule or fully qualified identifier for the forwardingRule. |
+| `gcloud network-security intercept-deployments create` | `--forwarding-rule-location=FORWARDING_RULE_LOCATION` | REQUIRED FLAGS | The Cloud region for the forwardingRule. |
+| `gcloud network-security intercept-deployments create` | `--intercept-deployment-group=INTERCEPT_DEPLOYMENT_GROUP` | REQUIRED FLAGS | ID of the intercept deployment group or fully qualified identifier for the intercept deployment group. |
+| `gcloud network-security intercept-deployments create` | `--intercept-deployment-group-location=INTERCEPT_DEPLOYMENT_GROUP_LOCATION` | REQUIRED FLAGS | Location of the intercept deployment group. |
+| `gcloud network-security intercept-deployments create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-security intercept-deployments create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Description of the deployment. |
+| `gcloud network-security intercept-deployments create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud network-security intercept-deployments create` | `--max-wait=MAX_WAIT` | OPTIONAL FLAGS | Time to synchronously wait for the operation to complete, after which the operation continues asynchronously. Default: "20m". |
+| `gcloud network-security intercept-deployments delete` | `INTERCEPT_DEPLOYMENT` | POSITIONAL ARGUMENTS | ID of the intercept deployment or fully qualified identifier for the intercept deployment. |
+| `gcloud network-security intercept-deployments delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the intercept deployment. |
+| `gcloud network-security intercept-deployments delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-security intercept-deployments delete` | `--max-wait=MAX_WAIT` | FLAGS | Time to synchronously wait for the operation to complete, after which the operation continues asynchronously. Default: "20m". |
+| `gcloud network-security intercept-deployments describe` | `INTERCEPT_DEPLOYMENT` | POSITIONAL ARGUMENTS | ID of the intercept deployment or fully qualified identifier for the intercept deployment. |
+| `gcloud network-security intercept-deployments describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the intercept deployment. |
+| `gcloud network-security intercept-deployments list` | `--location=LOCATION` | FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud network-security intercept-deployments list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud network-security intercept-deployments list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud network-security intercept-deployments list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud network-security intercept-deployments list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud network-security intercept-deployments list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud network-security intercept-deployments update` | `INTERCEPT_DEPLOYMENT` | POSITIONAL ARGUMENTS | ID of the intercept deployment or fully qualified identifier for the intercept deployment. |
+| `gcloud network-security intercept-deployments update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the intercept deployment. |
+| `gcloud network-security intercept-deployments update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-security intercept-deployments update` | `--description=DESCRIPTION` | FLAGS | Description of the deployment. |
+| `gcloud network-security intercept-deployments update` | `--max-wait=MAX_WAIT` | FLAGS | Time to synchronously wait for the operation to complete, after which the operation continues asynchronously. Default: "20m". |
+| `gcloud network-security intercept-deployments update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud network-security intercept-deployments update` | `--clear-labels` | FLAGS | Remove all labels. |
+| `gcloud network-security intercept-deployments update` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+
 ## Notes
 
-- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud network-security intercept-deployments update` (added: `INTERCEPT_DEPLOYMENT --location=LOCATION`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); this page adds them to the examples that `gcloud help` writes on one line with the command, as the SYNOPSIS placeholders. Replace them with your values. The other `--clear-labels` examples (one in `gcloud network-security intercept-deployments update`) are left verbatim and also omit them; add the same arguments when you run one.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`FORWARDING_RULE_ID`, `INTERCEPT_DEPLOYMENT_GROUP_ID`), also in their descriptions.
+- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud network-security intercept-deployments update` (added: `INTERCEPT_DEPLOYMENT_ID --location=LOCATION`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); this page adds them to the examples that `gcloud help` writes on one line with the command, as the SYNOPSIS placeholders. Replace them with your values. The other `--clear-labels` examples (one in `gcloud network-security intercept-deployments update`) are left verbatim and also omit them; add the same arguments when you run one.
+- Corrected from the official docs: the help puts the `gcloud network-security intercept-deployments create` example on the same line as the sentence before it ("... run:        $ gcloud network-security intercept-deployments create ..."); this page starts the example on its own line, so that it is shown and adapted as the other examples are (Adapted).
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `create` examples that give the deployment as a full resource name use `projects/my-project/locations/us-central1/...`, a region, but deployments are zonal: the other `create` examples on this page pass `--location=us-central1-a` ("in project my-project and zone us-central1-a"), and the `list` command describes its location as "Zone of the deployment"; the runnable form uses `locations/us-central1-a`.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the first `create` example passes `--deployment-group-location=global`, which is not a flag of this command (gcloud 593.0.0: "unrecognized arguments: --deployment-group-location=global (did you mean '--intercept-deployment-group-location'?)"); the runnable form uses `--intercept-deployment-group-location`, the flag in the SYNOPSIS.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the first `create` example puts `$ gcloud` on the same line as `run:`; the runnable form starts the command on its own line.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/network-security/intercept-deployments (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
