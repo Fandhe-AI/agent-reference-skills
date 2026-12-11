@@ -6,13 +6,14 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/artifactregistr
 
 ## Signature / Usage
 
-Predefined roles of `artifactregistry` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `artifactregistry` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `artifactregistry.*` namespace). Roles can also include permissions of other services (for example `cloudkms.keyHandles.create` in `roles/artifactregistry.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Roles
 
 #### Artifact Registry Administrator (`roles/artifactregistry.admin`)
 
-- Administrator access to create and manage repositories. > \[!WARNING\] > \*\*Warning:\*\* Granting the `artifactregistry.repositories.create` permission to end users through the `roles/artifactregistry.admin` role is highly privileged. Do not grant this role to lower-trust users.
+- Administrator access to create and manage repositories.
+- **Warning:** Granting the `artifactregistry.repositories.create` permission to end users through the `roles/artifactregistry.admin` role is highly privileged. Do not grant this role to lower-trust users.
 - Permissions (69): `artifactregistry.aptartifacts.create`, `artifactregistry.attachments.create`, `artifactregistry.attachments.delete`, `artifactregistry.attachments.get`, `artifactregistry.attachments.list`, `artifactregistry.dockerimages.get`, `artifactregistry.dockerimages.list`, `artifactregistry.files.delete`, `artifactregistry.files.download`, `artifactregistry.files.get`, `artifactregistry.files.list`, `artifactregistry.files.update`, `artifactregistry.files.upload`, `artifactregistry.kfpartifacts.create`, `artifactregistry.locations.get`, `artifactregistry.locations.list`, `artifactregistry.mavenartifacts.get`, `artifactregistry.mavenartifacts.list`, `artifactregistry.npmpackages.get`, `artifactregistry.npmpackages.list`, `artifactregistry.packages.delete`, `artifactregistry.packages.get`, `artifactregistry.packages.list`, `artifactregistry.packages.update`, `artifactregistry.projectconfigs.get`, `artifactregistry.projectconfigs.update`, `artifactregistry.projectsettings.get`, `artifactregistry.projectsettings.update`, `artifactregistry.pythonpackages.get`, `artifactregistry.pythonpackages.list`, `artifactregistry.repositories.create`, `artifactregistry.repositories.createOnPush`, `artifactregistry.repositories.createTagBinding`, `artifactregistry.repositories.delete`, `artifactregistry.repositories.deleteArtifacts`, `artifactregistry.repositories.deleteTagBinding`, `artifactregistry.repositories.downloadArtifacts`, `artifactregistry.repositories.exportArtifacts`, `artifactregistry.repositories.get`, `artifactregistry.repositories.getIamPolicy`, `artifactregistry.repositories.list`, `artifactregistry.repositories.listEffectiveTags`, `artifactregistry.repositories.listTagBindings`, `artifactregistry.repositories.readViaVirtualRepository`, `artifactregistry.repositories.setIamPolicy`, `artifactregistry.repositories.update`, `artifactregistry.repositories.uploadArtifacts`, `artifactregistry.rules.create`, `artifactregistry.rules.delete`, `artifactregistry.rules.get`, `artifactregistry.rules.list`, `artifactregistry.rules.update`, `artifactregistry.tags.create`, `artifactregistry.tags.delete`, `artifactregistry.tags.get`, `artifactregistry.tags.list`, `artifactregistry.tags.update`, `artifactregistry.versions.delete`, `artifactregistry.versions.get`, `artifactregistry.versions.list`, `artifactregistry.versions.update`, `artifactregistry.yumartifacts.create`, `cloudkms.keyHandles.create`, `cloudkms.keyHandles.get`, `cloudkms.keyHandles.list`, `cloudkms.operations.get`, `cloudkms.projects.showEffectiveAutokeyConfig`, `resourcemanager.projects.get`, `resourcemanager.projects.list`
 
 #### Artifact Registry Editor (`roles/artifactregistry.editor`)
@@ -67,18 +68,21 @@ Predefined roles of `artifactregistry` (role ID, description, included permissio
 
 #### Artifact Registry Service Agent (`roles/artifactregistry.serviceAgent`)
 
-- Gives the Artifact Registry service account access to managed resources. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Gives the Artifact Registry service account access to managed resources.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (5): `artifactregistry.repositories.downloadArtifacts`, `artifactregistry.repositories.get`, `artifactregistry.repositories.readViaVirtualRepository`, `artifactregistry.versions.delete`, `pubsub.topics.publish`
 
-### Example: grant a role
+### Example: inspect a role
 
-Generated example (not in the official docs) granting the first role on this page on a whole project (the role entry on this page does not list the lowest-level resources where it can be granted; granting it on a narrower resource, where the role supports that, limits the scope):
+Generated example (not in the official docs) describing the first role on this page; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud projects add-iam-policy-binding PROJECT_ID \
-  --member="user:EMAIL_ADDRESS" \
-  --role="roles/artifactregistry.admin"
+gcloud iam roles describe roles/artifactregistry.admin
 ```
+
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it on the narrowest resource the role supports (this role entry does not list its lowest-level resources). To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+
+## Options / Props
 
 ### Permissions and the roles that contain them
 
