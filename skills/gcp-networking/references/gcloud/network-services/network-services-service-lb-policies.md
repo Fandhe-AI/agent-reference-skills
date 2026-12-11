@@ -724,7 +724,7 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud network-services service-lb-policies update my-service-lb-policy \
+gcloud network-services service-lb-policies update SERVICE_LB_POLICY_ID \
     --location=global \
     --load-balancing-algorithm=waterfall-by-zone
 ```
@@ -933,12 +933,55 @@ SYNOPSIS
           default="waterfall-by-region"] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud network-services service-lb-policies create` | `SERVICE_LB_POLICY` | POSITIONAL ARGUMENTS | ID of the service lb policy or fully qualified identifier for the service lb policy. |
+| `gcloud network-services service-lb-policies create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud network-services service-lb-policies create` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-services service-lb-policies create` | `--auto-capacity-drain` | FLAGS | If specified, an unhealthy MIG/NEG will be removed from Global load balancing and traffic routing for the service. |
+| `gcloud network-services service-lb-policies create` | `--description=DESCRIPTION` | FLAGS | The description for the service LB policy. |
+| `gcloud network-services service-lb-policies create` | `--failover-health-threshold=FAILOVER_HEALTH_THRESHOLD` | FLAGS | The percentage threshold that a load balancer will begin to send traffic to failover backends. |
+| `gcloud network-services service-lb-policies create` | `--isolation-config-granularity=ISOLATION_CONFIG_GRANULARITY` | FLAGS | The granularity of the isolation. Default: "unspecified". |
+| `gcloud network-services service-lb-policies create` | `--isolation-config-mode=ISOLATION_CONFIG_MODE` | FLAGS | The granularity of the isolation. Default: "unspecified". |
+| `gcloud network-services service-lb-policies create` | `--load-balancing-algorithm=LOAD_BALANCING_ALGORITHM` | FLAGS | The global load balancing algorithm to be used. Default: "waterfall-by-region". |
+| `gcloud network-services service-lb-policies delete` | `SERVICE_LB_POLICY` | POSITIONAL ARGUMENTS | ID of the service lb policy or fully qualified identifier for the service lb policy. |
+| `gcloud network-services service-lb-policies delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud network-services service-lb-policies delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-services service-lb-policies describe` | `SERVICE_LB_POLICY` | POSITIONAL ARGUMENTS | ID of the service lb policy or fully qualified identifier for the service lb policy. |
+| `gcloud network-services service-lb-policies describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud network-services service-lb-policies export` | `SERVICE_LB_POLICY` | POSITIONAL ARGUMENTS | ID of the service lb policy or fully qualified identifier for the service lb policy. |
+| `gcloud network-services service-lb-policies export` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud network-services service-lb-policies export` | `--destination=DESTINATION` | FLAGS | Path to a YAML file where the configuration will be exported. |
+| `gcloud network-services service-lb-policies import` | `SERVICE_LB_POLICY` | POSITIONAL ARGUMENTS | ID of the service lb policy or fully qualified identifier for the service lb policy. |
+| `gcloud network-services service-lb-policies import` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud network-services service-lb-policies import` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-services service-lb-policies import` | `--source=SOURCE` | FLAGS | Path to a YAML file containing the configuration export data. |
+| `gcloud network-services service-lb-policies list` | `--location=LOCATION` | REQUIRED FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud network-services service-lb-policies list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud network-services service-lb-policies list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud network-services service-lb-policies list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud network-services service-lb-policies list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud network-services service-lb-policies list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud network-services service-lb-policies update` | `SERVICE_LB_POLICY` | POSITIONAL ARGUMENTS | ID of the service lb policy or fully qualified identifier for the service lb policy. |
+| `gcloud network-services service-lb-policies update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud network-services service-lb-policies update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-services service-lb-policies update` | `--auto-capacity-drain` | FLAGS | If specified, an unhealthy MIG/NEG will be removed from Global load balancing and traffic routing for the service. |
+| `gcloud network-services service-lb-policies update` | `--description=DESCRIPTION` | FLAGS | The description for the service LB policy. |
+| `gcloud network-services service-lb-policies update` | `--failover-health-threshold=FAILOVER_HEALTH_THRESHOLD` | FLAGS | The percentage threshold that a load balancer will begin to send traffic to failover backends. |
+| `gcloud network-services service-lb-policies update` | `--isolation-config-granularity=ISOLATION_CONFIG_GRANULARITY` | FLAGS | The granularity of the isolation. Default: "unspecified". |
+| `gcloud network-services service-lb-policies update` | `--isolation-config-mode=ISOLATION_CONFIG_MODE` | FLAGS | The granularity of the isolation. Default: "unspecified". |
+| `gcloud network-services service-lb-policies update` | `--load-balancing-algorithm=LOAD_BALANCING_ALGORITHM` | FLAGS | The global load balancing algorithm to be used. Default: "waterfall-by-region". |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs: existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`SERVICE_LB_POLICY_ID`) in the runnable form only (the `update` example); the help text above keeps the names of the official examples verbatim. Replace them with your values.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `update` example omits `--location`, which the SYNOPSIS requires for the resource (no property sets it); gcloud 593.0.0 fails with "Failed to find attribute [location]" without it, so the runnable form adds `--location=global`, the location of the other examples on this page.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above is verbatim): the `update` example omits `--location`, which the SYNOPSIS requires for the resource (no property sets it); gcloud 593.0.0 fails with "Failed to find attribute [location]" without it, so the runnable form adds `--location=global`, the location of the other examples on this page.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/network-services/service-lb-policies (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

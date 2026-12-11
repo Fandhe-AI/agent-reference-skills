@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud network-services route-views describe
 
+Adapted (not in the official docs): in this help text, example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud network-services route-views describe - route View for a Mesh or
@@ -31,8 +33,7 @@ EXAMPLES
             --project=$PROJECT_ID --location=$LOCATION --mesh mesh1 \
             --route-view $ROUTE_VIEW_ID
         $ gcloud network-services route-views describe \
-            --route-view=projects/-/locations/-/meshes/-/routeViews/\
-        $ROUTE_VIEW_ID
+            --route-view=projects/-/locations/-/meshes/-/routeViews/$ROUTE_VIEW_ID
 
     Describe a Route Views for a Gateway
 
@@ -40,8 +41,7 @@ EXAMPLES
             --project=$PROJECT_ID --location=$LOCATION --gateway gateway1 \
             --route-view $ROUTE_VIEW_ID
         $ gcloud network-services route-views describe \
-            --route-view=projects/-/locations/-/gateways/-/routeViews/\
-        $ROUTE_VIEW_ID
+            --route-view=projects/-/locations/-/gateways/-/routeViews/$ROUTE_VIEW_ID
 
 REQUIRED FLAGS
      Mesh or gateway route view resource - RouteView to describe The arguments
@@ -295,12 +295,28 @@ SYNOPSIS
         [--page-size=PAGE_SIZE] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud network-services route-views describe` | `--route-view=ROUTE_VIEW` | REQUIRED FLAGS | ID of the mesh\_or\_gateway\_route\_view or fully qualified identifier for the mesh\_or\_gateway\_route\_view. |
+| `gcloud network-services route-views describe` | `--gateway=GATEWAY` | REQUIRED FLAGS | Parent Gateway of the mesh\_or\_gateway\_route\_view |
+| `gcloud network-services route-views describe` | `--location=LOCATION` | REQUIRED FLAGS | Location of the mesh\_or\_gateway\_route\_view |
+| `gcloud network-services route-views describe` | `--mesh=MESH` | REQUIRED FLAGS | Parent Mesh of the mesh\_or\_gateway\_route\_view |
+| `gcloud network-services route-views list` | `--gateway=GATEWAY` | REQUIRED FLAGS | ID of the gateway or fully qualified identifier for the gateway. |
+| `gcloud network-services route-views list` | `--mesh=MESH` | REQUIRED FLAGS | ID of the mesh or fully qualified identifier for the mesh. |
+| `gcloud network-services route-views list` | `--location=LOCATION` | FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud network-services route-views list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud network-services route-views list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the help joins the sentence "List Route Views for a gateway." to the end of the second mesh `list` example, so gcloud 593.0.0 receives it as arguments ("unrecognized arguments: List Route Views for a gateway."); the runnable form ends the command after `--mesh projects/-/locations/-/meshes/mesh1`.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/network-services/route-views (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
