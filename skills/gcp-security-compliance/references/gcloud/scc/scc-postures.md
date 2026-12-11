@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud scc postures create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud scc postures create - create a Cloud Security Command Center posture
@@ -35,7 +37,8 @@ EXAMPLES
 
         $ gcloud scc postures create \
            organizations/123/locations/global/postures/posture-foo-1 \
-           --posture-from-file=posture.yaml
+           --posture-from-file=posture.yaml \
+           --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Posture resource - The name of the posture to be created. For example
@@ -100,6 +103,8 @@ NOTES
 
 ### gcloud scc postures delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud scc postures delete - delete a Cloud Security Command Center posture
@@ -122,7 +127,8 @@ EXAMPLES
     in organization 123, location global, with id posture-foo-1):
 
         $ gcloud scc postures delete \
-            organizations/123/locations/global/postures/posture-foo-1
+            organizations/123/locations/global/postures/posture-foo-1 \
+            --project=PROJECT_ID
 
     Delete the posture named
     organizations/123/locations/global/postures/posture-foo-1 (i.e. a posture
@@ -131,7 +137,8 @@ EXAMPLES
 
         $ gcloud scc postures delete \
             organizations/123/locations/global/postures/posture-foo-1 \
-            --etag=ABcdO1Rf5clu7Yhlkwgelo7Vl4tiqd7Sy5iI5SdkSVU
+            --etag=ABcdO1Rf5clu7Yhlkwgelo7Vl4tiqd7Sy5iI5SdkSVU \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Posture resource - The name of the posture to be deleted. For example
@@ -195,6 +202,8 @@ NOTES
 
 ### gcloud scc postures describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud scc postures describe - describe a Cloud Security Command Center
@@ -217,14 +226,16 @@ EXAMPLES
     in organization 123, location global, with id posture-foo-1):
 
         $ gcloud scc postures describe \
-            organizations/123/locations/global/postures/posture-foo-1
+            organizations/123/locations/global/postures/posture-foo-1 \
+            --project=PROJECT_ID
 
     Describe a specific revision abcdefg of posture named
     organizations/123/locations/global/postures/posture-foo-1:
 
         $ gcloud scc postures describe \
             organizations/123/locations/global/postures/posture-foo-1 \
-            --revision-id=abcdefg
+            --revision-id=abcdefg \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Posture resource - The posture to be described. For example
@@ -284,6 +295,8 @@ NOTES
 
 ### gcloud scc postures extract
 
+Adapted (not in the official docs): in this help text, the `extract` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud scc postures extract - extract a Cloud Security Command Center
@@ -310,7 +323,8 @@ EXAMPLES
 
         $ gcloud scc postures extract \
            organizations/123/locations/global/postures/posture-foo-1 \
-           --workload=projects/456
+           --workload=projects/456 \
+           --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Posture resource - The name of the posture to be created. For example
@@ -718,12 +732,14 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 gcloud scc postures update organizations/123/locations/global/postures/foo-posture \
     --posture-from-file=update_posture.yaml \
     --revision-id=abcdefgh \
-    --update-mask=state
+    --update-mask=state \
+    --project=PROJECT_ID
 
 gcloud scc postures update organizations/123/locations/global/postures/foo-posture \
     --posture-from-file=update_posture.yaml \
     --revision-id=abcdefgh \
-    --update-mask=description,policy_sets
+    --update-mask=description,policy_sets \
+    --project=PROJECT_ID
 ```
 
 ### gcloud alpha scc postures create
@@ -868,6 +884,8 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `extract` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `update` examples end with `update_mask=state` and `update_mask=description,policy_sets` as positional arguments (gcloud 593.0.0: "unrecognized arguments: update_mask=state (did you mean '--update-mask'?)"); the SYNOPSIS lists `[--update-mask=UPDATE_MASK]`, so the runnable form passes `--update-mask=...`.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the two `update` examples put `$ gcloud` on the same line as the preceding sentence; the runnable form starts each command on its own line.
