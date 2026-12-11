@@ -199,7 +199,7 @@ cdk synth 'PipelineStack/Prod/**'   # All stacks in Prod stage in a CDK Pipeline
 ```
 
 > [!NOTE]
-> The order in which you specify the stacks is not necessarily the order in which they will be processed. The CDK CLI accounts for dependencies between stacks when deciding the order in which to process them. For example, let’s say that one stack uses a value produced by another (such as the ARN of a resource defined in the second stack). In this case, the second stack is synthesized before the first one because of this dependency. You can add dependencies between stacks manually using the stack’s ` [addDependency()](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.Stack.html#addwbrdependencytarget-reason) ` method.
+> The order in which you specify the stacks is not necessarily the order in which they will be processed. The CDK CLI accounts for dependencies between stacks when deciding the order in which to process them. For example, let’s say that one stack uses a value produced by another (such as the ARN of a resource defined in the second stack). In this case, the second stack is synthesized before the first one because of this dependency. You can add dependencies between stacks manually using the stack’s [`addDependency()`](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.Stack.html#addwbrdependencytarget-reason) method.
 
 ### Bootstrap your AWS environment
 
@@ -577,6 +577,7 @@ Default values for many CDK CLI command line flags can be stored in a project’
 - Destructive or relaxed settings: `--no-rollback` and `--hotswap` leave partially deployed resources in place and are for development only; `--require-approval never` (or `"requireApproval": "never"`) turns off the approval prompt for security-related changes, so do not use it on shared or production stacks.
 - `cdk import` brings existing resources under CloudFormation management; run `cdk diff` first, as the steps say.
 - Mechanical change (MD037): spaces just inside emphasis markers (`* text*`, `**text **`) were removed; the wording is unchanged.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

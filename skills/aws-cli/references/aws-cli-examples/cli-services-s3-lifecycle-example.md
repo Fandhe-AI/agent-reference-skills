@@ -42,15 +42,15 @@ This main script file can be sourced from another file. It includes functions th
 - Listing the contents of a bucket
 - Deleting a file from a bucket
 - Deleting a bucket
-View the code for `[bucket-operations.sh](https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/aws-cli/bash-linux/s3/bucket-lifecycle-operations/bucket_operations.sh)` on *GitHub*.
+View the code for [`bucket-operations.sh`](https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/aws-cli/bash-linux/s3/bucket-lifecycle-operations/bucket_operations.sh) on *GitHub*.
 
 **test-bucket-operations.sh**  
 The shell script file `test-bucket-operations.sh` demonstrates how to call the functions by sourcing the `bucket-operations.sh` file and calling each of the functions. After calling functions, the test script removes all resources that it created.   
-View the code for `[test-bucket-operations.sh](https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/aws-cli/bash-linux/s3/bucket-lifecycle-operations/test_bucket_operations.sh)` on *GitHub*.
+View the code for [`test-bucket-operations.sh`](https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/aws-cli/bash-linux/s3/bucket-lifecycle-operations/test_bucket_operations.sh) on *GitHub*.
 
 **awsdocs-general.sh**  
 The script file `awsdocs-general.sh` holds general purpose functions used across advanced code examples for the AWS CLI.  
-View the code for `[awsdocs-general.sh](https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/aws-cli/bash-linux/s3/bucket-lifecycle-operations/awsdocs_general.sh)` on *GitHub*.
+View the code for [`awsdocs-general.sh`](https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/aws-cli/bash-linux/s3/bucket-lifecycle-operations/awsdocs_general.sh) on *GitHub*.
 
 ### References
 
@@ -85,6 +85,7 @@ $ aws s3 ls {{s3://amzn-s3-demo-bucket}}
 - `aws s3api` is covered by the aws-s3 skill at the API level.
 - The commands in this page are examples run against your own AWS account and incur the usual charges. Resource names, IDs, and ARNs in the examples are placeholders; replace them with your own values and run the commands only in an account and Region where changes are acceptable.
 - Snippet taken from https://docs.aws.amazon.com/cli/latest/userguide/cli-services-s3-commands.html (retrieved 2026-12-02): the source page has no code; the bucket-listing command is the non-destructive counterpart of the "Listing the contents of a bucket" operation in the scripted example, and `aws s3` / `aws s3api` are covered by the same category.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

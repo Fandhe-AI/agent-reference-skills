@@ -42,7 +42,7 @@ Using [`setx`](https://learn.microsoft.com/en-us/windows-server/administration/w
 
 **To set for current session only**
 
-Using `[set](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/set_1)` to set an environment variable changes the value used until the end of the current command prompt session, or until you set the variable to a different value.
+Using [`set`](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/set_1) to set an environment variable changes the value used until the end of the current command prompt session, or until you set the variable to a different value.
 
 ```
 C:\> set AWS_ACCESS_KEY_ID={{AKIAIOSFODNN7EXAMPLE}}
@@ -245,6 +245,7 @@ This environment variable only applies to an assumed role with web identity prov
 - Corrected from the official docs: the `AWS_CLI_FILE_ENCODING` description writes the variable name in lowercase; the environment variable is `AWS_CLI_FILE_ENCODING`.
 - Corrected from the official docs: the retry mode default is `standard` for the AWS CLI version 2 and `legacy` for version 1 (source says only `legacy (default)`).
 - Mechanical change: the backslash escapes that the Markdown twin puts inside code spans (a backslash before `_`) are removed, because a code span shows them literally (the rendered page has none); the text is unchanged.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

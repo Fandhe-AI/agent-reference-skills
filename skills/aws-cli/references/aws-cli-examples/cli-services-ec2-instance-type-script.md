@@ -54,29 +54,29 @@ The main script file contains the `change_ec2_instance_type()` function that per
 - Unless `-f` is selected, warns the user before stopping the instance.
 - Changes the instance type
 - If you set `-r`, restarts the instance and confirms that the instance is running
-View the code for `[change\_ec2\_instance\_type.sh](https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/aws-cli/bash-linux/ec2/change-ec2-instance-type/change_ec2_instance_type.sh)` on *GitHub*.
+View the code for [`change_ec2_instance_type.sh`](https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/aws-cli/bash-linux/ec2/change-ec2-instance-type/change_ec2_instance_type.sh) on *GitHub*.
 
 **`test_change_ec2_instance_type.sh`**  
 The file `test_change_ec2_instance_type.sh` script tests the various code paths for the `change_ec2_instance_type` function. If all steps in the test script work correctly, the test script removes all resources that it created.  
 You can run the test script with the following parameters:  
 - **-v** - *(switch)* The each test shows a pass/failure status as they run. By default, the tests runs silently and the output includes only the final overall pass/failure status.
 - **-i** - *(switch)* The script pauses after each test to enable you to browse the intermediate results of each step. Enables you to examine the current status of the instance using the Amazon EC2 console. The script proceeds to the next step after you press *ENTER* at the prompt.
-View the code for `[test\_change\_ec2\_instance\_type.sh](https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/aws-cli/bash-linux/ec2/change-ec2-instance-type/test_change_ec2_instance_type.sh)` on *GitHub*.
+View the code for [`test_change_ec2_instance_type.sh`](https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/aws-cli/bash-linux/ec2/change-ec2-instance-type/test_change_ec2_instance_type.sh) on *GitHub*.
 
 **`awsdocs_general.sh`**  
 The script file `awsdocs_general.sh` holds general purpose functions used across advanced examples for the AWS CLI.  
-View the code for `[awsdocs\_general.sh](https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/aws-cli/bash-linux/ec2/change-ec2-instance-type/awsdocs_general.sh)` on *GitHub*.
+View the code for [`awsdocs_general.sh`](https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/aws-cli/bash-linux/ec2/change-ec2-instance-type/awsdocs_general.sh) on *GitHub*.
 
 ### References
 
 **AWS CLI reference:**
-- `[aws ec2](https://docs.aws.amazon.com/cli/v1/reference/ec2/index.html)`
-- `[aws ec2 describe-instances](https://docs.aws.amazon.com/cli/v1/reference/ec2/describe-instances.html)`
-- `[aws ec2 modify-instance-attribute](https://docs.aws.amazon.com/cli/v1/reference/ec2/modify-instance-attribute.html)`
-- `[aws ec2 start-instances](https://docs.aws.amazon.com/cli/v1/reference/ec2/start-instances.html)`
-- `[aws ec2 stop-instances](https://docs.aws.amazon.com/cli/v1/reference/ec2/stop-instances.html)`
-- `[aws ec2 wait instance-running](https://docs.aws.amazon.com/cli/v1/reference/ec2/wait/instance-running.html)`
-- `[aws ec2 wait instance-stopped](https://docs.aws.amazon.com/cli/v1/reference/ec2/wait/instance-stopped.html)`
+- [`aws ec2`](https://docs.aws.amazon.com/cli/v1/reference/ec2/index.html)
+- [`aws ec2 describe-instances`](https://docs.aws.amazon.com/cli/v1/reference/ec2/describe-instances.html)
+- [`aws ec2 modify-instance-attribute`](https://docs.aws.amazon.com/cli/v1/reference/ec2/modify-instance-attribute.html)
+- [`aws ec2 start-instances`](https://docs.aws.amazon.com/cli/v1/reference/ec2/start-instances.html)
+- [`aws ec2 stop-instances`](https://docs.aws.amazon.com/cli/v1/reference/ec2/stop-instances.html)
+- [`aws ec2 wait instance-running`](https://docs.aws.amazon.com/cli/v1/reference/ec2/wait/instance-running.html)
+- [`aws ec2 wait instance-stopped`](https://docs.aws.amazon.com/cli/v1/reference/ec2/wait/instance-stopped.html)
 
 **Other reference:**
 - [Amazon Elastic Compute Cloud Documentation](https://docs.aws.amazon.com/ec2/)
@@ -90,6 +90,7 @@ View the code for `[awsdocs\_general.sh](https://github.com/awsdocs/aws-doc-sdk-
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list-marker and link-text spacing is normalized to satisfy markdownlint, and the Topics list is omitted; the text is unchanged.
 - The script stops the instance (the `-f` option skips the confirmation prompt) and the test script launches and terminates an instance in your account. Run it only against instances you may stop, and review the downloadable scripts first (see the source for the GitHub link).
 - The commands in this page are examples run against your own AWS account and incur the usual charges. Resource names, IDs, and ARNs in the examples are placeholders; replace them with your own values and run the commands only in an account and Region where changes are acceptable.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

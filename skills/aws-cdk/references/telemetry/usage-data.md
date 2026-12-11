@@ -43,7 +43,7 @@ Starting with CDK version 2.178.0, usage data collection expanded to include the
 - **Boolean and enum property values from CDK–defined property keys** – For CDK–defined property keys, property values of only Boolean and enum types will be collected. All other types, such as string values or construct references will be redacted.
 - **Method name, keys, and property values of Boolean and enum types** – When you use an L2 construct method, we will collect the method name, property keys, and property values of Boolean and enum types.
 
-For property keys and values that you uniquely create, the entire object will be redacted. For example, if you use ` [InlineApiDefinition](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_apigateway.InlineApiDefinition.html) ` to define an OpenAPI specification and pass it into a ` [RestApi](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_apigateway.RestApi.html) ` construct, the entire `InlineApiDefinition` object will be redacted.
+For property keys and values that you uniquely create, the entire object will be redacted. For example, if you use [`InlineApiDefinition`](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_apigateway.InlineApiDefinition.html) to define an OpenAPI specification and pass it into a [`RestApi`](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_apigateway.RestApi.html) construct, the entire `InlineApiDefinition` object will be redacted.
 
 For more information on additional usage data collection, including its benefits and potential concerns, see the [CDK Collecting Additional Metadata (under feature flag) \#33198](https://github.com/aws/aws-cdk/discussions/33198) discussion in the *aws-cdk repository*.
 
@@ -252,6 +252,7 @@ The following is an example of usage data collected, including the additional us
 - Caution: the example stack uses `removalPolicy: cdk.RemovalPolicy.DESTROY`, so removing the stack deletes the bucket; it is an illustration of the collected data, not a recommended production setting.
 - Caution: the second JSON example is described as including the additional usage data introduced in 2.178.0, yet it shows `"version": "2.170.0"`, and the two examples differ in spelling (`aws-s3` / `aws_s3`, `v2.170.0` / `2.170.0`); all are kept as published.
 - The `\#33198` in the discussion link title is kept as published.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

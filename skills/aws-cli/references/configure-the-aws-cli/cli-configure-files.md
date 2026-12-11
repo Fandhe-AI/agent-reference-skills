@@ -352,7 +352,7 @@ $ export AWS_PROFILE=user1
 C:\> setx AWS_PROFILE user1
 ```
 
-Using `[set](https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/set_1)` to set an environment variable changes the value used until the end of the current command prompt session, or until you set the variable to a different value.
+Using [`set`](https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/set_1) to set an environment variable changes the value used until the end of the current command prompt session, or until you set the variable to a different value.
 
 Using [`setx`](https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/setx) to set an environment variable changes the value in all command shells that you create after running the command. It does ***not*** affect any command shell that is already running at the time you run the command. Close and restart the command shell to see the effects of the change.
 
@@ -362,7 +362,7 @@ Setting the environment variable changes the default profile until the end of yo
 
 There are several ways to view and set your configuration settings using commands.
 
-**`[aws configure](https://docs.aws.amazon.com/cli/v1/reference/configure/index.html)`**  
+**[`aws configure`](https://docs.aws.amazon.com/cli/v1/reference/configure/index.html)**  
 Run this command to quickly set and view your credentials, Region, and output format. The following example shows sample values.  
 
 ```
@@ -373,7 +373,7 @@ Default region name [None]: {{us-west-2}}
 Default output format [None]: {{json}}
 ```
 
-**`[aws configure set](https://docs.aws.amazon.com/cli/v1/reference/configure/set.html)`**  
+**[`aws configure set`](https://docs.aws.amazon.com/cli/v1/reference/configure/set.html)**  
 You can set any credentials or configuration settings using `aws configure set`. Specify the profile that you want to view or modify with the `--profile` setting.
 For example, the following command sets the `region` in the profile named `integ`.  
 
@@ -1121,6 +1121,7 @@ When uploading, downloading, or copying a file, the Amazon S3 commands switch to
 - Corrected from the official docs: the `region` setting writes the global endpoint value as `aws_global`; the value is `aws-global` (hyphen).
 - Corrected from the official docs: the `cli_auto_prompt` description writes the environment variable as lowercase `aws_cli_auto_prompt`; the variable is `AWS_CLI_AUTO_PROMPT`.
 - Mechanical change: the backslash escapes that the Markdown twin puts inside code spans (a backslash before `_`) are removed, because a code span shows them literally (the rendered page has none); the text is unchanged.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 
