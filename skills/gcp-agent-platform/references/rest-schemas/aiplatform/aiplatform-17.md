@@ -8,6 +8,71 @@ source: https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1
 
 Message types referenced by the methods listed under `references/rest/aiplatform/`.
 
+### `GoogleCloudAiplatformV1beta1ExplainRequest`
+
+- Request message for PredictionService.Explain.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1ExplainResponse`
+
+- Response message for PredictionService.Explain.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1ExplainResponseConcurrentExplanation`
+
+- This message is a wrapper grouping Concurrent Explanations.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1Explanation`
+
+- Explanation of a prediction (provided in PredictResponse.predictions) produced by the Model on a given instance.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1ExplanationMetadata`
+
+- Metadata describing the Model's input and output for explanation.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1ExplanationMetadataInputMetadata`
+
+- Metadata of the input of a feature. Fields other than InputMetadata.input_baselines are applicable only for Models that are using Vertex AI-provided images for Tensorflow.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1ExplanationMetadataInputMetadataFeatureValueDomain`
+
+- Domain details of the input feature value. Provides numeric information about the feature, such as its range (min, max). If the feature has been pre-processed, for example with z-scoring, then it provides information about how to recover the original feature. For example, if the input feature is an image and it has been pre-processed to obtain 0-mean and stddev = 1 values, then original_mean, and original_stddev refer to the mean and stddev of the original feature (e.g. image tensor) from which input feature (with mean = 0 and stddev = 1) was obtained.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1ExplanationMetadataInputMetadataVisualization`
+
+- Visualization configurations for image explanation.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1ExplanationMetadataOutputMetadata`
+
+- Metadata of the prediction output to be explained.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1ExplanationMetadataOverride`
+
+- The ExplanationMetadata entries that can be overridden at online explanation time.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1ExplanationMetadataOverrideInputMetadataOverride`
+
+- The input metadata entries to be overridden.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1ExplanationParameters`
+
+- Parameters to configure explaining for Model's predictions.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1ExplanationSpec`
+
+- Specification of Model explanation.
+- Version: v1beta1
+
 ### `GoogleCloudAiplatformV1beta1ExplanationSpecOverride`
 
 - The ExplanationSpec entries that can be overridden at online explanation time.
@@ -57,6 +122,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Response message for FeaturestoreService.ExportFeatureValues.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1ExportFractionSplit`
 
@@ -87,6 +153,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Response message of ModelService.ExportModel operation.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1ExportPublisherModelOperationMetadata`
 
@@ -157,11 +224,13 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - The search parameters to use for SIMPLE_SEARCH spec.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1ExternalBrowser`
 
 - A browser on the connecting client (e.g. the user's own, signed-in Chrome) that a task's browser actions run on. The actions are relayed to the client, so the client must stay connected while they happen. The task's other operations (files, commands) still run where `environment_config` puts them.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1ExternalMount`
 
@@ -264,6 +333,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Optimized storage type
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1FeatureSelectionConfig`
 
@@ -383,6 +453,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Configuration options for using brute force search.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1FeatureViewIndexConfigTreeAHConfig`
 
@@ -417,6 +488,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 ### `GoogleCloudAiplatformV1beta1FeatureViewVectorSearchConfigBruteForceConfig`
 
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1FeatureViewVectorSearchConfigTreeAHConfig`
 
@@ -677,106 +749,151 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - Format for Gemini examples used for Vertex Multimodal datasets.
 - Version: v1beta1
 
-### `GoogleCloudAiplatformV1beta1GeminiPreferenceExample`
+### Shape of `GoogleCloudAiplatformV1beta1ExplainRequest`
 
-- Input example for preference optimization.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1GeminiPreferenceExampleCompletion`
-
-- Completion and its preference score.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1GeminiRequestReadConfig`
-
-- Configuration for how to read Gemini requests from a multimodal dataset.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1GeminiTemplateConfig`
-
-- Template configuration to create Gemini examples from a multimodal dataset.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1GenAiAdvancedFeaturesConfig`
-
-- Configuration for GenAiAdvancedFeatures.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1GenAiAdvancedFeaturesConfigRagConfig`
-
-- Configuration for Retrieval Augmented Generation feature.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1GenerateAccessTokenRequest`
-
-- Request message for NotebookInternalService.GenerateAccessToken.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1GenerateAccessTokenResponse`
-
-- Response message for NotebookInternalService.GenerateToken.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1GenerateContentRequest`
-
-- Request message for \[PredictionService.GenerateContent\].
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1GenerateContentRequestOutputConfig`
-
-- Configuration for persisting output assets to external storage.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1GenerateContentResponse`
-
-- Response message for \[PredictionService.GenerateContent\].
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1GenerateContentResponsePromptFeedback`
-
-- Content filter results for a prompt sent in the request. Note: This is sent only in the first stream chunk and only if no candidates were generated due to content violations.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1GenerateContentResponseUsageMetadata`
-
-- Usage metadata about the content generation request and response. This message provides a detailed breakdown of token usage and other relevant metrics.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1GenerateFetchAccessTokenRequest`
-
-- Request message for FeatureOnlineStoreService.GenerateFetchAccessToken.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1GenerateFetchAccessTokenResponse`
-
-- Response message for FeatureOnlineStoreService.GenerateFetchAccessToken.
-- Version: v1beta1
-
-### Shape of `GoogleCloudAiplatformV1beta1ExplanationSpecOverride`
-
-Generated from the Discovery schema (not in the official docs); values show each field type:
+Generated from the Discovery schema (not in the official docs); values show each field type, and the JSON shows the shape only (not a request to send as is):
 
 ```json
 {
-  "examplesOverride": "GoogleCloudAiplatformV1beta1ExamplesOverride",
-  "metadata": "GoogleCloudAiplatformV1beta1ExplanationMetadataOverride",
-  "parameters": "GoogleCloudAiplatformV1beta1ExplanationParameters"
+  "concurrentExplanationSpecOverride": "map<string, GoogleCloudAiplatformV1beta1ExplanationSpecOverride>",
+  "deployedModelId": "string",
+  "explanationSpecOverride": "GoogleCloudAiplatformV1beta1ExplanationSpecOverride",
+  "instances": "array<any>",
+  "parameters": "any"
 }
 ```
 
-### Example `GoogleCloudAiplatformV1beta1ExplanationSpecOverride` value
+### Example `GoogleCloudAiplatformV1beta1ExplainRequest` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED`. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
 
 ```json
 {
-  "examplesOverride": {},
-  "metadata": {},
-  "parameters": {}
+  "concurrentExplanationSpecOverride": {},
+  "deployedModelId": "",
+  "explanationSpecOverride": {},
+  "instances": [],
+  "parameters": null
 }
 ```
 
 ## Options / Props
+
+### `GoogleCloudAiplatformV1beta1ExplainRequest` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `concurrentExplanationSpecOverride` | `map<string, GoogleCloudAiplatformV1beta1ExplanationSpecOverride>` | Optional. This field is the same as the one above, but supports multiple explanations to occur in parallel. The key can be any string. Each override will be run against the model, then its explanations will be grouped together. Note - these explanations are run \*\*In Addition\*\* to the default Explanation in the deployed model. |
+| `deployedModelId` | string | If specified, this ExplainRequest will be served by the chosen DeployedModel, overriding Endpoint.traffic_split. |
+| `explanationSpecOverride` | GoogleCloudAiplatformV1beta1ExplanationSpecOverride | If specified, overrides the explanation_spec of the DeployedModel. Can be used for explaining prediction results with different configurations, such as: - Explaining top-5 predictions results as opposed to top-1; - Increasing path count or step count of the attribution methods to reduce approximate errors; - Using different baselines for explaining the prediction results. |
+| `instances` | `array<any>` | Required. The instances that are the input to the explanation call. A DeployedModel may have an upper limit on the number of instances it supports per request, and when it is exceeded the explanation call errors in case of AutoML Models, or, in case of customer created Models, the behaviour is as documented by that Model. The schema of any single instance may be specified via Endpoint's DeployedModels' Model's PredictSchemata's instance_schema_uri. |
+| `parameters` | any | The parameters that govern the prediction. The schema of the parameters may be specified via Endpoint's DeployedModels' Model's PredictSchemata's parameters_schema_uri. |
+
+### `GoogleCloudAiplatformV1beta1ExplainResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `concurrentExplanations` | `map<string, GoogleCloudAiplatformV1beta1ExplainResponseConcurrentExplanation>` | This field stores the results of the explanations run in parallel with The default explanation strategy/method. |
+| `deployedModelId` | string | ID of the Endpoint's DeployedModel that served this explanation. |
+| `explanations` | `array<GoogleCloudAiplatformV1beta1Explanation>` | The explanations of the Model's PredictResponse.predictions. It has the same number of elements as instances to be explained. |
+| `predictions` | `array<any>` | The predictions that are the output of the predictions call. Same as PredictResponse.predictions. |
+
+### `GoogleCloudAiplatformV1beta1ExplainResponseConcurrentExplanation` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `explanations` | `array<GoogleCloudAiplatformV1beta1Explanation>` | The explanations of the Model's PredictResponse.predictions. It has the same number of elements as instances to be explained. |
+
+### `GoogleCloudAiplatformV1beta1Explanation` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `attributions` | `array<GoogleCloudAiplatformV1beta1Attribution>` | Output only. Feature attributions grouped by predicted outputs. For Models that predict only one output, such as regression Models that predict only one score, there is only one attibution that explains the predicted output. For Models that predict multiple outputs, such as multiclass Models that predict multiple classes, each element explains one specific item. Attribution.output_index can be used to identify which output this attribution is explaining. By default, we provide Shapley values for the predicted class. However, you can configure the explanation request to generate Shapley values for any other classes too. For example, if a model predicts a probability of `0.4` for approving a loan application, the model's decision is to reject the application since `p(reject) = 0.6 > p(approve) = 0.4`, and the default Shapley values would be computed for rejection decision and not approval, even though the latter might be the positive class. If users set ExplanationParameters.top_k, the attributions are sorted by instance_output_value in descending order. If ExplanationParameters.output_indices is specified, the attributions are stored by Attribution.output_index in the same order as they appear in the output_indices. |
+| `neighbors` | `array<GoogleCloudAiplatformV1beta1Neighbor>` | Output only. List of the nearest neighbors for example-based explanations. For models deployed with the examples explanations feature enabled, the attributions field is empty and instead the neighbors field is populated. |
+
+### `GoogleCloudAiplatformV1beta1ExplanationMetadata` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `featureAttributionsSchemaUri` | string | Points to a YAML file stored on Google Cloud Storage describing the format of the feature attributions. The schema is defined as an OpenAPI 3.0.2 Schema Object (https://github.com/OAI/OpenAPI-Specification/blob/main/versions/3.0.2.md#schemaObject). AutoML tabular Models always have this field populated by Vertex AI. Note: The URI given on output may be different, including the URI scheme, than the one given on input. The output URI will point to a location where the user only has a read access. |
+| `inputs` | `map<string, GoogleCloudAiplatformV1beta1ExplanationMetadataInputMetadata>` | Required. Map from feature names to feature input metadata. Keys are the name of the features. Values are the specification of the feature. An empty InputMetadata is valid. It describes a text feature which has the name specified as the key in ExplanationMetadata.inputs. The baseline of the empty feature is chosen by Vertex AI. For Vertex AI-provided Tensorflow images, the key can be any friendly name of the feature. Once specified, featureAttributions are keyed by this key (if not grouped with another feature). For custom images, the key must match with the key in instance. |
+| `latentSpaceSource` | string | Name of the source to generate embeddings for example based explanations. |
+| `outputs` | `map<string, GoogleCloudAiplatformV1beta1ExplanationMetadataOutputMetadata>` | Required. Map from output names to output metadata. For Vertex AI-provided Tensorflow images, keys can be any user defined string that consists of any UTF-8 characters. For custom images, keys are the name of the output field in the prediction to be explained. Currently only one key is allowed. |
+
+### `GoogleCloudAiplatformV1beta1ExplanationMetadataInputMetadata` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `denseShapeTensorName` | string | Specifies the shape of the values of the input if the input is a sparse representation. Refer to Tensorflow documentation for more details: https://www.tensorflow.org/api_docs/python/tf/sparse/SparseTensor. |
+| `encodedBaselines` | `array<any>` | A list of baselines for the encoded tensor. The shape of each baseline should match the shape of the encoded tensor. If a scalar is provided, Vertex AI broadcasts to the same shape as the encoded tensor. |
+| `encodedTensorName` | string | Encoded tensor is a transformation of the input tensor. Must be provided if choosing Integrated Gradients attribution or XRAI attribution and the input tensor is not differentiable. An encoded tensor is generated if the input tensor is encoded by a lookup table. |
+| `encoding` | string enum | Defines how the feature is encoded into the input tensor. Defaults to IDENTITY. Values: `ENCODING_UNSPECIFIED`, `IDENTITY`, `BAG_OF_FEATURES`, `BAG_OF_FEATURES_SPARSE`, `INDICATOR`, `COMBINED_EMBEDDING`, `CONCAT_EMBEDDING`. |
+| `featureValueDomain` | GoogleCloudAiplatformV1beta1ExplanationMetadataInputMetadataFeatureValueDomain | The domain details of the input feature value. Like min/max, original mean or standard deviation if normalized. |
+| `groupName` | string | Name of the group that the input belongs to. Features with the same group name will be treated as one feature when computing attributions. Features grouped together can have different shapes in value. If provided, there will be one single attribution generated in Attribution.feature_attributions, keyed by the group name. |
+| `indexFeatureMapping` | `array<string>` | A list of feature names for each index in the input tensor. Required when the input InputMetadata.encoding is BAG_OF_FEATURES, BAG_OF_FEATURES_SPARSE, INDICATOR. |
+| `indicesTensorName` | string | Specifies the index of the values of the input tensor. Required when the input tensor is a sparse representation. Refer to Tensorflow documentation for more details: https://www.tensorflow.org/api_docs/python/tf/sparse/SparseTensor. |
+| `inputBaselines` | `array<any>` | Baseline inputs for this feature. If no baseline is specified, Vertex AI chooses the baseline for this feature. If multiple baselines are specified, Vertex AI returns the average attributions across them in Attribution.feature_attributions. For Vertex AI-provided Tensorflow images (both 1.x and 2.x), the shape of each baseline must match the shape of the input tensor. If a scalar is provided, we broadcast to the same shape as the input tensor. For custom images, the element of the baselines must be in the same format as the feature's input in the instance\[\]. The schema of any single instance may be specified via Endpoint's DeployedModels' Model's PredictSchemata's instance_schema_uri. |
+| `inputTensorName` | string | Name of the input tensor for this feature. Required and is only applicable to Vertex AI-provided images for Tensorflow. |
+| `modality` | string | Modality of the feature. Valid values are: numeric, image. Defaults to numeric. |
+| `visualization` | GoogleCloudAiplatformV1beta1ExplanationMetadataInputMetadataVisualization | Visualization configurations for image explanation. |
+
+### `GoogleCloudAiplatformV1beta1ExplanationMetadataInputMetadataFeatureValueDomain` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `maxValue` | number (float) | The maximum permissible value for this feature. |
+| `minValue` | number (float) | The minimum permissible value for this feature. |
+| `originalMean` | number (float) | If this input feature has been normalized to a mean value of 0, the original_mean specifies the mean value of the domain prior to normalization. |
+| `originalStddev` | number (float) | If this input feature has been normalized to a standard deviation of 1.0, the original_stddev specifies the standard deviation of the domain prior to normalization. |
+
+### `GoogleCloudAiplatformV1beta1ExplanationMetadataInputMetadataVisualization` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `clipPercentLowerbound` | number (float) | Excludes attributions below the specified percentile, from the highlighted areas. Defaults to 62. |
+| `clipPercentUpperbound` | number (float) | Excludes attributions above the specified percentile from the highlighted areas. Using the clip_percent_upperbound and clip_percent_lowerbound together can be useful for filtering out noise and making it easier to see areas of strong attribution. Defaults to 99.9. |
+| `colorMap` | string enum | The color scheme used for the highlighted areas. Defaults to PINK_GREEN for Integrated Gradients attribution, which shows positive attributions in green and negative in pink. Defaults to VIRIDIS for XRAI attribution, which highlights the most influential regions in yellow and the least influential in blue. Values: `COLOR_MAP_UNSPECIFIED`, `PINK_GREEN`, `VIRIDIS`, `RED`, `GREEN`, `RED_GREEN`, `PINK_WHITE_GREEN`. |
+| `overlayType` | string enum | How the original image is displayed in the visualization. Adjusting the overlay can help increase visual clarity if the original image makes it difficult to view the visualization. Defaults to NONE. Values: `OVERLAY_TYPE_UNSPECIFIED`, `NONE`, `ORIGINAL`, `GRAYSCALE`, `MASK_BLACK`. |
+| `polarity` | string enum | Whether to only highlight pixels with positive contributions, negative or both. Defaults to POSITIVE. Values: `POLARITY_UNSPECIFIED`, `POSITIVE`, `NEGATIVE`, `BOTH`. |
+| `type` | string enum | Type of the image visualization. Only applicable to Integrated Gradients attribution. OUTLINES shows regions of attribution, while PIXELS shows per-pixel attribution. Defaults to OUTLINES. Values: `TYPE_UNSPECIFIED`, `PIXELS`, `OUTLINES`. |
+
+### `GoogleCloudAiplatformV1beta1ExplanationMetadataOutputMetadata` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `displayNameMappingKey` | string | Specify a field name in the prediction to look for the display name. Use this if the prediction contains the display names for the outputs. The display names in the prediction must have the same shape of the outputs, so that it can be located by Attribution.output_index for a specific output. |
+| `indexDisplayNameMapping` | any | Static mapping between the index and display name. Use this if the outputs are a deterministic n-dimensional array, e.g. a list of scores of all the classes in a pre-defined order for a multi-classification Model. It's not feasible if the outputs are non-deterministic, e.g. the Model produces top-k classes or sort the outputs by their values. The shape of the value must be an n-dimensional array of strings. The number of dimensions must match that of the outputs to be explained. The Attribution.output_display_name is populated by locating in the mapping with Attribution.output_index. |
+| `outputTensorName` | string | Name of the output tensor. Required and is only applicable to Vertex AI provided images for Tensorflow. |
+
+### `GoogleCloudAiplatformV1beta1ExplanationMetadataOverride` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `inputs` | `map<string, GoogleCloudAiplatformV1beta1ExplanationMetadataOverrideInputMetadataOverride>` | Required. Overrides the input metadata of the features. The key is the name of the feature to be overridden. The keys specified here must exist in the input metadata to be overridden. If a feature is not specified here, the corresponding feature's input metadata is not overridden. |
+
+### `GoogleCloudAiplatformV1beta1ExplanationMetadataOverrideInputMetadataOverride` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `inputBaselines` | `array<any>` | Baseline inputs for this feature. This overrides the `input_baseline` field of the ExplanationMetadata.InputMetadata object of the corresponding feature's input metadata. If it's not specified, the original baselines are not overridden. |
+
+### `GoogleCloudAiplatformV1beta1ExplanationParameters` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `examples` | GoogleCloudAiplatformV1beta1Examples | Example-based explanations that returns the nearest neighbors from the provided dataset. |
+| `integratedGradientsAttribution` | GoogleCloudAiplatformV1beta1IntegratedGradientsAttribution | An attribution method that computes Aumann-Shapley values taking advantage of the model's fully differentiable structure. Refer to this paper for more details: https://arxiv.org/abs/1703.01365 |
+| `outputIndices` | `array<any>` | If populated, only returns attributions that have output_index contained in output_indices. It must be an ndarray of integers, with the same shape of the output it's explaining. If not populated, returns attributions for top_k indices of outputs. If neither top_k nor output_indices is populated, returns the argmax index of the outputs. Only applicable to Models that predict multiple outputs (e,g, multi-class Models that predict multiple classes). |
+| `sampledShapleyAttribution` | GoogleCloudAiplatformV1beta1SampledShapleyAttribution | An attribution method that approximates Shapley values for features that contribute to the label being predicted. A sampling strategy is used to approximate the value rather than considering all subsets of features. Refer to this paper for model details: https://arxiv.org/abs/1306.4265. |
+| `topK` | integer (int32) | If populated, returns attributions for top K indices of outputs (defaults to 1). Only applies to Models that predicts more than one outputs (e,g, multi-class Models). When set to -1, returns explanations for all outputs. |
+| `xraiAttribution` | GoogleCloudAiplatformV1beta1XraiAttribution | An attribution method that redistributes Integrated Gradients attribution to segmented regions, taking advantage of the model's fully differentiable structure. Refer to this paper for more details: https://arxiv.org/abs/1906.02825 XRAI currently performs better on natural images, like a picture of a house or an animal. If the images are taken in artificial environments, like a lab or manufacturing line, or from diagnostic equipment, like x-rays or quality-control cameras, use Integrated Gradients instead. |
+
+### `GoogleCloudAiplatformV1beta1ExplanationSpec` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `metadata` | GoogleCloudAiplatformV1beta1ExplanationMetadata | Optional. Metadata describing the Model's input and output for explanation. |
+| `parameters` | GoogleCloudAiplatformV1beta1ExplanationParameters | Required. Parameters that configure explaining of the Model's predictions. |
 
 ### `GoogleCloudAiplatformV1beta1ExplanationSpecOverride` fields
 
@@ -976,7 +1093,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `apiAuth` | GoogleCloudAiplatformV1beta1ApiAuth | The authentication config to access the API. Deprecated. Please use auth_config instead. REST JSON field name: `authConfig` (`auth_config` in the description). |
+| `apiAuth` | GoogleCloudAiplatformV1beta1ApiAuth | The authentication config to access the API. Deprecated. Please use auth_config instead. REST JSON field name of the replacement (a separate field with its own type; see its row): `authConfig` (`auth_config` in the description). |
 | `apiSpec` | string enum | The API spec that the external API implements. Values: `API_SPEC_UNSPECIFIED`, `SIMPLE_SEARCH`, `ELASTIC_SEARCH`. |
 | `authConfig` | GoogleCloudAiplatformV1beta1AuthConfig | The authentication config to access the API. |
 | `elasticSearchParams` | GoogleCloudAiplatformV1beta1ExternalApiElasticSearchParams | Parameters for the elastic search API. |
@@ -1033,7 +1150,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `etag` | string | Used to perform a consistent read-modify-write updates. If not set, a blind "overwrite" update happens. |
 | `featureStatsAndAnomaly` | `array<GoogleCloudAiplatformV1beta1FeatureStatsAndAnomaly>` | Output only. Only applicable for Vertex AI Feature Store. The list of historical stats and anomalies. |
 | `labels` | `map<string, string>` | Optional. The labels with user-defined metadata to organize your Features. Label keys and values can be no longer than 64 characters (Unicode codepoints), can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. See https://goo.gl/xmQnxf for more information on and examples of labels. No more than 64 user labels can be associated with one Feature (System labels are excluded)." System reserved label keys are prefixed with "aiplatform.googleapis.com/" and are immutable. |
-| `monitoringConfig` | GoogleCloudAiplatformV1beta1FeaturestoreMonitoringConfig | Optional. Only applicable for Vertex AI Feature Store (Legacy). Deprecated: The custom monitoring configuration for this Feature, if not set, use the monitoring_config defined for the EntityType this Feature belongs to. Only Features with type (Feature.ValueType) BOOL, STRING, DOUBLE or INT64 can enable monitoring. If this is populated with FeaturestoreMonitoringConfig.disabled = true, snapshot analysis monitoring is disabled; if FeaturestoreMonitoringConfig.monitoring_interval specified, snapshot analysis monitoring is enabled. Otherwise, snapshot analysis monitoring config is same as the EntityType's this Feature belongs to. REST JSON field name: `monitoringConfig` (`monitoring_config` in the description). |
+| `monitoringConfig` | GoogleCloudAiplatformV1beta1FeaturestoreMonitoringConfig | Optional. Only applicable for Vertex AI Feature Store (Legacy). Deprecated: The custom monitoring configuration for this Feature, if not set, use the monitoring_config defined for the EntityType this Feature belongs to. Only Features with type (Feature.ValueType) BOOL, STRING, DOUBLE or INT64 can enable monitoring. If this is populated with FeaturestoreMonitoringConfig.disabled = true, snapshot analysis monitoring is disabled; if FeaturestoreMonitoringConfig.monitoring_interval specified, snapshot analysis monitoring is enabled. Otherwise, snapshot analysis monitoring config is same as the EntityType's this Feature belongs to. |
 | `monitoringStats` | `array<GoogleCloudAiplatformV1beta1FeatureStatsAnomaly>` | Output only. Only applicable for Vertex AI Feature Store (Legacy). A list of historical SnapshotAnalysis stats requested by user, sorted by FeatureStatsAnomaly.start_time descending. |
 | `monitoringStatsAnomalies` | `array<GoogleCloudAiplatformV1beta1FeatureMonitoringStatsAnomaly>` | Output only. Only applicable for Vertex AI Feature Store (Legacy). The list of historical stats and anomalies with specified objectives. |
 | `name` | string | Immutable. Name of the Feature. Format: `projects/{project}/locations/{location}/featurestores/{featurestore}/entityTypes/{entity_type}/features/{feature}` `projects/{project}/locations/{location}/featureGroups/{feature_group}/features/{feature}` The last part feature is assigned by the client. The feature can be up to 64 characters long and can consist only of ASCII Latin letters A-Z and a-z, underscore(\_), and ASCII digits 0-9 starting with a letter. The value will be unique given an entity type. |
@@ -1283,7 +1400,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `serviceAgentType` | string enum | Optional. Service agent type used during data sync. By default, the Vertex AI Service Agent is used. When using an IAM Policy to isolate this FeatureView within a project, a separate service account should be provisioned by setting this field to `SERVICE_AGENT_TYPE_FEATURE_VIEW`. This will generate a separate service account to access the BigQuery source table. Values: `SERVICE_AGENT_TYPE_UNSPECIFIED`, `SERVICE_AGENT_TYPE_PROJECT`, `SERVICE_AGENT_TYPE_FEATURE_VIEW`. |
 | `syncConfig` | GoogleCloudAiplatformV1beta1FeatureViewSyncConfig | Configures when data is to be synced/updated for this FeatureView. At the end of the sync the latest featureValues for each entityId of this FeatureView are made ready for online serving. |
 | `updateTime` | string (google-datetime) | Output only. Timestamp when this FeatureView was last updated. |
-| `vectorSearchConfig` | GoogleCloudAiplatformV1beta1FeatureViewVectorSearchConfig | Optional. Deprecated: please use FeatureView.index_config instead. REST JSON field name: `indexConfig` (`index_config` in the description). |
+| `vectorSearchConfig` | GoogleCloudAiplatformV1beta1FeatureViewVectorSearchConfig | Optional. Deprecated: please use FeatureView.index_config instead. REST JSON field name of the replacement (a separate field with its own type; see its row): `indexConfig` (`index_config` in the description). |
 | `vertexRagSource` | GoogleCloudAiplatformV1beta1FeatureViewVertexRagSource | Optional. The Vertex RAG Source that the FeatureView is linked to. |
 
 ### `GoogleCloudAiplatformV1beta1FeatureViewBigQuerySource` fields
@@ -1481,7 +1598,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `disabled` | boolean | The monitoring schedule for snapshot analysis. For EntityType-level config: unset / disabled = true indicates disabled by default for Features under it; otherwise by default enable snapshot analysis monitoring with monitoring_interval for Features under it. Feature-level config: disabled = true indicates disabled regardless of the EntityType-level config; unset monitoring_interval indicates going with EntityType-level config; otherwise run snapshot analysis monitoring with monitoring_interval regardless of the EntityType-level config. Explicitly Disable the snapshot analysis based monitoring. |
-| `monitoringInterval` | string (google-duration) | Configuration of the snapshot analysis based monitoring pipeline running interval. The value is rolled up to full day. If both monitoring_interval_days and the deprecated `monitoring_interval` field are set when creating/updating EntityTypes/Features, monitoring_interval_days will be used. REST JSON field name: `monitoringIntervalDays` (`monitoring_interval_days` in the description), `monitoringInterval` (`monitoring_interval` in the description). |
+| `monitoringInterval` | string (google-duration) | Configuration of the snapshot analysis based monitoring pipeline running interval. The value is rolled up to full day. If both monitoring_interval_days and the deprecated `monitoring_interval` field are set when creating/updating EntityTypes/Features, monitoring_interval_days will be used. |
 | `monitoringIntervalDays` | integer (int32) | Configuration of the snapshot analysis based monitoring pipeline running interval. The value indicates number of days. |
 | `stalenessDays` | integer (int32) | Customized export features time window for snapshot analysis. Unit is one day. Default value is 3 weeks. Minimum value is 1 day. Maximum value is 4000 days. |
 
@@ -1543,7 +1660,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `examples` | `array<GoogleCloudAiplatformV1beta1Example>` | The examples in the Example Store that satisfy the metadata filters. |
-| `nextPageToken` | string | A token, which can be sent as FetchExamplesRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. |
+| `nextPageToken` | string | A token, which can be sent as FetchExamplesRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
 ### `GoogleCloudAiplatformV1beta1FetchFeatureValuesRequest` fields
 
@@ -1551,7 +1668,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `dataFormat` | string enum | Optional. Response data format. If not set, FeatureViewDataFormat.KEY_VALUE will be used. Values: `FEATURE_VIEW_DATA_FORMAT_UNSPECIFIED`, `KEY_VALUE`, `PROTO_STRUCT`. |
 | `dataKey` | GoogleCloudAiplatformV1beta1FeatureViewDataKey | Optional. The request key to fetch feature values for. |
-| `format` | string enum | Specify response data format. If not set, KeyValue format will be used. Deprecated. Use FetchFeatureValuesRequest.data_format. REST JSON field name: `dataFormat` (`data_format` in the description). Values: `FORMAT_UNSPECIFIED`, `KEY_VALUE`, `PROTO_STRUCT`. |
+| `format` | string enum | Specify response data format. If not set, KeyValue format will be used. Deprecated. Use FetchFeatureValuesRequest.data_format. REST JSON field name of the replacement (a separate field with its own type; see its row): `dataFormat` (`data_format` in the description). Values: `FORMAT_UNSPECIFIED`, `KEY_VALUE`, `PROTO_STRUCT`. |
 | `id` | string | Simple ID. The whole string will be used as is to identify Entity to fetch feature values for. Deprecated (`deprecated: true` in the Discovery document; see Notes). |
 
 ### `GoogleCloudAiplatformV1beta1FetchFeatureValuesResponse` fields
@@ -1849,139 +1966,21 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `toolConfig` | GoogleCloudAiplatformV1beta1ToolConfig | Optional. Tool config. This config is shared for all tools provided in the request. |
 | `tools` | `array<GoogleCloudAiplatformV1beta1Tool>` | Optional. A list of `Tools` the model may use to generate the next response. A `Tool` is a piece of code that enables the system to interact with external systems to perform an action, or set of actions, outside of knowledge and scope of the model. |
 
-### `GoogleCloudAiplatformV1beta1GeminiPreferenceExample` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `completions` | `array<GoogleCloudAiplatformV1beta1GeminiPreferenceExampleCompletion>` | List of completions for a given prompt. |
-| `contents` | `array<GoogleCloudAiplatformV1beta1Content>` | Multi-turn contents that represents the Prompt. |
-
-### `GoogleCloudAiplatformV1beta1GeminiPreferenceExampleCompletion` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `completion` | GoogleCloudAiplatformV1beta1Content | Single turn completion for the given prompt. |
-| `score` | number (float) | The score for the given completion. |
-
-### `GoogleCloudAiplatformV1beta1GeminiRequestReadConfig` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `assembledRequestColumnName` | string | Optional. Column name in the dataset table that contains already fully assembled Gemini requests. |
-| `templateConfig` | GoogleCloudAiplatformV1beta1GeminiTemplateConfig | Gemini request template with placeholders. |
-
-### `GoogleCloudAiplatformV1beta1GeminiTemplateConfig` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `fieldMapping` | `map<string, string>` | Required. Map of template parameters to the columns in the dataset table. |
-| `geminiExample` | GoogleCloudAiplatformV1beta1GeminiExample | Required. The template that will be used for assembling the request to use for downstream applications. |
-
-### `GoogleCloudAiplatformV1beta1GenAiAdvancedFeaturesConfig` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `ragConfig` | GoogleCloudAiplatformV1beta1GenAiAdvancedFeaturesConfigRagConfig | Configuration for Retrieval Augmented Generation feature. |
-
-### `GoogleCloudAiplatformV1beta1GenAiAdvancedFeaturesConfigRagConfig` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `enableRag` | boolean | If true, enable Retrieval Augmented Generation in ChatCompletion request. Once enabled, the endpoint will be identified as GenAI endpoint and Arthedain router will be used. |
-
-### `GoogleCloudAiplatformV1beta1GenerateAccessTokenRequest` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `vmToken` | string | Required. The VM identity token (a JWT) for authenticating the VM. https://cloud.google.com/compute/docs/instances/verifying-instance-identity |
-
-### `GoogleCloudAiplatformV1beta1GenerateAccessTokenResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `accessToken` | string | Short-lived access token string which may be used to access Google APIs. |
-| `expiresIn` | integer (int32) | The time in seconds when the access token expires. Typically that's 3600. |
-| `scope` | string | Space-separated list of scopes contained in the returned token. https://cloud.google.com/docs/authentication/token-types#access-contents |
-| `tokenType` | string | Type of the returned access token (e.g. "Bearer"). It specifies how the token must be used. Bearer tokens may be used by any entity without proof of identity. |
-
-### `GoogleCloudAiplatformV1beta1GenerateContentRequest` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `cachedContent` | string | Optional. The name of the cached content used as context to serve the prediction. Note: only used in explicit caching, where users can have control over caching (e.g. what content to cache) and enjoy guaranteed cost savings. Format: `projects/{project}/locations/{location}/cachedContents/{cachedContent}` |
-| `contents` | `array<GoogleCloudAiplatformV1beta1Content>` | Required. The content of the current conversation with the model. For single-turn queries, this is a single instance. For multi-turn queries, this is a repeated field that contains conversation history + latest request. |
-| `continuationToken` | string (byte) | Optional. An opaque continuation token used to resume generation from a previous `GenerateContent` or `StreamGenerateContent` response that stopped with `finish_reason` set to `CONTINUATION`. |
-| `generationConfig` | GoogleCloudAiplatformV1beta1GenerationConfig | Optional. Generation config. |
-| `labels` | `map<string, string>` | Optional. The labels with user-defined metadata for the request. It is used for billing and reporting only. Label keys and values can be no longer than 63 characters (Unicode codepoints) and can only contain lowercase letters, numeric characters, underscores, and dashes. International characters are allowed. Label values are optional. Label keys must start with a letter. |
-| `modelArmorConfig` | GoogleCloudAiplatformV1beta1ModelArmorConfig | Optional. Settings for prompt and response sanitization using the Model Armor service. If supplied, safety_settings must not be supplied. |
-| `outputConfig` | GoogleCloudAiplatformV1beta1GenerateContentRequestOutputConfig | Optional. Configuration for persisting output assets to external storage. |
-| `safetySettings` | `array<GoogleCloudAiplatformV1beta1SafetySetting>` | Optional. Per request settings for blocking unsafe content. Enforced on GenerateContentResponse.candidates. |
-| `systemInstruction` | GoogleCloudAiplatformV1beta1Content | Optional. The user provided system instructions for the model. Note: only text should be used in parts and content in each part will be in a separate paragraph. |
-| `toolConfig` | GoogleCloudAiplatformV1beta1ToolConfig | Optional. Tool config. This config is shared for all tools provided in the request. |
-| `tools` | `array<GoogleCloudAiplatformV1beta1Tool>` | Optional. A list of `Tools` the model may use to generate the next response. A `Tool` is a piece of code that enables the system to interact with external systems to perform an action, or set of actions, outside of knowledge and scope of the model. |
-
-### `GoogleCloudAiplatformV1beta1GenerateContentRequestOutputConfig` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `outputUriPrefix` | string | Optional. The Cloud Storage URI prefix or directory where generated media assets should be written (e.g. `gs://my-bucket/prefix/`). Supported URI schemes: `gs://`. When set, media bytes are written directly to this location and returned as `FileData` with a `file_uri` instead of raw inline bytes. |
-
-### `GoogleCloudAiplatformV1beta1GenerateContentResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `candidates` | `array<GoogleCloudAiplatformV1beta1Candidate>` | Output only. Generated candidates. |
-| `createTime` | string (google-datetime) | Output only. Timestamp when the request is made to the server. |
-| `modelVersion` | string | Output only. The model version used to generate the response. |
-| `promptFeedback` | GoogleCloudAiplatformV1beta1GenerateContentResponsePromptFeedback | Output only. Content filter results for a prompt sent in the request. Note: Sent only in the first stream chunk. Only happens when no candidates were generated due to content violations. |
-| `responseId` | string | Output only. response_id is used to identify each response. It is the encoding of the event_id. |
-| `usageMetadata` | GoogleCloudAiplatformV1beta1GenerateContentResponseUsageMetadata | Usage metadata about the response(s). |
-
-### `GoogleCloudAiplatformV1beta1GenerateContentResponsePromptFeedback` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `blockReason` | string enum | Output only. The reason why the prompt was blocked. Values: `BLOCKED_REASON_UNSPECIFIED`, `SAFETY`, `OTHER`, `BLOCKLIST`, `PROHIBITED_CONTENT`, `MODEL_ARMOR`, `IMAGE_SAFETY`, `JAILBREAK`. |
-| `blockReasonMessage` | string | Output only. A readable message that explains the reason why the prompt was blocked. |
-| `safetyRatings` | `array<GoogleCloudAiplatformV1beta1SafetyRating>` | Output only. A list of safety ratings for the prompt. There is one rating per category. |
-
-### `GoogleCloudAiplatformV1beta1GenerateContentResponseUsageMetadata` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `cacheTokensDetails` | `array<GoogleCloudAiplatformV1beta1ModalityTokenCount>` | Output only. A detailed breakdown of the token count for each modality in the cached content. |
-| `cachedContentTokenCount` | integer (int32) | Output only. The number of tokens in the cached content that was used for this request. |
-| `candidatesTokenCount` | integer (int32) | The total number of tokens in the generated candidates. |
-| `candidatesTokensDetails` | `array<GoogleCloudAiplatformV1beta1ModalityTokenCount>` | Output only. A detailed breakdown of the token count for each modality in the generated candidates. |
-| `promptTokenCount` | integer (int32) | The total number of tokens in the prompt. This includes any text, images, or other media provided in the request. When `cached_content` is set, this also includes the number of tokens in the cached content. |
-| `promptTokensDetails` | `array<GoogleCloudAiplatformV1beta1ModalityTokenCount>` | Output only. A detailed breakdown of the token count for each modality in the prompt. |
-| `thoughtsTokenCount` | integer (int32) | Output only. The number of tokens that were part of the model's generated "thoughts" output, if applicable. |
-| `toolUsePromptTokenCount` | integer (int32) | Output only. The number of tokens in the results from tool executions, which are provided back to the model as input, if applicable. |
-| `toolUsePromptTokensDetails` | `array<GoogleCloudAiplatformV1beta1ModalityTokenCount>` | Output only. A detailed breakdown by modality of the token counts from the results of tool executions, which are provided back to the model as input. |
-| `totalTokenCount` | integer (int32) | The total number of tokens for the entire request. This is the sum of `prompt_token_count`, `candidates_token_count`, `tool_use_prompt_token_count`, and `thoughts_token_count`. |
-| `trafficType` | string enum | Output only. The traffic type for this request. Values: `TRAFFIC_TYPE_UNSPECIFIED`, `ON_DEMAND`, `ON_DEMAND_PRIORITY`, `ON_DEMAND_FLEX`, `ON_DEMAND_OFFPEAK`, `PROVISIONED_THROUGHPUT`. |
-
-### `GoogleCloudAiplatformV1beta1GenerateFetchAccessTokenResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `accessToken` | string | The OAuth 2.0 access token. |
-| `expireTime` | string (google-datetime) | Token expiration time. This is always set |
-
 ## Notes
 
-- Generated from the Discovery document(s) v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Descriptions not marked as corrected are verbatim from Discovery, which drops angle-bracket placeholders of the source comments (on this page: `GoogleCloudAiplatformV1beta1FeatureStatsAnomaly.anomalyUri`, `GoogleCloudAiplatformV1beta1FeatureStatsAnomaly.statsUri`): a format such as `projects//locations/global` stands for `projects/{project}/locations/global` (likewise `"@.iam.gserviceaccount.com"` lost the account ID before `@`, and a name format ending in a collection such as `projects/*/locations/*/registrations/` lost its last ID), and an expression such as `... && in labels` lost its left operand (for example `'label_value' in labels`). Check the method or field in the product's REST reference before relying on such a format.
-- Deprecated: `GoogleCloudAiplatformV1beta1ExternalApi.apiAuth` (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Please use auth_config instead." REST JSON field name: `authConfig` (`auth_config` in the description).
+- A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
+- Deprecated: `GoogleCloudAiplatformV1beta1ExternalApi.apiAuth` (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Please use auth_config instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `authConfig` (`auth_config` in the description).
 - Deprecated: `GoogleCloudAiplatformV1beta1Fact.vectorDistance` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
-- Deprecated: `GoogleCloudAiplatformV1beta1Feature.monitoringConfig` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: The custom monitoring configuration for this Feature, if not set, use the monitoring_config defined for the EntityType this Feature belongs to." REST JSON field name: `monitoringConfig` (`monitoring_config` in the description).
+- Deprecated: `GoogleCloudAiplatformV1beta1Feature.monitoringConfig` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: The custom monitoring configuration for this Feature, if not set, use the monitoring_config defined for the EntityType this Feature belongs to."
 - Deprecated: `GoogleCloudAiplatformV1beta1FeatureOnlineStore.embeddingManagement` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: This field is no longer needed anymore and embedding management is automatically enabled when specifying Optimized storage type."
-- Deprecated: `GoogleCloudAiplatformV1beta1FeatureView.vectorSearchConfig` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: please use FeatureView.index_config instead." REST JSON field name: `indexConfig` (`index_config` in the description).
-- Deprecated: `GoogleCloudAiplatformV1beta1FeaturestoreMonitoringConfigSnapshotAnalysis.monitoringInterval` (`deprecated: true` in the Discovery document). The Discovery document states no replacement. REST JSON field name: `monitoringIntervalDays` (`monitoring_interval_days` in the description), `monitoringInterval` (`monitoring_interval` in the description).
-- Deprecated: `GoogleCloudAiplatformV1beta1FetchFeatureValuesRequest.format` (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Use FetchFeatureValuesRequest.data_format." REST JSON field name: `dataFormat` (`data_format` in the description).
-- Deprecated: `GoogleCloudAiplatformV1beta1FetchFeatureValuesRequest.id` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
-- Deprecated: `GoogleCloudAiplatformV1beta1FeatureViewVectorSearchConfig` (the schema; its Discovery description). Replacement or status stated in the description: "Use IndexConfig instead."
 - Deprecated: `GoogleCloudAiplatformV1beta1FeatureOnlineStoreEmbeddingManagement` (the schema; its Discovery description). Replacement or status stated in the description: "Deprecated: This sub message is no longer needed anymore and embedding management is automatically enabled when specifying Optimized storage type."
+- Deprecated: `GoogleCloudAiplatformV1beta1FeatureView.vectorSearchConfig` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: please use FeatureView.index_config instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `indexConfig` (`index_config` in the description).
+- Deprecated: `GoogleCloudAiplatformV1beta1FeatureViewVectorSearchConfig` (the schema; its Discovery description). Replacement or status stated in the description: "Use IndexConfig instead."
+- Deprecated: `GoogleCloudAiplatformV1beta1FeaturestoreMonitoringConfigSnapshotAnalysis.monitoringInterval` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
+- Deprecated: `GoogleCloudAiplatformV1beta1FetchFeatureValuesRequest.format` (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Use FetchFeatureValuesRequest.data_format." REST JSON field name of the replacement (a separate field with its own type; see its row): `dataFormat` (`data_format` in the description).
+- Deprecated: `GoogleCloudAiplatformV1beta1FetchFeatureValuesRequest.id` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Source: https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
 
 ## Related
