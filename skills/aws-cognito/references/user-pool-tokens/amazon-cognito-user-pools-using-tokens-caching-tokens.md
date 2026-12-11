@@ -39,55 +39,6 @@ You can also implement token caching with [ElastiCache (Redis OSS)](https://docs
 > [!NOTE]
 > Caching in API Gateway is subject to additional cost. [See pricing for more details.](https://aws.amazon.com/api-gateway/pricing)
 
-**To set up a caching proxy with API Gateway**
-
-1. Open the [API Gateway console](https://console.aws.amazon.com/apigateway/main/apis) and create a REST API.
-
-1. In **Resources**, create a POST method.
-
-   1. Choose the HTTP **Integration type**.
-
-   1. Select **Use HTTP proxy integration**.
-
-   1. Enter an **Endpoint URL** of `https://{{<your user pool domain>}}/oauth2/token`.
-
-1. In **Resources**, configure the cache key.
-
-   1. Edit the **Method request** of your POST method.
-
-      > [!NOTE]
-      > This method request validation is for use with `client_secret_basic` authorization in token requests, where the client secret is encoded in the `Authorization` request header. For validation of the JSON request body in `client_secret_post` authorization, create instead a [data model](https://docs.aws.amazon.com/apigateway/latest/developerguide/models-mappings-models.html) that requires that [client\_secret](https://docs.aws.amazon.com/cognito/latest/developerguide/token-endpoint.html#post-token-request-parameters-in-body) be present. In this model, your **Request validator** should **Validate body, query string parameters, and headers**.
-
-   1. Configure the method **Request validator** to **Validate query string parameters and headers**. For more information about request validation, see [Request validation](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-method-request-validation.html) in the *Amazon API Gateway Developer Guide*.
-
-   1. Set your `scope` parameter and `Authorization` header as your caching key.
-
-      1. Add a query string to **URL query string parameters**. Enter a query string **Name** of `scope` and select **Required** and **Caching**.
-
-      1. Add a header to **HTTP request headers**. Enter a request header **Name** of `Authorization` and select **Required** and **Caching**.
-
-1. In **Stages**, configure caching.
-
-   1. Choose the stage that you want to modify and choose **Edit** from **Stage Details**.
-
-   1. Under **Additional settings**, **Cache settings**, turn on the **Provision API cache** option.
-
-   1. Choose a **Cache capacity**. Higher cache capacity improves performance but comes at additional cost.
-
-   1. Clear the **Require authorization** checkbox. Select **Continue**.
-
-   1. API Gateway only applies cache policies to GET methods from the stage level. You must apply a cache policy override to your POST method.
-
-      Expand the stage you configured and select the `POST` method. To create cache settings for the method, choose **Create override**.
-
-   1. Activate the **Enable method cache** option.
-
-   1. Enter a ****Cache time-to-live (TTL)**** of 3600 seconds. Choose **Save**.
-
-1. In **Stages**, note the **Invoke URL**.
-
-1. Update your app to POST token requests to the **Invoke URL** of your API instead of the `/oauth2/token` endpoint of your user pool.
-
 Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-define-resource-servers.html
 
 ```bash
@@ -103,6 +54,7 @@ aws cognito-idp get-client-token \
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; callouts are written as GitHub alerts; list markers `+` are written as `-`; links to anchors within the page are written with the page URL; the wording is unchanged.
 - Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-define-resource-servers.html (retrieved 2026-12-11): the source page has no code, so the `aws cognito-idp get-client-token` request is borrowed; this page describes caching of tokens that the `GetClientToken` operation and the token endpoint issue to machine-to-machine clients.
+- Omitted: the procedure "To set up a caching proxy with API Gateway", because it keys the cache on the `scope` query string parameter while the token request carries `scope` in the request body, so the cache key and the scope that is actually requested are not guaranteed to match, and a cached token issued for a different scope could be returned. The sentences that describe the solution are kept.
 - Omitted: the diagram of an API Gateway that maintains a cache of access tokens for M2M, because the page is transcribed as text only; the sentences that refer to it are kept.
 
 ## Related

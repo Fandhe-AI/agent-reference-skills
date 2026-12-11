@@ -109,64 +109,6 @@ verifyJWT(MyToken);
 
 The JWT signature is a hashed combination of the header and the payload. Amazon Cognito generates two pairs of RSA cryptographic keys for each user pool. One private key signs access tokens, and the other signs ID tokens.
 
-**To verify the signature of a JWT token**
-
-1. Decode the ID token.
-
-   The OpenID Foundation also [maintains a list of libraries for working with JWT tokens](http://openid.net/developers/jwt/).
-
-   You can also use AWS Lambda to decode user pool JWTs. For more information, see [Decode and verify Amazon Cognito JWT tokens using AWS Lambda](https://github.com/awslabs/aws-support-tools/tree/master/Cognito/decode-verify-jwt).
-
-1. Compare the local key ID (`kid`) to the public `kid`.
-
-   1. Download and store the corresponding public JSON Web Key (JWK) for your user pool. It is available as part of a JSON Web Key Set (JWKS). You can locate it by constructing the following `jwks_uri` URI for your environment:
-
-      ```
-      https://cognito-idp.{{<Region>}}.amazonaws.com/{{<userPoolId>}}/.well-known/jwks.json
-      ```
-
-      For more information on JWK and JWK sets, see [JSON Web Key (JWK)](https://tools.ietf.org/html/rfc7517).
-
-      > [!NOTE]
-      > Amazon Cognito might rotate signing keys in your user pool. As a best practice, cache public keys in your app, using the `kid` as a cache key, and refresh the cache periodically. Compare the `kid` in the tokens that your app receives to your cache.
-      > If you receive a token with the correct issuer but a different `kid`, Amazon Cognito might have rotated the signing key. Refresh the cache from your user pool `jwks_uri` endpoint.
-
-      This is a sample `jwks.json` file:
-
-      ```
-      {
-      	"keys": [{
-      		"kid": "1234example=",
-      		"alg": "RS256",
-      		"kty": "RSA",
-      		"e": "AQAB",
-      		"n": "1234567890",
-      		"use": "sig"
-      	}, {
-      		"kid": "5678example=",
-      		"alg": "RS256",
-      		"kty": "RSA",
-      		"e": "AQAB",
-      		"n": "987654321",
-      		"use": "sig"
-      	}]
-      }
-      ```  
-**Key ID (`kid`)**  
-The `kid` is a hint that indicates which key was used to secure the JSON Web Signature (JWS) of the token.  
-**Algorithm (`alg`)**  
-The `alg` header parameter represents the cryptographic algorithm that is used to secure the ID token. User pools use an RS256 cryptographic algorithm, which is an RSA signature with SHA-256. For more information on RSA, see [RSA cryptography](https://tools.ietf.org/html/rfc3447).   
-**Key type (`kty`)**  
-The `kty` parameter identifies the cryptographic algorithm family that is used with the key, such as "RSA" in this example.  
-**RSA exponent (`e`)**  
-The `e` parameter contains the exponent value for the RSA public key. It is represented as a Base64urlUInt-encoded value.  
-**RSA modulus (`n`)**  
-The `n` parameter contains the modulus value for the RSA public key. It is represented as a Base64urlUInt-encoded value.  
-**Use (`use`)**  
-The `use` parameter describes the intended use of the public key. For this example, the `use` value `sig` represents signature.
-
-   1. Search the public JSON Web Key for a `kid` that matches the `kid` of your JWT.
-
 #### Verify the claims
 
 **To verify JWT claims**
@@ -201,6 +143,7 @@ You can now trust the claims inside the token.
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-tokens-verifying-a-jwt.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-tokens-verifying-a-jwt.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; callouts are written as GitHub alerts; list markers `+` are written as `-`; links to anchors within the page are written with the page URL; the wording is unchanged.
+- Omitted: the manual procedure "To verify the signature of a JWT token" (decode the token, download the JWKS, and search it for a `kid` that matches), including its sample `jwks.json` and key-parameter definitions, because the steps end at matching the `kid` and never verify the signature cryptographically with the public key, so a token that follows only these steps could be forged and still accepted. Use the `aws-jwt-verify` example above or another reputable JWT library, which verifies the signature.
 - Distinction: this page describes Amazon Cognito user pool tokens as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
 
 ## Related

@@ -120,8 +120,6 @@ You can also submit refresh tokens to the [Token endpoint](https://docs.aws.amaz
 
 Requests to the token endpoint are available in app clients with refresh token rotation active and those where it's inactive. When refresh token rotation is active, the token endpoint returns a new refresh token.
 
-The following is an example request with a refresh token.
-
 ### Revoking refresh tokens
 
 You can revoke refresh tokens that belong to a user. For more information about revoking tokens, see [Ending user sessions with token revocation](https://docs.aws.amazon.com/cognito/latest/developerguide/token-revocation.html).
