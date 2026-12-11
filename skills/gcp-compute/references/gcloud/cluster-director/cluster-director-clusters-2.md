@@ -6,9 +6,11 @@ source: https://docs.cloud.google.com/sdk/gcloud/reference/cluster-director/clus
 
 ## Signature / Usage
 
-GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS (use `gcloud alpha|beta <command> --help` for the rest).
+GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS, plus EXAMPLES for commands that have no GA version, shown under one track only (the beta command when it exists, otherwise the alpha command; use `gcloud alpha|beta <command> --help` for the rest).
 
 ### gcloud cluster-director clusters update
+
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -85,45 +87,38 @@ EXAMPLES
     Add labels, compute instances, slurm node sets, slurm partitions and update
     description and default partition:
 
-        $ gcloud cluster-director clusters update my-cluster \
+        $ gcloud cluster-director clusters update CLUSTER_ID \
             --location=us-central1-a \
             --description="My updated cluster description" \
             --add-labels=env=prod,client=gcloud-cli \
-            --add-on-demand-instances=id=compute1,zone=us-central1-a,\
-        machineType=n2-standard-2 \
-            --add-reserved-instances=id=compute2,reservation=zones/\
-        us-central1-a/reservations/{reservation} \
-            --add-spot-instances=id=compute3,zone=us-central1-a,\
-        machineType=n2-standard-2 \
-            --add-flex-start-instances=id=compute4,zone=us-central1-a,\
-        machineType=a4-highgpu-8g,maxDuration=10000s \
-            --add-new-lustre-instances=lustre=locations/us-central1-a/\
-        instances/lustre1,capacityGb=1024,filesystem=lustre1 \
-            --add-lustre-instances=locations/us-central1-a/instances/\
-        lustre0 --add-slurm-node-sets=id=nodeset1,computeId=compute1 \
+            --add-on-demand-instances=id=compute1,zone=us-central1-a,machineType=n2-standard-2 \
+            --add-reserved-instances=id=compute2,reservation=zones/us-central1-a/reservations/{reservation} \
+            --add-spot-instances=id=compute3,zone=us-central1-a,machineType=n2-standard-2 \
+            --add-flex-start-instances=id=compute4,zone=us-central1-a,machineType=a4-highgpu-8g,maxDuration=10000s \
+            --add-new-lustre-instances=lustre=locations/us-central1-a/instances/lustre1,capacityGb=1024,filesystem=lustre1 \
+            --add-lustre-instances=locations/us-central1-a/instances/lustre0 --add-slurm-node-sets=id=nodeset1,computeId=compute1 \
             --add-slurm-node-sets=id=nodeset2,computeId=compute2 \
             --add-slurm-node-sets=id=nodeset3,computeId=compute3 \
             --add-slurm-node-sets=id=nodeset4,computeId=compute4 \
             --add-slurm-partitions=id=partition1,nodesetIds=[nodeset1] \
-            --add-slurm-partitions=id=partition2,nodesetIds=[nodeset2,\
-        nodeset3,nodeset4] --slurm-default-partition=partition1
+            --add-slurm-partitions=id=partition2,nodesetIds=[nodeset2,nodeset3,nodeset4] --slurm-default-partition=partition1 \
+            --project=PROJECT_ID
 
     Update slurm node sets and slurm partitions:
 
-        $ gcloud cluster-director clusters update my-cluster \
+        $ gcloud cluster-director clusters update CLUSTER_ID \
             --location=us-central1-a \
-            --update-slurm-node-sets=id=nodeset1,staticNodeCount=2,\
-        maxDynamicNodeCount=10 \
-            --update-slurm-partitions=id=partition1,nodesetIds=[nodeset0]
+            --update-slurm-node-sets=id=nodeset1,staticNodeCount=2,maxDynamicNodeCount=10 \
+            --update-slurm-partitions=id=partition1,nodesetIds=[nodeset0] \
+            --project=PROJECT_ID
 
     Remove slurm node sets, slurm partitions and compute instances and update
     default partition:
 
-        $ gcloud cluster-director clusters update my-cluster \
+        $ gcloud cluster-director clusters update CLUSTER_ID \
             --location=us-central1-a --slurm-default-partition=partition0 \
             --remove-labels=env,client \
-            --remove-lustre-instances=locations/us-central1-a/instances/\
-        lustre0 --remove-slurm-partitions=partition1 \
+            --remove-lustre-instances=locations/us-central1-a/instances/lustre0 --remove-slurm-partitions=partition1 \
             --remove-slurm-partitions=partition2 \
             --remove-slurm-node-sets=nodeset1 \
             --remove-slurm-node-sets=nodeset2 \
@@ -132,13 +127,15 @@ EXAMPLES
             --remove-on-demand-instances=compute1 \
             --remove-reserved-instances=compute2 \
             --remove-spot-instances=compute3 \
-            --remove-flex-start-instances=compute4
+            --remove-flex-start-instances=compute4 \
+            --project=PROJECT_ID
 
     Add and remove slurm prolog/epilog scripts:
 
-        $ gcloud cluster-director clusters update my-cluster \
+        $ gcloud cluster-director clusters update CLUSTER_ID \
             --location=us-central1-a --add-slurm-prolog-scripts=script1.sh \
-            --remove-slurm-epilog-scripts=script2.sh
+            --remove-slurm-epilog-scripts=script2.sh \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Cluster resource - Name of the cluster resource. Formats: cluster |
@@ -703,7 +700,7 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined and the corrections listed in Notes are applied.
 
 ```bash
-gcloud cluster-director clusters update my-cluster \
+gcloud cluster-director clusters update CLUSTER_ID \
     --location=us-central1-a \
     --description="My updated cluster description" \
     --add-labels=env=prod,client=gcloud-cli \
@@ -719,14 +716,16 @@ gcloud cluster-director clusters update my-cluster \
     --add-slurm-node-sets=id=nodeset4,computeId=compute4 \
     --add-slurm-partitions=id=partition1,nodeSetIds=[nodeset1] \
     --add-slurm-partitions=id=partition2,nodeSetIds=[nodeset2,nodeset3,nodeset4] \
-    --slurm-default-partition=partition1
+    --slurm-default-partition=partition1 \
+    --project=PROJECT_ID
 
-gcloud cluster-director clusters update my-cluster \
+gcloud cluster-director clusters update CLUSTER_ID \
     --location=us-central1-a \
     --update-slurm-node-sets=id=nodeset1,staticNodeCount=2,maxDynamicNodeCount=10 \
-    --update-slurm-partitions=id=partition1,nodeSetIds=[nodeset0]
+    --update-slurm-partitions=id=partition1,nodeSetIds=[nodeset0] \
+    --project=PROJECT_ID
 
-gcloud cluster-director clusters update my-cluster \
+gcloud cluster-director clusters update CLUSTER_ID \
     --location=us-central1-a \
     --slurm-default-partition=partition0 \
     --remove-labels=env,client \
@@ -740,7 +739,8 @@ gcloud cluster-director clusters update my-cluster \
     --remove-on-demand-instances=compute1 \
     --remove-reserved-instances=compute2 \
     --remove-spot-instances=compute3 \
-    --remove-flex-start-instances=compute4
+    --remove-flex-start-instances=compute4 \
+    --project=PROJECT_ID
 ```
 
 ### gcloud beta cluster-director clusters create
@@ -1087,6 +1087,8 @@ SYNOPSIS
 
 ### gcloud alpha cluster-director clusters ssh
 
+Adapted (not in the official docs): in this help text, the `ssh` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud alpha cluster-director clusters ssh - SSH into instances of a
@@ -1104,6 +1106,23 @@ SYNOPSIS
         [--internal-ip | --tunnel-through-iap]
         [--ssh-key-expiration=SSH_KEY_EXPIRATION
           | --ssh-key-expire-after=SSH_KEY_EXPIRE_AFTER] [GCLOUD_WIDE_FLAG ...]
+
+EXAMPLES
+    To run an SSH command concurrently on all active instances in Managed
+    Instance Group mig1 of cluster CLUSTER_ID in location us-central1-a, run:
+
+        $ gcloud alpha cluster-director clusters ssh CLUSTER_ID \
+            --location=us-central1-a --managed-instance-groups=mig1 \
+            --command="hostname" \
+            --project=PROJECT_ID
+
+    To run an SSH command on all active instances across multiple Managed
+    Instance Groups mig1 and mig2 in batches of 4 concurrent connections, run:
+
+        $ gcloud alpha cluster-director clusters ssh CLUSTER_ID \
+            --location=us-central1-a --managed-instance-groups=mig1,mig2 \
+            --command="uptime" --batch-size=4 \
+            --project=PROJECT_ID
 ```
 
 ### gcloud alpha cluster-director clusters update
@@ -1212,13 +1231,76 @@ SYNOPSIS
           [id=ID],[nodeSetIds=NODESETIDS]) [--async] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud cluster-director clusters update` | `CLUSTER` | POSITIONAL ARGUMENTS | ID of the cluster or fully qualified identifier for the cluster. |
+| `gcloud cluster-director clusters update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location ID of the cluster resource. |
+| `gcloud cluster-director clusters update` | `--add-filestore-instances=[id=ID],[name=NAME]` | REQUIRED FLAGS | Reference of existing filestore instance. |
+| `gcloud cluster-director clusters update` | `--add-flex-start-instances=[id=ID],[machineType=MACHINETYPE],[maxDuration=MAXDURATION],[zone=ZONE]` | REQUIRED FLAGS | Parameters to define cluster Flex Start instances. |
+| `gcloud cluster-director clusters update` | `--add-labels=[ADD_LABELS,...]` | REQUIRED FLAGS | Cluster labels as key value pairs. |
+| `gcloud cluster-director clusters update` | `--add-lustre-instances=[id=ID],[name=NAME]` | REQUIRED FLAGS | Reference of existing Lustre instance. |
+| `gcloud cluster-director clusters update` | `--add-new-filestore-instances=[capacityGb=CAPACITYGB],[description=DESCRIPTION],[fileshare=FILESHARE],[id=ID],[name=NAME],[protocol=PROTOCOL],[tier=TIER]` | REQUIRED FLAGS | Parameters to create a filestore instance. |
+| `gcloud cluster-director clusters update` | `--add-new-lustre-instances=[capacityGb=CAPACITYGB],[description=DESCRIPTION],[filesystem=FILESYSTEM],[id=ID],[name=NAME],[perUnitStorageThroughput=PERUNITSTORAGETHROUGHPUT]` | REQUIRED FLAGS | Parameters to create a Lustre instance. |
+| `gcloud cluster-director clusters update` | `--add-new-storage-buckets=[enableAutoclass=ENABLEAUTOCLASS],[enableHNS=ENABLEHNS],[id=ID],[name=NAME],[storageClass=STORAGECLASS]` | REQUIRED FLAGS | Parameters to create a Google Cloud Storage bucket. |
+| `gcloud cluster-director clusters update` | `--add-on-demand-instances=[id=ID],[machineType=MACHINETYPE],[zone=ZONE]` | REQUIRED FLAGS | Parameters to define cluster on demand instances. |
+| `gcloud cluster-director clusters update` | `--add-reserved-instances=[id=ID],[reservation=RESERVATION]` | REQUIRED FLAGS | Parameters to define cluster reserved instances. |
+| `gcloud cluster-director clusters update` | `--add-spot-instances=[id=ID],[machineType=MACHINETYPE],[terminationAction=TERMINATIONACTION],[zone=ZONE]` | REQUIRED FLAGS | Parameters to define cluster spot instances. |
+| `gcloud cluster-director clusters update` | `--add-storage-buckets=[id=ID],[name=NAME]` | REQUIRED FLAGS | Reference of existing Google Cloud Storage bucket. |
+| `gcloud cluster-director clusters update` | `--description=DESCRIPTION` | REQUIRED FLAGS | Description of the cluster. |
+| `gcloud cluster-director clusters update` | `--remove-filestore-instances=[REMOVE_FILESTORE_INSTANCES,...]` | REQUIRED FLAGS | Parameters to remove filestore instance config by filestore name. |
+| `gcloud cluster-director clusters update` | `--remove-flex-start-instances=[REMOVE_FLEX_START_INSTANCES,...]` | REQUIRED FLAGS | Parameters to remove Flex Start instance config by compute id. |
+| `gcloud cluster-director clusters update` | `--remove-labels=[REMOVE_LABELS,...]` | REQUIRED FLAGS | Parameters to remove cluster label by key. |
+| `gcloud cluster-director clusters update` | `--remove-lustre-instances=[REMOVE_LUSTRE_INSTANCES,...]` | REQUIRED FLAGS | Parameters to remove lustre instance config by lustre name. |
+| `gcloud cluster-director clusters update` | `--remove-on-demand-instances=[REMOVE_ON_DEMAND_INSTANCES,...]` | REQUIRED FLAGS | Parameters to remove on demand instances config by compute id. |
+| `gcloud cluster-director clusters update` | `--remove-reserved-instances=[REMOVE_RESERVED_INSTANCES,...]` | REQUIRED FLAGS | Parameters to remove reserved instance config by compute id. |
+| `gcloud cluster-director clusters update` | `--remove-spot-instances=[REMOVE_SPOT_INSTANCES,...]` | REQUIRED FLAGS | Parameters to remove spot instance config by compute id. |
+| `gcloud cluster-director clusters update` | `--remove-storage-buckets=[REMOVE_STORAGE_BUCKETS,...]` | REQUIRED FLAGS | Parameters to remove Google Cloud Storage bucket by bucket name. |
+| `gcloud cluster-director clusters update` | `--add-slurm-epilog-scripts=[ADD_SLURM_EPILOG_SCRIPTS,...]` | REQUIRED FLAGS | Slurm epilog bash scripts. |
+| `gcloud cluster-director clusters update` | `--add-slurm-node-sets=[computeId=COMPUTEID],[computeInstance=COMPUTEINSTANCE],[id=ID],[maxDynamicNodeCount=MAXDYNAMICNODECOUNT],[staticNodeCount=STATICNODECOUNT],[storageConfigs=STORAGECONFIGS]` | REQUIRED FLAGS | Parameters to define slurm cluster nodeset config. |
+| `gcloud cluster-director clusters update` | `--add-slurm-partitions=[id=ID],[nodeSetIds=NODESETIDS]` | REQUIRED FLAGS | Parameters to define slurm cluster partitions. |
+| `gcloud cluster-director clusters update` | `--add-slurm-prolog-scripts=[ADD_SLURM_PROLOG_SCRIPTS,...]` | REQUIRED FLAGS | Slurm prolog bash scripts. |
+| `gcloud cluster-director clusters update` | `--remove-slurm-epilog-scripts=[REMOVE_SLURM_EPILOG_SCRIPTS,...]` | REQUIRED FLAGS | Scripts to remove from Slurm epilog bash scripts. |
+| `gcloud cluster-director clusters update` | `--remove-slurm-node-sets=[REMOVE_SLURM_NODE_SETS,...]` | REQUIRED FLAGS | Parameters to remove slurm nodeset config by nodeset id. |
+| `gcloud cluster-director clusters update` | `--remove-slurm-partitions=[REMOVE_SLURM_PARTITIONS,...]` | REQUIRED FLAGS | Parameters to remove slurm partition config by partition id. |
+| `gcloud cluster-director clusters update` | `--remove-slurm-prolog-scripts=[REMOVE_SLURM_PROLOG_SCRIPTS,...]` | REQUIRED FLAGS | Scripts to remove from Slurm prolog bash scripts. |
+| `gcloud cluster-director clusters update` | `--slurm-default-partition=SLURM_DEFAULT_PARTITION` | REQUIRED FLAGS | Parameters to define slurm cluster default partition. |
+| `gcloud cluster-director clusters update` | `--update-slurm-login-node=[bootDisk=BOOTDISK],[count=COUNT],[startupScript=STARTUPSCRIPT]` | REQUIRED FLAGS | Parameters to update slurm cluster login node. |
+| `gcloud cluster-director clusters update` | `--update-slurm-node-sets=[computeId=COMPUTEID],[computeInstance=COMPUTEINSTANCE],[id=ID],[maxDynamicNodeCount=MAXDYNAMICNODECOUNT],[staticNodeCount=STATICNODECOUNT],[storageConfigs=STORAGECONFIGS]` | REQUIRED FLAGS | Parameters to define and update slurm cluster nodeset config. |
+| `gcloud cluster-director clusters update` | `--update-slurm-partitions=[id=ID],[nodeSetIds=NODESETIDS]` | REQUIRED FLAGS | Parameters to define and update slurm cluster partition config. |
+| `gcloud cluster-director clusters update` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud alpha cluster-director clusters ssh` | `CLUSTER` | POSITIONAL ARGUMENTS | ID of the cluster or fully qualified identifier for the cluster. |
+| `gcloud alpha cluster-director clusters ssh` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location ID of the cluster resource. |
+| `gcloud alpha cluster-director clusters ssh` | `--command=COMMAND` | REQUIRED FLAGS | Command to run concurrently on all instances in the specified Instance Group (unless --batch-size is specified). |
+| `gcloud alpha cluster-director clusters ssh` | `--managed-instance-groups=[MANAGED_INSTANCE_GROUP,...]` | REQUIRED FLAGS | Comma-separated list of Compute Engine Managed Instance Group IDs or resource names to run the SSH command on. |
+| `gcloud alpha cluster-director clusters ssh` | `--batch-size=BATCH_SIZE` | OPTIONAL FLAGS | Batch size for simultaneous command execution on the client's side. Default: "all". |
+| `gcloud alpha cluster-director clusters ssh` | `--container=CONTAINER` | OPTIONAL FLAGS | The name or ID of a container inside of the virtual machine instance to connect to. |
+| `gcloud alpha cluster-director clusters ssh` | `--dry-run` | OPTIONAL FLAGS | Print the equivalent scp/ssh command that would be run to stdout, instead of executing it. |
+| `gcloud alpha cluster-director clusters ssh` | `--endpoint-mode=ENDPOINT_MODE` | OPTIONAL FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud alpha cluster-director clusters ssh` | `--force-key-file-overwrite` | OPTIONAL FLAGS | If enabled, the gcloud command-line tool will regenerate and overwrite the files associated with a broken SSH key without asking for confirmation in both interactive and non-interactive environments. |
+| `gcloud alpha cluster-director clusters ssh` | `--output-directory=OUTPUT_DIRECTORY` | OPTIONAL FLAGS | Path to the directory to output the logs of the commands. |
+| `gcloud alpha cluster-director clusters ssh` | `--plain` | OPTIONAL FLAGS | Suppress the automatic addition of ssh(1)/scp(1) flags. |
+| `gcloud alpha cluster-director clusters ssh` | `--ssh-flag=SSH_FLAG` | OPTIONAL FLAGS | Additional flags to be passed to ssh(1). |
+| `gcloud alpha cluster-director clusters ssh` | `--ssh-key-file=SSH_KEY_FILE` | OPTIONAL FLAGS | The path to the SSH key file. |
+| `gcloud alpha cluster-director clusters ssh` | `--strict-host-key-checking=STRICT_HOST_KEY_CHECKING` | OPTIONAL FLAGS | Override the default behavior of StrictHostKeyChecking for the connection. |
+| `gcloud alpha cluster-director clusters ssh` | `--user=USER` | OPTIONAL FLAGS | Username with which to SSH into the instances. |
+| `gcloud alpha cluster-director clusters ssh` | `--internal-ip` | OPTIONAL FLAGS | Connect to instances using their internal IP addresses rather than their external IP addresses. |
+| `gcloud alpha cluster-director clusters ssh` | `--tunnel-through-iap` | OPTIONAL FLAGS | Tunnel the ssh connection through Cloud Identity-Aware Proxy for TCP forwarding. |
+| `gcloud alpha cluster-director clusters ssh` | `--ssh-key-expiration=SSH_KEY_EXPIRATION` | OPTIONAL FLAGS | The time when the ssh key will be valid until, such as "2017-08-29T18:52:51.142Z." This is only valid if the instance is not using OS Login. |
+| `gcloud alpha cluster-director clusters ssh` | `--ssh-key-expire-after=SSH_KEY_EXPIRE_AFTER` | OPTIONAL FLAGS | The maximum length of time an SSH key is valid for once created and installed, e.g. 2m for 2 minutes. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `ssh` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`CLUSTER_ID`), also in their descriptions.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the partition examples write the key as `nodesetIds`, while the SYNOPSIS, the Shorthand Example and the JSON Example of the partition flags use `nodeSetIds`; the runnable form uses `nodeSetIds`.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the update example passes `--add-new-lustre-instances=lustre=...`, a key the flag does not define (`[capacityGb=...],[description=...],[filesystem=...],[id=ID],[name=NAME],[perUnitStorageThroughput=...]`, "Required fields: + id + name + capacityGb + filesystem"), and passes only a name to `--add-lustre-instances` (`[id=ID],[name=NAME]`); the runnable form uses `id=lustre1,name=...` and `id=lustre0,name=...`.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the partition examples write the key as `nodesetIds`, while the SYNOPSIS, the Shorthand Example and the JSON Example of the partition flags use `nodeSetIds`; the runnable form uses `nodeSetIds`.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the update example passes `--add-new-lustre-instances=lustre=...`, a key the flag does not define (`[capacityGb=...],[description=...],[filesystem=...],[id=ID],[name=NAME],[perUnitStorageThroughput=...]`, "Required fields: + id + name + capacityGb + filesystem"), and passes only a name to `--add-lustre-instances` (`[id=ID],[name=NAME]`); the runnable form uses `id=lustre1,name=...` and `id=lustre0,name=...`.
+- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the examples marked Adapted (see the Corrected lines above).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/cluster-director/clusters (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

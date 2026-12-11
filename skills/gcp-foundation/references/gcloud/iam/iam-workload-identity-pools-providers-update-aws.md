@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud iam workload-identity-pools providers update-aws
 
-Adapted (not in the official docs): in this help text, the default mapping for AWS providers in the `--attribute-mapping` description writes the value of `"attribute.aws_role"` as one string (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update-aws` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ACCOUNT_ID`); the default mapping for AWS providers in the `--attribute-mapping` description writes the value of `"attribute.aws_role"` as one string (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -39,7 +39,8 @@ EXAMPLES
             --display-name="My workload pool provider" \
             --description="My workload pool provider description" \
             --disabled --attribute-mapping="google.subject=assertion.arn" \
-            --attribute-condition="true" --account-id=1234567890
+            --attribute-condition="true" --account-id=ACCOUNT_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Workload identity pool provider resource - The workload identity pool
@@ -250,11 +251,27 @@ SYNOPSIS
         [--disabled] [--display-name=DISPLAY_NAME] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud iam workload-identity-pools providers update-aws` | `PROVIDER` | POSITIONAL ARGUMENTS | ID of the workload identity pool provider or fully qualified identifier for the workload identity pool provider. |
+| `gcloud iam workload-identity-pools providers update-aws` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location name. |
+| `gcloud iam workload-identity-pools providers update-aws` | `--workload-identity-pool=WORKLOAD_IDENTITY_POOL` | POSITIONAL ARGUMENTS | The ID to use for the pool, which becomes the final component of the resource name. |
+| `gcloud iam workload-identity-pools providers update-aws` | `--account-id=ACCOUNT_ID` | FLAGS | The AWS account ID. |
+| `gcloud iam workload-identity-pools providers update-aws` | `--attribute-condition=ATTRIBUTE_CONDITION` | FLAGS | A Common Expression Language (https://opensource.google/projects/cel) expression, in plain text, to restrict what otherwise valid authentication credentials issued by the provider should not be accepted. |
+| `gcloud iam workload-identity-pools providers update-aws` | `--attribute-mapping=[KEY=VALUE,...]` | FLAGS | Maps attributes from authentication credentials issued by an external identity provider to Google Cloud attributes, such as subject and segment. |
+| `gcloud iam workload-identity-pools providers update-aws` | `--description=DESCRIPTION` | FLAGS | A description for the provider. |
+| `gcloud iam workload-identity-pools providers update-aws` | `--disabled` | FLAGS | Whether the provider is disabled. |
+| `gcloud iam workload-identity-pools providers update-aws` | `--display-name=DISPLAY_NAME` | FLAGS | A display name for the provider. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update-aws` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`ACCOUNT_ID`), also in their descriptions.
 - Corrected from the official docs: the default attribute mapping for AWS providers in the `--attribute-mapping` description (a JSON block in the flag definition, `command_lib/iam/flags.yaml` of Google Cloud CLI 593.0.0) writes the value of `"attribute.aws_role"` as five adjacent string literals on separate lines (`"assertion.arn.contains('assumed-role')"`, `" ? assertion.arn.extract('{account_arn}assumed-role/')"`, `"   + 'assumed-role/'"`, `"   + assertion.arn.extract('assumed-role/{role_name}/')"` and `" : assertion.arn"`), which neither `json.loads` nor `googlecloudsdk.core.yaml.load` of Google Cloud CLI 593.0.0 can parse ("Expecting ',' delimiter"; "while parsing a flow mapping"). This page writes them as one string, their concatenation with the spaces inside the literals (Adapted); the comma before `}` is left as in the help, which `googlecloudsdk.core.yaml.load` reads. The block shows the mapping that applies when no attribute mapping is defined; it is not a file that this command reads, and `--attribute-mapping` itself takes `KEY=VALUE` pairs (`[KEY=VALUE,...]`).
-- Text taken verbatim (except the flag description marked Adapted (see the Corrected line above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/iam/workload-identity-pools/providers/update-aws (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

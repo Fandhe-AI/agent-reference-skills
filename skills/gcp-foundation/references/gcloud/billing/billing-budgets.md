@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud billing budgets create
 
+Adapted (not in the official docs): in this help text, the `create` example names the existing resources with placeholders (`BILLING_ACCOUNT_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud billing budgets create - create a budget
@@ -42,9 +44,9 @@ EXAMPLES
     To create a budget with the display name 'BUDGET1' in the amount of 100.75
     in the default currency ('USD'), to receive notifications when 50% of the
     current budget or 75% of the forecasted budget is spent in the account
-    '123', run:
+    'BILLING_ACCOUNT_ID', run:
 
-        $ gcloud billing budgets create --billing-account=123 \
+        $ gcloud billing budgets create --billing-account=BILLING_ACCOUNT_ID \
             --display-name="BUDGET1" --budget-amount=100.75USD \
             --threshold-rule=percent=0.50 \
             --threshold-rule=percent=0.75,basis=forecasted-spend
@@ -227,6 +229,8 @@ NOTES
 
 ### gcloud billing budgets delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the existing resources with placeholders (`BILLING_ACCOUNT_ID`, `BUDGET_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud billing budgets delete - delete a budget
@@ -239,13 +243,13 @@ DESCRIPTION
     Delete a budget.
 
 EXAMPLES
-    To delete the budget 'abc' in account '123', run:
+    To delete the budget 'BUDGET_ID' in account 'BILLING_ACCOUNT_ID', run:
 
-        $ gcloud billing budgets delete "billingAccounts/123/budgets/abc"
+        $ gcloud billing budgets delete "billingAccounts/BILLING_ACCOUNT_ID/budgets/BUDGET_ID"
 
     Alternatively, you can run:
 
-        $ gcloud billing budgets delete abc --billing-account=123
+        $ gcloud billing budgets delete BUDGET_ID --billing-account=BILLING_ACCOUNT_ID
 
 POSITIONAL ARGUMENTS
      Budget resource - Billing budget to delete. The arguments in this group
@@ -293,6 +297,8 @@ NOTES
 
 ### gcloud billing budgets describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the existing resources with placeholders (`BILLING_ACCOUNT_ID`, `BUDGET_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud billing budgets describe - describe a budget
@@ -305,13 +311,13 @@ DESCRIPTION
     Describe a budget.
 
 EXAMPLES
-    To describe the budget 'abc' in account '123', run:
+    To describe the budget 'BUDGET_ID' in account 'BILLING_ACCOUNT_ID', run:
 
-        $ gcloud billing budgets describe "billingAccounts/123/budgets/abc"
+        $ gcloud billing budgets describe "billingAccounts/BILLING_ACCOUNT_ID/budgets/BUDGET_ID"
 
     Alternatively, you can run:
 
-        $ gcloud billing budgets describe abc --billing-account=123
+        $ gcloud billing budgets describe BUDGET_ID --billing-account=BILLING_ACCOUNT_ID
 
 POSITIONAL ARGUMENTS
      Budget resource - Billing budget to describe. The arguments in this group
@@ -438,6 +444,8 @@ NOTES
 
 ### gcloud billing budgets update
 
+Adapted (not in the official docs): in this help text, the `update` example names the existing resources with placeholders (`BILLING_ACCOUNT_ID`, `BUDGET_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud billing budgets update - update a budget
@@ -467,15 +475,15 @@ DESCRIPTION
     Update a budget.
 
 EXAMPLES
-    To update the amount in the budget called 'abc' in account '123' to
+    To update the amount in the budget called 'BUDGET_ID' in account 'BILLING_ACCOUNT_ID' to
     '987.65', run:
 
-        $ gcloud billing budgets update billingAccounts/123/budgets/abc \
+        $ gcloud billing budgets update billingAccounts/BILLING_ACCOUNT_ID/budgets/BUDGET_ID \
             --budget-amount=987.65
 
     Alternatively, you can run:
 
-        $ gcloud billing budgets update abc --billing-account=123 \
+        $ gcloud billing budgets update BUDGET_ID --billing-account=BILLING_ACCOUNT_ID \
             --budget-amount=987.65
 
 POSITIONAL ARGUMENTS
@@ -849,11 +857,68 @@ SYNOPSIS
           --clear-threshold-rules] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud billing budgets create` | `--billing-account=BILLING_ACCOUNT` | REQUIRED FLAGS | ID of the billing-account or fully qualified identifier for the billing-account. |
+| `gcloud billing budgets create` | `--display-name=DISPLAY_NAME` | REQUIRED FLAGS | User data for display name in UI. |
+| `gcloud billing budgets create` | `--budget-amount=BUDGET_AMOUNT` | REQUIRED FLAGS | Specify the amount of the budget. |
+| `gcloud billing budgets create` | `--last-period-amount` | REQUIRED FLAGS | Use the amount of last period's budget. |
+| `gcloud billing budgets create` | `--credit-types-treatment=CREDIT_TYPES_TREATMENT` | OPTIONAL FLAGS | Whether to include all credit types when calculating the actual spend against the budget. |
+| `gcloud billing budgets create` | `--disable-default-iam-recipients` | OPTIONAL FLAGS | When set to true, disables default notifications sent when a threshold is exceeded. |
+| `gcloud billing budgets create` | `--filter-credit-types=[FILTER_CREDIT_TYPES,...]` | OPTIONAL FLAGS | Set of credit types, specifying that usage from only this set of credits should be included in the budget. |
+| `gcloud billing budgets create` | `--filter-labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | Single label and value pair specifying that usage from only this set of labeled resources should be included in the budget. |
+| `gcloud billing budgets create` | `--filter-projects=[FILTER_PROJECTS,...]` | OPTIONAL FLAGS | Set of projects in the form projects/{project\_id}, specifying that usage from only this set of projects should be included in the budget. |
+| `gcloud billing budgets create` | `--filter-resource-ancestors=[FILTER_RESOURCE_ANCESTORS,...]` | OPTIONAL FLAGS | A set of folder and organization names of the form folders/{folderId} or organizations/{organizationId}, specifying that usage from only this set of folders and organizations should be included in the budget. |
+| `gcloud billing budgets create` | `--filter-services=[FILTER_SERVICES,...]` | OPTIONAL FLAGS | Set of services of the form services/{service\_id}, specifying that usage from only this set of services should be included in the budget. |
+| `gcloud billing budgets create` | `--filter-subaccounts=[FILTER_SUBACCOUNTS,...]` | OPTIONAL FLAGS | Set of subaccounts of the form billingAccounts/{account\_id}, specifying that usage from only this set of subaccounts should be included in the budget. |
+| `gcloud billing budgets create` | `--notifications-rule-monitoring-notification-channels=[NOTIFICATIONS_RULE_MONITORING_NOTIFICATION_CHANNELS,...]` | OPTIONAL FLAGS | Targets to send notifications to when a threshold is exceeded. |
+| `gcloud billing budgets create` | `--notifications-rule-pubsub-topic=NOTIFICATIONS_RULE_PUBSUB_TOPIC` | OPTIONAL FLAGS | Name of the Cloud Pub/Sub topic where budget related messages will be published, in the form projects/{project\_id}/topics/{topic\_id}. |
+| `gcloud billing budgets create` | `--ownership-scope=OWNERSHIP_SCOPE` | OPTIONAL FLAGS | Sets the ownership scope of the budget. |
+| `gcloud billing budgets create` | `--threshold-rule=[basis=BASIS],[percent=PERCENT]` | OPTIONAL FLAGS | Rule that triggers alerts (notifications of thresholds being crossed) when spend exceeds the specified percentages of the budget. |
+| `gcloud billing budgets create` | `--calendar-period=CALENDAR_PERIOD` | OPTIONAL FLAGS | Specified to track usage over recurring calendar period. |
+| `gcloud billing budgets create` | `--start-date=START_DATE` | OPTIONAL FLAGS | Specified to track usage after any start date. |
+| `gcloud billing budgets create` | `--end-date=END_DATE` | OPTIONAL FLAGS | Specified to track usage before any end date. |
+| `gcloud billing budgets delete` | `BUDGET` | POSITIONAL ARGUMENTS | ID of the budget or fully qualified identifier for the budget. |
+| `gcloud billing budgets delete` | `--billing-account=BILLING_ACCOUNT` | POSITIONAL ARGUMENTS | The billing account. |
+| `gcloud billing budgets describe` | `BUDGET` | POSITIONAL ARGUMENTS | ID of the budget or fully qualified identifier for the budget. |
+| `gcloud billing budgets describe` | `--billing-account=BILLING_ACCOUNT` | POSITIONAL ARGUMENTS | The billing account. |
+| `gcloud billing budgets list` | `--billing-account=BILLING_ACCOUNT` | REQUIRED FLAGS | ID of the billing-account or fully qualified identifier for the billing-account. |
+| `gcloud billing budgets list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud billing budgets list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud billing budgets list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud billing budgets list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud billing budgets update` | `BUDGET` | POSITIONAL ARGUMENTS | ID of the budget or fully qualified identifier for the budget. |
+| `gcloud billing budgets update` | `--billing-account=BILLING_ACCOUNT` | POSITIONAL ARGUMENTS | The billing account. |
+| `gcloud billing budgets update` | `--credit-types-treatment=CREDIT_TYPES_TREATMENT` | FLAGS | Whether to include all credit types when calculating the actual spend against the budget. |
+| `gcloud billing budgets update` | `--disable-default-iam-recipients` | FLAGS | When set to true, disables default notifications sent when a threshold is exceeded. |
+| `gcloud billing budgets update` | `--display-name=DISPLAY_NAME` | FLAGS | User data for display name in UI. |
+| `gcloud billing budgets update` | `--filter-credit-types=[FILTER_CREDIT_TYPES,...]` | FLAGS | Set of credit types, specifying that usage from only this set of credits should be included in the budget. |
+| `gcloud billing budgets update` | `--filter-labels=[KEY=VALUE,...]` | FLAGS | Single label and value pair specifying that usage from only this set of labeled resources should be included in the budget. |
+| `gcloud billing budgets update` | `--filter-projects=[FILTER_PROJECTS,...]` | FLAGS | Set of projects in the form projects/{project\_id}, specifying that usage from only this set of projects should be included in the budget. |
+| `gcloud billing budgets update` | `--filter-resource-ancestors=[FILTER_RESOURCE_ANCESTORS,...]` | FLAGS | A set of folder and organization names of the form folders/{folderId} or organizations/{organizationId}, specifying that usage from only this set of folders and organizations should be included in the budget. |
+| `gcloud billing budgets update` | `--filter-services=[FILTER_SERVICES,...]` | FLAGS | Set of services of the form services/{service\_id}, specifying that usage from only this set of services should be included in the budget. |
+| `gcloud billing budgets update` | `--filter-subaccounts=[FILTER_SUBACCOUNTS,...]` | FLAGS | Set of subaccounts of the form billingAccounts/{account\_id}, specifying that usage from only this set of subaccounts should be included in the budget. |
+| `gcloud billing budgets update` | `--notifications-rule-monitoring-notification-channels=[NOTIFICATIONS_RULE_MONITORING_NOTIFICATION_CHANNELS,...]` | FLAGS | Targets to send notifications to when a threshold is exceeded. |
+| `gcloud billing budgets update` | `--notifications-rule-pubsub-topic=NOTIFICATIONS_RULE_PUBSUB_TOPIC` | FLAGS | Name of the Cloud Pub/Sub topic where budget related messages will be published, in the form projects/{project\_id}/topics/{topic\_id}. |
+| `gcloud billing budgets update` | `--ownership-scope=OWNERSHIP_SCOPE` | FLAGS | Sets the ownership scope of the budget. |
+| `gcloud billing budgets update` | `--budget-amount=BUDGET_AMOUNT` | FLAGS | Specify the amount of the budget. |
+| `gcloud billing budgets update` | `--last-period-amount` | FLAGS | Use the amount of last period's budget. |
+| `gcloud billing budgets update` | `--calendar-period=CALENDAR_PERIOD` | FLAGS | Specified to track usage over recurring calendar period. |
+| `gcloud billing budgets update` | `--start-date=START_DATE` | FLAGS | Specified to track usage after any start date. |
+| `gcloud billing budgets update` | `--end-date=END_DATE` | FLAGS | Specified to track usage before any end date. |
+| `gcloud billing budgets update` | `--threshold-rules-from-file=PATH_TO_FILE` | FLAGS | Import a file with the updated threshold rules. |
+| `gcloud billing budgets update` | `--add-threshold-rule=[basis=BASIS],[percent=PERCENT]` | FLAGS | Rule that triggers alerts (notifications of thresholds being crossed) when spend exceeds the specified percentages of the budget. |
+| `gcloud billing budgets update` | `--clear-threshold-rules` | FLAGS | Removes all threshold rules from the budget. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (placeholders in the `create` / `delete` / `describe` / `update` examples): those examples in `gcloud help` name existing resources with fixed IDs (`123`, `abc`), so a copied command could act on a real budget; the examples here write them as placeholders (`BILLING_ACCOUNT_ID`, `BUDGET_ID`), also in the descriptions. A budget is identified by its fully qualified name (`billingAccounts/BILLING_ACCOUNT_ID/budgets/BUDGET_ID`) or by `--billing-account` with the budget ID, not by `--project`; check the target first with `gcloud billing budgets describe`, with the same account and budget ID as the change.
 - Corrected from the official docs (the help text above is verbatim): the `update` help describes the `--add-threshold-rule` `percent` as an "Integer between 0 and 100", while the `create` help describes `--threshold-rule` `percent` as a "Number between 0.0 and 1.0" ("0.5 equals 50 percent"); the Budget API field `thresholdPercent` is a fraction (`1.0` = 100%), matching the `create` text. The official docs do not confirm which form `update` accepts, so check the resulting budget (`describe`) after updating.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/billing/budgets (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

@@ -626,8 +626,40 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud batch jobs cancel` | `JOB` | POSITIONAL ARGUMENTS | ID of the job or fully qualified identifier for the job. |
+| `gcloud batch jobs cancel` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Google Cloud location for the job. |
+| `gcloud batch jobs delete` | `JOB` | POSITIONAL ARGUMENTS | ID of the job or fully qualified identifier for the job. |
+| `gcloud batch jobs delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Google Cloud location for the job. |
+| `gcloud batch jobs describe` | `JOB` | POSITIONAL ARGUMENTS | ID of the job or fully qualified identifier for the job. |
+| `gcloud batch jobs describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Google Cloud location for the job. |
+| `gcloud batch jobs list` | `--location=LOCATION` | FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud batch jobs list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud batch jobs list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud batch jobs list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud batch jobs list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud batch jobs submit` | `[JOB]` | POSITIONAL ARGUMENTS | ID of the job or fully qualified identifier for the job. |
+| `gcloud batch jobs submit` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Google Cloud location for the job. |
+| `gcloud batch jobs submit` | `--config=PATH_TO_FILE` | REQUIRED FLAGS | The file path of the job config file in either JSON or YAML format. |
+| `gcloud batch jobs submit` | `--container-commands-file=CONTAINER_COMMANDS_FILE` | REQUIRED FLAGS | Overrides the CMD specified in the container. |
+| `gcloud batch jobs submit` | `--container-entrypoint=CONTAINER_ENTRYPOINT` | REQUIRED FLAGS | Overrides the ENTRYPOINT specified in the container. |
+| `gcloud batch jobs submit` | `--container-image-uri=CONTAINER_IMAGE_URI` | REQUIRED FLAGS | The URI to pull the container image from. |
+| `gcloud batch jobs submit` | `--script-file-path=SCRIPT_FILE_PATH` | REQUIRED FLAGS | Path to script file to run as first runnable in task spec. |
+| `gcloud batch jobs submit` | `--script-text=SCRIPT_TEXT` | REQUIRED FLAGS | Text to run as first runnable in task spec. |
+| `gcloud batch jobs submit` | `--job-prefix=JOB_PREFIX` | OPTIONAL FLAGS | Specify the job prefix. |
+| `gcloud batch jobs submit` | `--machine-type=MACHINE_TYPE` | OPTIONAL FLAGS | Specify the Compute Engine machine type, for example, e2-standard-4. |
+| `gcloud batch jobs submit` | `--priority=PRIORITY` | OPTIONAL FLAGS | Job priority \[0-99\] 0 is the lowest priority. |
+| `gcloud batch jobs submit` | `--provisioning-model=PROVISIONING_MODEL` | OPTIONAL FLAGS | Specify the allowed provisioning model for the compute instances. |
+| `gcloud batch jobs submit` | `--network=NETWORK` | OPTIONAL FLAGS | The URL for the network resource. |
+| `gcloud batch jobs submit` | `--subnetwork=SUBNETWORK` | OPTIONAL FLAGS | The URL for the subnetwork resource. |
+| `gcloud batch jobs submit` | `--no-external-ip-address` | OPTIONAL FLAGS | Required if no external public IP address is attached to the VM. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.

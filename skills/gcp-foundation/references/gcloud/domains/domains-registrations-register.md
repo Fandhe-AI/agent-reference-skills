@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud domains registrations register
 
+Adapted (not in the official docs): in this help text, the `register` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud domains registrations register - register a new domain
@@ -43,13 +45,15 @@ DESCRIPTION
 EXAMPLES
     To register example.com interactively, run:
 
-        $ gcloud domains registrations register example.com
+        $ gcloud domains registrations register example.com \
+            --project=PROJECT_ID
 
     To register example.com using contact data from a YAML file contacts.yaml,
     run:
 
         $ gcloud domains registrations register example.com \
-            --contact-data-from-file=contacts.yaml
+            --contact-data-from-file=contacts.yaml \
+            --project=PROJECT_ID
 
     To register example.com with interactive prompts disabled, provide
     --contact-data-from-file, --contact-privacy, --yearly-price flags and one
@@ -59,7 +63,8 @@ EXAMPLES
         $ gcloud domains registrations register example.com \
             --contact-data-from-file=contacts.yaml \
             --contact-privacy=private-contact-data \
-            --yearly-price="12.00 USD" --cloud-dns-zone=example-com --quiet
+            --yearly-price="12.00 USD" --cloud-dns-zone=example-com --quiet \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Registration resource - The domain name to register. This represents a
@@ -275,11 +280,30 @@ SYNOPSIS
         [--yearly-price=YEARLY_PRICE] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud domains registrations register` | `REGISTRATION` | POSITIONAL ARGUMENTS | ID of the registration or fully qualified identifier for the registration. |
+| `gcloud domains registrations register` | `--contact-data-from-file=CONTACT_DATA_FILE_NAME` | COMMONLY USED FLAGS | A YAML file containing the contact data for the domain's three contacts: registrant, admin, and technical. |
+| `gcloud domains registrations register` | `--contact-privacy=CONTACT_PRIVACY` | COMMONLY USED FLAGS | The contact privacy mode to use. |
+| `gcloud domains registrations register` | `--validate-only` | COMMONLY USED FLAGS | Don't actually create registration. |
+| `gcloud domains registrations register` | `--cloud-dns-zone=CLOUD_DNS_ZONE` | COMMONLY USED FLAGS | The name of the Cloud DNS managed-zone to set as the name server for the domain. |
+| `gcloud domains registrations register` | `--name-servers=NAME_SERVER,...,[...]` | COMMONLY USED FLAGS | List of DNS name servers for the domain. |
+| `gcloud domains registrations register` | `--use-google-domains-dns` | COMMONLY USED FLAGS | (REMOVED) Use free name servers provided by Google Domains. |
+| `gcloud domains registrations register` | `--async` | OTHER FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud domains registrations register` | `--disable-dnssec` | OTHER FLAGS | Use this flag to disable DNSSEC, or to skip enabling it when switching to a Cloud DNS Zone or Google Domains nameservers. |
+| `gcloud domains registrations register` | `--labels=[KEY=VALUE,...]` | OTHER FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud domains registrations register` | `--notices=[NOTICE,...]` | OTHER FLAGS | Notices about special properties of certain domains or contacts. |
+| `gcloud domains registrations register` | `--yearly-price=YEARLY_PRICE` | OTHER FLAGS | Accept the domain's yearly price in the interactive flow or by using this flag. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `register` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud domains registrations register --use-google-domains-dns`: "Flag --use-google-domains-dns has been removed."; `gcloud domains registrations register --contact-privacy private-contact-data`: "(DEPRECATED) Your contact info won't be available to the public. To help protect your info and prevent spam, a third party provides alternate (proxy) contact info for your domain in the public directory at no extra cost. They will forward received messages to you. The private-contact-data option is deprecated; See https://cloud.google.com/domains/docs/deprecations/feature-deprecations.".
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/domains/registrations/register (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
