@@ -6,13 +6,14 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/progressiveroll
 
 ## Signature / Usage
 
-Predefined roles of `progressiverollout` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `progressiverollout` (role ID, description, included permissions).
 
 ### Roles
 
 #### Progressive Rollout Service Agent (`roles/progressiverollout.serviceAgent`)
 
-- Gives Progressive Rollout the ability to roll out a customer change. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Gives Progressive Rollout the ability to roll out a customer change.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (1): `cloudasset.assets.searchAllResources`
 
 ### Example: inspect a role

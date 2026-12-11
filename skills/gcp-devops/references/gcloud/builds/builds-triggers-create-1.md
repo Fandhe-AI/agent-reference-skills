@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud builds triggers create bitbucket-cloud
 
+Adapted (not in the official docs): in this help text, the `bitbucket-cloud` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud builds triggers create bitbucket-cloud - create a build trigger for
@@ -37,21 +39,19 @@ EXAMPLES
 
         $ gcloud builds triggers create bitbucket-cloud \
             --name="my-trigger" \
-            --service-account="projects/my-project/serviceAccounts/my-byosa@\
-        my-project.iam.gserviceaccount.com" \
-            --repository="projects/1234/locations/us-central1/connections/my\
-        conn/repositories/myrepo" --branch-pattern=".*" \
-            --build-config="cloudbuild.yaml" --region=us-central1
+            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@PROJECT_ID.iam.gserviceaccount.com" \
+            --repository="projects/PROJECT_ID/locations/us-central1/connections/myconn/repositories/myrepo" --branch-pattern=".*" \
+            --build-config="cloudbuild.yaml" --region=us-central1 \
+            --project=PROJECT_ID
 
     To create a pull request trigger with a 2nd-gen repository for main:
 
         $ gcloud builds triggers create bitbucket-cloud \
             --name="my-trigger" \
-            --service-account="projects/my-project/serviceAccounts/my-byosa@\
-        my-project.iam.gserviceaccount.com" \
-            --repository="projects/1234/locations/us-central1/connections/my\
-        conn/repositories/myrepo" --build-config="cloudbuild.yaml" \
-            --pull-request-pattern="^main$" --region=us-central1
+            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@PROJECT_ID.iam.gserviceaccount.com" \
+            --repository="projects/PROJECT_ID/locations/us-central1/connections/myconn/repositories/myrepo" --build-config="cloudbuild.yaml" \
+            --pull-request-pattern="^main$" --region=us-central1 \
+            --project=PROJECT_ID
 
 REQUIRED FLAGS
      Exactly one of these must be specified:
@@ -240,27 +240,9 @@ NOTES
         $ gcloud beta builds triggers create bitbucket-cloud
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud builds triggers create bitbucket-cloud \
-    --name="my-trigger" \
-    --service-account="projects/my-project/serviceAccounts/my-byosa@my-project.iam.gserviceaccount.com" \
-    --repository="projects/1234/locations/us-central1/connections/myconn/repositories/myrepo" \
-    --branch-pattern=".*" \
-    --build-config="cloudbuild.yaml" \
-    --region=us-central1
-
-gcloud builds triggers create bitbucket-cloud \
-    --name="my-trigger" \
-    --service-account="projects/my-project/serviceAccounts/my-byosa@my-project.iam.gserviceaccount.com" \
-    --repository="projects/1234/locations/us-central1/connections/myconn/repositories/myrepo" \
-    --build-config="cloudbuild.yaml" \
-    --pull-request-pattern="^main$" \
-    --region=us-central1
-```
-
 ### gcloud builds triggers create bitbucket-data-center
+
+Adapted (not in the official docs): in this help text, the `bitbucket-data-center` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -289,21 +271,19 @@ EXAMPLES
 
         $ gcloud builds triggers create bitbucket-data-center \
             --name="my-trigger" \
-            --service-account="projects/my-project/serviceAccounts/my-byosa@\
-        my-project.iam.gserviceaccount.com" \
-            --repository="projects/1234/locations/us-central1/connections/my\
-        conn/repositories/myrepo" --branch-pattern=".*" \
-            --build-config="cloudbuild.yaml" --region=us-central1
+            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@PROJECT_ID.iam.gserviceaccount.com" \
+            --repository="projects/PROJECT_ID/locations/us-central1/connections/myconn/repositories/myrepo" --branch-pattern=".*" \
+            --build-config="cloudbuild.yaml" --region=us-central1 \
+            --project=PROJECT_ID
 
     To create a pull request trigger with a 2nd-gen repository for main:
 
         $ gcloud builds triggers create bitbucket-data-center \
             --name="my-trigger" \
-            --service-account="projects/my-project/serviceAccounts/my-byosa@\
-        my-project.iam.gserviceaccount.com" \
-            --repository="projects/1234/locations/us-central1/connections/my\
-        conn/repositories/myrepo" --build-config="cloudbuild.yaml" \
-            --pull-request-pattern="^main$" --region=us-central1
+            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@PROJECT_ID.iam.gserviceaccount.com" \
+            --repository="projects/PROJECT_ID/locations/us-central1/connections/myconn/repositories/myrepo" --build-config="cloudbuild.yaml" \
+            --pull-request-pattern="^main$" --region=us-central1 \
+            --project=PROJECT_ID
 
 REQUIRED FLAGS
      Exactly one of these must be specified:
@@ -492,27 +472,9 @@ NOTES
         $ gcloud beta builds triggers create bitbucket-data-center
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud builds triggers create bitbucket-data-center \
-    --name="my-trigger" \
-    --service-account="projects/my-project/serviceAccounts/my-byosa@my-project.iam.gserviceaccount.com" \
-    --repository="projects/1234/locations/us-central1/connections/myconn/repositories/myrepo" \
-    --branch-pattern=".*" \
-    --build-config="cloudbuild.yaml" \
-    --region=us-central1
-
-gcloud builds triggers create bitbucket-data-center \
-    --name="my-trigger" \
-    --service-account="projects/my-project/serviceAccounts/my-byosa@my-project.iam.gserviceaccount.com" \
-    --repository="projects/1234/locations/us-central1/connections/myconn/repositories/myrepo" \
-    --build-config="cloudbuild.yaml" \
-    --pull-request-pattern="^main$" \
-    --region=us-central1
-```
-
 ### gcloud builds triggers create bitbucketserver
+
+Adapted (not in the official docs): in this help text, the `bitbucketserver` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`BITBUCKET_SERVER_CONFIG_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -536,25 +498,23 @@ EXAMPLES
 
         $ gcloud builds triggers create bitbucketserver \
             --name="my-trigger" \
-            --service-account="projects/my-project/serviceAccounts/my-byosa@\
-        my-project.iam.gserviceaccount.com" \
+            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@PROJECT_ID.iam.gserviceaccount.com" \
             --project-key="GoogleCloudPlatform" \
             --repo-slug="cloud-builders" \
-            --bitbucket-server-config-resource="projects/1234/locations/glob\
-        al/bitbucketServerConfigs/5678" --branch-pattern=".*" \
-            --build-config="cloudbuild.yaml"
+            --bitbucket-server-config-resource="projects/PROJECT_ID/locations/global/bitbucketServerConfigs/BITBUCKET_SERVER_CONFIG_ID" --branch-pattern=".*" \
+            --build-config="cloudbuild.yaml" \
+            --project=PROJECT_ID
 
     To create a pull request trigger for main:
 
         $ gcloud builds triggers create bitbucketserver \
             --name="my-trigger" \
-            --service-account="projects/my-project/serviceAccounts/my-byosa@\
-        my-project.iam.gserviceaccount.com" \
+            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@PROJECT_ID.iam.gserviceaccount.com" \
             --project-key="GoogleCloudPlatform" \
             --repo-slug="cloud-builders" \
-            --bitbucket-server-config-resource="projects/1234/locations/glob\
-        al/bitbucketServerConfigs/5678" --pull-request-pattern="^main$" \
-            --build-config="cloudbuild.yaml"
+            --bitbucket-server-config-resource="projects/PROJECT_ID/locations/global/bitbucketServerConfigs/BITBUCKET_SERVER_CONFIG_ID" --pull-request-pattern="^main$" \
+            --build-config="cloudbuild.yaml" \
+            --project=PROJECT_ID
 
 REQUIRED FLAGS
      Exactly one of these must be specified:
@@ -761,29 +721,9 @@ NOTES
         $ gcloud beta builds triggers create bitbucketserver
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud builds triggers create bitbucketserver \
-    --name="my-trigger" \
-    --service-account="projects/my-project/serviceAccounts/my-byosa@my-project.iam.gserviceaccount.com" \
-    --project-key="GoogleCloudPlatform" \
-    --repo-slug="cloud-builders" \
-    --bitbucket-server-config-resource="projects/1234/locations/global/bitbucketServerConfigs/5678" \
-    --branch-pattern=".*" \
-    --build-config="cloudbuild.yaml"
-
-gcloud builds triggers create bitbucketserver \
-    --name="my-trigger" \
-    --service-account="projects/my-project/serviceAccounts/my-byosa@my-project.iam.gserviceaccount.com" \
-    --project-key="GoogleCloudPlatform" \
-    --repo-slug="cloud-builders" \
-    --bitbucket-server-config-resource="projects/1234/locations/global/bitbucketServerConfigs/5678" \
-    --pull-request-pattern="^main$" \
-    --build-config="cloudbuild.yaml"
-```
-
 ### gcloud builds triggers create cloud-source-repositories
+
+Adapted (not in the official docs): in this help text, the `cloud-source-repositories` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -810,9 +750,9 @@ EXAMPLES
 
         $ gcloud builds triggers create cloud-source-repositories \
             --name="my-trigger" \
-            --service-account="projects/my-project/serviceAccounts/my-byosa@\
-        my-project.iam.gserviceaccount.com" --repo="my-repo" \
-            --branch-pattern=".*" --build-config="cloudbuild.yaml"
+            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@PROJECT_ID.iam.gserviceaccount.com" --repo="my-repo" \
+            --branch-pattern=".*" --build-config="cloudbuild.yaml" \
+            --project=PROJECT_ID
 
 REQUIRED FLAGS
      Exactly one of these must be specified:
@@ -982,18 +922,9 @@ NOTES
         $ gcloud beta builds triggers create cloud-source-repositories
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud builds triggers create cloud-source-repositories \
-    --name="my-trigger" \
-    --service-account="projects/my-project/serviceAccounts/my-byosa@my-project.iam.gserviceaccount.com" \
-    --repo="my-repo" \
-    --branch-pattern=".*" \
-    --build-config="cloudbuild.yaml"
-```
-
 ### gcloud builds triggers create github
+
+Adapted (not in the official docs): in this help text, the `github` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONNECTION_ID`, `REPOSITORY_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -1023,28 +954,28 @@ EXAMPLES
     To create a push trigger with a 1st-gen repository for all branches:
 
         $ gcloud builds triggers create github --name="my-trigger" \
-            --service-account="projects/my-project/serviceAccounts/my-byosa@\
-        my-project.iam.gserviceaccount.com" \
+            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@PROJECT_ID.iam.gserviceaccount.com" \
             --repo-owner="GoogleCloudPlatform" \
             --repo-name="cloud-builders" --branch-pattern=".*" \
-            --build-config="cloudbuild.yaml"
+            --build-config="cloudbuild.yaml" \
+            --project=PROJECT_ID
 
     To create a pull request trigger with a 1st-gen repository for master:
 
         $ gcloud builds triggers create github --name="my-trigger" \
-            --service-account="projects/my-project/serviceAccounts/my-byosa@\
-        my-project.iam.gserviceaccount.com" \
+            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@PROJECT_ID.iam.gserviceaccount.com" \
             --repo-owner="GoogleCloudPlatform" \
             --repo-name="cloud-builders" --pull-request-pattern="^master$" \
-            --build-config="cloudbuild.yaml"
+            --build-config="cloudbuild.yaml" \
+            --project=PROJECT_ID
 
     To create a pull request trigger with a 2nd gen repository for master:
 
         $ gcloud builds triggers create github --name="my-trigger" \
-            --repository=projects/my-project/locations/us-central1/\
-        connections/my-conn/repositories/my-repo \
+            --repository=projects/PROJECT_ID/locations/us-central1/connections/CONNECTION_ID/repositories/REPOSITORY_ID \
             --pull-request-pattern="^master$" \
-            --build-config="cloudbuild.yaml" --region=us-central1
+            --build-config="cloudbuild.yaml" --region=us-central1 \
+            --project=PROJECT_ID
 
 REQUIRED FLAGS
      Exactly one of these must be specified:
@@ -1266,34 +1197,9 @@ NOTES
         $ gcloud beta builds triggers create github
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud builds triggers create github \
-    --name="my-trigger" \
-    --service-account="projects/my-project/serviceAccounts/my-byosa@my-project.iam.gserviceaccount.com" \
-    --repo-owner="GoogleCloudPlatform" \
-    --repo-name="cloud-builders" \
-    --branch-pattern=".*" \
-    --build-config="cloudbuild.yaml"
-
-gcloud builds triggers create github \
-    --name="my-trigger" \
-    --service-account="projects/my-project/serviceAccounts/my-byosa@my-project.iam.gserviceaccount.com" \
-    --repo-owner="GoogleCloudPlatform" \
-    --repo-name="cloud-builders" \
-    --pull-request-pattern="^master$" \
-    --build-config="cloudbuild.yaml"
-
-gcloud builds triggers create github \
-    --name="my-trigger" \
-    --repository=projects/my-project/locations/us-central1/connections/my-conn/repositories/my-repo \
-    --pull-request-pattern="^master$" \
-    --build-config="cloudbuild.yaml" \
-    --region=us-central1
-```
-
 ### gcloud builds triggers create gitlab
+
+Adapted (not in the official docs): in this help text, the `gitlab` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -1321,20 +1227,18 @@ EXAMPLES
     To create a push trigger with a 2nd-gen repository for all branches:
 
         $ gcloud builds triggers create gitlab --name="my-trigger" \
-            --service-account="projects/my-project/serviceAccounts/my-byosa@\
-        my-project.iam.gserviceaccount.com" \
-            --repository="projects/1234/locations/us-central1/connections/my\
-        conn/repositories/myrepo" --branch-pattern=".*" \
-            --build-config="cloudbuild.yaml" --region=us-central1
+            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@PROJECT_ID.iam.gserviceaccount.com" \
+            --repository="projects/PROJECT_ID/locations/us-central1/connections/myconn/repositories/myrepo" --branch-pattern=".*" \
+            --build-config="cloudbuild.yaml" --region=us-central1 \
+            --project=PROJECT_ID
 
     To create a pull request trigger with a 2nd-gen repository for main:
 
         $ gcloud builds triggers create gitlab --name="my-trigger" \
-            --service-account="projects/my-project/serviceAccounts/my-byosa@\
-        my-project.iam.gserviceaccount.com" \
-            --repository="projects/1234/locations/us-central1/connections/my\
-        conn/repositories/myrepo" --build-config="cloudbuild.yaml" \
-            --pull-request-pattern="^main$" --region=us-central1
+            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@PROJECT_ID.iam.gserviceaccount.com" \
+            --repository="projects/PROJECT_ID/locations/us-central1/connections/myconn/repositories/myrepo" --build-config="cloudbuild.yaml" \
+            --pull-request-pattern="^main$" --region=us-central1 \
+            --project=PROJECT_ID
 
 REQUIRED FLAGS
      Exactly one of these must be specified:
@@ -1523,31 +1427,136 @@ NOTES
         $ gcloud beta builds triggers create gitlab
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
+## Options / Props
 
-```bash
-gcloud builds triggers create gitlab \
-    --name="my-trigger" \
-    --service-account="projects/my-project/serviceAccounts/my-byosa@my-project.iam.gserviceaccount.com" \
-    --repository="projects/1234/locations/us-central1/connections/myconn/repositories/myrepo" \
-    --branch-pattern=".*" \
-    --build-config="cloudbuild.yaml" \
-    --region=us-central1
-
-gcloud builds triggers create gitlab \
-    --name="my-trigger" \
-    --service-account="projects/my-project/serviceAccounts/my-byosa@my-project.iam.gserviceaccount.com" \
-    --repository="projects/1234/locations/us-central1/connections/myconn/repositories/myrepo" \
-    --build-config="cloudbuild.yaml" \
-    --pull-request-pattern="^main$" \
-    --region=us-central1
-```
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud builds triggers create bitbucket-cloud` | `--trigger-config=PATH` | REQUIRED FLAGS | Path to Build Trigger config file (JSON or YAML format). |
+| `gcloud builds triggers create bitbucket-cloud` | `--description=DESCRIPTION` | REQUIRED FLAGS | Build trigger description. |
+| `gcloud builds triggers create bitbucket-cloud` | `--ignored-files=[GLOB,...]` | REQUIRED FLAGS | Glob filter. |
+| `gcloud builds triggers create bitbucket-cloud` | `--included-files=[GLOB,...]` | REQUIRED FLAGS | Glob filter. |
+| `gcloud builds triggers create bitbucket-cloud` | `--name=NAME` | REQUIRED FLAGS | Build trigger name. |
+| `gcloud builds triggers create bitbucket-cloud` | `--region=REGION` | REQUIRED FLAGS | The region of the Cloud Build Service to use. |
+| `gcloud builds triggers create bitbucket-cloud` | `--repository=REPOSITORY` | REQUIRED FLAGS | Repository resource (2nd gen) to use, in the format "projects/\*/locations/\*/connections/\*/repositories/". |
+| `gcloud builds triggers create bitbucket-cloud` | `--[no-]require-approval` | REQUIRED FLAGS | Require manual approval for triggered builds. |
+| `gcloud builds triggers create bitbucket-cloud` | `--service-account=SERVICE_ACCOUNT` | REQUIRED FLAGS | The service account used for all user-controlled operations including UpdateBuildTrigger, RunBuildTrigger, CreateBuild, and CancelBuild. |
+| `gcloud builds triggers create bitbucket-cloud` | `--substitutions=[KEY=VALUE,...]` | REQUIRED FLAGS | Parameters to be substituted in the build specification. |
+| `gcloud builds triggers create bitbucket-cloud` | `--branch-pattern=REGEX` | REQUIRED FLAGS | A regular expression specifying which git branches to match. |
+| `gcloud builds triggers create bitbucket-cloud` | `--tag-pattern=REGEX` | REQUIRED FLAGS | A regular expression specifying which git tags to match. |
+| `gcloud builds triggers create bitbucket-cloud` | `--pull-request-pattern=REGEX` | REQUIRED FLAGS | Regular expression specifying which base git branch to match for pull request events. |
+| `gcloud builds triggers create bitbucket-cloud` | `--comment-control=COMMENT_CONTROL` | REQUIRED FLAGS | Require a repository collaborator or owner to comment '/gcbrun' on a pull request before running the build. Default: "COMMENTS\_ENABLED". |
+| `gcloud builds triggers create bitbucket-cloud` | `--build-config=PATH` | REQUIRED FLAGS | Path to a YAML or JSON file containing the build configuration in the repository. |
+| `gcloud builds triggers create bitbucket-cloud` | `--inline-config=PATH` | REQUIRED FLAGS | Local path to a YAML or JSON file containing a build configuration. |
+| `gcloud builds triggers create bitbucket-cloud` | `--dockerfile=DOCKERFILE` | REQUIRED FLAGS | Path of Dockerfile to use for builds in the repository. |
+| `gcloud builds triggers create bitbucket-cloud` | `--dockerfile-image=DOCKERFILE_IMAGE` | REQUIRED FLAGS | Docker image name to build. |
+| `gcloud builds triggers create bitbucket-cloud` | `--dockerfile-dir=DOCKERFILE_DIR` | REQUIRED FLAGS | Location of the directory containing the Dockerfile in the repository. Default: "/". |
+| `gcloud builds triggers create bitbucket-data-center` | `--trigger-config=PATH` | REQUIRED FLAGS | Path to Build Trigger config file (JSON or YAML format). |
+| `gcloud builds triggers create bitbucket-data-center` | `--description=DESCRIPTION` | REQUIRED FLAGS | Build trigger description. |
+| `gcloud builds triggers create bitbucket-data-center` | `--ignored-files=[GLOB,...]` | REQUIRED FLAGS | Glob filter. |
+| `gcloud builds triggers create bitbucket-data-center` | `--included-files=[GLOB,...]` | REQUIRED FLAGS | Glob filter. |
+| `gcloud builds triggers create bitbucket-data-center` | `--name=NAME` | REQUIRED FLAGS | Build trigger name. |
+| `gcloud builds triggers create bitbucket-data-center` | `--region=REGION` | REQUIRED FLAGS | The region of the Cloud Build Service to use. |
+| `gcloud builds triggers create bitbucket-data-center` | `--repository=REPOSITORY` | REQUIRED FLAGS | Repository resource (2nd gen) to use, in the format "projects/\*/locations/\*/connections/\*/repositories/". |
+| `gcloud builds triggers create bitbucket-data-center` | `--[no-]require-approval` | REQUIRED FLAGS | Require manual approval for triggered builds. |
+| `gcloud builds triggers create bitbucket-data-center` | `--service-account=SERVICE_ACCOUNT` | REQUIRED FLAGS | The service account used for all user-controlled operations including UpdateBuildTrigger, RunBuildTrigger, CreateBuild, and CancelBuild. |
+| `gcloud builds triggers create bitbucket-data-center` | `--substitutions=[KEY=VALUE,...]` | REQUIRED FLAGS | Parameters to be substituted in the build specification. |
+| `gcloud builds triggers create bitbucket-data-center` | `--branch-pattern=REGEX` | REQUIRED FLAGS | A regular expression specifying which git branches to match. |
+| `gcloud builds triggers create bitbucket-data-center` | `--tag-pattern=REGEX` | REQUIRED FLAGS | A regular expression specifying which git tags to match. |
+| `gcloud builds triggers create bitbucket-data-center` | `--pull-request-pattern=REGEX` | REQUIRED FLAGS | Regular expression specifying which base git branch to match for pull request events. |
+| `gcloud builds triggers create bitbucket-data-center` | `--comment-control=COMMENT_CONTROL` | REQUIRED FLAGS | Require a repository collaborator or owner to comment '/gcbrun' on a pull request before running the build. Default: "COMMENTS\_ENABLED". |
+| `gcloud builds triggers create bitbucket-data-center` | `--build-config=PATH` | REQUIRED FLAGS | Path to a YAML or JSON file containing the build configuration in the repository. |
+| `gcloud builds triggers create bitbucket-data-center` | `--inline-config=PATH` | REQUIRED FLAGS | Local path to a YAML or JSON file containing a build configuration. |
+| `gcloud builds triggers create bitbucket-data-center` | `--dockerfile=DOCKERFILE` | REQUIRED FLAGS | Path of Dockerfile to use for builds in the repository. |
+| `gcloud builds triggers create bitbucket-data-center` | `--dockerfile-image=DOCKERFILE_IMAGE` | REQUIRED FLAGS | Docker image name to build. |
+| `gcloud builds triggers create bitbucket-data-center` | `--dockerfile-dir=DOCKERFILE_DIR` | REQUIRED FLAGS | Location of the directory containing the Dockerfile in the repository. Default: "/". |
+| `gcloud builds triggers create bitbucketserver` | `--trigger-config=PATH` | REQUIRED FLAGS | Path to Build Trigger config file (JSON or YAML format). |
+| `gcloud builds triggers create bitbucketserver` | `--bitbucket-server-config-resource=BITBUCKET_SERVER_CONFIG_RESOURCE` | REQUIRED FLAGS | Bitbucket Server config resource name. |
+| `gcloud builds triggers create bitbucketserver` | `--project-key=PROJECT_KEY` | REQUIRED FLAGS | Bitbucket Server project key. |
+| `gcloud builds triggers create bitbucketserver` | `--repo-slug=REPO_SLUG` | REQUIRED FLAGS | Bitbucket Server repository slug. |
+| `gcloud builds triggers create bitbucketserver` | `--description=DESCRIPTION` | REQUIRED FLAGS | Build trigger description. |
+| `gcloud builds triggers create bitbucketserver` | `--ignored-files=[GLOB,...]` | REQUIRED FLAGS | Glob filter. |
+| `gcloud builds triggers create bitbucketserver` | `--included-files=[GLOB,...]` | REQUIRED FLAGS | Glob filter. |
+| `gcloud builds triggers create bitbucketserver` | `--name=NAME` | REQUIRED FLAGS | Build trigger name. |
+| `gcloud builds triggers create bitbucketserver` | `--region=REGION` | REQUIRED FLAGS | The region of the Cloud Build Service to use. |
+| `gcloud builds triggers create bitbucketserver` | `--[no-]require-approval` | REQUIRED FLAGS | Require manual approval for triggered builds. |
+| `gcloud builds triggers create bitbucketserver` | `--service-account=SERVICE_ACCOUNT` | REQUIRED FLAGS | The service account used for all user-controlled operations including UpdateBuildTrigger, RunBuildTrigger, CreateBuild, and CancelBuild. |
+| `gcloud builds triggers create bitbucketserver` | `--substitutions=[KEY=VALUE,...]` | REQUIRED FLAGS | Parameters to be substituted in the build specification. |
+| `gcloud builds triggers create bitbucketserver` | `--branch-pattern=REGEX` | REQUIRED FLAGS | A regular expression specifying which git branches to match. |
+| `gcloud builds triggers create bitbucketserver` | `--tag-pattern=REGEX` | REQUIRED FLAGS | A regular expression specifying which git tags to match. |
+| `gcloud builds triggers create bitbucketserver` | `--pull-request-pattern=REGEX` | REQUIRED FLAGS | Regular expression specifying which base git branch to match for pull request events. |
+| `gcloud builds triggers create bitbucketserver` | `--comment-control=COMMENT_CONTROL` | REQUIRED FLAGS | Require a repository collaborator or owner to comment '/gcbrun' on a pull request before running the build. Default: "COMMENTS\_ENABLED". |
+| `gcloud builds triggers create bitbucketserver` | `--build-config=PATH` | REQUIRED FLAGS | Path to a YAML or JSON file containing the build configuration in the repository. |
+| `gcloud builds triggers create bitbucketserver` | `--inline-config=PATH` | REQUIRED FLAGS | Local path to a YAML or JSON file containing a build configuration. |
+| `gcloud builds triggers create bitbucketserver` | `--dockerfile=DOCKERFILE` | REQUIRED FLAGS | Path of Dockerfile to use for builds in the repository. |
+| `gcloud builds triggers create bitbucketserver` | `--dockerfile-dir=DOCKERFILE_DIR` | REQUIRED FLAGS | Location of the directory containing the Dockerfile in the repository. Default: "/". |
+| `gcloud builds triggers create bitbucketserver` | `--dockerfile-image=DOCKERFILE_IMAGE` | REQUIRED FLAGS | Docker image name to build. |
+| `gcloud builds triggers create cloud-source-repositories` | `--trigger-config=PATH` | REQUIRED FLAGS | Path to Build Trigger config file (JSON or YAML format). |
+| `gcloud builds triggers create cloud-source-repositories` | `--repo=REPO` | REQUIRED FLAGS | ID of the repo or fully qualified identifier for the repo. |
+| `gcloud builds triggers create cloud-source-repositories` | `--description=DESCRIPTION` | REQUIRED FLAGS | Build trigger description. |
+| `gcloud builds triggers create cloud-source-repositories` | `--ignored-files=[GLOB,...]` | REQUIRED FLAGS | Glob filter. |
+| `gcloud builds triggers create cloud-source-repositories` | `--included-files=[GLOB,...]` | REQUIRED FLAGS | Glob filter. |
+| `gcloud builds triggers create cloud-source-repositories` | `--name=NAME` | REQUIRED FLAGS | Build trigger name. |
+| `gcloud builds triggers create cloud-source-repositories` | `--region=REGION` | REQUIRED FLAGS | The region of the Cloud Build Service to use. |
+| `gcloud builds triggers create cloud-source-repositories` | `--[no-]require-approval` | REQUIRED FLAGS | Require manual approval for triggered builds. |
+| `gcloud builds triggers create cloud-source-repositories` | `--service-account=SERVICE_ACCOUNT` | REQUIRED FLAGS | The service account used for all user-controlled operations including UpdateBuildTrigger, RunBuildTrigger, CreateBuild, and CancelBuild. |
+| `gcloud builds triggers create cloud-source-repositories` | `--substitutions=[KEY=VALUE,...]` | REQUIRED FLAGS | Parameters to be substituted in the build specification. |
+| `gcloud builds triggers create cloud-source-repositories` | `--branch-pattern=REGEX` | REQUIRED FLAGS | A regular expression specifying which git branches to match. |
+| `gcloud builds triggers create cloud-source-repositories` | `--tag-pattern=REGEX` | REQUIRED FLAGS | A regular expression specifying which git tags to match. |
+| `gcloud builds triggers create cloud-source-repositories` | `--build-config=PATH` | REQUIRED FLAGS | Path to a YAML or JSON file containing the build configuration in the repository. |
+| `gcloud builds triggers create cloud-source-repositories` | `--inline-config=PATH` | REQUIRED FLAGS | Local path to a YAML or JSON file containing a build configuration. |
+| `gcloud builds triggers create cloud-source-repositories` | `--dockerfile=DOCKERFILE` | REQUIRED FLAGS | Path of Dockerfile to use for builds in the repository. |
+| `gcloud builds triggers create cloud-source-repositories` | `--dockerfile-dir=DOCKERFILE_DIR` | REQUIRED FLAGS | Location of the directory containing the Dockerfile in the repository. Default: "/". |
+| `gcloud builds triggers create cloud-source-repositories` | `--dockerfile-image=DOCKERFILE_IMAGE` | REQUIRED FLAGS | Docker image name to build. |
+| `gcloud builds triggers create github` | `--trigger-config=PATH` | REQUIRED FLAGS | Path to Build Trigger config file (JSON or YAML format). |
+| `gcloud builds triggers create github` | `--description=DESCRIPTION` | REQUIRED FLAGS | Build trigger description. |
+| `gcloud builds triggers create github` | `--ignored-files=[GLOB,...]` | REQUIRED FLAGS | Glob filter. |
+| `gcloud builds triggers create github` | `--include-logs-with-status` | REQUIRED FLAGS | Build logs will be sent back to GitHub as part of the checkrun result. |
+| `gcloud builds triggers create github` | `--included-files=[GLOB,...]` | REQUIRED FLAGS | Glob filter. |
+| `gcloud builds triggers create github` | `--name=NAME` | REQUIRED FLAGS | Build trigger name. |
+| `gcloud builds triggers create github` | `--region=REGION` | REQUIRED FLAGS | The region of the Cloud Build Service to use. |
+| `gcloud builds triggers create github` | `--[no-]require-approval` | REQUIRED FLAGS | Require manual approval for triggered builds. |
+| `gcloud builds triggers create github` | `--service-account=SERVICE_ACCOUNT` | REQUIRED FLAGS | The service account used for all user-controlled operations including UpdateBuildTrigger, RunBuildTrigger, CreateBuild, and CancelBuild. |
+| `gcloud builds triggers create github` | `--substitutions=[KEY=VALUE,...]` | REQUIRED FLAGS | Parameters to be substituted in the build specification. |
+| `gcloud builds triggers create github` | `--branch-pattern=REGEX` | REQUIRED FLAGS | A regular expression specifying which git branches to match. |
+| `gcloud builds triggers create github` | `--tag-pattern=REGEX` | REQUIRED FLAGS | A regular expression specifying which git tags to match. |
+| `gcloud builds triggers create github` | `--pull-request-pattern=REGEX` | REQUIRED FLAGS | A regular expression specifying which base git branch to match for pull request events. |
+| `gcloud builds triggers create github` | `--comment-control=COMMENT_CONTROL` | REQUIRED FLAGS | Require a repository collaborator or owner to comment '/gcbrun' on a pull request before running the build. Default: "COMMENTS\_ENABLED". |
+| `gcloud builds triggers create github` | `--build-config=PATH` | REQUIRED FLAGS | Path to a YAML or JSON file containing the build configuration in the repository. |
+| `gcloud builds triggers create github` | `--inline-config=PATH` | REQUIRED FLAGS | Local path to a YAML or JSON file containing a build configuration. |
+| `gcloud builds triggers create github` | `--dockerfile=DOCKERFILE` | REQUIRED FLAGS | Path of Dockerfile to use for builds in the repository. |
+| `gcloud builds triggers create github` | `--dockerfile-dir=DOCKERFILE_DIR` | REQUIRED FLAGS | Location of the directory containing the Dockerfile in the repository. Default: "/". |
+| `gcloud builds triggers create github` | `--dockerfile-image=DOCKERFILE_IMAGE` | REQUIRED FLAGS | Docker image name to build. |
+| `gcloud builds triggers create github` | `--repository=REPOSITORY` | REQUIRED FLAGS | Repository resource (2nd gen) to use, in the format "projects/\*/locations/\*/connections/\*/repositories/". |
+| `gcloud builds triggers create github` | `--repo-name=REPO_NAME` | REQUIRED FLAGS | Name of the GitHub Repository (1st gen). |
+| `gcloud builds triggers create github` | `--repo-owner=REPO_OWNER` | REQUIRED FLAGS | Owner of the GitHub Repository (1st gen). |
+| `gcloud builds triggers create github` | `--enterprise-config=ENTERPRISE_CONFIG` | REQUIRED FLAGS | Resource name of the GitHub Enterprise config that should be applied to this installation. |
+| `gcloud builds triggers create gitlab` | `--trigger-config=PATH` | REQUIRED FLAGS | Path to Build Trigger config file (JSON or YAML format). |
+| `gcloud builds triggers create gitlab` | `--description=DESCRIPTION` | REQUIRED FLAGS | Build trigger description. |
+| `gcloud builds triggers create gitlab` | `--ignored-files=[GLOB,...]` | REQUIRED FLAGS | Glob filter. |
+| `gcloud builds triggers create gitlab` | `--included-files=[GLOB,...]` | REQUIRED FLAGS | Glob filter. |
+| `gcloud builds triggers create gitlab` | `--name=NAME` | REQUIRED FLAGS | Build trigger name. |
+| `gcloud builds triggers create gitlab` | `--region=REGION` | REQUIRED FLAGS | The region of the Cloud Build Service to use. |
+| `gcloud builds triggers create gitlab` | `--repository=REPOSITORY` | REQUIRED FLAGS | Repository resource (2nd gen) to use, in the format "projects/\*/locations/\*/connections/\*/repositories/". |
+| `gcloud builds triggers create gitlab` | `--[no-]require-approval` | REQUIRED FLAGS | Require manual approval for triggered builds. |
+| `gcloud builds triggers create gitlab` | `--service-account=SERVICE_ACCOUNT` | REQUIRED FLAGS | The service account used for all user-controlled operations including UpdateBuildTrigger, RunBuildTrigger, CreateBuild, and CancelBuild. |
+| `gcloud builds triggers create gitlab` | `--substitutions=[KEY=VALUE,...]` | REQUIRED FLAGS | Parameters to be substituted in the build specification. |
+| `gcloud builds triggers create gitlab` | `--branch-pattern=REGEX` | REQUIRED FLAGS | A regular expression specifying which git branches to match. |
+| `gcloud builds triggers create gitlab` | `--tag-pattern=REGEX` | REQUIRED FLAGS | A regular expression specifying which git tags to match. |
+| `gcloud builds triggers create gitlab` | `--pull-request-pattern=REGEX` | REQUIRED FLAGS | Regular expression specifying which base git branch to match for pull request events. |
+| `gcloud builds triggers create gitlab` | `--comment-control=COMMENT_CONTROL` | REQUIRED FLAGS | Require a repository collaborator or owner to comment '/gcbrun' on a pull request before running the build. Default: "COMMENTS\_ENABLED". |
+| `gcloud builds triggers create gitlab` | `--build-config=PATH` | REQUIRED FLAGS | Path to a YAML or JSON file containing the build configuration in the repository. |
+| `gcloud builds triggers create gitlab` | `--inline-config=PATH` | REQUIRED FLAGS | Local path to a YAML or JSON file containing a build configuration. |
+| `gcloud builds triggers create gitlab` | `--dockerfile=DOCKERFILE` | REQUIRED FLAGS | Path of Dockerfile to use for builds in the repository. |
+| `gcloud builds triggers create gitlab` | `--dockerfile-image=DOCKERFILE_IMAGE` | REQUIRED FLAGS | Docker image name to build. |
+| `gcloud builds triggers create gitlab` | `--dockerfile-dir=DOCKERFILE_DIR` | REQUIRED FLAGS | Location of the directory containing the Dockerfile in the repository. Default: "/". |
 
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `bitbucket-cloud` / `bitbucket-data-center` / `bitbucketserver` / `cloud-source-repositories` / `github` / `gitlab` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`BITBUCKET_SERVER_CONFIG_ID`, `CONNECTION_ID`, `REPOSITORY_ID`), also in their descriptions.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/builds/triggers/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
