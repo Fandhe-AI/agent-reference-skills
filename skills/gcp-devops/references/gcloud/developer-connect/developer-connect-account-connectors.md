@@ -628,7 +628,7 @@ gcloud developer-connect account-connectors list \
 
 ### gcloud developer-connect account-connectors update
 
-Adapted (not in the official docs): in this help text, the `gcloud developer-connect account-connectors update` example adds the arguments that the SYNOPSIS requires (`ACCOUNT_CONNECTOR`) and the target project (`--project=PROJECT_ID`); the `update` example is removed (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example is removed (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -994,14 +994,6 @@ NOTES
         $ gcloud beta developer-connect account-connectors update
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
-
-```bash
-gcloud developer-connect account-connectors update ACCOUNT_CONNECTOR_ID \
-    --location=us-central1 \
-    --project=PROJECT_ID
-```
-
 ### gcloud beta developer-connect account-connectors create
 
 ```text
@@ -1263,8 +1255,7 @@ SYNOPSIS
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`ACCOUNT_CONNECTOR_ID`), also in their descriptions.
-- Corrected from the official docs (examples that give only the command): the examples of `gcloud developer-connect account-connectors create` (added: `ACCOUNT_CONNECTOR`); `gcloud developer-connect account-connectors delete` (added: `ACCOUNT_CONNECTOR --location=LOCATION`); `gcloud developer-connect account-connectors describe` (added: `ACCOUNT_CONNECTOR --location=LOCATION`); `gcloud developer-connect account-connectors list` (added: `--location=LOCATION`); `gcloud developer-connect account-connectors update` (added: `ACCOUNT_CONNECTOR`) in `gcloud help` give only the command, without the arguments that the SYNOPSIS requires; the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
-- Incomplete example: the `gcloud developer-connect account-connectors update` example names no field to change, and its SYNOPSIS has no update flag that takes a single value to use as a placeholder; add the update flags for the fields to change (see the flags on this page).
+- Corrected from the official docs (examples that give only the command): the examples of `gcloud developer-connect account-connectors create` (added: `ACCOUNT_CONNECTOR`); `gcloud developer-connect account-connectors delete` (added: `ACCOUNT_CONNECTOR --location=LOCATION`); `gcloud developer-connect account-connectors describe` (added: `ACCOUNT_CONNECTOR --location=LOCATION`); `gcloud developer-connect account-connectors list` (added: `--location=LOCATION`) in `gcloud help` give only the command, without the arguments that the SYNOPSIS requires; the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
 - Removed from the official examples: the `gcloud developer-connect account-connectors update` example in `gcloud help` names no field to change, and its SYNOPSIS has no update flag that takes a single value to use as a placeholder; see the update flags on this page.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.

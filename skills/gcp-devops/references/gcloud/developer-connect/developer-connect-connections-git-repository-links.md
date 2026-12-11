@@ -304,7 +304,7 @@ NOTES
 
 ### gcloud developer-connect connections git-repository-links describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONNECTION_ID`, `GIT_REPOSITORY_LINK_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONNECTION_ID`, `GIT_REPOSITORY_LINK_ID`); the line that `gcloud help` wraps inside an argument is joined, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -323,7 +323,8 @@ EXAMPLES
     To get the details of a single git repository link GIT_REPOSITORY_LINK_ID
     in a conenction CONNECTION_ID in location us-central1 run:
 
-    $ gcloud developer-connect connections git-repository-links \        describe my-git-repository-link --connection=CONNECTION_ID \
+    $ gcloud developer-connect connections git-repository-links \
+        describe GIT_REPOSITORY_LINK_ID --connection=CONNECTION_ID \
         --location=us-central1-a \
         --project=PROJECT_ID
 
