@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/pubsub
 
 ## Signature / Usage
 
-Predefined roles of `pubsub` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `pubsub` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `pubsub.*` namespace). Roles can also include permissions of other services (for example `cloudkms.keyHandles.create` in `roles/pubsub.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Roles
 
@@ -37,18 +37,21 @@ Predefined roles of `pubsub` (role ID, description, included permissions) and, f
 
 #### Cloud Pub/Sub Service Agent (`roles/pubsub.serviceAgent`)
 
-- Grants Cloud Pub/Sub Service Account access to manage resources. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Grants Cloud Pub/Sub Service Account access to manage resources.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (10): `iam.serviceAccounts.get`, `iam.serviceAccounts.getAccessToken`, `iam.serviceAccounts.getOpenIdToken`, `iam.serviceAccounts.implicitDelegation`, `iam.serviceAccounts.list`, `iam.serviceAccounts.signBlob`, `iam.serviceAccounts.signJwt`, `resourcemanager.projects.get`, `resourcemanager.projects.list`, `serviceusage.services.use`
 
-### Example: grant a role
+### Example: inspect a role
 
-Generated example (not in the official docs) granting the first role on this page on a whole project (the role's lowest-level resource is Schema; granting it there instead limits the scope, but this example does not show that command):
+Generated example (not in the official docs) describing the first role on this page; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud projects add-iam-policy-binding PROJECT_ID \
-  --member="user:EMAIL_ADDRESS" \
-  --role="roles/pubsub.admin"
+gcloud iam roles describe roles/pubsub.admin
 ```
+
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it on a lowest-level resource listed for that role (for `roles/pubsub.admin`: Schema, Snapshot, Subscription, or Topic). To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+
+## Options / Props
 
 ### Permissions and the roles that contain them
 
