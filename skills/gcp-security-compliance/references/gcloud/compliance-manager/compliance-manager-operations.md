@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compliance-manager operations cancel
 
-Adapted (not in the official docs): in this help text, the `gcloud compliance-manager operations cancel` example adds the arguments that the SYNOPSIS requires (`OPERATION --location=LOCATION --organization=ORGANIZATION`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `gcloud compliance-manager operations cancel` example adds the arguments that the SYNOPSIS requires (`OPERATION --location=LOCATION --organization=ORGANIZATION`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -27,7 +27,7 @@ DESCRIPTION
 EXAMPLES
     To cancel the operation, run:
 
-        $ gcloud compliance-manager operations cancel OPERATION --location=LOCATION --organization=ORGANIZATION
+        $ gcloud compliance-manager operations cancel OPERATION --location=LOCATION --organization=ORGANIZATION --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Operation resource - The name of the operation resource to be cancelled.
@@ -89,7 +89,7 @@ API REFERENCE
 
 ### gcloud compliance-manager operations delete
 
-Adapted (not in the official docs): in this help text, the `gcloud compliance-manager operations delete` example adds the arguments that the SYNOPSIS requires (`OPERATION --location=LOCATION --organization=ORGANIZATION`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `gcloud compliance-manager operations delete` example adds the arguments that the SYNOPSIS requires (`OPERATION --location=LOCATION --organization=ORGANIZATION`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -106,7 +106,7 @@ DESCRIPTION
 EXAMPLES
     To delete the operation, run:
 
-        $ gcloud compliance-manager operations delete OPERATION --location=LOCATION --organization=ORGANIZATION
+        $ gcloud compliance-manager operations delete OPERATION --location=LOCATION --organization=ORGANIZATION --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Operation resource - The name of the operation resource to be deleted. The
@@ -168,7 +168,7 @@ API REFERENCE
 
 ### gcloud compliance-manager operations describe
 
-Adapted (not in the official docs): in this help text, the `gcloud compliance-manager operations describe` example adds the arguments that the SYNOPSIS requires (`OPERATION --location=LOCATION --organization=ORGANIZATION`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `gcloud compliance-manager operations describe` example adds the arguments that the SYNOPSIS requires (`OPERATION --location=LOCATION --organization=ORGANIZATION`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -185,7 +185,7 @@ DESCRIPTION
 EXAMPLES
     To describe the operation, run:
 
-        $ gcloud compliance-manager operations describe OPERATION --location=LOCATION --organization=ORGANIZATION
+        $ gcloud compliance-manager operations describe OPERATION --location=LOCATION --organization=ORGANIZATION --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Operation resource - The name of the operation resource. The arguments in
@@ -247,7 +247,7 @@ API REFERENCE
 
 ### gcloud compliance-manager operations list
 
-Adapted (not in the official docs): in this help text, the `gcloud compliance-manager operations list` example adds the arguments that the SYNOPSIS requires (`--location=LOCATION --organization=ORGANIZATION`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `gcloud compliance-manager operations list` example adds the arguments that the SYNOPSIS requires (`--location=LOCATION --organization=ORGANIZATION`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -265,7 +265,7 @@ DESCRIPTION
 EXAMPLES
     To list all operations, run:
 
-        $ gcloud compliance-manager operations list --location=LOCATION --organization=ORGANIZATION
+        $ gcloud compliance-manager operations list --location=LOCATION --organization=ORGANIZATION --project=PROJECT_ID
 
 REQUIRED FLAGS
      Location resource - The name of the operation's parent resource. The
@@ -350,7 +350,7 @@ API REFERENCE
 
 ### gcloud compliance-manager operations wait
 
-Adapted (not in the official docs): in this help text, the `gcloud compliance-manager operations wait` example adds the arguments that the SYNOPSIS requires (`OPERATION --location=LOCATION --organization=ORGANIZATION`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `gcloud compliance-manager operations wait` example adds the arguments that the SYNOPSIS requires (`OPERATION --location=LOCATION --organization=ORGANIZATION`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -367,7 +367,7 @@ DESCRIPTION
 EXAMPLES
     To wait the operation, run:
 
-        $ gcloud compliance-manager operations wait OPERATION --location=LOCATION --organization=ORGANIZATION
+        $ gcloud compliance-manager operations wait OPERATION --location=LOCATION --organization=ORGANIZATION --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Operation resource - The name of the operation resource to wait on. The
@@ -454,7 +454,8 @@ API REFERENCE
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples that give only the command): the examples of `gcloud compliance-manager operations cancel` (added: `OPERATION --location=LOCATION --organization=ORGANIZATION`); `gcloud compliance-manager operations delete` (added: `OPERATION --location=LOCATION --organization=ORGANIZATION`); `gcloud compliance-manager operations describe` (added: `OPERATION --location=LOCATION --organization=ORGANIZATION`); `gcloud compliance-manager operations list` (added: `--location=LOCATION --organization=ORGANIZATION`); `gcloud compliance-manager operations wait` (added: `OPERATION --location=LOCATION --organization=ORGANIZATION`) in `gcloud help` give only the command, without the arguments that the SYNOPSIS requires; the examples here add them as the SYNOPSIS placeholders. The examples target an organization; to target a project, use `--project=PROJECT_ID` in place of `--organization=ORGANIZATION`, not together with it. Replace them with your values.
+- Corrected from the official docs (examples that give only the command): the examples of `gcloud compliance-manager operations cancel` (added: `OPERATION --location=LOCATION --organization=ORGANIZATION`); `gcloud compliance-manager operations delete` (added: `OPERATION --location=LOCATION --organization=ORGANIZATION`); `gcloud compliance-manager operations describe` (added: `OPERATION --location=LOCATION --organization=ORGANIZATION`); `gcloud compliance-manager operations list` (added: `--location=LOCATION --organization=ORGANIZATION`); `gcloud compliance-manager operations wait` (added: `OPERATION --location=LOCATION --organization=ORGANIZATION`) in `gcloud help` give only the command, without the arguments that the SYNOPSIS requires; the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
+- Incomplete example: the `cancel`, `delete`, `describe`, `list` and `wait` examples give only the command; gcloud 593.0.0 fails with "argument (OPERATION : --location=LOCATION --organization=ORGANIZATION): Must be specified." (`list`: "argument (--location : --organization): Must be specified."). Add the required arguments (see SYNOPSIS and FLAGS on this page).
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
