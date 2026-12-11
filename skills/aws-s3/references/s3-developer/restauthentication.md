@@ -20,15 +20,15 @@ source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTAuthentic
 
 **Example Authenticated Amazon S3 REST request**
 
-Adapted (not in the official docs): the `Host` header is `awsexamplebucket1.s3.us-west-1.amazonaws.com`.
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed; the `Host` header is `awsexamplebucket1.s3.us-west-1.amazonaws.com`.
 
 ```http
-1. GET /photos/puppy.jpg HTTP/1.1
-2. Host: awsexamplebucket1.s3.us-west-1.amazonaws.com
-3. Date: Tue, 27 Mar 2007 19:36:42 +0000
-4. 
-5. {{Authorization: AWS AKIAIOSFODNN7EXAMPLE:
-6. qgk2+6Sv9/oM7G3qLEjTH1a1l1g=}}
+GET /photos/puppy.jpg HTTP/1.1
+Host: awsexamplebucket1.s3.us-west-1.amazonaws.com
+Date: Tue, 27 Mar 2007 19:36:42 +0000
+
+{{Authorization: AWS AKIAIOSFODNN7EXAMPLE:
+qgk2+6Sv9/oM7G3qLEjTH1a1l1g=}}
 ```
 
 ### Using temporary security credentials
@@ -41,8 +41,10 @@ When you obtain temporary security credentials using the AWS Security Token Serv
 
 The Amazon S3 REST API uses the standard HTTP `Authorization` header to pass authentication information. (The name of the standard header is unfortunate because it carries authentication information, not authorization.) Under the Amazon S3 authentication scheme, the Authorization header has the following form:
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```
-1. Authorization: AWS {{AWSAccessKeyId}}:{{Signature}}
+Authorization: AWS {{AWSAccessKeyId}}:{{Signature}}
 ```
 
 Developers are issued an AWS access key ID and AWS secret access key when they register. For request authentication, the `AWSAccessKeyId` element identifies the access key ID that was used to compute the signature and, indirectly, the developer making the request.
@@ -51,23 +53,25 @@ The `Signature` element is the RFC 2104 HMAC-SHA1 of selected elements from the 
 
 Following is pseudogrammar that illustrates the construction of the `Authorization` request header. (In the example, `\n` means the Unicode code point `U+000A`, commonly called newline).
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```xml
- 1. Authorization = "AWS" + " " + AWSAccessKeyId + ":" + Signature;
- 2. 
- 3. Signature = Base64( HMAC-SHA1( UTF-8-Encoding-Of(YourSecretAccessKey), UTF-8-Encoding-Of( StringToSign ) ) );
- 4. 
- 5. StringToSign = HTTP-Verb + "\n" +
- 6. 	Content-MD5 + "\n" +
- 7. 	Content-Type + "\n" +
- 8. 	Date + "\n" +
- 9. 	CanonicalizedAmzHeaders +
-10. 	CanonicalizedResource;
-11. 
-12. CanonicalizedResource = [ "/" + Bucket ] +
-13. 	<HTTP-Request-URI, from the protocol name up to the query string> +
-14. 	[ subresource, if present. For example "?acl", "?location", or "?logging"];
-15. 
-16. CanonicalizedAmzHeaders = <described below>
+Authorization = "AWS" + " " + AWSAccessKeyId + ":" + Signature;
+
+Signature = Base64( HMAC-SHA1( UTF-8-Encoding-Of(YourSecretAccessKey), UTF-8-Encoding-Of( StringToSign ) ) );
+
+StringToSign = HTTP-Verb + "\n" +
+	Content-MD5 + "\n" +
+	Content-Type + "\n" +
+	Date + "\n" +
+	CanonicalizedAmzHeaders +
+	CanonicalizedResource;
+
+CanonicalizedResource = [ "/" + Bucket ] +
+	<HTTP-Request-URI, from the protocol name up to the query string> +
+	[ subresource, if present. For example "?acl", "?location", or "?logging"];
+
+CanonicalizedAmzHeaders = <described below>
 ```
 
  HMAC-SHA1 is an algorithm defined by [RFC 2104 - Keyed-Hashing for Message Authentication](http://www.ietf.org/rfc/rfc2104.txt). The algorithm takes as input two byte-strings, a key and a message. For Amazon S3 request authentication, use your AWS secret access key (`YourSecretAccessKey`) as the key, and the UTF-8 encoding of the `StringToSign` as the message. The output of HMAC-SHA1 is also a byte string, called the digest. The `Signature` request parameter is constructed by Base64 encoding this digest.
@@ -242,15 +246,17 @@ The query string request authentication method doesn't require any special HTTP 
 
 The query string request authentication method differs slightly from the ordinary method but only in the format of the `Signature` request parameter and the `StringToSign` element. Following is pseudo-grammar that illustrates the query string request authentication method.
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```
-1. Signature = URL-Encode( Base64( HMAC-SHA1( YourSecretAccessKey, UTF-8-Encoding-Of( StringToSign ) ) ) );
-2. 
-3. StringToSign = HTTP-VERB + "\n" +
-4.     Content-MD5 + "\n" +
-5.     Content-Type + "\n" +
-6.     Expires + "\n" +
-7.     CanonicalizedAmzHeaders +
-8.     CanonicalizedResource;
+Signature = URL-Encode( Base64( HMAC-SHA1( YourSecretAccessKey, UTF-8-Encoding-Of( StringToSign ) ) ) );
+
+StringToSign = HTTP-VERB + "\n" +
+    Content-MD5 + "\n" +
+    Content-Type + "\n" +
+    Expires + "\n" +
+    CanonicalizedAmzHeaders +
+    CanonicalizedResource;
 ```
 
 `YourSecretAccessKey` is the AWS secret access key ID that Amazon assigns to you when you sign up to be an Amazon Web Service developer. Notice how the `Signature` is URL-Encoded to make it suitable for placement in the query string. Note also that in `StringToSign`, the HTTP `Date` positional element has been replaced with `Expires`. The `CanonicalizedAmzHeaders` and `CanonicalizedResource` are the same.
@@ -268,6 +274,7 @@ For examples of Base64 encoding, refer to the Amazon S3 [Authentication examples
 
 <!-- markdownlint-configure-file { "MD037": false } -->
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTAuthentication.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTAuthentication.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
+- Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 4 code blocks; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - The source has spaces inside some emphasis markers (for example `** X **`); they are kept verbatim and markdownlint rule MD037 is disabled for this file.
 - The "Topics" link list of the source was omitted as a pure link list.
 - Signature Version 2 is being turned off (deprecated) in Amazon S3 and new implementations should use Signature Version 4; https://docs.aws.amazon.com/AmazonS3/latest/developerguide/specify-signature-version.html (retrieved 2026-12-02) states that "Signature Version 2 is being turned off (deprecated) in Amazon S3." This page documents the Signature Version 2 protocol as the source does.

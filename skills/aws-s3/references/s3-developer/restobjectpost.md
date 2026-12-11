@@ -149,60 +149,60 @@ This implementation of the operation does not return special errors. For general
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-post-example.html
 
-Adapted (not in the official docs): the source's sample request (`POST /Neo` with `Content-Type: text/plain`) is not a valid `multipart/form-data` POST form request, so the HTML form of the Signature Version 4 POST example is shown instead.
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed; the source's sample request (`POST /Neo` with `Content-Type: text/plain`) is not a valid `multipart/form-data` POST form request, so the HTML form of the Signature Version 4 POST example is shown instead.
 
 ```xml
- 1. <html>
- 2.   <head>
- 3.     
- 4.     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
- 5.     
- 6.   </head>
- 7.   <body>
- 8. 
- 9.   <form action="http://sigv4examplebucket.s3.amazonaws.com/" method="post" enctype="multipart/form-data">
-10.     Key to upload: 
-11.     <input type="input"  name="key" value="user/user1/${filename}" /><br />
-12.     <input type="hidden" name="acl" value="public-read" />
-13.     <input type="hidden" name="success_action_redirect" value="http://sigv4examplebucket.s3.amazonaws.com/successful_upload.html" />
-14.     Content-Type: 
-15.     <input type="input"  name="Content-Type" value="image/jpeg" /><br />
-16.     <input type="hidden" name="x-amz-meta-uuid" value="14365123651274" /> 
-17.     <input type="hidden" name="x-amz-server-side-encryption" value="AES256" /> 
-18.     <input type="text"   name="X-Amz-Credential" value="AKIAIOSFODNN7EXAMPLE/20151229/us-east-1/s3/aws4_request" />
-19.     <input type="text"   name="X-Amz-Algorithm" value="AWS4-HMAC-SHA256" />
-20.     <input type="text"   name="X-Amz-Date" value="20151229T000000Z" />
-21. 
-22.     Tags for File: 
-23.     <input type="input"  name="x-amz-meta-tag" value="" /><br />
-24.     <input type="hidden" name="Policy" value='{{<Base64-encoded policy string>}}' />
-25.     <input type="hidden" name="X-Amz-Signature" value="{{<signature-value>}}" />
-26.     File: 
-27.     <input type="file"   name="file" /> <br />
-28.     <!-- The elements after this will be ignored -->
-29.     <input type="submit" name="submit" value="Upload to Amazon S3" />
-30.   </form>
-31.   
-32. </html>
+<html>
+  <head>
+    
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    
+  </head>
+  <body>
+
+  <form action="http://sigv4examplebucket.s3.amazonaws.com/" method="post" enctype="multipart/form-data">
+    Key to upload: 
+    <input type="input"  name="key" value="user/user1/${filename}" /><br />
+    <input type="hidden" name="acl" value="public-read" />
+    <input type="hidden" name="success_action_redirect" value="http://sigv4examplebucket.s3.amazonaws.com/successful_upload.html" />
+    Content-Type: 
+    <input type="input"  name="Content-Type" value="image/jpeg" /><br />
+    <input type="hidden" name="x-amz-meta-uuid" value="14365123651274" /> 
+    <input type="hidden" name="x-amz-server-side-encryption" value="AES256" /> 
+    <input type="text"   name="X-Amz-Credential" value="AKIAIOSFODNN7EXAMPLE/20151229/us-east-1/s3/aws4_request" />
+    <input type="text"   name="X-Amz-Algorithm" value="AWS4-HMAC-SHA256" />
+    <input type="text"   name="X-Amz-Date" value="20151229T000000Z" />
+
+    Tags for File: 
+    <input type="input"  name="x-amz-meta-tag" value="" /><br />
+    <input type="hidden" name="Policy" value='{{<Base64-encoded policy string>}}' />
+    <input type="hidden" name="X-Amz-Signature" value="{{<signature-value>}}" />
+    File: 
+    <input type="file"   name="file" /> <br />
+    <!-- The elements after this will be ignored -->
+    <input type="submit" name="submit" value="Upload to Amazon S3" />
+  </form>
+  
+</html>
 ```
 
 #### Sample Response with Versioning Suspended
 
 The following is a sample response when bucket versioning is suspended:
 
-Adapted (not in the official docs): `x-amz-version-id: default` was changed to `x-amz-version-id: null`, the version ID of an object written while versioning is suspended, to match the surrounding text; the block is otherwise unchanged.
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed; `x-amz-version-id: default` was changed to `x-amz-version-id: null`, the version ID of an object written while versioning is suspended, to match the surrounding text; the block is otherwise unchanged.
 
 ```http
- 1. HTTP/1.1 100 Continue
- 2. HTTP/1.1 200 OK
- 3. x-amz-id-2: LriYPLdmOdAiIfgSm/F1YsViT1LW94/xUQxMsF7xiEb1a0wiIOIxl+zbwZ163pt7
- 4. x-amz-request-id: 0A49CE4060975EAC
- 5. x-amz-version-id: null
- 6. Date: Wed, 12 Oct 2009 17:50:00 GMT
- 7. ETag: "1b2cf535f27731c974343645a3985328"
- 8. Content-Length: 0
- 9. Connection: close
-10. Server: AmazonS3
+HTTP/1.1 100 Continue
+HTTP/1.1 200 OK
+x-amz-id-2: LriYPLdmOdAiIfgSm/F1YsViT1LW94/xUQxMsF7xiEb1a0wiIOIxl+zbwZ163pt7
+x-amz-request-id: 0A49CE4060975EAC
+x-amz-version-id: null
+Date: Wed, 12 Oct 2009 17:50:00 GMT
+ETag: "1b2cf535f27731c974343645a3985328"
+Content-Length: 0
+Connection: close
+Server: AmazonS3
 ```
 
 In this response, the version ID is `null`.
@@ -211,17 +211,19 @@ In this response, the version ID is `null`.
 
 The following is a sample response when bucket versioning is enabled.
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```http
- 1. HTTP/1.1 100 Continue
- 2. HTTP/1.1 200 OK
- 3. x-amz-id-2: LriYPLdmOdAiIfgSm/F1YsViT1LW94/xUQxMsF7xiEb1a0wiIOIxl+zbwZ163pt7
- 4. x-amz-request-id: 0A49CE4060975EAC
- 5. x-amz-version-id: 43jfkodU8493jnFJD9fjj3HHNVfdsQUIFDNsidf038jfdsjGFDSIRp
- 6. Date: Wed, 01 Mar  2006 12:00:00 GMT
- 7. ETag: "828ef3fdfa96f00ad9f27c383fc9ac7f"
- 8. Content-Length: 0
- 9. Connection: close
-10. Server: AmazonS3
+HTTP/1.1 100 Continue
+HTTP/1.1 200 OK
+x-amz-id-2: LriYPLdmOdAiIfgSm/F1YsViT1LW94/xUQxMsF7xiEb1a0wiIOIxl+zbwZ163pt7
+x-amz-request-id: 0A49CE4060975EAC
+x-amz-version-id: 43jfkodU8493jnFJD9fjj3HHNVfdsQUIFDNsidf038jfdsjGFDSIRp
+Date: Wed, 01 Mar  2006 12:00:00 GMT
+ETag: "828ef3fdfa96f00ad9f27c383fc9ac7f"
+Content-Length: 0
+Connection: close
+Server: AmazonS3
 ```
 
 ### Versioning
@@ -238,6 +240,7 @@ Amazon S3 is a distributed system. If you enable versioning for a bucket and Ama
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTObjectPOST.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTObjectPOST.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/postVersions.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/postVersions.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15): merged as "Versioning" (decision 2026-12-02).
+- Adapted (not in the official docs): the Markdown twins of the source and of the page that the snippet is taken from put display line numbers (`1.`, `2.`, ...) at the start of every line of 3 code blocks; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - The sentence "To see sample requests that use versioning, see Sample Request." of the merged "Versioning" page was omitted; the sample requests and responses are on this page.
 - The "Related Resources" link list (CopyObject, POST Object, GetObject) of the source page was omitted as a pure link list.
 - Adapted (not in the official docs): the source's "Sample Request" (`POST /Neo HTTP/1.1` with `Content-Type: text/plain`) was replaced by the Signature Version 4 HTML form (`multipart/form-data`) from the related page "Example: Browser-Based Upload using HTTP POST (Using AWS Signature Version 4)" (retrieved 2026-12-02).

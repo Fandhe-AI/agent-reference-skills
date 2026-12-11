@@ -24,20 +24,24 @@ The form and policy must be UTF-8 encoded. You can apply UTF-8 encoding to the f
 
 The following is an example of UTF-8 encoding in the HTML heading:
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```xml
-1. <html>
-2.   <head>
-3.     ...
-4.     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-5.     ...
-6.   </head>
-7.   <body>
+<html>
+  <head>
+    ...
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    ...
+  </head>
+  <body>
 ```
 
 The following is an example of UTF-8 encoding in a request header:
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```http
-1. Content-Type: text/html; charset=UTF-8
+Content-Type: text/html; charset=UTF-8
 ```
 
 ### HTML form declaration
@@ -56,10 +60,12 @@ The enclosure type (enctype) must be specified and must be set to multipart/form
 **Example**
 The following example is a form declaration for the bucket "awsexamplebucket1".
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```xml
-1. <form action="https://awsexamplebucket1.s3.us-west-1.amazonaws.com/" method="post"
-2. 
-3. enctype="multipart/form-data">
+<form action="https://awsexamplebucket1.s3.us-west-1.amazonaws.com/" method="post"
+
+enctype="multipart/form-data">
 ```
 
 ### HTML form fields
@@ -175,6 +181,7 @@ If your bucket was created using <CreateBucketConfiguration>, your end users mig
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/HTTPPOSTForms.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/HTTPPOSTForms.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
+- Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 3 code blocks; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - The "Topics" link list of the source was omitted as a pure link list.
 - Signature Version 2 is being turned off (deprecated) in Amazon S3 and new implementations should use Signature Version 4; https://docs.aws.amazon.com/AmazonS3/latest/developerguide/specify-signature-version.html (retrieved 2026-12-02) states that "Signature Version 2 is being turned off (deprecated) in Amazon S3." This page documents the Signature Version 2 protocol as the source does.
 - The examples intentionally make the uploaded object publicly readable (`public-read` ACL), so anyone can read it; in production keep the object private and grant access with narrower permissions.

@@ -12,20 +12,24 @@ This section describes how to create HTML forms. For a working example of browse
 
 The form and policy must be UTF-8 encoded. You can apply UTF-8 encoding to the form by specifying `charset=UTF-8` in the `content` attribute. The following is an example of UTF-8 encoding in the HTML heading.
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```xml
-1. <html>
-2.   <head>
-3.     ...
-4.     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-5.     ...
-6.   </head>
-7.   <body>
+<html>
+  <head>
+    ...
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    ...
+  </head>
+  <body>
 ```
 
 Following is an example of UTF-8 encoding in a request header.
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```http
-1. Content-Type: text/html; charset=UTF-8
+Content-Type: text/html; charset=UTF-8
 ```
 
 > [!NOTE]
@@ -43,12 +47,12 @@ The HTML form declaration has the following three attributes:
 
 This is a form declaration for the bucket `examplebucket`.
 
-Adapted (not in the official docs): the form `action` uses `https://` instead of `http://`.
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed; the form `action` uses `https://` instead of `http://`.
 
 ```xml
-1. <form action="https://examplebucket.s3.amazonaws.com/" method="post"
-2. 
-3. enctype="multipart/form-data">
+<form action="https://examplebucket.s3.amazonaws.com/" method="post"
+
+enctype="multipart/form-data">
 ```
 
 ### HTML Form Fields
@@ -84,6 +88,7 @@ Now that you know how to create forms, next you can create a security policy tha
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-HTTPPOSTForms.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-HTTPPOSTForms.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
+- Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 3 code blocks; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - The "Topics" link list of the source was omitted as a pure link list.
 - The `acl` form field in the source (including the `public-read` value) makes the uploaded object publicly readable, so anyone can read it; in production keep the object private and grant access with narrower permissions.
 - Adapted (not in the official docs): the source says "http://examplebucket.s3.amazonaws.com/"; changed to `https://` in the `action` description and the form declaration so that the upload and its signed form fields are not sent in clear text.

@@ -80,14 +80,16 @@ If your bucket has a lifecycle configuration with a rule that includes an expira
 
 #### Syntax
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```http
-1. POST /{{ObjectName}}?restore&versionId={{VersionID}} HTTP/1.1
-2. Host: {{BucketName}}.s3.amazonaws.com
-3. Date: {{date}}
-4. Authorization: {{authorization string}} (see Authenticating Requests (AWS Signature Version 4))
-5. Content-MD5: {{MD5}}
-6. 
-7.  {{request body }}
+POST /{{ObjectName}}?restore&versionId={{VersionID}} HTTP/1.1
+Host: {{BucketName}}.s3.amazonaws.com
+Date: {{date}}
+Authorization: {{authorization string}} (see Authenticating Requests (AWS Signature Version 4))
+Content-MD5: {{MD5}}
+
+ {{request body }}
 ```
 
 > [!NOTE]
@@ -233,19 +235,21 @@ This operation does not return response elements.
 
 The following restore request restores a copy of the `photo1.jpg` object from Amazon Glacier for a period of two days using the expedited retrieval option.
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```http
- 1. POST /photo1.jpg?restore HTTP/1.1
- 2. Host: examplebucket.s3.amazonaws.com
- 3. Date: Mon, 22 Oct 2012 01:49:52 GMT
- 4. Authorization: {{authorization string}}
- 5. Content-Length: {{content length}}
- 6. 
- 7. <RestoreRequest>
- 8.   <Days>2</Days>
- 9.   <GlacierJobParameters>
-10.     <Tier>Expedited</Tier>
-11.   </GlacierJobParameters>
-12. </RestoreRequest>
+POST /photo1.jpg?restore HTTP/1.1
+Host: examplebucket.s3.amazonaws.com
+Date: Mon, 22 Oct 2012 01:49:52 GMT
+Authorization: {{authorization string}}
+Content-Length: {{content length}}
+
+<RestoreRequest>
+  <Days>2</Days>
+  <GlacierJobParameters>
+    <Tier>Expedited</Tier>
+  </GlacierJobParameters>
+</RestoreRequest>
 ```
 
 If the `examplebucket` does not have a restored copy of the object, Amazon S3 returns the following `202 Accepted` response.
@@ -269,6 +273,7 @@ If a copy of the object is already restored, Amazon S3 returns a `200 OK` respon
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTObjectPOSTrestore.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTObjectPOSTrestore.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
+- Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 2 code blocks; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - The source does not say so, but the "List of SELECT Object Content Error Codes" section of https://docs.aws.amazon.com/AmazonS3/latest/developerguide/ErrorResponses.html (retrieved 2026-12-02) states that "Amazon S3 Select is no longer available to new customers. Existing customers of Amazon S3 Select can continue to use the feature as usual."
 - Omitted: the request body for a select query and the sentence that introduces it, because the block has a mismatched tag (`<DisplayNmae>` closed by `</DisplayName>`), an unclosed `<KMSContext>`, and `Grantee` / `Permission` placed directly under `AccessControlList`, while the API reference defines `Grant` as the container of `Grantee` and `Permission` (https://docs.aws.amazon.com/AmazonS3/latest/API/API_Grant.html, retrieved 2026-12-10).
 - Omitted: the table of the `Grantee` container element, because it lists `Permission` as a child of `Grantee` and `Type` as optional, while the API reference defines `Permission` in `Grant` (https://docs.aws.amazon.com/AmazonS3/latest/API/API_Grant.html) and `Type` of `Grantee` as "Required: Yes" (https://docs.aws.amazon.com/AmazonS3/latest/API/API_Grantee.html), both retrieved 2026-12-10.

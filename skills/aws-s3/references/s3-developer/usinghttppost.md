@@ -27,19 +27,22 @@ The following figure shows an upload using Amazon S3 POST.
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/developerguide/HTTPPOSTForms.html
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```xml
-1. <html>
-2.   <head>
-3.     ...
-4.     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-5.     ...
-6.   </head>
-7.   <body>
+<html>
+  <head>
+    ...
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    ...
+  </head>
+  <body>
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/UsingHTTPPOST.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/UsingHTTPPOST.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
+- Adapted (not in the official docs): the Markdown twin of the page that the snippet is taken from puts display line numbers (`1.`, `2.`, ...) at the start of every line of 1 code block; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/developerguide/HTTPPOSTForms.html (retrieved 2026-12-02): the source page has no code, so a block from the related page "HTML forms (AWS signature version 2)" is borrowed.
 - The image "An upload using Amazon S3 POST" of the source is not reproduced.
 - Signature Version 2 is being turned off (deprecated) in Amazon S3 and new implementations should use Signature Version 4; https://docs.aws.amazon.com/AmazonS3/latest/developerguide/specify-signature-version.html (retrieved 2026-12-02) states that "Signature Version 2 is being turned off (deprecated) in Amazon S3." This page documents the Signature Version 2 protocol as the source does.

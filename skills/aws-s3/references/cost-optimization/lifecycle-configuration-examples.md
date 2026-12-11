@@ -232,28 +232,30 @@ In the following example, you want to maintain one year's worth of history, and 
 
 To save storage costs, you want to move noncurrent versions to S3 Glacier Flexible Retrieval 30 days after they become noncurrent (assuming that these noncurrent objects are cold data for which you don't need real-time access). In addition, you expect the frequency of access of the current versions to diminish 90 days after creation, so you might choose to move these objects to the S3 Standard-IA storage class.
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```xml
- 1. <LifecycleConfiguration>
- 2.     <Rule>
- 3.         <ID>sample-rule</ID>
- 4.         <Filter>
- 5.            <Prefix></Prefix>
- 6.         </Filter>
- 7.         <Status>Enabled</Status>
- 8.         <Transition>
- 9.            <Days>90</Days>
-10.            <StorageClass>STANDARD_IA</StorageClass>
-11.         </Transition>
-12.         <NoncurrentVersionTransition>      
-13.             <NoncurrentDays>30</NoncurrentDays>      
-14.             <StorageClass>GLACIER</StorageClass>   
-15.         </NoncurrentVersionTransition>    
-16.        <NoncurrentVersionExpiration>     
-17.             <NewerNoncurrentVersions>5</NewerNoncurrentVersions>
-18.             <NoncurrentDays>365</NoncurrentDays>    
-19.        </NoncurrentVersionExpiration> 
-20.     </Rule>
-21. </LifecycleConfiguration>
+<LifecycleConfiguration>
+    <Rule>
+        <ID>sample-rule</ID>
+        <Filter>
+           <Prefix></Prefix>
+        </Filter>
+        <Status>Enabled</Status>
+        <Transition>
+           <Days>90</Days>
+           <StorageClass>STANDARD_IA</StorageClass>
+        </Transition>
+        <NoncurrentVersionTransition>      
+            <NoncurrentDays>30</NoncurrentDays>      
+            <StorageClass>GLACIER</StorageClass>   
+        </NoncurrentVersionTransition>    
+       <NoncurrentVersionExpiration>     
+            <NewerNoncurrentVersions>5</NewerNoncurrentVersions>
+            <NoncurrentDays>365</NoncurrentDays>    
+       </NoncurrentVersionExpiration> 
+    </Rule>
+</LifecycleConfiguration>
 ```
 
 ### Removing expired object delete markers in a versioning-enabled bucket
@@ -462,6 +464,7 @@ x-amz-transition-default-minimum-object-size: varies_by_storage_class
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 1 code block; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - Caution: the Lifecycle configurations on this page include `Expiration`, `NoncurrentVersionExpiration`, `ExpiredObjectDeleteMarker` or `AbortIncompleteMultipartUpload` actions that delete (expire) the objects they match once applied to a bucket, and an empty or missing prefix matches every object in the bucket; applying a configuration with `put-bucket-lifecycle-configuration` replaces the bucket's existing Lifecycle configuration.
 - Corrected from the official docs: the source says "To do this, use the optional `x-amz-transition-object-size-minimum-default` header in a [PutBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycleConfiguration.html) request."; the "General considerations for transitions" page of the same guide (https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html, retrieved 2026-12-02) says "use the optional `x-amz-transition-default-minimum-object-size` header", and the Amazon S3 API Reference for PutBucketLifecycleConfiguration (https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycleConfiguration.html, retrieved 2026-12-02) names the header `x-amz-transition-default-minimum-object-size`, so the body uses that name.
 - Corrected from the official docs: the source says "The following example shows how to use the `x-amz-transition-object-size-minimum-default` header in a [PutBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycleConfiguration.html) request to apply the `varies_by_storage_class` default transition behavior to an S3 Lifecycle configuration."; the "General considerations for transitions" page of the same guide (https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html, retrieved 2026-12-02) says "use the optional `x-amz-transition-default-minimum-object-size` header", and the Amazon S3 API Reference for PutBucketLifecycleConfiguration (https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycleConfiguration.html, retrieved 2026-12-02) names the header `x-amz-transition-default-minimum-object-size`, so the body uses that name.

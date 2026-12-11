@@ -28,15 +28,17 @@ For more information about permissions, see [Managing Access Permissions to Your
 
 #### Syntax
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```http
-1. PUT /?lifecycle HTTP/1.1
-2. Host: {{bucketname}}.s3.amazonaws.com
-3. Content-Length: {{length}}
-4. Date: {{date}}
-5. Authorization: {{authorization string}} 
-6. Content-MD5: {{MD5}}
-7. 
-8. {{Lifecycle configuration in the request body}}
+PUT /?lifecycle HTTP/1.1
+Host: {{bucketname}}.s3.amazonaws.com
+Content-Length: {{length}}
+Date: {{date}}
+Authorization: {{authorization string}} 
+Content-MD5: {{MD5}}
+
+{{Lifecycle configuration in the request body}}
 ```
 
 For details about authorization strings, see [Authenticating Requests (AWS Signature Version 4)](https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sig-v4-authenticating-requests.html).
@@ -149,68 +151,74 @@ The following lifecycle configuration specifies two rules, each with one action.
 - The Transition action tells Amazon S3 to transition objects with the "documents/" prefix to the storage class 30 days after creation.
 - The Expiration action tells Amazon S3 to delete objects with the "logs/" prefix 365 days after creation.
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```xml
- 1. <LifecycleConfiguration>
- 2.   <Rule>
- 3.     <ID>id1</ID>
- 4.     <Prefix>documents/</Prefix>
- 5.     <Status>Enabled</Status>
- 6.     <Transition>
- 7.       <Days>30</Days>
- 8.       <StorageClass>GLACIER</StorageClass>
- 9.     </Transition>
-10.   </Rule>
-11.   <Rule>
-12.     <ID>id2</ID>
-13.     <Prefix>logs/</Prefix>
-14.     <Status>Enabled</Status>
-15.     <Expiration>
-16.       <Days>365</Days>
-17.     </Expiration>
-18.   </Rule>
-19. </LifecycleConfiguration>
+<LifecycleConfiguration>
+  <Rule>
+    <ID>id1</ID>
+    <Prefix>documents/</Prefix>
+    <Status>Enabled</Status>
+    <Transition>
+      <Days>30</Days>
+      <StorageClass>GLACIER</StorageClass>
+    </Transition>
+  </Rule>
+  <Rule>
+    <ID>id2</ID>
+    <Prefix>logs/</Prefix>
+    <Status>Enabled</Status>
+    <Expiration>
+      <Days>365</Days>
+    </Expiration>
+  </Rule>
+</LifecycleConfiguration>
 ```
 
 The following is a sample `PUT /?lifecycle` request that adds the preceding lifecycle configuration to the `examplebucket` bucket.
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```http
- 1. PUT /?lifecycle HTTP/1.1
- 2. Host: examplebucket.s3.amazonaws.com 
- 3. x-amz-date: Wed, 14 May 2014 02:11:21 GMT
- 4. Content-MD5: q6yJDlIkcBaGGfb3QLY69A==
- 5. Authorization: {{authorization string}}
- 6. Content-Length: 415
- 7. 
- 8. <LifecycleConfiguration>
- 9.   <Rule>
-10.     <ID>id1</ID>
-11.     <Prefix>documents/</Prefix>
-12.     <Status>Enabled</Status>
-13.     <Transition>
-14.       <Days>30</Days>
-15.       <StorageClass>GLACIER</StorageClass>
-16.     </Transition>
-17.   </Rule>
-18.   <Rule>
-19.     <ID>id2</ID>
-20.     <Prefix>logs/</Prefix>
-21.     <Status>Enabled</Status>
-22.     <Expiration>
-23.       <Days>365</Days>
-24.     </Expiration>
-25.   </Rule>
-26. </LifecycleConfiguration>
+PUT /?lifecycle HTTP/1.1
+Host: examplebucket.s3.amazonaws.com 
+x-amz-date: Wed, 14 May 2014 02:11:21 GMT
+Content-MD5: q6yJDlIkcBaGGfb3QLY69A==
+Authorization: {{authorization string}}
+Content-Length: 415
+
+<LifecycleConfiguration>
+  <Rule>
+    <ID>id1</ID>
+    <Prefix>documents/</Prefix>
+    <Status>Enabled</Status>
+    <Transition>
+      <Days>30</Days>
+      <StorageClass>GLACIER</StorageClass>
+    </Transition>
+  </Rule>
+  <Rule>
+    <ID>id2</ID>
+    <Prefix>logs/</Prefix>
+    <Status>Enabled</Status>
+    <Expiration>
+      <Days>365</Days>
+    </Expiration>
+  </Rule>
+</LifecycleConfiguration>
 ```
 
 The following is a sample response.
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```http
-1. HTTP/1.1 200 OK
-2. x-amz-id-2: r+qR7+nhXtJDDIJ0JJYcd+1j5nM/rUFiiiZ/fNbDOsd3JUE8NWMLNHXmvPfwMpdc
-3. x-amz-request-id: 9E26D08072A8EF9E
-4. Date: Wed, 14 May 2014 02:11:22 GMT
-5. Content-Length: 0
-6. Server: AmazonS3
+HTTP/1.1 200 OK
+x-amz-id-2: r+qR7+nhXtJDDIJ0JJYcd+1j5nM/rUFiiiZ/fNbDOsd3JUE8NWMLNHXmvPfwMpdc
+x-amz-request-id: 9E26D08072A8EF9E
+Date: Wed, 14 May 2014 02:11:22 GMT
+Content-Length: 0
+Server: AmazonS3
 ```
 
 #### Example 2: Add Lifecycle Configuration to a Versioning-enabled Bucket
@@ -219,28 +227,28 @@ The following lifecycle configuration specifies two rules, each with one action 
 - The `NoncurrentVersionExpiration` action tells Amazon S3 to expire noncurrent versions of objects with the "logs/" prefix 100 days after the objects become noncurrent.
 - The `NoncurrentVersionTransition` action tells Amazon S3 to transition noncurrent versions of objects with the "documents/" prefix to the storage class 30 days after they become noncurrent.
 
-Adapted (not in the official docs): the root element is `LifecycleConfiguration`.
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed; the root element is `LifecycleConfiguration`.
 
 ```xml
- 1. <LifecycleConfiguration>
- 2.   <Rule>
- 3.     <ID>DeleteAfterBecomingNonCurrent</ID>
- 4.     <Prefix>logs/</Prefix>
- 5.     <Status>Enabled</Status>
- 6.     <NoncurrentVersionExpiration>
- 7.       <NoncurrentDays>100</NoncurrentDays>
- 8.     </NoncurrentVersionExpiration>
- 9.   </Rule>
-10.   <Rule>
-11.     <ID>TransitionAfterBecomingNonCurrent</ID>
-12.     <Prefix>documents/</Prefix>
-13.     <Status>Enabled</Status>
-14.     <NoncurrentVersionTransition>
-15.       <NoncurrentDays>30</NoncurrentDays>
-16.       <StorageClass>GLACIER</StorageClass>
-17.     </NoncurrentVersionTransition>
-18.   </Rule>
-19. </LifecycleConfiguration>
+<LifecycleConfiguration>
+  <Rule>
+    <ID>DeleteAfterBecomingNonCurrent</ID>
+    <Prefix>logs/</Prefix>
+    <Status>Enabled</Status>
+    <NoncurrentVersionExpiration>
+      <NoncurrentDays>100</NoncurrentDays>
+    </NoncurrentVersionExpiration>
+  </Rule>
+  <Rule>
+    <ID>TransitionAfterBecomingNonCurrent</ID>
+    <Prefix>documents/</Prefix>
+    <Status>Enabled</Status>
+    <NoncurrentVersionTransition>
+      <NoncurrentDays>30</NoncurrentDays>
+      <StorageClass>GLACIER</StorageClass>
+    </NoncurrentVersionTransition>
+  </Rule>
+</LifecycleConfiguration>
 ```
 
 #### Additional Examples
@@ -257,6 +265,7 @@ For more examples of transitioning objects to storage classes such as STANDARD\_
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/v1-rel-RESTBucketPUTlifecycle.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/v1-rel-RESTBucketPUTlifecycle.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
+- Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 5 code blocks; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - Deprecated API: the source states "This version has been deprecated. Existing lifecycle configurations will work. For new lifecycle configurations, use the updated API." and points to `PutBucketLifecycleConfiguration`.
 - Corrected from the official docs: Example 2 spells the root element `LifeCycleConfiguration`; Example 1 on the same page (https://docs.aws.amazon.com/AmazonS3/latest/developerguide/v1-rel-RESTBucketPUTlifecycle.html, retrieved 2026-12-02) and the request syntax use `LifecycleConfiguration`.
 - Omitted: the sample `PUT /?lifecycle` request of Example 2, its introduction and its sample response, because the request body sets `NoncurrentDays` to 1 and 0 while the configuration and its description use 100 and 30 days; a corrected request would need `Content-MD5` and `Content-Length` values that the source does not give.

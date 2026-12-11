@@ -38,8 +38,10 @@ For detailed information about REST authentication, see [Signing and authenticat
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTAuthentication.html
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```
-1. Authorization: AWS {{AWSAccessKeyId}}:{{Signature}}
+Authorization: AWS {{AWSAccessKeyId}}:{{Signature}}
 ```
 
 ### Appendix: Authenticating requests (AWS signature version 2)
@@ -54,6 +56,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RE
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/S3_Authentication2.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/S3_Authentication2.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
+- Adapted (not in the official docs): the Markdown twin of the page that the snippet is taken from puts display line numbers (`1.`, `2.`, ...) at the start of every line of 1 code block; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTAuthentication.html (retrieved 2026-12-02): the source page has no code, so a block from the related page "Signing and authenticating REST requests (AWS signature version 2)" is borrowed.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/Appendix-Sigv2.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/Appendix-Sigv2.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15): merged as "Appendix: Authenticating requests (AWS signature version 2)" (decision 2026-12-02).
 - The image "General steps you perform for authenticating requests to Amazon S3" of the source is not reproduced.

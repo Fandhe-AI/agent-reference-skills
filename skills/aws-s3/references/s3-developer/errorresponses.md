@@ -19,14 +19,16 @@ When an error occurs, the header information contains the following:
 
 The body of the response also contains information about the error. The following sample error response shows the structure of response elements common to all REST error responses.
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```xml
-1. <?xml version="1.0" encoding="UTF-8"?>
-2. <Error>
-3.   <Code>NoSuchKey</Code>
-4.   <Message>The resource you requested does not exist</Message>
-5.   <Resource>/mybucket/myfoto.jpg</Resource> 
-6.   <RequestId>4442587FB7D0A2F9</RequestId>
-7. </Error>
+<?xml version="1.0" encoding="UTF-8"?>
+<Error>
+  <Code>NoSuchKey</Code>
+  <Message>The resource you requested does not exist</Message>
+  <Resource>/mybucket/myfoto.jpg</Resource> 
+  <RequestId>4442587FB7D0A2F9</RequestId>
+</Error>
 ```
 
 The following table explains the REST error response elements.
@@ -534,6 +536,7 @@ The following table contains special errors that Amazon S3 Tables operations mig
 
 <!-- markdownlint-configure-file { "MD037": false } -->
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/ErrorResponses.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/ErrorResponses.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
+- Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 1 code block; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - Corrected from the official docs: the source says "/AmazonS3/latest/userguide/ErrorCodeBilling.html) in the Amazon S3 User Guide. For more information about billing charges if your bucket is configured as a Requester Pays bucket, see [How Requester Pays charges work]( /AmazonS3/latest/userguide/RequesterPaysBuckets.html"; the two host-relative link targets of that note (`ErrorCodeBilling.html` and `RequesterPaysBuckets.html#ChargeDetails` under `/AmazonS3/latest/userguide/`) were changed to absolute URLs on https://docs.aws.amazon.com so that they resolve outside the docs site.
 - The source has spaces inside some emphasis markers (for example `** X **`); they are kept verbatim and markdownlint rule MD037 is disabled for this file.
 - The "Topics" link list of the source was omitted as a pure link list.

@@ -61,14 +61,14 @@ If you use the root user credentials of your AWS account, you have all the permi
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTAPI.html
 
-Adapted (not in the official docs): `x-amz-date` was changed from an HTTP-date to ISO 8601 basic format (`20160411T120000Z`), as `x-amz-date` requires; the block is otherwise unchanged.
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed; `x-amz-date` was changed from an HTTP-date to ISO 8601 basic format (`20160411T120000Z`), as `x-amz-date` requires; the block is otherwise unchanged.
 
 ```http
-1. DELETE /puppy.jpg HTTP/1.1
-2. Host: examplebucket.s3.us-west-2.amazonaws.com
-3. Date: Mon, 11 Apr 2016 12:00:00 GMT
-4. x-amz-date: 20160411T120000Z
-5. Authorization: {{authorization string}}
+DELETE /puppy.jpg HTTP/1.1
+Host: examplebucket.s3.us-west-2.amazonaws.com
+Date: Mon, 11 Apr 2016 12:00:00 GMT
+x-amz-date: 20160411T120000Z
+Authorization: {{authorization string}}
 ```
 
 ## Options / Props
@@ -96,6 +96,7 @@ Following is a table that lists related resources that you'll find useful as you
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/Welcome.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/Welcome.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RelatedResources.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RelatedResources.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15): merged as "Amazon S3 Resources" (decision 2026-12-02).
+- Adapted (not in the official docs): the Markdown twin of the page that the snippet is taken from puts display line numbers (`1.`, `2.`, ...) at the start of every line of 1 code block; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTAPI.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this guide is borrowed because the page recommends the SDKs and the AWS CLI over direct REST API calls, and the borrowed request shows what a direct REST API request looks like.
 - Adapted (not in the official docs): the source says "/service-authorization/latest/reference/list_amazons3.html"; changed to an absolute `https://docs.aws.amazon.com` URL because a root-relative link does not resolve outside docs.aws.amazon.com.
 - Distance line: Cloudflare R2 is covered by cloudflare-storage, Google Cloud Storage by gcp-storage, and Supabase Storage by supabase; this page covers the Amazon S3 REST API only.
