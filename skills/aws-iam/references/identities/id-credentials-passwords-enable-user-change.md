@@ -35,12 +35,12 @@ You can grant IAM users the permission to change their own passwords for signing
 #### AWS CLI
 
 Run the following command:
-- `[aws iam update-account-password-policy](https://docs.aws.amazon.com/cli/latest/reference/iam/update-account-password-policy.html)`
+- [`aws iam update-account-password-policy`](https://docs.aws.amazon.com/cli/latest/reference/iam/update-account-password-policy.html)
 
 #### API
 
 To update the account password policy, call the following operation:
-- `[UpdateAccountPasswordPolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateAccountPasswordPolicy.html)`
+- [`UpdateAccountPasswordPolicy`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateAccountPasswordPolicy.html)
 
 ### To allow selected IAM users to change their own passwords
 
@@ -95,6 +95,7 @@ For more information on managing credentials, see the following topics:
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_enable-user-change.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_enable-user-change.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Caution: the policy grants `iam:GetAccountPasswordPolicy` on `"Resource": "*"` and `iam:ChangePassword` only on the user's own ARN (`${aws:username}`); keep the ChangePassword resource scoped to the signed-in user.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

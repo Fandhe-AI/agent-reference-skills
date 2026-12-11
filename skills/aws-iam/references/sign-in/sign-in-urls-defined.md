@@ -15,7 +15,7 @@ Use one of the following URLs to access AWS depending on what kind of AWS user y
 
 If you need to access a project and sign in with a method you already have, like Google or GitHub, use the AWS account sign-in URL. You also need to use the AWS account sign-in URL if you want root user or IAM user access.
 
-The URL is the following: `[https://console.aws.amazon.com/](https://console.aws.amazon.com/)`
+The URL is the following: [`https://console.aws.amazon.com/`](https://console.aws.amazon.com/)
 
 ### AWS Settings
 
@@ -72,6 +72,7 @@ The URL for your AWS Builder ID profile is [https://profile.aws.amazon.com/](htt
 
 - Source: https://docs.aws.amazon.com/signin/latest/userguide/sign-in-urls-defined.html (Markdown twin https://docs.aws.amazon.com/signin/latest/userguide/sign-in-urls-defined.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10)
 - Figures referenced by the source page are not reproduced.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

@@ -140,10 +140,10 @@ To access a stream and process the stream records within, you must do the follow
 > No more than two processes at most should be reading from the same stream's shard at the same time. Having more than two readers per shard can result in throttling.
 
 The DynamoDB Streams API provides the following actions for use by application programs:
-- `[ListStreams](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_streams_ListStreams.html)` — Returns a list of stream descriptors for the current account and endpoint. You can optionally request just the stream descriptors for a particular table name.
-- `[DescribeStream](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_streams_DescribeStream.html)` — Returns information about a stream, including the current status of the stream, its Amazon Resource Name (ARN), the composition of its shards, and its corresponding DynamoDB table. You can optionally use the `ShardFilter` field to retrieve the existing child shard associated with the parent shard.
-- `[GetShardIterator](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_streams_GetShardIterator.html)` — Returns a *shard iterator*, which describes a location within a shard. You can request that the iterator provide access to the oldest point, the newest point, or a particular point in the stream.
-- `[GetRecords](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_streams_GetRecords.html)` — Returns the stream records from within a given shard. You must provide the shard iterator returned from a `GetShardIterator` request.
+- [`ListStreams`](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_streams_ListStreams.html) — Returns a list of stream descriptors for the current account and endpoint. You can optionally request just the stream descriptors for a particular table name.
+- [`DescribeStream`](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_streams_DescribeStream.html) — Returns information about a stream, including the current status of the stream, its Amazon Resource Name (ARN), the composition of its shards, and its corresponding DynamoDB table. You can optionally use the `ShardFilter` field to retrieve the existing child shard associated with the parent shard.
+- [`GetShardIterator`](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_streams_GetShardIterator.html) — Returns a *shard iterator*, which describes a location within a shard. You can request that the iterator provide access to the oldest point, the newest point, or a particular point in the stream.
+- [`GetRecords`](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_streams_GetRecords.html) — Returns the stream records from within a given shard. You must provide the shard iterator returned from a `GetShardIterator` request.
 
 For complete descriptions of these API operations, including example requests and responses, see the [Amazon DynamoDB Streams API Reference](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Operations_Amazon_DynamoDB_Streams.html).
 
@@ -237,6 +237,7 @@ Amazon Managed Service for Apache Flink helps you to quickly build end-to-end st
 - Caution: the DynamoDB Streams Kinesis Adapter version differs between the pages of this skill: the Maven and Gradle dependency of streams-kcladapter-walkthrough-completeprogram.md uses `dynamodb-streams-kinesis-adapter` 2.1.0, streams-migrating-kcl.md says that KCL 3.5.x\+ is supported with adapter version 2.4.x\+, and the timestamp section of streams.md requires adapter version 2.5.0 or later; use the adapter version that matches the KCL version and the feature that you need.
 - Omitted: the images and the videos (image links) of the source page; the text that introduces them is kept.
 - Omitted: the "Topics" link list of the source page; the category README lists the pages.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 
