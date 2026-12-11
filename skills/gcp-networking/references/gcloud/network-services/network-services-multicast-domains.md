@@ -393,7 +393,7 @@ NOTES
 
 ### gcloud network-services multicast-domains update
 
-Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires (`MULTICAST_DOMAIN --location=LOCATION`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires (`MULTICAST_DOMAIN_ID --location=LOCATION`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -474,11 +474,11 @@ FLAGS
 
           For example, to remove all labels:
 
-              $ gcloud network-services multicast-domains update MULTICAST_DOMAIN --location=LOCATION --clear-labels
+              $ gcloud network-services multicast-domains update MULTICAST_DOMAIN_ID --location=LOCATION --clear-labels
 
           To remove all existing labels and create two new labels, foo and baz:
 
-              $ gcloud network-services multicast-domains update MULTICAST_DOMAIN --location=LOCATION --clear-labels \
+              $ gcloud network-services multicast-domains update MULTICAST_DOMAIN_ID --location=LOCATION --clear-labels \
                 --update-labels foo=bar,baz=qux
 
        --remove-labels=[KEY,...]
@@ -644,12 +644,46 @@ SYNOPSIS
         [--clear-labels | --remove-labels=[KEY,...]] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud network-services multicast-domains create` | `MULTICAST_DOMAIN` | POSITIONAL ARGUMENTS | ID of the multicast domain or fully qualified identifier for the multicast domain. |
+| `gcloud network-services multicast-domains create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud network-services multicast-domains create` | `--admin-network=ADMIN_NETWORK` | REQUIRED FLAGS | The URI of the admin network to be used. |
+| `gcloud network-services multicast-domains create` | `--connection-type=CONNECTION_TYPE` | REQUIRED FLAGS | The connection type for authorizing multicast traffic. Default: "CONNECTION\_TYPE\_UNSPECIFIED". |
+| `gcloud network-services multicast-domains create` | `--ncc-hub=NCC_HUB` | REQUIRED FLAGS | The URI of the NCC hub to be used. |
+| `gcloud network-services multicast-domains create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-services multicast-domains create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | The description for the multicast domain. |
+| `gcloud network-services multicast-domains create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud network-services multicast-domains create` | `--multicast-domain-group=MULTICAST_DOMAIN_GROUP` | OPTIONAL FLAGS | The URI of the multicast domain group to be used. |
+| `gcloud network-services multicast-domains create` | `--ull-multicast-domain=ULL_MULTICAST_DOMAIN` | OPTIONAL FLAGS | The name of the ULL multicast feed to be used. |
+| `gcloud network-services multicast-domains delete` | `MULTICAST_DOMAIN` | POSITIONAL ARGUMENTS | ID of the multicast domain or fully qualified identifier for the multicast domain. |
+| `gcloud network-services multicast-domains delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud network-services multicast-domains delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-services multicast-domains describe` | `MULTICAST_DOMAIN` | POSITIONAL ARGUMENTS | ID of the multicast domain or fully qualified identifier for the multicast domain. |
+| `gcloud network-services multicast-domains describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud network-services multicast-domains list` | `--location=LOCATION` | REQUIRED FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud network-services multicast-domains list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud network-services multicast-domains list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud network-services multicast-domains list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud network-services multicast-domains list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud network-services multicast-domains list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud network-services multicast-domains update` | `MULTICAST_DOMAIN` | POSITIONAL ARGUMENTS | ID of the multicast domain or fully qualified identifier for the multicast domain. |
+| `gcloud network-services multicast-domains update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud network-services multicast-domains update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-services multicast-domains update` | `--description=DESCRIPTION` | FLAGS | The description for the multicast domain. |
+| `gcloud network-services multicast-domains update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud network-services multicast-domains update` | `--clear-labels` | FLAGS | Remove all labels. |
+| `gcloud network-services multicast-domains update` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+
 ## Notes
 
-- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud network-services multicast-domains update` (added: `MULTICAST_DOMAIN --location=LOCATION`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders. Replace them with your values.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud network-services multicast-domains update` (added: `MULTICAST_DOMAIN_ID --location=LOCATION`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders. Replace them with your values.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `create` examples pass `--connection-type=SAME_VPC` and `--connection-type=NCC`, while the FLAGS say "CONNECTION_TYPE must be one of: connection-type-unspecified, ncc, same-vpc"; gcloud 593.0.0 also parses the uppercase spelling, but the runnable form uses the documented values `same-vpc` and `ncc`.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/network-services/multicast-domains (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud network-services multicast-group-ranges create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud network-services multicast-group-ranges create - create a multicast
@@ -36,7 +38,8 @@ EXAMPLES
 
         $ gcloud network-services multicast-group-ranges create \
             my-multicast-group-range --reserved-internal-range=path-to-ir \
-            --multicast-domain=path-to-md --location=global
+            --multicast-domain=path-to-md --location=global \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Multicast group range resource - Name of the multicast group range to be
@@ -132,6 +135,8 @@ NOTES
 
 ### gcloud network-services multicast-group-ranges delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`MULTICAST_GROUP_RANGE_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud network-services multicast-group-ranges delete - delete a multicast
@@ -150,7 +155,8 @@ EXAMPLES
     To delete a multicast group range in the current project, run:
 
         $ gcloud network-services multicast-group-ranges delete \
-            my-multicast-group-range --location=global
+            MULTICAST_GROUP_RANGE_ID --location=global \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Multicast group range resource - The multicast group range to delete. The
@@ -211,6 +217,8 @@ NOTES
 
 ### gcloud network-services multicast-group-ranges describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`MULTICAST_GROUP_RANGE_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud network-services multicast-group-ranges describe - describe a
@@ -228,7 +236,8 @@ EXAMPLES
     To describe a multicast group range in the current project, run:
 
         $ gcloud network-services multicast-group-ranges describe \
-            my-multicast-group-range --location=global
+            MULTICAST_GROUP_RANGE_ID --location=global \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Multicast group range resource - The multicast group range to display. The
@@ -377,6 +386,8 @@ NOTES
 
 ### gcloud network-services multicast-group-ranges update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`MULTICAST_GROUP_RANGE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud network-services multicast-group-ranges update - update a multicast
@@ -399,12 +410,13 @@ DESCRIPTION
     project.
 
 EXAMPLES
-    Update a multicast group range with the name 'my-multicast-group-range' and
+    Update a multicast group range with the name 'MULTICAST_GROUP_RANGE_ID' and
     location 'global'.
 
         $ gcloud network-services multicast-group-ranges update \
-            my-multicast-group-range --require-explicit-accept \
-            --enable-logging --location=global
+            MULTICAST_GROUP_RANGE_ID --require-explicit-accept \
+            --enable-logging --location=global \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Multicast group range resource - Name of the multicast group range to be
@@ -679,10 +691,53 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud network-services multicast-group-ranges create` | `MULTICAST_GROUP_RANGE` | POSITIONAL ARGUMENTS | ID of the multicast group range or fully qualified identifier for the multicast group range. |
+| `gcloud network-services multicast-group-ranges create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud network-services multicast-group-ranges create` | `--multicast-domain=MULTICAST_DOMAIN` | REQUIRED FLAGS | The multicast domain to be used. |
+| `gcloud network-services multicast-group-ranges create` | `--reserved-internal-range=RESERVED_INTERNAL_RANGE` | REQUIRED FLAGS | The reserved internal range to be used. |
+| `gcloud network-services multicast-group-ranges create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-services multicast-group-ranges create` | `--consumer-accept-list=[CONSUMER_ACCEPT_LIST,...]` | OPTIONAL FLAGS | An optional list of consumer projects that can use this multicast group range. |
+| `gcloud network-services multicast-group-ranges create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | The description for the multicast group range. |
+| `gcloud network-services multicast-group-ranges create` | `--distribution-scope=DISTRIBUTION_SCOPE` | OPTIONAL FLAGS | Distribution scope of this multicast group range. |
+| `gcloud network-services multicast-group-ranges create` | `--[no-]enable-logging` | OPTIONAL FLAGS | Whether to enable logging for this multicast group range. |
+| `gcloud network-services multicast-group-ranges create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud network-services multicast-group-ranges create` | `--require-explicit-accept` | OPTIONAL FLAGS | Whether an empty consumer accept list will reject all consumer projects. |
+| `gcloud network-services multicast-group-ranges delete` | `MULTICAST_GROUP_RANGE` | POSITIONAL ARGUMENTS | ID of the multicast group range or fully qualified identifier for the multicast group range. |
+| `gcloud network-services multicast-group-ranges delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud network-services multicast-group-ranges delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-services multicast-group-ranges describe` | `MULTICAST_GROUP_RANGE` | POSITIONAL ARGUMENTS | ID of the multicast group range or fully qualified identifier for the multicast group range. |
+| `gcloud network-services multicast-group-ranges describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud network-services multicast-group-ranges list` | `--location=LOCATION` | REQUIRED FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud network-services multicast-group-ranges list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud network-services multicast-group-ranges list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud network-services multicast-group-ranges list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud network-services multicast-group-ranges list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud network-services multicast-group-ranges list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud network-services multicast-group-ranges update` | `MULTICAST_GROUP_RANGE` | POSITIONAL ARGUMENTS | ID of the multicast group range or fully qualified identifier for the multicast group range. |
+| `gcloud network-services multicast-group-ranges update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud network-services multicast-group-ranges update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-services multicast-group-ranges update` | `--description=DESCRIPTION` | FLAGS | The description for the multicast group range. |
+| `gcloud network-services multicast-group-ranges update` | `--[no-]enable-logging` | FLAGS | Whether to enable logging for this multicast group range. |
+| `gcloud network-services multicast-group-ranges update` | `--[no-]require-explicit-accept` | FLAGS | Whether an empty consumer accept list will reject all consumer projects. |
+| `gcloud network-services multicast-group-ranges update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud network-services multicast-group-ranges update` | `--clear-labels` | FLAGS | Remove all labels. |
+| `gcloud network-services multicast-group-ranges update` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+| `gcloud network-services multicast-group-ranges update` | `--consumer-accept-list=[CONSUMER_ACCEPT_LIST,...]` | FLAGS | Set consumer\_accept\_list to new value. |
+| `gcloud network-services multicast-group-ranges update` | `--add-consumer-accept-list=[ADD_CONSUMER_ACCEPT_LIST,...]` | FLAGS | Add new value to consumer\_accept\_list list. |
+| `gcloud network-services multicast-group-ranges update` | `--clear-consumer-accept-list` | FLAGS | Clear consumer\_accept\_list value and set to empty list. |
+| `gcloud network-services multicast-group-ranges update` | `--remove-consumer-accept-list=[REMOVE_CONSUMER_ACCEPT_LIST,...]` | FLAGS | Remove existing value from consumer\_accept\_list list. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`MULTICAST_GROUP_RANGE_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/network-services/multicast-group-ranges (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
