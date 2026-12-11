@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud network-security security-profiles custom-intercept create
 
+Adapted (not in the official docs): in this help text, example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud network-security security-profiles custom-intercept create - create
@@ -32,8 +34,7 @@ EXAMPLES
 
         $ gcloud network-security security-profiles custom-intercept \
           create intercept-profile --description="An Intercept Profile" \
-          --intercept-endpoint-group=projects/my-project/locations/\
-        global/interceptEndpointGroups/my-mep
+          --intercept-endpoint-group=projects/my-project/locations/global/interceptEndpointGroups/my-mep
 
 POSITIONAL ARGUMENTS
      Security profile resource - Security Profile Name. The arguments in this
@@ -160,10 +161,10 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 
 ```bash
 gcloud network-security security-profiles custom-intercept create intercept-profile \
-    --organization=1234 \
+    --organization=ORGANIZATION_ID \
     --location=global \
     --description="An Intercept Profile" \
-    --intercept-endpoint-group=projects/my-project/locations/global/interceptEndpointGroups/my-mep
+    --intercept-endpoint-group=projects/PROJECT_ID/locations/global/interceptEndpointGroups/INTERCEPT_ENDPOINT_GROUP_ID
 ```
 
 ### gcloud network-security security-profiles custom-intercept delete
@@ -257,8 +258,8 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud network-security security-profiles custom-intercept delete my-security-profile \
-    --organization=1234 \
+gcloud network-security security-profiles custom-intercept delete SECURITY_PROFILE_ID \
+    --organization=ORGANIZATION_ID \
     --location=global
 ```
 
@@ -592,7 +593,7 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 gcloud network-security security-profiles custom-intercept update intercept-profile \
     --update-labels=key1=value1,key2=value2 \
     --remove-labels=key3,key4 \
-    --organization=1234567890 \
+    --organization=ORGANIZATION_ID \
     --location=global
 ```
 
@@ -736,14 +737,53 @@ SYNOPSIS
         [--clear-labels | --remove-labels=[KEY,...]] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud network-security security-profiles custom-intercept create` | `SECURITY_PROFILE` | POSITIONAL ARGUMENTS | ID of the security\_profile or fully qualified identifier for the security\_profile. |
+| `gcloud network-security security-profiles custom-intercept create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the security profile. |
+| `gcloud network-security security-profiles custom-intercept create` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | Organization ID to which the changes should apply. |
+| `gcloud network-security security-profiles custom-intercept create` | `--intercept-endpoint-group=INTERCEPT_ENDPOINT_GROUP` | REQUIRED FLAGS | ID of the intercept endpoint group or fully qualified identifier for the intercept endpoint group. |
+| `gcloud network-security security-profiles custom-intercept create` | `--intercept-endpoint-group-location=INTERCEPT_ENDPOINT_GROUP_LOCATION` | REQUIRED FLAGS | Location of the intercept endpoint group. |
+| `gcloud network-security security-profiles custom-intercept create` | `--intercept-endpoint-group-project=INTERCEPT_ENDPOINT_GROUP_PROJECT` | REQUIRED FLAGS | Project ID of the intercept endpoint group. |
+| `gcloud network-security security-profiles custom-intercept create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-security security-profiles custom-intercept create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Brief description of the security profile |
+| `gcloud network-security security-profiles custom-intercept create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud network-security security-profiles custom-intercept delete` | `SECURITY_PROFILE` | POSITIONAL ARGUMENTS | ID of the security\_profile or fully qualified identifier for the security\_profile. |
+| `gcloud network-security security-profiles custom-intercept delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the security profile. |
+| `gcloud network-security security-profiles custom-intercept delete` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | Organization ID to which the changes should apply. |
+| `gcloud network-security security-profiles custom-intercept delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-security security-profiles custom-intercept describe` | `SECURITY_PROFILE` | POSITIONAL ARGUMENTS | ID of the security\_profile or fully qualified identifier for the security\_profile. |
+| `gcloud network-security security-profiles custom-intercept describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the security profile. |
+| `gcloud network-security security-profiles custom-intercept describe` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | Organization ID to which the changes should apply. |
+| `gcloud network-security security-profiles custom-intercept list` | `--location=LOCATION` | FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud network-security security-profiles custom-intercept list` | `--organization=ORGANIZATION` | FLAGS | Organization ID of the location. |
+| `gcloud network-security security-profiles custom-intercept list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud network-security security-profiles custom-intercept list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud network-security security-profiles custom-intercept list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud network-security security-profiles custom-intercept list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud network-security security-profiles custom-intercept list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud network-security security-profiles custom-intercept update` | `SECURITY_PROFILE` | POSITIONAL ARGUMENTS | ID of the security\_profile or fully qualified identifier for the security\_profile. |
+| `gcloud network-security security-profiles custom-intercept update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the security profile. |
+| `gcloud network-security security-profiles custom-intercept update` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | Organization ID to which the changes should apply. |
+| `gcloud network-security security-profiles custom-intercept update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-security security-profiles custom-intercept update` | `--description=DESCRIPTION` | FLAGS | Brief description of the security profile |
+| `gcloud network-security security-profiles custom-intercept update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud network-security security-profiles custom-intercept update` | `--clear-labels` | FLAGS | Remove all labels. |
+| `gcloud network-security security-profiles custom-intercept update` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID` (the `create` example names the project only inside the full resource names of its arguments, so `PROJECT_ID` replaces the project in each of those names, `projects/PROJECT_ID/...`, instead). Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`INTERCEPT_ENDPOINT_GROUP_ID`, `ORGANIZATION_ID`, `SECURITY_PROFILE_ID`), also in their descriptions.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the example gives only the security profile name; the SYNOPSIS is `(SECURITY_PROFILE : --location=LOCATION --organization=ORGANIZATION)`, and gcloud 593.0.0 fails with "[security_profile] resource missing required data" because `--location` is set only by a fully specified name or the flag (and `--organization` only by a fully specified name or the flag); the runnable form adds `--organization=1234 --location=global`, values that other examples on this page use.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the label `update` example passes `--delete-labels=key3,key4`, which is not a flag of this command (gcloud 593.0.0: "unrecognized arguments: --delete-labels=key3,key4 (did you mean '--update-labels'?)"); the SYNOPSIS flag that removes labels is `--remove-labels`, which the runnable form uses.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the same example ends with `--location=glob`, while the other examples on this page use `--location=global`; the runnable form uses `--location=global`.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/network-security/security-profiles/custom-intercept (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

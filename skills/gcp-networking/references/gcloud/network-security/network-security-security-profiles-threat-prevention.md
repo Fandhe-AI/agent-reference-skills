@@ -165,8 +165,8 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud network-security security-profiles threat-prevention add-override my-security-profile \
-    --organization=1234 \
+gcloud network-security security-profiles threat-prevention add-override SECURITY_PROFILE_ID \
+    --organization=ORGANIZATION_ID \
     --location=global \
     --severities=MEDIUM \
     --action=ALLOW
@@ -276,8 +276,8 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud network-security security-profiles threat-prevention create my-security-profile \
-    --organization=1234 \
+gcloud network-security security-profiles threat-prevention create SECURITY_PROFILE_ID \
+    --organization=ORGANIZATION_ID \
     --location=global \
     --description="New Security Profile"
 ```
@@ -373,8 +373,8 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud network-security security-profiles threat-prevention delete my-security-profile \
-    --organization=1234 \
+gcloud network-security security-profiles threat-prevention delete SECURITY_PROFILE_ID \
+    --organization=ORGANIZATION_ID \
     --location=global
 ```
 
@@ -529,8 +529,8 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud network-security security-profiles threat-prevention delete-override my-security-profile \
-    --organization=1234 \
+gcloud network-security security-profiles threat-prevention delete-override SECURITY_PROFILE_ID \
+    --organization=ORGANIZATION_ID \
     --location=global \
     --severities=MEDIUM
 ```
@@ -627,15 +627,15 @@ NOTES
             describe
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
+Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined and the corrections listed in Notes are applied.
 
 ```bash
-gcloud network-security security-profiles threat-prevention describe my-security-profile \
-    --organization=1234 \
+gcloud network-security security-profiles threat-prevention describe SECURITY_PROFILE_ID \
+    --organization=ORGANIZATION_ID \
     --location=global
 
-gcloud network-security security-profiles threat-prevention describe my-security-profile \
-    --project=my-project \
+gcloud network-security security-profiles threat-prevention describe SECURITY_PROFILE_ID \
+    --project=PROJECT_ID \
     --location=global
 ```
 
@@ -1004,8 +1004,8 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud network-security security-profiles threat-prevention update-override my-security-profile \
-    --organization=1234 \
+gcloud network-security security-profiles threat-prevention update-override SECURITY_PROFILE_ID \
+    --organization=ORGANIZATION_ID \
     --location=global \
     --severities=MEDIUM \
     --action=ALLOW
@@ -1253,12 +1253,75 @@ SYNOPSIS
         [--clear-labels | --remove-labels=[KEY,...]] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud network-security security-profiles threat-prevention add-override` | `SECURITY_PROFILE` | POSITIONAL ARGUMENTS | ID of the security\_profile or fully qualified identifier for the security\_profile. |
+| `gcloud network-security security-profiles threat-prevention add-override` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the security profile. |
+| `gcloud network-security security-profiles threat-prevention add-override` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | Organization ID to which the changes should apply. |
+| `gcloud network-security security-profiles threat-prevention add-override` | `--action=ACTION` | REQUIRED FLAGS | Action associated with antivirus, severity, or threat-id. |
+| `gcloud network-security security-profiles threat-prevention add-override` | `--antivirus=[PROTOCOL,...]` | REQUIRED FLAGS | List of comma-separated protocols where each value in the list indicates the protocol of the antivirus threat. |
+| `gcloud network-security security-profiles threat-prevention add-override` | `--severities=[SEVERITY_LEVEL,...]` | REQUIRED FLAGS | List of comma-separated severities where each value in the list indicates the severity of the threat. |
+| `gcloud network-security security-profiles threat-prevention add-override` | `--threat-ids=[THREAT-ID,...]` | REQUIRED FLAGS | List of comma-separated threat identifiers where each identifier in the list is a vendor-specified Signature ID representing a threat type. |
+| `gcloud network-security security-profiles threat-prevention add-override` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-security security-profiles threat-prevention add-override` | `--update-labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud network-security security-profiles threat-prevention add-override` | `--clear-labels` | OPTIONAL FLAGS | Remove all labels. |
+| `gcloud network-security security-profiles threat-prevention add-override` | `--remove-labels=[KEY,...]` | OPTIONAL FLAGS | List of label keys to remove. |
+| `gcloud network-security security-profiles threat-prevention create` | `SECURITY_PROFILE` | POSITIONAL ARGUMENTS | ID of the security\_profile or fully qualified identifier for the security\_profile. |
+| `gcloud network-security security-profiles threat-prevention create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the security profile. |
+| `gcloud network-security security-profiles threat-prevention create` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | Organization ID to which the changes should apply. |
+| `gcloud network-security security-profiles threat-prevention create` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-security security-profiles threat-prevention create` | `--description=DESCRIPTION` | FLAGS | Brief description of the security profile |
+| `gcloud network-security security-profiles threat-prevention create` | `--labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud network-security security-profiles threat-prevention delete` | `SECURITY_PROFILE` | POSITIONAL ARGUMENTS | ID of the security\_profile or fully qualified identifier for the security\_profile. |
+| `gcloud network-security security-profiles threat-prevention delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the security profile. |
+| `gcloud network-security security-profiles threat-prevention delete` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | Organization ID to which the changes should apply. |
+| `gcloud network-security security-profiles threat-prevention delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-security security-profiles threat-prevention delete-override` | `SECURITY_PROFILE` | POSITIONAL ARGUMENTS | ID of the security\_profile or fully qualified identifier for the security\_profile. |
+| `gcloud network-security security-profiles threat-prevention delete-override` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the security profile. |
+| `gcloud network-security security-profiles threat-prevention delete-override` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | Organization ID to which the changes should apply. |
+| `gcloud network-security security-profiles threat-prevention delete-override` | `--antivirus=[PROTOCOL,...]` | REQUIRED FLAGS | List of comma-separated protocols where each value in the list indicates the protocol of the antivirus threat. |
+| `gcloud network-security security-profiles threat-prevention delete-override` | `--severities=[SEVERITY_LEVEL,...]` | REQUIRED FLAGS | List of comma-separated severities where each value in the list indicates the severity of the threat. |
+| `gcloud network-security security-profiles threat-prevention delete-override` | `--threat-ids=[THREAT-ID,...]` | REQUIRED FLAGS | List of comma-separated threat identifiers where each identifier in the list is a vendor-specified Signature ID representing a threat type. |
+| `gcloud network-security security-profiles threat-prevention delete-override` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-security security-profiles threat-prevention delete-override` | `--update-labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud network-security security-profiles threat-prevention delete-override` | `--clear-labels` | OPTIONAL FLAGS | Remove all labels. |
+| `gcloud network-security security-profiles threat-prevention delete-override` | `--remove-labels=[KEY,...]` | OPTIONAL FLAGS | List of label keys to remove. |
+| `gcloud network-security security-profiles threat-prevention describe` | `SECURITY_PROFILE` | POSITIONAL ARGUMENTS | ID of the security\_profile or fully qualified identifier for the security\_profile. |
+| `gcloud network-security security-profiles threat-prevention describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the security profile. |
+| `gcloud network-security security-profiles threat-prevention describe` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | Organization ID to which the changes should apply. |
+| `gcloud network-security security-profiles threat-prevention list` | `--location=LOCATION` | REQUIRED FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud network-security security-profiles threat-prevention list` | `--organization=ORGANIZATION` | REQUIRED FLAGS | Organization ID of the location. |
+| `gcloud network-security security-profiles threat-prevention list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud network-security security-profiles threat-prevention list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud network-security security-profiles threat-prevention list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud network-security security-profiles threat-prevention list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud network-security security-profiles threat-prevention list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud network-security security-profiles threat-prevention list-overrides` | `SECURITY_PROFILE` | POSITIONAL ARGUMENTS | ID of the security\_profile or fully qualified identifier for the security\_profile. |
+| `gcloud network-security security-profiles threat-prevention list-overrides` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the security profile. |
+| `gcloud network-security security-profiles threat-prevention list-overrides` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | Organization ID to which the changes should apply. |
+| `gcloud network-security security-profiles threat-prevention update-override` | `SECURITY_PROFILE` | POSITIONAL ARGUMENTS | ID of the security\_profile or fully qualified identifier for the security\_profile. |
+| `gcloud network-security security-profiles threat-prevention update-override` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the security profile. |
+| `gcloud network-security security-profiles threat-prevention update-override` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | Organization ID to which the changes should apply. |
+| `gcloud network-security security-profiles threat-prevention update-override` | `--action=ACTION` | REQUIRED FLAGS | Action associated with antivirus, severity, or threat-id. |
+| `gcloud network-security security-profiles threat-prevention update-override` | `--antivirus=[PROTOCOL,...]` | REQUIRED FLAGS | List of comma-separated protocols where each value in the list indicates the protocol of the antivirus threat. |
+| `gcloud network-security security-profiles threat-prevention update-override` | `--severities=[SEVERITY_LEVEL,...]` | REQUIRED FLAGS | List of comma-separated severities where each value in the list indicates the severity of the threat. |
+| `gcloud network-security security-profiles threat-prevention update-override` | `--threat-ids=[THREAT-ID,...]` | REQUIRED FLAGS | List of comma-separated threat identifiers where each identifier in the list is a vendor-specified Signature ID representing a threat type. |
+| `gcloud network-security security-profiles threat-prevention update-override` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-security security-profiles threat-prevention update-override` | `--update-labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud network-security security-profiles threat-prevention update-override` | `--clear-labels` | OPTIONAL FLAGS | Remove all labels. |
+| `gcloud network-security security-profiles threat-prevention update-override` | `--remove-labels=[KEY,...]` | OPTIONAL FLAGS | List of label keys to remove. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs: existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`ORGANIZATION_ID`, `SECURITY_PROFILE_ID`), also in their descriptions; replace them with your values.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the example gives only the security profile name; the SYNOPSIS is `(SECURITY_PROFILE : --location=LOCATION --organization=ORGANIZATION)`, and gcloud 593.0.0 fails with "[security_profile] resource missing required data" because `--location` is set only by a fully specified name or the flag (and `--organization` only by a fully specified name or the flag); the runnable form adds `--organization=1234 --location=global`, values that other examples on this page use.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above is verbatim): the example gives only the security profile name; the SYNOPSIS is `(SECURITY_PROFILE : --location=LOCATION --organization=ORGANIZATION)`, and gcloud 593.0.0 fails with "[security_profile] resource missing required data" because `--location` is set only by a fully specified name or the flag (and `--organization` only by a fully specified name or the flag); the runnable form adds `--organization=1234 --location=global`, values that other examples on this page use.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/network-security/security-profiles/threat-prevention (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
