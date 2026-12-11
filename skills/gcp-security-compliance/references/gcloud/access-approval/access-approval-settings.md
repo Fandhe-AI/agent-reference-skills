@@ -33,8 +33,7 @@ EXAMPLES
 
     To delete the settings for folder f1 use
 
-        $ gcloud access-approval settings delete --folder=f1 \
-            --project=PROJECT_ID
+        $ gcloud access-approval settings delete --folder=f1
 
 FLAGS
      At most one of these can be specified:
@@ -95,8 +94,7 @@ EXAMPLES
 
     To get the settings for folder f1 use
 
-        $ gcloud access-approval settings get --folder=f1 \
-            --project=PROJECT_ID
+        $ gcloud access-approval settings get --folder=f1
 
 FLAGS
      At most one of these can be specified:
@@ -160,53 +158,51 @@ DESCRIPTION
     the notification emails without modifying the enrolled services).
 
 EXAMPLES
-    Update notification emails associated with project p1, run:
+    Update notification emails associated with project PROJECT_ID, run:
 
-        $ gcloud access-approval settings update --project=p1 \
+        $ gcloud access-approval settings update --project=PROJECT_ID \
           --notification_emails='foo@example.com, bar@example.com'
 
     Enable Access Approval enforcement for folder f1:
 
         $ gcloud access-approval settings update --folder=f1 \
-          --enrolled_services=all \
-          --project=PROJECT_ID
+          --enrolled_services=all
 
     Enable Access Approval enforcement for organization org1 for only Cloud
     Storage and Compute products and set the notification emails at the same
     time:
 
         $ gcloud access-approval settings update --organization=org1 \
-          --enrolled_services='storage.googleapis.com,compute.googleapis.com' --notification_emails='security_team@example.com' \
-          --project=PROJECT_ID
+          --enrolled_services='storage.googleapis.com,compute.googleapis.com' --notification_emails='security_team@example.com'
 
-    Update active key version for project p1:
+    Update active key version for project PROJECT_ID:
 
-        $ gcloud access-approval settings update --project=p1 \
-          --active_key_version='projects/p1/locations/global/keyRings/signing-keys/cryptoKeys/signing-key/cryptoKeyVersions/1'
+        $ gcloud access-approval settings update --project=PROJECT_ID \
+          --active_key_version='projects/PROJECT_ID/locations/global/keyRings/signing-keys/cryptoKeys/signing-key/cryptoKeyVersions/1'
 
-    Update preferred request expiration days for project p1:
+    Update preferred request expiration days for project PROJECT_ID:
 
-        $ gcloud access-approval settings update --project=p1 \
+        $ gcloud access-approval settings update --project=PROJECT_ID \
           --preferred_request_expiration_days=5
 
-    Enable prefer no broad approval requests for project p1:
+    Enable prefer no broad approval requests for project PROJECT_ID:
 
-        $ gcloud access-approval settings update --project=p1 \
+        $ gcloud access-approval settings update --project=PROJECT_ID \
           --prefer_no_broad_approval_requests=true
 
-    Update notification pubsub topic for project p1:
+    Update notification pubsub topic for project PROJECT_ID:
 
-        $ gcloud access-approval settings update --project=p1 \
+        $ gcloud access-approval settings update --project=PROJECT_ID \
           --notification_pubsub_topic='exampleTopic'
 
-    Update request scope max width preference for project p1:
+    Update request scope max width preference for project PROJECT_ID:
 
-        $ gcloud access-approval settings update --project=p1 \
+        $ gcloud access-approval settings update --project=PROJECT_ID \
           --request_scope_max_width_preference=PROJECT
 
-    Update approval policy for project p1:
+    Update approval policy for project PROJECT_ID:
 
-        $ gcloud access-approval settings update --project=p1 \
+        $ gcloud access-approval settings update --project=PROJECT_ID \
           --approval_policy=transparency
 
 FLAGS
@@ -405,7 +401,7 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `delete` / `get` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `delete` / `get` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. The folder and organization examples do not add `--project`, because `--project`, `--folder` and `--organization` are mutually exclusive.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Example error: the `--folder=f1` and `--organization=org1` examples of `delete`, `get` and `update` pass values that gcloud 593.0.0 rejects ("Invalid value for [folder]: f1", "Invalid value for [organization]: org1"); the FLAGS describe `--folder` as "Folder number." and `--organization` as "Organization number.", so pass the numbers.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
