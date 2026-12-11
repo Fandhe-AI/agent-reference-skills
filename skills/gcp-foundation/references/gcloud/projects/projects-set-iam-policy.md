@@ -54,8 +54,7 @@ NOTES
 Adapted (not in the official docs): read-only example in place of the removed `set-iam-policy` example; it shows the current IAM policy of the same resource and changes nothing (see Notes).
 
 ```bash
-gcloud projects get-iam-policy example-project-id-1 \
-    --project=PROJECT_ID
+gcloud projects get-iam-policy PROJECT_ID
 ```
 
 ### gcloud beta projects set-iam-policy

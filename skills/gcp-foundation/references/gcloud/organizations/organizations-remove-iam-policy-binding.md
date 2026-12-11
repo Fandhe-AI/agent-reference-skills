@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud organizations remove-iam-policy-binding
 
-Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`), use placeholders for principals on real email domains and use the `ROLE_ID` placeholder, also in their descriptions, for role IDs that are not in the IAM roles reference (Notes); the other email addresses and domains on real email domains use the reserved `example.com` domain; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the IAM policy examples use placeholders for principals on real email domains and use the `ROLE_ID` placeholder, also in their descriptions, for role IDs that are not in the IAM roles reference (Notes); the other email addresses and domains on real email domains use the reserved `example.com` domain; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -35,16 +35,14 @@ EXAMPLES
 
         $ gcloud organizations remove-iam-policy-binding \
           example-organization-id-1 --member='user:PRINCIPAL_EMAIL' \
-          --role='ROLE_ID' \
-          --project=PROJECT_ID
+          --role='ROLE_ID'
 
     To remove an IAM policy binding for the role of 'ROLE_ID' from all
     authenticated users on organization 'example-organization-id-1', run:
 
         $ gcloud organizations remove-iam-policy-binding \
           example-organization-id-1 --member='allAuthenticatedUsers' \
-          --role='ROLE_ID' \
-          --project=PROJECT_ID
+          --role='ROLE_ID'
 
     To remove an IAM policy binding with a condition of
     expression='request.time < timestamp("2019-01-01T00:00:00Z")',
@@ -57,8 +55,7 @@ EXAMPLES
           example-organization-id-1 --member='user:PRINCIPAL_EMAIL' \
           --role='ROLE_ID' \
           --condition='expression=request.time <
-        timestamp("2019-01-01T00:00:00Z"),title=expires_end_of_2018,description=Expires at midnight on 2018-12-31' \
-          --project=PROJECT_ID
+        timestamp("2019-01-01T00:00:00Z"),title=expires_end_of_2018,description=Expires at midnight on 2018-12-31'
 
     To remove all IAM policy bindings regardless of the condition for the role
     of 'ROLE_ID' and for the user 'PRINCIPAL_EMAIL' on organization
@@ -66,8 +63,7 @@ EXAMPLES
 
         $ gcloud organizations remove-iam-policy-binding \
           example-organization-id-1 --member='user:PRINCIPAL_EMAIL' \
-          --role='ROLE_ID' --all \
-          --project=PROJECT_ID
+          --role='ROLE_ID' --all
 
     See https://cloud.google.com/iam/docs/managing-policies for details of
     policy role and member types.
@@ -176,8 +172,7 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 gcloud organizations remove-iam-policy-binding example-organization-id-1 \
     --member='user:PRINCIPAL_EMAIL' \
     --role='ROLE_ID' \
-    --condition='expression=request.time < timestamp("2019-01-01T00:00:00Z"),title=expires_end_of_2018,description=Expires at midnight on 2018-12-31' \
-    --project=PROJECT_ID
+    --condition='expression=request.time < timestamp("2019-01-01T00:00:00Z"),title=expires_end_of_2018,description=Expires at midnight on 2018-12-31'
 ```
 
 ### gcloud beta organizations remove-iam-policy-binding
@@ -222,7 +217,6 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (IAM policy examples): the `remove-iam-policy-binding` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and a same-named resource in another project could get the binding changed; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
 - Role ID: `gcloud help` writes `roles/browser` in the example and its description, but it is not listed in the IAM roles reference pages of the gcp-* skills (generated from the roles-permissions pages retrieved 2026-11-14), so this page uses the `ROLE_ID` placeholder in both (Adapted); replace it with the ID of the role to grant or to remove.
 - Role ID: `gcloud help` writes `roles/editor` in the example and its description, but it is not listed in the IAM roles reference pages of the gcp-* skills (generated from the roles-permissions pages retrieved 2026-11-14), so this page uses the `ROLE_ID` placeholder in both (Adapted); replace it with the ID of the role to grant or to remove.
 - Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `test-user@gmail.com`, `test123@example.domain.com`, `domain:example.domain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `test-user@example.com` for `test-user@gmail.com`, `SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com` for `test123@example.domain.com`, `domain:example.com` for `domain:example.domain.com`.

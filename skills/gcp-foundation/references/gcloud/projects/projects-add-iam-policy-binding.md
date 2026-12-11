@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud projects add-iam-policy-binding
 
-Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`), use placeholders for principals on real email domains and use the `ROLE_ID` placeholder, also in their descriptions, for role IDs that are not in the IAM roles reference (Notes); the other email addresses and domains on real email domains use the reserved `example.com` domain; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the IAM policy examples name the project with the `PROJECT_ID` placeholder, also in their descriptions, use placeholders for principals on real email domains and use the `ROLE_ID` placeholder, also in their descriptions, for role IDs that are not in the IAM roles reference (Notes); the other email addresses and domains on real email domains use the reserved `example.com` domain; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -30,30 +30,27 @@ DESCRIPTION
 
 EXAMPLES
     To add an IAM policy binding for the role of ROLE_ID for the user
-    PRINCIPAL_EMAIL on a project with identifier example-project-id-1, run:
+    PRINCIPAL_EMAIL on a project with identifier PROJECT_ID, run:
 
-        $ gcloud projects add-iam-policy-binding example-project-id-1 \
-            --member='user:PRINCIPAL_EMAIL' --role='ROLE_ID' \
-            --project=PROJECT_ID
+        $ gcloud projects add-iam-policy-binding PROJECT_ID \
+            --member='user:PRINCIPAL_EMAIL' --role='ROLE_ID'
 
     To add an IAM policy binding for the role of ROLE_ID to the service
     account SERVICE_ACCOUNT_EMAIL on a project with identifier
-    example-project-id-1, run:
+    PROJECT_ID, run:
 
-        $ gcloud projects add-iam-policy-binding example-project-id-1 \
+        $ gcloud projects add-iam-policy-binding PROJECT_ID \
             --member='serviceAccount:SERVICE_ACCOUNT_EMAIL' \
-            --role='ROLE_ID' \
-            --project=PROJECT_ID
+            --role='ROLE_ID'
 
     To add an IAM policy binding that expires at the end of the year 2021 for
     the role of ROLE_ID and the user PRINCIPAL_EMAIL on a project
-    with identifier example-project-id-1, run:
+    with identifier PROJECT_ID, run:
 
-        $ gcloud projects add-iam-policy-binding example-project-id-1 \
+        $ gcloud projects add-iam-policy-binding PROJECT_ID \
             --member='user:PRINCIPAL_EMAIL' --role='ROLE_ID' \
             --condition='expression=request.time <
-         timestamp("2019-01-01T00:00:00Z"),title=expires_end_of_2021,description=Expires at midnight on 2021-12-31' \
-            --project=PROJECT_ID
+         timestamp("2019-01-01T00:00:00Z"),title=expires_end_of_2021,description=Expires at midnight on 2021-12-31'
 
     See https://cloud.google.com/iam/docs/managing-policies for details of
     policy role and member types.
@@ -153,11 +150,10 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined and the corrections listed in Notes are applied.
 
 ```bash
-gcloud projects add-iam-policy-binding example-project-id-1 \
+gcloud projects add-iam-policy-binding PROJECT_ID \
     --member='user:PRINCIPAL_EMAIL' \
     --role='ROLE_ID' \
-    --condition='expression=request.time < timestamp("2022-01-01T00:00:00Z"),title=expires_end_of_2021,description=Expires at midnight on 2021-12-31' \
-    --project=PROJECT_ID
+    --condition='expression=request.time < timestamp("2022-01-01T00:00:00Z"),title=expires_end_of_2021,description=Expires at midnight on 2021-12-31'
 ```
 
 ### gcloud beta projects add-iam-policy-binding
@@ -201,7 +197,7 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (IAM policy examples): the `add-iam-policy-binding` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and a same-named resource in another project could get the binding changed; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
+- Corrected from the official docs (examples of commands that change a project): the examples in `gcloud help` name the project with a valid-looking project ID (such as `example-foo-bar-1`), so a copied command could act on a same-named project that you can access; the examples here use the `PROJECT_ID` placeholder, also in their descriptions. Replace it with the ID of the project to change, and check the target first with `gcloud projects describe PROJECT_ID`.
 - Role ID: `gcloud help` writes `roles/browser` in the example and its description, but it is not listed in the IAM roles reference pages of the gcp-* skills (generated from the roles-permissions pages retrieved 2026-11-14), so this page uses the `ROLE_ID` placeholder in both (Adapted); replace it with the ID of the role to grant or to remove.
 - Role ID: `gcloud help` writes `roles/editor` in the example and its description, but it is not listed in the IAM roles reference pages of the gcp-* skills (generated from the roles-permissions pages retrieved 2026-11-14), so this page uses the `ROLE_ID` placeholder in both (Adapted); replace it with the ID of the role to grant or to remove.
 - Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `test-user@gmail.com`, `test123@example.domain.com`, `domain:example.domain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `test-user@example.com` for `test-user@gmail.com`, `SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com` for `test123@example.domain.com`, `domain:example.com` for `domain:example.domain.com`.

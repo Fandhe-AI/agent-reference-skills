@@ -164,7 +164,7 @@ SYNOPSIS
 | Command | Argument | Help section | Description |
 | --- | --- | --- | --- |
 | `gcloud identity groups create` | `EMAIL` | POSITIONAL ARGUMENTS | The email address of the group to be created. |
-| `gcloud identity groups create` | `--customer=CUSTOMER` | REQUIRED FLAGS | The customer ID for the customer\\'s G Suite account. |
+| `gcloud identity groups create` | `--customer=CUSTOMER` | REQUIRED FLAGS | The customer ID for the customer's G Suite account. |
 | `gcloud identity groups create` | `--organization=ORGANIZATION` | REQUIRED FLAGS | The organization the Group being created belongs to. |
 | `gcloud identity groups create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | An extended description to help users determine the purpose of a Group. |
 | `gcloud identity groups create` | `--display-name=DISPLAY_NAME` | OPTIONAL FLAGS | The Group's display name. |

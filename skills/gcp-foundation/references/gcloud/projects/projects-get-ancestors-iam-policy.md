@@ -24,10 +24,10 @@ DESCRIPTION
     Get IAM policies for a project and its ancestors, given a project ID.
 
 EXAMPLES
-    To get IAM policies for project example-project-id-1 and its ancestors,
+    To get IAM policies for project PROJECT_ID and its ancestors,
     run:
 
-        $ gcloud projects get-ancestors-iam-policy example-project-id-1
+        $ gcloud projects get-ancestors-iam-policy PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Project resource - ID for the project you want to get IAM policy for. This
