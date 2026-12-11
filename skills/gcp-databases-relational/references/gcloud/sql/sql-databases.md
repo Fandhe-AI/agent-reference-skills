@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/sdk/gcloud/reference/sql/databases
 
 ## Signature / Usage
 
-GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS (use `gcloud alpha|beta <command> --help` for the rest).
+GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS, plus EXAMPLES for commands that have no GA version, shown under one track only (the beta command when it exists, otherwise the alpha command; use `gcloud alpha|beta <command> --help` for the rest).
 
 ### gcloud sql databases create
 
@@ -321,6 +321,8 @@ SYNOPSIS
 
 ### gcloud alpha sql databases config export
 
+Adapted (not in the official docs): in this help text, the `export` example names the target project with the `PROJECT_ID` placeholder, and adds `--instance=INSTANCE`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud alpha sql databases config export - export the configuration for a
@@ -330,6 +332,32 @@ SYNOPSIS
     gcloud alpha sql databases config export
         ([DATABASE : --instance=INSTANCE] --all) [--path=PATH; default="-"]
         [--resource-format=RESOURCE_FORMAT] [GCLOUD_WIDE_FLAG ...]
+
+EXAMPLES
+    To export the configuration for a database, run:
+
+        $ gcloud alpha sql databases config export my-database \
+            --project=PROJECT_ID \
+            --instance=INSTANCE
+
+    To export the configuration for a database to a file, run:
+
+        $ gcloud alpha sql databases config export my-database \
+            --path=/path/to/dir/ \
+            --project=PROJECT_ID \
+            --instance=INSTANCE
+
+    To export the configuration for a database in Terraform HCL format, run:
+
+        $ gcloud alpha sql databases config export my-database \
+            --resource-format=terraform \
+            --project=PROJECT_ID \
+            --instance=INSTANCE
+
+    To export the configurations for all databases within a project, run:
+
+        $ gcloud alpha sql databases config export --all \
+            --project=PROJECT_ID
 ```
 
 ### gcloud alpha sql databases create
@@ -393,10 +421,43 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud sql databases create` | `DATABASE` | POSITIONAL ARGUMENTS | Cloud SQL database name. |
+| `gcloud sql databases create` | `--instance=INSTANCE, -i INSTANCE` | REQUIRED FLAGS | Cloud SQL instance ID. |
+| `gcloud sql databases create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud sql databases create` | `--charset=CHARSET` | OPTIONAL FLAGS | Cloud SQL database charset setting, which specifies the set of symbols and encodings used to store the data in your database. |
+| `gcloud sql databases create` | `--collation=COLLATION` | OPTIONAL FLAGS | Cloud SQL database collation setting, which specifies the set of rules for comparing characters in a character set. |
+| `gcloud sql databases delete` | `DATABASE` | POSITIONAL ARGUMENTS | Cloud SQL database name. |
+| `gcloud sql databases delete` | `--instance=INSTANCE, -i INSTANCE` | REQUIRED FLAGS | Cloud SQL instance ID. |
+| `gcloud sql databases describe` | `DATABASE` | POSITIONAL ARGUMENTS | Cloud SQL database name. |
+| `gcloud sql databases describe` | `--instance=INSTANCE, -i INSTANCE` | REQUIRED FLAGS | Cloud SQL instance ID. |
+| `gcloud sql databases list` | `--instance=INSTANCE, -i INSTANCE` | REQUIRED FLAGS | Cloud SQL instance ID. |
+| `gcloud sql databases list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud sql databases list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud sql databases list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud sql databases list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud sql databases list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud sql databases patch` | `DATABASE` | POSITIONAL ARGUMENTS | Cloud SQL database name. |
+| `gcloud sql databases patch` | `--instance=INSTANCE, -i INSTANCE` | REQUIRED FLAGS | Cloud SQL instance ID. |
+| `gcloud sql databases patch` | `--charset=CHARSET` | OPTIONAL FLAGS | Cloud SQL database charset setting, which specifies the set of symbols and encodings used to store the data in your database. |
+| `gcloud sql databases patch` | `--collation=COLLATION` | OPTIONAL FLAGS | Cloud SQL database collation setting, which specifies the set of rules for comparing characters in a character set. |
+| `gcloud sql databases patch` | `--diff` | OPTIONAL FLAGS | Show what changed as a result of the patch. |
+| `gcloud alpha sql databases config export` | `DATABASE` | POSITIONAL ARGUMENTS | ID of the database or fully qualified identifier for the database. |
+| `gcloud alpha sql databases config export` | `--instance=INSTANCE` | POSITIONAL ARGUMENTS | The instance name. |
+| `gcloud alpha sql databases config export` | `--all` | POSITIONAL ARGUMENTS | Retrieve all resources within the project. |
+| `gcloud alpha sql databases config export` | `--path=PATH` | FLAGS | Path of the directory or file to output configuration(s). Default: "-". |
+| `gcloud alpha sql databases config export` | `--resource-format=RESOURCE_FORMAT` | FLAGS | Format of the configuration to export. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `export` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Examples that omit the `--instance` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--instance=INSTANCE`.
+- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the examples marked Adapted (see the Corrected lines above).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/sql/databases (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
