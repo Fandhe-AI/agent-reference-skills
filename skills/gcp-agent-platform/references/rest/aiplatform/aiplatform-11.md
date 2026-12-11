@@ -168,7 +168,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+trialName}:addTrialMeasurement`
 - Adds a measurement of the objective metrics to a Trial. This measurement is assumed to have been taken before the Trial is complete.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1AddTrialMeasurementRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1addtrialmeasurementrequest), [`GoogleCloudAiplatformV1beta1AddTrialMeasurementRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-14.md#googlecloudaiplatformv1beta1addtrialmeasurementrequest); Response: [`GoogleCloudAiplatformV1Trial` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1trial), [`GoogleCloudAiplatformV1beta1Trial` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-26.md#googlecloudaiplatformv1beta1trial)
+- Request: [`GoogleCloudAiplatformV1AddTrialMeasurementRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1addtrialmeasurementrequest), [`GoogleCloudAiplatformV1beta1AddTrialMeasurementRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-14.md#googlecloudaiplatformv1beta1addtrialmeasurementrequest); Response: [`GoogleCloudAiplatformV1Trial` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1trial), [`GoogleCloudAiplatformV1beta1Trial` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1trial)
 
 ### `aiplatform.projects.locations.studies.trials.checkTrialEarlyStoppingState`
 
@@ -184,7 +184,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+name}:complete`
 - Marks a Trial as complete.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1CompleteTrialRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1completetrialrequest), [`GoogleCloudAiplatformV1beta1CompleteTrialRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-15.md#googlecloudaiplatformv1beta1completetrialrequest); Response: [`GoogleCloudAiplatformV1Trial` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1trial), [`GoogleCloudAiplatformV1beta1Trial` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-26.md#googlecloudaiplatformv1beta1trial)
+- Request: [`GoogleCloudAiplatformV1CompleteTrialRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1completetrialrequest), [`GoogleCloudAiplatformV1beta1CompleteTrialRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-15.md#googlecloudaiplatformv1beta1completetrialrequest); Response: [`GoogleCloudAiplatformV1Trial` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1trial), [`GoogleCloudAiplatformV1beta1Trial` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1trial)
 
 ### `aiplatform.projects.locations.studies.trials.create`
 
@@ -192,7 +192,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+parent}/trials`
 - Adds a user provided Trial to a Study.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1Trial` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1trial), [`GoogleCloudAiplatformV1beta1Trial` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-26.md#googlecloudaiplatformv1beta1trial); Response: [`GoogleCloudAiplatformV1Trial` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1trial), [`GoogleCloudAiplatformV1beta1Trial` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-26.md#googlecloudaiplatformv1beta1trial)
+- Request: [`GoogleCloudAiplatformV1Trial` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1trial), [`GoogleCloudAiplatformV1beta1Trial` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1trial); Response: [`GoogleCloudAiplatformV1Trial` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1trial), [`GoogleCloudAiplatformV1beta1Trial` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1trial)
 
 ### `aiplatform.projects.locations.studies.trials.delete`
 
@@ -208,7 +208,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets a Trial.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1Trial` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1trial), [`GoogleCloudAiplatformV1beta1Trial` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-26.md#googlecloudaiplatformv1beta1trial)
+- Request: —; Response: [`GoogleCloudAiplatformV1Trial` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1trial), [`GoogleCloudAiplatformV1beta1Trial` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1trial)
 
 ### `aiplatform.projects.locations.studies.trials.list`
 
@@ -272,7 +272,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+name}:stop`
 - Stops a Trial.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1StopTrialRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-12.md#googlecloudaiplatformv1stoptrialrequest), [`GoogleCloudAiplatformV1beta1StopTrialRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-24.md#googlecloudaiplatformv1beta1stoptrialrequest); Response: [`GoogleCloudAiplatformV1Trial` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1trial), [`GoogleCloudAiplatformV1beta1Trial` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-26.md#googlecloudaiplatformv1beta1trial)
+- Request: [`GoogleCloudAiplatformV1StopTrialRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-12.md#googlecloudaiplatformv1stoptrialrequest), [`GoogleCloudAiplatformV1beta1StopTrialRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-24.md#googlecloudaiplatformv1beta1stoptrialrequest); Response: [`GoogleCloudAiplatformV1Trial` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1trial), [`GoogleCloudAiplatformV1beta1Trial` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1trial)
 
 ### `aiplatform.projects.locations.studies.trials.suggest`
 
@@ -280,7 +280,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+parent}/trials:suggest`
 - Adds one or more Trials to a Study, with parameter values suggested by Vertex AI Vizier. Returns a long-running operation associated with the generation of Trial suggestions. When this long-running operation succeeds, it will contain a SuggestTrialsResponse.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1SuggestTrialsRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-12.md#googlecloudaiplatformv1suggesttrialsrequest), [`GoogleCloudAiplatformV1beta1SuggestTrialsRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1suggesttrialsrequest); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudAiplatformV1SuggestTrialsRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-12.md#googlecloudaiplatformv1suggesttrialsrequest), [`GoogleCloudAiplatformV1beta1SuggestTrialsRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-24.md#googlecloudaiplatformv1beta1suggesttrialsrequest); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.taskStores.a2aTaskRecords.appendEvents`
 
@@ -400,7 +400,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+parent}/tensorboards`
 - Creates a Tensorboard.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1Tensorboard` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1tensorboard), [`GoogleCloudAiplatformV1beta1Tensorboard` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1tensorboard); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudAiplatformV1Tensorboard` (v1)](../../rest-schemas/aiplatform/aiplatform-12.md#googlecloudaiplatformv1tensorboard), [`GoogleCloudAiplatformV1beta1Tensorboard` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1tensorboard); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.tensorboards.delete`
 
@@ -424,7 +424,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+parent}/experiments`
 - Creates a TensorboardExperiment.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1TensorboardExperiment` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1tensorboardexperiment), [`GoogleCloudAiplatformV1beta1TensorboardExperiment` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1tensorboardexperiment); Response: [`GoogleCloudAiplatformV1TensorboardExperiment` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1tensorboardexperiment), [`GoogleCloudAiplatformV1beta1TensorboardExperiment` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1tensorboardexperiment)
+- Request: [`GoogleCloudAiplatformV1TensorboardExperiment` (v1)](../../rest-schemas/aiplatform/aiplatform-12.md#googlecloudaiplatformv1tensorboardexperiment), [`GoogleCloudAiplatformV1beta1TensorboardExperiment` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1tensorboardexperiment); Response: [`GoogleCloudAiplatformV1TensorboardExperiment` (v1)](../../rest-schemas/aiplatform/aiplatform-12.md#googlecloudaiplatformv1tensorboardexperiment), [`GoogleCloudAiplatformV1beta1TensorboardExperiment` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1tensorboardexperiment)
 
 ### `aiplatform.projects.locations.tensorboards.experiments.delete`
 
@@ -440,7 +440,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets a TensorboardExperiment.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-platform.read-only`
-- Request: —; Response: [`GoogleCloudAiplatformV1TensorboardExperiment` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1tensorboardexperiment), [`GoogleCloudAiplatformV1beta1TensorboardExperiment` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1tensorboardexperiment)
+- Request: —; Response: [`GoogleCloudAiplatformV1TensorboardExperiment` (v1)](../../rest-schemas/aiplatform/aiplatform-12.md#googlecloudaiplatformv1tensorboardexperiment), [`GoogleCloudAiplatformV1beta1TensorboardExperiment` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1tensorboardexperiment)
 
 ### `aiplatform.projects.locations.tensorboards.experiments.list`
 
@@ -496,7 +496,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `PATCH https://aiplatform.googleapis.com/v1/{+name}`
 - Updates a TensorboardExperiment.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1TensorboardExperiment` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1tensorboardexperiment), [`GoogleCloudAiplatformV1beta1TensorboardExperiment` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1tensorboardexperiment); Response: [`GoogleCloudAiplatformV1TensorboardExperiment` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1tensorboardexperiment), [`GoogleCloudAiplatformV1beta1TensorboardExperiment` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1tensorboardexperiment)
+- Request: [`GoogleCloudAiplatformV1TensorboardExperiment` (v1)](../../rest-schemas/aiplatform/aiplatform-12.md#googlecloudaiplatformv1tensorboardexperiment), [`GoogleCloudAiplatformV1beta1TensorboardExperiment` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1tensorboardexperiment); Response: [`GoogleCloudAiplatformV1TensorboardExperiment` (v1)](../../rest-schemas/aiplatform/aiplatform-12.md#googlecloudaiplatformv1tensorboardexperiment), [`GoogleCloudAiplatformV1beta1TensorboardExperiment` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1tensorboardexperiment)
 
 ### `aiplatform.projects.locations.tensorboards.experiments.runs.batchCreate`
 
@@ -512,7 +512,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+parent}/runs`
 - Creates a TensorboardRun.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1TensorboardRun` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1tensorboardrun), [`GoogleCloudAiplatformV1beta1TensorboardRun` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1tensorboardrun); Response: [`GoogleCloudAiplatformV1TensorboardRun` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1tensorboardrun), [`GoogleCloudAiplatformV1beta1TensorboardRun` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1tensorboardrun)
+- Request: [`GoogleCloudAiplatformV1TensorboardRun` (v1)](../../rest-schemas/aiplatform/aiplatform-12.md#googlecloudaiplatformv1tensorboardrun), [`GoogleCloudAiplatformV1beta1TensorboardRun` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1tensorboardrun); Response: [`GoogleCloudAiplatformV1TensorboardRun` (v1)](../../rest-schemas/aiplatform/aiplatform-12.md#googlecloudaiplatformv1tensorboardrun), [`GoogleCloudAiplatformV1beta1TensorboardRun` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1tensorboardrun)
 
 ### `aiplatform.projects.locations.tensorboards.experiments.runs.delete`
 
@@ -528,7 +528,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets a TensorboardRun.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-platform.read-only`
-- Request: —; Response: [`GoogleCloudAiplatformV1TensorboardRun` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1tensorboardrun), [`GoogleCloudAiplatformV1beta1TensorboardRun` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1tensorboardrun)
+- Request: —; Response: [`GoogleCloudAiplatformV1TensorboardRun` (v1)](../../rest-schemas/aiplatform/aiplatform-12.md#googlecloudaiplatformv1tensorboardrun), [`GoogleCloudAiplatformV1beta1TensorboardRun` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1tensorboardrun)
 
 ### `aiplatform.projects.locations.tensorboards.experiments.runs.list`
 
@@ -584,7 +584,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `PATCH https://aiplatform.googleapis.com/v1/{+name}`
 - Updates a TensorboardRun.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1TensorboardRun` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1tensorboardrun), [`GoogleCloudAiplatformV1beta1TensorboardRun` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1tensorboardrun); Response: [`GoogleCloudAiplatformV1TensorboardRun` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1tensorboardrun), [`GoogleCloudAiplatformV1beta1TensorboardRun` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1tensorboardrun)
+- Request: [`GoogleCloudAiplatformV1TensorboardRun` (v1)](../../rest-schemas/aiplatform/aiplatform-12.md#googlecloudaiplatformv1tensorboardrun), [`GoogleCloudAiplatformV1beta1TensorboardRun` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1tensorboardrun); Response: [`GoogleCloudAiplatformV1TensorboardRun` (v1)](../../rest-schemas/aiplatform/aiplatform-12.md#googlecloudaiplatformv1tensorboardrun), [`GoogleCloudAiplatformV1beta1TensorboardRun` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1tensorboardrun)
 
 ### `aiplatform.projects.locations.tensorboards.experiments.runs.timeSeries.create`
 
@@ -712,7 +712,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets a Tensorboard.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-platform.read-only`
-- Request: —; Response: [`GoogleCloudAiplatformV1Tensorboard` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1tensorboard), [`GoogleCloudAiplatformV1beta1Tensorboard` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1tensorboard)
+- Request: —; Response: [`GoogleCloudAiplatformV1Tensorboard` (v1)](../../rest-schemas/aiplatform/aiplatform-12.md#googlecloudaiplatformv1tensorboard), [`GoogleCloudAiplatformV1beta1Tensorboard` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1tensorboard)
 
 ### `aiplatform.projects.locations.tensorboards.list`
 
@@ -768,7 +768,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `PATCH https://aiplatform.googleapis.com/v1/{+name}`
 - Updates a Tensorboard.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1Tensorboard` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1tensorboard), [`GoogleCloudAiplatformV1beta1Tensorboard` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1tensorboard); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudAiplatformV1Tensorboard` (v1)](../../rest-schemas/aiplatform/aiplatform-12.md#googlecloudaiplatformv1tensorboard), [`GoogleCloudAiplatformV1beta1Tensorboard` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1tensorboard); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.tensorboards.readSize`
 
@@ -792,7 +792,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+name}:cancel`
 - Cancels a TrainingPipeline. Starts asynchronous cancellation on the TrainingPipeline. The server makes a best effort to cancel the pipeline, but success is not guaranteed. Clients can use PipelineService.GetTrainingPipeline or other methods to check whether the cancellation succeeded or whether the pipeline completed despite cancellation. On successful cancellation, the TrainingPipeline is not deleted; instead it becomes a pipeline with a TrainingPipeline.error value with a google.rpc.Status.code of 1, corresponding to `Code.CANCELLED`, and TrainingPipeline.state is set to `CANCELLED`.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1CancelTrainingPipelineRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1canceltrainingpipelinerequest), [`GoogleCloudAiplatformV1beta1CancelTrainingPipelineRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-15.md#googlecloudaiplatformv1beta1canceltrainingpipelinerequest); Response: `GoogleProtobufEmpty`
+- Request: [`GoogleCloudAiplatformV1CancelTrainingPipelineRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1canceltrainingpipelinerequest), [`GoogleCloudAiplatformV1beta1CancelTrainingPipelineRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-14.md#googlecloudaiplatformv1beta1canceltrainingpipelinerequest); Response: `GoogleProtobufEmpty`
 
 ### `aiplatform.projects.locations.trainingPipelines.create`
 
@@ -872,7 +872,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+name}:cancel`
 - Cancels a tuning job. Starts an asynchronous cancellation request. The server makes a best effort to cancel the job, but success is not guaranteed. Clients can use GenAiTuningService.GetTuningJob or other methods to check whether the cancellation succeeded or whether the job completed despite cancellation. On successful cancellation, the tuning job is not deleted. Instead, its state is set to `CANCELLED`, and `error` is set to a status with a `google.rpc.Status.code` of 1, corresponding to `Code.CANCELLED`.
 - Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1CancelTuningJobRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1canceltuningjobrequest), [`GoogleCloudAiplatformV1beta1CancelTuningJobRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-15.md#googlecloudaiplatformv1beta1canceltuningjobrequest); Response: `GoogleProtobufEmpty`
+- Request: [`GoogleCloudAiplatformV1CancelTuningJobRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1canceltuningjobrequest), [`GoogleCloudAiplatformV1beta1CancelTuningJobRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-14.md#googlecloudaiplatformv1beta1canceltuningjobrequest); Response: `GoogleProtobufEmpty`
 
 ### `aiplatform.projects.locations.tuningJobs.create`
 
@@ -880,7 +880,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+parent}/tuningJobs`
 - Creates a tuning job. A created tuning job will be subsequently executed to start the model tuning process.
 - Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1TuningJob` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1tuningjob), [`GoogleCloudAiplatformV1beta1TuningJob` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-26.md#googlecloudaiplatformv1beta1tuningjob); Response: [`GoogleCloudAiplatformV1TuningJob` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1tuningjob), [`GoogleCloudAiplatformV1beta1TuningJob` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-26.md#googlecloudaiplatformv1beta1tuningjob)
+- Request: [`GoogleCloudAiplatformV1TuningJob` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1tuningjob), [`GoogleCloudAiplatformV1beta1TuningJob` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1tuningjob); Response: [`GoogleCloudAiplatformV1TuningJob` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1tuningjob), [`GoogleCloudAiplatformV1beta1TuningJob` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1tuningjob)
 - Request body fields that not every version has (Discovery documents): `customBaseModel`, `distillationSpec`, `fullFineTuningSpec`, `outputUri`, `partnerModelTuningSpec`, `pipelineJob`, `reinforcementTuningSpec`, `satisfiesPzi`, `satisfiesPzs`, `tuningJobMetadata`, `tuningJobState`, `veoLoraTuningSpec` and 1 more (v1beta1 only). Send only the fields of the version you call.
 
 ### `aiplatform.projects.locations.tuningJobs.get`
@@ -889,7 +889,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets a tuning job.
 - Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1TuningJob` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1tuningjob), [`GoogleCloudAiplatformV1beta1TuningJob` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-26.md#googlecloudaiplatformv1beta1tuningjob)
+- Request: —; Response: [`GoogleCloudAiplatformV1TuningJob` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1tuningjob), [`GoogleCloudAiplatformV1beta1TuningJob` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1tuningjob)
 
 ### `aiplatform.projects.locations.tuningJobs.list`
 

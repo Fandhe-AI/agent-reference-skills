@@ -192,7 +192,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+name}:query`
 - Queries using a reasoning engine.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1QueryReasoningEngineRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1queryreasoningenginerequest), [`GoogleCloudAiplatformV1beta1QueryReasoningEngineRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-21.md#googlecloudaiplatformv1beta1queryreasoningenginerequest); Response: [`GoogleCloudAiplatformV1QueryReasoningEngineResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1queryreasoningengineresponse), [`GoogleCloudAiplatformV1beta1QueryReasoningEngineResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-21.md#googlecloudaiplatformv1beta1queryreasoningengineresponse)
+- Request: [`GoogleCloudAiplatformV1QueryReasoningEngineRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-9.md#googlecloudaiplatformv1queryreasoningenginerequest), [`GoogleCloudAiplatformV1beta1QueryReasoningEngineRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-21.md#googlecloudaiplatformv1beta1queryreasoningenginerequest); Response: [`GoogleCloudAiplatformV1QueryReasoningEngineResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-9.md#googlecloudaiplatformv1queryreasoningengineresponse), [`GoogleCloudAiplatformV1beta1QueryReasoningEngineResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-21.md#googlecloudaiplatformv1beta1queryreasoningengineresponse)
 
 ### `aiplatform.projects.locations.reasoningEngines.runtimeRevisions.streamQuery`
 
@@ -216,7 +216,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets details of the specific SandboxEnvironmentSnapshot.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1SandboxEnvironmentSnapshot` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1sandboxenvironmentsnapshot), [`GoogleCloudAiplatformV1beta1SandboxEnvironmentSnapshot` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-23.md#googlecloudaiplatformv1beta1sandboxenvironmentsnapshot)
+- Request: —; Response: [`GoogleCloudAiplatformV1SandboxEnvironmentSnapshot` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1sandboxenvironmentsnapshot), [`GoogleCloudAiplatformV1beta1SandboxEnvironmentSnapshot` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-22.md#googlecloudaiplatformv1beta1sandboxenvironmentsnapshot)
 
 ### `aiplatform.projects.locations.reasoningEngines.sandboxEnvironmentSnapshots.list`
 
@@ -272,7 +272,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+parent}/sandboxEnvironmentTemplates`
 - Creates a SandboxEnvironmentTemplate in a given reasoning engine.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1SandboxEnvironmentTemplate` (v1)](../../rest-schemas/aiplatform/aiplatform-11.md#googlecloudaiplatformv1sandboxenvironmenttemplate), [`GoogleCloudAiplatformV1beta1SandboxEnvironmentTemplate` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-23.md#googlecloudaiplatformv1beta1sandboxenvironmenttemplate); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudAiplatformV1SandboxEnvironmentTemplate` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1sandboxenvironmenttemplate), [`GoogleCloudAiplatformV1beta1SandboxEnvironmentTemplate` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-22.md#googlecloudaiplatformv1beta1sandboxenvironmenttemplate); Response: `GoogleLongrunningOperation`
 - Request body fields that not every version has (Discovery documents): `persistentDiskConfig`, `useGkeTd`, `warmPoolConfig` (v1beta1 only). Send only the fields of the version you call.
 
 ### `aiplatform.projects.locations.reasoningEngines.sandboxEnvironmentTemplates.delete`
@@ -289,7 +289,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets details of the specific SandboxEnvironmentTemplate.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1SandboxEnvironmentTemplate` (v1)](../../rest-schemas/aiplatform/aiplatform-11.md#googlecloudaiplatformv1sandboxenvironmenttemplate), [`GoogleCloudAiplatformV1beta1SandboxEnvironmentTemplate` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-23.md#googlecloudaiplatformv1beta1sandboxenvironmenttemplate)
+- Request: —; Response: [`GoogleCloudAiplatformV1SandboxEnvironmentTemplate` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1sandboxenvironmenttemplate), [`GoogleCloudAiplatformV1beta1SandboxEnvironmentTemplate` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-22.md#googlecloudaiplatformv1beta1sandboxenvironmenttemplate)
 
 ### `aiplatform.projects.locations.reasoningEngines.sandboxEnvironmentTemplates.list`
 
@@ -369,7 +369,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+parent}/sandboxEnvironments`
 - Creates a SandboxEnvironment in a given reasoning engine.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1SandboxEnvironment` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1sandboxenvironment), [`GoogleCloudAiplatformV1beta1SandboxEnvironment` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-23.md#googlecloudaiplatformv1beta1sandboxenvironment); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudAiplatformV1SandboxEnvironment` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1sandboxenvironment), [`GoogleCloudAiplatformV1beta1SandboxEnvironment` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-22.md#googlecloudaiplatformv1beta1sandboxenvironment); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.reasoningEngines.sandboxEnvironments.delete`
 
@@ -393,7 +393,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets details of the specific SandboxEnvironment.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1SandboxEnvironment` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1sandboxenvironment), [`GoogleCloudAiplatformV1beta1SandboxEnvironment` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-23.md#googlecloudaiplatformv1beta1sandboxenvironment)
+- Request: —; Response: [`GoogleCloudAiplatformV1SandboxEnvironment` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1sandboxenvironment), [`GoogleCloudAiplatformV1beta1SandboxEnvironment` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-22.md#googlecloudaiplatformv1beta1sandboxenvironment)
 
 ### `aiplatform.projects.locations.reasoningEngines.sandboxEnvironments.list`
 
@@ -449,7 +449,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+name}:pause`
 - Pauses the specific SandboxEnvironment.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1PauseSandboxEnvironmentRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-9.md#googlecloudaiplatformv1pausesandboxenvironmentrequest), [`GoogleCloudAiplatformV1beta1PauseSandboxEnvironmentRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-21.md#googlecloudaiplatformv1beta1pausesandboxenvironmentrequest); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudAiplatformV1PauseSandboxEnvironmentRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-9.md#googlecloudaiplatformv1pausesandboxenvironmentrequest), [`GoogleCloudAiplatformV1beta1PauseSandboxEnvironmentRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-20.md#googlecloudaiplatformv1beta1pausesandboxenvironmentrequest); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.reasoningEngines.sandboxEnvironments.resume`
 
@@ -465,7 +465,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+name}:snapshot`
 - Snapshots the specific SandboxEnvironment resource and creates a SandboxEnvironmentSnapshot resource.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1SandboxEnvironmentSnapshot` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1sandboxenvironmentsnapshot), [`GoogleCloudAiplatformV1beta1SandboxEnvironmentSnapshot` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-23.md#googlecloudaiplatformv1beta1sandboxenvironmentsnapshot); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudAiplatformV1SandboxEnvironmentSnapshot` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1sandboxenvironmentsnapshot), [`GoogleCloudAiplatformV1beta1SandboxEnvironmentSnapshot` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-22.md#googlecloudaiplatformv1beta1sandboxenvironmentsnapshot); Response: `GoogleLongrunningOperation`
 - Request body fields that not every version has (Discovery documents): `useGkeTd` (v1beta1 only). Send only the fields of the version you call.
 
 ### `aiplatform.projects.locations.reasoningEngines.sessions.appendEvent`
@@ -506,7 +506,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+parent}/events`
 - Lists Events in a given session.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1ListEventsResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1listeventsresponse), [`GoogleCloudAiplatformV1beta1ListEventsResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-19.md#googlecloudaiplatformv1beta1listeventsresponse)
+- Request: —; Response: [`GoogleCloudAiplatformV1ListEventsResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1listeventsresponse), [`GoogleCloudAiplatformV1beta1ListEventsResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-18.md#googlecloudaiplatformv1beta1listeventsresponse)
 
 ### `aiplatform.projects.locations.reasoningEngines.sessions.get`
 
@@ -700,7 +700,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+name}:pause`
 - Pauses a Schedule. Will mark Schedule.state to 'PAUSED'. If the schedule is paused, no new runs will be created. Already created runs will NOT be paused or canceled.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1PauseScheduleRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-9.md#googlecloudaiplatformv1pauseschedulerequest), [`GoogleCloudAiplatformV1beta1PauseScheduleRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-21.md#googlecloudaiplatformv1beta1pauseschedulerequest); Response: `GoogleProtobufEmpty`
+- Request: [`GoogleCloudAiplatformV1PauseScheduleRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-9.md#googlecloudaiplatformv1pauseschedulerequest), [`GoogleCloudAiplatformV1beta1PauseScheduleRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-20.md#googlecloudaiplatformv1beta1pauseschedulerequest); Response: `GoogleProtobufEmpty`
 
 ### `aiplatform.projects.locations.schedules.resume`
 
@@ -1913,7 +1913,7 @@ Authorization: Bearer ACCESS_TOKEN
 - Shortened from the Discovery document: the `returnPartialSuccess` description of the `operations.list` methods marked "The generic example `projects/example/locations/-` of the text is omitted" is the common `google.longrunning` text, which says "This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`." On those routes the example value does not match the method's `flatPath` (the form of `name` in the table), so it does not fit the route, and neither the Discovery document nor the official docs used here say whether these routes support reading across collections; leave `returnPartialSuccess` unset there unless the product documentation says otherwise (the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise").
 - Clarified from the Discovery document: where a path variable's description lists resource-name forms of several routes, the sentence "In the text, `X` names another route, not this method" names the forms whose collections differ from the method's `flatPath`; where every form in the description belongs to another route, the cell starts with the format for this method and quotes the Discovery description after it ("The Discovery description reads ..."); substituting such a form into this method's URL sends the request to the other route. The method ID in parentheses is the one method of this Discovery document whose `flatPath` has those collections and that has the same resource and verb (or the same verb, or for a single resource such as `cmekConfig` the matching `get...` / `update...` method); without one, use only the format for this method.
 - Field masks in a REST URL: the descriptions list proto field names in snake_case. In a REST URL the field mask is the JSON form, and the protobuf `field_mask.proto` (tag v33.1, https://github.com/protocolbuffers/protobuf/blob/v33.1/src/google/protobuf/field_mask.proto) says under "JSON Encoding of Field Masks": "In JSON, a field mask is encoded as a single string where paths are separated by a comma. Fields name in each path are converted to/from lower-camel naming conventions.".
-- Corrected from the Discovery document: the `a2aEndpoint` descriptions of the a2a methods give examples ("e.g., v1/message:send", "e.g., v1/message:stream.", "i.e. `v1/tasks/123`" and "i.e. `v1/tasks/123:subscribe`.") that do not match the URL of each method. Its `path` ends with `/a2a/{+a2aEndpoint}` followed by a fixed suffix for some methods (such as `:send`), so a value that ends with the suffix repeats it in the URL (`...:send:send`), and its `flatPath` gives the endpoint itself. The value of `a2aEndpoint`, taken from the `flatPath` (the part after `/a2a/`, without the suffix that `path` adds), is: `aiplatform.projects.locations.reasoningEngines.a2a.v1.card`: `v1/card`; `aiplatform.projects.locations.reasoningEngines.a2a.v1.extendedAgentCard`: `v1/extendedAgentCard`; `aiplatform.projects.locations.reasoningEngines.a2a.v1.tasks`: `v1/tasks`; `aiplatform.projects.locations.reasoningEngines.runtimeRevisions.a2a.tasks.cancel`: `tasks/{tasksId}`; `aiplatform.projects.locations.reasoningEngines.runtimeRevisions.a2a.tasks.pushNotificationConfigs`: `tasks/{tasksId}/pushNotificationConfigs`; `aiplatform.projects.locations.reasoningEngines.runtimeRevisions.a2a.tasks.pushNotificationConfigs.a2aGetReasoningEngine`: `tasks/{tasksId}/pushNotificationConfigs/{pushNotificationConfigsId}`; `aiplatform.projects.locations.reasoningEngines.runtimeRevisions.a2a.tasks.subscribe`: `tasks/{tasksId}`; `aiplatform.projects.locations.reasoningEngines.runtimeRevisions.a2a.v1.card`: `v1/card`; `aiplatform.projects.locations.reasoningEngines.runtimeRevisions.a2a.v1.extendedAgentCard`: `v1/extendedAgentCard`; `aiplatform.projects.locations.reasoningEngines.runtimeRevisions.a2a.v1.message.send`: `v1/message`; `aiplatform.projects.locations.reasoningEngines.runtimeRevisions.a2a.v1.message.stream`: `v1/message`; `aiplatform.projects.locations.reasoningEngines.runtimeRevisions.a2a.v1.tasks`: `v1/tasks`; `aiplatform.projects.locations.reasoningEngines.runtimeRevisions.a2a.v1.tasks.cancel`: `v1/tasks/{tasksId}`; `aiplatform.projects.locations.reasoningEngines.runtimeRevisions.a2a.v1.tasks.pushNotificationConfigs`: `v1/tasks/{tasksId}/pushNotificationConfigs`; `aiplatform.projects.locations.reasoningEngines.runtimeRevisions.a2a.v1.tasks.pushNotificationConfigs.a2aGetReasoningEngine`: `v1/tasks/{tasksId}/pushNotificationConfigs/{pushNotificationConfigsId}`. The descriptions in the table are verbatim.
+- Corrected from the Discovery document: the `a2aEndpoint` descriptions of the a2a methods give examples ("e.g., v1/message:send", "e.g., v1/message:stream.", "i.e. `v1/tasks/123`" and "i.e. `v1/tasks/123:subscribe`.") that do not match the URL of each method. Its `path` ends with `/a2a/{+a2aEndpoint}` followed by a fixed suffix for some methods (such as `:send`), so a value that ends with the suffix repeats it in the URL (`...:send:send`), and its `flatPath` gives the endpoint itself. The value of `a2aEndpoint`, taken from the `flatPath` (the part after `/a2a/`, without the suffix that `path` adds), is: `aiplatform.projects.locations.reasoningEngines.a2a.v1.card`: `v1/card`; `aiplatform.projects.locations.reasoningEngines.a2a.v1.extendedAgentCard`: `v1/extendedAgentCard`; `aiplatform.projects.locations.reasoningEngines.a2a.v1.tasks`: `v1/tasks`; `aiplatform.projects.locations.reasoningEngines.runtimeRevisions.a2a.tasks.cancel`: `tasks/{tasksId}`; `aiplatform.projects.locations.reasoningEngines.runtimeRevisions.a2a.tasks.pushNotificationConfigs`: `tasks/{tasksId}/pushNotificationConfigs`; `aiplatform.projects.locations.reasoningEngines.runtimeRevisions.a2a.tasks.pushNotificationConfigs.a2aGetReasoningEngine`: `tasks/{tasksId}/pushNotificationConfigs/{pushNotificationConfigsId}`; `aiplatform.projects.locations.reasoningEngines.runtimeRevisions.a2a.tasks.subscribe`: `tasks/{tasksId}`; `aiplatform.projects.locations.reasoningEngines.runtimeRevisions.a2a.v1.card`: `v1/card`; `aiplatform.projects.locations.reasoningEngines.runtimeRevisions.a2a.v1.extendedAgentCard`: `v1/extendedAgentCard`; `aiplatform.projects.locations.reasoningEngines.runtimeRevisions.a2a.v1.message.send`: `v1/message`; `aiplatform.projects.locations.reasoningEngines.runtimeRevisions.a2a.v1.message.stream`: `v1/message`; `aiplatform.projects.locations.reasoningEngines.runtimeRevisions.a2a.v1.tasks`: `v1/tasks`; `aiplatform.projects.locations.reasoningEngines.runtimeRevisions.a2a.v1.tasks.cancel`: `v1/tasks/{tasksId}`; `aiplatform.projects.locations.reasoningEngines.runtimeRevisions.a2a.v1.tasks.pushNotificationConfigs`: `v1/tasks/{tasksId}/pushNotificationConfigs`; `aiplatform.projects.locations.reasoningEngines.runtimeRevisions.a2a.v1.tasks.pushNotificationConfigs.a2aGetReasoningEngine`: `v1/tasks/{tasksId}/pushNotificationConfigs/{pushNotificationConfigsId}`. The descriptions in the table are verbatim, except that each `a2aEndpoint` cell ends with an appended "Format for this method (from its `flatPath`): ..." sentence taken from the `flatPath`.
 - Source: https://aiplatform.googleapis.com/$discovery/rest?version=v1, https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
 
 ## Related
