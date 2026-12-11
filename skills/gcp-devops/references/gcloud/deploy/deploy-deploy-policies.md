@@ -925,8 +925,44 @@ SYNOPSIS
         (DEPLOY_POLICY : --region=REGION) POLICY_FILE [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud deploy deploy-policies add-iam-policy-binding` | `DEPLOY_POLICY` | POSITIONAL ARGUMENTS | ID of the deploy policy or fully qualified identifier for the deploy policy. |
+| `gcloud deploy deploy-policies add-iam-policy-binding` | `--region=REGION` | POSITIONAL ARGUMENTS | Location of the deploy policy. |
+| `gcloud deploy deploy-policies add-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | The principal to add the binding for. |
+| `gcloud deploy deploy-policies add-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | Role name to assign to the principal. |
+| `gcloud deploy deploy-policies add-iam-policy-binding` | `--condition=[KEY=VALUE,...]` | OPTIONAL FLAGS | A condition to include in the binding. |
+| `gcloud deploy deploy-policies add-iam-policy-binding` | `--condition-from-file=PATH_TO_FILE` | OPTIONAL FLAGS | Path to a local JSON or YAML file that defines the condition. |
+| `gcloud deploy deploy-policies delete` | `DEPLOY_POLICY` | POSITIONAL ARGUMENTS | ID of the deploy policy or fully qualified identifier for the deploy policy. |
+| `gcloud deploy deploy-policies delete` | `--region=REGION` | POSITIONAL ARGUMENTS | Location of the deploy policy. |
+| `gcloud deploy deploy-policies delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud deploy deploy-policies describe` | `DEPLOY_POLICY` | POSITIONAL ARGUMENTS | ID of the deploy policy or fully qualified identifier for the deploy policy. |
+| `gcloud deploy deploy-policies describe` | `--region=REGION` | POSITIONAL ARGUMENTS | The Cloud region for the deploy policy. |
+| `gcloud deploy deploy-policies export` | `DEPLOY_POLICY` | POSITIONAL ARGUMENTS | ID of the deploy policy or fully qualified identifier for the deploy policy. |
+| `gcloud deploy deploy-policies export` | `--region=REGION` | POSITIONAL ARGUMENTS | The Cloud region for the deploy policy. |
+| `gcloud deploy deploy-policies export` | `--destination=DESTINATION` | FLAGS | Path to a YAML file where the configuration will be exported. |
+| `gcloud deploy deploy-policies get-iam-policy` | `DEPLOY_POLICY` | POSITIONAL ARGUMENTS | ID of the deploy policy or fully qualified identifier for the deploy policy. |
+| `gcloud deploy deploy-policies get-iam-policy` | `--region=REGION` | POSITIONAL ARGUMENTS | Location of the deploy policy. |
+| `gcloud deploy deploy-policies get-iam-policy` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud deploy deploy-policies get-iam-policy` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud deploy deploy-policies get-iam-policy` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud deploy deploy-policies get-iam-policy` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud deploy deploy-policies remove-iam-policy-binding` | `DEPLOY_POLICY` | POSITIONAL ARGUMENTS | ID of the deploy policy or fully qualified identifier for the deploy policy. |
+| `gcloud deploy deploy-policies remove-iam-policy-binding` | `--region=REGION` | POSITIONAL ARGUMENTS | Location of the deploy policy. |
+| `gcloud deploy deploy-policies remove-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | The principal to remove the binding for. |
+| `gcloud deploy deploy-policies remove-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | The role to remove the principal from. |
+| `gcloud deploy deploy-policies remove-iam-policy-binding` | `--all` | OPTIONAL FLAGS | Remove all bindings with this role and principal, irrespective of any conditions. |
+| `gcloud deploy deploy-policies remove-iam-policy-binding` | `--condition=[KEY=VALUE,...]` | OPTIONAL FLAGS | The condition of the binding that you want to remove. |
+| `gcloud deploy deploy-policies remove-iam-policy-binding` | `--condition-from-file=PATH_TO_FILE` | OPTIONAL FLAGS | Path to a local JSON or YAML file that defines the condition. |
+| `gcloud deploy deploy-policies set-iam-policy` | `DEPLOY_POLICY` | POSITIONAL ARGUMENTS | ID of the deploy policy or fully qualified identifier for the deploy policy. |
+| `gcloud deploy deploy-policies set-iam-policy` | `--region=REGION` | POSITIONAL ARGUMENTS | Location of the deploy policy. |
+| `gcloud deploy deploy-policies set-iam-policy` | `POLICY_FILE` | POSITIONAL ARGUMENTS | Path to a local JSON or YAML formatted file containing a valid policy. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (IAM policy examples): the `add-iam-policy-binding` / `remove-iam-policy-binding` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and a same-named resource in another project could get the binding changed; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
 - Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. The read-only `get-iam-policy` example after the help text shows the current policy of the same resource.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `delete` / `export` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
@@ -935,7 +971,7 @@ SYNOPSIS
 - Corrected from the official docs (IAM policy examples): the IAM examples in `gcloud help` use `test-user@gmail.com`, an address on a real email domain rather than a reserved example domain, so running them unchanged `add-iam-policy-binding` would grant the role to the account if it exists and `remove-iam-policy-binding` would remove a matching existing binding, revoking the account's access; the examples here use `PRINCIPAL_EMAIL` for `test-user@gmail.com` (replace it with the principal you have approval to change).
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` / `get-iam-policy` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `remove-iam-policy-binding` example (and its introduction) writes the role as `roles/roles/clouddeploy.policyAdmin`, with `roles/` twice; the role ID is `roles/clouddeploy.policyAdmin`, as in the `add-iam-policy-binding` example on this page, so the runnable form uses that.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `remove-iam-policy-binding` example (and its introduction) writes the role as `roles/roles/clouddeploy.policyAdmin`, with `roles/` twice; the role ID is `roles/clouddeploy.policyAdmin`, as in the `add-iam-policy-binding` example on this page, so the runnable form uses that.
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.

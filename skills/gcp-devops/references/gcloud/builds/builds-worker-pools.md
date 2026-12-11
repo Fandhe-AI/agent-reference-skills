@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud builds worker-pools create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, also in its description, and writes the project of the peered network as the `NETWORK_PROJECT_NUMBER` placeholder (the `peeredNetwork` format takes a project number, not a project ID; `rest-schemas/cloudbuild/cloudbuild-1.md` `NetworkConfig`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud builds worker-pools create - create a worker pool for use by Google
@@ -30,16 +32,17 @@ DESCRIPTION
 EXAMPLES
     To create a worker pool named wp1 in region us-central1, run:
 
-        $ gcloud builds worker-pools create wp1 --region=us-central1
+        $ gcloud builds worker-pools create wp1 --region=us-central1 \
+            --project=PROJECT_ID
 
-    To create a worker pool in project p1 in region us-central1 where workers
+    To create a worker pool in project PROJECT_ID in region us-central1 where workers
     are of machine type e2-standard-2 and are peered to the VPC network
-    projects/123/global/networks/default within the IP range 192.168.0.0/28 and
+    projects/NETWORK_PROJECT_NUMBER/global/networks/default within the IP range 192.168.0.0/28 and
     have a disk size of 64GB, run:
 
-        $ gcloud builds worker-pools create wp1 --project=p1 \
+        $ gcloud builds worker-pools create wp1 --project=PROJECT_ID \
             --region=us-central1 \
-            --peered-network=projects/123/global/networks/default \
+            --peered-network=projects/NETWORK_PROJECT_NUMBER/global/networks/default \
             --peered-network-ip-range=192.168.0.0/28 \
             --worker-machine-type=e2-standard-2 --worker-disk-size=64GB
 
@@ -130,6 +133,8 @@ NOTES
 
 ### gcloud builds worker-pools delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud builds worker-pools delete - delete a worker pool from Cloud Build
@@ -144,7 +149,8 @@ DESCRIPTION
 EXAMPLES
     To delete a worker pool named wp1 in region us-central1, run:
 
-        $ gcloud builds worker-pools delete wp1 --region=us-central1
+        $ gcloud builds worker-pools delete wp1 --region=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      WORKER_POOL
@@ -172,6 +178,8 @@ NOTES
 
 ### gcloud builds worker-pools describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud builds worker-pools describe - describe a worker pool used by Cloud
@@ -188,7 +196,8 @@ EXAMPLES
     To get information about a worker pool named wp1 in region us-central1,
     run:
 
-        $ gcloud builds worker-pools describe wp1 --region=us-central1
+        $ gcloud builds worker-pools describe wp1 --region=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      WORKER_POOL
@@ -288,6 +297,8 @@ NOTES
 
 ### gcloud builds worker-pools update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud builds worker-pools update - update a worker pool used by Cloud
@@ -309,7 +320,8 @@ EXAMPLES
     wp1, run:
 
         $ gcloud builds worker-pools update wp1 --region=us-central1 \
-            --worker-machine-type=e2-standard-2 --worker-disk-size=64GB
+            --worker-machine-type=e2-standard-2 --worker-disk-size=64GB \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      WORKER_POOL
@@ -524,11 +536,46 @@ SYNOPSIS
         [--region=REGION] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud builds worker-pools create` | `WORKER_POOL` | POSITIONAL ARGUMENTS | Unique identifier for the worker pool to create. |
+| `gcloud builds worker-pools create` | `--region=REGION` | FLAGS | Cloud region where the worker pool is created. |
+| `gcloud builds worker-pools create` | `--config-from-file=CONFIG_FROM_FILE` | FLAGS | File that contains the configuration for the worker pool to be created. |
+| `gcloud builds worker-pools create` | `--worker-disk-size=WORKER_DISK_SIZE` | FLAGS | Size of the disk attached to the worker. |
+| `gcloud builds worker-pools create` | `--worker-machine-type=WORKER_MACHINE_TYPE` | FLAGS | Compute Engine machine type for a worker pool. |
+| `gcloud builds worker-pools create` | `--worker-release=WORKER_RELEASE` | FLAGS | Specifies the release channel or version to use for builds in this worker pool. |
+| `gcloud builds worker-pools create` | `--peered-network=PEERED_NETWORK` | FLAGS | Existing network to which workers are peered. |
+| `gcloud builds worker-pools create` | `--peered-network-ip-range=PEERED_NETWORK_IP_RANGE` | FLAGS | An IP range for your peered network. |
+| `gcloud builds worker-pools create` | `--no-public-egress` | FLAGS | If set, workers in the worker pool are created without an external IP address. |
+| `gcloud builds worker-pools delete` | `WORKER_POOL` | POSITIONAL ARGUMENTS | The ID of the worker pool to delete. |
+| `gcloud builds worker-pools delete` | `--region=REGION` | FLAGS | The Cloud region where the worker pool is. |
+| `gcloud builds worker-pools describe` | `WORKER_POOL` | POSITIONAL ARGUMENTS | The ID of the worker pool to describe. |
+| `gcloud builds worker-pools describe` | `--region=REGION` | FLAGS | The Cloud region where the worker pool is. |
+| `gcloud builds worker-pools list` | `--region=REGION` | FLAGS | The Cloud region to list worker pools in. |
+| `gcloud builds worker-pools list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud builds worker-pools list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud builds worker-pools list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud builds worker-pools list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud builds worker-pools list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud builds worker-pools update` | `WORKER_POOL` | POSITIONAL ARGUMENTS | Unique identifier for the worker pool to update. |
+| `gcloud builds worker-pools update` | `--config-from-file=CONFIG_FROM_FILE` | REQUIRED FLAGS | File that contains updates to the configuration for the worker pool. |
+| `gcloud builds worker-pools update` | `--[no-]public-egress` | REQUIRED FLAGS | If set to true, workers in the worker pool are created with an external IP address. |
+| `gcloud builds worker-pools update` | `--worker-disk-size=WORKER_DISK_SIZE` | REQUIRED FLAGS | Size of the disk attached to the worker. |
+| `gcloud builds worker-pools update` | `--worker-machine-type=WORKER_MACHINE_TYPE` | REQUIRED FLAGS | Compute Engine machine type for a worker pool. |
+| `gcloud builds worker-pools update` | `--worker-release=WORKER_RELEASE` | REQUIRED FLAGS | Specifies the release channel or version to use for builds in this worker pool. |
+| `gcloud builds worker-pools update` | `--region=REGION` | OPTIONAL FLAGS | Cloud region where the worker pool is updated. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs (peered network): the `create` example's `--peered-network` value is `projects/NETWORK_PROJECT_NUMBER/global/networks/default`, where `NETWORK_PROJECT_NUMBER` is the project number (not the ID) of the project that owns the VPC network, as `NetworkConfig.peeredNetwork` requires (`projects/{project}/global/networks/{network}`, `{project}` a project number); it is distinct from `--project=PROJECT_ID`, which names the project of the worker pool. Source: https://docs.cloud.google.com/build/docs/api/reference/rest/v1/projects.locations.workerPools (retrieved 2026-12-11)
 - Incomplete example: the `--worker-disk-size=64GB` example is rejected by gcloud 593.0.0 ("argument --worker-disk-size: value must be greater than or equal to 100GB; received: 64GB"); the minimum is not stated in the help text, so the examples are kept as written. Use a size of at least 100GB.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/builds/worker-pools (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
