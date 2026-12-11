@@ -35,7 +35,7 @@ DESCRIPTION
 
 EXAMPLES
     To create a mirroring endpoint group called my-endpoint-group, in project
-    ID my-project, run:
+    ID PROJECT_ID, run:
 
         $ gcloud network-security mirroring-endpoint-groups create \
             my-endpoint-group --project=PROJECT_ID --location=global \
@@ -197,7 +197,7 @@ DESCRIPTION
 
 EXAMPLES
     To delete a mirroring endpoint group called MIRRORING_ENDPOINT_GROUP_ID, in project
-    ID my-project, run:
+    ID PROJECT_ID, run:
 
         $ gcloud network-security mirroring-endpoint-groups delete \
             MIRRORING_ENDPOINT_GROUP_ID --project=PROJECT_ID --location=global
@@ -288,7 +288,7 @@ DESCRIPTION
 
 EXAMPLES
     To get a description of a mirroring endpoint group called MIRRORING_ENDPOINT_GROUP_ID
-    in project ID my-project, run:
+    in project ID PROJECT_ID, run:
 
         $ gcloud network-security mirroring-endpoint-groups describe \
             MIRRORING_ENDPOINT_GROUP_ID --project=PROJECT_ID --location=global

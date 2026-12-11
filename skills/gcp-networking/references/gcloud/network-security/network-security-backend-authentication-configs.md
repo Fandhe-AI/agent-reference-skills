@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud network-security backend-authentication-configs create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`TRUST_CONFIG_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud network-security backend-authentication-configs create - create a
@@ -30,8 +32,8 @@ EXAMPLES
 
         $ gcloud network-security backend-authentication-configs create \
             backend-authentication-config \
-            --trust-config=projects/my-project/locations/global/\
-        trustConfigs/my-trust-config --location=global
+            --trust-config=projects/PROJECT_ID/locations/global/trustConfigs/TRUST_CONFIG_ID --location=global \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Backend authentication config resource - Realm to be created. The
@@ -107,15 +109,9 @@ NOTES
         $ gcloud beta network-security backend-authentication-configs create
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud network-security backend-authentication-configs create backend-authentication-config \
-    --trust-config=projects/my-project/locations/global/trustConfigs/my-trust-config \
-    --location=global
-```
-
 ### gcloud network-security backend-authentication-configs delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`BACKEND_AUTHENTICATION_CONFIG_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -132,10 +128,11 @@ DESCRIPTION
 
 EXAMPLES
     To delete a BackendAuthenticationConfig called
-    'my-backend-authentication-config', run:
+    'BACKEND_AUTHENTICATION_CONFIG_ID', run:
 
         $ gcloud network-security backend-authentication-configs delete \
-            my-backend-authentication-config --location=global
+            BACKEND_AUTHENTICATION_CONFIG_ID --location=global \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Backend authentication config resource - Name of the
@@ -201,6 +198,8 @@ NOTES
 
 ### gcloud network-security backend-authentication-configs describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`BACKEND_AUTHENTICATION_CONFIG_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud network-security backend-authentication-configs describe - describe
@@ -216,10 +215,11 @@ DESCRIPTION
 
 EXAMPLES
     To describe a BackendAuthenticationConfig called
-    'my-backend-authentication-config', run:
+    'BACKEND_AUTHENTICATION_CONFIG_ID', run:
 
         $ gcloud network-security backend-authentication-configs describe \
-            my-backend-authentication-config --location=global
+            BACKEND_AUTHENTICATION_CONFIG_ID --location=global \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Backend authentication config resource - The BackendAuthenticationConfig
@@ -278,6 +278,8 @@ NOTES
 
 ### gcloud network-security backend-authentication-configs export
 
+Adapted (not in the official docs): in this help text, the `export` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`BACKEND_AUTHENTICATION_CONFIG_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud network-security backend-authentication-configs export - export
@@ -295,9 +297,10 @@ EXAMPLES
     To export a BackendAuthenticationConfig, run:
 
         $ gcloud network-security backend-authentication-configs export \
-            my-backend-authentication-config \
+            BACKEND_AUTHENTICATION_CONFIG_ID \
             --destination=my-backend-authentication-config.yaml \
-            --location=global
+            --location=global \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Backend authentication config resource - Name of the
@@ -362,6 +365,8 @@ NOTES
 
 ### gcloud network-security backend-authentication-configs import
 
+Adapted (not in the official docs): in this help text, the `import` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud network-security backend-authentication-configs import - import
@@ -380,7 +385,8 @@ EXAMPLES
 
         $ gcloud network-security backend-authentication-configs import \
             my-backend-authentication-config \
-            --source=my-backend-authentication-config.yaml --location=global
+            --source=my-backend-authentication-config.yaml --location=global \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Backend authentication config resource - Name of the
@@ -705,11 +711,46 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud network-security backend-authentication-configs create` | `BACKEND_AUTHENTICATION_CONFIG` | POSITIONAL ARGUMENTS | ID of the backend authentication config or fully qualified identifier for the backend authentication config. |
+| `gcloud network-security backend-authentication-configs create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud network-security backend-authentication-configs create` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-security backend-authentication-configs create` | `--client-certificate=CLIENT_CERTIFICATE` | FLAGS | ID of certificate resource. |
+| `gcloud network-security backend-authentication-configs create` | `--description=DESCRIPTION` | FLAGS | Description of the backend authentication config. |
+| `gcloud network-security backend-authentication-configs create` | `--labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud network-security backend-authentication-configs create` | `--trust-config=TRUST_CONFIG` | FLAGS | ID of trust config resource. |
+| `gcloud network-security backend-authentication-configs create` | `--well-known-roots=WELL_KNOWN_ROOTS` | FLAGS | Indicates whether the load balancer should trust backend server certificates. |
+| `gcloud network-security backend-authentication-configs delete` | `BACKEND_AUTHENTICATION_CONFIG` | POSITIONAL ARGUMENTS | ID of the backend authentication config or fully qualified identifier for the backend authentication config. |
+| `gcloud network-security backend-authentication-configs delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud network-security backend-authentication-configs delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-security backend-authentication-configs delete` | `--etag=ETAG` | FLAGS | The entity-tag of the BackendAuthenticationConfig. |
+| `gcloud network-security backend-authentication-configs describe` | `BACKEND_AUTHENTICATION_CONFIG` | POSITIONAL ARGUMENTS | ID of the backend authentication config or fully qualified identifier for the backend authentication config. |
+| `gcloud network-security backend-authentication-configs describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud network-security backend-authentication-configs export` | `BACKEND_AUTHENTICATION_CONFIG` | POSITIONAL ARGUMENTS | ID of the backend authentication config or fully qualified identifier for the backend authentication config. |
+| `gcloud network-security backend-authentication-configs export` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud network-security backend-authentication-configs export` | `--destination=DESTINATION` | FLAGS | Path to a YAML file where the configuration will be exported. |
+| `gcloud network-security backend-authentication-configs import` | `BACKEND_AUTHENTICATION_CONFIG` | POSITIONAL ARGUMENTS | ID of the backend authentication config or fully qualified identifier for the backend authentication config. |
+| `gcloud network-security backend-authentication-configs import` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud network-security backend-authentication-configs import` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-security backend-authentication-configs import` | `--source=SOURCE` | FLAGS | Path to a YAML file containing the configuration export data. |
+| `gcloud network-security backend-authentication-configs list` | `--location=LOCATION` | FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud network-security backend-authentication-configs list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud network-security backend-authentication-configs list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud network-security backend-authentication-configs list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud network-security backend-authentication-configs list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud network-security backend-authentication-configs list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `export` / `import` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`BACKEND_AUTHENTICATION_CONFIG_ID`, `TRUST_CONFIG_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/network-security/backend-authentication-configs (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
