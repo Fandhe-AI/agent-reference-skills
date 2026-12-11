@@ -119,7 +119,7 @@ PY
 
 ## 既知の制約
 
-- `add_runnable.py`（約 700 KB）と `gen_sqlref.py`（約 660 KB）は、秘密情報ゲートが訂正表の中の例示値（gcloud の help にあるパスワードのフラグの例示値、KMS 鍵のリソース名のプレースホルダー、BigQuery ML の構文にあるトークンのオプションなど）を鍵名・鍵の形の規則に当てる（誤検出）。`add_runnable.py` は、ほかに作業者のアカウント名の文字列検査も単一テナントノード（sole-tenant）のページ名の英単語の一部に当たる。保管の条件（ヒット 0 件）を満たさないため、利用者の判断が出るまで収録を保留している。収録するまでは、gcloud ページの実行可能な例の追記（`add_runnable.py`）と `gcp-bigquery` の SQL リファレンスの機械変換（`gen_sqlref.py`）は再生成できない
+- `add_runnable.py`（約 700 KB）と `gen_sqlref.py`（約 660 KB）は、秘密情報ゲートが訂正表の中の例示値（gcloud の help にあるパスワードのフラグの例示値、KMS 鍵のリソース名のプレースホルダー、BigQuery ML の構文にあるトークンのオプションなど）を鍵名・鍵の形の規則に当てる（誤検出）。`add_runnable.py` は、ほかに作業者のアカウント名の文字列検査も単一テナントノード（sole-tenant）のページ名の英単語の一部に当たる。保管の条件（ヒット 0 件）を満たさないため、利用者の判断が出るまで収録を保留している。収録するまでは、gcloud ページの実行可能な例の追記（`add_runnable.py`）と `gcp-bigquery` の SQL リファレンスの機械変換（`gen_sqlref.py`）は再生成できない。`add_runnable.py` を読み込む `add_options_table.py`・`add_preview_examples.py`・`rerun_runnable.py` と、`durable/` の一部のスクリプト（`durable/regen/bin/post_all.sh`・各波の `regen_*.sh` など）も動かない。`gen_machine.py` は単独で動くが、出力は公開済みのページ（実行可能な例・`## Options / Props` の表を足した後のもの）と一致しない
 - `durable/` は、各波のツールディレクトリのコード（`.py` / `.sh`）と少数のメモ（`carryover.md`・`leftovers/` の指示書と報告・`sap/decisions.md`・`sap/brief-sap-*.md`）だけを収録した。ツールが読む作業データ（選定表・スコープ・twin）は収録していないため、ファミリー別のスクリプトの多くはそのままでは動かない。生成器（ルートの `gen_machine.py` ほか）と検査は動く
 - `durable/bin-scratch/` と `durable/bin-2026-12-01/` は `durable/bin/` の古い版・日付付きの写しを含む（同名で内容が違うものがある）。新しいものは `durable/bin/` を使い、秘密情報ゲートは `durable/carryover.md` のとおり `durable/bin-2026-12-01/secret_gate.py` を使う
 - `durable/regen/bin/gen_all.sh` は help のキャッシュ（`<SCRATCH>/gcp-left/regen/help`）を前提にする。保管していないため、再生成の流れの手順 1 で作り直してから渡す
@@ -127,8 +127,8 @@ PY
 
 ## ファイル一覧
 
-- ルートの生成器: `gen_machine.py`、`gen_index.py`、`gen_oneofs.py`、`product_map.py`、`group_map.py`
-- ルートの後処理: `add_runnable.py`、`rerun_runnable.py`、`add_options_table.py`、`add_preview_examples.py`、`gcloud_readme_counts.py`
+- ルートの生成器: `gen_machine.py`、`gen_index.py`、`gen_oneofs.py`、`product_map.py`、`group_map.py`（`gen_sqlref.py` は収録を保留中。「既知の制約」参照）
+- ルートの後処理: `rerun_runnable.py`、`add_options_table.py`、`add_preview_examples.py`、`gcloud_readme_counts.py`（`add_runnable.py` は収録を保留中）
 - ルートの検査: `check_gcp_skills.py`、`check_gcp_coverage.py`
 - ルートの取得: `fetch_guides.sh`、`clean_twin.py`、`bin/curl`
 - ルートの分割 PR: `pr_plan.py`、`plan_all.py`、`partial_skill.py`、`partial_readme.py`、`make_pr.py`、`pr_status.py`
