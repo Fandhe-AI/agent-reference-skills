@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute preview-features describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PREVIEW_FEATURE_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute preview-features describe - describe a preview feature
@@ -25,7 +27,8 @@ EXAMPLES
     To retrieve a single preview feature and print its properties, run the
     following command:
 
-        $ gcloud compute preview-features describe my-preview-feature
+        $ gcloud compute preview-features describe PREVIEW_FEATURE_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Preview feature resource - Name of the preview feature you want to
@@ -140,6 +143,8 @@ NOTES
 
 ### gcloud compute preview-features update
 
+Adapted (not in the official docs): in this help text, the `gcloud compute preview-features update` example adds the arguments that the SYNOPSIS requires (`PREVIEW_FEATURE --activation-status=ACTIVATION_STATUS --custom-rollout-plan=CUSTOM_ROLLOUT_PLAN`), using the first alternative of each required choice (`--custom-rollout-plan=CUSTOM_ROLLOUT_PLAN`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute preview-features update - update a preview feature's
@@ -158,7 +163,7 @@ EXAMPLES
     To enable/unspecify a preview feature's activation status, run the
     following command:
 
-        $ gcloud compute preview-features update
+        $ gcloud compute preview-features update PREVIEW_FEATURE --activation-status=ACTIVATION_STATUS --custom-rollout-plan=CUSTOM_ROLLOUT_PLAN --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Preview feature resource - Name of the preview feature you want to update.
@@ -290,11 +295,29 @@ SYNOPSIS
           | --rollout-plan=ROLLOUT_PLAN) [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute preview-features describe` | `PREVIEW_FEATURE` | POSITIONAL ARGUMENTS | ID of the preview feature or fully qualified identifier for the preview feature. |
+| `gcloud compute preview-features list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud compute preview-features list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud compute preview-features list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud compute preview-features list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud compute preview-features list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud compute preview-features update` | `PREVIEW_FEATURE` | POSITIONAL ARGUMENTS | ID of the preview feature or fully qualified identifier for the preview feature. |
+| `gcloud compute preview-features update` | `--activation-status=ACTIVATION_STATUS` | REQUIRED FLAGS | The activation status of the preview feature. |
+| `gcloud compute preview-features update` | `--custom-rollout-plan=CUSTOM_ROLLOUT_PLAN` | REQUIRED FLAGS | Use a custom rollout plan by name. |
+| `gcloud compute preview-features update` | `--rollout-plan=ROLLOUT_PLAN` | REQUIRED FLAGS | Use a predefined rollout plan. |
+
 ## Notes
 
-- Incomplete example: the `gcloud compute preview-features update` example omits `--rollout-plan` or `--custom-rollout-plan`, which the SYNOPSIS requires (gcloud 593.0.0: "Exactly one of (--custom-rollout-plan | --rollout-plan) must be specified."). Add the required flag (see FLAGS on this page).
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples that give only the command): the example of `gcloud compute preview-features update` (added: `PREVIEW_FEATURE --activation-status=ACTIVATION_STATUS --custom-rollout-plan=CUSTOM_ROLLOUT_PLAN`) in `gcloud help` gives only the command, without the arguments that the SYNOPSIS requires; the example here adds them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
+- Adapted from the official docs (required choice): the SYNOPSIS of `gcloud compute preview-features update` requires one of 2 alternatives; the example uses the first one listed (`--custom-rollout-plan=CUSTOM_ROLLOUT_PLAN`). The other alternatives and their flags are in the SYNOPSIS and the flags on this page.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/preview-features (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

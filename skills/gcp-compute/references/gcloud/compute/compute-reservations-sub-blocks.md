@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute reservations sub-blocks describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute reservations sub-blocks describe - describe a Compute Engine
@@ -30,7 +32,8 @@ EXAMPLES
 
         $ gcloud compute reservations sub-blocks describe exr1 \
             --zone=my-zone --block-name=my-block \
-            --sub-block-name=my-sub-block
+            --sub-block-name=my-sub-block \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      RESERVATION
@@ -277,6 +280,8 @@ NOTES
 
 ### gcloud compute reservations sub-blocks perform-maintenance
 
+Adapted (not in the official docs): in this help text, the `perform-maintenance` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute reservations sub-blocks perform-maintenance - perform
@@ -295,7 +300,8 @@ EXAMPLES
     ZONE with block name block-1 and sub-block name sub-block-1, run:
 
         $ gcloud compute reservations sub-blocks perform-maintenance exr-1 \
-            --zone=ZONE --block-name=block-1 --sub-block-name=sub-block-1
+            --zone=ZONE --block-name=block-1 --sub-block-name=sub-block-1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      RESERVATION
@@ -348,6 +354,8 @@ NOTES
 
 ### gcloud compute reservations sub-blocks report-subblock-as-faulty
 
+Adapted (not in the official docs): in this help text, the `report-subblock-as-faulty` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute reservations sub-blocks report-subblock-as-faulty - report a
@@ -371,8 +379,8 @@ EXAMPLES
         $ gcloud compute reservations sub-blocks report-subblock-as-faulty \
             exr-1 --zone=ZONE --block-name=block-1 \
             --sub-block-name=sub-block-1 --disruption-schedule=IMMEDIATE \
-            --fault-reasons=behavior=PERFORMANCE,description="performance \
-        issues" --failure-component=NVLINK_SWITCH
+            --fault-reasons=behavior=PERFORMANCE,description="performance issues" --failure-component=NVLINK_SWITCH \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      RESERVATION
@@ -522,6 +530,8 @@ NOTES
 
 ### gcloud compute reservations sub-blocks test-iam-permissions
 
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute reservations sub-blocks test-iam-permissions - test IAM
@@ -545,8 +555,8 @@ EXAMPLES
         $ gcloud compute reservations sub-blocks test-iam-permissions \
             my-reservation --zone=us-central1-a --block-name=my-block \
             --sub-block-name=my-sub-block \
-            --permissions=compute.reservations.get,\
-        compute.reservations.update
+            --permissions=compute.reservations.get,compute.reservations.update \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      RESERVATION
@@ -596,16 +606,6 @@ NOTES
     This variant is also available:
 
         $ gcloud beta compute reservations sub-blocks test-iam-permissions
-```
-
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud compute reservations sub-blocks test-iam-permissions my-reservation \
-    --zone=us-central1-a \
-    --block-name=my-block \
-    --sub-block-name=my-sub-block \
-    --permissions=compute.reservations.get,compute.reservations.update
 ```
 
 ### gcloud beta compute reservations sub-blocks describe
@@ -774,12 +774,61 @@ SYNOPSIS
         --sub-block-name=SUB_BLOCK_NAME [--zone=ZONE] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute reservations sub-blocks describe` | `RESERVATION` | POSITIONAL ARGUMENTS | Name of the reservation to describe. |
+| `gcloud compute reservations sub-blocks describe` | `--block-name=BLOCK_NAME` | REQUIRED FLAGS | The name of the reservation block. |
+| `gcloud compute reservations sub-blocks describe` | `--sub-block-name=SUB_BLOCK_NAME` | REQUIRED FLAGS | The name of the reservation sub block. |
+| `gcloud compute reservations sub-blocks describe` | `--full-view=FULL_VIEW` | OPTIONAL FLAGS | The view type for the reservation sub-block. Default: "SUB\_BLOCK\_VIEW\_UNSPECIFIED". |
+| `gcloud compute reservations sub-blocks describe` | `--zone=ZONE` | OPTIONAL FLAGS | Zone of the reservation to describe. |
+| `gcloud compute reservations sub-blocks get-version` | `RESERVATION` | POSITIONAL ARGUMENTS | Name of the reservation to get-version. |
+| `gcloud compute reservations sub-blocks get-version` | `--block-name=BLOCK_NAME` | REQUIRED FLAGS | The name of the reservation block. |
+| `gcloud compute reservations sub-blocks get-version` | `--sub-block-name=SUB_BLOCK_NAME` | REQUIRED FLAGS | The name of the reservation sub block. |
+| `gcloud compute reservations sub-blocks get-version` | `--current` | OPTIONAL FLAGS | Whether to get the current version. |
+| `gcloud compute reservations sub-blocks get-version` | `--target` | OPTIONAL FLAGS | Whether to get the target version. |
+| `gcloud compute reservations sub-blocks get-version` | `--zone=ZONE` | OPTIONAL FLAGS | Zone of the reservation to get-version. |
+| `gcloud compute reservations sub-blocks list` | `RESERVATION` | POSITIONAL ARGUMENTS | Name of the reservation to list. |
+| `gcloud compute reservations sub-blocks list` | `--block-name=BLOCK_NAME` | REQUIRED FLAGS | The name of the reservation block. |
+| `gcloud compute reservations sub-blocks list` | `--zone=ZONE` | FLAGS | Zone of the reservation to list. |
+| `gcloud compute reservations sub-blocks list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud compute reservations sub-blocks list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud compute reservations sub-blocks list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud compute reservations sub-blocks list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud compute reservations sub-blocks list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud compute reservations sub-blocks perform-maintenance` | `RESERVATION` | POSITIONAL ARGUMENTS | Name of the reservation to perform-maintenance. |
+| `gcloud compute reservations sub-blocks perform-maintenance` | `--block-name=BLOCK_NAME` | REQUIRED FLAGS | The name of the reservation block. |
+| `gcloud compute reservations sub-blocks perform-maintenance` | `--sub-block-name=SUB_BLOCK_NAME` | REQUIRED FLAGS | The name of the reservation sub block. |
+| `gcloud compute reservations sub-blocks perform-maintenance` | `--zone=ZONE` | OPTIONAL FLAGS | Zone of the reservation to perform-maintenance. |
+| `gcloud compute reservations sub-blocks report-subblock-as-faulty` | `RESERVATION` | POSITIONAL ARGUMENTS | The name of the reservation containing the sub-block to report as faulty |
+| `gcloud compute reservations sub-blocks report-subblock-as-faulty` | `--block-name=BLOCK_NAME` | REQUIRED FLAGS | The name of the reservation block. |
+| `gcloud compute reservations sub-blocks report-subblock-as-faulty` | `--disruption-schedule=DISRUPTION_SCHEDULE` | REQUIRED FLAGS | The disruption schedule for the sub-block. |
+| `gcloud compute reservations sub-blocks report-subblock-as-faulty` | `--failure-component=FAILURE_COMPONENT` | REQUIRED FLAGS | The component that experienced the fault. |
+| `gcloud compute reservations sub-blocks report-subblock-as-faulty` | `--fault-reasons=[behavior=BEHAVIOR],[description=DESCRIPTION]` | REQUIRED FLAGS | The reasons for reporting the sub-block as faulty. |
+| `gcloud compute reservations sub-blocks report-subblock-as-faulty` | `--sub-block-name=SUB_BLOCK_NAME` | REQUIRED FLAGS | The name of the reservation sub block. |
+| `gcloud compute reservations sub-blocks report-subblock-as-faulty` | `--zone=ZONE` | OPTIONAL FLAGS | Zone of the reservation to report-subblock-as-faulty. |
+| `gcloud compute reservations sub-blocks set-iam-policy` | `RESERVATION` | POSITIONAL ARGUMENTS | Name of the reservation to set-iam-policy. |
+| `gcloud compute reservations sub-blocks set-iam-policy` | `POLICY_FILE` | POSITIONAL ARGUMENTS | Path to a local JSON or YAML formatted file containing a valid policy. |
+| `gcloud compute reservations sub-blocks set-iam-policy` | `--block-name=BLOCK_NAME` | REQUIRED FLAGS | The name of the reservation block. |
+| `gcloud compute reservations sub-blocks set-iam-policy` | `--sub-block-name=SUB_BLOCK_NAME` | REQUIRED FLAGS | The name of the reservation sub block. |
+| `gcloud compute reservations sub-blocks set-iam-policy` | `--zone=ZONE` | OPTIONAL FLAGS | Zone of the reservation to set-iam-policy. |
+| `gcloud compute reservations sub-blocks test-iam-permissions` | `RESERVATION` | POSITIONAL ARGUMENTS | Name of the reservation to test-iam-permissions. |
+| `gcloud compute reservations sub-blocks test-iam-permissions` | `--block-name=BLOCK_NAME` | REQUIRED FLAGS | The name of the reservation block. |
+| `gcloud compute reservations sub-blocks test-iam-permissions` | `--permissions=[PERMISSION,...]` | REQUIRED FLAGS | Set of permissions to check for the resource. |
+| `gcloud compute reservations sub-blocks test-iam-permissions` | `--sub-block-name=SUB_BLOCK_NAME` | REQUIRED FLAGS | The name of the reservation sub block. |
+| `gcloud compute reservations sub-blocks test-iam-permissions` | `--zone=ZONE` | OPTIONAL FLAGS | Zone of the reservation to test-iam-permissions. |
+
 ## Notes
 
-- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To see the current policy, use the `get-iam-policy` command of the same group where it exists. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`.
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim (except the examples marked Adapted (see the Removed line above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Removed line above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `perform-maintenance` / `report-subblock-as-faulty` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (IAM policy examples): the `test-iam-permissions` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/reservations/sub-blocks (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

@@ -265,8 +265,29 @@ SYNOPSIS
           --share-with=SHARE_WITH,[SHARE_WITH,...]] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute reservations create` | `RESERVATION` | POSITIONAL ARGUMENTS | Name of the reservation to create. |
+| `gcloud compute reservations create` | `--vm-count=VM_COUNT` | REQUIRED FLAGS | The number of VM instances that are allocated to this reservation. |
+| `gcloud compute reservations create` | `--require-specific-reservation` | REQUIRED FLAGS | Indicates whether the reservation can be consumed by VMs with "any reservation" defined. |
+| `gcloud compute reservations create` | `--resource-policies=[KEY=VALUE,...]` | REQUIRED FLAGS | The resource policies to include in this reservation. |
+| `gcloud compute reservations create` | `--source-instance-template=SOURCE_INSTANCE_TEMPLATE` | REQUIRED FLAGS | The url of the instance template that will be used to populate the fields of the reservation. |
+| `gcloud compute reservations create` | `--machine-type=MACHINE_TYPE` | REQUIRED FLAGS | The predefined or custom machine type that you want to reserve. |
+| `gcloud compute reservations create` | `--accelerator=[count=COUNT],[type=TYPE]` | REQUIRED FLAGS | Manage the configuration of the type and number of accelerator cards attached. count The number of accelerators to attach to each instance in the reservation. type The specific type (e.g. nvidia-tesla-k80 for nVidia Tesla K80) of accelerator to attach to instances in the reservation. |
+| `gcloud compute reservations create` | `--local-ssd=[count=COUNT],[interface=INTERFACE],[size=SIZE]` | REQUIRED FLAGS | Manage the size and the interface of local SSD to use. |
+| `gcloud compute reservations create` | `--min-cpu-platform=MIN_CPU_PLATFORM` | REQUIRED FLAGS | Optional minimum CPU platform of the reservation to create. |
+| `gcloud compute reservations create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | An optional description of the reservation to create. |
+| `gcloud compute reservations create` | `--reservation-sharing-policy=RESERVATION_SHARING_POLICY` | OPTIONAL FLAGS | The reservation sharing policy to use for this reservation. |
+| `gcloud compute reservations create` | `--resource-manager-tags=[KEY=VALUE,...]` | OPTIONAL FLAGS | Resource manager tags to be bound to the reservation. |
+| `gcloud compute reservations create` | `--zone=ZONE` | OPTIONAL FLAGS | Zone of the reservation to create. |
+| `gcloud compute reservations create` | `--share-setting=SHARE_SETTING` | OPTIONAL FLAGS | The projects that can use the reservation. |
+| `gcloud compute reservations create` | `--share-with=SHARE_WITH,[SHARE_WITH,...]` | OPTIONAL FLAGS | If this reservation is shared (--share-setting=projects), then specify a comma-separated list of projects to share the reservation with. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.

@@ -128,6 +128,12 @@ NOTES
         $ gcloud beta compute project-info describe
 ```
 
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders.
+
+```bash
+gcloud compute project-info describe
+```
+
 ### gcloud compute project-info remove-metadata
 
 ```text
@@ -323,10 +329,26 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute project-info add-metadata` | `--metadata=KEY=VALUE,[KEY=VALUE,...]` | FLAGS | Metadata to be made available to the guest operating system running on the instances. |
+| `gcloud compute project-info add-metadata` | `--metadata-from-file=KEY=LOCAL_FILE_PATH,[...]` | FLAGS | Same as --metadata except that the value for the entry will be read from a local file. |
+| `gcloud compute project-info remove-metadata` | `--all` | FLAGS | If provided, all metadata entries are removed. |
+| `gcloud compute project-info remove-metadata` | `--keys=KEY,[KEY,...]` | FLAGS | The keys of the entries to remove. |
+| `gcloud compute project-info update` | `--cloud-armor-tier=CLOUD_ARMOR_TIER` | FLAGS | Cloud armor tier to assign to the project. |
+| `gcloud compute project-info update` | `--default-network-tier=DEFAULT_NETWORK_TIER` | FLAGS | The default network tier to assign to the project. |
+| `gcloud alpha compute project-info set-default-service-account` | `--service-account=SERVICE_ACCOUNT` | FLAGS | The email address of the service account that will be set as the default service account for all newly created instances in the project. |
+| `gcloud alpha compute project-info set-default-service-account` | `--no-service-account` | FLAGS | Sets the default service account on the project as no service account. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Adapted from the official docs: the help of `gcloud compute project-info describe` has no EXAMPLES in any release track on this page; this page adds a minimal example after its help text, built from the SYNOPSIS (it has no required argument or flag).
+- No example (not in the official docs): the help of `gcloud compute project-info add-metadata`, `remove-metadata`, `update` and `gcloud alpha compute project-info set-default-service-account` has no EXAMPLES in any release track on this page, and their SYNOPSIS has no required argument or flag (the flags that change the project are optional or one of a group, for example `--metadata` or `--metadata-from-file` for `add-metadata`), so this page adds no minimal example for them; see the SYNOPSIS and the flag descriptions above.
 - Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal example after the help text of a command without EXAMPLES is not from `gcloud help` (see the Adapted from line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/project-info (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
