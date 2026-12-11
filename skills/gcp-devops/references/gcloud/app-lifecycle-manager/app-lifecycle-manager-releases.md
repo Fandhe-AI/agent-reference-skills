@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud app-lifecycle-manager releases create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`UNIT_KIND_ID`, `VALUE`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud app-lifecycle-manager releases create - create a release
@@ -31,24 +33,23 @@ DESCRIPTION
     (OCI) image stored in Artifact Registry or another OCI registry.
 
 EXAMPLES
-    To create a release named my-release for the unit kind my-unit-kind in
+    To create a release named my-release for the unit kind UNIT_KIND_ID in
     location us-central1 from a blueprint in Artifact Registry, run:
 
         $ gcloud app-lifecycle-manager releases create my-release \
-            --location=us-central1 --unit-kind=my-unit-kind \
-            --blueprint-package=us-central1-docker.pkg.dev/my-project/\
-        my-repo/my-blueprint:v2
+            --location=us-central1 --unit-kind=UNIT_KIND_ID \
+            --blueprint-package=us-central1-docker.pkg.dev/my-project/my-repo/my-blueprint:v2 \
+            --project=PROJECT_ID
 
     To create a release named my-release that units can upgrade to only from
     the release my-old-release, with a default value for the input variable
     instance_name and the label env=prod, run:
 
         $ gcloud app-lifecycle-manager releases create my-release \
-            --location=us-central1 --unit-kind=my-unit-kind \
-            --blueprint-package=us-central1-docker.pkg.dev/my-project/\
-        my-repo/my-blueprint:v2 --upgradeable-from-releases=my-old-release \
-            --input-variable-defaults=variable=instance_name,\
-        value=my-instance,type=string --labels=env=prod
+            --location=us-central1 --unit-kind=UNIT_KIND_ID \
+            --blueprint-package=us-central1-docker.pkg.dev/my-project/my-repo/my-blueprint:v2 --upgradeable-from-releases=my-old-release \
+            --input-variable-defaults=variable=instance_name,value=VALUE,type=string --labels=env=prod \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Release resource - Release to create. This represents a Cloud resource.
@@ -192,24 +193,9 @@ NOTES
         $ gcloud beta app-lifecycle-manager releases create
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud app-lifecycle-manager releases create my-release \
-    --location=us-central1 \
-    --unit-kind=my-unit-kind \
-    --blueprint-package=us-central1-docker.pkg.dev/my-project/my-repo/my-blueprint:v2
-
-gcloud app-lifecycle-manager releases create my-release \
-    --location=us-central1 \
-    --unit-kind=my-unit-kind \
-    --blueprint-package=us-central1-docker.pkg.dev/my-project/my-repo/my-blueprint:v2 \
-    --upgradeable-from-releases=my-old-release \
-    --input-variable-defaults=variable=instance_name,value=my-instance,type=string \
-    --labels=env=prod
-```
-
 ### gcloud app-lifecycle-manager releases delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`RELEASE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -225,16 +211,18 @@ DESCRIPTION
     The command prompts for confirmation before the release is deleted.
 
 EXAMPLES
-    To delete the release named my-release in location us-central1, run:
+    To delete the release named RELEASE_ID in location us-central1, run:
 
-        $ gcloud app-lifecycle-manager releases delete my-release \
-            --location=us-central1
+        $ gcloud app-lifecycle-manager releases delete RELEASE_ID \
+            --location=us-central1 \
+            --project=PROJECT_ID
 
-    To delete the release named my-release in location us-central1 without a
+    To delete the release named RELEASE_ID in location us-central1 without a
     confirmation prompt, run:
 
-        $ gcloud app-lifecycle-manager releases delete my-release \
-            --location=us-central1 --quiet
+        $ gcloud app-lifecycle-manager releases delete RELEASE_ID \
+            --location=us-central1 --quiet \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Release resource - Release to delete. The arguments in this group can be
@@ -287,6 +275,8 @@ NOTES
 
 ### gcloud app-lifecycle-manager releases describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`RELEASE_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud app-lifecycle-manager releases describe - describe a release
@@ -299,16 +289,18 @@ DESCRIPTION
     Display the details of an App Lifecycle Manager release.
 
 EXAMPLES
-    To describe the release named my-release in location us-central1, run:
+    To describe the release named RELEASE_ID in location us-central1, run:
 
-        $ gcloud app-lifecycle-manager releases describe my-release \
-            --location=us-central1
+        $ gcloud app-lifecycle-manager releases describe RELEASE_ID \
+            --location=us-central1 \
+            --project=PROJECT_ID
 
-    To display only the unit kind and blueprint of the release named my-release
+    To display only the unit kind and blueprint of the release named RELEASE_ID
     in location us-central1, run:
 
-        $ gcloud app-lifecycle-manager releases describe my-release \
-            --location=us-central1 --format="yaml(unitKind,blueprint)"
+        $ gcloud app-lifecycle-manager releases describe RELEASE_ID \
+            --location=us-central1 --format="yaml(unitKind,blueprint)" \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Release resource - Release to describe. The arguments in this group can be
@@ -459,6 +451,8 @@ NOTES
 
 ### gcloud app-lifecycle-manager releases update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`RELEASE_ID`, `VALUE`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud app-lifecycle-manager releases update - update a release
@@ -485,21 +479,22 @@ DESCRIPTION
     Update an App Lifecycle Manager release.
 
 EXAMPLES
-    To add or update the label env=prod on the release named my-release in
+    To add or update the label env=prod on the release named RELEASE_ID in
     location us-central1, run:
 
-        $ gcloud app-lifecycle-manager releases update my-release \
-            --location=us-central1 --update-labels=env=prod
+        $ gcloud app-lifecycle-manager releases update RELEASE_ID \
+            --location=us-central1 --update-labels=env=prod \
+            --project=PROJECT_ID
 
     To add the release my-old-release to the releases from which units can be
-    upgraded to the release named my-release, and to add a default value for
+    upgraded to the release named RELEASE_ID, and to add a default value for
     the input variable instance_name, run:
 
-        $ gcloud app-lifecycle-manager releases update my-release \
+        $ gcloud app-lifecycle-manager releases update RELEASE_ID \
             --location=us-central1 \
             --add-upgradeable-from-releases=my-old-release \
-            --add-input-variable-defaults=variable=instance_name,\
-        value=my-instance,type=string
+            --add-input-variable-defaults=variable=instance_name,value=VALUE,type=string \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Release resource - Release to update. The arguments in this group can be
@@ -741,15 +736,6 @@ NOTES
         $ gcloud beta app-lifecycle-manager releases update
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud app-lifecycle-manager releases update my-release \
-    --location=us-central1 \
-    --add-upgradeable-from-releases=my-old-release \
-    --add-input-variable-defaults=variable=instance_name,value=my-instance,type=string
-```
-
 ### gcloud beta app-lifecycle-manager releases create
 
 ```text
@@ -825,11 +811,50 @@ SYNOPSIS
           ...]] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud app-lifecycle-manager releases create` | `RELEASE` | POSITIONAL ARGUMENTS | ID of the release or fully qualified identifier for the release. |
+| `gcloud app-lifecycle-manager releases create` | `--blueprint-package=BLUEPRINT_PACKAGE` | REQUIRED FLAGS | URI of the blueprint used by the unit. |
+| `gcloud app-lifecycle-manager releases create` | `--unit-kind=UNIT_KIND` | REQUIRED FLAGS | ID of the unitKind or fully qualified identifier for the unitKind. |
+| `gcloud app-lifecycle-manager releases create` | `--input-variable-defaults=[type=TYPE],[value=VALUE],[variable=VARIABLE]` | OPTIONAL FLAGS | Mapping of input variables to default values. |
+| `gcloud app-lifecycle-manager releases create` | `--labels=[LABELS,...]` | OPTIONAL FLAGS | Labels on the resource, which can be used for categorization, similar to Kubernetes resource labels. |
+| `gcloud app-lifecycle-manager releases create` | `--location=LOCATION` | OPTIONAL FLAGS | For resources \[release, unit-kind\], provides fallback value for resource location attribute. |
+| `gcloud app-lifecycle-manager releases create` | `--upgradeable-from-releases=[UPGRADEABLE_FROM_RELEASES,...]` | OPTIONAL FLAGS | Releases from which a unit can be upgraded to this release. |
+| `gcloud app-lifecycle-manager releases delete` | `RELEASE` | POSITIONAL ARGUMENTS | ID of the release or fully qualified identifier for the release. |
+| `gcloud app-lifecycle-manager releases delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location ID |
+| `gcloud app-lifecycle-manager releases describe` | `RELEASE` | POSITIONAL ARGUMENTS | ID of the release or fully qualified identifier for the release. |
+| `gcloud app-lifecycle-manager releases describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location ID |
+| `gcloud app-lifecycle-manager releases list` | `--location=LOCATION` | FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud app-lifecycle-manager releases list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud app-lifecycle-manager releases list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud app-lifecycle-manager releases list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud app-lifecycle-manager releases list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud app-lifecycle-manager releases list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud app-lifecycle-manager releases update` | `RELEASE` | POSITIONAL ARGUMENTS | ID of the release or fully qualified identifier for the release. |
+| `gcloud app-lifecycle-manager releases update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location ID |
+| `gcloud app-lifecycle-manager releases update` | `--input-variable-defaults=[type=TYPE],[value=VALUE],[variable=VARIABLE]` | FLAGS | Set input\_variable\_defaults to new value. |
+| `gcloud app-lifecycle-manager releases update` | `--add-input-variable-defaults=[type=TYPE],[value=VALUE],[variable=VARIABLE]` | FLAGS | Add new value to input\_variable\_defaults list. |
+| `gcloud app-lifecycle-manager releases update` | `--clear-input-variable-defaults` | FLAGS | Clear input\_variable\_defaults value and set to empty list. |
+| `gcloud app-lifecycle-manager releases update` | `--remove-input-variable-defaults=[type=TYPE],[value=VALUE],[variable=VARIABLE]` | FLAGS | Remove existing value from input\_variable\_defaults list. |
+| `gcloud app-lifecycle-manager releases update` | `--labels=[LABELS,...]` | FLAGS | Set labels to new value. |
+| `gcloud app-lifecycle-manager releases update` | `--update-labels=[UPDATE_LABELS,...]` | FLAGS | Update labels value or add key value pair. |
+| `gcloud app-lifecycle-manager releases update` | `--clear-labels` | FLAGS | Clear labels value and set to empty map. |
+| `gcloud app-lifecycle-manager releases update` | `--remove-labels=REMOVE_LABELS` | FLAGS | Remove existing value from map labels. |
+| `gcloud app-lifecycle-manager releases update` | `--upgradeable-from-releases=[UPGRADEABLE_FROM_RELEASES,...]` | FLAGS | Set upgradeable\_from\_releases to new value. |
+| `gcloud app-lifecycle-manager releases update` | `--add-upgradeable-from-releases=[ADD_UPGRADEABLE_FROM_RELEASES,...]` | FLAGS | Add new value to upgradeable\_from\_releases list. |
+| `gcloud app-lifecycle-manager releases update` | `--clear-upgradeable-from-releases` | FLAGS | Clear upgradeable\_from\_releases value and set to empty list. |
+| `gcloud app-lifecycle-manager releases update` | `--remove-upgradeable-from-releases=[REMOVE_UPGRADEABLE_FROM_RELEASES,...]` | FLAGS | Remove existing value from upgradeable\_from\_releases list. |
+
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is), including the values of keys such as `name` and `network` in `--add-input-variable-defaults=key=value,...` / `--input-variable-defaults=key=value,...` are written as placeholders (`RELEASE_ID`, `UNIT_KIND_ID`, `VALUE`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/app-lifecycle-manager/releases (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
