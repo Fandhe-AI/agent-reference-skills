@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud beta service-extensions extension-bindings create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and adds the arguments and required flags that the SYNOPSIS requires as placeholders; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -31,7 +31,10 @@ EXAMPLES
     To create the extensionBinding, run:
 
         $ gcloud beta service-extensions extension-bindings create \
-            --project=PROJECT_ID
+            EXTENSION_BINDING --location=LOCATION \
+            --producer-extension=PRODUCER_EXTENSION \
+            --target-resources=TARGET_RESOURCES --scope-parent=SCOPE_PARENT \
+            --scope-resource-types=SCOPE_RESOURCE_TYPES --project=PROJECT_ID
 ```
 
 ### gcloud beta service-extensions extension-bindings delete
