@@ -23,7 +23,7 @@ Choose [choice-based authentication](https://docs.aws.amazon.com/cognito/latest/
 Choose [client-based authentication](https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flows-selection-sdk.html#authentication-flows-selection-client) when your application already knows how the user will sign in and declares the flow up front, for example `USER_SRP_AUTH`. Client-based authentication is the only way to use the [custom authentication](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-authentication-flow-methods.html#amazon-cognito-user-pools-authentication-flow-methods-custom) and [refresh token](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-authentication-flow-methods.html#amazon-cognito-user-pools-authentication-flow-methods-refresh) flows.
 
 **Prerequisites for choice-based authentication**  
-Choice-based authentication applies to both managed login and the AWS SDKs. To use it, add `ALLOW_USER_AUTH` to the allowed authentication flows of your app client. The passwordless and passkey methods additionally require a [managed login domain](https://docs.aws.amazon.com/cognito/latest/developerguide/managed-login-branding.html) and a [feature plan](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html) above the **Lite** tier (Essentials or Plus).
+Choice-based authentication applies to both managed login and the AWS SDKs. To use it, add `ALLOW_USER_AUTH` to the allowed authentication flows of your app client.
 
 ### An example authentication session
 
@@ -91,6 +91,7 @@ Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/aut
 - Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists at the start of pages and sections are omitted; list markers `+` are written as `-`; links to anchors within the page are written with the page URL; the wording is unchanged.
 - Omitted: the figures (images) of the source page are not reproduced; the sentences that refer to them are kept.
 - Distinction: this page describes Amazon Cognito user pools as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
+- Omitted: the sentence "The passwordless and passkey methods additionally require a managed login domain and a feature plan above the **Lite** tier (Essentials or Plus).", because the same page states "All user pools, whether you have a domain or not, can authenticate users in the user pools API", and https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-authentication-flow-methods.html (retrieved 2026-12-11) describes a passkey relying party ID setting that "is typically associated with user pools that don't have a domain and perform authentication with an AWS SDK and the user pools API in the back end".
 
 ## Related
 

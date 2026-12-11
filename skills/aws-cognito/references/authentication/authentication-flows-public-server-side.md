@@ -77,7 +77,7 @@ Client-side operations with the user pools API can use passwords, one-time passw
 
    This API operation returns the authentication parameters.
 > [!NOTE]
-> The app generates SRP details with the Amazon Cognito SRP features that are built in to AWS SDKs.
+> The low-level AWS SDKs expose the `InitiateAuth` and `RespondToAuthChallenge` API operations but don't compute the SRP values for you.
 
 1. The app calls the `RespondToAuthChallenge` operation. If the call succeeds, Amazon Cognito returns the user's tokens, and the authentication flow is complete.
 
@@ -287,8 +287,6 @@ For example, in a public client, you might want to update a user's profile in a 
 
 To send these requests in a public client that you developed with an AWS SDK, you don't need to configure any credentials. Include an `AccessToken` or `Session` parameter in your request. You can also send requests directly to the [service endpoints](https://docs.aws.amazon.com/general/latest/gr/cognito_identity.html) for the Amazon Cognito user pools API. To authorize a request to a service endpoint, include the access or session token in the POST body of your request.
 
-To sign an API request for a token-authorized operation, include the access token as an `Authorization` header in your request, in the format `Bearer {{<Base64-encoded access token>}}`.
-
 | Token-authorized user operations | AccessToken | Session | 
 | --- |--- |--- |
 | [RespondToAuthChallenge](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_RespondToAuthChallenge.html) |  | ✓ | 
@@ -311,7 +309,7 @@ To sign an API request for a token-authorized operation, include the access toke
 | [SetUserSettings](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_SetUserSettings.html) | ✓ |  | 
 | [SetUserMFAPreference](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_SetUserMFAPreference.html) | ✓ |  | 
 | [GlobalSignOut](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_GlobalSignOut.html) | ✓ |  | 
-| [UpdateAuthEventFeedback](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateAuthEventFeedback.html) |  | ✓ | 
+| [UpdateAuthEventFeedback](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateAuthEventFeedback.html) |  |  | 
 | [AssociateSoftwareToken](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AssociateSoftwareToken.html) | ✓ | ✓ | 
 | [VerifySoftwareToken](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_VerifySoftwareToken.html) | ✓ | ✓ | 
 | [RevokeToken](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_RevokeToken.html)¹ |  |  | 
@@ -332,6 +330,9 @@ Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/aut
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; the **Topics** link lists at the start of pages and sections are omitted; callouts are written as GitHub alerts; list markers `+` are written as `-`; links to anchors within the page are written with the page URL; the wording is unchanged.
 - Distinction: IAM, IAM Identity Center and AWS STS (IAM authorization, AWS Signature Version 4) are covered by the `aws-iam` skill; this page covers only the Amazon Cognito side.
+- Corrected from the official docs: the source says "The app generates SRP details with the Amazon Cognito SRP features that are built in to AWS SDKs."; https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-authentication-flow-methods.html (retrieved 2026-12-11) states that "The low-level AWS SDKs expose the `InitiateAuth` and `RespondToAuthChallenge` API operations but don't compute the SRP values for you. Higher-level libraries that implement SRP—such as the Amplify libraries—perform these calculations."; that sentence replaces the note.
+- Omitted: the sentence that says to include the access token of a token-authorized operation as an `Authorization` header in the format `Bearer <Base64-encoded access token>`, because the preceding paragraph of the same page states "To authorize a request to a service endpoint, include the access or session token in the POST body of your request", and https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_GetUser.html (retrieved 2026-12-11) shows `AccessToken` as a required request body parameter.
+- Corrected from the official docs: the source says "| [UpdateAuthEventFeedback](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateAuthEventFeedback.html) |  | ✓ |"; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateAuthEventFeedback.html (retrieved 2026-12-11) shows that the request has no `Session` parameter and requires `FeedbackToken`, "an encrypted object generated by Amazon Cognito and passed to your user in the notification email message from the event", so the `Session` mark of that row is removed.
 
 ## Related
 

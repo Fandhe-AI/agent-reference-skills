@@ -69,7 +69,7 @@ In a [CreateUserPool](https://docs.aws.amazon.com/cognito-user-identity-pools/la
 
 #### Choice-based sign-in with a password
 
-To sign a user in to an application with username-password authentication, configure the body of your [AdminInitiateAuth](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminInitiateAuth.html) or [InitiateAuth](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_InitiateAuth.html) request as follows. This sign-in request succeeds or continues to the next challenge if the current user is eligible for username-password authentication. Otherwise, it responds with a list of available primary-factor authentication challenges. This set of parameters is the minimum required for sign-in. Additional parameters are available.
+To sign a user in to an application with username-password authentication, configure the body of your [InitiateAuth](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_InitiateAuth.html) request as follows. This sign-in request succeeds or continues to the next challenge if the current user is eligible for username-password authentication. Otherwise, it responds with a list of available primary-factor authentication challenges. This set of parameters is the minimum required for sign-in. Additional parameters are available.
 
 ```json
 {
@@ -95,20 +95,6 @@ You can also omit the `PREFERRED_CHALLENGE` value and receive a response that co
 }
 ```
 
-If you didn't submit a preferred challenge or the submitted user isn't eligible for their preferred challenge, Amazon Cognito returns a list of options in `AvailableChallenges`. When `AvailableChallenges` includes a `ChallengeName` of `PASSWORD`, you can continue authentication with a [RespondToAuthChallenge](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_RespondToAuthChallenge.html) or [AdminRespondToAuthChallenge](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminRespondToAuthChallenge.html) challenge response in the format that follows. You must pass a `Session` parameter that associates the challenge response with the API response to your initial sign-in request. This set of parameters is the minimum required for sign-in. Additional parameters are available.
-
-```json
-{
-   "ChallengeName": "{{PASSWORD}}",
-   "ChallengeResponses": { 
-      "USERNAME" : "{{testuser}}",
-      "PASSWORD" : "{{[User's Password]}}"
-   },
-   "ClientId": "{{1example23456789}}",
-   "Session": "{{[Session ID from the previous response}}"
-}
-```
-
 Amazon Cognito responds to eligible and successful preferred-challenge requests and `PASSWORD` challenge responses with tokens or an additional required challenge like multi-factor authentication (MFA).
 
 #### Client-based sign-in with a password
@@ -118,19 +104,6 @@ To sign a user in to a client-side app with username-password authentication, co
 ```json
 {
    "AuthFlow": "USER_PASSWORD_AUTH",
-   "AuthParameters": { 
-      "USERNAME" : "{{testuser}}",
-      "PASSWORD" : "{{[User's password]}}"
-   },
-   "ClientId": "{{1example23456789}}"
-}
-```
-
-To sign a user in to a server-side app with username-password authentication, configure the body of your [AdminInitiateAuth](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminInitiateAuth.html) request as follows. Your application must sign this request with AWS credentials. This set of parameters is the minimum required for sign-in. Additional parameters are available.
-
-```json
-{
-   "AuthFlow": "ADMIN_USER_PASSWORD_AUTH",
    "AuthParameters": { 
       "USERNAME" : "{{testuser}}",
       "PASSWORD" : "{{[User's password]}}"
@@ -180,7 +153,7 @@ In a [CreateUserPool](https://docs.aws.amazon.com/cognito-user-identity-pools/la
 
 #### Choice-based sign-in with SRP
 
-To sign a user in to an application with username-password authentication with SRP, configure the body of your [AdminInitiateAuth](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminInitiateAuth.html) or [InitiateAuth](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_InitiateAuth.html) request as follows. This sign-in request succeeds or continues to the next challenge if the current user is eligible for username-password authentication. Otherwise, it responds with a list of available primary-factor authentication challenges. This set of parameters is the minimum required for sign-in. Additional parameters are available.
+To sign a user in to an application with username-password authentication with SRP, configure the body of your [InitiateAuth](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_InitiateAuth.html) request as follows. This sign-in request succeeds or continues to the next challenge if the current user is eligible for username-password authentication. Otherwise, it responds with a list of available primary-factor authentication challenges. This set of parameters is the minimum required for sign-in. Additional parameters are available.
 
 ```json
 {
@@ -206,40 +179,13 @@ You can also omit the `PREFERRED_CHALLENGE` value and receive a response that co
 }
 ```
 
-If you didn't submit a preferred challenge or the submitted user isn't eligible for their preferred challenge, Amazon Cognito returns a list of options in `AvailableChallenges`. When `AvailableChallenges` includes a `ChallengeName` of `PASSWORD_SRP`, you can continue authentication with a [RespondToAuthChallenge](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_RespondToAuthChallenge.html) or [AdminRespondToAuthChallenge](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminRespondToAuthChallenge.html) challenge response in the format that follows. You must pass a `Session` parameter that associates the challenge response with the API response to your initial sign-in request. This set of parameters is the minimum required for sign-in. Additional parameters are available.
-
-```json
-{
-   "ChallengeName": "{{PASSWORD_SRP}}",
-   "ChallengeResponses": { 
-      "USERNAME" : "{{testuser}}",
-      "SRP_A" : "{{[g^a % N]}}"
-   },
-   "ClientId": "{{1example23456789}}",
-   "Session": "{{[Session ID from the previous response}}"
-}
-```
-
 Amazon Cognito responds to eligible preferred-challenge requests and `PASSWORD_SRP` challenge responses with a `PASSWORD_VERIFIER` challenge. Your client must complete SRP calculations and respond to the challenge in a [RespondToAuthChallenge](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_RespondToAuthChallenge.html) or [AdminRespondToAuthChallenge](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminRespondToAuthChallenge.html) request.
-
-```json
-{
-   "ChallengeName": "PASSWORD_VERIFIER",
-   "ChallengeResponses": { 
-      "PASSWORD_CLAIM_SIGNATURE" : "{{string}}",
-      "PASSWORD_CLAIM_SECRET_BLOCK" : "{{string}}",
-      "TIMESTAMP" : "{{string}}"
-   },
-   "ClientId": "{{1example23456789}}",
-   "Session": "{{[Session ID from the previous response]}}"
-}
-```
 
 On a successful `PASSWORD_VERIFIER` challenge response, Amazon Cognito issues tokens or another required challenge like multi-factor authentication (MFA).
 
 #### Client-based sign-in with SRP
 
-SRP authentication is more common to client-side authentication than to server-side. However, you can use SRP authentication with [InitiateAuth](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_InitiateAuth.html) and [AdminInitiateAuth](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminInitiateAuth.html). To sign a user in to an application, configure the body of your `InitiateAuth` or `AdminInitiateAuth` request as follows. This set of parameters is the minimum required for sign-in. Additional parameters are available.
+SRP authentication is more common to client-side authentication than to server-side. However, you can use SRP authentication with [InitiateAuth](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_InitiateAuth.html) and [AdminInitiateAuth](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminInitiateAuth.html). To sign a user in to an application, configure the body of your `InitiateAuth` request as follows. This set of parameters is the minimum required for sign-in. Additional parameters are available.
 
 The client generates `SRP_A` from a generator modulo N *g* raised to the power of a secret random integer *a*.
 
@@ -255,19 +201,6 @@ The client generates `SRP_A` from a generator modulo N *g* raised to the power o
 ```
 
 Amazon Cognito responds with a `PASSWORD_VERIFIER` challenge. Your client must complete SRP calculations and respond to the challenge in a [RespondToAuthChallenge](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_RespondToAuthChallenge.html) or [AdminRespondToAuthChallenge](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminRespondToAuthChallenge.html) request.
-
-```json
-{
-   "ChallengeName": "PASSWORD_VERIFIER",
-   "ChallengeResponses": { 
-      "PASSWORD_CLAIM_SIGNATURE" : "{{string}}",
-      "PASSWORD_CLAIM_SECRET_BLOCK" : "{{string}}",
-      "TIMESTAMP" : "{{string}}"
-   },
-   "ClientId": "{{1example23456789}}",
-   "Session": "{{[Session ID from the previous response]}}"
-}
-```
 
 On a successful `PASSWORD_VERIFIER` challenge response, Amazon Cognito issues tokens or another required challenge like multi-factor authentication (MFA).
 
@@ -328,7 +261,7 @@ Configure your app client `ExplicitAuthFlows` with the required option in a [Cre
 
 #### Sign in with passwordless
 
-Passwordless sign-in doesn't have a [client-based](https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flows-selection-sdk.html#authentication-flows-selection-client) `AuthFlow` that you can specify in [InitiateAuth](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_InitiateAuth.html) and [AdminInitiateAuth](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminInitiateAuth.html). OTP authentication is only available in the [choice-based](https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flows-selection-sdk.html#authentication-flows-selection-choice) `AuthFlow` of `USER_AUTH`, where you can request a preferred sign-in option or choose the passwordless option from a user's [AvailableChallenges](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_InitiateAuth.html#CognitoUserPools-InitiateAuth-response-AvailableChallenges). To sign a user in to an application, configure the body of your `InitiateAuth` or `AdminInitiateAuth` request as follows. This set of parameters is the minimum required for sign-in. Additional parameters are available.
+Passwordless sign-in doesn't have a [client-based](https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flows-selection-sdk.html#authentication-flows-selection-client) `AuthFlow` that you can specify in [InitiateAuth](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_InitiateAuth.html) and [AdminInitiateAuth](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminInitiateAuth.html). OTP authentication is only available in the [choice-based](https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flows-selection-sdk.html#authentication-flows-selection-choice) `AuthFlow` of `USER_AUTH`, where you can request a preferred sign-in option or choose the passwordless option from a user's [AvailableChallenges](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_InitiateAuth.html#CognitoUserPools-InitiateAuth-response-AvailableChallenges). To sign a user in to an application, configure the body of your `InitiateAuth` request as follows. This set of parameters is the minimum required for sign-in. Additional parameters are available.
 
 In this example, we don't know which way the user wants to sign in. If we add a `PREFERRED_CHALLENGE` parameter and the preferred challenge is available to the user, Amazon Cognito responds with that challenge.
 
@@ -357,7 +290,7 @@ If you don't specify a preferred challenge, Amazon Cognito responds with an `Ava
 }
 ```
 
-This user is eligible for passwordless sign-in with email message OTP, SMS message OTP, and username-password. Your application can prompt the user for their selection, or make a selection based on internal logic. It then proceeds with a [RespondToAuthChallenge](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_RespondToAuthChallenge.html) or [AdminRespondToAuthChallenge](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminRespondToAuthChallenge.html) request that selects the challenge. Suppose the user wants to complete passwordless authentication with an email-message OTP.
+This user is eligible for passwordless sign-in with email message OTP, SMS message OTP, and username-password. Your application can prompt the user for their selection, or make a selection based on internal logic. It then proceeds with a [RespondToAuthChallenge](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_RespondToAuthChallenge.html) request that selects the challenge. Suppose the user wants to complete passwordless authentication with an email-message OTP.
 
 ```json
 {
@@ -502,7 +435,7 @@ Amazon Cognito doesn't prompt users to set up a passkey when they have already s
 
 You register passkey credentials with metadata in a [PublicKeyCreationOptions](https://www.w3.org/TR/webauthn-3/#dictdef-publickeycredentialcreationoptions) object. You can generate this object with the credentials of a signed-in user and present them in an API request to their passkey issuer. The issuer returns a [RegistrationResponseJSON](https://www.w3.org/TR/webauthn-3/#dictdef-registrationresponsejson) object that confirms passkey registration.
 
-To start the process of passkey registration, sign in a user with an existing sign-in option. Authorize the [token-authorized](https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flows-public-server-side.html#user-pool-apis-auth-unauth-token-auth) [StartWebAuthnRegistration](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_StartWebAuthnRegistration.html) API request with the current user's access token. The following is the body of an example `GetWebAuthnRegistrationOptions` request.
+To start the process of passkey registration, sign in a user with an existing sign-in option. Authorize the [token-authorized](https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flows-public-server-side.html#user-pool-apis-auth-unauth-token-auth) [StartWebAuthnRegistration](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_StartWebAuthnRegistration.html) API request with the current user's access token. The following is the body of an example `StartWebAuthnRegistration` request.
 
 ```json
 {
@@ -510,13 +443,13 @@ To start the process of passkey registration, sign in a user with an existing si
 }
 ```
 
-The response from your user pool contains the `PublicKeyCreationOptions` object. Present this object in an API request to the user's issuer. It provides information like the public key and relying party ID. The issuer responds with a `RegistrationResponseJSON` object.
+The response from your user pool contains the `CredentialCreationOptions` object. Present this object in an API request to the user's issuer. It provides information like the public key and relying party ID. The issuer responds with a `RegistrationResponseJSON` object.
 
 Present the registration response in a [CompleteWebAuthnRegistration](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CompleteWebAuthnRegistration.html) API request, again authorized with the user's access token. When your user pool responds with an HTTP 200 response with an empty body, your user's passkey is registered.
 
 ##### Sign in with a passkey
 
-Passwordless sign-in doesn't have an `AuthFlow` that you can specify in [InitiateAuth](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_InitiateAuth.html) and [AdminInitiateAuth](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminInitiateAuth.html). Instead, you must declare an `AuthFlow` of `USER_AUTH` and request a sign-in option or choose your passwordless option from the response from your user pool. To sign a user in to an application, configure the body of your `InitiateAuth` or `AdminInitiateAuth` request as follows. This set of parameters is the minimum required for sign-in. Additional parameters are available.
+Passwordless sign-in doesn't have an `AuthFlow` that you can specify in [InitiateAuth](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_InitiateAuth.html) and [AdminInitiateAuth](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminInitiateAuth.html). Instead, you must declare an `AuthFlow` of `USER_AUTH` and request a sign-in option or choose your passwordless option from the response from your user pool. To sign a user in to an application, configure the body of your `InitiateAuth` request as follows. This set of parameters is the minimum required for sign-in. Additional parameters are available.
 
 In this example, we know that the user wants to sign in with a passkey, and we add a `PREFERRED_CHALLENGE` parameter.
 
@@ -618,6 +551,14 @@ For more information about migrating users with a Lambda trigger, see [Importing
 - Omitted: the figures (images) of the source page are not reproduced; the sentences that refer to them are kept.
 - Distinction: AWS Lambda itself is covered by the `aws-lambda` skill; this page covers only how Amazon Cognito uses Lambda triggers for custom authentication and user migration.
 - Distinction: for a TypeScript authentication library see the `better-auth` skill, and for Supabase Auth the `supabase` skill.
+- Corrected from the official docs: the source says "configure the body of your [AdminInitiateAuth](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminInitiateAuth.html) or [InitiateAuth](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_InitiateAuth.html) request as follows."; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminInitiateAuth.html (retrieved 2026-12-11) shows that `UserPoolId` is a required request parameter of `AdminInitiateAuth`, which the example request body doesn't include, so the example is described as an `InitiateAuth` request body only.
+- Corrected from the official docs: the source says "`InitiateAuth` or `AdminInitiateAuth` request as follows"; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminInitiateAuth.html (retrieved 2026-12-11) shows that `UserPoolId` is a required request parameter of `AdminInitiateAuth`, which the example request bodies don't include, so the examples are described as `InitiateAuth` request bodies only.
+- Corrected from the official docs: the source says "[RespondToAuthChallenge](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_RespondToAuthChallenge.html) or [AdminRespondToAuthChallenge](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminRespondToAuthChallenge.html) request that selects the challenge"; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminRespondToAuthChallenge.html (retrieved 2026-12-11) shows that `UserPoolId` is a required request parameter of `AdminRespondToAuthChallenge`, which the example request body doesn't include, so the example is described as a `RespondToAuthChallenge` request body only.
+- Omitted: the `ADMIN_USER_PASSWORD_AUTH` example request body of `AdminInitiateAuth` and the sentence that introduces it as the minimum set of parameters, because https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminInitiateAuth.html (retrieved 2026-12-11) shows that `UserPoolId` is a required request parameter that the example doesn't include.
+- Omitted: the two paragraphs and example challenge responses that answer an `AvailableChallenges` list with a `ChallengeName` of `PASSWORD` or `PASSWORD_SRP`. https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flows-selection-sdk.html (retrieved 2026-12-11) states that when you request options with `AuthParameters` of `USERNAME` only, "Amazon Cognito returns a `SELECT_CHALLENGE` challenge", and https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_RespondToAuthChallenge.html (retrieved 2026-12-11) shows that a `SELECT_CHALLENGE` response must carry the selected challenge as `ANSWER`, which the examples don't include.
+- Omitted: the two example `PASSWORD_VERIFIER` challenge responses, because https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_RespondToAuthChallenge.html (retrieved 2026-12-11) states that all challenges require `USERNAME` and shows `USERNAME` in the `PASSWORD_VERIFIER` challenge responses, which the examples don't include.
+- Corrected from the official docs: the source says "The following is the body of an example `GetWebAuthnRegistrationOptions` request."; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_StartWebAuthnRegistration.html (retrieved 2026-12-11) shows that the operation that the same sentence links to is `StartWebAuthnRegistration`, and the API has no `GetWebAuthnRegistrationOptions` operation.
+- Corrected from the official docs: the source says "The response from your user pool contains the `PublicKeyCreationOptions` object."; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_StartWebAuthnRegistration.html (retrieved 2026-12-11) shows that the response member of `StartWebAuthnRegistration` is `CredentialCreationOptions`.
 
 ## Related
 
