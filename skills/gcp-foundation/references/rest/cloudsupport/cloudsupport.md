@@ -200,10 +200,10 @@ Base URL: `https://cloudsupport.googleapis.com`. Methods are listed by `id`; the
 
 ### Example request
 
-Generated from the Discovery entry of `cloudsupport.caseClassifications.search` (not in the official docs); replace the upper-case placeholders (path variables from the method's `flatPath`; URL-encode query values) and `ACCESS_TOKEN`. `ACCESS_TOKEN` is an OAuth 2.0 access token for a principal allowed to call the method; the Google Cloud client libraries (the gcp-client-libraries skill) obtain and send it:
+Generated from the Discovery entry of `cloudsupport.cases.showFeed` (not in the official docs); replace the `{...}` path variables (from the method's `flatPath`; URL-encode query values) and `ACCESS_TOKEN`. `ACCESS_TOKEN` is an OAuth 2.0 access token for a principal allowed to call the method; the Google Cloud client libraries (the gcp-client-libraries skill) obtain and send it:
 
 ```http
-GET /v2/caseClassifications:search HTTP/1.1
+GET /v2beta/{v2betaId}/{v2betaId1}/cases/{casesId}:showFeed HTTP/1.1
 Host: cloudsupport.googleapis.com
 Authorization: Bearer ACCESS_TOKEN
 ```
