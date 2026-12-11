@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/vpcaccess
 
 ## Signature / Usage
 
-Predefined roles of `vpcaccess` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `vpcaccess` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `vpcaccess.*` namespace). Roles can also include permissions of other services (for example `resourcemanager.projects.get` in `roles/vpcaccess.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Roles
 
@@ -27,18 +27,21 @@ Predefined roles of `vpcaccess` (role ID, description, included permissions) and
 
 #### Serverless VPC Access Service Agent (`roles/vpcaccess.serviceAgent`)
 
-- Can create and manage resources to support serverless application to connect to virtual private cloud. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Can create and manage resources to support serverless application to connect to virtual private cloud.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (99): `billing.accounts.get`, `compute.addresses.createInternal`, `compute.addresses.deleteInternal`, `compute.addresses.get`, `compute.addresses.list`, `compute.autoscalers.create`, `compute.autoscalers.delete`, `compute.autoscalers.get`, `compute.autoscalers.list`, `compute.autoscalers.update`, `compute.disks.create`, `compute.firewalls.create`, `compute.firewalls.delete`, `compute.firewalls.get`, `compute.firewalls.list`, `compute.firewalls.update`, `compute.healthChecks.create`, `compute.healthChecks.delete`, `compute.healthChecks.get`, `compute.healthChecks.list`, `compute.healthChecks.update`, `compute.healthChecks.use`, `compute.healthChecks.useReadOnly`, `compute.httpHealthChecks.create`, `compute.httpHealthChecks.delete`, `compute.httpHealthChecks.get`, `compute.httpHealthChecks.list`, `compute.httpHealthChecks.use`, `compute.httpHealthChecks.useReadOnly`, `compute.httpsHealthChecks.create`, `compute.httpsHealthChecks.delete`, `compute.httpsHealthChecks.get`, `compute.httpsHealthChecks.update`, `compute.httpsHealthChecks.use`, `compute.httpsHealthChecks.useReadOnly`, `compute.images.get`, `compute.images.useReadOnly`, `compute.instanceGroupManagers.create`, `compute.instanceGroupManagers.delete`, `compute.instanceGroupManagers.get`, `compute.instanceGroupManagers.update`, `compute.instanceGroupManagers.use`, `compute.instanceGroups.create`, `compute.instanceGroups.delete`, `compute.instanceGroups.get`, `compute.instanceGroups.update`, `compute.instanceTemplates.create`, `compute.instanceTemplates.delete`, `compute.instanceTemplates.get`, `compute.instanceTemplates.useReadOnly`, `compute.instances.create`, `compute.instances.delete`, `compute.instances.get`, `compute.instances.getGuestAttributes`, `compute.instances.list`, `compute.instances.reset`, `compute.instances.setLabels`, `compute.instances.setMetadata`, `compute.instances.setTags`, `compute.instances.start`, `compute.instances.stop`, `compute.instances.use`, `compute.machineTypes.get`, `compute.networks.get`, `compute.networks.updatePolicy`, `compute.networks.use`, `compute.projects.get`, `compute.projects.setCommonInstanceMetadata`, `compute.regionOperations.get`, `compute.regionOperations.list`, `compute.regions.get`, `compute.regions.list`, `compute.subnetworks.create`, `compute.subnetworks.delete`, `compute.subnetworks.get`, `compute.subnetworks.list`, `compute.subnetworks.use`, `compute.zoneOperations.get`, `compute.zoneOperations.list`, `compute.zones.get`, `compute.zones.list`, `deploymentmanager.compositeTypes.get`, `deploymentmanager.deployments.create`, `deploymentmanager.deployments.delete`, `deploymentmanager.deployments.get`, `deploymentmanager.deployments.list`, `deploymentmanager.deployments.update`, `deploymentmanager.manifests.get`, `deploymentmanager.manifests.list`, `deploymentmanager.operations.get`, `deploymentmanager.operations.list`, `deploymentmanager.typeProviders.create`, `deploymentmanager.typeProviders.get`, `logging.logEntries.create`, `logging.logMetrics.create`, `logging.logMetrics.delete`, `logging.logMetrics.get`, `logging.logMetrics.update`, `resourcemanager.projects.get`
 
-### Example: grant a role
+### Example: inspect a role
 
-Generated example (not in the official docs) granting the first role on this page on a whole project (the role entry on this page does not list the lowest-level resources where it can be granted; granting it on a narrower resource, where the role supports that, limits the scope):
+Generated example (not in the official docs) describing the first role on this page; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud projects add-iam-policy-binding PROJECT_ID \
-  --member="user:EMAIL_ADDRESS" \
-  --role="roles/vpcaccess.admin"
+gcloud iam roles describe roles/vpcaccess.admin
 ```
+
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it on the narrowest resource the role supports (this role entry does not list its lowest-level resources). To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+
+## Options / Props
 
 ### Permissions and the roles that contain them
 

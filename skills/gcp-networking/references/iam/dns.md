@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/dns
 
 ## Signature / Usage
 
-Predefined roles of `dns` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `dns` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `dns.*` namespace). Roles can also include permissions of other services (for example `compute.networks.get` in `roles/dns.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Roles
 
@@ -37,18 +37,21 @@ Predefined roles of `dns` (role ID, description, included permissions) and, for 
 
 #### Cloud DNS Service Agent (`roles/dns.serviceAgent`)
 
-- Gives Cloud DNS Service Agent access to Cloud Platform resources. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Gives Cloud DNS Service Agent access to Cloud Platform resources.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (20): `compute.addresses.create`, `compute.addresses.createInternal`, `compute.addresses.delete`, `compute.addresses.deleteInternal`, `compute.addresses.get`, `compute.addresses.list`, `compute.addresses.use`, `compute.addresses.useInternal`, `compute.globalNetworkEndpointGroups.attachNetworkEndpoints`, `compute.globalNetworkEndpointGroups.create`, `compute.globalNetworkEndpointGroups.delete`, `compute.globalNetworkEndpointGroups.detachNetworkEndpoints`, `compute.globalNetworkEndpointGroups.get`, `compute.globalOperations.get`, `compute.healthChecks.get`, `compute.networks.get`, `compute.networks.use`, `compute.subnetworks.get`, `compute.subnetworks.list`, `compute.subnetworks.use`
 
-### Example: grant a role
+### Example: inspect a role
 
-Generated example (not in the official docs) granting the first role on this page on a whole project (the role's lowest-level resource is Managed zone; granting it there instead limits the scope, but this example does not show that command):
+Generated example (not in the official docs) describing the first role on this page; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud projects add-iam-policy-binding PROJECT_ID \
-  --member="user:EMAIL_ADDRESS" \
-  --role="roles/dns.admin"
+gcloud iam roles describe roles/dns.admin
 ```
+
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it on its lowest-level resource (Managed zone). To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+
+## Options / Props
 
 ### Permissions and the roles that contain them
 
