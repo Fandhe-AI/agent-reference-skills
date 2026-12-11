@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute interconnects attachments groups add-members
 
+Adapted (not in the official docs): in this help text, the `add-members` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute interconnects attachments groups add-members - add member
@@ -32,7 +34,8 @@ EXAMPLES
 
         $ gcloud compute interconnects attachments groups add-members \
             example-attachment-group \
-            --attachments=region-1/attachment-1,region-2/attachment-2
+            --attachments=region-1/attachment-1,region-2/attachment-2 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -61,6 +64,8 @@ NOTES
 
 ### gcloud compute interconnects attachments groups create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute interconnects attachments groups create - create a Compute
@@ -86,7 +91,8 @@ EXAMPLES
         $ gcloud compute interconnects attachments groups create \
             example-attachment-group \
             --intended-availability-sla=PRODUCTION_CRITICAL \
-            --description="Example interconnect attachment group"
+            --description="Example interconnect attachment group" \
+            --project=PROJECT_ID
 
     It is easy to add members to an existing interconnect attachment group
     after creation using the add-members command.
@@ -97,7 +103,8 @@ EXAMPLES
         $ gcloud compute interconnects attachments groups create \
             example-attachment-group \
             --intended-availability-sla=PRODUCTION_NON_CRITICAL \
-            --attachments=region-1/attachment-1,region-2/attachment-2
+            --attachments=region-1/attachment-1,region-2/attachment-2 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -133,6 +140,8 @@ NOTES
 
 ### gcloud compute interconnects attachments groups delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute interconnects attachments groups delete - delete Compute
@@ -152,6 +161,7 @@ EXAMPLES
     To delete an interconnect attachment group, run:
 
         $ gcloud compute interconnects attachments groups delete \
+            --project=PROJECT_ID \
             example-attachment-group"
 
     Although not shown in this example, you can delete multiple interconnect
@@ -180,10 +190,13 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud compute interconnects attachments groups delete example-attachment-group
+gcloud compute interconnects attachments groups delete example-attachment-group \
+    --project=PROJECT_ID
 ```
 
 ### gcloud compute interconnects attachments groups describe
+
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -204,7 +217,8 @@ EXAMPLES
     To describe an interconnect attachment group, run:
 
         $ gcloud compute interconnects attachments groups describe \
-            example-attachment-group
+            example-attachment-group \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -346,6 +360,8 @@ NOTES
 
 ### gcloud compute interconnects attachments groups remove-members
 
+Adapted (not in the official docs): in this help text, the `remove-members` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute interconnects attachments groups remove-members - remove
@@ -369,7 +385,8 @@ EXAMPLES
 
         $ gcloud compute interconnects attachments groups remove-members \
             example-attachment-group \
-            --attachments=region-1/attachment-1,region-2/attachment-2
+            --attachments=region-1/attachment-1,region-2/attachment-2 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -468,7 +485,16 @@ NOTES
         $ gcloud beta compute interconnects attachments groups set-iam-policy
 ```
 
+Adapted (not in the official docs): read-only example in place of the removed `set-iam-policy` example; it shows the current IAM policy of the same resource and changes nothing (see Notes).
+
+```bash
+gcloud compute interconnects attachments groups get-iam-policy INTERCONNECT_ATTACHMENT_GROUP_ID \
+    --project=PROJECT_ID
+```
+
 ### gcloud compute interconnects attachments groups test-iam-permissions
+
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -490,7 +516,8 @@ EXAMPLES
 
         $ gcloud compute interconnects attachments groups \
             test-iam-permissions my-interconnect-attachment-group \
-            --permissions=compute.interconnectAttachmentGroups.get
+            --permissions=compute.interconnectAttachmentGroups.get \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Interconnect attachment group resource - The interconnect attachment group
@@ -542,6 +569,8 @@ NOTES
 
 ### gcloud compute interconnects attachments groups update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute interconnects attachments groups update - update a Compute
@@ -566,14 +595,16 @@ EXAMPLES
 
         $ gcloud compute interconnects attachments groups update \
             example-attachment-group \
-            --intended-availability-sla=PRODUCTION_CRITICAL
+            --intended-availability-sla=PRODUCTION_CRITICAL \
+            --project=PROJECT_ID
 
     To update an interconnect attachment group example-attachment-group's
     description to "example attachment group description", run:
 
         $ gcloud compute interconnects attachments groups update \
             example-attachment-group \
-            --description="example attachment group description"
+            --description="example attachment group description" \
+            --project=PROJECT_ID
 
     To update an interconnect attachment group example-attachment-group's
     member attachments to attachment-1 and attachment-2, run:
@@ -581,7 +612,8 @@ EXAMPLES
         $ gcloud compute interconnects attachments groups update \
             example-attachment-group \
             --attachments=region-1/attachment-1,region-2/attachment-2 \
-            --update-mask=attachments
+            --update-mask=attachments \
+            --project=PROJECT_ID
 
     Although you can add or remove member attachments using this command, it is
     recommended to add or remove member attachments using the add-members and
@@ -884,11 +916,45 @@ SYNOPSIS
         [--update-mask=UPDATE_MASK] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute interconnects attachments groups add-members` | `NAME` | POSITIONAL ARGUMENTS | Name of the interconnect attachment group to update. |
+| `gcloud compute interconnects attachments groups add-members` | `--attachments=[INTERCONNECT_ATTACHMENT,...]` | REQUIRED FLAGS | Member interconnect attachments to add to or remove from the interconnect attachment group. |
+| `gcloud compute interconnects attachments groups create` | `NAME` | POSITIONAL ARGUMENTS | Name of the interconnect attachment group to create. |
+| `gcloud compute interconnects attachments groups create` | `--intended-availability-sla=INTENDED_AVAILABILITY_SLA` | REQUIRED FLAGS | The availability SLA that the user intends this group to support. |
+| `gcloud compute interconnects attachments groups create` | `--attachments=[INTERCONNECT_ATTACHMENT,...]` | OPTIONAL FLAGS | Member interconnect attachments to add to the interconnect attachment group initially. |
+| `gcloud compute interconnects attachments groups create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | An optional, textual description for the interconnect attachment group. |
+| `gcloud compute interconnects attachments groups delete` | `NAME [NAME ...]` | POSITIONAL ARGUMENTS | Names of the interconnect attachment groups to delete. |
+| `gcloud compute interconnects attachments groups describe` | `NAME` | POSITIONAL ARGUMENTS | Name of the interconnect attachment group to describe. |
+| `gcloud compute interconnects attachments groups get-operational-status` | `NAME` | POSITIONAL ARGUMENTS | Name of the interconnect attachment group to get operational status. |
+| `gcloud compute interconnects attachments groups list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud compute interconnects attachments groups list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud compute interconnects attachments groups list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud compute interconnects attachments groups list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud compute interconnects attachments groups list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud compute interconnects attachments groups remove-members` | `NAME` | POSITIONAL ARGUMENTS | Name of the interconnect attachment group to update. |
+| `gcloud compute interconnects attachments groups remove-members` | `--attachments=[INTERCONNECT_ATTACHMENT,...]` | REQUIRED FLAGS | Member interconnect attachments to add to or remove from the interconnect attachment group. |
+| `gcloud compute interconnects attachments groups set-iam-policy` | `INTERCONNECT_ATTACHMENT_GROUP` | POSITIONAL ARGUMENTS | ID of the interconnect\_attachment\_group or fully qualified identifier for the interconnect\_attachment\_group. |
+| `gcloud compute interconnects attachments groups set-iam-policy` | `POLICY_FILE` | POSITIONAL ARGUMENTS | Path to a local JSON or YAML formatted file containing a valid policy. |
+| `gcloud compute interconnects attachments groups test-iam-permissions` | `INTERCONNECT_ATTACHMENT_GROUP` | POSITIONAL ARGUMENTS | ID of the interconnect\_attachment\_group or fully qualified identifier for the interconnect\_attachment\_group. |
+| `gcloud compute interconnects attachments groups test-iam-permissions` | `--permissions=[PERMISSIONS,...]` | REQUIRED FLAGS | Permissions to be tested. |
+| `gcloud compute interconnects attachments groups update` | `NAME` | POSITIONAL ARGUMENTS | Name of the interconnect attachment group to update. |
+| `gcloud compute interconnects attachments groups update` | `--attachments=[INTERCONNECT_ATTACHMENT,...]` | FLAGS | Member interconnect attachments to add to the interconnect attachment group initially. |
+| `gcloud compute interconnects attachments groups update` | `--description=DESCRIPTION` | FLAGS | An optional, textual description for the interconnect attachment group. |
+| `gcloud compute interconnects attachments groups update` | `--intended-availability-sla=INTENDED_AVAILABILITY_SLA` | FLAGS | The availability SLA that the user intends this group to support. |
+| `gcloud compute interconnects attachments groups update` | `--update-mask=UPDATE_MASK` | FLAGS | Optional update mask to specify which fields to update. |
+
 ## Notes
 
-- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To see the current policy, use the `get-iam-policy` command of the same group where it exists. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. The read-only `get-iam-policy` example after the help text shows the current policy of the same resource.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `add-members` / `create` / `delete` / `remove-members` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (IAM policy examples): the `test-iam-permissions` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` / `get-iam-policy` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the example ends with a stray unmatched `"` after `example-attachment-group`; the runnable form drops it.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the example ends with a stray unmatched `"` after `example-attachment-group`; the runnable form drops it.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
