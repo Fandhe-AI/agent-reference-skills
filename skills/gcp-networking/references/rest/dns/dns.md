@@ -617,7 +617,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the OutboundEndpoint to delete. Format: projects/{project}/locations/{location}/outboundEndpoints/{outboundEndpoint} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/outboundEndpoints/{outboundEndpointsId}`. |
+| `name` | path | string | yes | Required. The name of the OutboundEndpoint to delete. Format: projects/{project}/locations/{location}/outboundEndpoints/{outboundEndpoint}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/outboundEndpoints/{outboundEndpointsId}`. |
 | `clientOperationId` | query | string | no | For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. |
 | `requestId` | query | string | no | Optional. An optional request ID to identify requests. |
 
@@ -625,7 +625,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the OutboundEndpoint to retrieve. Format: projects/{project}/locations/{location}/outboundEndpoints/{outboundEndpoint} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/outboundEndpoints/{outboundEndpointsId}`. |
+| `name` | path | string | yes | Required. The name of the OutboundEndpoint to retrieve. Format: projects/{project}/locations/{location}/outboundEndpoints/{outboundEndpoint}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/outboundEndpoints/{outboundEndpointsId}`. |
 | `clientOperationId` | query | string | no | For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. |
 
 ### `dns.outboundEndpoints.list` parameters

@@ -128,7 +128,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the endpoint to retrieve. Format: projects/{project}/locations/{location}/endpoints/{endpoint} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/endpoints/{endpointsId}`. |
+| `name` | path | string | yes | Required. The name of the endpoint to retrieve. Format: projects/{project}/locations/{location}/endpoints/{endpoint}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/endpoints/{endpointsId}`. |
 
 ### `ids.projects.locations.endpoints.list` parameters
 

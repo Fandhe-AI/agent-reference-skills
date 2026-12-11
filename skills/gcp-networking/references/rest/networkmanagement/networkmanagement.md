@@ -456,26 +456,26 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent resource of the VpcFlowLogsConfig to create, in one of the following formats: - For project-level resources: `projects/{project_id}/locations/global` - For organization-level resources: `organizations/{organization_id}/locations/global` Format for this method (from its `flatPath`): `organizations/{organizationsId}/locations/{locationsId}`. In the text, `projects/{project_id}/locations/global` (route of `networkmanagement.projects.locations.vpcFlowLogsConfigs.create`) names another route, not this method (see Notes). |
+| `parent` | path | string | yes | Required. The parent resource of the VpcFlowLogsConfig to create, in one of the following formats: - For project-level resources: `projects/{project_id}/locations/global` - For organization-level resources: `organizations/{organization_id}/locations/global`. Format for this method (from its `flatPath`): `organizations/{organizationsId}/locations/{locationsId}`. In the text, `projects/{project_id}/locations/global` (route of `networkmanagement.projects.locations.vpcFlowLogsConfigs.create`) names another route, not this method (see Notes). |
 | `vpcFlowLogsConfigId` | query | string | yes | Required. ID of the `VpcFlowLogsConfig`. |
 
 ### `networkmanagement.organizations.locations.vpcFlowLogsConfigs.delete` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name of the VpcFlowLogsConfig, in one of the following formats: - For a project-level resource: `projects/{project_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` - For an organization-level resource: `organizations/{organization_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` Format for this method (from its `flatPath`): `organizations/{organizationsId}/locations/{locationsId}/vpcFlowLogsConfigs/{vpcFlowLogsConfigsId}`. In the text, `projects/{project_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` (route of `networkmanagement.projects.locations.vpcFlowLogsConfigs.delete`) names another route, not this method (see Notes). |
+| `name` | path | string | yes | Required. The resource name of the VpcFlowLogsConfig, in one of the following formats: - For a project-level resource: `projects/{project_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` - For an organization-level resource: `organizations/{organization_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}`. Format for this method (from its `flatPath`): `organizations/{organizationsId}/locations/{locationsId}/vpcFlowLogsConfigs/{vpcFlowLogsConfigsId}`. In the text, `projects/{project_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` (route of `networkmanagement.projects.locations.vpcFlowLogsConfigs.delete`) names another route, not this method (see Notes). |
 
 ### `networkmanagement.organizations.locations.vpcFlowLogsConfigs.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name of the VpcFlowLogsConfig, in one of the following formats: - For project-level resources: `projects/{project_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` - For organization-level resources: `organizations/{organization_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` Format for this method (from its `flatPath`): `organizations/{organizationsId}/locations/{locationsId}/vpcFlowLogsConfigs/{vpcFlowLogsConfigsId}`. In the text, `projects/{project_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` (route of `networkmanagement.projects.locations.vpcFlowLogsConfigs.get`) names another route, not this method (see Notes). |
+| `name` | path | string | yes | Required. The resource name of the VpcFlowLogsConfig, in one of the following formats: - For project-level resources: `projects/{project_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` - For organization-level resources: `organizations/{organization_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}`. Format for this method (from its `flatPath`): `organizations/{organizationsId}/locations/{locationsId}/vpcFlowLogsConfigs/{vpcFlowLogsConfigsId}`. In the text, `projects/{project_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` (route of `networkmanagement.projects.locations.vpcFlowLogsConfigs.get`) names another route, not this method (see Notes). |
 
 ### `networkmanagement.organizations.locations.vpcFlowLogsConfigs.list` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent resource of the VpcFlowLogsConfig, in one of the following formats: - For project-level resources: `projects/{project_id}/locations/global` - For organization-level resources: `organizations/{organization_id}/locations/global` Format for this method (from its `flatPath`): `organizations/{organizationsId}/locations/{locationsId}`. In the text, `projects/{project_id}/locations/global` (route of `networkmanagement.projects.locations.vpcFlowLogsConfigs.list`) names another route, not this method (see Notes). |
+| `parent` | path | string | yes | Required. The parent resource of the VpcFlowLogsConfig, in one of the following formats: - For project-level resources: `projects/{project_id}/locations/global` - For organization-level resources: `organizations/{organization_id}/locations/global`. Format for this method (from its `flatPath`): `organizations/{organizationsId}/locations/{locationsId}`. In the text, `projects/{project_id}/locations/global` (route of `networkmanagement.projects.locations.vpcFlowLogsConfigs.list`) names another route, not this method (see Notes). |
 | `filter` | query | string | no | Optional. Lists the `VpcFlowLogsConfigs` that match the filter expression. A filter expression must use the supported CEL logic operators (https://cloud.google.com/vpc/docs/about-flow-logs-records#supported_cel_logic_operators). |
 | `orderBy` | query | string | no | Optional. Field to use to sort the list. |
 | `pageSize` | query | integer (int32) | no | Optional. Number of `VpcFlowLogsConfigs` to return. |
@@ -485,7 +485,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Identifier. Unique name of the configuration. The name can have one of the following forms: - For project-level configurations: `projects/{project_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` - For organization-level configurations: `organizations/{organization_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` Format for this method (from its `flatPath`): `organizations/{organizationsId}/locations/{locationsId}/vpcFlowLogsConfigs/{vpcFlowLogsConfigsId}`. In the text, `projects/{project_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` (route of `networkmanagement.projects.locations.vpcFlowLogsConfigs.patch`) names another route, not this method (see Notes). |
+| `name` | path | string | yes | Identifier. Unique name of the configuration. The name can have one of the following forms: - For project-level configurations: `projects/{project_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` - For organization-level configurations: `organizations/{organization_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}`. Format for this method (from its `flatPath`): `organizations/{organizationsId}/locations/{locationsId}/vpcFlowLogsConfigs/{vpcFlowLogsConfigsId}`. In the text, `projects/{project_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` (route of `networkmanagement.projects.locations.vpcFlowLogsConfigs.patch`) names another route, not this method (see Notes). |
 | `updateMask` | query | string (google-fieldmask) | yes | Required. Mask of fields to update. At least one path must be supplied in this field. For example, to change the state of the configuration to ENABLED, specify `update_mask` = `"state"`, and the `vpc_flow_logs_config` would be: `vpc_flow_logs_config = { name = "projects/my-project/locations/global/vpcFlowLogsConfigs/my-config" state = "ENABLED" }`. |
 
 ### `networkmanagement.projects.locations.get` parameters
@@ -498,20 +498,20 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent resource of the Connectivity Test to create: `projects/{project_id}/locations/global` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global`. |
+| `parent` | path | string | yes | Required. The parent resource of the Connectivity Test to create: `projects/{project_id}/locations/global`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global`. |
 | `testId` | query | string | yes | Required. The logical name of the Connectivity Test in your project with the following restrictions: \* Must contain only lowercase letters, numbers, and hyphens. \* Must start with a letter. \* Must be between 1-40 characters. \* Must end with a number or a letter. \* Must be unique within the customer project |
 
 ### `networkmanagement.projects.locations.global.connectivityTests.delete` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Connectivity Test resource name using the form: `projects/{project_id}/locations/global/connectivityTests/{test_id}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global/connectivityTests/{connectivityTestsId}`. |
+| `name` | path | string | yes | Required. Connectivity Test resource name using the form: `projects/{project_id}/locations/global/connectivityTests/{test_id}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global/connectivityTests/{connectivityTestsId}`. |
 
 ### `networkmanagement.projects.locations.global.connectivityTests.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. `ConnectivityTest` resource name using the form: `projects/{project_id}/locations/global/connectivityTests/{test_id}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global/connectivityTests/{connectivityTestsId}`. |
+| `name` | path | string | yes | Required. `ConnectivityTest` resource name using the form: `projects/{project_id}/locations/global/connectivityTests/{test_id}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global/connectivityTests/{connectivityTestsId}`. |
 
 ### `networkmanagement.projects.locations.global.connectivityTests.getIamPolicy` parameters
 
@@ -524,7 +524,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent resource of the Connectivity Tests: `projects/{project_id}/locations/global` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global`. |
+| `parent` | path | string | yes | Required. The parent resource of the Connectivity Tests: `projects/{project_id}/locations/global`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global`. |
 | `filter` | query | string | no | Optional. Lists the `ConnectivityTests` that match the filter expression. A filter expression filters the resources listed in the response. The expression must be of the form ` ` where operators: `<`, `>`, `<=`, `>=`, `!=`, `=`, `:` are supported (colon `:` represents a HAS operator which is roughly synonymous with equality). can refer to a proto or JSON field, or a synthetic field. Field names can be camelCase or snake_case. Examples: - Filter by name: name = "projects/proj-1/locations/global/connectivityTests/test-1 - Filter by labels: - Resources that have a key called `foo` labels.foo:\* - Resources that have a key called `foo` whose value is `bar` labels.foo = bar |
 | `orderBy` | query | string | no | Optional. Field to use to sort the list. |
 | `pageSize` | query | integer (int32) | no | Optional. Number of `ConnectivityTests` to return. |
@@ -534,7 +534,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Identifier. Unique name of the resource using the form: `projects/{project_id}/locations/global/connectivityTests/{test_id}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global/connectivityTests/{connectivityTestsId}`. |
+| `name` | path | string | yes | Identifier. Unique name of the resource using the form: `projects/{project_id}/locations/global/connectivityTests/{test_id}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global/connectivityTests/{connectivityTestsId}`. |
 | `updateMask` | query | string (google-fieldmask) | yes | Required. Mask of fields to update. At least one path must be supplied in this field. |
 
 ### `networkmanagement.projects.locations.global.connectivityTests.rerun` parameters
@@ -604,7 +604,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Name of the resource. Format: projects/{project}/locations/{location}/networkMonitoringProviders/{network_monitoring_provider} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/networkMonitoringProviders/{networkMonitoringProvidersId}`. |
+| `name` | path | string | yes | Required. Name of the resource. Format: projects/{project}/locations/{location}/networkMonitoringProviders/{network_monitoring_provider}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/networkMonitoringProviders/{networkMonitoringProvidersId}`. |
 | `force` | query | boolean | no | Optional. If set to true, any nested MonitoringPoints, NetworkPaths and WebPaths resources from this NetworkMonitoringProvider will also be deleted. Otherwise, the request will only work if there are no nested resources. |
 
 ### `networkmanagement.projects.locations.networkMonitoringProviders.generateMonitoringPointConfig` parameters
@@ -625,7 +625,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Name of the resource. Format: `projects/{project}/locations/{location}/networkMonitoringProviders/{network_monitoring_provider}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/networkMonitoringProviders/{networkMonitoringProvidersId}`. |
+| `name` | path | string | yes | Required. Name of the resource. Format: `projects/{project}/locations/{location}/networkMonitoringProviders/{network_monitoring_provider}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/networkMonitoringProviders/{networkMonitoringProvidersId}`. |
 
 ### `networkmanagement.projects.locations.networkMonitoringProviders.list` parameters
 
@@ -674,7 +674,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Name of the resource. Format: projects/{project}/locations/{location}/networkMonitoringProviders/{network_monitoring_provider}/monitoringPoints/{monitoring_point} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/networkMonitoringProviders/{networkMonitoringProvidersId}/monitoringPoints/{monitoringPointsId}`. |
+| `name` | path | string | yes | Required. Name of the resource. Format: projects/{project}/locations/{location}/networkMonitoringProviders/{network_monitoring_provider}/monitoringPoints/{monitoring_point}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/networkMonitoringProviders/{networkMonitoringProvidersId}/monitoringPoints/{monitoringPointsId}`. |
 
 ### `networkmanagement.projects.locations.networkMonitoringProviders.monitoringPoints.list` parameters
 
@@ -688,7 +688,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Name of the resource. Format: projects/{project}/locations/{location}/networkMonitoringProviders/{network_monitoring_provider}/networkPaths/{network_path} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/networkMonitoringProviders/{networkMonitoringProvidersId}/networkPaths/{networkPathsId}`. |
+| `name` | path | string | yes | Required. Name of the resource. Format: projects/{project}/locations/{location}/networkMonitoringProviders/{network_monitoring_provider}/networkPaths/{network_path}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/networkMonitoringProviders/{networkMonitoringProvidersId}/networkPaths/{networkPathsId}`. |
 
 ### `networkmanagement.projects.locations.networkMonitoringProviders.networkPaths.list` parameters
 
@@ -702,7 +702,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Name of the resource.. Format: projects/{project}/locations/{location}/networkMonitoringProviders/{network_monitoring_provider}/webPaths/{web_path} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/networkMonitoringProviders/{networkMonitoringProvidersId}/webPaths/{webPathsId}`. |
+| `name` | path | string | yes | Required. Name of the resource.. Format: projects/{project}/locations/{location}/networkMonitoringProviders/{network_monitoring_provider}/webPaths/{web_path}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/networkMonitoringProviders/{networkMonitoringProvidersId}/webPaths/{webPathsId}`. |
 
 ### `networkmanagement.projects.locations.networkMonitoringProviders.webPaths.list` parameters
 
@@ -716,26 +716,26 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent resource of the VpcFlowLogsConfig to create, in one of the following formats: - For project-level resources: `projects/{project_id}/locations/global` - For organization-level resources: `organizations/{organization_id}/locations/global` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}`. In the text, `organizations/{organization_id}/locations/global` (route of `networkmanagement.organizations.locations.vpcFlowLogsConfigs.create`) names another route, not this method (see Notes). |
+| `parent` | path | string | yes | Required. The parent resource of the VpcFlowLogsConfig to create, in one of the following formats: - For project-level resources: `projects/{project_id}/locations/global` - For organization-level resources: `organizations/{organization_id}/locations/global`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}`. In the text, `organizations/{organization_id}/locations/global` (route of `networkmanagement.organizations.locations.vpcFlowLogsConfigs.create`) names another route, not this method (see Notes). |
 | `vpcFlowLogsConfigId` | query | string | yes | Required. ID of the `VpcFlowLogsConfig`. |
 
 ### `networkmanagement.projects.locations.vpcFlowLogsConfigs.delete` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name of the VpcFlowLogsConfig, in one of the following formats: - For a project-level resource: `projects/{project_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` - For an organization-level resource: `organizations/{organization_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/vpcFlowLogsConfigs/{vpcFlowLogsConfigsId}`. In the text, `organizations/{organization_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` (route of `networkmanagement.organizations.locations.vpcFlowLogsConfigs.delete`) names another route, not this method (see Notes). |
+| `name` | path | string | yes | Required. The resource name of the VpcFlowLogsConfig, in one of the following formats: - For a project-level resource: `projects/{project_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` - For an organization-level resource: `organizations/{organization_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/vpcFlowLogsConfigs/{vpcFlowLogsConfigsId}`. In the text, `organizations/{organization_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` (route of `networkmanagement.organizations.locations.vpcFlowLogsConfigs.delete`) names another route, not this method (see Notes). |
 
 ### `networkmanagement.projects.locations.vpcFlowLogsConfigs.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name of the VpcFlowLogsConfig, in one of the following formats: - For project-level resources: `projects/{project_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` - For organization-level resources: `organizations/{organization_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/vpcFlowLogsConfigs/{vpcFlowLogsConfigsId}`. In the text, `organizations/{organization_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` (route of `networkmanagement.organizations.locations.vpcFlowLogsConfigs.get`) names another route, not this method (see Notes). |
+| `name` | path | string | yes | Required. The resource name of the VpcFlowLogsConfig, in one of the following formats: - For project-level resources: `projects/{project_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` - For organization-level resources: `organizations/{organization_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/vpcFlowLogsConfigs/{vpcFlowLogsConfigsId}`. In the text, `organizations/{organization_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` (route of `networkmanagement.organizations.locations.vpcFlowLogsConfigs.get`) names another route, not this method (see Notes). |
 
 ### `networkmanagement.projects.locations.vpcFlowLogsConfigs.list` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent resource of the VpcFlowLogsConfig, in one of the following formats: - For project-level resources: `projects/{project_id}/locations/global` - For organization-level resources: `organizations/{organization_id}/locations/global` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}`. In the text, `organizations/{organization_id}/locations/global` (route of `networkmanagement.organizations.locations.vpcFlowLogsConfigs.list`) names another route, not this method (see Notes). |
+| `parent` | path | string | yes | Required. The parent resource of the VpcFlowLogsConfig, in one of the following formats: - For project-level resources: `projects/{project_id}/locations/global` - For organization-level resources: `organizations/{organization_id}/locations/global`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}`. In the text, `organizations/{organization_id}/locations/global` (route of `networkmanagement.organizations.locations.vpcFlowLogsConfigs.list`) names another route, not this method (see Notes). |
 | `filter` | query | string | no | Optional. Lists the `VpcFlowLogsConfigs` that match the filter expression. A filter expression must use the supported CEL logic operators (https://cloud.google.com/vpc/docs/about-flow-logs-records#supported_cel_logic_operators). |
 | `orderBy` | query | string | no | Optional. Field to use to sort the list. |
 | `pageSize` | query | integer (int32) | no | Optional. Number of `VpcFlowLogsConfigs` to return. |
@@ -745,7 +745,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Identifier. Unique name of the configuration. The name can have one of the following forms: - For project-level configurations: `projects/{project_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` - For organization-level configurations: `organizations/{organization_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/vpcFlowLogsConfigs/{vpcFlowLogsConfigsId}`. In the text, `organizations/{organization_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` (route of `networkmanagement.organizations.locations.vpcFlowLogsConfigs.patch`) names another route, not this method (see Notes). |
+| `name` | path | string | yes | Identifier. Unique name of the configuration. The name can have one of the following forms: - For project-level configurations: `projects/{project_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` - For organization-level configurations: `organizations/{organization_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/vpcFlowLogsConfigs/{vpcFlowLogsConfigsId}`. In the text, `organizations/{organization_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` (route of `networkmanagement.organizations.locations.vpcFlowLogsConfigs.patch`) names another route, not this method (see Notes). |
 | `updateMask` | query | string (google-fieldmask) | yes | Required. Mask of fields to update. At least one path must be supplied in this field. For example, to change the state of the configuration to ENABLED, specify `update_mask` = `"state"`, and the `vpc_flow_logs_config` would be: `vpc_flow_logs_config = { name = "projects/my-project/locations/global/vpcFlowLogsConfigs/my-config" state = "ENABLED" }`. |
 
 ### `networkmanagement.projects.locations.vpcFlowLogsConfigs.queryOrgVpcFlowLogsConfigs` parameters
