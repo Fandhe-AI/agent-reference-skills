@@ -193,7 +193,7 @@ NOTES
 
 ### gcloud support support-event-subscriptions expunge
 
-Adapted (not in the official docs): in this help text, the `gcloud support support-event-subscriptions expunge` example adds the arguments that the SYNOPSIS requires (`SUPPORT_EVENT_SUBSCRIPTION --organization=ORGANIZATION`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `gcloud support support-event-subscriptions expunge` example adds the arguments that the SYNOPSIS requires (`SUPPORT_EVENT_SUBSCRIPTION --organization=ORGANIZATION`) and its description names the one subscription ("To expunge the supportEventSubscription, run:") instead of "all supportEventSubscriptions"; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -209,7 +209,7 @@ DESCRIPTION
     expunge supportEventSubscriptions
 
 EXAMPLES
-    To expunge all supportEventSubscriptions, run:
+    To expunge the supportEventSubscription, run:
 
         $ gcloud support support-event-subscriptions expunge SUPPORT_EVENT_SUBSCRIPTION --organization=ORGANIZATION
 
@@ -353,7 +353,7 @@ NOTES
 
 ### gcloud support support-event-subscriptions undelete
 
-Adapted (not in the official docs): in this help text, the `gcloud support support-event-subscriptions undelete` example adds the arguments that the SYNOPSIS requires (`SUPPORT_EVENT_SUBSCRIPTION --organization=ORGANIZATION`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `gcloud support support-event-subscriptions undelete` example adds the arguments that the SYNOPSIS requires (`SUPPORT_EVENT_SUBSCRIPTION --organization=ORGANIZATION`) and its description names the one subscription ("To undelete the supportEventSubscription, run:") instead of "all supportEventSubscriptions"; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -369,7 +369,7 @@ DESCRIPTION
     undelete supportEventSubscriptions
 
 EXAMPLES
-    To undelete all supportEventSubscriptions, run:
+    To undelete the supportEventSubscription, run:
 
         $ gcloud support support-event-subscriptions undelete SUPPORT_EVENT_SUBSCRIPTION --organization=ORGANIZATION
 
@@ -614,6 +614,7 @@ SYNOPSIS
 - Corrected from the official docs (examples that give only the command): the examples of `gcloud support support-event-subscriptions delete` (added: `SUPPORT_EVENT_SUBSCRIPTION --organization=ORGANIZATION`); `gcloud support support-event-subscriptions describe` (added: `SUPPORT_EVENT_SUBSCRIPTION --organization=ORGANIZATION`); `gcloud support support-event-subscriptions expunge` (added: `SUPPORT_EVENT_SUBSCRIPTION --organization=ORGANIZATION`); `gcloud support support-event-subscriptions list` (added: `--organization=ORGANIZATION`); `gcloud support support-event-subscriptions undelete` (added: `SUPPORT_EVENT_SUBSCRIPTION --organization=ORGANIZATION`); `gcloud support support-event-subscriptions update` (added: `SUPPORT_EVENT_SUBSCRIPTION --organization=ORGANIZATION --pub-sub-topic=PUB_SUB_TOPIC`) in `gcloud help` give only the command, without the arguments that the SYNOPSIS requires; the examples here add them as the SYNOPSIS placeholders. Replace them with your values.
 - Corrected from the official docs (update example): the `gcloud support support-event-subscriptions update` example names no field to change; the example here adds `--pub-sub-topic=PUB_SUB_TOPIC`, the first update flag in the SYNOPSIS that takes a single value, and its description says which field it changes. Use the update flags on this page for other fields.
 - Corrected from the official docs (example description): the description of the `gcloud support support-event-subscriptions update` example in `gcloud help` ("To update the supportEventSubscription, run:") does not match the arguments that the example now passes; this page writes "To update the pub sub topic of the supportEventSubscription, run:" (Adapted).
+- Corrected from the official docs (example descriptions): the descriptions of the `gcloud support support-event-subscriptions expunge` and `undelete` examples in `gcloud help` ("To expunge all supportEventSubscriptions, run:" / "To undelete all supportEventSubscriptions, run:") say all subscriptions, but the example passes one `SUPPORT_EVENT_SUBSCRIPTION`; this page writes "To expunge the supportEventSubscription, run:" / "To undelete the supportEventSubscription, run:" (Adapted).
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them); the examples that gave only the command add the SYNOPSIS placeholders (see the Corrected line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.

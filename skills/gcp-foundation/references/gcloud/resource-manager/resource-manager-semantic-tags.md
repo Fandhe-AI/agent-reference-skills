@@ -43,7 +43,7 @@ EXAMPLES
 
 ### gcloud alpha resource-manager semantic-tags bindings delete
 
-Adapted (not in the official docs): in this help text, the `delete` example uses `organizations/ORGANIZATION_ID` for `--parent`, which decides the target, with no `--project`; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `delete` examples use the `projects/PROJECT_ID` placeholder in the full resource name and `organizations/ORGANIZATION_ID` for `--parent`, which decides the target, with no `--project` in any of them; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -158,7 +158,7 @@ EXAMPLES
 
 ### gcloud alpha resource-manager semantic-tags values create
 
-Adapted (not in the official docs): in this help text, the `create` example uses `organizations/ORGANIZATION_ID` for `--parent`, which decides the target, with no `--project` where `--parent` names an organization (the Google-managed catalog project `gcp-semantic-tags-catalog` keeps its fixed name); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` examples use `organizations/ORGANIZATION_ID` or `projects/PROJECT_ID` for `--parent`, which decides the target, with no `--project` in any of them (the Google-managed catalog project `gcp-semantic-tags-catalog` keeps its fixed name); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -202,7 +202,7 @@ EXAMPLES
 
 ### gcloud alpha resource-manager semantic-tags values describe
 
-Adapted (not in the official docs): in this help text, the `describe` example uses the placeholders of the change, with no `--project` where `--parent` names an organization, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` examples use the placeholders `PROJECT_ID` (in `--project` for the first example and in the full resource name of the last) and `ORGANIZATION_ID` (in `--parent`), with no `--project` where `--parent` or the full resource name decides the target, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME

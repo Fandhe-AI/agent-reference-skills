@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud beta services identity create
 
-Adapted (not in the official docs): in this help text, the `create` example adds `--project=PROJECT_ID` as the target project; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` examples add `--project=PROJECT_ID` as the target project and use the placeholders `PROJECT_NUMBER`, `FOLDER_ID` and `ORGANIZATION_ID` in place of the fixed ID `1234567890`; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -31,17 +31,17 @@ EXAMPLES
     Using a project number:
 
         $ gcloud beta services identity create \
-            --service=example.googleapis.com --project=1234567890
+            --service=example.googleapis.com --project=PROJECT_NUMBER
 
     To create a service identity for a folder, run:
 
         $ gcloud beta services identity create \
-            --service=example.googleapis.com --folder=1234567890
+            --service=example.googleapis.com --folder=FOLDER_ID
 
     To create a service identity for an organization, run:
 
         $ gcloud beta services identity create \
-            --service=example.googleapis.com --organization=1234567890
+            --service=example.googleapis.com --organization=ORGANIZATION_ID
 ```
 
 ### gcloud alpha services identity create
