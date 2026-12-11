@@ -1,16 +1,17 @@
 ---
 name: aws-cognito
 description: >
-  AWS (Amazon Web Services) の Amazon Cognito user pools API (cognito-identity-provider) のデータ型・エラー型 (UserPoolType・UserPoolClientType・UserType・AuthenticationResultType・ChallengeNameType・AuthFlowType・NotAuthorizedException・UsernameExistsException)。operation・IAM アクション・cognito-identity (identity pools)・cognito-sync・ガイドは今後追加。
+  AWS (Amazon Web Services) の Amazon Cognito user pools API (cognito-identity-provider) の operation 一部 (AdminInitiateAuth・AdminCreateUser・ConfirmSignUp)・データ型・エラー型 (UserPoolType・UserPoolClientType・UserType・AuthenticationResultType・ChallengeNameType・AuthFlowType・NotAuthorizedException・UsernameExistsException)。IAM アクション・cognito-identity (identity pools)・cognito-sync・ガイドは今後追加。
 user-invocable: false
 ---
 
 # aws-cognito
 
-AWS (Amazon Web Services) の Amazon Cognito 系スキル。**現時点で収録しているのは `cognito-identity-provider`（Amazon Cognito user pools）のデータ型のみ**。
+AWS (Amazon Web Services) の Amazon Cognito 系スキル。**現時点で収録しているのは `cognito-identity-provider`（Amazon Cognito user pools）の operation の一部とデータ型**。
 
-- 収録済み: `cognito-identity-provider` モデルのデータ型・エラー型のみ（`shapes-1.md`・`shapes-2.md`、Smithy モデル由来）。operation は未収録
-- 未収録（今後追加）: `cognito-identity-provider` の API operation、`cognito-identity`（identity pools / Federated Identities）、`cognito-sync`、IAM アクション（Service Authorization Reference）、Amazon Cognito Developer Guide の手書きガイド
+- 収録済み: `cognito-identity-provider` モデルのデータ型・エラー型（`shapes-1.md`・`shapes-2.md`、Smithy モデル由来）
+- 収録済み（一部）: `cognito-identity-provider` の operation のうち `operations-1.md`（part 1/4、`AddCustomAttributes`〜`CreateUserImportJob`）。各 operation に HTTP の要求行・CLI 名・boto3 メソッド名・対応する IAM アクションの行がある
+- 未収録（今後追加）: `cognito-identity-provider` の残りの operation（part 2〜4）、`cognito-identity`（identity pools / Federated Identities）、`cognito-sync`、IAM アクション一覧（`references/iam-actions/`）、Amazon Cognito Developer Guide の手書きガイド
 
 参照本文は英語（Smithy モデルからの生成物）。
 
@@ -24,7 +25,8 @@ skills/aws-cognito/
     api/                          # 機械生成: api-models-aws の Smithy モデル
       README.md
       cognito-identity-provider/
-        README.md                 # データ型のみ（operation は未収録）
+        README.md                 # operation（一部）・データ型
+        operations-1.md           # operation（part 1/4）
         shapes-1.md               # データ型・エラー型（part 1/2）
         shapes-2.md               # データ型・エラー型（part 2/2）
 ```
@@ -41,14 +43,15 @@ skills/aws-cognito/
 
 補足:
 
-- データ型・エラー型 → `references/api/cognito-identity-provider/README.md` から `shapes-1.md` / `shapes-2.md` へ。型は `### <型名>` 見出しで引ける。operation はまだ収録していない
+- データ型・エラー型 → `references/api/cognito-identity-provider/README.md` から `shapes-1.md` / `shapes-2.md` へ。型は `### <型名>` 見出しで引ける
+- operation → 同 README で名前を探して `operations-1.md` を開く。operation 名の見出しで引ける。part 2/4 以降はまだ収録していない
 
 ## タスク → カテゴリ マッピング
 
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
 | 収録済みのモデルから目的のものを探したい | api | [references/api/README.md](references/api/README.md) |
-| user pool・app client・ユーザー・認証結果・チャレンジ・認証フローのデータ型、エラー型（構造体・列挙型）を知りたい | api (cognito-identity-provider) | [references/api/cognito-identity-provider/README.md](references/api/cognito-identity-provider/README.md) |
+| user pool の operation（ユーザー管理 `AdminCreateUser`、サインイン `AdminInitiateAuth`、サインアップ確認 `ConfirmSignUp` 等）と、app client・ユーザー・認証結果・チャレンジ・認証フローのデータ型、エラー型（構造体・列挙型）を知りたい | api (cognito-identity-provider) | [references/api/cognito-identity-provider/README.md](references/api/cognito-identity-provider/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -59,16 +62,20 @@ skills/aws-cognito/
 
 ## 出典・ライセンス・改変
 
-出典（各ページの `source:` に pin を記載）:
+出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/cognito-identity-provider/service/2016-04-18/cognito-identity-provider-2016-04-18.json`
-- 現時点の収録ページには、Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、CC BY-SA 4.0）・boto3・AWS CLI コマンド名・手書きガイド由来の内容は無い（今後の追加で収録する）
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/cognito-identity-provider/service/2016-04-18/cognito-identity-provider-2016-04-18.json`
+- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_cognito-idp.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
+- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `cognito-idp/2016-04-18/service-2.json` から `xform_name` で導出
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `cognito-idp` ページに載るコマンドのみ
+- 手書きガイド（Amazon Cognito Developer Guide）由来の内容は未収録
+- Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
-- AWS ドキュメントの本文由来の内容は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する（`docs.aws.amazon.com` の内容を収録する追加時に適用）
-- AWS ドキュメントのコードは MIT-0（現在の収録ページにポリシー例・コード例は無い）
-- Smithy モデル由来の `references/api/` は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
+- AWS ドキュメントの本文由来の内容は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する（現在の収録ページでは `references/api/` の `IAM actions` 行が該当）
+- AWS ドキュメントのコードは MIT-0（現在の収録ページに AWS ドキュメント由来のポリシー例・コード例は無い。ページ中の JSON は Smithy モデルの `smithy.api#examples`）
+- Smithy モデル由来の `references/api/`（`smithy.api#examples` の例を含む）と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 
 改変内容: 抜粋、トピック単位のページへの再構成、`Snippet taken from` による転記、Markdown 表への変換（Smithy JSON AST の変換、`smithy.api#documentation` の HTML の Markdown 化を含む）。
 
