@@ -23,7 +23,7 @@ SYNOPSIS
 
 EXAMPLES
     To start a new rollout of an organization firewall policy with ID
-    ``123456789", run:
+    ``FIREWALL_POLICY_ID", run:
 
         $ gcloud alpha compute firewall-policies \
             force-start-progressive-rollout FIREWALL_POLICY_ID \

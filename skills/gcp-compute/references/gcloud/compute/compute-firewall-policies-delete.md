@@ -27,7 +27,7 @@ DESCRIPTION
     controls access to various resources.
 
 EXAMPLES
-    To delete an organization firewall policy with ID ``123456789", run:
+    To delete an organization firewall policy with ID ``FIREWALL_POLICY_ID", run:
 
         $ gcloud compute firewall-policies delete FIREWALL_POLICY_ID \
             --project=PROJECT_ID

@@ -31,7 +31,7 @@ DESCRIPTION
 
 EXAMPLES
     To associate an organization firewall policy under folder with ID
-    ``123456789" to folder ``987654321", run:
+    ``FIREWALL_POLICY_ID" to folder ``FOLDER_ID", run:
 
         $ gcloud compute firewall-policies associations create \
             --firewall-policy=FIREWALL_POLICY_ID --folder=FOLDER_ID
@@ -94,7 +94,7 @@ DESCRIPTION
 
 EXAMPLES
     To delete an association with name ``example-association" of an
-    organization firewall policy with ID ``123456789", run:
+    organization firewall policy with ID ``FIREWALL_POLICY_ID", run:
 
         $ gcloud compute firewall-policies associations delete \
             example-association --firewall-policy=FIREWALL_POLICY_ID \

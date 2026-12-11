@@ -28,7 +28,7 @@ DESCRIPTION
     controls access to various resources.
 
 EXAMPLES
-    To update an organization firewall policy with ID ``123456789" to change
+    To update an organization firewall policy with ID ``FIREWALL_POLICY_ID" to change
     the description to ``New description", run:
 
         $ gcloud compute firewall-policies update FIREWALL_POLICY_ID \
