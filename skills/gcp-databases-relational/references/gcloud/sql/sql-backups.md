@@ -261,6 +261,8 @@ NOTES
 
 ### gcloud sql backups restore
 
+Adapted (not in the official docs): in this help text, the example in the `--network` description names the project and the existing resources with placeholders (`PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud sql backups restore - restores a backup of a Cloud SQL instance
@@ -590,7 +592,7 @@ OPTIONAL FLAGS
         specify using a network with a shared VPC, use the full URL of the
         network. For an example host project, 'testproject', and shared
         network, 'testsharednetwork', this would use the form:
-        --network=projects/testproject/global/networks/testsharednetwork
+        --network=projects/PROJECT_ID/global/networks/testsharednetwork
 
      --require-ssl
         Specified if users connecting over IP must use SSL.
@@ -1020,11 +1022,108 @@ SYNOPSIS
           | --secondary-zone=SECONDARY_ZONE --zone=ZONE] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud sql backups create` | `--instance=INSTANCE, -i INSTANCE` | REQUIRED FLAGS | Cloud SQL instance ID. |
+| `gcloud sql backups create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud sql backups create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | A friendly description of the backup. |
+| `gcloud sql backups create` | `--location=LOCATION` | OPTIONAL FLAGS | Choose where to store your backup. |
+| `gcloud sql backups delete` | `ID` | POSITIONAL ARGUMENTS | The ID of the backup run. |
+| `gcloud sql backups delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud sql backups delete` | `--instance=INSTANCE, -i INSTANCE` | FLAGS | Cloud SQL instance ID. |
+| `gcloud sql backups describe` | `ID` | POSITIONAL ARGUMENTS | The ID of the backup run. |
+| `gcloud sql backups describe` | `--instance=INSTANCE, -i INSTANCE` | FLAGS | Cloud SQL instance ID. |
+| `gcloud sql backups list` | `--instance=INSTANCE, -i INSTANCE` | FLAGS | Cloud SQL instance ID or "-" for all instances. |
+| `gcloud sql backups list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud sql backups list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud sql backups list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud sql backups list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud sql backups list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud sql backups patch` | `NAME` | POSITIONAL ARGUMENTS | The NAME of the backup. |
+| `gcloud sql backups patch` | `--backup-description=BACKUP_DESCRIPTION` | REQUIRED FLAGS | Provides description for the backup going to be taken. |
+| `gcloud sql backups patch` | `--expiry-time=EXPIRY_TIME` | REQUIRED FLAGS | Specifies when the final backup expires. |
+| `gcloud sql backups patch` | `--ttl-days=TTL_DAYS` | REQUIRED FLAGS | Specifies the number of days to retain the final backup. |
+| `gcloud sql backups restore` | `ID` | POSITIONAL ARGUMENTS | The ID of the backup run to restore from or the backup NAME for restore to existing/new instance. |
+| `gcloud sql backups restore` | `--restore-instance=RESTORE_INSTANCE` | REQUIRED FLAGS | The ID of the target Cloud SQL instance that the backup is restored to. |
+| `gcloud sql backups restore` | `--activation-policy=ACTIVATION_POLICY` | OPTIONAL FLAGS | Activation policy for this instance. |
+| `gcloud sql backups restore` | `--active-directory-dns-servers=[DNS_SERVER_IP_ADDRESS,...]` | OPTIONAL FLAGS | A comma-separated list of the DNS servers to be used for Active Directory. |
+| `gcloud sql backups restore` | `--active-directory-domain=ACTIVE_DIRECTORY_DOMAIN` | OPTIONAL FLAGS | Managed Service for Microsoft Active Directory domain this instance is joined to. |
+| `gcloud sql backups restore` | `--active-directory-mode=ACTIVE_DIRECTORY_MODE` | OPTIONAL FLAGS | Defines the Active Directory mode. |
+| `gcloud sql backups restore` | `--active-directory-organizational-unit=ACTIVE_DIRECTORY_ORGANIZATIONAL_UNIT` | OPTIONAL FLAGS | Defines the organizational unit to be used for Active Directory. |
+| `gcloud sql backups restore` | `--active-directory-secret-manager-key=ACTIVE_DIRECTORY_SECRET_MANAGER_KEY` | OPTIONAL FLAGS | The secret manager key storing administrator credentials. |
+| `gcloud sql backups restore` | `--[no-]assign-ip` | OPTIONAL FLAGS | Assign a public IP address to the instance. |
+| `gcloud sql backups restore` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud sql backups restore` | `--audit-bucket-path=AUDIT_BUCKET_PATH` | OPTIONAL FLAGS | The location, as a Cloud Storage bucket, to which audit files are uploaded. |
+| `gcloud sql backups restore` | `--audit-retention-interval=AUDIT_RETENTION_INTERVAL` | OPTIONAL FLAGS | The number of days for audit log retention on disk, for example, 3dfor 3 days. |
+| `gcloud sql backups restore` | `--audit-upload-interval=AUDIT_UPLOAD_INTERVAL` | OPTIONAL FLAGS | How often to upload audit logs (audit files), for example, 30mfor 30 minutes. |
+| `gcloud sql backups restore` | `--authorized-networks=NETWORK,[NETWORK,...]` | OPTIONAL FLAGS | The list of external networks that are allowed to connect to the instance. |
+| `gcloud sql backups restore` | `--availability-type=AVAILABILITY_TYPE` | OPTIONAL FLAGS | Specifies level of availability. |
+| `gcloud sql backups restore` | `--backup` | OPTIONAL FLAGS | Enables daily backup. |
+| `gcloud sql backups restore` | `--backup-instance=BACKUP_INSTANCE` | OPTIONAL FLAGS | The ID of the instance that the backup was taken from. |
+| `gcloud sql backups restore` | `--backup-location=BACKUP_LOCATION` | OPTIONAL FLAGS | Choose where to store your backups. |
+| `gcloud sql backups restore` | `--backup-project=BACKUP_PROJECT` | OPTIONAL FLAGS | The project of the instance to which the backup belongs. |
+| `gcloud sql backups restore` | `--backup-start-time=BACKUP_START_TIME` | OPTIONAL FLAGS | Start time of daily backups, specified in the HH:MM format, in the UTC timezone. |
+| `gcloud sql backups restore` | `--clear-active-directory` | OPTIONAL FLAGS | Clears the Active Directory configuration. |
+| `gcloud sql backups restore` | `--clear-active-directory-dns-servers` | OPTIONAL FLAGS | Removes the list of DNS Servers from the Active Directory Config. |
+| `gcloud sql backups restore` | `--clear-disk-encryption=CLEAR_DISK_ENCRYPTION` | OPTIONAL FLAGS | Disables CMEK in the restored instance. |
+| `gcloud sql backups restore` | `--clear-network` | OPTIONAL FLAGS | Clears the network setting. |
+| `gcloud sql backups restore` | `--collation=COLLATION` | OPTIONAL FLAGS | Cloud SQL server-level collation setting, which specifies the set of rules for comparing characters in a character set. |
+| `gcloud sql backups restore` | `--connector-enforcement=CONNECTOR_ENFORCEMENT` | OPTIONAL FLAGS | Cloud SQL Connector enforcement mode. |
+| `gcloud sql backups restore` | `--cpu=CPU` | OPTIONAL FLAGS | Whole number value indicating how many cores are desired in the machine. |
+| `gcloud sql backups restore` | `--database-version=DATABASE_VERSION` | OPTIONAL FLAGS | The database engine type and versions. |
+| `gcloud sql backups restore` | `--[no-]deletion-protection` | OPTIONAL FLAGS | Enable deletion protection on a Cloud SQL instance. |
+| `gcloud sql backups restore` | `--deny-maintenance-period-end-date=DENY_MAINTENANCE_PERIOD_END_DATE` | OPTIONAL FLAGS | Date when the deny maintenance period ends, that is 2021-01-10. |
+| `gcloud sql backups restore` | `--deny-maintenance-period-start-date=DENY_MAINTENANCE_PERIOD_START_DATE` | OPTIONAL FLAGS | Date when the deny maintenance period begins, that is 2020-11-01. |
+| `gcloud sql backups restore` | `--deny-maintenance-period-time=DENY_MAINTENANCE_PERIOD_TIME` | OPTIONAL FLAGS | Time when the deny maintenance period starts or ends, that is 05:00:00. |
+| `gcloud sql backups restore` | `--edition=EDITION` | OPTIONAL FLAGS | Specifies the edition of Cloud SQL instance. |
+| `gcloud sql backups restore` | `--enable-bin-log` | OPTIONAL FLAGS | Allows for data recovery from a specific point in time, down to a fraction of a second. |
+| `gcloud sql backups restore` | `--enable-google-private-path` | OPTIONAL FLAGS | Enable a private path for Google Cloud services. |
+| `gcloud sql backups restore` | `--enable-point-in-time-recovery` | OPTIONAL FLAGS | Allows for data recovery from a specific point in time, down to a fraction of a second, using write-ahead logs. |
+| `gcloud sql backups restore` | `--[no-]final-backup` | OPTIONAL FLAGS | Enables the final backup to be taken at the time of instance deletion. |
+| `gcloud sql backups restore` | `--final-backup-retention-days=FINAL_BACKUP_RETENTION_DAYS` | OPTIONAL FLAGS | Specifies number of days to retain final backup. |
+| `gcloud sql backups restore` | `--insights-config-enhanced-query-insights-enabled` | OPTIONAL FLAGS | Enable enhanced query insights for Enterprise Plus edition to provide more detailed query analytics. |
+| `gcloud sql backups restore` | `--insights-config-query-insights-enabled` | OPTIONAL FLAGS | Enable query insights feature to provide query and query plan analytics. |
+| `gcloud sql backups restore` | `--insights-config-query-plans-per-minute=INSIGHTS_CONFIG_QUERY_PLANS_PER_MINUTE` | OPTIONAL FLAGS | Number of query plans to sample every minute. |
+| `gcloud sql backups restore` | `--insights-config-query-string-length=INSIGHTS_CONFIG_QUERY_STRING_LENGTH` | OPTIONAL FLAGS | Sets the default query length limit. |
+| `gcloud sql backups restore` | `--insights-config-record-application-tags` | OPTIONAL FLAGS | Allow application tags to be recorded by the query insights feature. |
+| `gcloud sql backups restore` | `--insights-config-record-client-address` | OPTIONAL FLAGS | Allow the client address to be recorded by the query insights feature. |
+| `gcloud sql backups restore` | `--maintenance-release-channel=MAINTENANCE_RELEASE_CHANNEL` | OPTIONAL FLAGS | Which channel's updates to apply during the maintenance window. |
+| `gcloud sql backups restore` | `--maintenance-window-day=MAINTENANCE_WINDOW_DAY` | OPTIONAL FLAGS | Day of week for maintenance window, in UTC time zone. |
+| `gcloud sql backups restore` | `--maintenance-window-hour=MAINTENANCE_WINDOW_HOUR` | OPTIONAL FLAGS | Hour of day for maintenance window, in UTC time zone. |
+| `gcloud sql backups restore` | `--memory=MEMORY` | OPTIONAL FLAGS | Whole number value indicating how much memory is desired in the machine. |
+| `gcloud sql backups restore` | `--network=NETWORK` | OPTIONAL FLAGS | Network in the current project that the instance will be part of. |
+| `gcloud sql backups restore` | `--require-ssl` | OPTIONAL FLAGS | Specified if users connecting over IP must use SSL. |
+| `gcloud sql backups restore` | `--retained-backups-count=RETAINED_BACKUPS_COUNT` | OPTIONAL FLAGS | How many backups to keep. |
+| `gcloud sql backups restore` | `--retained-transaction-log-days=RETAINED_TRANSACTION_LOG_DAYS` | OPTIONAL FLAGS | How many days of transaction logs to keep. |
+| `gcloud sql backups restore` | `--ssl-mode=SSL_MODE` | OPTIONAL FLAGS | Set the SSL mode of the instance. |
+| `gcloud sql backups restore` | `--[no-]storage-auto-increase` | OPTIONAL FLAGS | Storage size can be increased, but it cannot be decreased; storage increases are permanent for the life of the instance. |
+| `gcloud sql backups restore` | `--storage-provisioned-iops=STORAGE_PROVISIONED_IOPS` | OPTIONAL FLAGS | Indicates how many IOPS to provision for the data disk. |
+| `gcloud sql backups restore` | `--storage-provisioned-throughput=STORAGE_PROVISIONED_THROUGHPUT` | OPTIONAL FLAGS | Indicates how much throughput to provision for the data disk. |
+| `gcloud sql backups restore` | `--storage-size=STORAGE_SIZE` | OPTIONAL FLAGS | Amount of storage allocated to the instance. |
+| `gcloud sql backups restore` | `--storage-type=STORAGE_TYPE` | OPTIONAL FLAGS | The storage type for the instance, determined by the selected machine type. |
+| `gcloud sql backups restore` | `--tier=TIER, -t TIER` | OPTIONAL FLAGS | Specifies the machine type for the instance. |
+| `gcloud sql backups restore` | `--time-zone=TIME_ZONE` | OPTIONAL FLAGS | Set a non-default time zone. |
+| `gcloud sql backups restore` | `--timeout=TIMEOUT` | OPTIONAL FLAGS | Time to synchronously wait for the operation to complete, after which the operation continues asynchronously. Default: 3600. |
+| `gcloud sql backups restore` | `--allowed-psc-projects=PROJECT,[PROJECT,...]` | OPTIONAL FLAGS | A comma-separated list of projects. |
+| `gcloud sql backups restore` | `--enable-private-service-connect` | OPTIONAL FLAGS | Enable connecting to the Cloud SQL instance with Private Service Connect. |
+| `gcloud sql backups restore` | `--disk-encryption-key=DISK_ENCRYPTION_KEY` | OPTIONAL FLAGS | ID of the key or fully qualified identifier for the key. |
+| `gcloud sql backups restore` | `--disk-encryption-key-keyring=DISK_ENCRYPTION_KEY_KEYRING` | OPTIONAL FLAGS | The KMS keyring of the key. |
+| `gcloud sql backups restore` | `--disk-encryption-key-location=DISK_ENCRYPTION_KEY_LOCATION` | OPTIONAL FLAGS | The Google Cloud location for the key. |
+| `gcloud sql backups restore` | `--disk-encryption-key-project=DISK_ENCRYPTION_KEY_PROJECT` | OPTIONAL FLAGS | The Google Cloud project for the key. |
+| `gcloud sql backups restore` | `--region=REGION` | OPTIONAL FLAGS | Regional location (e.g. asia-east1, us-east1). |
+| `gcloud sql backups restore` | `--gce-zone=GCE_ZONE` | OPTIONAL FLAGS | (DEPRECATED) Preferred Compute Engine zone (e.g. us-central1-a, us-central1-b, etc.). |
+| `gcloud sql backups restore` | `--secondary-zone=SECONDARY_ZONE` | OPTIONAL FLAGS | Preferred secondary Compute Engine zone (e.g. us-central1-a, us-central1-b, etc.). |
+| `gcloud sql backups restore` | `--zone=ZONE` | OPTIONAL FLAGS | Preferred Compute Engine zone (e.g. us-central1-a, us-central1-b, etc.). |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs: the value examples in the `--network` flag descriptions name a fixed project (such as `fake-project`) and fixed numeric IDs in full resource names; this page writes the placeholders `PROJECT_ID` there (Adapted). Replace them with your values.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud sql backups restore --gce-zone`: "Flag --gce-zone is deprecated and will be removed by release 255.0.0. Use --zone instead."; the removal release named in the help is older than 593.0.0, but it is still in the 593.0.0 help.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/sql/backups (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
