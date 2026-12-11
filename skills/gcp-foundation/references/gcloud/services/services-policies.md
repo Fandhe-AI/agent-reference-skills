@@ -89,7 +89,7 @@ EXAMPLES
 
 ### gcloud beta services policies update
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example adds `--project=PROJECT_ID` as the request project; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME

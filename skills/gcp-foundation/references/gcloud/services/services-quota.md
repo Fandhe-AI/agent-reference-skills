@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud alpha services quota create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example uses placeholders for the `--consumer` values, which decide the target; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -25,40 +25,36 @@ EXAMPLES
     To create a quota override for a project with project number, run:
 
         $ gcloud alpha services quota create \
-            --service=example.googleapis.com --consumer=projects/12321 \
+            --service=example.googleapis.com --consumer=projects/PROJECT_NUMBER \
             --metric=example.googleapis.com/default_requests \
-            --unit=1/min/{project} --value=360 \
-            --project=PROJECT_ID
+            --unit=1/min/{project} --value=360
 
     To create a quota override for a project with project ID, run:
 
         $ gcloud alpha services quota create \
-            --service=example.googleapis.com --consumer=projects/hello \
+            --service=example.googleapis.com --consumer=projects/PROJECT_ID \
             --metric=example.googleapis.com/default_requests \
-            --unit=1/min/{project} --value=360 \
-            --project=PROJECT_ID
+            --unit=1/min/{project} --value=360
 
     To create a quota override for an organization, run:
 
         $ gcloud alpha services quota create \
-            --service=example.googleapis.com --consumer=organizations/555 \
+            --service=example.googleapis.com --consumer=organizations/ORGANIZATION_ID \
             --metric=example.googleapis.com/default_requests \
-            --unit=1/min/{project} --value=360 \
-            --project=PROJECT_ID
+            --unit=1/min/{project} --value=360
 
     To force the creation of a quota override with dimensions, run:
 
         $ gcloud alpha services quota create \
-            --service=example.googleapis.com --consumer=projects/12321 \
+            --service=example.googleapis.com --consumer=projects/PROJECT_NUMBER \
             --metric=example.googleapis.com/default_requests \
             --unit=1/min/{project} --dimensions=regions=us-central1 \
-            --dimensions=zones=us-central1-c --value=360 --force \
-            --project=PROJECT_ID
+            --dimensions=zones=us-central1-c --value=360 --force
 ```
 
 ### gcloud alpha services quota delete
 
-Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and adds `--override-id=OVERRIDE_ID`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `delete` example uses placeholders for the `--consumer` values, which decide the target, and adds `--override-id=OVERRIDE_ID`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -73,34 +69,30 @@ EXAMPLES
     To delete a quota override for a project with project number, run:
 
         $ gcloud alpha services quota delete \
-            --service=example.googleapis.com --consumer=projects/12321 \
+            --service=example.googleapis.com --consumer=projects/PROJECT_NUMBER \
             --metric=example.googleapis.com/default_requests \
-            --unit=1/min/{project} --override-id=OVERRIDE_ID \
-            --project=PROJECT_ID
+            --unit=1/min/{project} --override-id=OVERRIDE_ID
 
     To delete a quota override for a project with project ID, run:
 
         $ gcloud alpha services quota delete \
-            --service=example.googleapis.com --consumer=projects/hello \
+            --service=example.googleapis.com --consumer=projects/PROJECT_ID \
             --metric=example.googleapis.com/default_requests \
-            --unit=1/min/{project} --override-id=OVERRIDE_ID \
-            --project=PROJECT_ID
+            --unit=1/min/{project} --override-id=OVERRIDE_ID
 
     To delete a quota override for an organization, run:
 
         $ gcloud alpha services quota delete \
-            --service=example.googleapis.com --consumer=organizations/555 \
+            --service=example.googleapis.com --consumer=organizations/ORGANIZATION_ID \
             --metric=example.googleapis.com/default_requests \
-            --unit=1/min/{project} --override-id=OVERRIDE_ID \
-            --project=PROJECT_ID
+            --unit=1/min/{project} --override-id=OVERRIDE_ID
 
     To force the deletion of a quota override, run:
 
         $ gcloud alpha services quota delete \
-            --service=example.googleapis.com --consumer=projects/12321 \
+            --service=example.googleapis.com --consumer=projects/PROJECT_NUMBER \
             --metric=example.googleapis.com/default_requests \
-            --unit=1/min/{project} --override-id=OVERRIDE_ID --force \
-            --project=PROJECT_ID
+            --unit=1/min/{project} --override-id=OVERRIDE_ID --force
 ```
 
 ### gcloud alpha services quota list
@@ -120,13 +112,13 @@ EXAMPLES
     'projects/12321', run:
 
         $ gcloud alpha services quota list \
-            --service=example.googleapis.com --consumer=projects/12321
+            --service=example.googleapis.com --consumer=projects/PROJECT_NUMBER
 
     To list the quota metrics for service 'example.googleapis.com' and consumer
     'projects/hello-world', run:
 
         $ gcloud alpha services quota list \
-            --service=example.googleapis.com --consumer=projects/helloworld
+            --service=example.googleapis.com --consumer=projects/PROJECT_IDworld
 
     To list the quota metrics for service 'example.googleapis.com' and consumer
     'folders/12345', run:
@@ -143,7 +135,7 @@ EXAMPLES
 
 ### gcloud alpha services quota update
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example uses placeholders for the `--consumer` values, which decide the target; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -158,35 +150,31 @@ EXAMPLES
     To update a quota override for project with project number, run:
 
         $ gcloud alpha services quota update \
-            --service=example.googleapis.com --consumer=projects/12321 \
+            --service=example.googleapis.com --consumer=projects/PROJECT_NUMBER \
             --metric=example.googleapis.com/default_requests \
-            --unit=1/min/{project} --value=360 \
-            --project=PROJECT_ID
+            --unit=1/min/{project} --value=360
 
     To update a quota override for project with project ID, run:
 
         $ gcloud alpha services quota update \
-            --service=example.googleapis.com --consumer=projects/hello \
+            --service=example.googleapis.com --consumer=projects/PROJECT_ID \
             --metric=example.googleapis.com/default_requests \
-            --unit=1/min/{project} --value=360 \
-            --project=PROJECT_ID
+            --unit=1/min/{project} --value=360
 
     To update a quota override for an organization, run:
 
         $ gcloud alpha services quota update \
-            --service=example.googleapis.com --consumer=organizations/555 \
+            --service=example.googleapis.com --consumer=organizations/ORGANIZATION_ID \
             --metric=example.googleapis.com/default_requests \
-            --unit=1/min/{project} --value=360 \
-            --project=PROJECT_ID
+            --unit=1/min/{project} --value=360
 
     To force the update of a quota override, run:
 
         $ gcloud alpha services quota update \
-            --service=example.googleapis.com --consumer=projects/12321 \
+            --service=example.googleapis.com --consumer=projects/PROJECT_NUMBER \
             --metric=example.googleapis.com/default_requests \
             --unit=1/min/{project} --dimensions=regions=us-central1 \
-            --dimensions=zones=us-central1-c --value=360 --force \
-            --project=PROJECT_ID
+            --dimensions=zones=us-central1-c --value=360 --force
 ```
 
 ## Options / Props
@@ -224,7 +212,7 @@ EXAMPLES
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use placeholders for `--consumer` (it decides the target; `--project` only names the project used for the request, not the target, so these examples omit it). Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Corrected from the official docs: the `gcloud alpha services quota delete` examples in `gcloud help` omit `--override-id=OVERRIDE_ID`, which the SYNOPSIS lists in REQUIRED FLAGS, so they fail as written; the examples here add it (replace `OVERRIDE_ID` with the ID of the override to delete, as shown by `gcloud alpha services quota list`).
 - The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the examples marked Adapted (see the Corrected lines above).
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha.

@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud alpha resource-manager liens config export
 
-Adapted (not in the official docs): in this help text, the `export` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `export` example adds `--project=PROJECT_ID` as the request project; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -67,7 +67,7 @@ gcloud alpha resource-manager liens create \
 
 ### gcloud alpha resource-manager liens delete
 
-Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `delete` example adds `--project=PROJECT_ID` as the request project; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME

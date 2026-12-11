@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud services vpc-peerings connect
 
-Adapted (not in the official docs): in this help text, the `connect` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `connect` example adds `--project=PROJECT_ID` as the request project; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -76,7 +76,7 @@ NOTES
 
 ### gcloud services vpc-peerings delete
 
-Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `delete` example adds `--project=PROJECT_ID` as the request project; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -136,7 +136,7 @@ NOTES
 
 ### gcloud services vpc-peerings disable-vpc-service-controls
 
-Adapted (not in the official docs): in this help text, the `disable-vpc-service-controls` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `disable-vpc-service-controls` example adds `--project=PROJECT_ID` as the request project; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -201,7 +201,7 @@ NOTES
 
 ### gcloud services vpc-peerings enable-vpc-service-controls
 
-Adapted (not in the official docs): in this help text, the `enable-vpc-service-controls` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `enable-vpc-service-controls` example adds `--project=PROJECT_ID` as the request project; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -494,7 +494,7 @@ NOTES
 
 ### gcloud services vpc-peerings update
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example adds `--project=PROJECT_ID` as the request project; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME

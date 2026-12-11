@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud alpha resource-manager semantic-tags bindings create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder (the Google-managed catalog project `gcp-semantic-tags-catalog` keeps its fixed name); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example uses the `PROJECT_ID` placeholder in `--parent` and the resource names, with no `--project` (the Google-managed catalog project `gcp-semantic-tags-catalog` keeps its fixed name); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -43,7 +43,7 @@ EXAMPLES
 
 ### gcloud alpha resource-manager semantic-tags bindings delete
 
-Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `delete` example uses `organizations/ORGANIZATION_ID` for `--parent`, which decides the target, with no `--project`; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -61,13 +61,12 @@ EXAMPLES
         $ gcloud alpha resource-manager semantic-tags bindings delete \
             projects/PROJECT_ID/locations/us-central1/semanticTagBindings/stb-bk3v7q2m6x4t5p2c6r5n7w
 
-    To delete a Semantic Tag Binding by its short ID under organizations/1001
+    To delete a Semantic Tag Binding by its short ID under organizations/ORGANIZATION_ID
     in us-central1, run:
 
         $ gcloud alpha resource-manager semantic-tags bindings delete \
-            stb-bk3v7q2m6x4t5p2c6r5n7w --parent=organizations/1001 \
-            --location=us-central1 \
-            --project=PROJECT_ID
+            stb-bk3v7q2m6x4t5p2c6r5n7w --parent=organizations/ORGANIZATION_ID \
+            --location=us-central1
 ```
 
 ### gcloud alpha resource-manager semantic-tags bindings list
@@ -159,7 +158,7 @@ EXAMPLES
 
 ### gcloud alpha resource-manager semantic-tags values create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder (the Google-managed catalog project `gcp-semantic-tags-catalog` keeps its fixed name); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example uses `organizations/ORGANIZATION_ID` for `--parent`, which decides the target, with no `--project` where `--parent` names an organization (the Google-managed catalog project `gcp-semantic-tags-catalog` keeps its fixed name); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -175,24 +174,22 @@ SYNOPSIS
         [--parent=PARENT] [--validate-only] [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To create a composite Semantic Tag Value cc-01 under organizations/1001
+    To create a composite Semantic Tag Value cc-01 under organizations/ORGANIZATION_ID
     using inline --value-field flags, run:
 
         $ gcloud alpha resource-manager semantic-tags values create cc-01 \
-            --key=projects/gcp-semantic-tags-catalog/locations/global/semanticTagKeys/costcenter.allocation --parent=organizations/1001 \
+            --key=projects/gcp-semantic-tags-catalog/locations/global/semanticTagKeys/costcenter.allocation --parent=organizations/ORGANIZATION_ID \
             --value-field=sre=40,infra=60 \
             --display-name="Core Payments Allocation" \
-            --description="Cost allocation for core payments services" \
-            --project=PROJECT_ID
+            --description="Cost allocation for core payments services"
 
     To create a composite Semantic Tag Value Trading under
-    organizations/123456789012 from a YAML file trading_value.yaml, run:
+    organizations/ORGANIZATION_ID from a YAML file trading_value.yaml, run:
 
         $ gcloud alpha resource-manager semantic-tags values create \
             Trading --key=placement.latency \
-            --parent=organizations/123456789012 \
-            --value-file=trading_value.yaml \
-            --project=PROJECT_ID
+            --parent=organizations/ORGANIZATION_ID \
+            --value-file=trading_value.yaml
 
     To create a Semantic Tag Value eng under projects/PROJECT_ID for key
     costcenter.department, run:
@@ -205,7 +202,7 @@ EXAMPLES
 
 ### gcloud alpha resource-manager semantic-tags values describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example uses the placeholders of the change, with no `--project` where `--parent` names an organization, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -225,12 +222,11 @@ EXAMPLES
             --location=us-central1 \
             --project=PROJECT_ID
 
-    To describe a customer Semantic Tag Value Trading under organizations/1001
+    To describe a customer Semantic Tag Value Trading under organizations/ORGANIZATION_ID
     in us-central1, run:
 
         $ gcloud alpha resource-manager semantic-tags values describe \
-            Trading --location=us-central1 --parent=organizations/1001 \
-            --project=PROJECT_ID
+            Trading --location=us-central1 --parent=organizations/ORGANIZATION_ID
 
     To describe a Semantic Tag Value by its full resource name, run:
 
@@ -254,10 +250,10 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To list all Semantic Tag Values under organizations/1001 in global, run:
+    To list all Semantic Tag Values under organizations/ORGANIZATION_ID in global, run:
 
         $ gcloud alpha resource-manager semantic-tags values list \
-            --location=global --parent=organizations/1001
+            --location=global --parent=organizations/ORGANIZATION_ID
 
     To list predefined Semantic Tag Values in the Google Cloud Semantic Tags
     Catalog for the environment key, run:
@@ -266,11 +262,11 @@ EXAMPLES
             --location=global --parent=projects/gcp-semantic-tags-catalog \
             --key=environment
 
-    To list Semantic Tag Values under organizations/1001 filtered to a specific
+    To list Semantic Tag Values under organizations/ORGANIZATION_ID filtered to a specific
     Semantic Tag Key, run:
 
         $ gcloud alpha resource-manager semantic-tags values list \
-            --location=global --parent=organizations/1001 \
+            --location=global --parent=organizations/ORGANIZATION_ID \
             --filter="semanticTagKey=projects/gcp-semantic-tags-catalog/locations/global/semanticTagKeys/costcenter.allocation"
 ```
 
@@ -328,7 +324,7 @@ EXAMPLES
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID` as the request project, except where `--parent` names an organization: `--parent` decides the target (`--project` does not select it), so those examples use `organizations/ORGANIZATION_ID` and omit `--project`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the examples marked Adapted (see the Corrected lines above).
