@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud pubsub topics update
 
-Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires (`TOPIC`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`TOPIC --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -51,51 +51,57 @@ EXAMPLES
     To update existing labels on a Cloud Pub/Sub topic, run:
 
         $ gcloud pubsub topics update mytopic \
-          --update-labels=KEY1=VAL1,KEY2=VAL2
+          --update-labels=KEY1=VAL1,KEY2=VAL2 \
+          --project=PROJECT_ID
 
     To clear all labels on a Cloud Pub/Sub topic, run:
 
-        $ gcloud pubsub topics update mytopic --clear-labels
+        $ gcloud pubsub topics update mytopic --clear-labels \
+            --project=PROJECT_ID
 
     To remove an existing label on a Cloud Pub/Sub topic, run:
 
-        $ gcloud pubsub topics update mytopic --remove-labels=KEY1,KEY2
+        $ gcloud pubsub topics update mytopic --remove-labels=KEY1,KEY2 \
+            --project=PROJECT_ID
 
     To enable customer-managed encryption for a Cloud Pub/Sub topic by
     protecting message data with a Cloud KMS CryptoKey, run:
 
         $ gcloud pubsub topics update mytopic \
-          --topic-encryption-key=projects/PROJECT_ID/locations/\
-        KMS_LOCATION/keyRings/KEYRING/cryptoKeys/KEY
+          --topic-encryption-key=projects/PROJECT_ID/locations/KMS_LOCATION/keyRings/KEYRING/cryptoKeys/KEY \
+          --project=PROJECT_ID
 
     To enable or update retention on a Cloud Pub/Sub topic, run:
 
         $ gcloud pubsub topics update mytopic \
-          --message-retention-duration=MESSAGE_RETENTION_DURATION
+          --message-retention-duration=MESSAGE_RETENTION_DURATION \
+          --project=PROJECT_ID
 
     To disable retention on a Cloud Pub/Sub topic, run:
 
         $ gcloud pubsub topics update mytopic \
-          --clear-message-retention-duration
+          --clear-message-retention-duration \
+          --project=PROJECT_ID
 
     To update a Cloud Pub/Sub topic's message storage policy, run:
 
         $ gcloud pubsub topics update mytopic \
-          --message-storage-policy-allowed-regions=some-cloud-region1,\
-        some-cloud-region2
+          --message-storage-policy-allowed-regions=some-cloud-region1,some-cloud-region2 \
+          --project=PROJECT_ID
 
     To recompute a Cloud Pub/Sub topic's message storage policy based on your
     organization's "Resource Location Restriction" policy, run:
 
         $ gcloud pubsub topics update mytopic \
-          --recompute-message-storage-policy
+          --recompute-message-storage-policy \
+          --project=PROJECT_ID
 
     To enforce both at-rest and in-transit guarantees for messages published to
     the topic, run:
 
         $ gcloud pubsub topics update mytopic \
-          --message-storage-policy-allowed-regions=some-cloud-region1,\
-        some-cloud-region2 --message-storage-policy-enforce-in-transit
+          --message-storage-policy-allowed-regions=some-cloud-region1,some-cloud-region2 --message-storage-policy-enforce-in-transit \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Topic resource - Name of the topic to update. This represents a Cloud
@@ -344,11 +350,11 @@ FLAGS
 
           For example, to remove all labels:
 
-              $ gcloud pubsub topics update TOPIC --clear-labels
+              $ gcloud pubsub topics update TOPIC --project=PROJECT_ID --clear-labels
 
           To remove all existing labels and create two new labels, foo and baz:
 
-              $ gcloud pubsub topics update TOPIC --clear-labels \
+              $ gcloud pubsub topics update TOPIC --project=PROJECT_ID --clear-labels \
                 --update-labels foo=bar,baz=qux
 
        --remove-labels=[KEY,...]
@@ -535,17 +541,21 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 
 ```bash
 gcloud pubsub topics update mytopic \
-    --update-labels=key1=val1,key2=val2
+    --update-labels=key1=val1,key2=val2 \
+    --project=PROJECT_ID
 
 gcloud pubsub topics update mytopic \
-    --topic-encryption-key=projects/PROJECT_ID/locations/KMS_LOCATION/keyRings/KEYRING/cryptoKeys/KEY
-
-gcloud pubsub topics update mytopic \
-    --message-storage-policy-allowed-regions=some-cloud-region1,some-cloud-region2
+    --topic-encryption-key=projects/PROJECT_ID/locations/KMS_LOCATION/keyRings/KEYRING/cryptoKeys/KEY \
+    --project=PROJECT_ID
 
 gcloud pubsub topics update mytopic \
     --message-storage-policy-allowed-regions=some-cloud-region1,some-cloud-region2 \
-    --message-storage-policy-enforce-in-transit
+    --project=PROJECT_ID
+
+gcloud pubsub topics update mytopic \
+    --message-storage-policy-allowed-regions=some-cloud-region1,some-cloud-region2 \
+    --message-storage-policy-enforce-in-transit \
+    --project=PROJECT_ID
 ```
 
 ### gcloud beta pubsub topics update
@@ -619,12 +629,68 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud pubsub topics update` | `TOPIC` | POSITIONAL ARGUMENTS | ID of the topic or fully qualified identifier for the topic. |
+| `gcloud pubsub topics update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud pubsub topics update` | `--clear-ingestion-data-source-settings` | FLAGS | If set, clear the Ingestion Data Source Settings from the topic. |
+| `gcloud pubsub topics update` | `--ingestion-log-severity=INGESTION_LOG_SEVERITY` | FLAGS | Log severity to use for ingestion. |
+| `gcloud pubsub topics update` | `--aws-msk-ingestion-aws-role-arn=AWS_MSK_INGESTION_AWS_ROLE_ARN` | FLAGS | AWS role ARN to be used for Federated Identity authentication with MSK. |
+| `gcloud pubsub topics update` | `--aws-msk-ingestion-cluster-arn=AWS_MSK_INGESTION_CLUSTER_ARN` | FLAGS | ARN that uniquely identifies the MSK cluster. |
+| `gcloud pubsub topics update` | `--aws-msk-ingestion-service-account=AWS_MSK_INGESTION_SERVICE_ACCOUNT` | FLAGS | Google Cloud service account to be used for Federated Identity authentication with MSK. |
+| `gcloud pubsub topics update` | `--aws-msk-ingestion-topic=AWS_MSK_INGESTION_TOPIC` | FLAGS | Name of the MSK topic that Pub/Sub will import from. |
+| `gcloud pubsub topics update` | `--azure-event-hubs-ingestion-client-id=AZURE_EVENT_HUBS_INGESTION_CLIENT_ID` | FLAGS | Azure Event Hubs client ID to use for ingestion. |
+| `gcloud pubsub topics update` | `--azure-event-hubs-ingestion-event-hub=AZURE_EVENT_HUBS_INGESTION_EVENT_HUB` | FLAGS | Azure event hub from which to ingest data. |
+| `gcloud pubsub topics update` | `--azure-event-hubs-ingestion-namespace=AZURE_EVENT_HUBS_INGESTION_NAMESPACE` | FLAGS | Azure Event Hubs namespace from which to ingest data. |
+| `gcloud pubsub topics update` | `--azure-event-hubs-ingestion-resource-group=AZURE_EVENT_HUBS_INGESTION_RESOURCE_GROUP` | FLAGS | Azure Event Hubs resource group from within an Azure subscription. |
+| `gcloud pubsub topics update` | `--azure-event-hubs-ingestion-service-account=AZURE_EVENT_HUBS_INGESTION_SERVICE_ACCOUNT` | FLAGS | Google Cloud service account to be used for Federated Identity authentication with Azure Event Hubs. |
+| `gcloud pubsub topics update` | `--azure-event-hubs-ingestion-subscription-id=AZURE_EVENT_HUBS_INGESTION_SUBSCRIPTION_ID` | FLAGS | Azure Event Hubs subscription ID to use for ingestion. |
+| `gcloud pubsub topics update` | `--azure-event-hubs-ingestion-tenant-id=AZURE_EVENT_HUBS_INGESTION_TENANT_ID` | FLAGS | Azure Event Hubs tenant ID to use for ingestion. |
+| `gcloud pubsub topics update` | `--cloud-storage-ingestion-bucket=CLOUD_STORAGE_INGESTION_BUCKET` | FLAGS | Cloud Storage bucket from which to ingest data. |
+| `gcloud pubsub topics update` | `--cloud-storage-ingestion-input-format=INPUT_FORMAT` | FLAGS | Format of the data in the Cloud Storage bucket. |
+| `gcloud pubsub topics update` | `--cloud-storage-ingestion-text-delimiter=CLOUD_STORAGE_INGESTION_TEXT_DELIMITER` | FLAGS | Delimiter to use with text format when partitioning the object. |
+| `gcloud pubsub topics update` | `--cloud-storage-ingestion-minimum-object-create-time=CLOUD_STORAGE_INGESTION_MINIMUM_OBJECT_CREATE_TIME` | FLAGS | Only Cloud Storage objects with a larger or equal creation timestamp will be ingested. |
+| `gcloud pubsub topics update` | `--cloud-storage-ingestion-match-glob=CLOUD_STORAGE_INGESTION_MATCH_GLOB` | FLAGS | Glob pattern used to match Cloud Storage objects that will be ingested. |
+| `gcloud pubsub topics update` | `--confluent-cloud-ingestion-bootstrap-server=CONFLUENT_CLOUD_INGESTION_BOOTSTRAP_SERVER` | FLAGS | Confluent Cloud bootstrap server. |
+| `gcloud pubsub topics update` | `--confluent-cloud-ingestion-cluster-id=CONFLUENT_CLOUD_INGESTION_CLUSTER_ID` | FLAGS | Confluent Cloud cluster ID. |
+| `gcloud pubsub topics update` | `--confluent-cloud-ingestion-identity-pool-id=CONFLUENT_CLOUD_INGESTION_IDENTITY_POOL_ID` | FLAGS | Identity pool ID to be used for Federated Identity authentication with Confluent Cloud. |
+| `gcloud pubsub topics update` | `--confluent-cloud-ingestion-service-account=CONFLUENT_CLOUD_INGESTION_SERVICE_ACCOUNT` | FLAGS | Google Cloud service account to be used for Federated Identity authentication with Confluent Cloud. |
+| `gcloud pubsub topics update` | `--confluent-cloud-ingestion-topic=CONFLUENT_CLOUD_INGESTION_TOPIC` | FLAGS | Name of the Confluent Cloud topic that Pub/Sub will import from. |
+| `gcloud pubsub topics update` | `--kinesis-ingestion-consumer-arn=KINESIS_INGESTION_CONSUMER_ARN` | FLAGS | Kinesis data streams consumer Amazon Resource Name (ARN) to use for ingestion. |
+| `gcloud pubsub topics update` | `--kinesis-ingestion-role-arn=KINESIS_INGESTION_ROLE_ARN` | FLAGS | AWS role ARN to be used for Federated Identity authentication with Kinesis. |
+| `gcloud pubsub topics update` | `--kinesis-ingestion-service-account=KINESIS_INGESTION_SERVICE_ACCOUNT` | FLAGS | Google Cloud service account to be used for Federated Identity authentication with Kinesis. |
+| `gcloud pubsub topics update` | `--kinesis-ingestion-stream-arn=KINESIS_INGESTION_STREAM_ARN` | FLAGS | Kinesis data stream ARN from which to ingest data. |
+| `gcloud pubsub topics update` | `--clear-labels` | FLAGS | Remove all labels. |
+| `gcloud pubsub topics update` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+| `gcloud pubsub topics update` | `--clear-message-retention-duration` | FLAGS | If set, clear the message retention duration from the topic. |
+| `gcloud pubsub topics update` | `--message-retention-duration=MESSAGE_RETENTION_DURATION` | FLAGS | Indicates the minimum duration to retain a message after it is published to the topic. |
+| `gcloud pubsub topics update` | `--clear-message-transforms` | FLAGS | If set, clears the message transforms field. |
+| `gcloud pubsub topics update` | `--message-transforms-file=MESSAGE_TRANSFORMS_FILE` | FLAGS | Path to YAML or JSON file containing message transforms. |
+| `gcloud pubsub topics update` | `--clear-schema-settings` | FLAGS | If set, clear the Schema Settings from the topic. |
+| `gcloud pubsub topics update` | `--message-encoding=ENCODING` | FLAGS | The encoding of messages validated against the schema. |
+| `gcloud pubsub topics update` | `--first-revision-id=FIRST_REVISION_ID` | FLAGS | The id of the oldest revision allowed for the specified schema. |
+| `gcloud pubsub topics update` | `--last-revision-id=LAST_REVISION_ID` | FLAGS | The id of the most recent revision allowed for the specified schema |
+| `gcloud pubsub topics update` | `--schema=SCHEMA` | FLAGS | ID of the schema or fully qualified identifier for the schema. |
+| `gcloud pubsub topics update` | `--schema-project=SCHEMA_PROJECT` | FLAGS | Project ID of the Google Cloud project for the schema. |
+| `gcloud pubsub topics update` | `--recompute-message-storage-policy` | FLAGS | If given, Pub/Sub recomputes the regions where messages can be stored at rest, based on your organization's "Resource Location Restriction" policy. |
+| `gcloud pubsub topics update` | `--message-storage-policy-allowed-regions=[REGION,...]` | FLAGS | A list of one or more Cloud regions where messages are allowed to be stored at rest. |
+| `gcloud pubsub topics update` | `--message-storage-policy-enforce-in-transit` | FLAGS | Whether or not to enforce in-transit guarantees for this topic using the allowed regions. |
+| `gcloud pubsub topics update` | `--topic-encryption-key=TOPIC_ENCRYPTION_KEY` | FLAGS | ID of the key or fully qualified identifier for the key. |
+| `gcloud pubsub topics update` | `--topic-encryption-key-keyring=TOPIC_ENCRYPTION_KEY_KEYRING` | FLAGS | The KMS keyring of the key. |
+| `gcloud pubsub topics update` | `--topic-encryption-key-location=TOPIC_ENCRYPTION_KEY_LOCATION` | FLAGS | The Google Cloud location for the key. |
+| `gcloud pubsub topics update` | `--topic-encryption-key-project=TOPIC_ENCRYPTION_KEY_PROJECT` | FLAGS | The Google Cloud project for the key. |
+
 ## Notes
 
-- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud pubsub topics update` (added: `TOPIC`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders. Replace them with your values.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud pubsub topics update` (added: `TOPIC --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `--update-labels` example uses the keys `KEY1` and `KEY2`, but label keys may contain only lowercase characters, numbers, hyphens and underscores (gcloud 593.0.0: "Bad value [KEY1]: Only hyphens (-), underscores (_), lowercase characters, and numbers are allowed"); the runnable form uses `key1=val1,key2=val2`.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `--update-labels` example uses the keys `KEY1` and `KEY2`, but label keys may contain only lowercase characters, numbers, hyphens and underscores (gcloud 593.0.0: "Bad value [KEY1]: Only hyphens (-), underscores (_), lowercase characters, and numbers are allowed"); the runnable form uses `key1=val1,key2=val2`.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/pubsub/topics/update (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
