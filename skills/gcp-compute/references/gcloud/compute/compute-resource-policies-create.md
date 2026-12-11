@@ -781,7 +781,7 @@ SYNOPSIS
 | `gcloud compute resource-policies create group-placement` | `--availability-domain-count=AVAILABILITY_DOMAIN_COUNT` | FLAGS | Number of availability domain in the group placement policy. |
 | `gcloud compute resource-policies create group-placement` | `--collocation=COLLOCATION` | FLAGS | Collocation specifies whether to place VMs inside the sameavailability domain on the same low-latency network. |
 | `gcloud compute resource-policies create group-placement` | `--description=DESCRIPTION` | FLAGS | An optional, textual description for the backend. |
-| `gcloud compute resource-policies create group-placement` | `--gpu-topology=GPU_TOPOLOGY` | FLAGS | Specifies the shape of the GPU slice, in slice based GPU families eg. |
+| `gcloud compute resource-policies create group-placement` | `--gpu-topology=GPU_TOPOLOGY` | FLAGS | Specifies the shape of the GPU slice, in slice based GPU families eg. A4X. |
 | `gcloud compute resource-policies create group-placement` | `--region=REGION` | FLAGS | Region of the resource policy to operate on. |
 | `gcloud compute resource-policies create group-placement` | `--vm-count=VM_COUNT` | FLAGS | Number of instances targeted by the group placement policy. |
 | `gcloud compute resource-policies create instance-schedule` | `NAME` | POSITIONAL ARGUMENTS | Name of the resource policy to operate on. |
