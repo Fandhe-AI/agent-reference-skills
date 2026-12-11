@@ -102,7 +102,7 @@ You can integrate user sign-in with an OpenID Connect (OIDC) identity provider (
 
 1. Choose **Create**.
 
-1. From the **App clients** menu, select an app client from the list. To add the new SAML identity provider to the app client, navigate to the **Login pages** tab and select **Edit** on **Managed login pages configuration**.
+1. From the **App clients** menu, select an app client from the list. To add the new OIDC identity provider to the app client, navigate to the **Login pages** tab and select **Edit** on **Managed login pages configuration**.
 
 1. Choose **Save changes**.
 
@@ -165,6 +165,7 @@ For more information on SAML IdPs see [Using SAML identity providers with a user
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists at the start of pages and sections are omitted; callouts are written as GitHub alerts; list markers `+` are written as `-`; links to anchors within the page are written with the page URL; the wording is unchanged.
 - Distinction: this page describes Amazon Cognito user pools as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
+- Corrected from the official docs: the source says "To add the new SAML identity provider to the app client"; the same procedure on the same page (https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-identity-provider.html, retrieved 2026-12-11) is "To add an OIDC provider to a user pool" and says "Choose an **OpenID Connect** identity provider", so the provider added in that step is an OIDC identity provider.
 
 ## Related
 
