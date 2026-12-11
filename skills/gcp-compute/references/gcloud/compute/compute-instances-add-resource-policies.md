@@ -37,7 +37,8 @@ EXAMPLES
 
     For information on how to create resource policies, see:
 
-        $ gcloud compute resource-policies create --help
+        $ gcloud compute resource-policies create --help \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      INSTANCE_NAME

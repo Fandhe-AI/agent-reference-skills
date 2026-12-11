@@ -139,7 +139,7 @@ EXAMPLES
     'disk-1', run:
 
         $ gcloud compute instances create instance-1 \
-            --source-snapshot=https://compute.googleapis.com/compute/v1/projects/PROJECT_ID/global/snapshots/instance-snapshot \
+            --source-snapshot=https://compute.googleapis.com/compute/v1/projects/myproject/global/snapshots/instance-snapshot \
             --zone=us-central1-a --disk=name=disk1,scope=regional \
             --project=PROJECT_ID
 
