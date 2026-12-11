@@ -169,7 +169,7 @@ You can customize the messages that Amazon Cognito sends to your users when you 
 
 **Create a user**
 
-You can create new users for your user pool from the Amazon Cognito console. Typically, users can sign in after they set a password. To sign in with an email address, a user must verify the `email` attribute. To sign in with a phone number, the user must verify the `phone_number` attribute. To confirm accounts as an administrator, you can also use the AWS CLI or API, or create user profiles with a federated identity provider. For more information, see the [Amazon Cognito API Reference](https://docs.aws.amazon.com/cognitoidentity/latest/APIReference/).
+You can create new users for your user pool from the Amazon Cognito console. Typically, users can sign in after they set a password. When email address or phone number is configured as an alias attribute, a user must verify the `email` or `phone_number` attribute before they can sign in with it. When it is configured as a username attribute, a user can sign in with it without verifying it first. To confirm accounts as an administrator, you can also use the AWS CLI or API, or create user profiles with a federated identity provider. For more information, see the [Amazon Cognito API Reference](https://docs.aws.amazon.com/cognitoidentity/latest/APIReference/).
 
 1. Navigate to the [Amazon Cognito console](https://console.aws.amazon.com/cognito/home), and choose **User Pools**.
 
@@ -206,6 +206,8 @@ Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/use
 ```
 
 ## Notes
+
+- Corrected from the official docs: the source says that to sign in with an email address or phone number, a user must verify the attribute (as if always required); https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-attributes.html#user-pool-settings-aliases (retrieved 2026-12-12) states that verification is required only for alias attributes and not for username attributes.
 
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/how-to-create-user-accounts.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/how-to-create-user-accounts.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-admin-create-user-policy.html (retrieved 2026-12-11): the source page has no code, so the `AdminCreateUserConfig` request element that sets `AllowAdminCreateUserOnly` and the invitation message for users that an administrator creates, which this page describes, is borrowed.
