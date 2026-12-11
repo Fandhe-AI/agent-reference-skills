@@ -33,7 +33,8 @@ EXAMPLES
             --display-name="test_display_name" \
             --module-type="CONFIGURABLE_BAD_IP" \
             --enablement-state="ENABLED" \
-            --custom-config-from-file=config.json
+            --custom-config-from-file=config.json \
+            --project=PROJECT_ID
 
     To create an Event Threat Detection custom module for folder 456, run:
 
@@ -41,12 +42,13 @@ EXAMPLES
             --display-name="test_display_name" \
             --module-type="CONFIGURABLE_BAD_IP" \
             --enablement-state="ENABLED" \
-            --custom-config-from-file=config.json
+            --custom-config-from-file=config.json \
+            --project=PROJECT_ID
 
     To create an Event Threat Detection custom module for project 789, run:
 
         $ gcloud alpha scc custom-modules etd create \
-            --project=projects/PROJECT_ID --display-name="test_display_name" \
+            --project=PROJECT_ID/789 --display-name="test_display_name" \
             --module-type="CONFIGURABLE_BAD_IP" \
             --enablement-state="ENABLED" \
             --custom-config-from-file=config.json
@@ -71,19 +73,21 @@ EXAMPLES
     organization 123, run:
 
         $ gcloud alpha scc custom-modules etd delete CUSTOM_MODULE_ID \
-            --organization=organizations/123
+            --organization=organizations/123 \
+            --project=PROJECT_ID
 
     To delete an Event Threat Detection custom module with ID CUSTOM_MODULE_ID for folder
     456, run:
 
         $ gcloud alpha scc custom-modules etd delete CUSTOM_MODULE_ID \
-            --folder=folders/456
+            --folder=folders/456 \
+            --project=PROJECT_ID
 
     To delete an Event Threat Detection custom module with ID CUSTOM_MODULE_ID for
     project 789, run:
 
         $ gcloud alpha scc custom-modules etd delete CUSTOM_MODULE_ID \
-            --project=projects/PROJECT_ID
+            --project=PROJECT_ID/789
 ```
 
 ### gcloud alpha scc custom-modules etd get
@@ -105,18 +109,20 @@ EXAMPLES
     123456 for organization 123, run:
 
         $ gcloud alpha scc custom-modules etd get CUSTOM_MODULE_ID \
-            --organization=organizations/123
+            --organization=organizations/123 \
+            --project=PROJECT_ID
 
     To get the details of an Event Threat Detection custom module with ID
     123456 for folder 456, run:
 
-        $ gcloud alpha scc custom-modules etd get CUSTOM_MODULE_ID --folder=folders/456
+        $ gcloud alpha scc custom-modules etd get CUSTOM_MODULE_ID --folder=folders/456 \
+            --project=PROJECT_ID
 
     To get the details of an Event Threat Detection custom module with ID
     123456 for project 789, run:
 
         $ gcloud alpha scc custom-modules etd get CUSTOM_MODULE_ID \
-            --project=projects/PROJECT_ID
+            --project=PROJECT_ID/789
 ```
 
 ### gcloud alpha scc custom-modules etd get-effective
@@ -269,20 +275,22 @@ EXAMPLES
 
         $ gcloud alpha scc custom-modules etd update CUSTOM_MODULE_ID \
             --organization=organizations/123 --enablement-state="ENABLED" \
-            --custom-config-from-file=custom_config.json
+            --custom-config-from-file=custom_config.json \
+            --project=PROJECT_ID
 
     To update an Event Threat Detection custom module with ID CUSTOM_MODULE_ID for folder
     456, run:
 
         $ gcloud alpha scc custom-modules etd update CUSTOM_MODULE_ID \
             --folder=folders/456 --enablement-state="ENABLED" \
-            --custom-config-from-file=custom_config.json
+            --custom-config-from-file=custom_config.json \
+            --project=PROJECT_ID
 
     To update an Event Threat Detection custom module with ID CUSTOM_MODULE_ID for
     project 789, run:
 
         $ gcloud alpha scc custom-modules etd update CUSTOM_MODULE_ID \
-            --project=projects/PROJECT_ID --enablement-state="ENABLED" \
+            --project=PROJECT_ID/789 --enablement-state="ENABLED" \
             --custom-config-from-file=custom_config.json
 ```
 
