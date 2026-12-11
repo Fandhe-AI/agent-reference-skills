@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud edge-cache services delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SERVICE_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires, also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud edge-cache services delete - delete an EdgeCacheService resource
@@ -22,9 +24,11 @@ DESCRIPTION
     Delete an EdgeCacheService resource.
 
 EXAMPLES
-    To delete an EdgeCacheService resource named 'my-service', run:
+    To delete an EdgeCacheService resource named 'SERVICE_ID', run:
 
-        $ gcloud edge-cache services delete my-service
+        $ gcloud edge-cache services delete SERVICE_ID \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
 POSITIONAL ARGUMENTS
      Service resource - The EdgeCacheService resource to delete. The arguments
@@ -83,6 +87,8 @@ NOTES
 
 ### gcloud edge-cache services describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SERVICE_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires with the short ID, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud edge-cache services describe - show details about an
@@ -96,9 +102,11 @@ DESCRIPTION
     Show details about an EdgeCacheService resource.
 
 EXAMPLES
-    To show details about an EdgeCacheService resource named 'my-service', run:
+    To show details about an EdgeCacheService resource named 'SERVICE_ID', run:
 
-        $ gcloud edge-cache services describe my-service
+        $ gcloud edge-cache services describe SERVICE_ID \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
 POSITIONAL ARGUMENTS
      Service resource - The EdgeCacheService resource you want to describe. The
@@ -152,6 +160,8 @@ NOTES
 
 ### gcloud edge-cache services export
 
+Adapted (not in the official docs): in this help text, the `export` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SERVICE_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires, also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud edge-cache services export - export an EdgeCacheService resource
@@ -164,10 +174,12 @@ DESCRIPTION
     Export an EdgeCacheService resource to YAML.
 
 EXAMPLES
-    To export an existing EdgeCacheService resource named 'my-service', run:
+    To export an existing EdgeCacheService resource named 'SERVICE_ID', run:
 
-        $ gcloud edge-cache services export my-service \
-            --destination=my-service.yaml
+        $ gcloud edge-cache services export SERVICE_ID \
+            --destination=my-service.yaml \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
 POSITIONAL ARGUMENTS
      Service resource - The EdgeCacheService resource you want to export. The
@@ -229,6 +241,8 @@ NOTES
 
 ### gcloud edge-cache services import
 
+Adapted (not in the official docs): in this help text, the `import` example names the target project with the `PROJECT_ID` placeholder, and adds `--location=LOCATION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud edge-cache services import - import an EdgeCacheService resource
@@ -250,7 +264,9 @@ EXAMPLES
     run:
 
         $ gcloud edge-cache services import my-service \
-            --source=my-service.yaml
+            --source=my-service.yaml \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
 POSITIONAL ARGUMENTS
      Service resource - The EdgeCacheService resource you want to import. The
@@ -319,6 +335,8 @@ NOTES
 
 ### gcloud edge-cache services invalidate-cache
 
+Adapted (not in the official docs): in this help text, the `invalidate-cache` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SERVICE_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires, also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud edge-cache services invalidate-cache - invalidate the cache for an
@@ -333,22 +351,28 @@ DESCRIPTION
 
 EXAMPLES
     To invalidate content via a tag, or tags for a given host for an
-    EdgeCacheService named 'my-service':
+    EdgeCacheService named 'SERVICE_ID':
 
-        $ gcloud edge-cache services invalidate-cache my-service \
-            --tags="status=404" --host="media.example.com"
+        $ gcloud edge-cache services invalidate-cache SERVICE_ID \
+            --tags="status=404" --host="media.example.com" \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
     To invalidate all content under a specific path, specify an exact path, or
     a prefix. Prefixes are denoted with a trailing * character.
 
-        $ gcloud edge-cache services invalidate-cache my-service \
-            --path="/static/*"
+        $ gcloud edge-cache services invalidate-cache SERVICE_ID \
+            --path="/static/*" \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
     You can optionally combine this with a status code. For example, to
     invalidate all cached HTTP 404s:
 
-        $ gcloud edge-cache services invalidate-cache my-service \
-            --tags="status=404" --path="/static/*"
+        $ gcloud edge-cache services invalidate-cache SERVICE_ID \
+            --tags="status=404" --path="/static/*" \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
 POSITIONAL ARGUMENTS
      Service resource - The EdgeCacheService resource you want to invalidate
@@ -499,6 +523,8 @@ NOTES
 
 ### gcloud edge-cache services update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SERVICE_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires, also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud edge-cache services update - update an EdgeCacheService resource
@@ -515,10 +541,12 @@ DESCRIPTION
     Update an existing EdgeCacheService resource.
 
 EXAMPLES
-    To update an EdgeCacheService resource called 'my-service' run:
+    To update an EdgeCacheService resource called 'SERVICE_ID' run:
 
-        $ gcloud edge-cache services update my-service \
-            --description="new description"
+        $ gcloud edge-cache services update SERVICE_ID \
+            --description="new description" \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
 POSITIONAL ARGUMENTS
      Service resource - The name of the EdgeCacheService resource to create.
@@ -713,10 +741,50 @@ SYNOPSIS
         [--require-tls] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud edge-cache services delete` | `SERVICE` | POSITIONAL ARGUMENTS | ID of the service or fully qualified identifier for the service. |
+| `gcloud edge-cache services delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud edge-cache services delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud edge-cache services describe` | `SERVICE` | POSITIONAL ARGUMENTS | ID of the service or fully qualified identifier for the service. |
+| `gcloud edge-cache services describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud edge-cache services export` | `SERVICE` | POSITIONAL ARGUMENTS | ID of the service or fully qualified identifier for the service. |
+| `gcloud edge-cache services export` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud edge-cache services export` | `--destination=DESTINATION` | FLAGS | Path to a YAML file where the configuration will be exported. |
+| `gcloud edge-cache services import` | `SERVICE` | POSITIONAL ARGUMENTS | ID of the service or fully qualified identifier for the service. |
+| `gcloud edge-cache services import` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud edge-cache services import` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud edge-cache services import` | `--source=SOURCE` | FLAGS | Path to a YAML file containing the configuration export data. |
+| `gcloud edge-cache services invalidate-cache` | `SERVICE` | POSITIONAL ARGUMENTS | ID of the service or fully qualified identifier for the service. |
+| `gcloud edge-cache services invalidate-cache` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud edge-cache services invalidate-cache` | `--host=HOST` | REQUIRED FLAGS | The hostname to invalidate against. |
+| `gcloud edge-cache services invalidate-cache` | `--path=PATH` | REQUIRED FLAGS | The path to invalidate against. |
+| `gcloud edge-cache services invalidate-cache` | `--tags=[TAGS,...]` | REQUIRED FLAGS | A list of cache tags used to identify cached objects. |
+| `gcloud edge-cache services list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud edge-cache services list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud edge-cache services list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud edge-cache services list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud edge-cache services list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud edge-cache services update` | `SERVICE` | POSITIONAL ARGUMENTS | ID of the service or fully qualified identifier for the service. |
+| `gcloud edge-cache services update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud edge-cache services update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud edge-cache services update` | `--description=DESCRIPTION` | FLAGS | Human-readable description of the resource. |
+| `gcloud edge-cache services update` | `--edge-security-policy=EDGE_SECURITY_POLICY` | FLAGS | Resource URL that points at the Cloud Armor edge security policy that is applied on each request against the EdgeCacheService. |
+| `gcloud edge-cache services update` | `--edge-ssl-certificate=[EDGE_SSL_CERTIFICATE,...]` | FLAGS | URLs to sslCertificate resources that are used to authenticate connections between users and the EdgeCacheService. |
+| `gcloud edge-cache services update` | `--enable-logging` | FLAGS | Specifies whether to enable logging for traffic served by this service. |
+| `gcloud edge-cache services update` | `--labels=[KEY=VALUE,...]` | FLAGS | List of KEY=VALUE labels to attach to this resource. |
+| `gcloud edge-cache services update` | `--logging-sample-rate=LOGGING_SAMPLE_RATE` | FLAGS | Configures the sampling rate of requests, where 1.0 means all logged requests are reported and 0.0 means no logged requests are reported. |
+| `gcloud edge-cache services update` | `--require-tls` | FLAGS | Require TLS (HTTPS) for all clients connecting to this service. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `delete` / `export` / `import` / `invalidate-cache` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`SERVICE_ID`), also in their descriptions. Examples that omit the `--location` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it. Those that omit the `--location` that the SYNOPSIS requires with the short ID (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/edge-cache/services (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
