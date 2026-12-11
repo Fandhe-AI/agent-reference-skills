@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud iam workforce-pools describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`WORKFORCE_POOL_ID`), for checking a resource before a change (give it the same location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example writes the `--project` value as the `PROJECT_ID` placeholder (a workforce pool has no project component) and the existing resources with placeholders (`WORKFORCE_POOL_ID`), for checking a resource before a change (give it the same location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -110,6 +110,7 @@ SYNOPSIS
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
+- A workforce pool is identified by `locations/{location}/workforcePools/{id}`, which has no project component, so `--project` in the example does not select the pool, provider or key: the location and ID do.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/iam/workforce-pools/describe (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
 ## Related

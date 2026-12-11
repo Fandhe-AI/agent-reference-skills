@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud iam workforce-pools get-iam-policy
 
-Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the `get-iam-policy` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`WORKFORCE_POOL_ID`), for checking a resource before a change (give it the same location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the IAM policy examples write the `--project` value as the `PROJECT_ID` placeholder (a workforce pool has no project component); the `get-iam-policy` example writes the `--project` value as the `PROJECT_ID` placeholder (a workforce pool has no project component) and the existing resources with placeholders (`WORKFORCE_POOL_ID`), for checking a resource before a change (give it the same location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME

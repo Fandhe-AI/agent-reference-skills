@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud iam workforce-pools providers keys create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example writes the `--project` value as the `PROJECT_ID` placeholder (a workforce pool has no project component); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME

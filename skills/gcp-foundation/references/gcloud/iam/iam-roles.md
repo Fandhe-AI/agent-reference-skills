@@ -247,6 +247,8 @@ NOTES
 
 ### gcloud iam roles describe
 
+Adapted (not in the official docs): in this help text, the `describe` example writes the project name `myproject` as the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud iam roles describe - show metadata for a role
