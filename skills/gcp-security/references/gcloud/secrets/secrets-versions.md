@@ -129,13 +129,13 @@ DESCRIPTION
     command will return an error if no such secret exists.
 
 EXAMPLES
-    Create a new version of an existing secret named 'my-secret' with secret
+    Create a new version of an existing secret named 'SECRET_ID' with secret
     data "s3cr3t":
 
         $ printf "s3cr3t" | gcloud secrets versions add SECRET_ID \
             --project=PROJECT_ID --data-file=-
 
-    Create a new version of an existing secret named 'my-secret' with secret
+    Create a new version of an existing secret named 'SECRET_ID' with secret
     data "s3cr3t" using PowerShell (Note: PowerShell will add a newline to the
     resulting secret):
 

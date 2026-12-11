@@ -48,7 +48,7 @@ Generated example (not in the official docs) describing the first role on this p
 gcloud iam roles describe roles/secretmanager.admin
 ```
 
-This page gives no grant command: choose the least-privileged role that covers the task, and grant it on its lowest-level resource (Secret). To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it on the narrowest resource the role supports (each role entry above lists its lowest-level resources where the official page gives them). To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
 
 ## Options / Props
 
