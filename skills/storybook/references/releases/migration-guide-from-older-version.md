@@ -94,10 +94,8 @@ Moved to internal paths (work in 9.x, likely removed in 10.0; addon authors may 
 
 #### Optional migrations
 
-- `test-runner` to `addon-vitest`: `addon-vitest` and the Storybook Test experience are designed to supersede the `test-runner` (faster, better authoring). Consider it if the project uses React, Vue, or Svelte and is built with Vite.
+- `test-runner` to `addon-vitest`: `addon-vitest` and the Storybook Test experience are designed to supersede the `test-runner` (faster, better authoring). Consider it if the project uses React, Vue, or Svelte and is built with Vite. The test runner is removed in Storybook 11.
 - CSF 2 to CSF 3: a codemod converts stories (update the glob to fit your files). The codemod command is given in the official page as a snippet; it is not reproduced in the local source.
-
-Optional migrations (8.x to 9.1; the test runner is removed in Storybook 11): `test-runner` to `addon-vitest`; CSF 2 to CSF 3 via the codemod above.
 
 If a new requirement blocks you, stay on Storybook 8.x. Troubleshooting: see `MIGRATION.md`, "From version 8.x to 9.0.0"; bisect prereleases (`9.0.0-alpha.0` is nearly identical to `8.6.x`).
 
