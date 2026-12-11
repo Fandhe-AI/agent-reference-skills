@@ -46,7 +46,7 @@ SYNOPSIS
         (EXPRESS_LINK : --location=LOCATION) [--async] [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To delete an express link called "my-express-link", run:
+    To delete an express link called "EXPRESS_LINK_ID", run:
 
         $ gcloud beta network-services express-links delete \
             EXPRESS_LINK_ID --location=global \
@@ -67,7 +67,7 @@ SYNOPSIS
         (EXPRESS_LINK : --location=LOCATION) [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    Show details about an express link named "my-express-link".
+    Show details about an express link named "EXPRESS_LINK_ID".
 
         $ gcloud beta network-services express-links describe \
             EXPRESS_LINK_ID --location=global \
@@ -88,7 +88,7 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To export an express link named "my-express-link" to a YAML file, run:
+    To export an express link named "EXPRESS_LINK_ID" to a YAML file, run:
 
         $ gcloud beta network-services express-links export \
             EXPRESS_LINK_ID --destination=my-express-link.yaml \
@@ -148,8 +148,8 @@ SYNOPSIS
         [--description=DESCRIPTION] [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    Update an express link with the name "my-express-link" and location
-    "global".
+    Update the description of an express link with the name
+    "EXPRESS_LINK_ID" and location "global".
 
         $ gcloud beta network-services express-links update \
             EXPRESS_LINK_ID --location=global \

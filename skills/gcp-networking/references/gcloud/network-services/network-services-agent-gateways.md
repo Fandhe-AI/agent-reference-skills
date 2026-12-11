@@ -24,7 +24,7 @@ DESCRIPTION
     Delete the specified AgentGateway.
 
 EXAMPLES
-    To delete a AgentGateway named 'my-agentgateway', run:
+    To delete a AgentGateway named 'AGENT_GATEWAY_ID', run:
 
         $ gcloud network-services agent-gateways delete AGENT_GATEWAY_ID \
             --location=us-central1 \
@@ -178,7 +178,7 @@ DESCRIPTION
     Export an AgentGateway.
 
 EXAMPLES
-    To export an AgentGateway named 'my-agentgateway' to a YAML file, run:
+    To export an AgentGateway named 'AGENT_GATEWAY_ID' to a YAML file, run:
 
         $ gcloud network-services agent-gateways export AGENT_GATEWAY_ID \
             --location=us-central1 --destination=my-agentgateway.yaml \
