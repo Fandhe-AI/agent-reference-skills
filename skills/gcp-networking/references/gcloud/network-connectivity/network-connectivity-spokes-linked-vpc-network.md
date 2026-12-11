@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud network-connectivity spokes linked-vpc-network create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`HUB_ID`, `NETWORK_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud network-connectivity spokes linked-vpc-network create - create a new
@@ -30,10 +32,9 @@ EXAMPLES
 
         $ gcloud network-connectivity spokes linked-vpc-network create \
              myspoke \
-             --hub=https://www.googleapis.com/networkconnectivity/v1/\
-         projects/my-project/locations/global/hubs/my-hub --global \
-             --vpc-network=https://www.googleapis.com/compute/v1/projects/\
-         my-project/global/networks/my-vpc
+             --hub=https://www.googleapis.com/networkconnectivity/v1/projects/PROJECT_ID/locations/global/hubs/HUB_ID --global \
+             --vpc-network=https://www.googleapis.com/compute/v1/projects/PROJECT_ID/global/networks/NETWORK_ID \
+             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Spoke resource - Name of the spoke to create. This represents a Cloud
@@ -116,16 +117,9 @@ NOTES
         $ gcloud beta network-connectivity spokes linked-vpc-network create
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud network-connectivity spokes linked-vpc-network create myspoke \
-    --hub=https://www.googleapis.com/networkconnectivity/v1/projects/my-project/locations/global/hubs/my-hub \
-    --global \
-    --vpc-network=https://www.googleapis.com/compute/v1/projects/my-project/global/networks/my-vpc
-```
-
 ### gcloud network-connectivity spokes linked-vpc-network update
+
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -147,7 +141,8 @@ EXAMPLES
     To update the description of a global VPC spoke named my-spoke, run:
 
         $ gcloud network-connectivity spokes linked-vpc-network update \
-             myspoke --global --description="new spoke description"
+             myspoke --global --description="new spoke description" \
+             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Spoke resource - Name of the spoke to update. This represents a Cloud
@@ -270,11 +265,37 @@ SYNOPSIS
         [--clear-labels | --remove-labels=[KEY,...]] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud network-connectivity spokes linked-vpc-network create` | `SPOKE` | POSITIONAL ARGUMENTS | ID of the spoke or fully qualified identifier for the spoke. |
+| `gcloud network-connectivity spokes linked-vpc-network create` | `--hub=HUB` | REQUIRED FLAGS | Hub that the spoke will attach to. |
+| `gcloud network-connectivity spokes linked-vpc-network create` | `--vpc-network=VPC_NETWORK` | REQUIRED FLAGS | VPC network that the spoke provides connectivity to. |
+| `gcloud network-connectivity spokes linked-vpc-network create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-connectivity spokes linked-vpc-network create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Description of the spoke to create. |
+| `gcloud network-connectivity spokes linked-vpc-network create` | `--exclude-export-ranges=[CIDR_RANGE,...]` | OPTIONAL FLAGS | Subnet IP address range(s) to hide from other VPC networks that are connected through Network Connectivity Center. |
+| `gcloud network-connectivity spokes linked-vpc-network create` | `--global` | OPTIONAL FLAGS | Indicates that the spoke is global. |
+| `gcloud network-connectivity spokes linked-vpc-network create` | `--group=GROUP` | OPTIONAL FLAGS | Group that the spoke will be part of. |
+| `gcloud network-connectivity spokes linked-vpc-network create` | `--include-export-ranges=[CIDR_RANGE,...]` | OPTIONAL FLAGS | Subnet IP address range(s) to export to other VPC networks that are connected through Network Connectivity Center. |
+| `gcloud network-connectivity spokes linked-vpc-network create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud network-connectivity spokes linked-vpc-network update` | `SPOKE` | POSITIONAL ARGUMENTS | ID of the spoke or fully qualified identifier for the spoke. |
+| `gcloud network-connectivity spokes linked-vpc-network update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-connectivity spokes linked-vpc-network update` | `--description=DESCRIPTION` | FLAGS | New description of the spoke. |
+| `gcloud network-connectivity spokes linked-vpc-network update` | `--exclude-export-ranges=[CIDR_RANGE,...]` | FLAGS | New exclude export ranges of the spoke. |
+| `gcloud network-connectivity spokes linked-vpc-network update` | `--global` | FLAGS | Indicates that the spoke is global. |
+| `gcloud network-connectivity spokes linked-vpc-network update` | `--include-export-ranges=[CIDR_RANGE,...]` | FLAGS | New include export ranges of the spoke. |
+| `gcloud network-connectivity spokes linked-vpc-network update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud network-connectivity spokes linked-vpc-network update` | `--clear-labels` | FLAGS | Remove all labels. |
+| `gcloud network-connectivity spokes linked-vpc-network update` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`HUB_ID`, `NETWORK_ID`, `PROJECT_ID`), also in their descriptions.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/network-connectivity/spokes/linked-vpc-network (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

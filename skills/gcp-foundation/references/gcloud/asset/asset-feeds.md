@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud asset feeds create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud asset feeds create - create a Cloud Asset Inventory Feed
@@ -29,13 +31,12 @@ DESCRIPTION
     Create a new Cloud Asset Inventory Feed for updates on assets.
 
 EXAMPLES
-    To create a new feed 'feed1' in project 'p1' which alerts on compute disks
+    To create a new feed 'feed1' in project 'PROJECT_ID' which alerts on compute disks
     and network resources types, run:
 
-        $ gcloud asset feeds create feed1 --project=p1 \
-            --asset-types=compute.googleapis.com/Network,\
-        compute.googleapis.com/Disk --content-type=resource \
-            --pubsub-topic=projects/project1/topics/feed-topic
+        $ gcloud asset feeds create feed1 --project=PROJECT_ID \
+            --asset-types=compute.googleapis.com/Network,compute.googleapis.com/Disk --content-type=resource \
+            --pubsub-topic=projects/PROJECT_ID/topics/feed-topic
 
 POSITIONAL ARGUMENTS
      FEED_ID
@@ -129,17 +130,9 @@ NOTES
         $ gcloud beta asset feeds create
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud asset feeds create feed1 \
-    --project=p1 \
-    --asset-types=compute.googleapis.com/Network,compute.googleapis.com/Disk \
-    --content-type=resource \
-    --pubsub-topic=projects/project1/topics/feed-topic
-```
-
 ### gcloud asset feeds delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -154,9 +147,9 @@ DESCRIPTION
     Delete a Cloud Asset Inventory Feed.
 
 EXAMPLES
-    To delete a feed 'feed1' in project 'p1', run:
+    To delete a feed 'feed1' in project 'PROJECT_ID', run:
 
-        $ gcloud asset feeds delete feed1 --project=p1
+        $ gcloud asset feeds delete feed1 --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      FEED_ID
@@ -203,6 +196,8 @@ NOTES
 
 ### gcloud asset feeds describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud asset feeds describe - describe a Cloud Asset Inventory Feed
@@ -216,9 +211,9 @@ DESCRIPTION
     Describe a Cloud Asset Inventory Feed.
 
 EXAMPLES
-    To describe a feed 'feed1' in project 'p1', run:
+    To describe a feed 'feed1' in project 'PROJECT_ID', run:
 
-        $ gcloud asset feeds describe feed1 --project=p1
+        $ gcloud asset feeds describe feed1 --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      FEED_ID
@@ -323,6 +318,8 @@ NOTES
 
 ### gcloud asset feeds update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud asset feeds update - update an existing Cloud Asset Inventory Feed
@@ -352,7 +349,7 @@ DESCRIPTION
 EXAMPLES
     To add an asset-type to an existing feed, run:
 
-        $ gcloud asset feeds update feed1 --project=p1 \
+        $ gcloud asset feeds update feed1 --project=PROJECT_ID \
             --add-asset-types=pubsub.googleapis.com/Topic
 
 POSITIONAL ARGUMENTS
@@ -656,11 +653,64 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud asset feeds create` | `FEED_ID` | POSITIONAL ARGUMENTS | Asset feed identifier being created, it must be unique under the specified parent resource project/folder/organization. |
+| `gcloud asset feeds create` | `--pubsub-topic=PUBSUB_TOPIC` | REQUIRED FLAGS | Name of the Cloud Pub/Sub topic to publish to, of the form projects/PROJECT\_ID/topics/TOPIC\_ID. |
+| `gcloud asset feeds create` | `--asset-names=[ASSET_NAMES,...]` | REQUIRED FLAGS | A comma-separated list of the full names of the assets to receive updates. |
+| `gcloud asset feeds create` | `--asset-types=[ASSET_TYPES,...]` | REQUIRED FLAGS | A comma-separated list of types of the assets types to receive updates. |
+| `gcloud asset feeds create` | `--relationship-types=[RELATIONSHIP_TYPES,...]` | REQUIRED FLAGS | A comma-separated list of the relationship types (i.e., "INSTANCE\_TO\_INSTANCEGROUP") to receive updates. |
+| `gcloud asset feeds create` | `--folder=FOLDER_ID` | REQUIRED FLAGS | Folder of the feed. |
+| `gcloud asset feeds create` | `--organization=ORGANIZATION_ID` | REQUIRED FLAGS | Organization of the feed. |
+| `gcloud asset feeds create` | `--project=PROJECT_ID` | REQUIRED FLAGS | project of the feed. |
+| `gcloud asset feeds create` | `--condition-description=CONDITION_DESCRIPTION` | OPTIONAL FLAGS | Description of the feed condition. |
+| `gcloud asset feeds create` | `--condition-expression=CONDITION_EXPRESSION` | OPTIONAL FLAGS | Feed condition expression. |
+| `gcloud asset feeds create` | `--condition-title=CONDITION_TITLE` | OPTIONAL FLAGS | Title of the feed condition. |
+| `gcloud asset feeds create` | `--content-type=CONTENT_TYPE` | OPTIONAL FLAGS | Asset content type. |
+| `gcloud asset feeds delete` | `FEED_ID` | POSITIONAL ARGUMENTS | Asset feed identifier to delete. |
+| `gcloud asset feeds delete` | `--folder=FOLDER_ID` | REQUIRED FLAGS | Folder of the feed. |
+| `gcloud asset feeds delete` | `--organization=ORGANIZATION_ID` | REQUIRED FLAGS | Organization of the feed. |
+| `gcloud asset feeds delete` | `--project=PROJECT_ID` | REQUIRED FLAGS | project of the feed. |
+| `gcloud asset feeds describe` | `FEED_ID` | POSITIONAL ARGUMENTS | Asset feed identifier to describe. |
+| `gcloud asset feeds describe` | `--folder=FOLDER_ID` | REQUIRED FLAGS | Folder of the feed. |
+| `gcloud asset feeds describe` | `--organization=ORGANIZATION_ID` | REQUIRED FLAGS | Organization of the feed. |
+| `gcloud asset feeds describe` | `--project=PROJECT_ID` | REQUIRED FLAGS | project of the feed. |
+| `gcloud asset feeds list` | `--folder=FOLDER_ID` | REQUIRED FLAGS | Folder of the feed. |
+| `gcloud asset feeds list` | `--organization=ORGANIZATION_ID` | REQUIRED FLAGS | Organization of the feed. |
+| `gcloud asset feeds list` | `--project=PROJECT_ID` | REQUIRED FLAGS | project of the feed. |
+| `gcloud asset feeds update` | `FEED_ID` | POSITIONAL ARGUMENTS | Identifier of the asset feed to update, which must be unique in its parent resource. |
+| `gcloud asset feeds update` | `--folder=FOLDER_ID` | REQUIRED FLAGS | Folder of the feed. |
+| `gcloud asset feeds update` | `--organization=ORGANIZATION_ID` | REQUIRED FLAGS | Organization of the feed. |
+| `gcloud asset feeds update` | `--project=PROJECT_ID` | REQUIRED FLAGS | project of the feed. |
+| `gcloud asset feeds update` | `--pubsub-topic=PUBSUB_TOPIC` | OPTIONAL FLAGS | Name of the Cloud Pub/Sub topic to publish to, of the form projects/PROJECT\_ID/topics/TOPIC\_ID. |
+| `gcloud asset feeds update` | `--add-asset-names=[ASSET-NAMES,...]` | OPTIONAL FLAGS | Append the given values to the current assetNames. |
+| `gcloud asset feeds update` | `--clear-asset-names` | OPTIONAL FLAGS | Empty the current assetNames. |
+| `gcloud asset feeds update` | `--remove-asset-names=[ASSET-NAMES,...]` | OPTIONAL FLAGS | Remove the given values from the current assetNames. |
+| `gcloud asset feeds update` | `--add-asset-types=[ASSET-TYPES,...]` | OPTIONAL FLAGS | Append the given values to the current assetTypes. |
+| `gcloud asset feeds update` | `--clear-asset-types` | OPTIONAL FLAGS | Empty the current assetTypes. |
+| `gcloud asset feeds update` | `--remove-asset-types=[ASSET-TYPES,...]` | OPTIONAL FLAGS | Remove the given values from the current assetTypes. |
+| `gcloud asset feeds update` | `--add-relationship-types=[RELATIONSHIP-TYPES,...]` | OPTIONAL FLAGS | Append the given values to the current relationshipTypes. |
+| `gcloud asset feeds update` | `--clear-relationship-types` | OPTIONAL FLAGS | Empty the current relationshipTypes. |
+| `gcloud asset feeds update` | `--remove-relationship-types=[RELATIONSHIP-TYPES,...]` | OPTIONAL FLAGS | Remove the given values from the current relationshipTypes. |
+| `gcloud asset feeds update` | `--clear-condition-description` | OPTIONAL FLAGS | Clear any existing condition description setting on the feed. |
+| `gcloud asset feeds update` | `--condition-description=CONDITION_DESCRIPTION` | OPTIONAL FLAGS | Condition description to overwrite the existing one. |
+| `gcloud asset feeds update` | `--clear-condition-expression` | OPTIONAL FLAGS | Clear any existing condition expression setting on the feed. |
+| `gcloud asset feeds update` | `--condition-expression=CONDITION_EXPRESSION` | OPTIONAL FLAGS | Condition expression to overwrite the existing one. |
+| `gcloud asset feeds update` | `--clear-condition-title` | OPTIONAL FLAGS | Clear any existing condition title setting on the feed. |
+| `gcloud asset feeds update` | `--condition-title=CONDITION_TITLE` | OPTIONAL FLAGS | Condition title to overwrite the existing one. |
+| `gcloud asset feeds update` | `--clear-content-type` | OPTIONAL FLAGS | Clear any existing content type setting on the feed. |
+| `gcloud asset feeds update` | `--content-type=CONTENT_TYPE` | OPTIONAL FLAGS | Asset content type to overwrite the existing one. |
+
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/asset/feeds (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

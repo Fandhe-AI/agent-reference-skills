@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud dns record-sets update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud dns record-sets update - updates a record-set in a managed-zone
@@ -37,7 +39,8 @@ EXAMPLES
     rrdata [1.2.3.4, 9.8.7.6] and ttl 60 in my_zone, run:
 
         $ gcloud dns record-sets update foo.bar.com. \
-            --rrdatas=1.2.3.4,9.8.7.6 --type=A --ttl=60 --zone=my_zone
+            --rrdatas=1.2.3.4,9.8.7.6 --type=A --ttl=60 --zone=my_zone \
+            --project=PROJECT_ID
 
     To update a record-set with dnsName foo.bar.com., record type A to have
     rrdata [1.2.3.4, 9.8.7.6] and ttl 60 in my_zone that is located in
@@ -45,7 +48,8 @@ EXAMPLES
 
         $ gcloud dns record-sets update foo.bar.com. \
             --rrdatas=1.2.3.4,9.8.7.6 --type=A --ttl=60 --zone=my_zone \
-            --location=us-east1-a
+            --location=us-east1-a \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      DNS_NAME
@@ -294,11 +298,35 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud dns record-sets update` | `DNS_NAME` | POSITIONAL ARGUMENTS | DNS or domain name of the record-set. |
+| `gcloud dns record-sets update` | `--type=TYPE` | REQUIRED FLAGS | DNS record type of the record-set (e.g. A, AAAA, MX etc.). |
+| `gcloud dns record-sets update` | `--zone=ZONE, -z ZONE` | REQUIRED FLAGS | Name of the managed zone whose record sets you want to manage. |
+| `gcloud dns record-sets update` | `--rrdatas=[RRDATA,...]` | REQUIRED FLAGS | DNS data (Address/CNAME/MX info, etc.) of the record-set. |
+| `gcloud dns record-sets update` | `--routing-policy-type=ROUTING_POLICY_TYPE` | REQUIRED FLAGS | Indicates what type of routing policy is being specified. |
+| `gcloud dns record-sets update` | `--enable-geo-fencing` | REQUIRED FLAGS | Specifies whether to enable fencing for geo queries. |
+| `gcloud dns record-sets update` | `--routing-policy-data=ROUTING_POLICY_DATA` | REQUIRED FLAGS | (DEPRECATED) The routing policy data supports one of two formats below, depending on the choice of routing-policy-type. |
+| `gcloud dns record-sets update` | `--routing-policy-item=[ROUTING_POLICY_ITEM,...]` | REQUIRED FLAGS | Specify this argument multiple times for a weighted round robin (WRR) or geolocation routing policy. |
+| `gcloud dns record-sets update` | `--routing-policy-backup-data-type=ROUTING_POLICY_BACKUP_DATA_TYPE` | REQUIRED FLAGS | For FAILOVER routing policies, the type of routing policy the backup data uses. |
+| `gcloud dns record-sets update` | `--routing-policy-primary-data=ROUTING_POLICY_PRIMARY_DATA` | REQUIRED FLAGS | The primary configuration for a primary backup routing policy. |
+| `gcloud dns record-sets update` | `--backup-data-trickle-ratio=BACKUP_DATA_TRICKLE_RATIO` | REQUIRED FLAGS | Specifies the percentage of traffic to send to the backup targets even when the primary targets are healthy. |
+| `gcloud dns record-sets update` | `--routing-policy-backup-data=ROUTING_POLICY_BACKUP_DATA` | REQUIRED FLAGS | (DEPRECATED) Specify the backup configuration for a primary backup routing policy. |
+| `gcloud dns record-sets update` | `--routing-policy-backup-item=[ROUTING_POLICY_BACKUP_ITEM,...]` | REQUIRED FLAGS | Specify this argument multiple times to define multiple items for a primary backup routing policy. |
+| `gcloud dns record-sets update` | `--enable-health-checking` | REQUIRED FLAGS | Required if specifying forwarding rule names for rrdata. |
+| `gcloud dns record-sets update` | `--health-check=HEALTH_CHECK` | REQUIRED FLAGS | Specifies the health check to be used for public IP health checking. |
+| `gcloud dns record-sets update` | `--location=LOCATION` | OPTIONAL FLAGS | Specifies the desired service location the request is sent to. |
+| `gcloud dns record-sets update` | `--ttl=TTL` | OPTIONAL FLAGS | TTL (time to live) for the record-set. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud dns record-sets update --routing-policy-data`: "The --routing-policy-data flag is deprecated. Use --routing-policy-item instead."; `gcloud dns record-sets update --routing-policy-backup-data`: "The --routing-policy-backup-data flag is deprecated. Use --routing-policy-backup-item instead.".
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/dns/record-sets/update (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

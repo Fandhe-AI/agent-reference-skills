@@ -806,8 +806,69 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute packet-mirrorings create` | `NAME` | POSITIONAL ARGUMENTS | Name of the packet mirroring to create. |
+| `gcloud compute packet-mirrorings create` | `--collector-ilb=COLLECTOR_ILB` | REQUIRED FLAGS | Forwarding rule configured as collector. |
+| `gcloud compute packet-mirrorings create` | `--network=NETWORK` | REQUIRED FLAGS | Network for this packet mirroring. |
+| `gcloud compute packet-mirrorings create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud compute packet-mirrorings create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Optional, textual description for the packet mirroring. |
+| `gcloud compute packet-mirrorings create` | `--enable` | OPTIONAL FLAGS | Enable or disable the packet-mirroring. |
+| `gcloud compute packet-mirrorings create` | `--filter-cidr-ranges=[CIDR_RANGE,...]` | OPTIONAL FLAGS | One or more IPv4 or IPv6 CIDR ranges that apply as filters on the source (ingress) or destination (egress) IP in the IP header. |
+| `gcloud compute packet-mirrorings create` | `--filter-direction=DIRECTION` | OPTIONAL FLAGS | \* For ingress, only ingress traffic is mirrored. \* For egress, only egress traffic is mirrored. \* For both (default), both directions are mirrored. |
+| `gcloud compute packet-mirrorings create` | `--filter-protocols=[PROTOCOL,...]` | OPTIONAL FLAGS | List of IP protocols that apply as filters for packet mirroring traffic. |
+| `gcloud compute packet-mirrorings create` | `--mirrored-instances=[INSTANCE,...]` | OPTIONAL FLAGS | List of instances to be mirrored. |
+| `gcloud compute packet-mirrorings create` | `--mirrored-subnets=[SUBNET,...]` | OPTIONAL FLAGS | List of subnets to be mirrored. |
+| `gcloud compute packet-mirrorings create` | `--mirrored-tags=[TAG,...]` | OPTIONAL FLAGS | List of virtual machine instance tags to be mirrored. |
+| `gcloud compute packet-mirrorings create` | `--region=REGION` | OPTIONAL FLAGS | Region of the packet mirroring to create. |
+| `gcloud compute packet-mirrorings delete` | `NAME [NAME ...]` | POSITIONAL ARGUMENTS | Names of the packet mirrorings to delete. |
+| `gcloud compute packet-mirrorings delete` | `--region=REGION` | FLAGS | Region of the packet mirrorings to delete. |
+| `gcloud compute packet-mirrorings describe` | `NAME` | POSITIONAL ARGUMENTS | Name of the packet mirroring to describe. |
+| `gcloud compute packet-mirrorings describe` | `--region=REGION` | FLAGS | Region of the packet mirroring to describe. |
+| `gcloud compute packet-mirrorings list` | `[NAME ...]` | POSITIONAL ARGUMENTS | (DEPRECATED) If provided, show details for the specified names and/or URIs of resources. |
+| `gcloud compute packet-mirrorings list` | `--regexp=REGEXP, -r REGEXP` | FLAGS | (DEPRECATED) Regular expression to filter the names of the results on. |
+| `gcloud compute packet-mirrorings list` | `--regions=REGION,[REGION,...]` | FLAGS | If provided, only resources from the given regions are queried. |
+| `gcloud compute packet-mirrorings list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud compute packet-mirrorings list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud compute packet-mirrorings list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud compute packet-mirrorings list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud compute packet-mirrorings list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud compute packet-mirrorings test-iam-permissions` | `NAME` | POSITIONAL ARGUMENTS | Name of the packet mirroring to test IAM permissions for. |
+| `gcloud compute packet-mirrorings test-iam-permissions` | `--permissions=[PERMISSION,...]` | REQUIRED FLAGS | The set of permissions to check for the resource. |
+| `gcloud compute packet-mirrorings test-iam-permissions` | `--region=REGION` | OPTIONAL FLAGS | Region of the packet mirroring to test IAM permissions for. |
+| `gcloud compute packet-mirrorings update` | `NAME` | POSITIONAL ARGUMENTS | Name of the packet mirroring to update. |
+| `gcloud compute packet-mirrorings update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud compute packet-mirrorings update` | `--collector-ilb=COLLECTOR_ILB` | FLAGS | Forwarding rule configured as collector. |
+| `gcloud compute packet-mirrorings update` | `--description=DESCRIPTION` | FLAGS | Optional, textual description for the packet mirroring. |
+| `gcloud compute packet-mirrorings update` | `--enable` | FLAGS | Enable or disable the packet-mirroring. |
+| `gcloud compute packet-mirrorings update` | `--filter-direction=DIRECTION` | FLAGS | \* For ingress, only ingress traffic is mirrored. \* For egress, only egress traffic is mirrored. \* For both (default), both directions are mirrored. |
+| `gcloud compute packet-mirrorings update` | `--region=REGION` | FLAGS | Region of the packet mirroring to update. |
+| `gcloud compute packet-mirrorings update` | `--add-filter-cidr-ranges=[CIDR_RANGE,...]` | FLAGS | List of filter CIDR ranges to add to the packet mirroring. |
+| `gcloud compute packet-mirrorings update` | `--clear-filter-cidr-ranges` | FLAGS | If specified, clear the existing filter CIDR ranges from the packet mirroring. |
+| `gcloud compute packet-mirrorings update` | `--remove-filter-cidr-ranges=[CIDR_RANGE,...]` | FLAGS | List of filter CIDR ranges to remove from the packet mirroring. |
+| `gcloud compute packet-mirrorings update` | `--set-filter-cidr-ranges=[CIDR_RANGE,...]` | FLAGS | List of filter CIDR ranges to be mirrored on the packet mirroring. |
+| `gcloud compute packet-mirrorings update` | `--add-filter-protocols=[PROTOCOL,...]` | FLAGS | List of filter IP protocols to add to the packet mirroring. |
+| `gcloud compute packet-mirrorings update` | `--clear-filter-protocols` | FLAGS | If specified, clear the existing filter IP protocols from the packet mirroring. |
+| `gcloud compute packet-mirrorings update` | `--remove-filter-protocols=[PROTOCOL,...]` | FLAGS | List of filter IP protocols to remove from the packet mirroring. |
+| `gcloud compute packet-mirrorings update` | `--set-filter-protocols=[PROTOCOL,...]` | FLAGS | List of filter IP protocols to be mirrored on the packet mirroring. |
+| `gcloud compute packet-mirrorings update` | `--add-mirrored-instances=[INSTANCE,...]` | FLAGS | List of instances to add to the packet mirroring. |
+| `gcloud compute packet-mirrorings update` | `--clear-mirrored-instances` | FLAGS | If specified, clear the existing instances from the packet mirroring. |
+| `gcloud compute packet-mirrorings update` | `--remove-mirrored-instances=[INSTANCE,...]` | FLAGS | List of instances to remove from the packet mirroring. |
+| `gcloud compute packet-mirrorings update` | `--set-mirrored-instances=[INSTANCE,...]` | FLAGS | List of instances to be mirrored on the packet mirroring. |
+| `gcloud compute packet-mirrorings update` | `--add-mirrored-subnets=[SUBNET,...]` | FLAGS | List of subnets to add to the packet mirroring. |
+| `gcloud compute packet-mirrorings update` | `--clear-mirrored-subnets` | FLAGS | If specified, clear the existing subnets from the packet mirroring. |
+| `gcloud compute packet-mirrorings update` | `--remove-mirrored-subnets=[SUBNET,...]` | FLAGS | List of subnets to remove from the packet mirroring. |
+| `gcloud compute packet-mirrorings update` | `--set-mirrored-subnets=[SUBNET,...]` | FLAGS | List of subnets to be mirrored on the packet mirroring. |
+| `gcloud compute packet-mirrorings update` | `--add-mirrored-tags=[TAG,...]` | FLAGS | List of tags to add to the packet mirroring. |
+| `gcloud compute packet-mirrorings update` | `--clear-mirrored-tags` | FLAGS | If specified, clear the existing tags from the packet mirroring. |
+| `gcloud compute packet-mirrorings update` | `--remove-mirrored-tags=[TAG,...]` | FLAGS | List of tags to remove from the packet mirroring. |
+| `gcloud compute packet-mirrorings update` | `--set-mirrored-tags=[TAG,...]` | FLAGS | List of tags to be mirrored on the packet mirroring. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`NAME_ID`), also in their descriptions.
 - Corrected from the official docs (IAM policy examples): the `test-iam-permissions` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.

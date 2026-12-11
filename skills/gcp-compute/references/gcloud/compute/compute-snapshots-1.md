@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/snapshots
 
 ## Signature / Usage
 
-GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS (use `gcloud alpha|beta <command> --help` for the rest).
+GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS, plus EXAMPLES for commands that have no GA version, shown under one track only (the beta command when it exists, otherwise the alpha command; use `gcloud alpha|beta <command> --help` for the rest).
 
 ### gcloud compute snapshots add-iam-policy-binding
 
@@ -141,6 +141,16 @@ NOTES
         $ gcloud alpha compute snapshots add-iam-policy-binding
 
         $ gcloud beta compute snapshots add-iam-policy-binding
+```
+
+Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined and the corrections listed in Notes are applied.
+
+```bash
+gcloud compute snapshots add-iam-policy-binding SNAPSHOT_NAME_ID \
+    --member='user:PRINCIPAL_EMAIL' \
+    --role='roles/compute.securityAdmin' \
+    --condition='expression=request.time < timestamp("2019-01-01T00:00:00Z"),title=expires_end_of_2018,description=Expires at midnight on 2018-12-31' \
+    --project=PROJECT_ID
 ```
 
 ### gcloud compute snapshots add-labels
@@ -872,6 +882,16 @@ NOTES
         $ gcloud beta compute snapshots remove-iam-policy-binding
 ```
 
+Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined and the corrections listed in Notes are applied.
+
+```bash
+gcloud compute snapshots remove-iam-policy-binding SNAPSHOT_NAME_ID \
+    --member='user:PRINCIPAL_EMAIL' \
+    --role='roles/compute.securityAdmin' \
+    --condition='expression=request.time < timestamp("2019-01-01T00:00:00Z"),title=expires_end_of_2018,description=Expires at midnight on 2018-12-31' \
+    --project=PROJECT_ID
+```
+
 ### gcloud compute snapshots remove-labels
 
 Adapted (not in the official docs): in this help text, the `remove-labels` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
@@ -1168,7 +1188,7 @@ NOTES
 
 ### gcloud compute snapshots update-kms-key
 
-Adapted (not in the official docs): in this help text, the `update-kms-key` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update-kms-key` example names the target project with the `PROJECT_ID` placeholder, and adds `--kms-project=KMS_PROJECT`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -1199,7 +1219,8 @@ EXAMPLES
         $ gcloud compute snapshots update-kms-key example-snapshot-2 \
             --kms-key=example-key --kms-keyring=example-key-ring \
             --kms-location=global \
-            --project=PROJECT_ID
+            --project=PROJECT_ID \
+            --kms-project=KMS_PROJECT
 
 POSITIONAL ARGUMENTS
      SNAPSHOT_NAME
@@ -1353,6 +1374,12 @@ NAME
 SYNOPSIS
     gcloud beta compute snapshots get-effective-recycle-bin-rule SNAPSHOT_NAME
         [GCLOUD_WIDE_FLAG ...]
+
+EXAMPLES
+    To get the effective recycle bin rule for a snapshot, run:
+
+        $ gcloud beta compute snapshots get-effective-recycle-bin-rule \
+            SNAPSHOT_NAME
 ```
 
 ### gcloud beta compute snapshots get-iam-policy
@@ -1577,11 +1604,87 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute snapshots add-iam-policy-binding` | `SNAPSHOT_NAME` | POSITIONAL ARGUMENTS | ID of the snapshot or fully qualified identifier for the snapshot. |
+| `gcloud compute snapshots add-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | The principal to add the binding for. |
+| `gcloud compute snapshots add-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | Role name to assign to the principal. |
+| `gcloud compute snapshots add-iam-policy-binding` | `--condition=[KEY=VALUE,...]` | OPTIONAL FLAGS | A condition to include in the binding. |
+| `gcloud compute snapshots add-iam-policy-binding` | `--condition-from-file=PATH_TO_FILE` | OPTIONAL FLAGS | Path to a local JSON or YAML file that defines the condition. |
+| `gcloud compute snapshots add-labels` | `SNAPSHOT_NAME` | POSITIONAL ARGUMENTS | Name of the snapshot to operate on. |
+| `gcloud compute snapshots add-labels` | `--labels=[KEY=VALUE,...]` | REQUIRED FLAGS | A list of labels to add. |
+| `gcloud compute snapshots create` | `NAME` | POSITIONAL ARGUMENTS | The name of the snapshot. |
+| `gcloud compute snapshots create` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud compute snapshots create` | `--chain-name=CHAIN_NAME` | FLAGS | Create the new snapshot in the snapshot chain labeled with the specified name. |
+| `gcloud compute snapshots create` | `--csek-key-file=FILE` | FLAGS | (DEPRECATED) Path to a Customer-Supplied Encryption Key (CSEK) key file that maps Compute Engine resources to user managed keys to be used when creating, mounting, or taking snapshots of disks. |
+| `gcloud compute snapshots create` | `--description=DESCRIPTION` | FLAGS | Text to describe the new snapshot. |
+| `gcloud compute snapshots create` | `--guest-flush` | FLAGS | Create an application-consistent snapshot. |
+| `gcloud compute snapshots create` | `--kms-key-service-account=KMS_KEY_SERVICE_ACCOUNT` | FLAGS | Service account email to use when requesting encryption for the specified KMS key. |
+| `gcloud compute snapshots create` | `--labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud compute snapshots create` | `--resource-manager-tags=[KEY=VALUE,...]` | FLAGS | A comma-separated list of Resource Manager tags to apply to the snapshot. |
+| `gcloud compute snapshots create` | `--snapshot-type=SNAPSHOT_TYPE` | FLAGS | Type of snapshot. |
+| `gcloud compute snapshots create` | `--source-disk=SOURCE_DISK` | FLAGS | Source disk used to create the snapshot. |
+| `gcloud compute snapshots create` | `--source-disk-for-recovery-checkpoint=SOURCE_DISK_FOR_RECOVERY_CHECKPOINT` | FLAGS | Source disk whose recovery checkpoint used to create the snapshot. |
+| `gcloud compute snapshots create` | `--source-disk-for-recovery-checkpoint-region=SOURCE_DISK_FOR_RECOVERY_CHECKPOINT_REGION` | FLAGS | Region of the source disk for recovery checkpoint to operate on. |
+| `gcloud compute snapshots create` | `--source-disk-key-file=FILE` | FLAGS | (DEPRECATED) Path to the customer-supplied encryption key of the source disk. |
+| `gcloud compute snapshots create` | `--source-instant-snapshot=SOURCE_INSTANT_SNAPSHOT` | FLAGS | The name or URL of the source instant snapshot. |
+| `gcloud compute snapshots create` | `--source-instant-snapshot-key-file=FILE` | FLAGS | (DEPRECATED) Path to the customer-supplied encryption key of the source instant snapshot. |
+| `gcloud compute snapshots create` | `--storage-location=LOCATION` | FLAGS | Google Cloud Storage location, either regional or multi-regional, where snapshot content is to be stored. |
+| `gcloud compute snapshots create` | `--kms-key=KMS_KEY` | FLAGS | ID of the key or fully qualified identifier for the key. |
+| `gcloud compute snapshots create` | `--kms-keyring=KMS_KEYRING` | FLAGS | The KMS keyring of the key. |
+| `gcloud compute snapshots create` | `--kms-location=KMS_LOCATION` | FLAGS | The Google Cloud location for the key. |
+| `gcloud compute snapshots create` | `--kms-project=KMS_PROJECT` | FLAGS | The Google Cloud project for the key. |
+| `gcloud compute snapshots create` | `--source-disk-region=SOURCE_DISK_REGION` | FLAGS | Region of the source disk to operate on. |
+| `gcloud compute snapshots create` | `--source-disk-zone=SOURCE_DISK_ZONE` | FLAGS | Zone of the source disk to operate on. |
+| `gcloud compute snapshots create` | `--source-instant-snapshot-region=SOURCE_INSTANT_SNAPSHOT_REGION` | FLAGS | Region of the source instant snapshot to operate on. |
+| `gcloud compute snapshots create` | `--source-instant-snapshot-zone=SOURCE_INSTANT_SNAPSHOT_ZONE` | FLAGS | Zone of the source instant snapshot to operate on. |
+| `gcloud compute snapshots delete` | `SNAPSHOT_NAME [SNAPSHOT_NAME ...]` | POSITIONAL ARGUMENTS | Names of the snapshots to delete. |
+| `gcloud compute snapshots describe` | `SNAPSHOT_NAME` | POSITIONAL ARGUMENTS | Name of the snapshot to describe. |
+| `gcloud compute snapshots get-iam-policy` | `SNAPSHOT_NAME` | POSITIONAL ARGUMENTS | ID of the snapshot or fully qualified identifier for the snapshot. |
+| `gcloud compute snapshots get-iam-policy` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud compute snapshots get-iam-policy` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud compute snapshots get-iam-policy` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud compute snapshots get-iam-policy` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud compute snapshots list` | `[NAME ...]` | POSITIONAL ARGUMENTS | (DEPRECATED) If provided, show details for the specified names and/or URIs of resources. |
+| `gcloud compute snapshots list` | `--regexp=REGEXP, -r REGEXP` | FLAGS | (DEPRECATED) Regular expression to filter the names of the results on. |
+| `gcloud compute snapshots list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud compute snapshots list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud compute snapshots list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud compute snapshots list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud compute snapshots list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud compute snapshots remove-iam-policy-binding` | `SNAPSHOT_NAME` | POSITIONAL ARGUMENTS | ID of the snapshot or fully qualified identifier for the snapshot. |
+| `gcloud compute snapshots remove-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | The principal to remove the binding for. |
+| `gcloud compute snapshots remove-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | The role to remove the principal from. |
+| `gcloud compute snapshots remove-iam-policy-binding` | `--all` | OPTIONAL FLAGS | Remove all bindings with this role and principal, irrespective of any conditions. |
+| `gcloud compute snapshots remove-iam-policy-binding` | `--condition=[KEY=VALUE,...]` | OPTIONAL FLAGS | The condition of the binding that you want to remove. |
+| `gcloud compute snapshots remove-iam-policy-binding` | `--condition-from-file=PATH_TO_FILE` | OPTIONAL FLAGS | Path to a local JSON or YAML file that defines the condition. |
+| `gcloud compute snapshots remove-labels` | `SNAPSHOT_NAME` | POSITIONAL ARGUMENTS | Name of the snapshot to operate on. |
+| `gcloud compute snapshots remove-labels` | `--all` | REQUIRED FLAGS | Remove all labels from the resource. |
+| `gcloud compute snapshots remove-labels` | `--labels=KEY,[KEY,...]` | REQUIRED FLAGS | A comma-separated list of label keys to remove from the resource. |
+| `gcloud compute snapshots set-iam-policy` | `SNAPSHOT_NAME` | POSITIONAL ARGUMENTS | ID of the snapshot or fully qualified identifier for the snapshot. |
+| `gcloud compute snapshots set-iam-policy` | `POLICY_FILE` | POSITIONAL ARGUMENTS | Path to a local JSON or YAML formatted file containing a valid policy. |
+| `gcloud compute snapshots test-iam-permissions` | `SNAPSHOT_NAME` | POSITIONAL ARGUMENTS | ID of the snapshot or fully qualified identifier for the snapshot. |
+| `gcloud compute snapshots test-iam-permissions` | `--permissions=[PERMISSION,...]` | REQUIRED FLAGS | The permissions to test. |
+| `gcloud compute snapshots update` | `SNAPSHOT_NAME` | POSITIONAL ARGUMENTS | Name of the snapshot to update. |
+| `gcloud compute snapshots update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud compute snapshots update` | `--clear-labels` | FLAGS | Remove all labels. |
+| `gcloud compute snapshots update` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+| `gcloud compute snapshots update-kms-key` | `SNAPSHOT_NAME` | POSITIONAL ARGUMENTS | Name of the snapshot to update the KMS key for. |
+| `gcloud compute snapshots update-kms-key` | `--region=REGION` | FLAGS | The region of the snapshot to update. |
+| `gcloud compute snapshots update-kms-key` | `--kms-key=KMS_KEY` | FLAGS | ID of the key or fully qualified identifier for the key. |
+| `gcloud compute snapshots update-kms-key` | `--kms-keyring=KMS_KEYRING` | FLAGS | The KMS keyring of the key. |
+| `gcloud compute snapshots update-kms-key` | `--kms-location=KMS_LOCATION` | FLAGS | The Google Cloud location for the key. |
+| `gcloud compute snapshots update-kms-key` | `--kms-project=KMS_PROJECT` | FLAGS | The Google Cloud project for the key. |
+| `gcloud beta compute snapshots get-effective-recycle-bin-rule` | `SNAPSHOT_NAME` | POSITIONAL ARGUMENTS | Name of the snapshot to get the effective recycle bin rule for. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (IAM policy examples): the `add-iam-policy-binding` / `remove-iam-policy-binding` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and a same-named resource in another project could get the binding changed; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name). Existing resources that these examples name with fixed names (such as `my-auth-provider`) are written as placeholders (`SNAPSHOT_NAME_ID`), also in their descriptions.
 - Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. The read-only `get-iam-policy` example after the help text shows the current policy of the same resource.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `add-labels` / `create` / `delete` / `remove-labels` / `update` / `update-kms-key` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`NAME_ID`, `SNAPSHOT_NAME_ID`), also in their descriptions.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `add-labels` / `create` / `delete` / `remove-labels` / `update` / `update-kms-key` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`NAME_ID`, `SNAPSHOT_NAME_ID`), also in their descriptions. Examples that omit the `--kms-project` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--kms-project=KMS_PROJECT`.
 - Corrected from the official docs (IAM policy examples): the `get-iam-policy` / `test-iam-permissions` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
 - Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud compute snapshots update` (added: `SNAPSHOT_NAME --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
 - Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `test-user@gmail.com`, `test123@example.domain.com`, `domain:example.domain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `test-user@example.com` for `test-user@gmail.com`, `SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com` for `test123@example.domain.com`, `domain:example.com` for `domain:example.domain.com`.
@@ -1589,8 +1692,10 @@ SYNOPSIS
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` / `get-iam-policy` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute snapshots create --csek-key-file`: "The --csek-key-file flag is deprecated."; `gcloud compute snapshots create --source-disk-key-file`: "The --source-disk-key-file flag is deprecated."; `gcloud compute snapshots create --source-instant-snapshot-key-file`: "The --source-instant-snapshot-key-file flag is deprecated."; `gcloud compute snapshots list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute snapshots list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
+- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (the help text above is verbatim): the `--kms-location` description of the GA `snapshots create` lists "provide the argument --region on the command line" as a way to set the kms-location attribute, but `--region` is not in the GA SYNOPSIS (gcloud 593.0.0 rejects it on the GA command); set the location with `--kms-location` or a fully specified `--kms-key`.
-- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01).
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/snapshots (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
