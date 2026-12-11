@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud access-context-manager cloud-bindings create
 
-Adapted (not in the official docs): in this help text, the `create` example uses `--project=PROJECT_ID` (a placeholder; `--project` does not select the target, see Notes) and the existing resources with placeholders (`GROUP_KEY_ID`, `WORKLOAD_IDENTITY_POOL_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the existing resources with placeholders (`GROUP_KEY_ID`, `WORKLOAD_IDENTITY_POOL_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -66,8 +66,7 @@ EXAMPLES
 
         $ gcloud access-context-manager cloud-bindings create \
             --group-key=GROUP_KEY_ID \
-            --level=accessPolicies/123/accessLevels/abc \
-            --project=PROJECT_ID
+            --level=accessPolicies/123/accessLevels/abc
 
     To create a new cloud access binding for particular applications (with
     access levels, session settings, or both) using a YAML file, run the
@@ -75,8 +74,7 @@ EXAMPLES
 
         $ gcloud access-context-manager cloud-bindings create \
             --group-key=GROUP_KEY_ID --organization='1234567890' \
-            --binding-file='binding.yaml' \
-            --project=PROJECT_ID
+            --binding-file='binding.yaml'
 
     To create a new cloud access binding with a global access level, and
     settings for particular applications using a YAML file, run the following
@@ -85,8 +83,7 @@ EXAMPLES
         $ gcloud access-context-manager cloud-bindings create \
             --group-key=GROUP_KEY_ID \
             --level=accessPolicies/123/accessLevels/abc \
-            --organization='1234567890' --binding-file='binding.yaml' \
-            --project=PROJECT_ID
+            --organization='1234567890' --binding-file='binding.yaml'
 
     To create a new cloud access binding for the dry run access level, run the
     following command:
@@ -94,8 +91,7 @@ EXAMPLES
         $ gcloud access-context-manager cloud-bindings create \
             --group-key=GROUP_KEY_ID \
             --level=accessPolicies/123/accessLevels/abc \
-            --dry-run-level=accessPolicies/123/accessLevels/def \
-            --project=PROJECT_ID
+            --dry-run-level=accessPolicies/123/accessLevels/def
 
     To create a new cloud access binding with global session settings, specify
     your session length using an ISO duration string and the session-length
@@ -103,16 +99,14 @@ EXAMPLES
 
         $ gcloud access-context-manager cloud-bindings create \
             --group-key=GROUP_KEY_ID --organization='1234567890' \
-            --session-length=2h \
-            --project=PROJECT_ID
+            --session-length=2h
 
     To set a particular session reauth method for these session settings, run
     the following command:
 
         $ gcloud access-context-manager cloud-bindings create \
             --group-key=GROUP_KEY_ID --organization='1234567890' \
-            --session-length=2h --session-reauth-method=LOGIN \
-            --project=PROJECT_ID
+            --session-length=2h --session-reauth-method=LOGIN
 
     Global and per-app session settings can be set on the same group, along
     with access levels. For example, run the following command:
@@ -122,16 +116,14 @@ EXAMPLES
             --session-length=2h --session-reauth-method=LOGIN \
             --level=accessPolicies/123/accessLevels/abc \
             --dry-run-level=accessPolicies/123/accessLevels/def \
-            --binding-file='binding.yaml' \
-            --project=PROJECT_ID
+            --binding-file='binding.yaml'
 
     To create a new cloud access binding for a particular service account, run
     the following command:
 
         $ gcloud access-context-manager cloud-bindings create \
             --service-account=service-account@project.iam.gserviceaccount.com --level=accessPolicies/123/accessLevels/abc \
-            --organization='1234567890' \
-            --project=PROJECT_ID
+            --organization='1234567890'
 
     To create a new cloud access binding for all service accounts in a
     particular project, run the following command:
@@ -139,16 +131,14 @@ EXAMPLES
         $ gcloud access-context-manager cloud-bindings create \
             --service-account-project-number='987654321' \
             --level=accessPolicies/123/accessLevels/abc \
-            --organization='1234567890' \
-            --project=PROJECT_ID
+            --organization='1234567890'
 
     To create a new cloud access binding for a specific federated principal,
     run the following command:
 
         $ gcloud access-context-manager cloud-bindings create \
             --federated-principal='principal://iam.googleapis.com/projects/1234567890/locations/global/workloadIdentityPools/WORKLOAD_IDENTITY_POOL_ID/subject/my-subject' --level=accessPolicies/123/accessLevels/abc \
-            --organization='1234567890' \
-            --project=PROJECT_ID
+            --organization='1234567890'
 
     To create a new cloud access binding for all workforce pools in a given
     organization with project-scoped session settings:
@@ -172,8 +162,7 @@ EXAMPLES
 
         $ gcloud access-context-manager cloud-bindings create \
           --federated-principal='principalSet://cloudresourcemanager.googleapis.com/organizations/1234567890/type/WorkforcePool' \
-            --organization='1234567890' --binding-file='binding.yaml' \
-            --project=PROJECT_ID
+            --organization='1234567890' --binding-file='binding.yaml'
 
     To create a new cloud access binding for all workforce pools in a given
     organization with application-scoped session settings:
@@ -206,8 +195,7 @@ EXAMPLES
 
         $ gcloud access-context-manager cloud-bindings create \
           --federated-principal='principalSet://cloudresourcemanager.googleapis.com/organizations/1234567890/type/WorkforcePool' \
-            --organization='1234567890' --binding-file='binding.yaml' \
-            --project=PROJECT_ID
+            --organization='1234567890' --binding-file='binding.yaml'
 
 FLAGS
      --binding-file=YAML_FILE
@@ -376,7 +364,7 @@ NOTES
 
 ### gcloud access-context-manager cloud-bindings delete
 
-Adapted (not in the official docs): in this help text, the `delete` example uses `--project=PROJECT_ID` (a placeholder; `--project` does not select the target, see Notes) and the existing resources with placeholders (`BINDING`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `delete` example names the existing resources with placeholders (`BINDING`, `ORGANIZATION_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -395,8 +383,7 @@ EXAMPLES
     To delete an existing cloud access binding, run:
 
         $ gcloud access-context-manager cloud-bindings delete \
-            --binding=BINDING \
-            --project=PROJECT_ID
+            --binding=BINDING --organization=ORGANIZATION_ID
 
 REQUIRED FLAGS
      Cloud access binding resource - The cloud access binding you want to
@@ -445,7 +432,7 @@ NOTES
 
 ### gcloud access-context-manager cloud-bindings describe
 
-Adapted (not in the official docs): in this help text, the `describe` example uses `--project=PROJECT_ID` (a placeholder; `--project` does not select the target, see Notes) and the existing resources with placeholders (`BINDING`), for checking a resource before a change (give it the same policy or organization and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example names the existing resources with placeholders (`BINDING`, `ORGANIZATION_ID`), for checking a resource before a change (give it the same access policy, organization and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -464,8 +451,7 @@ EXAMPLES
     To get details about an existing cloud access binding, run:
 
         $ gcloud access-context-manager cloud-bindings describe \
-            --binding=BINDING \
-            --project=PROJECT_ID
+            --binding=BINDING --organization=ORGANIZATION_ID
 
 REQUIRED FLAGS
      Cloud access binding resource - The cloud access binding you want to show
@@ -713,7 +699,7 @@ NOTES
 
 ### gcloud access-context-manager cloud-bindings update
 
-Adapted (not in the official docs): in this help text, the `update` example uses `--project=PROJECT_ID` (a placeholder; `--project` does not select the target, see Notes) and the existing resources with placeholders (`BINDING_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the existing resources with placeholders (`BINDING_ID`, `ORGANIZATION_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -755,31 +741,27 @@ EXAMPLES
     To update an existing cloud access binding, run the following command:
 
         $ gcloud access-context-manager cloud-bindings update \
-            --binding=BINDING_ID \
-            --level=accessPolicies/123/accessLevels/new-abc \
-            --project=PROJECT_ID
+            --binding=BINDING_ID --organization=ORGANIZATION_ID \
+            --level=accessPolicies/123/accessLevels/new-abc
 
     To remove level and add dry run level, run the following command:
 
         $ gcloud access-context-manager cloud-bindings update \
-            --binding=BINDING_ID --level= \
-            --dry-run-level=accessPolicies/123/accessLevels/new-def \
-            --project=PROJECT_ID
+            --binding=BINDING_ID --organization=ORGANIZATION_ID --level= \
+            --dry-run-level=accessPolicies/123/accessLevels/new-def
 
     To replace scoped access settings (such as for specific applications on a
     group binding, or restricted projects or applications on a workforce pool
     binding) with a new list, run the following command:
 
         $ gcloud access-context-manager cloud-bindings update \
-            --binding=BINDING_ID --binding-file='binding.yaml' \
-            --project=PROJECT_ID
+            --binding=BINDING_ID --organization=ORGANIZATION_ID --binding-file='binding.yaml'
 
     To append scoped access settings to the existing list, run the following
     command:
 
         $ gcloud access-context-manager cloud-bindings update \
-            --binding=BINDING_ID --binding-file='binding.yaml' --append \
-            --project=PROJECT_ID
+            --binding=BINDING_ID --organization=ORGANIZATION_ID --binding-file='binding.yaml' --append
 
     Note this is only possible for scoped access settings that exclusively hold
     session settings (that is, no access levels).
@@ -803,8 +785,7 @@ EXAMPLES
         Then run the following command:
 
         $ gcloud access-context-manager cloud-bindings update \
-          --binding=BINDING_ID --binding-file='binding.yaml' --append \
-          --project=PROJECT_ID
+          --binding=BINDING_ID --organization=ORGANIZATION_ID --binding-file='binding.yaml' --append
 
     To update or append application-scoped session settings on a binding tied
     to all workforce pools in an organization:
@@ -834,31 +815,27 @@ EXAMPLES
         Then run the following command:
 
         $ gcloud access-context-manager cloud-bindings update \
-          --binding=BINDING_ID --binding-file='binding.yaml' --append \
-          --project=PROJECT_ID
+          --binding=BINDING_ID --organization=ORGANIZATION_ID --binding-file='binding.yaml' --append
 
     To update top-level session settings on a Google Group binding, run the
     following command:
 
         $ gcloud access-context-manager cloud-bindings update \
-            --binding=BINDING_ID --session-length=2h \
-            --project=PROJECT_ID
+            --binding=BINDING_ID --organization=ORGANIZATION_ID --session-length=2h
 
     To update the session reauth method on a Google Group binding, you must
     also specify --session-length (this can be the existing value if you only
     want to modify the reauth method), run the following command:
 
         $ gcloud access-context-manager cloud-bindings update \
-            --binding=BINDING_ID --session-length=2h \
-            --session-reauth-method=login \
-            --project=PROJECT_ID
+            --binding=BINDING_ID --organization=ORGANIZATION_ID --session-length=2h \
+            --session-reauth-method=login
 
     To disable session settings on a Google Group binding, set
     --session-length=0 and run the following command:
 
         $ gcloud access-context-manager cloud-bindings update \
-            --binding=BINDING_ID --session-length=0 \
-            --project=PROJECT_ID
+            --binding=BINDING_ID --organization=ORGANIZATION_ID --session-length=0
 
 REQUIRED FLAGS
      Cloud access binding resource - The cloud access binding you want to
@@ -1022,9 +999,8 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 
 ```bash
 gcloud access-context-manager cloud-bindings update \
-    --binding=BINDING_ID \
-    --session-length=0s \
-    --project=PROJECT_ID
+    --binding=BINDING_ID --organization=ORGANIZATION_ID \
+    --session-length=0s
 ```
 
 ### gcloud alpha access-context-manager cloud-bindings create
@@ -1136,8 +1112,8 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property; the examples here use `--project=PROJECT_ID`. In Access Context Manager `--project` does not select the target: the target is set by the access policy (`--policy`, or the `access_context_manager/policy` property) and, for cloud access bindings, by the organization (`access_context_manager/organization`; a short binding ID resolves against it, so a command can change a binding of a different organization than the project's). Replace the placeholders and the resource IDs in the example with your values, give the full resource name (`accessPolicies/POLICY_ID/...`, `organizations/ORGANIZATION_ID/gcpUserAccessBindings/BINDING_ID`) or the explicit `--policy` / `--organization`, and before the change check the target with the `describe` command of the same group where it exists, using the same policy or organization and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`), fixed names (such as `my-policy`; a name that the example creates is left as it is) or generic names (`binding-id`) are written as placeholders (`BINDING`, `BINDING_ID`, `GROUP_KEY_ID`, `WORKLOAD_IDENTITY_POOL_ID`), also in their descriptions.
-- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use placeholders for resource IDs (and `--project=PROJECT_ID`, which does not select the target), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same policy or organization and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here do not add `--project`: an Access Context Manager resource belongs to an access policy or an organization, so `--project` does not select the target (a short ID resolves through `--policy`, `--organization`, or the `access_context_manager/policy` / `access_context_manager/organization` property, which can name a different organization than the one you mean; pass the policy or organization explicitly, or a full resource name). Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same access policy, organization and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`), fixed names (such as `my-policy`; a name that the example creates is left as it is) or generic names (`binding-id`) are written as placeholders (`BINDING`, `BINDING_ID`, `GROUP_KEY_ID`, `WORKLOAD_IDENTITY_POOL_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use placeholders for resource IDs, for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same access policy, organization and ID as the change. Other read-only examples keep the project as the help gives it.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Corrected from the official docs (the help text above differs only where marked Adapted): the `update` EXAMPLES say "To disable session settings on a Google Group binding, set --session-length=0", and the `--session-length` descriptions of `create` and `update` say "When --session-length=0, ..."; gcloud 593.0.0 rejects `--session-length=0` for both commands ("Duration must end with time part character."), while `--session-length=0s` parses. The flag takes "an ISO 8601 duration string", so write zero seconds as `0s`. In addition, the `list` output examples for `principal:serviceAccount` and `principal:serviceAccountProjectNumber` print `serviceAccount` and `serviceAccountProjectNumber` at the same level as `principal`, which leaves `principal` empty; both are fields of `principal` (Discovery document `Principal`: `federatedPrincipal`, `serviceAccount`, `serviceAccountProjectNumber`), as the `federatedPrincipal` example on the same page shows. Indent `serviceAccount: service_account@project.iam.gserviceaccount.com` (or `serviceAccountProjectNumber: 123456789`) by two spaces under `principal:`.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `update` example that disables session settings passes `--session-length=0`; gcloud 593.0.0 rejects it ("Duration must end with time part character."). The `--session-length` description asks for "an ISO 8601 duration string. Must be at least one hour or zero seconds", so the runnable form passes zero seconds as `0s`.
