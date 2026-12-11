@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud backup-dr auto-protection-bindings create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, the existing resources with placeholders (`AUTO_PROTECTION_POLICY_BINDING_ID`, `AUTO_PROTECTION_POLICY_ID`) and the scope as `projects/PROJECT_ID`; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`AUTO_PROTECTION_POLICY_BINDING_ID`, `AUTO_PROTECTION_POLICY_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -32,7 +32,7 @@ EXAMPLES
 
         $ gcloud backup-dr auto-protection-bindings create AUTO_PROTECTION_POLICY_BINDING_ID \
             --auto-protection-policy=AUTO_PROTECTION_POLICY_ID \
-            --location=us-central1 --scope=projects/PROJECT_ID \
+            --location=us-central1 --scope=projects/my-project \
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
