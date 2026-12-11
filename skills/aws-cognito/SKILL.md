@@ -103,17 +103,17 @@ skills/aws-cognito/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）
-- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`。`references/iam-actions/` の 3 ページの出典）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/cognito-identity-provider/service/2016-04-18/cognito-identity-provider-2016-04-18.json`、`models/cognito-identity/service/2014-06-30/…`、`models/cognito-sync/service/2014-06-30/…`
+- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_cognito-idp.html`・`list_cognito-identity.html`・`list_cognito-sync.html`。`references/iam-actions/` の 3 ページの出典）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `cognito-idp` / `cognito-identity` / `cognito-sync` の `service-2.json` から `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `cognito-idp` / `cognito-identity` / `cognito-sync` ページに載るコマンドのみ
-- 手書きガイド: Amazon Cognito Developer Guide（`https://docs.aws.amazon.com/cognito/latest/developerguide/`）の Markdown twin、取得 2026-12-11、ガイドの Document history の最新 2026-11-10
+- 手書きガイド: Amazon Cognito Developer Guide（`https://docs.aws.amazon.com/cognito/latest/developerguide/`）の Markdown twin、取得 2026-12-11、ガイドの Document history の最新 2026-11-10（CC BY-SA 4.0、コードは MIT-0）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
-- AWS ドキュメントの本文由来の内容は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する（`references/api/` の `IAM actions` 行、`references/iam-actions/`、手書きガイドが該当）
-- AWS ドキュメントのコードは MIT-0（手書きガイドのコード例・IAM ポリシー例が該当。`references/iam-actions/` の 3 ページの Notes は No policy example と記載。`references/api/` 中の JSON は `smithy.api#examples`）
+- AWS ドキュメントの本文由来の内容は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する（現在の収録ページでは `references/api/` の `IAM actions` 行、`references/iam-actions/`、および手書きガイドが該当）
+- AWS ドキュメントのコードは MIT-0（手書きガイドのコード例・IAM ポリシー例が該当。`references/iam-actions/` の 3 ページ（`cognito-idp.md`・`cognito-identity.md`・`cognito-sync.md`）の Notes には No policy example と記載。`references/api/` 中の JSON は Smithy モデルの `smithy.api#examples`）
 - Smithy モデル由来の `references/api/`（`smithy.api#examples` の例を含む）と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 
 改変内容: 抜粋、トピック単位のページへの再構成、`Snippet taken from` による転記、Markdown 表への変換（Smithy JSON AST の変換、`smithy.api#documentation` の HTML の Markdown 化を含む）、手書きガイドでの短いページの統合・定義リストの表化・自ページ内リンクの絶対 URL 化・タブの小節化・callout の GitHub alert 化・見出し階層の調整・破壊的な例の省略（各ページの `## Notes` に記載）。
