@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud database-migration private-connections create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, and adds `--region=REGION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud database-migration private-connections create - create a Database
@@ -34,14 +36,17 @@ EXAMPLES
         $ gcloud database-migration private-connections create \
           my-private-connection --region=us-central1 \
           --display-name=my-private-connection --vpc=vpc-example \
-          --subnet=10.0.0.0/29
+          --subnet=10.0.0.0/29 \
+          --project=PROJECT_ID
 
         To create a private connection with PSC Interface called 'my-privateConnection', run:
 
         $ gcloud database-migration private-connections create \
           my-private-connection --location=us-central1 \
           --display-name=my-private-connection \
-          --network-attachment=network-attachment-example
+          --network-attachment=network-attachment-example \
+          --project=PROJECT_ID \
+          --region=REGION
 
         To use a private connection, all migrations and connection profiles that use this configuration must be in the same region.
 
@@ -191,10 +196,13 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 gcloud database-migration private-connections create my-private-connection \
     --region=us-central1 \
     --display-name=my-private-connection \
-    --network-attachment=projects/my-project/regions/us-central1/networkAttachments/network-attachment-example
+    --network-attachment=projects/PROJECT_ID/regions/us-central1/networkAttachments/network-attachment-example \
+    --project=PROJECT_ID
 ```
 
 ### gcloud database-migration private-connections delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PRIVATE_CONNECTION_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -210,10 +218,11 @@ DESCRIPTION
     Delete a Database Migration private connection
 
 EXAMPLES
-    To delete a private connection called 'my-private-connection', run:
+    To delete a private connection called 'PRIVATE_CONNECTION_ID', run:
 
         $ gcloud database-migration private-connections delete \
-          my-private-connection --region=us-central1
+          PRIVATE_CONNECTION_ID --region=us-central1 \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Private connection resource - The private connection to delete. The
@@ -286,6 +295,8 @@ REGIONAL ENDPOINTS
 
 ### gcloud database-migration private-connections describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PRIVATE_CONNECTION_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud database-migration private-connections describe - show details about
@@ -300,11 +311,12 @@ DESCRIPTION
     Show details about a private connection.
 
 EXAMPLES
-    To show details about a private connection called 'my-private-connection',
+    To show details about a private connection called 'PRIVATE_CONNECTION_ID',
     run:
 
         $ gcloud database-migration private-connections describe \
-            my-private-connection --region=us-central1
+            PRIVATE_CONNECTION_ID --region=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Private connection resource - The private connection you want to get the
@@ -488,13 +500,48 @@ REGIONAL ENDPOINTS
     regional/endpoint_mode regional-preferred.
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud database-migration private-connections create` | `PRIVATE_CONNECTION` | POSITIONAL ARGUMENTS | ID of the private\_connection or fully qualified identifier for the private\_connection. |
+| `gcloud database-migration private-connections create` | `--region=REGION` | POSITIONAL ARGUMENTS | The Cloud region for the private\_connection. |
+| `gcloud database-migration private-connections create` | `--display-name=DISPLAY_NAME` | REQUIRED FLAGS | A user-friendly name for the private connection. |
+| `gcloud database-migration private-connections create` | `--network-attachment=NETWORK_ATTACHMENT` | REQUIRED FLAGS | Full URI of the network attachment that datastream will connect to.For example, this would be of the form:network-attachment=projects/test-project/regions/us-central1/networkAttachments/my-na |
+| `gcloud database-migration private-connections create` | `--reserved-public-ip` | REQUIRED FLAGS | Creates the private connection using reserved public IP addresses. |
+| `gcloud database-migration private-connections create` | `--reserved-public-ip-nat-ips-count=RESERVED_PUBLIC_IP_NAT_IPS_COUNT` | REQUIRED FLAGS | Number of static public IP addresses to reserve for the private connection. |
+| `gcloud database-migration private-connections create` | `--subnet=SUBNET` | REQUIRED FLAGS | A free subnet for peering. |
+| `gcloud database-migration private-connections create` | `--vpc=VPC` | REQUIRED FLAGS | ID of the vpc or fully qualified identifier for the vpc. |
+| `gcloud database-migration private-connections create` | `--no-async` | OPTIONAL FLAGS | Waits for the operation in progress to complete before returning. |
+| `gcloud database-migration private-connections create` | `--endpoint-mode=ENDPOINT_MODE` | OPTIONAL FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud database-migration private-connections create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud database-migration private-connections create` | `--skip-validation` | OPTIONAL FLAGS | Creates the private connection without running prior verifications. |
+| `gcloud database-migration private-connections create` | `--validate-only` | OPTIONAL FLAGS | If set, the request will retrieve the project id to allow in the network attachment Datastream will connect to. |
+| `gcloud database-migration private-connections delete` | `PRIVATE_CONNECTION` | POSITIONAL ARGUMENTS | ID of the private\_connection or fully qualified identifier for the private\_connection. |
+| `gcloud database-migration private-connections delete` | `--region=REGION` | POSITIONAL ARGUMENTS | The Cloud region for the private\_connection. |
+| `gcloud database-migration private-connections delete` | `--no-async` | FLAGS | Waits for the operation in progress to complete before returning. |
+| `gcloud database-migration private-connections delete` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud database-migration private-connections describe` | `PRIVATE_CONNECTION` | POSITIONAL ARGUMENTS | ID of the private\_connection or fully qualified identifier for the private\_connection. |
+| `gcloud database-migration private-connections describe` | `--region=REGION` | POSITIONAL ARGUMENTS | The name of the region. |
+| `gcloud database-migration private-connections describe` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud database-migration private-connections list` | `--region=REGION` | REQUIRED FLAGS | ID of the region or fully qualified identifier for the region. |
+| `gcloud database-migration private-connections list` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud database-migration private-connections list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud database-migration private-connections list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud database-migration private-connections list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud database-migration private-connections list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud database-migration private-connections list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`PRIVATE_CONNECTION_ID`), also in their descriptions. Examples that omit the `--region` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--region=REGION`.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `create` example passes `--network-attachment=network-attachment-example`, but the flag description on this page asks for the full URI of the network attachment (`projects/test-project/regions/us-central1/networkAttachments/my-na`), so the runnable form passes `--network-attachment=projects/my-project/regions/us-central1/networkAttachments/network-attachment-example`.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the example passes `--location=us-central1`, but the SYNOPSIS of this command takes the region with `--region` and has no `--location` flag (gcloud 593.0.0: "unrecognized arguments: --location=us-central1"); the runnable form uses `--region=us-central1`.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `create` example passes `--network-attachment=network-attachment-example`, but the flag description on this page asks for the full URI of the network attachment (`projects/test-project/regions/us-central1/networkAttachments/my-na`), so the runnable form passes `--network-attachment=projects/my-project/regions/us-central1/networkAttachments/network-attachment-example`.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the example passes `--location=us-central1`, but the SYNOPSIS of this command takes the region with `--region` and has no `--location` flag (gcloud 593.0.0: "unrecognized arguments: --location=us-central1"); the runnable form uses `--region=us-central1`.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/database-migration/private-connections (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud database-migration connection-profiles create alloydb
 
+Adapted (not in the official docs): in this help text, the `alloydb` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONNECTION_PROFILE_ID`, `PRIMARY_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud database-migration connection-profiles create alloydb - create a
@@ -38,8 +40,9 @@ EXAMPLES
     To create a connection profile for AlloyDB:
 
         $ gcloud database-migration connection-profiles create alloydb \
-          my-profile --region=us-central1 --password=my_password \
-          --primary-id=my-primary --cpu-count=2
+          CONNECTION_PROFILE_ID --region=us-central1 --password=my_password \
+          --primary-id=PRIMARY_ID --cpu-count=2 \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Connection profile resource - The connection profile to create. The
@@ -220,6 +223,8 @@ REGIONAL ENDPOINTS
 
 ### gcloud database-migration connection-profiles create cloudsql
 
+Adapted (not in the official docs): in this help text, the `cloudsql` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONNECTION_PROFILE_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud database-migration connection-profiles create cloudsql - create a
@@ -257,15 +262,17 @@ EXAMPLES
     5.6:
 
         $ gcloud database-migration connection-profiles create cloudsql \
-          my-profile --region=us-central1 --database-version=MYSQL_5_6 \
-          --source-id=cp1 --tier=db-n1-standard-1
+          CONNECTION_PROFILE_ID --region=us-central1 --database-version=MYSQL_5_6 \
+          --source-id=cp1 --tier=db-n1-standard-1 \
+          --project=PROJECT_ID
 
     To create a connection profile for Cloud SQL and a Cloud SQL replica with
     database version PostgreSQL 10:
 
         $ gcloud database-migration connection-profiles create cloudsql \
-          my-profile --region=us-central1 --database-version=POSTGRES_10 \
-          --source-id=cp1 --tier=db-custom-1-3840 --zone=us-central1-a
+          CONNECTION_PROFILE_ID --region=us-central1 --database-version=POSTGRES_10 \
+          --source-id=cp1 --tier=db-custom-1-3840 --zone=us-central1-a \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Connection profile resource - The connection profile to create. The
@@ -537,6 +544,8 @@ NOTES
 
 ### gcloud database-migration connection-profiles create mysql
 
+Adapted (not in the official docs): in this help text, the `mysql` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONNECTION_PROFILE_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud database-migration connection-profiles create mysql - create a
@@ -563,15 +572,17 @@ EXAMPLES
     To create a connection profile for MySQL:
 
         $ gcloud database-migration connection-profiles create mysql \
-          my-profile --region=us-central1 --password=123456 \
-          --username=my-user --host=1.2.3.4 --port=3306
+          CONNECTION_PROFILE_ID --region=us-central1 --password=123456 \
+          --username=my-user --host=1.2.3.4 --port=3306 \
+          --project=PROJECT_ID
 
     If the source is a Cloud SQL database, run:
 
         $ gcloud database-migration connection-profiles create mysql \
-          my-profile --region=us-central1 --password=123456 \
+          CONNECTION_PROFILE_ID --region=us-central1 --password=123456 \
           --username=my-user --host=1.2.3.4 --port=3306 \
-          --cloudsql-instance=my-instance --provider=CLOUDSQL
+          --cloudsql-instance=my-instance --provider=CLOUDSQL \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Connection profile resource - The connection profile to create. The
@@ -790,6 +801,8 @@ NOTES
 
 ### gcloud database-migration connection-profiles create oracle
 
+Adapted (not in the official docs): in this help text, the `oracle` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONNECTION_PROFILE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud database-migration connection-profiles create oracle - create a
@@ -817,11 +830,12 @@ DESCRIPTION
     Create a Database Migration Service connection profile for Oracle.
 
 EXAMPLES
-    To create a connection profile my-profile for Oracle:
+    To create a connection profile CONNECTION_PROFILE_ID for Oracle:
 
         $ gcloud database-migration connection-profiles create oracle \
-          my-profile --region=us-central1 --password=123456 \
-          --username=my-user --host=1.2.3.4 --port=5432
+          CONNECTION_PROFILE_ID --region=us-central1 --password=123456 \
+          --username=my-user --host=1.2.3.4 --port=5432 \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Connection profile resource - The connection profile to create. The
@@ -1039,16 +1053,19 @@ REGIONAL ENDPOINTS
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud database-migration connection-profiles create oracle my-profile \
+gcloud database-migration connection-profiles create oracle CONNECTION_PROFILE_ID \
     --region=us-central1 \
     --password=123456 \
     --username=my-user \
     --host=1.2.3.4 \
     --port=5432 \
-    --database-service=DATABASE_SERVICE
+    --database-service=DATABASE_SERVICE \
+    --project=PROJECT_ID
 ```
 
 ### gcloud database-migration connection-profiles create postgresql
+
+Adapted (not in the official docs): in this help text, the `postgresql` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONNECTION_PROFILE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -1080,18 +1097,20 @@ DESCRIPTION
     Create a Database Migration Service connection profile for PostgreSQL.
 
 EXAMPLES
-    To create a connection profile my-profile for PostgreSQL:
+    To create a connection profile CONNECTION_PROFILE_ID for PostgreSQL:
 
         $ gcloud database-migration connection-profiles create postgresql \
-          my-profile --region=us-central1 --password=123456 \
-          --username=my-user --host=1.2.3.4 --port=5432
+          CONNECTION_PROFILE_ID --region=us-central1 --password=123456 \
+          --username=my-user --host=1.2.3.4 --port=5432 \
+          --project=PROJECT_ID
 
     If the source is a Cloud SQL database, run:
 
         $ gcloud database-migration connection-profiles create postgresql \
-          my-profile --region=us-central1 --password=123456 \
+          CONNECTION_PROFILE_ID --region=us-central1 --password=123456 \
           --username=my-user --host=1.2.3.4 --port=5432 \
-          --cloudsql-instance=my-instance
+          --cloudsql-instance=my-instance \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Connection profile resource - The connection profile to create. The
@@ -1363,13 +1382,150 @@ REGIONAL ENDPOINTS
     regional/endpoint_mode regional-preferred.
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud database-migration connection-profiles create alloydb` | `CONNECTION_PROFILE` | POSITIONAL ARGUMENTS | ID of the connection\_profile or fully qualified identifier for the connection\_profile. |
+| `gcloud database-migration connection-profiles create alloydb` | `--region=REGION` | POSITIONAL ARGUMENTS | The Cloud region for the connection\_profile. |
+| `gcloud database-migration connection-profiles create alloydb` | `--cpu-count=CPU_COUNT` | REQUIRED FLAGS | Whole number value indicating how many vCPUs the machine should contain. |
+| `gcloud database-migration connection-profiles create alloydb` | `--password=PASSWORD` | REQUIRED FLAGS | Initial password for the 'postgres' user. |
+| `gcloud database-migration connection-profiles create alloydb` | `--primary-id=PRIMARY_ID` | REQUIRED FLAGS | The ID of the primary instance for this AlloyDB cluster. |
+| `gcloud database-migration connection-profiles create alloydb` | `--no-async` | OPTIONAL FLAGS | Waits for the operation in progress to complete before returning. |
+| `gcloud database-migration connection-profiles create alloydb` | `--authorized-network-cidr-ranges=[NETWORK,...]` | OPTIONAL FLAGS | Comma-separated list of CIDR ranges that can connect to the AlloyDB instance. |
+| `gcloud database-migration connection-profiles create alloydb` | `--cluster-labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | The resource labels for an AlloyDB cluster. |
+| `gcloud database-migration connection-profiles create alloydb` | `--database-flags=[FLAG=VALUE,...]` | OPTIONAL FLAGS | Comma-separated list of database flags to set on the AlloyDB primary instance. |
+| `gcloud database-migration connection-profiles create alloydb` | `--database-version=DATABASE_VERSION` | OPTIONAL FLAGS | Database engine major version. |
+| `gcloud database-migration connection-profiles create alloydb` | `--display-name=DISPLAY_NAME` | OPTIONAL FLAGS | A user-friendly name for the connection profile. |
+| `gcloud database-migration connection-profiles create alloydb` | `--enable-outbound-public-ip` | OPTIONAL FLAGS | If true, Enables an outbound public IP address to support a database server sending requests out into the internet. |
+| `gcloud database-migration connection-profiles create alloydb` | `--enable-public-ip` | OPTIONAL FLAGS | If true, the AlloyDB instance will be accessible via public IP. |
+| `gcloud database-migration connection-profiles create alloydb` | `--endpoint-mode=ENDPOINT_MODE` | OPTIONAL FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud database-migration connection-profiles create alloydb` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud database-migration connection-profiles create alloydb` | `--machine-type=MACHINE_TYPE` | OPTIONAL FLAGS | Machine type of the VM instance. |
+| `gcloud database-migration connection-profiles create alloydb` | `--network=NETWORK` | OPTIONAL FLAGS | The VPC network from which the AlloyDB instance is accessible via private IP. |
+| `gcloud database-migration connection-profiles create alloydb` | `--primary-labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | The resource labels for an AlloyDB primary instance. |
+| `gcloud database-migration connection-profiles create alloydb` | `--role=ROLE` | OPTIONAL FLAGS | The role of the connection profile. |
+| `gcloud database-migration connection-profiles create alloydb` | `--kms-key=KMS_KEY` | OPTIONAL FLAGS | ID of the kms-key or fully qualified identifier for the kms-key. |
+| `gcloud database-migration connection-profiles create alloydb` | `--kms-keyring=KMS_KEYRING` | OPTIONAL FLAGS | The CMEK keyring id of the kms-key. |
+| `gcloud database-migration connection-profiles create alloydb` | `--kms-project=KMS_PROJECT` | OPTIONAL FLAGS | The Cloud project id for the kms-key. |
+| `gcloud database-migration connection-profiles create cloudsql` | `CONNECTION_PROFILE` | POSITIONAL ARGUMENTS | ID of the connection\_profile or fully qualified identifier for the connection\_profile. |
+| `gcloud database-migration connection-profiles create cloudsql` | `--region=REGION` | POSITIONAL ARGUMENTS | The Cloud region for the connection\_profile. |
+| `gcloud database-migration connection-profiles create cloudsql` | `--source-id=SOURCE_ID` | REQUIRED FLAGS | ID of the connection\_profile or fully qualified identifier for the connection\_profile. |
+| `gcloud database-migration connection-profiles create cloudsql` | `--tier=TIER` | REQUIRED FLAGS | Tier (or machine type) for this instance, for example: db-n1-standard-1 (MySQL instances) or db-custom-1-3840 (PostgreSQL instances). |
+| `gcloud database-migration connection-profiles create cloudsql` | `--database-version=DATABASE_VERSION` | REQUIRED FLAGS | Database engine type and version. |
+| `gcloud database-migration connection-profiles create cloudsql` | `--database-version-name=DATABASE_VERSION_NAME` | REQUIRED FLAGS | Database version name (e.g. POSTGRES\_15) |
+| `gcloud database-migration connection-profiles create cloudsql` | `--activation-policy=ACTIVATION_POLICY` | OPTIONAL FLAGS | Activation policy specifies when the instance is activated; it is applicable only when the instance state is 'RUNNABLE'. |
+| `gcloud database-migration connection-profiles create cloudsql` | `--allocated-ip-range=ALLOCATED_IP_RANGE` | OPTIONAL FLAGS | The name of the allocated IP range for the private IP Cloud SQL instance. |
+| `gcloud database-migration connection-profiles create cloudsql` | `--no-async` | OPTIONAL FLAGS | Waits for the operation in progress to complete before returning. |
+| `gcloud database-migration connection-profiles create cloudsql` | `--authorized-networks=NETWORK,[NETWORK,...]` | OPTIONAL FLAGS | List of external networks that are allowed to connect to the instance. |
+| `gcloud database-migration connection-profiles create cloudsql` | `--auto-storage-increase` | OPTIONAL FLAGS | If you enable this setting, Cloud SQL checks your available storage every 30 seconds. |
+| `gcloud database-migration connection-profiles create cloudsql` | `--availability-type=AVAILABILITY_TYPE` | OPTIONAL FLAGS | Cloud SQL availability type. |
+| `gcloud database-migration connection-profiles create cloudsql` | `--data-disk-size=DATA_DISK_SIZE` | OPTIONAL FLAGS | Storage capacity available to the database, in GB. |
+| `gcloud database-migration connection-profiles create cloudsql` | `--data-disk-type=DATA_DISK_TYPE` | OPTIONAL FLAGS | Type of storage. |
+| `gcloud database-migration connection-profiles create cloudsql` | `--database-flags=[FLAG=VALUE,...]` | OPTIONAL FLAGS | Comma-separated list of database flags to set on the instance. |
+| `gcloud database-migration connection-profiles create cloudsql` | `--display-name=DISPLAY_NAME` | OPTIONAL FLAGS | A user-friendly name for the connection profile. |
+| `gcloud database-migration connection-profiles create cloudsql` | `--edition=EDITION` | OPTIONAL FLAGS | Specifies edition. |
+| `gcloud database-migration connection-profiles create cloudsql` | `--enable-ip-v4` | OPTIONAL FLAGS | Whether the instance should be assigned an IPv4 address or not. |
+| `gcloud database-migration connection-profiles create cloudsql` | `--endpoint-mode=ENDPOINT_MODE` | OPTIONAL FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud database-migration connection-profiles create cloudsql` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud database-migration connection-profiles create cloudsql` | `--private-network=PRIVATE_NETWORK` | OPTIONAL FLAGS | Resource link for the VPC network from which the Cloud SQL instance is accessible for private IP. |
+| `gcloud database-migration connection-profiles create cloudsql` | `--provider=PROVIDER` | OPTIONAL FLAGS | Database provider, for managed databases. |
+| `gcloud database-migration connection-profiles create cloudsql` | `--require-ssl` | OPTIONAL FLAGS | Whether SSL connections over IP should be enforced or not. |
+| `gcloud database-migration connection-profiles create cloudsql` | `--role=ROLE` | OPTIONAL FLAGS | The role of the connection profile. |
+| `gcloud database-migration connection-profiles create cloudsql` | `--root-password=ROOT_PASSWORD` | OPTIONAL FLAGS | Root Cloud SQL user's password. |
+| `gcloud database-migration connection-profiles create cloudsql` | `--secondary-zone=SECONDARY_ZONE` | OPTIONAL FLAGS | Google Cloud Platform zone where the failover Cloud SQL database instance is located. |
+| `gcloud database-migration connection-profiles create cloudsql` | `--storage-auto-resize-limit=STORAGE_AUTO_RESIZE_LIMIT` | OPTIONAL FLAGS | Maximum size to which storage capacity can be automatically increased. |
+| `gcloud database-migration connection-profiles create cloudsql` | `--user-labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | The resource labels for a Cloud SQL instance to use to annotate any related underlying resources such as Compute Engine VMs. |
+| `gcloud database-migration connection-profiles create cloudsql` | `--zone=ZONE` | OPTIONAL FLAGS | Google Cloud Platform zone where your Cloud SQL database instance is located. |
+| `gcloud database-migration connection-profiles create cloudsql` | `--cmek-key=CMEK_KEY` | OPTIONAL FLAGS | ID of the cmek-key or fully qualified identifier for the cmek-key. |
+| `gcloud database-migration connection-profiles create cloudsql` | `--cmek-keyring=CMEK_KEYRING` | OPTIONAL FLAGS | The CMEK keyring id of the cmek-key. |
+| `gcloud database-migration connection-profiles create cloudsql` | `--cmek-project=CMEK_PROJECT` | OPTIONAL FLAGS | The Cloud project id for the cmek-key. |
+| `gcloud database-migration connection-profiles create mysql` | `CONNECTION_PROFILE` | POSITIONAL ARGUMENTS | ID of the connection\_profile or fully qualified identifier for the connection\_profile. |
+| `gcloud database-migration connection-profiles create mysql` | `--region=REGION` | POSITIONAL ARGUMENTS | The Cloud region for the connection\_profile. |
+| `gcloud database-migration connection-profiles create mysql` | `--no-async` | FLAGS | Waits for the operation in progress to complete before returning. |
+| `gcloud database-migration connection-profiles create mysql` | `--display-name=DISPLAY_NAME` | FLAGS | A user-friendly name for the connection profile. |
+| `gcloud database-migration connection-profiles create mysql` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud database-migration connection-profiles create mysql` | `--labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud database-migration connection-profiles create mysql` | `--provider=PROVIDER` | FLAGS | Database provider, for managed databases. |
+| `gcloud database-migration connection-profiles create mysql` | `--role=ROLE` | FLAGS | The role of the connection profile. |
+| `gcloud database-migration connection-profiles create mysql` | `--ca-certificate=CA_CERTIFICATE` | FLAGS | x509 PEM-encoded certificate of the CA that signed the database server's certificate. |
+| `gcloud database-migration connection-profiles create mysql` | `--ssl-type=SSL_TYPE` | FLAGS | The type of SSL configuration. |
+| `gcloud database-migration connection-profiles create mysql` | `--client-certificate=CLIENT_CERTIFICATE` | FLAGS | x509 PEM-encoded certificate that will be used by the replica to authenticate against the database server. |
+| `gcloud database-migration connection-profiles create mysql` | `--private-key=PRIVATE_KEY` | FLAGS | Unencrypted PKCS#1 or PKCS#8 PEM-encoded private key associated with the Client Certificate. |
+| `gcloud database-migration connection-profiles create mysql` | `--cloudsql-instance=CLOUDSQL_INSTANCE` | FLAGS | If the source or destination is a Cloud SQL database, then use this field to provide the respective Cloud SQL instance ID. |
+| `gcloud database-migration connection-profiles create mysql` | `--host=HOST` | FLAGS | IP or hostname of the database. |
+| `gcloud database-migration connection-profiles create mysql` | `--port=PORT` | FLAGS | Network port of the database. |
+| `gcloud database-migration connection-profiles create mysql` | `--username=USERNAME` | FLAGS | Username that Database Migration Service uses to connect to the database. |
+| `gcloud database-migration connection-profiles create mysql` | `--password=PASSWORD` | FLAGS | Password for the user that Database Migration Service uses to connect to the database. |
+| `gcloud database-migration connection-profiles create mysql` | `--prompt-for-password` | FLAGS | Prompt for the password used to connect to the database. |
+| `gcloud database-migration connection-profiles create mysql` | `--private-connection=PRIVATE_CONNECTION` | FLAGS | ID of the private\_connection or fully qualified identifier for the private\_connection. |
+| `gcloud database-migration connection-profiles create mysql` | `--psc-service-attachment=PSC_SERVICE_ATTACHMENT` | FLAGS | ID of the service\_attachment or fully qualified identifier for the service\_attachment. |
+| `gcloud database-migration connection-profiles create mysql` | `--static-ip-connectivity` | FLAGS | use static ip connectivity |
+| `gcloud database-migration connection-profiles create oracle` | `CONNECTION_PROFILE` | POSITIONAL ARGUMENTS | ID of the connection\_profile or fully qualified identifier for the connection\_profile. |
+| `gcloud database-migration connection-profiles create oracle` | `--region=REGION` | POSITIONAL ARGUMENTS | The Cloud region for the connection\_profile. |
+| `gcloud database-migration connection-profiles create oracle` | `--database-service=DATABASE_SERVICE` | REQUIRED FLAGS | database service for the oracle connection profile. |
+| `gcloud database-migration connection-profiles create oracle` | `--host=HOST` | REQUIRED FLAGS | IP or hostname of the database. |
+| `gcloud database-migration connection-profiles create oracle` | `--port=PORT` | REQUIRED FLAGS | Network port of the database. |
+| `gcloud database-migration connection-profiles create oracle` | `--username=USERNAME` | REQUIRED FLAGS | Username that Database Migration Service uses to connect to the database. |
+| `gcloud database-migration connection-profiles create oracle` | `--password=PASSWORD` | REQUIRED FLAGS | Password for the user that Database Migration Service uses to connect to the database. |
+| `gcloud database-migration connection-profiles create oracle` | `--prompt-for-password` | REQUIRED FLAGS | Prompt for the password used to connect to the database. |
+| `gcloud database-migration connection-profiles create oracle` | `--no-async` | OPTIONAL FLAGS | Waits for the operation in progress to complete before returning. |
+| `gcloud database-migration connection-profiles create oracle` | `--ca-certificate=CA_CERTIFICATE` | OPTIONAL FLAGS | x509 PEM-encoded certificate of the CA that signed the database server's certificate. |
+| `gcloud database-migration connection-profiles create oracle` | `--display-name=DISPLAY_NAME` | OPTIONAL FLAGS | A user-friendly name for the connection profile. |
+| `gcloud database-migration connection-profiles create oracle` | `--endpoint-mode=ENDPOINT_MODE` | OPTIONAL FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud database-migration connection-profiles create oracle` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud database-migration connection-profiles create oracle` | `--role=ROLE` | OPTIONAL FLAGS | The role of the connection profile. |
+| `gcloud database-migration connection-profiles create oracle` | `--asm-host=ASM_HOST` | OPTIONAL FLAGS | Hostname for the Oracle ASM connection. |
+| `gcloud database-migration connection-profiles create oracle` | `--asm-password=ASM_PASSWORD` | OPTIONAL FLAGS | Password for the Oracle ASM connection. |
+| `gcloud database-migration connection-profiles create oracle` | `--asm-port=ASM_PORT` | OPTIONAL FLAGS | Port for the Oracle ASM connection. |
+| `gcloud database-migration connection-profiles create oracle` | `--asm-service-name=ASM_SERVICE_NAME` | OPTIONAL FLAGS | ASM service name for the Oracle ASM connection. |
+| `gcloud database-migration connection-profiles create oracle` | `--asm-user=ASM_USER` | OPTIONAL FLAGS | Username for the Oracle ASM connection. |
+| `gcloud database-migration connection-profiles create oracle` | `--private-connection=PRIVATE_CONNECTION` | OPTIONAL FLAGS | ID of the private\_connection or fully qualified identifier for the private\_connection. |
+| `gcloud database-migration connection-profiles create oracle` | `--static-ip-connectivity` | OPTIONAL FLAGS | use static ip connectivity |
+| `gcloud database-migration connection-profiles create oracle` | `--forward-ssh-hostname=FORWARD_SSH_HOSTNAME` | OPTIONAL FLAGS | Hostname for the SSH tunnel. |
+| `gcloud database-migration connection-profiles create oracle` | `--forward-ssh-username=FORWARD_SSH_USERNAME` | OPTIONAL FLAGS | Username for the SSH tunnel. |
+| `gcloud database-migration connection-profiles create oracle` | `--forward-ssh-port=FORWARD_SSH_PORT` | OPTIONAL FLAGS | Port for the SSH tunnel, default value is 22. Default: 22. |
+| `gcloud database-migration connection-profiles create oracle` | `--forward-ssh-password=FORWARD_SSH_PASSWORD` | OPTIONAL FLAGS | SSH password. |
+| `gcloud database-migration connection-profiles create oracle` | `--forward-ssh-private-key=FORWARD_SSH_PRIVATE_KEY` | OPTIONAL FLAGS | SSH private key.. |
+| `gcloud database-migration connection-profiles create postgresql` | `CONNECTION_PROFILE` | POSITIONAL ARGUMENTS | ID of the connection\_profile or fully qualified identifier for the connection\_profile. |
+| `gcloud database-migration connection-profiles create postgresql` | `--region=REGION` | POSITIONAL ARGUMENTS | The Cloud region for the connection\_profile. |
+| `gcloud database-migration connection-profiles create postgresql` | `--no-async` | FLAGS | Waits for the operation in progress to complete before returning. |
+| `gcloud database-migration connection-profiles create postgresql` | `--display-name=DISPLAY_NAME` | FLAGS | A user-friendly name for the connection profile. |
+| `gcloud database-migration connection-profiles create postgresql` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud database-migration connection-profiles create postgresql` | `--labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud database-migration connection-profiles create postgresql` | `--role=ROLE` | FLAGS | The role of the connection profile. |
+| `gcloud database-migration connection-profiles create postgresql` | `--ssl-flags=[FLAG=VALUE,...]` | FLAGS | List of SSL flags used for establishing SSL connection to the database. |
+| `gcloud database-migration connection-profiles create postgresql` | `--alloydb-cluster=ALLOYDB_CLUSTER` | FLAGS | If the destination is an AlloyDB cluster, use this field to provide the AlloyDB cluster ID. |
+| `gcloud database-migration connection-profiles create postgresql` | `--cloudsql-instance=CLOUDSQL_INSTANCE` | FLAGS | If the source or destination is a Cloud SQL database, then use this field to provide the respective Cloud SQL instance ID. |
+| `gcloud database-migration connection-profiles create postgresql` | `--database=DATABASE` | FLAGS | The name of the specific database within the host. |
+| `gcloud database-migration connection-profiles create postgresql` | `--host=HOST` | FLAGS | IP or hostname of the database. |
+| `gcloud database-migration connection-profiles create postgresql` | `--port=PORT` | FLAGS | Network port of the database. |
+| `gcloud database-migration connection-profiles create postgresql` | `--enable-iam-authentication` | FLAGS | Use IAM database authentication to connect to the database. |
+| `gcloud database-migration connection-profiles create postgresql` | `--username=USERNAME` | FLAGS | Username that Database Migration Service uses to connect to the database. |
+| `gcloud database-migration connection-profiles create postgresql` | `--password=PASSWORD` | FLAGS | Password for the user that Database Migration Service uses to connect to the database. |
+| `gcloud database-migration connection-profiles create postgresql` | `--prompt-for-password` | FLAGS | Prompt for the password used to connect to the database. |
+| `gcloud database-migration connection-profiles create postgresql` | `--ca-certificate=CA_CERTIFICATE` | FLAGS | x509 PEM-encoded certificate of the CA that signed the database server's certificate. |
+| `gcloud database-migration connection-profiles create postgresql` | `--ssl-type=SSL_TYPE` | FLAGS | The type of SSL configuration. |
+| `gcloud database-migration connection-profiles create postgresql` | `--client-certificate=CLIENT_CERTIFICATE` | FLAGS | x509 PEM-encoded certificate that will be used by the replica to authenticate against the database server. |
+| `gcloud database-migration connection-profiles create postgresql` | `--private-key=PRIVATE_KEY` | FLAGS | Unencrypted PKCS#1 or PKCS#8 PEM-encoded private key associated with the Client Certificate. |
+| `gcloud database-migration connection-profiles create postgresql` | `--private-connection=PRIVATE_CONNECTION` | FLAGS | ID of the private\_connection or fully qualified identifier for the private\_connection. |
+| `gcloud database-migration connection-profiles create postgresql` | `--psc-service-attachment=PSC_SERVICE_ATTACHMENT` | FLAGS | ID of the service\_attachment or fully qualified identifier for the service\_attachment. |
+| `gcloud database-migration connection-profiles create postgresql` | `--static-ip-connectivity` | FLAGS | use static ip connectivity |
+| `gcloud database-migration connection-profiles create postgresql` | `--forward-ssh-hostname=FORWARD_SSH_HOSTNAME` | FLAGS | Hostname for the SSH tunnel. |
+| `gcloud database-migration connection-profiles create postgresql` | `--forward-ssh-username=FORWARD_SSH_USERNAME` | FLAGS | Username for the SSH tunnel. |
+| `gcloud database-migration connection-profiles create postgresql` | `--forward-ssh-port=FORWARD_SSH_PORT` | FLAGS | Port for the SSH tunnel, default value is 22. Default: 22. |
+| `gcloud database-migration connection-profiles create postgresql` | `--forward-ssh-password=FORWARD_SSH_PASSWORD` | FLAGS | SSH password. |
+| `gcloud database-migration connection-profiles create postgresql` | `--forward-ssh-private-key=FORWARD_SSH_PRIVATE_KEY` | FLAGS | SSH private key.. |
+
 ## Notes
 
-- Corrected from the official docs (the help text above is verbatim): the `--ca-certificate`, `--client-certificate` and `--private-key` descriptions suggest `--ca-certificate=$(</path/to/certificate_file.pem)` (and the same form for the other two) without quotes; an unquoted command substitution is split on the PEM's spaces and newlines into several arguments. Quote it: `--ca-certificate="$(</path/to/certificate_file.pem)"`, `--client-certificate="$(</path/to/certificate_file.pem)"`, `--private-key="$(</path/to/private_key_file.pem)"`.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `alloydb` / `cloudsql` / `mysql` / `oracle` / `postgresql` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`CONNECTION_PROFILE_ID`, `PRIMARY_ID`), also in their descriptions.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the Oracle `create` example omits `--database-service`, which the SYNOPSIS and REQUIRED FLAGS list as required (gcloud 593.0.0: "argument --database-service: Must be specified"); the runnable form adds `--database-service=DATABASE_SERVICE` (the Oracle database service name).
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (the help text above is verbatim): the `--ca-certificate`, `--client-certificate` and `--private-key` descriptions suggest `--ca-certificate=$(</path/to/certificate_file.pem)` (and the same form for the other two) without quotes; an unquoted command substitution is split on the PEM's spaces and newlines into several arguments. Quote it: `--ca-certificate="$(</path/to/certificate_file.pem)"`, `--client-certificate="$(</path/to/certificate_file.pem)"`, `--private-key="$(</path/to/private_key_file.pem)"`.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the Oracle `create` example omits `--database-service`, which the SYNOPSIS and REQUIRED FLAGS list as required (gcloud 593.0.0: "argument --database-service: Must be specified"); the runnable form adds `--database-service=DATABASE_SERVICE` (the Oracle database service name).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/database-migration/connection-profiles/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
