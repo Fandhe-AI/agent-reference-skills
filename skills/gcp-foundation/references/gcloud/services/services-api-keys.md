@@ -542,9 +542,9 @@ DESCRIPTION
 EXAMPLES
     UnDelete an API Key (Key or key-string should be specified):
 
-    To undelete with key 1234, run:
+    To undelete with key KEY_ID, run:
 
-        $ gcloud services api-keys undelete 1234 \
+        $ gcloud services api-keys undelete KEY_ID \
             --project=PROJECT_ID \
             --location=LOCATION
 

@@ -160,7 +160,7 @@ EXAMPLES
     To delete a CapabilityConfig by its full resource name:
 
         $ gcloud resource-manager capability-configs delete \
-        organizations/123456789/capabilityConfigs/CAPABILITY_CONFIG_ID \
+        organizations/ORGANIZATION_ID/capabilityConfigs/CAPABILITY_CONFIG_ID \
         --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
@@ -262,7 +262,7 @@ EXAMPLES
     To describe a CapabilityConfig by its full resource name:
 
         $ gcloud resource-manager capability-configs describe \
-        organizations/123456789/capabilityConfigs/CAPABILITY_CONFIG_ID \
+        organizations/ORGANIZATION_ID/capabilityConfigs/CAPABILITY_CONFIG_ID \
         --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
@@ -457,7 +457,7 @@ EXAMPLES
 
         $ gcloud resource-manager capability-configs update CAPABILITY_CONFIG_ID \
         --organization=ORGANIZATION_ID \
-        --boundaries=organizations/123456789/boundaries/b1,organizations/123456789/boundaries/b2
+        --boundaries=organizations/ORGANIZATION_ID/boundaries/b1,organizations/ORGANIZATION_ID/boundaries/b2
 
     To clear all boundaries associated with a CapabilityConfig:
 
@@ -564,7 +564,7 @@ gcloud resource-manager capability-configs update CAPABILITY_CONFIG_ID \
 
 gcloud resource-manager capability-configs update CAPABILITY_CONFIG_ID \
     --organization=ORGANIZATION_ID \
-    --boundaries=organizations/123456789/boundaries/b1,organizations/123456789/boundaries/b2
+    --boundaries=organizations/ORGANIZATION_ID/boundaries/b1,organizations/ORGANIZATION_ID/boundaries/b2
 ```
 
 ### gcloud beta resource-manager capability-configs create

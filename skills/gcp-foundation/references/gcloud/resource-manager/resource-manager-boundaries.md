@@ -142,7 +142,7 @@ EXAMPLES
     To delete a boundary by full resource name, run:
 
         $ gcloud resource-manager boundaries delete \
-            organizations/123456789012/boundaries/BOUNDARY_ID \
+            organizations/ORGANIZATION_ID/boundaries/BOUNDARY_ID \
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
@@ -231,7 +231,7 @@ EXAMPLES
     To describe a boundary by full resource name, run:
 
         $ gcloud resource-manager boundaries describe \
-            organizations/123456789012/boundaries/BOUNDARY_ID \
+            organizations/ORGANIZATION_ID/boundaries/BOUNDARY_ID \
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
