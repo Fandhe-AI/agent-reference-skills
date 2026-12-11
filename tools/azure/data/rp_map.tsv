@@ -1,0 +1,175 @@
+namespace	service	link_path	rp_category
+Microsoft.AutonomousSystems	Autonomous Systems	https://www.microsoft.com/ai/autonomous-systems	AI and machine learning
+Microsoft.BotService	Azure Bot Service	/azure/bot-service	AI and machine learning
+Microsoft.CognitiveServices	Cognitive Services	/azure/ai-services	AI and machine learning
+Microsoft.EnterpriseKnowledgeGraph	Enterprise Knowledge Graph		AI and machine learning
+Microsoft.MachineLearningServices	Azure Machine Learning	/azure/machine-learning	AI and machine learning
+Microsoft.Search	Azure AI Search	/azure/search	AI and machine learning
+Microsoft.AnalysisServices	Azure Analysis Services	/azure/analysis-services	Analytics
+Microsoft.Databricks	Azure Databricks	/azure/azure-databricks	Analytics
+Microsoft.DataCatalog	Data Catalog	/azure/data-catalog	Analytics
+Microsoft.DataFactory	Data Factory	/azure/data-factory	Analytics
+Microsoft.DataLakeAnalytics	Data Lake Analytics	/azure/data-lake-analytics	Analytics
+Microsoft.DataLakeStore	Azure Data Lake Storage Gen2	/azure/storage/blobs/data-lake-storage-introduction	Analytics
+Microsoft.DataShare	Azure Data Share	/azure/data-share	Analytics
+Microsoft.HDInsight	HDInsight	/azure/hdinsight	Analytics
+Microsoft.Kusto	Azure Data Explorer	/azure/data-explorer	Analytics
+Microsoft.PowerBI	Power BI	/power-bi/power-bi-overview	Analytics
+Microsoft.PowerBIDedicated	Power BI Embedded	/azure/power-bi-embedded	Analytics
+Microsoft.ProjectBabylon	Azure Data Catalog	/azure/data-catalog/overview	Analytics
+Microsoft.Purview	Microsoft Purview	/purview/purview	Analytics
+Microsoft.StreamAnalytics	Azure Stream Analytics	/azure/stream-analytics	Analytics
+Microsoft.Synapse	Azure Synapse Analytics	/azure/sql-data-warehouse	Analytics
+Microsoft.Blockchain	Azure Blockchain Service	/azure/blockchain/workbench	Blockchain
+Microsoft.BlockchainTokens	Azure Blockchain Tokens	https://azure.microsoft.com/services/blockchain-tokens/	Blockchain
+Microsoft.AppPlatform	Azure Spring Apps	/azure/spring-apps/basic-standard/overview	Compute
+Microsoft.AVS	Azure VMware Solution	/azure/azure-vmware	Compute
+Microsoft.Batch	Batch	/azure/batch	Compute
+Microsoft.ClassicCompute	Classic deployment model virtual machine		Compute
+Microsoft.Compute	Virtual Machines	/azure/virtual-machines	Compute
+Microsoft.DesktopVirtualization	Azure Virtual Desktop	/azure/virtual-desktop	Compute
+Microsoft.DevTestLab	Azure Lab Services	/azure/lab-services	Compute
+Microsoft.HanaOnAzure	SAP HANA on Azure Large Instances	/azure/virtual-machines/workloads/sap/hana-overview-architecture	Compute
+Microsoft.LabServices	Azure Lab Services	/azure/lab-services	Compute
+Microsoft.Maintenance	Azure Maintenance	/azure/virtual-machines/maintenance-configurations	Compute
+Microsoft.Microservices4Spring	Azure Spring Apps	/azure/spring-apps/basic-standard/overview	Compute
+Microsoft.Quantum	Azure Quantum	https://azure.microsoft.com/services/quantum/	Compute
+Microsoft.SerialConsole - registered by default	Azure Serial Console for Windows	/troubleshoot/azure/virtual-machines/serial-console-windows	Compute
+Microsoft.ServiceFabric	Service Fabric	/azure/service-fabric	Compute
+Microsoft.VirtualMachineImages	Azure Image Builder	/azure/virtual-machines/image-builder-overview	Compute
+Microsoft.VMware	Azure VMware Solution	/azure/azure-vmware	Compute
+Microsoft.VMwareCloudSimple	Azure VMware Solution by CloudSimple	/azure/vmware-cloudsimple	Compute
+Microsoft.App	Azure Container Apps	/azure/container-apps	Container
+Microsoft.ContainerInstance	Container Instances	/azure/container-instances	Container
+Microsoft.ContainerRegistry	Container Registry	/azure/container-registry	Container
+Microsoft.ContainerService	Azure Kubernetes Service (AKS)	/azure/aks	Container
+Microsoft.RedHatOpenShift	Azure Red Hat OpenShift	/azure/virtual-machines/linux/openshift-get-started	Container
+Microsoft.Addons	core		Core
+Microsoft.AzureStack	core		Core
+Microsoft.Capacity	core		Core
+Microsoft.Commerce - registered by default	core		Core
+Microsoft.Marketplace	core		Core
+Microsoft.MarketplaceApps	core		Core
+Microsoft.MarketplaceOrdering - registered by default	core		Core
+Microsoft.SaaS	core		Core
+Microsoft.Services	core		Core
+Microsoft.Subscription	core		Core
+microsoft.support - registered by default	core		Core
+Microsoft.Cache	Azure Managed Redis	/azure/redis	Database
+Microsoft.DBforMariaDB	Azure Database for MariaDB	/azure/mariadb	Database
+Microsoft.DBforMySQL	AzureÂ Database for MySQL	/azure/mysql	Database
+Microsoft.DBforPostgreSQL	Azure Database for PostgreSQL	/azure/postgresql	Database
+Microsoft.DocumentDB	Azure Cosmos DB	/azure/cosmos-db	Database
+Microsoft.Sql	Azure SQL Database	/azure/azure-sql/database/index	Database
+Microsoft.SqlVirtualMachine	SQL Server on Azure Virtual Machines	/azure/azure-sql/virtual-machines/windows/sql-server-on-azure-vm-iaas-what-is-overview	Database
+Microsoft.AzureData	SQL Server enabled by Azure Arc	/sql/sql-server/azure-arc/overview	Database
+Microsoft.AppConfiguration	Azure App Configuration	/azure/azure-app-configuration	Developer tools
+Microsoft.DevCenter	Microsoft Dev Box	/azure/dev-box	Developer tools
+Microsoft.DevSpaces	Azure Dev Spaces	/previous-versions/azure/dev-spaces	Developer tools
+Microsoft.LoadTestService	Azure Load Testing	/azure/load-testing	Developer tools
+Microsoft.Notebooks	Azure Notebooks	https://notebooks.azure.com/help/introduction	Developer tools
+microsoft.visualstudio	Azure DevOps	/azure/devops	DevOps
+Microsoft.VSOnline	Azure DevOps	/azure/devops	DevOps
+Microsoft.DevOpsInfrastructure	Managed DevOps Pools	/azure/devops/managed-devops-pools	DevOps
+Microsoft.AzureArcData	Azure Arc-enabled data services	/azure/azure-arc/data/overview	Hybrid
+Microsoft.AzureStackHCI	Azure Local	/azure-stack/hci/overview	Hybrid
+Microsoft.HybridCompute	Azure Arc-enabled servers	/azure/azure-arc/servers	Hybrid
+Microsoft.Kubernetes	Azure Arc-enabled Kubernetes	/azure/azure-arc/kubernetes	Hybrid
+Microsoft.KubernetesConfiguration	Azure Arc-enabled Kubernetes	/azure/azure-arc/kubernetes	Hybrid
+Microsoft.Edge	Azure Arc site manager	/azure/azure-arc/site-manager	Hybrid
+Microsoft.AAD	Microsoft Entra Domain Services	/azure/active-directory-domain-services	Identity
+Microsoft.ADHybridHealthService - registered by default	Microsoft Entra ID	/azure/active-directory	Identity
+Microsoft.AzureActiveDirectory	Microsoft Entra ID B2C	/azure/active-directory-b2c	Identity
+Microsoft.ManagedIdentity	Managed identities for Azure resources	/azure/active-directory/managed-identities-azure-resources	Identity
+Microsoft.Token	Token		Identity
+Microsoft.ApiManagement	API Management	/azure/api-management	Integration
+Microsoft.Communication	Azure Communication Services	/azure/communication-services/overview	Integration
+Microsoft.EventGrid	Event Grid	/azure/event-grid	Integration
+Microsoft.EventHub	Event Hubs	/azure/event-hubs	Integration
+Microsoft.HealthcareApis (Azure API for FHIR)	Azure API for FHIR	/azure/healthcare-apis/azure-api-for-fhir	Integration
+Microsoft.HealthcareApis (Healthcare APIs)	Healthcare APIs	/azure/healthcare-apis	Integration
+Microsoft.Logic	Logic Apps	/azure/logic-apps	Integration
+Microsoft.NotificationHubs	Notification Hubs	/azure/notification-hubs	Integration
+Microsoft.PowerPlatform	Power Platform	/power-platform	Integration
+Microsoft.Relay	Azure Relay	/azure/azure-relay/relay-what-is-it	Integration
+Microsoft.ServiceBus	Service Bus	/azure/service-bus	Integration
+Microsoft.IoTOperations	Azure IoT Operations	/azure/iot-operations	IoT
+Microsoft.DeviceRegistry	Azure Device Registry	/azure/iot-operations/overview-iot-operations	IoT
+Microsoft.Devices	Azure IoT Hub	/azure/iot-hub	IoT
+Microsoft.DeviceUpdate	Device Update for IoT Hub	/azure/iot-hub-device-update	IoT
+Microsoft.DigitalTwins	Azure Digital Twins	/azure/digital-twins/overview	IoT
+Microsoft.IoTSpaces	Azure Digital Twins	/azure/digital-twins	IoT
+Microsoft.IoTCentral	Azure IoT Central	/azure/iot-central	IoT
+Microsoft.WindowsIoT	Windows 10 IoT Core Services	/windows-hardware/manufacture/iot/iotcoreservicesoverview	IoT
+Microsoft.Advisor	Azure Advisor	/azure/advisor/advisor-overview	Management
+Microsoft.Authorization - registered by default	Azure Resource Manager	/azure/azure-resource-manager	Management
+Microsoft.Automation	Automation	/azure/automation	Management
+Microsoft.Billing - registered by default	Cost Management and Billing	/azure/cost-management-billing	Management
+Microsoft.Blueprint	Azure Blueprints	/azure/governance/blueprints	Management
+Microsoft.ChangeSafety - registered by default	Safety checks that help Microsoft reduce risk and improve reliability in Microsoft service deployment		Management
+Microsoft.ClassicSubscription - registered by default	Classic deployment model		Management
+Microsoft.Consumption - registered by default	Cost Management	/azure/cost-management-billing	Management
+Microsoft.CostManagement - registered by default	Cost Management	/azure/cost-management-billing	Management
+Microsoft.CostManagementExports	Cost Management	/azure/cost-management-billing	Management
+Microsoft.CustomProviders	Azure Custom Providers	/azure/azure-resource-manager/custom-providers/overview	Management
+Microsoft.DynamicsLcs	Lifecycle Services	https://lcs.dynamics.com/Logon/Index	Management
+Microsoft.Features - registered by default	Azure Resource Manager	/azure/azure-resource-manager	Management
+Microsoft.GuestConfiguration	Azure Policy	/azure/governance/policy	Management
+Microsoft.ManagedServices	Azure Lighthouse	/azure/lighthouse/overview	Management
+Microsoft.Management	Management Groups	/azure/governance/management-groups	Management
+Microsoft.PolicyInsights	Azure Policy	/azure/governance/policy	Management
+Microsoft.Portal - registered by default	Azure portal	/azure/azure-portal/azure-portal-overview	Management
+Microsoft.RecoveryServices	Azure Site Recovery	/azure/site-recovery	Management
+Microsoft.ResourceGraph - registered by default	Azure Resource Graph	/azure/governance/resource-graph	Management
+Microsoft.ResourceHealth	Azure Service Health	/azure/service-health/overview	Management
+Microsoft.ResourceNotification - registered by default	Azure Resource Notifications	/azure/event-grid/event-schema-resource-notifications	Management
+Microsoft.Resources - registered by default	Azure Resource Manager	/azure/azure-resource-manager	Management
+Microsoft.Scheduler	Scheduler	/azure/scheduler	Management
+Microsoft.SoftwarePlan	License		Management
+Microsoft.Solutions	Azure Managed Applications	/azure/azure-resource-manager/managed-applications	Management
+Microsoft.ClassicInfrastructureMigrate	Classic deployment model migration		Migration
+Microsoft.DataBox	Azure Data Box	/azure/databox	Migration
+Microsoft.DataBoxEdge	Azure Stack Edge	/azure/databox-online/azure-stack-edge-overview	Migration
+Microsoft.DataMigration	Azure Database Migration Service	/azure/dms	Migration
+Microsoft.OffAzure	Azure Catalyst	/azure/migrate/migrate-services-overview	Migration
+Microsoft.Migrate	Azure Catalyst	/azure/migrate/migrate-services-overview	Migration
+Microsoft.AlertsManagement	Azure Monitor	/azure/azure-monitor	Monitoring
+Microsoft.ChangeAnalysis	Azure Monitor	/azure/azure-monitor	Monitoring
+Microsoft.Insights	Azure Monitor	/azure/azure-monitor	Monitoring
+Microsoft.Intune	Azure Monitor	/azure/azure-monitor	Monitoring
+Microsoft.Monitor	Azure Monitor	/azure/azure-monitor	Monitoring
+Microsoft.OperationalInsights	Azure Monitor	/azure/azure-monitor	Monitoring
+Microsoft.OperationsManagement	Azure Monitor	/azure/azure-monitor	Monitoring
+Microsoft.WorkloadMonitor	Azure Monitor	/azure/azure-monitor	Monitoring
+Microsoft.Cdn	Content Delivery Network	/azure/cdn	Network
+Microsoft.ClassicNetwork	Classic deployment model virtual network		Network
+Microsoft.ManagedNetwork	Virtual networks managed by PaaS services		Network
+Microsoft.Network	Application Gateway	/azure/application-gateway	Network
+Microsoft.Peering	Azure Peering Service	/azure/peering-service	Network
+Microsoft.Attestation	Azure Attestation Service	/azure/attestation/overview	Security
+Microsoft.CustomerLockbox	Customer Lockbox for Microsoft Azure	/azure/security/fundamentals/customer-lockbox-overview	Security
+Microsoft.DataProtection	Data Protection		Security
+Microsoft.HardwareSecurityModules	Azure Dedicated HSM	/azure/dedicated-hsm	Security
+Microsoft.KeyVault	Key Vault	/azure/key-vault	Security
+Microsoft.Security	Security Center	/azure/security-center	Security
+Microsoft.SecurityInsights	Microsoft Sentinel	/azure/sentinel	Security
+Microsoft.WindowsDefenderATP	Microsoft Defender Advanced Threat Protection	/azure/security-center/security-center-wdatp	Security
+Microsoft.WindowsESU	Extended Security Updates		Security
+Microsoft.ClassicStorage	Classic deployment model storage		Storage
+Microsoft.ElasticSan	Elastic SAN	/azure/storage/elastic-san	Storage
+Microsoft.HybridData	StorSimple	/azure/storsimple	Storage
+Microsoft.ImportExport	Azure Import/Export	/azure/import-export/storage-import-export-service	Storage
+Microsoft.NetApp	Azure NetApp Files	/azure/azure-netapp-files	Storage
+Microsoft.ObjectStore	Object Store		Storage
+Microsoft.Storage	Storage	/azure/storage	Storage
+Microsoft.StorageCache	Azure HPC Cache	/azure/hpc-cache	Storage
+Microsoft.StorageSync	Storage	/azure/storage	Storage
+Microsoft.StorSimple	StorSimple	/azure/storsimple	Storage
+Microsoft.BingMaps	Bing Maps	/bingmaps	Web
+Microsoft.CertificateRegistration	App Service Certificates	/azure/app-service/configure-ssl-app-service-certificate	Web
+Microsoft.DomainRegistration	App Service	/azure/app-service	Web
+Microsoft.Maps	Azure Maps	/azure/azure-maps	Web
+Microsoft.SignalRService	Azure SignalR Service	/azure/azure-signalr	Web
+Microsoft.Web	App Service	/azure/app-service	Web
+Microsoft.HybridNetwork	Network Function Manager	/azure/network-function-manager	5G & Space
+Microsoft.MobileNetwork	Azure Private 5G Core	/azure/private-5g-core	5G & Space
