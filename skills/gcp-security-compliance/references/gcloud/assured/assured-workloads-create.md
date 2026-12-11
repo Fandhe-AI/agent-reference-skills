@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud assured workloads create
 
-Adapted (not in the official docs): in this help text, the `create` example replaces only the consumer project ID with the `CONSUMER_PROJECT_ID` placeholder, also in its description; the other fixed IDs (such as `123`, `billingAccounts/456`, `folders/789`) are left as in the official help; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONSUMER_PROJECT_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -71,7 +71,8 @@ EXAMPLES
             --labels=LabelKey1=LabelValue1,LabelKey2=LabelValue2 \
             --provisioned-resources-parent=folders/789 \
             --resource-settings=consumer-project-id=CONSUMER_PROJECT_ID \
-            --external-identifier=external-id
+            --external-identifier=external-id \
+            --project=PROJECT_ID
 
     The following example command creates a new Partner Assured Workloads, with
     the following properties:
@@ -102,7 +103,8 @@ EXAMPLES
             --labels=LabelKey1=LabelValue1,LabelKey2=LabelValue2 \
             --provisioned-resources-parent=folders/789 \
             --resource-settings=consumer-project-id=CONSUMER_PROJECT_ID \
-            --external-identifier=external-id
+            --external-identifier=external-id \
+            --project=PROJECT_ID
 
     The following example command creates a new Assured Workloads environment
     onboarding an existing project (V2):
@@ -117,7 +119,8 @@ EXAMPLES
         $ gcloud assured workloads create my-workload --organization=123 \
             --location=us-central1 --description="My Workload" \
             --target-project=projects/456 --framework=fedramp-moderate \
-            --cloud-control-configs-from-file=controls.yaml --version=v2
+            --cloud-control-configs-from-file=controls.yaml --version=v2 \
+            --project=PROJECT_ID
 
     The following example command creates a new Assured Workloads environment
     provisioning a new project with CMEK (V2):
@@ -134,7 +137,8 @@ EXAMPLES
         $ gcloud assured workloads create --organization=123 \
             --location=us-central1 --description="CMEK Workload" \
             --new-project-config=project_id=custom-id,billing_account=billingAccounts/456 --framework=il4 \
-            --cmek-key-ring=projects/kms-p/locations/us-central1/keyRings/r1 --cloud-control-configs-from-file=controls.yaml --version=v2
+            --cmek-key-ring=projects/kms-p/locations/us-central1/keyRings/r1 --cloud-control-configs-from-file=controls.yaml --version=v2 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      At most one of these can be specified:
@@ -409,7 +413,7 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name existing resources with fixed IDs. Assured Workloads commands take their target from the full resource name or from `--organization`, `--location` and the workload ID, not from `--project`, so the examples here do not add `--project`. Replace the placeholders and the fixed IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same organization, location and ID as the change. Only the consumer project ID in `--resource-settings=consumer-project-id=...` is written as a placeholder (`CONSUMER_PROJECT_ID`), also in its description; the organization, billing account, folder, project and key ring IDs (`123`, `billingAccounts/456`, `folders/789`, `projects/kms-p/...`) stay as fixed example values.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is), including the values of keys such as `name` and `network` in `--resource-settings=key=value,...` are written as placeholders (`CONSUMER_PROJECT_ID`), also in their descriptions.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Example error: the `--new-project-config` example passes `project_id=custom-id` ("provisioning a new project with ID custom-id"), but gcloud 593.0.0 rejects the key ("argument --new-project-config: valid keys are [billing_account, display_name, parent]; received: project_id"); the flag description ("JSON/YAML specification for provisioning a new project (V2).") does not list the keys.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.

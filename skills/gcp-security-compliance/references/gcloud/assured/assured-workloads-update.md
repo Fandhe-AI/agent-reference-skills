@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud assured workloads update
 
-Adapted (not in the official docs): in this help text, the `update` example names the existing resources with placeholders (`FRAMEWORK_MAJOR_REVISION_ID`, `ORGANIZATION_ID`, `WORKLOAD_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`FRAMEWORK_MAJOR_REVISION_ID`, `ORGANIZATION_ID`, `WORKLOAD_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -35,23 +35,26 @@ EXAMPLES
     resource name:
 
         $ gcloud assured workloads update \
-            organizations/ORGANIZATION_ID/locations/us-central1/workloads/WORKLOAD_ID \
+            organizations/123/locations/us-central1/workloads/456 \
             --display-name=Test-Workload-2 --labels=dept=sec,env=prod \
-            --etag=789
+            --etag=789 \
+            --project=PROJECT_ID
 
     To update a V1 Assured Workload using discrete resource flags:
 
         $ gcloud assured workloads update WORKLOAD_ID --organization=ORGANIZATION_ID \
-            --location=us-central1 --display-name=Test-Workload-2 --etag=789
+            --location=us-central1 --display-name=Test-Workload-2 --etag=789 \
+            --project=PROJECT_ID
 
     To update the major revision and cloud control configurations of a V2
     Assured Workload using a full resource name:
 
         $ gcloud assured workloads update \
-            organizations/ORGANIZATION_ID/locations/us-central1/workloads/WORKLOAD_ID \
+            organizations/123/locations/us-central1/workloads/456 \
             --framework-major-revision=FRAMEWORK_MAJOR_REVISION_ID \
             --cloud-control-configs-from-file=/path/to/controls.yaml \
-            --version=v2
+            --version=v2 \
+            --project=PROJECT_ID
 
     To update the major revision and cloud control configurations of a V2
     Assured Workload using discrete resource flags:
@@ -59,7 +62,8 @@ EXAMPLES
         $ gcloud assured workloads update WORKLOAD_ID --organization=ORGANIZATION_ID \
             --location=us-central1 --framework-major-revision=FRAMEWORK_MAJOR_REVISION_ID \
             --cloud-control-configs-from-file=/path/to/controls.yaml \
-            --version=v2
+            --version=v2 \
+            --project=PROJECT_ID
 
     To update cloud control configurations from a file for a V2 Assured
     Workload:
@@ -67,14 +71,16 @@ EXAMPLES
         $ gcloud assured workloads update WORKLOAD_ID --organization=ORGANIZATION_ID \
             --location=us-central1 \
             --cloud-control-configs-from-file=/path/to/controls.yaml \
-            --version=v2
+            --version=v2 \
+            --project=PROJECT_ID
 
     To update a V2 Assured Workload asynchronously:
 
         $ gcloud assured workloads update WORKLOAD_ID --organization=ORGANIZATION_ID \
             --location=us-central1 --framework-major-revision=FRAMEWORK_MAJOR_REVISION_ID \
             --cloud-control-configs-from-file=/path/to/controls.yaml \
-            --async --version=v2
+            --async --version=v2 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Workload resource - The Assured Workloads environment resource to update.
@@ -221,7 +227,7 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name existing resources with fixed IDs. Assured Workloads commands take their target from the full resource name or from `--organization`, `--location` and the workload ID, not from `--project`, so the examples here do not add `--project`. Replace the placeholders in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same organization, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`FRAMEWORK_MAJOR_REVISION_ID`, `ORGANIZATION_ID`, `WORKLOAD_ID`), also in their descriptions.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`FRAMEWORK_MAJOR_REVISION_ID`, `ORGANIZATION_ID`, `WORKLOAD_ID`), also in their descriptions.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
