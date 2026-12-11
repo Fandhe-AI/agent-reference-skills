@@ -1,7 +1,7 @@
 ---
 name: aws-cognito
 description: >
-  AWS (Amazon Web Services) の Amazon Cognito の operation・データ型・エラー型・IAM アクション。cognito-identity-provider(user pools: AdminInitiateAuth・AdminCreateUser・ConfirmSignUp・CreateUserPool・SignUp、型UserPoolType・UserPoolClientType・UserType・AuthenticationResultType・ChallengeNameType・NotAuthorizedException)・cognito-identity(identity pools: GetId・GetCredentialsForIdentity)・cognito-sync・SAML・OIDC・外部 IdP
+  AWS (Amazon Web Services) の Amazon Cognito の operation・データ型・エラー型・IAM アクション。cognito-identity-provider(user pools: AdminInitiateAuth・AdminCreateUser・ConfirmSignUp・CreateUserPool・SignUp、型UserPoolType・UserPoolClientType・UserType・AuthenticationResultType・ChallengeNameType・NotAuthorizedException)・cognito-identity(identity pools: GetId・GetCredentialsForIdentity)・cognito-sync・SAML・OIDC・外部 IdP・JWT トークン
 user-invocable: false
 ---
 
@@ -12,7 +12,7 @@ AWS (Amazon Web Services) の Amazon Cognito 系スキル。**現時点で収録
 - 収録済み: `cognito-identity-provider` の全 operation（`operations-1.md`〜`operations-4.md`）とデータ型・エラー型（`shapes-1.md`・`shapes-2.md`）。各 operation に HTTP の要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある
 - 収録済み: `cognito-identity`（identity pools / Federated Identities）と `cognito-sync` の全 operation とデータ型（各 `operations-1.md`・`shapes-1.md`）
 - 収録済み: IAM アクション（`references/iam-actions/` の `cognito-idp.md`・`cognito-identity.md`・`cognito-sync.md`）
-- 収録済み: Developer Guide の手書きガイド（概要、Getting started、設計、サインイン画面、認証、認証の詳細設定と実装〔app client・認証フロー・外部 IdP（social・SAML・OIDC）・属性マッピング〕、サインイン後のリソースアクセス、feature plan）
+- 収録済み: Developer Guide の手書きガイド（概要、Getting started、設計、サインイン画面、認証、認証の詳細設定と実装〔app client・認証フロー・外部 IdP（social・SAML・OIDC）・属性マッピング〕、サインイン後のリソースアクセス、feature plan、user pool トークン〔ID・access・refresh、失効、JWT 検証、M2M スコープ、token exchange〕）
 - 未収録（今後追加）: Developer Guide の残りのカテゴリ
 
 参照本文は英語（Smithy モデル・Service Authorization Reference からの生成物、および Developer Guide の Markdown twin の転記）。
@@ -32,29 +32,14 @@ skills/aws-cognito/
     authentication/
     accessing-resources/
     user-pool-feature-plans/
+    user-pool-tokens/
     api/                          # 機械生成: api-models-aws の Smithy モデル
       README.md
-      cognito-identity-provider/
-        README.md                 # operation・データ型
-        operations-1.md           # operation（1〜4 の 4 分割）
-        operations-2.md
-        operations-3.md
-        operations-4.md
-        shapes-1.md               # データ型・エラー型（1〜2 の 2 分割）
-        shapes-2.md
-      cognito-identity/
-        README.md                 # identity pools
-        operations-1.md
-        shapes-1.md
-      cognito-sync/
-        README.md                 # Cognito Sync
-        operations-1.md
-        shapes-1.md
+      cognito-identity-provider/  # README.md + operations-1.md 〜 operations-4.md + shapes-1.md 〜 shapes-2.md
+      cognito-identity/           # README.md + operations-1.md + shapes-1.md
+      cognito-sync/               # README.md + operations-1.md + shapes-1.md
     iam-actions/                  # 機械生成: Service Authorization Reference
-      README.md
-      cognito-idp.md
-      cognito-identity.md
-      cognito-sync.md
+      README.md                   # + cognito-idp.md / cognito-identity.md / cognito-sync.md
 ```
 
 `samples/` と `scripts/` は本スキルに無い。
@@ -90,6 +75,7 @@ skills/aws-cognito/
 | user pool での認証の全体像（サインイン・フェデレーション・M2M・app client） | authenticating-users | [references/authenticating-users/README.md](references/authenticating-users/README.md) |
 | 認証の詳細設定と実装: app client（クライアントシークレット・Secrets Manager 管理・OAuth grant）、DCR・CIMD、`ExplicitAuthFlows`・`AuthFlow`（USER_AUTH・USER_SRP_AUTH・passwordless・passkey・custom auth）、step-up、公開 / IAM 認可モデル、外部 IdP の設定（social: Google・Apple・Facebook・Login with Amazon、SAML 2.0・OIDC）・属性マッピング・フェデレーションユーザーのリンク | authentication | [references/authentication/README.md](references/authentication/README.md) |
 | サインイン後のリソースアクセス: user pool トークンによる Verified Permissions・API Gateway 認可、identity pool で一時 AWS 認証情報を得る（logins map） | accessing-resources | [references/accessing-resources/README.md](references/accessing-resources/README.md) |
+| ID / access / refresh トークンの claims、トークンの失効（RevokeToken・/oauth2/revoke）、セッション管理、JWT 検証（aws-jwt-verify・JWKS）、トークンのキャッシュ、resource server とカスタムスコープ・GetClientToken、token exchange（GetDerivedToken） | user-pool-tokens | [references/user-pool-tokens/README.md](references/user-pool-tokens/README.md) |
 | feature plan（Lite / Essentials / Plus）の比較・選択（`UserPoolTier`）、プラン変更時に無効化する機能 | user-pool-feature-plans | [references/user-pool-feature-plans/README.md](references/user-pool-feature-plans/README.md) |
 | `cognito-idp:`・`cognito-identity:`・`cognito-sync:` の IAM アクション・リソース型・condition key と operation の対応 | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
 
