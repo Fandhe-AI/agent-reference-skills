@@ -77,7 +77,7 @@ Adapted (not in the official docs): minimal example built from the SYNOPSIS (the
 
 ```bash
 gcloud pubsub subscriptions modify-message-ack-deadline SUBSCRIPTION_ID \
-    --ack-deadline=1 \
+    --ack-deadline=ACK_DEADLINE \
     --ack-ids=ACK_ID \
     --project=PROJECT_ID
 ```
