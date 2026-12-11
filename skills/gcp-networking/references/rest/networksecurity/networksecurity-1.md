@@ -991,14 +991,6 @@ Base URL: `https://networksecurity.googleapis.com`. Methods are listed by `id`; 
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `InterceptEndpointGroup`
 
-### `networksecurity.projects.locations.interceptEndpointGroups.list`
-
-- Versions: v1, v1beta1
-- `GET https://networksecurity.googleapis.com/v1/{+parent}/interceptEndpointGroups`
-- Lists endpoint groups in a given project and location. See https://google.aip.dev/132.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `ListInterceptEndpointGroupsResponse`
-
 ### Example request
 
 Generated from the Discovery entry of `networksecurity.organizations.locations.addressGroups.get` (not in the official docs); replace the upper-case placeholders (path variables from the method's `flatPath`; URL-encode query values) and `ACCESS_TOKEN`. `ACCESS_TOKEN` is an OAuth 2.0 access token for a principal allowed to call the method; the Google Cloud client libraries (the gcp-client-libraries skill) obtain and send it:
@@ -1883,16 +1875,6 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Required. The name of the endpoint group to retrieve. Format: projects/{project}/locations/{location}/interceptEndpointGroups/{intercept_endpoint_group} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/interceptEndpointGroups/{interceptEndpointGroupsId}`. |
-
-### `networksecurity.projects.locations.interceptEndpointGroups.list` parameters
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent, which owns this collection of endpoint groups. Example: `projects/123456789/locations/global`. See https://google.aip.dev/132 for more details. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}`. |
-| `filter` | query | string | no | Optional. Filter expression. See https://google.aip.dev/160#filtering for more details. |
-| `orderBy` | query | string | no | Optional. Sort expression. See https://google.aip.dev/132#ordering for more details. |
-| `pageSize` | query | integer (int32) | no | Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. See https://google.aip.dev/158 for more details. |
-| `pageToken` | query | string | no | Optional. A page token, received from a previous `ListInterceptEndpointGroups` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListInterceptEndpointGroups` must match the call that provided the page token. See https://google.aip.dev/158 for more details. |
 
 ## Notes
 
