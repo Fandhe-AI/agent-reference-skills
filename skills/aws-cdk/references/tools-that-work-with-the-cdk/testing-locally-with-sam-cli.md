@@ -86,7 +86,7 @@ $ sam local invoke -t <./cdk.out/HelloCdkStack.template.json> <HelloNestedStack/
 - Mechanical change: the `+` list markers were written as `-`; the wording is unchanged.
 - The `<...>` in the usage lines are placeholders as published. The `javascript` fence mixes JavaScript and TypeScript syntax (for example `props?: cdk.StackProps`) and elides bodies with `...`; it is kept as published.
 - `sam local` runs the function in a local container, which needs a running Docker; container tooling is covered by `docker`, and AWS Lambda is an AWS service (not Cloudflare Workers, Vercel or Cloud Run functions).
-- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged The spaces just inside those code spans around the three `sam local` links were also removed.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged. The spaces just inside those code spans around the three `sam local` links were also removed.
 
 ## Related
 
