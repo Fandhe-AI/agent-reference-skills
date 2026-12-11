@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud design-center spaces application-templates components update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`APPLICATION_TEMPLATE_ID`, `COMPONENT_ID`, `SPACE_ID`, `VALUE`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud design-center spaces application-templates components update -
@@ -59,38 +61,37 @@ DESCRIPTION
 
 EXAMPLES
     To update the display name to My New Component Name in the component
-    my-component in application template my-app-template, space my-space,
-    project my-project and location us-central1, run:
+    COMPONENT_ID in application template APPLICATION_TEMPLATE_ID, space SPACE_ID,
+    project PROJECT_ID and location us-central1, run:
 
         $ gcloud design-center spaces application-templates components \
-            update my-component --application-template=my-app-template \
-            --space=my-space --project=my-project --location=us-central1 \
+            update COMPONENT_ID --application-template=APPLICATION_TEMPLATE_ID \
+            --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
             --display-name="My New Component Name"
 
     Or run:
 
         $ gcloud design-center spaces application-templates components \
             update \
-            projects/my-project/locations/us-central1/spaces/my-space/\
-        applicationTemplates/my-app-template/components/my-component \
+            projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/applicationTemplates/APPLICATION_TEMPLATE_ID/components/COMPONENT_ID \
             --display-name="My New Component Name"
 
     To update the parameters with new key-value pairs of project_id:new-project
-    and service_name:new-service for the component my-component in application
-    template my-app-template, space my-space, project my-project and location
+    and service_name:new-service for the component COMPONENT_ID in application
+    template APPLICATION_TEMPLATE_ID, space SPACE_ID, project PROJECT_ID and location
     us-central1, run the following shorthand example:
 
         $ gcloud design-center spaces application-templates components \
-            update my-component --application-template=my-app-template \
-            --space=my-space --project=my-project --location=us-central1 \
+            update COMPONENT_ID --application-template=APPLICATION_TEMPLATE_ID \
+            --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
             --parameters=key=project_id,value=new-project \
             --add-parameters=key=service_name,value=new-service
 
     Or run the following JSON example:
 
         $ gcloud design-center spaces application-templates components \
-            update my-component --application-template=my-app-template \
-            --space=my-space --project=my-project --location=us-central1 \
+            update COMPONENT_ID --application-template=APPLICATION_TEMPLATE_ID \
+            --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
             --parameters='[{"key": "project_id", "value": "new-project"},
          {"key": "service_name", "value": "new-service"}]'
 
@@ -98,26 +99,26 @@ EXAMPLES
     file example:
 
         $ gcloud design-center spaces application-templates components \
-            update my-component --application-template=my-app-template \
-            --space=my-space --project=my-project --location=us-central1 \
+            update COMPONENT_ID --application-template=APPLICATION_TEMPLATE_ID \
+            --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
             --parameters=my-parameters.yaml
 
     To add new parameters key-value pair of project_id:new-project and
-    service_name:new-service to the component my-component in application
-    template my-app-template, space my-space, project my-project and location
+    service_name:new-service to the component COMPONENT_ID in application
+    template APPLICATION_TEMPLATE_ID, space SPACE_ID, project PROJECT_ID and location
     us-central1, run the following shorthand example:
 
         $ gcloud design-center spaces application-templates components \
-            update my-component --application-template=my-app-template \
-            --space=my-space --project=my-project --location=us-central1 \
+            update COMPONENT_ID --application-template=APPLICATION_TEMPLATE_ID \
+            --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
             --add-parameters=key=project_id,value=new-project \
             --add-parameters=key=service_name,value=new-service
 
     Or run the following JSON example:
 
         $ gcloud design-center spaces application-templates components \
-            update my-component --application-template=my-app-template \
-            --space=my-space --project=my-project --location=us-central1 \
+            update COMPONENT_ID --application-template=APPLICATION_TEMPLATE_ID \
+            --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
             --add-parameters='[{"key": "project_id", "value":
          "new-project"}, {"key": "service_name", "value": "new-service"}]'
 
@@ -125,62 +126,61 @@ EXAMPLES
     file example:
 
         $ gcloud design-center spaces application-templates components \
-            update my-component --application-template=my-app-template \
-            --space=my-space --project=my-project --location=us-central1 \
+            update COMPONENT_ID --application-template=APPLICATION_TEMPLATE_ID \
+            --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
             --add-parameters=my-parameters.yaml
 
-    To clear all parameters from the component my-component in application
-    template my-app-template, space my-space, project my-project and location
+    To clear all parameters from the component COMPONENT_ID in application
+    template APPLICATION_TEMPLATE_ID, space SPACE_ID, project PROJECT_ID and location
     us-central1, run:
 
         $ gcloud design-center spaces application-templates components \
-            update my-component --application-template=my-app-template \
-            --space=my-space --project=my-project --location=us-central1 \
+            update COMPONENT_ID --application-template=APPLICATION_TEMPLATE_ID \
+            --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
             --clear-parameters
 
     To remove an existing parameter key-value pair of project_id:new-project
-    from the component my-component in application template my-app-template,
-    space my-space, project my-project and location us-central1, run:
+    from the component COMPONENT_ID in application template APPLICATION_TEMPLATE_ID,
+    space SPACE_ID, project PROJECT_ID and location us-central1, run:
 
         $ gcloud design-center spaces application-templates components \
-            update my-component --application-template=my-app-template \
-            --space=my-space --project=my-project --location=us-central1 \
-            --remove-parameters=key=project_id,value=my-project
+            update COMPONENT_ID --application-template=APPLICATION_TEMPLATE_ID \
+            --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
+            --remove-parameters=key=project_id,value=VALUE
 
-    To update the component my-component in application template
-    my-app-template, space my-space, project my-project and location
+    To update the component COMPONENT_ID in application template
+    APPLICATION_TEMPLATE_ID, space SPACE_ID, project PROJECT_ID and location
     us-central1 to be exported as a separate root module, run:
 
         $ gcloud design-center spaces application-templates components \
-            update my-component --application-template=my-app-template \
-            --space=my-space --project=my-project --location=us-central1 \
+            update COMPONENT_ID --application-template=APPLICATION_TEMPLATE_ID \
+            --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
             --use-as-root-module
 
-    To update the component my-component in application template
-    my-app-template, space my-space, project my-project and location
+    To update the component COMPONENT_ID in application template
+    APPLICATION_TEMPLATE_ID, space SPACE_ID, project PROJECT_ID and location
     us-central1 to not be exported as a separate root module, run:
 
         $ gcloud design-center spaces application-templates components \
-            update my-component --application-template=my-app-template \
-            --space=my-space --project=my-project --location=us-central1 \
+            update COMPONENT_ID --application-template=APPLICATION_TEMPLATE_ID \
+            --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
             --no-use-as-root-module
 
     To update the input variable aliases with new key-value pair of
-    variable=db_password,alias=database_password for the component my-component
-    in application template my-app-template, space my-space, project my-project
+    variable=db_password,alias=database_password for the component COMPONENT_ID
+    in application template APPLICATION_TEMPLATE_ID, space SPACE_ID, project PROJECT_ID
     and location us-central1, run the following shorthand example:
 
         $ gcloud design-center spaces application-templates components \
-            update my-component --application-template=my-app-template \
-            --space=my-space --project=my-project --location=us-central1 \
-            --input-variable-aliases=variable=db_password,\
-        alias=database_password
+            update COMPONENT_ID --application-template=APPLICATION_TEMPLATE_ID \
+            --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
+            --input-variable-aliases=variable=db_password,alias=database_password
 
     Or run the following JSON example:
 
         $ gcloud design-center spaces application-templates components \
-            update my-component --application-template=my-app-template \
-            --space=my-space --project=my-project --location=us-central1 \
+            update COMPONENT_ID --application-template=APPLICATION_TEMPLATE_ID \
+            --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
             --input-variable-aliases='[{"variable": "db_password", "alias":
          "database_password"}]'
 
@@ -188,40 +188,38 @@ EXAMPLES
     following file example:
 
         $ gcloud design-center spaces application-templates components \
-            update my-component --application-template=my-app-template \
-            --space=my-space --project=my-project --location=us-central1 \
+            update COMPONENT_ID --application-template=APPLICATION_TEMPLATE_ID \
+            --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
             --input-variable-aliases=my-aliases.yaml
 
     To add a new input variable alias of
-    variable=db_password,alias=database_password to the component my-component
-    in application template my-app-template, space my-space, project my-project
+    variable=db_password,alias=database_password to the component COMPONENT_ID
+    in application template APPLICATION_TEMPLATE_ID, space SPACE_ID, project PROJECT_ID
     and location us-central1, run the following shorthand example:
 
         $ gcloud design-center spaces application-templates components \
-            update my-component --application-template=my-app-template \
-            --space=my-space --project=my-project --location=us-central1 \
-            --add-input-variable-aliases=variable=db_password,\
-        alias=database_password
+            update COMPONENT_ID --application-template=APPLICATION_TEMPLATE_ID \
+            --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
+            --add-input-variable-aliases=variable=db_password,alias=database_password
 
-    To clear all input variable aliases from the component my-component in
-    application template my-app-template, space my-space, project my-project
+    To clear all input variable aliases from the component COMPONENT_ID in
+    application template APPLICATION_TEMPLATE_ID, space SPACE_ID, project PROJECT_ID
     and location us-central1, run:
 
         $ gcloud design-center spaces application-templates components \
-            update my-component --application-template=my-app-template \
-            --space=my-space --project=my-project --location=us-central1 \
+            update COMPONENT_ID --application-template=APPLICATION_TEMPLATE_ID \
+            --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
             --clear-input-variable-aliases
 
     To remove an existing input variable alias of
     variable=db_password,alias=database_password from the component
-    my-component in application template my-app-template, space my-space,
-    project my-project and location us-central1, run:
+    COMPONENT_ID in application template APPLICATION_TEMPLATE_ID, space SPACE_ID,
+    project PROJECT_ID and location us-central1, run:
 
         $ gcloud design-center spaces application-templates components \
-            update my-component --application-template=my-app-template \
-            --space=my-space --project=my-project --location=us-central1 \
-            --remove-input-variable-aliases=variable=db_password,\
-        alias=database_password
+            update COMPONENT_ID --application-template=APPLICATION_TEMPLATE_ID \
+            --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
+            --remove-input-variable-aliases=variable=db_password,alias=database_password
 
 POSITIONAL ARGUMENTS
      Component resource - Identifier. The component name. The arguments in this
@@ -823,56 +821,56 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined and the corrections listed in Notes are applied.
 
 ```bash
-gcloud design-center spaces application-templates components update projects/my-project/locations/us-central1/spaces/my-space/applicationTemplates/my-app-template/components/my-component \
+gcloud design-center spaces application-templates components update projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/applicationTemplates/APPLICATION_TEMPLATE_ID/components/COMPONENT_ID \
     --display-name="My New Component Name"
 
-gcloud design-center spaces application-templates components update my-component \
-    --application-template=my-app-template \
-    --space=my-space \
-    --project=my-project \
+gcloud design-center spaces application-templates components update COMPONENT_ID \
+    --application-template=APPLICATION_TEMPLATE_ID \
+    --space=SPACE_ID \
+    --project=PROJECT_ID \
     --location=us-central1 \
     --parameters=key=project_id,value=new-project \
     --parameters=key=service_name,value=new-service
 
-gcloud design-center spaces application-templates components update my-component \
-    --application-template=my-app-template \
-    --space=my-space \
-    --project=my-project \
+gcloud design-center spaces application-templates components update COMPONENT_ID \
+    --application-template=APPLICATION_TEMPLATE_ID \
+    --space=SPACE_ID \
+    --project=PROJECT_ID \
     --location=us-central1 \
     --parameters='[{"key": "project_id", "value": "new-project"}, {"key": "service_name", "value": "new-service"}]'
 
-gcloud design-center spaces application-templates components update my-component \
-    --application-template=my-app-template \
-    --space=my-space \
-    --project=my-project \
+gcloud design-center spaces application-templates components update COMPONENT_ID \
+    --application-template=APPLICATION_TEMPLATE_ID \
+    --space=SPACE_ID \
+    --project=PROJECT_ID \
     --location=us-central1 \
     --add-parameters='[{"key": "project_id", "value": "new-project"}, {"key": "service_name", "value": "new-service"}]'
 
-gcloud design-center spaces application-templates components update my-component \
-    --application-template=my-app-template \
-    --space=my-space \
-    --project=my-project \
+gcloud design-center spaces application-templates components update COMPONENT_ID \
+    --application-template=APPLICATION_TEMPLATE_ID \
+    --space=SPACE_ID \
+    --project=PROJECT_ID \
     --location=us-central1 \
     --input-variable-aliases=variable=db_password,alias=database_password
 
-gcloud design-center spaces application-templates components update my-component \
-    --application-template=my-app-template \
-    --space=my-space \
-    --project=my-project \
+gcloud design-center spaces application-templates components update COMPONENT_ID \
+    --application-template=APPLICATION_TEMPLATE_ID \
+    --space=SPACE_ID \
+    --project=PROJECT_ID \
     --location=us-central1 \
     --input-variable-aliases='[{"variable": "db_password", "alias": "database_password"}]'
 
-gcloud design-center spaces application-templates components update my-component \
-    --application-template=my-app-template \
-    --space=my-space \
-    --project=my-project \
+gcloud design-center spaces application-templates components update COMPONENT_ID \
+    --application-template=APPLICATION_TEMPLATE_ID \
+    --space=SPACE_ID \
+    --project=PROJECT_ID \
     --location=us-central1 \
     --add-input-variable-aliases=variable=db_password,alias=database_password
 
-gcloud design-center spaces application-templates components update my-component \
-    --application-template=my-app-template \
-    --space=my-space \
-    --project=my-project \
+gcloud design-center spaces application-templates components update COMPONENT_ID \
+    --application-template=APPLICATION_TEMPLATE_ID \
+    --space=SPACE_ID \
+    --project=PROJECT_ID \
     --location=us-central1 \
     --remove-input-variable-aliases=variable=db_password,alias=database_password
 ```
@@ -924,13 +922,57 @@ SYNOPSIS
           | --remove-parameters=[key=KEY],[value=VALUE]] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud design-center spaces application-templates components update` | `COMPONENT` | POSITIONAL ARGUMENTS | ID of the component or fully qualified identifier for the component. |
+| `gcloud design-center spaces application-templates components update` | `--application-template=APPLICATION_TEMPLATE` | POSITIONAL ARGUMENTS | The applicationTemplate id of the component resource. |
+| `gcloud design-center spaces application-templates components update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the component resource. |
+| `gcloud design-center spaces application-templates components update` | `--space=SPACE` | POSITIONAL ARGUMENTS | The space id of the component resource. |
+| `gcloud design-center spaces application-templates components update` | `--display-name=DISPLAY_NAME` | FLAGS | The component display name. |
+| `gcloud design-center spaces application-templates components update` | `--[no-]use-as-root-module` | FLAGS | Whether the component is exported as a separate terraform root module in a composite application template. |
+| `gcloud design-center spaces application-templates components update` | `--application-info-apphub-id=APPLICATION_INFO_APPHUB_ID` | FLAGS | The application ID of the apphub application. |
+| `gcloud design-center spaces application-templates components update` | `--application-info-deployment-region=APPLICATION_INFO_DEPLOYMENT_REGION` | FLAGS | Deployment region for the component. |
+| `gcloud design-center spaces application-templates components update` | `--application-info-display-name=APPLICATION_INFO_DISPLAY_NAME` | FLAGS | Display name for the application. |
+| `gcloud design-center spaces application-templates components update` | `--clear-application-info` | FLAGS | Set component.applicationInfo back to default value. |
+| `gcloud design-center spaces application-templates components update` | `--scope-type=SCOPE_TYPE` | FLAGS | Scope Type. |
+| `gcloud design-center spaces application-templates components update` | `--attributes-business-owners=[channel=CHANNEL],[displayName=DISPLAYNAME],[email=EMAIL]` | FLAGS | Set attributes\_business\_owners to new value. |
+| `gcloud design-center spaces application-templates components update` | `--add-attributes-business-owners=[channel=CHANNEL],[displayName=DISPLAYNAME],[email=EMAIL]` | FLAGS | Add new value to attributes\_business\_owners list. |
+| `gcloud design-center spaces application-templates components update` | `--clear-attributes-business-owners` | FLAGS | Clear attributes\_business\_owners value and set to empty list. |
+| `gcloud design-center spaces application-templates components update` | `--remove-attributes-business-owners=[channel=CHANNEL],[displayName=DISPLAYNAME],[email=EMAIL]` | FLAGS | Remove existing value from attributes\_business\_owners list. |
+| `gcloud design-center spaces application-templates components update` | `--attributes-developer-owners=[channel=CHANNEL],[displayName=DISPLAYNAME],[email=EMAIL]` | FLAGS | Set attributes\_developer\_owners to new value. |
+| `gcloud design-center spaces application-templates components update` | `--add-attributes-developer-owners=[channel=CHANNEL],[displayName=DISPLAYNAME],[email=EMAIL]` | FLAGS | Add new value to attributes\_developer\_owners list. |
+| `gcloud design-center spaces application-templates components update` | `--clear-attributes-developer-owners` | FLAGS | Clear attributes\_developer\_owners value and set to empty list. |
+| `gcloud design-center spaces application-templates components update` | `--remove-attributes-developer-owners=[channel=CHANNEL],[displayName=DISPLAYNAME],[email=EMAIL]` | FLAGS | Remove existing value from attributes\_developer\_owners list. |
+| `gcloud design-center spaces application-templates components update` | `--attributes-operator-owners=[channel=CHANNEL],[displayName=DISPLAYNAME],[email=EMAIL]` | FLAGS | Set attributes\_operator\_owners to new value. |
+| `gcloud design-center spaces application-templates components update` | `--add-attributes-operator-owners=[channel=CHANNEL],[displayName=DISPLAYNAME],[email=EMAIL]` | FLAGS | Add new value to attributes\_operator\_owners list. |
+| `gcloud design-center spaces application-templates components update` | `--clear-attributes-operator-owners` | FLAGS | Clear attributes\_operator\_owners value and set to empty list. |
+| `gcloud design-center spaces application-templates components update` | `--remove-attributes-operator-owners=[channel=CHANNEL],[displayName=DISPLAYNAME],[email=EMAIL]` | FLAGS | Remove existing value from attributes\_operator\_owners list. |
+| `gcloud design-center spaces application-templates components update` | `--criticality-level=CRITICALITY_LEVEL` | FLAGS | Criticality level. |
+| `gcloud design-center spaces application-templates components update` | `--[no-]criticality-mission-critical` | FLAGS | Indicates mission-critical Application, Service, or Workload. |
+| `gcloud design-center spaces application-templates components update` | `--criticality-type=CRITICALITY_TYPE` | FLAGS | Criticality Type. |
+| `gcloud design-center spaces application-templates components update` | `--environment=ENVIRONMENT` | FLAGS | Environment name. |
+| `gcloud design-center spaces application-templates components update` | `--environment-type=ENVIRONMENT_TYPE` | FLAGS | Environment Type. |
+| `gcloud design-center spaces application-templates components update` | `--input-variable-aliases=[alias=ALIAS],[variable=VARIABLE]` | FLAGS | Set input\_variable\_aliases to new value. |
+| `gcloud design-center spaces application-templates components update` | `--add-input-variable-aliases=[alias=ALIAS],[variable=VARIABLE]` | FLAGS | Add new value to input\_variable\_aliases list. |
+| `gcloud design-center spaces application-templates components update` | `--clear-input-variable-aliases` | FLAGS | Clear input\_variable\_aliases value and set to empty list. |
+| `gcloud design-center spaces application-templates components update` | `--remove-input-variable-aliases=[alias=ALIAS],[variable=VARIABLE]` | FLAGS | Remove existing value from input\_variable\_aliases list. |
+| `gcloud design-center spaces application-templates components update` | `--parameters=[key=KEY],[value=VALUE]` | FLAGS | Set parameters to new value. |
+| `gcloud design-center spaces application-templates components update` | `--add-parameters=[key=KEY],[value=VALUE]` | FLAGS | Add new value to parameters list. |
+| `gcloud design-center spaces application-templates components update` | `--clear-parameters` | FLAGS | Clear parameters value and set to empty list. |
+| `gcloud design-center spaces application-templates components update` | `--remove-parameters=[key=KEY],[value=VALUE]` | FLAGS | Remove existing value from parameters list. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is), including the values of keys such as `name` and `network` in `--remove-parameters=key=value,...` are written as placeholders (`APPLICATION_TEMPLATE_ID`, `COMPONENT_ID`, `SPACE_ID`, `VALUE`), also in their descriptions.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Deprecated flags: the help text marks `--criticality-level`, `--criticality-mission-critical` (`--[no-]criticality-mission-critical` in `update`) and `--environment` as deprecated ("Deprecated: Please refer to type instead."); use `--criticality-type` (`high`, `low`, `medium` or `mission-critical`) and `--environment-type` instead.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the shorthand example passes both `--parameters` and `--add-parameters`, which the SYNOPSIS puts in mutually exclusive alternatives (`--parameters | --add-parameters --clear-parameters | --remove-parameters`), so gcloud rejects it; the runnable form repeats `--parameters` for the second pair, the shorthand form shown in the `--parameters` flag description ("--parameters=key=string,value={...} --parameters=key=string,value={...}").
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the shorthand example passes both `--parameters` and `--add-parameters`, which the SYNOPSIS puts in mutually exclusive alternatives (`--parameters | --add-parameters --clear-parameters | --remove-parameters`), so gcloud rejects it; the runnable form repeats `--parameters` for the second pair, the shorthand form shown in the `--parameters` flag description ("--parameters=key=string,value={...} --parameters=key=string,value={...}").
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/design-center/spaces/application-templates/components/update (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
