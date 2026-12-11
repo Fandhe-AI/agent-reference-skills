@@ -691,12 +691,12 @@ Generated from the Discovery schema (not in the official docs); values show each
 
 ### Example `AISkillAnalysisOccurrence` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
 
 ```json
 {
   "findings": [],
-  "maxSeverity": "CRITICAL",
+  "maxSeverity": "SEVERITY_UNSPECIFIED",
   "perScannerVerdict": {},
   "skillName": ""
 }
@@ -1938,6 +1938,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - Deprecated: `BuildOccurrence.intotoProvenance` (v1) (its Discovery description). Replacement or status stated in the description: "See InTotoStatement for the replacement."
 - Deprecated: `ContaineranalysisGoogleDevtoolsCloudbuildV1BuildOptions.workerPool` (v1, v1beta1, v1alpha1) (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "This field deprecated; please use `pool.name` instead."
 - Deprecated: `DSSEAttestationOccurrence` (v1, v1alpha1) (the schema; its Discovery description). Replacement or status stated in the description: "Prefer to use a regular Occurrence, and populate the Envelope at the top level of the Occurrence."
+- Deprecated: `Discovered.lastAnalysisTime` (v1beta1) (its Discovery description). Replacement or status stated in the description: "Deprecated, do not use."
 - Deprecated: `Discovered.operation` (v1alpha1) (its Discovery description). Replacement or status stated in the description: "This field is deprecated, do not use."
 - Source: https://containeranalysis.googleapis.com/$discovery/rest?version=v1, https://containeranalysis.googleapis.com/$discovery/rest?version=v1beta1, https://containeranalysis.googleapis.com/$discovery/rest?version=v1alpha1 (https://developers.google.com/discovery)
 
