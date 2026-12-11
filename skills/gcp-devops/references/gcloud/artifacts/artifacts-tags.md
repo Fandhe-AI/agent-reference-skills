@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud artifacts tags create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PACKAGE_ID`), and adds `--location=LOCATION`, `--repository=REPOSITORY`, which the SYNOPSIS requires, also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud artifacts tags create - create an Artifact Registry tag
@@ -30,11 +32,14 @@ DESCRIPTION
         maven).
 
 EXAMPLES
-    To create a tag with the name my-tag for version 1.0.0 of package my-pkg
+    To create a tag with the name my-tag for version 1.0.0 of package PACKAGE_ID
     under the current project, repository, and location, run:
 
         $ gcloud artifacts tags create my-tag --version=1.0.0 \
-            --package=my-pkg
+            --package=PACKAGE_ID \
+            --project=PROJECT_ID \
+            --location=LOCATION \
+            --repository=REPOSITORY
 
 POSITIONAL ARGUMENTS
      Tag resource - The Artifact Registry tag to create. The arguments in this
@@ -116,6 +121,8 @@ NOTES
 
 ### gcloud artifacts tags delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PACKAGE_ID`, `TAG_ID`), and adds `--location=LOCATION`, `--repository=REPOSITORY`, which the SYNOPSIS requires, also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud artifacts tags delete - delete an Artifact Registry tag
@@ -136,10 +143,13 @@ DESCRIPTION
         maven).
 
 EXAMPLES
-    To delete tag my-tag in package my-pkg under the current project,
+    To delete tag TAG_ID in package PACKAGE_ID under the current project,
     repository, and location, run:
 
-        $ gcloud artifacts tags delete my-tag --package=my-pkg
+        $ gcloud artifacts tags delete TAG_ID --package=PACKAGE_ID \
+            --project=PROJECT_ID \
+            --location=LOCATION \
+            --repository=REPOSITORY
 
 POSITIONAL ARGUMENTS
      Tag resource - The Artifact Registry tag to delete. The arguments in this
@@ -217,6 +227,8 @@ NOTES
 
 ### gcloud artifacts tags export
 
+Adapted (not in the official docs): in this help text, the `export` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PACKAGE_ID`), and adds `--location=LOCATION`, `--repository=REPOSITORY`, which the SYNOPSIS requires, also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud artifacts tags export - export an Artifact Registry package version
@@ -232,12 +244,15 @@ DESCRIPTION
     Cloud Storage path.
 
 EXAMPLES
-    To export by tag t1 of package my-pkg to a Google Cloud Storage path
+    To export by tag t1 of package PACKAGE_ID to a Google Cloud Storage path
     gs://my-bucket/sub-folder under the current project, repository, and
     location, run:
 
-        $ gcloud artifacts tags export t1 --package=my-pkg \
-          --gcs-destination=gs://my-bucket/sub-folder
+        $ gcloud artifacts tags export t1 --package=PACKAGE_ID \
+          --gcs-destination=gs://my-bucket/sub-folder \
+          --project=PROJECT_ID \
+          --location=LOCATION \
+          --repository=REPOSITORY
 
 POSITIONAL ARGUMENTS
      Tag resource - The Artifact Registry tag name. The arguments in this group
@@ -303,6 +318,8 @@ GCLOUD WIDE FLAGS
 
 ### gcloud artifacts tags list
 
+Adapted (not in the official docs): in this help text, example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud artifacts tags list - list Artifact Registry tags
@@ -336,19 +353,16 @@ EXAMPLES
     To list tags of package my-package with name as my-tag:
 
         $ gcloud artifacts tags list --package=my-package \
-          --filter='name="projects/my-project/locations/us/repositories/my\
-        -repo/packages/my-package/tags/my-tag"'
+          --filter='name="projects/my-project/locations/us/repositories/my-repo/packages/my-package/tags/my-tag"'
 
     To list tags of package my-package with a given partial name, use * to
     match any character in name:
 
         $ gcloud artifacts tags list --package=my-package \
-          --filter='name="projects/my-project/locations/us/repositories/my\
-        -repo/packages/my-package/tags/my*"'
+          --filter='name="projects/my-project/locations/us/repositories/my-repo/packages/my-package/tags/my*"'
 
         $ gcloud artifacts tags list --package=my-package \
-          --filter='name="projects/my-project/locations/us/repositories/my\
-        -repo/packages/my-package/tags/*tag"'
+          --filter='name="projects/my-project/locations/us/repositories/my-repo/packages/my-package/tags/*tag"'
 
 REQUIRED FLAGS
      --package=PACKAGE
@@ -427,23 +441,9 @@ NOTES
         $ gcloud beta artifacts tags list
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud artifacts tags list \
-    --package=my-package \
-    --filter='name="projects/my-project/locations/us/repositories/my-repo/packages/my-package/tags/my-tag"'
-
-gcloud artifacts tags list \
-    --package=my-package \
-    --filter='name="projects/my-project/locations/us/repositories/my-repo/packages/my-package/tags/my*"'
-
-gcloud artifacts tags list \
-    --package=my-package \
-    --filter='name="projects/my-project/locations/us/repositories/my-repo/packages/my-package/tags/*tag"'
-```
-
 ### gcloud artifacts tags update
+
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PACKAGE_ID`, `TAG_ID`), and adds `--location=LOCATION`, `--repository=REPOSITORY`, which the SYNOPSIS requires, also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -465,11 +465,14 @@ DESCRIPTION
         maven).
 
 EXAMPLES
-    To update a tag with the name my-tag to version 1.0.0 of package my-pkg
+    To update a tag with the name TAG_ID to version 1.0.0 of package PACKAGE_ID
     from another version, run:
 
-        $ gcloud artifacts tags update my-tag --version=1.0.0 \
-            --package=my-pkg
+        $ gcloud artifacts tags update TAG_ID --version=1.0.0 \
+            --package=PACKAGE_ID \
+            --project=PROJECT_ID \
+            --location=LOCATION \
+            --repository=REPOSITORY
 
 POSITIONAL ARGUMENTS
      Tag resource - The Artifact Registry tag to update. The arguments in this
@@ -647,11 +650,44 @@ SYNOPSIS
         --version=VERSION [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud artifacts tags create` | `TAG` | POSITIONAL ARGUMENTS | ID of the tag or fully qualified identifier for the tag. |
+| `gcloud artifacts tags create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the tag. |
+| `gcloud artifacts tags create` | `--package=PACKAGE` | POSITIONAL ARGUMENTS | The package associated with the tag. |
+| `gcloud artifacts tags create` | `--repository=REPOSITORY` | POSITIONAL ARGUMENTS | The repository associated with the tag. |
+| `gcloud artifacts tags create` | `--version=VERSION` | REQUIRED FLAGS | The version associated with the tag. |
+| `gcloud artifacts tags delete` | `TAG` | POSITIONAL ARGUMENTS | ID of the tag or fully qualified identifier for the tag. |
+| `gcloud artifacts tags delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the tag. |
+| `gcloud artifacts tags delete` | `--package=PACKAGE` | POSITIONAL ARGUMENTS | The package associated with the tag. |
+| `gcloud artifacts tags delete` | `--repository=REPOSITORY` | POSITIONAL ARGUMENTS | The repository associated with the tag. |
+| `gcloud artifacts tags export` | `TAG` | POSITIONAL ARGUMENTS | ID of the tag or fully qualified identifier for the tag. |
+| `gcloud artifacts tags export` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the tag. |
+| `gcloud artifacts tags export` | `--package=PACKAGE` | POSITIONAL ARGUMENTS | Package of the tag. |
+| `gcloud artifacts tags export` | `--repository=REPOSITORY` | POSITIONAL ARGUMENTS | Repository of the tag. |
+| `gcloud artifacts tags export` | `--gcs-destination=GCS_DESTINATION` | REQUIRED FLAGS | Google Cloud Storage path to export the artifact to. |
+| `gcloud artifacts tags list` | `--package=PACKAGE` | REQUIRED FLAGS | List all tags in a specified artifact, such as a container image or a language package. |
+| `gcloud artifacts tags list` | `--location=LOCATION` | FLAGS | Location of the repository. |
+| `gcloud artifacts tags list` | `--repository=REPOSITORY` | FLAGS | ID of the repository or fully qualified identifier for the repository. |
+| `gcloud artifacts tags list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud artifacts tags list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud artifacts tags list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud artifacts tags list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud artifacts tags update` | `TAG` | POSITIONAL ARGUMENTS | ID of the tag or fully qualified identifier for the tag. |
+| `gcloud artifacts tags update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the tag. |
+| `gcloud artifacts tags update` | `--package=PACKAGE` | POSITIONAL ARGUMENTS | The package associated with the tag. |
+| `gcloud artifacts tags update` | `--repository=REPOSITORY` | POSITIONAL ARGUMENTS | The repository associated with the tag. |
+| `gcloud artifacts tags update` | `--version=VERSION` | REQUIRED FLAGS | The version associated with the tag. |
+
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `export` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`PACKAGE_ID`, `TAG_ID`), also in their descriptions. Examples that omit the `--location` / `--repository` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`, `--repository=REPOSITORY`.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/artifacts/tags (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

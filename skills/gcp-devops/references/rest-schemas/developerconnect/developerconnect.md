@@ -475,12 +475,12 @@ Generated from the Discovery schema (not in the official docs); values show each
 
 ### Example `AccountConnector` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
 
 ```json
 {
   "annotations": {},
-  "createTime": "2026-01-01T00:00:00Z",
+  "createTime": "",
   "customOauthConfig": {},
   "etag": "",
   "labels": {},
@@ -489,7 +489,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
   "providerOauthConfig": {},
   "proxyConfig": {},
   "uid": "",
-  "updateTime": "2026-01-01T00:00:00Z"
+  "updateTime": ""
 }
 ```
 
