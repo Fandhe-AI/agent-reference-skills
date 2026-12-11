@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud developer-connect connections update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONNECTION_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud developer-connect connections update - update the parameters of a
@@ -36,11 +38,12 @@ DESCRIPTION
     Update a connection.
 
 EXAMPLES
-    To update the labels of a connection my-connection in location us-central1
+    To update the labels of a connection CONNECTION_ID in location us-central1
     run:
 
-        $ gcloud developer-connect connections update my-connection \
-            --labels=key1=value1 --location=us-central1
+        $ gcloud developer-connect connections update CONNECTION_ID \
+            --labels=key1=value1 --location=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Connection resource - Identifier. The resource name of the connection, in
@@ -1217,10 +1220,80 @@ SYNOPSIS
           | --remove-labels=REMOVE_LABELS] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud developer-connect connections update` | `CONNECTION` | POSITIONAL ARGUMENTS | ID of the connection or fully qualified identifier for the connection. |
+| `gcloud developer-connect connections update` | `--[no-]allow-missing` | FLAGS | If set to true, and the connection is not found a new connection will be created. |
+| `gcloud developer-connect connections update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud developer-connect connections update` | `--[no-]disabled` | FLAGS | If disabled is set to true, functionality is disabled for this connection. |
+| `gcloud developer-connect connections update` | `--etag=ETAG` | FLAGS | This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. |
+| `gcloud developer-connect connections update` | `--location=LOCATION` | FLAGS | For resources \[connection, bitbucket-cloud-config-authorizer-credential-user-token-secret-version, bitbucket-cloud-config-read-authorizer-credential-user-token-secret-version, bitbucket-data-center-config-authorizer-credential-user-token-secret-version, bitbucket-data-center-config-read-authorizer-credential-user-token-secret-version, bitbucket-data-center-config-service-directory, crypto-key-config-reference, github-config-authorizer-credential-oauth-token-secret-version, github-enterprise-config-private-key-secret-version, github-enterprise-config-service-directory, github-enterprise-config-webhook-secret-version, gitlab-config-authorizer-credential-user-token-secret-version, gitlab-config-read-authorizer-credential-user-token-secret-version, gitlab-enterprise-config-authorizer-credential-user-token-secret-version, gitlab-enterprise-config-read-authorizer-credential-user-token-secret-version, gitlab-enterprise-config-service-directory, http-config-basic-authentication-password-secret-version, http-config-bearer-token-authentication-secret-version, http-config-service-directory\], provides fallback value for resource location attribute. |
+| `gcloud developer-connect connections update` | `--namespace=NAMESPACE` | FLAGS | For resources \[bitbucket-data-center-config-service-directory, github-enterprise-config-service-directory, gitlab-enterprise-config-service-directory, http-config-service-directory\], provides fallback value for resource namespace attribute. |
+| `gcloud developer-connect connections update` | `--request-id=REQUEST_ID` | FLAGS | An optional request ID to identify requests. |
+| `gcloud developer-connect connections update` | `--secret=SECRET` | FLAGS | For resources \[bitbucket-cloud-config-authorizer-credential-user-token-secret-version, bitbucket-cloud-config-read-authorizer-credential-user-token-secret-version, bitbucket-data-center-config-authorizer-credential-user-token-secret-version, bitbucket-data-center-config-read-authorizer-credential-user-token-secret-version, github-config-authorizer-credential-oauth-token-secret-version, github-enterprise-config-private-key-secret-version, github-enterprise-config-webhook-secret-version, gitlab-config-authorizer-credential-user-token-secret-version, gitlab-config-read-authorizer-credential-user-token-secret-version, gitlab-enterprise-config-authorizer-credential-user-token-secret-version, gitlab-enterprise-config-read-authorizer-credential-user-token-secret-version, http-config-basic-authentication-password-secret-version, http-config-bearer-token-authentication-secret-version\], provides fallback value for resource secret attribute. |
+| `gcloud developer-connect connections update` | `--[no-]validate-only` | FLAGS | If set, validate the request, but do not actually post it. |
+| `gcloud developer-connect connections update` | `--annotations=[ANNOTATIONS,...]` | FLAGS | Set annotations to new value. |
+| `gcloud developer-connect connections update` | `--update-annotations=[UPDATE_ANNOTATIONS,...]` | FLAGS | Update annotations value or add key value pair. |
+| `gcloud developer-connect connections update` | `--clear-annotations` | FLAGS | Clear annotations value and set to empty map. |
+| `gcloud developer-connect connections update` | `--remove-annotations=REMOVE_ANNOTATIONS` | FLAGS | Remove existing value from map annotations. |
+| `gcloud developer-connect connections update` | `--bitbucket-cloud-config-authorizer-credential-user-token-secret-version=BITBUCKET_CLOUD_CONFIG_AUTHORIZER_CREDENTIAL_USER_TOKEN_SECRET_VERSION` | FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+| `gcloud developer-connect connections update` | `--bitbucket-cloud-config-read-authorizer-credential-user-token-secret-version=BITBUCKET_CLOUD_CONFIG_READ_AUTHORIZER_CREDENTIAL_USER_TOKEN_SECRET_VERSION` | FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+| `gcloud developer-connect connections update` | `--bitbucket-cloud-config-workspace=BITBUCKET_CLOUD_CONFIG_WORKSPACE` | FLAGS | The Bitbucket Cloud Workspace ID to be connected to Google Cloud Platform. |
+| `gcloud developer-connect connections update` | `--clear-bitbucket-cloud-config` | FLAGS | Set connection.bitbucketCloudConfig back to default value. |
+| `gcloud developer-connect connections update` | `--bitbucket-data-center-config-authorizer-credential-user-token-secret-version=BITBUCKET_DATA_CENTER_CONFIG_AUTHORIZER_CREDENTIAL_USER_TOKEN_SECRET_VERSION` | FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+| `gcloud developer-connect connections update` | `--bitbucket-data-center-config-host-uri=BITBUCKET_DATA_CENTER_CONFIG_HOST_URI` | FLAGS | The URI of the Bitbucket Data Center host this connection is for. |
+| `gcloud developer-connect connections update` | `--bitbucket-data-center-config-read-authorizer-credential-user-token-secret-version=BITBUCKET_DATA_CENTER_CONFIG_READ_AUTHORIZER_CREDENTIAL_USER_TOKEN_SECRET_VERSION` | FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+| `gcloud developer-connect connections update` | `--bitbucket-data-center-config-service-directory=BITBUCKET_DATA_CENTER_CONFIG_SERVICE_DIRECTORY` | FLAGS | ID of the service or fully qualified identifier for the service. |
+| `gcloud developer-connect connections update` | `--bitbucket-data-center-config-ssl-ca-certificate=BITBUCKET_DATA_CENTER_CONFIG_SSL_CA_CERTIFICATE` | FLAGS | SSL certificate authority to trust when making requests to Bitbucket Data Center. |
+| `gcloud developer-connect connections update` | `--clear-bitbucket-data-center-config` | FLAGS | Set connection.bitbucketDataCenterConfig back to default value. |
+| `gcloud developer-connect connections update` | `--clear-github-config` | FLAGS | Set connection.githubConfig back to default value. |
+| `gcloud developer-connect connections update` | `--github-config-app-installation-id=GITHUB_CONFIG_APP_INSTALLATION_ID` | FLAGS | GitHub App installation id. |
+| `gcloud developer-connect connections update` | `--github-config-authorizer-credential-oauth-token-secret-version=GITHUB_CONFIG_AUTHORIZER_CREDENTIAL_OAUTH_TOKEN_SECRET_VERSION` | FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+| `gcloud developer-connect connections update` | `--clear-github-enterprise-config` | FLAGS | Set connection.githubEnterpriseConfig back to default value. |
+| `gcloud developer-connect connections update` | `--github-enterprise-config-app-id=GITHUB_ENTERPRISE_CONFIG_APP_ID` | FLAGS | ID of the GitHub App created from the manifest. |
+| `gcloud developer-connect connections update` | `--github-enterprise-config-app-installation-id=GITHUB_ENTERPRISE_CONFIG_APP_INSTALLATION_ID` | FLAGS | ID of the installation of the GitHub App. |
+| `gcloud developer-connect connections update` | `--github-enterprise-config-host-uri=GITHUB_ENTERPRISE_CONFIG_HOST_URI` | FLAGS | The URI of the GitHub Enterprise host this connection is for. |
+| `gcloud developer-connect connections update` | `--github-enterprise-config-service-directory=GITHUB_ENTERPRISE_CONFIG_SERVICE_DIRECTORY` | FLAGS | ID of the service or fully qualified identifier for the service. |
+| `gcloud developer-connect connections update` | `--github-enterprise-config-ssl-ca-certificate=GITHUB_ENTERPRISE_CONFIG_SSL_CA_CERTIFICATE` | FLAGS | SSL certificate to use for requests to GitHub Enterprise. |
+| `gcloud developer-connect connections update` | `--clear-github-enterprise-config-private-key-secret-version` | FLAGS | Clear github\_enterprise\_config\_private\_key\_secret\_version value and set to null. |
+| `gcloud developer-connect connections update` | `--github-enterprise-config-private-key-secret-version=GITHUB_ENTERPRISE_CONFIG_PRIVATE_KEY_SECRET_VERSION` | FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+| `gcloud developer-connect connections update` | `--clear-github-enterprise-config-webhook-secret-version` | FLAGS | Clear github\_enterprise\_config\_webhook\_secret\_version value and set to null. |
+| `gcloud developer-connect connections update` | `--github-enterprise-config-webhook-secret-version=GITHUB_ENTERPRISE_CONFIG_WEBHOOK_SECRET_VERSION` | FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+| `gcloud developer-connect connections update` | `--clear-gitlab-config` | FLAGS | Set connection.gitlabConfig back to default value. |
+| `gcloud developer-connect connections update` | `--gitlab-config-authorizer-credential-user-token-secret-version=GITLAB_CONFIG_AUTHORIZER_CREDENTIAL_USER_TOKEN_SECRET_VERSION` | FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+| `gcloud developer-connect connections update` | `--gitlab-config-read-authorizer-credential-user-token-secret-version=GITLAB_CONFIG_READ_AUTHORIZER_CREDENTIAL_USER_TOKEN_SECRET_VERSION` | FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+| `gcloud developer-connect connections update` | `--clear-gitlab-enterprise-config` | FLAGS | Set connection.gitlabEnterpriseConfig back to default value. |
+| `gcloud developer-connect connections update` | `--gitlab-enterprise-config-authorizer-credential-user-token-secret-version=GITLAB_ENTERPRISE_CONFIG_AUTHORIZER_CREDENTIAL_USER_TOKEN_SECRET_VERSION` | FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+| `gcloud developer-connect connections update` | `--gitlab-enterprise-config-host-uri=GITLAB_ENTERPRISE_CONFIG_HOST_URI` | FLAGS | The URI of the GitLab Enterprise host this connection is for. |
+| `gcloud developer-connect connections update` | `--gitlab-enterprise-config-read-authorizer-credential-user-token-secret-version=GITLAB_ENTERPRISE_CONFIG_READ_AUTHORIZER_CREDENTIAL_USER_TOKEN_SECRET_VERSION` | FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+| `gcloud developer-connect connections update` | `--gitlab-enterprise-config-service-directory=GITLAB_ENTERPRISE_CONFIG_SERVICE_DIRECTORY` | FLAGS | ID of the service or fully qualified identifier for the service. |
+| `gcloud developer-connect connections update` | `--gitlab-enterprise-config-ssl-ca-certificate=GITLAB_ENTERPRISE_CONFIG_SSL_CA_CERTIFICATE` | FLAGS | SSL Certificate Authority certificate to use for requests to GitLab Enterprise instance. |
+| `gcloud developer-connect connections update` | `--clear-http-config` | FLAGS | Set connection.httpConfig back to default value. |
+| `gcloud developer-connect connections update` | `--http-config-service-directory=HTTP_CONFIG_SERVICE_DIRECTORY` | FLAGS | ID of the service or fully qualified identifier for the service. |
+| `gcloud developer-connect connections update` | `--http-config-ssl-ca-certificate=HTTP_CONFIG_SSL_CA_CERTIFICATE` | FLAGS | The SSL certificate to use for requests to the HTTP service provider. |
+| `gcloud developer-connect connections update` | `--clear-http-config-bearer-token-authentication-secret-version` | FLAGS | Clear http\_config\_bearer\_token\_authentication\_secret\_version value and set to null. |
+| `gcloud developer-connect connections update` | `--http-config-bearer-token-authentication-secret-version=HTTP_CONFIG_BEARER_TOKEN_AUTHENTICATION_SECRET_VERSION` | FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+| `gcloud developer-connect connections update` | `--http-config-basic-authentication-username=HTTP_CONFIG_BASIC_AUTHENTICATION_USERNAME` | FLAGS | The username to authenticate as. |
+| `gcloud developer-connect connections update` | `--clear-http-config-basic-authentication-password-secret-version` | FLAGS | Clear http\_config\_basic\_authentication\_password\_secret\_version value and set to null. |
+| `gcloud developer-connect connections update` | `--http-config-basic-authentication-password-secret-version=HTTP_CONFIG_BASIC_AUTHENTICATION_PASSWORD_SECRET_VERSION` | FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+| `gcloud developer-connect connections update` | `--clear-crypto-key-config` | FLAGS | Set connection.cryptoKeyConfig back to default value. |
+| `gcloud developer-connect connections update` | `--crypto-key-config-reference=CRYPTO_KEY_CONFIG_REFERENCE` | FLAGS | ID of the cryptoKey or fully qualified identifier for the cryptoKey. |
+| `gcloud developer-connect connections update` | `--key-ring=KEY_RING` | FLAGS | The keyRing id of the cryptoKey resource. |
+| `gcloud developer-connect connections update` | `--clear-git-proxy-config` | FLAGS | Set connection.gitProxyConfig back to default value. |
+| `gcloud developer-connect connections update` | `--[no-]git-proxy-config-enabled` | FLAGS | Setting this to true allows the git proxy to be used for performing git operations on the repositories linked in the connection. |
+| `gcloud developer-connect connections update` | `--labels=[LABELS,...]` | FLAGS | Set labels to new value. |
+| `gcloud developer-connect connections update` | `--update-labels=[UPDATE_LABELS,...]` | FLAGS | Update labels value or add key value pair. |
+| `gcloud developer-connect connections update` | `--clear-labels` | FLAGS | Clear labels value and set to empty map. |
+| `gcloud developer-connect connections update` | `--remove-labels=REMOVE_LABELS` | FLAGS | Remove existing value from map labels. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`CONNECTION_ID`), also in their descriptions.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/developer-connect/connections/update (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

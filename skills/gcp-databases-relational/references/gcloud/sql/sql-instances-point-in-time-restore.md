@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud sql instances point-in-time-restore
 
+Adapted (not in the official docs): in this help text, the `point-in-time-restore` example names the target project with the `PROJECT_ID` placeholder; the example in the `--network` description names the project and the existing resources with placeholders (`PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud sql instances point-in-time-restore - performs a point in time
@@ -87,13 +89,15 @@ EXAMPLES
     To perform a point in time restore from an earlier point in time:
 
         $ gcloud sql instances point-in-time-restore datasource \
-            target-instance '2012-11-15T16:19:00.094Z'
+            target-instance '2012-11-15T16:19:00.094Z' \
+            --project=PROJECT_ID
 
     To perform a point in time restore from an earlier point in time to a
     target region, specify the --region flag:
 
         $ gcloud sql instances point-in-time-restore datasource \
-            target-instance '2012-11-15T16:19:00.094Z' --region=us-central1
+            target-instance '2012-11-15T16:19:00.094Z' --region=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      DATASOURCE
@@ -354,7 +358,7 @@ FLAGS
         specify using a network with a shared VPC, use the full URL of the
         network. For an example host project, 'testproject', and shared
         network, 'testsharednetwork', this would use the form:
-        --network=projects/testproject/global/networks/testsharednetwork
+        --network=projects/PROJECT_ID/global/networks/testsharednetwork
 
      --preferred-secondary-zone=PREFERRED_SECONDARY_ZONE
         The preferred secondary zone for the cloned regional instance. If you
@@ -693,11 +697,94 @@ SYNOPSIS
           | --secondary-zone=SECONDARY_ZONE --zone=ZONE] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud sql instances point-in-time-restore` | `DATASOURCE` | POSITIONAL ARGUMENTS | The Google Cloud Backup and Disaster Recovery (DR) Service Datasource URI, of the form projects/{project}/locations/{region}/backupVaults/ {backupvault}/dataSources/{datasource}. |
+| `gcloud sql instances point-in-time-restore` | `TARGET` | POSITIONAL ARGUMENTS | Cloud SQL instance ID of the target instance. |
+| `gcloud sql instances point-in-time-restore` | `POINT_IN_TIME` | POSITIONAL ARGUMENTS | The point in time in which to restore the instance to. |
+| `gcloud sql instances point-in-time-restore` | `--activation-policy=ACTIVATION_POLICY` | FLAGS | Activation policy for this instance. |
+| `gcloud sql instances point-in-time-restore` | `--active-directory-dns-servers=[DNS_SERVER_IP_ADDRESS,...]` | FLAGS | A comma-separated list of the DNS servers to be used for Active Directory. |
+| `gcloud sql instances point-in-time-restore` | `--active-directory-domain=ACTIVE_DIRECTORY_DOMAIN` | FLAGS | Managed Service for Microsoft Active Directory domain this instance is joined to. |
+| `gcloud sql instances point-in-time-restore` | `--active-directory-mode=ACTIVE_DIRECTORY_MODE` | FLAGS | Defines the Active Directory mode. |
+| `gcloud sql instances point-in-time-restore` | `--active-directory-organizational-unit=ACTIVE_DIRECTORY_ORGANIZATIONAL_UNIT` | FLAGS | Defines the organizational unit to be used for Active Directory. |
+| `gcloud sql instances point-in-time-restore` | `--active-directory-secret-manager-key=ACTIVE_DIRECTORY_SECRET_MANAGER_KEY` | FLAGS | The secret manager key storing administrator credentials. |
+| `gcloud sql instances point-in-time-restore` | `--allocated-ip-range-name=ALLOCATED_IP_RANGE_NAME` | FLAGS | The name of the IP range allocated for the target instance with private network connectivity. |
+| `gcloud sql instances point-in-time-restore` | `--[no-]assign-ip` | FLAGS | Assign a public IP address to the instance. |
+| `gcloud sql instances point-in-time-restore` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud sql instances point-in-time-restore` | `--audit-bucket-path=AUDIT_BUCKET_PATH` | FLAGS | The location, as a Cloud Storage bucket, to which audit files are uploaded. |
+| `gcloud sql instances point-in-time-restore` | `--audit-retention-interval=AUDIT_RETENTION_INTERVAL` | FLAGS | The number of days for audit log retention on disk, for example, 3dfor 3 days. |
+| `gcloud sql instances point-in-time-restore` | `--audit-upload-interval=AUDIT_UPLOAD_INTERVAL` | FLAGS | How often to upload audit logs (audit files), for example, 30mfor 30 minutes. |
+| `gcloud sql instances point-in-time-restore` | `--authorized-networks=NETWORK,[NETWORK,...]` | FLAGS | The list of external networks that are allowed to connect to the instance. |
+| `gcloud sql instances point-in-time-restore` | `--availability-type=AVAILABILITY_TYPE` | FLAGS | Specifies level of availability. |
+| `gcloud sql instances point-in-time-restore` | `--backup` | FLAGS | Enables daily backup. |
+| `gcloud sql instances point-in-time-restore` | `--backup-location=BACKUP_LOCATION` | FLAGS | Choose where to store your backups. |
+| `gcloud sql instances point-in-time-restore` | `--backup-start-time=BACKUP_START_TIME` | FLAGS | Start time of daily backups, specified in the HH:MM format, in the UTC timezone. |
+| `gcloud sql instances point-in-time-restore` | `--clear-active-directory` | FLAGS | Clears the Active Directory configuration. |
+| `gcloud sql instances point-in-time-restore` | `--clear-active-directory-dns-servers` | FLAGS | Removes the list of DNS Servers from the Active Directory Config. |
+| `gcloud sql instances point-in-time-restore` | `--clear-disk-encryption=CLEAR_DISK_ENCRYPTION` | FLAGS | Disables CMEK in the restored instance. |
+| `gcloud sql instances point-in-time-restore` | `--clear-network` | FLAGS | Clears the network setting. |
+| `gcloud sql instances point-in-time-restore` | `--collation=COLLATION` | FLAGS | Cloud SQL server-level collation setting, which specifies the set of rules for comparing characters in a character set. |
+| `gcloud sql instances point-in-time-restore` | `--connector-enforcement=CONNECTOR_ENFORCEMENT` | FLAGS | Cloud SQL Connector enforcement mode. |
+| `gcloud sql instances point-in-time-restore` | `--cpu=CPU` | FLAGS | Whole number value indicating how many cores are desired in the machine. |
+| `gcloud sql instances point-in-time-restore` | `--database-version=DATABASE_VERSION` | FLAGS | The database engine type and versions. |
+| `gcloud sql instances point-in-time-restore` | `--[no-]deletion-protection` | FLAGS | Enable deletion protection on a Cloud SQL instance. |
+| `gcloud sql instances point-in-time-restore` | `--deny-maintenance-period-end-date=DENY_MAINTENANCE_PERIOD_END_DATE` | FLAGS | Date when the deny maintenance period ends, that is 2021-01-10. |
+| `gcloud sql instances point-in-time-restore` | `--deny-maintenance-period-start-date=DENY_MAINTENANCE_PERIOD_START_DATE` | FLAGS | Date when the deny maintenance period begins, that is 2020-11-01. |
+| `gcloud sql instances point-in-time-restore` | `--deny-maintenance-period-time=DENY_MAINTENANCE_PERIOD_TIME` | FLAGS | Time when the deny maintenance period starts or ends, that is 05:00:00. |
+| `gcloud sql instances point-in-time-restore` | `--edition=EDITION` | FLAGS | Specifies the edition of Cloud SQL instance. |
+| `gcloud sql instances point-in-time-restore` | `--enable-bin-log` | FLAGS | Allows for data recovery from a specific point in time, down to a fraction of a second. |
+| `gcloud sql instances point-in-time-restore` | `--enable-google-private-path` | FLAGS | Enable a private path for Google Cloud services. |
+| `gcloud sql instances point-in-time-restore` | `--enable-point-in-time-recovery` | FLAGS | Allows for data recovery from a specific point in time, down to a fraction of a second, using write-ahead logs. |
+| `gcloud sql instances point-in-time-restore` | `--[no-]final-backup` | FLAGS | Enables the final backup to be taken at the time of instance deletion. |
+| `gcloud sql instances point-in-time-restore` | `--final-backup-retention-days=FINAL_BACKUP_RETENTION_DAYS` | FLAGS | Specifies number of days to retain final backup. |
+| `gcloud sql instances point-in-time-restore` | `--insights-config-enhanced-query-insights-enabled` | FLAGS | Enable enhanced query insights for Enterprise Plus edition to provide more detailed query analytics. |
+| `gcloud sql instances point-in-time-restore` | `--insights-config-query-insights-enabled` | FLAGS | Enable query insights feature to provide query and query plan analytics. |
+| `gcloud sql instances point-in-time-restore` | `--insights-config-query-plans-per-minute=INSIGHTS_CONFIG_QUERY_PLANS_PER_MINUTE` | FLAGS | Number of query plans to sample every minute. |
+| `gcloud sql instances point-in-time-restore` | `--insights-config-query-string-length=INSIGHTS_CONFIG_QUERY_STRING_LENGTH` | FLAGS | Sets the default query length limit. |
+| `gcloud sql instances point-in-time-restore` | `--insights-config-record-application-tags` | FLAGS | Allow application tags to be recorded by the query insights feature. |
+| `gcloud sql instances point-in-time-restore` | `--insights-config-record-client-address` | FLAGS | Allow the client address to be recorded by the query insights feature. |
+| `gcloud sql instances point-in-time-restore` | `--maintenance-release-channel=MAINTENANCE_RELEASE_CHANNEL` | FLAGS | Which channel's updates to apply during the maintenance window. |
+| `gcloud sql instances point-in-time-restore` | `--maintenance-window-day=MAINTENANCE_WINDOW_DAY` | FLAGS | Day of week for maintenance window, in UTC time zone. |
+| `gcloud sql instances point-in-time-restore` | `--maintenance-window-hour=MAINTENANCE_WINDOW_HOUR` | FLAGS | Hour of day for maintenance window, in UTC time zone. |
+| `gcloud sql instances point-in-time-restore` | `--memory=MEMORY` | FLAGS | Whole number value indicating how much memory is desired in the machine. |
+| `gcloud sql instances point-in-time-restore` | `--network=NETWORK` | FLAGS | Network in the current project that the instance will be part of. |
+| `gcloud sql instances point-in-time-restore` | `--preferred-secondary-zone=PREFERRED_SECONDARY_ZONE` | FLAGS | The preferred secondary zone for the cloned regional instance. |
+| `gcloud sql instances point-in-time-restore` | `--preferred-zone=PREFERRED_ZONE` | FLAGS | The preferred zone for the target instance. |
+| `gcloud sql instances point-in-time-restore` | `--private-network=PRIVATE_NETWORK` | FLAGS | The resource link for the VPC network from which the Cloud SQL instance is accessible for private IP. |
+| `gcloud sql instances point-in-time-restore` | `--require-ssl` | FLAGS | Specified if users connecting over IP must use SSL. |
+| `gcloud sql instances point-in-time-restore` | `--restore-database-names=RESTORE_DATABASE_NAMES` | FLAGS | The name of the databases to be restored for a point-in-time restore. |
+| `gcloud sql instances point-in-time-restore` | `--retained-backups-count=RETAINED_BACKUPS_COUNT` | FLAGS | How many backups to keep. |
+| `gcloud sql instances point-in-time-restore` | `--retained-transaction-log-days=RETAINED_TRANSACTION_LOG_DAYS` | FLAGS | How many days of transaction logs to keep. |
+| `gcloud sql instances point-in-time-restore` | `--ssl-mode=SSL_MODE` | FLAGS | Set the SSL mode of the instance. |
+| `gcloud sql instances point-in-time-restore` | `--[no-]storage-auto-increase` | FLAGS | Storage size can be increased, but it cannot be decreased; storage increases are permanent for the life of the instance. |
+| `gcloud sql instances point-in-time-restore` | `--storage-provisioned-iops=STORAGE_PROVISIONED_IOPS` | FLAGS | Indicates how many IOPS to provision for the data disk. |
+| `gcloud sql instances point-in-time-restore` | `--storage-provisioned-throughput=STORAGE_PROVISIONED_THROUGHPUT` | FLAGS | Indicates how much throughput to provision for the data disk. |
+| `gcloud sql instances point-in-time-restore` | `--storage-size=STORAGE_SIZE` | FLAGS | Amount of storage allocated to the instance. |
+| `gcloud sql instances point-in-time-restore` | `--storage-type=STORAGE_TYPE` | FLAGS | The storage type for the instance, determined by the selected machine type. |
+| `gcloud sql instances point-in-time-restore` | `--tier=TIER, -t TIER` | FLAGS | Specifies the machine type for the instance. |
+| `gcloud sql instances point-in-time-restore` | `--time-zone=TIME_ZONE` | FLAGS | Set a non-default time zone. |
+| `gcloud sql instances point-in-time-restore` | `--timeout=TIMEOUT` | FLAGS | Time to synchronously wait for the operation to complete, after which the operation continues asynchronously. Default: 3600. |
+| `gcloud sql instances point-in-time-restore` | `--allowed-psc-projects=PROJECT,[PROJECT,...]` | FLAGS | A comma-separated list of projects. |
+| `gcloud sql instances point-in-time-restore` | `--enable-private-service-connect` | FLAGS | Enable connecting to the Cloud SQL instance with Private Service Connect. |
+| `gcloud sql instances point-in-time-restore` | `--disk-encryption-key=DISK_ENCRYPTION_KEY` | FLAGS | ID of the key or fully qualified identifier for the key. |
+| `gcloud sql instances point-in-time-restore` | `--disk-encryption-key-keyring=DISK_ENCRYPTION_KEY_KEYRING` | FLAGS | The KMS keyring of the key. |
+| `gcloud sql instances point-in-time-restore` | `--disk-encryption-key-location=DISK_ENCRYPTION_KEY_LOCATION` | FLAGS | The Google Cloud location for the key. |
+| `gcloud sql instances point-in-time-restore` | `--disk-encryption-key-project=DISK_ENCRYPTION_KEY_PROJECT` | FLAGS | The Google Cloud project for the key. |
+| `gcloud sql instances point-in-time-restore` | `--region=REGION` | FLAGS | Regional location (e.g. asia-east1, us-east1). |
+| `gcloud sql instances point-in-time-restore` | `--gce-zone=GCE_ZONE` | FLAGS | (DEPRECATED) Preferred Compute Engine zone (e.g. us-central1-a, us-central1-b, etc.). |
+| `gcloud sql instances point-in-time-restore` | `--secondary-zone=SECONDARY_ZONE` | FLAGS | Preferred secondary Compute Engine zone (e.g. us-central1-a, us-central1-b, etc.). |
+| `gcloud sql instances point-in-time-restore` | `--zone=ZONE` | FLAGS | Preferred Compute Engine zone (e.g. us-central1-a, us-central1-b, etc.). |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `point-in-time-restore` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs: the value examples in the `--network` flag descriptions name a fixed project (such as `fake-project`) and fixed numeric IDs in full resource names; this page writes the placeholders `PROJECT_ID` there (Adapted). Replace them with your values.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud sql instances point-in-time-restore --gce-zone`: "Flag --gce-zone is deprecated and will be removed by release 255.0.0. Use --zone instead."; the removal release named in the help is older than 593.0.0, but it is still in the 593.0.0 help.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/sql/instances/point-in-time-restore (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
