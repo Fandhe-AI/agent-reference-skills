@@ -98,13 +98,6 @@ NOTES
         $ gcloud beta sql backups delete
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`; check the target first with the `describe` command of the same group where it exists (see Notes).
-
-```bash
-gcloud sql backups delete ID_ID \
-    --project=PROJECT_ID
-```
-
 ### gcloud sql backups describe
 
 ```text
@@ -143,13 +136,6 @@ NOTES
         $ gcloud alpha sql backups describe
 
         $ gcloud beta sql backups describe
-```
-
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`.
-
-```bash
-gcloud sql backups describe ID_ID \
-    --project=PROJECT_ID
 ```
 
 ### gcloud sql backups list
@@ -218,13 +204,6 @@ NOTES
         $ gcloud alpha sql backups list
 
         $ gcloud beta sql backups list
-```
-
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`.
-
-```bash
-gcloud sql backups list \
-    --project=PROJECT_ID
 ```
 
 ### gcloud sql backups patch
@@ -800,14 +779,6 @@ NOTES
         $ gcloud beta sql backups restore
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`; check the target first with the `describe` command of the same group where it exists (see Notes).
-
-```bash
-gcloud sql backups restore ID_ID \
-    --restore-instance=RESTORE_INSTANCE \
-    --project=PROJECT_ID
-```
-
 ### gcloud beta sql backups create
 
 ```text
@@ -1149,12 +1120,10 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Adapted from the official docs: the help of `gcloud sql backups delete` / `gcloud sql backups describe` / `gcloud sql backups list` / `gcloud sql backups restore` have no EXAMPLES in any release track on this page; this page adds a minimal example after each help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values), and `--project=PROJECT_ID`; optional arguments are left out. Before running `gcloud sql backups delete` / `gcloud sql backups restore`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
-- No example (not in the official docs): the help of `gcloud sql backups patch` has no EXAMPLES in any release track on this page, and its SYNOPSIS has no update flag that takes a single value to use as a placeholder, so this page adds no minimal example for it; see the SYNOPSIS and the flag descriptions above.
 - Corrected from the official docs: the value examples in the `--network` flag descriptions name a fixed project (such as `fake-project`) and fixed numeric IDs in full resource names; this page writes the placeholders `PROJECT_ID` there (Adapted). Replace them with your values.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud sql backups restore --gce-zone`: "Flag --gce-zone is deprecated and will be removed by release 255.0.0. Use --zone instead."; the removal release named in the help is older than 593.0.0, but it is still in the 593.0.0 help.
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/sql/backups (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
