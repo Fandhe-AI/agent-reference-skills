@@ -12,11 +12,13 @@ When you configure your SAML IdP to support **Sign-out flow**, Amazon Cognito re
 
 When you direct a user with a SAML session to your user pool `/logout` endpoint, Amazon Cognito redirects your SAML user with the following request to the SLO endpoint that's specified in the IdP metadata.
 
+Adapted (not in the official docs): the `SigAlg` value is URL-encoded.
+
 ```
 https://{{[SingleLogoutService endpoint]}}?
 SAMLRequest={{[encoded SAML request]}}&
 RelayState={{[RelayState]}}&
-SigAlg=http://www.w3.org/2001/04/xmldsig-more#rsa-sha256&
+SigAlg=http%3A%2F%2Fwww.w3.org%2F2001%2F04%2Fxmldsig-more%23rsa-sha256&
 Signature={{[User pool RSA signature]}}
 ```
 
@@ -60,6 +62,7 @@ Adapted (not in the official docs): the duplicated comma after `"IDPSignout" : "
 
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-saml-idp-sign-out.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-saml-idp-sign-out.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
+- Adapted (not in the official docs): in the sign-out request example, the source writes `SigAlg=http://www.w3.org/2001/04/xmldsig-more#rsa-sha256` unencoded; it is percent-encoded (`http%3A%2F%2Fwww.w3.org%2F2001%2F04%2Fxmldsig-more%23rsa-sha256`) because an unencoded `#` starts the URI fragment, so `rsa-sha256` and the following `Signature` parameter would not be part of the query (URI syntax, RFC 3986 sections 3.4 and 3.5).
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; the wording is unchanged.
 - Adapted (not in the official docs): the source writes `"IDPSignout" : "{{true}}",,` with two commas; one comma is removed because a JSON object member list allows only one comma between members (JSON syntax, RFC 8259 section 4).
 - Omitted: the figures (images) of the source page are not reproduced; the sentences that refer to them are kept.
