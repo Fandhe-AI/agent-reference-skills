@@ -429,7 +429,7 @@ Base URL: `https://datamigration.googleapis.com`. Methods are listed by `id`; th
 - `POST https://datamigration.googleapis.com/v1/{+name}:promote`
 - Promote a migration job, stopping replication to the destination and promoting the destination to be a standalone database.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`PromoteMigrationJobRequest` (v1)](../../rest-schemas/datamigration/datamigration-2.md#promotemigrationjobrequest), [`PromoteMigrationJobRequest` (v1beta1)](../../rest-schemas/datamigration/datamigration-2.md#promotemigrationjobrequest-v1beta1); Response: `Operation`
+- Request: [`PromoteMigrationJobRequest` (v1)](../../rest-schemas/datamigration/datamigration-1.md#promotemigrationjobrequest), [`PromoteMigrationJobRequest` (v1beta1)](../../rest-schemas/datamigration/datamigration-1.md#promotemigrationjobrequest-v1beta1); Response: `Operation`
 - Request body fields that not every version has (Discovery documents): `failback`, `objectsFilter` (v1 only). Send only the fields of the version you call.
 
 ### `datamigration.projects.locations.migrationJobs.restart`
@@ -438,7 +438,7 @@ Base URL: `https://datamigration.googleapis.com`. Methods are listed by `id`; th
 - `POST https://datamigration.googleapis.com/v1/{+name}:restart`
 - Restart a stopped or failed migration job, resetting the destination instance to its original state and starting the migration process from scratch.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`RestartMigrationJobRequest` (v1)](../../rest-schemas/datamigration/datamigration-2.md#restartmigrationjobrequest), [`RestartMigrationJobRequest` (v1beta1)](../../rest-schemas/datamigration/datamigration-2.md#restartmigrationjobrequest-v1beta1); Response: `Operation`
+- Request: [`RestartMigrationJobRequest` (v1)](../../rest-schemas/datamigration/datamigration-1.md#restartmigrationjobrequest), [`RestartMigrationJobRequest` (v1beta1)](../../rest-schemas/datamigration/datamigration-2.md#restartmigrationjobrequest-v1beta1); Response: `Operation`
 - Request body fields that not every version has (Discovery documents): `objectsFilter`, `restartFailedObjects`, `skipValidation` (v1 only). Send only the fields of the version you call.
 
 ### `datamigration.projects.locations.migrationJobs.resume`
