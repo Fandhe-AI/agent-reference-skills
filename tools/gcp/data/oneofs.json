@@ -1,0 +1,1826 @@
+{
+ "apis": {
+  "analyticshub": {
+   "v1": {
+    "CloudStorageConfig": [
+     {
+      "fields": [
+       "textConfig",
+       "avroConfig"
+      ],
+      "oneof": "output_format",
+      "proto": "google/cloud/bigquery/analyticshub/v1/pubsub.proto"
+     }
+    ],
+    "LinkedResource": [
+     {
+      "fields": [
+       "linkedDataset",
+       "linkedPubsubSubscription"
+      ],
+      "oneof": "reference",
+      "proto": "google/cloud/bigquery/analyticshub/v1/analyticshub.proto"
+     }
+    ],
+    "Listing": [
+     {
+      "fields": [
+       "bigqueryDataset",
+       "pubsubTopic"
+      ],
+      "oneof": "source",
+      "proto": "google/cloud/bigquery/analyticshub/v1/analyticshub.proto"
+     }
+    ],
+    "PushConfig": [
+     {
+      "fields": [
+       "pubsubWrapper",
+       "noWrapper"
+      ],
+      "oneof": "wrapper",
+      "proto": "google/cloud/bigquery/analyticshub/v1/pubsub.proto"
+     }
+    ],
+    "SelectedResource": [
+     {
+      "fields": [
+       "table",
+       "routine"
+      ],
+      "oneof": "resource",
+      "proto": "google/cloud/bigquery/analyticshub/v1/analyticshub.proto"
+     }
+    ],
+    "SharingEnvironmentConfig": [
+     {
+      "fields": [
+       "defaultExchangeConfig",
+       "dcrExchangeConfig"
+      ],
+      "oneof": "environment",
+      "proto": "google/cloud/bigquery/analyticshub/v1/analyticshub.proto"
+     }
+    ],
+    "SubscribeListingRequest": [
+     {
+      "fields": [
+       "destinationDataset",
+       "destinationPubsubSubscription"
+      ],
+      "oneof": "destination",
+      "proto": "google/cloud/bigquery/analyticshub/v1/analyticshub.proto"
+     }
+    ],
+    "Subscription": [
+     {
+      "fields": [
+       "listing",
+       "dataExchange"
+      ],
+      "oneof": "resource_name",
+      "proto": "google/cloud/bigquery/analyticshub/v1/analyticshub.proto"
+     }
+    ]
+   }
+  },
+  "biglake": {
+   "v1": {}
+  },
+  "bigquery": {
+   "v2": {
+    "DoubleHparamSearchSpace": [
+     {
+      "fields": [
+       "range",
+       "candidates"
+      ],
+      "oneof": "search_space",
+      "proto": "google/cloud/bigquery/v2/model.proto"
+     }
+    ],
+    "EvaluationMetrics": [
+     {
+      "fields": [
+       "regressionMetrics",
+       "binaryClassificationMetrics",
+       "multiClassClassificationMetrics",
+       "clusteringMetrics",
+       "rankingMetrics",
+       "arimaForecastingMetrics",
+       "dimensionalityReductionMetrics"
+      ],
+      "oneof": "metrics",
+      "proto": "google/cloud/bigquery/v2/model.proto"
+     }
+    ],
+    "FeatureValue": [
+     {
+      "fields": [
+       "numericalValue",
+       "categoricalValue"
+      ],
+      "oneof": "value",
+      "proto": "google/cloud/bigquery/v2/model.proto"
+     }
+    ],
+    "IntHparamSearchSpace": [
+     {
+      "fields": [
+       "range",
+       "candidates"
+      ],
+      "oneof": "search_space",
+      "proto": "google/cloud/bigquery/v2/model.proto"
+     }
+    ],
+    "JobConfigurationExtract": [
+     {
+      "fields": [
+       "sourceTable",
+       "sourceModel"
+      ],
+      "oneof": "source",
+      "proto": "google/cloud/bigquery/v2/job_config.proto"
+     }
+    ],
+    "PrivacyPolicy": [
+     {
+      "fields": [
+       "aggregationThresholdPolicy",
+       "differentialPrivacyPolicy"
+      ],
+      "oneof": "privacy_policy",
+      "proto": "google/cloud/bigquery/v2/privacy_policy.proto"
+     }
+    ],
+    "RemoteModelInfo": [
+     {
+      "fields": [
+       "endpoint",
+       "remoteServiceType"
+      ],
+      "oneof": "remote_service",
+      "proto": "google/cloud/bigquery/v2/model.proto"
+     }
+    ],
+    "StandardSqlDataType": [
+     {
+      "fields": [
+       "arrayElementType",
+       "structType",
+       "rangeElementType"
+      ],
+      "oneof": "sub_type",
+      "proto": "google/cloud/bigquery/v2/standard_sql.proto"
+     }
+    ],
+    "TrainingOptions": [
+     {
+      "fields": [
+       "huggingFaceModelId",
+       "modelGardenModelName"
+      ],
+      "oneof": "external_model_id",
+      "proto": "google/cloud/bigquery/v2/model.proto"
+     }
+    ]
+   }
+  },
+  "bigqueryconnection": {
+   "v1": {
+    "Connection": [
+     {
+      "fields": [
+       "cloudSql",
+       "aws",
+       "azure",
+       "cloudSpanner",
+       "cloudResource",
+       "spark",
+       "salesforceDataCloud"
+      ],
+      "oneof": "properties",
+      "proto": "google/cloud/bigquery/connection/v1/connection.proto"
+     }
+    ]
+   },
+   "v1beta1": {}
+  },
+  "bigquerydatapolicy": {
+   "v1": {
+    "DataMaskingPolicy": [
+     {
+      "fields": [
+       "predefinedExpression",
+       "routine"
+      ],
+      "oneof": "masking_expression",
+      "proto": "google/cloud/bigquery/datapolicies/v1/datapolicy.proto"
+     }
+    ]
+   },
+   "v2": {
+    "DataMaskingPolicy": [
+     {
+      "fields": [
+       "predefinedExpression",
+       "routine"
+      ],
+      "oneof": "masking_expression",
+      "proto": "google/cloud/bigquery/datapolicies/v2/datapolicy.proto"
+     }
+    ]
+   }
+  },
+  "bigquerydatatransfer": {
+   "v1": {
+    "ScheduleOptionsV2": [
+     {
+      "fields": [
+       "timeBasedSchedule",
+       "manualSchedule",
+       "eventDrivenSchedule"
+      ],
+      "oneof": "schedule",
+      "proto": "google/cloud/bigquery/datatransfer/v1/transfer.proto"
+     }
+    ],
+    "StartManualTransferRunsRequest": [
+     {
+      "fields": [
+       "requestedTimeRange",
+       "requestedRunTime"
+      ],
+      "oneof": "time",
+      "proto": "google/cloud/bigquery/datatransfer/v1/datatransfer.proto"
+     }
+    ]
+   }
+  },
+  "bigqueryreservation": {
+   "v1": {}
+  },
+  "ces": {
+   "v1": {
+    "Action": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "connectionActionId",
+       "entityOperation"
+      ],
+      "oneof": "action_spec",
+      "proto": "google/cloud/ces/v1/connector_tool.proto"
+     }
+    ],
+    "Agent": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "llmAgent",
+       "remoteDialogflowAgent"
+      ],
+      "oneof": "agent_type",
+      "proto": "google/cloud/ces/v1/agent.proto"
+     }
+    ],
+    "AmbientSoundConfig": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "prebuiltAmbientNoise",
+       "gcsUri",
+       "prebuiltAmbientSound"
+      ],
+      "oneof": "source",
+      "proto": "google/cloud/ces/v1/app.proto"
+     }
+    ],
+    "ApiAuthentication": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "apiKeyConfig",
+       "oauthConfig",
+       "serviceAgentIdTokenAuthConfig",
+       "serviceAccountAuthConfig",
+       "bearerTokenConfig"
+      ],
+      "oneof": "auth_config",
+      "proto": "google/cloud/ces/v1/auth.proto"
+     }
+    ],
+    "Chunk": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "text",
+       "transcript",
+       "blob",
+       "payload",
+       "image",
+       "toolCall",
+       "toolResponse",
+       "agentTransfer",
+       "updatedVariables",
+       "defaultVariables"
+      ],
+      "oneof": "data",
+      "proto": "google/cloud/ces/v1/example.proto"
+     }
+    ],
+    "DataStoreTool": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "dataStoreSource",
+       "engineSource"
+      ],
+      "oneof": "search_source",
+      "proto": "google/cloud/ces/v1/data_store_tool.proto"
+     }
+    ],
+    "EndUserAuthConfig": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "oauth2AuthCodeConfig",
+       "oauth2JwtBearerConfig"
+      ],
+      "oneof": "auth_config",
+      "proto": "google/cloud/ces/v1/auth.proto"
+     }
+    ],
+    "ExecuteToolRequest": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "tool",
+       "toolsetTool"
+      ],
+      "oneof": "tool_identifier",
+      "proto": "google/cloud/ces/v1/tool_service.proto"
+     },
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "variables",
+       "context"
+      ],
+      "oneof": "tool_execution_context",
+      "proto": "google/cloud/ces/v1/tool_service.proto"
+     }
+    ],
+    "ExecuteToolResponse": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "tool",
+       "toolsetTool"
+      ],
+      "oneof": "tool_identifier",
+      "proto": "google/cloud/ces/v1/tool_service.proto"
+     }
+    ],
+    "ExportAppResponse": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "appContent",
+       "appUri"
+      ],
+      "oneof": "app",
+      "proto": "google/cloud/ces/v1/agent_service.proto"
+     }
+    ],
+    "Guardrail": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "contentFilter",
+       "llmPromptSecurity",
+       "llmPolicy",
+       "modelSafety",
+       "codeCallback"
+      ],
+      "oneof": "guardrail_type",
+      "proto": "google/cloud/ces/v1/guardrail.proto"
+     }
+    ],
+    "GuardrailLlmPromptSecurity": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "defaultSettings",
+       "customPolicy"
+      ],
+      "oneof": "security_config",
+      "proto": "google/cloud/ces/v1/guardrail.proto"
+     }
+    ],
+    "ImportAppRequest": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "gcsUri",
+       "appContent"
+      ],
+      "oneof": "app",
+      "proto": "google/cloud/ces/v1/agent_service.proto"
+     }
+    ],
+    "LfA2aV1OAuthFlows": [
+     {
+      "commit": "3303592588e388e62e0f69f701af531d2f4e3991",
+      "fields": [
+       "authorizationCode",
+       "clientCredentials",
+       "implicit",
+       "password",
+       "deviceCode"
+      ],
+      "note": "The Discovery document does not name the A2A release; these members are the same in the A2A tags `v1.0.0` and `v1.0.1`. ",
+      "oneof": "flow",
+      "proto": "specification/a2a.proto",
+      "repo": "a2aproject/A2A"
+     }
+    ],
+    "LfA2aV1Part": [
+     {
+      "commit": "3303592588e388e62e0f69f701af531d2f4e3991",
+      "fields": [
+       "text",
+       "raw",
+       "url",
+       "data"
+      ],
+      "note": "The Discovery document does not name the A2A release; these members are the same in the A2A tags `v1.0.0` and `v1.0.1`. ",
+      "oneof": "content",
+      "proto": "specification/a2a.proto",
+      "repo": "a2aproject/A2A"
+     }
+    ],
+    "LfA2aV1SecurityScheme": [
+     {
+      "commit": "3303592588e388e62e0f69f701af531d2f4e3991",
+      "fields": [
+       "apiKeySecurityScheme",
+       "httpAuthSecurityScheme",
+       "oauth2SecurityScheme",
+       "openIdConnectSecurityScheme",
+       "mtlsSecurityScheme"
+      ],
+      "note": "The Discovery document does not name the A2A release; these members are the same in the A2A tags `v1.0.0` and `v1.0.1`. ",
+      "oneof": "scheme",
+      "proto": "specification/a2a.proto",
+      "repo": "a2aproject/A2A"
+     }
+    ],
+    "LfA2aV1SendMessageResponse": [
+     {
+      "commit": "3303592588e388e62e0f69f701af531d2f4e3991",
+      "fields": [
+       "task",
+       "message"
+      ],
+      "note": "The Discovery document does not name the A2A release; these members are the same in the A2A tags `v1.0.0` and `v1.0.1`. ",
+      "oneof": "payload",
+      "proto": "specification/a2a.proto",
+      "repo": "a2aproject/A2A"
+     }
+    ],
+    "LfA2aV1StreamResponse": [
+     {
+      "commit": "3303592588e388e62e0f69f701af531d2f4e3991",
+      "fields": [
+       "task",
+       "message",
+       "statusUpdate",
+       "artifactUpdate"
+      ],
+      "note": "The Discovery document does not name the A2A release; these members are the same in the A2A tags `v1.0.0` and `v1.0.1`. ",
+      "oneof": "payload",
+      "proto": "specification/a2a.proto",
+      "repo": "a2aproject/A2A"
+     }
+    ],
+    "MockedToolCall": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "toolId",
+       "toolset"
+      ],
+      "oneof": "tool_identifier",
+      "proto": "google/cloud/ces/v1/mocks.proto"
+     }
+    ],
+    "RetrieveToolSchemaRequest": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "tool",
+       "toolsetTool"
+      ],
+      "oneof": "tool_identifier",
+      "proto": "google/cloud/ces/v1/tool_service.proto"
+     }
+    ],
+    "RetrieveToolSchemaResponse": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "tool",
+       "toolsetTool"
+      ],
+      "oneof": "tool_identifier",
+      "proto": "google/cloud/ces/v1/tool_service.proto"
+     }
+    ],
+    "SessionInput": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "text",
+       "dtmf",
+       "audio",
+       "toolResponses",
+       "image",
+       "blob",
+       "variables",
+       "event"
+      ],
+      "oneof": "input_type",
+      "proto": "google/cloud/ces/v1/session_service.proto"
+     }
+    ],
+    "SessionOutput": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "text",
+       "audio",
+       "toolCalls",
+       "citations",
+       "googleSearchSuggestions",
+       "endSession",
+       "payload"
+      ],
+      "oneof": "output_type",
+      "proto": "google/cloud/ces/v1/session_service.proto"
+     }
+    ],
+    "Tool": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "clientFunction",
+       "openApiTool",
+       "googleSearchTool",
+       "connectorTool",
+       "dataStoreTool",
+       "pythonFunction",
+       "mcpTool",
+       "fileSearchTool",
+       "systemTool",
+       "agentTool",
+       "widgetTool",
+       "remoteAgentTool"
+      ],
+      "oneof": "tool_type",
+      "proto": "google/cloud/ces/v1/tool.proto"
+     }
+    ],
+    "ToolCall": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "tool",
+       "toolsetTool"
+      ],
+      "oneof": "tool_identifier",
+      "proto": "google/cloud/ces/v1/example.proto"
+     }
+    ],
+    "ToolResponse": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "tool",
+       "toolsetTool"
+      ],
+      "oneof": "tool_identifier",
+      "proto": "google/cloud/ces/v1/example.proto"
+     }
+    ],
+    "Toolset": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "mcpToolset",
+       "openApiToolset",
+       "connectorToolset"
+      ],
+      "oneof": "toolset_type",
+      "proto": "google/cloud/ces/v1/toolset.proto"
+     }
+    ],
+    "TransferRule": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "deterministicTransfer",
+       "disablePlannerTransfer"
+      ],
+      "oneof": "rule_type",
+      "proto": "google/cloud/ces/v1/agent_transfers.proto"
+     }
+    ],
+    "TransferRuleDeterministicTransfer": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "expressionCondition",
+       "pythonCodeCondition"
+      ],
+      "oneof": "condition_type",
+      "proto": "google/cloud/ces/v1/agent_transfers.proto"
+     }
+    ],
+    "TriggerAction": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "respondImmediately",
+       "transferAgent",
+       "generativeAnswer"
+      ],
+      "oneof": "action",
+      "proto": "google/cloud/ces/v1/common.proto"
+     }
+    ]
+   },
+   "v1beta": {
+    "Action": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "connectionActionId",
+       "entityOperation"
+      ],
+      "oneof": "action_spec",
+      "proto": "google/cloud/ces/v1beta/connector_tool.proto"
+     }
+    ],
+    "Agent": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "llmAgent",
+       "remoteDialogflowAgent",
+       "remoteA2aAgent"
+      ],
+      "oneof": "agent_type",
+      "proto": "google/cloud/ces/v1beta/agent.proto"
+     }
+    ],
+    "AmbientSoundConfig": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "prebuiltAmbientNoise",
+       "gcsUri",
+       "prebuiltAmbientSound"
+      ],
+      "oneof": "source",
+      "proto": "google/cloud/ces/v1beta/app.proto"
+     }
+    ],
+    "ApiAuthentication": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "apiKeyConfig",
+       "oauthConfig",
+       "serviceAgentIdTokenAuthConfig",
+       "serviceAccountAuthConfig",
+       "bearerTokenConfig"
+      ],
+      "oneof": "auth_config",
+      "proto": "google/cloud/ces/v1beta/auth.proto"
+     }
+    ],
+    "AssistantChunk": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "text",
+       "thought",
+       "payload",
+       "typedPayload"
+      ],
+      "oneof": "data",
+      "proto": "google/cloud/ces/v1beta/assistant_service.proto"
+     }
+    ],
+    "AssistantConfirmationResponse": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "confirmed",
+       "answerText"
+      ],
+      "oneof": "response",
+      "proto": "google/cloud/ces/v1beta/session_service.proto"
+     }
+    ],
+    "AssistantSuggestion": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "seedPrompt",
+       "loadSession",
+       "sendMessage"
+      ],
+      "oneof": "action",
+      "proto": "google/cloud/ces/v1beta/session_service.proto"
+     }
+    ],
+    "ChatAiAssistantResponse": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "textChunk",
+       "statusMessage",
+       "sessionCheckpoint"
+      ],
+      "oneof": "event",
+      "proto": "google/cloud/ces/v1beta/assistant_service.proto"
+     }
+    ],
+    "Chunk": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "text",
+       "transcript",
+       "blob",
+       "payload",
+       "image",
+       "toolCall",
+       "toolResponse",
+       "agentTransfer",
+       "updatedVariables",
+       "defaultVariables"
+      ],
+      "oneof": "data",
+      "proto": "google/cloud/ces/v1beta/example.proto"
+     }
+    ],
+    "DataStoreTool": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "dataStoreSource",
+       "engineSource"
+      ],
+      "oneof": "search_source",
+      "proto": "google/cloud/ces/v1beta/data_store_tool.proto"
+     }
+    ],
+    "EndUserAuthConfig": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "oauth2AuthCodeConfig",
+       "oauth2JwtBearerConfig"
+      ],
+      "oneof": "auth_config",
+      "proto": "google/cloud/ces/v1beta/auth.proto"
+     }
+    ],
+    "Evaluation": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "golden",
+       "scenario"
+      ],
+      "oneof": "inputs",
+      "proto": "google/cloud/ces/v1beta/evaluation.proto"
+     }
+    ],
+    "EvaluationGoldenExpectation": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "toolCall",
+       "toolResponse",
+       "agentResponse",
+       "agentTransfer",
+       "updatedVariables",
+       "mockToolResponse",
+       "noToolCalls"
+      ],
+      "oneof": "condition",
+      "proto": "google/cloud/ces/v1beta/evaluation.proto"
+     }
+    ],
+    "EvaluationResult": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "goldenResult",
+       "scenarioResult"
+      ],
+      "oneof": "result",
+      "proto": "google/cloud/ces/v1beta/evaluation.proto"
+     }
+    ],
+    "EvaluationResultGoldenExpectationOutcome": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "observedToolCall",
+       "observedToolResponse",
+       "observedAgentResponse",
+       "observedAgentTransfer",
+       "observedPayload"
+      ],
+      "oneof": "result",
+      "proto": "google/cloud/ces/v1beta/evaluation.proto"
+     }
+    ],
+    "EvaluationResultScenarioExpectationOutcome": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "observedToolCall",
+       "observedAgentResponse"
+      ],
+      "oneof": "result",
+      "proto": "google/cloud/ces/v1beta/evaluation.proto"
+     }
+    ],
+    "EvaluationResultSpanLatency": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "resource",
+       "toolset",
+       "model",
+       "callback"
+      ],
+      "oneof": "identifier",
+      "proto": "google/cloud/ces/v1beta/evaluation.proto"
+     }
+    ],
+    "EvaluationScenarioExpectation": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "toolExpectation",
+       "agentResponse"
+      ],
+      "oneof": "expectation",
+      "proto": "google/cloud/ces/v1beta/evaluation.proto"
+     }
+    ],
+    "EvaluationStep": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "userInput",
+       "agentTransfer",
+       "expectation"
+      ],
+      "oneof": "step",
+      "proto": "google/cloud/ces/v1beta/evaluation.proto"
+     }
+    ],
+    "ExecuteToolRequest": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "tool",
+       "toolsetTool"
+      ],
+      "oneof": "tool_identifier",
+      "proto": "google/cloud/ces/v1beta/tool_service.proto"
+     },
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "variables",
+       "context"
+      ],
+      "oneof": "tool_execution_context",
+      "proto": "google/cloud/ces/v1beta/tool_service.proto"
+     }
+    ],
+    "ExecuteToolResponse": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "tool",
+       "toolsetTool"
+      ],
+      "oneof": "tool_identifier",
+      "proto": "google/cloud/ces/v1beta/tool_service.proto"
+     }
+    ],
+    "ExportAppResponse": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "appContent",
+       "appUri"
+      ],
+      "oneof": "app",
+      "proto": "google/cloud/ces/v1beta/agent_service.proto"
+     }
+    ],
+    "ExportEvaluationResultsResponse": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "evaluationResultsContent",
+       "evaluationResultsUri"
+      ],
+      "oneof": "evaluation_results",
+      "proto": "google/cloud/ces/v1beta/evaluation_service.proto"
+     }
+    ],
+    "ExportEvaluationRunsResponse": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "evaluationRunsContent",
+       "evaluationRunsUri"
+      ],
+      "oneof": "evaluation_runs",
+      "proto": "google/cloud/ces/v1beta/evaluation_service.proto"
+     }
+    ],
+    "ExportEvaluationsResponse": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "evaluationsContent",
+       "evaluationsUri"
+      ],
+      "oneof": "evaluations",
+      "proto": "google/cloud/ces/v1beta/evaluation_service.proto"
+     }
+    ],
+    "GenerateAppResourceRequest": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "agent",
+       "tool",
+       "toolset",
+       "appVersionContext"
+      ],
+      "oneof": "resource",
+      "proto": "google/cloud/ces/v1beta/agent_service.proto"
+     }
+    ],
+    "GenerateAppResourceResponse": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "agent",
+       "toolset",
+       "appSnapshot",
+       "tools",
+       "evaluations",
+       "appResources",
+       "qualityReport"
+      ],
+      "oneof": "generated_resource",
+      "proto": "google/cloud/ces/v1beta/agent_service.proto"
+     }
+    ],
+    "Guardrail": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "contentFilter",
+       "llmPromptSecurity",
+       "llmPolicy",
+       "modelSafety",
+       "codeCallback",
+       "supervisor"
+      ],
+      "oneof": "guardrail_type",
+      "proto": "google/cloud/ces/v1beta/guardrail.proto"
+     }
+    ],
+    "GuardrailLlmPromptSecurity": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "defaultSettings",
+       "customPolicy"
+      ],
+      "oneof": "security_config",
+      "proto": "google/cloud/ces/v1beta/guardrail.proto"
+     }
+    ],
+    "ImportAppRequest": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "gcsUri",
+       "appContent"
+      ],
+      "oneof": "app",
+      "proto": "google/cloud/ces/v1beta/agent_service.proto"
+     },
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "jsonPatchContent",
+       "jsonPatchGcsUri"
+      ],
+      "oneof": "json_patch",
+      "proto": "google/cloud/ces/v1beta/agent_service.proto"
+     }
+    ],
+    "ImportEvaluationsRequest": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "conversationList",
+       "gcsUri",
+       "csvContent"
+      ],
+      "oneof": "source",
+      "proto": "google/cloud/ces/v1beta/evaluation_service.proto"
+     }
+    ],
+    "LatencyReportToolLatency": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "tool",
+       "toolsetTool"
+      ],
+      "oneof": "tool_identifier",
+      "proto": "google/cloud/ces/v1beta/evaluation.proto"
+     }
+    ],
+    "LfA2aV1OAuthFlows": [
+     {
+      "commit": "3303592588e388e62e0f69f701af531d2f4e3991",
+      "fields": [
+       "authorizationCode",
+       "clientCredentials",
+       "implicit",
+       "password",
+       "deviceCode"
+      ],
+      "note": "The Discovery document does not name the A2A release; these members are the same in the A2A tags `v1.0.0` and `v1.0.1`. ",
+      "oneof": "flow",
+      "proto": "specification/a2a.proto",
+      "repo": "a2aproject/A2A"
+     }
+    ],
+    "LfA2aV1Part": [
+     {
+      "commit": "3303592588e388e62e0f69f701af531d2f4e3991",
+      "fields": [
+       "text",
+       "raw",
+       "url",
+       "data"
+      ],
+      "note": "The Discovery document does not name the A2A release; these members are the same in the A2A tags `v1.0.0` and `v1.0.1`. ",
+      "oneof": "content",
+      "proto": "specification/a2a.proto",
+      "repo": "a2aproject/A2A"
+     }
+    ],
+    "LfA2aV1SecurityScheme": [
+     {
+      "commit": "3303592588e388e62e0f69f701af531d2f4e3991",
+      "fields": [
+       "apiKeySecurityScheme",
+       "httpAuthSecurityScheme",
+       "oauth2SecurityScheme",
+       "openIdConnectSecurityScheme",
+       "mtlsSecurityScheme"
+      ],
+      "note": "The Discovery document does not name the A2A release; these members are the same in the A2A tags `v1.0.0` and `v1.0.1`. ",
+      "oneof": "scheme",
+      "proto": "specification/a2a.proto",
+      "repo": "a2aproject/A2A"
+     }
+    ],
+    "LfA2aV1SendMessageResponse": [
+     {
+      "commit": "3303592588e388e62e0f69f701af531d2f4e3991",
+      "fields": [
+       "task",
+       "message"
+      ],
+      "note": "The Discovery document does not name the A2A release; these members are the same in the A2A tags `v1.0.0` and `v1.0.1`. ",
+      "oneof": "payload",
+      "proto": "specification/a2a.proto",
+      "repo": "a2aproject/A2A"
+     }
+    ],
+    "LfA2aV1StreamResponse": [
+     {
+      "commit": "3303592588e388e62e0f69f701af531d2f4e3991",
+      "fields": [
+       "task",
+       "message",
+       "statusUpdate",
+       "artifactUpdate"
+      ],
+      "note": "The Discovery document does not name the A2A release; these members are the same in the A2A tags `v1.0.0` and `v1.0.1`. ",
+      "oneof": "payload",
+      "proto": "specification/a2a.proto",
+      "repo": "a2aproject/A2A"
+     }
+    ],
+    "MockedToolCall": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "toolId",
+       "toolset"
+      ],
+      "oneof": "tool_identifier",
+      "proto": "google/cloud/ces/v1beta/mocks.proto"
+     }
+    ],
+    "RemoteA2aConfig": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "agentCard",
+       "agentRegistry"
+      ],
+      "oneof": "agent_spec",
+      "proto": "google/cloud/ces/v1beta/agent_card.proto"
+     }
+    ],
+    "RetrieveToolSchemaRequest": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "tool",
+       "toolsetTool"
+      ],
+      "oneof": "tool_identifier",
+      "proto": "google/cloud/ces/v1beta/tool_service.proto"
+     }
+    ],
+    "RetrieveToolSchemaResponse": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "tool",
+       "toolsetTool"
+      ],
+      "oneof": "tool_identifier",
+      "proto": "google/cloud/ces/v1beta/tool_service.proto"
+     }
+    ],
+    "SessionInput": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "text",
+       "dtmf",
+       "audio",
+       "toolResponses",
+       "image",
+       "blob",
+       "variables",
+       "event"
+      ],
+      "oneof": "input_type",
+      "proto": "google/cloud/ces/v1beta/session_service.proto"
+     }
+    ],
+    "SessionOutput": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "text",
+       "audio",
+       "toolCalls",
+       "citations",
+       "googleSearchSuggestions",
+       "endSession",
+       "payload",
+       "image",
+       "progress"
+      ],
+      "oneof": "output_type",
+      "proto": "google/cloud/ces/v1beta/session_service.proto"
+     }
+    ],
+    "StreamChatAiAssistantResponse": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "textChunk",
+       "status",
+       "thoughtChunk",
+       "toolCall",
+       "toolResponse",
+       "artifactChunk",
+       "optionQuestionsChunk",
+       "confirmationRequest",
+       "sessionCheckpoint",
+       "resumeSnapshot",
+       "handoff",
+       "turnCompleted"
+      ],
+      "oneof": "event",
+      "proto": "google/cloud/ces/v1beta/session_service.proto"
+     }
+    ],
+    "Tool": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "clientFunction",
+       "openApiTool",
+       "googleSearchTool",
+       "connectorTool",
+       "dataStoreTool",
+       "pythonFunction",
+       "mcpTool",
+       "fileSearchTool",
+       "systemTool",
+       "agentTool",
+       "widgetTool",
+       "remoteAgentTool"
+      ],
+      "oneof": "tool_type",
+      "proto": "google/cloud/ces/v1beta/tool.proto"
+     }
+    ],
+    "ToolCall": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "tool",
+       "toolsetTool"
+      ],
+      "oneof": "tool_identifier",
+      "proto": "google/cloud/ces/v1beta/example.proto"
+     }
+    ],
+    "ToolResponse": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "tool",
+       "toolsetTool"
+      ],
+      "oneof": "tool_identifier",
+      "proto": "google/cloud/ces/v1beta/example.proto"
+     }
+    ],
+    "Toolset": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "mcpToolset",
+       "openApiToolset",
+       "connectorToolset"
+      ],
+      "oneof": "toolset_type",
+      "proto": "google/cloud/ces/v1beta/toolset.proto"
+     }
+    ],
+    "TransferRule": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "deterministicTransfer",
+       "disablePlannerTransfer"
+      ],
+      "oneof": "rule_type",
+      "proto": "google/cloud/ces/v1beta/agent_transfers.proto"
+     }
+    ],
+    "TransferRuleDeterministicTransfer": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "expressionCondition",
+       "pythonCodeCondition"
+      ],
+      "oneof": "condition_type",
+      "proto": "google/cloud/ces/v1beta/agent_transfers.proto"
+     }
+    ],
+    "TriggerAction": [
+     {
+      "commit": "2ebce051518da5fb33003def9d21c3986b989fb4",
+      "fields": [
+       "respondImmediately",
+       "transferAgent",
+       "generativeAnswer"
+      ],
+      "oneof": "action",
+      "proto": "google/cloud/ces/v1beta/common.proto"
+     }
+    ]
+   }
+  },
+  "datacatalog": {
+   "v1": {
+    "GoogleCloudDatacatalogV1BigQueryTableSpec": [
+     {
+      "fields": [
+       "viewSpec",
+       "tableSpec"
+      ],
+      "oneof": "type_spec",
+      "proto": "google/cloud/datacatalog/v1/table_spec.proto"
+     }
+    ],
+    "GoogleCloudDatacatalogV1DatabaseTableSpecDatabaseViewSpec": [
+     {
+      "fields": [
+       "baseTable",
+       "sqlQuery"
+      ],
+      "oneof": "source_definition",
+      "proto": "google/cloud/datacatalog/v1/datacatalog.proto"
+     }
+    ],
+    "GoogleCloudDatacatalogV1Entry": [
+     {
+      "fields": [
+       "type",
+       "userSpecifiedType"
+      ],
+      "oneof": "entry_type",
+      "proto": "google/cloud/datacatalog/v1/datacatalog.proto"
+     },
+     {
+      "fields": [
+       "integratedSystem",
+       "userSpecifiedSystem"
+      ],
+      "oneof": "system",
+      "proto": "google/cloud/datacatalog/v1/datacatalog.proto"
+     },
+     {
+      "fields": [
+       "sqlDatabaseSystemSpec",
+       "lookerSystemSpec",
+       "cloudBigtableSystemSpec"
+      ],
+      "oneof": "system_spec",
+      "proto": "google/cloud/datacatalog/v1/datacatalog.proto"
+     },
+     {
+      "fields": [
+       "gcsFilesetSpec",
+       "bigqueryTableSpec",
+       "bigqueryDateShardedSpec"
+      ],
+      "oneof": "type_spec",
+      "proto": "google/cloud/datacatalog/v1/datacatalog.proto"
+     },
+     {
+      "fields": [
+       "databaseTableSpec",
+       "dataSourceConnectionSpec",
+       "routineSpec",
+       "datasetSpec",
+       "filesetSpec",
+       "serviceSpec",
+       "modelSpec",
+       "featureOnlineStoreSpec"
+      ],
+      "oneof": "spec",
+      "proto": "google/cloud/datacatalog/v1/datacatalog.proto"
+     }
+    ],
+    "GoogleCloudDatacatalogV1ImportTaxonomiesRequest": [
+     {
+      "fields": [
+       "inlineSource",
+       "crossRegionalSource"
+      ],
+      "oneof": "source",
+      "proto": "google/cloud/datacatalog/v1/policytagmanagerserialization.proto"
+     }
+    ],
+    "GoogleCloudDatacatalogV1PhysicalSchema": [
+     {
+      "fields": [
+       "avro",
+       "thrift",
+       "protobuf",
+       "parquet",
+       "orc",
+       "csv"
+      ],
+      "oneof": "schema",
+      "proto": "google/cloud/datacatalog/v1/physical_schema.proto"
+     }
+    ],
+    "GoogleCloudDatacatalogV1SearchCatalogResult": [
+     {
+      "fields": [
+       "integratedSystem",
+       "userSpecifiedSystem"
+      ],
+      "oneof": "system",
+      "proto": "google/cloud/datacatalog/v1/search.proto"
+     }
+    ],
+    "GoogleCloudDatacatalogV1SetConfigRequest": [
+     {
+      "fields": [
+       "tagTemplateMigration",
+       "catalogUiExperience"
+      ],
+      "oneof": "configuration",
+      "proto": "google/cloud/datacatalog/v1/datacatalog.proto"
+     }
+    ],
+    "GoogleCloudDatacatalogV1TagField": [
+     {
+      "fields": [
+       "doubleValue",
+       "stringValue",
+       "boolValue",
+       "timestampValue",
+       "enumValue",
+       "richtextValue"
+      ],
+      "oneof": "kind",
+      "proto": "google/cloud/datacatalog/v1/tags.proto"
+     }
+    ]
+   },
+   "v1beta1": {}
+  },
+  "dataform": {
+   "v1": {
+    "ActionLoadConfig": [
+     {
+      "fields": [
+       "replace",
+       "append",
+       "maximum",
+       "unique"
+      ],
+      "oneof": "mode",
+      "proto": "google/cloud/dataform/v1/dataform.proto"
+     }
+    ],
+    "CompilationResult": [
+     {
+      "fields": [
+       "gitCommitish",
+       "workspace",
+       "releaseConfig"
+      ],
+      "oneof": "source",
+      "proto": "google/cloud/dataform/v1/dataform.proto"
+     }
+    ],
+    "CompilationResultAction": [
+     {
+      "fields": [
+       "relation",
+       "operations",
+       "assertion",
+       "declaration",
+       "notebook",
+       "dataPreparation",
+       "bigqueryUnitTest"
+      ],
+      "oneof": "compiled_object",
+      "proto": "google/cloud/dataform/v1/dataform.proto"
+     }
+    ],
+    "DataPreparation": [
+     {
+      "fields": [
+       "contentsYaml",
+       "contentsSql"
+      ],
+      "oneof": "definition",
+      "proto": "google/cloud/dataform/v1/dataform.proto"
+     }
+    ],
+    "DataPreparationAction": [
+     {
+      "fields": [
+       "contentsYaml",
+       "contentsSql"
+      ],
+      "oneof": "definition",
+      "proto": "google/cloud/dataform/v1/dataform.proto"
+     }
+    ],
+    "DirectoryEntry": [
+     {
+      "fields": [
+       "file",
+       "directory"
+      ],
+      "oneof": "entry",
+      "proto": "google/cloud/dataform/v1/dataform.proto"
+     }
+    ],
+    "FileOperation": [
+     {
+      "fields": [
+       "writeFile",
+       "deleteFile"
+      ],
+      "oneof": "operation",
+      "proto": "google/cloud/dataform/v1/dataform.proto"
+     }
+    ],
+    "FolderContentsEntry": [
+     {
+      "fields": [
+       "folder",
+       "repository"
+      ],
+      "oneof": "entry",
+      "proto": "google/cloud/dataform/v1/dataform.proto"
+     }
+    ],
+    "LoadConfig": [
+     {
+      "fields": [
+       "replace",
+       "append",
+       "maximum",
+       "unique"
+      ],
+      "oneof": "mode",
+      "proto": "google/cloud/dataform/v1/dataform.proto"
+     }
+    ],
+    "RootContentsEntry": [
+     {
+      "fields": [
+       "folder",
+       "repository"
+      ],
+      "oneof": "entry",
+      "proto": "google/cloud/dataform/v1/dataform.proto"
+     }
+    ],
+    "ScheduledExecutionRecord": [
+     {
+      "fields": [
+       "workflowInvocation",
+       "errorStatus"
+      ],
+      "oneof": "result",
+      "proto": "google/cloud/dataform/v1/dataform.proto"
+     }
+    ],
+    "ScheduledReleaseRecord": [
+     {
+      "fields": [
+       "compilationResult",
+       "errorStatus"
+      ],
+      "oneof": "result",
+      "proto": "google/cloud/dataform/v1/dataform.proto"
+     }
+    ],
+    "SearchResult": [
+     {
+      "fields": [
+       "file",
+       "directory"
+      ],
+      "oneof": "entry",
+      "proto": "google/cloud/dataform/v1/dataform.proto"
+     }
+    ],
+    "TeamFolderContentsEntry": [
+     {
+      "fields": [
+       "folder",
+       "repository"
+      ],
+      "oneof": "entry",
+      "proto": "google/cloud/dataform/v1/dataform.proto"
+     }
+    ],
+    "WorkflowInvocation": [
+     {
+      "fields": [
+       "compilationResult",
+       "workflowConfig"
+      ],
+      "oneof": "compilation_source",
+      "proto": "google/cloud/dataform/v1/dataform.proto"
+     }
+    ],
+    "WorkflowInvocationAction": [
+     {
+      "fields": [
+       "bigqueryAction",
+       "notebookAction",
+       "dataPreparationAction",
+       "bigqueryUnitTestAction"
+      ],
+      "oneof": "action",
+      "proto": "google/cloud/dataform/v1/dataform.proto"
+     }
+    ]
+   },
+   "v1beta1": {
+    "ActionLoadConfig": [
+     {
+      "fields": [
+       "replace",
+       "append",
+       "maximum",
+       "unique"
+      ],
+      "oneof": "mode",
+      "proto": "google/cloud/dataform/v1beta1/dataform.proto"
+     }
+    ],
+    "CompilationResult": [
+     {
+      "fields": [
+       "gitCommitish",
+       "workspace",
+       "releaseConfig"
+      ],
+      "oneof": "source",
+      "proto": "google/cloud/dataform/v1beta1/dataform.proto"
+     }
+    ],
+    "CompilationResultAction": [
+     {
+      "fields": [
+       "relation",
+       "operations",
+       "assertion",
+       "declaration",
+       "notebook",
+       "dataPreparation",
+       "bigqueryUnitTest"
+      ],
+      "oneof": "compiled_object",
+      "proto": "google/cloud/dataform/v1beta1/dataform.proto"
+     }
+    ],
+    "DataPreparation": [
+     {
+      "fields": [
+       "contentsYaml",
+       "contentsSql"
+      ],
+      "oneof": "definition",
+      "proto": "google/cloud/dataform/v1beta1/dataform.proto"
+     }
+    ],
+    "DataPreparationAction": [
+     {
+      "fields": [
+       "contentsYaml",
+       "contentsSql"
+      ],
+      "oneof": "definition",
+      "proto": "google/cloud/dataform/v1beta1/dataform.proto"
+     }
+    ],
+    "DirectoryEntry": [
+     {
+      "fields": [
+       "file",
+       "directory"
+      ],
+      "oneof": "entry",
+      "proto": "google/cloud/dataform/v1beta1/dataform.proto"
+     }
+    ],
+    "FileOperation": [
+     {
+      "fields": [
+       "writeFile",
+       "deleteFile"
+      ],
+      "oneof": "operation",
+      "proto": "google/cloud/dataform/v1beta1/dataform.proto"
+     }
+    ],
+    "FolderContentsEntry": [
+     {
+      "fields": [
+       "folder",
+       "repository"
+      ],
+      "oneof": "entry",
+      "proto": "google/cloud/dataform/v1beta1/dataform.proto"
+     }
+    ],
+    "LoadConfig": [
+     {
+      "fields": [
+       "replace",
+       "append",
+       "maximum",
+       "unique"
+      ],
+      "oneof": "mode",
+      "proto": "google/cloud/dataform/v1beta1/dataform.proto"
+     }
+    ],
+    "RootContentsEntry": [
+     {
+      "fields": [
+       "folder",
+       "repository"
+      ],
+      "oneof": "entry",
+      "proto": "google/cloud/dataform/v1beta1/dataform.proto"
+     }
+    ],
+    "ScheduledExecutionRecord": [
+     {
+      "fields": [
+       "workflowInvocation",
+       "errorStatus"
+      ],
+      "oneof": "result",
+      "proto": "google/cloud/dataform/v1beta1/dataform.proto"
+     }
+    ],
+    "ScheduledReleaseRecord": [
+     {
+      "fields": [
+       "compilationResult",
+       "errorStatus"
+      ],
+      "oneof": "result",
+      "proto": "google/cloud/dataform/v1beta1/dataform.proto"
+     }
+    ],
+    "SearchResult": [
+     {
+      "fields": [
+       "file",
+       "directory"
+      ],
+      "oneof": "entry",
+      "proto": "google/cloud/dataform/v1beta1/dataform.proto"
+     }
+    ],
+    "TeamFolderContentsEntry": [
+     {
+      "fields": [
+       "folder",
+       "repository"
+      ],
+      "oneof": "entry",
+      "proto": "google/cloud/dataform/v1beta1/dataform.proto"
+     }
+    ],
+    "WorkflowInvocation": [
+     {
+      "fields": [
+       "compilationResult",
+       "workflowConfig"
+      ],
+      "oneof": "compilation_source",
+      "proto": "google/cloud/dataform/v1beta1/dataform.proto"
+     }
+    ],
+    "WorkflowInvocationAction": [
+     {
+      "fields": [
+       "bigqueryAction",
+       "notebookAction",
+       "dataPreparationAction",
+       "bigqueryUnitTestAction"
+      ],
+      "oneof": "action",
+      "proto": "google/cloud/dataform/v1beta1/dataform.proto"
+     }
+    ]
+   }
+  }
+ },
+ "commit": "5ce024537af135bb2a0d3228072dd660047956aa"
+}
