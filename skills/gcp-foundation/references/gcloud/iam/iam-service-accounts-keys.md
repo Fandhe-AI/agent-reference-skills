@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud iam service-accounts keys create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example adds the `--project=PROJECT_ID` placeholder, which does not select the target service account (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -72,7 +72,7 @@ NOTES
 
 ### gcloud iam service-accounts keys delete
 
-Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `delete` example adds the `--project=PROJECT_ID` placeholder, which does not select the target service account (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -514,7 +514,7 @@ SYNOPSIS
 
 ### gcloud alpha iam service-accounts keys config export
 
-Adapted (not in the official docs): in this help text, the `export` example names the target project with the `PROJECT_ID` placeholder, and adds `--iam-account=IAM_ACCOUNT`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `export` example adds the `--project=PROJECT_ID` placeholder, which does not select the target service account (Notes), and adds `--iam-account=IAM_ACCOUNT`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -678,7 +678,7 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `export` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, the examples here use `--project=PROJECT_ID`. `--project` does not select the target service account: the account is determined by `SERVICE_ACCOUNT` / `--iam-account` / `ACCOUNT_ID` (resolved as `projects/-/serviceAccounts/...`; only `create` and `list` are scoped by the project). Replace the values in the example with your own, and check the account itself (for example with `describe`) before changing it. Examples that omit the `--iam-account` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--iam-account=IAM_ACCOUNT`.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `export` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property; the examples here use `--project=PROJECT_ID`. `--project` does not select the target service account in this command: the POSITIONAL ARGUMENTS above have no project attribute, so the account is determined by `SERVICE_ACCOUNT` (or `--iam-account` / `ACCOUNT_ID`, the email or numeric unique ID). Replace the values in the example with your own, and check the account itself (for example with `describe`) before changing it. Examples that omit the `--iam-account` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--iam-account=IAM_ACCOUNT`.
 - The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the examples marked Adapted (see the Corrected lines above).
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
