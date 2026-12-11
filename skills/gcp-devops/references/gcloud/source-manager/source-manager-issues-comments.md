@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud beta source-manager issues comments create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`REPOSITORY_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ISSUE_ID`, `REPOSITORY_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -23,10 +23,10 @@ SYNOPSIS
         [--endpoint-mode=ENDPOINT_MODE] [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To create an issue comment in issue 123 of repository REPOSITORY_ID in location
+    To create an issue comment in issue ISSUE_ID of repository REPOSITORY_ID in location
     us-central1 with body My comment, run the following command:
 
-        $ gcloud beta source-manager issues comments create --issue=123 \
+        $ gcloud beta source-manager issues comments create --issue=ISSUE_ID \
             --repository=REPOSITORY_ID --region=us-central1 --body='My comment' \
             --project=PROJECT_ID
 ```

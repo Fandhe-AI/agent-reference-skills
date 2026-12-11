@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud beta source-manager pull-requests comments batch-create
 
-Adapted (not in the official docs): in this help text, the `batch-create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`REPOSITORY_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `batch-create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PULL_REQUEST_ID`, `REPOSITORY_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -24,19 +24,19 @@ SYNOPSIS
         [--async] [--endpoint-mode=ENDPOINT_MODE] [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To batch create comments in pull request 1 of repository REPOSITORY_ID and
+    To batch create comments in pull request PULL_REQUEST_ID of repository REPOSITORY_ID and
     location us-central1 using comments defined in comments.yaml, run the
     following command:
 
         $ gcloud beta source-manager pull-requests comments batch-create \
-            --pull-request=1 --repository=REPOSITORY_ID --region=us-central1 \
+            --pull-request=PULL_REQUEST_ID --repository=REPOSITORY_ID --region=us-central1 \
             --comments-file=comments.yaml \
             --project=PROJECT_ID
 ```
 
 ### gcloud beta source-manager pull-requests comments create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`REPOSITORY_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PULL_REQUEST_ID`, `REPOSITORY_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -49,11 +49,11 @@ SYNOPSIS
         [--async] [--endpoint-mode=ENDPOINT_MODE] [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To create a comment in pull request 1 of repository REPOSITORY_ID in location
+    To create a comment in pull request PULL_REQUEST_ID of repository REPOSITORY_ID in location
     us-central1 with body My comment, run the following command:
 
         $ gcloud beta source-manager pull-requests comments create \
-            --pull-request=1 --repository=REPOSITORY_ID --region=us-central1 \
+            --pull-request=PULL_REQUEST_ID --repository=REPOSITORY_ID --region=us-central1 \
             --body='My comment' \
             --project=PROJECT_ID
 ```
@@ -130,7 +130,7 @@ EXAMPLES
 
 ### gcloud beta source-manager pull-requests comments resolve
 
-Adapted (not in the official docs): in this help text, the `resolve` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`REPOSITORY_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `resolve` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`COMMENT_ID_1`, `COMMENT_ID_2`, `PULL_REQUEST_ID`, `REPOSITORY_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -145,18 +145,18 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To resolve comments comment-1, comment-2 in pull request 1 of repository
+    To resolve comments COMMENT_ID_1, COMMENT_ID_2 in pull request PULL_REQUEST_ID of repository
     REPOSITORY_ID and location us-central1, run the following command:
 
         $ gcloud beta source-manager pull-requests comments resolve \
-            --pull-request=1 --repository=REPOSITORY_ID --region=us-central1 \
-            --comments=comment-1,comment-2 \
+            --pull-request=PULL_REQUEST_ID --repository=REPOSITORY_ID --region=us-central1 \
+            --comments=COMMENT_ID_1,COMMENT_ID_2 \
             --project=PROJECT_ID
 ```
 
 ### gcloud beta source-manager pull-requests comments unresolve
 
-Adapted (not in the official docs): in this help text, the `unresolve` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`REPOSITORY_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `unresolve` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`COMMENT_ID_1`, `COMMENT_ID_2`, `PULL_REQUEST_ID`, `REPOSITORY_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -171,12 +171,12 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To unresolve comments comment-1, comment-2 in pull request 1 of repository
+    To unresolve comments COMMENT_ID_1, COMMENT_ID_2 in pull request PULL_REQUEST_ID of repository
     REPOSITORY_ID and location us-central1, run the following command:
 
         $ gcloud beta source-manager pull-requests comments unresolve \
-            --pull-request=1 --repository=REPOSITORY_ID --region=us-central1 \
-            --comments=comment-1,comment-2 \
+            --pull-request=PULL_REQUEST_ID --repository=REPOSITORY_ID --region=us-central1 \
+            --comments=COMMENT_ID_1,COMMENT_ID_2 \
             --project=PROJECT_ID
 ```
 
