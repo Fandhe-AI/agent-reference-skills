@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud iam workload-identity-pools create-cred-config
 
-Adapted (not in the official docs): in this help text, the `create-cred-config` example adds `--credential-cert-configuration-output-file=CREDENTIAL_CERT_CONFIGURATION_OUTPUT_FILE`, `--credential-cert-trust-chain-path=CREDENTIAL_CERT_TRUST_CHAIN_PATH`, which the SYNOPSIS requires; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -93,9 +93,7 @@ EXAMPLES
             --service-account=$EMAIL \
             --credential-cert-path=$PATH_TO_CERTIFICATE_FILE \
             --credential-cert-private-key-path=$PATH_TO_PRIVATE_KEY_FILE \
-            --output-file=credentials.json \
-            --credential-cert-configuration-output-file=CREDENTIAL_CERT_CONFIGURATION_OUTPUT_FILE \
-            --credential-cert-trust-chain-path=CREDENTIAL_CERT_TRUST_CHAIN_PATH
+            --output-file=credentials.json
 
     To create a hybrid file-sourced and X.509 certificate-bound credential
     configuration with an actor token for your project, run:
@@ -107,9 +105,7 @@ EXAMPLES
             --actor-token-field-name=$ACTOR_TOKEN_FIELD \
             --credential-cert-path=$PATH_TO_CERTIFICATE_FILE \
             --credential-cert-private-key-path=$PATH_TO_PRIVATE_KEY_FILE \
-            --output-file=credentials.json \
-            --credential-cert-configuration-output-file=CREDENTIAL_CERT_CONFIGURATION_OUTPUT_FILE \
-            --credential-cert-trust-chain-path=CREDENTIAL_CERT_TRUST_CHAIN_PATH
+            --output-file=credentials.json
 
     To use the resulting file for any of these commands, set the
     GOOGLE_APPLICATION_CREDENTIALS environment variable to point to the
@@ -250,7 +246,7 @@ NOTES
         $ gcloud beta iam workload-identity-pools create-cred-config
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined and `$VARIABLE` placeholders are quoted and the corrections listed in Notes are applied.
+Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined and `$VARIABLE` placeholders are quoted.
 
 ```bash
 gcloud iam workload-identity-pools create-cred-config "projects/${PROJECT_NUMBER}/locations/${REGION}/workloadIdentityPools/${WORKLOAD_POOL_ID}/providers/${PROVIDER_ID}" \
@@ -286,9 +282,7 @@ gcloud iam workload-identity-pools create-cred-config "projects/${PROJECT_NUMBER
     --service-account="${EMAIL}" \
     --credential-cert-path="${PATH_TO_CERTIFICATE_FILE}" \
     --credential-cert-private-key-path="${PATH_TO_PRIVATE_KEY_FILE}" \
-    --output-file=credentials.json \
-    --credential-cert-configuration-output-file=CREDENTIAL_CERT_CONFIGURATION_OUTPUT_FILE \
-    --credential-cert-trust-chain-path=CREDENTIAL_CERT_TRUST_CHAIN_PATH
+    --output-file=credentials.json
 
 gcloud iam workload-identity-pools create-cred-config "projects/${PROJECT_NUMBER}/locations/${REGION}/workloadIdentityPools/${WORKLOAD_POOL_ID}/providers/${PROVIDER_ID}" \
     --credential-source-file="${PATH_TO_JSON_TOKENS}" \
@@ -296,9 +290,7 @@ gcloud iam workload-identity-pools create-cred-config "projects/${PROJECT_NUMBER
     --actor-token-field-name="${ACTOR_TOKEN_FIELD}" \
     --credential-cert-path="${PATH_TO_CERTIFICATE_FILE}" \
     --credential-cert-private-key-path="${PATH_TO_PRIVATE_KEY_FILE}" \
-    --output-file=credentials.json \
-    --credential-cert-configuration-output-file=CREDENTIAL_CERT_CONFIGURATION_OUTPUT_FILE \
-    --credential-cert-trust-chain-path=CREDENTIAL_CERT_TRUST_CHAIN_PATH
+    --output-file=credentials.json
 ```
 
 ### gcloud beta iam workload-identity-pools create-cred-config
@@ -391,7 +383,6 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs: examples that omit the `--credential-cert-configuration-output-file` / `--credential-cert-trust-chain-path` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--credential-cert-configuration-output-file=CREDENTIAL_CERT_CONFIGURATION_OUTPUT_FILE` / `--credential-cert-trust-chain-path=CREDENTIAL_CERT_TRUST_CHAIN_PATH`.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
