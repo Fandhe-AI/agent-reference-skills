@@ -56,8 +56,6 @@ Adapted (not in the official docs): minimal example built from the SYNOPSIS (the
 
 ```bash
 gcloud kms keys delete KEY_ID \
-    --keyring=KEYRING \
-    --location=LOCATION \
     --project=PROJECT_ID
 ```
 

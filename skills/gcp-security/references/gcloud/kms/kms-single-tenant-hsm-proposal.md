@@ -332,7 +332,7 @@ gcloud kms single-tenant-hsm proposal delete projects/PROJECT_ID/locations/us-ea
 
 ### gcloud kms single-tenant-hsm proposal describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SINGLE_TENANT_HSM_INSTANCE_PROPOSAL_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -354,10 +354,10 @@ EXAMPLES
             projects/PROJECT_ID/locations/us-east1/singleTenantHsmInstances/my_sthi/proposals/my_proposal
 
     The following command returns the metadata for the single tenant HSM
-    instance proposal with the name my_proposal, of the instance my_sthi, and
+    instance proposal with the name SINGLE_TENANT_HSM_INSTANCE_PROPOSAL_ID, of the instance my_sthi, and
     in the location us-east1 using the location, instance id, and proposal id.
 
-        $ gcloud kms single-tenant-hsm proposal describe my_proposal \
+        $ gcloud kms single-tenant-hsm proposal describe SINGLE_TENANT_HSM_INSTANCE_PROPOSAL_ID \
             --single_tenant_hsm_instance=my_sthi --location=us-east1 \
             --project=PROJECT_ID
 
@@ -424,15 +424,15 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 ```bash
 gcloud kms single-tenant-hsm proposal describe projects/PROJECT_ID/locations/us-east1/singleTenantHsmInstances/SINGLE_TENANT_HSM_INSTANCE_ID/proposals/my_proposal
 
-gcloud kms single-tenant-hsm proposal describe my_proposal \
-    --single_tenant_hsm_instance=SINGLE_TENANT_HSM_INSTANCE_ID \
+gcloud kms single-tenant-hsm proposal describe SINGLE_TENANT_HSM_INSTANCE_PROPOSAL_ID \
+    --single_tenant_hsm_instance=my-sthi \
     --location=us-east1 \
     --project=PROJECT_ID
 ```
 
 ### gcloud kms single-tenant-hsm proposal execute
 
-Adapted (not in the official docs): in this help text, the `execute` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `execute` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SINGLE_TENANT_HSM_INSTANCE_PROPOSAL_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -458,11 +458,11 @@ EXAMPLES
             projects/PROJECT_ID/locations/us-central1/singleTenantHsmInstances/ my_sthi/proposals/my_proposal
 
     The following command executes a single tenant HSM proposal named
-    my_proposal associated with the single tenant HSM instance my_sthi within
+    SINGLE_TENANT_HSM_INSTANCE_PROPOSAL_ID associated with the single tenant HSM instance my_sthi within
     the location us-central1 using the location, single-tenant-hsm-instance,
     and proposal id.
 
-        $ gcloud kms single-tenant-hsm proposal execute my_proposal \
+        $ gcloud kms single-tenant-hsm proposal execute SINGLE_TENANT_HSM_INSTANCE_PROPOSAL_ID \
             --location=us-central1 --single_tenant_hsm_instance=my_sthi \
             proposal_id=my_proposal \
             --project=PROJECT_ID
@@ -530,9 +530,9 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 ```bash
 gcloud kms single-tenant-hsm proposal execute projects/PROJECT_ID/locations/us-central1/singleTenantHsmInstances/SINGLE_TENANT_HSM_INSTANCE_ID/proposals/my_proposal
 
-gcloud kms single-tenant-hsm proposal execute my_proposal \
+gcloud kms single-tenant-hsm proposal execute SINGLE_TENANT_HSM_INSTANCE_PROPOSAL_ID \
     --location=us-central1 \
-    --single_tenant_hsm_instance=SINGLE_TENANT_HSM_INSTANCE_ID \
+    --single_tenant_hsm_instance=my-sthi \
     --project=PROJECT_ID
 ```
 
@@ -878,14 +878,14 @@ SYNOPSIS
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Adapted from the official docs: the help of `gcloud kms single-tenant-hsm proposal create` has no EXAMPLES in any release track on this page; this page adds a minimal example after its help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values), and `--project=PROJECT_ID`; optional arguments are left out. Before running `gcloud kms single-tenant-hsm proposal create`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `approve` / `delete` / `execute` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID` (the `approve` / `delete` examples name the project only inside the full resource names of their arguments, so `PROJECT_ID` replaces the project in each of those names, `projects/PROJECT_ID/...`, instead). Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`SINGLE_TENANT_HSM_INSTANCE_ID`) in the runnable forms of the `approve` / `delete` / `describe` / `execute` / `create` examples; the help text above keeps the official names (`my_sthi`), and the read-only `list` examples keep `my-sthi`.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `approve` / `delete` / `execute` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID` (the `approve` / `delete` examples name the project only inside the full resource names of their arguments, so `PROJECT_ID` replaces the project in each of those names, `projects/PROJECT_ID/...`, instead). Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`SINGLE_TENANT_HSM_INSTANCE_ID`, `SINGLE_TENANT_HSM_INSTANCE_PROPOSAL_ID`), also in their descriptions.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (the help text above differs only where marked Adapted): the `proposal create` example omits `--operation-type`, which the SYNOPSIS requires in every release track (REQUIRED FLAGS), and it also has no `\` after `create`. The example passes `--required-approver-count` and `--two-factor-public-key-pems`, which this page says are required for the `register_2fa_keys` operation type (in Google Cloud CLI 593.0.0, `gcloud kms single-tenant-hsm proposal create` accepts `register_2fa_keys`, `disable_sthi`, `enable_sthi`, `delete_sthi`, `add_quorum_member`, `remove_quorum_member`, `upgrade_key_trust` and `refresh_sthi`, per its error message "The operation type must be one of ..."; the release notes that added the command list the same types without `upgrade_key_trust`). The instance ID `my_stchi` contains `_`, which the `--single-tenant-hsm-instance-id` description of `gcloud kms single-tenant-hsm create` does not allow (`[a-zA-Z0-9-]{1,63}`), so the corrected form uses `my-stchi`. Adapted (not in the official docs): `gcloud kms single-tenant-hsm proposal create my-stchi --location=us-central1 --operation-type=register_2fa_keys --required-approver-count=1 --two-factor-public-key-pems=public_key_1.pem,public_key_2.pem`.
+- Corrected from the official docs (the help text above is verbatim): the `proposal create` example omits `--operation-type`, which the SYNOPSIS requires in every release track (REQUIRED FLAGS), and it also has no `\` after `create`. The example passes `--required-approver-count` and `--two-factor-public-key-pems`, which this page says are required for the `register_2fa_keys` operation type (in Google Cloud CLI 593.0.0, `gcloud kms single-tenant-hsm proposal create` accepts `register_2fa_keys`, `disable_sthi`, `enable_sthi`, `delete_sthi`, `add_quorum_member`, `remove_quorum_member`, `upgrade_key_trust` and `refresh_sthi`, per its error message "The operation type must be one of ..."; the release notes that added the command list the same types without `upgrade_key_trust`). The instance ID `my_stchi` contains `_`, which the `--single-tenant-hsm-instance-id` description of `gcloud kms single-tenant-hsm create` does not allow (`[a-zA-Z0-9-]{1,63}`), so the corrected form uses `my-stchi`. Adapted (not in the official docs): `gcloud kms single-tenant-hsm proposal create my-stchi --location=us-central1 --operation-type=register_2fa_keys --required-approver-count=1 --two-factor-public-key-pems=public_key_1.pem,public_key_2.pem`.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `approve`, `delete` and `execute` examples write the proposal name as `projects/my-project/locations/.../singleTenantHsmInstances/ my_sthi/proposals/my_proposal`, with a space that splits it into two arguments (gcloud 593.0.0: "unrecognized arguments: my_sthi/proposals/my_proposal"); the runnable form removes the space.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `execute` example that gives the proposal ID with `--location` and `--single_tenant_hsm_instance` ends with `proposal_id=my_proposal`, an extra positional argument (gcloud 593.0.0: "unrecognized arguments: proposal_id=my_proposal"); the proposal is already given as `my_proposal`, so the runnable form drops it.
-- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the examples use the instance ID `my_sthi`, but the `--single-tenant-hsm-instance-id` description of `gcloud kms single-tenant-hsm create` says the ID must "match the regular expression [a-zA-Z0-9-]{1,63}", which does not allow `_`; the runnable forms use `my-sthi` in the read-only `list` examples and the `SINGLE_TENANT_HSM_INSTANCE_ID` placeholder elsewhere.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the examples use the instance ID `my_sthi`, but the `--single-tenant-hsm-instance-id` description of `gcloud kms single-tenant-hsm create` says the ID must "match the regular expression [a-zA-Z0-9-]{1,63}", which does not allow `_`; the runnable forms use `my-sthi`.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.

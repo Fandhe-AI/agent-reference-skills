@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud access-context-manager perimeters create
 
-Adapted (not in the official docs): in this help text, the `create` example uses `--project=PROJECT_ID` (a placeholder; `--project` does not select the target, see Notes) and the existing resources with placeholders (`POLICY_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the existing resources with placeholders (`POLICY_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -36,8 +36,7 @@ EXAMPLES
 
         $ gcloud access-context-manager perimeters create \
             --title=my_perimeter_title --resources=projects/12345 \
-            --restricted-services="storage.googleapis.com" --policy=POLICY_ID \
-            --project=PROJECT_ID
+            --restricted-services="storage.googleapis.com" --policy=POLICY_ID
 
 POSITIONAL ARGUMENTS
      Perimeter resource - The service perimeter to create. The arguments in
@@ -236,10 +235,9 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property; the examples here use `--project=PROJECT_ID`. In Access Context Manager `--project` does not select the target: the target is set by the access policy (`--policy`, or the `access_context_manager/policy` property) and, for cloud access bindings, by the organization (`access_context_manager/organization`; a short binding ID resolves against it, so a command can change a binding of a different organization than the project's). Replace the placeholders and the resource IDs in the example with your values, give the full resource name (`accessPolicies/POLICY_ID/...`, `organizations/ORGANIZATION_ID/gcpUserAccessBindings/BINDING_ID`) or the explicit `--policy` / `--organization`, and before the change check the target with the `describe` command of the same group where it exists, using the same policy or organization and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`POLICY_ID`), also in their descriptions.
 - Incomplete example: the `gcloud access-context-manager perimeters create` example omits the `PERIMETER` positional argument, which the SYNOPSIS requires (`(PERIMETER : --policy=POLICY)`; gcloud 593.0.0: "argument --policy: PERIMETER must be specified."). Add the perimeter ID.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the IAM policy examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the IAM policy examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/access-context-manager/perimeters/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

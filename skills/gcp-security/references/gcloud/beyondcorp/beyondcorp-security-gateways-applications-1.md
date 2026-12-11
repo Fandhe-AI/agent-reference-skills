@@ -163,6 +163,17 @@ NOTES
             add-iam-policy-binding
 ```
 
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`; check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud beyondcorp security-gateways applications add-iam-policy-binding APPLICATION_ID \
+    --location=LOCATION \
+    --security-gateway=SECURITY_GATEWAY \
+    --member=PRINCIPAL \
+    --role=ROLE \
+    --project=PROJECT_ID
+```
+
 ### gcloud beyondcorp security-gateways applications create
 
 Adapted (not in the official docs): in this help text, the `gcloud beyondcorp security-gateways applications create` example adds the arguments that the SYNOPSIS requires (`APPLICATION --location=LOCATION --security-gateway=SECURITY_GATEWAY`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
@@ -710,7 +721,7 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 gcloud beyondcorp security-gateways applications get-iam-policy APPLICATION_ID \
     --project=PROJECT_ID \
     --location=global \
-    --security-gateway=SECURITY_GATEWAY
+    --security-gateway=SECURITY_GATEWAY_ID
 ```
 
 ### gcloud beyondcorp security-gateways applications list
@@ -980,6 +991,17 @@ NOTES
             remove-iam-policy-binding
 ```
 
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`; check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud beyondcorp security-gateways applications remove-iam-policy-binding APPLICATION_ID \
+    --location=LOCATION \
+    --security-gateway=SECURITY_GATEWAY \
+    --member=PRINCIPAL \
+    --role=ROLE \
+    --project=PROJECT_ID
+```
+
 ### gcloud beyondcorp security-gateways applications set-iam-policy
 
 Adapted (not in the official docs): in this help text, the `set-iam-policy` example is removed because it replaces the whole IAM policy; the rest of the help text is verbatim (see Notes).
@@ -1123,15 +1145,18 @@ NOTES
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Adapted from the official docs: the help of `gcloud beyondcorp security-gateways applications add-iam-policy-binding` / `gcloud beyondcorp security-gateways applications remove-iam-policy-binding` have no EXAMPLES in any release track on this page; this page adds a minimal example after each help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values), and `--project=PROJECT_ID`; optional arguments are left out. Before running `gcloud beyondcorp security-gateways applications add-iam-policy-binding` / `gcloud beyondcorp security-gateways applications remove-iam-policy-binding`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`.
 - Corrected from the official docs (examples that give only the command): the examples of `gcloud beyondcorp security-gateways applications create` (added: `APPLICATION --location=LOCATION --security-gateway=SECURITY_GATEWAY`); `gcloud beyondcorp security-gateways applications delete` (added: `APPLICATION --location=LOCATION --security-gateway=SECURITY_GATEWAY`); `gcloud beyondcorp security-gateways applications describe` (added: `APPLICATION --location=LOCATION --security-gateway=SECURITY_GATEWAY`); `gcloud beyondcorp security-gateways applications list` (added: `--security-gateway=SECURITY_GATEWAY --location=LOCATION`) in `gcloud help` give only the command, without the arguments that the SYNOPSIS requires; the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
 - Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `test-user@gmail.com`, `test123@example.domain.com`, `domain:example.domain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `test-user@example.com` for `test-user@gmail.com`, `SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com` for `test123@example.domain.com`, `domain:example.com` for `domain:example.domain.com`.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `get-iam-policy` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Corrected from the official docs (IAM policy examples): the `gcloud beyondcorp security-gateways applications get-iam-policy` example names the resource by a short ID and omits `--security-gateway`, which the SYNOPSIS requires with it (the "To set the ... attribute" list of the help gives only a fully specified name, the flag or a property, and no default); the example here adds `--security-gateway=SECURITY_GATEWAY` (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (the help text above differs only where marked Adapted): the `applications describe` positional argument gives the form `projects/{project_id}/locations/global/securityGateway/{security_gateway_id}/applications/{application_id}`; the collection is plural: `projects/{project_id}/locations/global/securityGateways/{security_gateway_id}/applications/{application_id}` (Discovery document `beyondcorp` v1: `projects/{projectsId}/locations/{locationsId}/securityGateways/{securityGatewaysId}`; the `create`, `delete` and `update` pages of this group also use `securityGateways`).
+- Corrected from the official docs (the help text above is verbatim): the `applications describe` positional argument gives the form `projects/{project_id}/locations/global/securityGateway/{security_gateway_id}/applications/{application_id}`; the collection is plural: `projects/{project_id}/locations/global/securityGateways/{security_gateway_id}/applications/{application_id}` (Discovery document `beyondcorp` v1: `projects/{projectsId}/locations/{locationsId}/securityGateways/{securityGatewaysId}`; the `create`, `delete` and `update` pages of this group also use `securityGateways`).
+- Incomplete example: the `create`, `delete`, `describe` and `list` examples give only the command; gcloud 593.0.0 fails with "argument (APPLICATION : --location=LOCATION --security-gateway=SECURITY_GATEWAY): Must be specified." (`list`: "argument (--security-gateway : --location): Must be specified."). Add the required arguments (see SYNOPSIS and FLAGS on this page).
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `get-iam-policy` example omits `--security-gateway`, which the SYNOPSIS requires for the resource (no property sets it); gcloud 593.0.0 fails with "Failed to find attribute [security-gateway]" without it, so the runnable form adds `--security-gateway=my-security-gateway`, the security gateway of the `add-iam-policy-binding` and `remove-iam-policy-binding` examples on this page.
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
-- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/beyondcorp/security-gateways/applications (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

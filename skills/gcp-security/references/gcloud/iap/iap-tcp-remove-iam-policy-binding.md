@@ -72,7 +72,8 @@ EXAMPLES
             --role='roles/iap.tunnelResourceAccessor' \
             --resource-type=cloud-run --service=test-service \
             --region=us-west1 \
-            --condition='expression=request.time < timestamp("2025-01-01T00:00:00Z"),title=expires_end_of_2024,description=Expires at midnight on 2024-12-31' \
+            --condition='expression=request.time <
+         timestamp("2025-01-01T00:00:00Z"),title=expires_end_of_2024,description=Expires at midnight on 2024-12-31' \
             --project=PROJECT_ID
 ```
 

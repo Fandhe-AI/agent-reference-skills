@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud pam grants approve
 
-Adapted (not in the official docs): in this help text, the `approve` example names the target project with the `PROJECT_ID` placeholder, and adds `--entitlement=ENTITLEMENT`, `--location=LOCATION`, which the SYNOPSIS requires when the argument is a short ID (with a full resource name they are not needed: omit them and `--project`; the description says `ID` where the help says `full name`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `approve` example names the target project with the `PROJECT_ID` placeholder, and adds `--entitlement=ENTITLEMENT`, `--location=LOCATION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -26,7 +26,7 @@ DESCRIPTION
     Approve a Privileged Access Manager (PAM) grant with a reason.
 
 EXAMPLES
-    The following command approves a grant with the ID GRANT_NAME and a
+    The following command approves a grant with the full name GRANT_NAME and a
     reason of approval reason:
 
         $ gcloud pam grants approve GRANT_NAME --reason="approval reason" \
@@ -124,7 +124,7 @@ NOTES
 
 ### gcloud pam grants create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, and adds `--location=LOCATION`, which the SYNOPSIS requires when the argument is a short ID (with a full resource name they are not needed: omit them and `--project`; the description says `ID` where the help says `full name`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, and adds `--location=LOCATION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -142,7 +142,7 @@ DESCRIPTION
 
 EXAMPLES
     The following command creates a new grant against the entitlement with the
-    ID ENTITLEMENT_NAME, a requested duration of 1 hour 30 minutes, a
+    full name ENTITLEMENT_NAME, a requested duration of 1 hour 30 minutes, a
     justification of some justification and two additional email recipients
     abc@example.com and xyz@example.com:
 
@@ -243,7 +243,7 @@ NOTES
 
 ### gcloud pam grants deny
 
-Adapted (not in the official docs): in this help text, the `deny` example names the target project with the `PROJECT_ID` placeholder, and adds `--entitlement=ENTITLEMENT`, `--location=LOCATION`, which the SYNOPSIS requires when the argument is a short ID (with a full resource name they are not needed: omit them and `--project`; the description says `ID` where the help says `full name`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `deny` example names the target project with the `PROJECT_ID` placeholder, and adds `--entitlement=ENTITLEMENT`, `--location=LOCATION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -259,7 +259,7 @@ DESCRIPTION
     Deny a Privileged Access Manager (PAM) grant with a reason.
 
 EXAMPLES
-    The following command denies a grant with the ID GRANT_NAME and a
+    The following command denies a grant with the full name GRANT_NAME and a
     reason of denial reason:
 
         $ gcloud pam grants deny GRANT_NAME --reason="denial reason" \
@@ -357,7 +357,7 @@ NOTES
 
 ### gcloud pam grants describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, and adds `--entitlement=ENTITLEMENT`, `--location=LOCATION`, which the SYNOPSIS requires with a short ID (omit them and `--project` when you pass a full resource name), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the description says `ID` where the help says `full name`; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, and adds `--entitlement=ENTITLEMENT`, `--location=LOCATION`, which the SYNOPSIS requires with the short ID, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -374,7 +374,7 @@ DESCRIPTION
     Show details of a Privileged Access Manager (PAM) grant.
 
 EXAMPLES
-    The following command describes a grant with the ID GRANT_NAME:
+    The following command describes a grant with the full name GRANT_NAME:
 
         $ gcloud pam grants describe GRANT_NAME \
             --project=PROJECT_ID \
@@ -467,7 +467,7 @@ NOTES
 
 ### gcloud pam grants list
 
-Adapted (not in the official docs): in this help text, the `list` example adds `--location=LOCATION`, which the SYNOPSIS requires with a short ID (omit them when you pass a full resource name) (the project is left as the help gives it) (Notes); the description says `ID` where the help says `full name`; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `list` example adds `--location=LOCATION`, which the SYNOPSIS requires with the short ID (the project is left as the help gives it) (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -487,7 +487,7 @@ DESCRIPTION
 
 EXAMPLES
     The following command lists all grants associated with an entitlement with
-    the ID ENTITLEMENT_NAME:
+    the full name ENTITLEMENT_NAME:
 
         $ gcloud pam grants list --entitlement=ENTITLEMENT_NAME \
             --location=LOCATION
@@ -597,7 +597,7 @@ NOTES
 
 ### gcloud pam grants revoke
 
-Adapted (not in the official docs): in this help text, the `revoke` example names the target project with the `PROJECT_ID` placeholder, and adds `--entitlement=ENTITLEMENT`, `--location=LOCATION`, which the SYNOPSIS requires when the argument is a short ID (with a full resource name they are not needed: omit them and `--project`; the description says `ID` where the help says `full name`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `revoke` example names the target project with the `PROJECT_ID` placeholder, and adds `--entitlement=ENTITLEMENT`, `--location=LOCATION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -613,7 +613,7 @@ DESCRIPTION
     Revoke a Privileged Access Manager (PAM) grant with a reason.
 
 EXAMPLES
-    The following command revokes a grant with the ID GRANT_NAME and a
+    The following command revokes a grant with the full name GRANT_NAME and a
     reason of revoke reason:
 
         $ gcloud pam grants revoke GRANT_NAME --reason="revoke reason" \
@@ -715,7 +715,7 @@ NOTES
 
 ### gcloud pam grants search
 
-Adapted (not in the official docs): in this help text, the `search` example adds `--location=LOCATION`, which the SYNOPSIS requires with a short ID (omit them when you pass a full resource name) (the project is left as the help gives it) (Notes); the description says `ID` where the help says `full name`; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `search` example adds `--location=LOCATION`, which the SYNOPSIS requires with the short ID (the project is left as the help gives it) (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -735,7 +735,7 @@ DESCRIPTION
 
 EXAMPLES
     The following command searches for and lists all grants you have created
-    which are associated with an entitlement with the ID
+    which are associated with an entitlement with the full name
     ENTITLEMENT_NAME:
 
         $ gcloud pam grants search --entitlement=ENTITLEMENT_NAME \
@@ -743,7 +743,7 @@ EXAMPLES
             --location=LOCATION
 
     The following command searches for and lists all grants you have approved
-    or denied which are associated with an entitlement with the ID
+    or denied which are associated with an entitlement with the full name
     ENTITLEMENT_NAME:
 
         $ gcloud pam grants search --entitlement=ENTITLEMENT_NAME \
@@ -751,7 +751,7 @@ EXAMPLES
             --location=LOCATION
 
     The following command searches for and lists all grants you can approve
-    which are associated with an entitlement with the ID
+    which are associated with an entitlement with the full name
     ENTITLEMENT_NAME:
 
         $ gcloud pam grants search --entitlement=ENTITLEMENT_NAME \
@@ -970,7 +970,7 @@ SYNOPSIS
 
 ### gcloud beta pam grants withdraw
 
-Adapted (not in the official docs): in this help text, the `withdraw` example names the target project with the `PROJECT_ID` placeholder, and adds `--entitlement=ENTITLEMENT`, `--location=LOCATION`, which the SYNOPSIS requires when the argument is a short ID (with a full resource name they are not needed: omit them and `--project`; the description says `ID` where the help says `full name`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `withdraw` example names the target project with the `PROJECT_ID` placeholder, and adds `--entitlement=ENTITLEMENT`, `--location=LOCATION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -984,7 +984,7 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    The following command withdraws a grant with the ID GRANT_NAME:
+    The following command withdraws a grant with the full name GRANT_NAME:
 
         $ gcloud beta pam grants withdraw GRANT_NAME \
             --project=PROJECT_ID \
@@ -1169,8 +1169,8 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `approve` / `create` / `deny` / `revoke` / `withdraw` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Examples that omit the `--entitlement` / `--location` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--entitlement=ENTITLEMENT`, `--location=LOCATION`; these flags apply to a short ID only, so drop them and `--project` when the argument is a full resource name.
-- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it. Those that omit the `--entitlement` / `--location` that the SYNOPSIS requires with the short ID (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--entitlement=ENTITLEMENT`, `--location=LOCATION`; these flags apply to a short ID only, so drop them and `--project` when the argument is a full resource name.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `approve` / `create` / `deny` / `revoke` / `withdraw` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Examples that omit the `--entitlement` / `--location` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--entitlement=ENTITLEMENT`, `--location=LOCATION`.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it. Those that omit the `--entitlement` / `--location` that the SYNOPSIS requires with the short ID (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--entitlement=ENTITLEMENT`, `--location=LOCATION`.
 - Corrected from the official docs (read-only examples): read-only examples that name the resource by a short ID omit `--location`, which the SYNOPSIS requires with it (gcloud 593.0.0 otherwise fails with "Error parsing [...]"); the examples here add `--location=LOCATION` and leave the project as the help gives it.
 - The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the examples marked Adapted (see the Corrected lines above).
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.

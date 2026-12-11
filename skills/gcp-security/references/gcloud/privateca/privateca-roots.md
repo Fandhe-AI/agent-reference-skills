@@ -416,7 +416,7 @@ EXAMPLES
 
     To undo the deletion for a root CA:
 
-        $ gcloud privateca roots undelete prod-root --pool=POOL_ID \
+        $ gcloud privateca roots undelete prod-root --pool=my-pool \
             --location=us-west1 \
             --project=PROJECT_ID
 
@@ -518,8 +518,9 @@ EXAMPLES
     location 'us-west1' and CA Pool 'POOL_ID' to a file called 'prod-root.crt':
 
         $ gcloud privateca roots describe prod-root --location=us-west1 \
-            --pool=POOL_ID --project=PROJECT_ID \
-            --format="value(pemCaCertificates)" > ./prod-root.crt
+            --pool=POOL_ID --format="value(pemCaCertificates)" > \
+            ./prod-root.crt \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CERTIFICATE AUTHORITY resource - The certificate authority for which to

@@ -191,7 +191,7 @@ gcloud iap web add-iam-policy-binding \
 
 ### gcloud iap web disable
 
-Adapted (not in the official docs): in this help text, the `disable` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `disable` example names the target project with the `PROJECT_ID` placeholder, and adds `--region=REGION`, `--service=SERVICE`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -211,13 +211,16 @@ EXAMPLES
     To disable IAP on an App Engine application, run:
 
         $ gcloud iap web disable --resource-type=app-engine \
-            --project=PROJECT_ID
+            --project=PROJECT_ID \
+            --region=REGION \
+            --service=SERVICE
 
     To disable IAP on a global backend service, run:
 
         $ gcloud iap web disable --resource-type=backend-services \
             --service=SERVICE_ID \
-            --project=PROJECT_ID
+            --project=PROJECT_ID \
+            --region=REGION
 
     To disable IAP on a region backend service, run:
 
@@ -255,7 +258,7 @@ NOTES
 
 ### gcloud iap web enable
 
-Adapted (not in the official docs): in this help text, the `enable` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `enable` example names the target project with the `PROJECT_ID` placeholder, and adds `--region=REGION`, `--service=SERVICE`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -279,14 +282,17 @@ EXAMPLES
 
         $ gcloud iap web enable --resource-type=app-engine \
             --oauth2-client-id=CLIENT_ID --oauth2-client-secret=SECRET \
-            --project=PROJECT_ID
+            --project=PROJECT_ID \
+            --region=REGION \
+            --service=SERVICE
 
     To enable IAP on a global backend service, run:
 
         $ gcloud iap web enable --resource-type=backend-services \
             --oauth2-client-id=CLIENT_ID --oauth2-client-secret=SECRET \
             --service=SERVICE_ID \
-            --project=PROJECT_ID
+            --project=PROJECT_ID \
+            --region=REGION
 
     To enable IAP on a region backend service, run:
 
@@ -762,6 +768,9 @@ gcloud iap web get-iam-policy \
     --project=PROJECT_ID
 
 gcloud iap web get-iam-policy \
+    --project=PROJECT_ID
+
+gcloud iap web get-iam-policy \
     --resource-type=app-engine \
     --project=PROJECT_ID
 
@@ -1045,7 +1054,7 @@ SYNOPSIS
 - Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. The read-only `get-iam-policy` example after the help text shows the current policy of the same resource.
 - Role ID: `gcloud help` writes `roles/browser` in the example and its description, but it is not listed in the IAM roles reference pages of the gcp-* skills (generated from the roles-permissions pages retrieved 2026-11-14), so this page uses the `ROLE_ID` placeholder in both (Adapted); replace it with the ID of the role to grant or to remove.
 - Role ID: `gcloud help` writes `roles/editor` in the example and its description, but it is not listed in the IAM roles reference pages of the gcp-* skills (generated from the roles-permissions pages retrieved 2026-11-14), so this page uses the `ROLE_ID` placeholder in both (Adapted); replace it with the ID of the role to grant or to remove.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `disable` / `enable` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `disable` / `enable` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Examples that omit the `--region` / `--service` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--region=REGION`, `--service=SERVICE`.
 - Corrected from the official docs (IAM policy examples): the `get-iam-policy` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
 - Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `test-user@gmail.com`, `test123@example.domain.com`, `domain:example.domain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `test-user@example.com` for `test-user@gmail.com`, `SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com` for `test123@example.domain.com`, `domain:example.com` for `domain:example.domain.com`.
 - Corrected from the official docs (IAM policy examples): the IAM examples in `gcloud help` use `test-user@gmail.com`, an address on a real email domain rather than a reserved example domain, so running them unchanged `add-iam-policy-binding` would grant the role to the account if it exists and `remove-iam-policy-binding` would remove a matching existing binding, revoking the account's access; the examples here use `PRINCIPAL_EMAIL` for `test-user@gmail.com` (replace it with the principal you have approval to change).
