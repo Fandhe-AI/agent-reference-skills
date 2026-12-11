@@ -28,7 +28,7 @@ EXAMPLES
     "us-west1-docker.pkg.dev/my-project/my-repository/busy-box@sha256:abcxyz":
 
         $ gcloud artifacts sbom export \
-            --uri=us-west1-docker.pkg.dev/my-project/my-repository/busy-box@sha256:abcxyz \
+            --uri=us-west1-docker.pkg.dev/PROJECT_ID/my-repository/busy-box@sha256:abcxyz \
             --project=PROJECT_ID
 
 REQUIRED FLAGS
@@ -177,14 +177,14 @@ EXAMPLES
     Registry:
 
         $ gcloud artifacts sbom load --source=/path/to/sbom.json \
-            --uri=us-west1-docker.pkg.dev/my-project/my-repository/busy-box@sha256:abcxyz \
+            --uri=us-west1-docker.pkg.dev/PROJECT_ID/my-repository/busy-box@sha256:abcxyz \
             --project=PROJECT_ID
 
     To upload an SBOM file at /path/to/sbom.json for a Docker image with a KMS
     key version to sign the created SBOM reference:
 
         $ gcloud artifacts sbom load --source=/path/to/sbom.json \
-            --uri=us-west1-docker.pkg.dev/my-project/my-repository/busy-box@sha256:abcxyz \
+            --uri=us-west1-docker.pkg.dev/PROJECT_ID/my-repository/busy-box@sha256:abcxyz \
             --kms-key-version=projects/PROJECT_ID/locations/us-west1/keyRings/KEY_RING_ID/cryptoKeys/CRYPTO_KEY_ID/cryptoKeyVersions/1 \
             --project=PROJECT_ID
 

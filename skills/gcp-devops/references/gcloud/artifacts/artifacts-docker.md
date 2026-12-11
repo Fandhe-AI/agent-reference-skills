@@ -45,26 +45,26 @@ EXAMPLES
     To delete image busy-box in us-west1 and all of its digests and tags:
 
         $ gcloud artifacts docker images delete \
-          us-west1-docker.pkg.dev/my-project/my-repository/busy-box \
+          us-west1-docker.pkg.dev/PROJECT_ID/my-repository/busy-box \
           --project=PROJECT_ID
 
     To delete image digest abcxyz under image busy-box:
 
         $ gcloud artifacts docker images delete \
-          us-west1-docker.pkg.dev/my-project/my-repository/busy-box@sha256:abcxyz \
+          us-west1-docker.pkg.dev/PROJECT_ID/my-repository/busy-box@sha256:abcxyz \
           --project=PROJECT_ID
 
     To delete image digest abcxyz under image busy-box while there're other
     tags associate with the digest:
 
         $ gcloud artifacts docker images delete \
-          us-west1-docker.pkg.dev/my-project/my-repository/busy-box@sha256:abcxyz --delete-tags \
+          us-west1-docker.pkg.dev/PROJECT_ID/my-repository/busy-box@sha256:abcxyz --delete-tags \
           --project=PROJECT_ID
 
     To delete an image digest and its only tag my-tag under image busy-box:
 
         $ gcloud artifacts docker images delete \
-          us-west1-docker.pkg.dev/my-project/my-repository/busy-box:my-tag \
+          us-west1-docker.pkg.dev/PROJECT_ID/my-repository/busy-box:my-tag \
           --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
@@ -136,13 +136,13 @@ EXAMPLES
     To describe an image digest abcxyz under image busy-box:
 
         $ gcloud artifacts docker images describe \
-          us-west1-docker.pkg.dev/my-project/my-repository/busy-box@sha256:abcxyz \
+          us-west1-docker.pkg.dev/PROJECT_ID/my-repository/busy-box@sha256:abcxyz \
           --project=PROJECT_ID
 
     To describe an image busy-box with tag my-tag:
 
         $ gcloud artifacts docker images describe \
-          us-west1-docker.pkg.dev/my-project/my-repository/busy-box:my-tag \
+          us-west1-docker.pkg.dev/PROJECT_ID/my-repository/busy-box:my-tag \
           --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
@@ -515,14 +515,14 @@ EXAMPLES
     Start a scan of a container image stored in Artifact Registry:
 
         $ gcloud artifacts docker images scan \
-          us-west1-docker.pkg.dev/my-project/my-repository/busy-box@sha256:abcxyz --remote \
+          us-west1-docker.pkg.dev/PROJECT_ID/my-repository/busy-box@sha256:abcxyz --remote \
           --project=PROJECT_ID
 
     Start a scan of a container image stored in the Container Registry, and
     perform the analysis in Europe:
 
         $ gcloud artifacts docker images scan \
-          eu.gcr.io/my-project/my-repository/my-image:latest --remote \
+          eu.gcr.io/PROJECT_ID/my-repository/my-image:latest --remote \
           --location=europe \
           --project=PROJECT_ID
 
@@ -621,7 +621,7 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined and the corrections listed in Notes are applied.
 
 ```bash
-gcloud artifacts docker images scan us-west1-docker.pkg.dev/my-project/my-repository/busy-box@sha256:0000000000000000000000000000000000000000000000000000000000000000 \
+gcloud artifacts docker images scan us-west1-docker.pkg.dev/PROJECT_ID/my-repository/busy-box@sha256:0000000000000000000000000000000000000000000000000000000000000000 \
     --remote \
     --project=PROJECT_ID
 ```
@@ -657,15 +657,15 @@ EXAMPLES
     us-west1:
 
         $ gcloud artifacts docker tags add \
-            us-west1-docker.pkg.dev/my-project/my-repository/busy-box@sha256:abcxyz \
-            us-west1-docker.pkg.dev/my-project/my-repository/busy-box:my-tag \
+            us-west1-docker.pkg.dev/PROJECT_ID/my-repository/busy-box@sha256:abcxyz \
+            us-west1-docker.pkg.dev/PROJECT_ID/my-repository/busy-box:my-tag \
             --project=PROJECT_ID
 
     To add tag my-tag to image busy-box referenced by tag latest in us-west1:
 
         $ gcloud artifacts docker tags add \
-            us-west1-docker.pkg.dev/my-project/my-repository/busy-box:latest \
-            us-west1-docker.pkg.dev/my-project/my-repository/busy-box:my-tag \
+            us-west1-docker.pkg.dev/PROJECT_ID/my-repository/busy-box:latest \
+            us-west1-docker.pkg.dev/PROJECT_ID/my-repository/busy-box:my-tag \
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
@@ -719,7 +719,7 @@ EXAMPLES
     To delete tag my-tag from image busy-box in us-west1:
 
         $ gcloud artifacts docker tags delete \
-            us-west1-docker.pkg.dev/my-project/my-repository/busy-box:my-tag \
+            us-west1-docker.pkg.dev/PROJECT_ID/my-repository/busy-box:my-tag \
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
@@ -864,21 +864,21 @@ DESCRIPTION
     Migrate projects from Container Registry to Artifact Registry
 
 EXAMPLES
-    To migrate a project my-project using gcr.io repositories:
+    To migrate a project PROJECT_ID using gcr.io repositories:
 
-        $ gcloud artifacts docker upgrade migrate --projects=my-project \
+        $ gcloud artifacts docker upgrade migrate --projects=PROJECT_ID \
             --project=PROJECT_ID
 
     To migrate several projects using gcr.io repositories:
 
         $ gcloud artifacts docker upgrade migrate \
-           --projects=my-project1,my-project2,my-project3 \
+           --projects=PROJECT_ID1,PROJECT_ID2,PROJECT_ID3 \
            --project=PROJECT_ID
 
     To migrate a project using pkg.dev repositories:
 
         $ gcloud artifacts docker upgrade migrate \
-           --from-gcr=gcr.io/project1 --to-pkg-dev=project2/repo_name \
+           --from-gcr=gcr.io/PROJECT_ID --to-pkg-dev=PROJECT_ID/REPOSITORY_ID \
            --project=PROJECT_ID
 
 FLAGS
@@ -1078,6 +1078,8 @@ SYNOPSIS
 
 ### gcloud beta artifacts docker upgrade print-iam-policy
 
+Adapted (not in the official docs): in this help text, the example repeats `upgrade print-iam-policy` after the command name, which the SYNOPSIS (one `DOMAIN` argument) does not accept; the repeated words are removed; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud beta artifacts docker upgrade print-iam-policy - print an Artifact
@@ -1091,8 +1093,8 @@ EXAMPLES
     To print an equivalent Artifact Registry IAM policy for
     'gcr.io/my-project':
 
-        $ gcloud beta artifacts docker upgrade print-iam-policy upgrade \
-          print-iam-policy gcr.io --project=my-project
+        $ gcloud beta artifacts docker upgrade print-iam-policy gcr.io \
+          --project=my-project
 ```
 
 ### gcloud alpha artifacts docker images delete
@@ -1240,6 +1242,8 @@ SYNOPSIS
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `add` / `delete` / `migrate` / `scan` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (target in the resource URI): in the `delete` / `describe` / `scan` / `tags add` / `tags delete` / `migrate` examples (and the `sbom` / `vulnerabilities` examples that pass a `--uri`), the project of the resource is named inside the URI or in `--projects` / `--from-gcr` / `--to-pkg-dev`, which `--project` does not override, so only changing `--project` would still act on the project named there; the examples here also write that project as `PROJECT_ID` (`PROJECT_ID1,PROJECT_ID2,PROJECT_ID3` for several, `REPOSITORY_ID` for the target repository). Replace all of them with your values.
+- Corrected from the official docs: the `beta ... docker upgrade print-iam-policy` example in `gcloud help` repeats `upgrade print-iam-policy` after the command name, which does not match the SYNOPSIS (Adapted).
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud artifacts docker images scan --additional-package-types`: "This flag is deprecated as scanning for all package types is now the default. To skip scanning for specific package types, use --skip-package-types.".

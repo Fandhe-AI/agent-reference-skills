@@ -111,14 +111,14 @@ EXAMPLES
     Registry and the file on disk, run:
 
         $ gcloud artifacts vulnerabilities load-vex \
-        --uri=us-east1-docker.pkg.dev/project123/repository123/someimage@sha256:49765698074d6d7baa82f --source=/path/to/vex/file \
+        --uri=us-east1-docker.pkg.dev/PROJECT_ID/repository123/someimage@sha256:49765698074d6d7baa82f --source=/path/to/vex/file \
         --project=PROJECT_ID
 
     To load a CSAF security advisory file given an artifact with a tag and a
     file on disk, run:
 
         $ gcloud artifacts vulnerabilities load-vex \
-        --uri=us-east1-docker.pkg.dev/project123/repository123/someimage:latest --source=/path/to/vex/file \
+        --uri=us-east1-docker.pkg.dev/PROJECT_ID/repository123/someimage:latest --source=/path/to/vex/file \
         --project=PROJECT_ID
 
 REQUIRED FLAGS
