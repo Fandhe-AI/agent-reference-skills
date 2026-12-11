@@ -8,13 +8,13 @@ source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-p
 
 When you have an external identity store and the time to prepare your user pool for new local users, a bulk user import from a comma-separated values (CSV) file can be a low-effort, low-cost option for a migration to an Amazon Cognito user pool. A CSV file import is a process of downloading and populating a template file, then handing off the file to your user pool in an import job. You can use a CSV import to quickly create test users. You can also programmatically populate the file with read API requests to your external identity store, followed by parsing their details and attributes into write operations to the file.
 
-By default, the import process sets values for all user attributes except **password**. This means that your users must change their passwords the first time they sign in. Your users are in a `RESET_REQUIRED` state when imported using this method.
+By default, the import process sets values for all user attributes except **password**. This means that your users must change their passwords the first time they sign in, unless they can sign in with an available passwordless factor. Your users are in a `RESET_REQUIRED` state when imported using this method without an available passwordless factor.
 
 Alternatively, you can import users with their existing password hashes. When you specify a password hashing algorithm during import job creation and include password hashes in your CSV file, Amazon Cognito imports the users with their existing passwords. These users are created with a `CONFIRMED` status and can sign in immediately without resetting their passwords. For more information, see [Importing users with password hashes](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-using-import-tool.html#cognito-user-pools-import-password-hash).
 
 The lowest-effort way to import users from a CSV is to activate [passwordless sign-in](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-authentication-flow-methods.html#amazon-cognito-user-pools-authentication-flow-methods-passwordless) in your user pool. With email address and phone number attributes and the right user pool configuration, users can sign in with email or SMS one-time passwords (OTPs) immediately after your import job completes. For more information, see [Requiring imported users to reset their passwords](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-using-import-tool.html#cognito-user-pools-using-import-tool-password-reset).
 
-You can also set your users' passwords with an [AdminSetUserPassword](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminSetUserPassword.html) API request that sets the `Permanent` parameter to `true`. CSV import doesn't contribute to the billed monthly active users (MAUs) in your user pool. However, password-reset operations do generate MAUs. To manage costs when you import large numbers of users with password who might not be immediately active, set up your application to prompt users for a new password when they sign in and receive the `RESET_REQUIRED` challenge.
+You can also set your users' passwords with an [AdminSetUserPassword](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminSetUserPassword.html) API request that sets the `Permanent` parameter to `true`. CSV import doesn't contribute to the billed monthly active users (MAUs) in your user pool. However, password-reset operations do generate MAUs. To manage costs when you import large numbers of users with password who might not be immediately active, set up your application to prompt users for a new password when they sign in and your application receives a `PasswordResetRequiredException` (or a `NotAuthorizedException` when `PreventUserExistenceErrors` is enabled), then continue with `ForgotPassword` and `ConfirmForgotPassword`.
 
 > [!NOTE]
 > The creation date for each user is the time when that user was imported into the user pool. Creation date is not one of the imported attributes.
@@ -33,7 +33,7 @@ You can also set your users' passwords with an [AdminSetUserPassword](https://do
 
 1. Use CloudWatch to check the event log.
 
-1. If you didn't import password hashes, require the imported users to reset their passwords.
+1. If you didn't import password hashes and your users have no available passwordless sign-in factor, require the imported users to reset their passwords.
 
 **More resources**
 - [Cognito User Profiles Export Reference Architecture](https://aws.amazon.com/solutions/implementations/cognito-user-profiles-export-reference-architecture/) for exporting user accounts between user pools
@@ -566,7 +566,7 @@ If your user pool has passwordless authentication factors, Amazon Cognito defaul
 
 For more information about passwordless authentication including how to set it up and how to construct the authentication flow in your application, see [Authentication with Amazon Cognito user pools](https://docs.aws.amazon.com/cognito/latest/developerguide/authentication.html).
 
-The following procedure describes the user experience in a custom-built login mechanism with local users in a `RESET_REQUIRED` after you import a CSV file. If your users sign in with managed login, instruct them to select the **Forgot password?** option, provide the code from their email or text message, and set a password.
+The following procedure describes the user experience in a custom-built login mechanism with local users in a `RESET_REQUIRED` state (no passwordless factor available) after you import a CSV file. If your users sign in with managed login, instruct them to select the **Forgot password?** option, provide the code from their email or text message, and set a password.
 
 **Requiring imported users to reset their passwords**
 
@@ -653,7 +653,7 @@ If your password hash has parameter values that exceed the maximum bounds listed
 When you download the CSV template for user import, the template includes a `password_hash` column. Populate this column with the password hash values for users you want to import with their existing passwords.
 
 **CSV formatting rules for password hash import**
-- The `password_hash` column is required when your import job specifies a password hashing algorithm. If you leave the value empty for a specific user, Amazon Cognito imports that user without a password and sets the user to the `RESET_REQUIRED` state.
+- The `password_hash` column is required when your import job specifies a password hashing algorithm. If you leave the value empty for a specific user, Amazon Cognito imports that user without a password and, if no passwordless sign-in factor is available to that user, sets the user to the `RESET_REQUIRED` state.
 - If your import job specifies a password hashing algorithm but your CSV file doesn't include a `password_hash` column, the job fails.
 - If a password hash value is malformed or doesn't match the expected format for the specified algorithm, the import fails for that user. Amazon Cognito doesn't create the user and records the failure in your Amazon CloudWatch Logs logs.
 - Password hash values are case-sensitive. Make sure they match the exact format that the algorithm expects.
@@ -723,7 +723,7 @@ The password hash doesn't match the expected format for the specified algorithm.
 
 Parameter out of bounds  
 The password hash contains parameter values (such as cost factor or iterations) that exceed the maximum allowed values. For users with incompatible hashes, choose one of the following options:  
-- Import those users without a password hash by leaving the `password_hash` field empty. Amazon Cognito sets them to the `RESET_REQUIRED` state and they must reset their passwords on first sign-in.
+- Import those users without a password hash by leaving the `password_hash` field empty. If no passwordless sign-in factor is available to them, Amazon Cognito sets them to the `RESET_REQUIRED` state and they must reset their passwords on first sign-in.
 - Use a [user migration Lambda trigger](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-migrate-user.html) to migrate those users at sign-in time instead of through CSV import.
 - Before decommissioning your source system, re-hash passwords with compatible parameters when users sign in to your existing system.
 
@@ -754,6 +754,7 @@ Amazon Cognito applies additional security measures to imported password hashes:
 - Distinction: IAM roles and policies, and AWS STS, are covered by the `aws-iam` skill; this page covers the Amazon Cognito user pool side only.
 - Distinction: this page describes user accounts in an Amazon Cognito user pool as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
 - Corrected from the official docs: the source states that imported users are in "PasswordReset" status and must reset passwords in all cases; the same page (Importing users with password hashes) states that users imported with password hashes are created as `CONFIRMED` and sign in with their existing passwords, so the statements are limited to imports without hashes and without an available passwordless factor.
+- Corrected from the official docs: the source says that users must receive the `RESET_REQUIRED` challenge and that imports without hashes always leave users in `RESET_REQUIRED`; `RESET_REQUIRED` is a user status, not a `ChallengeNameType` value (https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_RespondToAuthChallenge.html, retrieved 2026-12-12), so applications handle `PasswordResetRequiredException` (or `NotAuthorizedException`, per the procedure on this page) and continue with `ForgotPassword` and `ConfirmForgotPassword`; and users with an available passwordless factor are set to `CONFIRMED` (same page, passwordless import section).
 
 ## Related
 
