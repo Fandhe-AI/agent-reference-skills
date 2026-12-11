@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud eventarc pipelines create
 
-Adapted (not in the official docs): in this help text, the email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`WORKFLOW`), also in its description; the email addresses and domains on real email domains use the reserved `example.com` domain; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -48,42 +48,46 @@ EXAMPLES
 
         $ gcloud eventarc pipelines create my-pipeline \
             --location=us-central1 \
-            --destinations=http_endpoint_uri='https://example-endpoint.com'
+            --destinations=http_endpoint_uri='https://example-endpoint.com' \
+            --project=PROJECT_ID
 
     To create a new pipeline my-pipeline in location us-central1 with an HTTP
     endpoint URI destination and a message binding template, run:
 
         $ gcloud eventarc pipelines create my-pipeline \
             --location=us-central1 \
-            --destinations=http_endpoint_uri='https://example-endpoint.com',\
-        http_endpoint_message_binding_template='{"headers":
-         {"new-header-key": "new-header-value"}}'
+            --destinations=http_endpoint_uri='https://example-endpoint.com',http_endpoint_message_binding_template='{"headers":
+         {"new-header-key": "new-header-value"}}' \
+            --project=PROJECT_ID
 
     To create a new pipeline my-pipeline in location us-central1 with a Cloud
-    Workflow destination my-workflow, run:
+    Workflow destination WORKFLOW, run:
 
         $ gcloud eventarc pipelines create my-pipeline \
-            --location=us-central1 --destinations=workflow=my-workflow
+            --location=us-central1 --destinations=workflow=WORKFLOW \
+            --project=PROJECT_ID
 
     To create a new pipeline my-pipeline in location us-central1 with a message
     bus destination my-message-bus, run:
 
         $ gcloud eventarc pipelines create my-pipeline \
-            --location=us-central1 --destinations=message_bus=my-message-bus
+            --location=us-central1 --destinations=message_bus=my-message-bus \
+            --project=PROJECT_ID
 
     To create a new pipeline my-pipeline in location us-central1 with a Cloud
     Pub/Sub Topic destination my-topic, run:
 
         $ gcloud eventarc pipelines create my-pipeline \
-            --location=us-central1 --destinations=pubsub_topic=my-topic
+            --location=us-central1 --destinations=pubsub_topic=my-topic \
+            --project=PROJECT_ID
 
     To create a new pipeline my-pipeline in location us-central1 with a Cloud
     Workflow in project example-project and location us-east1, run:
 
         $ gcloud eventarc pipelines create my-pipeline \
             --location=us-central1 \
-            --destinations=workflow=my-workflow,project=example-project,\
-        location=us-east1
+            --destinations=workflow=WORKFLOW,project=example-project,location=us-east1 \
+            --project=PROJECT_ID
 
     To create a new pipeline my-pipeline in location us-central1 with an HTTP
     endpoint URI destination https://example-endpoint.com and a service account
@@ -92,9 +96,8 @@ EXAMPLES
 
         $ gcloud eventarc pipelines create my-pipeline \
             --location=us-central1 \
-            --destinations=http_endpoint_uri='https://example-endpoint.com',\
-        google_oidc_authentication_service_account=example-service-account@e\
-        xample-project.gserviceaccount.iam.com
+            --destinations=http_endpoint_uri='https://example-endpoint.com',google_oidc_authentication_service_account=example-service-account@example.com \
+            --project=PROJECT_ID
 
     To create a new pipeline my-pipeline in location us-central1 with an HTTP
     endpoint URI destination https://example-endpoint.com and a service account
@@ -103,10 +106,8 @@ EXAMPLES
 
         $ gcloud eventarc pipelines create my-pipeline \
             --location=us-central1 \
-            --destinations=http_endpoint_uri='https://example-endpoint.com',\
-        google_oidc_authentication_service_account=example-service-account@e\
-        xample-project.gserviceaccount.iam.com,\
-        google_oidc_authentication_audience='https://example.com'
+            --destinations=http_endpoint_uri='https://example-endpoint.com',google_oidc_authentication_service_account=example-service-account@example.com,google_oidc_authentication_audience='https://example.com' \
+            --project=PROJECT_ID
 
     To create a new pipeline my-pipeline in location us-central1 with an HTTP
     endpoint URI destination https://example-endpoint.com and a service account
@@ -115,9 +116,8 @@ EXAMPLES
 
         $ gcloud eventarc pipelines create my-pipeline \
             --location=us-central1 \
-            --destinations=http_endpoint_uri='https://example-endpoint.com',\
-        oauth_token_authentication_service_account=example-service-account@e\
-        xample-project.gserviceaccount.iam.com
+            --destinations=http_endpoint_uri='https://example-endpoint.com',oauth_token_authentication_service_account=example-service-account@example.com \
+            --project=PROJECT_ID
 
     To create a new pipeline my-pipeline in location us-central1 with an HTTP
     endpoint URI destination https://example-endpoint.com and a service account
@@ -127,11 +127,8 @@ EXAMPLES
 
         $ gcloud eventarc pipelines create my-pipeline \
             --location=us-central1 \
-            --destinations=http_endpoint_uri='https://example-endpoint.com',\
-        oauth_token_authentication_service_account=example-service-account@e\
-        xample-project.gserviceaccount.iam.com,\
-        oauth_token_authentication_scope='https://www.googleapis.com/auth/cl\
-        oud-platform'
+            --destinations=http_endpoint_uri='https://example-endpoint.com',oauth_token_authentication_service_account=example-service-account@example.com,oauth_token_authentication_scope='https://www.googleapis.com/auth/cloud-platform' \
+            --project=PROJECT_ID
 
     To create a new pipeline my-pipeline in location us-central1 with an HTTP
     endpoint URI destination https://example-endpoint.com and the JSON input
@@ -139,8 +136,8 @@ EXAMPLES
 
         $ gcloud eventarc pipelines create my-pipeline \
             --location=us-central1 \
-            --destinations=http_endpoint_uri='https://example-endpoint.com',\
-        output_payload_format_json= --input-payload-format-json=
+            --destinations=http_endpoint_uri='https://example-endpoint.com',output_payload_format_json= --input-payload-format-json= \
+            --project=PROJECT_ID
 
     To create a new pipeline my-pipeline in location us-central1 with an HTTP
     endpoint URI destination https://example-endpoint.com and the Avro input
@@ -148,13 +145,13 @@ EXAMPLES
 
         $ gcloud eventarc pipelines create my-pipeline \
             --location=us-central1 \
-            --destinations=http_endpoint_uri='https://example-endpoint.com',\
-        output_payload_format_avro_schema_definition='{"type": "record",
+            --destinations=http_endpoint_uri='https://example-endpoint.com',output_payload_format_avro_schema_definition='{"type": "record",
          "name": "my_record", "fields": [{"name": "my_field", "type":
          "string"}]}' \
             --input-payload-format-avro-schema-definition='{"type":
          "record", "name": "my_record", "fields": [{"name": "my_field",
-         "type": "string"}]}'
+         "type": "string"}]}' \
+            --project=PROJECT_ID
 
     To create a new pipeline my-pipeline in location us-central1 with an HTTP
     endpoint URI destination https://example-endpoint.com and the Protobuf
@@ -162,11 +159,11 @@ EXAMPLES
 
         $ gcloud eventarc pipelines create my-pipeline \
             --location=us-central1 \
-            --destinations=http_endpoint_uri='https://example-endpoint.com',\
-        output_payload_format_protobuf_schema_definition='syntax =
+            --destinations=http_endpoint_uri='https://example-endpoint.com',output_payload_format_protobuf_schema_definition='syntax =
          "proto3"; message Location { string home_address = 1; }' \
             --input-payload-format-protobuf-schema-definition='syntax =
-         "proto3"; message Location { string home_address = 1; }'
+         "proto3"; message Location { string home_address = 1; }' \
+            --project=PROJECT_ID
 
     To create a new pipeline my-pipeline in location us-central1 with an HTTP
     endpoint URI destination https://example-endpoint.com and a transformation
@@ -174,9 +171,8 @@ EXAMPLES
 
         $ gcloud eventarc pipelines create my-pipeline \
             --location=us-central1 \
-            --destinations=http_endpoint_uri='https://example-endpoint.com'-\
-        -mediations=transformation_template='message.removeFields(["data.cre\
-        dit_card_number","data.ssn"])'
+            --destinations=http_endpoint_uri='https://example-endpoint.com'--mediations=transformation_template='message.removeFields(["data.credit_card_number","data.ssn"])' \
+            --project=PROJECT_ID
 
     To create a new pipeline my-pipeline in location us-central1 with an HTTP
     endpoint URI destination https://example-endpoint.com and a INFO level
@@ -184,8 +180,8 @@ EXAMPLES
 
         $ gcloud eventarc pipelines create my-pipeline \
             --location=us-central1 \
-            --destinations=http_endpoint_uri='https://example-endpoint.com'-\
-        -logging_config=INFO
+            --destinations=http_endpoint_uri='https://example-endpoint.com'--logging_config=INFO \
+            --project=PROJECT_ID
 
     To create a new pipeline my-pipeline in location us-central1 with an HTTP
     endpoint URI destination https://example-endpoint.com and a custom retry
@@ -194,7 +190,8 @@ EXAMPLES
         $ gcloud eventarc pipelines create my-pipeline \
             --location=us-central1 \
             --destinations=http_endpoint_uri='https://example-endpoint.com' \
-        --max-retry-attempts=10 --min-retry-delay=2s --max-retry-delay=64s
+        --max-retry-attempts=10 --min-retry-delay=2s --max-retry-delay=64s \
+        --project=PROJECT_ID
 
     To create a new pipeline my-pipeline in location us-central1 with an HTTP
     endpoint URI destination https://example-endpoint.com and a Cloud KMS
@@ -203,8 +200,8 @@ EXAMPLES
         $ gcloud eventarc pipelines create my-pipeline \
             --location=us-central1 \
             --destinations=http_endpoint_uri='https://example-endpoint.com' \
-        --crypto-key=projects/PROJECT_ID/locations/KMS_LOCATION/keyRings/\
-        KEYRING/cryptoKeys/KEY
+        --crypto-key=projects/PROJECT_ID/locations/KMS_LOCATION/keyRings/KEYRING/cryptoKeys/KEY \
+        --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Pipeline resource - The pipeline to create. The arguments in this group
@@ -627,61 +624,75 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 ```bash
 gcloud eventarc pipelines create my-pipeline \
     --location=us-central1 \
-    --destinations=http_endpoint_uri='https://example-endpoint.com',http_endpoint_message_binding_template='{"headers": {"new-header-key": "new-header-value"}}'
+    --destinations=http_endpoint_uri='https://example-endpoint.com',http_endpoint_message_binding_template='{"headers": {"new-header-key": "new-header-value"}}' \
+    --project=PROJECT_ID
 
 gcloud eventarc pipelines create my-pipeline \
     --location=us-central1 \
-    --destinations=workflow=my-workflow,project=example-project,location=us-east1
+    --destinations=workflow=WORKFLOW,project=example-project,location=us-east1 \
+    --project=PROJECT_ID
 
 gcloud eventarc pipelines create my-pipeline \
     --location=us-central1 \
-    --destinations=http_endpoint_uri='https://example-endpoint.com',google_oidc_authentication_service_account=example-service-account@example-project.iam.gserviceaccount.com
+    --destinations=http_endpoint_uri='https://example-endpoint.com',google_oidc_authentication_service_account=example-service-account@example-project.iam.gserviceaccount.com \
+    --project=PROJECT_ID
 
 gcloud eventarc pipelines create my-pipeline \
     --location=us-central1 \
-    --destinations=http_endpoint_uri='https://example-endpoint.com',google_oidc_authentication_service_account=example-service-account@example-project.iam.gserviceaccount.com,google_oidc_authentication_audience='https://example.com'
+    --destinations=http_endpoint_uri='https://example-endpoint.com',google_oidc_authentication_service_account=example-service-account@example-project.iam.gserviceaccount.com,google_oidc_authentication_audience='https://example.com' \
+    --project=PROJECT_ID
 
 gcloud eventarc pipelines create my-pipeline \
     --location=us-central1 \
-    --destinations=http_endpoint_uri='https://example-endpoint.com',oauth_token_authentication_service_account=example-service-account@example-project.iam.gserviceaccount.com
+    --destinations=http_endpoint_uri='https://example-endpoint.com',oauth_token_authentication_service_account=example-service-account@example-project.iam.gserviceaccount.com \
+    --project=PROJECT_ID
 
 gcloud eventarc pipelines create my-pipeline \
     --location=us-central1 \
-    --destinations=http_endpoint_uri='https://example-endpoint.com',oauth_token_authentication_service_account=example-service-account@example-project.iam.gserviceaccount.com,oauth_token_authentication_scope='https://www.googleapis.com/auth/cloud-platform'
+    --destinations=http_endpoint_uri='https://example-endpoint.com',oauth_token_authentication_service_account=example-service-account@example-project.iam.gserviceaccount.com,oauth_token_authentication_scope='https://www.googleapis.com/auth/cloud-platform' \
+    --project=PROJECT_ID
 
 gcloud eventarc pipelines create my-pipeline \
     --location=us-central1 \
     --destinations=http_endpoint_uri='https://example-endpoint.com',output_payload_format_json= \
-    --input-payload-format-json=
+    --input-payload-format-json= \
+    --project=PROJECT_ID
 
 gcloud eventarc pipelines create my-pipeline \
     --location=us-central1 \
     --destinations=http_endpoint_uri='https://example-endpoint.com',output_payload_format_avro_schema_definition='{"type": "record", "name": "my_record", "fields": [{"name": "my_field", "type": "string"}]}' \
-    --input-payload-format-avro-schema-definition='{"type": "record", "name": "my_record", "fields": [{"name": "my_field", "type": "string"}]}'
+    --input-payload-format-avro-schema-definition='{"type": "record", "name": "my_record", "fields": [{"name": "my_field", "type": "string"}]}' \
+    --project=PROJECT_ID
 
 gcloud eventarc pipelines create my-pipeline \
     --location=us-central1 \
     --destinations=http_endpoint_uri='https://example-endpoint.com',output_payload_format_protobuf_schema_definition='syntax = "proto3"; message Location { string home_address = 1; }' \
-    --input-payload-format-protobuf-schema-definition='syntax = "proto3"; message Location { string home_address = 1; }'
+    --input-payload-format-protobuf-schema-definition='syntax = "proto3"; message Location { string home_address = 1; }' \
+    --project=PROJECT_ID
 
 gcloud eventarc pipelines create my-pipeline \
     --location=us-central1 \
     --destinations=http_endpoint_uri='https://example-endpoint.com' \
     --mediations=transformation_template='message.removeFields(["data.credit_card_number","data.ssn"])' \
-    --input-payload-format-json=
+    --input-payload-format-json= \
+    --project=PROJECT_ID
 
 gcloud eventarc pipelines create my-pipeline \
     --location=us-central1 \
     --destinations=http_endpoint_uri='https://example-endpoint.com' \
-    --logging-config=INFO
+    --logging-config=INFO \
+    --project=PROJECT_ID
 
 gcloud eventarc pipelines create my-pipeline \
     --location=us-central1 \
     --destinations=http_endpoint_uri='https://example-endpoint.com' \
-    --crypto-key=projects/PROJECT_ID/locations/KMS_LOCATION/keyRings/KEYRING/cryptoKeys/KEY
+    --crypto-key=projects/PROJECT_ID/locations/KMS_LOCATION/keyRings/KEYRING/cryptoKeys/KEY \
+    --project=PROJECT_ID
 ```
 
 ### gcloud eventarc pipelines delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PIPELINE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -695,9 +706,10 @@ DESCRIPTION
     Delete an Eventarc pipeline.
 
 EXAMPLES
-    To delete the pipeline my-pipeline in location us-central1, run:
+    To delete the pipeline PIPELINE_ID in location us-central1, run:
 
-        $ gcloud eventarc pipelines delete my-pipeline --location=us-central1
+        $ gcloud eventarc pipelines delete PIPELINE_ID --location=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Pipeline resource - Pipeline to delete. The arguments in this group can be
@@ -753,6 +765,8 @@ NOTES
 
 ### gcloud eventarc pipelines describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PIPELINE_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud eventarc pipelines describe - describe an Eventarc pipeline
@@ -765,10 +779,11 @@ DESCRIPTION
     Describe an Eventarc pipeline.
 
 EXAMPLES
-    To describe the pipeline my-pipeline in location us-central1, run:
+    To describe the pipeline PIPELINE_ID in location us-central1, run:
 
-        $ gcloud eventarc pipelines describe my-pipeline \
-             --location=us-central1
+        $ gcloud eventarc pipelines describe PIPELINE_ID \
+             --location=us-central1 \
+             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Pipeline resource - Pipeline to describe. The arguments in this group can
@@ -915,7 +930,7 @@ NOTES
 
 ### gcloud eventarc pipelines update
 
-Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires (`PIPELINE --location=LOCATION`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`PIPELINE_ID --location=LOCATION --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PIPELINE_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -949,14 +964,14 @@ DESCRIPTION
     Update an Eventarc pipeline.
 
 EXAMPLES
-    To update the pipeline my-pipeline with its destination targeting HTTP
+    To update the pipeline PIPELINE_ID with its destination targeting HTTP
     endpoint URI 'https://example-endpoint.com' and network attachment
     'my-network-attachment', run:
 
-        $ gcloud eventarc pipelines update my-pipeline \
+        $ gcloud eventarc pipelines update PIPELINE_ID \
              --location=us-central1 \
-             --destinations=http_endpoint_uri='https://example-endpoint.com',\
-         network_attachment=my-network-attachment
+             --destinations=http_endpoint_uri='https://example-endpoint.com',network_attachment=my-network-attachment \
+             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Pipeline resource - The pipeline to update. The arguments in this group
@@ -1339,11 +1354,11 @@ FLAGS
 
           For example, to remove all labels:
 
-              $ gcloud eventarc pipelines update PIPELINE --location=LOCATION --clear-labels
+              $ gcloud eventarc pipelines update PIPELINE_ID --location=LOCATION --project=PROJECT_ID --clear-labels
 
           To remove all existing labels and create two new labels, foo and baz:
 
-              $ gcloud eventarc pipelines update PIPELINE --location=LOCATION --clear-labels \
+              $ gcloud eventarc pipelines update PIPELINE_ID --location=LOCATION --project=PROJECT_ID --clear-labels \
                 --update-labels foo=bar,baz=qux
 
        --remove-labels=[KEY,...]
@@ -1398,14 +1413,6 @@ NOTES
     This variant is also available:
 
         $ gcloud beta eventarc pipelines update
-```
-
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud eventarc pipelines update my-pipeline \
-    --location=us-central1 \
-    --destinations=http_endpoint_uri='https://example-endpoint.com',network_attachment=my-network-attachment
 ```
 
 ### gcloud beta eventarc pipelines create
@@ -1503,16 +1510,67 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud eventarc pipelines create` | `PIPELINE` | POSITIONAL ARGUMENTS | ID of the pipeline or fully qualified identifier for the pipeline. |
+| `gcloud eventarc pipelines create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location for the Eventarc pipeline, which should be one of the supported regions. |
+| `gcloud eventarc pipelines create` | `--destinations=[http_endpoint_uri=URI],[http_endpoint_message_binding_template=HTTP_ENDPOINT_MESSAGE_BINDING_TEMPLATE],[workflow=WORKFLOW],[message_bus=MESSAGE_BUS],[pubsub_topic=PUBSUB_TOPIC],[project=PROJECT],[location=LOCATION],[network_attachment=NETWORK_ATTACHMENT],[google_oidc_authentication_service_account=GOOGLE_OIDC_AUTHENTICATION_SERVICE_ACCOUNT],[google_oidc_authentication_audience=GOOGLE_OIDC_AUTHENTICATION_AUDIENCE],[oauth_token_authentication_service_account=OAUTH_TOKEN_AUTHENTICATION_SERVICE_ACCOUNT],[oauth_token_authentication_scope=OAUTH_TOKEN_AUTHENTICATION_SCOPE],[output_payload_format_json=OUTPUT_PAYLOAD_FORMAT_JSON],[output_payload_format_avro_schema_definition=OUTPUT_PAYLOAD_FORMAT_AVRO_SCHEMA_DEFINITION],[output_payload_format_protobuf_schema_definition=OUTPUT_PAYLOAD_FORMAT_PROTOBUF_SCHEMA_DEFINITION]#[...]` | REQUIRED FLAGS | The pipeline's destinations. |
+| `gcloud eventarc pipelines create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud eventarc pipelines create` | `--crypto-key=CRYPTO_KEY` | OPTIONAL FLAGS | Fully qualified name of the crypto key to use for customer-managed encryption. |
+| `gcloud eventarc pipelines create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud eventarc pipelines create` | `--logging-config=LOGGING_CONFIG` | OPTIONAL FLAGS | The logging config of the pipeline. |
+| `gcloud eventarc pipelines create` | `--mediations=[transformation_template=TRANSFORMATION_TEMPLATE#...]` | OPTIONAL FLAGS | The different ways to modify the pipeline. |
+| `gcloud eventarc pipelines create` | `--input-payload-format-avro-schema-definition=INPUT_PAYLOAD_FORMAT_AVRO_SCHEMA_DEFINITION` | OPTIONAL FLAGS | The pipeline's input payload Avro schema definition. |
+| `gcloud eventarc pipelines create` | `--input-payload-format-json=INPUT_PAYLOAD_FORMAT_JSON` | OPTIONAL FLAGS | The pipeline's input payload format is JSON. |
+| `gcloud eventarc pipelines create` | `--input-payload-format-protobuf-schema-definition=INPUT_PAYLOAD_FORMAT_PROTOBUF_SCHEMA_DEFINITION` | OPTIONAL FLAGS | The pipeline's input payload Protobuf schema definition. |
+| `gcloud eventarc pipelines create` | `--max-retry-attempts=MAX_RETRY_ATTEMPTS` | OPTIONAL FLAGS | The maximum number of delivery attempts. |
+| `gcloud eventarc pipelines create` | `--max-retry-delay=MAX_RETRY_DELAY` | OPTIONAL FLAGS | The maximum retry delay in seconds. |
+| `gcloud eventarc pipelines create` | `--min-retry-delay=MIN_RETRY_DELAY` | OPTIONAL FLAGS | The minimum retry delay in seconds. |
+| `gcloud eventarc pipelines delete` | `PIPELINE` | POSITIONAL ARGUMENTS | ID of the pipeline or fully qualified identifier for the pipeline. |
+| `gcloud eventarc pipelines delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location for the Eventarc pipeline, which should be one of the supported regions. |
+| `gcloud eventarc pipelines delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud eventarc pipelines describe` | `PIPELINE` | POSITIONAL ARGUMENTS | ID of the pipeline or fully qualified identifier for the pipeline. |
+| `gcloud eventarc pipelines describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location for the Eventarc pipeline, which should be one of the supported regions. |
+| `gcloud eventarc pipelines list` | `--location=LOCATION` | FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud eventarc pipelines list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud eventarc pipelines list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud eventarc pipelines list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud eventarc pipelines list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud eventarc pipelines list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud eventarc pipelines update` | `PIPELINE` | POSITIONAL ARGUMENTS | ID of the pipeline or fully qualified identifier for the pipeline. |
+| `gcloud eventarc pipelines update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location for the Eventarc pipeline, which should be one of the supported regions. |
+| `gcloud eventarc pipelines update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud eventarc pipelines update` | `--destinations=[http_endpoint_uri=URI],[http_endpoint_message_binding_template=HTTP_ENDPOINT_MESSAGE_BINDING_TEMPLATE],[workflow=WORKFLOW],[message_bus=MESSAGE_BUS],[pubsub_topic=PUBSUB_TOPIC],[project=PROJECT],[location=LOCATION],[network_attachment=NETWORK_ATTACHMENT],[google_oidc_authentication_service_account=GOOGLE_OIDC_AUTHENTICATION_SERVICE_ACCOUNT],[google_oidc_authentication_audience=GOOGLE_OIDC_AUTHENTICATION_AUDIENCE],[oauth_token_authentication_service_account=OAUTH_TOKEN_AUTHENTICATION_SERVICE_ACCOUNT],[oauth_token_authentication_scope=OAUTH_TOKEN_AUTHENTICATION_SCOPE],[output_payload_format_json=OUTPUT_PAYLOAD_FORMAT_JSON],[output_payload_format_avro_schema_definition=OUTPUT_PAYLOAD_FORMAT_AVRO_SCHEMA_DEFINITION],[output_payload_format_protobuf_schema_definition=OUTPUT_PAYLOAD_FORMAT_PROTOBUF_SCHEMA_DEFINITION]#[...]` | FLAGS | The pipeline's destinations. |
+| `gcloud eventarc pipelines update` | `--logging-config=LOGGING_CONFIG` | FLAGS | The logging config of the pipeline. |
+| `gcloud eventarc pipelines update` | `--mediations=[transformation_template=TRANSFORMATION_TEMPLATE#...]` | FLAGS | The different ways to modify the pipeline. |
+| `gcloud eventarc pipelines update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud eventarc pipelines update` | `--clear-crypto-key` | FLAGS | Remove the previously configured crypto key. |
+| `gcloud eventarc pipelines update` | `--crypto-key=CRYPTO_KEY` | FLAGS | Fully qualified name of the crypto key to use for customer-managed encryption. |
+| `gcloud eventarc pipelines update` | `--clear-labels` | FLAGS | Remove all labels. |
+| `gcloud eventarc pipelines update` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+| `gcloud eventarc pipelines update` | `--input-payload-format-avro-schema-definition=INPUT_PAYLOAD_FORMAT_AVRO_SCHEMA_DEFINITION` | FLAGS | The pipeline's input payload Avro schema definition. |
+| `gcloud eventarc pipelines update` | `--input-payload-format-json=INPUT_PAYLOAD_FORMAT_JSON` | FLAGS | The pipeline's input payload format is JSON. |
+| `gcloud eventarc pipelines update` | `--input-payload-format-protobuf-schema-definition=INPUT_PAYLOAD_FORMAT_PROTOBUF_SCHEMA_DEFINITION` | FLAGS | The pipeline's input payload Protobuf schema definition. |
+| `gcloud eventarc pipelines update` | `--max-retry-attempts=MAX_RETRY_ATTEMPTS` | FLAGS | The maximum number of delivery attempts. |
+| `gcloud eventarc pipelines update` | `--max-retry-delay=MAX_RETRY_DELAY` | FLAGS | The maximum retry delay in seconds. |
+| `gcloud eventarc pipelines update` | `--min-retry-delay=MIN_RETRY_DELAY` | FLAGS | The minimum retry delay in seconds. |
+
 ## Notes
 
-- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud eventarc pipelines update` (added: `PIPELINE --location=LOCATION`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders. Replace them with your values.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is), including the values of keys such as `name` and `network` in `--destinations=key=value,...` are written as placeholders (`PIPELINE_ID`, `WORKFLOW`), also in their descriptions.
+- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud eventarc pipelines update` (added: `PIPELINE_ID --location=LOCATION --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
 - Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `example-service-account@example-project.gserviceaccount.iam.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `example-service-account@example.com` for `example-service-account@example-project.gserviceaccount.iam.com`.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the example service account `example-service-account@example-project.gserviceaccount.iam.com` uses the domain `gserviceaccount.iam.com`; service account emails end in `iam.gserviceaccount.com` (`SA_NAME@PROJECT_ID.iam.gserviceaccount.com`), so the runnable form uses `example-service-account@example-project.iam.gserviceaccount.com`.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the logging example joins `--destinations=http_endpoint_uri='https://example-endpoint.com'` and `--logging_config=INFO` without a space, so the setting becomes part of the `--destinations` value, and the flag in the SYNOPSIS is `--logging-config` (gcloud 593.0.0 rejects `--logging_config`: "did you mean '--logging-config'?"); the runnable form passes `--logging-config=INFO` as its own flag.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the mediation example joins `--destinations=http_endpoint_uri='https://example-endpoint.com'` and `--mediations=...` without a space, so `--mediations` becomes part of the `--destinations` value; the runnable form passes `--mediations` as its own flag.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the mediation example reads `data.credit_card_number` and `data.ssn` but sets no input payload format; the `--destinations` description says that when none of `input_payload_format_json`, `input_payload_format_avro_schema_definition` or `input_payload_format_protobuf_schema_definition` is set, the message data is treated as opaque binary and "Any mediations on the pipeline that involve access to the data field will fail as persistent errors"; the runnable form adds `--input-payload-format-json=`.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the example service account `example-service-account@example-project.gserviceaccount.iam.com` uses the domain `gserviceaccount.iam.com`; service account emails end in `iam.gserviceaccount.com` (`SA_NAME@PROJECT_ID.iam.gserviceaccount.com`), so the runnable form uses `example-service-account@example-project.iam.gserviceaccount.com`.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the logging example joins `--destinations=http_endpoint_uri='https://example-endpoint.com'` and `--logging_config=INFO` without a space, so the setting becomes part of the `--destinations` value, and the flag in the SYNOPSIS is `--logging-config` (gcloud 593.0.0 rejects `--logging_config`: "did you mean '--logging-config'?"); the runnable form passes `--logging-config=INFO` as its own flag.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the mediation example joins `--destinations=http_endpoint_uri='https://example-endpoint.com'` and `--mediations=...` without a space, so `--mediations` becomes part of the `--destinations` value; the runnable form passes `--mediations` as its own flag.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the mediation example reads `data.credit_card_number` and `data.ssn` but sets no input payload format; the `--destinations` description says that when none of `input_payload_format_json`, `input_payload_format_avro_schema_definition` or `input_payload_format_protobuf_schema_definition` is set, the message data is treated as opaque binary and "Any mediations on the pipeline that involve access to the data field will fail as persistent errors"; the runnable form adds `--input-payload-format-json=`.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/eventarc/pipelines (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

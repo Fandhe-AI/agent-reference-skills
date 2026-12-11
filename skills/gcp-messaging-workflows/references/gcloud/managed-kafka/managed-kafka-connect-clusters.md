@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud managed-kafka connect-clusters create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONNECT_CLUSTER_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud managed-kafka connect-clusters create - create a Managed Service for
@@ -33,10 +35,9 @@ EXAMPLES
 
         $ gcloud managed-kafka connect-clusters create myconnectorCluster \
             --location=us-central1 --cpu=3 --memory=3GiB \
-            --primary-subnet=projects/PROJECT_ID/regions/us-central1/\
-        subnetworks/default --kafka-cluster=my-kafka-cluster OR \
-            --kafka-cluster=projects/PROJECT_ID/locations/us-central1/\
-        clusters/my-kafka-cluster
+            --primary-subnet=projects/PROJECT_ID/regions/us-central1/subnetworks/default --kafka-cluster=my-kafka-cluster OR \
+            --kafka-cluster=projects/PROJECT_ID/locations/us-central1/clusters/CONNECT_CLUSTER_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Connect cluster resource - Identifies the connect cluster that is created.
@@ -175,10 +176,13 @@ gcloud managed-kafka connect-clusters create myconnectorCluster \
     --cpu=3 \
     --memory=3GiB \
     --primary-subnet=projects/PROJECT_ID/regions/us-central1/subnetworks/default \
-    --kafka-cluster=projects/PROJECT_ID/locations/us-central1/clusters/my-kafka-cluster
+    --kafka-cluster=projects/PROJECT_ID/locations/us-central1/clusters/CONNECT_CLUSTER_ID \
+    --project=PROJECT_ID
 ```
 
 ### gcloud managed-kafka connect-clusters delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -198,7 +202,8 @@ EXAMPLES
     run the following:
 
         $ gcloud managed-kafka connect-clusters delete myconnectcluster \
-            --location=us-central1
+            --location=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Connect cluster resource - Identifies the connect cluster for deletion.
@@ -263,6 +268,8 @@ NOTES
 
 ### gcloud managed-kafka connect-clusters describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud managed-kafka connect-clusters describe - describe a Managed Service
@@ -280,7 +287,8 @@ EXAMPLES
     us-central1, run the following:
 
         $ gcloud managed-kafka connect-clusters describe myconnectcluster \
-            --location=us-central1
+            --location=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Connect cluster resource - Identifies the connect cluster. The arguments
@@ -430,6 +438,8 @@ NOTES
 
 ### gcloud managed-kafka connect-clusters update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SECRET_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud managed-kafka connect-clusters update - update a Managed Service for
@@ -456,12 +466,11 @@ EXAMPLES
         $ gcloud managed-kafka connect-clusters update myconnectorCluster \
             --location=us-central1 --configs=KEY1=VALUE1,KEY2=VALUE2... OR \
             --config-file=my-config-file.yaml --cpu=3 --memory=3GiB \
-            --primary-subnet=projects/my-project/regions/us-central1/\
-        subnetworks/default/1 \
-            --dns-name=bootstrap.myconnectorCluster.us-central1.managedkafka\
-        .my-project.cloud.goog:9092 \
-            --secret=projects/my-project/secrets/my-secret/versions/1 \
-            --labels=KEY1=VALUE1,KEY2=VALUE2...
+            --primary-subnet=projects/PROJECT_ID/regions/us-central1/subnetworks/default/1 \
+            --dns-name=bootstrap.myconnectorCluster.us-central1.managedkafka.my-project.cloud.goog:9092 \
+            --secret=projects/PROJECT_ID/secrets/SECRET_ID/versions/1 \
+            --labels=KEY1=VALUE1,KEY2=VALUE2... \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Connect cluster resource - Identifies the connect cluster for which the
@@ -619,10 +628,11 @@ gcloud managed-kafka connect-clusters update myconnectorCluster \
     --configs=KEY1=VALUE1,KEY2=VALUE2 \
     --cpu=3 \
     --memory=3GiB \
-    --primary-subnet=projects/my-project/regions/us-central1/subnetworks/default \
+    --primary-subnet=projects/PROJECT_ID/regions/us-central1/subnetworks/default \
     --dns-name=bootstrap.myconnectorCluster.us-central1.managedkafka.my-project.cloud.goog \
-    --secret=projects/my-project/secrets/my-secret/versions/1 \
-    --labels=key1=value1,key2=value2
+    --secret=projects/PROJECT_ID/secrets/SECRET_ID/versions/1 \
+    --labels=key1=value1,key2=value2 \
+    --project=PROJECT_ID
 ```
 
 ### gcloud beta managed-kafka connect-clusters create
@@ -777,17 +787,65 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud managed-kafka connect-clusters create` | `CONNECT_CLUSTER` | POSITIONAL ARGUMENTS | ID of the connect\_cluster or fully qualified identifier for the connect\_cluster. |
+| `gcloud managed-kafka connect-clusters create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | ID of the location of the Managed Service for Apache Kafka resource. |
+| `gcloud managed-kafka connect-clusters create` | `--cpu=CPU` | REQUIRED FLAGS | The number of vCPUs to provision for the cluster. |
+| `gcloud managed-kafka connect-clusters create` | `--kafka-cluster=KAFKA_CLUSTER` | REQUIRED FLAGS | The resource path of the Kafka cluster to connect to, or the name of the Kafka cluster to connect to if the cluster is in the same project as the Connect cluster. |
+| `gcloud managed-kafka connect-clusters create` | `--memory=MEMORY` | REQUIRED FLAGS | The memory to provision for the cluster in bytes. |
+| `gcloud managed-kafka connect-clusters create` | `--primary-subnet=PRIMARY_SUBNET` | REQUIRED FLAGS | VPC subnet to make available to the Kafka Connect cluster. |
+| `gcloud managed-kafka connect-clusters create` | `--additional-subnet=ADDITIONAL_SUBNET` | OPTIONAL FLAGS | (DEPRECATED) Additional subnet to make available to the Kafka Connect cluster. |
+| `gcloud managed-kafka connect-clusters create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud managed-kafka connect-clusters create` | `--dns-name=DNS_NAME` | OPTIONAL FLAGS | DNS domain name from the subnet's network to be made visible to the Connect Cluster. |
+| `gcloud managed-kafka connect-clusters create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud managed-kafka connect-clusters create` | `--secret=SECRET` | OPTIONAL FLAGS | Secrets to load into workers. |
+| `gcloud managed-kafka connect-clusters create` | `--config-file=JSON|YAML|FILE` | OPTIONAL FLAGS | The path to the JSON or YAML file containing the configuration that are overridden from the cluster or connector defaults. |
+| `gcloud managed-kafka connect-clusters create` | `--configs=[KEY=VALUE,...]` | OPTIONAL FLAGS | Configuration for the connect cluster that are overridden from the cluster defaults. |
+| `gcloud managed-kafka connect-clusters delete` | `CONNECT_CLUSTER` | POSITIONAL ARGUMENTS | ID of the connect\_cluster or fully qualified identifier for the connect\_cluster. |
+| `gcloud managed-kafka connect-clusters delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | ID of the location of the Managed Service for Apache Kafka resource. |
+| `gcloud managed-kafka connect-clusters delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud managed-kafka connect-clusters describe` | `CONNECT_CLUSTER` | POSITIONAL ARGUMENTS | ID of the connect\_cluster or fully qualified identifier for the connect\_cluster. |
+| `gcloud managed-kafka connect-clusters describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | ID of the location of the Managed Service for Apache Kafka resource. |
+| `gcloud managed-kafka connect-clusters list` | `--location=LOCATION` | REQUIRED FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud managed-kafka connect-clusters list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud managed-kafka connect-clusters list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud managed-kafka connect-clusters list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud managed-kafka connect-clusters list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud managed-kafka connect-clusters update` | `CONNECT_CLUSTER` | POSITIONAL ARGUMENTS | ID of the connect\_cluster or fully qualified identifier for the connect\_cluster. |
+| `gcloud managed-kafka connect-clusters update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | ID of the location of the Managed Service for Apache Kafka resource. |
+| `gcloud managed-kafka connect-clusters update` | `--cpu=CPU` | REQUIRED FLAGS | The number of vCPUs to provision for the cluster. |
+| `gcloud managed-kafka connect-clusters update` | `--memory=MEMORY` | REQUIRED FLAGS | The memory to provision for the cluster in bytes. |
+| `gcloud managed-kafka connect-clusters update` | `--clear-configs` | REQUIRED FLAGS | Remove all the configurations for the topic. |
+| `gcloud managed-kafka connect-clusters update` | `--config-file=JSON|YAML|FILE` | REQUIRED FLAGS | The path to the JSON or YAML file containing the configuration that are overridden from the cluster or connector defaults. |
+| `gcloud managed-kafka connect-clusters update` | `--configs=[KEY=VALUE,...]` | REQUIRED FLAGS | Configuration for the connect cluster that are overridden from the cluster defaults. |
+| `gcloud managed-kafka connect-clusters update` | `--clear-dns-names` | REQUIRED FLAGS | Remove all the DNS domain names for the connect cluster. |
+| `gcloud managed-kafka connect-clusters update` | `--dns-name=DNS_NAME` | REQUIRED FLAGS | DNS domain name from the subnet's network to be made visible to the Connect Cluster. |
+| `gcloud managed-kafka connect-clusters update` | `--clear-labels` | REQUIRED FLAGS | Remove all the labels from the connect cluster. |
+| `gcloud managed-kafka connect-clusters update` | `--labels=[KEY=VALUE,...]` | REQUIRED FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud managed-kafka connect-clusters update` | `--clear-secrets` | REQUIRED FLAGS | Remove all the secrets from the connect cluster. |
+| `gcloud managed-kafka connect-clusters update` | `--secret=SECRET` | REQUIRED FLAGS | Secrets to load into workers. |
+| `gcloud managed-kafka connect-clusters update` | `--primary-subnet=PRIMARY_SUBNET` | REQUIRED FLAGS | VPC subnet to make available to the Kafka Connect cluster. |
+| `gcloud managed-kafka connect-clusters update` | `--additional-subnet=ADDITIONAL_SUBNET` | REQUIRED FLAGS | (DEPRECATED) Additional subnet to make available to the Kafka Connect cluster. |
+| `gcloud managed-kafka connect-clusters update` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`CONNECT_CLUSTER_ID`, `SECRET_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud managed-kafka connect-clusters create --additional-subnet`: "The --additional-subnet flag is deprecated and will be removed in a future version. Managed Kafka Connect clusters can now reach any endpoint accessible from the primary subnet without the need to define additional subnets. Please see https://cloud.google.com/managed-service-for-apache-kafka/docs/connect-cluster/create-connect-cluster#worker-subnet for more information."; `gcloud managed-kafka connect-clusters update --additional-subnet`: "The --additional-subnet flag is deprecated and will be removed in a future version. Managed Kafka Connect clusters can now reach any endpoint accessible from the primary subnet without the need to define additional subnets. Please see https://cloud.google.com/managed-service-for-apache-kafka/docs/connect-cluster/create-connect-cluster#worker-subnet for more information.".
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `create` example lists two alternatives for `--kafka-cluster` joined by `OR` (`--kafka-cluster=my-kafka-cluster OR --kafka-cluster=projects/PROJECT_ID/locations/us-central1/clusters/my-kafka-cluster`), which cannot be run as one command; the runnable form keeps the fully qualified cluster name (the cluster ID alone is also accepted).
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `update` example lists `--configs=KEY1=VALUE1,KEY2=VALUE2... OR --config-file=my-config-file.yaml`, but the SYNOPSIS allows only one of `--configs` and `--config-file`, and `...` is not part of the value; the runnable form keeps `--configs=KEY1=VALUE1,KEY2=VALUE2` (use `--config-file=FILE` instead to read the configs from a JSON or YAML file).
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `update` example passes `--dns-name=bootstrap.myconnectorCluster.us-central1.managedkafka.my-project.cloud.goog:9092`, but `--dns-name` takes a "DNS domain name from the subnet's network to be made visible to the Connect Cluster", and the matching REST field `dnsDomainNames` gives the example `my-kafka-cluster.us-central1.managedkafka.my-project.cloud.goog` (no port); the runnable form drops the `:9092` port.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `update` example passes `--labels=KEY1=VALUE1,KEY2=VALUE2...`, but the `--labels` description says keys and values may contain only hyphens, underscores, lowercase characters and numbers; the runnable form uses `--labels=key1=value1,key2=value2`.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `update` example passes `--primary-subnet=projects/my-project/regions/us-central1/subnetworks/default/1`, but the `--primary-subnet` description says the value is "Structured like: projects/{project}/regions/{region}/subnetworks/{subnet_id}"; the runnable form drops the trailing `/1`.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `create` example lists two alternatives for `--kafka-cluster` joined by `OR` (`--kafka-cluster=my-kafka-cluster OR --kafka-cluster=projects/PROJECT_ID/locations/us-central1/clusters/my-kafka-cluster`), which cannot be run as one command; the runnable form keeps the fully qualified cluster name (the cluster ID alone is also accepted).
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `update` example lists `--configs=KEY1=VALUE1,KEY2=VALUE2... OR --config-file=my-config-file.yaml`, but the SYNOPSIS allows only one of `--configs` and `--config-file`, and `...` is not part of the value; the runnable form keeps `--configs=KEY1=VALUE1,KEY2=VALUE2` (use `--config-file=FILE` instead to read the configs from a JSON or YAML file).
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `update` example passes `--dns-name=bootstrap.myconnectorCluster.us-central1.managedkafka.my-project.cloud.goog:9092`, but `--dns-name` takes a "DNS domain name from the subnet's network to be made visible to the Connect Cluster", and the matching REST field `dnsDomainNames` gives the example `my-kafka-cluster.us-central1.managedkafka.my-project.cloud.goog` (no port); the runnable form drops the `:9092` port.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `update` example passes `--labels=KEY1=VALUE1,KEY2=VALUE2...`, but the `--labels` description says keys and values may contain only hyphens, underscores, lowercase characters and numbers; the runnable form uses `--labels=key1=value1,key2=value2`.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `update` example passes `--primary-subnet=projects/my-project/regions/us-central1/subnetworks/default/1`, but the `--primary-subnet` description says the value is "Structured like: projects/{project}/regions/{region}/subnetworks/{subnet_id}"; the runnable form drops the trailing `/1`.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/managed-kafka/connect-clusters (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
