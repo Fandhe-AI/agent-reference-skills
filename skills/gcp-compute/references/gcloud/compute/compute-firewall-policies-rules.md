@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute firewall-policies rules create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PRIORITY_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`FIREWALL_POLICY_ID`, `PRIORITY_ID`), and adds `--layer4-configs=all`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -46,12 +46,12 @@ DESCRIPTION
     organization firewall policy rules.
 
 EXAMPLES
-    To create a rule with priority ``10" in an organization firewall policy
-    with ID ``123456789", run:
+    To create a rule with priority ``PRIORITY_ID" in an organization firewall policy
+    with ID ``FIREWALL_POLICY_ID", run:
 
         $ gcloud compute firewall-policies rules create PRIORITY_ID \
-            --firewall-policy=123456789 --action=allow \
-            --description=example-rule \
+            --firewall-policy=FIREWALL_POLICY_ID --action=allow \
+            --layer4-configs=all --description=example-rule \
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
@@ -211,7 +211,7 @@ NOTES
 
 ### gcloud compute firewall-policies rules delete
 
-Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PRIORITY_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`FIREWALL_POLICY_ID`, `PRIORITY_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -228,11 +228,11 @@ DESCRIPTION
     organization firewall policy rules.
 
 EXAMPLES
-    To delete a rule with priority ``10" in an organization firewall policy
-    with ID ``123456789", run:
+    To delete a rule with priority ``PRIORITY_ID" in an organization firewall policy
+    with ID ``FIREWALL_POLICY_ID", run:
 
         $ gcloud compute firewall-policies rules delete PRIORITY_ID \
-            --firewall-policy=123456789 \
+            --firewall-policy=FIREWALL_POLICY_ID \
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
@@ -267,7 +267,7 @@ NOTES
 
 ### gcloud compute firewall-policies rules describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PRIORITY_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`FIREWALL_POLICY_ID`, `PRIORITY_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -284,11 +284,11 @@ DESCRIPTION
     organization firewall policy rules.
 
 EXAMPLES
-    To describe a rule with priority ``10" in an organization firewall policy
-    with ID ``123456789", run:
+    To describe a rule with priority ``PRIORITY_ID" in an organization firewall policy
+    with ID ``FIREWALL_POLICY_ID", run:
 
         $ gcloud compute firewall-policies rules describe PRIORITY_ID \
-            --firewall-policy=123456789 \
+            --firewall-policy=FIREWALL_POLICY_ID \
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
@@ -323,7 +323,7 @@ NOTES
 
 ### gcloud compute firewall-policies rules update
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PRIORITY_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`FIREWALL_POLICY_ID`, `PRIORITY_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -360,12 +360,12 @@ DESCRIPTION
     organization firewall policy rules.
 
 EXAMPLES
-    To update a rule with priority ``10" in an organization firewall policy
-    with ID ``123456789" to change the action to ``allow" and description to
+    To update a rule with priority ``PRIORITY_ID" in an organization firewall policy
+    with ID ``FIREWALL_POLICY_ID" to change the action to ``allow" and description to
     ``new-example-rule", run:
 
         $ gcloud compute firewall-policies rules update PRIORITY_ID \
-            --firewall-policy=123456789 --action=allow \
+            --firewall-policy=FIREWALL_POLICY_ID --action=allow \
             --description=new-example-rule \
             --project=PROJECT_ID
 
@@ -788,7 +788,7 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`PRIORITY_ID`), also in their descriptions.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`FIREWALL_POLICY_ID`, `PRIORITY_ID`), also in their descriptions.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Corrected from the official docs (the help text above is verbatim): the `--src-networks` description says it "can only be specified when --src-network-type is VPC_NETWORKS", but `--src-network-type` is not in the GA SYNOPSIS (it appears only in the alpha and beta SYNOPSIS; gcloud 593.0.0 rejects it on the GA command: "--src-network-type flag is available in one or more alternate release tracks"). In GA, the flag whose valid values include `VPC_NETWORKS` is `--src-network-context`, so pass `--src-network-context=VPC_NETWORKS` with `--src-networks`.
 - Incomplete example: the `gcloud compute firewall-policies rules create` example omits `--layer4-configs`, which the SYNOPSIS requires (gcloud 593.0.0: "argument --layer4-configs: Must be specified."). Add the required flag (see FLAGS on this page).

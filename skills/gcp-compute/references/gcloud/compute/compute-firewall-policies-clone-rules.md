@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute firewall-policies clone-rules
 
-Adapted (not in the official docs): in this help text, the `clone-rules` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`FIREWALL_POLICY_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `clone-rules` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`FIREWALL_POLICY_ID`, `SOURCE_FIREWALL_POLICY_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -29,11 +29,11 @@ DESCRIPTION
     of rules that controls access to various resources.
 
 EXAMPLES
-    To clone the rules of an organization firewall policy with ID ``123456789",
-    from another organization firewall policy with ID ``987654321", run:
+    To clone the rules of an organization firewall policy with ID ``FIREWALL_POLICY_ID",
+    from another organization firewall policy with ID ``SOURCE_FIREWALL_POLICY_ID", run:
 
         $ gcloud compute firewall-policies clone-rules FIREWALL_POLICY_ID \
-            --source-firewall-policy=987654321 \
+            --source-firewall-policy=SOURCE_FIREWALL_POLICY_ID \
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
