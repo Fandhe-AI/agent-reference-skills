@@ -10,6 +10,21 @@ source:
 
 Message types referenced by the methods listed under `references/rest/aiplatform/`.
 
+### `GenaiVertexV1beta1VoiceReplicatedVoice`
+
+- Input only. Parameters for replicated voice generation. Required on input when `type` is `"replicated"`. Not returned in responses.
+- Version: v1beta1
+
+### `GenaiVertexV1beta1WordInfo`
+
+- Word-level ASR annotation for transcription output. Carries the word text, optional timing, and optional speaker attribution.
+- Version: v1beta1
+
+### `GenaiVideoContent`
+
+- A video content block.
+- Version: v1beta1
+
 ### `GenaiVideoContentMediaProcessing`
 
 - Version: v1beta1
@@ -35,7 +50,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 ### `GoogleApiHttpBody`
 
 - Message that represents an arbitrary HTTP body. It should only be used for payload formats that can't be represented as JSON, such as raw binary or an HTML page. This message can be used both in streaming and non-streaming API methods in the request as well as the response. It can be used as a top-level request field, which is convenient if one wants to extract parameters from either the URL or HTTP template into the request fields and also want access to the raw HTTP body. Example: message GetResourceRequest { // A unique request id. string request_id = 1; // The raw HTTP body is bound to this field. google.api.HttpBody http_body = 2; } service ResourceService { rpc GetResource(GetResourceRequest) returns (google.api.HttpBody); rpc UpdateResource(google.api.HttpBody) returns (google.protobuf.Empty); } Example with streaming methods: service CaldavService { rpc GetCalendar(stream google.api.HttpBody) returns (stream google.api.HttpBody); rpc UpdateCalendar(stream google.api.HttpBody) returns (stream google.api.HttpBody); } Use of this type only changes how the request and response bodies are handled, all other features will continue to work unchanged.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudAiplatformV1ActivateOnlineEvaluatorOperationMetadata`
 
@@ -46,6 +61,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Request message for ActivateOnlineEvaluator.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1ActiveLearningConfig`
 
@@ -61,6 +77,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Response message for MetadataService.AddContextArtifactsAndExecutions.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1AddContextChildrenRequest`
 
@@ -71,6 +88,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Response message for MetadataService.AddContextChildren.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1AddExecutionEventsRequest`
 
@@ -81,6 +99,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Response message for MetadataService.AddExecutionEvents.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1AddTrialMeasurementRequest`
 
@@ -181,6 +200,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Response message for SessionService.AppendEvent.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1Artifact`
 
@@ -241,6 +261,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Deprecated: Use top-level `language_codes` instead. Indicates the language of the audio should be automatically detected.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1AudioTranscriptionConfigLanguageHints`
 
@@ -301,11 +322,13 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Request message for SandboxEnvironmentExecutionService.AuthorizeSandboxEnvironmentAccess.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1AuthorizeSandboxEnvironmentAccessResponse`
 
 - Response message for SandboxEnvironmentExecutionService.AuthorizeSandboxEnvironmentAccess. Intentionally empty: a successful response is the authorization result.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1AutomaticResources`
 
@@ -481,6 +504,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Response message for FeaturestoreService.BatchReadFeatureValues.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1BatchReadTensorboardTimeSeriesDataResponse`
 
@@ -576,51 +600,61 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Response message for ReasoningEngineExecutionService.CancelAsyncQueryReasoningEngine.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1CancelBatchPredictionJobRequest`
 
 - Request message for JobService.CancelBatchPredictionJob.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1CancelCustomJobRequest`
 
 - Request message for JobService.CancelCustomJob.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1CancelDataLabelingJobRequest`
 
 - Request message for JobService.CancelDataLabelingJob.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1CancelEvaluationRunRequest`
 
 - Request message for EvaluationManagementService.CancelEvaluationRun.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1CancelHyperparameterTuningJobRequest`
 
 - Request message for JobService.CancelHyperparameterTuningJob.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1CancelNasJobRequest`
 
 - Request message for JobService.CancelNasJob.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1CancelPipelineJobRequest`
 
 - Request message for PipelineService.CancelPipelineJob.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1CancelTrainingPipelineRequest`
 
 - Request message for PipelineService.CancelTrainingPipeline.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1CancelTuningJobRequest`
 
 - Request message for GenAiTuningService.CancelTuningJob.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1Candidate`
 
@@ -646,6 +680,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Request message for VizierService.CheckTrialEarlyStoppingState.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1CheckTrialEarlyStoppingStateResponse`
 
@@ -782,62 +817,57 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - Specification for a computation based metric.
 - Version: v1
 
-### `GoogleCloudAiplatformV1ComputeTokensRequest`
+### Shape of `GenaiVertexV1beta1VoiceReplicatedVoice`
 
-- Request message for ComputeTokens RPC call.
-- Version: v1
-
-### `GoogleCloudAiplatformV1ComputeTokensResponse`
-
-- Response message for ComputeTokens RPC call.
-- Version: v1
-
-### `GoogleCloudAiplatformV1ContainerRegistryDestination`
-
-- The Container Registry location for the container image.
-- Version: v1
-
-### `GoogleCloudAiplatformV1ContainerSpec`
-
-- The spec of a Container.
-- Version: v1
-
-### `GoogleCloudAiplatformV1Content`
-
-- The structured data content of a message. A Content message contains a `role` field, which indicates the producer of the content, and a `parts` field, which contains the multi-part data of the message.
-- Version: v1
-
-### `GoogleCloudAiplatformV1ContentMap`
-
-- Map of placeholder in metric prompt template to contents of model input.
-- Version: v1
-
-### `GoogleCloudAiplatformV1ContentMapContents`
-
-- Repeated Content type.
-- Version: v1
-
-### Shape of `GenaiVideoContentMediaProcessing`
-
-Generated from the Discovery schema (not in the official docs); values show each field type:
+Generated from the Discovery schema (not in the official docs); values show each field type, and the JSON shows the shape only (not a request to send as is):
 
 ```json
 {
-  "static": "GenaiVideoContentStaticMediaProcessing"
+  "consentAudio": "GenaiVertexV1beta1AudioData",
+  "sourceAudio": "GenaiVertexV1beta1AudioData"
 }
 ```
 
-### Example `GenaiVideoContentMediaProcessing` value
+### Example `GenaiVertexV1beta1VoiceReplicatedVoice` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED`. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
 
 ```json
 {
-  "static": {}
+  "consentAudio": {},
+  "sourceAudio": {}
 }
 ```
 
 ## Options / Props
+
+### `GenaiVertexV1beta1VoiceReplicatedVoice` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `consentAudio` | GenaiVertexV1beta1AudioData | Required. Audio recording of the same speaker reading the required consent phrase, confirming authorization to replicate the voice. |
+| `sourceAudio` | GenaiVertexV1beta1AudioData | Required. The reference audio sample of the speaker's voice to replicate. Must be an unmodified recording of an adult human voice. |
+
+### `GenaiVertexV1beta1WordInfo` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `endOffset` | string (google-duration) | End offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word". |
+| `speaker` | string | Optional. Speaker label for this word (e.g. "spk_1", "spk_2"). Present when diarization_mode is set in TranscriptionConfig. |
+| `startOffset` | string (google-duration) | Start offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word". |
+| `text` | string | The transcribed word. |
+
+### `GenaiVideoContent` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `data` | string (byte) | The video content. |
+| `mimeTypeString` | string | Flexible MIME type string of the video, superseding mime_type = 1. Note: Bespoke logic in the GAOS parser/serializer maps this to the "mime_type" JSON key. |
+| `name` | string | A user-defined name for this content block. Can be referenced by the model in the final response. |
+| `processingConfig` | GenaiVideoContentMediaProcessing | — |
+| `processingType` | string enum | — Values: `PROCESSING_UNSPECIFIED`, `STATIC`, `AGENTIC`. |
+| `resolution` | string enum | The resolution of the media. Values: `MEDIA_RESOLUTION_UNSPECIFIED`, `LOW`, `MEDIUM`, `HIGH`, `ULTRA_HIGH`. |
+| `uri` | string | The URI of the video. |
 
 ### `GenaiVideoContentMediaProcessing` fields
 
@@ -887,7 +917,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `contentType` | string | The HTTP Content-Type header value specifying the content type of the body. |
 | `data` | string (byte) | The HTTP request/response body as raw binary. |
-| `extensions` | `array<map<string, any>>` | Application specific response metadata. Must be set in the first response for streaming APIs. |
+| `extensions` | `array<map<string, any>>` | Application specific response metadata. Must be set in the first response for streaming APIs. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 
 ### `GoogleCloudAiplatformV1ActivateOnlineEvaluatorOperationMetadata` fields
 
@@ -1189,12 +1219,12 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `adaptationPhrases` | `array<string>` | Optional. Deprecated: Use `custom_vocabulary` instead. A list of phrases to bias the speech recognition model towards. REST JSON field name: `customVocabulary` (`custom_vocabulary` in the description). |
+| `adaptationPhrases` | `array<string>` | Optional. Deprecated: Use `custom_vocabulary` instead. A list of phrases to bias the speech recognition model towards. REST JSON field name of the replacement (a separate field with its own type; see its row): `customVocabulary` (`custom_vocabulary` in the description). |
 | `customVocabulary` | `array<string>` | Optional. A list of custom vocabulary phrases to bias the speech recognition model toward recognizing specific terms. |
 | `diarization` | boolean | Optional. Configures speaker diarization. |
-| `languageAuto` | GoogleCloudAiplatformV1AudioTranscriptionConfigLanguageAuto | Optional. Deprecated: Use top-level `language_codes` instead. The model will detect the language automatically. REST JSON field name: `languageCodes` (`language_codes` in the description). |
+| `languageAuto` | GoogleCloudAiplatformV1AudioTranscriptionConfigLanguageAuto | Optional. Deprecated: Use top-level `language_codes` instead. The model will detect the language automatically. REST JSON field name of the replacement (a separate field with its own type; see its row): `languageCodes` (`language_codes` in the description). |
 | `languageCodes` | `array<string>` | Optional. BCP-47 language codes providing hints about the languages present in the audio. If omitted or empty, defaults to automatic language detection. |
-| `languageHints` | GoogleCloudAiplatformV1AudioTranscriptionConfigLanguageHints | Optional. Deprecated: Use top-level `language_codes` instead. Specifies one or more languages in the audio. REST JSON field name: `languageCodes` (`language_codes` in the description). |
+| `languageHints` | GoogleCloudAiplatformV1AudioTranscriptionConfigLanguageHints | Optional. Deprecated: Use top-level `language_codes` instead. Specifies one or more languages in the audio. REST JSON field name of the replacement (a separate field with its own type; see its row): `languageCodes` (`language_codes` in the description). |
 | `mode` | string enum | Optional. Configures transcription mode. Supported values: `VERBATIM`, `SMART`. If unspecified, defaults to `VERBATIM` transcription. In `SMART` mode, the model performs disfluency removal (eliminating filler words, repetitions, and false starts), light grammatical cleanup, automatic formatting (paragraphs, bullet points, numbered lists), and minor user edits (inline self-corrections). Timestamps and diarization are incompatible with mode `SMART`. Values: `MODE_UNSPECIFIED`, `VERBATIM`, `SMART`. |
 | `sourceText` | string | Optional. The source text to be edited or rewritten via voice instructions. When provided in `SMART` mode, the model evaluates the audio input against this text and emits the complete replacement text in the candidate response rather than appending to it. |
 | `wordTimestamp` | boolean | Optional. Configures word-level timestamp generation. |
@@ -1203,7 +1233,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `languageCodes` | `array<string>` | Required. Deprecated: Use top-level `language_codes` instead. BCP-47 language codes. At least one must be specified. REST JSON field name: `languageCodes` (`language_codes` in the description). |
+| `languageCodes` | `array<string>` | Required. Deprecated: Use top-level `language_codes` instead. BCP-47 language codes. At least one must be specified. |
 
 ### `GoogleCloudAiplatformV1AudioTranscriptionWordInfo` fields
 
@@ -1930,65 +1960,19 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `parameters` | `map<string, any>` | Optional. A map of parameters for the metric, e.g. {"rouge_type": "rougeL"}. |
 | `type` | string enum | Required. The type of the computation based metric. Values: `COMPUTATION_BASED_METRIC_TYPE_UNSPECIFIED`, `EXACT_MATCH`, `BLEU`, `ROUGE`. |
 
-### `GoogleCloudAiplatformV1ComputeTokensRequest` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `contents` | `array<GoogleCloudAiplatformV1Content>` | Optional. Input content. |
-| `instances` | `array<any>` | Optional. The instances that are the input to token computing API call. Schema is identical to the prediction schema of the text model, even for the non-text models, like chat models, or Codey models. |
-| `model` | string | Optional. The name of the publisher model requested to serve the prediction. Format: projects/{project}/locations/{location}/publishers/\*/models/\* |
-
-### `GoogleCloudAiplatformV1ComputeTokensResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `tokensInfo` | `array<GoogleCloudAiplatformV1TokensInfo>` | Lists of tokens info from the input. A ComputeTokensRequest could have multiple instances with a prompt in each instance. We also need to return lists of tokens info for the request with multiple instances. |
-
-### `GoogleCloudAiplatformV1ContainerRegistryDestination` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `outputUri` | string | Required. Container Registry URI of a container image. Only Google Container Registry and Artifact Registry are supported now. Accepted forms: \* Google Container Registry path. For example: `gcr.io/projectId/imageName:tag`. \* Artifact Registry path. For example: `us-central1-docker.pkg.dev/projectId/repoName/imageName:tag`. If a tag is not specified, "latest" will be used as the default tag. |
-
-### `GoogleCloudAiplatformV1ContainerSpec` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `args` | `array<string>` | The arguments to be passed when starting the container. |
-| `command` | `array<string>` | The command to be invoked when the container is started. It overrides the entrypoint instruction in Dockerfile when provided. |
-| `env` | `array<GoogleCloudAiplatformV1EnvVar>` | Environment variables to be passed to the container. Maximum limit is 100. |
-| `imageUri` | string | Required. The URI of a container image in the Container Registry that is to be run on each worker replica. |
-
-### `GoogleCloudAiplatformV1Content` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `parts` | `array<GoogleCloudAiplatformV1Part>` | Required. A list of Part objects that make up a single message. Parts of a message can have different MIME types. A Content message must have at least one Part. |
-| `role` | string | Optional. The producer of the content. Must be either 'user' or 'model'. If not set, the service will default to 'user'. |
-
-### `GoogleCloudAiplatformV1ContentMap` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `values` | `map<string, GoogleCloudAiplatformV1ContentMapContents>` | Optional. Map of placeholder to contents. |
-
-### `GoogleCloudAiplatformV1ContentMapContents` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `contents` | `array<GoogleCloudAiplatformV1Content>` | Optional. Repeated contents. |
-
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1.json, v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1.json, v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- A field marked `google.protobuf.Any` is `map<string, any>` in the Discovery document, whose definition says "Contains field @type with type URL". The protobuf JSON mapping (https://protobuf.dev/programming-guides/json/) writes it as an object with `@type` and the fields of the embedded message; a message with a special JSON form (such as `Duration`) goes in a `value` field next to `@type`.
 - Descriptions not marked as corrected are verbatim from Discovery, which drops angle-bracket placeholders of the source comments (on this page: `GoogleCloudAiplatformV1BatchPredictionJobInstanceConfig.instanceType`, `GoogleCloudAiplatformV1BatchPredictionJobOutputConfig.gcsDestination`): a format such as `projects//locations/global` stands for `projects/{project}/locations/global` (likewise `"@.iam.gserviceaccount.com"` lost the account ID before `@`, and a name format ending in a collection such as `projects/*/locations/*/registrations/` lost its last ID), and an expression such as `... && in labels` lost its left operand (for example `'label_value' in labels`). Check the method or field in the product's REST reference before relying on such a format.
-- Deprecated: `GoogleCloudAiplatformV1AudioTranscriptionConfig.adaptationPhrases` (v1) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `custom_vocabulary` instead." REST JSON field name: `customVocabulary` (`custom_vocabulary` in the description).
-- Deprecated: `GoogleCloudAiplatformV1AudioTranscriptionConfig.languageAuto` (v1) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use top-level `language_codes` instead." REST JSON field name: `languageCodes` (`language_codes` in the description).
-- Deprecated: `GoogleCloudAiplatformV1AudioTranscriptionConfig.languageHints` (v1) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use top-level `language_codes` instead." REST JSON field name: `languageCodes` (`language_codes` in the description).
-- Deprecated: `GoogleCloudAiplatformV1AudioTranscriptionConfigLanguageHints.languageCodes` (v1) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use top-level `language_codes` instead." REST JSON field name: `languageCodes` (`language_codes` in the description).
+- A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
+- Deprecated: `GoogleCloudAiplatformV1ApiAuth` (v1) (the schema; its Discovery description). Replacement or status stated in the description: "Please use AuthConfig (google/cloud/aiplatform/master/auth.proto) instead." REST schema name: `GoogleCloudAiplatformV1AuthConfig`.
+- Deprecated: `GoogleCloudAiplatformV1AudioTranscriptionConfig.adaptationPhrases` (v1) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `custom_vocabulary` instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `customVocabulary` (`custom_vocabulary` in the description).
+- Deprecated: `GoogleCloudAiplatformV1AudioTranscriptionConfig.languageAuto` (v1) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use top-level `language_codes` instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `languageCodes` (`language_codes` in the description).
+- Deprecated: `GoogleCloudAiplatformV1AudioTranscriptionConfig.languageHints` (v1) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use top-level `language_codes` instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `languageCodes` (`language_codes` in the description).
 - Deprecated: `GoogleCloudAiplatformV1AudioTranscriptionConfigLanguageAuto` (v1) (the schema; its Discovery description). Replacement or status stated in the description: "Deprecated: Use top-level `language_codes` instead."
 - Deprecated: `GoogleCloudAiplatformV1AudioTranscriptionConfigLanguageHints` (v1) (the schema; its Discovery description). Replacement or status stated in the description: "Deprecated: Use top-level `language_codes` instead."
-- Deprecated: `GoogleCloudAiplatformV1ApiAuth` (v1) (the schema; its Discovery description). Replacement or status stated in the description: "Please use AuthConfig (google/cloud/aiplatform/master/auth.proto) instead." REST schema name: `GoogleCloudAiplatformV1AuthConfig`.
+- Deprecated: `GoogleCloudAiplatformV1AudioTranscriptionConfigLanguageHints.languageCodes` (v1) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use top-level `language_codes` instead."
 - Source: https://aiplatform.googleapis.com/$discovery/rest?version=v1, https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
 
 ## Related
