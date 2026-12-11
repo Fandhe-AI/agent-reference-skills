@@ -1,5 +1,7 @@
 ---
-source: https://recommender.googleapis.com/$discovery/rest?version=v1
+source:
+  - https://recommender.googleapis.com/$discovery/rest?version=v1
+  - https://recommender.googleapis.com/$discovery/rest?version=v1beta1
 ---
 
 # Recommender API message schemas (recommender)
@@ -10,17 +12,371 @@ Message types referenced by the methods listed under `references/rest/recommende
 
 ### `CloudRecommendationsRecommendersDatabasesV1ContentChunk`
 
--
+- Version: v1 (same fields in v1beta1)
+
+### `CloudRecommendationsRecommendersDatabasesV1CtaConfig`
+
+- Version: v1 (same fields in v1beta1)
+
+### `CloudRecommendationsRecommendersDatabasesV1DatabasesPresentationConfig`
+
+- Presentational config that maps to the UI components of templatized issue subtasks.
+- Version: v1 (same fields in v1beta1)
+
+### `CloudRecommendationsRecommendersDatabasesV1Description`
+
+- Version: v1 (same fields in v1beta1)
+
+### `CloudRecommendationsRecommendersDatabasesV1Link`
+
+- Version: v1 (same fields in v1beta1)
+
+### `CloudRecommendationsRecommendersDatabasesV1PlaybookLink`
+
+- Version: v1 (same fields in v1beta1)
+
+### `CloudRecommendationsRecommendersDatabasesV1SimpleValue`
+
+- Version: v1 (same fields in v1beta1)
+
+### `CloudRecommendationsRecommendersDatabasesV1Table`
+
+- Field for adding custom complex table
+- Version: v1 (same fields in v1beta1)
+
+### `CloudRecommendationsRecommendersDatabasesV1TableField`
+
+- Version: v1 (same fields in v1beta1)
+
+### `CloudRecommendationsRecommendersDatabasesV1TableRow`
+
+- Table row for a table
+- Version: v1 (same fields in v1beta1)
+
+### `GoogleCloudLocationListLocationsResponse`
+
+- The response message for Locations.ListLocations.
+- Version: v1beta1
+
+### `GoogleCloudLocationLocation`
+
+- A resource that represents a Google Cloud location.
+- Version: v1beta1
+
+### `GoogleCloudRecommenderV1CostProjection`
+
+- Contains metadata about how much money a recommendation can save or incur.
 - Version: v1
+
+### `GoogleCloudRecommenderV1Impact`
+
+- Contains the impact a recommendation can have for a given category.
+- Version: v1
+
+### `GoogleCloudRecommenderV1Insight`
+
+- An insight along with the information used to derive the insight. The insight may have associated recommendations as well.
+- Version: v1
+
+### `GoogleCloudRecommenderV1InsightRecommendationReference`
+
+- Reference to an associated recommendation.
+- Version: v1
+
+### `GoogleCloudRecommenderV1InsightStateInfo`
+
+- Information related to insight state.
+- Version: v1
+
+### `GoogleCloudRecommenderV1InsightTypeConfig`
+
+- Configuration for an InsightType.
+- Version: v1
+
+### `GoogleCloudRecommenderV1InsightTypeGenerationConfig`
+
+- A configuration to customize the generation of insights. Eg, customizing the lookback period considered when generating a insight.
+- Version: v1
+
+### `GoogleCloudRecommenderV1ListInsightsResponse`
+
+- Response to the `ListInsights` method.
+- Version: v1
+
+### `GoogleCloudRecommenderV1ListRecommendationsResponse`
+
+- Response to the `ListRecommendations` method.
+- Version: v1
+
+### `GoogleCloudRecommenderV1MarkInsightAcceptedRequest`
+
+- Request for the `MarkInsightAccepted` method.
+- Version: v1
+
+### `GoogleCloudRecommenderV1MarkRecommendationClaimedRequest`
+
+- Request for the `MarkRecommendationClaimed` Method.
+- Version: v1
+
+### `GoogleCloudRecommenderV1MarkRecommendationDismissedRequest`
+
+- Request for the `MarkRecommendationDismissed` Method.
+- Version: v1
+
+### `GoogleCloudRecommenderV1MarkRecommendationFailedRequest`
+
+- Request for the `MarkRecommendationFailed` Method.
+- Version: v1
+
+### `GoogleCloudRecommenderV1MarkRecommendationSucceededRequest`
+
+- Request for the `MarkRecommendationSucceeded` Method.
+- Version: v1
+
+### `GoogleCloudRecommenderV1Operation`
+
+- Contains an operation for a resource loosely based on the JSON-PATCH format with support for: \* Custom filters for describing partial array patch. \* Extended path values for describing nested arrays. \* Custom fields for describing the resource for which the operation is being described. \* Allows extension to custom operations not natively supported by RFC6902. See https://tools.ietf.org/html/rfc6902 for details on the original RFC.
+- Version: v1
+
+### `GoogleCloudRecommenderV1OperationGroup`
+
+- Group of operations that need to be performed atomically.
+- Version: v1
+
+### `GoogleCloudRecommenderV1Recommendation`
+
+- A recommendation along with a suggested action. E.g., a rightsizing recommendation for an underutilized VM, IAM role recommendations, etc
+- Version: v1
+
+### `GoogleCloudRecommenderV1RecommendationContent`
+
+- Contains what resources are changing and how they are changing.
+- Version: v1
+
+### `GoogleCloudRecommenderV1RecommendationInsightReference`
+
+- Reference to an associated insight.
+- Version: v1
+
+### `GoogleCloudRecommenderV1RecommendationStateInfo`
+
+- Information for state. Contains state and metadata.
+- Version: v1
+
+### `GoogleCloudRecommenderV1RecommenderConfig`
+
+- Configuration for a Recommender.
+- Version: v1
+
+### `GoogleCloudRecommenderV1RecommenderGenerationConfig`
+
+- A Configuration to customize the generation of recommendations. Eg, customizing the lookback period considered when generating a recommendation.
+- Version: v1
+
+### `GoogleCloudRecommenderV1ReliabilityProjection`
+
+- Contains information on the impact of a reliability recommendation.
+- Version: v1
+
+### `GoogleCloudRecommenderV1SecurityProjection`
+
+- Contains various ways of describing the impact on Security.
+- Version: v1
+
+### `GoogleCloudRecommenderV1SustainabilityProjection`
+
+- Contains metadata about how much sustainability a recommendation can save or incur.
+- Version: v1
+
+### `GoogleCloudRecommenderV1ValueMatcher`
+
+- Contains various matching options for values for a GCP resource field.
+- Version: v1
+
+### `GoogleCloudRecommenderV1beta1CostProjection`
+
+- Contains metadata about how much money a recommendation can save or incur.
+- Version: v1beta1
+
+### `GoogleCloudRecommenderV1beta1Impact`
+
+- Contains the impact a recommendation can have for a given category.
+- Version: v1beta1
+
+### `GoogleCloudRecommenderV1beta1Insight`
+
+- An insight along with the information used to derive the insight. The insight may have associated recommendations as well.
+- Version: v1beta1
+
+### `GoogleCloudRecommenderV1beta1InsightRecommendationReference`
+
+- Reference to an associated recommendation.
+- Version: v1beta1
+
+### `GoogleCloudRecommenderV1beta1InsightStateInfo`
+
+- Information related to insight state.
+- Version: v1beta1
+
+### `GoogleCloudRecommenderV1beta1InsightType`
+
+- The type of insight.
+- Version: v1beta1
+
+### `GoogleCloudRecommenderV1beta1InsightTypeConfig`
+
+- Configuration for an InsightType.
+- Version: v1beta1
+
+### `GoogleCloudRecommenderV1beta1InsightTypeGenerationConfig`
+
+- A configuration to customize the generation of insights. Eg, customizing the lookback period considered when generating a insight.
+- Version: v1beta1
+
+### `GoogleCloudRecommenderV1beta1ListInsightTypesResponse`
+
+- Response for the `ListInsightTypes` method. Next ID: 3
+- Version: v1beta1
+
+### `GoogleCloudRecommenderV1beta1ListInsightsResponse`
+
+- Response to the `ListInsights` method.
+- Version: v1beta1
+
+### `GoogleCloudRecommenderV1beta1ListRecommendationsResponse`
+
+- Response to the `ListRecommendations` method.
+- Version: v1beta1
+
+### `GoogleCloudRecommenderV1beta1ListRecommendersResponse`
+
+- Response for the `ListRecommender` method. Next ID: 3
+- Version: v1beta1
+
+### `GoogleCloudRecommenderV1beta1MarkInsightAcceptedRequest`
+
+- Request for the `MarkInsightAccepted` method.
+- Version: v1beta1
+
+### `GoogleCloudRecommenderV1beta1MarkRecommendationClaimedRequest`
+
+- Request for the `MarkRecommendationClaimed` Method.
+- Version: v1beta1
+
+### `GoogleCloudRecommenderV1beta1MarkRecommendationDismissedRequest`
+
+- Request for the `MarkRecommendationDismissed` Method.
+- Version: v1beta1
+
+### `GoogleCloudRecommenderV1beta1MarkRecommendationFailedRequest`
+
+- Request for the `MarkRecommendationFailed` Method.
+- Version: v1beta1
+
+### `GoogleCloudRecommenderV1beta1MarkRecommendationSucceededRequest`
+
+- Request for the `MarkRecommendationSucceeded` Method.
+- Version: v1beta1
+
+### `GoogleCloudRecommenderV1beta1Operation`
+
+- Contains an operation for a resource loosely based on the JSON-PATCH format with support for: \* Custom filters for describing partial array patch. \* Extended path values for describing nested arrays. \* Custom fields for describing the resource for which the operation is being described. \* Allows extension to custom operations not natively supported by RFC6902. See https://tools.ietf.org/html/rfc6902 for details on the original RFC.
+- Version: v1beta1
+
+### `GoogleCloudRecommenderV1beta1OperationGroup`
+
+- Group of operations that need to be performed atomically.
+- Version: v1beta1
+
+### `GoogleCloudRecommenderV1beta1Recommendation`
+
+- A recommendation along with a suggested action. E.g., a rightsizing recommendation for an underutilized VM, IAM role recommendations, etc
+- Version: v1beta1
+
+### `GoogleCloudRecommenderV1beta1RecommendationContent`
+
+- Contains what resources are changing and how they are changing.
+- Version: v1beta1
+
+### `GoogleCloudRecommenderV1beta1RecommendationInsightReference`
+
+- Reference to an associated insight.
+- Version: v1beta1
+
+### `GoogleCloudRecommenderV1beta1RecommendationStateInfo`
+
+- Information for state. Contains state and metadata.
+- Version: v1beta1
+
+### `GoogleCloudRecommenderV1beta1RecommenderConfig`
+
+- Configuration for a Recommender.
+- Version: v1beta1
+
+### `GoogleCloudRecommenderV1beta1RecommenderGenerationConfig`
+
+- A Configuration to customize the generation of recommendations. Eg, customizing the lookback period considered when generating a recommendation.
+- Version: v1beta1
+
+### `GoogleCloudRecommenderV1beta1RecommenderType`
+
+- The type of a recommender.
+- Version: v1beta1
+
+### `GoogleCloudRecommenderV1beta1ReliabilityProjection`
+
+- Contains information on the impact of a reliability recommendation.
+- Version: v1beta1
+
+### `GoogleCloudRecommenderV1beta1SecurityProjection`
+
+- Contains various ways of describing the impact on Security.
+- Version: v1beta1
+
+### `GoogleCloudRecommenderV1beta1SustainabilityProjection`
+
+- Contains metadata about how much sustainability a recommendation can save or incur.
+- Version: v1beta1
+
+### `GoogleCloudRecommenderV1beta1ValueMatcher`
+
+- Contains various matching options for values for a GCP resource field.
+- Version: v1beta1
+
+### `GoogleTypeMoney`
+
+- Represents an amount of money with its currency type.
+- Version: v1 (same fields in v1beta1)
+
+### Shape of `CloudRecommendationsRecommendersDatabasesV1ContentChunk`
+
+Generated from the Discovery schema (not in the official docs); values show each field type, and the JSON shows the shape only (not a request to send as is):
+
+```json
+{
+  "table": "CloudRecommendationsRecommendersDatabasesV1Table"
+}
+```
+
+### Example `CloudRecommendationsRecommendersDatabasesV1ContentChunk` value
+
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
+
+```json
+{
+  "table": {}
+}
+```
+
+## Options / Props
+
+### `CloudRecommendationsRecommendersDatabasesV1ContentChunk` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `table` | CloudRecommendationsRecommendersDatabasesV1Table | Table with headers and rows content for the content chunk. |
 
-### `CloudRecommendationsRecommendersDatabasesV1CtaConfig`
-
--
-- Version: v1
+### `CloudRecommendationsRecommendersDatabasesV1CtaConfig` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -28,35 +384,26 @@ Message types referenced by the methods listed under `references/rest/recommende
 | `label` | string enum | Enum used to map to the string to be shown in the UI for the button. Values: `STRING_KEY_UNSPECIFIED`, `STRING_KEY_VIEW_INSTANCE_CTA`, `STRING_KEY_EDIT_INSTANCE`, `STRING_KEY_EDIT_USERS`, `STRING_KEY_MYSQL_FLAG_DEFAULT_AUTHENTICATION_PLUGIN`, `STRING_KEY_PG_FLAG_PASSWORD_ENCRYPTION`, `STRING_KEY_ENABLE_USER_PASSWORD_POLICIES`, `STRING_KEY_CONFIGURE_AUTHENTICATION`, `STRING_KEY_CONFIGURE_DATABASE_FLAGS`, `STRING_KEY_AVERAGE_CPU_USAGE`, `STRING_KEY_OBSERVATION_TIME`, `STRING_KEY_CONFIGURE_AUTOSCALING`, `STRING_KEY_VIEW_CLUSTER_CTA`, `STRING_KEY_EDIT_DISASTER_RECOVERY_SETTINGS`, `STRING_KEY_ENABLE_SCHEDULED_BACKUPS`, `STRING_KEY_ENABLE_POINT_IN_TIME_RECOVERY`, `STRING_KEY_SCHEDULED_BACKUPS_ENABLEMENT`, `STRING_KEY_PITR_ENABLEMENT`, `STRING_KEY_INSECURE_RULES_DETECTED`, `STRING_KEY_EXPIRING_RULES_DETECTED`, `STRING_KEY_FIX_INSECURE_AND_EXPIRING_RULES`, `STRING_KEY_EDIT_FIREBASE_RULES`, `STRING_KEY_MAXIMUM_OF_PREDICTED_DISK_USAGE_FOR_THE_NEXT_7_DAYS`, `STRING_KEY_STORAGE_CAPACITY_OF_THE_CLUSTER`, `STRING_KEY_PER_NODE_STORAGE_CAPACITY_OF_THE_CLUSTER`, `STRING_KEY_CURRENT_AUTOSCALING_MIN_NODE_COUNT`, `STRING_KEY_CURRENT_AUTOSCALING_MAX_NODE_COUNT`, `STRING_KEY_ABOUT_MAINTENANCE`, `STRING_KEY_ABOUT_SCALING_UP`, `STRING_KEY_CURRENT_MEMORY_SIZE_GB`, `STRING_KEY_RECOMMENDED_MEMORY_SIZE_GB`, `STRING_KEY_PEAK_MEMORY_USAGE_RATIO`, `STRING_KEY_RECOMMENDED_AUTOSCALING_MIN_NODE_COUNT`, `STRING_KEY_RECOMMENDED_AUTOSCALING_MAX_NODE_COUNT`, `STRING_KEY_CURRENT_STORAGE_USED_BYTES_OF_THE_CLUSTER`, `STRING_KEY_ABOUT_SCALING_OUT`, `STRING_KEY_PEAK_MEMORY_USAGE_RATIO_ACROSS_SHARDS`, `STRING_KEY_CURRENT_NUMBER_OF_SHARDS`, `STRING_KEY_RECOMMENDED_NUMBER_OF_SHARDS`, `STRING_KEY_ABOUT_AVOIDING_EXPENSIVE_COMMANDS`, `STRING_KEY_EXPENSIVE_COMMANDS`, `STRING_KEY_UPGRADE_TO_ENTERPRISE_PLUS_EDITION`, `STRING_KEY_ENABLE_DATA_CACHE`, `STRING_KEY_OBSERVATION_PERIOD`, `STRING_KEY_LAST_DEFERRED_MAINTENANCE_OPERATION_TIME`, `STRING_KEY_LAST_INSTANCE_MAINTENANCE_EVENT`, `STRING_KEY_USE_AUTO_MSM`, `STRING_KEY_CURRENT_MAX_SERVER_MEMORY_MB`, `STRING_KEY_AUTOSCALING_CONFIGURATION`, `STRING_KEY_SCALING_DOCS`, `STRING_KEY_MODIFY_INSTANCE`, `STRING_KEY_HOTSPOTS_AFFECTED_TABLES`, `STRING_KEY_HOT_TABLETS_DOCS`, `STRING_KEY_KEY_VISUALIZER_DOCS`, `STRING_KEY_BIGTABLE_PERFORMANCE_DOCS`, `STRING_KEY_VIEW_USERS`, `STRING_KEY_SPANNER_PREVENT_ACCIDENTAL_DELETION_DOCS`, `STRING_KEY_SPANNER_ENABLE_DATABASE_DELETION_PROTECTION_DOCS`, `STRING_KEY_SPANNER_BACKUPS_DOCS`, `STRING_KEY_SPANNER_CREATE_BACKUP_DOCS`, `STRING_KEY_SPANNER_CREATE_BACKUP_SCHEDULES_DOCS`, `STRING_KEY_SPANNER_PANTHEON_INSTANCE`, `STRING_KEY_SPANNER_PANTHEON_INSTANCE_BACKUPS`, `STRING_KEY_SPANNER_AFFECTED_DATABASES`, `STRING_KEY_SPANNER_PANTHEON_BACKUP_SETTINGS`, `STRING_KEY_CLOUD_SQL_EDITIONS`, `STRING_KEY_ALLOYDB_ENABLE_HA_DOCS`, `STRING_KEY_ALLOYDB_CONFIGURE_BACKUP_POLICY_DOCS`, `STRING_KEY_VIEW_BACKUP_POLICY_CTA`, `STRING_KEY_ALLOYDB_BACKUP_COUNT`, `STRING_KEY_ALLOYDB_BACKUP_POLICY_TYPE`, `STRING_KEY_DATA_CACHE`, `STRING_KEY_BACKUP_AND_RESTORE_DATA`, `STRING_KEY_POINT_IN_TIME_RECOVERY`, `STRING_KEY_EDIT_BACKUP_SETTINGS`, `STRING_KEY_GO_TO_RESOURCE`, `STRING_KEY_OBSERVATION_START`, `STRING_KEY_OBSERVATION_END`, `STRING_KEY_STORAGE_UTILIZATION_RATIO`, `STRING_KEY_CURRENT_AUTOSCALING_NODE_COUNT`, `STRING_KEY_RECOMMENDED_AUTOSCALING_NODE_COUNT`, `STRING_KEY_RECOMMENDED_MAINTENANCE_WINDOW`, `STRING_KEY_FIND_AND_SET_MAINTENANCE_WINDOWS`, `STRING_KEY_MAXMEMORY_POLICY`, `STRING_KEY_SYSTEM_MEMORY_USAGE_RATIO`, `STRING_KEY_FAILED_SNAPSHOTS`, `STRING_KEY_EXPIRABLE_KEYS_PERCENTAGE`, `STRING_KEY_OOM_COUNT`, `STRING_KEY_EDIT_RESOURCE_CTA`, `STRING_KEY_MEMORYSTORE_MEMORY_MANAGEMENT_BEST_PRACTICES`, `STRING_KEY_MEMORYSTORE_REDIS_CRASHES`, `STRING_KEY_BIGTABLE_MIN_NUMBER_OF_NODES_FOR_CUD`, `STRING_KEY_BIGTABLE_AVERAGE_CLUSTER_NODE_COUNT`, `STRING_KEY_BIGTABLE_CUD_DOCS`, `STRING_KEY_SPANNER_MITIGATE_CMEK_ORG_POLICY_VIOLATION_DOCS`, `STRING_KEY_SPANNER_MITIGATE_DRZ_ORG_POLICY_VIOLATION_DOCS`, `STRING_KEY_ALLOYDB_RECOMMENDED_BACKUP_COUNT`, `STRING_KEY_SQLSERVER_BEST_PRACTICES_GLOBAL`, `STRING_KEY_SQLSERVER_SERVER_MEMORY_CONFIGURATION`, `STRING_KEY_INSECURE_RULES_AUTHENTICATION`, `STRING_KEY_KEY_VISUALIZER_CTA`, `STRING_KEY_SPANNER_SCHEMA`, `STRING_KEY_SPANNER_SCHEMA_BEST_PRACTICES`, `STRING_KEY_SPANNER_MANAGE_DATA_USING_CONSOLE`, `STRING_KEY_SPANNER_MIGRATE_YOUR_DATA`, `STRING_KEY_SPANNER_MAKE_SCHEMA_UPDATE`, `STRING_KEY_SPANNER_QUOTA_AND_LIMITS_TABLES`, `STRING_KEY_SPANNER_PROTOCOL_BUFFER_LIMITATIONS`, `STRING_KEY_SPANNER_QUERY_INSIGHTS`, `STRING_KEY_SPANNER_USE_INDEX_ADVISOR`, `STRING_KEY_SPANNER_SEARCH_INDEXES`, `STRING_KEY_SPANNER_QUOTA_AND_LIMITS_INDEXES`, `STRING_KEY_SPANNER_FOREIGN_KEYS`, `STRING_KEY_SPANNER_CREATE_MANAGE_FOREIGN_KEY_RELATIONSHIPS`, `STRING_KEY_SPANNER_IMPLEMENT_MULTI_TENANCY`, `STRING_KEY_SPANNER_DATABASE_SPLITS`, `STRING_KEY_SPANNER_CREATE_ALERTS_FOR_SPANNER_METRICS`, `STRING_KEY_SPANNER_QUOTA_AND_LIMITS_SCHEMAS`, `STRING_KEY_SPANNER_VIEW_OBJECT_CTA`, `STRING_KEY_SPANNER_QUERY_INSIGHTS_CTA`, `STRING_KEY_SPANNER_MONITORING_CTA`, `STRING_KEY_BIGTABLE_CURRENT_CLIENT_LIBRARY_VERSION`, `STRING_KEY_BIGTABLE_LATEST_CLIENT_LIBRARY_VERSION`, `STRING_KEY_BIGTABLE_APP_PROFILE_IDS`, `STRING_KEY_BIGTABLE_CLIENT_LIBRARY_LANGUAGE`, `STRING_KEY_BIGTABLE_UPGRADING_CLIENTS`, `STRING_KEY_BIGTABLE_REPLICATION_DELAY_TABLES`, `STRING_KEY_BIGTABLE_REPLICATION_DELAY_DOCS`, `STRING_KEY_BIGTABLE_CLIENT_LIBRARIES`, `STRING_KEY_BIGTABLE_DATABOOST_DOCS`, `STRING_KEY_INSTANCE_NAME`, `STRING_KEY_APP_PROFILE_ID`, `STRING_KEY_CREATE_APP_PROFILE_CTA`, `STRING_KEY_BIGTABLE_DATABOOST_OVERVIEW_DOCS`, `STRING_KEY_BIGTABLE_APP_PROFILES_DOCS`, `STRING_KEY_THREAD_CACHE_SIZE_CURRENT_VALUE`, `STRING_KEY_THREAD_CACHE_SIZE_RECOMMENDED_VALUE`, `STRING_KEY_ENABLE_DATABASE_AUDITING`, `STRING_KEY_JOIN_BUFFER_SIZE_CURRENT_VALUE`, `STRING_KEY_JOIN_BUFFER_SIZE_RECOMMENDED_VALUE`, `STRING_KEY_TABLE_OPEN_CACHE_CURRENT_VALUE`, `STRING_KEY_TABLE_OPEN_CACHE_RECOMMENDED_VALUE`, `STRING_KEY_NUMBER_OF_TABLES`, `STRING_KEY_MYSQL_HIGH_NUMBER_OF_TABLES_PLAYBOOK`, `STRING_KEY_TMP_TABLE_SIZE_CURRENT_VALUE`, `STRING_KEY_TMP_TABLE_SIZE_RECOMMENDED_VALUE`, `STRING_KEY_MAX_HEAP_TABLE_SIZE_CURRENT_VALUE`, `STRING_KEY_MAX_HEAP_TABLE_SIZE_RECOMMENDED_VALUE`, `STRING_KEY_BINLOG_CACHE_SIZE_CURRENT_VALUE`, `STRING_KEY_BINLOG_CACHE_SIZE_RECOMMENDED_VALUE`, `STRING_KEY_BINLOG_STMT_CACHE_SIZE_CURRENT_VALUE`, `STRING_KEY_BINLOG_STMT_CACHE_SIZE_RECOMMENDED_VALUE`, `STRING_KEY_INNODB_LOG_BUFFER_SIZE_CURRENT_VALUE`, `STRING_KEY_INNODB_LOG_BUFFER_SIZE_RECOMMENDED_VALUE`, `STRING_KEY_TRANSACTION_ID_UTILIZATION_PERCENTAGE`, `STRING_KEY_DAYS_TO_WRAPAROUND`, `STRING_KEY_PG_TRANSACTION_ID_UTILIZATION_PLAYBOOK`, `STRING_KEY_MAX_CPU_UTILIZATION`, `STRING_KEY_MAX_MEMORY_UTILIZATION`, `STRING_KEY_DISK_USAGE_BYTES_CHANGE`, `STRING_KEY_MAX_DISK_READ_OPS_COUNT`, `STRING_KEY_MAX_DISK_WRITE_OPS_COUNT`, `STRING_KEY_SQL_IDLE_PLAYBOOK`, `STRING_KEY_CURRENT_STORAGE_USAGE`, `STRING_KEY_CURRENT_STORAGE_LIMIT`, `STRING_KEY_ESTIMATED_STORAGE_RUN_OUT_PERIOD`, `STRING_KEY_CURRENT_MACHINE_TYPE`, `STRING_KEY_RECOMMENDED_MACHINE_TYPE`, `STRING_KEY_CURRENT_CORES`, `STRING_KEY_RECOMMENDED_CORES`, `STRING_KEY_REVIEW_ORG_POLICY`, `STRING_KEY_USE_AUTH_PROXY_OR_CONNECTORS`, `STRING_KEY_REMOVE_AUTHORIZED_NETWORKS`, `STRING_KEY_ROTATE_SERVER_CERTIFICATE`, `STRING_KEY_MANAGE_SERVER_CERTIFICATES`, `STRING_KEY_PUBLIC_IP_ENABLED`, `STRING_KEY_PRIVATE_IP_ENABLED`, `STRING_KEY_CONFIGURE_PRIVATE_IP`, `STRING_KEY_DISABLE_PUBLIC_IP`, `STRING_KEY_CPU_UTILIZATION_OUT_OF_SLA`, `STRING_KEY_CPU_UTILIZATION_OUT_OF_SLA_LATEST_TIMESTAMP`, `STRING_KEY_MEMORY_UTILIZATION_OUT_OF_SLA`, `STRING_KEY_MEMORY_UTILIZATION_OUT_OF_SLA_LATEST_TIMESTAMP`, `STRING_KEY_ESTIMATED_OOM_PROBABILITY`, `STRING_KEY_MAX_CONNECTIONS_CURRENT_VALUE`, `STRING_KEY_MAX_CONNECTIONS_RECOMMENDED_VALUE`, `STRING_KEY_INNODB_REDO_LOG_CAPACITY_CURRENT_VALUE`, `STRING_KEY_INNODB_REDO_LOG_CAPACITY_RECOMMENDED_VALUE`, `STRING_KEY_INNODB_LOG_FILE_SIZE_CURRENT_VALUE`, `STRING_KEY_INNODB_LOG_FILE_SIZE_RECOMMENDED_VALUE`. |
 | `redirectPage` | string enum | — Values: `REDIRECT_PAGE_UNSPECIFIED`, `REDIRECT_PAGE_CUSTOM_URL`, `REDIRECT_PAGE_RESOURCE_OVERVIEW`, `REDIRECT_PAGE_EDIT_RESOURCE`, `REDIRECT_PAGE_BACKUPS`, `REDIRECT_PAGE_USERS`, `REDIRECT_PAGE_SECURITY_RULES`, `REDIRECT_PAGE_KEY_VISUALIZER`, `REDIRECT_PAGE_SYSTEM_INSIGHTS`, `REDIRECT_PAGE_CONNECTIONS`, `REDIRECT_PAGE_CONNECTIONS_SECURITY`. |
 
-### `CloudRecommendationsRecommendersDatabasesV1DatabasesPresentationConfig`
-
-- Presentational config that maps to the UI components of templatized issue subtasks.
-- Version: v1
+### `CloudRecommendationsRecommendersDatabasesV1DatabasesPresentationConfig` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `ctaConfigs` | array<CloudRecommendationsRecommendersDatabasesV1CtaConfig> | Call to action buttons for the issue. |
-| `issueContentChunks` | array<CloudRecommendationsRecommendersDatabasesV1ContentChunk> | Content chunks for the issue. |
+| `ctaConfigs` | `array<CloudRecommendationsRecommendersDatabasesV1CtaConfig>` | Call to action buttons for the issue. |
+| `issueContentChunks` | `array<CloudRecommendationsRecommendersDatabasesV1ContentChunk>` | Content chunks for the issue. |
 | `issueDescription` | CloudRecommendationsRecommendersDatabasesV1Description | Issue description for the issue. |
-| `issueTableFields` | array<CloudRecommendationsRecommendersDatabasesV1TableField> | Fields for the table containing metadata associated with the issue. |
-| `nextStepsContentChunks` | array<CloudRecommendationsRecommendersDatabasesV1ContentChunk> | Content chunks for the next steps. |
+| `issueTableFields` | `array<CloudRecommendationsRecommendersDatabasesV1TableField>` | Fields for the table containing metadata associated with the issue. |
+| `nextStepsContentChunks` | `array<CloudRecommendationsRecommendersDatabasesV1ContentChunk>` | Content chunks for the next steps. |
 | `nextStepsDescription` | CloudRecommendationsRecommendersDatabasesV1Description | Next steps description for the issue. |
-| `nextStepsTableFields` | array<CloudRecommendationsRecommendersDatabasesV1TableField> | Fields for the table containing metadata associated with the next steps. |
-| `playbookLinks` | array<CloudRecommendationsRecommendersDatabasesV1PlaybookLink> | Playbook links for the issue. |
+| `nextStepsTableFields` | `array<CloudRecommendationsRecommendersDatabasesV1TableField>` | Fields for the table containing metadata associated with the next steps. |
+| `playbookLinks` | `array<CloudRecommendationsRecommendersDatabasesV1PlaybookLink>` | Playbook links for the issue. |
 
-### `CloudRecommendationsRecommendersDatabasesV1Description`
-
--
-- Version: v1
+### `CloudRecommendationsRecommendersDatabasesV1Description` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `descriptionEnum` | string enum | Enum used to map to the html template to be shown in the UI. Values: `DESC_ENUM_UNSPECIFIED`. |
 
-### `CloudRecommendationsRecommendersDatabasesV1Link`
-
--
-- Version: v1
+### `CloudRecommendationsRecommendersDatabasesV1Link` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -64,20 +411,14 @@ Message types referenced by the methods listed under `references/rest/recommende
 | `redirectPage` | string enum | Enum used to map to the redirect page for the link. Values: `REDIRECT_PAGE_UNSPECIFIED`, `REDIRECT_PAGE_CUSTOM_URL`, `REDIRECT_PAGE_RESOURCE_OVERVIEW`, `REDIRECT_PAGE_EDIT_RESOURCE`, `REDIRECT_PAGE_BACKUPS`, `REDIRECT_PAGE_USERS`, `REDIRECT_PAGE_SECURITY_RULES`, `REDIRECT_PAGE_KEY_VISUALIZER`, `REDIRECT_PAGE_SYSTEM_INSIGHTS`, `REDIRECT_PAGE_CONNECTIONS`, `REDIRECT_PAGE_CONNECTIONS_SECURITY`. |
 | `resourceName` | string | Resource name for the table cell. This is used to construct the link. |
 
-### `CloudRecommendationsRecommendersDatabasesV1PlaybookLink`
-
--
-- Version: v1
+### `CloudRecommendationsRecommendersDatabasesV1PlaybookLink` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `label` | string enum | Enum used to map to the string to be shown in the UI for the link. Values: `STRING_KEY_UNSPECIFIED`, `STRING_KEY_VIEW_INSTANCE_CTA`, `STRING_KEY_EDIT_INSTANCE`, `STRING_KEY_EDIT_USERS`, `STRING_KEY_MYSQL_FLAG_DEFAULT_AUTHENTICATION_PLUGIN`, `STRING_KEY_PG_FLAG_PASSWORD_ENCRYPTION`, `STRING_KEY_ENABLE_USER_PASSWORD_POLICIES`, `STRING_KEY_CONFIGURE_AUTHENTICATION`, `STRING_KEY_CONFIGURE_DATABASE_FLAGS`, `STRING_KEY_AVERAGE_CPU_USAGE`, `STRING_KEY_OBSERVATION_TIME`, `STRING_KEY_CONFIGURE_AUTOSCALING`, `STRING_KEY_VIEW_CLUSTER_CTA`, `STRING_KEY_EDIT_DISASTER_RECOVERY_SETTINGS`, `STRING_KEY_ENABLE_SCHEDULED_BACKUPS`, `STRING_KEY_ENABLE_POINT_IN_TIME_RECOVERY`, `STRING_KEY_SCHEDULED_BACKUPS_ENABLEMENT`, `STRING_KEY_PITR_ENABLEMENT`, `STRING_KEY_INSECURE_RULES_DETECTED`, `STRING_KEY_EXPIRING_RULES_DETECTED`, `STRING_KEY_FIX_INSECURE_AND_EXPIRING_RULES`, `STRING_KEY_EDIT_FIREBASE_RULES`, `STRING_KEY_MAXIMUM_OF_PREDICTED_DISK_USAGE_FOR_THE_NEXT_7_DAYS`, `STRING_KEY_STORAGE_CAPACITY_OF_THE_CLUSTER`, `STRING_KEY_PER_NODE_STORAGE_CAPACITY_OF_THE_CLUSTER`, `STRING_KEY_CURRENT_AUTOSCALING_MIN_NODE_COUNT`, `STRING_KEY_CURRENT_AUTOSCALING_MAX_NODE_COUNT`, `STRING_KEY_ABOUT_MAINTENANCE`, `STRING_KEY_ABOUT_SCALING_UP`, `STRING_KEY_CURRENT_MEMORY_SIZE_GB`, `STRING_KEY_RECOMMENDED_MEMORY_SIZE_GB`, `STRING_KEY_PEAK_MEMORY_USAGE_RATIO`, `STRING_KEY_RECOMMENDED_AUTOSCALING_MIN_NODE_COUNT`, `STRING_KEY_RECOMMENDED_AUTOSCALING_MAX_NODE_COUNT`, `STRING_KEY_CURRENT_STORAGE_USED_BYTES_OF_THE_CLUSTER`, `STRING_KEY_ABOUT_SCALING_OUT`, `STRING_KEY_PEAK_MEMORY_USAGE_RATIO_ACROSS_SHARDS`, `STRING_KEY_CURRENT_NUMBER_OF_SHARDS`, `STRING_KEY_RECOMMENDED_NUMBER_OF_SHARDS`, `STRING_KEY_ABOUT_AVOIDING_EXPENSIVE_COMMANDS`, `STRING_KEY_EXPENSIVE_COMMANDS`, `STRING_KEY_UPGRADE_TO_ENTERPRISE_PLUS_EDITION`, `STRING_KEY_ENABLE_DATA_CACHE`, `STRING_KEY_OBSERVATION_PERIOD`, `STRING_KEY_LAST_DEFERRED_MAINTENANCE_OPERATION_TIME`, `STRING_KEY_LAST_INSTANCE_MAINTENANCE_EVENT`, `STRING_KEY_USE_AUTO_MSM`, `STRING_KEY_CURRENT_MAX_SERVER_MEMORY_MB`, `STRING_KEY_AUTOSCALING_CONFIGURATION`, `STRING_KEY_SCALING_DOCS`, `STRING_KEY_MODIFY_INSTANCE`, `STRING_KEY_HOTSPOTS_AFFECTED_TABLES`, `STRING_KEY_HOT_TABLETS_DOCS`, `STRING_KEY_KEY_VISUALIZER_DOCS`, `STRING_KEY_BIGTABLE_PERFORMANCE_DOCS`, `STRING_KEY_VIEW_USERS`, `STRING_KEY_SPANNER_PREVENT_ACCIDENTAL_DELETION_DOCS`, `STRING_KEY_SPANNER_ENABLE_DATABASE_DELETION_PROTECTION_DOCS`, `STRING_KEY_SPANNER_BACKUPS_DOCS`, `STRING_KEY_SPANNER_CREATE_BACKUP_DOCS`, `STRING_KEY_SPANNER_CREATE_BACKUP_SCHEDULES_DOCS`, `STRING_KEY_SPANNER_PANTHEON_INSTANCE`, `STRING_KEY_SPANNER_PANTHEON_INSTANCE_BACKUPS`, `STRING_KEY_SPANNER_AFFECTED_DATABASES`, `STRING_KEY_SPANNER_PANTHEON_BACKUP_SETTINGS`, `STRING_KEY_CLOUD_SQL_EDITIONS`, `STRING_KEY_ALLOYDB_ENABLE_HA_DOCS`, `STRING_KEY_ALLOYDB_CONFIGURE_BACKUP_POLICY_DOCS`, `STRING_KEY_VIEW_BACKUP_POLICY_CTA`, `STRING_KEY_ALLOYDB_BACKUP_COUNT`, `STRING_KEY_ALLOYDB_BACKUP_POLICY_TYPE`, `STRING_KEY_DATA_CACHE`, `STRING_KEY_BACKUP_AND_RESTORE_DATA`, `STRING_KEY_POINT_IN_TIME_RECOVERY`, `STRING_KEY_EDIT_BACKUP_SETTINGS`, `STRING_KEY_GO_TO_RESOURCE`, `STRING_KEY_OBSERVATION_START`, `STRING_KEY_OBSERVATION_END`, `STRING_KEY_STORAGE_UTILIZATION_RATIO`, `STRING_KEY_CURRENT_AUTOSCALING_NODE_COUNT`, `STRING_KEY_RECOMMENDED_AUTOSCALING_NODE_COUNT`, `STRING_KEY_RECOMMENDED_MAINTENANCE_WINDOW`, `STRING_KEY_FIND_AND_SET_MAINTENANCE_WINDOWS`, `STRING_KEY_MAXMEMORY_POLICY`, `STRING_KEY_SYSTEM_MEMORY_USAGE_RATIO`, `STRING_KEY_FAILED_SNAPSHOTS`, `STRING_KEY_EXPIRABLE_KEYS_PERCENTAGE`, `STRING_KEY_OOM_COUNT`, `STRING_KEY_EDIT_RESOURCE_CTA`, `STRING_KEY_MEMORYSTORE_MEMORY_MANAGEMENT_BEST_PRACTICES`, `STRING_KEY_MEMORYSTORE_REDIS_CRASHES`, `STRING_KEY_BIGTABLE_MIN_NUMBER_OF_NODES_FOR_CUD`, `STRING_KEY_BIGTABLE_AVERAGE_CLUSTER_NODE_COUNT`, `STRING_KEY_BIGTABLE_CUD_DOCS`, `STRING_KEY_SPANNER_MITIGATE_CMEK_ORG_POLICY_VIOLATION_DOCS`, `STRING_KEY_SPANNER_MITIGATE_DRZ_ORG_POLICY_VIOLATION_DOCS`, `STRING_KEY_ALLOYDB_RECOMMENDED_BACKUP_COUNT`, `STRING_KEY_SQLSERVER_BEST_PRACTICES_GLOBAL`, `STRING_KEY_SQLSERVER_SERVER_MEMORY_CONFIGURATION`, `STRING_KEY_INSECURE_RULES_AUTHENTICATION`, `STRING_KEY_KEY_VISUALIZER_CTA`, `STRING_KEY_SPANNER_SCHEMA`, `STRING_KEY_SPANNER_SCHEMA_BEST_PRACTICES`, `STRING_KEY_SPANNER_MANAGE_DATA_USING_CONSOLE`, `STRING_KEY_SPANNER_MIGRATE_YOUR_DATA`, `STRING_KEY_SPANNER_MAKE_SCHEMA_UPDATE`, `STRING_KEY_SPANNER_QUOTA_AND_LIMITS_TABLES`, `STRING_KEY_SPANNER_PROTOCOL_BUFFER_LIMITATIONS`, `STRING_KEY_SPANNER_QUERY_INSIGHTS`, `STRING_KEY_SPANNER_USE_INDEX_ADVISOR`, `STRING_KEY_SPANNER_SEARCH_INDEXES`, `STRING_KEY_SPANNER_QUOTA_AND_LIMITS_INDEXES`, `STRING_KEY_SPANNER_FOREIGN_KEYS`, `STRING_KEY_SPANNER_CREATE_MANAGE_FOREIGN_KEY_RELATIONSHIPS`, `STRING_KEY_SPANNER_IMPLEMENT_MULTI_TENANCY`, `STRING_KEY_SPANNER_DATABASE_SPLITS`, `STRING_KEY_SPANNER_CREATE_ALERTS_FOR_SPANNER_METRICS`, `STRING_KEY_SPANNER_QUOTA_AND_LIMITS_SCHEMAS`, `STRING_KEY_SPANNER_VIEW_OBJECT_CTA`, `STRING_KEY_SPANNER_QUERY_INSIGHTS_CTA`, `STRING_KEY_SPANNER_MONITORING_CTA`, `STRING_KEY_BIGTABLE_CURRENT_CLIENT_LIBRARY_VERSION`, `STRING_KEY_BIGTABLE_LATEST_CLIENT_LIBRARY_VERSION`, `STRING_KEY_BIGTABLE_APP_PROFILE_IDS`, `STRING_KEY_BIGTABLE_CLIENT_LIBRARY_LANGUAGE`, `STRING_KEY_BIGTABLE_UPGRADING_CLIENTS`, `STRING_KEY_BIGTABLE_REPLICATION_DELAY_TABLES`, `STRING_KEY_BIGTABLE_REPLICATION_DELAY_DOCS`, `STRING_KEY_BIGTABLE_CLIENT_LIBRARIES`, `STRING_KEY_BIGTABLE_DATABOOST_DOCS`, `STRING_KEY_INSTANCE_NAME`, `STRING_KEY_APP_PROFILE_ID`, `STRING_KEY_CREATE_APP_PROFILE_CTA`, `STRING_KEY_BIGTABLE_DATABOOST_OVERVIEW_DOCS`, `STRING_KEY_BIGTABLE_APP_PROFILES_DOCS`, `STRING_KEY_THREAD_CACHE_SIZE_CURRENT_VALUE`, `STRING_KEY_THREAD_CACHE_SIZE_RECOMMENDED_VALUE`, `STRING_KEY_ENABLE_DATABASE_AUDITING`, `STRING_KEY_JOIN_BUFFER_SIZE_CURRENT_VALUE`, `STRING_KEY_JOIN_BUFFER_SIZE_RECOMMENDED_VALUE`, `STRING_KEY_TABLE_OPEN_CACHE_CURRENT_VALUE`, `STRING_KEY_TABLE_OPEN_CACHE_RECOMMENDED_VALUE`, `STRING_KEY_NUMBER_OF_TABLES`, `STRING_KEY_MYSQL_HIGH_NUMBER_OF_TABLES_PLAYBOOK`, `STRING_KEY_TMP_TABLE_SIZE_CURRENT_VALUE`, `STRING_KEY_TMP_TABLE_SIZE_RECOMMENDED_VALUE`, `STRING_KEY_MAX_HEAP_TABLE_SIZE_CURRENT_VALUE`, `STRING_KEY_MAX_HEAP_TABLE_SIZE_RECOMMENDED_VALUE`, `STRING_KEY_BINLOG_CACHE_SIZE_CURRENT_VALUE`, `STRING_KEY_BINLOG_CACHE_SIZE_RECOMMENDED_VALUE`, `STRING_KEY_BINLOG_STMT_CACHE_SIZE_CURRENT_VALUE`, `STRING_KEY_BINLOG_STMT_CACHE_SIZE_RECOMMENDED_VALUE`, `STRING_KEY_INNODB_LOG_BUFFER_SIZE_CURRENT_VALUE`, `STRING_KEY_INNODB_LOG_BUFFER_SIZE_RECOMMENDED_VALUE`, `STRING_KEY_TRANSACTION_ID_UTILIZATION_PERCENTAGE`, `STRING_KEY_DAYS_TO_WRAPAROUND`, `STRING_KEY_PG_TRANSACTION_ID_UTILIZATION_PLAYBOOK`, `STRING_KEY_MAX_CPU_UTILIZATION`, `STRING_KEY_MAX_MEMORY_UTILIZATION`, `STRING_KEY_DISK_USAGE_BYTES_CHANGE`, `STRING_KEY_MAX_DISK_READ_OPS_COUNT`, `STRING_KEY_MAX_DISK_WRITE_OPS_COUNT`, `STRING_KEY_SQL_IDLE_PLAYBOOK`, `STRING_KEY_CURRENT_STORAGE_USAGE`, `STRING_KEY_CURRENT_STORAGE_LIMIT`, `STRING_KEY_ESTIMATED_STORAGE_RUN_OUT_PERIOD`, `STRING_KEY_CURRENT_MACHINE_TYPE`, `STRING_KEY_RECOMMENDED_MACHINE_TYPE`, `STRING_KEY_CURRENT_CORES`, `STRING_KEY_RECOMMENDED_CORES`, `STRING_KEY_REVIEW_ORG_POLICY`, `STRING_KEY_USE_AUTH_PROXY_OR_CONNECTORS`, `STRING_KEY_REMOVE_AUTHORIZED_NETWORKS`, `STRING_KEY_ROTATE_SERVER_CERTIFICATE`, `STRING_KEY_MANAGE_SERVER_CERTIFICATES`, `STRING_KEY_PUBLIC_IP_ENABLED`, `STRING_KEY_PRIVATE_IP_ENABLED`, `STRING_KEY_CONFIGURE_PRIVATE_IP`, `STRING_KEY_DISABLE_PUBLIC_IP`, `STRING_KEY_CPU_UTILIZATION_OUT_OF_SLA`, `STRING_KEY_CPU_UTILIZATION_OUT_OF_SLA_LATEST_TIMESTAMP`, `STRING_KEY_MEMORY_UTILIZATION_OUT_OF_SLA`, `STRING_KEY_MEMORY_UTILIZATION_OUT_OF_SLA_LATEST_TIMESTAMP`, `STRING_KEY_ESTIMATED_OOM_PROBABILITY`, `STRING_KEY_MAX_CONNECTIONS_CURRENT_VALUE`, `STRING_KEY_MAX_CONNECTIONS_RECOMMENDED_VALUE`, `STRING_KEY_INNODB_REDO_LOG_CAPACITY_CURRENT_VALUE`, `STRING_KEY_INNODB_REDO_LOG_CAPACITY_RECOMMENDED_VALUE`, `STRING_KEY_INNODB_LOG_FILE_SIZE_CURRENT_VALUE`, `STRING_KEY_INNODB_LOG_FILE_SIZE_RECOMMENDED_VALUE`. |
 | `link` | string | — |
 
-### `CloudRecommendationsRecommendersDatabasesV1SimpleValue`
-
--
-- Version: v1
+### `CloudRecommendationsRecommendersDatabasesV1SimpleValue` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -87,20 +428,14 @@ Message types referenced by the methods listed under `references/rest/recommende
 | `stringValue` | string | String value for the table cell. This should be used when value doesn't need to be translated. |
 | `timestampValue` | string (google-datetime) | Timestamp value for the table cell. |
 
-### `CloudRecommendationsRecommendersDatabasesV1Table`
-
-- Field for adding custom complex table
-- Version: v1
+### `CloudRecommendationsRecommendersDatabasesV1Table` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `headers` | array<string> | Headers for the table. IMPORTANT: Each header defines a column and its title. All Headers must be unique and shouldn't be used more than once within the same list. Values: `STRING_KEY_UNSPECIFIED`, `STRING_KEY_VIEW_INSTANCE_CTA`, `STRING_KEY_EDIT_INSTANCE`, `STRING_KEY_EDIT_USERS`, `STRING_KEY_MYSQL_FLAG_DEFAULT_AUTHENTICATION_PLUGIN`, `STRING_KEY_PG_FLAG_PASSWORD_ENCRYPTION`, `STRING_KEY_ENABLE_USER_PASSWORD_POLICIES`, `STRING_KEY_CONFIGURE_AUTHENTICATION`, `STRING_KEY_CONFIGURE_DATABASE_FLAGS`, `STRING_KEY_AVERAGE_CPU_USAGE`, `STRING_KEY_OBSERVATION_TIME`, `STRING_KEY_CONFIGURE_AUTOSCALING`, `STRING_KEY_VIEW_CLUSTER_CTA`, `STRING_KEY_EDIT_DISASTER_RECOVERY_SETTINGS`, `STRING_KEY_ENABLE_SCHEDULED_BACKUPS`, `STRING_KEY_ENABLE_POINT_IN_TIME_RECOVERY`, `STRING_KEY_SCHEDULED_BACKUPS_ENABLEMENT`, `STRING_KEY_PITR_ENABLEMENT`, `STRING_KEY_INSECURE_RULES_DETECTED`, `STRING_KEY_EXPIRING_RULES_DETECTED`, `STRING_KEY_FIX_INSECURE_AND_EXPIRING_RULES`, `STRING_KEY_EDIT_FIREBASE_RULES`, `STRING_KEY_MAXIMUM_OF_PREDICTED_DISK_USAGE_FOR_THE_NEXT_7_DAYS`, `STRING_KEY_STORAGE_CAPACITY_OF_THE_CLUSTER`, `STRING_KEY_PER_NODE_STORAGE_CAPACITY_OF_THE_CLUSTER`, `STRING_KEY_CURRENT_AUTOSCALING_MIN_NODE_COUNT`, `STRING_KEY_CURRENT_AUTOSCALING_MAX_NODE_COUNT`, `STRING_KEY_ABOUT_MAINTENANCE`, `STRING_KEY_ABOUT_SCALING_UP`, `STRING_KEY_CURRENT_MEMORY_SIZE_GB`, `STRING_KEY_RECOMMENDED_MEMORY_SIZE_GB`, `STRING_KEY_PEAK_MEMORY_USAGE_RATIO`, `STRING_KEY_RECOMMENDED_AUTOSCALING_MIN_NODE_COUNT`, `STRING_KEY_RECOMMENDED_AUTOSCALING_MAX_NODE_COUNT`, `STRING_KEY_CURRENT_STORAGE_USED_BYTES_OF_THE_CLUSTER`, `STRING_KEY_ABOUT_SCALING_OUT`, `STRING_KEY_PEAK_MEMORY_USAGE_RATIO_ACROSS_SHARDS`, `STRING_KEY_CURRENT_NUMBER_OF_SHARDS`, `STRING_KEY_RECOMMENDED_NUMBER_OF_SHARDS`, `STRING_KEY_ABOUT_AVOIDING_EXPENSIVE_COMMANDS`, `STRING_KEY_EXPENSIVE_COMMANDS`, `STRING_KEY_UPGRADE_TO_ENTERPRISE_PLUS_EDITION`, `STRING_KEY_ENABLE_DATA_CACHE`, `STRING_KEY_OBSERVATION_PERIOD`, `STRING_KEY_LAST_DEFERRED_MAINTENANCE_OPERATION_TIME`, `STRING_KEY_LAST_INSTANCE_MAINTENANCE_EVENT`, `STRING_KEY_USE_AUTO_MSM`, `STRING_KEY_CURRENT_MAX_SERVER_MEMORY_MB`, `STRING_KEY_AUTOSCALING_CONFIGURATION`, `STRING_KEY_SCALING_DOCS`, `STRING_KEY_MODIFY_INSTANCE`, `STRING_KEY_HOTSPOTS_AFFECTED_TABLES`, `STRING_KEY_HOT_TABLETS_DOCS`, `STRING_KEY_KEY_VISUALIZER_DOCS`, `STRING_KEY_BIGTABLE_PERFORMANCE_DOCS`, `STRING_KEY_VIEW_USERS`, `STRING_KEY_SPANNER_PREVENT_ACCIDENTAL_DELETION_DOCS`, `STRING_KEY_SPANNER_ENABLE_DATABASE_DELETION_PROTECTION_DOCS`, `STRING_KEY_SPANNER_BACKUPS_DOCS`, `STRING_KEY_SPANNER_CREATE_BACKUP_DOCS`, `STRING_KEY_SPANNER_CREATE_BACKUP_SCHEDULES_DOCS`, `STRING_KEY_SPANNER_PANTHEON_INSTANCE`, `STRING_KEY_SPANNER_PANTHEON_INSTANCE_BACKUPS`, `STRING_KEY_SPANNER_AFFECTED_DATABASES`, `STRING_KEY_SPANNER_PANTHEON_BACKUP_SETTINGS`, `STRING_KEY_CLOUD_SQL_EDITIONS`, `STRING_KEY_ALLOYDB_ENABLE_HA_DOCS`, `STRING_KEY_ALLOYDB_CONFIGURE_BACKUP_POLICY_DOCS`, `STRING_KEY_VIEW_BACKUP_POLICY_CTA`, `STRING_KEY_ALLOYDB_BACKUP_COUNT`, `STRING_KEY_ALLOYDB_BACKUP_POLICY_TYPE`, `STRING_KEY_DATA_CACHE`, `STRING_KEY_BACKUP_AND_RESTORE_DATA`, `STRING_KEY_POINT_IN_TIME_RECOVERY`, `STRING_KEY_EDIT_BACKUP_SETTINGS`, `STRING_KEY_GO_TO_RESOURCE`, `STRING_KEY_OBSERVATION_START`, `STRING_KEY_OBSERVATION_END`, `STRING_KEY_STORAGE_UTILIZATION_RATIO`, `STRING_KEY_CURRENT_AUTOSCALING_NODE_COUNT`, `STRING_KEY_RECOMMENDED_AUTOSCALING_NODE_COUNT`, `STRING_KEY_RECOMMENDED_MAINTENANCE_WINDOW`, `STRING_KEY_FIND_AND_SET_MAINTENANCE_WINDOWS`, `STRING_KEY_MAXMEMORY_POLICY`, `STRING_KEY_SYSTEM_MEMORY_USAGE_RATIO`, `STRING_KEY_FAILED_SNAPSHOTS`, `STRING_KEY_EXPIRABLE_KEYS_PERCENTAGE`, `STRING_KEY_OOM_COUNT`, `STRING_KEY_EDIT_RESOURCE_CTA`, `STRING_KEY_MEMORYSTORE_MEMORY_MANAGEMENT_BEST_PRACTICES`, `STRING_KEY_MEMORYSTORE_REDIS_CRASHES`, `STRING_KEY_BIGTABLE_MIN_NUMBER_OF_NODES_FOR_CUD`, `STRING_KEY_BIGTABLE_AVERAGE_CLUSTER_NODE_COUNT`, `STRING_KEY_BIGTABLE_CUD_DOCS`, `STRING_KEY_SPANNER_MITIGATE_CMEK_ORG_POLICY_VIOLATION_DOCS`, `STRING_KEY_SPANNER_MITIGATE_DRZ_ORG_POLICY_VIOLATION_DOCS`, `STRING_KEY_ALLOYDB_RECOMMENDED_BACKUP_COUNT`, `STRING_KEY_SQLSERVER_BEST_PRACTICES_GLOBAL`, `STRING_KEY_SQLSERVER_SERVER_MEMORY_CONFIGURATION`, `STRING_KEY_INSECURE_RULES_AUTHENTICATION`, `STRING_KEY_KEY_VISUALIZER_CTA`, `STRING_KEY_SPANNER_SCHEMA`, `STRING_KEY_SPANNER_SCHEMA_BEST_PRACTICES`, `STRING_KEY_SPANNER_MANAGE_DATA_USING_CONSOLE`, `STRING_KEY_SPANNER_MIGRATE_YOUR_DATA`, `STRING_KEY_SPANNER_MAKE_SCHEMA_UPDATE`, `STRING_KEY_SPANNER_QUOTA_AND_LIMITS_TABLES`, `STRING_KEY_SPANNER_PROTOCOL_BUFFER_LIMITATIONS`, `STRING_KEY_SPANNER_QUERY_INSIGHTS`, `STRING_KEY_SPANNER_USE_INDEX_ADVISOR`, `STRING_KEY_SPANNER_SEARCH_INDEXES`, `STRING_KEY_SPANNER_QUOTA_AND_LIMITS_INDEXES`, `STRING_KEY_SPANNER_FOREIGN_KEYS`, `STRING_KEY_SPANNER_CREATE_MANAGE_FOREIGN_KEY_RELATIONSHIPS`, `STRING_KEY_SPANNER_IMPLEMENT_MULTI_TENANCY`, `STRING_KEY_SPANNER_DATABASE_SPLITS`, `STRING_KEY_SPANNER_CREATE_ALERTS_FOR_SPANNER_METRICS`, `STRING_KEY_SPANNER_QUOTA_AND_LIMITS_SCHEMAS`, `STRING_KEY_SPANNER_VIEW_OBJECT_CTA`, `STRING_KEY_SPANNER_QUERY_INSIGHTS_CTA`, `STRING_KEY_SPANNER_MONITORING_CTA`, `STRING_KEY_BIGTABLE_CURRENT_CLIENT_LIBRARY_VERSION`, `STRING_KEY_BIGTABLE_LATEST_CLIENT_LIBRARY_VERSION`, `STRING_KEY_BIGTABLE_APP_PROFILE_IDS`, `STRING_KEY_BIGTABLE_CLIENT_LIBRARY_LANGUAGE`, `STRING_KEY_BIGTABLE_UPGRADING_CLIENTS`, `STRING_KEY_BIGTABLE_REPLICATION_DELAY_TABLES`, `STRING_KEY_BIGTABLE_REPLICATION_DELAY_DOCS`, `STRING_KEY_BIGTABLE_CLIENT_LIBRARIES`, `STRING_KEY_BIGTABLE_DATABOOST_DOCS`, `STRING_KEY_INSTANCE_NAME`, `STRING_KEY_APP_PROFILE_ID`, `STRING_KEY_CREATE_APP_PROFILE_CTA`, `STRING_KEY_BIGTABLE_DATABOOST_OVERVIEW_DOCS`, `STRING_KEY_BIGTABLE_APP_PROFILES_DOCS`, `STRING_KEY_THREAD_CACHE_SIZE_CURRENT_VALUE`, `STRING_KEY_THREAD_CACHE_SIZE_RECOMMENDED_VALUE`, `STRING_KEY_ENABLE_DATABASE_AUDITING`, `STRING_KEY_JOIN_BUFFER_SIZE_CURRENT_VALUE`, `STRING_KEY_JOIN_BUFFER_SIZE_RECOMMENDED_VALUE`, `STRING_KEY_TABLE_OPEN_CACHE_CURRENT_VALUE`, `STRING_KEY_TABLE_OPEN_CACHE_RECOMMENDED_VALUE`, `STRING_KEY_NUMBER_OF_TABLES`, `STRING_KEY_MYSQL_HIGH_NUMBER_OF_TABLES_PLAYBOOK`, `STRING_KEY_TMP_TABLE_SIZE_CURRENT_VALUE`, `STRING_KEY_TMP_TABLE_SIZE_RECOMMENDED_VALUE`, `STRING_KEY_MAX_HEAP_TABLE_SIZE_CURRENT_VALUE`, `STRING_KEY_MAX_HEAP_TABLE_SIZE_RECOMMENDED_VALUE`, `STRING_KEY_BINLOG_CACHE_SIZE_CURRENT_VALUE`, `STRING_KEY_BINLOG_CACHE_SIZE_RECOMMENDED_VALUE`, `STRING_KEY_BINLOG_STMT_CACHE_SIZE_CURRENT_VALUE`, `STRING_KEY_BINLOG_STMT_CACHE_SIZE_RECOMMENDED_VALUE`, `STRING_KEY_INNODB_LOG_BUFFER_SIZE_CURRENT_VALUE`, `STRING_KEY_INNODB_LOG_BUFFER_SIZE_RECOMMENDED_VALUE`, `STRING_KEY_TRANSACTION_ID_UTILIZATION_PERCENTAGE`, `STRING_KEY_DAYS_TO_WRAPAROUND`, `STRING_KEY_PG_TRANSACTION_ID_UTILIZATION_PLAYBOOK`, `STRING_KEY_MAX_CPU_UTILIZATION`, `STRING_KEY_MAX_MEMORY_UTILIZATION`, `STRING_KEY_DISK_USAGE_BYTES_CHANGE`, `STRING_KEY_MAX_DISK_READ_OPS_COUNT`, `STRING_KEY_MAX_DISK_WRITE_OPS_COUNT`, `STRING_KEY_SQL_IDLE_PLAYBOOK`, `STRING_KEY_CURRENT_STORAGE_USAGE`, `STRING_KEY_CURRENT_STORAGE_LIMIT`, `STRING_KEY_ESTIMATED_STORAGE_RUN_OUT_PERIOD`, `STRING_KEY_CURRENT_MACHINE_TYPE`, `STRING_KEY_RECOMMENDED_MACHINE_TYPE`, `STRING_KEY_CURRENT_CORES`, `STRING_KEY_RECOMMENDED_CORES`, `STRING_KEY_REVIEW_ORG_POLICY`, `STRING_KEY_USE_AUTH_PROXY_OR_CONNECTORS`, `STRING_KEY_REMOVE_AUTHORIZED_NETWORKS`, `STRING_KEY_ROTATE_SERVER_CERTIFICATE`, `STRING_KEY_MANAGE_SERVER_CERTIFICATES`, `STRING_KEY_PUBLIC_IP_ENABLED`, `STRING_KEY_PRIVATE_IP_ENABLED`, `STRING_KEY_CONFIGURE_PRIVATE_IP`, `STRING_KEY_DISABLE_PUBLIC_IP`, `STRING_KEY_CPU_UTILIZATION_OUT_OF_SLA`, `STRING_KEY_CPU_UTILIZATION_OUT_OF_SLA_LATEST_TIMESTAMP`, `STRING_KEY_MEMORY_UTILIZATION_OUT_OF_SLA`, `STRING_KEY_MEMORY_UTILIZATION_OUT_OF_SLA_LATEST_TIMESTAMP`, `STRING_KEY_ESTIMATED_OOM_PROBABILITY`, `STRING_KEY_MAX_CONNECTIONS_CURRENT_VALUE`, `STRING_KEY_MAX_CONNECTIONS_RECOMMENDED_VALUE`, `STRING_KEY_INNODB_REDO_LOG_CAPACITY_CURRENT_VALUE`, `STRING_KEY_INNODB_REDO_LOG_CAPACITY_RECOMMENDED_VALUE`, `STRING_KEY_INNODB_LOG_FILE_SIZE_CURRENT_VALUE`, `STRING_KEY_INNODB_LOG_FILE_SIZE_RECOMMENDED_VALUE`. |
-| `rows` | array<CloudRecommendationsRecommendersDatabasesV1TableRow> | Rows for the table. Ensure that the order of the cells in the row matches the order of the headers. |
+| `headers` | `array<string enum>` | Headers for the table. IMPORTANT: Each header defines a column and its title. All Headers must be unique and shouldn't be used more than once within the same list. Values: `STRING_KEY_UNSPECIFIED`, `STRING_KEY_VIEW_INSTANCE_CTA`, `STRING_KEY_EDIT_INSTANCE`, `STRING_KEY_EDIT_USERS`, `STRING_KEY_MYSQL_FLAG_DEFAULT_AUTHENTICATION_PLUGIN`, `STRING_KEY_PG_FLAG_PASSWORD_ENCRYPTION`, `STRING_KEY_ENABLE_USER_PASSWORD_POLICIES`, `STRING_KEY_CONFIGURE_AUTHENTICATION`, `STRING_KEY_CONFIGURE_DATABASE_FLAGS`, `STRING_KEY_AVERAGE_CPU_USAGE`, `STRING_KEY_OBSERVATION_TIME`, `STRING_KEY_CONFIGURE_AUTOSCALING`, `STRING_KEY_VIEW_CLUSTER_CTA`, `STRING_KEY_EDIT_DISASTER_RECOVERY_SETTINGS`, `STRING_KEY_ENABLE_SCHEDULED_BACKUPS`, `STRING_KEY_ENABLE_POINT_IN_TIME_RECOVERY`, `STRING_KEY_SCHEDULED_BACKUPS_ENABLEMENT`, `STRING_KEY_PITR_ENABLEMENT`, `STRING_KEY_INSECURE_RULES_DETECTED`, `STRING_KEY_EXPIRING_RULES_DETECTED`, `STRING_KEY_FIX_INSECURE_AND_EXPIRING_RULES`, `STRING_KEY_EDIT_FIREBASE_RULES`, `STRING_KEY_MAXIMUM_OF_PREDICTED_DISK_USAGE_FOR_THE_NEXT_7_DAYS`, `STRING_KEY_STORAGE_CAPACITY_OF_THE_CLUSTER`, `STRING_KEY_PER_NODE_STORAGE_CAPACITY_OF_THE_CLUSTER`, `STRING_KEY_CURRENT_AUTOSCALING_MIN_NODE_COUNT`, `STRING_KEY_CURRENT_AUTOSCALING_MAX_NODE_COUNT`, `STRING_KEY_ABOUT_MAINTENANCE`, `STRING_KEY_ABOUT_SCALING_UP`, `STRING_KEY_CURRENT_MEMORY_SIZE_GB`, `STRING_KEY_RECOMMENDED_MEMORY_SIZE_GB`, `STRING_KEY_PEAK_MEMORY_USAGE_RATIO`, `STRING_KEY_RECOMMENDED_AUTOSCALING_MIN_NODE_COUNT`, `STRING_KEY_RECOMMENDED_AUTOSCALING_MAX_NODE_COUNT`, `STRING_KEY_CURRENT_STORAGE_USED_BYTES_OF_THE_CLUSTER`, `STRING_KEY_ABOUT_SCALING_OUT`, `STRING_KEY_PEAK_MEMORY_USAGE_RATIO_ACROSS_SHARDS`, `STRING_KEY_CURRENT_NUMBER_OF_SHARDS`, `STRING_KEY_RECOMMENDED_NUMBER_OF_SHARDS`, `STRING_KEY_ABOUT_AVOIDING_EXPENSIVE_COMMANDS`, `STRING_KEY_EXPENSIVE_COMMANDS`, `STRING_KEY_UPGRADE_TO_ENTERPRISE_PLUS_EDITION`, `STRING_KEY_ENABLE_DATA_CACHE`, `STRING_KEY_OBSERVATION_PERIOD`, `STRING_KEY_LAST_DEFERRED_MAINTENANCE_OPERATION_TIME`, `STRING_KEY_LAST_INSTANCE_MAINTENANCE_EVENT`, `STRING_KEY_USE_AUTO_MSM`, `STRING_KEY_CURRENT_MAX_SERVER_MEMORY_MB`, `STRING_KEY_AUTOSCALING_CONFIGURATION`, `STRING_KEY_SCALING_DOCS`, `STRING_KEY_MODIFY_INSTANCE`, `STRING_KEY_HOTSPOTS_AFFECTED_TABLES`, `STRING_KEY_HOT_TABLETS_DOCS`, `STRING_KEY_KEY_VISUALIZER_DOCS`, `STRING_KEY_BIGTABLE_PERFORMANCE_DOCS`, `STRING_KEY_VIEW_USERS`, `STRING_KEY_SPANNER_PREVENT_ACCIDENTAL_DELETION_DOCS`, `STRING_KEY_SPANNER_ENABLE_DATABASE_DELETION_PROTECTION_DOCS`, `STRING_KEY_SPANNER_BACKUPS_DOCS`, `STRING_KEY_SPANNER_CREATE_BACKUP_DOCS`, `STRING_KEY_SPANNER_CREATE_BACKUP_SCHEDULES_DOCS`, `STRING_KEY_SPANNER_PANTHEON_INSTANCE`, `STRING_KEY_SPANNER_PANTHEON_INSTANCE_BACKUPS`, `STRING_KEY_SPANNER_AFFECTED_DATABASES`, `STRING_KEY_SPANNER_PANTHEON_BACKUP_SETTINGS`, `STRING_KEY_CLOUD_SQL_EDITIONS`, `STRING_KEY_ALLOYDB_ENABLE_HA_DOCS`, `STRING_KEY_ALLOYDB_CONFIGURE_BACKUP_POLICY_DOCS`, `STRING_KEY_VIEW_BACKUP_POLICY_CTA`, `STRING_KEY_ALLOYDB_BACKUP_COUNT`, `STRING_KEY_ALLOYDB_BACKUP_POLICY_TYPE`, `STRING_KEY_DATA_CACHE`, `STRING_KEY_BACKUP_AND_RESTORE_DATA`, `STRING_KEY_POINT_IN_TIME_RECOVERY`, `STRING_KEY_EDIT_BACKUP_SETTINGS`, `STRING_KEY_GO_TO_RESOURCE`, `STRING_KEY_OBSERVATION_START`, `STRING_KEY_OBSERVATION_END`, `STRING_KEY_STORAGE_UTILIZATION_RATIO`, `STRING_KEY_CURRENT_AUTOSCALING_NODE_COUNT`, `STRING_KEY_RECOMMENDED_AUTOSCALING_NODE_COUNT`, `STRING_KEY_RECOMMENDED_MAINTENANCE_WINDOW`, `STRING_KEY_FIND_AND_SET_MAINTENANCE_WINDOWS`, `STRING_KEY_MAXMEMORY_POLICY`, `STRING_KEY_SYSTEM_MEMORY_USAGE_RATIO`, `STRING_KEY_FAILED_SNAPSHOTS`, `STRING_KEY_EXPIRABLE_KEYS_PERCENTAGE`, `STRING_KEY_OOM_COUNT`, `STRING_KEY_EDIT_RESOURCE_CTA`, `STRING_KEY_MEMORYSTORE_MEMORY_MANAGEMENT_BEST_PRACTICES`, `STRING_KEY_MEMORYSTORE_REDIS_CRASHES`, `STRING_KEY_BIGTABLE_MIN_NUMBER_OF_NODES_FOR_CUD`, `STRING_KEY_BIGTABLE_AVERAGE_CLUSTER_NODE_COUNT`, `STRING_KEY_BIGTABLE_CUD_DOCS`, `STRING_KEY_SPANNER_MITIGATE_CMEK_ORG_POLICY_VIOLATION_DOCS`, `STRING_KEY_SPANNER_MITIGATE_DRZ_ORG_POLICY_VIOLATION_DOCS`, `STRING_KEY_ALLOYDB_RECOMMENDED_BACKUP_COUNT`, `STRING_KEY_SQLSERVER_BEST_PRACTICES_GLOBAL`, `STRING_KEY_SQLSERVER_SERVER_MEMORY_CONFIGURATION`, `STRING_KEY_INSECURE_RULES_AUTHENTICATION`, `STRING_KEY_KEY_VISUALIZER_CTA`, `STRING_KEY_SPANNER_SCHEMA`, `STRING_KEY_SPANNER_SCHEMA_BEST_PRACTICES`, `STRING_KEY_SPANNER_MANAGE_DATA_USING_CONSOLE`, `STRING_KEY_SPANNER_MIGRATE_YOUR_DATA`, `STRING_KEY_SPANNER_MAKE_SCHEMA_UPDATE`, `STRING_KEY_SPANNER_QUOTA_AND_LIMITS_TABLES`, `STRING_KEY_SPANNER_PROTOCOL_BUFFER_LIMITATIONS`, `STRING_KEY_SPANNER_QUERY_INSIGHTS`, `STRING_KEY_SPANNER_USE_INDEX_ADVISOR`, `STRING_KEY_SPANNER_SEARCH_INDEXES`, `STRING_KEY_SPANNER_QUOTA_AND_LIMITS_INDEXES`, `STRING_KEY_SPANNER_FOREIGN_KEYS`, `STRING_KEY_SPANNER_CREATE_MANAGE_FOREIGN_KEY_RELATIONSHIPS`, `STRING_KEY_SPANNER_IMPLEMENT_MULTI_TENANCY`, `STRING_KEY_SPANNER_DATABASE_SPLITS`, `STRING_KEY_SPANNER_CREATE_ALERTS_FOR_SPANNER_METRICS`, `STRING_KEY_SPANNER_QUOTA_AND_LIMITS_SCHEMAS`, `STRING_KEY_SPANNER_VIEW_OBJECT_CTA`, `STRING_KEY_SPANNER_QUERY_INSIGHTS_CTA`, `STRING_KEY_SPANNER_MONITORING_CTA`, `STRING_KEY_BIGTABLE_CURRENT_CLIENT_LIBRARY_VERSION`, `STRING_KEY_BIGTABLE_LATEST_CLIENT_LIBRARY_VERSION`, `STRING_KEY_BIGTABLE_APP_PROFILE_IDS`, `STRING_KEY_BIGTABLE_CLIENT_LIBRARY_LANGUAGE`, `STRING_KEY_BIGTABLE_UPGRADING_CLIENTS`, `STRING_KEY_BIGTABLE_REPLICATION_DELAY_TABLES`, `STRING_KEY_BIGTABLE_REPLICATION_DELAY_DOCS`, `STRING_KEY_BIGTABLE_CLIENT_LIBRARIES`, `STRING_KEY_BIGTABLE_DATABOOST_DOCS`, `STRING_KEY_INSTANCE_NAME`, `STRING_KEY_APP_PROFILE_ID`, `STRING_KEY_CREATE_APP_PROFILE_CTA`, `STRING_KEY_BIGTABLE_DATABOOST_OVERVIEW_DOCS`, `STRING_KEY_BIGTABLE_APP_PROFILES_DOCS`, `STRING_KEY_THREAD_CACHE_SIZE_CURRENT_VALUE`, `STRING_KEY_THREAD_CACHE_SIZE_RECOMMENDED_VALUE`, `STRING_KEY_ENABLE_DATABASE_AUDITING`, `STRING_KEY_JOIN_BUFFER_SIZE_CURRENT_VALUE`, `STRING_KEY_JOIN_BUFFER_SIZE_RECOMMENDED_VALUE`, `STRING_KEY_TABLE_OPEN_CACHE_CURRENT_VALUE`, `STRING_KEY_TABLE_OPEN_CACHE_RECOMMENDED_VALUE`, `STRING_KEY_NUMBER_OF_TABLES`, `STRING_KEY_MYSQL_HIGH_NUMBER_OF_TABLES_PLAYBOOK`, `STRING_KEY_TMP_TABLE_SIZE_CURRENT_VALUE`, `STRING_KEY_TMP_TABLE_SIZE_RECOMMENDED_VALUE`, `STRING_KEY_MAX_HEAP_TABLE_SIZE_CURRENT_VALUE`, `STRING_KEY_MAX_HEAP_TABLE_SIZE_RECOMMENDED_VALUE`, `STRING_KEY_BINLOG_CACHE_SIZE_CURRENT_VALUE`, `STRING_KEY_BINLOG_CACHE_SIZE_RECOMMENDED_VALUE`, `STRING_KEY_BINLOG_STMT_CACHE_SIZE_CURRENT_VALUE`, `STRING_KEY_BINLOG_STMT_CACHE_SIZE_RECOMMENDED_VALUE`, `STRING_KEY_INNODB_LOG_BUFFER_SIZE_CURRENT_VALUE`, `STRING_KEY_INNODB_LOG_BUFFER_SIZE_RECOMMENDED_VALUE`, `STRING_KEY_TRANSACTION_ID_UTILIZATION_PERCENTAGE`, `STRING_KEY_DAYS_TO_WRAPAROUND`, `STRING_KEY_PG_TRANSACTION_ID_UTILIZATION_PLAYBOOK`, `STRING_KEY_MAX_CPU_UTILIZATION`, `STRING_KEY_MAX_MEMORY_UTILIZATION`, `STRING_KEY_DISK_USAGE_BYTES_CHANGE`, `STRING_KEY_MAX_DISK_READ_OPS_COUNT`, `STRING_KEY_MAX_DISK_WRITE_OPS_COUNT`, `STRING_KEY_SQL_IDLE_PLAYBOOK`, `STRING_KEY_CURRENT_STORAGE_USAGE`, `STRING_KEY_CURRENT_STORAGE_LIMIT`, `STRING_KEY_ESTIMATED_STORAGE_RUN_OUT_PERIOD`, `STRING_KEY_CURRENT_MACHINE_TYPE`, `STRING_KEY_RECOMMENDED_MACHINE_TYPE`, `STRING_KEY_CURRENT_CORES`, `STRING_KEY_RECOMMENDED_CORES`, `STRING_KEY_REVIEW_ORG_POLICY`, `STRING_KEY_USE_AUTH_PROXY_OR_CONNECTORS`, `STRING_KEY_REMOVE_AUTHORIZED_NETWORKS`, `STRING_KEY_ROTATE_SERVER_CERTIFICATE`, `STRING_KEY_MANAGE_SERVER_CERTIFICATES`, `STRING_KEY_PUBLIC_IP_ENABLED`, `STRING_KEY_PRIVATE_IP_ENABLED`, `STRING_KEY_CONFIGURE_PRIVATE_IP`, `STRING_KEY_DISABLE_PUBLIC_IP`, `STRING_KEY_CPU_UTILIZATION_OUT_OF_SLA`, `STRING_KEY_CPU_UTILIZATION_OUT_OF_SLA_LATEST_TIMESTAMP`, `STRING_KEY_MEMORY_UTILIZATION_OUT_OF_SLA`, `STRING_KEY_MEMORY_UTILIZATION_OUT_OF_SLA_LATEST_TIMESTAMP`, `STRING_KEY_ESTIMATED_OOM_PROBABILITY`, `STRING_KEY_MAX_CONNECTIONS_CURRENT_VALUE`, `STRING_KEY_MAX_CONNECTIONS_RECOMMENDED_VALUE`, `STRING_KEY_INNODB_REDO_LOG_CAPACITY_CURRENT_VALUE`, `STRING_KEY_INNODB_REDO_LOG_CAPACITY_RECOMMENDED_VALUE`, `STRING_KEY_INNODB_LOG_FILE_SIZE_CURRENT_VALUE`, `STRING_KEY_INNODB_LOG_FILE_SIZE_RECOMMENDED_VALUE`. |
+| `rows` | `array<CloudRecommendationsRecommendersDatabasesV1TableRow>` | Rows for the table. Ensure that the order of the cells in the row matches the order of the headers. |
 
-### `CloudRecommendationsRecommendersDatabasesV1TableField`
-
--
-- Version: v1
+### `CloudRecommendationsRecommendersDatabasesV1TableField` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -109,42 +444,30 @@ Message types referenced by the methods listed under `references/rest/recommende
 | `stringValue` | string | String value for the table field. Note that this string won't be translated. It is advised to provide values that don't require translation. |
 | `timestampValue` | string (google-datetime) | Timestamp value for the table field. Timestamp will be shown in the user's timezone with the format: "Feb 27, 2009 3:22:54 PM". |
 
-### `CloudRecommendationsRecommendersDatabasesV1TableRow`
-
-- Table row for a table
-- Version: v1
+### `CloudRecommendationsRecommendersDatabasesV1TableRow` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `cells` | array<CloudRecommendationsRecommendersDatabasesV1SimpleValue> | Table cells for the table row. |
+| `cells` | `array<CloudRecommendationsRecommendersDatabasesV1SimpleValue>` | Table cells for the table row. |
 
-### `GoogleCloudLocationListLocationsResponse`
-
-- The response message for Locations.ListLocations.
-- Version: v1beta1
+### `GoogleCloudLocationListLocationsResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `locations` | array<GoogleCloudLocationLocation> | A list of locations that matches the specified filter in the request. |
+| `locations` | `array<GoogleCloudLocationLocation>` | A list of locations that matches the specified filter in the request. |
 | `nextPageToken` | string | The standard List next-page token. |
 
-### `GoogleCloudLocationLocation`
-
-- A resource that represents a Google Cloud location.
-- Version: v1beta1
+### `GoogleCloudLocationLocation` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `displayName` | string | The friendly name for this location, typically a nearby city name. For example, "Tokyo". |
-| `labels` | object | Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} |
+| `labels` | `map<string, string>` | Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} |
 | `locationId` | string | The canonical id for this location. For example: `"us-east1"`. |
-| `metadata` | object | Service-specific metadata. For example the available capacity at the given location. |
+| `metadata` | `map<string, any>` | Service-specific metadata. For example the available capacity at the given location. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 | `name` | string | Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` |
 
-### `GoogleCloudRecommenderV1CostProjection`
-
-- Contains metadata about how much money a recommendation can save or incur.
-- Version: v1
+### `GoogleCloudRecommenderV1CostProjection` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -152,10 +475,7 @@ Message types referenced by the methods listed under `references/rest/recommende
 | `costInLocalCurrency` | GoogleTypeMoney | The approximate cost savings in the billing account's local currency. |
 | `duration` | string (google-duration) | Duration for which this cost applies. |
 
-### `GoogleCloudRecommenderV1Impact`
-
-- Contains the impact a recommendation can have for a given category.
-- Version: v1
+### `GoogleCloudRecommenderV1Impact` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -166,16 +486,13 @@ Message types referenced by the methods listed under `references/rest/recommende
 | `service` | string | The service that this impact is associated with. |
 | `sustainabilityProjection` | GoogleCloudRecommenderV1SustainabilityProjection | Use with CategoryType.SUSTAINABILITY |
 
-### `GoogleCloudRecommenderV1Insight`
-
-- An insight along with the information used to derive the insight. The insight may have associated recommendations as well.
-- Version: v1
+### `GoogleCloudRecommenderV1Insight` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `associatedRecommendations` | array<GoogleCloudRecommenderV1InsightRecommendationReference> | Recommendations derived from this insight. |
+| `associatedRecommendations` | `array<GoogleCloudRecommenderV1InsightRecommendationReference>` | Recommendations derived from this insight. |
 | `category` | string enum | Category being targeted by the insight. Values: `CATEGORY_UNSPECIFIED`, `COST`, `SECURITY`, `PERFORMANCE`, `MANAGEABILITY`, `SUSTAINABILITY`, `RELIABILITY`. |
-| `content` | object | A struct of custom fields to explain the insight. Example: "grantedPermissionsCount": "1000" |
+| `content` | `map<string, any>` | A struct of custom fields to explain the insight. Example: "grantedPermissionsCount": "1000" |
 | `description` | string | Free-form human readable summary in English. The maximum length is 500 characters. |
 | `etag` | string | Fingerprint of the Insight. Provides optimistic locking when updating states. |
 | `insightSubtype` | string | Insight subtype. Insight content schema will be stable for a given subtype. |
@@ -184,35 +501,26 @@ Message types referenced by the methods listed under `references/rest/recommende
 | `observationPeriod` | string (google-duration) | Observation period that led to the insight. The source data used to generate the insight ends at last_refresh_time and begins at (last_refresh_time - observation_period). |
 | `severity` | string enum | Insight's severity. Values: `SEVERITY_UNSPECIFIED`, `LOW`, `MEDIUM`, `HIGH`, `CRITICAL`. |
 | `stateInfo` | GoogleCloudRecommenderV1InsightStateInfo | Information state and metadata. |
-| `targetResources` | array<string> | Fully qualified resource names that this insight is targeting. |
+| `targetResources` | `array<string>` | Fully qualified resource names that this insight is targeting. |
 
-### `GoogleCloudRecommenderV1InsightRecommendationReference`
-
-- Reference to an associated recommendation.
-- Version: v1
+### `GoogleCloudRecommenderV1InsightRecommendationReference` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `recommendation` | string | Recommendation resource name, e.g. projects/\[PROJECT_NUMBER\]/locations/\[LOCATION\]/recommenders/\[RECOMMENDER_ID\]/recommendations/\[RECOMMENDATION_ID\] |
 
-### `GoogleCloudRecommenderV1InsightStateInfo`
-
-- Information related to insight state.
-- Version: v1
+### `GoogleCloudRecommenderV1InsightStateInfo` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `state` | string enum | Insight state. Values: `STATE_UNSPECIFIED`, `ACTIVE`, `ACCEPTED`, `DISMISSED`. |
-| `stateMetadata` | object | A map of metadata for the state, provided by user or automations systems. |
+| `stateMetadata` | `map<string, string>` | A map of metadata for the state, provided by user or automations systems. |
 
-### `GoogleCloudRecommenderV1InsightTypeConfig`
-
-- Configuration for an InsightType.
-- Version: v1
+### `GoogleCloudRecommenderV1InsightTypeConfig` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `annotations` | object | Allows clients to store small amounts of arbitrary data. Annotations must follow the Kubernetes syntax. The total size of all keys and values combined is limited to 256k. Key can have 2 segments: prefix (optional) and name (required), separated by a slash (/). Prefix must be a DNS subdomain. Name must be 63 characters or less, begin and end with alphanumerics, with dashes (-), underscores (\_), dots (.), and alphanumerics between. |
+| `annotations` | `map<string, string>` | Allows clients to store small amounts of arbitrary data. Annotations must follow the Kubernetes syntax. The total size of all keys and values combined is limited to 256k. Key can have 2 segments: prefix (optional) and name (required), separated by a slash (/). Prefix must be a DNS subdomain. Name must be 63 characters or less, begin and end with alphanumerics, with dashes (-), underscores (\_), dots (.), and alphanumerics between. |
 | `displayName` | string | A user-settable field to provide a human-readable name to be used in user interfaces. |
 | `etag` | string | Fingerprint of the InsightTypeConfig. Provides optimistic locking when updating. |
 | `insightTypeGenerationConfig` | GoogleCloudRecommenderV1InsightTypeGenerationConfig | InsightTypeGenerationConfig which configures the generation of insights for this insight type. |
@@ -220,95 +528,68 @@ Message types referenced by the methods listed under `references/rest/recommende
 | `revisionId` | string | Output only. Immutable. The revision ID of the config. A new revision is committed whenever the config is changed in any way. The format is an 8-character hexadecimal string. |
 | `updateTime` | string (google-datetime) | Last time when the config was updated. |
 
-### `GoogleCloudRecommenderV1InsightTypeGenerationConfig`
-
-- A configuration to customize the generation of insights. Eg, customizing the lookback period considered when generating a insight.
-- Version: v1
+### `GoogleCloudRecommenderV1InsightTypeGenerationConfig` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `params` | object | Parameters for this InsightTypeGenerationConfig. These configs can be used by or are applied to all subtypes. |
+| `params` | `map<string, any>` | Parameters for this InsightTypeGenerationConfig. These configs can be used by or are applied to all subtypes. |
 
-### `GoogleCloudRecommenderV1ListInsightsResponse`
-
-- Response to the `ListInsights` method.
-- Version: v1
+### `GoogleCloudRecommenderV1ListInsightsResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `insights` | array<GoogleCloudRecommenderV1Insight> | The set of insights for the `parent` resource. |
+| `insights` | `array<GoogleCloudRecommenderV1Insight>` | The set of insights for the `parent` resource. |
 | `nextPageToken` | string | A token that can be used to request the next page of results. This field is empty if there are no additional results. |
 
-### `GoogleCloudRecommenderV1ListRecommendationsResponse`
-
-- Response to the `ListRecommendations` method.
-- Version: v1
+### `GoogleCloudRecommenderV1ListRecommendationsResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `nextPageToken` | string | A token that can be used to request the next page of results. This field is empty if there are no additional results. |
-| `recommendations` | array<GoogleCloudRecommenderV1Recommendation> | The set of recommendations for the `parent` resource. |
+| `recommendations` | `array<GoogleCloudRecommenderV1Recommendation>` | The set of recommendations for the `parent` resource. |
 
-### `GoogleCloudRecommenderV1MarkInsightAcceptedRequest`
-
-- Request for the `MarkInsightAccepted` method.
-- Version: v1
+### `GoogleCloudRecommenderV1MarkInsightAcceptedRequest` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `etag` | string | Required. Fingerprint of the Insight. Provides optimistic locking. |
-| `stateMetadata` | object | Optional. State properties user wish to include with this state. Full replace of the current state_metadata. |
+| `stateMetadata` | `map<string, string>` | Optional. State properties user wish to include with this state. Full replace of the current state_metadata. |
 
-### `GoogleCloudRecommenderV1MarkRecommendationClaimedRequest`
-
-- Request for the `MarkRecommendationClaimed` Method.
-- Version: v1
+### `GoogleCloudRecommenderV1MarkRecommendationClaimedRequest` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `etag` | string | Required. Fingerprint of the Recommendation. Provides optimistic locking. |
-| `stateMetadata` | object | State properties to include with this state. Overwrites any existing `state_metadata`. Keys must match the regex `/^a-z0-9{0,62}$/`. Values must match the regex `/^[a-zA-Z0-9_./-]{0,255}$/`. |
+| `stateMetadata` | `map<string, string>` | State properties to include with this state. Overwrites any existing `state_metadata`. Keys must match the regex `/^a-z0-9{0,62}$/`. Values must match the regex `/^[a-zA-Z0-9_./-]{0,255}$/`. |
 
-### `GoogleCloudRecommenderV1MarkRecommendationDismissedRequest`
-
-- Request for the `MarkRecommendationDismissed` Method.
-- Version: v1
+### `GoogleCloudRecommenderV1MarkRecommendationDismissedRequest` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `etag` | string | Fingerprint of the Recommendation. Provides optimistic locking. |
 
-### `GoogleCloudRecommenderV1MarkRecommendationFailedRequest`
-
-- Request for the `MarkRecommendationFailed` Method.
-- Version: v1
+### `GoogleCloudRecommenderV1MarkRecommendationFailedRequest` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `etag` | string | Required. Fingerprint of the Recommendation. Provides optimistic locking. |
-| `stateMetadata` | object | State properties to include with this state. Overwrites any existing `state_metadata`. Keys must match the regex `/^a-z0-9{0,62}$/`. Values must match the regex `/^[a-zA-Z0-9_./-]{0,255}$/`. |
+| `stateMetadata` | `map<string, string>` | State properties to include with this state. Overwrites any existing `state_metadata`. Keys must match the regex `/^a-z0-9{0,62}$/`. Values must match the regex `/^[a-zA-Z0-9_./-]{0,255}$/`. |
 
-### `GoogleCloudRecommenderV1MarkRecommendationSucceededRequest`
-
-- Request for the `MarkRecommendationSucceeded` Method.
-- Version: v1
+### `GoogleCloudRecommenderV1MarkRecommendationSucceededRequest` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `etag` | string | Required. Fingerprint of the Recommendation. Provides optimistic locking. |
-| `stateMetadata` | object | State properties to include with this state. Overwrites any existing `state_metadata`. Keys must match the regex `/^a-z0-9{0,62}$/`. Values must match the regex `/^[a-zA-Z0-9_./-]{0,255}$/`. |
+| `stateMetadata` | `map<string, string>` | State properties to include with this state. Overwrites any existing `state_metadata`. Keys must match the regex `/^a-z0-9{0,62}$/`. Values must match the regex `/^[a-zA-Z0-9_./-]{0,255}$/`. |
 
-### `GoogleCloudRecommenderV1Operation`
-
-- Contains an operation for a resource loosely based on the JSON-PATCH format with support for: \* Custom filters for describing partial array patch. \* Extended path values for describing nested arrays. \* Custom fields for describing the resource for which the operation is being described. \* Allows extension to custom operations not natively supported by RFC6902. See https://tools.ietf.org/html/rfc6902 for details on the original RFC.
-- Version: v1
+### `GoogleCloudRecommenderV1Operation` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `action` | string | Type of this operation. Contains one of 'add', 'remove', 'replace', 'move', 'copy', 'test' and custom operations. This field is case-insensitive and always populated. |
 | `path` | string | Path to the target field being operated on. If the operation is at the resource level, then path should be "/". This field is always populated. |
-| `pathFilters` | object | Set of filters to apply if `path` refers to array elements or nested array elements in order to narrow down to a single unique element that is being tested/modified. This is intended to be an exact match per filter. To perform advanced matching, use path_value_matchers. \* Example: { "/versions/\*/name" : "it-123" "/versions/\*/targetSize/percent": 20 } \* Example: { "/bindings/\*/role": "roles/owner" "/bindings/\*/condition" : null } \* Example: { "/bindings/\*/role": "roles/owner" "/bindings/\*/members/\*" : \["x@example.com", "y@example.com"\] } When both path_filters and path_value_matchers are set, an implicit AND must be performed. |
-| `pathValueMatchers` | object | Similar to path_filters, this contains set of filters to apply if `path` field refers to array elements. This is meant to support value matching beyond exact match. To perform exact match, use path_filters. When both path_filters and path_value_matchers are set, an implicit AND must be performed. |
+| `pathFilters` | `map<string, any>` | Set of filters to apply if `path` refers to array elements or nested array elements in order to narrow down to a single unique element that is being tested/modified. This is intended to be an exact match per filter. To perform advanced matching, use path_value_matchers. \* Example: { "/versions/\*/name" : "it-123" "/versions/\*/targetSize/percent": 20 } \* Example: { "/bindings/\*/role": "roles/owner" "/bindings/\*/condition" : null } \* Example: { "/bindings/\*/role": "roles/owner" "/bindings/\*/members/\*" : \["x@example.com", "y@example.com"\] } When both path_filters and path_value_matchers are set, an implicit AND must be performed. |
+| `pathValueMatchers` | `map<string, GoogleCloudRecommenderV1ValueMatcher>` | Similar to path_filters, this contains set of filters to apply if `path` field refers to array elements. This is meant to support value matching beyond exact match. To perform exact match, use path_filters. When both path_filters and path_value_matchers are set, an implicit AND must be performed. |
 | `resource` | string | Contains the fully qualified resource name. This field is always populated. ex: //cloudresourcemanager.googleapis.com/projects/foo. |
 | `resourceType` | string | Type of GCP resource being modified/tested. This field is always populated. Example: cloudresourcemanager.googleapis.com/Project, compute.googleapis.com/Instance |
 | `sourcePath` | string | Can be set with action 'copy' or 'move' to indicate the source field within resource or source_resource, ignored if provided for other operation types. |
@@ -316,24 +597,18 @@ Message types referenced by the methods listed under `references/rest/recommende
 | `value` | any | Value for the `path` field. Will be set for actions:'add'/'replace'. Maybe set for action: 'test'. Either this or `value_matcher` will be set for 'test' operation. An exact match must be performed. |
 | `valueMatcher` | GoogleCloudRecommenderV1ValueMatcher | Can be set for action 'test' for advanced matching for the value of 'path' field. Either this or `value` will be set for 'test' operation. |
 
-### `GoogleCloudRecommenderV1OperationGroup`
-
-- Group of operations that need to be performed atomically.
-- Version: v1
+### `GoogleCloudRecommenderV1OperationGroup` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `operations` | array<GoogleCloudRecommenderV1Operation> | List of operations across one or more resources that belong to this group. Loosely based on RFC6902 and should be performed in the order they appear. |
+| `operations` | `array<GoogleCloudRecommenderV1Operation>` | List of operations across one or more resources that belong to this group. Loosely based on RFC6902 and should be performed in the order they appear. |
 
-### `GoogleCloudRecommenderV1Recommendation`
-
-- A recommendation along with a suggested action. E.g., a rightsizing recommendation for an underutilized VM, IAM role recommendations, etc
-- Version: v1
+### `GoogleCloudRecommenderV1Recommendation` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `additionalImpact` | array<GoogleCloudRecommenderV1Impact> | Optional set of additional impact that this recommendation may have when trying to optimize for the primary category. These may be positive or negative. |
-| `associatedInsights` | array<GoogleCloudRecommenderV1RecommendationInsightReference> | Insights that led to this recommendation. |
+| `additionalImpact` | `array<GoogleCloudRecommenderV1Impact>` | Optional set of additional impact that this recommendation may have when trying to optimize for the primary category. These may be positive or negative. |
+| `associatedInsights` | `array<GoogleCloudRecommenderV1RecommendationInsightReference>` | Insights that led to this recommendation. |
 | `content` | GoogleCloudRecommenderV1RecommendationContent | Content of the recommendation describing recommended changes to resources. |
 | `description` | string | Free-form human readable summary in English. The maximum length is 500 characters. |
 | `etag` | string | Fingerprint of the Recommendation. Provides optimistic locking when updating states. |
@@ -343,46 +618,34 @@ Message types referenced by the methods listed under `references/rest/recommende
 | `priority` | string enum | Recommendation's priority. Values: `PRIORITY_UNSPECIFIED`, `P4`, `P3`, `P2`, `P1`. |
 | `recommenderSubtype` | string | Contains an identifier for a subtype of recommendations produced for the same recommender. Subtype is a function of content and impact, meaning a new subtype might be added when significant changes to `content` or `primary_impact.category` are introduced. See the Recommenders section to see a list of subtypes for a given Recommender. Examples: For recommender = "google.iam.policy.Recommender", recommender_subtype can be one of "REMOVE_ROLE"/"REPLACE_ROLE" |
 | `stateInfo` | GoogleCloudRecommenderV1RecommendationStateInfo | Information for state. Contains state and metadata. |
-| `targetResources` | array<string> | Fully qualified resource names that this recommendation is targeting. |
+| `targetResources` | `array<string>` | Fully qualified resource names that this recommendation is targeting. |
 | `xorGroupId` | string | Corresponds to a mutually exclusive group ID within a recommender. A non-empty ID indicates that the recommendation belongs to a mutually exclusive group. This means that only one recommendation within the group is suggested to be applied. |
 
-### `GoogleCloudRecommenderV1RecommendationContent`
-
-- Contains what resources are changing and how they are changing.
-- Version: v1
+### `GoogleCloudRecommenderV1RecommendationContent` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `operationGroups` | array<GoogleCloudRecommenderV1OperationGroup> | Operations to one or more Google Cloud resources grouped in such a way that, all operations within one group are expected to be performed atomically and in an order. |
-| `overview` | object | Condensed overview information about the recommendation. |
+| `operationGroups` | `array<GoogleCloudRecommenderV1OperationGroup>` | Operations to one or more Google Cloud resources grouped in such a way that, all operations within one group are expected to be performed atomically and in an order. |
+| `overview` | `map<string, any>` | Condensed overview information about the recommendation. |
 
-### `GoogleCloudRecommenderV1RecommendationInsightReference`
-
-- Reference to an associated insight.
-- Version: v1
+### `GoogleCloudRecommenderV1RecommendationInsightReference` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `insight` | string | Insight resource name, e.g. projects/\[PROJECT_NUMBER\]/locations/\[LOCATION\]/insightTypes/\[INSIGHT_TYPE_ID\]/insights/\[INSIGHT_ID\] |
 
-### `GoogleCloudRecommenderV1RecommendationStateInfo`
-
-- Information for state. Contains state and metadata.
-- Version: v1
+### `GoogleCloudRecommenderV1RecommendationStateInfo` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `state` | string enum | The state of the recommendation, Eg ACTIVE, SUCCEEDED, FAILED. Values: `STATE_UNSPECIFIED`, `ACTIVE`, `CLAIMED`, `SUCCEEDED`, `FAILED`, `DISMISSED`. |
-| `stateMetadata` | object | A map of metadata for the state, provided by user or automations systems. |
+| `stateMetadata` | `map<string, string>` | A map of metadata for the state, provided by user or automations systems. |
 
-### `GoogleCloudRecommenderV1RecommenderConfig`
-
-- Configuration for a Recommender.
-- Version: v1
+### `GoogleCloudRecommenderV1RecommenderConfig` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `annotations` | object | Allows clients to store small amounts of arbitrary data. Annotations must follow the Kubernetes syntax. The total size of all keys and values combined is limited to 256k. Key can have 2 segments: prefix (optional) and name (required), separated by a slash (/). Prefix must be a DNS subdomain. Name must be 63 characters or less, begin and end with alphanumerics, with dashes (-), underscores (\_), dots (.), and alphanumerics between. |
+| `annotations` | `map<string, string>` | Allows clients to store small amounts of arbitrary data. Annotations must follow the Kubernetes syntax. The total size of all keys and values combined is limited to 256k. Key can have 2 segments: prefix (optional) and name (required), separated by a slash (/). Prefix must be a DNS subdomain. Name must be 63 characters or less, begin and end with alphanumerics, with dashes (-), underscores (\_), dots (.), and alphanumerics between. |
 | `displayName` | string | A user-settable field to provide a human-readable name to be used in user interfaces. |
 | `etag` | string | Fingerprint of the RecommenderConfig. Provides optimistic locking when updating. |
 | `name` | string | Identifier. Name of recommender config. Eg, projects/\[PROJECT_NUMBER\]/locations/\[LOCATION\]/recommenders/\[RECOMMENDER_ID\]/config |
@@ -390,57 +653,39 @@ Message types referenced by the methods listed under `references/rest/recommende
 | `revisionId` | string | Output only. Immutable. The revision ID of the config. A new revision is committed whenever the config is changed in any way. The format is an 8-character hexadecimal string. |
 | `updateTime` | string (google-datetime) | Last time when the config was updated. |
 
-### `GoogleCloudRecommenderV1RecommenderGenerationConfig`
-
-- A Configuration to customize the generation of recommendations. Eg, customizing the lookback period considered when generating a recommendation.
-- Version: v1
+### `GoogleCloudRecommenderV1RecommenderGenerationConfig` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `params` | object | Parameters for this RecommenderGenerationConfig. These configs can be used by or are applied to all subtypes. |
+| `params` | `map<string, any>` | Parameters for this RecommenderGenerationConfig. These configs can be used by or are applied to all subtypes. |
 
-### `GoogleCloudRecommenderV1ReliabilityProjection`
-
-- Contains information on the impact of a reliability recommendation.
-- Version: v1
+### `GoogleCloudRecommenderV1ReliabilityProjection` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `details` | object | Per-recommender projection. |
-| `risks` | array<string> | Reliability risks mitigated by this recommendation. Values: `RISK_TYPE_UNSPECIFIED`, `SERVICE_DISRUPTION`, `DATA_LOSS`, `ACCESS_DENY`. |
+| `details` | `map<string, any>` | Per-recommender projection. |
+| `risks` | `array<string enum>` | Reliability risks mitigated by this recommendation. Values: `RISK_TYPE_UNSPECIFIED`, `SERVICE_DISRUPTION`, `DATA_LOSS`, `ACCESS_DENY`. |
 
-### `GoogleCloudRecommenderV1SecurityProjection`
-
-- Contains various ways of describing the impact on Security.
-- Version: v1
+### `GoogleCloudRecommenderV1SecurityProjection` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `details` | object | Additional security impact details that is provided by the recommender. |
+| `details` | `map<string, any>` | Additional security impact details that is provided by the recommender. |
 
-### `GoogleCloudRecommenderV1SustainabilityProjection`
-
-- Contains metadata about how much sustainability a recommendation can save or incur.
-- Version: v1
+### `GoogleCloudRecommenderV1SustainabilityProjection` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `duration` | string (google-duration) | Duration for which this sustainability applies. |
 | `kgCO2e` | number (double) | Carbon Footprint generated in kg of CO2 equivalent. Chose kg_c_o2e so that the name renders correctly in camelCase (kgCO2e). |
 
-### `GoogleCloudRecommenderV1ValueMatcher`
-
-- Contains various matching options for values for a GCP resource field.
-- Version: v1
+### `GoogleCloudRecommenderV1ValueMatcher` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `matchesPattern` | string | To be used for full regex matching. The regular expression is using the Google RE2 syntax (https://github.com/google/re2/wiki/Syntax), so to be used with RE2::FullMatch |
 
-### `GoogleCloudRecommenderV1beta1CostProjection`
-
-- Contains metadata about how much money a recommendation can save or incur.
-- Version: v1beta1
+### `GoogleCloudRecommenderV1beta1CostProjection` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -449,10 +694,7 @@ Message types referenced by the methods listed under `references/rest/recommende
 | `duration` | string (google-duration) | Duration for which this cost applies. |
 | `pricingType` | string enum | How the cost is calculated. Values: `PRICING_TYPE_UNSPECIFIED`, `LIST_PRICE`, `CUSTOM_PRICE`. |
 
-### `GoogleCloudRecommenderV1beta1Impact`
-
-- Contains the impact a recommendation can have for a given category.
-- Version: v1beta1
+### `GoogleCloudRecommenderV1beta1Impact` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -463,16 +705,13 @@ Message types referenced by the methods listed under `references/rest/recommende
 | `service` | string | The service that this impact is associated with. |
 | `sustainabilityProjection` | GoogleCloudRecommenderV1beta1SustainabilityProjection | Use with CategoryType.SUSTAINABILITY |
 
-### `GoogleCloudRecommenderV1beta1Insight`
-
-- An insight along with the information used to derive the insight. The insight may have associated recommendations as well.
-- Version: v1beta1
+### `GoogleCloudRecommenderV1beta1Insight` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `associatedRecommendations` | array<GoogleCloudRecommenderV1beta1InsightRecommendationReference> | Recommendations derived from this insight. |
+| `associatedRecommendations` | `array<GoogleCloudRecommenderV1beta1InsightRecommendationReference>` | Recommendations derived from this insight. |
 | `category` | string enum | Category being targeted by the insight. Values: `CATEGORY_UNSPECIFIED`, `COST`, `SECURITY`, `PERFORMANCE`, `MANAGEABILITY`, `SUSTAINABILITY`, `RELIABILITY`. |
-| `content` | object | A struct of custom fields to explain the insight. Example: "grantedPermissionsCount": "1000" |
+| `content` | `map<string, any>` | A struct of custom fields to explain the insight. Example: "grantedPermissionsCount": "1000" |
 | `description` | string | Free-form human readable summary in English. The maximum length is 500 characters. |
 | `etag` | string | Fingerprint of the Insight. Provides optimistic locking when updating states. |
 | `insightSubtype` | string | Insight subtype. Insight content schema will be stable for a given subtype. |
@@ -481,44 +720,32 @@ Message types referenced by the methods listed under `references/rest/recommende
 | `observationPeriod` | string (google-duration) | Observation period that led to the insight. The source data used to generate the insight ends at last_refresh_time and begins at (last_refresh_time - observation_period). |
 | `severity` | string enum | Insight's severity. Values: `SEVERITY_UNSPECIFIED`, `LOW`, `MEDIUM`, `HIGH`, `CRITICAL`. |
 | `stateInfo` | GoogleCloudRecommenderV1beta1InsightStateInfo | Information state and metadata. |
-| `targetResources` | array<string> | Fully qualified resource names that this insight is targeting. |
+| `targetResources` | `array<string>` | Fully qualified resource names that this insight is targeting. |
 
-### `GoogleCloudRecommenderV1beta1InsightRecommendationReference`
-
-- Reference to an associated recommendation.
-- Version: v1beta1
+### `GoogleCloudRecommenderV1beta1InsightRecommendationReference` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `recommendation` | string | Recommendation resource name, e.g. projects/\[PROJECT_NUMBER\]/locations/\[LOCATION\]/recommenders/\[RECOMMENDER_ID\]/recommendations/\[RECOMMENDATION_ID\] |
 
-### `GoogleCloudRecommenderV1beta1InsightStateInfo`
-
-- Information related to insight state.
-- Version: v1beta1
+### `GoogleCloudRecommenderV1beta1InsightStateInfo` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `state` | string enum | Insight state. Values: `STATE_UNSPECIFIED`, `ACTIVE`, `ACCEPTED`, `DISMISSED`. |
-| `stateMetadata` | object | A map of metadata for the state, provided by user or automations systems. |
+| `stateMetadata` | `map<string, string>` | A map of metadata for the state, provided by user or automations systems. |
 
-### `GoogleCloudRecommenderV1beta1InsightType`
-
-- The type of insight.
-- Version: v1beta1
+### `GoogleCloudRecommenderV1beta1InsightType` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `name` | string | The insight_type's name in format insightTypes/{insight_type} eg: insightTypes/google.iam.policy.Insight |
 
-### `GoogleCloudRecommenderV1beta1InsightTypeConfig`
-
-- Configuration for an InsightType.
-- Version: v1beta1
+### `GoogleCloudRecommenderV1beta1InsightTypeConfig` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `annotations` | object | Allows clients to store small amounts of arbitrary data. Annotations must follow the Kubernetes syntax. The total size of all keys and values combined is limited to 256k. Key can have 2 segments: prefix (optional) and name (required), separated by a slash (/). Prefix must be a DNS subdomain. Name must be 63 characters or less, begin and end with alphanumerics, with dashes (-), underscores (\_), dots (.), and alphanumerics between. |
+| `annotations` | `map<string, string>` | Allows clients to store small amounts of arbitrary data. Annotations must follow the Kubernetes syntax. The total size of all keys and values combined is limited to 256k. Key can have 2 segments: prefix (optional) and name (required), separated by a slash (/). Prefix must be a DNS subdomain. Name must be 63 characters or less, begin and end with alphanumerics, with dashes (-), underscores (\_), dots (.), and alphanumerics between. |
 | `displayName` | string | A user-settable field to provide a human-readable name to be used in user interfaces. |
 | `etag` | string | Fingerprint of the InsightTypeConfig. Provides optimistic locking when updating. |
 | `insightTypeGenerationConfig` | GoogleCloudRecommenderV1beta1InsightTypeGenerationConfig | InsightTypeGenerationConfig which configures the generation of insights for this insight type. |
@@ -526,115 +753,82 @@ Message types referenced by the methods listed under `references/rest/recommende
 | `revisionId` | string | Output only. Immutable. The revision ID of the config. A new revision is committed whenever the config is changed in any way. The format is an 8-character hexadecimal string. |
 | `updateTime` | string (google-datetime) | Last time when the config was updated. |
 
-### `GoogleCloudRecommenderV1beta1InsightTypeGenerationConfig`
-
-- A configuration to customize the generation of insights. Eg, customizing the lookback period considered when generating a insight.
-- Version: v1beta1
+### `GoogleCloudRecommenderV1beta1InsightTypeGenerationConfig` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `params` | object | Parameters for this InsightTypeGenerationConfig. These configs can be used by or are applied to all subtypes. |
+| `params` | `map<string, any>` | Parameters for this InsightTypeGenerationConfig. These configs can be used by or are applied to all subtypes. |
 
-### `GoogleCloudRecommenderV1beta1ListInsightTypesResponse`
-
-- Response for the `ListInsightTypes` method. Next ID: 3
-- Version: v1beta1
+### `GoogleCloudRecommenderV1beta1ListInsightTypesResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `insightTypes` | array<GoogleCloudRecommenderV1beta1InsightType> | The set of recommenders available |
-| `nextPageToken` | string | A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. |
+| `insightTypes` | `array<GoogleCloudRecommenderV1beta1InsightType>` | The set of recommenders available |
+| `nextPageToken` | string | A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
-### `GoogleCloudRecommenderV1beta1ListInsightsResponse`
-
-- Response to the `ListInsights` method.
-- Version: v1beta1
+### `GoogleCloudRecommenderV1beta1ListInsightsResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `insights` | array<GoogleCloudRecommenderV1beta1Insight> | The set of insights for the `parent` resource. |
+| `insights` | `array<GoogleCloudRecommenderV1beta1Insight>` | The set of insights for the `parent` resource. |
 | `nextPageToken` | string | A token that can be used to request the next page of results. This field is empty if there are no additional results. |
 
-### `GoogleCloudRecommenderV1beta1ListRecommendationsResponse`
-
-- Response to the `ListRecommendations` method.
-- Version: v1beta1
+### `GoogleCloudRecommenderV1beta1ListRecommendationsResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `nextPageToken` | string | A token that can be used to request the next page of results. This field is empty if there are no additional results. |
-| `recommendations` | array<GoogleCloudRecommenderV1beta1Recommendation> | The set of recommendations for the `parent` resource. |
+| `recommendations` | `array<GoogleCloudRecommenderV1beta1Recommendation>` | The set of recommendations for the `parent` resource. |
 
-### `GoogleCloudRecommenderV1beta1ListRecommendersResponse`
-
-- Response for the `ListRecommender` method. Next ID: 3
-- Version: v1beta1
+### `GoogleCloudRecommenderV1beta1ListRecommendersResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `nextPageToken` | string | A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. |
-| `recommenders` | array<GoogleCloudRecommenderV1beta1RecommenderType> | The set of recommenders available |
+| `nextPageToken` | string | A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
+| `recommenders` | `array<GoogleCloudRecommenderV1beta1RecommenderType>` | The set of recommenders available |
 
-### `GoogleCloudRecommenderV1beta1MarkInsightAcceptedRequest`
-
-- Request for the `MarkInsightAccepted` method.
-- Version: v1beta1
+### `GoogleCloudRecommenderV1beta1MarkInsightAcceptedRequest` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `etag` | string | Required. Fingerprint of the Insight. Provides optimistic locking. |
-| `stateMetadata` | object | Optional. State properties user wish to include with this state. Full replace of the current state_metadata. |
+| `stateMetadata` | `map<string, string>` | Optional. State properties user wish to include with this state. Full replace of the current state_metadata. |
 
-### `GoogleCloudRecommenderV1beta1MarkRecommendationClaimedRequest`
-
-- Request for the `MarkRecommendationClaimed` Method.
-- Version: v1beta1
+### `GoogleCloudRecommenderV1beta1MarkRecommendationClaimedRequest` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `etag` | string | Required. Fingerprint of the Recommendation. Provides optimistic locking. |
-| `stateMetadata` | object | State properties to include with this state. Overwrites any existing `state_metadata`. Keys must match the regex `/^a-z0-9{0,62}$/`. Values must match the regex `/^[a-zA-Z0-9_./-]{0,255}$/`. |
+| `stateMetadata` | `map<string, string>` | State properties to include with this state. Overwrites any existing `state_metadata`. Keys must match the regex `/^a-z0-9{0,62}$/`. Values must match the regex `/^[a-zA-Z0-9_./-]{0,255}$/`. |
 
-### `GoogleCloudRecommenderV1beta1MarkRecommendationDismissedRequest`
-
-- Request for the `MarkRecommendationDismissed` Method.
-- Version: v1beta1
+### `GoogleCloudRecommenderV1beta1MarkRecommendationDismissedRequest` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `etag` | string | Fingerprint of the Recommendation. Provides optimistic locking. |
 
-### `GoogleCloudRecommenderV1beta1MarkRecommendationFailedRequest`
-
-- Request for the `MarkRecommendationFailed` Method.
-- Version: v1beta1
+### `GoogleCloudRecommenderV1beta1MarkRecommendationFailedRequest` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `etag` | string | Required. Fingerprint of the Recommendation. Provides optimistic locking. |
-| `stateMetadata` | object | State properties to include with this state. Overwrites any existing `state_metadata`. Keys must match the regex `/^a-z0-9{0,62}$/`. Values must match the regex `/^[a-zA-Z0-9_./-]{0,255}$/`. |
+| `stateMetadata` | `map<string, string>` | State properties to include with this state. Overwrites any existing `state_metadata`. Keys must match the regex `/^a-z0-9{0,62}$/`. Values must match the regex `/^[a-zA-Z0-9_./-]{0,255}$/`. |
 
-### `GoogleCloudRecommenderV1beta1MarkRecommendationSucceededRequest`
-
-- Request for the `MarkRecommendationSucceeded` Method.
-- Version: v1beta1
+### `GoogleCloudRecommenderV1beta1MarkRecommendationSucceededRequest` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `etag` | string | Required. Fingerprint of the Recommendation. Provides optimistic locking. |
-| `stateMetadata` | object | State properties to include with this state. Overwrites any existing `state_metadata`. Keys must match the regex `/^a-z0-9{0,62}$/`. Values must match the regex `/^[a-zA-Z0-9_./-]{0,255}$/`. |
+| `stateMetadata` | `map<string, string>` | State properties to include with this state. Overwrites any existing `state_metadata`. Keys must match the regex `/^a-z0-9{0,62}$/`. Values must match the regex `/^[a-zA-Z0-9_./-]{0,255}$/`. |
 
-### `GoogleCloudRecommenderV1beta1Operation`
-
-- Contains an operation for a resource loosely based on the JSON-PATCH format with support for: \* Custom filters for describing partial array patch. \* Extended path values for describing nested arrays. \* Custom fields for describing the resource for which the operation is being described. \* Allows extension to custom operations not natively supported by RFC6902. See https://tools.ietf.org/html/rfc6902 for details on the original RFC.
-- Version: v1beta1
+### `GoogleCloudRecommenderV1beta1Operation` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `action` | string | Type of this operation. Contains one of 'add', 'remove', 'replace', 'move', 'copy', 'test' and 'custom' operations. This field is case-insensitive and always populated. |
 | `path` | string | Path to the target field being operated on. If the operation is at the resource level, then path should be "/". This field is always populated. |
-| `pathFilters` | object | Set of filters to apply if `path` refers to array elements or nested array elements in order to narrow down to a single unique element that is being tested/modified. This is intended to be an exact match per filter. To perform advanced matching, use path_value_matchers. \* Example: { "/versions/\*/name" : "it-123" "/versions/\*/targetSize/percent": 20 } \* Example: { "/bindings/\*/role": "roles/owner" "/bindings/\*/condition" : null } \* Example: { "/bindings/\*/role": "roles/owner" "/bindings/\*/members/\*" : \["x@example.com", "y@example.com"\] } When both path_filters and path_value_matchers are set, an implicit AND must be performed. |
-| `pathValueMatchers` | object | Similar to path_filters, this contains set of filters to apply if `path` field refers to array elements. This is meant to support value matching beyond exact match. To perform exact match, use path_filters. When both path_filters and path_value_matchers are set, an implicit AND must be performed. |
+| `pathFilters` | `map<string, any>` | Set of filters to apply if `path` refers to array elements or nested array elements in order to narrow down to a single unique element that is being tested/modified. This is intended to be an exact match per filter. To perform advanced matching, use path_value_matchers. \* Example: { "/versions/\*/name" : "it-123" "/versions/\*/targetSize/percent": 20 } \* Example: { "/bindings/\*/role": "roles/owner" "/bindings/\*/condition" : null } \* Example: { "/bindings/\*/role": "roles/owner" "/bindings/\*/members/\*" : \["x@example.com", "y@example.com"\] } When both path_filters and path_value_matchers are set, an implicit AND must be performed. |
+| `pathValueMatchers` | `map<string, GoogleCloudRecommenderV1beta1ValueMatcher>` | Similar to path_filters, this contains set of filters to apply if `path` field refers to array elements. This is meant to support value matching beyond exact match. To perform exact match, use path_filters. When both path_filters and path_value_matchers are set, an implicit AND must be performed. |
 | `resource` | string | Contains the fully qualified resource name. This field is always populated. ex: //cloudresourcemanager.googleapis.com/projects/foo. |
 | `resourceType` | string | Type of GCP resource being modified/tested. This field is always populated. Example: cloudresourcemanager.googleapis.com/Project, compute.googleapis.com/Instance |
 | `sourcePath` | string | Can be set with action 'copy' or 'move' to indicate the source field within resource or source_resource, ignored if provided for other operation types. |
@@ -642,24 +836,18 @@ Message types referenced by the methods listed under `references/rest/recommende
 | `value` | any | Value for the `path` field. Will be set for actions:'add'/'replace'. Maybe set for action: 'test'. Either this or `value_matcher` will be set for 'test' operation. An exact match must be performed. |
 | `valueMatcher` | GoogleCloudRecommenderV1beta1ValueMatcher | Can be set for action 'test' for advanced matching for the value of 'path' field. Either this or `value` will be set for 'test' operation. |
 
-### `GoogleCloudRecommenderV1beta1OperationGroup`
-
-- Group of operations that need to be performed atomically.
-- Version: v1beta1
+### `GoogleCloudRecommenderV1beta1OperationGroup` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `operations` | array<GoogleCloudRecommenderV1beta1Operation> | List of operations across one or more resources that belong to this group. Loosely based on RFC6902 and should be performed in the order they appear. |
+| `operations` | `array<GoogleCloudRecommenderV1beta1Operation>` | List of operations across one or more resources that belong to this group. Loosely based on RFC6902 and should be performed in the order they appear. |
 
-### `GoogleCloudRecommenderV1beta1Recommendation`
-
-- A recommendation along with a suggested action. E.g., a rightsizing recommendation for an underutilized VM, IAM role recommendations, etc
-- Version: v1beta1
+### `GoogleCloudRecommenderV1beta1Recommendation` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `additionalImpact` | array<GoogleCloudRecommenderV1beta1Impact> | Optional set of additional impact that this recommendation may have when trying to optimize for the primary category. These may be positive or negative. |
-| `associatedInsights` | array<GoogleCloudRecommenderV1beta1RecommendationInsightReference> | Insights that led to this recommendation. |
+| `additionalImpact` | `array<GoogleCloudRecommenderV1beta1Impact>` | Optional set of additional impact that this recommendation may have when trying to optimize for the primary category. These may be positive or negative. |
+| `associatedInsights` | `array<GoogleCloudRecommenderV1beta1RecommendationInsightReference>` | Insights that led to this recommendation. |
 | `content` | GoogleCloudRecommenderV1beta1RecommendationContent | Content of the recommendation describing recommended changes to resources. |
 | `description` | string | Free-form human readable summary in English. The maximum length is 500 characters. |
 | `etag` | string | Fingerprint of the Recommendation. Provides optimistic locking when updating states. |
@@ -669,46 +857,34 @@ Message types referenced by the methods listed under `references/rest/recommende
 | `priority` | string enum | Recommendation's priority. Values: `PRIORITY_UNSPECIFIED`, `P4`, `P3`, `P2`, `P1`. |
 | `recommenderSubtype` | string | Contains an identifier for a subtype of recommendations produced for the same recommender. Subtype is a function of content and impact, meaning a new subtype might be added when significant changes to `content` or `primary_impact.category` are introduced. See the Recommenders section to see a list of subtypes for a given Recommender. Examples: For recommender = "google.iam.policy.Recommender", recommender_subtype can be one of "REMOVE_ROLE"/"REPLACE_ROLE" |
 | `stateInfo` | GoogleCloudRecommenderV1beta1RecommendationStateInfo | Information for state. Contains state and metadata. |
-| `targetResources` | array<string> | Fully qualified resource names that this recommendation is targeting. |
+| `targetResources` | `array<string>` | Fully qualified resource names that this recommendation is targeting. |
 | `xorGroupId` | string | Corresponds to a mutually exclusive group ID within a recommender. A non-empty ID indicates that the recommendation belongs to a mutually exclusive group. This means that only one recommendation within the group is suggested to be applied. |
 
-### `GoogleCloudRecommenderV1beta1RecommendationContent`
-
-- Contains what resources are changing and how they are changing.
-- Version: v1beta1
+### `GoogleCloudRecommenderV1beta1RecommendationContent` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `operationGroups` | array<GoogleCloudRecommenderV1beta1OperationGroup> | Operations to one or more Google Cloud resources grouped in such a way that, all operations within one group are expected to be performed atomically and in an order. |
-| `overview` | object | Condensed overview information about the recommendation. |
+| `operationGroups` | `array<GoogleCloudRecommenderV1beta1OperationGroup>` | Operations to one or more Google Cloud resources grouped in such a way that, all operations within one group are expected to be performed atomically and in an order. |
+| `overview` | `map<string, any>` | Condensed overview information about the recommendation. |
 
-### `GoogleCloudRecommenderV1beta1RecommendationInsightReference`
-
-- Reference to an associated insight.
-- Version: v1beta1
+### `GoogleCloudRecommenderV1beta1RecommendationInsightReference` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `insight` | string | Insight resource name, e.g. projects/\[PROJECT_NUMBER\]/locations/\[LOCATION\]/insightTypes/\[INSIGHT_TYPE_ID\]/insights/\[INSIGHT_ID\] |
 
-### `GoogleCloudRecommenderV1beta1RecommendationStateInfo`
-
-- Information for state. Contains state and metadata.
-- Version: v1beta1
+### `GoogleCloudRecommenderV1beta1RecommendationStateInfo` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `state` | string enum | The state of the recommendation, Eg ACTIVE, SUCCEEDED, FAILED. Values: `STATE_UNSPECIFIED`, `ACTIVE`, `CLAIMED`, `SUCCEEDED`, `FAILED`, `DISMISSED`. |
-| `stateMetadata` | object | A map of metadata for the state, provided by user or automations systems. |
+| `stateMetadata` | `map<string, string>` | A map of metadata for the state, provided by user or automations systems. |
 
-### `GoogleCloudRecommenderV1beta1RecommenderConfig`
-
-- Configuration for a Recommender.
-- Version: v1beta1
+### `GoogleCloudRecommenderV1beta1RecommenderConfig` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `annotations` | object | Allows clients to store small amounts of arbitrary data. Annotations must follow the Kubernetes syntax. The total size of all keys and values combined is limited to 256k. Key can have 2 segments: prefix (optional) and name (required), separated by a slash (/). Prefix must be a DNS subdomain. Name must be 63 characters or less, begin and end with alphanumerics, with dashes (-), underscores (\_), dots (.), and alphanumerics between. |
+| `annotations` | `map<string, string>` | Allows clients to store small amounts of arbitrary data. Annotations must follow the Kubernetes syntax. The total size of all keys and values combined is limited to 256k. Key can have 2 segments: prefix (optional) and name (required), separated by a slash (/). Prefix must be a DNS subdomain. Name must be 63 characters or less, begin and end with alphanumerics, with dashes (-), underscores (\_), dots (.), and alphanumerics between. |
 | `displayName` | string | A user-settable field to provide a human-readable name to be used in user interfaces. |
 | `etag` | string | Fingerprint of the RecommenderConfig. Provides optimistic locking when updating. |
 | `name` | string | Identifier. Name of recommender config. Eg, projects/\[PROJECT_NUMBER\]/locations/\[LOCATION\]/recommenders/\[RECOMMENDER_ID\]/config |
@@ -716,66 +892,45 @@ Message types referenced by the methods listed under `references/rest/recommende
 | `revisionId` | string | Output only. Immutable. The revision ID of the config. A new revision is committed whenever the config is changed in any way. The format is an 8-character hexadecimal string. |
 | `updateTime` | string (google-datetime) | Last time when the config was updated. |
 
-### `GoogleCloudRecommenderV1beta1RecommenderGenerationConfig`
-
-- A Configuration to customize the generation of recommendations. Eg, customizing the lookback period considered when generating a recommendation.
-- Version: v1beta1
+### `GoogleCloudRecommenderV1beta1RecommenderGenerationConfig` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `params` | object | Parameters for this RecommenderGenerationConfig. These configs can be used by or are applied to all subtypes. |
+| `params` | `map<string, any>` | Parameters for this RecommenderGenerationConfig. These configs can be used by or are applied to all subtypes. |
 
-### `GoogleCloudRecommenderV1beta1RecommenderType`
-
-- The type of a recommender.
-- Version: v1beta1
+### `GoogleCloudRecommenderV1beta1RecommenderType` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `name` | string | The recommender's name in format RecommenderTypes/{recommender_type} eg: recommenderTypes/google.iam.policy.Recommender |
 
-### `GoogleCloudRecommenderV1beta1ReliabilityProjection`
-
-- Contains information on the impact of a reliability recommendation.
-- Version: v1beta1
+### `GoogleCloudRecommenderV1beta1ReliabilityProjection` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `details` | object | Per-recommender projection. |
-| `risks` | array<string> | Reliability risks mitigated by this recommendation. Values: `RISK_TYPE_UNSPECIFIED`, `SERVICE_DISRUPTION`, `DATA_LOSS`, `ACCESS_DENY`. |
+| `details` | `map<string, any>` | Per-recommender projection. |
+| `risks` | `array<string enum>` | Reliability risks mitigated by this recommendation. Values: `RISK_TYPE_UNSPECIFIED`, `SERVICE_DISRUPTION`, `DATA_LOSS`, `ACCESS_DENY`. |
 
-### `GoogleCloudRecommenderV1beta1SecurityProjection`
-
-- Contains various ways of describing the impact on Security.
-- Version: v1beta1
+### `GoogleCloudRecommenderV1beta1SecurityProjection` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `details` | object | This field can be used by the recommender to define details specific to security impact. |
+| `details` | `map<string, any>` | This field can be used by the recommender to define details specific to security impact. |
 
-### `GoogleCloudRecommenderV1beta1SustainabilityProjection`
-
-- Contains metadata about how much sustainability a recommendation can save or incur.
-- Version: v1beta1
+### `GoogleCloudRecommenderV1beta1SustainabilityProjection` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `duration` | string (google-duration) | Duration for which this sustanability applies. |
 | `kgCO2e` | number (double) | Carbon Footprint generated in kg of CO2 equivalent. Chose kg_c_o2e so that the name renders correctly in camelCase (kgCO2e). |
 
-### `GoogleCloudRecommenderV1beta1ValueMatcher`
-
-- Contains various matching options for values for a GCP resource field.
-- Version: v1beta1
+### `GoogleCloudRecommenderV1beta1ValueMatcher` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `matchesPattern` | string | To be used for full regex matching. The regular expression is using the Google RE2 syntax (https://github.com/google/re2/wiki/Syntax), so to be used with RE2::FullMatch |
 
-### `GoogleTypeMoney`
-
-- Represents an amount of money with its currency type.
-- Version: v1
+### `GoogleTypeMoney` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -783,20 +938,11 @@ Message types referenced by the methods listed under `references/rest/recommende
 | `nanos` | integer (int32) | Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000. |
 | `units` | string (int64) | The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. |
 
-### Shape of `CloudRecommendationsRecommendersDatabasesV1ContentChunk`
-
-Generated from the Discovery schema (not in the official docs); values show each field type:
-
-```json
-{
-  "table": "CloudRecommendationsRecommendersDatabasesV1Table"
-}
-```
-
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta1 of `recommender` (retrieved 2026-11-14); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
-- Descriptions are verbatim from Discovery, which drops angle-bracket placeholders of the source comments: a format such as `projects//locations/global` stands for `projects/{project}/locations/global` (likewise `"@.iam.gserviceaccount.com"` lost the account ID before `@`, and a name format ending in a collection such as `projects/*/locations/*/registrations/` lost its last ID), and an expression such as `... && in labels` lost its left operand (for example `'label_value' in labels`). Check the method or field in the product's REST reference before relying on such a format.
+- Generated from the Discovery document(s) v1, v1beta1 of `recommender` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/recommender.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261101) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/recommender.v1.json, v1beta1 (revision 20261101) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/recommender.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- A field marked `google.protobuf.Any` is `map<string, any>` in the Discovery document, whose definition says "Contains field @type with type URL". The protobuf JSON mapping (https://protobuf.dev/programming-guides/json/) writes it as an object with `@type` and the fields of the embedded message; a message with a special JSON form (such as `Duration`) goes in a `value` field next to `@type`.
+- Descriptions not marked as corrected are verbatim from Discovery, which drops angle-bracket placeholders of the source comments (on this page: `GoogleCloudRecommenderV1Operation.path`, `GoogleCloudRecommenderV1Operation.sourceResource`, `GoogleCloudRecommenderV1Recommendation.recommenderSubtype`, `GoogleCloudRecommenderV1beta1Operation.path`, `GoogleCloudRecommenderV1beta1Operation.sourceResource`, `GoogleCloudRecommenderV1beta1Recommendation.recommenderSubtype`): a format such as `projects//locations/global` stands for `projects/{project}/locations/global` (likewise `"@.iam.gserviceaccount.com"` lost the account ID before `@`, and a name format ending in a collection such as `projects/*/locations/*/registrations/` lost its last ID), and an expression such as `... && in labels` lost its left operand (for example `'label_value' in labels`). Check the method or field in the product's REST reference before relying on such a format.
 - Source: https://recommender.googleapis.com/$discovery/rest?version=v1, https://recommender.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
 
 ## Related
