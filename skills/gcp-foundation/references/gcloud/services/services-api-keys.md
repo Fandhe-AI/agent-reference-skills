@@ -252,7 +252,7 @@ NOTES
 
 ### gcloud services api-keys describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`KEY_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires with the short ID, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`KEY_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires with the short ID, and separates the two alternatives of the first example (the help writes `OR` after the first command) into two commands, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -268,9 +268,10 @@ DESCRIPTION
 EXAMPLES
     To describe an API key using Key:
 
-        $ gcloud services api-keys describe KEY_ID OR \
+        $ gcloud services api-keys describe KEY_ID \
             --project=PROJECT_ID \
             --location=LOCATION
+
         $ gcloud services api-keys describe \
             projects/PROJECT_ID/locations/global/keys/KEY_ID
 

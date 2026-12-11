@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud alpha resource-manager semantic-tags bindings create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder (the Google-managed catalog project `gcp-semantic-tags-catalog` keeps its fixed name); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -25,20 +25,20 @@ SYNOPSIS
 
 EXAMPLES
     To bind a Compute Engine VM instance to a customer-managed Semantic Tag
-    Value under projects/acme-sec-prod in us-central1, run:
+    Value under projects/PROJECT_ID in us-central1, run:
 
         $ gcloud alpha resource-manager semantic-tags bindings create \
             --target-resource=//compute.googleapis.com/projects/PROJECT_ID/zones/us-central1-a/instances/order-matcher-01 \
             --semantic-tag-value=projects/PROJECT_ID/locations/us-central1/semanticTagValues/pci-dss --location=us-central1 \
-            --parent=projects/acme-sec-prod
+            --parent=projects/PROJECT_ID
 
     To bind a Cloud Spanner database to a predefined Semantic Tag Value in the
     Google Cloud Semantic Tags Catalog, run:
 
         $ gcloud alpha resource-manager semantic-tags bindings create \
             --target-resource=//spanner.googleapis.com/projects/PROJECT_ID/instances/prod-db/databases/orders \
-            --semantic-tag-value=projects/PROJECT_ID/locations/us-central1/semanticTagValues/prod \
-            --location=us-central1 --parent=projects/acme-sec-prod
+            --semantic-tag-value=projects/gcp-semantic-tags-catalog/locations/us-central1/semanticTagValues/prod \
+            --location=us-central1 --parent=projects/PROJECT_ID
 ```
 
 ### gcloud alpha resource-manager semantic-tags bindings delete
@@ -88,11 +88,11 @@ SYNOPSIS
 
 EXAMPLES
     To list all Semantic Tag Bindings attached to a Compute Engine VM instance
-    under projects/acme-sec-prod in us-central1, run:
+    under projects/PROJECT_ID in us-central1, run:
 
         $ gcloud alpha resource-manager semantic-tags bindings list \
-            --location=us-central1 --parent=projects/acme-sec-prod \
-            --target-resource=//compute.googleapis.com/projects/acme-sec-prod/zones/us-central1-a/instances/order-matcher-01
+            --location=us-central1 --parent=projects/PROJECT_ID \
+            --target-resource=//compute.googleapis.com/projects/PROJECT_ID/zones/us-central1-a/instances/order-matcher-01
 ```
 
 ### gcloud alpha resource-manager semantic-tags keys describe
@@ -159,7 +159,7 @@ EXAMPLES
 
 ### gcloud alpha resource-manager semantic-tags values create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder (the Google-managed catalog project `gcp-semantic-tags-catalog` keeps its fixed name); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -179,7 +179,7 @@ EXAMPLES
     using inline --value-field flags, run:
 
         $ gcloud alpha resource-manager semantic-tags values create cc-01 \
-            --key=projects/PROJECT_ID/locations/global/semanticTagKeys/costcenter.allocation --parent=organizations/1001 \
+            --key=projects/gcp-semantic-tags-catalog/locations/global/semanticTagKeys/costcenter.allocation --parent=organizations/1001 \
             --value-field=sre=40,infra=60 \
             --display-name="Core Payments Allocation" \
             --description="Cost allocation for core payments services" \
@@ -194,11 +194,11 @@ EXAMPLES
             --value-file=trading_value.yaml \
             --project=PROJECT_ID
 
-    To create a Semantic Tag Value eng under projects/my-project for key
+    To create a Semantic Tag Value eng under projects/PROJECT_ID for key
     costcenter.department, run:
 
         $ gcloud alpha resource-manager semantic-tags values create eng \
-            --key=projects/PROJECT_ID/locations/global/semanticTagKeys/costcenter.department --parent=projects/my-project \
+            --key=projects/gcp-semantic-tags-catalog/locations/global/semanticTagKeys/costcenter.department --parent=projects/PROJECT_ID \
             --value=engineering --display-name="Engineering" \
             --description="Engineering department tag value"
 ```
