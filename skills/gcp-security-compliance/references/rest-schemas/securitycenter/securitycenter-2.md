@@ -608,6 +608,32 @@ Message types referenced by the methods listed under `references/rest/securityce
 
 - Version: v1
 
+### Shape of `GoogleCloudSecuritycenterV2Attack`
+
+Generated from the Discovery schema (not in the official docs); values show each field type:
+
+```json
+{
+  "classification": "string",
+  "volumeBps": "integer (int32)",
+  "volumeBpsLong": "string (int64)",
+  "volumePps": "integer (int32)",
+  "volumePpsLong": "string (int64)"
+}
+```
+
+### Example `GoogleCloudSecuritycenterV2Attack` value
+
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests). Deprecated fields are left out (`volumeBps`, `volumePps`; see the table and Notes).
+
+```json
+{
+  "classification": "",
+  "volumeBpsLong": "0",
+  "volumePpsLong": "0"
+}
+```
+
 ## Options / Props
 
 ### `GoogleCloudSecuritycenterV2Attack` fields

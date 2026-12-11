@@ -421,6 +421,18 @@ Message types referenced by the methods listed under `references/rest/websecurit
 | `payloadLocation` | string enum | Location within the request where the payload was placed. Values: `LOCATION_UNSPECIFIED`, `COMPLETE_REQUEST_BODY`. |
 | `payloadValue` | string | The XML string that triggered the XXE vulnerability. Non-payload values might be redacted. |
 
+### Shape of `Authentication`
+
+Generated from the Discovery schema (not in the official docs); values show each field type:
+
+```json
+{
+  "customAccount": "CustomAccount",
+  "googleAccount": "GoogleAccount",
+  "iapCredential": "IapCredential"
+}
+```
+
 ## Notes
 
 - Generated from the Discovery document(s) v1, v1beta, v1alpha of `websecurityscanner` (retrieved 2026-11-14); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.

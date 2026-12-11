@@ -303,6 +303,19 @@ Message types referenced by the methods listed under `references/rest/cloudcontr
 | `startTime` | string (google-datetime) | The starting time of the onboarding step. |
 | `step` | string enum | The onboarding step. Values: `STEP_UNSPECIFIED`, `EKM_PROVISIONED`, `SIGNED_ACCESS_APPROVAL_CONFIGURED`. |
 
+### Shape of `AccessApprovalRequest`
+
+Generated from the Discovery schema (not in the official docs); values show each field type:
+
+```json
+{
+  "name": "string",
+  "requestTime": "string (google-datetime)",
+  "requestedExpirationTime": "string (google-datetime)",
+  "requestedReason": "AccessReason"
+}
+```
+
 ## Notes
 
 - Generated from the Discovery document(s) v1 of `cloudcontrolspartner` (retrieved 2026-11-14); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.

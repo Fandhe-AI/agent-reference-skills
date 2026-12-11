@@ -1472,6 +1472,19 @@ Message types referenced by the methods listed under `references/rest/assuredwor
 | `details` | array<object> | A list of messages that carry the error details. There is a common set of message types for APIs to use. |
 | `message` | string | A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. |
 
+### Shape of `GoogleCloudAssuredworkloadsV1AcknowledgeViolationRequest`
+
+Generated from the Discovery schema (not in the official docs); values show each field type:
+
+```json
+{
+  "acknowledgeType": "string enum",
+  "comment": "string",
+  "nonCompliantOrgPolicy": "string",
+  "view": "string enum"
+}
+```
+
 ## Notes
 
 - Generated from the Discovery document(s) v1, v1beta1 of `assuredworkloads` (retrieved 2026-11-14); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
