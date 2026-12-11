@@ -239,7 +239,7 @@ Base URL: `https://managedidentities.googleapis.com`. Methods are listed by `id`
 - `GET https://managedidentities.googleapis.com/v1/{+name}`
 - Gets details of a single sqlIntegration.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`SqlIntegration` (v1, v1beta1)](../../rest-schemas/managedidentities/managedidentities.md#sqlintegration), [`SQLIntegration` (v1alpha1)](../../rest-schemas/managedidentities/managedidentities.md#sqlintegration)
+- Request: —; Response: [`SqlIntegration` (v1, v1beta1)](../../rest-schemas/managedidentities/managedidentities.md#sqlintegration-1), [`SQLIntegration` (v1alpha1)](../../rest-schemas/managedidentities/managedidentities.md#sqlintegration)
 
 ### `managedidentities.projects.locations.global.domains.sqlIntegrations.list`
 
@@ -247,7 +247,7 @@ Base URL: `https://managedidentities.googleapis.com`. Methods are listed by `id`
 - `GET https://managedidentities.googleapis.com/v1/{+parent}/sqlIntegrations`
 - Lists SqlIntegrations in a given domain.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`ListSqlIntegrationsResponse` (v1, v1beta1)](../../rest-schemas/managedidentities/managedidentities.md#listsqlintegrationsresponse), [`ListSQLIntegrationsResponse` (v1alpha1)](../../rest-schemas/managedidentities/managedidentities.md#listsqlintegrationsresponse)
+- Request: —; Response: [`ListSqlIntegrationsResponse` (v1, v1beta1)](../../rest-schemas/managedidentities/managedidentities.md#listsqlintegrationsresponse-1), [`ListSQLIntegrationsResponse` (v1alpha1)](../../rest-schemas/managedidentities/managedidentities.md#listsqlintegrationsresponse)
 
 ### `managedidentities.projects.locations.global.domains.testIamPermissions`
 
@@ -579,7 +579,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `parent` | path | string | yes | Required. The resource name of the SqlIntegrations using the form: `projects/{project_id}/locations/global/domains/*` |
 | `filter` | query | string | no | Optional. Filter specifying constraints of a list operation. For example, `SqlIntegration.name="sql"`. |
 | `orderBy` | query | string | no | Optional. Specifies the ordering of results following syntax at https://cloud.google.com/apis/design/design_patterns#sorting_order. |
-| `pageSize` | query | integer (int32) | no | Optional. The maximum number of items to return. If not specified, a default value of 1000 will be used by the service. Regardless of the page_size value, the response may include a partial list and a caller should only rely on response'ANIZATIONs next_page_token to determine if there are more instances left to be queried. In the REST JSON response the field is `nextPageToken` (`ListSqlIntegrationsResponse`). |
+| `pageSize` | query | integer (int32) | no | Optional. The maximum number of items to return. If not specified, a default value of 1000 will be used by the service. Regardless of the page_size value, the response may include a partial list and a caller should only rely on response's next_page_token to determine if there are more instances left to be queried. In the REST JSON response the field is `nextPageToken` (`ListSqlIntegrationsResponse`). |
 | `pageToken` | query | string | no | Optional. The next_page_token value returned from a previous List request, if any. In the REST JSON response the field is `nextPageToken` (`ListSqlIntegrationsResponse`); pass its value as `pageToken`. |
 
 ### `managedidentities.projects.locations.global.domains.testIamPermissions` parameters

@@ -47,7 +47,7 @@ Base URL: `https://policysimulator.googleapis.com`. Methods are listed by `id`; 
 
 - Versions: v1beta
 - `GET https://policysimulator.googleapis.com/v1beta/{+parent}/replays`
-- Lists each Replay in the parent `folders/{foldersId}/locations/{locationsId}`, folder, or organization. Each `Replay` is available for at least 7 days. (Corrected from the Discovery document; the original description is quoted in Notes.)
+- Lists each Replay in the parent `folders/{foldersId}/locations/{locationsId}`. Each `Replay` is available for at least 7 days. (Corrected from the Discovery document; the original description is quoted in Notes.)
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `GoogleCloudPolicysimulatorV1betaListReplaysResponse`
 
@@ -167,7 +167,7 @@ Base URL: `https://policysimulator.googleapis.com`. Methods are listed by `id`; 
 
 - Versions: v1beta
 - `GET https://policysimulator.googleapis.com/v1beta/{+parent}/replays`
-- Lists each Replay in the parent `organizations/{organizationsId}/locations/{locationsId}`, folder, or organization. Each `Replay` is available for at least 7 days. (Corrected from the Discovery document; the original description is quoted in Notes.)
+- Lists each Replay in the parent `organizations/{organizationsId}/locations/{locationsId}`. Each `Replay` is available for at least 7 days. (Corrected from the Discovery document; the original description is quoted in Notes.)
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `GoogleCloudPolicysimulatorV1betaListReplaysResponse`
 
@@ -231,7 +231,7 @@ Base URL: `https://policysimulator.googleapis.com`. Methods are listed by `id`; 
 
 - Versions: v1beta
 - `GET https://policysimulator.googleapis.com/v1beta/{+parent}/replays`
-- Lists each Replay in the parent `projects/{projectsId}/locations/{locationsId}`, folder, or organization. Each `Replay` is available for at least 7 days. (Corrected from the Discovery document; the original description is quoted in Notes.)
+- Lists each Replay in the parent `projects/{projectsId}/locations/{locationsId}`. Each `Replay` is available for at least 7 days. (Corrected from the Discovery document; the original description is quoted in Notes.)
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `GoogleCloudPolicysimulatorV1betaListReplaysResponse`
 
@@ -293,7 +293,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the Replay to retrieve, in the following format: `{projects\|folders\|organizations}/{resource-id}/locations/global/replays/{replay-id}`, where `{resource-id}` is the ID of the project, folder, or organization that owns the `Replay`. Example. Format for this method (from its `flatPath`): `folders/{foldersId}/locations/{locationsId}/replays/{replaysId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Required. The name of the Replay to retrieve, in the following format: `{projects\|folders\|organizations}/{resource-id}/locations/global/replays/{replay-id}`, where `{resource-id}` is the ID of the project, folder, or organization that owns the `Replay`. Format for this method (from its `flatPath`): `folders/{foldersId}/locations/{locationsId}/replays/{replaysId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `policysimulator.folders.locations.replays.list` parameters
 
@@ -323,7 +323,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The Replay whose results are listed, in the following format: `{projects\|folders\|organizations}/{resource-id}/locations/global/replays/{replay-id}` Example. Format for this method (from its `flatPath`): `folders/{foldersId}/locations/{locationsId}/replays/{replaysId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `parent` | path | string | yes | Required. The Replay whose results are listed, in the following format: `{projects\|folders\|organizations}/{resource-id}/locations/global/replays/{replay-id}` Format for this method (from its `flatPath`): `folders/{foldersId}/locations/{locationsId}/replays/{replaysId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `pageSize` | query | integer (int32) | no | The maximum number of ReplayResult objects to return. Defaults to 5000. The maximum value is 5000; values above 5000 are rounded down to 5000. |
 | `pageToken` | query | string | no | A page token, received from a previous Simulator.ListReplayResults call. Provide this token to retrieve the next page of results. When paginating, all other parameters provided to \[Simulator.ListReplayResults\[\] must match the call that provided the page token. In the REST JSON response the field is `nextPageToken` (`GoogleCloudPolicysimulatorV1ListReplayResultsResponse`); pass its value as `pageToken`. |
 
@@ -400,7 +400,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the Replay to retrieve, in the following format: `{projects\|folders\|organizations}/{resource-id}/locations/global/replays/{replay-id}`, where `{resource-id}` is the ID of the project, folder, or organization that owns the `Replay`. Example. Format for this method (from its `flatPath`): `organizations/{organizationsId}/locations/{locationsId}/replays/{replaysId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Required. The name of the Replay to retrieve, in the following format: `{projects\|folders\|organizations}/{resource-id}/locations/global/replays/{replay-id}`, where `{resource-id}` is the ID of the project, folder, or organization that owns the `Replay`. Format for this method (from its `flatPath`): `organizations/{organizationsId}/locations/{locationsId}/replays/{replaysId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `policysimulator.organizations.locations.replays.list` parameters
 
@@ -430,7 +430,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The Replay whose results are listed, in the following format: `{projects\|folders\|organizations}/{resource-id}/locations/global/replays/{replay-id}` Example. Format for this method (from its `flatPath`): `organizations/{organizationsId}/locations/{locationsId}/replays/{replaysId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `parent` | path | string | yes | Required. The Replay whose results are listed, in the following format: `{projects\|folders\|organizations}/{resource-id}/locations/global/replays/{replay-id}` Format for this method (from its `flatPath`): `organizations/{organizationsId}/locations/{locationsId}/replays/{replaysId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `pageSize` | query | integer (int32) | no | The maximum number of ReplayResult objects to return. Defaults to 5000. The maximum value is 5000; values above 5000 are rounded down to 5000. |
 | `pageToken` | query | string | no | A page token, received from a previous Simulator.ListReplayResults call. Provide this token to retrieve the next page of results. When paginating, all other parameters provided to \[Simulator.ListReplayResults\[\] must match the call that provided the page token. In the REST JSON response the field is `nextPageToken` (`GoogleCloudPolicysimulatorV1ListReplayResultsResponse`); pass its value as `pageToken`. |
 
