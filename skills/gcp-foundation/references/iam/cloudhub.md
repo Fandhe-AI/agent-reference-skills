@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/cloudhub
 
 ## Signature / Usage
 
-Predefined roles of `cloudhub` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it.
+Predefined roles of `cloudhub` (role ID, description, included permissions). The official page lists no permissions of the `cloudhub` namespace, so this page has no permissions table; the role below contains only permissions of other services.
 
 ### Roles
 
@@ -29,7 +29,7 @@ This page gives no grant command: choose the least-privileged role that covers t
 ## Notes
 
 - Roles and permissions of the `cloudhub` service from the IAM roles and permissions reference (retrieved 2026-11-14); role names, descriptions and permission lists are verbatim, regrouped per role. The `service.resource.*` group headings of the official page are omitted from the per-role lists and counts, because they are collapsible headings, not permissions.
-- The permissions table lists role IDs only (role names and links are on the official page) and gives service agent roles as a count; service agent roles must not be granted to principals other than service agents.
+- This service has no permissions table on the official page; service agent roles must not be granted to principals other than service agents.
 - Source: https://docs.cloud.google.com/iam/docs/roles-permissions/cloudhub (CC BY 4.0; https://developers.google.com/site-policies)
 
 ## Related
