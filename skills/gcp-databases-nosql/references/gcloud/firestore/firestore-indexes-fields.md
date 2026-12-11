@@ -236,16 +236,19 @@ NOTES
         $ gcloud beta firestore indexes fields list
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
+Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined and the corrections listed in Notes are applied.
 
 ```bash
 gcloud firestore indexes fields list \
     --database='(default)'
+
+gcloud firestore indexes fields list \
+    --format="table[box](name,indexConfig.indexes:format='table[title=INDEXES,box](fields.order.flatten(),fields.arrayConfig.flatten(),queryScope,state)')"
 ```
 
 ### gcloud firestore indexes fields update
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder, and adds `--database=DATABASE`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -270,7 +273,8 @@ EXAMPLES
 
         $ gcloud firestore indexes fields update timestamp \
             --collection-group=Events --disable-indexes \
-            --project=PROJECT_ID
+            --project=PROJECT_ID \
+            --database=DATABASE
 
         $ gcloud firestore indexes fields update timestamp \
             --database=(default) --collection-group=Events --disable-indexes \
@@ -283,7 +287,8 @@ EXAMPLES
         $ gcloud firestore indexes fields update timestamp \
             --collection-group=Events --index=order=ASCENDING \
             --index=order=DESCENDING \
-            --project=PROJECT_ID
+            --project=PROJECT_ID \
+            --database=DATABASE
 
     The following command clears the exemption on the timestamp field in the
     Events collection group, so that the field will return to inheriting its
@@ -291,7 +296,8 @@ EXAMPLES
 
         $ gcloud firestore indexes fields update timestamp \
             --collection-group=Events --clear-exemption \
-            --project=PROJECT_ID
+            --project=PROJECT_ID \
+            --database=DATABASE
 
 POSITIONAL ARGUMENTS
      Field resource - Field to update. The arguments in this group can be used
@@ -503,7 +509,7 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Examples that omit the `--database` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--database=DATABASE`.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.

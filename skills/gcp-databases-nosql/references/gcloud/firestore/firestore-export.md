@@ -133,13 +133,12 @@ gcloud firestore export gs://mybucket/my/path \
     --project=PROJECT_ID
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined and the corrections listed in Notes are applied.
+Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
 
 ```bash
 gcloud firestore export gs://mybucket/my/path \
     --collection-ids='specific collection group1','specific collection group2' \
-    --async \
-    --project=PROJECT_ID
+    --async
 ```
 
 ### gcloud beta firestore export

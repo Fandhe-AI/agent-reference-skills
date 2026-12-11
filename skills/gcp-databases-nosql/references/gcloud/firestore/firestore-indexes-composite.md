@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud firestore indexes composite create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, and adds `--database=DATABASE`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -41,7 +41,8 @@ EXAMPLES
             --collection-group=Events \
             --field-config=field-path=user-id,order=descending \
             --field-config=field-path=timestamp,order=descending \
-            --project=PROJECT_ID
+            --project=PROJECT_ID \
+            --database=DATABASE
 
         $ gcloud firestore indexes composite create --database=(default) \
             --collection-group=Events \
@@ -272,7 +273,7 @@ gcloud firestore indexes composite create \
 
 ### gcloud firestore indexes composite delete
 
-Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder, and adds `--database=DATABASE`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -290,7 +291,8 @@ EXAMPLES
     The following command deletes the composite index with ID 3421ef:
 
         $ gcloud firestore indexes composite delete 3421ef \
-            --project=PROJECT_ID
+            --project=PROJECT_ID \
+            --database=DATABASE
 
         $ gcloud firestore indexes composite delete 3421ef \
             --database=(default) \
@@ -364,7 +366,7 @@ gcloud firestore indexes composite delete 3421ef \
 
 ### gcloud firestore indexes composite describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, and adds `--database=DATABASE`, which the SYNOPSIS requires with the short ID, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -387,7 +389,8 @@ EXAMPLES
     The following command describes the composite index with ID 3421ef:
 
         $ gcloud firestore indexes composite describe 3421ef \
-            --project=PROJECT_ID
+            --project=PROJECT_ID \
+            --database=DATABASE
 
         $ gcloud firestore indexes composite describe 3421ef \
             --database=(default) \
@@ -697,10 +700,10 @@ SYNOPSIS
 | `gcloud firestore indexes composite create` | `--api-scope=API_SCOPE` | OPTIONAL FLAGS | Api scope the index applies to. Default: "any-api". |
 | `gcloud firestore indexes composite create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
 | `gcloud firestore indexes composite create` | `--density=DENSITY` | OPTIONAL FLAGS | Density of the index. |
-| `gcloud firestore indexes composite create` | `--multikey` | OPTIONAL FLAGS | Whether the index is multikey (applies only to an index with the 'mongodb-compatible-api' API scope). |
+| `gcloud firestore indexes composite create` | `--multikey` | OPTIONAL FLAGS | Optional. |
 | `gcloud firestore indexes composite create` | `--query-scope=QUERY_SCOPE` | OPTIONAL FLAGS | Query scope the index applies to. Default: "collection". |
-| `gcloud firestore indexes composite create` | `--search-index-options=[text-language=TEXT-LANGUAGE],[text-language-override-field-path=TEXT-LANGUAGE-OVERRIDE-FIELD-PATH]` | OPTIONAL FLAGS | Configuration options for search indexes. |
-| `gcloud firestore indexes composite create` | `--unique` | OPTIONAL FLAGS | Whether it is a unique index (all values for the indexed fields are unique across documents). |
+| `gcloud firestore indexes composite create` | `--search-index-options=[text-language=TEXT-LANGUAGE],[text-language-override-field-path=TEXT-LANGUAGE-OVERRIDE-FIELD-PATH]` | OPTIONAL FLAGS | Optional. |
+| `gcloud firestore indexes composite create` | `--unique` | OPTIONAL FLAGS | Optional. |
 | `gcloud firestore indexes composite delete` | `INDEX` | POSITIONAL ARGUMENTS | ID of the composite index or fully qualified identifier for the composite index. |
 | `gcloud firestore indexes composite delete` | `--database=DATABASE` | POSITIONAL ARGUMENTS | Database of the composite index. |
 | `gcloud firestore indexes composite describe` | `INDEX` | POSITIONAL ARGUMENTS | ID of the composite index or fully qualified identifier for the composite index. |
@@ -715,8 +718,8 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
-- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Examples that omit the `--database` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--database=DATABASE`.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it. Those that omit the `--database` that the SYNOPSIS requires with the short ID (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--database=DATABASE`.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the examples pass `--database=(default)` unquoted; in bash and sh the parentheses are shell syntax, so the command fails with a syntax error before gcloud runs. The runnable form quotes the value: `--database='(default)'`.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
