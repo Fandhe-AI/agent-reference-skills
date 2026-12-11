@@ -195,6 +195,8 @@ gcloud network-security mirroring-endpoint-groups create my-endpoint-group \
 
 ### gcloud network-security mirroring-endpoint-groups delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resource with a placeholder (`MIRRORING_ENDPOINT_GROUP_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud network-security mirroring-endpoint-groups delete - delete a
@@ -212,15 +214,15 @@ DESCRIPTION
     For more examples, refer to the EXAMPLES section below.
 
 EXAMPLES
-    To delete a mirroring endpoint group called my-endpoint-group, in project
-    ID my-project, run:        $ gcloud network-security mirroring-endpoint-groups delete \
-            my-endpoint-group --project=my-project --location=global
+    To delete a mirroring endpoint group called MIRRORING_ENDPOINT_GROUP_ID, in project
+    ID PROJECT_ID, run:        $ gcloud network-security mirroring-endpoint-groups delete \
+            MIRRORING_ENDPOINT_GROUP_ID --project=PROJECT_ID --location=global
 
     OR
 
         $ gcloud network-security mirroring-endpoint-groups delete \
-            projects/my-project/locations/global/mirroringEndpointGroups/\
-        my-endpoint-group
+            projects/PROJECT_ID/locations/global/mirroringEndpointGroups/\
+        MIRRORING_ENDPOINT_GROUP_ID
 
 POSITIONAL ARGUMENTS
      Mirroring endpoint group resource - Mirroring Endpoint Group. The
@@ -286,10 +288,12 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
 
 ```bash
-gcloud network-security mirroring-endpoint-groups delete projects/my-project/locations/global/mirroringEndpointGroups/my-endpoint-group
+gcloud network-security mirroring-endpoint-groups delete projects/PROJECT_ID/locations/global/mirroringEndpointGroups/MIRRORING_ENDPOINT_GROUP_ID
 ```
 
 ### gcloud network-security mirroring-endpoint-groups describe
+
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resource with a placeholder (`MIRRORING_ENDPOINT_GROUP_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -306,15 +310,15 @@ DESCRIPTION
     For more examples, refer to the EXAMPLES section below.
 
 EXAMPLES
-    To get a description of a mirroring endpoint group called my-endpoint-group
-    in project ID my-project, run:        $ gcloud network-security mirroring-endpoint-groups describe \
-            my-endpoint-group --project=my-project --location=global
+    To get a description of a mirroring endpoint group called MIRRORING_ENDPOINT_GROUP_ID
+    in project ID PROJECT_ID, run:        $ gcloud network-security mirroring-endpoint-groups describe \
+            MIRRORING_ENDPOINT_GROUP_ID --project=PROJECT_ID --location=global
 
     OR
 
         $ gcloud network-security mirroring-endpoint-groups describe \
-            projects/my-project/locations/global/mirroringEndpointGroups/\
-        my-endpoint-group
+            projects/PROJECT_ID/locations/global/mirroringEndpointGroups/\
+        MIRRORING_ENDPOINT_GROUP_ID
 
 POSITIONAL ARGUMENTS
      Mirroring endpoint group resource - Mirroring Endpoint Group. The
@@ -368,7 +372,7 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
 
 ```bash
-gcloud network-security mirroring-endpoint-groups describe projects/my-project/locations/global/mirroringEndpointGroups/my-endpoint-group
+gcloud network-security mirroring-endpoint-groups describe projects/PROJECT_ID/locations/global/mirroringEndpointGroups/MIRRORING_ENDPOINT_GROUP_ID
 ```
 
 ### gcloud network-security mirroring-endpoint-groups list
@@ -484,6 +488,8 @@ gcloud network-security mirroring-endpoint-groups list
 
 ### gcloud network-security mirroring-endpoint-groups update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resource with a placeholder (`MIRRORING_ENDPOINT_GROUP_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud network-security mirroring-endpoint-groups update - update a
@@ -506,25 +512,25 @@ EXAMPLES
     To update labels k1 and k2, run:
 
         $ gcloud network-security mirroring-endpoint-groups update \
-            my-endpoint-group --project=my-project \
+            MIRRORING_ENDPOINT_GROUP_ID --project=PROJECT_ID \
             --location=us-central1-a --update-labels=k1=v1,k2=v2
 
     To remove labels k3 and k4, run:
 
         $ gcloud network-security mirroring-endpoint-groups update \
-            my-endpoint-group --project=my-project \
+            MIRRORING_ENDPOINT_GROUP_ID --project=PROJECT_ID \
             --location=us-central1-a --remove-labels=k3,k4
 
     To clear all labels from the mirroring endpoint group, run:
 
         $ gcloud network-security mirroring-endpoint-groups update \
-            my-endpoint-group --project=my-project \
+            MIRRORING_ENDPOINT_GROUP_ID --project=PROJECT_ID \
             --location=us-central1-a --clear-labels
 
     To update description to 'new description', run:
 
         $ gcloud network-security mirroring-endpoint-groups update \
-            my-endpoint-group --project=my-project \
+            MIRRORING_ENDPOINT_GROUP_ID --project=PROJECT_ID \
             --location=us-central1-a --description='new description'
 
 POSITIONAL ARGUMENTS
@@ -624,23 +630,23 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud network-security mirroring-endpoint-groups update my-endpoint-group \
-    --project=my-project \
+gcloud network-security mirroring-endpoint-groups update MIRRORING_ENDPOINT_GROUP_ID \
+    --project=PROJECT_ID \
     --location=global \
     --update-labels=k1=v1,k2=v2
 
-gcloud network-security mirroring-endpoint-groups update my-endpoint-group \
-    --project=my-project \
+gcloud network-security mirroring-endpoint-groups update MIRRORING_ENDPOINT_GROUP_ID \
+    --project=PROJECT_ID \
     --location=global \
     --remove-labels=k3,k4
 
-gcloud network-security mirroring-endpoint-groups update my-endpoint-group \
-    --project=my-project \
+gcloud network-security mirroring-endpoint-groups update MIRRORING_ENDPOINT_GROUP_ID \
+    --project=PROJECT_ID \
     --location=global \
     --clear-labels
 
-gcloud network-security mirroring-endpoint-groups update my-endpoint-group \
-    --project=my-project \
+gcloud network-security mirroring-endpoint-groups update MIRRORING_ENDPOINT_GROUP_ID \
+    --project=PROJECT_ID \
     --location=global \
     --description='new description'
 ```
@@ -791,11 +797,12 @@ SYNOPSIS
 
 ## Notes
 
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`MIRRORING_ENDPOINT_GROUP_ID`), also in their descriptions.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `update` examples pass `--location=us-central1-a`, but the `create`, `describe` and `delete` examples on this page put `my-endpoint-group` in `--location=global` (`projects/my-project/locations/global/...EndpointGroups/my-endpoint-group`), so the `update` examples would not find the group those examples create; the runnable form uses `--location=global`.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the last `list` example passes `projects/my-project/locations/global/mirroringEndpointGroups` as a positional argument, but the `list` SYNOPSIS takes no positional arguments (gcloud 593.0.0: "unrecognized arguments: projects/my-project/locations/global/mirroringEndpointGroups"); the runnable form drops it (to give the project and location, use `--location=projects/my-project/locations/global` as in the previous example).
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/network-security/mirroring-endpoint-groups (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

@@ -204,7 +204,7 @@ gcloud network-security mirroring-endpoint-group-associations create projects/PR
 
 ### gcloud network-security mirroring-endpoint-group-associations delete
 
-Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resource with a placeholder (`MIRRORING_ENDPOINT_GROUP_ASSOCIATION_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -224,15 +224,15 @@ DESCRIPTION
     For more examples, refer to the EXAMPLES section below.
 
 EXAMPLES
-    To delete a mirroring endpoint group association called my-association, in
-    project ID my-project, run:
+    To delete a mirroring endpoint group association called MIRRORING_ENDPOINT_GROUP_ASSOCIATION_ID, in
+    project ID PROJECT_ID, run:
 
-    $ gcloud network-security mirroring-endpoint-group-associations \        delete my-association --project=PROJECT_ID --location=global
+    $ gcloud network-security mirroring-endpoint-group-associations \        delete MIRRORING_ENDPOINT_GROUP_ASSOCIATION_ID --project=PROJECT_ID --location=global
 
     OR
 
     $ gcloud network-security mirroring-endpoint-group-associations \        delete \
-        projects/PROJECT_ID/locations/global/mirroringEndpointGroupAssociations/my-association
+        projects/PROJECT_ID/locations/global/mirroringEndpointGroupAssociations/MIRRORING_ENDPOINT_GROUP_ASSOCIATION_ID
 
 POSITIONAL ARGUMENTS
      Mirroring endpoint group association resource - Mirroring Endpoint Group
@@ -517,7 +517,7 @@ gcloud network-security mirroring-endpoint-group-associations list \
 
 ### gcloud network-security mirroring-endpoint-group-associations update
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resource with a placeholder (`MIRRORING_ENDPOINT_GROUP_ASSOCIATION_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -540,17 +540,17 @@ DESCRIPTION
 EXAMPLES
     To update labels k1 and k2, run:
 
-    $ gcloud network-security mirroring-endpoint-group-associations \        update my-association --project=PROJECT_ID --location=global \
+    $ gcloud network-security mirroring-endpoint-group-associations \        update MIRRORING_ENDPOINT_GROUP_ASSOCIATION_ID --project=PROJECT_ID --location=global \
         --update-labels=k1=v1,k2=v2
 
     To remove labels k3 and k4, run:
 
-    $ gcloud network-security mirroring-endpoint-group-associations \        update my-association --project=PROJECT_ID --location=global \
+    $ gcloud network-security mirroring-endpoint-group-associations \        update MIRRORING_ENDPOINT_GROUP_ASSOCIATION_ID --project=PROJECT_ID --location=global \
         --remove-labels=k3,k4
 
     To clear all labels from the mirroring endpoint group association, run:
 
-    $ gcloud network-security mirroring-endpoint-group-associations \        update my-association --project=PROJECT_ID --location=global \
+    $ gcloud network-security mirroring-endpoint-group-associations \        update MIRRORING_ENDPOINT_GROUP_ASSOCIATION_ID --project=PROJECT_ID --location=global \
         --clear-labels
 
 POSITIONAL ARGUMENTS

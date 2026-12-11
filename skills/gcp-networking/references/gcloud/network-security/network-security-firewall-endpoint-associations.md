@@ -198,7 +198,7 @@ gcloud network-security firewall-endpoint-associations create \
 
 ### gcloud network-security firewall-endpoint-associations delete
 
-Adapted (not in the official docs): in this help text, the example sentences and commands are separated onto their own lines (the alternatives are separated by a line `OR`, and no prose stays on a command line); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resource with a placeholder (`FIREWALL_ENDPOINT_ASSOCIATION_ID`), also in its description; the example sentences and commands are separated onto their own lines (the alternatives are separated by a line `OR`, and no prose stays on a command line); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -222,12 +222,12 @@ EXAMPLES
     To unassociate a network from a firewall, run:
 
         $ gcloud network-security firewall-endpoint-associations delete \
-            my-assoc --zone=us-central1-a --project=my-project
+            FIREWALL_ENDPOINT_ASSOCIATION_ID --zone=us-central1-a --project=PROJECT_ID
 
     OR
 
         $ gcloud network-security firewall-endpoint-associations delete \
-            projects/my-project/locations/us-central1-a/firewallEndpointAssociations/my-association
+            projects/PROJECT_ID/locations/us-central1-a/firewallEndpointAssociations/FIREWALL_ENDPOINT_ASSOCIATION_ID
 
 POSITIONAL ARGUMENTS
      Firewall endpoint association resource - Firewall Plus. The arguments in
@@ -306,7 +306,7 @@ gcloud network-security firewall-endpoint-associations delete projects/PROJECT_I
 
 ### gcloud network-security firewall-endpoint-associations describe
 
-Adapted (not in the official docs): in this help text, the example sentences and commands are separated onto their own lines (the alternatives are separated by a line `OR`, and no prose stays on a command line); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resource with a placeholder (`FIREWALL_ENDPOINT_ASSOCIATION_ID`), also in its description; the example sentences and commands are separated onto their own lines (the alternatives are separated by a line `OR`, and no prose stays on a command line); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -325,15 +325,15 @@ DESCRIPTION
 
 EXAMPLES
     To get a description of a firewall endpoint association called
-    my-association, run:
+    FIREWALL_ENDPOINT_ASSOCIATION_ID, run:
 
         $ gcloud network-security firewall-endpoint-associations describe \
-            my-association --zone=us-central1-a --project=my-project
+            FIREWALL_ENDPOINT_ASSOCIATION_ID --zone=us-central1-a --project=PROJECT_ID
 
     OR
 
         $ gcloud network-security firewall-endpoint-associations describe \
-            projects/my-project/locations/us-central1-a/firewallEndpointAssociations/my-association
+            projects/PROJECT_ID/locations/us-central1-a/firewallEndpointAssociations/FIREWALL_ENDPOINT_ASSOCIATION_ID
 
 POSITIONAL ARGUMENTS
      Firewall endpoint association resource - Firewall Plus. The arguments in
@@ -492,6 +492,8 @@ NOTES
 
 ### gcloud network-security firewall-endpoint-associations update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resource with a placeholder (`FIREWALL_ENDPOINT_ASSOCIATION_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud network-security firewall-endpoint-associations update - update a
@@ -519,19 +521,19 @@ EXAMPLES
     To update labels k1 and k2, run:
 
         $ gcloud network-security firewall-endpoint-associations update \
-            my-assoc --zone=us-central1-a --project=my-proj \
+            FIREWALL_ENDPOINT_ASSOCIATION_ID --zone=us-central1-a --project=PROJECT_ID \
             --update-labels=k1=v1,k2=v2
 
     To remove labels k3 and k4, run:
 
         $ gcloud network-security firewall-endpoint-associations update \
-            my-assoc --zone=us-central1-a --project=my-proj \
+            FIREWALL_ENDPOINT_ASSOCIATION_ID --zone=us-central1-a --project=PROJECT_ID \
             --remove-labels=k3,k4
 
     To clear all labels from the firewall endpoint association, run:
 
         $ gcloud network-security firewall-endpoint-associations update \
-            my-assoc --zone=us-central1-a --project=my-proj --clear-labels
+            FIREWALL_ENDPOINT_ASSOCIATION_ID --zone=us-central1-a --project=PROJECT_ID --clear-labels
 
 POSITIONAL ARGUMENTS
      Firewall endpoint association resource - Firewall Plus. The arguments in

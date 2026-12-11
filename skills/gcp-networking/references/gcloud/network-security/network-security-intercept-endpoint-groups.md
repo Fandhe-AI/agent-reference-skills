@@ -215,7 +215,7 @@ DESCRIPTION
 
 EXAMPLES
     To delete a intercept endpoint group called INTERCEPT_ENDPOINT_GROUP_ID, in project
-    ID my-project, run:
+    ID PROJECT_ID, run:
 
         $ gcloud network-security intercept-endpoint-groups delete \
             INTERCEPT_ENDPOINT_GROUP_ID --project=PROJECT_ID --location=global
@@ -306,7 +306,7 @@ DESCRIPTION
 
 EXAMPLES
     To get a description of a intercept endpoint group called INTERCEPT_ENDPOINT_GROUP_ID
-    in project ID my-project, run:
+    in project ID PROJECT_ID, run:
 
         $ gcloud network-security intercept-endpoint-groups describe \
             INTERCEPT_ENDPOINT_GROUP_ID --project=PROJECT_ID --location=global

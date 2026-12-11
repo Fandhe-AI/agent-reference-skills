@@ -171,7 +171,7 @@ DESCRIPTION
 
 EXAMPLES
     To delete a mirroring deployment group called MIRRORING_DEPLOYMENT_GROUP_ID, in
-    project ID my-project, run:
+    project ID PROJECT_ID, run:
 
         $ gcloud network-security mirroring-deployment-groups delete \
             MIRRORING_DEPLOYMENT_GROUP_ID --project=PROJECT_ID --location=global
@@ -263,7 +263,7 @@ DESCRIPTION
 
 EXAMPLES
     To get a description of a mirroring deployment group called
-    MIRRORING_DEPLOYMENT_GROUP_ID in project ID my-project, run:
+    MIRRORING_DEPLOYMENT_GROUP_ID in project ID PROJECT_ID, run:
 
         $ gcloud network-security mirroring-deployment-groups describe \
             MIRRORING_DEPLOYMENT_GROUP_ID --project=PROJECT_ID --location=global

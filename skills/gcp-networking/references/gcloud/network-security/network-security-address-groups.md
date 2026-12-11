@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud network-security address-groups add-items
 
+Adapted (not in the official docs): in this help text, the `add-items` example names the existing resource with a placeholder (`ADDRESS_GROUP_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud network-security address-groups add-items - add items to an address
@@ -24,10 +26,10 @@ DESCRIPTION
     Add items to an existing address group.
 
 EXAMPLES
-    Add an item to an address group named my-address-group.
+    Add an item to an address group named ADDRESS_GROUP_ID.
 
         $ gcloud network-security address-groups add-items \
-            my-address-group --items=192.168.1.1
+            ADDRESS_GROUP_ID --items=192.168.1.1
 
 POSITIONAL ARGUMENTS
      Address group resource - Name of the address group to be updated. The
@@ -99,6 +101,8 @@ gcloud network-security address-groups add-items ADDRESS_GROUP_ID \
 
 ### gcloud network-security address-groups clone-items
 
+Adapted (not in the official docs): in this help text, the `clone-items` example names the existing resource with a placeholder (`ADDRESS_GROUP_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud network-security address-groups clone-items - clone items from
@@ -116,7 +120,7 @@ EXAMPLES
     Clone items from source address group named other-address-group.
 
         $ gcloud network-security address-groups clone-items \
-            my-address-group \
+            ADDRESS_GROUP_ID \
             --source=projects/other/locations/global/other-address-group
 
 POSITIONAL ARGUMENTS
@@ -299,6 +303,8 @@ gcloud network-security address-groups create my-address-group \
 
 ### gcloud network-security address-groups delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the existing resource with a placeholder (`ADDRESS_GROUP_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud network-security address-groups delete - delete address group
@@ -311,9 +317,9 @@ DESCRIPTION
     Delete the specified address group.
 
 EXAMPLES
-    To delete an address group called 'my-address-group', run:
+    To delete an address group called 'ADDRESS_GROUP_ID', run:
 
-        $ gcloud network-security address-groups delete my-address-group \
+        $ gcloud network-security address-groups delete ADDRESS_GROUP_ID \
             --location=global
 
 POSITIONAL ARGUMENTS
@@ -375,6 +381,8 @@ NOTES
 
 ### gcloud network-security address-groups describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the existing resource with a placeholder (`ADDRESS_GROUP_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud network-security address-groups describe - describe an address group
@@ -387,9 +395,9 @@ DESCRIPTION
     Show details of an address group.
 
 EXAMPLES
-    Show details about an address group named my-address-group.
+    Show details about an address group named ADDRESS_GROUP_ID.
 
-        $ gcloud network-security address-groups describe my-address-group
+        $ gcloud network-security address-groups describe ADDRESS_GROUP_ID
 
 POSITIONAL ARGUMENTS
      Address group resource - Name of the address group to be described. The
@@ -543,6 +551,8 @@ NOTES
 
 ### gcloud network-security address-groups list-references
 
+Adapted (not in the official docs): in this help text, the `list-references` example names the existing resource with a placeholder (`ADDRESS_GROUP_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud network-security address-groups list-references - lists References
@@ -558,10 +568,10 @@ DESCRIPTION
     Lists References of an Address Group.
 
 EXAMPLES
-    To list References of address group named my-address-group.
+    To list References of address group named ADDRESS_GROUP_ID.
 
         $ gcloud network-security address-groups list-references \
-            my-address-group
+            ADDRESS_GROUP_ID
 
 POSITIONAL ARGUMENTS
      Address group resource - address group group help. The arguments in this
@@ -645,6 +655,8 @@ NOTES
 
 ### gcloud network-security address-groups remove-items
 
+Adapted (not in the official docs): in this help text, the `remove-items` example names the existing resource with a placeholder (`ADDRESS_GROUP_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud network-security address-groups remove-items - remove items from an
@@ -659,10 +671,10 @@ DESCRIPTION
     Remove items from an existing address group.
 
 EXAMPLES
-    Remove an item from an address group named my-address-group.
+    Remove an item from an address group named ADDRESS_GROUP_ID.
 
         $ gcloud network-security address-groups remove-items \
-            my-address-group --items=192.168.1.1
+            ADDRESS_GROUP_ID --items=192.168.1.1
 
 POSITIONAL ARGUMENTS
      Address group resource - Name of the address group to be updated. The
@@ -734,7 +746,7 @@ gcloud network-security address-groups remove-items ADDRESS_GROUP_ID \
 
 ### gcloud network-security address-groups update
 
-Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires (`ADDRESS_GROUP_ID --location=LOCATION`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the existing resource with a placeholder (`ADDRESS_GROUP_ID`), also in its description; the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires (`ADDRESS_GROUP_ID --location=LOCATION`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -751,9 +763,9 @@ DESCRIPTION
     Update the details of an address group.
 
 EXAMPLES
-    Update description of an address group named my-address-group.
+    Update description of an address group named ADDRESS_GROUP_ID.
 
-        $ gcloud network-security address-groups update my-address-group \
+        $ gcloud network-security address-groups update ADDRESS_GROUP_ID \
             --description="New description"
 
 POSITIONAL ARGUMENTS

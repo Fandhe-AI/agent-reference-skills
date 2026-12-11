@@ -172,7 +172,7 @@ DESCRIPTION
 
 EXAMPLES
     To delete an intercept deployment group called INTERCEPT_DEPLOYMENT_GROUP_ID, in
-    project ID my-project, run:
+    project ID PROJECT_ID, run:
 
         $ gcloud network-security intercept-deployment-groups delete \
             INTERCEPT_DEPLOYMENT_GROUP_ID --project=PROJECT_ID --location=global
@@ -264,7 +264,7 @@ DESCRIPTION
 
 EXAMPLES
     To get a description of an intercept deployment group called
-    INTERCEPT_DEPLOYMENT_GROUP_ID in project ID my-project, run:
+    INTERCEPT_DEPLOYMENT_GROUP_ID in project ID PROJECT_ID, run:
 
         $ gcloud network-security intercept-deployment-groups describe \
             INTERCEPT_DEPLOYMENT_GROUP_ID --project=PROJECT_ID --location=global

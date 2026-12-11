@@ -236,6 +236,8 @@ gcloud network-security intercept-deployments create projects/PROJECT_ID/locatio
 
 ### gcloud network-security intercept-deployments delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resource with a placeholder (`INTERCEPT_DEPLOYMENT_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud network-security intercept-deployments delete - delete an Intercept
@@ -253,11 +255,11 @@ DESCRIPTION
     For more examples, refer to the EXAMPLES section below.
 
 EXAMPLES
-    To delete an intercept deployment called my-deployment in location
+    To delete an intercept deployment called INTERCEPT_DEPLOYMENT_ID in location
     us-central1, run:
 
         $ gcloud network-security intercept-deployments delete \
-            my-deployment --location=us-central1-a --project=my-project
+            INTERCEPT_DEPLOYMENT_ID --location=us-central1-a --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Intercept deployment resource - Intercept Deployment. The arguments in
@@ -321,7 +323,7 @@ NOTES
 
 ### gcloud network-security intercept-deployments describe
 
-Adapted (not in the official docs): in this help text, example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resource with a placeholder (`INTERCEPT_DEPLOYMENT_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -338,16 +340,16 @@ DESCRIPTION
     For more examples, refer to the EXAMPLES section below.
 
 EXAMPLES
-    To get a description of an intercept deployment called my-deployment in
+    To get a description of an intercept deployment called INTERCEPT_DEPLOYMENT_ID in
     zone us-central1-a, run:
 
         $ gcloud network-security intercept-deployments describe \
-            my-deployment --location=us-central1-a --project=my-project
+            INTERCEPT_DEPLOYMENT_ID --location=us-central1-a --project=PROJECT_ID
 
     OR
 
         $ gcloud network-security intercept-deployments describe \
-            projects/my-project/locations/us-central1-a/interceptDeployments/my-deployment
+            projects/PROJECT_ID/locations/us-central1-a/interceptDeployments/INTERCEPT_DEPLOYMENT_ID
 
 POSITIONAL ARGUMENTS
      Intercept deployment resource - Intercept Deployment. The arguments in
@@ -496,7 +498,7 @@ NOTES
 
 ### gcloud network-security intercept-deployments update
 
-Adapted (not in the official docs): in this help text, the `--clear-labels` example in the flag descriptions that `gcloud help` writes on one line with the command adds the arguments that the SYNOPSIS requires (`INTERCEPT_DEPLOYMENT_ID --location=LOCATION`); the other `--clear-labels` example is left verbatim (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resource with a placeholder (`INTERCEPT_DEPLOYMENT_ID`), also in its description; the `--clear-labels` example in the flag descriptions that `gcloud help` writes on one line with the command adds the arguments that the SYNOPSIS requires (`INTERCEPT_DEPLOYMENT_ID --location=LOCATION`); the other `--clear-labels` example is left verbatim (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -520,25 +522,25 @@ EXAMPLES
     To update labels k1 and k2, run:
 
         $ gcloud network-security intercept-deployments update \
-            my-deployment --project=my-project --location=us-central1-a \
+            INTERCEPT_DEPLOYMENT_ID --project=PROJECT_ID --location=us-central1-a \
             --update-labels=k1=v1,k2=v2
 
     To remove labels k3 and k4, run:
 
         $ gcloud network-security intercept-deployments update \
-            my-deployment --project=my-project --location=us-central1-a \
+            INTERCEPT_DEPLOYMENT_ID --project=PROJECT_ID --location=us-central1-a \
             --remove-labels=k3,k4
 
     To clear all labels from the intercept deployment, run:
 
         $ gcloud network-security intercept-deployments update \
-            my-deploymen --project=my-project --location=us-central1-a \
+            INTERCEPT_DEPLOYMENT_ID --project=PROJECT_ID --location=us-central1-a \
             --clear-labels
 
     To update description to 'new description', run:
 
         $ gcloud network-security intercept-deployments update \
-            my-deploymen --project=my-project --location=us-central1-a \
+            INTERCEPT_DEPLOYMENT_ID --project=PROJECT_ID --location=us-central1-a \
             --description="new description"
 
 POSITIONAL ARGUMENTS
@@ -815,7 +817,7 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`FORWARDING_RULE_ID`, `INTERCEPT_DEPLOYMENT_GROUP_ID`), also in their descriptions.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`INTERCEPT_DEPLOYMENT_ID`, `FORWARDING_RULE_ID`, `INTERCEPT_DEPLOYMENT_GROUP_ID`), also in their descriptions.
 - Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud network-security intercept-deployments update` (added: `INTERCEPT_DEPLOYMENT_ID --location=LOCATION`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); this page adds them to the examples that `gcloud help` writes on one line with the command, as the SYNOPSIS placeholders. Replace them with your values. The other `--clear-labels` examples (one in `gcloud network-security intercept-deployments update`) are left verbatim and also omit them; add the same arguments when you run one.
 - Corrected from the official docs: the help puts the `gcloud network-security intercept-deployments create` example on the same line as the sentence before it ("... run:        $ gcloud network-security intercept-deployments create ..."); this page starts the example on its own line, so that it is shown and adapted as the other examples are (Adapted).
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
