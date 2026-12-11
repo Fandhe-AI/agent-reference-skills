@@ -138,7 +138,7 @@ gcloud alpha edge-cloud networking subnets create my-subnet \
     --zone=us-central1-edge-den1 \
     --ipv4-range=192.168.1.1/24,172.10.10.1/24 \
     --ipv6-range=2001:db8::1/64,4001:230::1/64 \
-    --vlan-id=100 \
+    --vlan-id=VLAN_ID \
     --bonding-type=bonded \
     --project=PROJECT_ID
 ```
