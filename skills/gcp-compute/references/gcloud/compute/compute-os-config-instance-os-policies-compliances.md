@@ -24,7 +24,8 @@ EXAMPLES
     To report the compliance state of an instance my-instance that has the
     instance ID 5678 in the current project and location us-central1-a, run:
 
-    $ gcloud alpha compute os-config instance-os-policies-compliances \        describe 5678 --location=us-central1-a
+    $ gcloud alpha compute os-config instance-os-policies-compliances \
+        describe 5678 --location=us-central1-a
 ```
 
 ### gcloud alpha compute os-config instance-os-policies-compliances list
