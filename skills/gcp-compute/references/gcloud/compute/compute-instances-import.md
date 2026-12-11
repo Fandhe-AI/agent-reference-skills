@@ -486,8 +486,50 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute instances import` | `INSTANCE_NAME` | POSITIONAL ARGUMENTS | Name of the instance to import. |
+| `gcloud compute instances import` | `--source-uri=SOURCE_URI` | REQUIRED FLAGS | Cloud Storage path to one of: OVF descriptor OVA file Directory with OVF package. |
+| `gcloud compute instances import` | `--no-address` | OPTIONAL FLAGS | If provided, the instances are not assigned external IP addresses. |
+| `gcloud compute instances import` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud compute instances import` | `--byol` | OPTIONAL FLAGS | Specifies that you want to import an image with an existing license. |
+| `gcloud compute instances import` | `--can-ip-forward` | OPTIONAL FLAGS | If provided, allows the instances to send and receive packets with non-matching destination or source IP addresses. |
+| `gcloud compute instances import` | `--cloudbuild-service-account=CLOUDBUILD_SERVICE_ACCOUNT` | OPTIONAL FLAGS | Image import and export tools use Cloud Build to import and export images to and from your project. |
+| `gcloud compute instances import` | `--compute-service-account=COMPUTE_SERVICE_ACCOUNT` | OPTIONAL FLAGS | A temporary virtual machine instance is created in your project during instance import. |
+| `gcloud compute instances import` | `--deletion-protection` | OPTIONAL FLAGS | Enables deletion protection for the instance. |
+| `gcloud compute instances import` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Specifies a textual description of the VM instances. |
+| `gcloud compute instances import` | `--guest-environment` | OPTIONAL FLAGS | The guest environment will be installed on the instance. |
+| `gcloud compute instances import` | `--guest-os-features=[GUEST_OS_FEATURE,...]` | OPTIONAL FLAGS | Enables one or more features for VM instances that use the image for their boot disks. |
+| `gcloud compute instances import` | `--hostname=HOSTNAME` | OPTIONAL FLAGS | Specify the hostname of the VM instance to be imported. |
+| `gcloud compute instances import` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud compute instances import` | `--log-location=LOG_LOCATION` | OPTIONAL FLAGS | Directory in Cloud Storage to hold build logs. |
+| `gcloud compute instances import` | `--machine-type=MACHINE_TYPE` | OPTIONAL FLAGS | Specifies the machine type used for the instances. |
+| `gcloud compute instances import` | `--network=NETWORK` | OPTIONAL FLAGS | Specifies the network that the VM instances are a part of. |
+| `gcloud compute instances import` | `--network-tier=NETWORK_TIER` | OPTIONAL FLAGS | Specifies the network tier that will be used to configure the instance. |
+| `gcloud compute instances import` | `--os=OS` | OPTIONAL FLAGS | Specifies the OS of the image being imported. |
+| `gcloud compute instances import` | `--private-network-ip=PRIVATE_NETWORK_IP` | OPTIONAL FLAGS | Specifies the internal IPv4 address to assign to the instance. |
+| `gcloud compute instances import` | `--restart-on-failure` | OPTIONAL FLAGS | The instances will be restarted if they are terminated by Compute Engine. |
+| `gcloud compute instances import` | `--subnet=SUBNET` | OPTIONAL FLAGS | Specifies the subnet that the VM instances are a part of. |
+| `gcloud compute instances import` | `--tags=TAG,[TAG,...]` | OPTIONAL FLAGS | Specifies a list of tags to apply to the instance. |
+| `gcloud compute instances import` | `--timeout=TIMEOUT` | OPTIONAL FLAGS | Maximum time an import can last before it fails as "TIMEOUT". Default: "2h". |
+| `gcloud compute instances import` | `--zone=ZONE` | OPTIONAL FLAGS | Zone of the instance to import. |
+| `gcloud compute instances import` | `--custom-cpu=CUSTOM_CPU` | OPTIONAL FLAGS | A whole number value specifying the number of cores that are needed in the custom machine type. |
+| `gcloud compute instances import` | `--custom-memory=CUSTOM_MEMORY` | OPTIONAL FLAGS | A whole number value indicating how much memory is desired in the custom machine type. |
+| `gcloud compute instances import` | `--custom-extensions` | OPTIONAL FLAGS | Use the extended custom machine type. |
+| `gcloud compute instances import` | `--custom-vm-type=CUSTOM_VM_TYPE` | OPTIONAL FLAGS | Specifies a custom machine type. |
+| `gcloud compute instances import` | `--node=NODE` | OPTIONAL FLAGS | The name of the node to schedule this instance on. |
+| `gcloud compute instances import` | `--node-affinity-file=PATH_TO_FILE` | OPTIONAL FLAGS | The JSON/YAML file containing the configuration of desired nodes onto which this instance could be scheduled. |
+| `gcloud compute instances import` | `--node-group=NODE_GROUP` | OPTIONAL FLAGS | The name of the node group to schedule this instance on. |
+| `gcloud compute instances import` | `--scopes=[SCOPE,...]` | OPTIONAL FLAGS | If not provided, the instance will be assigned the default scopes, described below. |
+| `gcloud compute instances import` | `--no-scopes` | OPTIONAL FLAGS | Import instance without scopes |
+| `gcloud compute instances import` | `--service-account=SERVICE_ACCOUNT` | OPTIONAL FLAGS | A service account is an identity attached to the instance. |
+| `gcloud compute instances import` | `--no-service-account` | OPTIONAL FLAGS | Import instance without service account |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `import` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute instances import --scopes`: "DEPRECATION WARNING: https://www.googleapis.com/auth/sqlservice account scope and sql alias do not provide SQL instance management capabilities and have been deprecated. Please, use https://www.googleapis.com/auth/sqlservice.admin or sql-admin to manage your Google SQL Service instances.".
 - Corrected from the official docs (the help text above is verbatim): the `--cloudbuild-service-account` description says "You must specify the --logs-location flag when you set a user-managed service account", but this command has no `--logs-location` flag; the flag in the SYNOPSIS and FLAGS is `--log-location`.
