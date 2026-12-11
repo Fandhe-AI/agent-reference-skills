@@ -592,7 +592,7 @@ SYNOPSIS
 | --- | --- | --- | --- |
 | `gcloud monitoring snoozes cancel` | `SNOOZE` | POSITIONAL ARGUMENTS | ID of the Snooze or fully qualified identifier for the Snooze. |
 | `gcloud monitoring snoozes create` | `--snooze-from-file=PATH_TO_FILE` | FLAGS | The path to a JSON or YAML file containing the snooze. |
-| `gcloud monitoring snoozes create` | `--criteria-filter=CRITERIA_FILTER` | FLAGS | Optional. |
+| `gcloud monitoring snoozes create` | `--criteria-filter=CRITERIA_FILTER` | FLAGS | Optional. When you define a Snooze, you can also define a filter for that snooze. |
 | `gcloud monitoring snoozes create` | `--criteria-policies=CRITERIA_POLICIES,[...]` | FLAGS | The policies that the Snooze applies to. |
 | `gcloud monitoring snoozes create` | `--display-name=DISPLAY_NAME` | FLAGS | The display name for the Snooze. |
 | `gcloud monitoring snoozes create` | `--end-time=END_TIME` | FLAGS | The end time for the Snooze. |
