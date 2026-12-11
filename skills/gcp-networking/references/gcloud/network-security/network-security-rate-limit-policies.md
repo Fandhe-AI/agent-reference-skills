@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud beta network-security rate-limit-policies delete
 
-Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resource with a placeholder (`RATE_LIMIT_POLICY_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -23,17 +23,17 @@ SYNOPSIS
         [--request-id=REQUEST_ID] [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To delete RateLimitPolicy resource my-rate-limit-policy in location global,
+    To delete RateLimitPolicy resource RATE_LIMIT_POLICY_ID in location global,
     run:
 
         $ gcloud beta network-security rate-limit-policies delete \
-            --location=global my-rate-limit-policy \
+            --location=global RATE_LIMIT_POLICY_ID \
             --project=PROJECT_ID
 ```
 
 ### gcloud beta network-security rate-limit-policies describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resource with a placeholder (`RATE_LIMIT_POLICY_ID`), also in its description, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -45,10 +45,10 @@ SYNOPSIS
         (RATE_LIMIT_POLICY : --location=LOCATION) [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To get details of RateLimitPolicy resource my-rate-limit-policy, run:
+    To get details of RateLimitPolicy resource RATE_LIMIT_POLICY_ID, run:
 
         $ gcloud beta network-security rate-limit-policies describe \
-            --location=global my-rate-limit-policy \
+            --location=global RATE_LIMIT_POLICY_ID \
             --project=PROJECT_ID
 ```
 
