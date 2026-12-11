@@ -1502,7 +1502,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Identifier. Represents the resource name of the Memory. Format for this method (from its `flatPath`): `memoryBanks/{memoryBanksId}/memories/{memoriesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
-| `updateMask` | query | string (google-fieldmask) | no | Optional. Mask specifying which fields to update. The following fields are immutable: \* `scope` \* `memory_type`. In the REST URL, send each path in lowerCamelCase: `memoryType` (see Notes). |
+| `updateMask` | query | string (google-fieldmask) | no | Optional. Mask specifying which fields to update. The following fields are immutable: \* `scope` \* `memory_type`. These fields cannot be updated, so do not include them in the mask. In the REST URL, write field paths in lowerCamelCase (see Notes). |
 
 ### `aiplatform.memoryBanks.memories.purge` parameters
 
