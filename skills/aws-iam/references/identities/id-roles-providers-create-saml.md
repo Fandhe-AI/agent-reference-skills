@@ -100,7 +100,7 @@ You can use the AWS Management Console to create, update, and delete IAM SAML id
 
 ### Manage SAML encryption keys
 
-You can configure IAM SAML providers to receive encrypted assertions in the SAML response from your external IdP. Users can assume a role in AWS with encrypted SAML assertions by calling `[sts:AssumeRoleWithSAML](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithSAML.html)`.
+You can configure IAM SAML providers to receive encrypted assertions in the SAML response from your external IdP. Users can assume a role in AWS with encrypted SAML assertions by calling [`sts:AssumeRoleWithSAML`](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithSAML.html).
 
 SAML encryption ensures that assertions are secure when passed through intermediaries or third parties. In addition, this feature helps you meet FedRAMP or any internal compliance policy requirements that mandate SAML assertions to be encrypted.
 
@@ -219,6 +219,7 @@ Adapted (not in the official docs): `ForAllValues:StringLike` evaluates to true 
 - Adapted from the official docs: the SAML example policy adds a `Null` condition requiring `saml:edupersonaffiliation` to be present, because `ForAllValues:StringLike` evaluates to true when the attribute key is absent.
 - Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the page covers creating a SAML identity provider, and the borrowed fence is a role trust policy that names the `saml-provider` ARN as the federated principal.
 - Caution: the procedures for deleting an IAM SAML identity provider (console, `aws iam delete-saml-provider`, `DeleteSAMLProvider`) and for removing an expired SAML encryption key remove existing federation configuration. Run them only against the provider or key you intend to remove.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

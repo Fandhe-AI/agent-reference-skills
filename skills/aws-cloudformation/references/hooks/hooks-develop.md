@@ -22,7 +22,7 @@ There are three major steps in developing a custom Hook:
 
 1. **Register**
 
-   To register a Hook, submit your Hook to be registered either as a private or a public third-party extension. Register your Hook with the `[submit](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-cli-submit.html)` operation. For more information, see [Registering a custom Hook with CloudFormation](https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/registering-hooks.html).
+   To register a Hook, submit your Hook to be registered either as a private or a public third-party extension. Register your Hook with the [`submit`](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-cli-submit.html) operation. For more information, see [Registering a custom Hook with CloudFormation](https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/registering-hooks.html).
 
    The following tasks are associated with registering your Hook:
 
@@ -44,6 +44,7 @@ cfn init
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hooks-develop.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hooks-develop.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hooks-init.html (retrieved 2026-12-02): the cfn init command that starts a custom Hooks project.
 - Omitted: the Topics link list (page navigation).
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

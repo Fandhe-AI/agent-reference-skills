@@ -565,7 +565,7 @@ Resource type registration is an asynchronous operation. You can use the supplie
 
 > [!NOTE]
 > If you update your resource type, you can submit a new version of that resource type. Every time you submit your resource type, CloudFormation generates a new version of that resource type.  
-> To set the default version of a resource type, use `[set-type-default-version](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/set-type-default-version.html)`. For example:
+> To set the default version of a resource type, use [`set-type-default-version`](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/set-type-default-version.html). For example:
 
 ```sh
 $ aws cloudformation set-type-default-version \
@@ -573,7 +573,7 @@ $ aws cloudformation set-type-default-version \
   --type-name "Example::Testing::WordPress" \
   --version-id "00000002"
 ```
-To retrieve information about the versions of a resource type, use `[list-type-versions](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/list-type-versions.html)`. For example:
+To retrieve information about the versions of a resource type, use [`list-type-versions`](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/list-type-versions.html). For example:
 
 ```sh
 $ aws cloudformation list-type-versions \
@@ -646,6 +646,7 @@ $ aws cloudformation delete-stack \
 - The `delete-stack` example deletes the stack and the resources that it created (subject to each resource deletion policy); confirm the stack name first and enable termination protection where appropriate.
 - Corrected from the official docs: the source says "Currently, the only language plugin available is for Java"; https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/what-is-cloudformation-cli.html (retrieved 2026-12-02) shows "Currently, plugins are available for the following languages:" Go, Java, Python, and TypeScript. The wizard output "One language plugin found, defaulting to java" means that only the Java plugin is installed in this environment.
 - Corrected from the official docs: the source `SubnetId` pattern `^(subnet-[a-f0-9]{13})|(subnet-[a-f0-9]{8})\\Z` specifies 13 hex digits and the alternation is not anchored as a whole. EC2 subnet IDs use 8 or 17 hex digits, so the pattern is `^(subnet-[a-f0-9]{8}|subnet-[a-f0-9]{17})\\Z`, which anchors both alternatives.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

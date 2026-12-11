@@ -50,9 +50,9 @@ When you provide a full object checksum during a multipart upload, the AWS SDK p
 
 **Sample multipart upload calls**  
  For this example, assume that you're generating a multipart upload for a 100 GB file. In this case, you would have the following API calls for the entire process. There would be a total of 1,002 API calls. 
-- A `[CreateMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html)` call to start the process.
-- 1,000 individual `[UploadPart](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html)` calls, each uploading a part of 100 MB, for a total size of 100 GB.
-- A `[CompleteMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html)` call to complete the process.
+- A [`CreateMultipartUpload`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html) call to start the process.
+- 1,000 individual [`UploadPart`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html) calls, each uploading a part of 100 MB, for a total size of 100 GB.
+- A [`CompleteMultipartUpload`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html) call to complete the process.
 
 **Multipart upload listings**  
 You can list the parts of a specific multipart upload or all in-progress multipart uploads. The list parts operation returns the parts information that you uploaded for a specific multipart upload. For each list parts request, Amazon S3 returns the parts information for the specified multipart upload, up to a maximum of 1,000 parts. If there are more than 1,000 parts in the multipart upload, you must send a series of list part requests to retrieve all of the parts. Note that the returned list of parts doesn't include parts that haven't finished uploading. Using the *list multipart uploads* operation, you can obtain a list of multipart uploads that are in progress.
@@ -205,6 +205,7 @@ The following table provides multipart upload core specifications. These include
 - Source inconsistency: the merged limits table lists "Maximum object size" as 48.8 TiB; https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html (retrieved 2026-12-02) states "up to 50 TB in size", and https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingObjects.html (retrieved 2026-12-02) states "the actual maximum object size is 53.7 TB (48.8 TiB)".
 - Corrected from the official docs: the source suggests `PutObject` for retrieving the checksum of the entire object, but `PutObject` is a write API; use `GetObject` or `HeadObject` with `ChecksumMode` enabled (see https://docs.aws.amazon.com/AmazonS3/latest/API/API_HeadObject.html, retrieved 2026-12-06). The source table also lists `x-amz-checksum-algorithm` as an optional `CompleteMultipartUpload` header; that header is not an input of `CompleteMultipartUpload` (https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html, retrieved 2026-12-06), so it is removed here. Specify the checksum algorithm in `CreateMultipartUpload`.
 - Corrected from the official docs: the source says "All part-level checksums need to be included in the `CompleteMultiPartUpload` request."; the same page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html, retrieved 2026-12-02) names the operation `CompleteMultipartUpload` in its list of multipart upload calls (https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html).
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

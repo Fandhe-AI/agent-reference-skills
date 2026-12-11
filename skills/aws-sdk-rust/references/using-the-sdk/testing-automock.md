@@ -6,11 +6,11 @@ source: https://docs.aws.amazon.com/sdk-for-rust/latest/dg/testing-automock.html
 
 ## Signature / Usage
 
-The AWS SDK for Rust provides multiple approaches for testing your code that interacts with AWS services. You can automatically generate the majority of the mock implementations that your tests need by using the popular `[automock](https://docs.rs/mockall/latest/mockall/attr.automock.html)` from the `[mockall](https://docs.rs/mockall/latest/mockall)` crate .
+The AWS SDK for Rust provides multiple approaches for testing your code that interacts with AWS services. You can automatically generate the majority of the mock implementations that your tests need by using the popular [`automock`](https://docs.rs/mockall/latest/mockall/attr.automock.html) from the [`mockall`](https://docs.rs/mockall/latest/mockall) crate .
 
 This example tests a custom method called `determine_prefix_file_size()`. This method calls a custom `list_objects()` wrapper method that calls Amazon S3. By mocking `list_objects()`, the `determine_prefix_file_size()` method can be tested without actually contacting Amazon S3.
 
-1. In a command prompt for your project directory, add the `[mockall](https://docs.rs/mockall/latest/mockall)` crate as a dependency:
+1. In a command prompt for your project directory, add the [`mockall`](https://docs.rs/mockall/latest/mockall) crate as a dependency:
 
    ```sh
    $ cargo add --dev mockall
@@ -216,6 +216,7 @@ While there are many ways you can implement unit testing in your AWS SDK for Rus
 - Adapted from the official docs: `use mockall::automock;` carries `#[cfg(test)]` so normal (non-test) builds do not require the `mockall` dev-dependency.
 - Source: https://docs.aws.amazon.com/sdk-for-rust/latest/dg/testing-automock.html (Markdown twin https://docs.aws.amazon.com/sdk-for-rust/latest/dg/testing-automock.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10)
 - Source: https://docs.aws.amazon.com/sdk-for-rust/latest/dg/testing.html (Markdown twin https://docs.aws.amazon.com/sdk-for-rust/latest/dg/testing.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10): merged as "Adding unit testing to your AWS SDK for Rust application" (decision 2026-12-02).
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 
