@@ -1,12 +1,15 @@
 ---
-source: https://iam.googleapis.com/$discovery/rest?version=v2
+source:
+  - https://iam.googleapis.com/$discovery/rest?version=v2
+  - https://iam.googleapis.com/$discovery/rest?version=v1
+  - https://iam.googleapis.com/$discovery/rest?version=v2beta
 ---
 
 # Identity and Access Management (IAM) API REST API (iam) (part 1/2)
 
 ## Signature / Usage
 
-Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v2).
+Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v2). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `iam.iamPolicies.lintPolicy`
 
@@ -32,11 +35,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `WorkforcePool`; Response: `Operation`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `location` | path | string | yes | Optional. The location of the pool to create. Format: `locations/{location}`. |
-| `workforcePoolId` | query | string | no | Optional. The ID to use for the pool, which becomes the final component of the resource name. The IDs must be a globally unique string of 6 to 63 lowercase letters, digits, or hyphens. It must start with a letter, and cannot have a trailing hyphen. The prefix `gcp-` is reserved for use by Google, and may not be specified. |
-
 ### `iam.locations.workforcePools.delete`
 
 - Versions: v1
@@ -44,10 +42,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Deletes a WorkforcePool. You cannot use a deleted WorkforcePool to exchange external credentials for Google Cloud credentials. However, deletion does not revoke credentials that have already been issued. Credentials issued for a deleted pool do not grant access to resources. If the pool is undeleted, and the credentials are not expired, they grant access again. You can undelete a pool for 30 days. After 30 days, deletion is permanent. You cannot update deleted pools. However, you can view and list them.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Operation`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the pool to delete. Format: `locations/{location}/workforcePools/{workforce_pool_id}` |
 
 ### `iam.locations.workforcePools.get`
 
@@ -57,10 +51,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `WorkforcePool`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the pool to retrieve. Format: `locations/{location}/workforcePools/{workforce_pool_id}` |
-
 ### `iam.locations.workforcePools.getIamPolicy`
 
 - Versions: v1
@@ -68,10 +58,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Gets IAM policies on a WorkforcePool.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `GetIamPolicyRequest`; Response: `Policy`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `resource` | path | string | yes | REQUIRED: The resource for which the policy is being requested. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. |
 
 ### `iam.locations.workforcePools.list`
 
@@ -81,14 +67,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListWorkforcePoolsResponse`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `location` | path | string | yes | The location of the pool. Format: `locations/{location}`. |
-| `pageSize` | query | integer (int32) | no | The maximum number of pools to return. The default value is 50. The maximum value is 100. |
-| `pageToken` | query | string | no | A page token, received from a previous `ListWorkforcePools` call. Provide this to retrieve the subsequent page. |
-| `parent` | query | string | yes | Required. The parent resource to list pools for. Format: `organizations/{org-id}`. |
-| `showDeleted` | query | boolean | no | Whether to return soft-deleted pools. |
-
 ### `iam.locations.workforcePools.operations.get`
 
 - Versions: v1
@@ -96,10 +74,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Operation`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | The name of the operation resource. |
 
 ### `iam.locations.workforcePools.patch`
 
@@ -109,11 +83,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `WorkforcePool`; Response: `Operation`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Identifier. The resource name of the pool. Format: `locations/{location}/workforcePools/{workforce_pool_id}` |
-| `updateMask` | query | string (google-fieldmask) | yes | Required. The list of fields to update. |
-
 ### `iam.locations.workforcePools.providers.create`
 
 - Versions: v1
@@ -121,11 +90,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Creates a new WorkforcePoolProvider in a WorkforcePool. You cannot reuse the name of a deleted provider until 30 days after deletion.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `WorkforcePoolProvider`; Response: `Operation`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | Required. The pool to create this provider in. Format: `locations/{location}/workforcePools/{workforce_pool_id}` |
-| `workforcePoolProviderId` | query | string | yes | Required. The ID for the provider, which becomes the final component of the resource name. This value must be 4-32 characters, and may contain the characters `[a-z0-9-]`. The prefix `gcp-` is reserved for use by Google, and may not be specified. |
 
 ### `iam.locations.workforcePools.providers.delete`
 
@@ -135,10 +99,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Operation`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the provider to delete. Format: `locations/{location}/workforcePools/{workforce_pool_id}/providers/{provider_id}` |
-
 ### `iam.locations.workforcePools.providers.get`
 
 - Versions: v1
@@ -146,10 +106,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Gets an individual WorkforcePoolProvider.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `WorkforcePoolProvider`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the provider to retrieve. Format: `locations/{location}/workforcePools/{workforce_pool_id}/providers/{provider_id}` |
 
 ### `iam.locations.workforcePools.providers.keys.create`
 
@@ -159,11 +115,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `WorkforcePoolProviderKey`; Response: `Operation`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | Required. The provider to create this key in. |
-| `workforcePoolProviderKeyId` | query | string | yes | Required. The ID to use for the key, which becomes the final component of the resource name. This value must be 4-32 characters, and may contain the characters `[a-z0-9-]`. |
-
 ### `iam.locations.workforcePools.providers.keys.delete`
 
 - Versions: v1
@@ -171,10 +122,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Deletes a WorkforcePoolProviderKey. You can undelete a key for 30 days. After 30 days, deletion is permanent.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Operation`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the key to delete. |
 
 ### `iam.locations.workforcePools.providers.keys.get`
 
@@ -184,10 +131,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `WorkforcePoolProviderKey`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the key to retrieve. |
-
 ### `iam.locations.workforcePools.providers.keys.list`
 
 - Versions: v1
@@ -195,13 +138,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Lists all non-deleted WorkforcePoolProviderKeys in a WorkforcePoolProvider. If `show_deleted` is set to `true`, then deleted keys are also listed.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListWorkforcePoolProviderKeysResponse`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | Required. The provider resource to list encryption keys for. Format: `locations/{location}/workforcePools/{workforce_pool_id}/providers/{provider_id}` |
-| `pageSize` | query | integer (int32) | no | The maximum number of keys to return. If unspecified, all keys are returned. The maximum value is 10; values above 10 are truncated to 10. |
-| `pageToken` | query | string | no | A page token, received from a previous `ListWorkforcePoolProviderKeys` call. Provide this to retrieve the subsequent page. |
-| `showDeleted` | query | boolean | no | Whether to return soft-deleted keys. |
 
 ### `iam.locations.workforcePools.providers.keys.operations.get`
 
@@ -211,10 +147,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Operation`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | The name of the operation resource. |
-
 ### `iam.locations.workforcePools.providers.keys.undelete`
 
 - Versions: v1
@@ -222,10 +154,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Undeletes a WorkforcePoolProviderKey, as long as it was deleted fewer than 30 days ago.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `UndeleteWorkforcePoolProviderKeyRequest`; Response: `Operation`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the key to undelete. |
 
 ### `iam.locations.workforcePools.providers.list`
 
@@ -235,13 +163,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListWorkforcePoolProvidersResponse`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | Required. The pool to list providers for. Format: `locations/{location}/workforcePools/{workforce_pool_id}` |
-| `pageSize` | query | integer (int32) | no | The maximum number of providers to return. If unspecified, at most 50 providers are returned. The maximum value is 100; values above 100 are truncated to 100. |
-| `pageToken` | query | string | no | A page token, received from a previous `ListWorkforcePoolProviders` call. Provide this to retrieve the subsequent page. |
-| `showDeleted` | query | boolean | no | Whether to return soft-deleted providers. |
-
 ### `iam.locations.workforcePools.providers.operations.get`
 
 - Versions: v1
@@ -249,10 +170,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Operation`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | The name of the operation resource. |
 
 ### `iam.locations.workforcePools.providers.patch`
 
@@ -262,11 +179,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `WorkforcePoolProvider`; Response: `Operation`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Identifier. The resource name of the provider. Format: `locations/{location}/workforcePools/{workforce_pool_id}/providers/{provider_id}` |
-| `updateMask` | query | string (google-fieldmask) | yes | Required. The list of fields to update. |
-
 ### `iam.locations.workforcePools.providers.scimTenants.create`
 
 - Versions: v1
@@ -274,11 +186,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Gemini Enterprise only. Creates a new WorkforcePoolProviderScimTenant in a WorkforcePoolProvider. You cannot reuse the name of a deleted SCIM tenant until 30 days after deletion.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `WorkforcePoolProviderScimTenant`; Response: `WorkforcePoolProviderScimTenant`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | Required. Gemini Enterprise only. The parent to create SCIM tenant. Format: 'locations/{location}/workforcePools/{workforce_pool}/providers/{provider}' |
-| `workforcePoolProviderScimTenantId` | query | string | yes | Required. Gemini Enterprise only. The ID to use for the SCIM tenant, which becomes the final component of the resource name. This value should be 4-32 characters, containing the characters `[a-z0-9-]`. |
 
 ### `iam.locations.workforcePools.providers.scimTenants.delete`
 
@@ -288,11 +195,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `WorkforcePoolProviderScimTenant`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. Gemini Enterprise only. The name of the SCIM tenant to delete. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}` |
-| `hardDelete` | query | boolean | no | Optional. Deletes the SCIM tenant immediately. This operation cannot be undone. |
-
 ### `iam.locations.workforcePools.providers.scimTenants.get`
 
 - Versions: v1
@@ -300,10 +202,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Gemini Enterprise only. Gets an individual WorkforcePoolProviderScimTenant.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `WorkforcePoolProviderScimTenant`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. Gemini Enterprise only. The name of the SCIM tenant to retrieve. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}` |
 
 ### `iam.locations.workforcePools.providers.scimTenants.getIamPolicy`
 
@@ -313,10 +211,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `GetIamPolicyRequest`; Response: `Policy`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `resource` | path | string | yes | REQUIRED: The resource for which the policy is being requested. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. |
-
 ### `iam.locations.workforcePools.providers.scimTenants.list`
 
 - Versions: v1
@@ -324,13 +218,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Gemini Enterprise only. Lists all non-deleted WorkforcePoolProviderScimTenants in a WorkforcePoolProvider. If `show_deleted` is set to `true`, then deleted SCIM tenants are also listed.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListWorkforcePoolProviderScimTenantsResponse`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | Required. Gemini Enterprise only. The parent to list SCIM tenants. Format: 'locations/{location}/workforcePools/{workforce_pool}/providers/{provider}' |
-| `pageSize` | query | integer (int32) | no | Optional. Gemini Enterprise only. The maximum number of SCIM tenants to return. If unspecified, at most 50 SCIM tenants will be returned. The maximum value is 100; values above 100 are truncated to 100. |
-| `pageToken` | query | string | no | Optional. Gemini Enterprise only. A page token, received from a previous `ListScimTenants` call. Provide this to retrieve the subsequent page. |
-| `showDeleted` | query | boolean | no | Optional. Gemini Enterprise only. Whether to return soft-deleted SCIM tenants. |
 
 ### `iam.locations.workforcePools.providers.scimTenants.patch`
 
@@ -340,11 +227,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `WorkforcePoolProviderScimTenant`; Response: `WorkforcePoolProviderScimTenant`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Identifier. Gemini Enterprise only. The resource name of the SCIM Tenant. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/ {workforce_pool_provider}/scimTenants/{scim_tenant}` |
-| `updateMask` | query | string (google-fieldmask) | no | Optional. Gemini Enterprise only. The list of fields to update. |
-
 ### `iam.locations.workforcePools.providers.scimTenants.setIamPolicy`
 
 - Versions: v1
@@ -352,10 +234,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Sets IAM policies on a WorkforcePool.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `SetIamPolicyRequest`; Response: `Policy`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `resource` | path | string | yes | REQUIRED: The resource for which the policy is being specified. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. |
 
 ### `iam.locations.workforcePools.providers.scimTenants.testIamPermissions`
 
@@ -365,10 +243,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `TestIamPermissionsRequest`; Response: `TestIamPermissionsResponse`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `resource` | path | string | yes | REQUIRED: The resource for which the policy detail is being requested. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. |
-
 ### `iam.locations.workforcePools.providers.scimTenants.tokens.create`
 
 - Versions: v1
@@ -376,11 +250,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Gemini Enterprise only. Creates a new WorkforcePoolProviderScimToken in a WorkforcePoolProviderScimTenant. You cannot reuse the name of a deleted SCIM token until 30 days after deletion.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `WorkforcePoolProviderScimToken`; Response: `WorkforcePoolProviderScimToken`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | Required. Gemini Enterprise only. The parent tenant to create SCIM token. Format: 'locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}' |
-| `workforcePoolProviderScimTokenId` | query | string | yes | Required. Gemini Enterprise only. The ID to use for the SCIM token, which becomes the final component of the resource name. This value should be 4-32 characters and follow the pattern: `([a-z]([a-z0-9\\-]{2,30}[a-z0-9]))` |
 
 ### `iam.locations.workforcePools.providers.scimTenants.tokens.delete`
 
@@ -390,10 +259,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `WorkforcePoolProviderScimToken`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. Gemini Enterprise only. The name of the SCIM token to delete. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}/tokens/{token}` |
-
 ### `iam.locations.workforcePools.providers.scimTenants.tokens.get`
 
 - Versions: v1
@@ -401,10 +266,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Gemini Enterprise only. Gets an individual WorkforcePoolProviderScimToken.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `WorkforcePoolProviderScimToken`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. Gemini Enterprise only. The name of the SCIM token to retrieve. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}/tokens/{token}` |
 
 ### `iam.locations.workforcePools.providers.scimTenants.tokens.list`
 
@@ -414,13 +275,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListWorkforcePoolProviderScimTokensResponse`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | Required. Gemini Enterprise only. The parent to list SCIM tokens. Format: 'locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}' |
-| `pageSize` | query | integer (int32) | no | Optional. Gemini Enterprise only. The maximum number of SCIM tokens to return. If unspecified, at most 2 SCIM tokens will be returned. |
-| `pageToken` | query | string | no | Optional. Gemini Enterprise only. A page token, received from a previous `ListWorkforcePoolProviderScimTokens` call. Provide this to retrieve the subsequent page. |
-| `showDeleted` | query | boolean | no | Optional. Gemini Enterprise only. Whether to return soft-deleted SCIM tokens. |
-
 ### `iam.locations.workforcePools.providers.scimTenants.tokens.patch`
 
 - Versions: v1
@@ -428,11 +282,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Gemini Enterprise only. Updates an existing WorkforcePoolProviderScimToken.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `WorkforcePoolProviderScimToken`; Response: `WorkforcePoolProviderScimToken`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Identifier. Gemini Enterprise only. The resource name of the SCIM Token. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/ {workforce_pool_provider}/scimTenants/{scim_tenant}/tokens/{token}` |
-| `updateMask` | query | string (google-fieldmask) | no | Optional. Gemini Enterprise only. The list of fields to update. |
 
 ### `iam.locations.workforcePools.providers.scimTenants.undelete`
 
@@ -442,10 +291,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `UndeleteWorkforcePoolProviderScimTenantRequest`; Response: `WorkforcePoolProviderScimTenant`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. Gemini Enterprise only. The name of the SCIM tenant to undelete. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}` |
-
 ### `iam.locations.workforcePools.providers.undelete`
 
 - Versions: v1
@@ -453,10 +298,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Undeletes a WorkforcePoolProvider, as long as it was deleted fewer than 30 days ago.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `UndeleteWorkforcePoolProviderRequest`; Response: `Operation`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the provider to undelete. Format: `locations/{location}/workforcePools/{workforce_pool_id}/providers/{provider_id}` |
 
 ### `iam.locations.workforcePools.setIamPolicy`
 
@@ -466,10 +307,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `SetIamPolicyRequest`; Response: `Policy`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `resource` | path | string | yes | REQUIRED: The resource for which the policy is being specified. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. |
-
 ### `iam.locations.workforcePools.subjects.delete`
 
 - Versions: v1
@@ -477,10 +314,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Deletes a WorkforcePoolSubject. Subject must not already be in a deleted state. A WorkforcePoolSubject is automatically created the first time an external credential is exchanged for a Google Cloud credential using a mapped `google.subject` attribute. There is no endpoint to manually create a WorkforcePoolSubject. For 30 days after a WorkforcePoolSubject is deleted, using the same `google.subject` attribute in token exchanges with Google Cloud STS fails. Call UndeleteWorkforcePoolSubject to undelete a WorkforcePoolSubject that has been deleted, within within 30 days of deleting it. After 30 days, the WorkforcePoolSubject is permanently deleted. At this point, a token exchange with Google Cloud STS that uses the same mapped `google.subject` attribute automatically creates a new WorkforcePoolSubject that is unrelated to the previously deleted WorkforcePoolSubject but has the same `google.subject` value.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Operation`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name of the WorkforcePoolSubject. Special characters, like `/` and `:`, must be escaped, because all URLs need to conform to the "When to Escape and Unescape" section of RFC3986 (https://www.ietf.org/rfc/rfc2396.txt). Format: `locations/{location}/workforcePools/{workforce_pool_id}/subjects/{subject_id}` |
 
 ### `iam.locations.workforcePools.subjects.operations.get`
 
@@ -490,10 +323,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Operation`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | The name of the operation resource. |
-
 ### `iam.locations.workforcePools.subjects.revokeSessions`
 
 - Versions: v1
@@ -501,10 +330,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Revokes all sessions for the specified WorkforcePoolSubject. Revoking sessions invalidates all active sessions and previously issued credentials for the subject, requiring the user to re-authenticate with the identity provider.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `RevokeWorkforcePoolSubjectSessionsRequest`; Response: `Operation`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name of the WorkforcePoolSubject. Special characters, such as `/` and `:`, must be escaped, because all URLs must conform to the "When to Escape and Unescape" section of RFC 3986 (https://www.rfc-editor.org/info/rfc3986/). Format: `locations/{location}/workforcePools/{workforce_pool_id}/subjects/{subject_id}` |
 
 ### `iam.locations.workforcePools.subjects.undelete`
 
@@ -514,10 +339,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `UndeleteWorkforcePoolSubjectRequest`; Response: `Operation`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name of the WorkforcePoolSubject. Special characters, like `/` and `:`, must be escaped, because all URLs need to conform to the "When to Escape and Unescape" section of RFC3986 (https://www.ietf.org/rfc/rfc2396.txt). Format: `locations/{location}/workforcePools/{workforce_pool_id}/subjects/{subject_id}` |
-
 ### `iam.locations.workforcePools.testIamPermissions`
 
 - Versions: v1
@@ -525,10 +346,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Returns the caller's permissions on the WorkforcePool. If the pool doesn't exist, this call returns an empty set of permissions. It doesn't return a `NOT_FOUND` error.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `TestIamPermissionsRequest`; Response: `TestIamPermissionsResponse`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `resource` | path | string | yes | REQUIRED: The resource for which the policy detail is being requested. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. |
 
 ### `iam.locations.workforcePools.undelete`
 
@@ -538,10 +355,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `UndeleteWorkforcePoolRequest`; Response: `Operation`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the pool to undelete. Format: `locations/{location}/workforcePools/{workforce_pool_id}` |
-
 ### `iam.organizations.roles.create`
 
 - Versions: v1
@@ -549,10 +362,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Creates a new custom Role.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `CreateRoleRequest`; Response: `Role`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | The `parent` parameter's value depends on the target resource for the request, namely projects (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles) or organizations (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `parent` value format is described below: \* projects.roles.create (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/create): `projects/{PROJECT_ID}`. This method creates project-level custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles` \* organizations.roles.create (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/create): `organizations/{ORGANIZATION_ID}`. This method creates organization-level custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles` Note: Wildcard (\*) values are invalid; you must specify a complete project ID or organization ID. |
 
 ### `iam.organizations.roles.delete`
 
@@ -562,11 +371,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Role`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | The `name` parameter's value depends on the target resource for the request, namely projects (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles) or organizations (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `name` value format is described below: \* projects.roles.delete (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/delete): `projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}`. This method deletes only custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the project level. Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}` \* organizations.roles.delete (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/delete): `organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}`. This method deletes only custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the organization level. Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}` Note: Wildcard (\*) values are invalid; you must specify a complete project ID or organization ID. |
-| `etag` | query | string (byte) | no | Used to perform a consistent read-modify-write. |
-
 ### `iam.organizations.roles.get`
 
 - Versions: v1
@@ -574,10 +378,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Gets the definition of a Role.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Role`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | The `name` parameter's value depends on the target resource for the request, namely roles (https://cloud.google.com/iam/docs/reference/rest/v1/roles), projects (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles), or organizations (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `name` value format is described below: \* roles.get (https://cloud.google.com/iam/docs/reference/rest/v1/roles/get): `roles/{ROLE_NAME}`. This method returns results from all predefined roles (https://cloud.google.com/iam/docs/understanding-roles#predefined_roles) in IAM. Example request URL: `https://iam.googleapis.com/v1/roles/{ROLE_NAME}` \* projects.roles.get (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/get): `projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}`. This method returns only custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the project level. Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}` \* organizations.roles.get (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/get): `organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}`. This method returns only custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the organization level. Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}` Note: Wildcard (\*) values are invalid; you must specify a complete project ID or organization ID. |
 
 ### `iam.organizations.roles.list`
 
@@ -587,14 +387,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListRolesResponse`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | The `parent` parameter's value depends on the target resource for the request, namely roles (https://cloud.google.com/iam/docs/reference/rest/v1/roles), projects (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles), or organizations (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `parent` value format is described below: \* roles.list (https://cloud.google.com/iam/docs/reference/rest/v1/roles/list): An empty string. This method doesn't require a resource; it simply returns all predefined roles (https://cloud.google.com/iam/docs/understanding-roles#predefined_roles) in IAM. Example request URL: `https://iam.googleapis.com/v1/roles` \* projects.roles.list (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/list): `projects/{PROJECT_ID}`. This method lists all project-level custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles` \* organizations.roles.list (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/list): `organizations/{ORGANIZATION_ID}`. This method lists all organization-level custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles` Note: Wildcard (\*) values are invalid; you must specify a complete project ID or organization ID. |
-| `pageSize` | query | integer (int32) | no | Optional limit on the number of roles to include in the response. The default is 300, and the maximum is 1,000. |
-| `pageToken` | query | string | no | Optional pagination token returned in an earlier ListRolesResponse. |
-| `showDeleted` | query | boolean | no | Include Roles that have been deleted. |
-| `view` | query | string enum | no | Optional view for the returned Role objects. When `FULL` is specified, the `includedPermissions` field is returned, which includes a list of all permissions in the role. The default value is `BASIC`, which does not return the `includedPermissions` field. Values: `BASIC`, `FULL`. |
-
 ### `iam.organizations.roles.patch`
 
 - Versions: v1
@@ -603,11 +395,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `Role`; Response: `Role`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | The `name` parameter's value depends on the target resource for the request, namely projects (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles) or organizations (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `name` value format is described below: \* projects.roles.patch (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/patch): `projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}`. This method updates only custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the project level. Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}` \* organizations.roles.patch (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/patch): `organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}`. This method updates only custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the organization level. Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}` Note: Wildcard (\*) values are invalid; you must specify a complete project ID or organization ID. |
-| `updateMask` | query | string (google-fieldmask) | no | A mask describing which fields in the Role have changed. |
-
 ### `iam.organizations.roles.undelete`
 
 - Versions: v1
@@ -615,10 +402,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Undeletes a custom Role.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `UndeleteRoleRequest`; Response: `Role`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | The `name` parameter's value depends on the target resource for the request, namely projects (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles) or organizations (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `name` value format is described below: \* projects.roles.undelete (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/undelete): `projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}`. This method undeletes only custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the project level. Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}` \* organizations.roles.undelete (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/undelete): `organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}`. This method undeletes only custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the organization level. Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}` Note: Wildcard (\*) values are invalid; you must specify a complete project ID or organization ID. |
 
 ### `iam.permissions.queryTestablePermissions`
 
@@ -634,12 +417,7 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - `POST https://iam.googleapis.com/v2/{+parent}`
 - Creates a policy.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleIamV2Policy`; Response: `GoogleLongrunningOperation`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | Required. The resource that the policy is attached to, along with the kind of policy to create. Format: `policies/{attachment_point}/denypolicies` The attachment point is identified by its URL-encoded full resource name, which means that the forward-slash character, `/`, must be written as `%2F`. For example, `policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies`. For organizations and folders, use the numeric ID in the full resource name. For projects, you can use the alphanumeric or the numeric ID. |
-| `policyId` | query | string | no | The ID to use for this policy, which will become the final component of the policy's resource name. The ID must contain 3 to 63 characters. It can contain lowercase letters and numbers, as well as dashes (`-`) and periods (`.`). The first character must be a lowercase letter. |
+- Request: [`GoogleIamV2Policy` (v2)](../../rest-schemas/iam/iam.md#googleiamv2policy), [`GoogleIamV2betaPolicy` (v2beta)](../../rest-schemas/iam/iam.md#googleiamv2betapolicy); Response: `GoogleLongrunningOperation`
 
 ### `iam.policies.delete`
 
@@ -649,22 +427,13 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `GoogleLongrunningOperation`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name of the policy to delete. Format: `policies/{attachment_point}/denypolicies/{policy_id}` Use the URL-encoded full resource name, which means that the forward-slash character, `/`, must be written as `%2F`. For example, `policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies/my-policy`. For organizations and folders, use the numeric ID in the full resource name. For projects, you can use the alphanumeric or the numeric ID. |
-| `etag` | query | string | no | Optional. The expected `etag` of the policy to delete. If the value does not match the value that is stored in IAM, the request fails with a `409` error code and `ABORTED` status. If you omit this field, the policy is deleted regardless of its current `etag`. |
-
 ### `iam.policies.get`
 
 - Versions: v2, v2beta
 - `GET https://iam.googleapis.com/v2/{+name}`
 - Gets a policy.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `GoogleIamV2Policy`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name of the policy to retrieve. Format: `policies/{attachment_point}/denypolicies/{policy_id}` Use the URL-encoded full resource name, which means that the forward-slash character, `/`, must be written as `%2F`. For example, `policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies/my-policy`. For organizations and folders, use the numeric ID in the full resource name. For projects, you can use the alphanumeric or the numeric ID. |
+- Request: —; Response: [`GoogleIamV2Policy` (v2)](../../rest-schemas/iam/iam.md#googleiamv2policy), [`GoogleIamV2betaPolicy` (v2beta)](../../rest-schemas/iam/iam.md#googleiamv2betapolicy)
 
 ### `iam.policies.listPolicies`
 
@@ -672,13 +441,7 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - `GET https://iam.googleapis.com/v2/{+parent}`
 - Retrieves the policies of the specified kind that are attached to a resource. The response lists only policy metadata. In particular, policy rules are omitted.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `GoogleIamV2ListPoliciesResponse`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | Required. The resource that the policy is attached to, along with the kind of policy to list. Format: `policies/{attachment_point}/denypolicies` The attachment point is identified by its URL-encoded full resource name, which means that the forward-slash character, `/`, must be written as `%2F`. For example, `policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies`. For organizations and folders, use the numeric ID in the full resource name. For projects, you can use the alphanumeric or the numeric ID. |
-| `pageSize` | query | integer (int32) | no | The maximum number of policies to return. IAM ignores this value and uses the value 1000. |
-| `pageToken` | query | string | no | A page token received in a ListPoliciesResponse. Provide this token to retrieve the next page. |
+- Request: —; Response: [`GoogleIamV2ListPoliciesResponse` (v2)](../../rest-schemas/iam/iam.md#googleiamv2listpoliciesresponse), [`GoogleIamV2betaListPoliciesResponse` (v2beta)](../../rest-schemas/iam/iam.md#googleiamv2betalistpoliciesresponse)
 
 ### `iam.policies.operations.get`
 
@@ -688,21 +451,13 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `GoogleLongrunningOperation`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | The name of the operation resource. |
-
 ### `iam.policies.update`
 
 - Versions: v2, v2beta
 - `PUT https://iam.googleapis.com/v2/{+name}`
 - Updates the specified policy. You can update only the rules and the display name for the policy. To update a policy, you should use a read-modify-write loop: 1. Use GetPolicy to read the current version of the policy. 2. Modify the policy as needed. 3. Use `UpdatePolicy` to write the updated policy. This pattern helps prevent conflicts between concurrent updates.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleIamV2Policy`; Response: `GoogleLongrunningOperation`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Immutable. The resource name of the `Policy`, which must be unique. Format: `policies/{attachment_point}/denypolicies/{policy_id}` The attachment point is identified by its URL-encoded full resource name, which means that the forward-slash character, `/`, must be written as `%2F`. For example, `policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies/my-deny-policy`. For organizations and folders, use the numeric ID in the full resource name. For projects, requests can use the alphanumeric or the numeric ID. Responses always contain the numeric ID. |
+- Request: [`GoogleIamV2Policy` (v2)](../../rest-schemas/iam/iam.md#googleiamv2policy), [`GoogleIamV2betaPolicy` (v2beta)](../../rest-schemas/iam/iam.md#googleiamv2betapolicy); Response: `GoogleLongrunningOperation`
 
 ### `iam.projects.locations.oauthClients.create`
 
@@ -712,11 +467,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `OauthClient`; Response: `OauthClient`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent resource to create the OauthClient in. The only supported location is `global`. |
-| `oauthClientId` | query | string | yes | Required. The ID to use for the OauthClient, which becomes the final component of the resource name. This value should be a string of 6 to 63 lowercase letters, digits, or hyphens. It must start with a letter, and cannot have a trailing hyphen. The prefix `gcp-` is reserved for use by Google, and may not be specified. |
-
 ### `iam.projects.locations.oauthClients.credentials.create`
 
 - Versions: v1
@@ -724,11 +474,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Creates a new OauthClientCredential.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `OauthClientCredential`; Response: `OauthClientCredential`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent resource to create the OauthClientCredential in. |
-| `oauthClientCredentialId` | query | string | yes | Required. The ID to use for the OauthClientCredential, which becomes the final component of the resource name. This value should be 4-32 characters, and may contain the characters \[a-z0-9-\]. The prefix `gcp-` is reserved for use by Google, and may not be specified. |
 
 ### `iam.projects.locations.oauthClients.credentials.delete`
 
@@ -738,10 +483,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Empty`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the OauthClientCredential to delete. Format: `projects/{project}/locations/{location}/oauthClients/{oauth_client}/credentials/{credential}`. |
-
 ### `iam.projects.locations.oauthClients.credentials.get`
 
 - Versions: v1
@@ -749,10 +490,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Gets an individual OauthClientCredential.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `OauthClientCredential`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the OauthClientCredential to retrieve. Format: `projects/{project}/locations/{location}/oauthClients/{oauth_client}/credentials/{credential}`. |
 
 ### `iam.projects.locations.oauthClients.credentials.list`
 
@@ -762,10 +499,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListOauthClientCredentialsResponse`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent to list OauthClientCredentials for. |
-
 ### `iam.projects.locations.oauthClients.credentials.patch`
 
 - Versions: v1
@@ -773,11 +506,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Updates an existing OauthClientCredential.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `OauthClientCredential`; Response: `OauthClientCredential`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Immutable. Identifier. The resource name of the OauthClientCredential. Format: `projects/{project}/locations/{location}/oauthClients/{oauth_client}/credentials/{credential}` |
-| `updateMask` | query | string (google-fieldmask) | yes | Required. The list of fields to update. |
 
 ### `iam.projects.locations.oauthClients.delete`
 
@@ -787,10 +515,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `OauthClient`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the OauthClient to delete. Format: `projects/{project}/locations/{location}/oauthClients/{oauth_client}`. |
-
 ### `iam.projects.locations.oauthClients.get`
 
 - Versions: v1
@@ -799,24 +523,13 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `OauthClient`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the OauthClient to retrieve. Format: `projects/{project}/locations/{location}/oauthClients/{oauth_client}`. |
-
 ### `iam.projects.locations.oauthClients.list`
 
 - Versions: v1
 - `GET https://iam.googleapis.com/v1/{+parent}/oauthClients`
-- Lists all non-deleted OauthClients in a project. If `show_deleted` is set to `true`, then deleted OauthClients are also listed.
+- Lists all non-deleted OauthClients in the parent `projects/{projectsId}/locations/{locationsId}`. If `show_deleted` is set to `true`, then deleted OauthClients are also listed. (Corrected from the Discovery document; the original description is quoted in Notes.)
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListOauthClientsResponse`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent to list OauthClients for. |
-| `pageSize` | query | integer (int32) | no | Optional. The maximum number of OauthClients to return. If unspecified, at most 50 OauthClients will be returned. The maximum value is 100; values above 100 are truncated to 100. |
-| `pageToken` | query | string | no | Optional. A page token, received from a previous `ListOauthClients` call. Provide this to retrieve the subsequent page. |
-| `showDeleted` | query | boolean | no | Optional. Whether to return soft-deleted OauthClients. |
 
 ### `iam.projects.locations.oauthClients.patch`
 
@@ -826,11 +539,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `OauthClient`; Response: `OauthClient`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Immutable. Identifier. The resource name of the OauthClient. Format:`projects/{project}/locations/{location}/oauthClients/{oauth_client}`. |
-| `updateMask` | query | string (google-fieldmask) | yes | Required. The list of fields to update. |
-
 ### `iam.projects.locations.oauthClients.undelete`
 
 - Versions: v1
@@ -838,10 +546,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Undeletes an OauthClient, as long as it was deleted fewer than 30 days ago.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `UndeleteOauthClientRequest`; Response: `OauthClient`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the OauthClient to undelete. Format: `projects/{project}/locations/{location}/oauthClients/{oauth_client}`. |
 
 ### `iam.projects.locations.workloadIdentityPools.addAttestationRule`
 
@@ -851,10 +555,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `AddAttestationRuleRequest`; Response: `Operation`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `resource` | path | string | yes | Required. The resource name of the managed identity or namespace resource to add an attestation rule to. |
-
 ### `iam.projects.locations.workloadIdentityPools.create`
 
 - Versions: v1
@@ -862,11 +562,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Creates a new WorkloadIdentityPool. You cannot reuse the name of a deleted pool until 30 days after deletion.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `WorkloadIdentityPool`; Response: `Operation`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent resource to create the pool in. The only supported location is `global`. |
-| `workloadIdentityPoolId` | query | string | yes | Required. The ID to use for the pool, which becomes the final component of the resource name. This value should be 4-32 characters, and may contain the characters \[a-z0-9-\]. The prefix `gcp-` is reserved for use by Google, and may not be specified. |
 
 ### `iam.projects.locations.workloadIdentityPools.delete`
 
@@ -876,10 +571,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Operation`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the pool to delete. |
-
 ### `iam.projects.locations.workloadIdentityPools.get`
 
 - Versions: v1
@@ -887,10 +578,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Gets an individual WorkloadIdentityPool.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `WorkloadIdentityPool`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the pool to retrieve. |
 
 ### `iam.projects.locations.workloadIdentityPools.getIamPolicy`
 
@@ -900,24 +587,13 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `GetIamPolicyRequest`; Response: `Policy`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `resource` | path | string | yes | REQUIRED: The resource for which the policy is being requested. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. |
-
 ### `iam.projects.locations.workloadIdentityPools.list`
 
 - Versions: v1
 - `GET https://iam.googleapis.com/v1/{+parent}/workloadIdentityPools`
-- Lists all non-deleted WorkloadIdentityPools in a project. If `show_deleted` is set to `true`, then deleted pools are also listed.
+- Lists all non-deleted WorkloadIdentityPools in the parent `projects/{projectsId}/locations/{locationsId}`. If `show_deleted` is set to `true`, then deleted pools are also listed. (Corrected from the Discovery document; the original description is quoted in Notes.)
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListWorkloadIdentityPoolsResponse`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent resource to list pools for. |
-| `pageSize` | query | integer (int32) | no | The maximum number of pools to return. If unspecified, at most 50 pools are returned. The maximum value is 1000; values above are 1000 truncated to 1000. |
-| `pageToken` | query | string | no | A page token, received from a previous `ListWorkloadIdentityPools` call. Provide this to retrieve the subsequent page. |
-| `showDeleted` | query | boolean | no | Whether to return soft-deleted pools. |
 
 ### `iam.projects.locations.workloadIdentityPools.listAttestationRules`
 
@@ -927,13 +603,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListAttestationRulesResponse`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `resource` | path | string | yes | Required. The resource name of the managed identity or namespace resource to list attestation rules of. |
-| `filter` | query | string | no | Optional. A query filter. Supports the following function: \* `container_ids()`: Returns only the AttestationRules under the specific container ids. The function expects a comma-delimited list with only project numbers and must use the format `projects/`. For example: `container_ids(projects/, projects/,...)`. |
-| `pageSize` | query | integer (int32) | no | Optional. The maximum number of AttestationRules to return. If unspecified, at most 50 AttestationRules are returned. The maximum value is 100; values above 100 are truncated to 100. |
-| `pageToken` | query | string | no | Optional. A page token, received from a previous `ListWorkloadIdentityPoolProviderKeys` call. Provide this to retrieve the subsequent page. |
-
 ### `iam.projects.locations.workloadIdentityPools.namespaces.create`
 
 - Versions: v1
@@ -941,11 +610,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Creates a new WorkloadIdentityPoolNamespace in a WorkloadIdentityPool.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `WorkloadIdentityPoolNamespace`; Response: `Operation`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent resource to create the namespace in. The only supported location is `global`. |
-| `workloadIdentityPoolNamespaceId` | query | string | yes | Required. The ID to use for the namespace. This value must: \* contain at most 63 characters \* contain only lowercase alphanumeric characters or `-` \* start with an alphanumeric character \* end with an alphanumeric character The prefix "gcp-" will be reserved for future uses. |
 
 ### `iam.projects.locations.workloadIdentityPools.namespaces.delete`
 
@@ -955,10 +619,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Operation`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the namespace to delete. |
-
 ### `iam.projects.locations.workloadIdentityPools.namespaces.get`
 
 - Versions: v1
@@ -966,10 +626,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Gets an individual WorkloadIdentityPoolNamespace.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `WorkloadIdentityPoolNamespace`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the namespace to retrieve. |
 
 ### `iam.projects.locations.workloadIdentityPools.namespaces.list`
 
@@ -979,13 +635,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListWorkloadIdentityPoolNamespacesResponse`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent resource to list namespaces for. |
-| `pageSize` | query | integer (int32) | no | The maximum number of namespaces to return. If unspecified, at most 50 namespaces are returned. The maximum value is 1000; values above are 1000 truncated to 1000. |
-| `pageToken` | query | string | no | A page token, received from a previous `ListWorkloadIdentityPoolNamespaces` call. Provide this to retrieve the subsequent page. |
-| `showDeleted` | query | boolean | no | Whether to return soft-deleted namespaces. |
-
 ### `iam.projects.locations.workloadIdentityPools.namespaces.managedIdentities.addAttestationRule`
 
 - Versions: v1
@@ -993,10 +642,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Add an AttestationRule on a WorkloadIdentityPoolManagedIdentity. The total attestation rules after addition must not exceed 50.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `AddAttestationRuleRequest`; Response: `Operation`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `resource` | path | string | yes | Required. The resource name of the managed identity or namespace resource to add an attestation rule to. |
 
 ### `iam.projects.locations.workloadIdentityPools.namespaces.managedIdentities.create`
 
@@ -1006,11 +651,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `WorkloadIdentityPoolManagedIdentity`; Response: `Operation`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent resource to create the manage identity in. The only supported location is `global`. |
-| `workloadIdentityPoolManagedIdentityId` | query | string | yes | Required. The ID to use for the managed identity. This value must: \* contain at most 63 characters \* contain only lowercase alphanumeric characters or `-` \* start with an alphanumeric character \* end with an alphanumeric character The prefix "gcp-" will be reserved for future uses. |
-
 ### `iam.projects.locations.workloadIdentityPools.namespaces.managedIdentities.delete`
 
 - Versions: v1
@@ -1018,10 +658,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Deletes a WorkloadIdentityPoolManagedIdentity. You can undelete a managed identity for 30 days. After 30 days, deletion is permanent.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Operation`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the managed identity to delete. |
 
 ### `iam.projects.locations.workloadIdentityPools.namespaces.managedIdentities.get`
 
@@ -1031,10 +667,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `WorkloadIdentityPoolManagedIdentity`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the managed identity to retrieve. |
-
 ### `iam.projects.locations.workloadIdentityPools.namespaces.managedIdentities.list`
 
 - Versions: v1
@@ -1042,13 +674,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Lists all non-deleted WorkloadIdentityPoolManagedIdentitys in a namespace. If `show_deleted` is set to `true`, then deleted managed identities are also listed.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListWorkloadIdentityPoolManagedIdentitiesResponse`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent resource to list managed identities for. |
-| `pageSize` | query | integer (int32) | no | The maximum number of managed identities to return. If unspecified, at most 50 managed identities are returned. The maximum value is 1000; values above are 1000 truncated to 1000. |
-| `pageToken` | query | string | no | A page token, received from a previous `ListWorkloadIdentityPoolManagedIdentities` call. Provide this to retrieve the subsequent page. |
-| `showDeleted` | query | boolean | no | Whether to return soft-deleted managed identities. |
 
 ### `iam.projects.locations.workloadIdentityPools.namespaces.managedIdentities.listAttestationRules`
 
@@ -1058,13 +683,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListAttestationRulesResponse`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `resource` | path | string | yes | Required. The resource name of the managed identity or namespace resource to list attestation rules of. |
-| `filter` | query | string | no | Optional. A query filter. Supports the following function: \* `container_ids()`: Returns only the AttestationRules under the specific container ids. The function expects a comma-delimited list with only project numbers and must use the format `projects/`. For example: `container_ids(projects/, projects/,...)`. |
-| `pageSize` | query | integer (int32) | no | Optional. The maximum number of AttestationRules to return. If unspecified, at most 50 AttestationRules are returned. The maximum value is 100; values above 100 are truncated to 100. |
-| `pageToken` | query | string | no | Optional. A page token, received from a previous `ListWorkloadIdentityPoolProviderKeys` call. Provide this to retrieve the subsequent page. |
-
 ### `iam.projects.locations.workloadIdentityPools.namespaces.managedIdentities.operations.get`
 
 - Versions: v1
@@ -1072,10 +690,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Operation`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | The name of the operation resource. |
 
 ### `iam.projects.locations.workloadIdentityPools.namespaces.managedIdentities.patch`
 
@@ -1085,11 +699,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `WorkloadIdentityPoolManagedIdentity`; Response: `Operation`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Identifier. The resource name of the managed identity. |
-| `updateMask` | query | string (google-fieldmask) | yes | Required. The list of fields to update. |
-
 ### `iam.projects.locations.workloadIdentityPools.namespaces.managedIdentities.removeAttestationRule`
 
 - Versions: v1
@@ -1097,10 +706,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Remove an AttestationRule on a WorkloadIdentityPoolManagedIdentity.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `RemoveAttestationRuleRequest`; Response: `Operation`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `resource` | path | string | yes | Required. The resource name of the managed identity or namespace resource to remove an attestation rule from. |
 
 ### `iam.projects.locations.workloadIdentityPools.namespaces.managedIdentities.setAttestationRules`
 
@@ -1110,10 +715,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `SetAttestationRulesRequest`; Response: `Operation`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `resource` | path | string | yes | Required. The resource name of the managed identity or namespace resource to add an attestation rule to. |
-
 ### `iam.projects.locations.workloadIdentityPools.namespaces.managedIdentities.undelete`
 
 - Versions: v1
@@ -1121,10 +722,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Undeletes a WorkloadIdentityPoolManagedIdentity, as long as it was deleted fewer than 30 days ago.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `UndeleteWorkloadIdentityPoolManagedIdentityRequest`; Response: `Operation`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the managed identity to undelete. |
 
 ### `iam.projects.locations.workloadIdentityPools.namespaces.managedIdentities.workloadSources.operations.get`
 
@@ -1134,10 +731,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Operation`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | The name of the operation resource. |
-
 ### `iam.projects.locations.workloadIdentityPools.namespaces.operations.get`
 
 - Versions: v1
@@ -1145,10 +738,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Operation`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | The name of the operation resource. |
 
 ### `iam.projects.locations.workloadIdentityPools.namespaces.patch`
 
@@ -1158,11 +747,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `WorkloadIdentityPoolNamespace`; Response: `Operation`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Identifier. The resource name of the namespace. |
-| `updateMask` | query | string (google-fieldmask) | yes | Required. The list of fields to update. |
-
 ### `iam.projects.locations.workloadIdentityPools.namespaces.undelete`
 
 - Versions: v1
@@ -1170,10 +754,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Undeletes a WorkloadIdentityPoolNamespace, as long as it was deleted fewer than 30 days ago.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `UndeleteWorkloadIdentityPoolNamespaceRequest`; Response: `Operation`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the namespace to undelete. |
 
 ### `iam.projects.locations.workloadIdentityPools.operations.get`
 
@@ -1183,10 +763,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Operation`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | The name of the operation resource. |
-
 ### `iam.projects.locations.workloadIdentityPools.patch`
 
 - Versions: v1
@@ -1194,11 +770,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Updates an existing WorkloadIdentityPool.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `WorkloadIdentityPool`; Response: `Operation`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Identifier. The resource name of the pool. |
-| `updateMask` | query | string (google-fieldmask) | yes | Required. The list of fields to update. |
 
 ### `iam.projects.locations.workloadIdentityPools.providers.create`
 
@@ -1208,11 +779,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `WorkloadIdentityPoolProvider`; Response: `Operation`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | Required. The pool to create this provider in. |
-| `workloadIdentityPoolProviderId` | query | string | yes | Required. The ID for the provider, which becomes the final component of the resource name. This value must be 4-32 characters, and may contain the characters \[a-z0-9-\]. The prefix `gcp-` is reserved for use by Google, and may not be specified. |
-
 ### `iam.projects.locations.workloadIdentityPools.providers.delete`
 
 - Versions: v1
@@ -1220,10 +786,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Deletes a WorkloadIdentityPoolProvider. Deleting a provider does not revoke credentials that have already been issued; they continue to grant access. You can undelete a provider for 30 days. After 30 days, deletion is permanent. You cannot update deleted providers. However, you can view and list them.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Operation`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the provider to delete. |
 
 ### `iam.projects.locations.workloadIdentityPools.providers.get`
 
@@ -1233,10 +795,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `WorkloadIdentityPoolProvider`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the provider to retrieve. |
-
 ### `iam.projects.locations.workloadIdentityPools.providers.keys.create`
 
 - Versions: v1
@@ -1244,11 +802,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Create a new WorkloadIdentityPoolProviderKey in a WorkloadIdentityPoolProvider.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `WorkloadIdentityPoolProviderKey`; Response: `Operation`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent provider resource to create the key in. |
-| `workloadIdentityPoolProviderKeyId` | query | string | yes | Required. The ID to use for the key, which becomes the final component of the resource name. This value should be 4-32 characters, and may contain the characters \[a-z0-9-\]. |
 
 ### `iam.projects.locations.workloadIdentityPools.providers.keys.delete`
 
@@ -1258,10 +811,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Operation`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the encryption key to delete. |
-
 ### `iam.projects.locations.workloadIdentityPools.providers.keys.get`
 
 - Versions: v1
@@ -1270,24 +819,13 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `WorkloadIdentityPoolProviderKey`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the key to retrieve. |
-
 ### `iam.projects.locations.workloadIdentityPools.providers.keys.list`
 
 - Versions: v1
 - `GET https://iam.googleapis.com/v1/{+parent}/keys`
-- Lists all non-deleted WorkloadIdentityPoolProviderKeys in a project. If show_deleted is set to `true`, then deleted pools are also listed.
+- Lists all non-deleted WorkloadIdentityPoolProviderKeys in the parent `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}/providers/{providersId}`. If show_deleted is set to `true`, then deleted pools are also listed. (Corrected from the Discovery document; the original description is quoted in Notes.)
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListWorkloadIdentityPoolProviderKeysResponse`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent provider resource to list encryption keys for. |
-| `pageSize` | query | integer (int32) | no | The maximum number of keys to return. If unspecified, all keys are returned. The maximum value is 10; values above 10 are truncated to 10. |
-| `pageToken` | query | string | no | A page token, received from a previous `ListWorkloadIdentityPoolProviderKeys` call. Provide this to retrieve the subsequent page. |
-| `showDeleted` | query | boolean | no | Whether to return soft deleted resources as well. |
 
 ### `iam.projects.locations.workloadIdentityPools.providers.keys.operations.get`
 
@@ -1297,10 +835,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Operation`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | The name of the operation resource. |
-
 ### `iam.projects.locations.workloadIdentityPools.providers.keys.undelete`
 
 - Versions: v1
@@ -1308,10 +842,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Undeletes an WorkloadIdentityPoolProviderKey, as long as it was deleted fewer than 30 days ago.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `UndeleteWorkloadIdentityPoolProviderKeyRequest`; Response: `Operation`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the encryption key to undelete. |
 
 ### `iam.projects.locations.workloadIdentityPools.providers.list`
 
@@ -1321,13 +851,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListWorkloadIdentityPoolProvidersResponse`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | Required. The pool to list providers for. |
-| `pageSize` | query | integer (int32) | no | The maximum number of providers to return. If unspecified, at most 50 providers are returned. The maximum value is 100; values above 100 are truncated to 100. |
-| `pageToken` | query | string | no | A page token, received from a previous `ListWorkloadIdentityPoolProviders` call. Provide this to retrieve the subsequent page. |
-| `showDeleted` | query | boolean | no | Whether to return soft-deleted providers. |
-
 ### `iam.projects.locations.workloadIdentityPools.providers.operations.get`
 
 - Versions: v1
@@ -1335,10 +858,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Operation`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | The name of the operation resource. |
 
 ### `iam.projects.locations.workloadIdentityPools.providers.patch`
 
@@ -1348,11 +867,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `WorkloadIdentityPoolProvider`; Response: `Operation`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Identifier. The resource name of the provider. |
-| `updateMask` | query | string (google-fieldmask) | yes | Required. The list of fields to update. |
-
 ### `iam.projects.locations.workloadIdentityPools.providers.undelete`
 
 - Versions: v1
@@ -1360,10 +874,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Undeletes a WorkloadIdentityPoolProvider, as long as it was deleted fewer than 30 days ago.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `UndeleteWorkloadIdentityPoolProviderRequest`; Response: `Operation`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the provider to undelete. |
 
 ### `iam.projects.locations.workloadIdentityPools.removeAttestationRule`
 
@@ -1373,10 +883,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `RemoveAttestationRuleRequest`; Response: `Operation`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `resource` | path | string | yes | Required. The resource name of the managed identity or namespace resource to remove an attestation rule from. |
-
 ### `iam.projects.locations.workloadIdentityPools.setAttestationRules`
 
 - Versions: v1
@@ -1384,10 +890,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Set all AttestationRule on a WorkloadIdentityPoolManagedIdentity. A maximum of 50 AttestationRules can be set.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `SetAttestationRulesRequest`; Response: `Operation`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `resource` | path | string | yes | Required. The resource name of the managed identity or namespace resource to add an attestation rule to. |
 
 ### `iam.projects.locations.workloadIdentityPools.setIamPolicy`
 
@@ -1397,10 +899,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `SetIamPolicyRequest`; Response: `Policy`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `resource` | path | string | yes | REQUIRED: The resource for which the policy is being specified. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. |
-
 ### `iam.projects.locations.workloadIdentityPools.testIamPermissions`
 
 - Versions: v1
@@ -1408,10 +906,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Returns the caller's permissions on a WorkloadIdentityPool
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `TestIamPermissionsRequest`; Response: `TestIamPermissionsResponse`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `resource` | path | string | yes | REQUIRED: The resource for which the policy detail is being requested. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. |
 
 ### `iam.projects.locations.workloadIdentityPools.undelete`
 
@@ -1421,10 +915,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `UndeleteWorkloadIdentityPoolRequest`; Response: `Operation`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the pool to undelete. |
-
 ### `iam.projects.roles.create`
 
 - Versions: v1
@@ -1432,10 +922,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Creates a new custom Role.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `CreateRoleRequest`; Response: `Role`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | The `parent` parameter's value depends on the target resource for the request, namely projects (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles) or organizations (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `parent` value format is described below: \* projects.roles.create (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/create): `projects/{PROJECT_ID}`. This method creates project-level custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles` \* organizations.roles.create (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/create): `organizations/{ORGANIZATION_ID}`. This method creates organization-level custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles` Note: Wildcard (\*) values are invalid; you must specify a complete project ID or organization ID. |
 
 ### `iam.projects.roles.delete`
 
@@ -1445,11 +931,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Role`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | The `name` parameter's value depends on the target resource for the request, namely projects (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles) or organizations (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `name` value format is described below: \* projects.roles.delete (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/delete): `projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}`. This method deletes only custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the project level. Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}` \* organizations.roles.delete (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/delete): `organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}`. This method deletes only custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the organization level. Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}` Note: Wildcard (\*) values are invalid; you must specify a complete project ID or organization ID. |
-| `etag` | query | string (byte) | no | Used to perform a consistent read-modify-write. |
-
 ### `iam.projects.roles.get`
 
 - Versions: v1
@@ -1457,10 +938,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Gets the definition of a Role.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Role`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | The `name` parameter's value depends on the target resource for the request, namely roles (https://cloud.google.com/iam/docs/reference/rest/v1/roles), projects (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles), or organizations (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `name` value format is described below: \* roles.get (https://cloud.google.com/iam/docs/reference/rest/v1/roles/get): `roles/{ROLE_NAME}`. This method returns results from all predefined roles (https://cloud.google.com/iam/docs/understanding-roles#predefined_roles) in IAM. Example request URL: `https://iam.googleapis.com/v1/roles/{ROLE_NAME}` \* projects.roles.get (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/get): `projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}`. This method returns only custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the project level. Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}` \* organizations.roles.get (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/get): `organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}`. This method returns only custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the organization level. Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}` Note: Wildcard (\*) values are invalid; you must specify a complete project ID or organization ID. |
 
 ### `iam.projects.roles.list`
 
@@ -1470,14 +947,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListRolesResponse`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | The `parent` parameter's value depends on the target resource for the request, namely roles (https://cloud.google.com/iam/docs/reference/rest/v1/roles), projects (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles), or organizations (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `parent` value format is described below: \* roles.list (https://cloud.google.com/iam/docs/reference/rest/v1/roles/list): An empty string. This method doesn't require a resource; it simply returns all predefined roles (https://cloud.google.com/iam/docs/understanding-roles#predefined_roles) in IAM. Example request URL: `https://iam.googleapis.com/v1/roles` \* projects.roles.list (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/list): `projects/{PROJECT_ID}`. This method lists all project-level custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles` \* organizations.roles.list (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/list): `organizations/{ORGANIZATION_ID}`. This method lists all organization-level custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles` Note: Wildcard (\*) values are invalid; you must specify a complete project ID or organization ID. |
-| `pageSize` | query | integer (int32) | no | Optional limit on the number of roles to include in the response. The default is 300, and the maximum is 1,000. |
-| `pageToken` | query | string | no | Optional pagination token returned in an earlier ListRolesResponse. |
-| `showDeleted` | query | boolean | no | Include Roles that have been deleted. |
-| `view` | query | string enum | no | Optional view for the returned Role objects. When `FULL` is specified, the `includedPermissions` field is returned, which includes a list of all permissions in the role. The default value is `BASIC`, which does not return the `includedPermissions` field. Values: `BASIC`, `FULL`. |
-
 ### `iam.projects.roles.patch`
 
 - Versions: v1
@@ -1485,11 +954,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Updates the definition of a custom Role.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `Role`; Response: `Role`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | The `name` parameter's value depends on the target resource for the request, namely projects (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles) or organizations (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `name` value format is described below: \* projects.roles.patch (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/patch): `projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}`. This method updates only custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the project level. Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}` \* organizations.roles.patch (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/patch): `organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}`. This method updates only custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the organization level. Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}` Note: Wildcard (\*) values are invalid; you must specify a complete project ID or organization ID. |
-| `updateMask` | query | string (google-fieldmask) | no | A mask describing which fields in the Role have changed. |
 
 ### `iam.projects.roles.undelete`
 
@@ -1499,10 +963,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `UndeleteRoleRequest`; Response: `Role`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | The `name` parameter's value depends on the target resource for the request, namely projects (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles) or organizations (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `name` value format is described below: \* projects.roles.undelete (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/undelete): `projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}`. This method undeletes only custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the project level. Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}` \* organizations.roles.undelete (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/undelete): `organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}`. This method undeletes only custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the organization level. Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}` Note: Wildcard (\*) values are invalid; you must specify a complete project ID or organization ID. |
-
 ### `iam.projects.serviceAccounts.create`
 
 - Versions: v1
@@ -1510,10 +970,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Creates a ServiceAccount.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `CreateServiceAccountRequest`; Response: `ServiceAccount`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name of the project associated with the service accounts, such as `projects/my-project-123`. |
 
 ### `iam.projects.serviceAccounts.delete`
 
@@ -1523,10 +979,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Empty`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name of the service account. Use one of the following formats: \* `projects/{PROJECT_ID}/serviceAccounts/{EMAIL_ADDRESS}` \* `projects/{PROJECT_ID}/serviceAccounts/{UNIQUE_ID}` As an alternative, you can use the `-` wildcard character instead of the project ID: \* `projects/-/serviceAccounts/{EMAIL_ADDRESS}` \* `projects/-/serviceAccounts/{UNIQUE_ID}` When possible, avoid using the `-` wildcard character, because it can cause response messages to contain misleading error codes. For example, if you try to access the service account `projects/-/serviceAccounts/fake@example.com`, which does not exist, the response contains an HTTP `403 Forbidden` error instead of a `404 Not Found` error. |
-
 ### `iam.projects.serviceAccounts.disable`
 
 - Versions: v1
@@ -1534,10 +986,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Disables a ServiceAccount immediately. If an application uses the service account to authenticate, that application can no longer call Google APIs or access Google Cloud resources. Existing access tokens for the service account are rejected, and requests for new access tokens will fail. To re-enable the service account, use EnableServiceAccount. After you re-enable the service account, its existing access tokens will be accepted, and you can request new access tokens. To help avoid unplanned outages, we recommend that you disable the service account before you delete it. Use this method to disable the service account, then wait at least 24 hours and watch for unintended consequences. If there are no unintended consequences, you can delete the service account with DeleteServiceAccount.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `DisableServiceAccountRequest`; Response: `Empty`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | The resource name of the service account. Use one of the following formats: \* `projects/{PROJECT_ID}/serviceAccounts/{EMAIL_ADDRESS}` \* `projects/{PROJECT_ID}/serviceAccounts/{UNIQUE_ID}` As an alternative, you can use the `-` wildcard character instead of the project ID: \* `projects/-/serviceAccounts/{EMAIL_ADDRESS}` \* `projects/-/serviceAccounts/{UNIQUE_ID}` When possible, avoid using the `-` wildcard character, because it can cause response messages to contain misleading error codes. For example, if you try to access the service account `projects/-/serviceAccounts/fake@example.com`, which does not exist, the response contains an HTTP `403 Forbidden` error instead of a `404 Not Found` error. |
 
 ### `iam.projects.serviceAccounts.enable`
 
@@ -1547,10 +995,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `EnableServiceAccountRequest`; Response: `Empty`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | The resource name of the service account. Use one of the following formats: \* `projects/{PROJECT_ID}/serviceAccounts/{EMAIL_ADDRESS}` \* `projects/{PROJECT_ID}/serviceAccounts/{UNIQUE_ID}` As an alternative, you can use the `-` wildcard character instead of the project ID: \* `projects/-/serviceAccounts/{EMAIL_ADDRESS}` \* `projects/-/serviceAccounts/{UNIQUE_ID}` When possible, avoid using the `-` wildcard character, because it can cause response messages to contain misleading error codes. For example, if you try to access the service account `projects/-/serviceAccounts/fake@example.com`, which does not exist, the response contains an HTTP `403 Forbidden` error instead of a `404 Not Found` error. |
-
 ### `iam.projects.serviceAccounts.get`
 
 - Versions: v1
@@ -1558,10 +1002,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Gets a ServiceAccount.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ServiceAccount`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name of the service account. Use one of the following formats: \* `projects/{PROJECT_ID}/serviceAccounts/{EMAIL_ADDRESS}` \* `projects/{PROJECT_ID}/serviceAccounts/{UNIQUE_ID}` As an alternative, you can use the `-` wildcard character instead of the project ID: \* `projects/-/serviceAccounts/{EMAIL_ADDRESS}` \* `projects/-/serviceAccounts/{UNIQUE_ID}` When possible, avoid using the `-` wildcard character, because it can cause response messages to contain misleading error codes. For example, if you try to access the service account `projects/-/serviceAccounts/fake@example.com`, which does not exist, the response contains an HTTP `403 Forbidden` error instead of a `404 Not Found` error. |
 
 ### `iam.projects.serviceAccounts.getIamPolicy`
 
@@ -1571,11 +1011,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Policy`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `resource` | path | string | yes | REQUIRED: The resource for which the policy is being requested. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. |
-| `options.requestedPolicyVersion` | query | integer (int32) | no | Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the IAM documentation (https://cloud.google.com/iam/help/conditions/resource-policies). |
-
 ### `iam.projects.serviceAccounts.keys.create`
 
 - Versions: v1
@@ -1583,10 +1018,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Creates a ServiceAccountKey.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `CreateServiceAccountKeyRequest`; Response: `ServiceAccountKey`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name of the service account. Use one of the following formats: \* `projects/{PROJECT_ID}/serviceAccounts/{EMAIL_ADDRESS}` \* `projects/{PROJECT_ID}/serviceAccounts/{UNIQUE_ID}` As an alternative, you can use the `-` wildcard character instead of the project ID: \* `projects/-/serviceAccounts/{EMAIL_ADDRESS}` \* `projects/-/serviceAccounts/{UNIQUE_ID}` When possible, avoid using the `-` wildcard character, because it can cause response messages to contain misleading error codes. For example, if you try to access the service account `projects/-/serviceAccounts/fake@example.com`, which does not exist, the response contains an HTTP `403 Forbidden` error instead of a `404 Not Found` error. |
 
 ### `iam.projects.serviceAccounts.keys.delete`
 
@@ -1596,10 +1027,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Empty`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name of the service account key. Use one of the following formats: \* `projects/{PROJECT_ID}/serviceAccounts/{EMAIL_ADDRESS}/keys/{KEY_ID}` \* `projects/{PROJECT_ID}/serviceAccounts/{UNIQUE_ID}/keys/{KEY_ID}` As an alternative, you can use the `-` wildcard character instead of the project ID: \* `projects/-/serviceAccounts/{EMAIL_ADDRESS}/keys/{KEY_ID}` \* `projects/-/serviceAccounts/{UNIQUE_ID}/keys/{KEY_ID}` When possible, avoid using the `-` wildcard character, because it can cause response messages to contain misleading error codes. For example, if you try to access the service account key `projects/-/serviceAccounts/fake@example.com/keys/fake-key`, which does not exist, the response contains an HTTP `403 Forbidden` error instead of a `404 Not Found` error. |
-
 ### `iam.projects.serviceAccounts.keys.disable`
 
 - Versions: v1
@@ -1607,10 +1034,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Disable a ServiceAccountKey. A disabled service account key can be re-enabled with EnableServiceAccountKey.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `DisableServiceAccountKeyRequest`; Response: `Empty`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name of the service account key. Use one of the following formats: \* `projects/{PROJECT_ID}/serviceAccounts/{EMAIL_ADDRESS}/keys/{KEY_ID}` \* `projects/{PROJECT_ID}/serviceAccounts/{UNIQUE_ID}/keys/{KEY_ID}` As an alternative, you can use the `-` wildcard character instead of the project ID: \* `projects/-/serviceAccounts/{EMAIL_ADDRESS}/keys/{KEY_ID}` \* `projects/-/serviceAccounts/{UNIQUE_ID}/keys/{KEY_ID}` When possible, avoid using the `-` wildcard character, because it can cause response messages to contain misleading error codes. For example, if you try to access the service account key `projects/-/serviceAccounts/fake@example.com/keys/fake-key`, which does not exist, the response contains an HTTP `403 Forbidden` error instead of a `404 Not Found` error. |
 
 ### `iam.projects.serviceAccounts.keys.enable`
 
@@ -1620,10 +1043,6 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `EnableServiceAccountKeyRequest`; Response: `Empty`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name of the service account key. Use one of the following formats: \* `projects/{PROJECT_ID}/serviceAccounts/{EMAIL_ADDRESS}/keys/{KEY_ID}` \* `projects/{PROJECT_ID}/serviceAccounts/{UNIQUE_ID}/keys/{KEY_ID}` As an alternative, you can use the `-` wildcard character instead of the project ID: \* `projects/-/serviceAccounts/{EMAIL_ADDRESS}/keys/{KEY_ID}` \* `projects/-/serviceAccounts/{UNIQUE_ID}/keys/{KEY_ID}` When possible, avoid using the `-` wildcard character, because it can cause response messages to contain misleading error codes. For example, if you try to access the service account key `projects/-/serviceAccounts/fake@example.com/keys/fake-key`, which does not exist, the response contains an HTTP `403 Forbidden` error instead of a `404 Not Found` error. |
-
 ### `iam.projects.serviceAccounts.keys.get`
 
 - Versions: v1
@@ -1632,27 +1051,871 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ServiceAccountKey`
 
+### Example request
+
+Generated from the Discovery entry of `iam.policies.get` (not in the official docs); replace the upper-case placeholders (path variables from the method's `flatPath`; URL-encode query values) and `ACCESS_TOKEN`. `ACCESS_TOKEN` is an OAuth 2.0 access token for a principal allowed to call the method; the Google Cloud client libraries (the gcp-client-libraries skill) obtain and send it:
+
+```http
+GET /v2/policies/POLICY/POLICIES_ID1/POLICIES_ID2 HTTP/1.1
+Host: iam.googleapis.com
+Authorization: Bearer ACCESS_TOKEN
+```
+
+## Options / Props
+
+### `iam.locations.workforcePools.create` parameters
+
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name of the service account key. Use one of the following formats: \* `projects/{PROJECT_ID}/serviceAccounts/{EMAIL_ADDRESS}/keys/{KEY_ID}` \* `projects/{PROJECT_ID}/serviceAccounts/{UNIQUE_ID}/keys/{KEY_ID}` As an alternative, you can use the `-` wildcard character instead of the project ID: \* `projects/-/serviceAccounts/{EMAIL_ADDRESS}/keys/{KEY_ID}` \* `projects/-/serviceAccounts/{UNIQUE_ID}/keys/{KEY_ID}` When possible, avoid using the `-` wildcard character, because it can cause response messages to contain misleading error codes. For example, if you try to access the service account key `projects/-/serviceAccounts/fake@example.com/keys/fake-key`, which does not exist, the response contains an HTTP `403 Forbidden` error instead of a `404 Not Found` error. |
+| `location` | path | string | yes | Required in the URL (corrected from the Discovery document, which begins with "Optional."; see Notes). The location of the pool to create. Format: `locations/{location}`. |
+| `workforcePoolId` | query | string | no | Optional. The ID to use for the pool, which becomes the final component of the resource name. The IDs must be a globally unique string of 6 to 63 lowercase letters, digits, or hyphens. It must start with a letter, and cannot have a trailing hyphen. The prefix `gcp-` is reserved for use by Google, and may not be specified. |
+
+### `iam.locations.workforcePools.delete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The name of the pool to delete. Format: `locations/{location}/workforcePools/{workforce_pool_id}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}`. |
+
+### `iam.locations.workforcePools.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The name of the pool to retrieve. Format: `locations/{location}/workforcePools/{workforce_pool_id}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}`. |
+
+### `iam.locations.workforcePools.getIamPolicy` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `resource` | path | string | yes | REQUIRED: The resource for which the policy is being requested. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}`. |
+
+### `iam.locations.workforcePools.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `location` | path | string | yes | The location of the pool. Format: `locations/{location}`. |
+| `pageSize` | query | integer (int32) | no | The maximum number of pools to return. The default value is 50. The maximum value is 100. |
+| `pageToken` | query | string | no | A page token, received from a previous `ListWorkforcePools` call. Provide this to retrieve the subsequent page. In the REST JSON response the field is `nextPageToken` (`ListWorkforcePoolsResponse`); pass its value as `pageToken`. |
+| `parent` | query | string | yes | Required. The parent resource to list pools for. Format: `organizations/{org-id}`. |
+| `showDeleted` | query | boolean | no | Whether to return soft-deleted pools. |
+
+### `iam.locations.workforcePools.operations.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | The name of the operation resource. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/operations/{operationsId}`. |
+
+### `iam.locations.workforcePools.patch` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Identifier. The resource name of the pool. Format: `locations/{location}/workforcePools/{workforce_pool_id}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}`. |
+| `updateMask` | query | string (google-fieldmask) | yes | Required. The list of fields to update. |
+
+### `iam.locations.workforcePools.providers.create` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Required. The pool to create this provider in. Format: `locations/{location}/workforcePools/{workforce_pool_id}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}`. |
+| `workforcePoolProviderId` | query | string | yes | Required. The ID for the provider, which becomes the final component of the resource name. This value must be 4-32 characters, and may contain the characters `[a-z0-9-]`. The prefix `gcp-` is reserved for use by Google, and may not be specified. |
+
+### `iam.locations.workforcePools.providers.delete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The name of the provider to delete. Format: `locations/{location}/workforcePools/{workforce_pool_id}/providers/{provider_id}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}`. |
+
+### `iam.locations.workforcePools.providers.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The name of the provider to retrieve. Format: `locations/{location}/workforcePools/{workforce_pool_id}/providers/{provider_id}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}`. |
+
+### `iam.locations.workforcePools.providers.keys.create` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Required. The provider to create this key in. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}`. |
+| `workforcePoolProviderKeyId` | query | string | yes | Required. The ID to use for the key, which becomes the final component of the resource name. This value must be 4-32 characters, and may contain the characters `[a-z0-9-]`. |
+
+### `iam.locations.workforcePools.providers.keys.delete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The name of the key to delete. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/keys/{keysId}`. |
+
+### `iam.locations.workforcePools.providers.keys.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The name of the key to retrieve. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/keys/{keysId}`. |
+
+### `iam.locations.workforcePools.providers.keys.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Required. The provider resource to list encryption keys for. Format: `locations/{location}/workforcePools/{workforce_pool_id}/providers/{provider_id}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}`. |
+| `pageSize` | query | integer (int32) | no | The maximum number of keys to return. If unspecified, all keys are returned. The maximum value is 10; values above 10 are truncated to 10. |
+| `pageToken` | query | string | no | A page token, received from a previous `ListWorkforcePoolProviderKeys` call. Provide this to retrieve the subsequent page. In the REST JSON response the field is `nextPageToken` (`ListWorkforcePoolProviderKeysResponse`); pass its value as `pageToken`. |
+| `showDeleted` | query | boolean | no | Whether to return soft-deleted keys. |
+
+### `iam.locations.workforcePools.providers.keys.operations.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | The name of the operation resource. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/keys/{keysId}/operations/{operationsId}`. |
+
+### `iam.locations.workforcePools.providers.keys.undelete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The name of the key to undelete. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/keys/{keysId}`. |
+
+### `iam.locations.workforcePools.providers.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Required. The pool to list providers for. Format: `locations/{location}/workforcePools/{workforce_pool_id}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}`. |
+| `pageSize` | query | integer (int32) | no | The maximum number of providers to return. If unspecified, at most 50 providers are returned. The maximum value is 100; values above 100 are truncated to 100. |
+| `pageToken` | query | string | no | A page token, received from a previous `ListWorkforcePoolProviders` call. Provide this to retrieve the subsequent page. In the REST JSON response the field is `nextPageToken` (`ListWorkforcePoolProvidersResponse`); pass its value as `pageToken`. |
+| `showDeleted` | query | boolean | no | Whether to return soft-deleted providers. |
+
+### `iam.locations.workforcePools.providers.operations.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | The name of the operation resource. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/operations/{operationsId}`. |
+
+### `iam.locations.workforcePools.providers.patch` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Identifier. The resource name of the provider. Format: `locations/{location}/workforcePools/{workforce_pool_id}/providers/{provider_id}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}`. |
+| `updateMask` | query | string (google-fieldmask) | yes | Required. The list of fields to update. |
+
+### `iam.locations.workforcePools.providers.scimTenants.create` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Required. Gemini Enterprise only. The parent to create SCIM tenant. Format: 'locations/{location}/workforcePools/{workforce_pool}/providers/{provider}' |
+| `workforcePoolProviderScimTenantId` | query | string | yes | Required. Gemini Enterprise only. The ID to use for the SCIM tenant, which becomes the final component of the resource name. This value should be 4-32 characters, containing the characters `[a-z0-9-]`. |
+
+### `iam.locations.workforcePools.providers.scimTenants.delete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. Gemini Enterprise only. The name of the SCIM tenant to delete. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}`. |
+| `hardDelete` | query | boolean | no | Optional. Deletes the SCIM tenant immediately. This operation cannot be undone. |
+
+### `iam.locations.workforcePools.providers.scimTenants.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. Gemini Enterprise only. The name of the SCIM tenant to retrieve. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}`. |
+
+### `iam.locations.workforcePools.providers.scimTenants.getIamPolicy` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `resource` | path | string | yes | REQUIRED: The resource for which the policy is being requested. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}`. |
+
+### `iam.locations.workforcePools.providers.scimTenants.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Required. Gemini Enterprise only. The parent to list SCIM tenants. Format: 'locations/{location}/workforcePools/{workforce_pool}/providers/{provider}' |
+| `pageSize` | query | integer (int32) | no | Optional. Gemini Enterprise only. The maximum number of SCIM tenants to return. If unspecified, at most 50 SCIM tenants will be returned. The maximum value is 100; values above 100 are truncated to 100. |
+| `pageToken` | query | string | no | Optional. Gemini Enterprise only. A page token, received from a previous `ListScimTenants` call. Provide this to retrieve the subsequent page. In the REST JSON response the field is `nextPageToken` (`ListWorkforcePoolProviderScimTenantsResponse`); pass its value as `pageToken`. |
+| `showDeleted` | query | boolean | no | Optional. Gemini Enterprise only. Whether to return soft-deleted SCIM tenants. |
+
+### `iam.locations.workforcePools.providers.scimTenants.patch` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Identifier. Gemini Enterprise only. The resource name of the SCIM Tenant. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/ {workforce_pool_provider}/scimTenants/{scim_tenant}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}`. |
+| `updateMask` | query | string (google-fieldmask) | no | Optional. Gemini Enterprise only. The list of fields to update. |
+
+### `iam.locations.workforcePools.providers.scimTenants.setIamPolicy` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `resource` | path | string | yes | REQUIRED: The resource for which the policy is being specified. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}`. |
+
+### `iam.locations.workforcePools.providers.scimTenants.testIamPermissions` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `resource` | path | string | yes | REQUIRED: The resource for which the policy detail is being requested. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}`. |
+
+### `iam.locations.workforcePools.providers.scimTenants.tokens.create` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Required. Gemini Enterprise only. The parent tenant to create SCIM token. Format: 'locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}' |
+| `workforcePoolProviderScimTokenId` | query | string | yes | Required. Gemini Enterprise only. The ID to use for the SCIM token, which becomes the final component of the resource name. This value should be 4-32 characters and follow the pattern: `([a-z]([a-z0-9\\-]{2,30}[a-z0-9]))` |
+
+### `iam.locations.workforcePools.providers.scimTenants.tokens.delete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. Gemini Enterprise only. The name of the SCIM token to delete. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}/tokens/{token}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}/tokens/{tokensId}`. |
+
+### `iam.locations.workforcePools.providers.scimTenants.tokens.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. Gemini Enterprise only. The name of the SCIM token to retrieve. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}/tokens/{token}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}/tokens/{tokensId}`. |
+
+### `iam.locations.workforcePools.providers.scimTenants.tokens.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Required. Gemini Enterprise only. The parent to list SCIM tokens. Format: 'locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}' |
+| `pageSize` | query | integer (int32) | no | Optional. Gemini Enterprise only. The maximum number of SCIM tokens to return. If unspecified, at most 2 SCIM tokens will be returned. |
+| `pageToken` | query | string | no | Optional. Gemini Enterprise only. A page token, received from a previous `ListWorkforcePoolProviderScimTokens` call. Provide this to retrieve the subsequent page. In the REST JSON response the field is `nextPageToken` (`ListWorkforcePoolProviderScimTokensResponse`); pass its value as `pageToken`. |
+| `showDeleted` | query | boolean | no | Optional. Gemini Enterprise only. Whether to return soft-deleted SCIM tokens. |
+
+### `iam.locations.workforcePools.providers.scimTenants.tokens.patch` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Identifier. Gemini Enterprise only. The resource name of the SCIM Token. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/ {workforce_pool_provider}/scimTenants/{scim_tenant}/tokens/{token}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}/tokens/{tokensId}`. |
+| `updateMask` | query | string (google-fieldmask) | no | Optional. Gemini Enterprise only. The list of fields to update. |
+
+### `iam.locations.workforcePools.providers.scimTenants.undelete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. Gemini Enterprise only. The name of the SCIM tenant to undelete. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}`. |
+
+### `iam.locations.workforcePools.providers.undelete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The name of the provider to undelete. Format: `locations/{location}/workforcePools/{workforce_pool_id}/providers/{provider_id}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}`. |
+
+### `iam.locations.workforcePools.setIamPolicy` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `resource` | path | string | yes | REQUIRED: The resource for which the policy is being specified. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}`. |
+
+### `iam.locations.workforcePools.subjects.delete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The resource name of the WorkforcePoolSubject. Special characters, like `/` and `:`, must be escaped, because all URLs need to conform to the "When to Escape and Unescape" section of RFC3986 (https://www.ietf.org/rfc/rfc2396.txt). Format: `locations/{location}/workforcePools/{workforce_pool_id}/subjects/{subject_id}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/subjects/{subjectsId}`. |
+
+### `iam.locations.workforcePools.subjects.operations.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | The name of the operation resource. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/subjects/{subjectsId}/operations/{operationsId}`. |
+
+### `iam.locations.workforcePools.subjects.revokeSessions` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The resource name of the WorkforcePoolSubject. Special characters, such as `/` and `:`, must be escaped, because all URLs must conform to the "When to Escape and Unescape" section of RFC 3986 (https://www.rfc-editor.org/info/rfc3986/). Format: `locations/{location}/workforcePools/{workforce_pool_id}/subjects/{subject_id}` |
+
+### `iam.locations.workforcePools.subjects.undelete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The resource name of the WorkforcePoolSubject. Special characters, like `/` and `:`, must be escaped, because all URLs need to conform to the "When to Escape and Unescape" section of RFC3986 (https://www.ietf.org/rfc/rfc2396.txt). Format: `locations/{location}/workforcePools/{workforce_pool_id}/subjects/{subject_id}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/subjects/{subjectsId}`. |
+
+### `iam.locations.workforcePools.testIamPermissions` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `resource` | path | string | yes | REQUIRED: The resource for which the policy detail is being requested. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}`. |
+
+### `iam.locations.workforcePools.undelete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The name of the pool to undelete. Format: `locations/{location}/workforcePools/{workforce_pool_id}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}`. |
+
+### `iam.organizations.roles.create` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | The `parent` parameter's value depends on the target resource for the request, namely projects (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles) or organizations (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `parent` value format is described below: \* projects.roles.create (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/create): `projects/{PROJECT_ID}`. This method creates project-level custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles` \* organizations.roles.create (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/create): `organizations/{ORGANIZATION_ID}`. This method creates organization-level custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles` Note: Wildcard (\*) values are invalid; you must specify a complete project ID or organization ID. Format for this method (from its `flatPath`): `organizations/{organizationsId}`. In the text, `projects/{PROJECT_ID}` (route of `iam.projects.roles.create`) names another route, not this method (see Notes). |
+
+### `iam.organizations.roles.delete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | The `name` parameter's value depends on the target resource for the request, namely projects (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles) or organizations (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `name` value format is described below: \* projects.roles.delete (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/delete): `projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}`. This method deletes only custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the project level. Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}` \* organizations.roles.delete (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/delete): `organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}`. This method deletes only custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the organization level. Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}` Note: Wildcard (\*) values are invalid; you must specify a complete project ID or organization ID. Format for this method (from its `flatPath`): `organizations/{organizationsId}/roles/{rolesId}`. In the text, `projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}` (route of `iam.projects.roles.delete`) names another route, not this method (see Notes). |
+| `etag` | query | string (byte) | no | Used to perform a consistent read-modify-write. |
+
+### `iam.organizations.roles.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | The `name` parameter's value depends on the target resource for the request, namely roles (https://cloud.google.com/iam/docs/reference/rest/v1/roles), projects (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles), or organizations (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `name` value format is described below: \* roles.get (https://cloud.google.com/iam/docs/reference/rest/v1/roles/get): `roles/{ROLE_NAME}`. This method returns results from all predefined roles (https://cloud.google.com/iam/docs/understanding-roles#predefined_roles) in IAM. Example request URL: `https://iam.googleapis.com/v1/roles/{ROLE_NAME}` \* projects.roles.get (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/get): `projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}`. This method returns only custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the project level. Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}` \* organizations.roles.get (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/get): `organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}`. This method returns only custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the organization level. Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}` Note: Wildcard (\*) values are invalid; you must specify a complete project ID or organization ID. Format for this method (from its `flatPath`): `organizations/{organizationsId}/roles/{rolesId}`. In the text, `projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}` (route of `iam.projects.roles.get`) names another route, not this method (see Notes). |
+
+### `iam.organizations.roles.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | The `parent` parameter's value depends on the target resource for the request, namely roles (https://cloud.google.com/iam/docs/reference/rest/v1/roles), projects (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles), or organizations (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `parent` value format is described below: \* roles.list (https://cloud.google.com/iam/docs/reference/rest/v1/roles/list): An empty string. This method doesn't require a resource; it simply returns all predefined roles (https://cloud.google.com/iam/docs/understanding-roles#predefined_roles) in IAM. Example request URL: `https://iam.googleapis.com/v1/roles` \* projects.roles.list (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/list): `projects/{PROJECT_ID}`. This method lists all project-level custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles` \* organizations.roles.list (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/list): `organizations/{ORGANIZATION_ID}`. This method lists all organization-level custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles` Note: Wildcard (\*) values are invalid; you must specify a complete project ID or organization ID. Format for this method (from its `flatPath`): `organizations/{organizationsId}`. In the text, `projects/{PROJECT_ID}` (route of `iam.projects.roles.list`) names another route, not this method (see Notes). |
+| `pageSize` | query | integer (int32) | no | Optional limit on the number of roles to include in the response. The default is 300, and the maximum is 1,000. |
+| `pageToken` | query | string | no | Optional pagination token returned in an earlier ListRolesResponse. In the REST JSON response the field is `nextPageToken` (`ListRolesResponse`); pass its value as `pageToken`. |
+| `showDeleted` | query | boolean | no | Include Roles that have been deleted. |
+| `view` | query | string enum | no | Optional view for the returned Role objects. When `FULL` is specified, the `includedPermissions` field is returned, which includes a list of all permissions in the role. The default value is `BASIC`, which does not return the `includedPermissions` field. Values: `BASIC`, `FULL`. |
+
+### `iam.organizations.roles.patch` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | The `name` parameter's value depends on the target resource for the request, namely projects (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles) or organizations (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `name` value format is described below: \* projects.roles.patch (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/patch): `projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}`. This method updates only custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the project level. Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}` \* organizations.roles.patch (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/patch): `organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}`. This method updates only custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the organization level. Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}` Note: Wildcard (\*) values are invalid; you must specify a complete project ID or organization ID. Format for this method (from its `flatPath`): `organizations/{organizationsId}/roles/{rolesId}`. In the text, `projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}` (route of `iam.projects.roles.patch`) names another route, not this method (see Notes). |
+| `updateMask` | query | string (google-fieldmask) | no | A mask describing which fields in the Role have changed. |
+
+### `iam.organizations.roles.undelete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | The `name` parameter's value depends on the target resource for the request, namely projects (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles) or organizations (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `name` value format is described below: \* projects.roles.undelete (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/undelete): `projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}`. This method undeletes only custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the project level. Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}` \* organizations.roles.undelete (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/undelete): `organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}`. This method undeletes only custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the organization level. Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}` Note: Wildcard (\*) values are invalid; you must specify a complete project ID or organization ID. Format for this method (from its `flatPath`): `organizations/{organizationsId}/roles/{rolesId}`. In the text, `projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}` (route of `iam.projects.roles.undelete`) names another route, not this method (see Notes). |
+
+### `iam.policies.createPolicy` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Required. The resource that the policy is attached to, along with the kind of policy to create. Format: `policies/{attachment_point}/denypolicies` The attachment point is identified by its URL-encoded full resource name, which means that the forward-slash character, `/`, must be written as `%2F`. For example, `policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies`. For organizations and folders, use the numeric ID in the full resource name. For projects, you can use the alphanumeric or the numeric ID. |
+| `policyId` | query | string | no | The ID to use for this policy, which will become the final component of the policy's resource name. The ID must contain 3 to 63 characters. It can contain lowercase letters and numbers, as well as dashes (`-`) and periods (`.`). The first character must be a lowercase letter. |
+
+### `iam.policies.delete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The resource name of the policy to delete. Format: `policies/{attachment_point}/denypolicies/{policy_id}` Use the URL-encoded full resource name, which means that the forward-slash character, `/`, must be written as `%2F`. For example, `policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies/my-policy`. For organizations and folders, use the numeric ID in the full resource name. For projects, you can use the alphanumeric or the numeric ID. |
+| `etag` | query | string | no | Optional. The expected `etag` of the policy to delete. If the value does not match the value that is stored in IAM, the request fails with a `409` error code and `ABORTED` status. If you omit this field, the policy is deleted regardless of its current `etag`. |
+
+### `iam.policies.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The resource name of the policy to retrieve. Format: `policies/{attachment_point}/denypolicies/{policy_id}` Use the URL-encoded full resource name, which means that the forward-slash character, `/`, must be written as `%2F`. For example, `policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies/my-policy`. For organizations and folders, use the numeric ID in the full resource name. For projects, you can use the alphanumeric or the numeric ID. Format for this method (from its `flatPath`): `policies/{policiesId}/{policiesId1}/{policiesId2}`. |
+
+### `iam.policies.listPolicies` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Required. The resource that the policy is attached to, along with the kind of policy to list. Format: `policies/{attachment_point}/denypolicies` The attachment point is identified by its URL-encoded full resource name, which means that the forward-slash character, `/`, must be written as `%2F`. For example, `policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies`. For organizations and folders, use the numeric ID in the full resource name. For projects, you can use the alphanumeric or the numeric ID. |
+| `pageSize` | query | integer (int32) | no | The maximum number of policies to return. IAM ignores this value and uses the value 1000. |
+| `pageToken` | query | string | no | A page token received in a ListPoliciesResponse. Provide this token to retrieve the next page. In the REST JSON response the field is `nextPageToken` (`GoogleIamV2ListPoliciesResponse`); pass its value as `pageToken`. |
+
+### `iam.policies.operations.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | The name of the operation resource. Format for this method (from its `flatPath`): `policies/{policiesId}/{policiesId1}/{policiesId2}/operations/{operationsId}`. |
+
+### `iam.policies.update` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Immutable. The resource name of the `Policy`, which must be unique. Format: `policies/{attachment_point}/denypolicies/{policy_id}` The attachment point is identified by its URL-encoded full resource name, which means that the forward-slash character, `/`, must be written as `%2F`. For example, `policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies/my-deny-policy`. For organizations and folders, use the numeric ID in the full resource name. For projects, requests can use the alphanumeric or the numeric ID. Responses always contain the numeric ID. |
+
+### `iam.projects.locations.oauthClients.create` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Required. The parent resource to create the OauthClient in. The only supported location is `global`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}`. |
+| `oauthClientId` | query | string | yes | Required. The ID to use for the OauthClient, which becomes the final component of the resource name. This value should be a string of 6 to 63 lowercase letters, digits, or hyphens. It must start with a letter, and cannot have a trailing hyphen. The prefix `gcp-` is reserved for use by Google, and may not be specified. |
+
+### `iam.projects.locations.oauthClients.credentials.create` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Required. The parent resource to create the OauthClientCredential in. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/oauthClients/{oauthClientsId}`. |
+| `oauthClientCredentialId` | query | string | yes | Required. The ID to use for the OauthClientCredential, which becomes the final component of the resource name. This value should be 4-32 characters, and may contain the characters \[a-z0-9-\]. The prefix `gcp-` is reserved for use by Google, and may not be specified. |
+
+### `iam.projects.locations.oauthClients.credentials.delete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The name of the OauthClientCredential to delete. Format: `projects/{project}/locations/{location}/oauthClients/{oauth_client}/credentials/{credential}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/oauthClients/{oauthClientsId}/credentials/{credentialsId}`. |
+
+### `iam.projects.locations.oauthClients.credentials.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The name of the OauthClientCredential to retrieve. Format: `projects/{project}/locations/{location}/oauthClients/{oauth_client}/credentials/{credential}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/oauthClients/{oauthClientsId}/credentials/{credentialsId}`. |
+
+### `iam.projects.locations.oauthClients.credentials.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Required. The parent to list OauthClientCredentials for. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/oauthClients/{oauthClientsId}`. |
+
+### `iam.projects.locations.oauthClients.credentials.patch` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Immutable. Identifier. The resource name of the OauthClientCredential. Format: `projects/{project}/locations/{location}/oauthClients/{oauth_client}/credentials/{credential}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/oauthClients/{oauthClientsId}/credentials/{credentialsId}`. |
+| `updateMask` | query | string (google-fieldmask) | yes | Required. The list of fields to update. |
+
+### `iam.projects.locations.oauthClients.delete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The name of the OauthClient to delete. Format: `projects/{project}/locations/{location}/oauthClients/{oauth_client}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/oauthClients/{oauthClientsId}`. |
+
+### `iam.projects.locations.oauthClients.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The name of the OauthClient to retrieve. Format: `projects/{project}/locations/{location}/oauthClients/{oauth_client}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/oauthClients/{oauthClientsId}`. |
+
+### `iam.projects.locations.oauthClients.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Required. The parent to list OauthClients for. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}`. |
+| `pageSize` | query | integer (int32) | no | Optional. The maximum number of OauthClients to return. If unspecified, at most 50 OauthClients will be returned. The maximum value is 100; values above 100 are truncated to 100. |
+| `pageToken` | query | string | no | Optional. A page token, received from a previous `ListOauthClients` call. Provide this to retrieve the subsequent page. In the REST JSON response the field is `nextPageToken` (`ListOauthClientsResponse`); pass its value as `pageToken`. |
+| `showDeleted` | query | boolean | no | Optional. Whether to return soft-deleted OauthClients. |
+
+### `iam.projects.locations.oauthClients.patch` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Immutable. Identifier. The resource name of the OauthClient. Format:`projects/{project}/locations/{location}/oauthClients/{oauth_client}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/oauthClients/{oauthClientsId}`. |
+| `updateMask` | query | string (google-fieldmask) | yes | Required. The list of fields to update. |
+
+### `iam.projects.locations.oauthClients.undelete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The name of the OauthClient to undelete. Format: `projects/{project}/locations/{location}/oauthClients/{oauth_client}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/oauthClients/{oauthClientsId}`. |
+
+### `iam.projects.locations.workloadIdentityPools.addAttestationRule` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `resource` | path | string | yes | Required. The resource name of the managed identity or namespace resource to add an attestation rule to. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}`. |
+
+### `iam.projects.locations.workloadIdentityPools.create` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Required. The parent resource to create the pool in. The only supported location is `global`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}`. |
+| `workloadIdentityPoolId` | query | string | yes | Required. The ID to use for the pool, which becomes the final component of the resource name. This value should be 4-32 characters, and may contain the characters \[a-z0-9-\]. The prefix `gcp-` is reserved for use by Google, and may not be specified. |
+
+### `iam.projects.locations.workloadIdentityPools.delete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The name of the pool to delete. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}`. |
+
+### `iam.projects.locations.workloadIdentityPools.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The name of the pool to retrieve. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}`. |
+
+### `iam.projects.locations.workloadIdentityPools.getIamPolicy` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `resource` | path | string | yes | REQUIRED: The resource for which the policy is being requested. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}`. |
+
+### `iam.projects.locations.workloadIdentityPools.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Required. The parent resource to list pools for. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}`. |
+| `pageSize` | query | integer (int32) | no | The maximum number of pools to return. If unspecified, at most 50 pools are returned. The maximum value is 1000; values above are 1000 truncated to 1000. |
+| `pageToken` | query | string | no | A page token, received from a previous `ListWorkloadIdentityPools` call. Provide this to retrieve the subsequent page. In the REST JSON response the field is `nextPageToken` (`ListWorkloadIdentityPoolsResponse`); pass its value as `pageToken`. |
+| `showDeleted` | query | boolean | no | Whether to return soft-deleted pools. |
+
+### `iam.projects.locations.workloadIdentityPools.listAttestationRules` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `resource` | path | string | yes | Required. The resource name of the managed identity or namespace resource to list attestation rules of. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}`. |
+| `filter` | query | string | no | Optional. A query filter. Supports the following function: \* `container_ids()`: Returns only the AttestationRules under the specific container ids. The function expects a comma-delimited list with only project numbers and must use the format `projects/`. For example: `container_ids(projects/, projects/,...)`. |
+| `pageSize` | query | integer (int32) | no | Optional. The maximum number of AttestationRules to return. If unspecified, at most 50 AttestationRules are returned. The maximum value is 100; values above 100 are truncated to 100. |
+| `pageToken` | query | string | no | Optional. A page token, received from a previous `ListWorkloadIdentityPoolProviderKeys` call. Provide this to retrieve the subsequent page. In the REST JSON response the field is `nextPageToken` (`ListAttestationRulesResponse`); pass its value as `pageToken`. |
+
+### `iam.projects.locations.workloadIdentityPools.namespaces.create` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Required. The parent resource to create the namespace in. The only supported location is `global`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}`. |
+| `workloadIdentityPoolNamespaceId` | query | string | yes | Required. The ID to use for the namespace. This value must: \* contain at most 63 characters \* contain only lowercase alphanumeric characters or `-` \* start with an alphanumeric character \* end with an alphanumeric character The prefix "gcp-" will be reserved for future uses. |
+
+### `iam.projects.locations.workloadIdentityPools.namespaces.delete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The name of the namespace to delete. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}/namespaces/{namespacesId}`. |
+
+### `iam.projects.locations.workloadIdentityPools.namespaces.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The name of the namespace to retrieve. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}/namespaces/{namespacesId}`. |
+
+### `iam.projects.locations.workloadIdentityPools.namespaces.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Required. The parent resource to list namespaces for. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}`. |
+| `pageSize` | query | integer (int32) | no | The maximum number of namespaces to return. If unspecified, at most 50 namespaces are returned. The maximum value is 1000; values above are 1000 truncated to 1000. |
+| `pageToken` | query | string | no | A page token, received from a previous `ListWorkloadIdentityPoolNamespaces` call. Provide this to retrieve the subsequent page. In the REST JSON response the field is `nextPageToken` (`ListWorkloadIdentityPoolNamespacesResponse`); pass its value as `pageToken`. |
+| `showDeleted` | query | boolean | no | Whether to return soft-deleted namespaces. |
+
+### `iam.projects.locations.workloadIdentityPools.namespaces.managedIdentities.addAttestationRule` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `resource` | path | string | yes | Required. The resource name of the managed identity or namespace resource to add an attestation rule to. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}/namespaces/{namespacesId}/managedIdentities/{managedIdentitiesId}`. |
+
+### `iam.projects.locations.workloadIdentityPools.namespaces.managedIdentities.create` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Required. The parent resource to create the manage identity in. The only supported location is `global`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}/namespaces/{namespacesId}`. |
+| `workloadIdentityPoolManagedIdentityId` | query | string | yes | Required. The ID to use for the managed identity. This value must: \* contain at most 63 characters \* contain only lowercase alphanumeric characters or `-` \* start with an alphanumeric character \* end with an alphanumeric character The prefix "gcp-" will be reserved for future uses. |
+
+### `iam.projects.locations.workloadIdentityPools.namespaces.managedIdentities.delete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The name of the managed identity to delete. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}/namespaces/{namespacesId}/managedIdentities/{managedIdentitiesId}`. |
+
+### `iam.projects.locations.workloadIdentityPools.namespaces.managedIdentities.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The name of the managed identity to retrieve. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}/namespaces/{namespacesId}/managedIdentities/{managedIdentitiesId}`. |
+
+### `iam.projects.locations.workloadIdentityPools.namespaces.managedIdentities.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Required. The parent resource to list managed identities for. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}/namespaces/{namespacesId}`. |
+| `pageSize` | query | integer (int32) | no | The maximum number of managed identities to return. If unspecified, at most 50 managed identities are returned. The maximum value is 1000; values above are 1000 truncated to 1000. |
+| `pageToken` | query | string | no | A page token, received from a previous `ListWorkloadIdentityPoolManagedIdentities` call. Provide this to retrieve the subsequent page. In the REST JSON response the field is `nextPageToken` (`ListWorkloadIdentityPoolManagedIdentitiesResponse`); pass its value as `pageToken`. |
+| `showDeleted` | query | boolean | no | Whether to return soft-deleted managed identities. |
+
+### `iam.projects.locations.workloadIdentityPools.namespaces.managedIdentities.listAttestationRules` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `resource` | path | string | yes | Required. The resource name of the managed identity or namespace resource to list attestation rules of. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}/namespaces/{namespacesId}/managedIdentities/{managedIdentitiesId}`. |
+| `filter` | query | string | no | Optional. A query filter. Supports the following function: \* `container_ids()`: Returns only the AttestationRules under the specific container ids. The function expects a comma-delimited list with only project numbers and must use the format `projects/`. For example: `container_ids(projects/, projects/,...)`. |
+| `pageSize` | query | integer (int32) | no | Optional. The maximum number of AttestationRules to return. If unspecified, at most 50 AttestationRules are returned. The maximum value is 100; values above 100 are truncated to 100. |
+| `pageToken` | query | string | no | Optional. A page token, received from a previous `ListWorkloadIdentityPoolProviderKeys` call. Provide this to retrieve the subsequent page. In the REST JSON response the field is `nextPageToken` (`ListAttestationRulesResponse`); pass its value as `pageToken`. |
+
+### `iam.projects.locations.workloadIdentityPools.namespaces.managedIdentities.operations.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | The name of the operation resource. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}/namespaces/{namespacesId}/managedIdentities/{managedIdentitiesId}/operations/{operationsId}`. |
+
+### `iam.projects.locations.workloadIdentityPools.namespaces.managedIdentities.patch` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Identifier. The resource name of the managed identity. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}/namespaces/{namespacesId}/managedIdentities/{managedIdentitiesId}`. |
+| `updateMask` | query | string (google-fieldmask) | yes | Required. The list of fields to update. |
+
+### `iam.projects.locations.workloadIdentityPools.namespaces.managedIdentities.removeAttestationRule` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `resource` | path | string | yes | Required. The resource name of the managed identity or namespace resource to remove an attestation rule from. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}/namespaces/{namespacesId}/managedIdentities/{managedIdentitiesId}`. |
+
+### `iam.projects.locations.workloadIdentityPools.namespaces.managedIdentities.setAttestationRules` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `resource` | path | string | yes | Required. The resource name of the managed identity or namespace resource to add an attestation rule to. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}/namespaces/{namespacesId}/managedIdentities/{managedIdentitiesId}`. |
+
+### `iam.projects.locations.workloadIdentityPools.namespaces.managedIdentities.undelete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The name of the managed identity to undelete. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}/namespaces/{namespacesId}/managedIdentities/{managedIdentitiesId}`. |
+
+### `iam.projects.locations.workloadIdentityPools.namespaces.managedIdentities.workloadSources.operations.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | The name of the operation resource. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}/namespaces/{namespacesId}/managedIdentities/{managedIdentitiesId}/workloadSources/{workloadSourcesId}/operations/{operationsId}`. |
+
+### `iam.projects.locations.workloadIdentityPools.namespaces.operations.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | The name of the operation resource. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}/namespaces/{namespacesId}/operations/{operationsId}`. |
+
+### `iam.projects.locations.workloadIdentityPools.namespaces.patch` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Identifier. The resource name of the namespace. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}/namespaces/{namespacesId}`. |
+| `updateMask` | query | string (google-fieldmask) | yes | Required. The list of fields to update. |
+
+### `iam.projects.locations.workloadIdentityPools.namespaces.undelete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The name of the namespace to undelete. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}/namespaces/{namespacesId}`. |
+
+### `iam.projects.locations.workloadIdentityPools.operations.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | The name of the operation resource. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}/operations/{operationsId}`. |
+
+### `iam.projects.locations.workloadIdentityPools.patch` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Identifier. The resource name of the pool. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}`. |
+| `updateMask` | query | string (google-fieldmask) | yes | Required. The list of fields to update. |
+
+### `iam.projects.locations.workloadIdentityPools.providers.create` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Required. The pool to create this provider in. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}`. |
+| `workloadIdentityPoolProviderId` | query | string | yes | Required. The ID for the provider, which becomes the final component of the resource name. This value must be 4-32 characters, and may contain the characters \[a-z0-9-\]. The prefix `gcp-` is reserved for use by Google, and may not be specified. |
+
+### `iam.projects.locations.workloadIdentityPools.providers.delete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The name of the provider to delete. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}/providers/{providersId}`. |
+
+### `iam.projects.locations.workloadIdentityPools.providers.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The name of the provider to retrieve. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}/providers/{providersId}`. |
+
+### `iam.projects.locations.workloadIdentityPools.providers.keys.create` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Required. The parent provider resource to create the key in. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}/providers/{providersId}`. |
+| `workloadIdentityPoolProviderKeyId` | query | string | yes | Required. The ID to use for the key, which becomes the final component of the resource name. This value should be 4-32 characters, and may contain the characters \[a-z0-9-\]. |
+
+### `iam.projects.locations.workloadIdentityPools.providers.keys.delete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The name of the encryption key to delete. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}/providers/{providersId}/keys/{keysId}`. |
+
+### `iam.projects.locations.workloadIdentityPools.providers.keys.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The name of the key to retrieve. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}/providers/{providersId}/keys/{keysId}`. |
+
+### `iam.projects.locations.workloadIdentityPools.providers.keys.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Required. The parent provider resource to list encryption keys for. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}/providers/{providersId}`. |
+| `pageSize` | query | integer (int32) | no | The maximum number of keys to return. If unspecified, all keys are returned. The maximum value is 10; values above 10 are truncated to 10. |
+| `pageToken` | query | string | no | A page token, received from a previous `ListWorkloadIdentityPoolProviderKeys` call. Provide this to retrieve the subsequent page. In the REST JSON response the field is `nextPageToken` (`ListWorkloadIdentityPoolProviderKeysResponse`); pass its value as `pageToken`. |
+| `showDeleted` | query | boolean | no | Whether to return soft deleted resources as well. |
+
+### `iam.projects.locations.workloadIdentityPools.providers.keys.operations.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | The name of the operation resource. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}/providers/{providersId}/keys/{keysId}/operations/{operationsId}`. |
+
+### `iam.projects.locations.workloadIdentityPools.providers.keys.undelete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The name of the encryption key to undelete. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}/providers/{providersId}/keys/{keysId}`. |
+
+### `iam.projects.locations.workloadIdentityPools.providers.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Required. The pool to list providers for. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}`. |
+| `pageSize` | query | integer (int32) | no | The maximum number of providers to return. If unspecified, at most 50 providers are returned. The maximum value is 100; values above 100 are truncated to 100. |
+| `pageToken` | query | string | no | A page token, received from a previous `ListWorkloadIdentityPoolProviders` call. Provide this to retrieve the subsequent page. In the REST JSON response the field is `nextPageToken` (`ListWorkloadIdentityPoolProvidersResponse`); pass its value as `pageToken`. |
+| `showDeleted` | query | boolean | no | Whether to return soft-deleted providers. |
+
+### `iam.projects.locations.workloadIdentityPools.providers.operations.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | The name of the operation resource. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}/providers/{providersId}/operations/{operationsId}`. |
+
+### `iam.projects.locations.workloadIdentityPools.providers.patch` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Identifier. The resource name of the provider. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}/providers/{providersId}`. |
+| `updateMask` | query | string (google-fieldmask) | yes | Required. The list of fields to update. |
+
+### `iam.projects.locations.workloadIdentityPools.providers.undelete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The name of the provider to undelete. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}/providers/{providersId}`. |
+
+### `iam.projects.locations.workloadIdentityPools.removeAttestationRule` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `resource` | path | string | yes | Required. The resource name of the managed identity or namespace resource to remove an attestation rule from. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}`. |
+
+### `iam.projects.locations.workloadIdentityPools.setAttestationRules` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `resource` | path | string | yes | Required. The resource name of the managed identity or namespace resource to add an attestation rule to. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}`. |
+
+### `iam.projects.locations.workloadIdentityPools.setIamPolicy` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `resource` | path | string | yes | REQUIRED: The resource for which the policy is being specified. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}`. |
+
+### `iam.projects.locations.workloadIdentityPools.testIamPermissions` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `resource` | path | string | yes | REQUIRED: The resource for which the policy detail is being requested. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}`. |
+
+### `iam.projects.locations.workloadIdentityPools.undelete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The name of the pool to undelete. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}`. |
+
+### `iam.projects.roles.create` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | The `parent` parameter's value depends on the target resource for the request, namely projects (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles) or organizations (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `parent` value format is described below: \* projects.roles.create (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/create): `projects/{PROJECT_ID}`. This method creates project-level custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles` \* organizations.roles.create (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/create): `organizations/{ORGANIZATION_ID}`. This method creates organization-level custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles` Note: Wildcard (\*) values are invalid; you must specify a complete project ID or organization ID. Format for this method (from its `flatPath`): `projects/{projectsId}`. In the text, `organizations/{ORGANIZATION_ID}` (route of `iam.organizations.roles.create`) names another route, not this method (see Notes). |
+
+### `iam.projects.roles.delete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | The `name` parameter's value depends on the target resource for the request, namely projects (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles) or organizations (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `name` value format is described below: \* projects.roles.delete (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/delete): `projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}`. This method deletes only custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the project level. Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}` \* organizations.roles.delete (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/delete): `organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}`. This method deletes only custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the organization level. Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}` Note: Wildcard (\*) values are invalid; you must specify a complete project ID or organization ID. Format for this method (from its `flatPath`): `projects/{projectsId}/roles/{rolesId}`. In the text, `organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}` (route of `iam.organizations.roles.delete`) names another route, not this method (see Notes). |
+| `etag` | query | string (byte) | no | Used to perform a consistent read-modify-write. |
+
+### `iam.projects.roles.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | The `name` parameter's value depends on the target resource for the request, namely roles (https://cloud.google.com/iam/docs/reference/rest/v1/roles), projects (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles), or organizations (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `name` value format is described below: \* roles.get (https://cloud.google.com/iam/docs/reference/rest/v1/roles/get): `roles/{ROLE_NAME}`. This method returns results from all predefined roles (https://cloud.google.com/iam/docs/understanding-roles#predefined_roles) in IAM. Example request URL: `https://iam.googleapis.com/v1/roles/{ROLE_NAME}` \* projects.roles.get (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/get): `projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}`. This method returns only custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the project level. Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}` \* organizations.roles.get (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/get): `organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}`. This method returns only custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the organization level. Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}` Note: Wildcard (\*) values are invalid; you must specify a complete project ID or organization ID. Format for this method (from its `flatPath`): `projects/{projectsId}/roles/{rolesId}`. In the text, `organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}` (route of `iam.organizations.roles.get`) names another route, not this method (see Notes). |
+
+### `iam.projects.roles.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | The `parent` parameter's value depends on the target resource for the request, namely roles (https://cloud.google.com/iam/docs/reference/rest/v1/roles), projects (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles), or organizations (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `parent` value format is described below: \* roles.list (https://cloud.google.com/iam/docs/reference/rest/v1/roles/list): An empty string. This method doesn't require a resource; it simply returns all predefined roles (https://cloud.google.com/iam/docs/understanding-roles#predefined_roles) in IAM. Example request URL: `https://iam.googleapis.com/v1/roles` \* projects.roles.list (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/list): `projects/{PROJECT_ID}`. This method lists all project-level custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles` \* organizations.roles.list (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/list): `organizations/{ORGANIZATION_ID}`. This method lists all organization-level custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles` Note: Wildcard (\*) values are invalid; you must specify a complete project ID or organization ID. Format for this method (from its `flatPath`): `projects/{projectsId}`. In the text, `organizations/{ORGANIZATION_ID}` (route of `iam.organizations.roles.list`) names another route, not this method (see Notes). |
+| `pageSize` | query | integer (int32) | no | Optional limit on the number of roles to include in the response. The default is 300, and the maximum is 1,000. |
+| `pageToken` | query | string | no | Optional pagination token returned in an earlier ListRolesResponse. In the REST JSON response the field is `nextPageToken` (`ListRolesResponse`); pass its value as `pageToken`. |
+| `showDeleted` | query | boolean | no | Include Roles that have been deleted. |
+| `view` | query | string enum | no | Optional view for the returned Role objects. When `FULL` is specified, the `includedPermissions` field is returned, which includes a list of all permissions in the role. The default value is `BASIC`, which does not return the `includedPermissions` field. Values: `BASIC`, `FULL`. |
+
+### `iam.projects.roles.patch` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | The `name` parameter's value depends on the target resource for the request, namely projects (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles) or organizations (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `name` value format is described below: \* projects.roles.patch (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/patch): `projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}`. This method updates only custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the project level. Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}` \* organizations.roles.patch (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/patch): `organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}`. This method updates only custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the organization level. Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}` Note: Wildcard (\*) values are invalid; you must specify a complete project ID or organization ID. Format for this method (from its `flatPath`): `projects/{projectsId}/roles/{rolesId}`. In the text, `organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}` (route of `iam.organizations.roles.patch`) names another route, not this method (see Notes). |
+| `updateMask` | query | string (google-fieldmask) | no | A mask describing which fields in the Role have changed. |
+
+### `iam.projects.roles.undelete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | The `name` parameter's value depends on the target resource for the request, namely projects (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles) or organizations (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `name` value format is described below: \* projects.roles.undelete (https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/undelete): `projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}`. This method undeletes only custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the project level. Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}` \* organizations.roles.undelete (https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/undelete): `organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}`. This method undeletes only custom roles (https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the organization level. Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}` Note: Wildcard (\*) values are invalid; you must specify a complete project ID or organization ID. Format for this method (from its `flatPath`): `projects/{projectsId}/roles/{rolesId}`. In the text, `organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}` (route of `iam.organizations.roles.undelete`) names another route, not this method (see Notes). |
+
+### `iam.projects.serviceAccounts.create` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The resource name of the project associated with the service accounts, such as `projects/my-project-123`. |
+
+### `iam.projects.serviceAccounts.delete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The resource name of the service account. Use one of the following formats: \* `projects/{PROJECT_ID}/serviceAccounts/{EMAIL_ADDRESS}` \* `projects/{PROJECT_ID}/serviceAccounts/{UNIQUE_ID}` As an alternative, you can use the `-` wildcard character instead of the project ID: \* `projects/-/serviceAccounts/{EMAIL_ADDRESS}` \* `projects/-/serviceAccounts/{UNIQUE_ID}` When possible, avoid using the `-` wildcard character, because it can cause response messages to contain misleading error codes. For example, if you try to access the service account `projects/-/serviceAccounts/fake@example.com`, which does not exist, the response contains an HTTP `403 Forbidden` error instead of a `404 Not Found` error. Format for this method (from its `flatPath`): `projects/{projectsId}/serviceAccounts/{serviceAccountsId}`. |
+
+### `iam.projects.serviceAccounts.disable` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | The resource name of the service account. Use one of the following formats: \* `projects/{PROJECT_ID}/serviceAccounts/{EMAIL_ADDRESS}` \* `projects/{PROJECT_ID}/serviceAccounts/{UNIQUE_ID}` As an alternative, you can use the `-` wildcard character instead of the project ID: \* `projects/-/serviceAccounts/{EMAIL_ADDRESS}` \* `projects/-/serviceAccounts/{UNIQUE_ID}` When possible, avoid using the `-` wildcard character, because it can cause response messages to contain misleading error codes. For example, if you try to access the service account `projects/-/serviceAccounts/fake@example.com`, which does not exist, the response contains an HTTP `403 Forbidden` error instead of a `404 Not Found` error. Format for this method (from its `flatPath`): `projects/{projectsId}/serviceAccounts/{serviceAccountsId}`. |
+
+### `iam.projects.serviceAccounts.enable` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | The resource name of the service account. Use one of the following formats: \* `projects/{PROJECT_ID}/serviceAccounts/{EMAIL_ADDRESS}` \* `projects/{PROJECT_ID}/serviceAccounts/{UNIQUE_ID}` As an alternative, you can use the `-` wildcard character instead of the project ID: \* `projects/-/serviceAccounts/{EMAIL_ADDRESS}` \* `projects/-/serviceAccounts/{UNIQUE_ID}` When possible, avoid using the `-` wildcard character, because it can cause response messages to contain misleading error codes. For example, if you try to access the service account `projects/-/serviceAccounts/fake@example.com`, which does not exist, the response contains an HTTP `403 Forbidden` error instead of a `404 Not Found` error. Format for this method (from its `flatPath`): `projects/{projectsId}/serviceAccounts/{serviceAccountsId}`. |
+
+### `iam.projects.serviceAccounts.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The resource name of the service account. Use one of the following formats: \* `projects/{PROJECT_ID}/serviceAccounts/{EMAIL_ADDRESS}` \* `projects/{PROJECT_ID}/serviceAccounts/{UNIQUE_ID}` As an alternative, you can use the `-` wildcard character instead of the project ID: \* `projects/-/serviceAccounts/{EMAIL_ADDRESS}` \* `projects/-/serviceAccounts/{UNIQUE_ID}` When possible, avoid using the `-` wildcard character, because it can cause response messages to contain misleading error codes. For example, if you try to access the service account `projects/-/serviceAccounts/fake@example.com`, which does not exist, the response contains an HTTP `403 Forbidden` error instead of a `404 Not Found` error. Format for this method (from its `flatPath`): `projects/{projectsId}/serviceAccounts/{serviceAccountsId}`. |
+
+### `iam.projects.serviceAccounts.getIamPolicy` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `resource` | path | string | yes | REQUIRED: The resource for which the policy is being requested. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. Format for this method (from its `flatPath`): `projects/{projectsId}/serviceAccounts/{serviceAccountsId}`. |
+| `options.requestedPolicyVersion` | query | integer (int32) | conditional | Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the IAM documentation (https://cloud.google.com/iam/help/conditions/resource-policies). |
+
+### `iam.projects.serviceAccounts.keys.create` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The resource name of the service account. Use one of the following formats: \* `projects/{PROJECT_ID}/serviceAccounts/{EMAIL_ADDRESS}` \* `projects/{PROJECT_ID}/serviceAccounts/{UNIQUE_ID}` As an alternative, you can use the `-` wildcard character instead of the project ID: \* `projects/-/serviceAccounts/{EMAIL_ADDRESS}` \* `projects/-/serviceAccounts/{UNIQUE_ID}` When possible, avoid using the `-` wildcard character, because it can cause response messages to contain misleading error codes. For example, if you try to access the service account `projects/-/serviceAccounts/fake@example.com`, which does not exist, the response contains an HTTP `403 Forbidden` error instead of a `404 Not Found` error. |
+
+### `iam.projects.serviceAccounts.keys.delete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The resource name of the service account key. Use one of the following formats: \* `projects/{PROJECT_ID}/serviceAccounts/{EMAIL_ADDRESS}/keys/{KEY_ID}` \* `projects/{PROJECT_ID}/serviceAccounts/{UNIQUE_ID}/keys/{KEY_ID}` As an alternative, you can use the `-` wildcard character instead of the project ID: \* `projects/-/serviceAccounts/{EMAIL_ADDRESS}/keys/{KEY_ID}` \* `projects/-/serviceAccounts/{UNIQUE_ID}/keys/{KEY_ID}` When possible, avoid using the `-` wildcard character, because it can cause response messages to contain misleading error codes. For example, if you try to access the service account key `projects/-/serviceAccounts/fake@example.com/keys/fake-key`, which does not exist, the response contains an HTTP `403 Forbidden` error instead of a `404 Not Found` error. Format for this method (from its `flatPath`): `projects/{projectsId}/serviceAccounts/{serviceAccountsId}/keys/{keysId}`. |
+
+### `iam.projects.serviceAccounts.keys.disable` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The resource name of the service account key. Use one of the following formats: \* `projects/{PROJECT_ID}/serviceAccounts/{EMAIL_ADDRESS}/keys/{KEY_ID}` \* `projects/{PROJECT_ID}/serviceAccounts/{UNIQUE_ID}/keys/{KEY_ID}` As an alternative, you can use the `-` wildcard character instead of the project ID: \* `projects/-/serviceAccounts/{EMAIL_ADDRESS}/keys/{KEY_ID}` \* `projects/-/serviceAccounts/{UNIQUE_ID}/keys/{KEY_ID}` When possible, avoid using the `-` wildcard character, because it can cause response messages to contain misleading error codes. For example, if you try to access the service account key `projects/-/serviceAccounts/fake@example.com/keys/fake-key`, which does not exist, the response contains an HTTP `403 Forbidden` error instead of a `404 Not Found` error. Format for this method (from its `flatPath`): `projects/{projectsId}/serviceAccounts/{serviceAccountsId}/keys/{keysId}`. |
+
+### `iam.projects.serviceAccounts.keys.enable` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The resource name of the service account key. Use one of the following formats: \* `projects/{PROJECT_ID}/serviceAccounts/{EMAIL_ADDRESS}/keys/{KEY_ID}` \* `projects/{PROJECT_ID}/serviceAccounts/{UNIQUE_ID}/keys/{KEY_ID}` As an alternative, you can use the `-` wildcard character instead of the project ID: \* `projects/-/serviceAccounts/{EMAIL_ADDRESS}/keys/{KEY_ID}` \* `projects/-/serviceAccounts/{UNIQUE_ID}/keys/{KEY_ID}` When possible, avoid using the `-` wildcard character, because it can cause response messages to contain misleading error codes. For example, if you try to access the service account key `projects/-/serviceAccounts/fake@example.com/keys/fake-key`, which does not exist, the response contains an HTTP `403 Forbidden` error instead of a `404 Not Found` error. Format for this method (from its `flatPath`): `projects/{projectsId}/serviceAccounts/{serviceAccountsId}/keys/{keysId}`. |
+
+### `iam.projects.serviceAccounts.keys.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The resource name of the service account key. Use one of the following formats: \* `projects/{PROJECT_ID}/serviceAccounts/{EMAIL_ADDRESS}/keys/{KEY_ID}` \* `projects/{PROJECT_ID}/serviceAccounts/{UNIQUE_ID}/keys/{KEY_ID}` As an alternative, you can use the `-` wildcard character instead of the project ID: \* `projects/-/serviceAccounts/{EMAIL_ADDRESS}/keys/{KEY_ID}` \* `projects/-/serviceAccounts/{UNIQUE_ID}/keys/{KEY_ID}` When possible, avoid using the `-` wildcard character, because it can cause response messages to contain misleading error codes. For example, if you try to access the service account key `projects/-/serviceAccounts/fake@example.com/keys/fake-key`, which does not exist, the response contains an HTTP `403 Forbidden` error instead of a `404 Not Found` error. Format for this method (from its `flatPath`): `projects/{projectsId}/serviceAccounts/{serviceAccountsId}/keys/{keysId}`. |
 | `publicKeyType` | query | string enum | no | Optional. The output format of the public key. The default is `TYPE_NONE`, which means that the public key is not returned. Values: `TYPE_NONE`, `TYPE_X509_PEM_FILE`, `TYPE_RAW_PUBLIC_KEY`. |
-
-### Example request skeleton
-
-Generated from the Discovery entry of `iam.locations.workforcePools.get` (not in the official docs); replace the `{...}` path variables (URL-encode query values):
-
-```bash
-curl -X GET \
-  -H "Authorization: Bearer $(gcloud auth print-access-token)" \
-  "https://iam.googleapis.com/v1/{+name}"
-```
 
 ## Notes
 
-- Generated from the Discovery document(s) v2, v1, v2beta of `iam` (retrieved 2026-11-14). Resources on this page: iamPolicies, locations, organizations, permissions, policies, projects.
-- The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof. Path variables are `yes` unless a note below names an alternative route without them.
-- Message schemas (the request and response types named above) are listed under `references/rest-schemas/iam/`; they are the `schemas` section of the Discovery documents in Source.
-- Path variables described as "Optional" in the Discovery document are still required by the route shown, so they are `yes` in the Required column: `location` in `iam.locations.workforcePools.create`. The description refers to the field in the request message; the Discovery document defines no URL without that segment. Where a sibling method covers an alternative parent (another resource's method listed separately), call that method's route instead.
+- Generated from the Discovery document(s) v2, v1, v2beta of `iam` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/iam.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v2 (revision 20250502) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/iam.v2.json, v1 (revision 20261023) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/iam.v1.json, v2beta (revision 20250502) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/iam.v2beta.json). Resources on this page: iamPolicies, locations, organizations, permissions, policies, projects.
+- The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
+- Message schemas (the request and response types named above) are listed under `references/rest-schemas/iam/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
+- Corrected from the Discovery document: the description of `iam.projects.locations.oauthClients.list` is "Lists all non-deleted OauthClients in a project. If `show_deleted` is set to `true`, then deleted OauthClients are also listed.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
+- Corrected from the Discovery document: the description of `iam.projects.locations.workloadIdentityPools.list` is "Lists all non-deleted WorkloadIdentityPools in a project. If `show_deleted` is set to `true`, then deleted pools are also listed.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
+- Corrected from the Discovery document: the description of `iam.projects.locations.workloadIdentityPools.providers.keys.list` is "Lists all non-deleted WorkloadIdentityPoolProviderKeys in a project. If show_deleted is set to `true`, then deleted pools are also listed.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+/providers/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
+- Path variables described as "Optional" in the Discovery document are still required by the route shown, so they are `yes` in the Required column: `location` in `iam.locations.workforcePools.create`. Their "Optional" disagrees with the URL template, and the Discovery document defines no URL without that segment; their descriptions in the table are corrected to say that they are required. Where a sibling method covers an alternative parent (another resource's method listed separately), call that method's route instead.
+- Clarified from the Discovery document: where a path variable's description lists resource-name forms of several routes, the sentence "In the text, `X` names another route, not this method" names the forms whose collections differ from the method's `flatPath`; where every form in the description belongs to another route, the cell starts with the format for this method and quotes the Discovery description after it ("The Discovery description reads ..."); substituting such a form into this method's URL sends the request to the other route. The method ID in parentheses is the one method of this Discovery document whose `flatPath` has those collections and that has the same resource and verb (or the same verb, or for a single resource such as `cmekConfig` the matching `get...` / `update...` method); without one, use only the format for this method.
 - Source: https://iam.googleapis.com/$discovery/rest?version=v2, https://iam.googleapis.com/$discovery/rest?version=v1, https://iam.googleapis.com/$discovery/rest?version=v2beta (https://developers.google.com/discovery)
 
 ## Related
