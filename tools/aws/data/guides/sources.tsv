@@ -1,0 +1,11 @@
+skill	source	pin	status	note
+aws-iam	docs.aws.amazon.com IAM UG / IAM Identity Center UG+DG / Roles Anywhere / Sign-In / Organizations (policies subset) .md twins	retrieved 2026-12-02 + Document history date (_doc_history.tsv)	fetched	see aws-iam.tsv
+aws-cli	cli/latest/userguide .md twins	retrieved 2026-12-02 (Document history 2025-03-20)	fetched	CLI-only commands: cli/cli-hand-commands.tsv + cli-measure.tsv (641 pages fetched, task 4a)
+aws-sdk-js	sdk-for-javascript/v3 developer-guide .md twins	retrieved 2026-12-02	fetched	API reference alternative (plan item 4, aws-sdk-js-v3 v3.1181.0 clients/*/src/commands doc comments): not enumerated in this run
+aws-sdk-python	boto/boto3 tag 1.44.15 docs/source/guide/*.rst (raw.githubusercontent.com)	tag 1.44.15	fetched	Apache-2.0; LICENSE.draft.md has no chapter -> units blocked
+aws-sdk-rust	sdk-for-rust/latest/dg .md twins	retrieved 2026-12-02	fetched	awslabs/aws-sdk-rust release-2026-11-30 / docs.rs: not enumerated in this run
+aws-cloudformation	CFN UserGuide, cloudcontrolapi UG, cloudformation-cli hooks UG + CLI UG .md twins	retrieved 2026-12-02	fetched	TemplateReference excluded (3-3); 44 non-resource TemplateReference pages are status=option
+aws-cdk	cdk/v2/guide .md twins; aws-cdk-lib 2.278.0 npm tarball .jsii.gz (module READMEs)	tarball sha256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec	guide fetched; jsii enumerated	cdk/cdk-modules-2.278.0.tsv; module READMEs are Apache-2.0 (no LICENSE chapter yet)
+aws-lambda	lambda/latest/dg .md twins; CloudFront DG Lambda@Edge subset	retrieved 2026-12-02	fetched	
+aws-s3	AmazonS3 userguide + developerguide (S3 Express/Tables/Vectors etc.) .md twins	retrieved 2026-12-02	fetched	s3-outposts excluded
+aws-dynamodb	amazondynamodb developerguide .md twins	retrieved 2026-12-02	fetched	

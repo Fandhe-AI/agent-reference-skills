@@ -1,0 +1,563 @@
+id	iam_prefix	method
+abuse-signal	abuse	sdk
+accessanalyzer	access-analyzer	sdk
+account-access-runtime	account-access	sdk
+account-access	account-access	sdk
+account	account	sdk
+acm-pca	acm-pca	sdk
+acm	acm	sdk
+agent-discovery	agent-discovery	sdk
+agent-registry-control	agent-registry	sdk
+agent-registry	agent-registry	sdk
+aiops	aiops	sdk
+amp	aps	sdk
+amplify	amplify	sdk
+amplifybackend	amplifybackend	sdk
+amplifyuibuilder	amplifyuibuilder	sdk
+api-gateway	apigateway	sdk
+apigatewaymanagementapi	execute-api	sdk
+apigatewayv2	apigateway	sdk
+apiportal	apiportal	sdk
+app-mesh	appmesh	sdk
+appconfig	appconfig	sdk
+appconfigcloudextension	appconfig	sdk
+appconfigdata	appconfig	sdk
+appfabric	appfabric	sdk
+appflow	appflow	sdk
+appintegrations	app-integrations	sdk
+application-auto-scaling	application-autoscaling	sdk
+application-discovery-service	discovery	sdk
+application-insights	applicationinsights	sdk
+application-signals	application-signals	sdk
+applicationcostprofiler	-	none
+appmonetization	-	none
+apprunner	apprunner	sdk
+appstream	appstream	sdk
+appsync	appsync	sdk
+arc-region-switch	arc-region-switch	sdk
+arc-zonal-shift	arc-zonal-shift	sdk
+artifact	artifact	sdk
+athena	athena	sdk
+auditmanager	auditmanager	sdk
+auto-scaling-plans	autoscaling-plans	sdk
+auto-scaling	autoscaling	sdk
+b2bi	b2bi	sdk
+backup-external	backup-external	sdk
+backup-gateway	backup-gateway	sdk
+backup	backup	sdk
+backupsearch	backup-search	sdk
+batch	batch	sdk
+bcm-dashboards	bcm-dashboards	sdk
+bcm-data-exports	bcm-data-exports	sdk
+bcm-pricing-calculator	bcm-pricing-calculator	sdk
+bcm-recommended-actions	bcm-recommended-actions	sdk
+bedrock-agent-runtime	bedrock	sdk
+bedrock-agent	bedrock	sdk
+bedrock-agentcore-control	bedrock-agentcore	sdk
+bedrock-agentcore	bedrock-agentcore	sdk
+bedrock-data-automation-runtime	bedrock	sdk
+bedrock-data-automation	bedrock	sdk
+bedrock-runtime	bedrock	sdk
+bedrock	bedrock	sdk
+billing	billing	sdk
+billingconductor	billingconductor	sdk
+braket	braket	sdk
+budgets	budgets	sdk
+chatbot	chatbot	sdk
+chime-sdk-identity	chime	sdk
+chime-sdk-media-pipelines	chime	sdk
+chime-sdk-meetings	chime	sdk
+chime-sdk-messaging	chime	sdk
+chime-sdk-voice	chime	sdk
+chime	chime	sdk
+cleanrooms	cleanrooms	sdk
+cleanroomsml	cleanrooms-ml	sdk
+cloud9	cloud9	sdk
+cloudcontrol	cloudformation	sdk
+clouddirectory	clouddirectory	sdk
+cloudextensions	-	none
+cloudformation	cloudformation	sdk
+cloudfront-keyvaluestore	cloudfront-keyvaluestore	sdk
+cloudfront	cloudfront	sdk
+cloudhsm-v2	cloudhsm	sdk
+cloudhsm	cloudhsm	sdk
+cloudsearch-domain	cloudsearch	sdk
+cloudsearch	cloudsearch	sdk
+cloudtrail-data	cloudtrail-data	sdk
+cloudtrail	cloudtrail	sdk
+cloudwatch-events	events	sigv4
+cloudwatch-logs	logs	sdk
+cloudwatch	cloudwatch	sdk
+cloudwatchomni	cloudwatch	sdk
+codeartifact	codeartifact	sdk
+codebuild	codebuild	sdk
+codecatalyst	codecatalyst	sdk
+codecommit	codecommit	sdk
+codeconnections	codeconnections	sdk
+codedeploy	codedeploy	sdk
+codeguru-reviewer	codeguru-reviewer	sdk
+codeguru-security	codeguru-security	sdk
+codeguruprofiler	codeguru-profiler	sdk
+codepipeline	codepipeline	sdk
+codestar-connections	codestar-connections	sdk
+codestar-notifications	codestar-notifications	sdk
+cognito-identity-provider	cognito-idp	sdk
+cognito-identity	cognito-identity	sdk
+cognito-sync	cognito-sync	sdk
+comprehend	comprehend	sdk
+comprehendmedical	comprehendmedical	sdk
+compute-optimizer-automation	aco-automation	sdk
+compute-optimizer	compute-optimizer	sdk
+config-service	config	sdk
+connect-contact-lens	connect	sdk
+connect	connect	sdk
+connectcampaigns	connect-campaigns	sdk
+connectcampaignsv2	connect-campaigns	sdk
+connectcases	cases	sdk
+connecthealth	health-agent	sdk
+connectparticipant	connect	sdk
+connectscheduling	connect	sdk
+continuum	continuum	sdk
+controlcatalog	controlcatalog	sdk
+controltower	controltower	sdk
+cost-and-usage-report-service	cur	sdk
+cost-explorer	ce	sdk
+cost-optimization-hub	cost-optimization-hub	sdk
+credentialbroker-control	credentialbroker	sdk
+credentialbroker	credentialbroker	sdk
+customer-profiles	profile	sdk
+data-pipeline	datapipeline	sdk
+database-migration-service	dms	sdk
+databrew	databrew	sdk
+dataexchange	dataexchange	sdk
+datasync	datasync	sdk
+datazone	datazone	sdk
+dax	dax	sdk
+deadline	deadline	sdk
+detective	detective	sdk
+device-farm	devicefarm	sdk
+devops-agent	aidevops	sdk
+devops-guru	devops-guru	sdk
+direct-connect	directconnect	sdk
+directory-service-data	ds-data	sdk
+directory-service	ds	sdk
+dlm	dlm	sdk
+docdb-elastic	docdb-elastic	sdk
+docdb	rds	sdk
+drs	drs	sdk
+dsql	dsql	sdk
+dynamodb-streams	dynamodb	sdk
+dynamodb	dynamodb	sdk
+ebs	ebs	sdk
+ec2-instance-connect	ec2-instance-connect	sdk
+ec2	ec2	sdk
+ecr-public	ecr-public	sdk
+ecr	ecr	sdk
+ecs	ecs	sdk
+efs	elasticfilesystem	sdk
+eks-auth	eks-auth	sdk
+eks	eks	sdk
+elastic-beanstalk	elasticbeanstalk	sdk
+elastic-load-balancing-v2	elasticloadbalancing	sdk
+elastic-load-balancing	elasticloadbalancing	sdk
+elasticache	elasticache	sdk
+elasticsearch-service	es	sdk
+elb-proxy	elasticloadbalancing	sdk
+elementalinference	elemental-inference	sdk
+emr-containers	emr-containers	sdk
+emr-serverless	emr-serverless	sdk
+emr	elasticmapreduce	sdk
+endusermessaging	end-user-messaging	sdk
+entityresolution	entityresolution	sdk
+eventbridge	events	sdk
+eventbridgev2	events	sdk
+evs	evs	sdk
+firehose	firehose	sdk
+fis	fis	sdk
+fms	fms	sdk
+forecast	forecast	sdk
+forecastquery	forecast	sdk
+frauddetector	frauddetector	sdk
+freetier	freetier	sdk
+fsx	fsx	sdk
+gamelift	gamelift	sdk
+gameliftstreams	gameliftstreams	sdk
+geo-maps	geo-maps	sdk
+geo-places	geo-places	sdk
+geo-routes	geo-routes	sdk
+glacier	glacier	sdk
+global-accelerator	globalaccelerator	sdk
+glue	glue	sdk
+grafana	grafana	sdk
+greengrass	greengrass	sdk
+greengrassv2	greengrass	sdk
+groundstation	groundstation	sdk
+guardduty	guardduty	sdk
+health	health	sdk
+healthlake	healthlake	sdk
+iam-toolbox	iam	sdk
+iam	iam	sdk
+identitystore	identitystore	sdk
+imagebuilder	imagebuilder	sdk
+inspector-scan	inspector-scan	sdk
+inspector	inspector	sdk
+inspector2	inspector2	sdk
+interconnect	interconnect	sdk
+internetmonitor	internetmonitor	sdk
+invoicing	invoicing	sdk
+iot-data-plane	iot	sdk
+iot-jobs-data-plane	iotjobsdata	sdk
+iot-managed-integrations	iotmanagedintegrations	sdk
+iot-wireless	iotwireless	sdk
+iot	iot	sdk
+iotdeviceadvisor	iotdeviceadvisor	sdk
+iotfleetwise	iotfleetwise	sdk
+iotsecuretunneling	iot	sdk
+iotsitewise	iotsitewise	sdk
+iotthingsgraph	-	none
+iottwinmaker	iottwinmaker	sdk
+ivs-realtime	ivs	sdk
+ivs	ivs	sdk
+ivschat	ivschat	sdk
+kafka	kafka	sdk
+kafkaconnect	kafkaconnect	sdk
+kendra-ranking	kendra-ranking	sdk
+kendra	kendra	sdk
+keyspaces	cassandra	sdk
+keyspacesstreams	cassandra	sdk
+kinesis-analytics-v2	kinesisanalytics	sdk
+kinesis-analytics	kinesisanalytics	sdk
+kinesis-video-archived-media	kinesisvideo	sdk
+kinesis-video-media	kinesisvideo	sdk
+kinesis-video-signaling	kinesisvideo	sdk
+kinesis-video-webrtc-storage	kinesisvideo	sdk
+kinesis-video	kinesisvideo	sdk
+kinesis	kinesis	sdk
+kms	kms	sdk
+lakeformation	lakeformation	sdk
+lambda-core	lambda	sdk
+lambda-microvms	lambda	sdk
+lambda-web	lambda	sdk
+lambda	lambda	sdk
+launch-wizard	launchwizard	sdk
+lex-model-building-service	lex	sdk
+lex-models-v2	lex	sdk
+lex-runtime-service	lex	sdk
+lex-runtime-v2	lex	sdk
+license-manager-linux-subscriptions	license-manager-linux-subscriptions	sdk
+license-manager-user-subscriptions	license-manager-user-subscriptions	sdk
+license-manager	license-manager	sdk
+lightsail	lightsail	sdk
+location	geo	sdk
+lookoutequipment	lookoutequipment	sdk
+m2	m2	sdk
+machine-learning	machinelearning	sdk
+macie2	macie2	sdk
+mailmanager	ses	sdk
+managedblockchain-query	managedblockchain-query	sdk
+managedblockchain	managedblockchain	sdk
+marketplace-agreement	aws-marketplace	sdk
+marketplace-catalog	aws-marketplace	sdk
+marketplace-commerce-analytics	marketplacecommerceanalytics	sdk
+marketplace-deployment	aws-marketplace	sdk
+marketplace-discovery	aws-marketplace	sdk
+marketplace-entitlement-service	aws-marketplace	sdk
+marketplace-metering	aws-marketplace	sdk
+marketplace-reporting	aws-marketplace	sdk
+mediaconnect	mediaconnect	sdk
+mediaconvert	mediaconvert	sdk
+medialive	medialive	sdk
+mediapackage-vod	mediapackage-vod	sdk
+mediapackage	mediapackage	sdk
+mediapackagev2	mediapackagev2	sdk
+mediastore-data	mediastore	sdk
+mediastore	mediastore	sdk
+mediatailor	mediatailor	sdk
+medical-imaging	medical-imaging	sdk
+memorydb	memorydb	sdk
+mgn	mgn	sdk
+migration-hub-refactor-spaces	refactor-spaces	sdk
+migration-hub	mgh	sdk
+migrationhub-config	mgh	sdk
+migrationhuborchestrator	migrationhub-orchestrator	sdk
+migrationhubstrategy	migrationhub-strategy	sdk
+mpa	mpa	sdk
+mq	mq	sdk
+mturk	mechanicalturk	sdk
+mwaa-serverless	airflow-serverless	sdk
+mwaa	airflow	sdk
+neptune-graph	neptune-graph	sdk
+neptune	rds	sdk
+neptunedata	neptune-db	sdk
+network-firewall	network-firewall	sdk
+network-security-manager	network-security-manager	sdk
+networkflowmonitor	networkflowmonitor	sdk
+networkmanager	networkmanager	sdk
+networkmonitor	networkmonitor	sdk
+notifications	notifications	sdk
+notificationscontacts	notifications-contacts	sdk
+nova-act	nova-act	sdk
+oam	oam	sdk
+observabilityadmin	observabilityadmin	sdk
+odb	odb	sdk
+omics	omics	sdk
+opensearch	opensearch	sdk
+opensearchmemory	osm	sdk
+opensearchserverless	aoss	sdk
+organizations	organizations	sdk
+osis	osis	sdk
+outposts	outposts	sdk
+partnercentral-account	partnercentral	sdk
+partnercentral-benefits	partnercentral	sdk
+partnercentral-channel	partnercentral	sdk
+partnercentral-marketing	partnercentral	sdk
+partnercentral-revenue-measurement	partnercentral	sdk
+partnercentral-selling	partnercentral	sdk
+payment-cryptography-data	payment-cryptography	sdk
+payment-cryptography	payment-cryptography	sdk
+payments	payments	sdk
+pca-connector-ad	pca-connector-ad	sdk
+pca-connector-scep	pca-connector-scep	sdk
+pcs	pcs	sdk
+personalize-events	personalize	sdk
+personalize-runtime	personalize	sdk
+personalize	personalize	sdk
+pi	pi	sdk
+pinpoint-email	ses	sdk
+pinpoint-sms-voice-v2	sms-voice	sdk
+pinpoint-sms-voice	sms-voice	sdk
+pinpoint	mobiletargeting	sdk
+pipes	pipes	sdk
+polly	polly	sdk
+pricing-plan-manager	pricingplanmanager	sdk
+pricing	pricing	sdk
+proton	proton	sdk
+qapps	qapps	sdk
+qbusiness	qbusiness	sdk
+qconnect	wisdom	sdk
+quicksight	quicksight	sdk
+ram	ram	sdk
+rbin	rbin	sdk
+rds-data	rds-data	sdk
+rds	rds	sdk
+redshift-data	redshift-data	sdk
+redshift-serverless	redshift-serverless	sdk
+redshift	redshift	sdk
+rekognition	rekognition	sdk
+repostspace	repostspace	sdk
+resiliencehub	resiliencehub	sdk
+resiliencehubv2	resiliencehub	sdk
+resource-explorer-2	resource-explorer-2	sdk
+resource-groups-tagging-api	tag	sdk
+resource-groups	resource-groups	sdk
+rolesanywhere	rolesanywhere	sdk
+route-53-domains	route53domains	sdk
+route-53	route53	sdk
+route53-recovery-cluster	route53-recovery-cluster	sdk
+route53-recovery-control-config	route53-recovery-control-config	sdk
+route53-recovery-readiness	route53-recovery-readiness	sdk
+route53globalresolver	route53globalresolver	sdk
+route53profiles	route53profiles	sdk
+route53resolver	route53resolver	sdk
+rtbfabric	rtbfabric	sdk
+rum	rum	sdk
+s3-control	s3	sdk
+s3	s3	sdk
+s3files	s3files	sdk
+s3outposts	s3-outposts	sdk
+s3tables	s3tables	sdk
+s3vectors	s3vectors	sdk
+sagemaker-a2i-runtime	sagemaker	sdk
+sagemaker-edge	sagemaker	sdk
+sagemaker-featurestore-runtime	sagemaker	sdk
+sagemaker-gateway-runtime	sagemaker	sdk
+sagemaker-geospatial	sagemaker-geospatial	sdk
+sagemaker-inference-router-runtime	sagemaker	sdk
+sagemaker-metrics	sagemaker	sdk
+sagemaker-runtime-http2	sagemaker	sigv4
+sagemaker-runtime	sagemaker	sdk
+sagemaker	sagemaker	sdk
+sagemakerjobruntime	sagemaker	sdk
+sagemakertrainingsessionruntime	sagemaker	sdk
+savingsplans	savingsplans	sdk
+scheduler	scheduler	sdk
+schemas	schemas	sdk
+secrets-manager	secretsmanager	sdk
+security-ir	security-ir	sdk
+securityagent	securityagent	sdk
+securityhub	securityhub	sdk
+securitylake	securitylake	sdk
+serverlessapplicationrepository	serverlessrepo	sdk
+service-catalog-appregistry	servicecatalog	sdk
+service-catalog	servicecatalog	sdk
+service-quotas	servicequotas	sdk
+servicediscovery	servicediscovery	sdk
+ses	ses	sdk
+sesv2	ses	sdk
+sfn	states	sdk
+shield	shield	sdk
+signer-data	signer	sdk
+signer	signer	sdk
+signin	signin	sdk
+simpledbv2	sdb	sdk
+snow-device-management	snow-device-management	sdk
+snowball	snowball	sdk
+sns	sns	sdk
+socialmessaging	social-messaging	sdk
+sqs	sqs	sdk
+ssm-contacts	ssm-contacts	sdk
+ssm-guiconnect	ssm-guiconnect	sdk
+ssm-incidents	ssm-incidents	sdk
+ssm-quicksetup	ssm-quicksetup	sdk
+ssm-sap	ssm-sap	sdk
+ssm	ssm	sdk
+sso-admin	sso	sdk
+sso-oidc	sso-oauth	sdk
+sso	sso	sdk
+storage-gateway	storagegateway	sdk
+sts	sts	sdk
+supplychain	scn	sdk
+support-app	supportapp	sdk
+support	support	sdk
+supportauthz	supportauthz	sdk
+sustainability	sustainability	sdk
+swf	swf	sdk
+synthetics	synthetics	sdk
+taxsettings	tax	sdk
+textract	textract	sdk
+timestream-influxdb	timestream-influxdb	sdk
+timestream-query	timestream	sdk
+timestream-write	timestream	sdk
+transcribe-streaming	transcribe	sigv4
+transcribe	transcribe	sdk
+transfer	transfer	sdk
+translate	translate	sdk
+trustedadvisor	trustedadvisor	sdk
+uxc	uxc	sdk
+verifiedpermissions	verifiedpermissions	sdk
+voice-id	voiceid	sdk
+vpc-lattice	vpc-lattice	sdk
+waf-regional	waf-regional	sdk
+waf	waf	sdk
+wafv2	wafv2	sdk
+wellarchitected	wellarchitected	sdk
+wickr	wickr	sdk
+wisdom	wisdom	sdk
+workdocs	workdocs	sdk
+workmail	workmail	sdk
+workmailmessageflow	workmailmessageflow	sdk
+workspaces-instances	workspaces-instances	sdk
+workspaces-thin-client	thinclient	sdk
+workspaces-web	workspaces-web	sdk
+workspaces	workspaces	sdk
+xray	xray	sdk
+#unmatched	a2c	App2Container
+#unmatched	a4b	Alexa for Business
+#unmatched	action-recommendations	Action Recommendations
+#unmatched	activate	Activate
+#unmatched	agentaccess-mcp	WorkSpaces AgentAccess MCP
+#unmatched	amplifygen3	AmplifyGen3
+#unmatched	apex	Edge Analytics Platform
+#unmatched	application-signals-mcp	Application Signals MCP
+#unmatched	application-transformation	Application Transformation Service
+#unmatched	appmesh-preview	App Mesh Preview
+#unmatched	appstudio	App Studio
+#unmatched	apptest	Mainframe Modernization Application Testing
+#unmatched	arsenal	Application Discovery Arsenal
+#unmatched	assurance	Assurance
+#unmatched	aws-catalog	Glue Data Catalog
+#unmatched	aws-external-anthropic	Claude Platform on AWS
+#unmatched	aws-marketplace-management	Marketplace Portal
+#unmatched	aws-portal	Billing Console
+#unmatched	awsconnector	Connector Service
+#unmatched	backup-storage	Backup Storage
+#unmatched	bcm-data-hub	Billing and Cost Management Data Hub
+#unmatched	bedrock-mantle	Bedrock Mantle
+#unmatched	bedrock-websearch	Bedrock Web Search
+#unmatched	bugbust	BugBust
+#unmatched	cloudshell	CloudShell
+#unmatched	codedeploy-commands-secure	CodeDeploy Commands Secure
+#unmatched	codeguru	CodeGuru
+#unmatched	codewhisperer	CodeWhisperer
+#unmatched	consoleapp	Console Mobile App
+#unmatched	consolidatedbilling	Consolidated Billing
+#unmatched	customer-verification	Customer Verification Service
+#unmatched	dbqms	DBQMS
+#unmatched	ec2messages	EC2 Messages
+#unmatched	ecs-mcp	ECS MCP
+#unmatched	eks-mcp	EKS MCP
+#unmatched	elasticfilesystem-endpoint	EFS Endpoint
+#unmatched	elastictranscoder	Elastic Transcoder
+#unmatched	elemental-activations	Elemental Activations
+#unmatched	elemental-appliances-software	Elemental Appliances and Software
+#unmatched	elemental-support-cases	Elemental Support Cases
+#unmatched	elemental-support-content	Elemental Support Content
+#unmatched	eventsbilltoaws	eventsbilltoaws
+#unmatched	finops-agent	FinOps Agent
+#unmatched	finspace	FinSpace
+#unmatched	finspace-api	FinSpace API
+#unmatched	freertos	FreeRTOS
+#unmatched	groundtruthlabeling	GroundTruth Labeling
+#unmatched	honeycode	Honeycode
+#unmatched	identity-sync	Identity Sync
+#unmatched	identitystore-auth	Identity Store Auth
+#unmatched	importexport	Import/Export
+#unmatched	inspector2-telemetry	Inspector2Telemtry
+#unmatched	iot-device-tester	IoT Device Tester
+#unmatched	iotanalytics	IoT Analytics
+#unmatched	iotfleethub	IoT Fleet Hub
+#unmatched	iq	IQ
+#unmatched	iq-permission	IQ Permission
+#unmatched	kafka-cluster	Apache Kafka APIs for MSK
+#unmatched	lookoutmetrics	Lookout Metrics
+#unmatched	lookoutvision	Lookout Vision
+#unmatched	mapcredits	MapCredits
+#unmatched	mediaimport	mediaimport
+#unmatched	mobileanalytics	Mobile Analytics
+#unmatched	monitron	Monitron
+#unmatched	network-security-director	Network Security Director
+#unmatched	networkmanager-chat	Network Manager Chat
+#unmatched	nimble	Nimble Studio
+#unmatched	one	One
+#unmatched	opsworks	OpsWorks
+#unmatched	opsworks-cm	OpsworksCM
+#unmatched	panorama	Panorama
+#unmatched	partnercentral-account-management	Partner central account management
+#unmatched	private-networks	Private 5G
+#unmatched	purchase-orders	Purchase Orders
+#unmatched	q	Q
+#unmatched	qdeveloper	Q Developer
+#unmatched	qldb	QLDB
+#unmatched	rds-db	RDS IAM Authentication
+#unmatched	researchstudio	Bio Discovery
+#unmatched	resource-explorer	Tag Editor
+#unmatched	rhelkb	RHEL KB
+#unmatched	robomaker	RoboMaker
+#unmatched	s3-object-lambda	S3 Object Lambda
+#unmatched	s3express	S3 Express
+#unmatched	s3files-endpoint	S3 Files Endpoint
+#unmatched	sagemaker-data-science-assistant	SageMakerDataScienceAssistant
+#unmatched	sagemaker-mlflow	SageMaker MLflow
+#unmatched	sagemaker-unified-studio-mcp	SageMaker Unified Studio MCP
+#unmatched	serviceextract	Microservice Extractor for .NET
+#unmatched	simspaceweaver	SimSpace Weaver
+#unmatched	sms	ServerMigrationService
+#unmatched	sqlworkbench	SQL Workbench
+#unmatched	ssmmessages	SSM Messages
+#unmatched	sso-directory	IAM Identity Center directory
+#unmatched	startups	Startups
+#unmatched	support-console	Support Console
+#unmatched	supportplans	Support Plans
+#unmatched	tiros	Tiros
+#unmatched	tnb	Telco Network Builder
+#unmatched	transform	Transform
+#unmatched	transform-custom	Transform custom
+#unmatched	ts	Diagnostic tools
+#unmatched	user-subscriptions	User Subscriptions
+#unmatched	vendor-insights	Vendor Insights
+#unmatched	verified-access	Verified Access
+#unmatched	vpc-lattice-svcs	VPC Lattice Services
+#unmatched	vpce	VPC Endpoints
+#unmatched	wam	WAM
+#unmatched	worklink	WorkLink
+#unmatched	workload-telemetry	Workload Telemetry
