@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud alpha network-connectivity spokes update
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SPOKE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SPOKE_ID`), also in its description, and drops the period after the closing quote of `--description` (the shell would append it to the value); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -27,7 +27,7 @@ EXAMPLES
     description' in us-central1.
 
         $ gcloud alpha network-connectivity spokes update SPOKE_ID \
-            --region=us-central1 --description="new spoke description". \
+            --region=us-central1 --description="new spoke description" \
             --project=PROJECT_ID
 ```
 

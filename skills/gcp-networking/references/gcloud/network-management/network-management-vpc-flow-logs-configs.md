@@ -433,7 +433,7 @@ gcloud network-management vpc-flow-logs-configs delete VPC_FLOW_LOGS_CONFIG_ID \
 
 ### gcloud network-management vpc-flow-logs-configs describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`VPC_FLOW_LOGS_CONFIG_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the project-level `describe` example adds `--project=PROJECT_ID` (the organization-level example is scoped by `--organization`) and the existing resources with placeholders (`VPC_FLOW_LOGS_CONFIG_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -459,7 +459,7 @@ EXAMPLES
     To get the details of a VPC Flow Logs configuration VPC_FLOW_LOGS_CONFIG_ID, run:
 
         $ gcloud network-management vpc-flow-logs-configs describe \
-            VPC_FLOW_LOGS_CONFIG_ID --location=global
+            VPC_FLOW_LOGS_CONFIG_ID --location=global --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      VpcFlowLogsConfig resource - The resource name of the VpcFlowLogsConfig,
@@ -537,6 +537,12 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 gcloud network-management vpc-flow-logs-configs describe VPC_FLOW_LOGS_CONFIG_ID \
     --location=global \
     --organization=MY_ORG_NUMBER
+```
+
+```bash
+gcloud network-management vpc-flow-logs-configs describe VPC_FLOW_LOGS_CONFIG_ID \
+    --location=global \
+    --project=PROJECT_ID
 ```
 
 ### gcloud network-management vpc-flow-logs-configs list

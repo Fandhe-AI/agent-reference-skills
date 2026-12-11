@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud network-connectivity hubs update
 
-Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`HUB --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`HUB_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`HUB --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`HUB_ID`), also in its description, and drops the period after the closing quote of `--description` (the shell would append it to the value); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -31,7 +31,7 @@ EXAMPLES
     To update the description of a hub named HUB_ID, run:
 
         $ gcloud network-connectivity hubs update HUB_ID \
-             --description="The new description of my-hub". \
+             --description="The new description of my-hub" \
              --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
