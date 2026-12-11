@@ -616,7 +616,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the deployment group to retrieve. Format: projects/{project}/locations/{location}/mirroringDeploymentGroups/{mirroring_deployment_group} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/mirroringDeploymentGroups/{mirroringDeploymentGroupsId}`. |
+| `name` | path | string | yes | Required. The name of the deployment group to retrieve. Format: projects/{project}/locations/{location}/mirroringDeploymentGroups/{mirroring_deployment_group}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/mirroringDeploymentGroups/{mirroringDeploymentGroupsId}`. |
 
 ### `networksecurity.projects.locations.mirroringDeploymentGroups.list` parameters
 
@@ -648,14 +648,14 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Name of the resource Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/mirroringDeployments/{mirroringDeploymentsId}`. |
+| `name` | path | string | yes | Required. Name of the resource. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/mirroringDeployments/{mirroringDeploymentsId}`. |
 | `requestId` | query | string | no | Optional. A unique identifier for this request. Must be a UUID4. This request is only idempotent if a `request_id` is provided. See https://google.aip.dev/155 for more details. |
 
 ### `networksecurity.projects.locations.mirroringDeployments.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the deployment to retrieve. Format: projects/{project}/locations/{location}/mirroringDeployments/{mirroring_deployment} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/mirroringDeployments/{mirroringDeploymentsId}`. |
+| `name` | path | string | yes | Required. The name of the deployment to retrieve. Format: projects/{project}/locations/{location}/mirroringDeployments/{mirroring_deployment}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/mirroringDeployments/{mirroringDeploymentsId}`. |
 
 ### `networksecurity.projects.locations.mirroringDeployments.list` parameters
 
@@ -694,7 +694,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the association to retrieve. Format: projects/{project}/locations/{location}/mirroringEndpointGroupAssociations/{mirroring_endpoint_group_association} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/mirroringEndpointGroupAssociations/{mirroringEndpointGroupAssociationsId}`. |
+| `name` | path | string | yes | Required. The name of the association to retrieve. Format: projects/{project}/locations/{location}/mirroringEndpointGroupAssociations/{mirroring_endpoint_group_association}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/mirroringEndpointGroupAssociations/{mirroringEndpointGroupAssociationsId}`. |
 
 ### `networksecurity.projects.locations.mirroringEndpointGroupAssociations.list` parameters
 
@@ -733,7 +733,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the endpoint group to retrieve. Format: projects/{project}/locations/{location}/mirroringEndpointGroups/{mirroring_endpoint_group} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/mirroringEndpointGroups/{mirroringEndpointGroupsId}`. |
+| `name` | path | string | yes | Required. The name of the endpoint group to retrieve. Format: projects/{project}/locations/{location}/mirroringEndpointGroups/{mirroring_endpoint_group}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/mirroringEndpointGroups/{mirroringEndpointGroupsId}`. |
 
 ### `networksecurity.projects.locations.mirroringEndpointGroups.list` parameters
 
@@ -991,7 +991,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Name of the ServerTlsPolicy resource. It matches the pattern `projects/*/locations/{location}/serverTlsPolicies/{server_tls_policy}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/serverTlsPolicies/{serverTlsPoliciesId}`. |
+| `name` | path | string | yes | Required. Name of the ServerTlsPolicy resource. It matches the pattern `projects/*/locations/{location}/serverTlsPolicies/{server_tls_policy}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/serverTlsPolicies/{serverTlsPoliciesId}`. |
 | `updateMask` | query | string (google-fieldmask) | no | Optional. Field mask is used to specify the fields to be overwritten in the ServerTlsPolicy resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. |
 
 ### `networksecurity.projects.locations.serverTlsPolicies.setIamPolicy` parameters

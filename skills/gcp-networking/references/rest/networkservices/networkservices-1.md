@@ -1346,13 +1346,13 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Name of the GatewayRouteView resource. Formats: projects/{project_number}/locations/{location}/gateways/{gateway}/routeViews/{route_view} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/gateways/{gatewaysId}/routeViews/{routeViewsId}`. |
+| `name` | path | string | yes | Required. Name of the GatewayRouteView resource. Formats: projects/{project_number}/locations/{location}/gateways/{gateway}/routeViews/{route_view}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/gateways/{gatewaysId}/routeViews/{routeViewsId}`. |
 
 ### `networkservices.projects.locations.gateways.routeViews.list` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The Gateway to which a Route is associated. Formats: projects/{project_number}/locations/{location}/gateways/{gateway} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/gateways/{gatewaysId}`. |
+| `parent` | path | string | yes | Required. The Gateway to which a Route is associated. Formats: projects/{project_number}/locations/{location}/gateways/{gateway}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/gateways/{gatewaysId}`. |
 | `pageSize` | query | integer (int32) | no | Maximum number of GatewayRouteViews to return per call. |
 | `pageToken` | query | string | no | The value returned by the last `ListGatewayRouteViewsResponse` Indicates that this is a continuation of a prior `ListGatewayRouteViews` call, and that the system should return the next page of data. In the REST JSON response the field is `nextPageToken` (`ListGatewayRouteViewsResponse`); pass its value as `pageToken`. |
 
@@ -1394,7 +1394,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Identifier. Name of the GrpcRoute resource. It matches pattern `projects/*/locations/*/grpcRoutes/` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/grpcRoutes/{grpcRoutesId}`. |
+| `name` | path | string | yes | Identifier. Name of the GrpcRoute resource. It matches pattern `projects/*/locations/*/grpcRoutes/`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/grpcRoutes/{grpcRoutesId}`. |
 | `updateMask` | query | string (google-fieldmask) | no | Optional. Field mask is used to specify the fields to be overwritten in the GrpcRoute resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. |
 
 ### `networkservices.projects.locations.httpRoutes.create` parameters
@@ -1639,13 +1639,13 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Name of the MeshRouteView resource. Format: projects/{project_number}/locations/{location}/meshes/{mesh}/routeViews/{route_view} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/meshes/{meshesId}/routeViews/{routeViewsId}`. |
+| `name` | path | string | yes | Required. Name of the MeshRouteView resource. Format: projects/{project_number}/locations/{location}/meshes/{mesh}/routeViews/{route_view}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/meshes/{meshesId}/routeViews/{routeViewsId}`. |
 
 ### `networkservices.projects.locations.meshes.routeViews.list` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The Mesh to which a Route is associated. Format: projects/{project_number}/locations/{location}/meshes/{mesh} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/meshes/{meshesId}`. |
+| `parent` | path | string | yes | Required. The Mesh to which a Route is associated. Format: projects/{project_number}/locations/{location}/meshes/{mesh}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/meshes/{meshesId}`. |
 | `pageSize` | query | integer (int32) | no | Maximum number of MeshRouteViews to return per call. |
 | `pageToken` | query | string | no | The value returned by the last `ListMeshRouteViewsResponse` Indicates that this is a continuation of a prior `ListMeshRouteViews` call, and that the system should return the next page of data. In the REST JSON response the field is `nextPageToken` (`ListMeshRouteViewsResponse`); pass its value as `pageToken`. |
 

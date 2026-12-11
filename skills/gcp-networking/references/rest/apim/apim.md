@@ -215,7 +215,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The entitlement resource name Format: projects/{project}/locations/{location}/entitlement Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/entitlement`. |
+| `name` | path | string | yes | Required. The entitlement resource name Format: projects/{project}/locations/{location}/entitlement. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/entitlement`. |
 
 ### `apim.projects.locations.list` parameters
 
@@ -259,7 +259,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the ApiObservation to retrieve. Format: projects/{project}/locations/{location}/observationJobs/{observation_job}/apiObservations/{api_observation} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/observationJobs/{observationJobsId}/apiObservations/{apiObservationsId}`. |
+| `name` | path | string | yes | Required. The name of the ApiObservation to retrieve. Format: projects/{project}/locations/{location}/observationJobs/{observation_job}/apiObservations/{api_observation}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/observationJobs/{observationJobsId}/apiObservations/{apiObservationsId}`. |
 
 ### `apim.projects.locations.observationJobs.apiObservations.list` parameters
 
@@ -281,7 +281,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Name of the resource Format: projects/{project}/locations/{location}/observationJobs/{observation_job} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/observationJobs/{observationJobsId}`. |
+| `name` | path | string | yes | Required. Name of the resource Format: projects/{project}/locations/{location}/observationJobs/{observation_job}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/observationJobs/{observationJobsId}`. |
 
 ### `apim.projects.locations.observationJobs.disable` parameters
 
@@ -299,7 +299,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the ObservationJob to retrieve. Format: projects/{project}/locations/{location}/observationJobs/{job} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/observationJobs/{observationJobsId}`. |
+| `name` | path | string | yes | Required. The name of the ObservationJob to retrieve. Format: projects/{project}/locations/{location}/observationJobs/{job}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/observationJobs/{observationJobsId}`. |
 
 ### `apim.projects.locations.observationJobs.list` parameters
 
@@ -321,13 +321,13 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Name of the resource Format: projects/{project}/locations/{location}/observationSources/{source} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/observationSources/{observationSourcesId}`. |
+| `name` | path | string | yes | Required. Name of the resource Format: projects/{project}/locations/{location}/observationSources/{source}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/observationSources/{observationSourcesId}`. |
 
 ### `apim.projects.locations.observationSources.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the ObservationSource to retrieve. Format: projects/{project}/locations/{location}/observationSources/{source} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/observationSources/{observationSourcesId}`. |
+| `name` | path | string | yes | Required. The name of the ObservationSource to retrieve. Format: projects/{project}/locations/{location}/observationSources/{source}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/observationSources/{observationSourcesId}`. |
 
 ### `apim.projects.locations.observationSources.list` parameters
 
