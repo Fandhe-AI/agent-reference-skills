@@ -1,0 +1,453 @@
+id	sdkId	title	ops	shapes	cli	arnNamespace	endpointPrefix	sigv4	cfnName	version	file
+abuse-signal	Abuse Signal	AWS Abuse Signal API	3	30	abuse-signal	abuse	abuse	abuse		2026-01-12	models/abuse-signal/service/2026-01-12/abuse-signal-2026-01-12.json
+accessanalyzer	AccessAnalyzer	Access Analyzer	39	356	accessanalyzer	access-analyzer		access-analyzer		2019-11-01	models/accessanalyzer/service/2019-11-01/accessanalyzer-2019-11-01.json
+account-access-runtime	Account Access Runtime	Account Access Runtime	2	21	account-access-runtime	account-access	account-access-runtime			2018-05-10	models/account-access-runtime/service/2018-05-10/account-access-runtime-2018-05-10.json
+account-access	Account Access	Account Access	11	76	account-access	account-access		account-access		2018-05-10	models/account-access/service/2018-05-10/account-access-2018-05-10.json
+account	Account	AWS Account	18	98	account	account		account		2021-02-01	models/account/service/2021-02-01/account-2021-02-01.json
+acm-pca	ACM PCA	AWS Certificate Manager Private Certificate Authority	23	173	acm-pca	acm-pca	acm-pca	acm-pca	ACMPCA	2017-08-22	models/acm-pca/service/2017-08-22/acm-pca-2017-08-22.json
+acm	ACM	AWS Certificate Manager	55	469	acm	acm	acm	acm	CertificateManager	2015-12-08	models/acm/service/2015-12-08/acm-2015-12-08.json
+agent-discovery	Agent Discovery	Agent Discovery	1	36	agent-discovery	agent-discovery		agent-discovery		2022-07-26	models/agent-discovery/service/2022-07-26/agent-discovery-2022-07-26.json
+agent-registry-control	Agent Registry Control	Agent Registry Control	24	305	agent-registry-control	agent-registry	agent-registry-control	agent-registry		2025-12-01	models/agent-registry-control/service/2025-12-01/agent-registry-control-2025-12-01.json
+agent-registry	Agent Registry	Agent Registry	3	75	agent-registry	agent-registry	agent-registry	agent-registry		2025-12-01	models/agent-registry/service/2025-12-01/agent-registry-2025-12-01.json
+aiops	AIOps	AWS AI Ops	11	67	aiops	aiops		aiops		2018-05-10	models/aiops/service/2018-05-10/aiops-2018-05-10.json
+amp	amp	Amazon Prometheus Service	44	253	amp	aps		aps		2020-08-01	models/amp/service/2020-08-01/amp-2020-08-01.json
+amplify	Amplify	AWS Amplify	37	266	amplify	amplify	amplify	amplify	Amplify	2017-07-25	models/amplify/service/2017-07-25/amplify-2017-07-25.json
+amplifybackend	AmplifyBackend	AmplifyBackend	31	162	amplifybackend	amplifybackend	amplifybackend	amplifybackend	AmplifyBackend	2020-08-11	models/amplifybackend/service/2020-08-11/amplifybackend-2020-08-11.json
+amplifyuibuilder	AmplifyUIBuilder	AWS Amplify UI Builder	28	229	amplifyuibuilder	amplifyuibuilder		amplifyuibuilder	AmplifyUIBuilder	2021-08-11	models/amplifyuibuilder/service/2021-08-11/amplifyuibuilder-2021-08-11.json
+api-gateway	API Gateway	Amazon API Gateway	124	412	apigateway	apigateway	apigateway	apigateway	ApiGateway	2015-07-09	models/api-gateway/service/2015-07-09/api-gateway-2015-07-09.json
+apigatewaymanagementapi	ApiGatewayManagementApi	AmazonApiGatewayManagementApi	3	16	apigatewaymanagementapi	apigateway	execute-api	execute-api	ApiGatewayManagementApi	2018-11-29	models/apigatewaymanagementapi/service/2018-11-29/apigatewaymanagementapi-2018-11-29.json
+apigatewayv2	ApiGatewayV2	AmazonApiGatewayV2	103	449	apigatewayv2	apigateway	apigateway	apigateway	ApiGatewayV2	2018-11-29	models/apigatewayv2/service/2018-11-29/apigatewayv2-2018-11-29.json
+apiportal	APIPortal	APIPortal	46	290	apiportal	apiportal		apiportal		2026-04-30	models/apiportal/service/2026-04-30/apiportal-2026-04-30.json
+app-mesh	App Mesh	AWS App Mesh	38	375	appmesh	appmesh		appmesh	AppMesh	2019-01-25	models/app-mesh/service/2019-01-25/app-mesh-2019-01-25.json
+appconfig	AppConfig	Amazon AppConfig	56	262	appconfig	appconfig	appconfig	appconfig	AppConfig	2019-10-09	models/appconfig/service/2019-10-09/appconfig-2019-10-09.json
+appconfigcloudextension	AppConfigCloudExtension	AWS AppConfig Cloud Extension	2	45	appconfigcloudextension		appconfigcloudextension	appconfig		2024-10-09	models/appconfigcloudextension/service/2024-10-09/appconfigcloudextension-2024-10-09.json
+appconfigdata	AppConfigData	AWS AppConfig Data	2	26	appconfigdata	appconfigdata	appconfigdata	appconfig	AppConfigData	2021-11-11	models/appconfigdata/service/2021-11-11/appconfigdata-2021-11-11.json
+appfabric	AppFabric	AppFabric	26	148	appfabric	appfabric		appfabric		2023-05-19	models/appfabric/service/2023-05-19/appfabric-2023-05-19.json
+appflow	Appflow	Amazon Appflow	25	443	appflow	appflow	appflow	appflow	Appflow	2020-08-23	models/appflow/service/2020-08-23/appflow-2020-08-23.json
+appintegrations	AppIntegrations	Amazon AppIntegrations Service	23	156	appintegrations	app-integrations	app-integrations	app-integrations	AppIntegrations	2020-07-29	models/appintegrations/service/2020-07-29/appintegrations-2020-07-29.json
+application-auto-scaling	Application Auto Scaling	Application Auto Scaling	14	153	application-autoscaling	application-autoscaling	application-autoscaling	application-autoscaling	ApplicationAutoScaling	2016-02-06	models/application-auto-scaling/service/2016-02-06/application-auto-scaling-2016-02-06.json
+application-discovery-service	Application Discovery Service	AWS Application Discovery Service	28	220	discovery	discovery	discovery	discovery	ApplicationDiscoveryService	2015-11-01	models/application-discovery-service/service/2015-11-01/application-discovery-service-2015-11-01.json
+application-insights	Application Insights	Amazon CloudWatch Application Insights	33	236	application-insights	applicationinsights	applicationinsights	applicationinsights	ApplicationInsights	2018-11-25	models/application-insights/service/2018-11-25/application-insights-2018-11-25.json
+application-signals	Application Signals	Amazon CloudWatch Application Signals	30	303	application-signals	application-signals	application-signals	application-signals		2024-04-15	models/application-signals/service/2024-04-15/application-signals-2024-04-15.json
+applicationcostprofiler	ApplicationCostProfiler	AWS Application Cost Profiler	6	41	applicationcostprofiler	application-cost-profiler	application-cost-profiler	application-cost-profiler	ApplicationCostProfiler	2020-09-10	models/applicationcostprofiler/service/2020-09-10/applicationcostprofiler-2020-09-10.json
+appmonetization	AppMonetization	AWS App Monetization	48	430	appmonetization	appmonetization		appmonetization		2022-07-26	models/appmonetization/service/2022-07-26/appmonetization-2022-07-26.json
+apprunner	AppRunner	AWS App Runner	37	237	apprunner	apprunner	apprunner	apprunner	AppRunner	2020-05-15	models/apprunner/service/2020-05-15/apprunner-2020-05-15.json
+appstream	AppStream	Amazon AppStream	90	512	appstream	appstream	appstream2	appstream	AppStream	2016-12-01	models/appstream/service/2016-12-01/appstream-2016-12-01.json
+appsync	AppSync	AWS AppSync	74	392	appsync	appsync	appsync	appsync	AppSync	2017-07-25	models/appsync/service/2017-07-25/appsync-2017-07-25.json
+arc-region-switch	ARC Region switch	ARC - Region switch	22	259	arc-region-switch	arc-region-switch	arc-region-switch	arc-region-switch	ARCRegionSwitch	2022-07-26	models/arc-region-switch/service/2022-07-26/arc-region-switch-2022-07-26.json
+arc-zonal-shift	ARC Zonal Shift	AWS ARC - Zonal Shift	15	102	arc-zonal-shift		arc-zonal-shift	arc-zonal-shift	ARCZonalShift	2022-10-30	models/arc-zonal-shift/service/2022-10-30/arc-zonal-shift-2022-10-30.json
+artifact	Artifact	AWS Artifact	17	123	artifact	artifact		artifact		2018-05-10	models/artifact/service/2018-05-10/artifact-2018-05-10.json
+athena	Athena	Amazon Athena	75	453	athena	athena	athena	athena	Athena	2017-05-18	models/athena/service/2017-05-18/athena-2017-05-18.json
+auditmanager	AuditManager	AWS Audit Manager	62	386	auditmanager	auditmanager	auditmanager	auditmanager	AuditManager	2017-07-25	models/auditmanager/service/2017-07-25/auditmanager-2017-07-25.json
+auto-scaling-plans	Auto Scaling Plans	AWS Auto Scaling Plans	6	84	autoscaling-plans	autoscaling-plans	autoscaling-plans	autoscaling-plans	AutoScalingPlans	2018-01-06	models/auto-scaling-plans/service/2018-01-06/auto-scaling-plans-2018-01-06.json
+auto-scaling	Auto Scaling	Auto Scaling	68	505	autoscaling	autoscaling	autoscaling	autoscaling	AutoScaling	2011-01-01	models/auto-scaling/service/2011-01-01/auto-scaling-2011-01-01.json
+b2bi	b2bi	AWS B2B Data Interchange	30	222	b2bi		b2bi	b2bi		2022-06-23	models/b2bi/service/2022-06-23/b2bi-2022-06-23.json
+backup-external	Backup External	AWS Backup External	31	214	backup-external	backup-external	backup-external	backup-external		2026-01-01	models/backup-external/service/2026-01-01/backup-external-2026-01-01.json
+backup-gateway	Backup Gateway	AWS Backup Gateway	25	137	backup-gateway	backup-gateway	backup-gateway	backup-gateway	BackupGateway	2021-01-01	models/backup-gateway/service/2021-01-01/backup-gateway-2021-01-01.json
+backup	Backup	AWS Backup	116	574	backup	backup	backup	backup	Backup	2018-11-15	models/backup/service/2018-11-15/backup-2018-11-15.json
+backupsearch	BackupSearch	AWS Backup Search	12	92	backupsearch	backup-search	backup-search	backup-search		2018-05-10	models/backupsearch/service/2018-05-10/backupsearch-2018-05-10.json
+batch	Batch	AWS Batch	48	442	batch	batch	batch	batch	Batch	2016-08-10	models/batch/service/2016-08-10/batch-2016-08-10.json
+bcm-dashboards	BCM Dashboards	AWS Billing and Cost Management Dashboards	15	122	bcm-dashboards	bcm-dashboards	bcm-dashboards	bcm-dashboards		2025-08-18	models/bcm-dashboards/service/2025-08-18/bcm-dashboards-2025-08-18.json
+bcm-data-exports	BCM Data Exports	AWS Billing and Cost Management Data Exports	12	91	bcm-data-exports	bcm-data-exports	bcm-data-exports	bcm-data-exports	BCMDataExports	2023-11-26	models/bcm-data-exports/service/2023-11-26/bcm-data-exports-2023-11-26.json
+bcm-pricing-calculator	BCM Pricing Calculator	AWS Billing and Cost Management Pricing Calculator	37	287	bcm-pricing-calculator	bcm-pricing-calculator		bcm-pricing-calculator		2024-06-19	models/bcm-pricing-calculator/service/2024-06-19/bcm-pricing-calculator-2024-06-19.json
+bcm-recommended-actions	BCM Recommended Actions	AWS Billing and Cost Management Recommended Actions	1	29	bcm-recommended-actions	bcm-recommended-actions	bcm-recommended-actions	bcm-recommended-actions		2024-11-14	models/bcm-recommended-actions/service/2024-11-14/bcm-recommended-actions-2024-11-14.json
+bedrock-agent-runtime	Bedrock Agent Runtime	Agents for Amazon Bedrock Runtime	35	718	bedrock-agent-runtime	bedrock	bedrock-agent-runtime	bedrock		2023-07-26	models/bedrock-agent-runtime/service/2023-07-26/bedrock-agent-runtime-2023-07-26.json
+bedrock-agent	Bedrock Agent	Agents for Amazon Bedrock	86	866	bedrock-agent	bedrock	bedrock-agent	bedrock		2023-06-05	models/bedrock-agent/service/2023-06-05/bedrock-agent-2023-06-05.json
+bedrock-agentcore-control	Bedrock AgentCore Control	Amazon Bedrock AgentCore Control	175	1649	bedrock-agentcore-control	bedrock-agentcore	bedrock-agentcore-control	bedrock-agentcore		2023-06-05	models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json
+bedrock-agentcore	Bedrock AgentCore	Amazon Bedrock AgentCore	82	1022	bedrock-agentcore	bedrock-agentcore	bedrock-agentcore	bedrock-agentcore		2024-02-28	models/bedrock-agentcore/service/2024-02-28/bedrock-agentcore-2024-02-28.json
+bedrock-data-automation-runtime	Bedrock Data Automation Runtime	Runtime for Amazon Bedrock Data Automation	6	65	bedrock-data-automation-runtime	bedrock	bedrock-data-automation-runtime	bedrock		2024-06-13	models/bedrock-data-automation-runtime/service/2024-06-13/bedrock-data-automation-runtime-2024-06-13.json
+bedrock-data-automation	Bedrock Data Automation	Data Automation for Amazon Bedrock	27	257	bedrock-data-automation	bedrock	bedrock-data-automation	bedrock		2023-07-26	models/bedrock-data-automation/service/2023-07-26/bedrock-data-automation-2023-07-26.json
+bedrock-runtime	Bedrock Runtime	Amazon Bedrock Runtime	11	358	bedrock-runtime		bedrock-runtime	bedrock		2023-09-30	models/bedrock-runtime/service/2023-09-30/bedrock-runtime-2023-09-30.json
+bedrock	Bedrock	Amazon Bedrock	133	1116	bedrock		bedrock	bedrock		2023-04-20	models/bedrock/service/2023-04-20/bedrock-2023-04-20.json
+billing	Billing	AWS Billing	34	277	billing	billing	billing	billing		2023-09-07	models/billing/service/2023-09-07/billing-2023-09-07.json
+billingconductor	billingconductor	AWSBillingConductor	34	274	billingconductor	billingconductor		billingconductor		2021-07-30	models/billingconductor/service/2021-07-30/billingconductor-2021-07-30.json
+braket	Braket	Braket	17	148	braket			braket		2019-09-01	models/braket/service/2019-09-01/braket-2019-09-01.json
+budgets	Budgets	AWS Budgets	26	193	budgets	budgets	budgets	budgets	Budgets	2016-10-20	models/budgets/service/2016-10-20/budgets-2016-10-20.json
+chatbot	chatbot	AWS Chatbot	34	201	chatbot	chatbot	chatbot	chatbot	Chatbot	2017-10-11	models/chatbot/service/2017-10-11/chatbot-2017-10-11.json
+chime-sdk-identity	Chime SDK Identity	Amazon Chime SDK Identity	30	151	chime-sdk-identity	chime	identity-chime	chime	ChimeSDKIdentity	2021-04-20	models/chime-sdk-identity/service/2021-04-20/chime-sdk-identity-2021-04-20.json
+chime-sdk-media-pipelines	Chime SDK Media Pipelines	Amazon Chime SDK Media Pipelines	31	287	chime-sdk-media-pipelines	chime	media-pipelines-chime	chime	ChimeSDKMediaPipelines	2021-07-15	models/chime-sdk-media-pipelines/service/2021-07-15/chime-sdk-media-pipelines-2021-07-15.json
+chime-sdk-meetings	Chime SDK Meetings	Amazon Chime SDK Meetings	16	118	chime-sdk-meetings	chime	meetings-chime	chime	ChimeSDKMeetings	2021-07-15	models/chime-sdk-meetings/service/2021-07-15/chime-sdk-meetings-2021-07-15.json
+chime-sdk-messaging	Chime SDK Messaging	Amazon Chime SDK Messaging	51	263	chime-sdk-messaging	chime	messaging-chime	chime	ChimeSDKMessaging	2021-05-15	models/chime-sdk-messaging/service/2021-05-15/chime-sdk-messaging-2021-05-15.json
+chime-sdk-voice	Chime SDK Voice	Amazon Chime SDK Voice	96	439	chime-sdk-voice	chime	voice-chime	chime	ChimeSDKVoice	2022-08-03	models/chime-sdk-voice/service/2022-08-03/chime-sdk-voice-2022-08-03.json
+chime	Chime	Amazon Chime	62	280	chime	chime	chime	chime	Chime	2018-05-01	models/chime/service/2018-05-01/chime-2018-05-01.json
+cleanrooms	CleanRooms	AWS Clean Rooms Service	103	821	cleanrooms	cleanrooms		cleanrooms		2022-02-17	models/cleanrooms/service/2022-02-17/cleanrooms-2022-02-17.json
+cleanroomsml	CleanRoomsML	AWS Clean Rooms ML	59	387	cleanroomsml	cleanrooms-ml		cleanrooms-ml		2023-09-06	models/cleanroomsml/service/2023-09-06/cleanroomsml-2023-09-06.json
+cloud9	Cloud9	AWS Cloud9	13	84	cloud9	cloud9	cloud9	cloud9	Cloud9	2017-09-23	models/cloud9/service/2017-09-23/cloud9-2017-09-23.json
+cloudcontrol	CloudControl	AWS Cloud Control API	8	76	cloudcontrol		cloudcontrolapi	cloudcontrolapi		2021-09-30	models/cloudcontrol/service/2021-09-30/cloudcontrol-2021-09-30.json
+clouddirectory	CloudDirectory	Amazon CloudDirectory	66	405	clouddirectory	clouddirectory	clouddirectory	clouddirectory	CloudDirectory	2017-01-11	models/clouddirectory/service/2017-01-11/clouddirectory-2017-01-11.json
+cloudextensions	CloudExtensions	AWS Cloud Extensions	16	155	cloudextensions	cloudextensions		cloudextensions		2026-11-29	models/cloudextensions/service/2026-11-29/cloudextensions-2026-11-29.json
+cloudformation	CloudFormation	AWS CloudFormation	92	789	cloudformation	cloudformation	cloudformation	cloudformation	CloudFormation	2010-05-15	models/cloudformation/service/2010-05-15/cloudformation-2010-05-15.json
+cloudfront-keyvaluestore	CloudFront KeyValueStore	Amazon CloudFront KeyValueStore	6	35	cloudfront-keyvaluestore	key-value-store	cloudfront-keyvaluestore	cloudfront-keyvaluestore		2022-07-26	models/cloudfront-keyvaluestore/service/2022-07-26/cloudfront-keyvaluestore-2022-07-26.json
+cloudfront	CloudFront	Amazon CloudFront	167	995	cloudfront	cloudfront	cloudfront	cloudfront	CloudFront	2020-05-31	models/cloudfront/service/2020-05-31/cloudfront-2020-05-31.json
+cloudhsm-v2	CloudHSM V2	AWS CloudHSM V2	18	116	cloudhsmv2	cloudhsm	cloudhsmv2	cloudhsm	CloudHSMV2	2017-04-28	models/cloudhsm-v2/service/2017-04-28/cloudhsm-v2-2017-04-28.json
+cloudhsm	CloudHSM	Amazon CloudHSM	20	102	cloudhsm	cloudhsm	cloudhsm	cloudhsm	CloudHSM	2014-05-30	models/cloudhsm/service/2014-05-30/cloudhsm-2014-05-30.json
+cloudsearch-domain	CloudSearch Domain	Amazon CloudSearch Domain	3	55	cloudsearchdomain	cloudsearch	cloudsearchdomain	cloudsearch	CloudSearchDomain	2013-01-01	models/cloudsearch-domain/service/2013-01-01/cloudsearch-domain-2013-01-01.json
+cloudsearch	CloudSearch	Amazon CloudSearch	26	161	cloudsearch	cloudsearch	cloudsearch	cloudsearch	CloudSearch	2013-01-01	models/cloudsearch/service/2013-01-01/cloudsearch-2013-01-01.json
+cloudtrail-data	CloudTrail Data	AWS CloudTrail Data Service	1	21	cloudtrail-data		cloudtrail-data	cloudtrail-data		2021-08-11	models/cloudtrail-data/service/2021-08-11/cloudtrail-data-2021-08-11.json
+cloudtrail	CloudTrail	AWS CloudTrail	60	442	cloudtrail	cloudtrail	cloudtrail	cloudtrail	CloudTrail	2013-11-01	models/cloudtrail/service/2013-11-01/cloudtrail-2013-11-01.json
+cloudwatch-events	CloudWatch Events	Amazon CloudWatch Events	51	355	-	events	events	events	Events	2015-10-07	models/cloudwatch-events/service/2015-10-07/cloudwatch-events-2015-10-07.json
+cloudwatch-logs	CloudWatch Logs	Amazon CloudWatch Logs	118	826	logs	logs	logs	logs	Logs	2014-03-28	models/cloudwatch-logs/service/2014-03-28/cloudwatch-logs-2014-03-28.json
+cloudwatch	CloudWatch	Amazon CloudWatch	59	463	cloudwatch	monitoring	monitoring	monitoring	CloudWatch	2010-08-01	models/cloudwatch/service/2010-08-01/cloudwatch-2010-08-01.json
+cloudwatchomni	CloudWatchOmni	CloudWatch Omni	90	720	cloudwatchomni	cloudwatch	cloudwatch-omni	cloudwatch		2025-01-01	models/cloudwatchomni/service/2025-01-01/cloudwatchomni-2025-01-01.json
+codeartifact	codeartifact	CodeArtifact	48	263	codeartifact	codeartifact	codeartifact	codeartifact	Codeartifact	2018-09-22	models/codeartifact/service/2018-09-22/codeartifact-2018-09-22.json
+codebuild	CodeBuild	AWS CodeBuild	59	389	codebuild	codebuild	codebuild	codebuild	CodeBuild	2016-10-06	models/codebuild/service/2016-10-06/codebuild-2016-10-06.json
+codecatalyst	CodeCatalyst	Amazon CodeCatalyst	38	210	codecatalyst		codecatalyst			2022-09-28	models/codecatalyst/service/2022-09-28/codecatalyst-2022-09-28.json
+codecommit	CodeCommit	AWS CodeCommit	80	630	codecommit	codecommit	codecommit	codecommit	CodeCommit	2015-04-13	models/codecommit/service/2015-04-13/codecommit-2015-04-13.json
+codeconnections	CodeConnections	AWS CodeConnections	27	178	codeconnections	codeconnections	codeconnections	codeconnections	CodeConnections	2023-12-01	models/codeconnections/service/2023-12-01/codeconnections-2023-12-01.json
+codedeploy	CodeDeploy	AWS CodeDeploy	47	446	deploy	codedeploy	codedeploy	codedeploy	CodeDeploy	2014-10-06	models/codedeploy/service/2014-10-06/codedeploy-2014-10-06.json
+codeguru-reviewer	CodeGuru Reviewer	Amazon CodeGuru Reviewer	14	144	codeguru-reviewer	codeguru-reviewer	codeguru-reviewer	codeguru-reviewer	CodeGuruReviewer	2019-09-19	models/codeguru-reviewer/service/2019-09-19/codeguru-reviewer-2019-09-19.json
+codeguru-security	CodeGuru Security	Amazon CodeGuru Security	13	101	codeguru-security	codeguru-security		codeguru-security		2018-05-10	models/codeguru-security/service/2018-05-10/codeguru-security-2018-05-10.json
+codeguruprofiler	CodeGuruProfiler	Amazon CodeGuru Profiler	23	149	codeguruprofiler	codeguru-profiler	codeguru-profiler	codeguru-profiler	CodeGuruProfiler	2019-07-18	models/codeguruprofiler/service/2019-07-18/codeguruprofiler-2019-07-18.json
+codepipeline	CodePipeline	AWS CodePipeline	44	486	codepipeline	codepipeline	codepipeline	codepipeline	CodePipeline	2015-07-09	models/codepipeline/service/2015-07-09/codepipeline-2015-07-09.json
+codestar-connections	CodeStar connections	AWS CodeStar connections	27	177	codestar-connections	codestar-connections	codestar-connections	codestar-connections	CodeStarconnections	2019-12-01	models/codestar-connections/service/2019-12-01/codestar-connections-2019-12-01.json
+codestar-notifications	codestar notifications	AWS CodeStar Notifications	13	94	codestar-notifications	codestar-notifications	codestar-notifications	codestar-notifications	CodeStarNotifications	2019-10-15	models/codestar-notifications/service/2019-10-15/codestar-notifications-2019-10-15.json
+cognito-identity-provider	Cognito Identity Provider	Amazon Cognito Identity Provider	153	884	cognito-idp	cognito-idp	cognito-idp	cognito-idp	Cognito	2016-04-18	models/cognito-identity-provider/service/2016-04-18/cognito-identity-provider-2016-04-18.json
+cognito-identity	Cognito Identity	Amazon Cognito Identity	23	135	cognito-identity	cognito-identity	cognito-identity	cognito-identity	Cognito	2014-06-30	models/cognito-identity/service/2014-06-30/cognito-identity-2014-06-30.json
+cognito-sync	Cognito Sync	Amazon Cognito Sync	17	103	cognito-sync	cognito-sync	cognito-sync	cognito-sync	CognitoSync	2014-06-30	models/cognito-sync/service/2014-06-30/cognito-sync-2014-06-30.json
+comprehend	Comprehend	Amazon Comprehend	85	521	comprehend	comprehend	comprehend	comprehend	Comprehend	2017-11-27	models/comprehend/service/2017-11-27/comprehend-2017-11-27.json
+comprehendmedical	ComprehendMedical	AWS Comprehend Medical	26	163	comprehendmedical	comprehendmedical	comprehendmedical	comprehendmedical	ComprehendMedical	2018-10-30	models/comprehendmedical/service/2018-10-30/comprehendmedical-2018-10-30.json
+compute-optimizer-automation	Compute Optimizer Automation	Compute Optimizer Automation	27	200	compute-optimizer-automation	compute-optimizer	aco-automation	aco-automation		2025-09-22	models/compute-optimizer-automation/service/2025-09-22/compute-optimizer-automation-2025-09-22.json
+compute-optimizer	Compute Optimizer	AWS Compute Optimizer	28	478	compute-optimizer	compute-optimizer	compute-optimizer	compute-optimizer	ComputeOptimizer	2019-11-01	models/compute-optimizer/service/2019-11-01/compute-optimizer-2019-11-01.json
+config-service	Config Service	AWS Config	102	727	configservice	config	config	config	Config	2014-11-12	models/config-service/service/2014-11-12/config-service-2014-11-12.json
+connect-contact-lens	Connect Contact Lens	Amazon Connect Contact Lens	1	57	connect-contact-lens	connect	contact-lens	connect	ConnectContactLens	2020-08-21	models/connect-contact-lens/service/2020-08-21/connect-contact-lens-2020-08-21.json
+connect	Connect	Amazon Connect Service	405	2885	connect	connect	connect	connect	Connect	2017-08-08	models/connect/service/2017-08-08/connect-2017-08-08.json
+connectcampaigns	ConnectCampaigns	AmazonConnectCampaignService	22	123	connectcampaigns	connect-campaigns		connect-campaigns		2021-01-30	models/connectcampaigns/service/2021-01-30/connectcampaigns-2021-01-30.json
+connectcampaignsv2	ConnectCampaignsV2	AmazonConnectCampaignServiceV2	37	254	connectcampaignsv2	connect-campaigns		connect-campaigns		2024-04-23	models/connectcampaignsv2/service/2024-04-23/connectcampaignsv2-2024-04-23.json
+connectcases	ConnectCases	Amazon Connect Cases	47	376	connectcases	cases	cases	cases		2022-10-03	models/connectcases/service/2022-10-03/connectcases-2022-10-03.json
+connecthealth	ConnectHealth	Connect Health	23	213	connecthealth	health-agent	health-agent	health-agent		2025-01-29	models/connecthealth/service/2025-01-29/connecthealth-2025-01-29.json
+connectparticipant	ConnectParticipant	Amazon Connect Participant Service	11	118	connectparticipant	connect	participant.connect	execute-api	ConnectParticipant	2018-09-07	models/connectparticipant/service/2018-09-07/connectparticipant-2018-09-07.json
+connectscheduling	ConnectScheduling	Amazon Connect Scheduling	6	50	connectscheduling	connect		connect		2026-07-16	models/connectscheduling/service/2026-07-16/connectscheduling-2026-07-16.json
+continuum	Continuum	AWS Continuum	33	350	continuum	continuum		continuum		2022-07-26	models/continuum/service/2022-07-26/continuum-2022-07-26.json
+controlcatalog	ControlCatalog	AWS Control Catalog	6	93	controlcatalog	controlcatalog		controlcatalog		2018-05-10	models/controlcatalog/service/2018-05-10/controlcatalog-2018-05-10.json
+controltower	ControlTower	AWS Control Tower	28	194	controltower	controltower	controltower	controltower	ControlTower	2018-05-10	models/controltower/service/2018-05-10/controltower-2018-05-10.json
+cost-and-usage-report-service	Cost and Usage Report Service	AWS Cost and Usage Report Service	7	55	cur	cur	cur	cur	CostandUsageReportService	2017-01-06	models/cost-and-usage-report-service/service/2017-01-06/cost-and-usage-report-service-2017-01-06.json
+cost-explorer	Cost Explorer	AWS Cost Explorer Service	47	446	ce	ce	ce	ce	CostExplorer	2017-10-25	models/cost-explorer/service/2017-10-25/cost-explorer-2017-10-25.json
+cost-optimization-hub	Cost Optimization Hub	Cost Optimization Hub	8	137	cost-optimization-hub		cost-optimization-hub	cost-optimization-hub		2022-07-26	models/cost-optimization-hub/service/2022-07-26/cost-optimization-hub-2022-07-26.json
+credentialbroker-control	CredentialBroker Control	AWS IAM CredentialBroker Control	13	155	credentialbroker-control	credentialbroker	credentialbroker-control	credentialbroker	CredentialBroker	2026-09-30	models/credentialbroker-control/service/2026-09-30/credentialbroker-control-2026-09-30.json
+credentialbroker	CredentialBroker	AWS IAM CredentialBroker	4	46	credentialbroker	credentialbroker	credentialbroker	credentialbroker		2026-07-01	models/credentialbroker/service/2026-07-01/credentialbroker-2026-07-01.json
+customer-profiles	Customer Profiles	Amazon Connect Customer Profiles	120	823	customer-profiles	profile	profile	profile	CustomerProfiles	2020-08-15	models/customer-profiles/service/2020-08-15/customer-profiles-2020-08-15.json
+data-pipeline	Data Pipeline	AWS Data Pipeline	19	109	datapipeline	datapipeline	datapipeline	datapipeline	DataPipeline	2012-10-29	models/data-pipeline/service/2012-10-29/data-pipeline-2012-10-29.json
+database-migration-service	Database Migration Service	AWS Database Migration Service	119	626	dms	dms	dms	dms	DMS	2016-01-01	models/database-migration-service/service/2016-01-01/database-migration-service-2016-01-01.json
+databrew	DataBrew	AWS Glue DataBrew	44	319	databrew	databrew	databrew	databrew	DataBrew	2017-07-25	models/databrew/service/2017-07-25/databrew-2017-07-25.json
+dataexchange	DataExchange	AWS Data Exchange	37	254	dataexchange	dataexchange	dataexchange	dataexchange		2017-07-25	models/dataexchange/service/2017-07-25/dataexchange-2017-07-25.json
+datasync	DataSync	AWS DataSync	53	349	datasync	datasync	datasync	datasync	DataSync	2018-11-09	models/datasync/service/2018-11-09/datasync-2018-11-09.json
+datazone	DataZone	Amazon DataZone	196	1406	datazone	datazone		datazone		2018-05-10	models/datazone/service/2018-05-10/datazone-2018-05-10.json
+dax	DAX	Amazon DynamoDB Accelerator (DAX)	21	142	dax	dax	dax	dax	DAX	2017-04-19	models/dax/service/2017-04-19/dax-2017-04-19.json
+deadline	deadline	AWSDeadlineCloud	127	901	deadline	deadline		deadline		2023-10-12	models/deadline/service/2023-10-12/deadline-2023-10-12.json
+detective	Detective	Amazon Detective	29	179	detective	detective	api.detective	detective	Detective	2018-10-26	models/detective/service/2018-10-26/detective-2018-10-26.json
+device-farm	Device Farm	AWS Device Farm	77	435	devicefarm	devicefarm	devicefarm	devicefarm	DeviceFarm	2015-06-23	models/device-farm/service/2015-06-23/device-farm-2015-06-23.json
+devops-agent	DevOps Agent	AWS DevOps Agent Service	65	544	devops-agent	aidevops	aidevops	aidevops		2026-01-01	models/devops-agent/service/2026-01-01/devops-agent-2026-01-01.json
+devops-guru	DevOps Guru	Amazon DevOps Guru	31	367	devops-guru	devops-guru	devops-guru	devops-guru	DevOpsGuru	2020-12-01	models/devops-guru/service/2020-12-01/devops-guru-2020-12-01.json
+direct-connect	Direct Connect	AWS Direct Connect	73	389	directconnect	directconnect	directconnect	directconnect	DirectConnect	2012-10-25	models/direct-connect/service/2012-10-25/direct-connect-2012-10-25.json
+directory-service-data	Directory Service Data	AWS Directory Service Data	17	100	ds-data	ds	ds-data	ds-data	DirectoryServiceData	2023-05-31	models/directory-service-data/service/2023-05-31/directory-service-data-2023-05-31.json
+directory-service	Directory Service	AWS Directory Service	80	525	ds	ds	ds	ds	DirectoryService	2015-04-16	models/directory-service/service/2015-04-16/directory-service-2015-04-16.json
+dlm	DLM	Amazon Data Lifecycle Manager	8	140	dlm	dlm	dlm	dlm	DLM	2018-01-12	models/dlm/service/2018-01-12/dlm-2018-01-12.json
+docdb-elastic	DocDB Elastic	Amazon DocumentDB Elastic Clusters	19	93	docdb-elastic	docdb-elastic		docdb-elastic		2022-11-28	models/docdb-elastic/service/2022-11-28/docdb-elastic-2022-11-28.json
+docdb	DocDB	Amazon DocumentDB with MongoDB compatibility	56	315	docdb	rds	rds	rds	DocDB	2014-10-31	models/docdb/service/2014-10-31/docdb-2014-10-31.json
+drs	drs	Elastic Disaster Recovery Service	70	451	drs	drs		drs		2020-02-26	models/drs/service/2020-02-26/drs-2020-02-26.json
+dsql	DSQL	Amazon Aurora DSQL	16	107	dsql	dsql	dsql	dsql		2018-05-10	models/dsql/service/2018-05-10/dsql-2018-05-10.json
+dynamodb-streams	DynamoDB Streams	Amazon DynamoDB Streams	4	62	dynamodbstreams	dynamodb	streams.dynamodb	dynamodb	DynamoDBStreams	2012-08-10	models/dynamodb-streams/service/2012-08-10/dynamodb-streams-2012-08-10.json
+dynamodb	DynamoDB	Amazon DynamoDB	62	617	dynamodb	dynamodb	dynamodb	dynamodb	DynamoDB	2012-08-10	models/dynamodb/service/2012-08-10/dynamodb-2012-08-10.json
+ebs	EBS	Amazon Elastic Block Store	6	64	ebs	ebs	ebs	ebs	EBS	2019-11-02	models/ebs/service/2019-11-02/ebs-2019-11-02.json
+ec2-instance-connect	EC2 Instance Connect	AWS EC2 Instance Connect	2	27	ec2-instance-connect	ec2-instance-connect	ec2-instance-connect	ec2-instance-connect	EC2InstanceConnect	2018-04-02	models/ec2-instance-connect/service/2018-04-02/ec2-instance-connect-2018-04-02.json
+ec2	EC2	Amazon Elastic Compute Cloud	861	5450	ec2	ec2	ec2	ec2	EC2	2016-11-15	models/ec2/service/2016-11-15/ec2-2016-11-15.json
+ecr-public	ECR PUBLIC	Amazon Elastic Container Registry Public	42	330	ecr-public	ecr-public	api.ecr-public	ecr-public	ECRPUBLIC	2020-10-30	models/ecr-public/service/2020-10-30/ecr-public-2020-10-30.json
+ecr	ECR	Amazon Elastic Container Registry	62	491	ecr	ecr	api.ecr	ecr	ECR	2015-09-21	models/ecr/service/2015-09-21/ecr-2015-09-21.json
+ecs	ECS	Amazon EC2 Container Service	88	844	ecs	ecs	ecs	ecs	ECS	2014-11-13	models/ecs/service/2014-11-13/ecs-2014-11-13.json
+efs	EFS	Amazon Elastic File System	32	200	efs	elasticfilesystem	elasticfilesystem	elasticfilesystem	EFS	2015-02-01	models/efs/service/2015-02-01/efs-2015-02-01.json
+eks-auth	EKS Auth	Amazon EKS Auth	1	19	eks-auth	eks-auth	eks-auth	eks-auth		2023-11-26	models/eks-auth/service/2023-11-26/eks-auth-2023-11-26.json
+eks	EKS	Amazon Elastic Kubernetes Service	70	529	eks	eks	eks	eks	EKS	2017-11-01	models/eks/service/2017-11-01/eks-2017-11-01.json
+elastic-beanstalk	Elastic Beanstalk	AWS Elastic Beanstalk	47	374	elasticbeanstalk	elasticbeanstalk	elasticbeanstalk	elasticbeanstalk	ElasticBeanstalk	2010-12-01	models/elastic-beanstalk/service/2010-12-01/elastic-beanstalk-2010-12-01.json
+elastic-load-balancing-v2	Elastic Load Balancing v2	Elastic Load Balancing	51	476	elbv2	elasticloadbalancing	elasticloadbalancing	elasticloadbalancing	ElasticLoadBalancingV2	2015-12-01	models/elastic-load-balancing-v2/service/2015-12-01/elastic-load-balancing-v2-2015-12-01.json
+elastic-load-balancing	Elastic Load Balancing	Elastic Load Balancing	29	212	elb	elasticloadbalancing	elasticloadbalancing	elasticloadbalancing	ElasticLoadBalancing	2012-06-01	models/elastic-load-balancing/service/2012-06-01/elastic-load-balancing-2012-06-01.json
+elasticache	ElastiCache	Amazon ElastiCache	77	507	elasticache	elasticache	elasticache	elasticache	ElastiCache	2015-02-02	models/elasticache/service/2015-02-02/elasticache-2015-02-02.json
+elasticsearch-service	Elasticsearch Service	Amazon Elasticsearch Service	52	432	es	es	es	es	Elasticsearch	2015-01-01	models/elasticsearch-service/service/2015-01-01/elasticsearch-service-2015-01-01.json
+elb-proxy	ELB Proxy	Elastic Load Balancing for Envoy	18	135	elb-proxy	elasticloadbalancing	elb-proxy	elasticloadbalancing		2026-11-20	models/elb-proxy/service/2026-11-20/elb-proxy-2026-11-20.json
+elementalinference	ElementalInference	AWS Elemental Inference	37	245	elementalinference	elemental-inference		elemental-inference	ElementalInference	2018-11-14	models/elementalinference/service/2018-11-14/elementalinference-2018-11-14.json
+emr-containers	EMR containers	Amazon EMR Containers	25	198	emr-containers	emr-containers	emr-containers	emr-containers	EMRcontainers	2020-10-01	models/emr-containers/service/2020-10-01/emr-containers-2020-10-01.json
+emr-serverless	EMR Serverless	EMR Serverless	22	198	emr-serverless	emr-serverless		emr-serverless	EMRServerless	2021-07-13	models/emr-serverless/service/2021-07-13/emr-serverless-2021-07-13.json
+emr	EMR	Amazon EMR	67	468	emr	elasticmapreduce	elasticmapreduce	elasticmapreduce	EMR	2009-03-31	models/emr/service/2009-03-31/emr-2009-03-31.json
+endusermessaging	EndUserMessaging	AWS End User Messaging	27	188	endusermessaging	end-user-messaging	end-user-messaging	end-user-messaging		2026-09-21	models/endusermessaging/service/2026-09-21/endusermessaging-2026-09-21.json
+entityresolution	EntityResolution	AWS EntityResolution	38	261	entityresolution	entityresolution		entityresolution		2018-05-10	models/entityresolution/service/2018-05-10/entityresolution-2018-05-10.json
+eventbridge	EventBridge	Amazon EventBridge	57	412	events	events	events	events	Events	2015-10-07	models/eventbridge/service/2015-10-07/eventbridge-2015-10-07.json
+eventbridgev2	EventBridgeV2	Amazon EventBridgeV2	26	263	eventsv2	events	eventsv2	events		2025-05-15	models/eventbridgev2/service/2025-05-15/eventbridgev2-2025-05-15.json
+evs	evs	Amazon Elastic VMware Service	24	175	evs	evs		evs		2023-07-27	models/evs/service/2023-07-27/evs-2023-07-27.json
+firehose	Firehose	Amazon Kinesis Firehose	12	310	firehose	firehose	firehose	firehose	KinesisFirehose	2015-08-04	models/firehose/service/2015-08-04/firehose-2015-08-04.json
+fis	fis	AWS Fault Injection Simulator	26	289	fis	fis	fis	fis	Fis	2020-12-01	models/fis/service/2020-12-01/fis-2020-12-01.json
+fms	FMS	Firewall Management Service	42	343	fms	fms	fms	fms	FMS	2018-01-01	models/fms/service/2018-01-01/fms-2018-01-01.json
+forecast	forecast	Amazon Forecast Service	63	342	forecast	forecast	forecast	forecast	Forecast	2018-06-26	models/forecast/service/2018-06-26/forecast-2018-06-26.json
+forecastquery	forecastquery	Amazon Forecast Query Service	2	27	forecastquery	forecast	forecastquery	forecast	Forecastquery	2018-06-26	models/forecastquery/service/2018-06-26/forecastquery-2018-06-26.json
+frauddetector	FraudDetector	Amazon Fraud Detector	73	419	frauddetector	frauddetector	frauddetector	frauddetector	FraudDetector	2019-11-15	models/frauddetector/service/2019-11-15/frauddetector-2019-11-15.json
+freetier	FreeTier	AWS Free Tier	5	47	freetier		freetier	freetier		2023-09-07	models/freetier/service/2023-09-07/freetier-2023-09-07.json
+fsx	FSx	Amazon FSx	68	725	fsx	fsx	fsx	fsx	FSx	2018-03-01	models/fsx/service/2018-03-01/fsx-2018-03-01.json
+gamelift	GameLift	Amazon GameLift	120	748	gamelift	gamelift	gamelift	gamelift	GameLift	2015-10-01	models/gamelift/service/2015-10-01/gamelift-2015-10-01.json
+gameliftstreams	GameLiftStreams	Amazon GameLift Streams	30	187	gameliftstreams	gameliftstreams		gameliftstreams	GameLiftStreams	2018-05-10	models/gameliftstreams/service/2018-05-10/gameliftstreams-2018-05-10.json
+geo-maps	Geo Maps	Amazon Location Service Maps V2	5	55	geo-maps	geo-maps		geo-maps		2020-11-19	models/geo-maps/service/2020-11-19/geo-maps-2020-11-19.json
+geo-places	Geo Places	Amazon Location Service Places V2	7	192	geo-places	geo-places		geo-places		2020-11-19	models/geo-places/service/2020-11-19/geo-places-2020-11-19.json
+geo-routes	Geo Routes	Amazon Location Service Routes V2	5	496	geo-routes	geo-routes		geo-routes		2020-11-19	models/geo-routes/service/2020-11-19/geo-routes-2020-11-19.json
+glacier	Glacier	Amazon Glacier	33	148	glacier	glacier	glacier	glacier	Glacier	2012-06-01	models/glacier/service/2012-06-01/glacier-2012-06-01.json
+global-accelerator	Global Accelerator	AWS Global Accelerator	56	277	globalaccelerator	globalaccelerator	globalaccelerator	globalaccelerator	GlobalAccelerator	2018-08-08	models/global-accelerator/service/2018-08-08/global-accelerator-2018-08-08.json
+glue	Glue	AWS Glue	318	2324	glue	glue	glue	glue	Glue	2017-03-31	models/glue/service/2017-03-31/glue-2017-03-31.json
+grafana	grafana	Amazon Managed Grafana	25	178	grafana	grafana		grafana	Grafana	2020-08-18	models/grafana/service/2020-08-18/grafana-2020-08-18.json
+greengrass	Greengrass	AWS Greengrass	92	359	greengrass	greengrass	greengrass	greengrass	Greengrass	2017-06-07	models/greengrass/service/2017-06-07/greengrass-2017-06-07.json
+greengrassv2	GreengrassV2	AWS IoT Greengrass V2	29	245	greengrassv2	greengrass	greengrass	greengrass	GreengrassV2	2020-11-30	models/greengrassv2/service/2020-11-30/greengrassv2-2020-11-30.json
+groundstation	GroundStation	AWS Ground Station	40	316	groundstation	groundstation		groundstation	AWSGroundStation	2019-05-23	models/groundstation/service/2019-05-23/groundstation-2019-05-23.json
+guardduty	GuardDuty	Amazon GuardDuty	103	1050	guardduty	guardduty	guardduty	guardduty	GuardDuty	2017-11-28	models/guardduty/service/2017-11-28/guardduty-2017-11-28.json
+health	Health	AWS Health APIs and Notifications	27	222	health	health	health	health	Health	2016-08-04	models/health/service/2016-08-04/health-2016-08-04.json
+healthlake	HealthLake	Amazon HealthLake	26	230	healthlake	healthlake	healthlake	healthlake	HealthLake	2017-07-01	models/healthlake/service/2017-07-01/healthlake-2017-07-01.json
+iam-toolbox	IAM Toolbox	IAM Toolbox (Preview)	2	33	iam-toolbox	iam	iam-toolbox	iam		2018-05-10	models/iam-toolbox/service/2018-05-10/iam-toolbox-2018-05-10.json
+iam	IAM	AWS Identity and Access Management	181	819	iam	iam	iam	iam	IAM	2010-05-08	models/iam/service/2010-05-08/iam-2010-05-08.json
+identitystore	identitystore	AWS SSO Identity Store	22	145	identitystore	identitystore	identitystore	identitystore	IdentityStore	2020-06-15	models/identitystore/service/2020-06-15/identitystore-2020-06-15.json
+imagebuilder	imagebuilder	EC2 Image Builder	77	574	imagebuilder	imagebuilder	imagebuilder	imagebuilder	Imagebuilder	2019-12-02	models/imagebuilder/service/2019-12-02/imagebuilder-2019-12-02.json
+inspector-scan	Inspector Scan	Inspector Scan	1	14	inspector-scan	inspector-scan		inspector-scan	InspectorScan	2023-08-08	models/inspector-scan/service/2023-08-08/inspector-scan-2023-08-08.json
+inspector	Inspector	Amazon Inspector	37	255	inspector	inspector	inspector	inspector	Inspector	2016-02-16	models/inspector/service/2016-02-16/inspector-2016-02-16.json
+inspector2	Inspector2	Inspector2	84	940	inspector2	inspector2		inspector2	Inspector2	2020-06-08	models/inspector2/service/2020-06-08/inspector2-2020-06-08.json
+interconnect	Interconnect	Interconnect	13	86	interconnect	interconnect		interconnect		2022-07-26	models/interconnect/service/2022-07-26/interconnect-2022-07-26.json
+internetmonitor	InternetMonitor	Amazon CloudWatch Internet Monitor	16	120	internetmonitor	internetmonitor		internetmonitor	InternetMonitor	2021-06-03	models/internetmonitor/service/2021-06-03/internetmonitor-2021-06-03.json
+invoicing	Invoicing	AWS Invoicing	21	177	invoicing	invoicing	invoicing	invoicing		2024-12-01	models/invoicing/service/2024-12-01/invoicing-2024-12-01.json
+iot-data-plane	IoT Data Plane	AWS IoT Data Plane	11	87	iot-data	iotdata	data-ats.iot	iotdata	IoTDataPlane	2015-05-28	models/iot-data-plane/service/2015-05-28/iot-data-plane-2015-05-28.json
+iot-jobs-data-plane	IoT Jobs Data Plane	AWS IoT Jobs Data Plane	5	67	iot-jobs-data	iot-jobs-data	data.jobs.iot	iot-jobs-data	IoTJobsDataPlane	2017-09-29	models/iot-jobs-data-plane/service/2017-09-29/iot-jobs-data-plane-2017-09-29.json
+iot-managed-integrations	IoT Managed Integrations	Managed integrations for AWS IoT Device Management	83	576	iot-managed-integrations	iotmanagedintegrations	api.iotmanagedintegrations	iotmanagedintegrations		2025-03-03	models/iot-managed-integrations/service/2025-03-03/iot-managed-integrations-2025-03-03.json
+iot-wireless	IoT Wireless	AWS IoT Wireless	112	825	iotwireless	iotwireless	api.iotwireless	iotwireless	IoTWireless	2020-11-22	models/iot-wireless/service/2020-11-22/iot-wireless-2020-11-22.json
+iot	IoT	AWS IoT	272	1800	iot	iot	iot	iot	IoT	2015-05-28	models/iot/service/2015-05-28/iot-2015-05-28.json
+iotdeviceadvisor	IotDeviceAdvisor	AWS IoT Core Device Advisor	14	97	iotdeviceadvisor	iotdeviceadvisor	api.iotdeviceadvisor	iotdeviceadvisor	IotDeviceAdvisor	2020-09-18	models/iotdeviceadvisor/service/2020-09-18/iotdeviceadvisor-2020-09-18.json
+iotfleetwise	IoTFleetWise	AWS IoT FleetWise	57	411	iotfleetwise	iotfleetwise		iotfleetwise		2021-06-17	models/iotfleetwise/service/2021-06-17/iotfleetwise-2021-06-17.json
+iotsecuretunneling	IoTSecureTunneling	AWS IoT Secure Tunneling	8	55	iotsecuretunneling	iotsecuredtunneling	api.tunneling.iot	IoTSecuredTunneling	IoTSecureTunneling	2018-10-05	models/iotsecuretunneling/service/2018-10-05/iotsecuretunneling-2018-10-05.json
+iotsitewise	IoTSiteWise	AWS IoT SiteWise	149	1033	iotsitewise	iotsitewise	iotsitewise	iotsitewise	IoTSiteWise	2019-12-02	models/iotsitewise/service/2019-12-02/iotsitewise-2019-12-02.json
+iotthingsgraph	IoTThingsGraph	AWS IoT Things Graph	35	197	iotthingsgraph	iotthingsgraph	iotthingsgraph	iotthingsgraph	IoTThingsGraph	2018-09-06	models/iotthingsgraph/service/2018-09-06/iotthingsgraph-2018-09-06.json
+iottwinmaker	IoTTwinMaker	AWS IoT TwinMaker	40	337	iottwinmaker		iottwinmaker	iottwinmaker		2021-11-29	models/iottwinmaker/service/2021-11-29/iottwinmaker-2021-11-29.json
+ivs-realtime	IVS RealTime	Amazon Interactive Video Service RealTime	40	287	ivs-realtime	ivs	ivsrealtime	ivs	IVS	2020-07-14	models/ivs-realtime/service/2020-07-14/ivs-realtime-2020-07-14.json
+ivs	ivs	Amazon Interactive Video Service	46	282	ivs	ivs		ivs	IVS	2020-07-14	models/ivs/service/2020-07-14/ivs-2020-07-14.json
+ivschat	ivschat	Amazon Interactive Video Service Chat	17	115	ivschat	ivschat		ivschat	IVSChat	2020-07-14	models/ivschat/service/2020-07-14/ivschat-2020-07-14.json
+kafka	Kafka	Managed Streaming for Kafka	73	467	kafka	kafka	kafka	kafka	MSK	2018-11-14	models/kafka/service/2018-11-14/kafka-2018-11-14.json
+kafkaconnect	KafkaConnect	Managed Streaming for Kafka Connect	21	169	kafkaconnect	kafkaconnect	kafkaconnect	kafkaconnect	KafkaConnect	2021-09-14	models/kafkaconnect/service/2021-09-14/kafkaconnect-2021-09-14.json
+kendra-ranking	Kendra Ranking	Amazon Kendra Intelligent Ranking	9	68	kendra-ranking	kendra-ranking	kendra-ranking	kendra-ranking	KendraRanking	2022-10-19	models/kendra-ranking/service/2022-10-19/kendra-ranking-2022-10-19.json
+kendra	kendra	AWSKendraFrontendService	66	658	kendra	kendra	kendra	kendra	Kendra	2019-02-03	models/kendra/service/2019-02-03/kendra-2019-02-03.json
+keyspaces	Keyspaces	Amazon Keyspaces	19	143	keyspaces	cassandra	cassandra	cassandra	Cassandra	2022-02-10	models/keyspaces/service/2022-02-10/keyspaces-2022-02-10.json
+keyspacesstreams	KeyspacesStreams	Amazon Keyspaces Streams	4	54	keyspacesstreams	cassandra	cassandra-streams	cassandra		2024-09-09	models/keyspacesstreams/service/2024-09-09/keyspacesstreams-2024-09-09.json
+kinesis-analytics-v2	Kinesis Analytics V2	Amazon Kinesis Analytics	41	413	kinesisanalyticsv2	kinesisanalytics	kinesisanalytics	kinesisanalytics	KinesisAnalyticsV2	2018-05-23	models/kinesis-analytics-v2/service/2018-05-23/kinesis-analytics-v2-2018-05-23.json
+kinesis-analytics	Kinesis Analytics	Amazon Kinesis Analytics	20	180	kinesisanalytics	kinesisanalytics	kinesisanalytics	kinesisanalytics	KinesisAnalytics	2015-08-14	models/kinesis-analytics/service/2015-08-14/kinesis-analytics-2015-08-14.json
+kinesis-video-archived-media	Kinesis Video Archived Media	Amazon Kinesis Video Streams Archived Media	6	78	kinesis-video-archived-media	kinesisvideo	kinesisvideo	kinesisvideo	KinesisVideoArchivedMedia	2017-09-30	models/kinesis-video-archived-media/service/2017-09-30/kinesis-video-archived-media-2017-09-30.json
+kinesis-video-media	Kinesis Video Media	Amazon Kinesis Video Streams Media	1	20	kinesis-video-media	kinesisvideo	kinesisvideo	kinesisvideo	KinesisVideoMedia	2017-09-30	models/kinesis-video-media/service/2017-09-30/kinesis-video-media-2017-09-30.json
+kinesis-video-signaling	Kinesis Video Signaling	Amazon Kinesis Video Signaling Channels	2	26	kinesis-video-signaling	kinesisvideo	kinesisvideo	kinesisvideo	KinesisVideoSignaling	2019-12-04	models/kinesis-video-signaling/service/2019-12-04/kinesis-video-signaling-2019-12-04.json
+kinesis-video-webrtc-storage	Kinesis Video WebRTC Storage	Amazon Kinesis Video WebRTC Storage	2	11	kinesis-video-webrtc-storage	kinesisvideo	kinesisvideo	kinesisvideo		2018-05-10	models/kinesis-video-webrtc-storage/service/2018-05-10/kinesis-video-webrtc-storage-2018-05-10.json
+kinesis-video	Kinesis Video	Amazon Kinesis Video Streams	32	203	kinesisvideo	kinesisvideo	kinesisvideo	kinesisvideo	KinesisVideo	2017-09-30	models/kinesis-video/service/2017-09-30/kinesis-video-2017-09-30.json
+kinesis	Kinesis	Amazon Kinesis	57	369	kinesis	kinesis	kinesis	kinesis	Kinesis	2013-12-02	models/kinesis/service/2013-12-02/kinesis-2013-12-02.json
+kms	KMS	AWS Key Management Service	56	316	kms	kms	kms	kms	KMS	2014-11-01	models/kms/service/2014-11-01/kms-2014-11-01.json
+lakeformation	LakeFormation	AWS Lake Formation	71	434	lakeformation	lakeformation	lakeformation	lakeformation	LakeFormation	2017-03-31	models/lakeformation/service/2017-03-31/lakeformation-2017-03-31.json
+lambda-core	Lambda Core	AWS Lambda Core	22	143	lambda-core	lambda	lambda	lambda	Lambda	2026-04-30	models/lambda-core/service/2026-04-30/lambda-core-2026-04-30.json
+lambda-microvms	Lambda Microvms	Lambda MicroVMs	24	149	lambda-microvms	lambda		lambda		2025-09-09	models/lambda-microvms/service/2025-09-09/lambda-microvms-2025-09-09.json
+lambda-web	Lambda Web	Lambda Web	20	124	lambda-web	lambda	lambda	lambda		2025-03-07	models/lambda-web/service/2025-03-07/lambda-web-2025-03-07.json
+lambda	Lambda	AWS Lambda	91	710	lambda	lambda	lambda	lambda	Lambda	2015-03-31	models/lambda/service/2015-03-31/lambda-2015-03-31.json
+launch-wizard	Launch Wizard	AWS Launch Wizard	15	116	launch-wizard	launchwizard	launchwizard	launchwizard	LaunchWizard	2018-05-10	models/launch-wizard/service/2018-05-10/launch-wizard-2018-05-10.json
+lex-model-building-service	Lex Model Building Service	Amazon Lex Model Building Service	42	273	lex-models	lex	models.lex	lex	LexModelBuildingService	2017-04-19	models/lex-model-building-service/service/2017-04-19/lex-model-building-service-2017-04-19.json
+lex-models-v2	Lex Models V2	Amazon Lex Model Building V2	107	970	lexv2-models	lex	models-v2-lex	lex	LexModelsV2	2020-08-07	models/lex-models-v2/service/2020-08-07/lex-models-v2-2020-08-07.json
+lex-runtime-service	Lex Runtime Service	Amazon Lex Runtime Service	5	78	lex-runtime	lex	runtime.lex	lex	LexRuntimeService	2016-11-28	models/lex-runtime-service/service/2016-11-28/lex-runtime-service-2016-11-28.json
+lex-runtime-v2	Lex Runtime V2	Amazon Lex Runtime V2	6	108	lexv2-runtime	lex	runtime-v2-lex	lex	LexRuntimeV2	2020-08-07	models/lex-runtime-v2/service/2020-08-07/lex-runtime-v2-2020-08-07.json
+license-manager-linux-subscriptions	License Manager Linux Subscriptions	AWS License Manager Linux Subscriptions	11	63	license-manager-linux-subscriptions	license-manager-linux-subscriptions		license-manager-linux-subscriptions		2018-05-10	models/license-manager-linux-subscriptions/service/2018-05-10/license-manager-linux-subscriptions-2018-05-10.json
+license-manager-user-subscriptions	License Manager User Subscriptions	AWS License Manager User Subscriptions	17	104	license-manager-user-subscriptions	license-manager-user-subscriptions		license-manager-user-subscriptions		2018-05-10	models/license-manager-user-subscriptions/service/2018-05-10/license-manager-user-subscriptions-2018-05-10.json
+license-manager	License Manager	AWS License Manager	62	352	license-manager	license-manager	license-manager	license-manager	LicenseManager	2018-08-01	models/license-manager/service/2018-08-01/license-manager-2018-08-01.json
+lightsail	Lightsail	Amazon Lightsail	167	889	lightsail	lightsail	lightsail	lightsail	Lightsail	2016-11-28	models/lightsail/service/2016-11-28/lightsail-2016-11-28.json
+location	Location	Amazon Location Service	64	398	location	geo		geo		2020-11-19	models/location/service/2020-11-19/location-2020-11-19.json
+lookoutequipment	LookoutEquipment	Amazon Lookout for Equipment	49	271	lookoutequipment	lookoutequipment	lookoutequipment	lookoutequipment	LookoutEquipment	2020-12-15	models/lookoutequipment/service/2020-12-15/lookoutequipment-2020-12-15.json
+m2	m2	AWSMainframeModernization	37	236	m2	m2	m2	m2	M2	2021-04-28	models/m2/service/2021-04-28/m2-2021-04-28.json
+machine-learning	Machine Learning	Amazon Machine Learning	28	181	machinelearning	machinelearning	machinelearning	machinelearning	MachineLearning	2014-12-12	models/machine-learning/service/2014-12-12/machine-learning-2014-12-12.json
+macie2	Macie2	Amazon Macie 2	81	529	macie2	macie2	macie2	macie2	Macie2	2020-01-01	models/macie2/service/2020-01-01/macie2-2020-01-01.json
+mailmanager	MailManager	MailManager	60	440	mailmanager	ses	mail-manager	ses	SES	2023-10-17	models/mailmanager/service/2023-10-17/mailmanager-2023-10-17.json
+managedblockchain-query	ManagedBlockchain Query	Amazon Managed Blockchain Query	9	88	managedblockchain-query	managedblockchain-query		managedblockchain-query		2023-05-04	models/managedblockchain-query/service/2023-05-04/managedblockchain-query-2023-05-04.json
+managedblockchain	ManagedBlockchain	Amazon Managed Blockchain	27	183	managedblockchain	managedblockchain	managedblockchain	managedblockchain	ManagedBlockchain	2018-09-24	models/managedblockchain/service/2018-09-24/managedblockchain-2018-09-24.json
+marketplace-agreement	Marketplace Agreement	AWS Marketplace Agreement Service	36	363	marketplace-agreement		agreement-marketplace	aws-marketplace		2020-03-01	models/marketplace-agreement/service/2020-03-01/marketplace-agreement-2020-03-01.json
+marketplace-catalog	Marketplace Catalog	AWS Marketplace Catalog Service	16	462	marketplace-catalog	aws-marketplace	catalog.marketplace	aws-marketplace	MarketplaceCatalog	2018-09-17	models/marketplace-catalog/service/2018-09-17/marketplace-catalog-2018-09-17.json
+marketplace-commerce-analytics	Marketplace Commerce Analytics	AWS Marketplace Commerce Analytics	2	21	marketplacecommerceanalytics	marketplacecommerceanalytics	marketplacecommerceanalytics	marketplacecommerceanalytics	MarketplaceCommerceAnalytics	2015-07-01	models/marketplace-commerce-analytics/service/2015-07-01/marketplace-commerce-analytics-2015-07-01.json
+marketplace-deployment	Marketplace Deployment	AWS Marketplace Deployment Service	8	58	marketplace-deployment	aws-marketplace	deployment-marketplace	aws-marketplace		2023-01-25	models/marketplace-deployment/service/2023-01-25/marketplace-deployment-2023-01-25.json
+marketplace-discovery	Marketplace Discovery	AWS Marketplace Discovery	10	258	marketplace-discovery	aws-marketplace	discovery-marketplace	aws-marketplace		2026-02-05	models/marketplace-discovery/service/2026-02-05/marketplace-discovery-2026-02-05.json
+marketplace-entitlement-service	Marketplace Entitlement Service	AWS Marketplace Entitlement Service	1	23	marketplace-entitlement	aws-marketplace	entitlement.marketplace	aws-marketplace	MarketplaceEntitlementService	2017-01-11	models/marketplace-entitlement-service/service/2017-01-11/marketplace-entitlement-service-2017-01-11.json
+marketplace-metering	Marketplace Metering	AWSMarketplace Metering	4	62	meteringmarketplace	aws-marketplace	metering.marketplace	aws-marketplace	MarketplaceMetering	2016-01-14	models/marketplace-metering/service/2016-01-14/marketplace-metering-2016-01-14.json
+marketplace-reporting	Marketplace Reporting	AWS Marketplace Reporting Service	1	12	marketplace-reporting	aws-marketplace	reporting-marketplace	aws-marketplace		2018-05-10	models/marketplace-reporting/service/2018-05-10/marketplace-reporting-2018-05-10.json
+mediaconnect	MediaConnect	AWS MediaConnect	96	761	mediaconnect	mediaconnect		mediaconnect	MediaConnect	2018-11-14	models/mediaconnect/service/2018-11-14/mediaconnect-2018-11-14.json
+mediaconvert	MediaConvert	AWS Elemental MediaConvert	34	1078	mediaconvert	mediaconvert	mediaconvert	mediaconvert	MediaConvert	2017-08-29	models/mediaconvert/service/2017-08-29/mediaconvert-2017-08-29.json
+medialive	MediaLive	AWS Elemental MediaLive	123	1336	medialive	medialive	medialive	medialive	MediaLive	2017-10-14	models/medialive/service/2017-10-14/medialive-2017-10-14.json
+mediapackage-vod	MediaPackage Vod	AWS Elemental MediaPackage VOD	17	101	mediapackage-vod	mediapackage-vod	mediapackage-vod	mediapackage-vod	MediaPackageVod	2018-11-07	models/mediapackage-vod/service/2018-11-07/mediapackage-vod-2018-11-07.json
+mediapackage	MediaPackage	AWS Elemental MediaPackage	19	117	mediapackage	mediapackage	mediapackage	mediapackage	MediaPackage	2017-10-12	models/mediapackage/service/2017-10-12/mediapackage-2017-10-12.json
+mediapackagev2	MediaPackageV2	AWS Elemental MediaPackage v2	30	236	mediapackagev2	mediapackagev2	mediapackagev2	mediapackagev2	MediaPackageV2	2022-12-25	models/mediapackagev2/service/2022-12-25/mediapackagev2-2022-12-25.json
+mediastore-data	MediaStore Data	AWS Elemental MediaStore Data Plane	5	41	mediastore-data	mediastore	data.mediastore	mediastore	MediaStoreData	2017-09-01	models/mediastore-data/service/2017-09-01/mediastore-data-2017-09-01.json
+mediastore	MediaStore	AWS Elemental MediaStore	21	104	mediastore	mediastore	mediastore	mediastore	MediaStore	2017-09-01	models/mediastore/service/2017-09-01/mediastore-2017-09-01.json
+mediatailor	MediaTailor	AWS MediaTailor	48	316	mediatailor	mediatailor	api.mediatailor	mediatailor	MediaTailor	2018-04-23	models/mediatailor/service/2018-04-23/mediatailor-2018-04-23.json
+medical-imaging	Medical Imaging	AWS Health Imaging	18	149	medical-imaging	medical-imaging	medical-imaging	medical-imaging		2023-07-19	models/medical-imaging/service/2023-07-19/medical-imaging-2023-07-19.json
+memorydb	MemoryDB	Amazon MemoryDB	45	302	memorydb	memorydb	memory-db	memorydb	MemoryDB	2021-01-01	models/memorydb/service/2021-01-01/memorydb-2021-01-01.json
+mgn	mgn	Application Migration Service	106	737	mgn	mgn		mgn		2020-02-26	models/mgn/service/2020-02-26/mgn-2020-02-26.json
+migration-hub-refactor-spaces	Migration Hub Refactor Spaces	AWS Migration Hub Refactor Spaces	24	159	migration-hub-refactor-spaces	refactor-spaces	refactor-spaces	refactor-spaces	RefactorSpaces	2021-10-26	models/migration-hub-refactor-spaces/service/2021-10-26/migration-hub-refactor-spaces-2021-10-26.json
+migration-hub	Migration Hub	AWS Migration Hub	21	121	mgh	mgh	mgh	mgh	MigrationHub	2017-05-31	models/migration-hub/service/2017-05-31/migration-hub-2017-05-31.json
+migrationhub-config	MigrationHub Config	AWS Migration Hub Config	4	32	migrationhub-config	mgh	migrationhub-config	mgh	MigrationHubConfig	2019-06-30	models/migrationhub-config/service/2019-06-30/migrationhub-config-2019-06-30.json
+migrationhuborchestrator	MigrationHubOrchestrator	AWS Migration Hub Orchestrator	31	184	migrationhuborchestrator	migrationhub-orchestrator	migrationhub-orchestrator	migrationhub-orchestrator		2021-08-28	models/migrationhuborchestrator/service/2021-08-28/migrationhuborchestrator-2021-08-28.json
+migrationhubstrategy	MigrationHubStrategy	Migration Hub Strategy Recommendations	22	240	migrationhubstrategy		migrationhub-strategy	migrationhub-strategy		2020-02-19	models/migrationhubstrategy/service/2020-02-19/migrationhubstrategy-2020-02-19.json
+mpa	MPA	AWS Multi-party Approval	22	165	mpa	mpa		mpa		2022-07-26	models/mpa/service/2022-07-26/mpa-2022-07-26.json
+mq	mq	AmazonMQ	25	144	mq	mq	mq	mq	AmazonMQ	2017-11-27	models/mq/service/2017-11-27/mq-2017-11-27.json
+mturk	MTurk	Amazon Mechanical Turk	39	186	mturk	mturk-requester	mturk-requester	mturk-requester	MTurk	2017-01-17	models/mturk/service/2017-01-17/mturk-2017-01-17.json
+mwaa-serverless	MWAA Serverless	AmazonMWAAServerless	16	126	mwaa-serverless	airflow-serverless	airflow-serverless	airflow-serverless		2024-07-26	models/mwaa-serverless/service/2024-07-26/mwaa-serverless-2024-07-26.json
+mwaa	MWAA	AmazonMWAA	12	119	mwaa	airflow		airflow		2020-07-01	models/mwaa/service/2020-07-01/mwaa-2020-07-01.json
+neptune-graph	Neptune Graph	Amazon Neptune Graph	34	203	neptune-graph	neptune-graph		neptune-graph		2023-11-29	models/neptune-graph/service/2023-11-29/neptune-graph-2023-11-29.json
+neptune	Neptune	Amazon Neptune	71	390	neptune	rds	rds	rds	Neptune	2014-10-31	models/neptune/service/2014-10-31/neptune-2014-10-31.json
+neptunedata	neptunedata	Amazon NeptuneData	48	243	neptunedata	neptune-db		neptune-db		2023-08-01	models/neptunedata/service/2023-08-01/neptunedata-2023-08-01.json
+network-firewall	Network Firewall	AWS Network Firewall	72	572	network-firewall	network-firewall	network-firewall	network-firewall	NetworkFirewall	2020-11-12	models/network-firewall/service/2020-11-12/network-firewall-2020-11-12.json
+network-security-manager	Network Security Manager	AWS Network Security Manager Customer API	48	317	network-security-manager	network-security-manager	network-security-manager	network-security-manager		2025-10-30	models/network-security-manager/service/2025-10-30/network-security-manager-2025-10-30.json
+networkflowmonitor	NetworkFlowMonitor	Network Flow Monitor	35	196	networkflowmonitor	networkflowmonitor		networkflowmonitor		2023-04-19	models/networkflowmonitor/service/2023-04-19/networkflowmonitor-2023-04-19.json
+networkmanager	NetworkManager	AWS Network Manager	122	675	networkmanager	networkmanager	networkmanager	networkmanager	NetworkManager	2019-07-05	models/networkmanager/service/2019-07-05/networkmanager-2019-07-05.json
+networkmonitor	NetworkMonitor	Amazon CloudWatch Network Monitor	12	73	networkmonitor	networkmonitor		networkmonitor	NetworkMonitor	2023-08-01	models/networkmonitor/service/2023-08-01/networkmonitor-2023-08-01.json
+notifications	Notifications	AWS User Notifications	40	262	notifications	notifications	notifications	notifications		2018-05-10	models/notifications/service/2018-05-10/notifications-2018-05-10.json
+notificationscontacts	NotificationsContacts	AWS User Notifications Contacts	9	58	notificationscontacts	notifications-contacts	notifications-contacts	notifications-contacts		2018-05-10	models/notificationscontacts/service/2018-05-10/notificationscontacts-2018-05-10.json
+nova-act	Nova Act	Nova Act Service	16	121	nova-act	nova-act	nova-act	nova-act		2025-08-22	models/nova-act/service/2025-08-22/nova-act-2025-08-22.json
+oam	OAM	CloudWatch Observability Access Manager	15	83	oam	oam		oam		2022-06-10	models/oam/service/2022-06-10/oam-2022-06-10.json
+observabilityadmin	ObservabilityAdmin	CloudWatch Observability Admin Service	58	416	observabilityadmin	observabilityadmin		observabilityadmin	ObservabilityAdmin	2018-05-10	models/observabilityadmin/service/2018-05-10/observabilityadmin-2018-05-10.json
+odb	odb	odb	88	503	odb	odb		odb		2024-08-20	models/odb/service/2024-08-20/odb-2024-08-20.json
+omics	Omics	Amazon Omics	107	720	omics	omics		omics		2022-11-28	models/omics/service/2022-11-28/omics-2022-11-28.json
+opensearch	OpenSearch	Amazon OpenSearch Service	103	805	opensearch	es	es	es	OpenSearch	2021-01-01	models/opensearch/service/2021-01-01/opensearch-2021-01-01.json
+opensearchmemory	OpenSearchMemory	Amazon OpenSearch Memory	20	161	opensearchmemory	osm	osm	osm		2026-08-24	models/opensearchmemory/service/2026-08-24/opensearchmemory-2026-08-24.json
+opensearchserverless	OpenSearchServerless	OpenSearch Service Serverless	54	348	opensearchserverless	aoss		aoss		2021-11-01	models/opensearchserverless/service/2021-11-01/opensearchserverless-2021-11-01.json
+organizations	Organizations	AWS Organizations	63	339	organizations	organizations	organizations	organizations	Organizations	2016-11-28	models/organizations/service/2016-11-28/organizations-2016-11-28.json
+osis	OSIS	Amazon OpenSearch Ingestion	22	142	osis	osis	osis	osis	OSIS	2022-01-01	models/osis/service/2022-01-01/osis-2022-01-01.json
+outposts	Outposts	AWS Outposts	45	373	outposts	outposts	outposts	outposts	Outposts	2019-12-03	models/outposts/service/2019-12-03/outposts-2019-12-03.json
+partnercentral-account	PartnerCentral Account	Partner Central Account API	34	218	partnercentral-account	partnercentral	partnercentral-account	partnercentral-account		2025-04-04	models/partnercentral-account/service/2025-04-04/partnercentral-account-2025-04-04.json
+partnercentral-benefits	PartnerCentral Benefits	Partner Central Benefits API	17	136	partnercentral-benefits	partnercentral	partnercentral-benefits	partnercentral-benefits		2018-05-10	models/partnercentral-benefits/service/2018-05-10/partnercentral-benefits-2018-05-10.json
+partnercentral-channel	PartnerCentral Channel	Partner Central Channel API	21	205	partnercentral-channel	partnercentral	partnercentral-channel	partnercentral-channel		2024-03-18	models/partnercentral-channel/service/2024-03-18/partnercentral-channel-2024-03-18.json
+partnercentral-marketing	PartnerCentral Marketing	Partner Central Marketing API	23	257	partnercentral-marketing	partnercentral	partnercentral-marketing	partnercentral-marketing		2026-05-31	models/partnercentral-marketing/service/2026-05-31/partnercentral-marketing-2026-05-31.json
+partnercentral-revenue-measurement	PartnerCentral Revenue Measurement	Partner Central Revenue Measurement API	19	153	partnercentral-revenue-measurement	partnercentral	partnercentral-prm	partnercentral		2022-07-26	models/partnercentral-revenue-measurement/service/2022-07-26/partnercentral-revenue-measurement-2022-07-26.json
+partnercentral-selling	PartnerCentral Selling	Partner Central Selling API	63	629	partnercentral-selling	partnercentral	partnercentral-selling	partnercentral-selling		2022-07-26	models/partnercentral-selling/service/2022-07-26/partnercentral-selling-2022-07-26.json
+payment-cryptography-data	Payment Cryptography Data	Payment Cryptography Data Plane	15	192	payment-cryptography-data		dataplane.payment-cryptography	payment-cryptography		2022-02-03	models/payment-cryptography-data/service/2022-02-03/payment-cryptography-data-2022-02-03.json
+payment-cryptography	Payment Cryptography	Payment Cryptography Control Plane	32	197	payment-cryptography	payment-cryptography	controlplane.payment-cryptography	payment-cryptography	PaymentCryptography	2021-09-14	models/payment-cryptography/service/2021-09-14/payment-cryptography-2021-09-14.json
+payments	Payments	AWS Payments	6	96	payments	payments	payments	payments		2026-09-23	models/payments/service/2026-09-23/payments-2026-09-23.json
+pca-connector-ad	Pca Connector Ad	PcaConnectorAd	25	163	pca-connector-ad	pca-connector-ad		pca-connector-ad	PCAConnectorAD	2018-05-10	models/pca-connector-ad/service/2018-05-10/pca-connector-ad-2018-05-10.json
+pca-connector-scep	Pca Connector Scep	Private CA Connector for SCEP	12	69	pca-connector-scep	pca-connector-scep		pca-connector-scep	PCAConnectorSCEP	2018-05-10	models/pca-connector-scep/service/2018-05-10/pca-connector-scep-2018-05-10.json
+pcs	PCS	AWS Parallel Computing Service	19	188	pcs	pcs		pcs		2023-02-10	models/pcs/service/2023-02-10/pcs-2023-02-10.json
+personalize-events	Personalize Events	Amazon Personalize Events	5	42	personalize-events	personalize	personalize-events	personalize	PersonalizeEvents	2018-03-22	models/personalize-events/service/2018-03-22/personalize-events-2018-03-22.json
+personalize-runtime	Personalize Runtime	Amazon Personalize Runtime	3	43	personalize-runtime	personalize	personalize-runtime	personalize	PersonalizeRuntime	2018-05-22	models/personalize-runtime/service/2018-05-22/personalize-runtime-2018-05-22.json
+personalize	Personalize	Amazon Personalize	71	387	personalize	personalize	personalize	personalize	Personalize	2018-05-22	models/personalize/service/2018-05-22/personalize-2018-05-22.json
+pi	PI	AWS Performance Insights	14	124	pi	pi	pi	pi	PI	2018-02-27	models/pi/service/2018-02-27/pi-2018-02-27.json
+pinpoint-email	Pinpoint Email	Amazon Pinpoint Email Service	42	256	pinpoint-email	ses	email	ses	PinpointEmail	2018-07-26	models/pinpoint-email/service/2018-07-26/pinpoint-email-2018-07-26.json
+pinpoint-sms-voice-v2	Pinpoint SMS Voice V2	Amazon Pinpoint SMS Voice V2	110	702	pinpoint-sms-voice-v2	sms-voice	sms-voice	sms-voice		2022-03-31	models/pinpoint-sms-voice-v2/service/2022-03-31/pinpoint-sms-voice-v2-2022-03-31.json
+pinpoint-sms-voice	Pinpoint SMS Voice	Amazon Pinpoint SMS and Voice Service	8	50	pinpoint-sms-voice	sms-voice	sms-voice.pinpoint	sms-voice	PinpointSMSVoice	2018-09-05	models/pinpoint-sms-voice/service/2018-09-05/pinpoint-sms-voice-2018-09-05.json
+pinpoint	Pinpoint	Amazon Pinpoint	122	665	pinpoint	mobiletargeting	pinpoint	mobiletargeting	Pinpoint	2016-12-01	models/pinpoint/service/2016-12-01/pinpoint-2016-12-01.json
+pipes	Pipes	Amazon EventBridge Pipes	10	246	pipes	pipes	pipes	pipes	Pipes	2015-10-07	models/pipes/service/2015-10-07/pipes-2015-10-07.json
+polly	Polly	Amazon Polly	16	174	polly	polly	polly	polly	Polly	2016-06-10	models/polly/service/2016-06-10/polly-2016-06-10.json
+pricing-plan-manager	Pricing Plan Manager	PricingPlanManager	9	45	pricing-plan-manager	pricingplanmanager		pricingplanmanager		2025-08-05	models/pricing-plan-manager/service/2025-08-05/pricing-plan-manager-2025-08-05.json
+pricing	Pricing	AWS Price List Service	5	52	pricing	pricing	api.pricing	pricing	Pricing	2017-10-15	models/pricing/service/2017-10-15/pricing-2017-10-15.json
+proton	Proton	AWS Proton	87	443	proton		proton	proton		2020-07-20	models/proton/service/2020-07-20/proton-2020-07-20.json
+qapps	QApps	QApps	35	209	qapps	qapps	data.qapps	qapps		2023-11-27	models/qapps/service/2023-11-27/qapps-2023-11-27.json
+qbusiness	QBusiness	QBusiness	83	686	qbusiness	qbusiness		qbusiness	QBusiness	2023-11-27	models/qbusiness/service/2023-11-27/qbusiness-2023-11-27.json
+qconnect	QConnect	Amazon Q Connect	96	808	qconnect	wisdom		wisdom	Wisdom	2020-10-19	models/qconnect/service/2020-10-19/qconnect-2020-10-19.json
+quicksight	QuickSight	Amazon QuickSight	327	3364	quicksight	quicksight	quicksight	quicksight	QuickSight	2018-04-01	models/quicksight/service/2018-04-01/quicksight-2018-04-01.json
+ram	RAM	AWS Resource Access Manager	36	207	ram	ram	ram	ram	RAM	2018-01-04	models/ram/service/2018-01-04/ram-2018-01-04.json
+rbin	rbin	Amazon Recycle Bin	10	69	rbin	rbin	rbin	rbin	Rbin	2021-06-15	models/rbin/service/2021-06-15/rbin-2021-06-15.json
+rds-data	RDS Data	AWS RDS DataService	6	86	rds-data	rds-data		rds-data		2018-08-01	models/rds-data/service/2018-08-01/rds-data-2018-08-01.json
+rds	RDS	Amazon Relational Database Service	168	986	rds	rds	rds	rds	RDS	2014-10-31	models/rds/service/2014-10-31/rds-2014-10-31.json
+redshift-data	Redshift Data	Redshift Data API Service	12	96	redshift-data	redshift-data		redshift-data		2019-12-20	models/redshift-data/service/2019-12-20/redshift-data-2019-12-20.json
+redshift-serverless	Redshift Serverless	Redshift Serverless	65	335	redshift-serverless	redshift-serverless		redshift-serverless		2021-04-21	models/redshift-serverless/service/2021-04-21/redshift-serverless-2021-04-21.json
+redshift	Redshift	Amazon Redshift	146	823	redshift	redshift	redshift	redshift	Redshift	2012-12-01	models/redshift/service/2012-12-01/redshift-2012-12-01.json
+rekognition	Rekognition	Amazon Rekognition	75	625	rekognition	rekognition	rekognition	rekognition	Rekognition	2016-06-27	models/rekognition/service/2016-06-27/rekognition-2016-06-27.json
+repostspace	repostspace	AWS re:Post Private	19	117	repostspace	repostspace		repostspace		2022-05-13	models/repostspace/service/2022-05-13/repostspace-2022-05-13.json
+resiliencehub	resiliencehub	AWS Resilience Hub	63	394	resiliencehub	resiliencehub	resiliencehub	resiliencehub	Resiliencehub	2020-04-30	models/resiliencehub/service/2020-04-30/resiliencehub-2020-04-30.json
+resiliencehubv2	resiliencehubv2	AWS Resilience Hub V2	73	530	resiliencehubv2	resiliencehub	resiliencehub	resiliencehub	Resiliencehub	2026-02-17	models/resiliencehubv2/service/2026-02-17/resiliencehubv2-2026-02-17.json
+resource-explorer-2	Resource Explorer 2	AWS Resource Explorer	32	150	resource-explorer-2	resource-explorer-2	resource-explorer-2	resource-explorer-2		2022-07-28	models/resource-explorer-2/service/2022-07-28/resource-explorer-2-2022-07-28.json
+resource-groups-tagging-api	Resource Groups Tagging API	AWS Resource Groups Tagging API	9	89	resourcegroupstaggingapi	tagging	tagging	tagging	ResourceGroupsTaggingAPI	2017-01-26	models/resource-groups-tagging-api/service/2017-01-26/resource-groups-tagging-api-2017-01-26.json
+resource-groups	Resource Groups	AWS Resource Groups	23	163	resource-groups	resource-groups	resource-groups	resource-groups	ResourceGroups	2017-11-27	models/resource-groups/service/2017-11-27/resource-groups-2017-11-27.json
+rolesanywhere	RolesAnywhere	IAM Roles Anywhere	30	130	rolesanywhere	rolesanywhere		rolesanywhere	RolesAnywhere	2018-05-10	models/rolesanywhere/service/2018-05-10/rolesanywhere-2018-05-10.json
+route-53-domains	Route 53 Domains	Amazon Route 53 Domains	36	209	route53domains	route53domains	route53domains	route53domains	Route53Domains	2014-05-15	models/route-53-domains/service/2014-05-15/route-53-domains-2014-05-15.json
+route-53	Route 53	Amazon Route 53	83	568	route53	route53	route53	route53	Route53	2013-04-01	models/route-53/service/2013-04-01/route-53-2013-04-01.json
+route53-recovery-cluster	Route53 Recovery Cluster	Route53 Recovery Cluster	4	38	route53-recovery-cluster	route53-recovery-cluster	route53-recovery-cluster	route53-recovery-cluster	Route53RecoveryCluster	2019-12-02	models/route53-recovery-cluster/service/2019-12-02/route53-recovery-cluster-2019-12-02.json
+route53-recovery-control-config	Route53 Recovery Control Config	AWS Route53 Recovery Control Config	25	120	route53-recovery-control-config	route53-recovery-control-config	route53-recovery-control-config	route53-recovery-control-config	Route53RecoveryControlConfig	2020-11-02	models/route53-recovery-control-config/service/2020-11-02/route53-recovery-control-config-2020-11-02.json
+route53-recovery-readiness	Route53 Recovery Readiness	AWS Route53 Recovery Readiness	32	137	route53-recovery-readiness	route53-recovery-readiness	route53-recovery-readiness	route53-recovery-readiness	Route53RecoveryReadiness	2019-12-02	models/route53-recovery-readiness/service/2019-12-02/route53-recovery-readiness-2019-12-02.json
+route53globalresolver	Route53GlobalResolver	Amazon Route 53 Global Resolver	53	271	route53globalresolver	route53globalresolver		route53globalresolver		2022-09-27	models/route53globalresolver/service/2022-09-27/route53globalresolver-2022-09-27.json
+route53profiles	Route53Profiles	Route 53 Profiles	17	89	route53profiles	route53profiles		route53profiles		2018-05-10	models/route53profiles/service/2018-05-10/route53profiles-2018-05-10.json
+route53resolver	Route53Resolver	Amazon Route 53 Resolver	73	411	route53resolver	route53resolver	route53resolver	route53resolver	Route53Resolver	2018-04-01	models/route53resolver/service/2018-04-01/route53resolver-2018-04-01.json
+rtbfabric	RTBFabric	RTBFabric	43	280	rtbfabric	rtbfabric		rtbfabric		2023-05-15	models/rtbfabric/service/2023-05-15/rtbfabric-2023-05-15.json
+rum	RUM	CloudWatch RUM	20	146	rum	rum		rum		2018-05-10	models/rum/service/2018-05-10/rum-2018-05-10.json
+s3-control	S3 Control	AWS S3 Control	97	657	s3control	s3	s3-control	s3	S3Control	2018-08-20	models/s3-control/service/2018-08-20/s3-control-2018-08-20.json
+s3	S3	Amazon Simple Storage Service	115	840	s3api	s3	s3	s3	S3	2006-03-01	models/s3/service/2006-03-01/s3-2006-03-01.json
+s3files	S3Files	Amazon S3 Files	22	121	s3files	s3files	s3files	s3files		2025-05-05	models/s3files/service/2025-05-05/s3files-2025-05-05.json
+s3outposts	S3Outposts	Amazon S3 on Outposts	5	50	s3outposts	s3-outposts	s3-outposts	s3-outposts	S3Outposts	2017-07-25	models/s3outposts/service/2017-07-25/s3outposts-2017-07-25.json
+s3tables	S3Tables	Amazon S3 Tables	64	356	s3tables	s3tables		s3tables		2018-05-10	models/s3tables/service/2018-05-10/s3tables-2018-05-10.json
+s3vectors	S3Vectors	Amazon S3 Vectors	22	152	s3vectors	s3vectors	s3vectors	s3vectors		2025-07-15	models/s3vectors/service/2025-07-15/s3vectors-2025-07-15.json
+sagemaker-a2i-runtime	SageMaker A2I Runtime	Amazon Augmented AI Runtime	5	40	sagemaker-a2i-runtime	sagemaker	a2i-runtime.sagemaker	sagemaker	SageMakerA2IRuntime	2019-11-07	models/sagemaker-a2i-runtime/service/2019-11-07/sagemaker-a2i-runtime-2019-11-07.json
+sagemaker-edge	Sagemaker Edge	Amazon Sagemaker Edge Manager	3	42	sagemaker-edge	sagemaker	edge.sagemaker	sagemaker	SagemakerEdge	2020-09-23	models/sagemaker-edge/service/2020-09-23/sagemaker-edge-2020-09-23.json
+sagemaker-featurestore-runtime	SageMaker FeatureStore Runtime	Amazon SageMaker Feature Store Runtime	7	58	sagemaker-featurestore-runtime	sagemaker	featurestore-runtime.sagemaker	sagemaker	SageMakerFeatureStoreRuntime	2020-07-01	models/sagemaker-featurestore-runtime/service/2020-07-01/sagemaker-featurestore-runtime-2020-07-01.json
+sagemaker-gateway-runtime	SageMaker Gateway Runtime	Amazon SageMaker Gateway Runtime	2	26	sagemaker-gateway-runtime	sagemaker	gateway-runtime.sagemaker	sagemaker		2026-10-01	models/sagemaker-gateway-runtime/service/2026-10-01/sagemaker-gateway-runtime-2026-10-01.json
+sagemaker-geospatial	SageMaker Geospatial	Amazon SageMaker geospatial capabilities	19	178	sagemaker-geospatial	sagemaker-geospatial		sagemaker-geospatial		2020-05-27	models/sagemaker-geospatial/service/2020-05-27/sagemaker-geospatial-2020-05-27.json
+sagemaker-inference-router-runtime	SageMaker Inference Router Runtime	Amazon SageMaker Inference Router Runtime	2	18	sagemaker-inference-router-runtime	sagemaker	inferencerouter-runtime.sagemaker	sagemaker	SageMakerInferenceRouterRuntime	2026-01-01	models/sagemaker-inference-router-runtime/service/2026-01-01/sagemaker-inference-router-runtime-2026-01-01.json
+sagemaker-metrics	SageMaker Metrics	Amazon SageMaker Metrics Service	2	31	sagemaker-metrics	sagemaker	metrics.sagemaker	sagemaker	SageMakerMetrics	2022-09-30	models/sagemaker-metrics/service/2022-09-30/sagemaker-metrics-2022-09-30.json
+sagemaker-runtime-http2	SageMaker Runtime HTTP2	Amazon SageMaker Runtime HTTP2	1	15	-	sagemaker	runtime.sagemaker	sagemaker	SageMakerRuntime	2025-10-01	models/sagemaker-runtime-http2/service/2025-10-01/sagemaker-runtime-http2-2025-10-01.json
+sagemaker-runtime	SageMaker Runtime	Amazon SageMaker Runtime	3	45	sagemaker-runtime	sagemaker	runtime.sagemaker	sagemaker	SageMakerRuntime	2017-05-13	models/sagemaker-runtime/service/2017-05-13/sagemaker-runtime-2017-05-13.json
+sagemaker	SageMaker	Amazon SageMaker Service	453	3863	sagemaker	sagemaker	api.sagemaker	sagemaker	SageMaker	2017-07-24	models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json
+sagemakerjobruntime	SagemakerJobRuntime	Sagemaker Job Runtime Service	4	28	sagemakerjobruntime	sagemaker	job-runtime.sagemaker	sagemaker		2026-02-01	models/sagemakerjobruntime/service/2026-02-01/sagemakerjobruntime-2026-02-01.json
+sagemakertrainingsessionruntime	SageMakerTrainingSessionRuntime	SageMaker Training Session Runtime	6	77	sagemakertrainingsessionruntime	sagemaker	training-session-runtime.sagemaker	sagemaker		2025-02-10	models/sagemakertrainingsessionruntime/service/2025-02-10/sagemakertrainingsessionruntime-2025-02-10.json
+savingsplans	savingsplans	AWS Savings Plans	10	116	savingsplans	savingsplans	savingsplans	savingsplans	Savingsplans	2019-06-28	models/savingsplans/service/2019-06-28/savingsplans-2019-06-28.json
+scheduler	Scheduler	Amazon EventBridge Scheduler	12	137	scheduler	scheduler		scheduler	Scheduler	2021-06-30	models/scheduler/service/2021-06-30/scheduler-2021-06-30.json
+schemas	schemas	Schemas	31	127	schemas	schemas	schemas	schemas	EventSchemas	2019-12-02	models/schemas/service/2019-12-02/schemas-2019-12-02.json
+secrets-manager	Secrets Manager	AWS Secrets Manager	26	180	secretsmanager	secretsmanager	secretsmanager	secretsmanager	SecretsManager	2017-10-17	models/secrets-manager/service/2017-10-17/secrets-manager-2017-10-17.json
+security-ir	Security IR	Security Incident Response	25	178	security-ir	security-ir		security-ir		2018-05-10	models/security-ir/service/2018-05-10/security-ir-2018-05-10.json
+securityagent	SecurityAgent	AWS Security Agent	97	672	securityagent	securityagent		securityagent		2025-09-06	models/securityagent/service/2025-09-06/securityagent-2025-09-06.json
+securityhub	SecurityHub	AWS SecurityHub	126	1681	securityhub	securityhub	securityhub	securityhub	SecurityHub	2018-10-26	models/securityhub/service/2018-10-26/securityhub-2018-10-26.json
+securitylake	SecurityLake	Amazon Security Lake	31	177	securitylake	securitylake		securitylake		2018-05-10	models/securitylake/service/2018-05-10/securitylake-2018-05-10.json
+serverlessapplicationrepository	ServerlessApplicationRepository	AWSServerlessApplicationRepository	14	73	serverlessrepo	serverlessrepo	serverlessrepo	serverlessrepo	ServerlessApplicationRepository	2017-09-08	models/serverlessapplicationrepository/service/2017-09-08/serverlessapplicationrepository-2017-09-08.json
+service-catalog-appregistry	Service Catalog AppRegistry	AWS Service Catalog App Registry	24	132	servicecatalog-appregistry	servicecatalog	servicecatalog-appregistry	servicecatalog	ServiceCatalogAppRegistry	2020-06-24	models/service-catalog-appregistry/service/2020-06-24/service-catalog-appregistry-2020-06-24.json
+service-catalog	Service Catalog	AWS Service Catalog	90	577	servicecatalog	servicecatalog	servicecatalog	servicecatalog	ServiceCatalog	2015-12-10	models/service-catalog/service/2015-12-10/service-catalog-2015-12-10.json
+service-quotas	Service Quotas	Service Quotas	26	174	service-quotas	servicequotas	servicequotas	servicequotas	ServiceQuotas	2019-06-24	models/service-quotas/service/2019-06-24/service-quotas-2019-06-24.json
+servicediscovery	ServiceDiscovery	AWS Cloud Map	30	206	servicediscovery	servicediscovery	servicediscovery	servicediscovery	ServiceDiscovery	2017-03-14	models/servicediscovery/service/2017-03-14/servicediscovery-2017-03-14.json
+ses	SES	Amazon Simple Email Service	71	389	ses	ses	email	ses	SES	2010-12-01	models/ses/service/2010-12-01/ses-2010-12-01.json
+sesv2	SESv2	Amazon Simple Email Service	117	741	sesv2	ses	email	ses	SESv2	2019-09-27	models/sesv2/service/2019-09-27/sesv2-2019-09-27.json
+sfn	SFN	AWS Step Functions	37	312	stepfunctions	states	states	states	StepFunctions	2016-11-23	models/sfn/service/2016-11-23/sfn-2016-11-23.json
+shield	Shield	AWS Shield	36	218	shield	shield	shield	shield	Shield	2016-06-02	models/shield/service/2016-06-02/shield-2016-06-02.json
+signer-data	Signer Data	AWS Signer Data Plane	1	14	signer-data	signer	data-signer	signer		2017-08-25	models/signer-data/service/2017-08-25/signer-data-2017-08-25.json
+signer	signer	AWS Signer	19	138	signer	signer	signer	signer	Signer	2017-08-25	models/signer/service/2017-08-25/signer-2017-08-25.json
+signin	Signin	AWS Sign-In Service	16	127	signin	signin	signin	signin		2023-01-01	models/signin/service/2023-01-01/signin-2023-01-01.json
+simpledbv2	SimpleDBv2	Amazon SimpleDB v2	3	36	simpledbv2	sdb	sdb	sdb	SDB	2025-09-26	models/simpledbv2/service/2025-09-26/simpledbv2-2025-09-26.json
+snow-device-management	Snow Device Management	AWS Snow Device Management	13	92	snow-device-management	snow-device-management		snow-device-management		2021-08-04	models/snow-device-management/service/2021-08-04/snow-device-management-2021-08-04.json
+snowball	Snowball	Amazon Import/Export Snowball	27	182	snowball	snowball	snowball	snowball	Snowball	2016-06-30	models/snowball/service/2016-06-30/snowball-2016-06-30.json
+sns	SNS	Amazon Simple Notification Service	42	216	sns	sns	sns	sns	SNS	2010-03-31	models/sns/service/2010-03-31/sns-2010-03-31.json
+socialmessaging	SocialMessaging	AWS End User Messaging Social	38	283	socialmessaging	social-messaging	social-messaging	social-messaging		2024-01-01	models/socialmessaging/service/2024-01-01/socialmessaging-2024-01-01.json
+sqs	SQS	Amazon Simple Queue Service	23	138	sqs	sqs	sqs	sqs	SQS	2012-11-05	models/sqs/service/2012-11-05/sqs-2012-11-05.json
+ssm-contacts	SSM Contacts	AWS Systems Manager Incident Manager Contacts	39	226	ssm-contacts	ssm-contacts	ssm-contacts	ssm-contacts	SSMContacts	2021-05-03	models/ssm-contacts/service/2021-05-03/ssm-contacts-2021-05-03.json
+ssm-guiconnect	SSM GuiConnect	AWS SSM-GUIConnect	3	33	ssm-guiconnect	ssm-guiconnect		ssm-guiconnect		2021-05-01	models/ssm-guiconnect/service/2021-05-01/ssm-guiconnect-2021-05-01.json
+ssm-incidents	SSM Incidents	AWS Systems Manager Incident Manager	31	210	ssm-incidents	ssm-incidents		ssm-incidents	SSMIncidents	2018-05-10	models/ssm-incidents/service/2018-05-10/ssm-incidents-2018-05-10.json
+ssm-quicksetup	SSM QuickSetup	AWS Systems Manager QuickSetup	14	68	ssm-quicksetup	ssm-quicksetup		ssm-quicksetup		2018-05-10	models/ssm-quicksetup/service/2018-05-10/ssm-quicksetup-2018-05-10.json
+ssm-sap	Ssm Sap	AWS Systems Manager for SAP	27	186	ssm-sap	ssm-sap	ssm-sap	ssm-sap		2018-05-10	models/ssm-sap/service/2018-05-10/ssm-sap-2018-05-10.json
+ssm	SSM	Amazon Simple Systems Manager (SSM)	154	1514	ssm	ssm	ssm	ssm	SSM	2014-11-06	models/ssm/service/2014-11-06/ssm-2014-11-06.json
+sso-admin	SSO Admin	AWS Single Sign-On Admin	79	406	sso-admin	sso	sso	sso	SSO	2020-07-20	models/sso-admin/service/2020-07-20/sso-admin-2020-07-20.json
+sso-oidc	SSO OIDC	AWS SSO OIDC	4	60	sso-oidc	sso-oauth	oidc	sso-oauth	SSOOIDC	2019-06-10	models/sso-oidc/service/2019-06-10/sso-oidc-2019-06-10.json
+sso	SSO	AWS Single Sign-On	4	33	sso	awsssoportal	portal.sso	awsssoportal	SSO	2019-06-10	models/sso/service/2019-06-10/sso-2019-06-10.json
+storage-gateway	Storage Gateway	AWS Storage Gateway	96	507	storagegateway	storagegateway	storagegateway	storagegateway	StorageGateway	2013-06-30	models/storage-gateway/service/2013-06-30/storage-gateway-2013-06-30.json
+sts	STS	AWS Security Token Service	12	138	sts	sts	sts	sts	STS	2011-06-15	models/sts/service/2011-06-15/sts-2011-06-15.json
+supplychain	SupplyChain	AWS Supply Chain	30	207	supplychain	scn	scn	scn		2024-01-01	models/supplychain/service/2024-01-01/supplychain-2024-01-01.json
+support-app	Support App	AWS Support App	10	52	support-app	supportapp		supportapp		2021-08-20	models/support-app/service/2021-08-20/support-app-2021-08-20.json
+support	Support	AWS Support	20	183	support	support	support	support	Support	2013-04-15	models/support/service/2013-04-15/support-2013-04-15.json
+supportauthz	SupportAuthZ	SupportAuthZ	11	78	supportauthz	supportauthz		supportauthz		2026-06-30	models/supportauthz/service/2026-06-30/supportauthz-2026-06-30.json
+sustainability	Sustainability	AWS Sustainability	4	48	sustainability	sustainability		sustainability		2018-05-10	models/sustainability/service/2018-05-10/sustainability-2018-05-10.json
+swf	SWF	Amazon Simple Workflow Service	39	270	swf	swf	swf	swf	SWF	2012-01-25	models/swf/service/2012-01-25/swf-2012-01-25.json
+synthetics	synthetics	Synthetics	22	190	synthetics	synthetics	synthetics	synthetics	Synthetics	2017-10-11	models/synthetics/service/2017-10-11/synthetics-2017-10-11.json
+taxsettings	TaxSettings	Tax Settings	16	233	taxsettings	tax		tax		2018-05-10	models/taxsettings/service/2018-05-10/taxsettings-2018-05-10.json
+textract	Textract	Amazon Textract	38	324	textract	textract	textract	textract	Textract	2018-06-27	models/textract/service/2018-06-27/textract-2018-06-27.json
+timestream-influxdb	Timestream InfluxDB	Timestream InfluxDB	24	173	timestream-influxdb	timestream-influxdb		timestream-influxdb		2023-01-27	models/timestream-influxdb/service/2023-01-27/timestream-influxdb-2023-01-27.json
+timestream-query	Timestream Query	Amazon Timestream Query	15	155	timestream-query	timestream	query.timestream	timestream	TimestreamQuery	2018-11-01	models/timestream-query/service/2018-11-01/timestream-query-2018-11-01.json
+timestream-write	Timestream Write	Amazon Timestream Write	19	146	timestream-write	timestream	ingest.timestream	timestream	TimestreamWrite	2018-11-01	models/timestream-write/service/2018-11-01/timestream-write-2018-11-01.json
+transcribe-streaming	Transcribe Streaming	Amazon Transcribe Streaming Service	5	144	-	transcribe	transcribestreaming	transcribe	TranscribeStreaming	2017-10-26	models/transcribe-streaming/service/2017-10-26/transcribe-streaming-2017-10-26.json
+transcribe	Transcribe	Amazon Transcribe Service	45	300	transcribe	transcribe	transcribe	transcribe	Transcribe	2017-10-26	models/transcribe/service/2017-10-26/transcribe-2017-10-26.json
+transfer	Transfer	AWS Transfer Family	71	494	transfer	transfer	transfer	transfer	Transfer	2018-11-05	models/transfer/service/2018-11-05/transfer-2018-11-05.json
+translate	Translate	Amazon Translate	19	141	translate	translate	translate	translate	Translate	2017-07-01	models/translate/service/2017-07-01/translate-2017-07-01.json
+trustedadvisor	TrustedAdvisor	TrustedAdvisor Public API	12	91	trustedadvisor	trustedadvisor		trustedadvisor		2022-09-15	models/trustedadvisor/service/2022-09-15/trustedadvisor-2022-09-15.json
+uxc	uxc	AWS User Experience Customization	3	23	uxc	uxc	uxc	uxc	AWSAccountUXSetting	2024-07-01	models/uxc/service/2024-07-01/uxc-2024-07-01.json
+verifiedpermissions	VerifiedPermissions	Amazon Verified Permissions	34	286	verifiedpermissions	verifiedpermissions	verifiedpermissions	verifiedpermissions		2021-12-01	models/verifiedpermissions/service/2021-12-01/verifiedpermissions-2021-12-01.json
+voice-id	Voice ID	Amazon Voice ID	29	181	voice-id	voiceid	voiceid	voiceid	VoiceID	2021-09-27	models/voice-id/service/2021-09-27/voice-id-2021-09-27.json
+vpc-lattice	VPC Lattice	Amazon VPC Lattice	73	444	vpc-lattice	vpc-lattice		vpc-lattice	VpcLattice	2022-11-30	models/vpc-lattice/service/2022-11-30/vpc-lattice-2022-11-30.json
+waf-regional	WAF Regional	AWS WAF Regional	81	417	waf-regional	waf-regional	waf-regional	waf-regional	WAFRegional	2016-11-28	models/waf-regional/service/2016-11-28/waf-regional-2016-11-28.json
+waf	WAF	AWS WAF	77	402	waf	waf	waf	waf	WAF	2015-08-24	models/waf/service/2015-08-24/waf-2015-08-24.json
+wafv2	WAFV2	AWS WAFV2	64	653	wafv2	wafv2	wafv2	wafv2	WAFv2	2019-07-29	models/wafv2/service/2019-07-29/wafv2-2019-07-29.json
+wellarchitected	WellArchitected	AWS Well-Architected Tool	112	708	wellarchitected	wellarchitected	wellarchitected	wellarchitected	WellArchitected	2020-03-31	models/wellarchitected/service/2020-03-31/wellarchitected-2020-03-31.json
+wickr	Wickr	AWS Wickr Admin API	44	210	wickr	wickr	admin.wickr	wickr		2024-02-01	models/wickr/service/2024-02-01/wickr-2024-02-01.json
+wisdom	Wisdom	Amazon Connect Wisdom Service	41	270	wisdom	wisdom		wisdom	Wisdom	2020-10-19	models/wisdom/service/2020-10-19/wisdom-2020-10-19.json
+workdocs	WorkDocs	Amazon WorkDocs	44	284	workdocs	workdocs	workdocs	workdocs	WorkDocs	2016-05-01	models/workdocs/service/2016-05-01/workdocs-2016-05-01.json
+workmail	WorkMail	Amazon WorkMail	92	462	workmail	workmail	workmail	workmail	WorkMail	2017-10-01	models/workmail/service/2017-10-01/workmail-2017-10-01.json
+workmailmessageflow	WorkMailMessageFlow	Amazon WorkMail Message Flow	2	19	workmailmessageflow	workmailmessageflow	workmailmessageflow	workmailmessageflow	WorkMailMessageFlow	2019-05-01	models/workmailmessageflow/service/2019-05-01/workmailmessageflow-2019-05-01.json
+workspaces-instances	Workspaces Instances	Amazon Workspaces Instances	14	168	workspaces-instances	workspaces-instances		workspaces-instances	WorkspacesInstances	2022-07-26	models/workspaces-instances/service/2022-07-26/workspaces-instances-2022-07-26.json
+workspaces-thin-client	WorkSpaces Thin Client	Amazon WorkSpaces Thin Client	16	113	workspaces-thin-client	thinclient		thinclient		2023-08-22	models/workspaces-thin-client/service/2023-08-22/workspaces-thin-client-2023-08-22.json
+workspaces-web	WorkSpaces Web	Amazon WorkSpaces Web	75	406	workspaces-web	workspaces-web	workspaces-web	workspaces-web	WorkSpacesWeb	2020-07-08	models/workspaces-web/service/2020-07-08/workspaces-web-2020-07-08.json
+workspaces	WorkSpaces	Amazon WorkSpaces	128	885	workspaces	workspaces	workspaces	workspaces	WorkSpaces	2015-04-08	models/workspaces/service/2015-04-08/workspaces-2015-04-08.json
+xray	XRay	AWS X-Ray	38	321	xray	xray	xray	xray	XRay	2016-04-12	models/xray/service/2016-04-12/xray-2016-04-12.json
