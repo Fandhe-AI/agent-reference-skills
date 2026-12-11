@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud alpha batch resource-allowances create
 
+Adapted (not in the official docs): in this help text, the `create` example spells the resource collection `resourceAllowances` (the help has the typo `resousrceAllowances`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud alpha batch resource-allowances create - create a Batch resource
@@ -22,10 +24,10 @@ SYNOPSIS
 
 EXAMPLES
     The following command submit a resource allowance with config.json sample
-    config file projects/foo/locations/us-central1/resousrceAllowances/bar:
+    config file projects/foo/locations/us-central1/resourceAllowances/bar:
 
         $ gcloud alpha batch resource-allowances create \
-            projects/foo/locations/us-central1/resousrceAllowances/bar \
+            projects/foo/locations/us-central1/resourceAllowances/bar \
             --config config.json
 ```
 
@@ -94,6 +96,8 @@ EXAMPLES
 
 ### gcloud alpha batch resource-allowances update
 
+Adapted (not in the official docs): in this help text, the `update` example spells the resource collection `resourceAllowances` (the help has the typo `resousrceAllowances`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud alpha batch resource-allowances update - update a Batch resource
@@ -106,10 +110,10 @@ SYNOPSIS
 
 EXAMPLES
     The following command updates a resource allowance limit to 0
-    projects/foo/locations/us-central1/resousrceAllowances/bar:
+    projects/foo/locations/us-central1/resourceAllowances/bar:
 
         $ gcloud alpha batch resource-allowances update \
-            projects/foo/locations/us-central1/resousrceAllowances/bar \
+            projects/foo/locations/us-central1/resourceAllowances/bar \
             --usage-limit 0
 ```
 
@@ -138,6 +142,7 @@ EXAMPLES
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01).
 - Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha.
+- Corrected from the official docs: the `create` and `update` examples in `gcloud help` spell the collection in the resource name `resousrceAllowances`, which does not match the `resourceAllowances` of the other examples on this page and of the Batch resource name (`projects/PROJECT/locations/LOCATION/resourceAllowances/ID`), so a copied command fails to parse; the examples here use `resourceAllowances` (Adapted).
 - Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/alpha/batch/resource-allowances (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
