@@ -217,8 +217,27 @@ SYNOPSIS
         [--requested-link-count=REQUESTED_LINK_COUNT] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute interconnects groups create-members` | `NAME` | POSITIONAL ARGUMENTS | Name of the interconnect group to create members. |
+| `gcloud compute interconnects groups create-members` | `--interconnect=[INTERCONNECT,...]` | REQUIRED FLAGS | New member interconnects to create in the interconnect group. |
+| `gcloud compute interconnects groups create-members` | `--admin-enabled` | OPTIONAL FLAGS | Administrative status of the interconnect. |
+| `gcloud compute interconnects groups create-members` | `--customer-name=CUSTOMER_NAME` | OPTIONAL FLAGS | Customer name to put in the Letter of Authorization as the party authorized to request an interconnect. |
+| `gcloud compute interconnects groups create-members` | `--description=DESCRIPTION` | OPTIONAL FLAGS | An optional, textual description for the interconnect. |
+| `gcloud compute interconnects groups create-members` | `--facility=FACILITY` | OPTIONAL FLAGS | The facility (zone free location) to create the interconnect in. |
+| `gcloud compute interconnects groups create-members` | `--intent-mismatch-behavior=INTENT_MISMATCH_BEHAVIOR` | OPTIONAL FLAGS | The behavior when the intent of the interconnect group does not match the topology capability of the member interconnects. |
+| `gcloud compute interconnects groups create-members` | `--interconnect-type=INTERCONNECT_TYPE` | OPTIONAL FLAGS | Type of the interconnect. |
+| `gcloud compute interconnects groups create-members` | `--link-type=LINK_TYPE` | OPTIONAL FLAGS | Type of the link for the interconnect. |
+| `gcloud compute interconnects groups create-members` | `--noc-contact-email=NOC_CONTACT_EMAIL` | OPTIONAL FLAGS | Email address to contact the customer NOC for operations and maintenance notifications regarding this interconnect. |
+| `gcloud compute interconnects groups create-members` | `--remote-location=REMOTE_LOCATION` | OPTIONAL FLAGS | The location of the interconnect for Cross-Cloud Interconnect. |
+| `gcloud compute interconnects groups create-members` | `--requested-features=[FEATURES,...]` | OPTIONAL FLAGS | List of features requested for this interconnect. |
+| `gcloud compute interconnects groups create-members` | `--requested-link-count=REQUESTED_LINK_COUNT` | OPTIONAL FLAGS | Target number of physical links in the link bundle. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create-members` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.

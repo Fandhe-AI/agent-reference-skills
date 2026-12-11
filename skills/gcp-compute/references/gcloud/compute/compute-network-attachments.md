@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute network-attachments create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute network-attachments create - create a Google Compute Engine
@@ -35,7 +37,8 @@ EXAMPLES
             NETWORK_ATTACHMENT_NAME --region=us-central1 \
             --subnets=MY_SUBNET --connection-preference=ACCEPT_MANUAL \
             --producer-accept-list=PROJECT1,PROJECT2 \
-            --producer-reject-list=PROJECT3,PROJECT4
+            --producer-reject-list=PROJECT3,PROJECT4 \
+            --project=PROJECT_ID
 
     To create a network attachment with a textual description, run:
 
@@ -44,7 +47,8 @@ EXAMPLES
             --subnets=MY_SUBNET --connection-preference=ACCEPT_MANUAL \
             --producer-accept-list=PROJECT1,PROJECT2 \
             --producer-reject-list=PROJECT3,PROJECT4 \
-            --description='default network attachment'
+            --description='default network attachment' \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -115,6 +119,8 @@ NOTES
 
 ### gcloud compute network-attachments delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute network-attachments delete - delete one or more Google
@@ -131,7 +137,8 @@ EXAMPLES
     To delete a network attachment, run:
 
         $ gcloud compute network-attachments delete \
-          NETWORK_ATTACHMENT_NAME --region=us-central1
+          NETWORK_ATTACHMENT_NAME --region=us-central1 \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME [NAME ...]
@@ -176,6 +183,8 @@ NOTES
 
 ### gcloud compute network-attachments describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute network-attachments describe - describes a Google Compute
@@ -192,7 +201,8 @@ EXAMPLES
     To describe a network attachment, run:
 
         $ gcloud compute network-attachments describe \
-          NETWORK_ATTACHMENT_NAME --region=us-central1
+          NETWORK_ATTACHMENT_NAME --region=us-central1 \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -411,6 +421,8 @@ NOTES
 
 ### gcloud compute network-attachments test-iam-permissions
 
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute network-attachments test-iam-permissions - test IAM
@@ -430,7 +442,8 @@ EXAMPLES
 
         $ gcloud compute network-attachments test-iam-permissions \
             my-network-attachment --region=`_REGION_` \
-            --permissions=compute.networkAttachments.get
+            --permissions=compute.networkAttachments.get \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Network attachment resource - The network attachment for which to test
@@ -494,10 +507,13 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 ```bash
 gcloud compute network-attachments test-iam-permissions my-network-attachment \
     --region='_REGION_' \
-    --permissions=compute.networkAttachments.get
+    --permissions=compute.networkAttachments.get \
+    --project=PROJECT_ID
 ```
 
 ### gcloud compute network-attachments update
+
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -526,14 +542,16 @@ EXAMPLES
             --subnets=MY_SUBNET2 \
             --description='default network attachment' \
             --producer-accept-list=PROJECT5,PROJECT6 \
-            --producer-reject-list=PROJECT7,PROJECT8
+            --producer-reject-list=PROJECT7,PROJECT8 \
+            --project=PROJECT_ID
 
     To update a network attachment to change only the subnet to MY_SUBNET3,
     run:
 
         $ gcloud compute network-attachments update \
             NETWORK_ATTACHMENT_NAME --region=us-central1 \
-            --subnets=MY_SUBNET3
+            --subnets=MY_SUBNET3 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -784,12 +802,54 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute network-attachments create` | `NAME` | POSITIONAL ARGUMENTS | Name of the network attachment to create. |
+| `gcloud compute network-attachments create` | `--subnets=SUBNETS,[SUBNETS,...]` | REQUIRED FLAGS | The subnetworks provided by the consumer for the producers |
+| `gcloud compute network-attachments create` | `--connection-preference=CONNECTION_PREFERENCE` | OPTIONAL FLAGS | The connection preference of network attachment. Default: "ACCEPT\_AUTOMATIC". |
+| `gcloud compute network-attachments create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | An optional, textual description for the network attachment. |
+| `gcloud compute network-attachments create` | `--producer-accept-list=[ACCEPT_LIST,...]` | OPTIONAL FLAGS | Projects that are allowed to connect to this network attachment. |
+| `gcloud compute network-attachments create` | `--producer-reject-list=[REJECT_LIST,...]` | OPTIONAL FLAGS | Projects that are not allowed to connect to this network attachment. |
+| `gcloud compute network-attachments create` | `--region=REGION` | OPTIONAL FLAGS | Region of the network attachment to create. |
+| `gcloud compute network-attachments create` | `--subnets-region=SUBNETS_REGION` | OPTIONAL FLAGS | Region of the subnetworks to operate on. |
+| `gcloud compute network-attachments delete` | `NAME [NAME ...]` | POSITIONAL ARGUMENTS | Names of the network attachments to delete. |
+| `gcloud compute network-attachments delete` | `--region=REGION` | FLAGS | Region of the network attachments to delete. |
+| `gcloud compute network-attachments describe` | `NAME` | POSITIONAL ARGUMENTS | Name of the network attachment to describe. |
+| `gcloud compute network-attachments describe` | `--region=REGION` | FLAGS | Region of the network attachment to describe. |
+| `gcloud compute network-attachments list` | `[NAME ...]` | POSITIONAL ARGUMENTS | (DEPRECATED) If provided, show details for the specified names and/or URIs of resources. |
+| `gcloud compute network-attachments list` | `--regexp=REGEXP, -r REGEXP` | FLAGS | (DEPRECATED) Regular expression to filter the names of the results on. |
+| `gcloud compute network-attachments list` | `--regions=REGION,[REGION,...]` | FLAGS | If provided, only resources from the given regions are queried. |
+| `gcloud compute network-attachments list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud compute network-attachments list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud compute network-attachments list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud compute network-attachments list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud compute network-attachments list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud compute network-attachments set-iam-policy` | `NETWORK_ATTACHMENT` | POSITIONAL ARGUMENTS | ID of the network attachment or fully qualified identifier for the network attachment. |
+| `gcloud compute network-attachments set-iam-policy` | `--region=REGION` | POSITIONAL ARGUMENTS | The name of the Google Compute Engine region. |
+| `gcloud compute network-attachments set-iam-policy` | `POLICY_FILE` | POSITIONAL ARGUMENTS | Path to a local JSON or YAML formatted file containing a valid policy. |
+| `gcloud compute network-attachments test-iam-permissions` | `NETWORK_ATTACHMENT` | POSITIONAL ARGUMENTS | ID of the network attachment or fully qualified identifier for the network attachment. |
+| `gcloud compute network-attachments test-iam-permissions` | `--region=REGION` | POSITIONAL ARGUMENTS | The name of the Google Compute Engine region. |
+| `gcloud compute network-attachments test-iam-permissions` | `--permissions=[PERMISSIONS,...]` | REQUIRED FLAGS | Permissions to be tested. |
+| `gcloud compute network-attachments update` | `NAME` | POSITIONAL ARGUMENTS | Name of the network attachment to update. |
+| `gcloud compute network-attachments update` | `--description=DESCRIPTION` | FLAGS | An optional, textual description for the network attachment. |
+| `gcloud compute network-attachments update` | `--producer-accept-list=[ACCEPT_LIST,...]` | FLAGS | Projects that are allowed to connect to this network attachment. |
+| `gcloud compute network-attachments update` | `--producer-reject-list=[REJECT_LIST,...]` | FLAGS | Projects that are not allowed to connect to this network attachment. |
+| `gcloud compute network-attachments update` | `--region=REGION` | FLAGS | Region of the network attachment to update. |
+| `gcloud compute network-attachments update` | `--subnets=SUBNETS,[SUBNETS,...]` | FLAGS | The subnetworks provided by the consumer for the producers |
+| `gcloud compute network-attachments update` | `--subnets-region=SUBNETS_REGION` | FLAGS | Region of the subnetworks to operate on. |
+
 ## Notes
 
-- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To see the current policy, use the `get-iam-policy` command of the same group where it exists. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (IAM policy examples): the `test-iam-permissions` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute network-attachments list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute network-attachments list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the example wraps flag values in backticks (for example `` --instance=`my-instance` ``), which the shell runs as command substitutions; the runnable form passes the values in single quotes.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the example wraps flag values in backticks (for example `` --instance=`my-instance` ``), which the shell runs as command substitutions; the runnable form passes the values in single quotes.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
