@@ -52,7 +52,7 @@ EXAMPLES
 
 ### gcloud beta monitoring channels delete
 
-Adapted (not in the official docs): in this help text, the `delete` example names the existing resources, in the example and in its description, with placeholders (`PROJECT_ID`, `CHANNEL_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `delete` example names the existing resources with placeholders (`CHANNEL_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -64,24 +64,24 @@ SYNOPSIS
 
 EXAMPLES
     The following command will delete channel
-    projects/PROJECT_ID/notificationChannels/CHANNEL_ID, but only if the channel is not
+    projects/12345/notificationChannels/67890, but only if the channel is not
     actively referenced by existing alerting policies:
 
         $ gcloud beta monitoring channels delete \
-            "projects/PROJECT_ID/notificationChannels/CHANNEL_ID"
+            "projects/12345/notificationChannels/CHANNEL_ID"
 
     The following command will delete channel
-    projects/PROJECT_ID/notificationChannels/CHANNEL_ID, even if the channel is still
+    projects/12345/notificationChannels/67890, even if the channel is still
     actively referenced by alerting policies; if an existing policy references
     the channel, it will be modified as a side-effect to remove the channel.
 
         $ gcloud beta monitoring channels delete \
-            "projects/PROJECT_ID/notificationChannels/CHANNEL_ID" --force
+            "projects/12345/notificationChannels/CHANNEL_ID" --force
 ```
 
 ### gcloud beta monitoring channels describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources, in the example and in its description, with placeholders (`PROJECT_ID`, `CHANNEL_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CHANNEL_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -93,10 +93,10 @@ SYNOPSIS
 EXAMPLES
     The following command prints out the JSON format of the configuration for
     the NotificationChannel with the name
-    projects/PROJECT_ID/notificationChannels/CHANNEL_ID:
+    projects/12345/notificationChannels/67890:
 
         $ gcloud beta monitoring channels describe \
-            "projects/PROJECT_ID/notificationChannels/CHANNEL_ID" --format=json
+            "projects/12345/notificationChannels/CHANNEL_ID" --format=json
 ```
 
 ### gcloud beta monitoring channels list
@@ -127,7 +127,7 @@ EXAMPLES
 
 ### gcloud beta monitoring channels update
 
-Adapted (not in the official docs): in this help text, the `update` example names the existing resources with placeholders (`PROJECT_ID`, `CHANNEL_ID`); the email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the existing resources with placeholders (`CHANNEL_ID`); the email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -149,7 +149,7 @@ EXAMPLES
     point from its original email address to "newaddress@example.com":
 
         $ gcloud beta monitoring channels update \
-            "projects/PROJECT_ID/notificationChannels/CHANNEL_ID" \
+            "projects/12345/notificationChannels/CHANNEL_ID" \
             --update-channel-labels=email_address=newaddress@example.com
 ```
 
