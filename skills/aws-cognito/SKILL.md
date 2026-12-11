@@ -13,7 +13,7 @@ AWS (Amazon Web Services) の Amazon Cognito 系スキル。**現時点で収録
 - 収録済み: `cognito-identity`（Amazon Cognito Identity = identity pools / Federated Identities）の全 operation（`operations-1.md`）とデータ型（`shapes-1.md`）
 - 収録済み: `cognito-sync`（Amazon Cognito Sync）の全 operation（`operations-1.md`）とデータ型（`shapes-1.md`）
 - 収録済み: IAM アクション（`references/iam-actions/cognito-idp.md`〔Amazon Cognito User Pools〕・`cognito-identity.md`・`cognito-sync.md`）
-- 収録済み: Developer Guide の手書きガイド（概要、Getting started、設計、サインイン画面、認証、feature plan）
+- 収録済み: Developer Guide の手書きガイド（概要、Getting started、設計、サインイン画面、認証、認証の詳細設定と実装〔app client・認証フロー・外部 IdP〕、feature plan）
 - 未収録（今後追加）: Developer Guide の残りのカテゴリ
 
 参照本文は英語（Smithy モデル・Service Authorization Reference からの生成物、および Developer Guide の Markdown twin の転記）。
@@ -30,6 +30,7 @@ skills/aws-cognito/
     planning-your-design/
     setting-up-your-sign-in-surface/
     authenticating-users/
+    authentication/
     user-pool-feature-plans/
     api/                          # 機械生成: api-models-aws の Smithy モデル
       README.md
@@ -87,6 +88,7 @@ skills/aws-cognito/
 | 認証方式（managed login・user pools API・外部 IdP）の選択、代表的なシナリオ、複数テナント設計の導線 | planning-your-design | [references/planning-your-design/README.md](references/planning-your-design/README.md) |
 | managed login・classic hosted UI、user pool domain（prefix domain・custom domain）、ブランディングエディタ、classic からの移行 | setting-up-your-sign-in-surface | [references/setting-up-your-sign-in-surface/README.md](references/setting-up-your-sign-in-surface/README.md) |
 | user pool での認証の全体像（サインイン・フェデレーション・M2M・app client） | authenticating-users | [references/authenticating-users/README.md](references/authenticating-users/README.md) |
+| 認証の詳細設定と実装: app client（クライアントシークレット・Secrets Manager 管理・OAuth grant）、DCR・CIMD、`ExplicitAuthFlows`・`AuthFlow`（USER_AUTH・USER_SRP_AUTH・passwordless・passkey・custom auth）、step-up、公開 / IAM 認可モデル、外部 IdP の設定 | authentication | [references/authentication/README.md](references/authentication/README.md) |
 | feature plan（Lite / Essentials / Plus）の比較・選択（`UserPoolTier`）、プラン変更時に無効化する機能 | user-pool-feature-plans | [references/user-pool-feature-plans/README.md](references/user-pool-feature-plans/README.md) |
 | `cognito-idp:`・`cognito-identity:`・`cognito-sync:` の IAM アクション・リソース型・condition key と operation の対応 | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
 
