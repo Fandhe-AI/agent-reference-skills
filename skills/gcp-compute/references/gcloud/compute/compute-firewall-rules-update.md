@@ -277,8 +277,28 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute firewall-rules update` | `NAME` | POSITIONAL ARGUMENTS | Name of the firewall rule to update. |
+| `gcloud compute firewall-rules update` | `--allow=[PROTOCOL[:PORT[-PORT]],...]` | FLAGS | A list of protocols and ports whose traffic will be allowed. |
+| `gcloud compute firewall-rules update` | `--description=DESCRIPTION` | FLAGS | A textual description for the firewall rule. |
+| `gcloud compute firewall-rules update` | `--destination-ranges=[CIDR_RANGE,...]` | FLAGS | The firewall rule will apply to traffic that has destination IP address in these IP address block list. |
+| `gcloud compute firewall-rules update` | `--disabled` | FLAGS | Disable a firewall rule and stop it from being enforced in the network. |
+| `gcloud compute firewall-rules update` | `--[no-]enable-logging` | FLAGS | Enable logging for the firewall rule. |
+| `gcloud compute firewall-rules update` | `--logging-metadata=LOGGING_METADATA` | FLAGS | Adds or removes metadata fields to or from the reported firewall logs. |
+| `gcloud compute firewall-rules update` | `--priority=PRIORITY` | FLAGS | This is an integer between 0 and 65535, both inclusive. |
+| `gcloud compute firewall-rules update` | `--rules=[PROTOCOL[:PORT[-PORT]],...]` | FLAGS | A list of protocols and ports to which the firewall rule will apply. |
+| `gcloud compute firewall-rules update` | `--source-ranges=[CIDR_RANGE,...]` | FLAGS | A list of IP address blocks that are allowed to make inbound connections that match the firewall rule to the instances on the network. |
+| `gcloud compute firewall-rules update` | `--source-service-accounts=[EMAIL,...]` | FLAGS | The email of a service account indicating the set of instances on the network which match a traffic source in the firewall rule. |
+| `gcloud compute firewall-rules update` | `--source-tags=[TAG,...]` | FLAGS | A list of instance tags indicating the set of instances on the network to which the rule applies if all other fields match. |
+| `gcloud compute firewall-rules update` | `--target-service-accounts=[EMAIL,...]` | FLAGS | The email of a service account indicating the set of instances to which firewall rules apply. |
+| `gcloud compute firewall-rules update` | `--target-tags=[TAG,...]` | FLAGS | List of instance tags indicating the set of instances on the network which may accept connections that match the firewall rule. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. The `$ gcloud` examples inside the flag descriptions and the command descriptions of the help text do not name the project (this page does not add `--project` to them); add `--project` with the ID of the target project (and your resource IDs) when you run one.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
