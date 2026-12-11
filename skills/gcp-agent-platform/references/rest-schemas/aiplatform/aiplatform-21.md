@@ -8,6 +8,79 @@ source: https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1
 
 Message types referenced by the methods listed under `references/rest/aiplatform/`.
 
+### `GoogleCloudAiplatformV1beta1PairwiseSummarizationQualityResult`
+
+- Spec for pairwise summarization quality result.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1PairwiseSummarizationQualitySpec`
+
+- Spec for pairwise summarization quality score metric.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1Part`
+
+- A datatype containing media that is part of a multi-part Content message. A `Part` consists of data which has an associated datatype. A `Part` must contain one of the accepted types in `Part.data`. For media types that are not text, `Part` must have a fixed IANA MIME type identifying the type and subtype of the media if `inline_data` or `file_data` field is filled with raw bytes.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1PartMediaResolution`
+
+- per part media resolution. Media resolution for the input media.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1PartialArg`
+
+- Partial argument value of the function call.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1PartnerModelTuningSpec`
+
+- Tuning spec for Partner models.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1PauseModelDeploymentMonitoringJobRequest`
+
+- Request message for JobService.PauseModelDeploymentMonitoringJob.
+- Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
+
+### `GoogleCloudAiplatformV1beta1PauseSandboxEnvironmentRequest`
+
+- Request message for SandboxEnvironmentService.PauseSandboxEnvironment.
+- Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
+
+### `GoogleCloudAiplatformV1beta1PauseScheduleRequest`
+
+- Request message for ScheduleService.PauseSchedule.
+- Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
+
+### `GoogleCloudAiplatformV1beta1PersistentDiskSpec`
+
+- Represents the spec of persistent disk and hyperdisk options.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1PersistentResource`
+
+- Represents long-lasting resources that are dedicated to users to runs custom workloads. A PersistentResource can have multiple node pools and each node pool can have its own machine spec.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1Persona`
+
+- The persona (presentation) of an agent.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1PipelineJob`
+
+- An instance of a machine learning PipelineJob.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1PipelineJobDetail`
+
+- The runtime detail of PipelineJob.
+- Version: v1beta1
+
 ### `GoogleCloudAiplatformV1beta1PipelineJobRuntimeConfig`
 
 - The runtime config of a PipelineJob.
@@ -132,6 +205,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Metadata for PredictLongRunning long running operations.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1PredictLongRunningRequest`
 
@@ -522,6 +596,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Config for the document corpus.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1RagCorpusCorpusTypeConfigMemoryCorpus`
 
@@ -617,21 +692,25 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Basic tier is a cost-effective and low compute tier suitable for the following cases: \* Experimenting with RagManagedDb. \* Small data size. \* Latency insensitive workload. \* Only using RAG Engine with external vector DBs. NOTE: This is the default tier under Spanner mode if not explicitly chosen.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1RagManagedDbConfigEnterprise`
 
 - Enterprise tier offers production grade performance along with autoscaling functionality. It is suitable for customers with large amounts of data or performance sensitive workloads.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1RagManagedDbConfigScaled`
 
 - Scaled tier offers production grade performance along with autoscaling functionality. It is suitable for customers with large amounts of data or performance sensitive workloads.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1RagManagedDbConfigServerless`
 
 - Message to configure the serverless mode offered by RAG Engine.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1RagManagedDbConfigSpanner`
 
@@ -642,6 +721,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Disables the RAG Engine service and deletes all your data held within this service. This will halt the billing of the service. NOTE: Once deleted the data cannot be recovered. To start using RAG Engine again, you will need to update the tier by calling the UpdateRagEngineConfig API.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1RagMetadata`
 
@@ -673,136 +753,166 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - Configurations for hybrid search results ranking.
 - Version: v1beta1
 
-### `GoogleCloudAiplatformV1beta1RagRetrievalConfig`
+### Shape of `GoogleCloudAiplatformV1beta1PairwiseSummarizationQualityResult`
 
-- Specifies the context retrieval config.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1RagRetrievalConfigFilter`
-
-- Config for filters.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1RagRetrievalConfigHybridSearch`
-
-- Config for Hybrid Search.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1RagRetrievalConfigRanking`
-
-- Config for ranking and reranking.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1RagRetrievalConfigRankingLlmRanker`
-
-- Config for LlmRanker.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1RagRetrievalConfigRankingRankService`
-
-- Config for Rank Service.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1RagVectorDbConfig`
-
-- Config for the Vector DB to use for RAG.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1RagVectorDbConfigPinecone`
-
-- The config for the Pinecone.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1RagVectorDbConfigRagManagedDb`
-
-- The config for the default RAG-managed Vector DB.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1RagVectorDbConfigRagManagedDbANN`
-
-- Config for ANN search. RagManagedDb uses a tree-based structure to partition data and facilitate faster searches. As a tradeoff, it requires longer indexing time and manual triggering of index rebuild via the ImportRagFiles and UpdateRagCorpus API.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1RagVectorDbConfigRagManagedDbKNN`
-
-- Config for KNN search.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1RagVectorDbConfigRagManagedVertexVectorSearch`
-
-- The config for the RAG-managed Vertex Vector Search 2.0.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1RagVectorDbConfigVertexFeatureStore`
-
-- The config for the Vertex Feature Store.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1RagVectorDbConfigVertexVectorSearch`
-
-- The config for the Vertex Vector Search.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1RagVectorDbConfigWeaviate`
-
-- The config for the Weaviate.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1RawOutput`
-
-- Raw output.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1RawPredictRequest`
-
-- Request message for PredictionService.RawPredict.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1RayClusterAutoscalingSpec`
-
-- Ray cluster level autoscaling configuration.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1RayLogsSpec`
-
-- Configuration for the Ray OSS Logs.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1RayMetricSpec`
-
-- Configuration for the Ray metrics.
-- Version: v1beta1
-
-### Shape of `GoogleCloudAiplatformV1beta1PipelineJobRuntimeConfig`
-
-Generated from the Discovery schema (not in the official docs); values show each field type:
+Generated from the Discovery schema (not in the official docs); values show each field type, and the JSON shows the shape only (not a request to send as is):
 
 ```json
 {
-  "defaultRuntime": "GoogleCloudAiplatformV1beta1PipelineJobRuntimeConfigDefaultRuntime",
-  "failurePolicy": "string enum",
-  "gcsOutputDirectory": "string",
-  "inputArtifacts": "map<string, GoogleCloudAiplatformV1beta1PipelineJobRuntimeConfigInputArtifact>",
-  "parameterValues": "map<string, any>",
-  "parameters": "map<string, GoogleCloudAiplatformV1beta1Value>"
+  "confidence": "number (float)",
+  "explanation": "string",
+  "pairwiseChoice": "string enum"
 }
 ```
 
-### Example `GoogleCloudAiplatformV1beta1PipelineJobRuntimeConfig` value
+### Example `GoogleCloudAiplatformV1beta1PairwiseSummarizationQualityResult` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED`. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests). Deprecated fields are left out (`parameters`; see the table and Notes).
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
 
 ```json
 {
-  "defaultRuntime": {},
-  "failurePolicy": "PIPELINE_FAILURE_POLICY_FAIL_SLOW",
-  "gcsOutputDirectory": "",
-  "inputArtifacts": {},
-  "parameterValues": {}
+  "confidence": 0,
+  "explanation": "",
+  "pairwiseChoice": "PAIRWISE_CHOICE_UNSPECIFIED"
 }
 ```
 
 ## Options / Props
+
+### `GoogleCloudAiplatformV1beta1PairwiseSummarizationQualityResult` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `confidence` | number (float) | Output only. Confidence for summarization quality score. |
+| `explanation` | string | Output only. Explanation for summarization quality score. |
+| `pairwiseChoice` | string enum | Output only. Pairwise summarization prediction choice. Values: `PAIRWISE_CHOICE_UNSPECIFIED`, `BASELINE`, `CANDIDATE`, `TIE`. |
+
+### `GoogleCloudAiplatformV1beta1PairwiseSummarizationQualitySpec` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `useReference` | boolean | Optional. Whether to use instance.reference to compute pairwise summarization quality. |
+| `version` | integer (int32) | Optional. Which version to use for evaluation. |
+
+### `GoogleCloudAiplatformV1beta1Part` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `audioTranscription` | GoogleCloudAiplatformV1beta1AudioTranscription | Optional. Audio (input or output) transcription. This is only set when this `Part` contains audio data. |
+| `codeExecutionResult` | GoogleCloudAiplatformV1beta1CodeExecutionResult | Optional. The result of executing the ExecutableCode. |
+| `executableCode` | GoogleCloudAiplatformV1beta1ExecutableCode | Optional. Code generated by the model that is intended to be executed. |
+| `fileData` | GoogleCloudAiplatformV1beta1FileData | Optional. The URI-based data of the part. This can be used to include files from Google Cloud Storage. |
+| `functionCall` | GoogleCloudAiplatformV1beta1FunctionCall | Optional. A predicted function call returned from the model. This contains the name of the function to call and the arguments to pass to the function. |
+| `functionResponse` | GoogleCloudAiplatformV1beta1FunctionResponse | Optional. The result of a function call. This is used to provide the model with the result of a function call that it predicted. |
+| `inlineData` | GoogleCloudAiplatformV1beta1Blob | Optional. The inline data content of the part. This can be used to include images, audio, or video in a request. |
+| `mediaProcessing` | string enum | Optional. How the model processes this part's media for understanding. Only meaningful for video parts (`inline_data` or `file_data` with video mime). Non-video parts ignore this field. Values: `MEDIA_PROCESSING_UNSPECIFIED`, `STATIC`, `AGENTIC`. |
+| `mediaResolution` | GoogleCloudAiplatformV1beta1PartMediaResolution | per part media resolution. Media resolution for the input media. |
+| `speechMetadata` | GoogleCloudAiplatformV1beta1SpeechMetadata | Optional. Turn-level metadata for speech generation (e.g. Daikon speaker/style). May be set alongside `text` to attach speaker and style information to a text part. |
+| `text` | string | Optional. The text content of the part. When sent from the VSCode Gemini Code Assist extension, references to @mentioned items will be converted to markdown boldface text. For example `@my-repo` will be converted to and sent as `**my-repo**` by the IDE agent. |
+| `thought` | boolean | Optional. Indicates whether the `part` represents the model's thought process or reasoning. |
+| `thoughtSignature` | string (byte) | Optional. An opaque signature for the thought so it can be reused in subsequent requests. |
+| `videoMetadata` | GoogleCloudAiplatformV1beta1VideoMetadata | Optional. Video metadata. The metadata should only be specified while the video data is presented in inline_data or file_data. |
+
+### `GoogleCloudAiplatformV1beta1PartMediaResolution` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `level` | string enum | The tokenization quality used for given media. Values: `MEDIA_RESOLUTION_UNSPECIFIED`, `MEDIA_RESOLUTION_LOW`, `MEDIA_RESOLUTION_MEDIUM`, `MEDIA_RESOLUTION_HIGH`, `MEDIA_RESOLUTION_ULTRA_HIGH`. |
+
+### `GoogleCloudAiplatformV1beta1PartialArg` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `boolValue` | boolean | Optional. Represents a boolean value. |
+| `jsonPath` | string | Required. A JSON Path (RFC 9535) to the argument being streamed. https://datatracker.ietf.org/doc/html/rfc9535. e.g. "$.foo.bar\[0\].data". |
+| `nullValue` | string enum | Optional. Represents a null value. Values: `NULL_VALUE`. |
+| `numberValue` | number (double) | Optional. Represents a double value. |
+| `stringValue` | string | Optional. Represents a string value. |
+| `willContinue` | boolean | Optional. Whether this is not the last part of the same json_path. If true, another PartialArg message for the current json_path is expected to follow. |
+
+### `GoogleCloudAiplatformV1beta1PartnerModelTuningSpec` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `hyperParameters` | `map<string, any>` | Hyperparameters for tuning. The accepted hyper_parameters and their valid range of values will differ depending on the base model. |
+| `trainingDatasetUri` | string | Required. Cloud Storage path to file containing training dataset for tuning. The dataset must be formatted as a JSONL file. |
+| `validationDatasetUri` | string | Optional. Cloud Storage path to file containing validation dataset for tuning. The dataset must be formatted as a JSONL file. |
+
+### `GoogleCloudAiplatformV1beta1PersistentDiskSpec` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `diskSizeGb` | string (int64) | Size in GB of the disk (default is 100GB). |
+| `diskType` | string | Type of the disk (default is "pd-standard"). Valid values: "pd-ssd" (Persistent Disk Solid State Drive) "pd-standard" (Persistent Disk Hard Disk Drive) "pd-balanced" (Balanced Persistent Disk) "pd-extreme" (Extreme Persistent Disk) "hyperdisk-balanced" (Hyperdisk Balanced) "hyperdisk-extreme" (Hyperdisk Extreme) "hyperdisk-balanced-high-availability" (Hyperdisk Balanced High Availability) "hyperdisk-ml" (Hyperdisk ML) "hyperdisk-throughput" (Hyperdisk Throughput) |
+
+### `GoogleCloudAiplatformV1beta1PersistentResource` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `createTime` | string (google-datetime) | Output only. Time when the PersistentResource was created. |
+| `displayName` | string | Optional. The display name of the PersistentResource. The name can be up to 128 characters long and can consist of any UTF-8 characters. |
+| `encryptionSpec` | GoogleCloudAiplatformV1beta1EncryptionSpec | Optional. Customer-managed encryption key spec for a PersistentResource. If set, this PersistentResource and all sub-resources of this PersistentResource will be secured by this key. |
+| `error` | GoogleRpcStatus | Output only. Only populated when persistent resource's state is `STOPPING` or `ERROR`. |
+| `labels` | `map<string, string>` | Optional. The labels with user-defined metadata to organize PersistentResource. Label keys and values can be no longer than 64 characters (Unicode codepoints), can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. See https://goo.gl/xmQnxf for more information and examples of labels. |
+| `name` | string | Immutable. Resource name of a PersistentResource. |
+| `network` | string | Optional. The full name of the Compute Engine network to peered with Vertex AI to host the persistent resources. For example, `projects/12345/global/networks/myVPC`. Format is of the form `projects/{project}/global/networks/{network}`. Where {project} is a project number, as in `12345`, and {network} is a network name. To specify this field, you must have already configured VPC Network Peering for Vertex AI (https://cloud.google.com/vertex-ai/docs/general/vpc-peering). If this field is left unspecified, the resources aren't peered with any network. |
+| `pscInterfaceConfig` | GoogleCloudAiplatformV1beta1PscInterfaceConfig | Optional. Configuration for PSC-I for PersistentResource. |
+| `reservedIpRanges` | `array<string>` | Optional. A list of names for the reserved IP ranges under the VPC network that can be used for this persistent resource. If set, we will deploy the persistent resource within the provided IP ranges. Otherwise, the persistent resource is deployed to any IP ranges under the provided VPC network. Example: \['vertex-ai-ip-range'\]. |
+| `resourcePools` | `array<GoogleCloudAiplatformV1beta1ResourcePool>` | Required. The spec of the pools of different resources. |
+| `resourceRuntime` | GoogleCloudAiplatformV1beta1ResourceRuntime | Output only. Runtime information of the Persistent Resource. |
+| `resourceRuntimeSpec` | GoogleCloudAiplatformV1beta1ResourceRuntimeSpec | Optional. Persistent Resource runtime spec. For example, used for Ray cluster configuration. |
+| `satisfiesPzi` | boolean | Output only. Reserved for future use. |
+| `satisfiesPzs` | boolean | Output only. Reserved for future use. |
+| `startTime` | string (google-datetime) | Output only. Time when the PersistentResource for the first time entered the `RUNNING` state. |
+| `state` | string enum | Output only. The detailed state of a Study. Values: `STATE_UNSPECIFIED`, `PROVISIONING`, `RUNNING`, `STOPPING`, `ERROR`, `REBOOTING`, `UPDATING`. |
+| `updateTime` | string (google-datetime) | Output only. Time when the PersistentResource was most recently updated. |
+
+### `GoogleCloudAiplatformV1beta1Persona` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `avatarUrl` | string | Optional. The URL of the agent's avatar. |
+| `displayName` | string | Required. The display name of the agent. |
+| `personality` | string | Optional. The personality style or behavioral trait of the agent. |
+| `role` | string | Optional. The role of the agent (e.g., "Financial Analyst"). |
+
+### `GoogleCloudAiplatformV1beta1PipelineJob` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `createTime` | string (google-datetime) | Output only. Pipeline creation time. |
+| `displayName` | string | The display name of the Pipeline. The name can be up to 128 characters long and can consist of any UTF-8 characters. |
+| `encryptionSpec` | GoogleCloudAiplatformV1beta1EncryptionSpec | Customer-managed encryption key spec for a pipelineJob. If set, this PipelineJob and all of its sub-resources will be secured by this key. |
+| `endTime` | string (google-datetime) | Output only. Pipeline end time. |
+| `error` | GoogleRpcStatus | Output only. The error that occurred during pipeline execution. Only populated when the pipeline's state is FAILED or CANCELLED. |
+| `jobDetail` | GoogleCloudAiplatformV1beta1PipelineJobDetail | Output only. The details of pipeline run. Not available in the list view. |
+| `labels` | `map<string, string>` | The labels with user-defined metadata to organize PipelineJob. Label keys and values can be no longer than 64 characters (Unicode codepoints), can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. See https://goo.gl/xmQnxf for more information and examples of labels. Note there is some reserved label key for Vertex AI Pipelines. - `vertex-ai-pipelines-run-billing-id`, user set value will get overrided. |
+| `name` | string | Output only. The resource name of the PipelineJob. |
+| `network` | string | The full name of the Compute Engine network to which the Pipeline Job's workload should be peered. For example, `projects/12345/global/networks/myVPC`. Format is of the form `projects/{project}/global/networks/{network}`. Where {project} is a project number, as in `12345`, and {network} is a network name. Private services access must already be configured for the network. Pipeline job will apply the network configuration to the Google Cloud resources being launched, if applied, such as Vertex AI Training or Dataflow job. If left unspecified, the workload is not peered with any network. |
+| `originalPipelineJobId` | string (int64) | Optional. The original pipeline job id if this pipeline job is a rerun of a previous pipeline job. |
+| `pipelineSpec` | `map<string, any>` | A compiled definition of a pipeline, represented as a `JSON` object. Defines the structure of the pipeline, including its components, tasks, and parameters. This specification is generated by compiling a pipeline function defined in `Python` using the `Kubeflow Pipelines SDK`. |
+| `pipelineTaskRerunConfigs` | `array<GoogleCloudAiplatformV1beta1PipelineTaskRerunConfig>` | Optional. The rerun configs for each task in the pipeline job. By default, the rerun will: 1. Use the same input artifacts as the original run. 2. Use the same input parameters as the original run. 3. Skip all the tasks that are already succeeded in the original run. 4. Rerun all the tasks that are not succeeded in the original run. By providing this field, users can override the default behavior and specify the rerun config for each task. |
+| `preflightValidations` | boolean | Optional. Whether to do component level validations before job creation. |
+| `pscInterfaceConfig` | GoogleCloudAiplatformV1beta1PscInterfaceConfig | Optional. Configuration for PSC-I for PipelineJob. |
+| `reservedIpRanges` | `array<string>` | A list of names for the reserved ip ranges under the VPC network that can be used for this Pipeline Job's workload. If set, we will deploy the Pipeline Job's workload within the provided ip ranges. Otherwise, the job will be deployed to any ip ranges under the provided VPC network. Example: \['vertex-ai-ip-range'\]. |
+| `runtimeConfig` | GoogleCloudAiplatformV1beta1PipelineJobRuntimeConfig | Runtime config of the pipeline. |
+| `satisfiesPzi` | boolean | Output only. Reserved for future use. |
+| `satisfiesPzs` | boolean | Output only. Reserved for future use. |
+| `scheduleName` | string | Output only. The schedule resource name. Only returned if the Pipeline is created by Schedule API. |
+| `serviceAccount` | string | The service account that the pipeline workload runs as. If not specified, the Compute Engine default service account in the project will be used. See https://cloud.google.com/compute/docs/access/service-accounts#default_service_account Users starting the pipeline must have the `iam.serviceAccounts.actAs` permission on this service account. |
+| `startTime` | string (google-datetime) | Output only. Pipeline start time. |
+| `state` | string enum | Output only. The detailed state of the job. Values: `PIPELINE_STATE_UNSPECIFIED`, `PIPELINE_STATE_QUEUED`, `PIPELINE_STATE_PENDING`, `PIPELINE_STATE_RUNNING`, `PIPELINE_STATE_SUCCEEDED`, `PIPELINE_STATE_FAILED`, `PIPELINE_STATE_CANCELLING`, `PIPELINE_STATE_CANCELLED`, `PIPELINE_STATE_PAUSED`. |
+| `templateMetadata` | GoogleCloudAiplatformV1beta1PipelineTemplateMetadata | Output only. Pipeline template metadata. Will fill up fields if PipelineJob.template_uri is from supported template registry. |
+| `templateUri` | string | A template uri from where the PipelineJob.pipeline_spec, if empty, will be downloaded. Currently, only uri from Vertex Template Registry & Gallery is supported. Reference to https://cloud.google.com/vertex-ai/docs/pipelines/create-pipeline-template. |
+| `updateTime` | string (google-datetime) | Output only. Timestamp when this PipelineJob was most recently updated. |
+
+### `GoogleCloudAiplatformV1beta1PipelineJobDetail` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `pipelineContext` | GoogleCloudAiplatformV1beta1Context | Output only. The context of the pipeline. |
+| `pipelineRunContext` | GoogleCloudAiplatformV1beta1Context | Output only. The context of the current pipeline run. |
+| `taskDetails` | `array<GoogleCloudAiplatformV1beta1PipelineTaskDetail>` | Output only. The runtime details of the tasks under the pipeline. |
 
 ### `GoogleCloudAiplatformV1beta1PipelineJobRuntimeConfig` fields
 
@@ -813,7 +923,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `gcsOutputDirectory` | string | Required. A path in a Cloud Storage bucket, which will be treated as the root output directory of the pipeline. It is used by the system to generate the paths of output artifacts. The artifact paths are generated with a sub-path pattern `{job_id}/{task_id}/{output_key}` under the specified output directory. The service account specified in this pipeline must have the `storage.objects.get` and `storage.objects.create` permissions for this bucket. |
 | `inputArtifacts` | `map<string, GoogleCloudAiplatformV1beta1PipelineJobRuntimeConfigInputArtifact>` | The runtime artifacts of the PipelineJob. The key will be the input artifact name and the value would be one of the InputArtifact. |
 | `parameterValues` | `map<string, any>` | The runtime parameters of the PipelineJob. The parameters will be passed into PipelineJob.pipeline_spec to replace the placeholders at runtime. This field is used by pipelines built using `PipelineJob.pipeline_spec.schema_version` 2.1.0, such as pipelines built using Kubeflow Pipelines SDK 1.9 or higher and the v2 DSL. |
-| `parameters` | `map<string, GoogleCloudAiplatformV1beta1Value>` | Deprecated. Use RuntimeConfig.parameter_values instead. The runtime parameters of the PipelineJob. The parameters will be passed into PipelineJob.pipeline_spec to replace the placeholders at runtime. This field is used by pipelines built using `PipelineJob.pipeline_spec.schema_version` 2.0.0 or lower, such as pipelines built using Kubeflow Pipelines SDK 1.8 or lower. REST JSON field name: `parameterValues` (`parameter_values` in the description). |
+| `parameters` | `map<string, GoogleCloudAiplatformV1beta1Value>` | Deprecated. Use RuntimeConfig.parameter_values instead. The runtime parameters of the PipelineJob. The parameters will be passed into PipelineJob.pipeline_spec to replace the placeholders at runtime. This field is used by pipelines built using `PipelineJob.pipeline_spec.schema_version` 2.0.0 or lower, such as pipelines built using Kubeflow Pipelines SDK 1.8 or lower. REST JSON field name of the replacement (a separate field with its own type; see its row): `parameterValues` (`parameter_values` in the description). |
 
 ### `GoogleCloudAiplatformV1beta1PipelineJobRuntimeConfigDefaultRuntime` fields
 
@@ -1307,7 +1417,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `advancedAiEnabled` | boolean | Optional. Indicates whether the customer has enabled advanced AI features for this publisher model (data retention opt-in). See (internal link). This is the source of truth; the deprecated `cyber_verification_program_enabled` is no longer consulted on read. |
-| `cyberVerificationProgramEnabled` | boolean | Optional. Deprecated: use `advanced_ai_enabled` instead. Indicates whether the customer has enabled the Cyber Verification Program (CVP) for this publisher model (data retention opt-in). See (internal link). REST JSON field name: `advancedAiEnabled` (`advanced_ai_enabled` in the description). |
+| `cyberVerificationProgramEnabled` | boolean | Optional. Deprecated: use `advanced_ai_enabled` instead. Indicates whether the customer has enabled the Cyber Verification Program (CVP) for this publisher model (data retention opt-in). See (internal link). REST JSON field name of the replacement (a separate field with its own type; see its row): `advancedAiEnabled` (`advanced_ai_enabled` in the description). |
 
 ### `GoogleCloudAiplatformV1beta1PublisherModelDocumentation` fields
 
@@ -1423,7 +1533,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `deployedModelRefs` | `array<GoogleCloudAiplatformV1beta1DeployedModelRef>` | References to the DeployedModels that share the specified deploymentResourcePool. |
-| `deployedModels` | `array<GoogleCloudAiplatformV1beta1DeployedModel>` | DEPRECATED Use deployed_model_refs instead. REST JSON field name: `deployedModelRefs` (`deployed_model_refs` in the description). |
+| `deployedModels` | `array<GoogleCloudAiplatformV1beta1DeployedModel>` | DEPRECATED Use deployed_model_refs instead. REST JSON field name of the replacement (a separate field with its own type; see its row): `deployedModelRefs` (`deployed_model_refs` in the description). |
 | `nextPageToken` | string | A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 | `totalDeployedModelCount` | integer (int32) | The total number of DeployedModels on this DeploymentResourcePool. |
 | `totalEndpointCount` | integer (int32) | The total number of Endpoints that have DeployedModels on this DeploymentResourcePool. |
@@ -1842,147 +1952,16 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `alpha` | number (float) | Optional. Alpha value controls the weight between dense and sparse vector search results. The range is \[0, 1\], while 0 means sparse vector search only and 1 means dense vector search only. The default value is 0.5 which balances sparse and dense vector search equally. |
 
-### `GoogleCloudAiplatformV1beta1RagRetrievalConfig` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `filter` | GoogleCloudAiplatformV1beta1RagRetrievalConfigFilter | Optional. Config for filters. |
-| `hybridSearch` | GoogleCloudAiplatformV1beta1RagRetrievalConfigHybridSearch | Optional. Config for Hybrid Search. |
-| `ranking` | GoogleCloudAiplatformV1beta1RagRetrievalConfigRanking | Optional. Config for ranking and reranking. |
-| `topK` | integer (int32) | Optional. The number of contexts to retrieve. |
-
-### `GoogleCloudAiplatformV1beta1RagRetrievalConfigFilter` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `metadataFilter` | string | Optional. String for metadata filtering. |
-| `vectorDistanceThreshold` | number (double) | Optional. Only returns contexts with vector distance smaller than the threshold. |
-| `vectorSimilarityThreshold` | number (double) | Optional. Only returns contexts with vector similarity larger than the threshold. |
-
-### `GoogleCloudAiplatformV1beta1RagRetrievalConfigHybridSearch` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `alpha` | number (float) | Optional. Alpha value controls the weight between dense and sparse vector search results. The range is \[0, 1\], while 0 means sparse vector search only and 1 means dense vector search only. The default value is 0.5 which balances sparse and dense vector search equally. |
-
-### `GoogleCloudAiplatformV1beta1RagRetrievalConfigRanking` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `llmRanker` | GoogleCloudAiplatformV1beta1RagRetrievalConfigRankingLlmRanker | Optional. Config for LlmRanker. |
-| `rankService` | GoogleCloudAiplatformV1beta1RagRetrievalConfigRankingRankService | Optional. Config for Rank Service. |
-
-### `GoogleCloudAiplatformV1beta1RagRetrievalConfigRankingLlmRanker` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `modelName` | string | Optional. The model name used for ranking. See Supported models (https://cloud.google.com/vertex-ai/generative-ai/docs/model-reference/inference#supported-models). |
-
-### `GoogleCloudAiplatformV1beta1RagRetrievalConfigRankingRankService` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `modelName` | string | Optional. The model name of the rank service. Format: `semantic-ranker-512@latest` |
-
-### `GoogleCloudAiplatformV1beta1RagVectorDbConfig` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `apiAuth` | GoogleCloudAiplatformV1beta1ApiAuth | Authentication config for the chosen Vector DB. |
-| `pinecone` | GoogleCloudAiplatformV1beta1RagVectorDbConfigPinecone | The config for the Pinecone. |
-| `ragEmbeddingModelConfig` | GoogleCloudAiplatformV1beta1RagEmbeddingModelConfig | Optional. Immutable. The embedding model config of the Vector DB. |
-| `ragManagedDb` | GoogleCloudAiplatformV1beta1RagVectorDbConfigRagManagedDb | The config for the RAG-managed Vector DB. |
-| `ragManagedVertexVectorSearch` | GoogleCloudAiplatformV1beta1RagVectorDbConfigRagManagedVertexVectorSearch | The config for the RAG-managed Vertex Vector Search 2.0. |
-| `vertexFeatureStore` | GoogleCloudAiplatformV1beta1RagVectorDbConfigVertexFeatureStore | The config for the Vertex Feature Store. |
-| `vertexVectorSearch` | GoogleCloudAiplatformV1beta1RagVectorDbConfigVertexVectorSearch | The config for the Vertex Vector Search. |
-| `weaviate` | GoogleCloudAiplatformV1beta1RagVectorDbConfigWeaviate | The config for the Weaviate. |
-
-### `GoogleCloudAiplatformV1beta1RagVectorDbConfigPinecone` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `indexName` | string | Pinecone index name. This value cannot be changed after it's set. |
-
-### `GoogleCloudAiplatformV1beta1RagVectorDbConfigRagManagedDb` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `ann` | GoogleCloudAiplatformV1beta1RagVectorDbConfigRagManagedDbANN | Performs an ANN search on RagCorpus. Use this if you have a lot of files (> 10K) in your RagCorpus and want to reduce the search latency. |
-| `knn` | GoogleCloudAiplatformV1beta1RagVectorDbConfigRagManagedDbKNN | Performs a KNN search on RagCorpus. Default choice if not specified. |
-
-### `GoogleCloudAiplatformV1beta1RagVectorDbConfigRagManagedDbANN` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `leafCount` | integer (int32) | Number of leaf nodes in the tree-based structure. Each leaf node contains groups of closely related vectors along with their corresponding centroid. Recommended value is 10 \* sqrt(num of RagFiles in your RagCorpus). Default value is 500. |
-| `treeDepth` | integer (int32) | The depth of the tree-based structure. Only depth values of 2 and 3 are supported. Recommended value is 2 if you have if you have O(10K) files in the RagCorpus and set this to 3 if more than that. Default value is 2. |
-
-### `GoogleCloudAiplatformV1beta1RagVectorDbConfigRagManagedVertexVectorSearch` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `collectionName` | string | Output only. The resource name of the Vector Search 2.0 Collection that RAG Created for the corpus. Only populated after the corpus is successfully created. Format: `projects/{project}/locations/{location}/collections/{collection_id}` |
-
-### `GoogleCloudAiplatformV1beta1RagVectorDbConfigVertexFeatureStore` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `featureViewResourceName` | string | The resource name of the FeatureView. Format: `projects/{project}/locations/{location}/featureOnlineStores/{feature_online_store}/featureViews/{feature_view}` |
-
-### `GoogleCloudAiplatformV1beta1RagVectorDbConfigVertexVectorSearch` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `index` | string | The resource name of the Index. Format: `projects/{project}/locations/{location}/indexes/{index}` |
-| `indexEndpoint` | string | The resource name of the Index Endpoint. Format: `projects/{project}/locations/{location}/indexEndpoints/{index_endpoint}` |
-
-### `GoogleCloudAiplatformV1beta1RagVectorDbConfigWeaviate` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `collectionName` | string | The corresponding collection this corpus maps to. This value cannot be changed after it's set. |
-| `httpEndpoint` | string | Weaviate DB instance HTTP endpoint. e.g. 34.56.78.90:8080 Vertex RAG only supports HTTP connection to Weaviate. This value cannot be changed after it's set. |
-
-### `GoogleCloudAiplatformV1beta1RawOutput` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `rawOutput` | `array<string>` | Output only. Raw output string. |
-
-### `GoogleCloudAiplatformV1beta1RawPredictRequest` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `httpBody` | GoogleApiHttpBody | The prediction input. Supports HTTP headers and arbitrary data payload. A DeployedModel may have an upper limit on the number of instances it supports per request. When this limit it is exceeded for an AutoML model, the RawPredict method returns an error. When this limit is exceeded for a custom-trained model, the behavior varies depending on the model. You can specify the schema for each instance in the predict_schemata.instance_schema_uri field when you create a Model. This schema applies when you deploy the `Model` as a `DeployedModel` to an Endpoint and use the `RawPredict` method. |
-
-### `GoogleCloudAiplatformV1beta1RayClusterAutoscalingSpec` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `idleTimeoutMinutes` | string (int64) | Optional. The number of minutes that need to pass before an idle worker node is removed by the autoscaler. Default is 5 mins. |
-| `upscalingSpeed` | string (int64) | Optional. The number of nodes allowed to be pending as a multiple of the current number of nodes. OSS Ray reference (https://docs.ray.io/en/latest/cluster/vms/user-guides/configuring-autoscaling.html#upscaling-and-downscaling-speed) |
-
-### `GoogleCloudAiplatformV1beta1RayLogsSpec` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `disabled` | boolean | Optional. Flag to disable the export of Ray OSS logs to Cloud Logging. |
-
-### `GoogleCloudAiplatformV1beta1RayMetricSpec` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `disabled` | boolean | Optional. Flag to disable the Ray metrics collection. |
-| `enableUsageStatsCollection` | boolean | Optional. Flag to enable the Ray usage stats collection by Anyscale. https://docs.ray.io/en/latest/cluster/usage-stats.html#usage-stats-collection Disable by default. |
-
 ## Notes
 
-- Generated from the Discovery document(s) v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
-- Deprecated: `GoogleCloudAiplatformV1beta1PipelineJobRuntimeConfig.parameters` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Use RuntimeConfig.parameter_values instead." "The parameters will be passed into PipelineJob.pipeline_spec to replace the placeholders at runtime." REST JSON field name: `parameterValues` (`parameter_values` in the description).
-- Deprecated: `GoogleCloudAiplatformV1beta1PublisherModelConfigClaudeFeatureConfig.cyberVerificationProgramEnabled` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: use `advanced_ai_enabled` instead." REST JSON field name: `advancedAiEnabled` (`advanced_ai_enabled` in the description).
+- Generated from the Discovery document(s) v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Google-internal links in the Discovery descriptions (short links `go/`, `b/`, `cs/`, `google3/` and `yaqs/`, their `http://` forms such as `http://go/...`, and links to Google-internal hosts such as `*.corp.google.com` and `*.googleplex.com`, with or without a scheme) are replaced with `(internal link)`; they are not reachable outside Google.
+- A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
+- Deprecated: `GoogleCloudAiplatformV1beta1PipelineJobRuntimeConfig.parameters` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Use RuntimeConfig.parameter_values instead." "The parameters will be passed into PipelineJob.pipeline_spec to replace the placeholders at runtime." REST JSON field name of the replacement (a separate field with its own type; see its row): `parameterValues` (`parameter_values` in the description).
+- Deprecated: `GoogleCloudAiplatformV1beta1PublisherModelConfigClaudeFeatureConfig.cyberVerificationProgramEnabled` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: use `advanced_ai_enabled` instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `advancedAiEnabled` (`advanced_ai_enabled` in the description).
 - Deprecated: `GoogleCloudAiplatformV1beta1PublisherModelResourceReference.description` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudAiplatformV1beta1PublisherModelResourceReference.useCase` (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Use case (CUJ) of the resource."
-- Deprecated: `GoogleCloudAiplatformV1beta1QueryDeployedModelsResponse.deployedModels` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "DEPRECATED Use deployed_model_refs instead." REST JSON field name: `deployedModelRefs` (`deployed_model_refs` in the description).
+- Deprecated: `GoogleCloudAiplatformV1beta1QueryDeployedModelsResponse.deployedModels` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "DEPRECATED Use deployed_model_refs instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `deployedModelRefs` (`deployed_model_refs` in the description).
 - Deprecated: `GoogleCloudAiplatformV1beta1RagContextsContext.distance` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudAiplatformV1beta1RagContextsContext.sparseDistance` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudAiplatformV1beta1RagCorpus.ragEmbeddingModelConfig` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
@@ -1996,7 +1975,6 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - Deprecated: `GoogleCloudAiplatformV1beta1RagManagedDbConfig.unprovisioned` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `mode` instead to set the tier under Spanner."
 - Deprecated: `GoogleCloudAiplatformV1beta1RagQuery.ranking` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudAiplatformV1beta1RagQuery.similarityTopK` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
-- Google-internal links in the Discovery descriptions (short links `go/`, `b/`, `cs/`, `google3/` and `yaqs/`, their `http://` forms such as `http://go/...`, and links to Google-internal hosts such as `*.corp.google.com` and `*.googleplex.com`, with or without a scheme) are replaced with `(internal link)`; they are not reachable outside Google.
 - Source: https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
 
 ## Related

@@ -6,15 +6,17 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/recommender
 
 ## Signature / Usage
 
-Predefined roles of `recommender` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+For each permission of `recommender`, the roles that contain it (continued index). Role IDs, descriptions and included permissions are on [recommender-1.md](./recommender-1.md), [recommender-2.md](./recommender-2.md), [recommender-3.md](./recommender-3.md). The permissions table covers only the permissions the official page lists for this service (the `recommender.*` namespace). Roles can also include permissions of other services (for example `resourcemanager.projects.get` in `roles/recommender.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Example: inspect a role that contains these permissions
 
-Generated example (not in the official docs) describing the first predefined role listed in the table below:
+Generated example (not in the official docs) describing `roles/recommender.admin`, the first role of this service listed in the table below; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud iam roles describe roles/cloudfunctions.admin
+gcloud iam roles describe roles/recommender.admin
 ```
+
+## Options / Props
 
 ### Permissions and the roles that contain them (continued)
 

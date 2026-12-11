@@ -178,6 +178,14 @@ NOTES
         $ gcloud beta compute interconnects attachments partner create
 ```
 
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud compute interconnects attachments partner create NAME_ID \
+    --edge-availability-domain=any \
+    --router=ROUTER
+```
+
 ### gcloud compute interconnects attachments partner update
 
 ```text
@@ -271,6 +279,12 @@ NOTES
         $ gcloud beta compute interconnects attachments partner update
 ```
 
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud compute interconnects attachments partner update NAME_ID
+```
+
 ### gcloud beta compute interconnects attachments partner create
 
 ```text
@@ -345,10 +359,40 @@ SYNOPSIS
         [--clear-labels | --remove-labels=[KEY,...]] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute interconnects attachments partner create` | `NAME` | POSITIONAL ARGUMENTS | Name of the interconnect attachment to create. |
+| `gcloud compute interconnects attachments partner create` | `--edge-availability-domain=AVAILABILITY_DOMAIN` | REQUIRED FLAGS | Desired edge availability domain for this attachment: availability-domain-1, availability-domain-2, any. |
+| `gcloud compute interconnects attachments partner create` | `--router=ROUTER` | REQUIRED FLAGS | Google Cloud Router to use for dynamic routing. |
+| `gcloud compute interconnects attachments partner create` | `--candidate-cloud-router-ip-address=CANDIDATE_CLOUD_ROUTER_IP_ADDRESS` | OPTIONAL FLAGS | Single IPv4 address + prefix length to be configured on the cloud router interface for this interconnect attachment. |
+| `gcloud compute interconnects attachments partner create` | `--candidate-cloud-router-ipv6-address=CANDIDATE_CLOUD_ROUTER_IPV6_ADDRESS` | OPTIONAL FLAGS | Single IPv6 address + prefix length to be configured on the cloud router interface for this interconnect attachment. |
+| `gcloud compute interconnects attachments partner create` | `--candidate-customer-router-ip-address=CANDIDATE_CUSTOMER_ROUTER_IP_ADDRESS` | OPTIONAL FLAGS | Single IPv4 address + prefix length to be configured on the customer router interface for this interconnect attachment. |
+| `gcloud compute interconnects attachments partner create` | `--candidate-customer-router-ipv6-address=CANDIDATE_CUSTOMER_ROUTER_IPV6_ADDRESS` | OPTIONAL FLAGS | Single IPv6 address + prefix length to be configured on the customer router interface for this interconnect attachment. |
+| `gcloud compute interconnects attachments partner create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Human-readable plain-text description of attachment. |
+| `gcloud compute interconnects attachments partner create` | `--enable-admin` | OPTIONAL FLAGS | Administrative status of the interconnect attachment. |
+| `gcloud compute interconnects attachments partner create` | `--encryption=ENCRYPTION` | OPTIONAL FLAGS | Indicates the user-supplied encryption option for this interconnect attachment (VLAN attachment). |
+| `gcloud compute interconnects attachments partner create` | `--ipsec-internal-addresses=[ADDRESSES]` | OPTIONAL FLAGS | List of IP address range names that have been reserved for the interconnect attachment (VLAN attachment). |
+| `gcloud compute interconnects attachments partner create` | `--mtu=MTU` | OPTIONAL FLAGS | Maximum transmission unit (MTU) is the size of the largest IP packet passing through this interconnect attachment. |
+| `gcloud compute interconnects attachments partner create` | `--region=REGION` | OPTIONAL FLAGS | Region of the interconnect attachment to create. |
+| `gcloud compute interconnects attachments partner create` | `--resource-manager-tags=[KEY=VALUE,...]` | OPTIONAL FLAGS | A comma-separated list of Resource Manager tags to apply to the interconnect. |
+| `gcloud compute interconnects attachments partner create` | `--stack-type=STACK_TYPE` | OPTIONAL FLAGS | Stack type of the protocol(s) enabled on this interconnect attachment. |
+| `gcloud compute interconnects attachments partner update` | `NAME` | POSITIONAL ARGUMENTS | Name of the interconnect attachment to patch. |
+| `gcloud compute interconnects attachments partner update` | `--candidate-cloud-router-ipv6-address=CANDIDATE_CLOUD_ROUTER_IPV6_ADDRESS` | FLAGS | Single IPv6 address + prefix length to be configured on the cloud router interface for this interconnect attachment. |
+| `gcloud compute interconnects attachments partner update` | `--candidate-customer-router-ipv6-address=CANDIDATE_CUSTOMER_ROUTER_IPV6_ADDRESS` | FLAGS | Single IPv6 address + prefix length to be configured on the customer router interface for this interconnect attachment. |
+| `gcloud compute interconnects attachments partner update` | `--description=DESCRIPTION` | FLAGS | Human-readable plain-text description of attachment. |
+| `gcloud compute interconnects attachments partner update` | `--enable-admin` | FLAGS | Administrative status of the interconnect attachment. |
+| `gcloud compute interconnects attachments partner update` | `--mtu=MTU` | FLAGS | Maximum transmission unit (MTU) is the size of the largest IP packet passing through this interconnect attachment. |
+| `gcloud compute interconnects attachments partner update` | `--region=REGION` | FLAGS | Region of the interconnect attachment to patch. |
+| `gcloud compute interconnects attachments partner update` | `--stack-type=STACK_TYPE` | FLAGS | Stack type of the protocol(s) enabled on this interconnect attachment. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Adapted from the official docs: the help of `gcloud compute interconnects attachments partner create` / `gcloud compute interconnects attachments partner update` have no EXAMPLES in any release track on this page; this page adds a minimal example after each help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values); optional arguments are left out. Before running `gcloud compute interconnects attachments partner create` / `gcloud compute interconnects attachments partner update`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/interconnects/attachments/partner (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

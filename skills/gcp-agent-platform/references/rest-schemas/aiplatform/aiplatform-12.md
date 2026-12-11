@@ -8,6 +8,55 @@ source: https://aiplatform.googleapis.com/$discovery/rest?version=v1
 
 Message types referenced by the methods listed under `references/rest/aiplatform/`.
 
+### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationNumericArrayTransformation`
+
+- Treats the column as numerical array and performs following transformation functions. \* All transformations for Numerical types applied to the average of the all elements. \* The average of empty arrays is treated as zero.
+- Version: v1
+
+### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationNumericTransformation`
+
+- Training pipeline will perform following transformation functions. \* The value converted to float32. \* The z_score of the value. \* log(value+1) when the value is greater than or equal to 0. Otherwise, this transformation is not applied and the value is considered a missing value. \* z_score of log(value+1) when the value is greater than or equal to 0. Otherwise, this transformation is not applied and the value is considered a missing value. \* A boolean value that indicates whether the value is valid.
+- Version: v1
+
+### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationTextArrayTransformation`
+
+- Treats the column as text array and performs following transformation functions. \* Concatenate all text values in the array into a single text value using a space (" ") as a delimiter, and then treat the result as a single text value. Apply the transformations for Text columns. \* Empty arrays treated as an empty text.
+- Version: v1
+
+### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationTextTransformation`
+
+- Training pipeline will perform following transformation functions. \* The text as is--no change to case, punctuation, spelling, tense, and so on. \* Tokenize text to words. Convert each words to a dictionary lookup index and generate an embedding for each index. Combine the embedding of all elements into a single embedding using the mean. \* Tokenization is based on unicode script boundaries. \* Missing values get their own lookup index and resulting embedding. \* Stop-words receive no special treatment and are not removed.
+- Version: v1
+
+### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationTimestampTransformation`
+
+- Training pipeline will perform following transformation functions. \* Apply the transformation functions for Numerical columns. \* Determine the year, month, day,and weekday. Treat each value from the \* timestamp as a Categorical column. \* Invalid numerical values (for example, values that fall outside of a typical timestamp range, or are extreme values) receive no special treatment and are not removed.
+- Version: v1
+
+### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTablesMetadata`
+
+- Model metadata specific to AutoML Tables.
+- Version: v1
+
+### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTextClassification`
+
+- A TrainingJob that trains and uploads an AutoML Text Classification Model.
+- Version: v1
+
+### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTextClassificationInputs`
+
+- Version: v1
+
+### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTextExtraction`
+
+- A TrainingJob that trains and uploads an AutoML Text Extraction Model.
+- Version: v1
+
+### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTextExtractionInputs`
+
+- Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
+
 ### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTextSentiment`
 
 - A TrainingJob that trains and uploads an AutoML Text Sentiment Model.
@@ -219,6 +268,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 ### `GoogleCloudAiplatformV1SchemaVisualInspectionMaskSavedQueryMetadata`
 
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1SearchDataItemsResponse`
 
@@ -414,16 +464,19 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Request message for NotebookService.StartNotebookRuntime.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1StopNotebookRuntimeRequest`
 
 - Request message for NotebookService.StopNotebookRuntime.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1StopTrialRequest`
 
 - Request message for VizierService.StopTrial.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1StratifiedSplit`
 
@@ -674,11 +727,13 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Request message for SuspendOnlineEvaluator.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1SyncFeatureViewRequest`
 
 - Request message for FeatureOnlineStoreAdminService.SyncFeatureView.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1SyncFeatureViewResponse`
 
@@ -715,62 +770,88 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - Represents an enterprise tenant.
 - Version: v1
 
-### `GoogleCloudAiplatformV1Tensor`
+### Shape of `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationNumericArrayTransformation`
 
-- A tensor value type.
-- Version: v1
-
-### `GoogleCloudAiplatformV1Tensorboard`
-
-- Tensorboard is a physical database that stores users' training metrics. A default Tensorboard is provided in each region of a Google Cloud project. If needed users can also create extra Tensorboards in their projects.
-- Version: v1
-
-### `GoogleCloudAiplatformV1TensorboardBlob`
-
-- One blob (e.g, image, graph) viewable on a blob metric plot.
-- Version: v1
-
-### `GoogleCloudAiplatformV1TensorboardBlobSequence`
-
-- One point viewable on a blob metric plot, but mostly just a wrapper message to work around repeated fields can't be used directly within `oneof` fields.
-- Version: v1
-
-### `GoogleCloudAiplatformV1TensorboardExperiment`
-
-- A TensorboardExperiment is a group of TensorboardRuns, that are typically the results of a training job run, in a Tensorboard.
-- Version: v1
-
-### `GoogleCloudAiplatformV1TensorboardRun`
-
-- TensorboardRun maps to a specific execution of a training job with a given set of hyperparameter values, model definition, dataset, etc
-- Version: v1
-
-### `GoogleCloudAiplatformV1TensorboardTensor`
-
-- One point viewable on a tensor metric plot.
-- Version: v1
-
-### Shape of `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTextSentiment`
-
-Generated from the Discovery schema (not in the official docs); values show each field type:
+Generated from the Discovery schema (not in the official docs); values show each field type, and the JSON shows the shape only (not a request to send as is):
 
 ```json
 {
-  "inputs": "GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTextSentimentInputs"
+  "columnName": "string",
+  "invalidValuesAllowed": "boolean"
 }
 ```
 
-### Example `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTextSentiment` value
+### Example `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationNumericArrayTransformation` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED`. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
 
 ```json
 {
-  "inputs": {}
+  "columnName": "",
+  "invalidValuesAllowed": false
 }
 ```
 
 ## Options / Props
+
+### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationNumericArrayTransformation` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `columnName` | string | — |
+| `invalidValuesAllowed` | boolean | If invalid values is allowed, the training pipeline will create a boolean feature that indicated whether the value is valid. Otherwise, the training pipeline will discard the input row from trainining data. |
+
+### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationNumericTransformation` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `columnName` | string | — |
+| `invalidValuesAllowed` | boolean | If invalid values is allowed, the training pipeline will create a boolean feature that indicated whether the value is valid. Otherwise, the training pipeline will discard the input row from trainining data. |
+
+### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationTextArrayTransformation` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `columnName` | string | — |
+
+### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationTextTransformation` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `columnName` | string | — |
+
+### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationTimestampTransformation` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `columnName` | string | — |
+| `invalidValuesAllowed` | boolean | If invalid values is allowed, the training pipeline will create a boolean feature that indicated whether the value is valid. Otherwise, the training pipeline will discard the input row from trainining data. |
+| `timeFormat` | string | The format in which that time field is expressed. The time_format must either be one of: \* `unix-seconds` \* `unix-milliseconds` \* `unix-microseconds` \* `unix-nanoseconds` (for respectively number of seconds, milliseconds, microseconds and nanoseconds since start of the Unix epoch); or be written in `strftime` syntax. If time_format is not set, then the default format is RFC 3339 `date-time` format, where `time-offset` = `"Z"` (e.g. 1985-04-12T23:20:50.52Z) |
+
+### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTablesMetadata` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `evaluatedDataItemsBigqueryUri` | string | BigQuery destination uri for exported evaluated examples. |
+| `trainCostMilliNodeHours` | string (int64) | Output only. The actual training cost of the model, expressed in milli node hours, i.e. 1,000 value in this field means 1 node hour. Guaranteed to not exceed the train budget. |
+
+### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTextClassification` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `inputs` | GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTextClassificationInputs | The input parameters of this TrainingJob. |
+
+### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTextClassificationInputs` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `multiLabel` | boolean | — |
+
+### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTextExtraction` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `inputs` | GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTextExtractionInputs | The input parameters of this TrainingJob. |
 
 ### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTextSentiment` fields
 
@@ -1126,7 +1207,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `dataItemViews` | `array<GoogleCloudAiplatformV1DataItemView>` | The DataItemViews read. |
-| `nextPageToken` | string | A token to retrieve next page of results. Pass to SearchDataItemsRequest.page_token to obtain that page. |
+| `nextPageToken` | string | A token to retrieve next page of results. Pass to SearchDataItemsRequest.page_token to obtain that page. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
 ### `GoogleCloudAiplatformV1SearchEntryPoint` fields
 
@@ -1140,7 +1221,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `features` | `array<GoogleCloudAiplatformV1Feature>` | The Features matching the request. Fields returned: \* `name` \* `description` \* `labels` \* `create_time` \* `update_time` |
-| `nextPageToken` | string | A token, which can be sent as SearchFeaturesRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. |
+| `nextPageToken` | string | A token, which can be sent as SearchFeaturesRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
 ### `GoogleCloudAiplatformV1SearchMigratableResourcesRequest` fields
 
@@ -1884,91 +1965,10 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `id` | string | Optional. The unique raw ID of the tenant. |
 | `type` | string enum | Optional. The type of the tenant. Values: `TYPE_UNSPECIFIED`, `WORKSPACE_CUSTOMER`. |
 
-### `GoogleCloudAiplatformV1Tensor` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `boolVal` | `array<boolean>` | Type specific representations that make it easy to create tensor protos in all languages. Only the representation corresponding to "dtype" can be set. The values hold the flattened representation of the tensor in row major order. BOOL |
-| `bytesVal` | `array<string (byte)>` | STRING |
-| `doubleVal` | `array<number (double)>` | DOUBLE |
-| `dtype` | string enum | The data type of tensor. Values: `DATA_TYPE_UNSPECIFIED`, `BOOL`, `STRING`, `FLOAT`, `DOUBLE`, `INT8`, `INT16`, `INT32`, `INT64`, `UINT8`, `UINT16`, `UINT32`, `UINT64`. |
-| `floatVal` | `array<number (float)>` | FLOAT |
-| `int64Val` | `array<string (int64)>` | INT64 |
-| `intVal` | `array<integer (int32)>` | INT_8 INT_16 INT_32 |
-| `listVal` | `array<GoogleCloudAiplatformV1Tensor>` | A list of tensor values. |
-| `shape` | `array<string (int64)>` | Shape of the tensor. |
-| `stringVal` | `array<string>` | STRING |
-| `structVal` | `map<string, GoogleCloudAiplatformV1Tensor>` | A map of string to tensor. |
-| `tensorVal` | string (byte) | Serialized raw tensor content. |
-| `uint64Val` | `array<string (uint64)>` | UINT64 |
-| `uintVal` | `array<integer (uint32)>` | UINT8 UINT16 UINT32 |
-
-### `GoogleCloudAiplatformV1Tensorboard` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `blobStoragePathPrefix` | string | Output only. Consumer project Cloud Storage path prefix used to store blob data, which can either be a bucket or directory. Does not end with a '/'. |
-| `createTime` | string (google-datetime) | Output only. Timestamp when this Tensorboard was created. |
-| `description` | string | Description of this Tensorboard. |
-| `displayName` | string | Required. User provided name of this Tensorboard. |
-| `encryptionSpec` | GoogleCloudAiplatformV1EncryptionSpec | Customer-managed encryption key spec for a Tensorboard. If set, this Tensorboard and all sub-resources of this Tensorboard will be secured by this key. |
-| `etag` | string | Used to perform a consistent read-modify-write updates. If not set, a blind "overwrite" update happens. |
-| `isDefault` | boolean | Used to indicate if the TensorBoard instance is the default one. Each project & region can have at most one default TensorBoard instance. Creation of a default TensorBoard instance and updating an existing TensorBoard instance to be default will mark all other TensorBoard instances (if any) as non default. |
-| `labels` | `map<string, string>` | The labels with user-defined metadata to organize your Tensorboards. Label keys and values can be no longer than 64 characters (Unicode codepoints), can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. No more than 64 user labels can be associated with one Tensorboard (System labels are excluded). See https://goo.gl/xmQnxf for more information and examples of labels. System reserved label keys are prefixed with "aiplatform.googleapis.com/" and are immutable. |
-| `name` | string | Output only. Name of the Tensorboard. Format: `projects/{project}/locations/{location}/tensorboards/{tensorboard}` |
-| `runCount` | integer (int32) | Output only. The number of Runs stored in this Tensorboard. |
-| `satisfiesPzi` | boolean | Output only. Reserved for future use. |
-| `satisfiesPzs` | boolean | Output only. Reserved for future use. |
-| `updateTime` | string (google-datetime) | Output only. Timestamp when this Tensorboard was last updated. |
-
-### `GoogleCloudAiplatformV1TensorboardBlob` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `data` | string (byte) | Optional. The bytes of the blob is not present unless it's returned by the ReadTensorboardBlobData endpoint. |
-| `id` | string | Output only. A URI safe key uniquely identifying a blob. Can be used to locate the blob stored in the Cloud Storage bucket of the consumer project. |
-
-### `GoogleCloudAiplatformV1TensorboardBlobSequence` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `values` | `array<GoogleCloudAiplatformV1TensorboardBlob>` | List of blobs contained within the sequence. |
-
-### `GoogleCloudAiplatformV1TensorboardExperiment` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `createTime` | string (google-datetime) | Output only. Timestamp when this TensorboardExperiment was created. |
-| `description` | string | Description of this TensorboardExperiment. |
-| `displayName` | string | User provided name of this TensorboardExperiment. |
-| `etag` | string | Used to perform consistent read-modify-write updates. If not set, a blind "overwrite" update happens. |
-| `labels` | `map<string, string>` | The labels with user-defined metadata to organize your TensorboardExperiment. Label keys and values cannot be longer than 64 characters (Unicode codepoints), can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. No more than 64 user labels can be associated with one Dataset (System labels are excluded). See https://goo.gl/xmQnxf for more information and examples of labels. System reserved label keys are prefixed with `aiplatform.googleapis.com/` and are immutable. The following system labels exist for each Dataset: \* `aiplatform.googleapis.com/dataset_metadata_schema`: output only. Its value is the metadata_schema's title. |
-| `name` | string | Output only. Name of the TensorboardExperiment. Format: `projects/{project}/locations/{location}/tensorboards/{tensorboard}/experiments/{experiment}` |
-| `source` | string | Immutable. Source of the TensorboardExperiment. Example: a custom training job. |
-| `updateTime` | string (google-datetime) | Output only. Timestamp when this TensorboardExperiment was last updated. |
-
-### `GoogleCloudAiplatformV1TensorboardRun` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `createTime` | string (google-datetime) | Output only. Timestamp when this TensorboardRun was created. |
-| `description` | string | Description of this TensorboardRun. |
-| `displayName` | string | Required. User provided name of this TensorboardRun. This value must be unique among all TensorboardRuns belonging to the same parent TensorboardExperiment. |
-| `etag` | string | Used to perform a consistent read-modify-write updates. If not set, a blind "overwrite" update happens. |
-| `labels` | `map<string, string>` | The labels with user-defined metadata to organize your TensorboardRuns. This field will be used to filter and visualize Runs in the Tensorboard UI. For example, a Vertex AI training job can set a label aiplatform.googleapis.com/training_job_id=xxxxx to all the runs created within that job. An end user can set a label experiment_id=xxxxx for all the runs produced in a Jupyter notebook. These runs can be grouped by a label value and visualized together in the Tensorboard UI. Label keys and values can be no longer than 64 characters (Unicode codepoints), can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. No more than 64 user labels can be associated with one TensorboardRun (System labels are excluded). See https://goo.gl/xmQnxf for more information and examples of labels. System reserved label keys are prefixed with "aiplatform.googleapis.com/" and are immutable. |
-| `name` | string | Output only. Name of the TensorboardRun. Format: `projects/{project}/locations/{location}/tensorboards/{tensorboard}/experiments/{experiment}/runs/{run}` |
-| `updateTime` | string (google-datetime) | Output only. Timestamp when this TensorboardRun was last updated. |
-
-### `GoogleCloudAiplatformV1TensorboardTensor` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `value` | string (byte) | Required. Serialized form of https://github.com/tensorflow/tensorflow/blob/master/tensorflow/core/framework/tensor.proto |
-| `versionNumber` | integer (int32) | Optional. Version number of TensorProto used to serialize value. |
-
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
 - Deprecated: `GoogleCloudAiplatformV1SupervisedTuningDataStats.totalBillableCharacterCount` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Source: https://aiplatform.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)
 

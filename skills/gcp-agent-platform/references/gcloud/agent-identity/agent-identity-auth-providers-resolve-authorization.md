@@ -24,7 +24,7 @@ SYNOPSIS
 
 EXAMPLES
     To resolve authorization for client user 'CLIENT_USER_ID' on auth provider
-    'my-auth-provider' in location 'us-central1' and project 'PROJECT_ID', run:
+    'AUTH_PROVIDER_ID' in location 'us-central1' and project 'PROJECT_ID', run:
 
         $ gcloud beta agent-identity auth-providers resolve-authorization \
             AUTH_PROVIDER_ID --client-user-id=CLIENT_USER_ID \

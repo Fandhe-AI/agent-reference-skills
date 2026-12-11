@@ -10,6 +10,11 @@ source:
 
 Message types referenced by the methods listed under `references/rest/aiplatform/`.
 
+### `GenaiUrlContextCallStepUrlContextCallStepArguments`
+
+- The arguments to pass to the URL context.
+- Version: v1beta1
+
 ### `GenaiUrlContextResultContentUrlContextResult`
 
 - The result of the URL context.
@@ -76,6 +81,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - A tool that can be used by the model to execute code.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GenaiVertexV1CodeExecutionCallContentCodeExecutionCallArguments`
 
@@ -164,6 +170,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Response for InteractionService.DeleteInteraction.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GenaiVertexV1DocumentContent`
 
@@ -211,16 +218,19 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 ### `GenaiVertexV1FileSearchCallDelta`
 
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GenaiVertexV1FileSearchCallStep`
 
 - File Search call step.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GenaiVertexV1FileSearchResultContentFileSearchResult`
 
 - The result of the File Search.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GenaiVertexV1FileSearchResultDelta`
 
@@ -230,6 +240,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - File Search result step.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GenaiVertexV1Function`
 
@@ -435,21 +446,25 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Streaming delta for a server-initiated media processing step.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GenaiVertexV1ProcessingCallStep`
 
 - A server-initiated processing step for media analysis (e.g. video understanding).
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GenaiVertexV1ProcessingResultDelta`
 
 - Streaming delta for the result of a server-initiated media processing step.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GenaiVertexV1ProcessingResultStep`
 
 - The result of a server-initiated media processing step.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GenaiVertexV1RagStoreConfig`
 
@@ -658,6 +673,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - A tool that can be used by the model to fetch URL context.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GenaiVertexV1UrlContextCallContentUrlContextCallArguments`
 
@@ -763,39 +779,33 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Version: v1beta1
 
-### `GenaiVertexV1beta1AudioContent`
+### Shape of `GenaiUrlContextCallStepUrlContextCallStepArguments`
 
-- An audio content block.
-- Version: v1beta1
-
-### `GenaiVertexV1beta1AudioData`
-
-- Audio payload used for voice creation.
-- Version: v1beta1
-
-### Shape of `GenaiUrlContextResultContentUrlContextResult`
-
-Generated from the Discovery schema (not in the official docs); values show each field type:
+Generated from the Discovery schema (not in the official docs); values show each field type, and the JSON shows the shape only (not a request to send as is):
 
 ```json
 {
-  "status": "string enum",
-  "url": "string"
+  "urls": "array<string>"
 }
 ```
 
-### Example `GenaiUrlContextResultContentUrlContextResult` value
+### Example `GenaiUrlContextCallStepUrlContextCallStepArguments` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED`. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
 
 ```json
 {
-  "status": "SUCCESS",
-  "url": ""
+  "urls": []
 }
 ```
 
 ## Options / Props
+
+### `GenaiUrlContextCallStepUrlContextCallStepArguments` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `urls` | `array<string>` | The URLs to fetch. |
 
 ### `GenaiUrlContextResultContentUrlContextResult` fields
 
@@ -1030,7 +1040,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `collaborativePlanning` | boolean | Enables human-in-the-loop planning for the Deep Research agent. If set to true, the Deep Research agent will provide a research plan in its response. The agent will then proceed only if the user confirms the plan in the next turn. |
 | `enableBigqueryTool` | boolean | Enables bigquery tool for the Deep Research agent. |
 | `thinkingSummaries` | string enum | Whether to include thought summaries in the response. Values: `THINKING_SUMMARIES_UNSPECIFIED`, `THINKING_SUMMARIES_AUTO`, `THINKING_SUMMARIES_NONE`. |
-| `visualization` | string enum | Whether to include visualizations in the response. Values: `UNSPECIFIED`, `OFF`, `AUTO`. |
+| `visualization` | string enum | Whether to include visualizations in the response. Values: `UNSPECIFIED`, `OFF`, `AUTO`. `UNSPECIFIED` defaults to `AUTO`. |
 
 ### `GenaiVertexV1DocumentContent` fields
 
@@ -1571,7 +1581,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `method` | string enum | Optional. The method for blocking content. If not specified, the default behavior is to use the probability score. Values: `HARM_BLOCK_METHOD_UNSPECIFIED`, `SEVERITY`, `PROBABILITY`. |
 | `threshold` | string enum | Required. The threshold for blocking content. If the harm probability exceeds this threshold, the content will be blocked. Values: `HARM_BLOCK_THRESHOLD_UNSPECIFIED`, `BLOCK_LOW_AND_ABOVE`, `BLOCK_MEDIUM_AND_ABOVE`, `BLOCK_ONLY_HIGH`, `BLOCK_NONE`, `OFF`. |
-| `type` | string enum | Required. The type of harm category to be blocked. Values: `HARM_CATEGORY_UNSPECIFIED`, `HARM_CATEGORY_HATE_SPEECH`, `HARM_CATEGORY_DANGEROUS_CONTENT`, `HARM_CATEGORY_HARASSMENT`, `HARM_CATEGORY_SEXUALLY_EXPLICIT`, `HARM_CATEGORY_CIVIC_INTEGRITY`, `HARM_CATEGORY_IMAGE_HATE`, `HARM_CATEGORY_IMAGE_DANGEROUS_CONTENT`, `HARM_CATEGORY_IMAGE_HARASSMENT`, `HARM_CATEGORY_IMAGE_SEXUALLY_EXPLICIT`, `HARM_CATEGORY_JAILBREAK`. |
+| `type` | string enum | Required. The type of harm category to be blocked. Values: `HARM_CATEGORY_UNSPECIFIED`, `HARM_CATEGORY_HATE_SPEECH`, `HARM_CATEGORY_DANGEROUS_CONTENT`, `HARM_CATEGORY_HARASSMENT`, `HARM_CATEGORY_SEXUALLY_EXPLICIT`, `HARM_CATEGORY_CIVIC_INTEGRITY` (deprecated, see Notes), `HARM_CATEGORY_IMAGE_HATE`, `HARM_CATEGORY_IMAGE_DANGEROUS_CONTENT`, `HARM_CATEGORY_IMAGE_HARASSMENT`, `HARM_CATEGORY_IMAGE_SEXUALLY_EXPLICIT`, `HARM_CATEGORY_JAILBREAK`. |
 
 ### `GenaiVertexV1ServerToolCallDelta` fields
 
@@ -1973,26 +1983,11 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `arguments` | string | — |
 
-### `GenaiVertexV1beta1AudioContent` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `channels` | integer (int32) | The number of audio channels. |
-| `data` | string (byte) | The audio content. |
-| `mimeTypeString` | string | Flexible MIME type string of the audio, superseding mime_type = 1. Note: Bespoke logic in the GAOS parser/serializer maps this to the "mime_type" JSON key. |
-| `sampleRate` | integer (int32) | The sample rate of the audio. |
-| `uri` | string | The URI of the audio. |
-
-### `GenaiVertexV1beta1AudioData` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `data` | string (byte) | Required. The raw audio bytes. |
-| `mimeType` | string | Required. The IANA MIME type of the audio data (for example, `audio/wav` or `audio/mpeg`). |
-
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1.json, v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1.json, v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
+- A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
 - Deprecated: `GenaiVertexV1GenerationConfig.temperature` (v1) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GenaiVertexV1GenerationConfig.topP` (v1) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GenaiVertexV1ModelOutputStep.error` (v1) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.

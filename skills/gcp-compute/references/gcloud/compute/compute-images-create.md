@@ -374,8 +374,42 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute images create` | `IMAGE_NAME` | POSITIONAL ARGUMENTS | Name of the disk image to create. |
+| `gcloud compute images create` | `--source-disk=SOURCE_DISK` | REQUIRED FLAGS | A source disk to create the image from. |
+| `gcloud compute images create` | `--source-image=SOURCE_IMAGE` | REQUIRED FLAGS | The name of an image to clone. |
+| `gcloud compute images create` | `--source-image-family=SOURCE_IMAGE_FAMILY` | REQUIRED FLAGS | The family of the source image. |
+| `gcloud compute images create` | `--source-snapshot=SOURCE_SNAPSHOT` | REQUIRED FLAGS | A source snapshot to create the image from. |
+| `gcloud compute images create` | `--source-uri=SOURCE_URI` | REQUIRED FLAGS | The full Cloud Storage URI or Artifact Registry path where the raw disk image archive is stored. |
+| `gcloud compute images create` | `--architecture=ARCHITECTURE` | OPTIONAL FLAGS | Specifies the architecture or processor type that this image can support. |
+| `gcloud compute images create` | `--csek-key-file=FILE` | OPTIONAL FLAGS | (DEPRECATED) Path to a Customer-Supplied Encryption Key (CSEK) key file that maps Compute Engine images to user managed keys to be used when creating, mounting, or taking snapshots of disks. |
+| `gcloud compute images create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | An optional, textual description for the image being created. |
+| `gcloud compute images create` | `--family=FAMILY` | OPTIONAL FLAGS | The family of the image. |
+| `gcloud compute images create` | `--forbidden-database-file=[DBX_VALUE,...]` | OPTIONAL FLAGS | Comma-separated list of file paths that point to revoked X.509 certificates in DER format or raw binary files. |
+| `gcloud compute images create` | `--force` | OPTIONAL FLAGS | By default, image creation fails when it is created from a disk that is attached to a running instance. |
+| `gcloud compute images create` | `--guest-os-features=[GUEST_OS_FEATURE,...]` | OPTIONAL FLAGS | Enables one or more features for VM instances that use the image for their boot disks. |
+| `gcloud compute images create` | `--key-exchange-key-file=[KEK_VALUE,...]` | OPTIONAL FLAGS | Comma-separated list of file paths that point to X.509 certificates in DER format or raw binary files. |
+| `gcloud compute images create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud compute images create` | `--licenses=[LICENSES,...]` | OPTIONAL FLAGS | Comma-separated list of URIs to license resources. |
+| `gcloud compute images create` | `--platform-key-file=PLATFORM_KEY_FILE` | OPTIONAL FLAGS | File path that points to an X.509 certificate in DER format or raw binary file. |
+| `gcloud compute images create` | `--require-csek-key-create` | OPTIONAL FLAGS | (DEPRECATED) Refuse to create images not protected by a user managed key in the key file when --csek-key-file is given. |
+| `gcloud compute images create` | `--resource-manager-tags=[KEY=VALUE,...]` | OPTIONAL FLAGS | A comma-separated list of Resource Manager tags to apply to the image. |
+| `gcloud compute images create` | `--signature-database-file=[DB_VALUE,...]` | OPTIONAL FLAGS | Comma-separated list of file paths that point to valid X.509 certificates in DER format or raw binary files. |
+| `gcloud compute images create` | `--source-disk-project=SOURCE_DISK_PROJECT` | OPTIONAL FLAGS | Project name of the source disk. |
+| `gcloud compute images create` | `--source-disk-zone=SOURCE_DISK_ZONE` | OPTIONAL FLAGS | Zone of the source disk to operate on. |
+| `gcloud compute images create` | `--source-image-project=SOURCE_IMAGE_PROJECT` | OPTIONAL FLAGS | The project name of the source image. |
+| `gcloud compute images create` | `--storage-location=LOCATION` | OPTIONAL FLAGS | Specifies a Cloud Storage location, either regional or multi-regional, where image content is to be stored. |
+| `gcloud compute images create` | `--kms-key=KMS_KEY` | OPTIONAL FLAGS | ID of the key or fully qualified identifier for the key. |
+| `gcloud compute images create` | `--kms-keyring=KMS_KEYRING` | OPTIONAL FLAGS | The KMS keyring of the key. |
+| `gcloud compute images create` | `--kms-location=KMS_LOCATION` | OPTIONAL FLAGS | The Google Cloud location for the key. |
+| `gcloud compute images create` | `--kms-project=KMS_PROJECT` | OPTIONAL FLAGS | The Google Cloud project for the key. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or generic names (`source-disk-project`, `source-image`, `source-image-family`, `source-image-project`, `source-snapshot`) are written as placeholders (`SOURCE_DISK_PROJECT`, `SOURCE_IMAGE`, `SOURCE_IMAGE_FAMILY`, `SOURCE_IMAGE_PROJECT`, `SOURCE_SNAPSHOT`), also in their descriptions.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute images create --csek-key-file`: "The --csek-key-file flag is deprecated."; `gcloud compute images create --require-csek-key-create`: "The --require-csek-key-create flag is deprecated. Enabled by default, use --no-require-csek-key-create to disable.".
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.

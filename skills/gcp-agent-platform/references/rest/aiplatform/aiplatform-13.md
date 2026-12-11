@@ -40,7 +40,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+parent}/sandboxEnvironmentTemplates`
 - Creates a SandboxEnvironmentTemplate in a given reasoning engine.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1SandboxEnvironmentTemplate` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1sandboxenvironmenttemplate), [`GoogleCloudAiplatformV1beta1SandboxEnvironmentTemplate` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-22.md#googlecloudaiplatformv1beta1sandboxenvironmenttemplate); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudAiplatformV1SandboxEnvironmentTemplate` (v1)](../../rest-schemas/aiplatform/aiplatform-11.md#googlecloudaiplatformv1sandboxenvironmenttemplate), [`GoogleCloudAiplatformV1beta1SandboxEnvironmentTemplate` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-23.md#googlecloudaiplatformv1beta1sandboxenvironmenttemplate); Response: `GoogleLongrunningOperation`
 - Request body fields that not every version has (Discovery documents): `persistentDiskConfig`, `useGkeTd`, `warmPoolConfig` (v1beta1 only). Send only the fields of the version you call.
 
 ### `aiplatform.reasoningEngines.sandboxEnvironmentTemplates.delete`
@@ -57,7 +57,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets details of the specific SandboxEnvironmentTemplate.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1SandboxEnvironmentTemplate` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1sandboxenvironmenttemplate), [`GoogleCloudAiplatformV1beta1SandboxEnvironmentTemplate` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-22.md#googlecloudaiplatformv1beta1sandboxenvironmenttemplate)
+- Request: —; Response: [`GoogleCloudAiplatformV1SandboxEnvironmentTemplate` (v1)](../../rest-schemas/aiplatform/aiplatform-11.md#googlecloudaiplatformv1sandboxenvironmenttemplate), [`GoogleCloudAiplatformV1beta1SandboxEnvironmentTemplate` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-23.md#googlecloudaiplatformv1beta1sandboxenvironmenttemplate)
 
 ### `aiplatform.reasoningEngines.sandboxEnvironmentTemplates.list`
 
@@ -137,7 +137,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+parent}/sandboxEnvironments`
 - Creates a SandboxEnvironment in a given reasoning engine.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1SandboxEnvironment` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1sandboxenvironment), [`GoogleCloudAiplatformV1beta1SandboxEnvironment` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-22.md#googlecloudaiplatformv1beta1sandboxenvironment); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudAiplatformV1SandboxEnvironment` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1sandboxenvironment), [`GoogleCloudAiplatformV1beta1SandboxEnvironment` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-23.md#googlecloudaiplatformv1beta1sandboxenvironment); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.reasoningEngines.sandboxEnvironments.delete`
 
@@ -161,7 +161,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets details of the specific SandboxEnvironment.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1SandboxEnvironment` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1sandboxenvironment), [`GoogleCloudAiplatformV1beta1SandboxEnvironment` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-22.md#googlecloudaiplatformv1beta1sandboxenvironment)
+- Request: —; Response: [`GoogleCloudAiplatformV1SandboxEnvironment` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1sandboxenvironment), [`GoogleCloudAiplatformV1beta1SandboxEnvironment` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-23.md#googlecloudaiplatformv1beta1sandboxenvironment)
 
 ### `aiplatform.reasoningEngines.sandboxEnvironments.list`
 
@@ -217,7 +217,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+name}:pause`
 - Pauses the specific SandboxEnvironment.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1PauseSandboxEnvironmentRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-9.md#googlecloudaiplatformv1pausesandboxenvironmentrequest), [`GoogleCloudAiplatformV1beta1PauseSandboxEnvironmentRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-20.md#googlecloudaiplatformv1beta1pausesandboxenvironmentrequest); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudAiplatformV1PauseSandboxEnvironmentRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-9.md#googlecloudaiplatformv1pausesandboxenvironmentrequest), [`GoogleCloudAiplatformV1beta1PauseSandboxEnvironmentRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-21.md#googlecloudaiplatformv1beta1pausesandboxenvironmentrequest); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.reasoningEngines.sandboxEnvironments.resume`
 
@@ -233,7 +233,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+name}:snapshot`
 - Snapshots the specific SandboxEnvironment resource and creates a SandboxEnvironmentSnapshot resource.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1SandboxEnvironmentSnapshot` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1sandboxenvironmentsnapshot), [`GoogleCloudAiplatformV1beta1SandboxEnvironmentSnapshot` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-22.md#googlecloudaiplatformv1beta1sandboxenvironmentsnapshot); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudAiplatformV1SandboxEnvironmentSnapshot` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1sandboxenvironmentsnapshot), [`GoogleCloudAiplatformV1beta1SandboxEnvironmentSnapshot` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-23.md#googlecloudaiplatformv1beta1sandboxenvironmentsnapshot); Response: `GoogleLongrunningOperation`
 - Request body fields that not every version has (Discovery documents): `useGkeTd` (v1beta1 only). Send only the fields of the version you call.
 
 ### `aiplatform.reasoningEngines.sessions.appendEvent`

@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud services api-keys create
 
+Adapted (not in the official docs): in this help text, the `create` example adds `--project=PROJECT_ID` as the target project; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud services api-keys create - create an API key
@@ -34,54 +36,60 @@ EXAMPLES
 
         $ gcloud services api-keys create --display-name="test name" \
             --allowed-ips=2620:15c:2c4:203:2776:1f90:6b3b:217,104.133.8.78 \
-            --api-target=service=bar.googleapis.com
+            --api-target=service=bar.googleapis.com \
+            --project=PROJECT_ID
 
     To create a key with annotations and allowed API targets:
 
         $ gcloud services api-keys create --annotations=foo=bar,abc=def \
-             --api-target=service=bar.googleapis.com
+             --api-target=service=bar.googleapis.com \
+             --project=PROJECT_ID
 
     To create a key with user-specified key ID and allowed API targets:
 
         $ gcloud services api-keys create --key-id="my-key-id" \
-            --api-target=service=bar.googleapis.com
+            --api-target=service=bar.googleapis.com \
+            --project=PROJECT_ID
 
     To create a key with allowed referrers restriction and allowed API targets:
 
         $ gcloud services api-keys create \
-            --allowed-referrers="https://www.example.com/*,http://sub.exampl\
-        e.com/*" --api-target=service=bar.googleapis.com
+            --allowed-referrers="https://www.example.com/*,http://sub.example.com/*" --api-target=service=bar.googleapis.com \
+            --project=PROJECT_ID
 
     To create a key with allowed IOS app bundle IDs and allowed API targets:
 
         $ gcloud services api-keys create --allowed-bundle-ids=my.app \
-            --api-target=service=bar.googleapis.com
+            --api-target=service=bar.googleapis.com \
+            --project=PROJECT_ID
 
     To create a key with allowed Android application and allowed API targets:
 
         $ gcloud services api-keys create \
-            --allowed-application=sha1_fingerprint=DA:39:A3:EE:5E:6B:4B:0D:3\
-        2:55:BF:EF:95:60:18:90:AF:D8:07:09,package_name=bar.foo \
-            --allowed-application=sha1_fingerprint=DA39A3EE5E6B4B0D3255BFEF9\
-        5601890AFD80709,package_name=foo.bar \
-            --api-target=service=bar.googleapis.com
+            --allowed-application=sha1_fingerprint=DA:39:A3:EE:5E:6B:4B:0D:32:55:BF:EF:95:60:18:90:AF:D8:07:09,package_name=bar.foo \
+            --allowed-application=sha1_fingerprint=DA39A3EE5E6B4B0D3255BFEF95601890AFD80709,package_name=foo.bar \
+            --api-target=service=bar.googleapis.com \
+            --project=PROJECT_ID
 
     To create a key with allowed API targets (service name only):
 
         $ gcloud services api-keys create \
             --api-target=service=bar.googleapis.com \
-            --api-target=service=foo.googleapis.com
+            --api-target=service=foo.googleapis.com \
+            --project=PROJECT_ID
 
     To create a key with service account and allowed API targets:
 
         $ gcloud services api-keys create \
             --service-account=my-service-account \
-            --api-target=service=bar.googleapis.com
+            --api-target=service=bar.googleapis.com \
+            --project=PROJECT_ID
 
     To create a key with allowed API targets (service and methods are
     specified):
 
-        $ gcloud services api-keys create --flags-file=my-flags.yaml
+        $ gcloud services api-keys create --flags-file=my-flags.yaml \
+            --project=PROJECT_ID
 
     The content of 'my-flags.yaml' is as follows:
 
@@ -156,20 +164,9 @@ NOTES
         $ gcloud beta services api-keys create
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud services api-keys create \
-    --allowed-referrers="https://www.example.com/*,http://sub.example.com/*" \
-    --api-target=service=bar.googleapis.com
-
-gcloud services api-keys create \
-    --allowed-application=sha1_fingerprint=DA:39:A3:EE:5E:6B:4B:0D:32:55:BF:EF:95:60:18:90:AF:D8:07:09,package_name=bar.foo \
-    --allowed-application=sha1_fingerprint=DA39A3EE5E6B4B0D3255BFEF95601890AFD80709,package_name=foo.bar \
-    --api-target=service=bar.googleapis.com
-```
-
 ### gcloud services api-keys delete
+
+Adapted (not in the official docs): in this help text, the `delete` example adds `--project=PROJECT_ID` as the target project and the existing resources with placeholders (`KEY_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -186,9 +183,11 @@ EXAMPLES
     Delete an API Key :
 
         $ gcloud services api-keys delete \
-            projects/myproject/locations/global/keys/1234
+            projects/PROJECT_ID/locations/global/keys/KEY_ID
 
-        $ gcloud services api-keys delete 1234
+        $ gcloud services api-keys delete KEY_ID \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
 POSITIONAL ARGUMENTS
      Key resource - The name of the key to delete. The arguments in this group
@@ -253,6 +252,8 @@ NOTES
 
 ### gcloud services api-keys describe
 
+Adapted (not in the official docs): in this help text, the `describe` example adds `--project=PROJECT_ID` as the target project and the existing resources with placeholders (`KEY_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires with the short ID, and separates the two alternatives of the first example (the help writes `OR` after the first command) into two commands, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud services api-keys describe - describe an API key's metadata
@@ -267,17 +268,21 @@ DESCRIPTION
 EXAMPLES
     To describe an API key using Key:
 
-        $ gcloud services api-keys describe 1234 OR
+        $ gcloud services api-keys describe KEY_ID \
+            --project=PROJECT_ID \
+            --location=LOCATION
+
         $ gcloud services api-keys describe \
-            projects/myproject/locations/global/keys/1234
+            projects/PROJECT_ID/locations/global/keys/KEY_ID
 
     To describe an API key with key and project:
 
-        $ gcloud services api-keys describe 1234 --project=myproject
+        $ gcloud services api-keys describe KEY_ID --project=PROJECT_ID \
+            --location=LOCATION
 
     To describe an API key with key, project, and location:
 
-        $ gcloud services api-keys describe 1234 --project=myproject \
+        $ gcloud services api-keys describe KEY_ID --project=PROJECT_ID \
           --location=global
 
 POSITIONAL ARGUMENTS
@@ -330,6 +335,8 @@ NOTES
 
 ### gcloud services api-keys get-key-string
 
+Adapted (not in the official docs): in this help text, the `get-key-string` example adds `--location=LOCATION`, which the SYNOPSIS requires with the short ID (the project is left as the help gives it) (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud services api-keys get-key-string - get the key string of an API key
@@ -344,7 +351,8 @@ DESCRIPTION
 EXAMPLES
     To get the key string of API key 1234, run:
 
-        $ gcloud services api-keys get-key-string 1234
+        $ gcloud services api-keys get-key-string 1234 \
+            --location=LOCATION
 
     To get the key string of API key 1234 in project myproject using the fully
     qualified API key name, run:
@@ -515,6 +523,8 @@ NOTES
 
 ### gcloud services api-keys undelete
 
+Adapted (not in the official docs): in this help text, the `undelete` example adds `--project=PROJECT_ID` as the target project and the existing resources with placeholders (`KEY_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires, also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud services api-keys undelete - undelete an API key
@@ -532,19 +542,22 @@ DESCRIPTION
 EXAMPLES
     UnDelete an API Key (Key or key-string should be specified):
 
-    To undelete with key 1234, run:
+    To undelete with key KEY_ID, run:
 
-        $ gcloud services api-keys undelete 1234
+        $ gcloud services api-keys undelete KEY_ID \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
-    To undelete with 1234 in project myproject using the fully qualified API
+    To undelete with KEY_ID in project PROJECT_ID using the fully qualified API
     key name, run:
 
         $ gcloud services api-keys undelete \
-          projects/myproject/locations/global/keys/1234
+          projects/PROJECT_ID/locations/global/keys/KEY_ID
 
     To undelete using a Key-string, run:
 
-        $ gcloud services api-keys undelete --key-string='my-key-string'
+        $ gcloud services api-keys undelete --key-string='my-key-string' \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Exactly one of these must be specified:
@@ -604,6 +617,8 @@ NOTES
 
 ### gcloud services api-keys update
 
+Adapted (not in the official docs): in this help text, the `update` example names the existing resources with placeholders (`PROJECT_ID`, `KEY_ID`) in the full resource name, with no `--project`; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud services api-keys update - update an API key's metadata
@@ -626,49 +641,46 @@ EXAMPLES
     To update display name and set allowed ips as server key restrictions:
 
         $ gcloud services api-keys update \
-            projects/myproject/locations/global/keys/my-key-id \
+            projects/PROJECT_ID/locations/global/keys/KEY_ID \
             --display-name="test name" \
             --allowed-ips=2620:15c:2c4:203:2776:1f90:6b3b:217,104.133.8.78
 
     To update annotations:
 
         $ gcloud services api-keys update \
-            projects/myproject/locations/global/keys/my-key-id \
+            projects/PROJECT_ID/locations/global/keys/KEY_ID \
             --annotations=foo=bar,abc=def
 
     To update key's allowed referrers restriction:
 
         $ gcloud services api-keys update \
-            projects/myproject/locations/global/keys/my-key-id \
-            --allowed-referrers="https://www.example.com/*,http://sub.exampl\
-        e.com/*"
+            projects/PROJECT_ID/locations/global/keys/KEY_ID \
+            --allowed-referrers="https://www.example.com/*,http://sub.example.com/*"
 
     To update key's allowed ios app bundle ids:
 
         $ gcloud services api-keys update \
-            projects/myproject/locations/global/keys/my-key-id \
+            projects/PROJECT_ID/locations/global/keys/KEY_ID \
             --allowed-bundle-ids=my.app
 
     To update key's allowed android application:
 
         $ gcloud services api-keys update \
-            projects/myproject/locations/global/keys/my-key-id \
-            --allowed-application=sha1_fingerprint=DA:39:A3:EE:5E:6B:4B:0D:3\
-        2:55:BF:EF:95:60:18:90:AF:D8:07:09,package_name=bar1 \
-            --allowed-application=sha1_fingerprint=DA39A3EE5E6B4B0D3255BFEF9\
-        5601890AFD80709,package_name=bar2
+            projects/PROJECT_ID/locations/global/keys/KEY_ID \
+            --allowed-application=sha1_fingerprint=DA:39:A3:EE:5E:6B:4B:0D:32:55:BF:EF:95:60:18:90:AF:D8:07:09,package_name=bar1 \
+            --allowed-application=sha1_fingerprint=DA39A3EE5E6B4B0D3255BFEF95601890AFD80709,package_name=bar2
 
     To update keys' allowed api target with multiple services:
 
         $ gcloud services api-keys update \
-            projects/myproject/locations/global/keys/my-key-id \
+            projects/PROJECT_ID/locations/global/keys/KEY_ID \
             --api-target=service=bar.googleapis.com \
             --api-target=service=foo.googleapis.com
 
     To update keys' allowed api target with service and method:
 
         $ gcloud services api-keys update \
-            projects/myproject/locations/global/keys/my-key-id \
+            projects/PROJECT_ID/locations/global/keys/KEY_ID \
             --flags-file=my-flags.yaml
 
         The content of 'my-flags.yaml' is as follows:
@@ -684,7 +696,7 @@ EXAMPLES
     To append allowed referrers and api targets to an existing key:
 
         $ gcloud services api-keys update \
-            projects/myproject/locations/global/keys/my-key-id --append \
+            projects/PROJECT_ID/locations/global/keys/KEY_ID --append \
             --allowed-referrers="https://www.example.com/*" \
             --api-target=service=foo.googleapis.com
 
@@ -791,17 +803,6 @@ NOTES
         $ gcloud alpha services api-keys update
 
         $ gcloud beta services api-keys update
-```
-
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud services api-keys update projects/myproject/locations/global/keys/my-key-id \
-    --allowed-referrers="https://www.example.com/*,http://sub.example.com/*"
-
-gcloud services api-keys update projects/myproject/locations/global/keys/my-key-id \
-    --allowed-application=sha1_fingerprint=DA:39:A3:EE:5E:6B:4B:0D:32:55:BF:EF:95:60:18:90:AF:D8:07:09,package_name=bar1 \
-    --allowed-application=sha1_fingerprint=DA39A3EE5E6B4B0D3255BFEF95601890AFD80709,package_name=bar2
 ```
 
 ### gcloud beta services api-keys create
@@ -1015,11 +1016,62 @@ SYNOPSIS
           | --allowed-referrers=[ALLOWED_REFERRERS,...]] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud services api-keys create` | `--annotations=[KEY=VALUE,...]` | FLAGS | Annotations are key resource. |
+| `gcloud services api-keys create` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud services api-keys create` | `--display-name=DISPLAY_NAME` | FLAGS | Display name of the key to create. |
+| `gcloud services api-keys create` | `--key-id=KEY_ID` | FLAGS | User-specified ID of the key to create. |
+| `gcloud services api-keys create` | `--service-account=SERVICE_ACCOUNT` | FLAGS | The email of the service account the key is bound to. |
+| `gcloud services api-keys create` | `--api-target=service=SERVICE[,methods=METHOD:...],[...]` | FLAGS | Repeatable. |
+| `gcloud services api-keys create` | `--allowed-application=[sha1_fingerprint=SHA1_FINGERPRINT,package_name=PACKAGE_NAME,...]` | FLAGS | Repeatable. |
+| `gcloud services api-keys create` | `--allowed-bundle-ids=[ALLOWED_BUNDLE_IDS,...]` | FLAGS | iOS app's bundle ids that are allowed to use the key. |
+| `gcloud services api-keys create` | `--allowed-ips=[ALLOWED_IPS,...]` | FLAGS | A list of the caller IP addresses that are allowed to make API calls with this key. |
+| `gcloud services api-keys create` | `--allowed-referrers=[ALLOWED_REFERRERS,...]` | FLAGS | A list of regular expressions for the referrer URLs that are allowed to make API calls with this key. |
+| `gcloud services api-keys delete` | `KEY` | POSITIONAL ARGUMENTS | ID of the key or fully qualified identifier for the key. |
+| `gcloud services api-keys delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the key. |
+| `gcloud services api-keys delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud services api-keys delete` | `--[no-]check-existing-usage` | FLAGS | If true, existing usage will be checked before the key is deleted. |
+| `gcloud services api-keys describe` | `KEY` | POSITIONAL ARGUMENTS | ID of the key or fully qualified identifier for the key. |
+| `gcloud services api-keys describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the key. |
+| `gcloud services api-keys get-key-string` | `KEY` | POSITIONAL ARGUMENTS | ID of the key or fully qualified identifier for the key. |
+| `gcloud services api-keys get-key-string` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the key. |
+| `gcloud services api-keys list` | `--show-deleted` | FLAGS | Show soft-deleted keys by specifying this flag. |
+| `gcloud services api-keys list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud services api-keys list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud services api-keys list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud services api-keys list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud services api-keys list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud services api-keys lookup` | `KEY_STRING` | POSITIONAL ARGUMENTS | Key string of the key |
+| `gcloud services api-keys undelete` | `KEY` | POSITIONAL ARGUMENTS | ID of the key or fully qualified identifier for the key. |
+| `gcloud services api-keys undelete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the key. |
+| `gcloud services api-keys undelete` | `--key-string=KEY_STRING` | POSITIONAL ARGUMENTS | Key String of the key. |
+| `gcloud services api-keys undelete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud services api-keys update` | `KEY` | POSITIONAL ARGUMENTS | ID of the key or fully qualified identifier for the key. |
+| `gcloud services api-keys update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the key. |
+| `gcloud services api-keys update` | `--append` | FLAGS | If specified, merge the new restrictions with the current restrictions of the key instead of replacing them. |
+| `gcloud services api-keys update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud services api-keys update` | `--[no-]check-existing-usage` | FLAGS | If true, existing usage will be checked before the key is updated. |
+| `gcloud services api-keys update` | `--display-name=DISPLAY_NAME` | FLAGS | Display name of the key to update. |
+| `gcloud services api-keys update` | `--annotations=[KEY=VALUE,...]` | FLAGS | Annotations are key resource. |
+| `gcloud services api-keys update` | `--clear-annotations` | FLAGS | If set, clear all annotations on the key. |
+| `gcloud services api-keys update` | `--api-target=service=SERVICE[,methods=METHOD:...],[...]` | FLAGS | Repeatable. |
+| `gcloud services api-keys update` | `--allowed-application=[sha1_fingerprint=SHA1_FINGERPRINT,package_name=PACKAGE_NAME,...]` | FLAGS | Repeatable. |
+| `gcloud services api-keys update` | `--allowed-bundle-ids=[ALLOWED_BUNDLE_IDS,...]` | FLAGS | iOS app's bundle ids that are allowed to use the key. |
+| `gcloud services api-keys update` | `--allowed-ips=[ALLOWED_IPS,...]` | FLAGS | A list of the caller IP addresses that are allowed to make API calls with this key. |
+| `gcloud services api-keys update` | `--allowed-referrers=[ALLOWED_REFERRERS,...]` | FLAGS | A list of regular expressions for the referrer URLs that are allowed to make API calls with this key. |
+
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `undelete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID` (the `update` example names the project only inside the full resource names of its arguments, so `PROJECT_ID` replaces the project in each of those names, `projects/PROJECT_ID/...`, instead). Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`KEY_ID`), also in their descriptions. Examples that omit the `--location` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (resource IDs are written as placeholders only where the Adapted line of the example says so; otherwise they are kept as the help gives them), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it. Those that omit the `--location` that the SYNOPSIS requires with the short ID (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`.
+- Corrected from the official docs (read-only examples): read-only examples that name the resource by a short ID omit `--location`, which the SYNOPSIS requires with it (gcloud 593.0.0 otherwise fails with "Error parsing [...]"); the examples here add `--location=LOCATION` and leave the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/services/api-keys (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

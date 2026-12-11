@@ -6,15 +6,17 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/serviceusage
 
 ## Signature / Usage
 
-Predefined roles of `serviceusage` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+For each permission of `serviceusage`, the roles that contain it (continued index). Role IDs, descriptions and included permissions are on [serviceusage-1.md](./serviceusage-1.md). The permissions table covers only the permissions the official page lists for this service (the `serviceusage.*` namespace). Roles can also include permissions of other services (for example `apikeys.keys.create` in `roles/serviceusage.apiKeysAdmin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Example: inspect a role that contains these permissions
 
-Generated example (not in the official docs) describing the first predefined role listed in the table below:
+Generated example (not in the official docs) describing `roles/serviceusage.serviceUsageAdmin`, the first role of this service listed in the table below; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud iam roles describe roles/apigateway.admin
+gcloud iam roles describe roles/serviceusage.serviceUsageAdmin
 ```
+
+## Options / Props
 
 ### Permissions and the roles that contain them (continued)
 

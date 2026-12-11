@@ -13,62 +13,63 @@ Message types referenced by the methods listed under `references/rest/agentregis
 ### `A2ASkill`
 
 - Represents the skills of an Agent.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `Agent`
 
 - Represents an Agent. "A2A" below refers to the Agent-to-Agent protocol.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `AgentSpec`
 
 - The spec of the agent.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `AiApplication`
 
 - Represents an AI Application.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `Annotations`
 
 - Annotations describing the characteristics and behavior of a tool or operation.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `ApplicationProperties`
 
 - Additional system properties of an Application.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `ArchiveUploadSource`
 
 - Direct write-only raw archive payload upload.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `Attributes`
 
 - Consumer provided attributes.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `AuthProviderBinding`
 
 - The AuthProvider of the Binding.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `Binding`
 
 - Represents a user-defined Binding.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `CancelOperationRequest`
 
 - The request message for Operations.CancelOperation.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `Card`
 
 - Full Agent Card payload, often obtained from the A2A Agent Card.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `Channel`
 
@@ -98,17 +99,18 @@ Message types referenced by the methods listed under `references/rest/agentregis
 ### `Empty`
 
 - A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); }
-- Version: v1
+- Version: v1 (same fields in v1alpha)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `Endpoint`
 
 - Represents an Endpoint.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `EndpointSpec`
 
 - The spec of the endpoint.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `Environment`
 
@@ -123,42 +125,42 @@ Message types referenced by the methods listed under `references/rest/agentregis
 ### `Expr`
 
 - Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `ExtendedMetadata`
 
 - Additional metadata for a Service or Workload.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `FetchAvailableBindingsResponse`
 
 - Message for response to fetching available Bindings.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `File`
 
 - File location of the finding.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `Finding`
 
 - Represents a security Finding.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `Frontmatter`
 
 - Structured metadata attributes extracted from the package's local SKILL.md frontmatter.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `GcsSource`
 
 - Specifications for Cloud Storage objects.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `GoogleIamV1AuditConfig`
 
 - Specifies the audit configuration for a service. The configuration determines which permission types are logged, and what identities, if any, are exempted from logging. An AuditConfig must have one or more AuditLogConfigs. If there are AuditConfigs for both `allServices` and a specific service, the union of the two AuditConfigs is used for that service: the log_types specified in each AuditConfig are enabled, and the exempted_members in each AuditLogConfig are exempted. The `Policy` example of this description is shown below with the REST JSON field names. For sampleservice, this policy enables DATA_READ, DATA_WRITE and ADMIN_READ logging. It also exempts `jose@example.com` from DATA_READ logging, and `aliya@example.com` from DATA_WRITE logging.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 Adapted (not in the official docs): the `Policy` example of the Discovery `AuditConfig` description, with the proto field names `audit_configs`, `audit_log_configs`, `log_type` and `exempted_members` written as the REST JSON names `auditConfigs`, `auditLogConfigs`, `logType` and `exemptedMembers` (see Notes).
 
@@ -203,19 +205,19 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 ### `GoogleIamV1AuditLogConfig`
 
 - Provides the configuration for logging a type of permissions. Example (two `AuditLogConfig` values, the elements of `auditLogConfigs` in an `AuditConfig`, with REST JSON field names; example corrected, see Notes): `{ "logType": "DATA_READ", "exemptedMembers": [ "user:jose@example.com" ] }` and `{ "logType": "DATA_WRITE" }`. This enables 'DATA_READ' and 'DATA_WRITE' logging, while exempting jose@example.com from DATA_READ logging.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `GoogleIamV1Binding`
 
 - Associates `members`, or principals, with a `role`.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `GoogleIamV1Policy`
 
 - An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the IAM documentation (https://cloud.google.com/iam/help/conditions/resource-policies). The JSON and YAML examples of this description are shown below. For a description of IAM and its features, see the IAM documentation (https://cloud.google.com/iam/docs/).
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
-Adapted (not in the official docs): the JSON example of the Discovery `Policy` description, quoted as a JSON block; only the trailing comma after the `condition.expression` value is removed, so that the block is valid JSON (see Notes).
+Adapted (not in the official docs): the JSON example of the Discovery `Policy` description, quoted as a JSON block; only the trailing comma after the `condition.expression` value is removed, so that the block is valid JSON, and the `domain:google.com` member is written as `domain:example.com` (see Notes).
 
 ```json
 {
@@ -225,7 +227,7 @@ Adapted (not in the official docs): the JSON example of the Discovery `Policy` d
       "members": [
         "user:mike@example.com",
         "group:admins@example.com",
-        "domain:google.com",
+        "domain:example.com",
         "serviceAccount:my-project-id@appspot.gserviceaccount.com"
       ]
     },
@@ -246,14 +248,14 @@ Adapted (not in the official docs): the JSON example of the Discovery `Policy` d
 }
 ```
 
-YAML example from the description (line breaks and indentation restored from the source proto; see Notes):
+Adapted (not in the official docs): the YAML example of the description, with line breaks and indentation restored from the source proto and the `domain:google.com` member written as `domain:example.com` (see Notes).
 
 ```yaml
 bindings:
 - members:
   - user:mike@example.com
   - group:admins@example.com
-  - domain:google.com
+  - domain:example.com
   - serviceAccount:my-project-id@appspot.gserviceaccount.com
   role: roles/resourcemanager.organizationAdmin
 - members:
@@ -270,211 +272,211 @@ version: 3
 ### `GoogleIamV1SetIamPolicyRequest`
 
 - Request message for `SetIamPolicy` method.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `GoogleIamV1TestIamPermissionsRequest`
 
 - Request message for `TestIamPermissions` method.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `GoogleIamV1TestIamPermissionsResponse`
 
 - Response message for `TestIamPermissions` method.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `Interface`
 
 - Represents the connection details for an Agent or MCP Server.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `ListAgentsResponse`
 
 - Message for response to listing Agents
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `ListAiApplicationAgentsResponse`
 
 - Message for response to listing Agents under an AI Application.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `ListAiApplicationEndpointsResponse`
 
 - Message for response to listing Endpoints under an AI Application.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `ListAiApplicationMcpServersResponse`
 
 - Message for response to listing McpServers under an AI Application.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `ListAiApplicationsResponse`
 
 - Message for response to listing AiApplications.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `ListBindingsResponse`
 
 - Message for response to listing Bindings
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `ListEndpointsResponse`
 
 - Message for response to listing Endpoints
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `ListFindingsResponse`
 
 - Message for response to listing Findings.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `ListLocationsResponse`
 
 - The response message for Locations.ListLocations.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `ListMcpServersResponse`
 
 - Message for response to listing McpServers
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `ListOperationsResponse`
 
 - The response message for Operations.ListOperations.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `ListPublishersResponse`
 
 - Response listing Publishers.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `ListServicesResponse`
 
 - Message for response to listing Services
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `ListSkillRevisionsResponse`
 
 - Response listing Revisions.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `ListSkillsResponse`
 
 - Response structure listing logical Skills.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `Location`
 
 - A resource that represents a Google Cloud location.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `McpServer`
 
 - Represents an MCP (Model Context Protocol) Server.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `McpServerSpec`
 
 - The spec of the MCP Server.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `Operation`
 
 - This resource represents a long-running operation that is the result of a network API call.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `OperationMetadata`
 
 - Represents the metadata of the long-running operation.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `Protocol`
 
 - Represents the protocol of an Agent.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `Publisher`
 
 - Represents a verified Publisher of Skills. Prepopulated publishers include `publishers/cloud.google.com` and `publishers/workspace.google.com`.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `ScanResult`
 
 - Scan result of the skill revision.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `ScanningConfig`
 
 - Configuration for scanning of the skill.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `SearchAgentsRequest`
 
 - Message for searching Agents
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `SearchAgentsResponse`
 
 - Message for response to searching Agents
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `SearchMcpServersRequest`
 
 - Message for searching MCP Servers
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `SearchMcpServersResponse`
 
 - Message for response to searching MCP Servers
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `SearchSkillsRequest`
 
 - Requesting a deep search of Skills.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `SearchSkillsResponse`
 
 - Response listing searched Skills.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `Service`
 
 - Represents a user-defined Service.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `Skill`
 
 - Represents an Executable Agent Skill or a Composite Tool Suite (Bundle). Sibling resource with Agent and McpServer under agentregistry.googleapis.com.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `SkillRevision`
 
 - Represents an immutable, versioned snapshot of a Skill package.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `Source`
 
 - The source of the Binding.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `Status`
 
 - The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by gRPC (https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the API Design Guide (https://cloud.google.com/apis/design/errors).
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `Target`
 
 - The target of the Binding.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### `Tool`
 
 - Represents a single tool provided by an MCP Server.
-- Version: v1
+- Version: v1 (same fields in v1alpha)
 
 ### Shape of `A2ASkill`
 
-Generated from the Discovery schema (not in the official docs); values show each field type:
+Generated from the Discovery schema (not in the official docs); values show each field type, and the JSON shows the shape only (not a request to send as is):
 
 ```json
 {
@@ -488,7 +490,7 @@ Generated from the Discovery schema (not in the official docs); values show each
 
 ### Example `A2ASkill` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED`. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
 
 ```json
 {
@@ -911,7 +913,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `displayName` | string | The friendly name for this location, typically a nearby city name. For example, "Tokyo". |
 | `labels` | `map<string, string>` | Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} |
 | `locationId` | string | The canonical id for this location. For example: `"us-east1"`. |
-| `metadata` | `map<string, any>` | Service-specific metadata. For example the available capacity at the given location. |
+| `metadata` | `map<string, any>` | Service-specific metadata. For example the available capacity at the given location. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 | `name` | string | Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` |
 
 ### `McpServer` fields
@@ -941,9 +943,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `done` | boolean | If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. |
 | `error` | Status | The error result of the operation in case of failure or cancellation. |
-| `metadata` | `map<string, any>` | Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. |
+| `metadata` | `map<string, any>` | Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 | `name` | string | The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. |
-| `response` | `map<string, any>` | The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. |
+| `response` | `map<string, any>` | The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 
 ### `OperationMetadata` fields
 
@@ -996,7 +998,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `pageSize` | integer (int32) | Optional. The maximum number of search results to return per page. The page size is capped at `100`, even if a larger value is specified. A negative value will result in an `INVALID_ARGUMENT` error. If unspecified or set to `0`, a default value of `20` will be used. The server may return fewer results than requested. |
-| `pageToken` | string | Optional. If present, retrieve the next batch of results from the preceding call to this method. `page_token` must be the value of `next_page_token` from the previous response. The values of all other method parameters, must be identical to those in the previous call. |
+| `pageToken` | string | Optional. If present, retrieve the next batch of results from the preceding call to this method. `page_token` must be the value of `next_page_token` from the previous response. The values of all other method parameters, must be identical to those in the previous call. In REST JSON, `page_token` in the description is this `pageToken` field; set it to the `nextPageToken` of the previous response. |
 | `searchString` | string | Optional. Search criteria used to select the Agents to return. If no search criteria is specified then all accessible Agents will be returned. Search expressions can be used to restrict results based upon searchable fields, where the operators can be used along with the suffix wildcard symbol `*`. See instructions (https://docs.cloud.google.com/agent-registry/search-agents-and-tools) for more details. Allowed operators: `=`, `:`, `NOT`, `AND`, `OR`, and `()`. Searchable fields: \| Field \| `=` \| `:` \| `*` \| Keyword Search \| \|--------------------\|-----\|-----\|-----\|----------------\| \| agentId \| Yes \| Yes \| Yes \| Included \| \| name \| No \| Yes \| Yes \| Included \| \| displayName \| No \| Yes \| Yes \| Included \| \| description \| No \| Yes \| No \| Included \| \| skills \| No \| Yes \| No \| Included \| \| skills.id \| No \| Yes \| No \| Included \| \| skills.name \| No \| Yes \| No \| Included \| \| skills.description \| No \| Yes \| No \| Included \| \| skills.tags \| No \| Yes \| No \| Included \| \| skills.examples \| No \| Yes \| No \| Included \| Examples: \* `agentId="urn:agent:projects-123:projects:123:locations:us-central1:aiplatform:reasoningEngines:1234"` to find the agent with the specified agent ID. \* `name:important` to find agents whose name contains `important` as a word. \* `displayName:works*` to find agents whose display name contains words that start with `works`. \* `skills.tags:test` to find agents whose skills tags contain `test`. \* `planner OR booking` to find agents whose metadata contains the words `planner` or `booking`. |
 
 ### `SearchAgentsResponse` fields
@@ -1011,7 +1013,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `pageSize` | integer (int32) | Optional. The maximum number of search results to return per page. The page size is capped at `100`, even if a larger value is specified. A negative value will result in an `INVALID_ARGUMENT` error. If unspecified or set to `0`, a default value of `20` will be used. The server may return fewer results than requested. |
-| `pageToken` | string | Optional. If present, retrieve the next batch of results from the preceding call to this method. `page_token` must be the value of `next_page_token` from the previous response. The values of all other method parameters, must be identical to those in the previous call. |
+| `pageToken` | string | Optional. If present, retrieve the next batch of results from the preceding call to this method. `page_token` must be the value of `next_page_token` from the previous response. The values of all other method parameters, must be identical to those in the previous call. In REST JSON, `page_token` in the description is this `pageToken` field; set it to the `nextPageToken` of the previous response. |
 | `searchString` | string | Optional. Search criteria used to select the MCP Servers to return. If no search criteria is specified then all accessible MCP Servers will be returned. Search expressions can be used to restrict results based upon searchable fields, where the operators can be used along with the suffix wildcard symbol `*`. See instructions (https://docs.cloud.google.com/agent-registry/search-agents-and-tools) for more details. Allowed operators: `=`, `:`, `NOT`, `AND`, `OR`, and `()`. Searchable fields: \| Field \| `=` \| `:` \| `*` \| Keyword Search \| \|--------------------\|-----\|-----\|-----\|----------------\| \| mcpServerId \| Yes \| Yes \| Yes \| Included \| \| name \| No \| Yes \| Yes \| Included \| \| displayName \| No \| Yes \| Yes \| Included \| Examples: \* `mcpServerId="urn:mcp:projects-123:projects:123:locations:us-central1:agentregistry:services:service-id"` to find the MCP Server with the specified MCP Server ID. \* `name:important` to find MCP Servers whose name contains `important` as a word. \* `displayName:works*` to find MCP Servers whose display name contains words that start with `works`. \* `planner OR booking` to find MCP Servers whose metadata contains the words `planner` or `booking`. \* `mcpServerId:service-id AND (displayName:planner OR displayName:booking)` to find MCP Servers whose MCP Server ID contains `service-id` and whose display name contains `planner` or `booking`. |
 
 ### `SearchMcpServersResponse` fields
@@ -1099,7 +1101,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `code` | integer (int32) | The status code, which should be an enum value of google.rpc.Code. |
-| `details` | `array<map<string, any>>` | A list of messages that carry the error details. There is a common set of message types for APIs to use. |
+| `details` | `array<map<string, any>>` | A list of messages that carry the error details. There is a common set of message types for APIs to use. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 | `message` | string | A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. |
 
 ### `Target` fields
@@ -1119,11 +1121,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1alpha of `agentregistry` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/agentregistry.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261029) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/agentregistry.v1.json, v1alpha (revision 20261029) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/agentregistry.v1alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1alpha of `agentregistry` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/agentregistry.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261029) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/agentregistry.v1.json, v1alpha (revision 20261029) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/agentregistry.v1alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Adapted from the Discovery document: the JSON and YAML examples of the `Policy` description grant `roles/resourcemanager.organizationAdmin` to `domain:google.com`, a real domain; this page writes that member as `domain:example.com`, a domain reserved for examples (RFC 2606). The examples show the policy format only: do not apply them as they are, and grant each principal only the narrowest role it needs on the target resource.
 - Adapted from the Discovery document: the `AuditConfig` description embeds an "Example Policy with multiple AuditConfigs" in one line with the proto field names (`audit_configs`, `audit_log_configs`, `log_type`, `exempted_members`); this page shows it as a JSON block of a `Policy` with the REST JSON (camelCase) field names; the values are unchanged.
 - Corrected from the Discovery document: the JSON example in the `Policy` description (the `google.iam.v1` text shared by the IAM methods) has a trailing comma after the `condition.expression` value (`"expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } }`), which is not valid JSON; the same comma is in the proto comment. This page shows the example as a JSON block without that comma. The Discovery text of the YAML example has lost its line breaks and indentation, so the YAML block is taken from the proto comment (`google/iam/v1/policy.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/iam/v1/policy.proto, commit `5ce0245`, retrieved 2026-11-21).
-- Corrected from the Discovery document: the `AuditLogConfig` description gives the example `{ "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" } ] }`, which is the `auditLogConfigs` array of the parent `AuditConfig` written with proto field names, not an `AuditLogConfig` value; the table shows the two array elements as `AuditLogConfig` values with the REST JSON (camelCase) field names `logType` and `exemptedMembers` (a whole `AuditConfig` with the same values in REST JSON: `{ "service": "allServices", "auditLogConfigs": [ { "logType": "DATA_READ", "exemptedMembers": [ "user:jose@example.com" ] }, { "logType": "DATA_WRITE" } ] }`).
+- Corrected from the Discovery document: the `AuditLogConfig` description gives the example `{ "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" } ] }`, which is the `auditLogConfigs` array of the parent `AuditConfig` written with proto field names, not an `AuditLogConfig` value; the `AuditLogConfig` example above shows the two array elements as `AuditLogConfig` values with the REST JSON (camelCase) field names `logType` and `exemptedMembers` (a whole `AuditConfig` with the same values in REST JSON: `{ "service": "allServices", "auditLogConfigs": [ { "logType": "DATA_READ", "exemptedMembers": [ "user:jose@example.com" ] }, { "logType": "DATA_WRITE" } ] }`).
 - Corrected from the Discovery document: the `TestIamPermissionsResponse.permissions` description reads "A subset of `TestPermissionsRequest.permissions` that the caller is allowed."; the same text is in the `google.iam.v1` proto, where the request message of `TestIamPermissions` is `TestIamPermissionsRequest` (`google/iam/v1/iam_policy.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/iam/v1/iam_policy.proto, commit `5ce0245`, retrieved 2026-11-21).
+- A field marked `google.protobuf.Any` is `map<string, any>` in the Discovery document, whose definition says "Contains field @type with type URL". The protobuf JSON mapping (https://protobuf.dev/programming-guides/json/) writes it as an object with `@type` and the fields of the embedded message; a message with a special JSON form (such as `Duration`) goes in a `value` field next to `@type`.
+- A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
 - Deprecated: `Criticality.level` (v1alpha) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Please refer to type instead."
 - Deprecated: `Criticality.missionCritical` (v1alpha) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Please refer to type instead."
 - Deprecated: `Environment.environment` (v1alpha) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Please refer to type instead."

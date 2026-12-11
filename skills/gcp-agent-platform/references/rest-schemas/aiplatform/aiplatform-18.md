@@ -8,6 +8,82 @@ source: https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1
 
 Message types referenced by the methods listed under `references/rest/aiplatform/`.
 
+### `GoogleCloudAiplatformV1beta1GeminiPreferenceExample`
+
+- Input example for preference optimization.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1GeminiPreferenceExampleCompletion`
+
+- Completion and its preference score.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1GeminiRequestReadConfig`
+
+- Configuration for how to read Gemini requests from a multimodal dataset.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1GeminiTemplateConfig`
+
+- Template configuration to create Gemini examples from a multimodal dataset.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1GenAiAdvancedFeaturesConfig`
+
+- Configuration for GenAiAdvancedFeatures.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1GenAiAdvancedFeaturesConfigRagConfig`
+
+- Configuration for Retrieval Augmented Generation feature.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1GenerateAccessTokenRequest`
+
+- Request message for NotebookInternalService.GenerateAccessToken.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1GenerateAccessTokenResponse`
+
+- Response message for NotebookInternalService.GenerateToken.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1GenerateContentRequest`
+
+- Request message for \[PredictionService.GenerateContent\].
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1GenerateContentRequestOutputConfig`
+
+- Configuration for persisting output assets to external storage.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1GenerateContentResponse`
+
+- Response message for \[PredictionService.GenerateContent\].
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1GenerateContentResponsePromptFeedback`
+
+- Content filter results for a prompt sent in the request. Note: This is sent only in the first stream chunk and only if no candidates were generated due to content violations.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1GenerateContentResponseUsageMetadata`
+
+- Usage metadata about the content generation request and response. This message provides a detailed breakdown of token usage and other relevant metrics.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1GenerateFetchAccessTokenRequest`
+
+- Request message for FeatureOnlineStoreService.GenerateFetchAccessToken.
+- Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
+
+### `GoogleCloudAiplatformV1beta1GenerateFetchAccessTokenResponse`
+
+- Response message for FeatureOnlineStoreService.GenerateFetchAccessToken.
+- Version: v1beta1
+
 ### `GoogleCloudAiplatformV1beta1GenerateInstanceRubricsRequest`
 
 - Request message for EvaluationService.GenerateInstanceRubrics.
@@ -167,11 +243,13 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Grounding with Google Maps Places data (e.g. QueryPlaces). This is the default Google Maps grounding type when no other type is specified.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1GoogleMapsRouting`
 
 - Grounding with Google Maps Routing APIs (ComputeRoutes and SearchAlongRoute).
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1GoogleSearchRetrieval`
 
@@ -322,6 +400,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Response message for DatasetService.ImportData.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1ImportEvaluationSetRequest`
 
@@ -653,122 +732,148 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - Response message for DatasetService.ListDataItems.
 - Version: v1beta1
 
-### `GoogleCloudAiplatformV1beta1ListDataLabelingJobsResponse`
+### Shape of `GoogleCloudAiplatformV1beta1GeminiPreferenceExample`
 
-- Response message for JobService.ListDataLabelingJobs.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1ListDatasetVersionsResponse`
-
-- Response message for DatasetService.ListDatasetVersions.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1ListDatasetsResponse`
-
-- Response message for DatasetService.ListDatasets.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1ListDeploymentResourcePoolsResponse`
-
-- Response message for ListDeploymentResourcePools method.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1ListDetectorRevisionsResponse`
-
-- Response message for AgentAnomalyDetectionService.ListDetectorRevisions.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1ListDetectorsResponse`
-
-- Response message for AgentAnomalyDetectionService.ListDetectors.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1ListEndpointsResponse`
-
-- Response message for EndpointService.ListEndpoints.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1ListEntityTypesResponse`
-
-- Response message for FeaturestoreService.ListEntityTypes.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1ListEvaluationExperimentsResponse`
-
-- Response message for EvaluationManagementService.ListEvaluationExperiments.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1ListEvaluationItemsResponse`
-
-- Response message for EvaluationManagementService.ListEvaluationItems.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1ListEvaluationMetricsResponse`
-
-- Response message for EvaluationMetricService.ListEvaluationMetrics.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1ListEvaluationRunsResponse`
-
-- Response message for EvaluationManagementService.ListEvaluationRuns.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1ListEvaluationSetRevisionsResponse`
-
-- Response message for EvaluationManagementService.ListEvaluationSetRevisions.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1ListEvaluationSetsResponse`
-
-- Response message for EvaluationManagementService.ListEvaluationSets.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1ListEventsResponse`
-
-- Response message for SessionService.ListEvents.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1ListExampleStoresResponse`
-
-- Response message for ExampleStoreService.ListExampleStores.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1ListExecutionsResponse`
-
-- Response message for MetadataService.ListExecutions.
-- Version: v1beta1
-
-### Shape of `GoogleCloudAiplatformV1beta1GenerateInstanceRubricsRequest`
-
-Generated from the Discovery schema (not in the official docs); values show each field type:
+Generated from the Discovery schema (not in the official docs); values show each field type, and the JSON shows the shape only (not a request to send as is):
 
 ```json
 {
-  "agentConfig": "GoogleCloudAiplatformV1beta1EvaluationInstanceDeprecatedAgentConfig",
-  "contents": "array<GoogleCloudAiplatformV1beta1Content>",
-  "location": "string",
-  "metricResourceName": "string",
-  "predefinedRubricGenerationSpec": "GoogleCloudAiplatformV1beta1PredefinedMetricSpec",
-  "rubricGenerationSpec": "GoogleCloudAiplatformV1beta1RubricGenerationSpec"
+  "completions": "array<GoogleCloudAiplatformV1beta1GeminiPreferenceExampleCompletion>",
+  "contents": "array<GoogleCloudAiplatformV1beta1Content>"
 }
 ```
 
-### Example `GoogleCloudAiplatformV1beta1GenerateInstanceRubricsRequest` value
+### Example `GoogleCloudAiplatformV1beta1GeminiPreferenceExample` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED`. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
 
 ```json
 {
-  "agentConfig": {},
-  "contents": [],
-  "location": "",
-  "metricResourceName": "",
-  "predefinedRubricGenerationSpec": {},
-  "rubricGenerationSpec": {}
+  "completions": [],
+  "contents": []
 }
 ```
 
 ## Options / Props
+
+### `GoogleCloudAiplatformV1beta1GeminiPreferenceExample` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `completions` | `array<GoogleCloudAiplatformV1beta1GeminiPreferenceExampleCompletion>` | List of completions for a given prompt. |
+| `contents` | `array<GoogleCloudAiplatformV1beta1Content>` | Multi-turn contents that represents the Prompt. |
+
+### `GoogleCloudAiplatformV1beta1GeminiPreferenceExampleCompletion` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `completion` | GoogleCloudAiplatformV1beta1Content | Single turn completion for the given prompt. |
+| `score` | number (float) | The score for the given completion. |
+
+### `GoogleCloudAiplatformV1beta1GeminiRequestReadConfig` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `assembledRequestColumnName` | string | Optional. Column name in the dataset table that contains already fully assembled Gemini requests. |
+| `templateConfig` | GoogleCloudAiplatformV1beta1GeminiTemplateConfig | Gemini request template with placeholders. |
+
+### `GoogleCloudAiplatformV1beta1GeminiTemplateConfig` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `fieldMapping` | `map<string, string>` | Required. Map of template parameters to the columns in the dataset table. |
+| `geminiExample` | GoogleCloudAiplatformV1beta1GeminiExample | Required. The template that will be used for assembling the request to use for downstream applications. |
+
+### `GoogleCloudAiplatformV1beta1GenAiAdvancedFeaturesConfig` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `ragConfig` | GoogleCloudAiplatformV1beta1GenAiAdvancedFeaturesConfigRagConfig | Configuration for Retrieval Augmented Generation feature. |
+
+### `GoogleCloudAiplatformV1beta1GenAiAdvancedFeaturesConfigRagConfig` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `enableRag` | boolean | If true, enable Retrieval Augmented Generation in ChatCompletion request. Once enabled, the endpoint will be identified as GenAI endpoint and Arthedain router will be used. |
+
+### `GoogleCloudAiplatformV1beta1GenerateAccessTokenRequest` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `vmToken` | string | Required. The VM identity token (a JWT) for authenticating the VM. https://cloud.google.com/compute/docs/instances/verifying-instance-identity |
+
+### `GoogleCloudAiplatformV1beta1GenerateAccessTokenResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `accessToken` | string | Short-lived access token string which may be used to access Google APIs. |
+| `expiresIn` | integer (int32) | The time in seconds when the access token expires. Typically that's 3600. |
+| `scope` | string | Space-separated list of scopes contained in the returned token. https://cloud.google.com/docs/authentication/token-types#access-contents |
+| `tokenType` | string | Type of the returned access token (e.g. "Bearer"). It specifies how the token must be used. Bearer tokens may be used by any entity without proof of identity. |
+
+### `GoogleCloudAiplatformV1beta1GenerateContentRequest` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `cachedContent` | string | Optional. The name of the cached content used as context to serve the prediction. Note: only used in explicit caching, where users can have control over caching (e.g. what content to cache) and enjoy guaranteed cost savings. Format: `projects/{project}/locations/{location}/cachedContents/{cachedContent}` |
+| `contents` | `array<GoogleCloudAiplatformV1beta1Content>` | Required. The content of the current conversation with the model. For single-turn queries, this is a single instance. For multi-turn queries, this is a repeated field that contains conversation history + latest request. |
+| `continuationToken` | string (byte) | Optional. An opaque continuation token used to resume generation from a previous `GenerateContent` or `StreamGenerateContent` response that stopped with `finish_reason` set to `CONTINUATION`. |
+| `generationConfig` | GoogleCloudAiplatformV1beta1GenerationConfig | Optional. Generation config. |
+| `labels` | `map<string, string>` | Optional. The labels with user-defined metadata for the request. It is used for billing and reporting only. Label keys and values can be no longer than 63 characters (Unicode codepoints) and can only contain lowercase letters, numeric characters, underscores, and dashes. International characters are allowed. Label values are optional. Label keys must start with a letter. |
+| `modelArmorConfig` | GoogleCloudAiplatformV1beta1ModelArmorConfig | Optional. Settings for prompt and response sanitization using the Model Armor service. If supplied, safety_settings must not be supplied. |
+| `outputConfig` | GoogleCloudAiplatformV1beta1GenerateContentRequestOutputConfig | Optional. Configuration for persisting output assets to external storage. |
+| `safetySettings` | `array<GoogleCloudAiplatformV1beta1SafetySetting>` | Optional. Per request settings for blocking unsafe content. Enforced on GenerateContentResponse.candidates. |
+| `systemInstruction` | GoogleCloudAiplatformV1beta1Content | Optional. The user provided system instructions for the model. Note: only text should be used in parts and content in each part will be in a separate paragraph. |
+| `toolConfig` | GoogleCloudAiplatformV1beta1ToolConfig | Optional. Tool config. This config is shared for all tools provided in the request. |
+| `tools` | `array<GoogleCloudAiplatformV1beta1Tool>` | Optional. A list of `Tools` the model may use to generate the next response. A `Tool` is a piece of code that enables the system to interact with external systems to perform an action, or set of actions, outside of knowledge and scope of the model. |
+
+### `GoogleCloudAiplatformV1beta1GenerateContentRequestOutputConfig` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `outputUriPrefix` | string | Optional. The Cloud Storage URI prefix or directory where generated media assets should be written (e.g. `gs://my-bucket/prefix/`). Supported URI schemes: `gs://`. When set, media bytes are written directly to this location and returned as `FileData` with a `file_uri` instead of raw inline bytes. |
+
+### `GoogleCloudAiplatformV1beta1GenerateContentResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `candidates` | `array<GoogleCloudAiplatformV1beta1Candidate>` | Output only. Generated candidates. |
+| `createTime` | string (google-datetime) | Output only. Timestamp when the request is made to the server. |
+| `modelVersion` | string | Output only. The model version used to generate the response. |
+| `promptFeedback` | GoogleCloudAiplatformV1beta1GenerateContentResponsePromptFeedback | Output only. Content filter results for a prompt sent in the request. Note: Sent only in the first stream chunk. Only happens when no candidates were generated due to content violations. |
+| `responseId` | string | Output only. response_id is used to identify each response. It is the encoding of the event_id. |
+| `usageMetadata` | GoogleCloudAiplatformV1beta1GenerateContentResponseUsageMetadata | Usage metadata about the response(s). |
+
+### `GoogleCloudAiplatformV1beta1GenerateContentResponsePromptFeedback` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `blockReason` | string enum | Output only. The reason why the prompt was blocked. Values: `BLOCKED_REASON_UNSPECIFIED`, `SAFETY`, `OTHER`, `BLOCKLIST`, `PROHIBITED_CONTENT`, `MODEL_ARMOR`, `IMAGE_SAFETY`, `JAILBREAK`. |
+| `blockReasonMessage` | string | Output only. A readable message that explains the reason why the prompt was blocked. |
+| `safetyRatings` | `array<GoogleCloudAiplatformV1beta1SafetyRating>` | Output only. A list of safety ratings for the prompt. There is one rating per category. |
+
+### `GoogleCloudAiplatformV1beta1GenerateContentResponseUsageMetadata` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `cacheTokensDetails` | `array<GoogleCloudAiplatformV1beta1ModalityTokenCount>` | Output only. A detailed breakdown of the token count for each modality in the cached content. |
+| `cachedContentTokenCount` | integer (int32) | Output only. The number of tokens in the cached content that was used for this request. |
+| `candidatesTokenCount` | integer (int32) | The total number of tokens in the generated candidates. |
+| `candidatesTokensDetails` | `array<GoogleCloudAiplatformV1beta1ModalityTokenCount>` | Output only. A detailed breakdown of the token count for each modality in the generated candidates. |
+| `promptTokenCount` | integer (int32) | The total number of tokens in the prompt. This includes any text, images, or other media provided in the request. When `cached_content` is set, this also includes the number of tokens in the cached content. |
+| `promptTokensDetails` | `array<GoogleCloudAiplatformV1beta1ModalityTokenCount>` | Output only. A detailed breakdown of the token count for each modality in the prompt. |
+| `thoughtsTokenCount` | integer (int32) | Output only. The number of tokens that were part of the model's generated "thoughts" output, if applicable. |
+| `toolUsePromptTokenCount` | integer (int32) | Output only. The number of tokens in the results from tool executions, which are provided back to the model as input, if applicable. |
+| `toolUsePromptTokensDetails` | `array<GoogleCloudAiplatformV1beta1ModalityTokenCount>` | Output only. A detailed breakdown by modality of the token counts from the results of tool executions, which are provided back to the model as input. |
+| `totalTokenCount` | integer (int32) | The total number of tokens for the entire request. This is the sum of `prompt_token_count`, `candidates_token_count`, `tool_use_prompt_token_count`, and `thoughts_token_count`. |
+| `trafficType` | string enum | Output only. The traffic type for this request. Values: `TRAFFIC_TYPE_UNSPECIFIED`, `ON_DEMAND`, `ON_DEMAND_PRIORITY`, `ON_DEMAND_FLEX`, `ON_DEMAND_OFFPEAK`, `PROVISIONED_THROUGHPUT`. |
+
+### `GoogleCloudAiplatformV1beta1GenerateFetchAccessTokenResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `accessToken` | string | The OAuth 2.0 access token. |
+| `expireTime` | string (google-datetime) | Token expiration time. This is always set |
 
 ### `GoogleCloudAiplatformV1beta1GenerateInstanceRubricsRequest` fields
 
@@ -922,18 +1027,18 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `candidateCount` | integer (int32) | Optional. The number of candidate responses to generate. A higher `candidate_count` can provide more options to choose from, but it also consumes more resources. This can be useful for generating a variety of responses and selecting the best one. |
 | `enableAffectiveDialog` | boolean | Optional. If enabled, the model will detect emotions and adapt its responses accordingly. For example, if the model detects that the user is frustrated, it may provide a more empathetic response. |
 | `frequencyPenalty` | number (float) | Optional. Penalizes tokens based on their frequency in the generated text. A positive value helps to reduce the repetition of words and phrases. Valid values can range from \[-2.0, 2.0\]. |
-| `imageConfig` | GoogleCloudAiplatformV1beta1ImageConfig | Optional. Config for image generation features. Deprecated: Use `response_format.image` instead. REST JSON field name: `responseFormat` (`response_format` in the description). |
+| `imageConfig` | GoogleCloudAiplatformV1beta1ImageConfig | Optional. Config for image generation features. Deprecated: Use `response_format.image` instead. REST JSON field name of the replacement (a separate field with its own type; see its row): `responseFormat` (`response_format` in the description). |
 | `logprobs` | integer (int32) | Optional. The number of top log probabilities to return for each token. This can be used to see which other tokens were considered likely candidates for a given position. A higher value will return more options, but it will also increase the size of the response. |
 | `maxOutputTokens` | integer (int32) | Optional. The maximum number of tokens to generate in the response. A token is approximately four characters. The default value varies by model. This parameter can be used to control the length of the generated text and prevent overly long responses. |
 | `mediaResolution` | string enum | Optional. The token resolution at which input media content is sampled. This is used to control the trade-off between the quality of the response and the number of tokens used to represent the media. A higher resolution allows the model to perceive more detail, which can lead to a more nuanced response, but it will also use more tokens. This does not affect the image dimensions sent to the model. Values: `MEDIA_RESOLUTION_UNSPECIFIED`, `MEDIA_RESOLUTION_LOW`, `MEDIA_RESOLUTION_MEDIUM`, `MEDIA_RESOLUTION_HIGH`. |
 | `modelConfig` | GoogleCloudAiplatformV1beta1GenerationConfigModelConfig | Optional. Config for model selection. Deprecated (`deprecated: true` in the Discovery document; see Notes). |
 | `presencePenalty` | number (float) | Optional. Penalizes tokens that have already appeared in the generated text. A positive value encourages the model to generate more diverse and less repetitive text. Valid values can range from \[-2.0, 2.0\]. |
 | `responseFormat` | `array<GoogleCloudAiplatformV1beta1ResponseFormat>` | Optional. New response format field for the model to configure output formatting and delivery. |
-| `responseJsonSchema` | any | Optional. When this field is set, response_schema must be omitted and response_mime_type must be set to `application/json`. Deprecated: Use `response_format` instead. REST JSON field name: `responseSchema` (`response_schema` in the description), `responseMimeType` (`response_mime_type` in the description), `responseFormat` (`response_format` in the description). |
+| `responseJsonSchema` | any | Optional. When this field is set, response_schema must be omitted and response_mime_type must be set to `application/json`. Deprecated: Use `response_format` instead. REST JSON field name of the replacement (a separate field with its own type; see its row): `responseFormat` (`response_format` in the description). |
 | `responseLogprobs` | boolean | Optional. If set to true, the log probabilities of the output tokens are returned. Log probabilities are the logarithm of the probability of a token appearing in the output. A higher log probability means the token is more likely to be generated. This can be useful for analyzing the model's confidence in its own output and for debugging. |
-| `responseMimeType` | string | Optional. The IANA standard MIME type of the response. The model will generate output that conforms to this MIME type. Supported values include 'text/plain' (default) and 'application/json'. The model needs to be prompted to output the appropriate response type, otherwise the behavior is undefined. Deprecated: Use `response_format` instead. REST JSON field name: `responseFormat` (`response_format` in the description). |
+| `responseMimeType` | string | Optional. The IANA standard MIME type of the response. The model will generate output that conforms to this MIME type. Supported values include 'text/plain' (default) and 'application/json'. The model needs to be prompted to output the appropriate response type, otherwise the behavior is undefined. Deprecated: Use `response_format` instead. REST JSON field name of the replacement (a separate field with its own type; see its row): `responseFormat` (`response_format` in the description). |
 | `responseModalities` | `array<string enum>` | Optional. The modalities of the response. The model will generate a response that includes all the specified modalities. For example, if this is set to `[TEXT, IMAGE]`, the response will include both text and an image. Values: `MODALITY_UNSPECIFIED`, `TEXT`, `IMAGE`, `AUDIO`, `VIDEO`. |
-| `responseSchema` | GoogleCloudAiplatformV1beta1Schema | Optional. Lets you to specify a schema for the model's response, ensuring that the output conforms to a particular structure. This is useful for generating structured data such as JSON. The schema is a subset of the OpenAPI 3.0 schema object (https://spec.openapis.org/oas/v3.0.3#schema) object. When this field is set, you must also set the `response_mime_type` to `application/json`. Deprecated: Use `response_format` instead. REST JSON field name: `responseMimeType` (`response_mime_type` in the description), `responseFormat` (`response_format` in the description). |
+| `responseSchema` | GoogleCloudAiplatformV1beta1Schema | Optional. Lets you to specify a schema for the model's response, ensuring that the output conforms to a particular structure. This is useful for generating structured data such as JSON. The schema is a subset of the OpenAPI 3.0 schema object (https://spec.openapis.org/oas/v3.0.3#schema) object. When this field is set, you must also set the `response_mime_type` to `application/json`. Deprecated: Use `response_format` instead. REST JSON field name of the replacement (a separate field with its own type; see its row): `responseFormat` (`response_format` in the description). |
 | `routingConfig` | GoogleCloudAiplatformV1beta1GenerationConfigRoutingConfig | Optional. Routing configuration. |
 | `seed` | integer (int32) | Optional. A seed for the random number generator. By setting a seed, you can make the model's output mostly deterministic. For a given prompt and parameters (like temperature, top_p, etc.), the model will produce the same response every time. However, it's not a guaranteed absolute deterministic behavior. This is different from parameters like `temperature`, which control the \*level\* of randomness. `seed` ensures that the "random" choices the model makes are the same on every run, making it essential for testing and ensuring reproducible results. |
 | `speechConfig` | GoogleCloudAiplatformV1beta1SpeechConfig | Optional. The speech generation config. |
@@ -1446,7 +1551,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `jiraSource` | GoogleCloudAiplatformV1beta1JiraSource | Jira queries with their corresponding authentication. |
 | `maxEmbeddingRequestsPerMin` | integer (int32) | Optional. The max number of queries per minute that this job is allowed to make to the embedding model specified on the corpus. This value is specific to this job and not shared across other import jobs. Consult the Quotas page on the project to set an appropriate value here. If unspecified, a default value of 1,000 QPM would be used. |
 | `partialFailureBigquerySink` | GoogleCloudAiplatformV1beta1BigQueryDestination | The BigQuery destination to write partial failures to. It should be a bigquery table resource name (e.g. "bq://projectId.bqDatasetId.bqTableId"). The dataset must exist. If the table does not exist, it will be created with the expected schema. If the table exists, the schema will be validated and data will be added to this existing table. Deprecated. Prefer to use `import_result_bq_sink`. |
-| `partialFailureGcsSink` | GoogleCloudAiplatformV1beta1GcsDestination | The Cloud Storage path to write partial failures to. Deprecated. Prefer to use `import_result_gcs_sink`. REST JSON field name: `importResultGcsSink` (`import_result_gcs_sink` in the description). |
+| `partialFailureGcsSink` | GoogleCloudAiplatformV1beta1GcsDestination | The Cloud Storage path to write partial failures to. Deprecated. Prefer to use `import_result_gcs_sink`. REST JSON field name of the replacement (a separate field with its own type; see its row): `importResultGcsSink` (`import_result_gcs_sink` in the description). |
 | `ragFileChunkingConfig` | GoogleCloudAiplatformV1beta1RagFileChunkingConfig | Specifies the size and overlap of chunks after importing RagFiles. Deprecated (`deprecated: true` in the Discovery document; see Notes). |
 | `ragFileMetadataConfig` | GoogleCloudAiplatformV1beta1RagFileMetadataConfig | Specifies the metadata config for RagFiles. Including paths for metadata schema and metadata. Deprecated: Not in use. |
 | `ragFileParsingConfig` | GoogleCloudAiplatformV1beta1RagFileParsingConfig | Optional. Specifies the parsing config for RagFiles. RAG will use the default parser if this field is not set. |
@@ -1532,7 +1637,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `deployedIndexes` | `array<GoogleCloudAiplatformV1beta1DeployedIndex>` | Output only. The indexes deployed in this endpoint. |
 | `description` | string | The description of the IndexEndpoint. |
 | `displayName` | string | Required. The display name of the IndexEndpoint. The name can be up to 128 characters long and can consist of any UTF-8 characters. |
-| `enablePrivateServiceConnect` | boolean | Optional. Deprecated: If true, expose the IndexEndpoint via private service connect. Only one of the fields, network or enable_private_service_connect, can be set. REST JSON field name: `enablePrivateServiceConnect` (`enable_private_service_connect` in the description). |
+| `enablePrivateServiceConnect` | boolean | Optional. Deprecated: If true, expose the IndexEndpoint via private service connect. Only one of the fields, network or enable_private_service_connect, can be set. |
 | `encryptionSpec` | GoogleCloudAiplatformV1beta1EncryptionSpec | Immutable. Customer-managed encryption key spec for an IndexEndpoint. If set, this IndexEndpoint and all sub-resources of this IndexEndpoint will be secured by this key. |
 | `etag` | string | Used to perform consistent read-modify-write updates. If not set, a blind "overwrite" update happens. |
 | `labels` | `map<string, string>` | The labels with user-defined metadata to organize your IndexEndpoints. Label keys and values can be no longer than 64 characters (Unicode codepoints), can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. See https://goo.gl/xmQnxf for more information and examples of labels. |
@@ -1739,7 +1844,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `a2aTaskRecords` | `array<GoogleCloudAiplatformV1beta1A2ATaskRecord>` | List of A2ATaskRecords in the requested page. |
-| `nextPageToken` | string | A token, which can be sent as A2ATaskRecordService.ListA2ATaskRecordsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. |
+| `nextPageToken` | string | A token, which can be sent as A2ATaskRecordService.ListA2ATaskRecordsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
 ### `GoogleCloudAiplatformV1beta1ListA2aTaskEventsResponse` fields
 
@@ -1754,7 +1859,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `a2aTasks` | `array<GoogleCloudAiplatformV1beta1A2aTask>` | List of A2aTasks in the requested page. |
-| `nextPageToken` | string | A token, which can be sent as ListA2aTasksRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. |
+| `nextPageToken` | string | A token, which can be sent as ListA2aTasksRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
 ### `GoogleCloudAiplatformV1beta1ListAgentAnomalyDetectionScopesResponse` fields
 
@@ -1768,7 +1873,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `agents` | `array<GoogleCloudAiplatformV1beta1Agent>` | The agents matching the request. |
-| `nextPageToken` | string | A token to retrieve the next page of results. Pass this value as ListAgentsRequest.page_token in a subsequent call. |
+| `nextPageToken` | string | A token to retrieve the next page of results. Pass this value as ListAgentsRequest.page_token in a subsequent call. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
 ### `GoogleCloudAiplatformV1beta1ListAnalyzedInvocationsResponse` fields
 
@@ -1807,14 +1912,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `artifacts` | `array<GoogleCloudAiplatformV1beta1Artifact>` | The Artifacts retrieved from the MetadataStore. |
-| `nextPageToken` | string | A token, which can be sent as ListArtifactsRequest.page_token to retrieve the next page. If this field is not populated, there are no subsequent pages. |
+| `nextPageToken` | string | A token, which can be sent as ListArtifactsRequest.page_token to retrieve the next page. If this field is not populated, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
 ### `GoogleCloudAiplatformV1beta1ListBatchPredictionJobsResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `batchPredictionJobs` | `array<GoogleCloudAiplatformV1beta1BatchPredictionJob>` | List of BatchPredictionJobs in the requested page. |
-| `nextPageToken` | string | A token to retrieve the next page of results. Pass to ListBatchPredictionJobsRequest.page_token to obtain that page. |
+| `nextPageToken` | string | A token to retrieve the next page of results. Pass to ListBatchPredictionJobsRequest.page_token to obtain that page. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
 ### `GoogleCloudAiplatformV1beta1ListCachedContentsResponse` fields
 
@@ -1835,14 +1940,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `contexts` | `array<GoogleCloudAiplatformV1beta1Context>` | The Contexts retrieved from the MetadataStore. |
-| `nextPageToken` | string | A token, which can be sent as ListContextsRequest.page_token to retrieve the next page. If this field is not populated, there are no subsequent pages. |
+| `nextPageToken` | string | A token, which can be sent as ListContextsRequest.page_token to retrieve the next page. If this field is not populated, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
 ### `GoogleCloudAiplatformV1beta1ListCustomJobsResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `customJobs` | `array<GoogleCloudAiplatformV1beta1CustomJob>` | List of CustomJobs in the requested page. |
-| `nextPageToken` | string | A token to retrieve the next page of results. Pass to ListCustomJobsRequest.page_token to obtain that page. |
+| `nextPageToken` | string | A token to retrieve the next page of results. Pass to ListCustomJobsRequest.page_token to obtain that page. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
 ### `GoogleCloudAiplatformV1beta1ListDataItemsResponse` fields
 
@@ -1851,145 +1956,27 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `dataItems` | `array<GoogleCloudAiplatformV1beta1DataItem>` | A list of DataItems that matches the specified filter in the request. |
 | `nextPageToken` | string | The standard List next-page token. |
 
-### `GoogleCloudAiplatformV1beta1ListDataLabelingJobsResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `dataLabelingJobs` | `array<GoogleCloudAiplatformV1beta1DataLabelingJob>` | A list of DataLabelingJobs that matches the specified filter in the request. |
-| `nextPageToken` | string | The standard List next-page token. |
-
-### `GoogleCloudAiplatformV1beta1ListDatasetVersionsResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `datasetVersions` | `array<GoogleCloudAiplatformV1beta1DatasetVersion>` | A list of DatasetVersions that matches the specified filter in the request. |
-| `nextPageToken` | string | The standard List next-page token. |
-
-### `GoogleCloudAiplatformV1beta1ListDatasetsResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `datasets` | `array<GoogleCloudAiplatformV1beta1Dataset>` | A list of Datasets that matches the specified filter in the request. |
-| `nextPageToken` | string | The standard List next-page token. |
-
-### `GoogleCloudAiplatformV1beta1ListDeploymentResourcePoolsResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `deploymentResourcePools` | `array<GoogleCloudAiplatformV1beta1DeploymentResourcePool>` | The DeploymentResourcePools from the specified location. |
-| `nextPageToken` | string | A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
-
-### `GoogleCloudAiplatformV1beta1ListDetectorRevisionsResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `detectors` | `array<GoogleCloudAiplatformV1beta1Detector>` | The detector as configured at each revision, newest first. |
-| `nextPageToken` | string | A token to retrieve the next page of results. |
-
-### `GoogleCloudAiplatformV1beta1ListDetectorsResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `detectors` | `array<GoogleCloudAiplatformV1beta1Detector>` | The list of detectors. |
-| `nextPageToken` | string | A token to retrieve the next page of results. |
-
-### `GoogleCloudAiplatformV1beta1ListEndpointsResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `endpoints` | `array<GoogleCloudAiplatformV1beta1Endpoint>` | List of Endpoints in the requested page. |
-| `nextPageToken` | string | A token to retrieve the next page of results. Pass to ListEndpointsRequest.page_token to obtain that page. |
-
-### `GoogleCloudAiplatformV1beta1ListEntityTypesResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `entityTypes` | `array<GoogleCloudAiplatformV1beta1EntityType>` | The EntityTypes matching the request. |
-| `nextPageToken` | string | A token, which can be sent as ListEntityTypesRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. |
-
-### `GoogleCloudAiplatformV1beta1ListEvaluationExperimentsResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `evaluationExperiments` | `array<GoogleCloudAiplatformV1beta1EvaluationExperiment>` | List of EvaluationExperiments in the requested page. |
-| `nextPageToken` | string | A token to retrieve the next page of results. |
-
-### `GoogleCloudAiplatformV1beta1ListEvaluationItemsResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `evaluationItems` | `array<GoogleCloudAiplatformV1beta1EvaluationItem>` | List of EvaluationItems in the requested page. |
-| `nextPageToken` | string | A token to retrieve the next page of results. |
-
-### `GoogleCloudAiplatformV1beta1ListEvaluationMetricsResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `evaluationMetrics` | `array<GoogleCloudAiplatformV1beta1EvaluationMetric>` | List of EvaluationMetrics in the requested page. |
-| `nextPageToken` | string | A token to retrieve the next page of results. |
-
-### `GoogleCloudAiplatformV1beta1ListEvaluationRunsResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `evaluationRuns` | `array<GoogleCloudAiplatformV1beta1EvaluationRun>` | List of EvaluationRuns in the requested page. |
-| `nextPageToken` | string | A token to retrieve the next page of results. |
-
-### `GoogleCloudAiplatformV1beta1ListEvaluationSetRevisionsResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `evaluationSetRevisions` | `array<GoogleCloudAiplatformV1beta1EvaluationSetRevision>` | List of EvaluationSetRevisions in the requested page, newest first. |
-| `nextPageToken` | string | A token to retrieve the next page of results. |
-
-### `GoogleCloudAiplatformV1beta1ListEvaluationSetsResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `evaluationSets` | `array<GoogleCloudAiplatformV1beta1EvaluationSet>` | List of EvaluationSets in the requested page. |
-| `nextPageToken` | string | A token to retrieve the next page of results. |
-
-### `GoogleCloudAiplatformV1beta1ListEventsResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `nextPageToken` | string | A token, which can be sent as ListEventsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. |
-| `sessionEvents` | `array<GoogleCloudAiplatformV1beta1SessionEvent>` | A list of events matching the request. Ordered by timestamp in ascending order. |
-
-### `GoogleCloudAiplatformV1beta1ListExampleStoresResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `exampleStores` | `array<GoogleCloudAiplatformV1beta1ExampleStore>` | List of ExampleStore in the requested page. |
-| `nextPageToken` | string | A token to retrieve the next page of results. Pass to ListExampleStoresRequest.page_token to obtain that page. |
-
-### `GoogleCloudAiplatformV1beta1ListExecutionsResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `executions` | `array<GoogleCloudAiplatformV1beta1Execution>` | The Executions retrieved from the MetadataStore. |
-| `nextPageToken` | string | A token, which can be sent as ListExecutionsRequest.page_token to retrieve the next page. If this field is not populated, there are no subsequent pages. |
-
 ## Notes
 
-- Generated from the Discovery document(s) v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
-- Corrected from the Discovery document: the link https://cloud.google.com//compute/docs/networks-and-firewalls#networks has a double slash after the host name; this page shows it as https://cloud.google.com/compute/docs/networks-and-firewalls#networks.
-- Deprecated: `GoogleCloudAiplatformV1beta1GenerateVideoResponse.generatedSamples` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
-- Deprecated: `GoogleCloudAiplatformV1beta1GenerationConfig.imageConfig` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `response_format.image` instead." REST JSON field name: `responseFormat` (`response_format` in the description).
-- Deprecated: `GoogleCloudAiplatformV1beta1GenerationConfig.modelConfig` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
-- Deprecated: `GoogleCloudAiplatformV1beta1GenerationConfig.responseJsonSchema` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `response_format` instead." REST JSON field name: `responseSchema` (`response_schema` in the description), `responseMimeType` (`response_mime_type` in the description), `responseFormat` (`response_format` in the description).
-- Deprecated: `GoogleCloudAiplatformV1beta1GenerationConfig.responseMimeType` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `response_format` instead." REST JSON field name: `responseFormat` (`response_format` in the description).
-- Deprecated: `GoogleCloudAiplatformV1beta1GenerationConfig.responseSchema` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `response_format` instead." REST JSON field name: `responseMimeType` (`response_mime_type` in the description), `responseFormat` (`response_format` in the description).
-- Deprecated: `GoogleCloudAiplatformV1beta1GoogleMaps.enableWidget` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: The Google Maps contextual widget behavior in Grounding with Google Maps is being deprecated; this field is planned for removal and no longer has any effect once removed."
-- Deprecated: `GoogleCloudAiplatformV1beta1GroundingMetadata.googleMapsWidgetContextToken` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: The Google Maps contextual widget behavior in Grounding with Google Maps is being deprecated; this field is planned for removal and will no longer be populated once removed."
-- Deprecated: `GoogleCloudAiplatformV1beta1ImportRagFilesConfig.partialFailureBigquerySink` (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Prefer to use `import_result_bq_sink`."
-- Deprecated: `GoogleCloudAiplatformV1beta1ImportRagFilesConfig.partialFailureGcsSink` (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Prefer to use `import_result_gcs_sink`." REST JSON field name: `importResultGcsSink` (`import_result_gcs_sink` in the description).
-- Deprecated: `GoogleCloudAiplatformV1beta1ImportRagFilesConfig.ragFileChunkingConfig` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
-- Deprecated: `GoogleCloudAiplatformV1beta1ImportRagFilesConfig.ragFileMetadataConfig` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Not in use."
-- Deprecated: `GoogleCloudAiplatformV1beta1IndexEndpoint.enablePrivateServiceConnect` (`deprecated: true` in the Discovery document and its description). The Discovery document states no replacement. REST JSON field name: `enablePrivateServiceConnect` (`enable_private_service_connect` in the description).
+- Generated from the Discovery document(s) v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Corrected from the Discovery document: the `tablePath` description of `ImportIndexRequest.ConnectorConfig.BigQuerySourceConfig` gives the format `bq://..`, with the placeholders dropped; the proto comment (`BigQuerySourceConfig.table_path` in https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1beta1/index_service.proto) gives `bq://<project_id>.<dataset_id>.<table>`.
 - Corrected from the Discovery document: the `bigqueryDestination` description of `InputDataConfig` gives the dataset name as `dataset___` and the environment variables as "bigquery_destination.dataset___.training", "...validation" and "...test", with the placeholders dropped; the proto comment (`InputDataConfig.bigquery_destination` in https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1/training_pipeline.proto and https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1beta1/training_pipeline.proto) gives the name `dataset_<dataset-id>_<annotation-type>_<timestamp-of-training-call>` and AIP_TRAINING_DATA_URI = "bigquery_destination.dataset_<dataset-id>_<annotation-type>_<time>.training" (`.validation` and `.test` for the other two).
 - Corrected from the Discovery document: the `gcsDestination` description of `InputDataConfig` gives the directory name as `dataset---` and the environment variables as "gcs_destination/dataset---/training-*.${AIP_DATA_FORMAT}" and so on, with the placeholders dropped; the proto comment (`InputDataConfig.gcs_destination` in https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1/training_pipeline.proto and https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1beta1/training_pipeline.proto) gives the name `dataset-<dataset-id>-<annotation-type>-<timestamp-of-training-call>` and AIP_TRAINING_DATA_URI = "gcs_destination/dataset-<dataset-id>-<annotation-type>-<time>/training-*.${AIP_DATA_FORMAT}" (`validation-*` and `test-*` for the other two).
+- Corrected from the Discovery document: the link https://cloud.google.com//compute/docs/networks-and-firewalls#networks has a double slash after the host name; this page shows it as https://cloud.google.com/compute/docs/networks-and-firewalls#networks.
+- A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
+- Deprecated: `GoogleCloudAiplatformV1beta1GenerateVideoResponse.generatedSamples` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
+- Deprecated: `GoogleCloudAiplatformV1beta1GenerationConfig.imageConfig` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `response_format.image` instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `responseFormat` (`response_format` in the description).
+- Deprecated: `GoogleCloudAiplatformV1beta1GenerationConfig.modelConfig` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
+- Deprecated: `GoogleCloudAiplatformV1beta1GenerationConfig.responseJsonSchema` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `response_format` instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `responseFormat` (`response_format` in the description).
+- Deprecated: `GoogleCloudAiplatformV1beta1GenerationConfig.responseMimeType` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `response_format` instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `responseFormat` (`response_format` in the description).
+- Deprecated: `GoogleCloudAiplatformV1beta1GenerationConfig.responseSchema` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `response_format` instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `responseFormat` (`response_format` in the description).
+- Deprecated: `GoogleCloudAiplatformV1beta1GoogleMaps.enableWidget` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: The Google Maps contextual widget behavior in Grounding with Google Maps is being deprecated; this field is planned for removal and no longer has any effect once removed."
+- Deprecated: `GoogleCloudAiplatformV1beta1GroundingMetadata.googleMapsWidgetContextToken` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: The Google Maps contextual widget behavior in Grounding with Google Maps is being deprecated; this field is planned for removal and will no longer be populated once removed."
+- Deprecated: `GoogleCloudAiplatformV1beta1ImportRagFilesConfig.partialFailureBigquerySink` (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Prefer to use `import_result_bq_sink`."
+- Deprecated: `GoogleCloudAiplatformV1beta1ImportRagFilesConfig.partialFailureGcsSink` (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Prefer to use `import_result_gcs_sink`." REST JSON field name of the replacement (a separate field with its own type; see its row): `importResultGcsSink` (`import_result_gcs_sink` in the description).
+- Deprecated: `GoogleCloudAiplatformV1beta1ImportRagFilesConfig.ragFileChunkingConfig` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
+- Deprecated: `GoogleCloudAiplatformV1beta1ImportRagFilesConfig.ragFileMetadataConfig` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Not in use."
+- Deprecated: `GoogleCloudAiplatformV1beta1IndexEndpoint.enablePrivateServiceConnect` (`deprecated: true` in the Discovery document and its description). The Discovery document states no replacement.
 - Source: https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
 
 ## Related

@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud edge-cloud container clusters create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud edge-cloud container clusters create - create an Edge Container
@@ -49,7 +51,8 @@ EXAMPLES
     To create a cluster called my-cluster in region us-central1, run:
 
         $ gcloud edge-cloud container clusters create my-cluster \
-            --location=us-central1
+            --location=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Cluster resource - Edge Container cluster to create. The arguments in this
@@ -292,10 +295,45 @@ SYNOPSIS
         [--zone-storage-kms-key=ZONE_STORAGE_KMS_KEY] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud edge-cloud container clusters create` | `CLUSTER` | POSITIONAL ARGUMENTS | ID of the cluster or fully qualified identifier for the cluster. |
+| `gcloud edge-cloud container clusters create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Google Cloud location for the cluster. |
+| `gcloud edge-cloud container clusters create` | `--admin-users=ADMIN_USERS` | FLAGS | Username (Google email address) of the user who should be granted cluster-admin initially. |
+| `gcloud edge-cloud container clusters create` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud edge-cloud container clusters create` | `--cluster-ipv4-cidr=CLUSTER_IPV4_CIDR` | FLAGS | All pods in the cluster are assigned an RFC1918 IPv4 address from this block. Default: "10.0.0.0/17". |
+| `gcloud edge-cloud container clusters create` | `--container-default-runtime-class=CONTAINER_DEFAULT_RUNTIME_CLASS` | FLAGS | Name of the default runtime class for containers. |
+| `gcloud edge-cloud container clusters create` | `--control-plane-kms-key=CONTROL_PLANE_KMS_KEY` | FLAGS | Google Cloud KMS key that will be used to secure persistent disks of the control plane VMs of a remote control plane cluster. |
+| `gcloud edge-cloud container clusters create` | `--control-plane-machine-filter=CONTROL_PLANE_MACHINE_FILTER` | FLAGS | Only machines matching this filter will be allowed to host local control plane nodes. |
+| `gcloud edge-cloud container clusters create` | `--control-plane-node-count=CONTROL_PLANE_NODE_COUNT` | FLAGS | The number of local control plane nodes in a cluster. |
+| `gcloud edge-cloud container clusters create` | `--control-plane-node-location=CONTROL_PLANE_NODE_LOCATION` | FLAGS | Google Edge Cloud zone where the local control plane nodes will be created. |
+| `gcloud edge-cloud container clusters create` | `--control-plane-node-storage-schema=CONTROL_PLANE_NODE_STORAGE_SCHEMA` | FLAGS | Name for the storage schema of control plane nodes. |
+| `gcloud edge-cloud container clusters create` | `--control-plane-node-system-partition-size-gib=CONTROL_PLANE_NODE_SYSTEM_PARTITION_SIZE_GIB` | FLAGS | Specifies the system partition size in GiB for the control plane nodes. |
+| `gcloud edge-cloud container clusters create` | `--control-plane-shared-deployment-policy=CONTROL_PLANE_SHARED_DEPLOYMENT_POLICY` | FLAGS | Policy configuration about how user application is deployed for local control plane cluster. |
+| `gcloud edge-cloud container clusters create` | `--default-max-pods-per-node=DEFAULT_MAX_PODS_PER_NODE` | FLAGS | The default maximum number of pods per node. |
+| `gcloud edge-cloud container clusters create` | `--enable-google-group-authentication` | FLAGS | If set, the cluster will be configured to use Google Group authentication. |
+| `gcloud edge-cloud container clusters create` | `--external-lb-ipv4-address-pools=[EXTERNAL_LB_IPV4_ADDRESS,...]` | FLAGS | IPv4 address pools that are used for data plane load balancing of local control plane clusters. |
+| `gcloud edge-cloud container clusters create` | `--fleet-project=FLEET_PROJECT` | FLAGS | Name of the Fleet host project where the cluster is registered. |
+| `gcloud edge-cloud container clusters create` | `--labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud edge-cloud container clusters create` | `--lro-timeout=LRO_TIMEOUT` | FLAGS | Overwrite the default LRO maximum timeout. |
+| `gcloud edge-cloud container clusters create` | `--maintenance-window-end=MAINTENANCE_WINDOW_END` | FLAGS | End time of the recurring cluster maintenance window in the RFC 3339 (https://www.rfc-editor.org/rfc/rfc3339.txt) format. |
+| `gcloud edge-cloud container clusters create` | `--maintenance-window-recurrence=MAINTENANCE_WINDOW_RECURRENCE` | FLAGS | An RFC 5545 (https://tools.ietf.org/html/rfc5545#section-3.8.5.3) recurrence rule for how the cluster maintenance window recurs. |
+| `gcloud edge-cloud container clusters create` | `--maintenance-window-start=MAINTENANCE_WINDOW_START` | FLAGS | Start time of the recurring cluster maintenance window in the RFC 3339 (https://www.rfc-editor.org/rfc/rfc3339.txt) format. |
+| `gcloud edge-cloud container clusters create` | `--offline-reboot-ttl=OFFLINE_REBOOT_TTL` | FLAGS | Specifies the maximum duration a node can reboot offline (without connection to Google) and then rejoin its cluster to resume its designated workloads. |
+| `gcloud edge-cloud container clusters create` | `--release-channel=RELEASE_CHANNEL` | FLAGS | Release channel a cluster is subscribed to. Default: "RELEASE\_CHANNEL\_UNSPECIFIED". |
+| `gcloud edge-cloud container clusters create` | `--services-ipv4-cidr=SERVICES_IPV4_CIDR` | FLAGS | All services in the cluster are assigned an RFC1918 IPv4 address from this block. Default: "10.96.0.0/12". |
+| `gcloud edge-cloud container clusters create` | `--system-addons-config=SYSTEM_ADDONS_CONFIG` | FLAGS | If specified as a YAML/JSON file, customized configuration in this file will be applied to the system add-ons. |
+| `gcloud edge-cloud container clusters create` | `--version=VERSION` | FLAGS | Target cluster version. |
+| `gcloud edge-cloud container clusters create` | `--zone-storage-kms-key=ZONE_STORAGE_KMS_KEY` | FLAGS | Google Cloud KMS key that will be used to encrypt and decrypt the root key for zone storage encryption. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/edge-cloud/container/clusters/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

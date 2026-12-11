@@ -6,7 +6,7 @@ source: https://servicemanagement.googleapis.com/$discovery/rest?version=v1
 
 ## Signature / Usage
 
-Base URL: `https://servicemanagement.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1).
+Base URL: `https://servicemanagement.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `servicemanagement.operations.get`
 
@@ -16,10 +16,6 @@ Base URL: `https://servicemanagement.googleapis.com`. Methods are listed by `id`
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/service.management`
 - Request: —; Response: `Operation`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | The name of the operation resource. |
-
 ### `servicemanagement.operations.list`
 
 - Versions: v1
@@ -27,14 +23,6 @@ Base URL: `https://servicemanagement.googleapis.com`. Methods are listed by `id`
 - Lists service operations that match the specified filter in the request.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/service.management`
 - Request: —; Response: `ListOperationsResponse`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `filter` | query | string | yes | A string for filtering Operations. The following filter fields are supported: \* serviceName: Required. Only `=` operator is allowed. \* startTime: The time this job was started, in ISO 8601 format. Allowed operators are `>=`, `>`, `<=`, and `<`. \* status: Can be `done`, `in_progress`, or `failed`. Allowed operators are `=`, and `!=`. Filter expression supports conjunction (AND) and disjunction (OR) logical operators. However, the serviceName restriction must be at the top-level and can only be combined with other restrictions via the AND logical operator. Examples: \* `serviceName={some-service}.googleapis.com` \* `serviceName={some-service}.googleapis.com AND startTime>="2017-02-01"` \* `serviceName={some-service}.googleapis.com AND status=done` \* `serviceName={some-service}.googleapis.com AND (status=done OR startTime>="2017-02-01")` |
-| `name` | query | string | no | Not used. |
-| `pageSize` | query | integer (int32) | no | The maximum number of operations to return. If unspecified, defaults to 50. The maximum value is 100. |
-| `pageToken` | query | string | no | The standard list page token. |
-| `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. |
 
 ### `servicemanagement.services.configs.create`
 
@@ -44,10 +32,6 @@ Base URL: `https://servicemanagement.googleapis.com`. Methods are listed by `id`
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/service.management`
 - Request: `Service`; Response: `Service`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `serviceName` | path | string | yes | Required. The name of the service. See the overview (https://cloud.google.com/service-management/overview) for naming requirements. For example: `example.googleapis.com`. |
-
 ### `servicemanagement.services.configs.get`
 
 - Versions: v1
@@ -55,12 +39,6 @@ Base URL: `https://servicemanagement.googleapis.com`. Methods are listed by `id`
 - Gets a service configuration (version) for a managed service.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-platform.read-only`, `https://www.googleapis.com/auth/service.management`, `https://www.googleapis.com/auth/service.management.readonly`
 - Request: —; Response: `Service`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `serviceName` | path | string | yes | Required. The name of the service. See the overview (https://cloud.google.com/service-management/overview) for naming requirements. For example: `example.googleapis.com`. |
-| `configId` | path | string | yes | Required. The id of the service configuration resource. This field must be specified for the server to return all fields, including `SourceInfo`. |
-| `view` | query | string enum | no | Specifies which parts of the Service Config should be returned in the response. Values: `BASIC`, `FULL`. |
 
 ### `servicemanagement.services.configs.list`
 
@@ -70,12 +48,6 @@ Base URL: `https://servicemanagement.googleapis.com`. Methods are listed by `id`
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-platform.read-only`, `https://www.googleapis.com/auth/service.management`, `https://www.googleapis.com/auth/service.management.readonly`
 - Request: —; Response: `ListServiceConfigsResponse`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `serviceName` | path | string | yes | Required. The name of the service. See the overview (https://cloud.google.com/service-management/overview) for naming requirements. For example: `example.googleapis.com`. |
-| `pageSize` | query | integer (int32) | no | The max number of items to include in the response list. Page size is 50 if not specified. Maximum value is 100. |
-| `pageToken` | query | string | no | The token of the page to retrieve. |
-
 ### `servicemanagement.services.configs.submit`
 
 - Versions: v1
@@ -83,10 +55,6 @@ Base URL: `https://servicemanagement.googleapis.com`. Methods are listed by `id`
 - Creates a new service configuration (version) for a managed service based on user-supplied configuration source files (for example: OpenAPI Specification). This method stores the source configurations as well as the generated service configuration. To rollout the service configuration to other services, please call CreateServiceRollout. Only the 100 most recent configuration sources and ones referenced by existing service configurtions are kept for each service. The rest will be deleted eventually. Operation
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/service.management`
 - Request: `SubmitConfigSourceRequest`; Response: `Operation`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `serviceName` | path | string | yes | Required. The name of the service. See the overview (https://cloud.google.com/service-management/overview) for naming requirements. For example: `example.googleapis.com`. |
 
 ### `servicemanagement.services.consumers.getIamPolicy`
 
@@ -96,10 +64,6 @@ Base URL: `https://servicemanagement.googleapis.com`. Methods are listed by `id`
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-platform.read-only`, `https://www.googleapis.com/auth/service.management`, `https://www.googleapis.com/auth/service.management.readonly`
 - Request: `GetIamPolicyRequest`; Response: `Policy`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `resource` | path | string | yes | REQUIRED: The resource for which the policy is being requested. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. |
-
 ### `servicemanagement.services.consumers.setIamPolicy`
 
 - Versions: v1
@@ -108,10 +72,6 @@ Base URL: `https://servicemanagement.googleapis.com`. Methods are listed by `id`
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/service.management`
 - Request: `SetIamPolicyRequest`; Response: `Policy`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `resource` | path | string | yes | REQUIRED: The resource for which the policy is being specified. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. |
-
 ### `servicemanagement.services.consumers.testIamPermissions`
 
 - Versions: v1
@@ -119,10 +79,6 @@ Base URL: `https://servicemanagement.googleapis.com`. Methods are listed by `id`
 - Returns permissions that a caller has on the specified resource. If the resource does not exist, this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may "fail open" without warning.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-platform.read-only`, `https://www.googleapis.com/auth/service.management`, `https://www.googleapis.com/auth/service.management.readonly`
 - Request: `TestIamPermissionsRequest`; Response: `TestIamPermissionsResponse`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `resource` | path | string | yes | REQUIRED: The resource for which the policy detail is being requested. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. |
 
 ### `servicemanagement.services.create`
 
@@ -140,10 +96,6 @@ Base URL: `https://servicemanagement.googleapis.com`. Methods are listed by `id`
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/service.management`
 - Request: —; Response: `Operation`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `serviceName` | path | string | yes | Required. The name of the service. See the overview (https://cloud.google.com/service-management/overview) for naming requirements. For example: `example.googleapis.com`. |
-
 ### `servicemanagement.services.generateConfigReport`
 
 - Versions: v1
@@ -160,10 +112,6 @@ Base URL: `https://servicemanagement.googleapis.com`. Methods are listed by `id`
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-platform.read-only`, `https://www.googleapis.com/auth/service.management`, `https://www.googleapis.com/auth/service.management.readonly`
 - Request: —; Response: `ManagedService`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `serviceName` | path | string | yes | Required. The name of the service. See the `ServiceManager` overview for naming requirements. For example: `example.googleapis.com`. |
-
 ### `servicemanagement.services.getConfig`
 
 - Versions: v1
@@ -171,12 +119,6 @@ Base URL: `https://servicemanagement.googleapis.com`. Methods are listed by `id`
 - Gets a service configuration (version) for a managed service.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-platform.read-only`, `https://www.googleapis.com/auth/service.management`, `https://www.googleapis.com/auth/service.management.readonly`
 - Request: —; Response: `Service`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `serviceName` | path | string | yes | Required. The name of the service. See the overview (https://cloud.google.com/service-management/overview) for naming requirements. For example: `example.googleapis.com`. |
-| `configId` | query | string | yes | Required. The id of the service configuration resource. This field must be specified for the server to return all fields, including `SourceInfo`. |
-| `view` | query | string enum | no | Specifies which parts of the Service Config should be returned in the response. Values: `BASIC`, `FULL`. |
 
 ### `servicemanagement.services.getIamPolicy`
 
@@ -186,10 +128,6 @@ Base URL: `https://servicemanagement.googleapis.com`. Methods are listed by `id`
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-platform.read-only`, `https://www.googleapis.com/auth/service.management`, `https://www.googleapis.com/auth/service.management.readonly`
 - Request: `GetIamPolicyRequest`; Response: `Policy`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `resource` | path | string | yes | REQUIRED: The resource for which the policy is being requested. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. |
-
 ### `servicemanagement.services.list`
 
 - Versions: v1
@@ -197,13 +135,6 @@ Base URL: `https://servicemanagement.googleapis.com`. Methods are listed by `id`
 - Lists managed services. Returns all public services. For authenticated users, also returns all services the calling user has "servicemanagement.services.get" permission for.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-platform.read-only`, `https://www.googleapis.com/auth/service.management`, `https://www.googleapis.com/auth/service.management.readonly`
 - Request: —; Response: `ListServicesResponse`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `consumerId` | query | string | no | Include services consumed by the specified consumer. The Google Service Management implementation accepts the following forms: - project: |
-| `pageSize` | query | integer (int32) | no | The max number of items to include in the response list. Page size is 50 if not specified. Maximum value is 500. |
-| `pageToken` | query | string | no | Token identifying which result to start with; returned by a previous list call. |
-| `producerProjectId` | query | string | no | Include services produced by the specified project. |
 
 ### `servicemanagement.services.rollouts.create`
 
@@ -213,10 +144,6 @@ Base URL: `https://servicemanagement.googleapis.com`. Methods are listed by `id`
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/service.management`
 - Request: `Rollout`; Response: `Operation`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `serviceName` | path | string | yes | Required. The name of the service. See the overview (https://cloud.google.com/service-management/overview) for naming requirements. For example: `example.googleapis.com`. |
-
 ### `servicemanagement.services.rollouts.get`
 
 - Versions: v1
@@ -224,11 +151,6 @@ Base URL: `https://servicemanagement.googleapis.com`. Methods are listed by `id`
 - Gets a service configuration rollout.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-platform.read-only`, `https://www.googleapis.com/auth/service.management`, `https://www.googleapis.com/auth/service.management.readonly`
 - Request: —; Response: `Rollout`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `serviceName` | path | string | yes | Required. The name of the service. See the overview (https://cloud.google.com/service-management/overview) for naming requirements. For example: `example.googleapis.com`. |
-| `rolloutId` | path | string | yes | Required. The id of the rollout resource. |
 
 ### `servicemanagement.services.rollouts.list`
 
@@ -238,13 +160,6 @@ Base URL: `https://servicemanagement.googleapis.com`. Methods are listed by `id`
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-platform.read-only`, `https://www.googleapis.com/auth/service.management`, `https://www.googleapis.com/auth/service.management.readonly`
 - Request: —; Response: `ListServiceRolloutsResponse`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `serviceName` | path | string | yes | Required. The name of the service. See the overview (https://cloud.google.com/service-management/overview) for naming requirements. For example: `example.googleapis.com`. |
-| `filter` | query | string | yes | Required. Use `filter` to return subset of rollouts. The following filters are supported: -- By status. For example, `filter='status=SUCCESS'` -- By strategy. For example, `filter='strategy=TrafficPercentStrategy'` |
-| `pageSize` | query | integer (int32) | no | The max number of items to include in the response list. Page size is 50 if not specified. Maximum value is 100. |
-| `pageToken` | query | string | no | The token of the page to retrieve. |
-
 ### `servicemanagement.services.setIamPolicy`
 
 - Versions: v1
@@ -252,10 +167,6 @@ Base URL: `https://servicemanagement.googleapis.com`. Methods are listed by `id`
 - Sets the access control policy on the specified resource. Replaces any existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/service.management`
 - Request: `SetIamPolicyRequest`; Response: `Policy`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `resource` | path | string | yes | REQUIRED: The resource for which the policy is being specified. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. |
 
 ### `servicemanagement.services.testIamPermissions`
 
@@ -265,10 +176,6 @@ Base URL: `https://servicemanagement.googleapis.com`. Methods are listed by `id`
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-platform.read-only`, `https://www.googleapis.com/auth/service.management`, `https://www.googleapis.com/auth/service.management.readonly`
 - Request: `TestIamPermissionsRequest`; Response: `TestIamPermissionsResponse`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `resource` | path | string | yes | REQUIRED: The resource for which the policy detail is being requested. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. |
-
 ### `servicemanagement.services.undelete`
 
 - Versions: v1
@@ -277,25 +184,160 @@ Base URL: `https://servicemanagement.googleapis.com`. Methods are listed by `id`
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/service.management`
 - Request: —; Response: `Operation`
 
+### Example request
+
+Generated from the Discovery entry of `servicemanagement.operations.get` (not in the official docs); replace the upper-case placeholders (path variables from the method's `flatPath`; URL-encode query values) and `ACCESS_TOKEN`. `ACCESS_TOKEN` is an OAuth 2.0 access token for a principal allowed to call the method; the Google Cloud client libraries (the gcp-client-libraries skill) obtain and send it:
+
+```http
+GET /v1/operations/OPERATION HTTP/1.1
+Host: servicemanagement.googleapis.com
+Authorization: Bearer ACCESS_TOKEN
+```
+
+## Options / Props
+
+### `servicemanagement.operations.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | The name of the operation resource. Format for this method (from its `flatPath`): `operations/{operationsId}`. |
+
+### `servicemanagement.operations.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `filter` | query | string | yes | A string for filtering Operations. The following filter fields are supported: \* serviceName: Required. Only `=` operator is allowed. \* startTime: The time this job was started, in ISO 8601 format. Allowed operators are `>=`, `>`, `<=`, and `<`. \* status: Can be `done`, `in_progress`, or `failed`. Allowed operators are `=`, and `!=`. Filter expression supports conjunction (AND) and disjunction (OR) logical operators. However, the serviceName restriction must be at the top-level and can only be combined with other restrictions via the AND logical operator. Examples: \* `serviceName={some-service}.googleapis.com` \* `serviceName={some-service}.googleapis.com AND startTime>="2017-02-01"` \* `serviceName={some-service}.googleapis.com AND status=done` \* `serviceName={some-service}.googleapis.com AND (status=done OR startTime>="2017-02-01")` |
+| `name` | query | string | no | Not used. |
+| `pageSize` | query | integer (int32) | no | The maximum number of operations to return. If unspecified, defaults to 50. The maximum value is 100. |
+| `pageToken` | query | string | no | The standard list page token. In the REST JSON response the field is `nextPageToken` (`ListOperationsResponse`); pass its value as `pageToken`. |
+| `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. |
+
+### `servicemanagement.services.configs.create` parameters
+
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `serviceName` | path | string | yes | Required. The name of the service. See the overview (https://cloud.google.com/service-management/overview) for naming requirements. For example: `example.googleapis.com`. |
 
-### Example request skeleton
+### `servicemanagement.services.configs.get` parameters
 
-Generated from the Discovery entry of `servicemanagement.operations.get` (not in the official docs); replace the `{...}` path variables (URL-encode query values):
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `serviceName` | path | string | yes | Required. The name of the service. See the overview (https://cloud.google.com/service-management/overview) for naming requirements. For example: `example.googleapis.com`. |
+| `configId` | path | string | yes | Required. The id of the service configuration resource. This field must be specified for the server to return all fields, including `SourceInfo`. |
+| `view` | query | string enum | no | Specifies which parts of the Service Config should be returned in the response. Values: `BASIC`, `FULL`. |
 
-```bash
-curl -X GET \
-  -H "Authorization: Bearer $(gcloud auth print-access-token)" \
-  "https://servicemanagement.googleapis.com/v1/{+name}"
-```
+### `servicemanagement.services.configs.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `serviceName` | path | string | yes | Required. The name of the service. See the overview (https://cloud.google.com/service-management/overview) for naming requirements. For example: `example.googleapis.com`. |
+| `pageSize` | query | integer (int32) | no | The max number of items to include in the response list. Page size is 50 if not specified. Maximum value is 100. |
+| `pageToken` | query | string | no | The token of the page to retrieve. In the REST JSON response the field is `nextPageToken` (`ListServiceConfigsResponse`); pass its value as `pageToken`. |
+
+### `servicemanagement.services.configs.submit` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `serviceName` | path | string | yes | Required. The name of the service. See the overview (https://cloud.google.com/service-management/overview) for naming requirements. For example: `example.googleapis.com`. |
+
+### `servicemanagement.services.consumers.getIamPolicy` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `resource` | path | string | yes | REQUIRED: The resource for which the policy is being requested. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. Format for this method (from its `flatPath`): `services/{servicesId}/consumers/{consumersId}`. |
+
+### `servicemanagement.services.consumers.setIamPolicy` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `resource` | path | string | yes | REQUIRED: The resource for which the policy is being specified. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. Format for this method (from its `flatPath`): `services/{servicesId}/consumers/{consumersId}`. |
+
+### `servicemanagement.services.consumers.testIamPermissions` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `resource` | path | string | yes | REQUIRED: The resource for which the policy detail is being requested. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. Format for this method (from its `flatPath`): `services/{servicesId}/consumers/{consumersId}`. |
+
+### `servicemanagement.services.delete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `serviceName` | path | string | yes | Required. The name of the service. See the overview (https://cloud.google.com/service-management/overview) for naming requirements. For example: `example.googleapis.com`. |
+
+### `servicemanagement.services.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `serviceName` | path | string | yes | Required. The name of the service. See the `ServiceManager` overview for naming requirements. For example: `example.googleapis.com`. |
+
+### `servicemanagement.services.getConfig` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `serviceName` | path | string | yes | Required. The name of the service. See the overview (https://cloud.google.com/service-management/overview) for naming requirements. For example: `example.googleapis.com`. |
+| `configId` | query | string | yes | Required. The id of the service configuration resource. This field must be specified for the server to return all fields, including `SourceInfo`. |
+| `view` | query | string enum | no | Specifies which parts of the Service Config should be returned in the response. Values: `BASIC`, `FULL`. |
+
+### `servicemanagement.services.getIamPolicy` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `resource` | path | string | yes | REQUIRED: The resource for which the policy is being requested. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. Format for this method (from its `flatPath`): `services/{servicesId}`. |
+
+### `servicemanagement.services.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `consumerId` | query | string | no | Include services consumed by the specified consumer. The Google Service Management implementation accepts the following forms: - project: |
+| `pageSize` | query | integer (int32) | no | The max number of items to include in the response list. Page size is 50 if not specified. Maximum value is 500. |
+| `pageToken` | query | string | no | Token identifying which result to start with; returned by a previous list call. In the REST JSON response the field is `nextPageToken` (`ListServicesResponse`); pass its value as `pageToken`. |
+| `producerProjectId` | query | string | no | Include services produced by the specified project. |
+
+### `servicemanagement.services.rollouts.create` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `serviceName` | path | string | yes | Required. The name of the service. See the overview (https://cloud.google.com/service-management/overview) for naming requirements. For example: `example.googleapis.com`. |
+
+### `servicemanagement.services.rollouts.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `serviceName` | path | string | yes | Required. The name of the service. See the overview (https://cloud.google.com/service-management/overview) for naming requirements. For example: `example.googleapis.com`. |
+| `rolloutId` | path | string | yes | Required. The id of the rollout resource. |
+
+### `servicemanagement.services.rollouts.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `serviceName` | path | string | yes | Required. The name of the service. See the overview (https://cloud.google.com/service-management/overview) for naming requirements. For example: `example.googleapis.com`. |
+| `filter` | query | string | yes | Required. Use `filter` to return subset of rollouts. The following filters are supported: -- By status. For example, `filter='status=SUCCESS'` -- By strategy. For example, `filter='strategy=TrafficPercentStrategy'` |
+| `pageSize` | query | integer (int32) | no | The max number of items to include in the response list. Page size is 50 if not specified. Maximum value is 100. |
+| `pageToken` | query | string | no | The token of the page to retrieve. In the REST JSON response the field is `nextPageToken` (`ListServiceRolloutsResponse`); pass its value as `pageToken`. |
+
+### `servicemanagement.services.setIamPolicy` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `resource` | path | string | yes | REQUIRED: The resource for which the policy is being specified. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. Format for this method (from its `flatPath`): `services/{servicesId}`. |
+
+### `servicemanagement.services.testIamPermissions` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `resource` | path | string | yes | REQUIRED: The resource for which the policy detail is being requested. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. Format for this method (from its `flatPath`): `services/{servicesId}`. |
+
+### `servicemanagement.services.undelete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `serviceName` | path | string | yes | Required. The name of the service. See the overview (https://cloud.google.com/service-management/overview) for naming requirements. For example: `example.googleapis.com`. |
 
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `servicemanagement` (retrieved 2026-11-14). Resources on this page: operations, services.
-- The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof. Path variables are `yes` unless a note below names an alternative route without them.
-- Message schemas (the request and response types named above) are listed under `references/rest-schemas/servicemanagement/`; they are the `schemas` section of the Discovery documents in Source.
+- Generated from the Discovery document(s) v1 of `servicemanagement` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/servicemanagement.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20260731) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/servicemanagement.v1.json). Resources on this page: operations, services.
+- The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
+- Message schemas (the request and response types named above) are listed under `references/rest-schemas/servicemanagement/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Source: https://servicemanagement.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)
 
 ## Related

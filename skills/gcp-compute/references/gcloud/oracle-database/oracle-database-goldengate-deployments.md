@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud oracle-database goldengate-deployments create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ODB_NETWORK_ID`, `ODB_SUBNET_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ODB_NETWORK_ID`, `ODB_SUBNET_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -36,9 +36,9 @@ DESCRIPTION
 EXAMPLES
     To create a GoldengateDeployment with id my-deployment in the location
     us-east4 with display-name my deployment, gcp oracle zone us-east4-b-r1,
-    odb-network projects/my-project/locations/us-east4/odbNetworks/my-network,
+    odb-network projects/PROJECT_ID/locations/us-east4/odbNetworks/ODB_NETWORK_ID,
     odb-subnet
-    projects/my-project/locations/us-east4/odbNetworks/my-network/odbSubnets/my-subnet,
+    projects/PROJECT_ID/locations/us-east4/odbNetworks/ODB_NETWORK_ID/odbSubnets/ODB_SUBNET_ID,
     license model LICENSE_INCLUDED, environment type PRODUCTION, deployment
     type DATABASE_ORACLE, cpu count 1, ogg-data deployment name
     my-ogg-deployment, admin username admin, password password, maintenance
@@ -955,14 +955,74 @@ API REFERENCE
     this API can be found at: https://cloud.google.com/oracle/database/docs
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud oracle-database goldengate-deployments create` | `GOLDENGATE_DEPLOYMENT` | POSITIONAL ARGUMENTS | ID of the goldengateDeployment or fully qualified identifier for the goldengateDeployment. |
+| `gcloud oracle-database goldengate-deployments create` | `--display-name=DISPLAY_NAME` | REQUIRED FLAGS | The display name for the GoldengateDeployment. |
+| `gcloud oracle-database goldengate-deployments create` | `--odb-subnet=ODB_SUBNET` | REQUIRED FLAGS | ID of the odbSubnet or fully qualified identifier for the odbSubnet. |
+| `gcloud oracle-database goldengate-deployments create` | `--properties-deployment-type=PROPERTIES_DEPLOYMENT_TYPE` | REQUIRED FLAGS | A valid Goldengate Deployment type. |
+| `gcloud oracle-database goldengate-deployments create` | `--properties-cpu-core-count=PROPERTIES_CPU_CORE_COUNT` | REQUIRED FLAGS | The Minimum number of OCPUs to be made available for this Deployment. |
+| `gcloud oracle-database goldengate-deployments create` | `--properties-description=PROPERTIES_DESCRIPTION` | REQUIRED FLAGS | The description of the GoldengateDeployment. |
+| `gcloud oracle-database goldengate-deployments create` | `--properties-environment-type=PROPERTIES_ENVIRONMENT_TYPE` | REQUIRED FLAGS | The environment type of the GoldengateDeployment. |
+| `gcloud oracle-database goldengate-deployments create` | `--properties-is-auto-scaling-enabled` | REQUIRED FLAGS | Indicates if auto scaling is enabled for the Deployment's CPU core count. |
+| `gcloud oracle-database goldengate-deployments create` | `--properties-license-model=PROPERTIES_LICENSE_MODEL` | REQUIRED FLAGS | The Oracle license model that applies to a Deployment. |
+| `gcloud oracle-database goldengate-deployments create` | `--ogg-data-admin-username=OGG_DATA_ADMIN_USERNAME` | REQUIRED FLAGS | The Goldengate deployment console username. |
+| `gcloud oracle-database goldengate-deployments create` | `--ogg-data-deployment=OGG_DATA_DEPLOYMENT` | REQUIRED FLAGS | The name given to the Goldengate service deployment. |
+| `gcloud oracle-database goldengate-deployments create` | `--ogg-data-version=OGG_DATA_VERSION` | REQUIRED FLAGS | Version of OGG |
+| `gcloud oracle-database goldengate-deployments create` | `--ogg-data-admin-password=OGG_DATA_ADMIN_PASSWORD` | REQUIRED FLAGS | The Goldengate deployment console password in plain text. |
+| `gcloud oracle-database goldengate-deployments create` | `--ogg-data-admin-password-secret-version=OGG_DATA_ADMIN_PASSWORD_SECRET_VERSION` | REQUIRED FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+| `gcloud oracle-database goldengate-deployments create` | `--secret=SECRET` | REQUIRED FLAGS | The secret id of the secretVersion resource. |
+| `gcloud oracle-database goldengate-deployments create` | `--maintenance-config-bundle-release-upgrade-period-days=MAINTENANCE_CONFIG_BUNDLE_RELEASE_UPGRADE_PERIOD_DAYS` | REQUIRED FLAGS | Defines auto upgrade period for bundle releases. |
+| `gcloud oracle-database goldengate-deployments create` | `--maintenance-config-interim-release-upgrade-period-days=MAINTENANCE_CONFIG_INTERIM_RELEASE_UPGRADE_PERIOD_DAYS` | REQUIRED FLAGS | Defines auto upgrade period for interim releases. |
+| `gcloud oracle-database goldengate-deployments create` | `--maintenance-config-is-interim-release-auto-upgrade-enabled` | REQUIRED FLAGS | By default auto upgrade for interim releases are not enabled. |
+| `gcloud oracle-database goldengate-deployments create` | `--maintenance-config-major-release-upgrade-period-days=MAINTENANCE_CONFIG_MAJOR_RELEASE_UPGRADE_PERIOD_DAYS` | REQUIRED FLAGS | Defines auto upgrade period for major releases. |
+| `gcloud oracle-database goldengate-deployments create` | `--maintenance-config-security-patch-upgrade-period-days=MAINTENANCE_CONFIG_SECURITY_PATCH_UPGRADE_PERIOD_DAYS` | REQUIRED FLAGS | Defines auto upgrade period for releases with security fix. |
+| `gcloud oracle-database goldengate-deployments create` | `--maintenance-window-day=MAINTENANCE_WINDOW_DAY` | REQUIRED FLAGS | Days of the week. |
+| `gcloud oracle-database goldengate-deployments create` | `--maintenance-window-start-hour=MAINTENANCE_WINDOW_START_HOUR` | REQUIRED FLAGS | Start hour for maintenance period. |
+| `gcloud oracle-database goldengate-deployments create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud oracle-database goldengate-deployments create` | `--gcp-oracle-zone=GCP_ORACLE_ZONE` | OPTIONAL FLAGS | The GCP Oracle zone where Oracle GoldengateDeployment is hosted. |
+| `gcloud oracle-database goldengate-deployments create` | `--labels=[LABELS,...]` | OPTIONAL FLAGS | The labels or tags associated with the GoldengateDeployment. |
+| `gcloud oracle-database goldengate-deployments create` | `--location=LOCATION` | OPTIONAL FLAGS | For resources \[goldengate\_deployment, odb-network, odb-subnet\], provides fallback value for resource location attribute. |
+| `gcloud oracle-database goldengate-deployments create` | `--odb-network=ODB_NETWORK` | OPTIONAL FLAGS | For resources \[odb-network, odb-subnet\], provides fallback value for resource odb-network attribute. |
+| `gcloud oracle-database goldengate-deployments create` | `--request-id=REQUEST_ID` | OPTIONAL FLAGS | An optional request ID to identify requests. |
+| `gcloud oracle-database goldengate-deployments delete` | `GOLDENGATE_DEPLOYMENT` | POSITIONAL ARGUMENTS | ID of the goldengateDeployment or fully qualified identifier for the goldengateDeployment. |
+| `gcloud oracle-database goldengate-deployments delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the goldengateDeployment resource. |
+| `gcloud oracle-database goldengate-deployments delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud oracle-database goldengate-deployments delete` | `--request-id=REQUEST_ID` | FLAGS | An optional ID to identify the request. |
+| `gcloud oracle-database goldengate-deployments describe` | `GOLDENGATE_DEPLOYMENT` | POSITIONAL ARGUMENTS | ID of the goldengateDeployment or fully qualified identifier for the goldengateDeployment. |
+| `gcloud oracle-database goldengate-deployments describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the goldengateDeployment resource. |
+| `gcloud oracle-database goldengate-deployments list` | `--location=LOCATION` | REQUIRED FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud oracle-database goldengate-deployments list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud oracle-database goldengate-deployments list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud oracle-database goldengate-deployments list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud oracle-database goldengate-deployments list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud oracle-database goldengate-deployments list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud oracle-database goldengate-deployments start` | `GOLDENGATE_DEPLOYMENT` | POSITIONAL ARGUMENTS | ID of the goldengateDeployment or fully qualified identifier for the goldengateDeployment. |
+| `gcloud oracle-database goldengate-deployments start` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the goldengateDeployment resource. |
+| `gcloud oracle-database goldengate-deployments start` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud oracle-database goldengate-deployments stop` | `GOLDENGATE_DEPLOYMENT` | POSITIONAL ARGUMENTS | ID of the goldengateDeployment or fully qualified identifier for the goldengateDeployment. |
+| `gcloud oracle-database goldengate-deployments stop` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the goldengateDeployment resource. |
+| `gcloud oracle-database goldengate-deployments stop` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud oracle-database goldengate-deployments update` | `GOLDENGATE_DEPLOYMENT` | POSITIONAL ARGUMENTS | ID of the goldengateDeployment or fully qualified identifier for the goldengateDeployment. |
+| `gcloud oracle-database goldengate-deployments update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the goldengateDeployment resource. |
+| `gcloud oracle-database goldengate-deployments update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud oracle-database goldengate-deployments update` | `--request-id=REQUEST_ID` | FLAGS | An optional ID to identify the request. |
+| `gcloud oracle-database goldengate-deployments update` | `--labels=[LABELS,...]` | FLAGS | Set labels to new value. |
+| `gcloud oracle-database goldengate-deployments update` | `--update-labels=[UPDATE_LABELS,...]` | FLAGS | Update labels value or add key value pair. |
+| `gcloud oracle-database goldengate-deployments update` | `--clear-labels` | FLAGS | Clear labels value and set to empty map. |
+| `gcloud oracle-database goldengate-deployments update` | `--remove-labels=REMOVE_LABELS` | FLAGS | Remove existing value from map labels. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `start` / `stop` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`GOLDENGATE_DEPLOYMENT_ID`, `ODB_NETWORK_ID`, `ODB_SUBNET_ID`), also in their descriptions.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the example passes enum choices as uppercase API names (for example `LICENSE_INCLUDED`, `MONDAY`, `CLIENT_SUBNET`), while the flag descriptions list the choices in lowercase with hyphens (`license-included`, `monday`, `client-subnet`); the runnable form uses the documented lowercase choices (gcloud 593.0.0 also accepts the uppercase names). Flags whose description gives no fixed list of choices (such as `--properties-deployment-type` and `--properties-environment-type`) keep the official values.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the example sets `--ogg-data-deployment="my-ogg-deployment"`, but the flag description says the name "must contain only alphanumeric characters and must start with a letter"; the runnable form uses `myOggDeployment`.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the example passes enum choices as uppercase API names (for example `LICENSE_INCLUDED`, `MONDAY`, `CLIENT_SUBNET`), while the flag descriptions list the choices in lowercase with hyphens (`license-included`, `monday`, `client-subnet`); the runnable form uses the documented lowercase choices (gcloud 593.0.0 also accepts the uppercase names). Flags whose description gives no fixed list of choices (such as `--properties-deployment-type` and `--properties-environment-type`) keep the official values.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the example sets `--ogg-data-deployment="my-ogg-deployment"`, but the flag description says the name "must contain only alphanumeric characters and must start with a letter"; the runnable form uses `myOggDeployment`.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.

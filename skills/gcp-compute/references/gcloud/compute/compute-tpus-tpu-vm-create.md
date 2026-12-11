@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute tpus tpu-vm create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`TPU_ID`), and adds `--zone=ZONE`, which the SYNOPSIS requires, also in its description; the `--data-disk` example in its description names the project with the `PROJECT_ID` placeholder and is written on one line (the official text breaks the `source=...,mode=...` value across lines, which a shell reads as two arguments); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute tpus tpu-vm create - create a new Cloud TPU VM node
@@ -32,22 +34,26 @@ DESCRIPTION
     Create a new Cloud TPU VM node.
 
 EXAMPLES
-    To create a TPU VM node with ID my-tpu in the default user project, network
+    To create a TPU VM node with ID TPU_ID in the default user project, network
     and compute/zone (with other defaults supplied by API), run:
 
-        $ gcloud compute tpus tpu-vm create my-tpu
+        $ gcloud compute tpus tpu-vm create TPU_ID \
+            --project=PROJECT_ID \
+            --zone=ZONE
 
     To create a TPU VM node in a specific network, run:
 
-        $ gcloud compute tpus tpu-vm create my-tpu --zone=us-central1-a \
+        $ gcloud compute tpus tpu-vm create TPU_ID --zone=us-central1-a \
             --network=my-tf-network --description='My TPU VM' \
-            --version='v2-alpha'
+            --version='v2-alpha' \
+            --project=PROJECT_ID
 
     To create a small TPU VM v2 pod, run:
 
-        $ gcloud compute tpus tpu-vm create my-tpu --zone=us-central1-a \
+        $ gcloud compute tpus tpu-vm create TPU_ID --zone=us-central1-a \
             --accelerator-type='v2-32' --description='My TPU VM' \
-            --version='v2-alpha'
+            --version='v2-alpha' \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Tpu resource - Name of the Cloud TPU VM node to create. The arguments in
@@ -116,8 +122,7 @@ OPTIONAL FLAGS
 
             $ gcloud compute tpus tpu-vm create \
                 --data-disk \
-                source=projects/my-project/zones/us-central1-c/disks/my-disk,\
-            mode=read-only
+                source=projects/PROJECT_ID/zones/us-central1-c/disks/my-disk,mode=read-only
 
         The following keys are allowed:
 
@@ -283,11 +288,44 @@ SYNOPSIS
           | --topology=TOPOLOGY --type=TYPE] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute tpus tpu-vm create` | `TPU` | POSITIONAL ARGUMENTS | ID of the tpu or fully qualified identifier for the tpu. |
+| `gcloud compute tpus tpu-vm create` | `--zone=ZONE` | POSITIONAL ARGUMENTS | Zone of the Cloud TPU. |
+| `gcloud compute tpus tpu-vm create` | `--version=VERSION` | REQUIRED FLAGS | Runtime version for the TPU, such as 2.3. |
+| `gcloud compute tpus tpu-vm create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud compute tpus tpu-vm create` | `--boot-disk=[KEY=VALUE,...]` | OPTIONAL FLAGS | Specifies the boot disk configuration. |
+| `gcloud compute tpus tpu-vm create` | `--data-disk=[mode=MODE],[source=SOURCE]` | OPTIONAL FLAGS | Additional data disks for the TPU VM. |
+| `gcloud compute tpus tpu-vm create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Text description of the TPU. |
+| `gcloud compute tpus tpu-vm create` | `--internal-ips` | OPTIONAL FLAGS | Indicate that the IP addresses for the node should be internal. |
+| `gcloud compute tpus tpu-vm create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | Resource labels to represent user-provided metadata. |
+| `gcloud compute tpus tpu-vm create` | `--metadata=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of comma-separated metadata key-value pairs for the Cloud TPU VM node. |
+| `gcloud compute tpus tpu-vm create` | `--metadata-from-file=[KEY=VALUE,...]` | OPTIONAL FLAGS | Same as --metadata except the value for the entry will be read from a local file. |
+| `gcloud compute tpus tpu-vm create` | `--network=NETWORK` | OPTIONAL FLAGS | Network that this TPU will be a part of. Default: "default". |
+| `gcloud compute tpus tpu-vm create` | `--preemptible` | OPTIONAL FLAGS | If provided, the TPU will be preemptible and time-limited. |
+| `gcloud compute tpus tpu-vm create` | `--queue-count=QUEUE_COUNT` | OPTIONAL FLAGS | Specifies the networking queue count for TPU VM instances. |
+| `gcloud compute tpus tpu-vm create` | `--range=RANGE` | OPTIONAL FLAGS | CIDR Range for the TPU. |
+| `gcloud compute tpus tpu-vm create` | `--reserved` | OPTIONAL FLAGS | When specified, will attempt to create the TPU node under reservations made in the current project. |
+| `gcloud compute tpus tpu-vm create` | `--scopes=[SCOPES,...]` | OPTIONAL FLAGS | List of comma-separated scopes to be made available for the service account. |
+| `gcloud compute tpus tpu-vm create` | `--service-account=SERVICE_ACCOUNT` | OPTIONAL FLAGS | Email address of the service account. |
+| `gcloud compute tpus tpu-vm create` | `--shielded-secure-boot` | OPTIONAL FLAGS | Specifies that the TPU instances are created with secure boot enabled. |
+| `gcloud compute tpus tpu-vm create` | `--spot` | OPTIONAL FLAGS | If specified, create this VM as a spot VM. |
+| `gcloud compute tpus tpu-vm create` | `--subnetwork=SUBNETWORK` | OPTIONAL FLAGS | Subnetwork that this TPU will be a part of. |
+| `gcloud compute tpus tpu-vm create` | `--tags=[TAGS,...]` | OPTIONAL FLAGS | Tags to apply to the TPU Node. |
+| `gcloud compute tpus tpu-vm create` | `--accelerator-type=ACCELERATOR_TYPE` | OPTIONAL FLAGS | TPU accelerator type for the TPU. Default: "v2-8". |
+| `gcloud compute tpus tpu-vm create` | `--topology=TOPOLOGY` | OPTIONAL FLAGS | Chip topology for TPU. |
+| `gcloud compute tpus tpu-vm create` | `--type=TYPE` | OPTIONAL FLAGS | Type of TPU. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`TPU_ID`), also in their descriptions. Examples that omit the `--zone` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--zone=ZONE`.
 - Incomplete example: the `gcloud compute tpus tpu-vm create` example omits `--version`, which the SYNOPSIS requires (gcloud 593.0.0: "argument --version: Must be specified."). Add the required flag (see FLAGS on this page).
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs: the value example in the `--data-disk` flag description names a fixed project (such as `my-project`) in the full resource name; this page writes the placeholder `PROJECT_ID` there (Adapted). Replace it with your value.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/tpus/tpu-vm/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

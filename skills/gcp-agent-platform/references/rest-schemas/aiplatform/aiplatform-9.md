@@ -8,6 +8,41 @@ source: https://aiplatform.googleapis.com/$discovery/rest?version=v1
 
 Message types referenced by the methods listed under `references/rest/aiplatform/`.
 
+### `GoogleCloudAiplatformV1NasJobSpec`
+
+- Represents the spec of a NasJob.
+- Version: v1
+
+### `GoogleCloudAiplatformV1NasJobSpecMultiTrialAlgorithmSpec`
+
+- The spec of multi-trial Neural Architecture Search (NAS).
+- Version: v1
+
+### `GoogleCloudAiplatformV1NasJobSpecMultiTrialAlgorithmSpecMetricSpec`
+
+- Represents a metric to optimize.
+- Version: v1
+
+### `GoogleCloudAiplatformV1NasJobSpecMultiTrialAlgorithmSpecSearchTrialSpec`
+
+- Represent spec for search trials.
+- Version: v1
+
+### `GoogleCloudAiplatformV1NasJobSpecMultiTrialAlgorithmSpecTrainTrialSpec`
+
+- Represent spec for train trials.
+- Version: v1
+
+### `GoogleCloudAiplatformV1NasTrial`
+
+- Represents a uCAIP NasJob trial.
+- Version: v1
+
+### `GoogleCloudAiplatformV1NasTrialDetail`
+
+- Represents a NasTrial details along with its parameters. If there is a corresponding train NasTrial, the train NasTrial is also returned.
+- Version: v1
+
 ### `GoogleCloudAiplatformV1NearestNeighborQuery`
 
 - A query to find a number of similar entities.
@@ -320,16 +355,19 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Request message for JobService.PauseModelDeploymentMonitoringJob.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1PauseSandboxEnvironmentRequest`
 
 - Request message for SandboxEnvironmentService.PauseSandboxEnvironment.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1PauseScheduleRequest`
 
 - Request message for ScheduleService.PauseSchedule.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1PersistentDiskSpec`
 
@@ -666,79 +704,91 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - The spec of a Python packaged code.
 - Version: v1
 
-### `GoogleCloudAiplatformV1QueryDeployedModelsResponse`
+### Shape of `GoogleCloudAiplatformV1NasJobSpec`
 
-- Response message for QueryDeployedModels method.
-- Version: v1
-
-### `GoogleCloudAiplatformV1QueryReasoningEngineRequest`
-
-- Request message for ReasoningEngineExecutionService.QueryReasoningEngine.
-- Version: v1
-
-### `GoogleCloudAiplatformV1QueryReasoningEngineResponse`
-
-- Response message for ReasoningEngineExecutionService.QueryReasoningEngine.
-- Version: v1
-
-### `GoogleCloudAiplatformV1QuestionAnsweringCorrectnessInput`
-
-- Input for question answering correctness metric.
-- Version: v1
-
-### `GoogleCloudAiplatformV1QuestionAnsweringCorrectnessInstance`
-
-- Spec for question answering correctness instance.
-- Version: v1
-
-### `GoogleCloudAiplatformV1QuestionAnsweringCorrectnessResult`
-
-- Spec for question answering correctness result.
-- Version: v1
-
-### `GoogleCloudAiplatformV1QuestionAnsweringCorrectnessSpec`
-
-- Spec for question answering correctness metric.
-- Version: v1
-
-### `GoogleCloudAiplatformV1QuestionAnsweringHelpfulnessInput`
-
-- Input for question answering helpfulness metric.
-- Version: v1
-
-### Shape of `GoogleCloudAiplatformV1NearestNeighborQuery`
-
-Generated from the Discovery schema (not in the official docs); values show each field type:
+Generated from the Discovery schema (not in the official docs); values show each field type, and the JSON shows the shape only (not a request to send as is):
 
 ```json
 {
-  "embedding": "GoogleCloudAiplatformV1NearestNeighborQueryEmbedding",
-  "entityId": "string",
-  "neighborCount": "integer (int32)",
-  "numericFilters": "array<GoogleCloudAiplatformV1NearestNeighborQueryNumericFilter>",
-  "parameters": "GoogleCloudAiplatformV1NearestNeighborQueryParameters",
-  "perCrowdingAttributeNeighborCount": "integer (int32)",
-  "stringFilters": "array<GoogleCloudAiplatformV1NearestNeighborQueryStringFilter>"
+  "multiTrialAlgorithmSpec": "GoogleCloudAiplatformV1NasJobSpecMultiTrialAlgorithmSpec",
+  "resumeNasJobId": "string",
+  "searchSpaceSpec": "string"
 }
 ```
 
-### Example `GoogleCloudAiplatformV1NearestNeighborQuery` value
+### Example `GoogleCloudAiplatformV1NasJobSpec` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED`. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
 
 ```json
 {
-  "embedding": {},
-  "entityId": "",
-  "neighborCount": 0,
-  "numericFilters": [],
-  "parameters": {},
-  "perCrowdingAttributeNeighborCount": 0,
-  "stringFilters": []
+  "multiTrialAlgorithmSpec": {},
+  "resumeNasJobId": "",
+  "searchSpaceSpec": ""
 }
 ```
 
 ## Options / Props
+
+### `GoogleCloudAiplatformV1NasJobSpec` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `multiTrialAlgorithmSpec` | GoogleCloudAiplatformV1NasJobSpecMultiTrialAlgorithmSpec | The spec of multi-trial algorithms. |
+| `resumeNasJobId` | string | The ID of the existing NasJob in the same Project and Location which will be used to resume search. search_space_spec and nas_algorithm_spec are obtained from previous NasJob hence should not provide them again for this NasJob. |
+| `searchSpaceSpec` | string | It defines the search space for Neural Architecture Search (NAS). |
+
+### `GoogleCloudAiplatformV1NasJobSpecMultiTrialAlgorithmSpec` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `metric` | GoogleCloudAiplatformV1NasJobSpecMultiTrialAlgorithmSpecMetricSpec | Metric specs for the NAS job. Validation for this field is done at `multi_trial_algorithm_spec` field. |
+| `multiTrialAlgorithm` | string enum | The multi-trial Neural Architecture Search (NAS) algorithm type. Defaults to `REINFORCEMENT_LEARNING`. Values: `MULTI_TRIAL_ALGORITHM_UNSPECIFIED`, `REINFORCEMENT_LEARNING`, `GRID_SEARCH`. `MULTI_TRIAL_ALGORITHM_UNSPECIFIED` defaults to `REINFORCEMENT_LEARNING`. |
+| `searchTrialSpec` | GoogleCloudAiplatformV1NasJobSpecMultiTrialAlgorithmSpecSearchTrialSpec | Required. Spec for search trials. |
+| `trainTrialSpec` | GoogleCloudAiplatformV1NasJobSpecMultiTrialAlgorithmSpecTrainTrialSpec | Spec for train trials. Top N \[TrainTrialSpec.max_parallel_trial_count\] search trials will be trained for every M \[TrainTrialSpec.frequency\] trials searched. |
+
+### `GoogleCloudAiplatformV1NasJobSpecMultiTrialAlgorithmSpecMetricSpec` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `goal` | string enum | Required. The optimization goal of the metric. Values: `GOAL_TYPE_UNSPECIFIED`, `MAXIMIZE`, `MINIMIZE`. |
+| `metricId` | string | Required. The ID of the metric. Must not contain whitespaces. |
+
+### `GoogleCloudAiplatformV1NasJobSpecMultiTrialAlgorithmSpecSearchTrialSpec` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `maxFailedTrialCount` | integer (int32) | The number of failed trials that need to be seen before failing the NasJob. If set to 0, Vertex AI decides how many trials must fail before the whole job fails. |
+| `maxParallelTrialCount` | integer (int32) | Required. The maximum number of trials to run in parallel. |
+| `maxTrialCount` | integer (int32) | Required. The maximum number of Neural Architecture Search (NAS) trials to run. |
+| `searchTrialJobSpec` | GoogleCloudAiplatformV1CustomJobSpec | Required. The spec of a search trial job. The same spec applies to all search trials. |
+
+### `GoogleCloudAiplatformV1NasJobSpecMultiTrialAlgorithmSpecTrainTrialSpec` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `frequency` | integer (int32) | Required. Frequency of search trials to start train stage. Top N \[TrainTrialSpec.max_parallel_trial_count\] search trials will be trained for every M \[TrainTrialSpec.frequency\] trials searched. |
+| `maxParallelTrialCount` | integer (int32) | Required. The maximum number of trials to run in parallel. |
+| `trainTrialJobSpec` | GoogleCloudAiplatformV1CustomJobSpec | Required. The spec of a train trial job. The same spec applies to all train trials. |
+
+### `GoogleCloudAiplatformV1NasTrial` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `endTime` | string (google-datetime) | Output only. Time when the NasTrial's status changed to `SUCCEEDED` or `INFEASIBLE`. |
+| `finalMeasurement` | GoogleCloudAiplatformV1Measurement | Output only. The final measurement containing the objective value. |
+| `id` | string | Output only. The identifier of the NasTrial assigned by the service. |
+| `startTime` | string (google-datetime) | Output only. Time when the NasTrial was started. |
+| `state` | string enum | Output only. The detailed state of the NasTrial. Values: `STATE_UNSPECIFIED`, `REQUESTED`, `ACTIVE`, `STOPPING`, `SUCCEEDED`, `INFEASIBLE`. |
+
+### `GoogleCloudAiplatformV1NasTrialDetail` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `name` | string | Output only. Resource name of the NasTrialDetail. |
+| `parameters` | string | The parameters for the NasJob NasTrial. |
+| `searchTrial` | GoogleCloudAiplatformV1NasTrial | The requested search NasTrial. |
+| `trainTrial` | GoogleCloudAiplatformV1NasTrial | The train NasTrial corresponding to search_trial. Only populated if search_trial is used for training. |
 
 ### `GoogleCloudAiplatformV1NearestNeighborQuery` fields
 
@@ -974,7 +1024,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `networkSpec` | GoogleCloudAiplatformV1NetworkSpec | Output only. Network spec of the notebook runtime. |
 | `networkTags` | `array<string>` | Optional. The Compute Engine tags to add to runtime (see Tagging instances (https://cloud.google.com/vpc/docs/add-remove-network-tags)). |
 | `notebookRuntimeTemplateRef` | GoogleCloudAiplatformV1NotebookRuntimeTemplateRef | Output only. The pointer to NotebookRuntimeTemplate this NotebookRuntime is created from. |
-| `notebookRuntimeType` | string enum | Output only. The type of the notebook runtime. Values: `NOTEBOOK_RUNTIME_TYPE_UNSPECIFIED`, `USER_DEFINED`, `ONE_CLICK`. |
+| `notebookRuntimeType` | string enum | Output only. The type of the notebook runtime. Values: `NOTEBOOK_RUNTIME_TYPE_UNSPECIFIED`, `USER_DEFINED`, `ONE_CLICK`. `NOTEBOOK_RUNTIME_TYPE_UNSPECIFIED` defaults to `USER_DEFINED`. |
 | `proxyUri` | string | Output only. The proxy endpoint used to access the NotebookRuntime. |
 | `reservationAffinity` | GoogleCloudAiplatformV1NotebookReservationAffinity | Output only. Reservation Affinity of the notebook runtime. |
 | `runtimeState` | string enum | Output only. The runtime (instance) state of the NotebookRuntime. Values: `RUNTIME_STATE_UNSPECIFIED`, `RUNNING`, `BEING_STARTED`, `BEING_STOPPED`, `STOPPED`, `BEING_UPGRADED`, `ERROR`, `INVALID`. |
@@ -999,15 +1049,15 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `etag` | string | Used to perform consistent read-modify-write updates. If not set, a blind "overwrite" update happens. |
 | `eucConfig` | GoogleCloudAiplatformV1NotebookEucConfig | EUC configuration of the NotebookRuntimeTemplate. |
 | `idleShutdownConfig` | GoogleCloudAiplatformV1NotebookIdleShutdownConfig | The idle shutdown configuration of NotebookRuntimeTemplate. This config will only be set when idle shutdown is enabled. |
-| `isDefault` | boolean | Output only. Deprecated: This field has no behavior. Use notebook_runtime_type = 'ONE_CLICK' instead. The default template to use if not specified. REST JSON field name: `notebookRuntimeType` (`notebook_runtime_type` in the description). |
+| `isDefault` | boolean | Output only. Deprecated: This field has no behavior. Use notebook_runtime_type = 'ONE_CLICK' instead. The default template to use if not specified. REST JSON field name of the replacement (a separate field with its own type; see its row): `notebookRuntimeType` (`notebook_runtime_type` in the description). |
 | `labels` | `map<string, string>` | The labels with user-defined metadata to organize the NotebookRuntimeTemplates. Label keys and values can be no longer than 64 characters (Unicode codepoints), can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. See https://goo.gl/xmQnxf for more information and examples of labels. |
 | `machineSpec` | GoogleCloudAiplatformV1MachineSpec | Optional. Immutable. The specification of a single machine for the template. |
 | `name` | string | The resource name of the NotebookRuntimeTemplate. |
 | `networkSpec` | GoogleCloudAiplatformV1NetworkSpec | Optional. Network spec. |
 | `networkTags` | `array<string>` | Optional. The Compute Engine tags to add to runtime (see Tagging instances (https://cloud.google.com/vpc/docs/add-remove-network-tags)). |
-| `notebookRuntimeType` | string enum | Optional. Immutable. The type of the notebook runtime template. Values: `NOTEBOOK_RUNTIME_TYPE_UNSPECIFIED`, `USER_DEFINED`, `ONE_CLICK`. |
+| `notebookRuntimeType` | string enum | Optional. Immutable. The type of the notebook runtime template. Values: `NOTEBOOK_RUNTIME_TYPE_UNSPECIFIED`, `USER_DEFINED`, `ONE_CLICK`. `NOTEBOOK_RUNTIME_TYPE_UNSPECIFIED` defaults to `USER_DEFINED`. |
 | `reservationAffinity` | GoogleCloudAiplatformV1NotebookReservationAffinity | Optional. Reservation Affinity of the notebook runtime template. |
-| `serviceAccount` | string | Deprecated: This field is ignored and the "Vertex AI Notebook Service Account" (service-PROJECT_NUMBER@gcp-sa-aiplatform-vm.iam.gserviceaccount.com) is used for the runtime workload identity. See https://cloud.google.com/iam/docs/service-agents#vertex-ai-notebook-service-account for more details. For NotebookExecutionJob, use NotebookExecutionJob.service_account instead. The service account that the runtime workload runs as. You can use any service account within the same project, but you must have the service account user permission to use the instance. If not specified, the Compute Engine default service account (https://cloud.google.com/compute/docs/access/service-accounts#default_service_account) is used. REST JSON field name: `serviceAccount` (`service_account` in the description). |
+| `serviceAccount` | string | Deprecated: This field is ignored and the "Vertex AI Notebook Service Account" (service-PROJECT_NUMBER@gcp-sa-aiplatform-vm.iam.gserviceaccount.com) is used for the runtime workload identity. See https://cloud.google.com/iam/docs/service-agents#vertex-ai-notebook-service-account for more details. For NotebookExecutionJob, use NotebookExecutionJob.service_account instead. The service account that the runtime workload runs as. You can use any service account within the same project, but you must have the service account user permission to use the instance. If not specified, the Compute Engine default service account (https://cloud.google.com/compute/docs/access/service-accounts#default_service_account) is used. |
 | `shieldedVmConfig` | GoogleCloudAiplatformV1ShieldedVmConfig | Optional. Immutable. Runtime Shielded VM spec. |
 | `softwareConfig` | GoogleCloudAiplatformV1NotebookSoftwareConfig | Optional. The notebook software configuration of the notebook runtime. |
 | `updateTime` | string (google-datetime) | Output only. Timestamp when this NotebookRuntimeTemplate was most recently updated. |
@@ -1147,7 +1197,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `fieldName` | string | Required. The name of this field in the generated synthetic data, such as "email_subject" or "customer_review". |
-| `fieldType` | string enum | Optional. The data type of the field. Defaults to CONTENT if not set. Values: `FIELD_TYPE_UNSPECIFIED`, `CONTENT`, `TEXT`, `IMAGE`, `AUDIO`. |
+| `fieldType` | string enum | Optional. The data type of the field. Defaults to CONTENT if not set. Values: `FIELD_TYPE_UNSPECIFIED`, `CONTENT`, `TEXT`, `IMAGE`, `AUDIO`. `FIELD_TYPE_UNSPECIFIED` defaults to `CONTENT`. |
 | `guidance` | string | Optional. Specific instructions for the large language model on how to generate content for this particular field. While the LLM can sometimes infer content from the field name, providing explicit guidance is preferred. For example, for a field named "review", the guidance could be "A positive review about a coffee maker." |
 
 ### `GoogleCloudAiplatformV1OutputInfo` fields
@@ -1378,7 +1428,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `gcsOutputDirectory` | string | Required. A path in a Cloud Storage bucket, which will be treated as the root output directory of the pipeline. It is used by the system to generate the paths of output artifacts. The artifact paths are generated with a sub-path pattern `{job_id}/{task_id}/{output_key}` under the specified output directory. The service account specified in this pipeline must have the `storage.objects.get` and `storage.objects.create` permissions for this bucket. |
 | `inputArtifacts` | `map<string, GoogleCloudAiplatformV1PipelineJobRuntimeConfigInputArtifact>` | The runtime artifacts of the PipelineJob. The key will be the input artifact name and the value would be one of the InputArtifact. |
 | `parameterValues` | `map<string, any>` | The runtime parameters of the PipelineJob. The parameters will be passed into PipelineJob.pipeline_spec to replace the placeholders at runtime. This field is used by pipelines built using `PipelineJob.pipeline_spec.schema_version` 2.1.0, such as pipelines built using Kubeflow Pipelines SDK 1.9 or higher and the v2 DSL. |
-| `parameters` | `map<string, GoogleCloudAiplatformV1Value>` | Deprecated. Use RuntimeConfig.parameter_values instead. The runtime parameters of the PipelineJob. The parameters will be passed into PipelineJob.pipeline_spec to replace the placeholders at runtime. This field is used by pipelines built using `PipelineJob.pipeline_spec.schema_version` 2.0.0 or lower, such as pipelines built using Kubeflow Pipelines SDK 1.8 or lower. REST JSON field name: `parameterValues` (`parameter_values` in the description). |
+| `parameters` | `map<string, GoogleCloudAiplatformV1Value>` | Deprecated. Use RuntimeConfig.parameter_values instead. The runtime parameters of the PipelineJob. The parameters will be passed into PipelineJob.pipeline_spec to replace the placeholders at runtime. This field is used by pipelines built using `PipelineJob.pipeline_spec.schema_version` 2.0.0 or lower, such as pipelines built using Kubeflow Pipelines SDK 1.8 or lower. REST JSON field name of the replacement (a separate field with its own type; see its row): `parameterValues` (`parameter_values` in the description). |
 
 ### `GoogleCloudAiplatformV1PipelineJobRuntimeConfigInputArtifact` fields
 
@@ -1886,78 +1936,17 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `packageUris` | `array<string>` | Required. The Google Cloud Storage location of the Python package files which are the training program and its dependent packages. The maximum number of package URIs is 100. |
 | `pythonModule` | string | Required. The Python module name to run after installing the packages. |
 
-### `GoogleCloudAiplatformV1QueryDeployedModelsResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `deployedModelRefs` | `array<GoogleCloudAiplatformV1DeployedModelRef>` | References to the DeployedModels that share the specified deploymentResourcePool. |
-| `deployedModels` | `array<GoogleCloudAiplatformV1DeployedModel>` | DEPRECATED Use deployed_model_refs instead. REST JSON field name: `deployedModelRefs` (`deployed_model_refs` in the description). |
-| `nextPageToken` | string | A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
-| `totalDeployedModelCount` | integer (int32) | The total number of DeployedModels on this DeploymentResourcePool. |
-| `totalEndpointCount` | integer (int32) | The total number of Endpoints that have DeployedModels on this DeploymentResourcePool. |
-
-### `GoogleCloudAiplatformV1QueryReasoningEngineRequest` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `classMethod` | string | Optional. Class method to be used for the query. It is optional and defaults to "query" if unspecified. |
-| `input` | `map<string, any>` | Optional. Input content provided by users in JSON object format. Examples include text query, function calling parameters, media bytes, etc. |
-
-### `GoogleCloudAiplatformV1QueryReasoningEngineResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `output` | any | Response provided by users in JSON object format. |
-
-### `GoogleCloudAiplatformV1QuestionAnsweringCorrectnessInput` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `instance` | GoogleCloudAiplatformV1QuestionAnsweringCorrectnessInstance | Required. Question answering correctness instance. |
-| `metricSpec` | GoogleCloudAiplatformV1QuestionAnsweringCorrectnessSpec | Required. Spec for question answering correctness score metric. |
-
-### `GoogleCloudAiplatformV1QuestionAnsweringCorrectnessInstance` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `context` | string | Optional. Text provided as context to answer the question. |
-| `instruction` | string | Required. The question asked and other instruction in the inference prompt. |
-| `prediction` | string | Required. Output of the evaluated model. |
-| `reference` | string | Optional. Ground truth used to compare against the prediction. |
-
-### `GoogleCloudAiplatformV1QuestionAnsweringCorrectnessResult` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `confidence` | number (float) | Output only. Confidence for question answering correctness score. |
-| `explanation` | string | Output only. Explanation for question answering correctness score. |
-| `score` | number (float) | Output only. Question Answering Correctness score. |
-
-### `GoogleCloudAiplatformV1QuestionAnsweringCorrectnessSpec` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `useReference` | boolean | Optional. Whether to use instance.reference to compute question answering correctness. |
-| `version` | integer (int32) | Optional. Which version to use for evaluation. |
-
-### `GoogleCloudAiplatformV1QuestionAnsweringHelpfulnessInput` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `instance` | GoogleCloudAiplatformV1QuestionAnsweringHelpfulnessInstance | Required. Question answering helpfulness instance. |
-| `metricSpec` | GoogleCloudAiplatformV1QuestionAnsweringHelpfulnessSpec | Required. Spec for question answering helpfulness score metric. |
-
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Corrected from the Discovery document: the link https://cloud.google.com//compute/docs/networks-and-firewalls#networks has a double slash after the host name; this page shows it as https://cloud.google.com/compute/docs/networks-and-firewalls#networks.
+- A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
 - Deprecated: `GoogleCloudAiplatformV1NotebookRuntime.serviceAccount` (its Discovery description). Replacement or status stated in the description: "Deprecated: This field is no longer used and the "Vertex AI Notebook Service Account" (service-PROJECT_NUMBER@gcp-sa-aiplatform-vm.iam.gserviceaccount.com) is used for the runtime workload identity."
-- Deprecated: `GoogleCloudAiplatformV1NotebookRuntimeTemplate.isDefault` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Use notebook_runtime_type = 'ONE_CLICK' instead." "The default template to use if not specified." REST JSON field name: `notebookRuntimeType` (`notebook_runtime_type` in the description).
-- Deprecated: `GoogleCloudAiplatformV1NotebookRuntimeTemplate.serviceAccount` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "For NotebookExecutionJob, use NotebookExecutionJob.service_account instead." "You can use any service account within the same project, but you must have the service account user permission to use the instance." REST JSON field name: `serviceAccount` (`service_account` in the description).
-- Deprecated: `GoogleCloudAiplatformV1PipelineJobRuntimeConfig.parameters` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Use RuntimeConfig.parameter_values instead." "The parameters will be passed into PipelineJob.pipeline_spec to replace the placeholders at runtime." REST JSON field name: `parameterValues` (`parameter_values` in the description).
+- Deprecated: `GoogleCloudAiplatformV1NotebookRuntimeTemplate.isDefault` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Use notebook_runtime_type = 'ONE_CLICK' instead." "The default template to use if not specified." REST JSON field name of the replacement (a separate field with its own type; see its row): `notebookRuntimeType` (`notebook_runtime_type` in the description).
+- Deprecated: `GoogleCloudAiplatformV1NotebookRuntimeTemplate.serviceAccount` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "For NotebookExecutionJob, use NotebookExecutionJob.service_account instead." "You can use any service account within the same project, but you must have the service account user permission to use the instance."
+- Deprecated: `GoogleCloudAiplatformV1PipelineJobRuntimeConfig.parameters` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Use RuntimeConfig.parameter_values instead." "The parameters will be passed into PipelineJob.pipeline_spec to replace the placeholders at runtime." REST JSON field name of the replacement (a separate field with its own type; see its row): `parameterValues` (`parameter_values` in the description).
 - Deprecated: `GoogleCloudAiplatformV1PublisherModelResourceReference.description` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudAiplatformV1PublisherModelResourceReference.useCase` (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Use case (CUJ) of the resource."
-- Deprecated: `GoogleCloudAiplatformV1QueryDeployedModelsResponse.deployedModels` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "DEPRECATED Use deployed_model_refs instead." REST JSON field name: `deployedModelRefs` (`deployed_model_refs` in the description).
 - Source: https://aiplatform.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)
 
 ## Related

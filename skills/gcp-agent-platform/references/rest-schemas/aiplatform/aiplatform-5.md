@@ -8,6 +8,41 @@ source: https://aiplatform.googleapis.com/$discovery/rest?version=v1
 
 Message types referenced by the methods listed under `references/rest/aiplatform/`.
 
+### `GoogleCloudAiplatformV1ComputeTokensRequest`
+
+- Request message for ComputeTokens RPC call.
+- Version: v1
+
+### `GoogleCloudAiplatformV1ComputeTokensResponse`
+
+- Response message for ComputeTokens RPC call.
+- Version: v1
+
+### `GoogleCloudAiplatformV1ContainerRegistryDestination`
+
+- The Container Registry location for the container image.
+- Version: v1
+
+### `GoogleCloudAiplatformV1ContainerSpec`
+
+- The spec of a Container.
+- Version: v1
+
+### `GoogleCloudAiplatformV1Content`
+
+- The structured data content of a message. A Content message contains a `role` field, which indicates the producer of the content, and a `parts` field, which contains the multi-part data of the message.
+- Version: v1
+
+### `GoogleCloudAiplatformV1ContentMap`
+
+- Map of placeholder in metric prompt template to contents of model input.
+- Version: v1
+
+### `GoogleCloudAiplatformV1ContentMapContents`
+
+- Repeated Content type.
+- Version: v1
+
 ### `GoogleCloudAiplatformV1Context`
 
 - Instance of a general context.
@@ -127,6 +162,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Request message for ClaudeFileService.CreateFile.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1CreateIndexEndpointOperationMetadata`
 
@@ -481,6 +517,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - The input content is encapsulated and uploaded in the request.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1DiskSpec`
 
@@ -501,6 +538,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Response message for ClaudeFileService.DownloadFile.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1DynamicRetrievalConfig`
 
@@ -667,72 +705,79 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - Source for populating `AgentData` from an Interactions API interaction.
 - Version: v1
 
-### `GoogleCloudAiplatformV1EvaluationInstanceMapInstance`
+### Shape of `GoogleCloudAiplatformV1ComputeTokensRequest`
 
-- Instance data specified as a map.
-- Version: v1
-
-### `GoogleCloudAiplatformV1EvaluationItem`
-
-- EvaluationItem is a single evaluation request or result. The content of an EvaluationItem is immutable - it cannot be updated once created. EvaluationItems can be deleted when no longer needed.
-- Version: v1
-
-### `GoogleCloudAiplatformV1EvaluationMetric`
-
-- EvaluationMetric is a resource that represents a reusable metric configuration.
-- Version: v1
-
-### `GoogleCloudAiplatformV1EvaluationParserConfig`
-
-- Config for parsing LLM responses. It can be used to parse the LLM response to be evaluated, or the LLM response from LLM-based metrics/Autoraters.
-- Version: v1
-
-### `GoogleCloudAiplatformV1EvaluationParserConfigCustomCodeParserConfig`
-
-- Configuration for parsing the LLM response using custom code.
-- Version: v1
-
-### Shape of `GoogleCloudAiplatformV1Context`
-
-Generated from the Discovery schema (not in the official docs); values show each field type:
+Generated from the Discovery schema (not in the official docs); values show each field type, and the JSON shows the shape only (not a request to send as is):
 
 ```json
 {
-  "createTime": "string (google-datetime)",
-  "description": "string",
-  "displayName": "string",
-  "etag": "string",
-  "labels": "map<string, string>",
-  "metadata": "map<string, any>",
-  "name": "string",
-  "parentContexts": "array<string>",
-  "schemaTitle": "string",
-  "schemaVersion": "string",
-  "updateTime": "string (google-datetime)"
+  "contents": "array<GoogleCloudAiplatformV1Content>",
+  "instances": "array<any>",
+  "model": "string"
 }
 ```
 
-### Example `GoogleCloudAiplatformV1Context` value
+### Example `GoogleCloudAiplatformV1ComputeTokensRequest` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED`. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
 
 ```json
 {
-  "createTime": "2026-01-01T00:00:00Z",
-  "description": "",
-  "displayName": "",
-  "etag": "",
-  "labels": {},
-  "metadata": {},
-  "name": "",
-  "parentContexts": [],
-  "schemaTitle": "",
-  "schemaVersion": "",
-  "updateTime": "2026-01-01T00:00:00Z"
+  "contents": [],
+  "instances": [],
+  "model": ""
 }
 ```
 
 ## Options / Props
+
+### `GoogleCloudAiplatformV1ComputeTokensRequest` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `contents` | `array<GoogleCloudAiplatformV1Content>` | Optional. Input content. |
+| `instances` | `array<any>` | Optional. The instances that are the input to token computing API call. Schema is identical to the prediction schema of the text model, even for the non-text models, like chat models, or Codey models. |
+| `model` | string | Optional. The name of the publisher model requested to serve the prediction. Format: projects/{project}/locations/{location}/publishers/\*/models/\* |
+
+### `GoogleCloudAiplatformV1ComputeTokensResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `tokensInfo` | `array<GoogleCloudAiplatformV1TokensInfo>` | Lists of tokens info from the input. A ComputeTokensRequest could have multiple instances with a prompt in each instance. We also need to return lists of tokens info for the request with multiple instances. |
+
+### `GoogleCloudAiplatformV1ContainerRegistryDestination` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `outputUri` | string | Required. Container Registry URI of a container image. Only Google Container Registry and Artifact Registry are supported now. Accepted forms: \* Google Container Registry path. For example: `gcr.io/projectId/imageName:tag`. \* Artifact Registry path. For example: `us-central1-docker.pkg.dev/projectId/repoName/imageName:tag`. If a tag is not specified, "latest" will be used as the default tag. |
+
+### `GoogleCloudAiplatformV1ContainerSpec` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `args` | `array<string>` | The arguments to be passed when starting the container. |
+| `command` | `array<string>` | The command to be invoked when the container is started. It overrides the entrypoint instruction in Dockerfile when provided. |
+| `env` | `array<GoogleCloudAiplatformV1EnvVar>` | Environment variables to be passed to the container. Maximum limit is 100. |
+| `imageUri` | string | Required. The URI of a container image in the Container Registry that is to be run on each worker replica. |
+
+### `GoogleCloudAiplatformV1Content` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `parts` | `array<GoogleCloudAiplatformV1Part>` | Required. A list of Part objects that make up a single message. Parts of a message can have different MIME types. A Content message must have at least one Part. |
+| `role` | string | Optional. The producer of the content. Must be either 'user' or 'model'. If not set, the service will default to 'user'. |
+
+### `GoogleCloudAiplatformV1ContentMap` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `values` | `map<string, GoogleCloudAiplatformV1ContentMapContents>` | Optional. Map of placeholder to contents. |
+
+### `GoogleCloudAiplatformV1ContentMapContents` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `contents` | `array<GoogleCloudAiplatformV1Content>` | Optional. Repeated contents. |
 
 ### `GoogleCloudAiplatformV1Context` fields
 
@@ -1351,7 +1396,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `dedicatedEndpointDisabled` | boolean | Optional. By default, if dedicated endpoint is enabled and private service connect config is not set, the endpoint will be exposed through a dedicated DNS \[Endpoint.dedicated_endpoint_dns\]. If private service connect config is set, the endpoint will be exposed through private service connect. Your request to the dedicated DNS will be isolated from other users' traffic and will have better performance and reliability. Note: Once you enabled dedicated endpoint, you won't be able to send request to the shared DNS {region}-aiplatform.googleapis.com. The limitations will be removed soon. If this field is set to true, the dedicated endpoint will be disabled and the deployed model will be exposed through the shared DNS {region}-aiplatform.googleapis.com. |
-| `dedicatedEndpointEnabled` | boolean | Optional. Deprecated. Use dedicated_endpoint_disabled instead. If true, the endpoint will be exposed through a dedicated DNS \[Endpoint.dedicated_endpoint_dns\]. Your request to the dedicated DNS will be isolated from other users' traffic and will have better performance and reliability. Note: Once you enabled dedicated endpoint, you won't be able to send request to the shared DNS {region}-aiplatform.googleapis.com. The limitations will be removed soon. REST JSON field name: `dedicatedEndpointDisabled` (`dedicated_endpoint_disabled` in the description). |
+| `dedicatedEndpointEnabled` | boolean | Optional. Deprecated. Use dedicated_endpoint_disabled instead. If true, the endpoint will be exposed through a dedicated DNS \[Endpoint.dedicated_endpoint_dns\]. Your request to the dedicated DNS will be isolated from other users' traffic and will have better performance and reliability. Note: Once you enabled dedicated endpoint, you won't be able to send request to the shared DNS {region}-aiplatform.googleapis.com. The limitations will be removed soon. REST JSON field name of the replacement (a separate field with its own type; see its row): `dedicatedEndpointDisabled` (`dedicated_endpoint_disabled` in the description). |
 | `endpointDisplayName` | string | Optional. The user-specified display name of the endpoint. If not set, a default name will be used. |
 | `endpointUserId` | string | Optional. Immutable. The ID to use for endpoint, which will become the final component of the endpoint resource name. If not provided, Vertex AI will generate a value for this ID. If the first character is a letter, this value may be up to 63 characters, and valid characters are `[a-z0-9-]`. The last character must be a letter or number. If the first character is a number, this value may be up to 9 characters, and valid characters are `[0-9]` with no leading zeros. When using HTTP/JSON, this field is populated based on a query string argument, such as `?endpoint_id=12345`. This is the fallback for fields that are not included in either the URI or the body. |
 | `labels` | `map<string, string>` | Optional. The labels with user-defined metadata to organize your Endpoints. Label keys and values can be no longer than 64 characters (Unicode codepoints), can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. See https://goo.gl/xmQnxf for more information and examples of labels. |
@@ -1543,12 +1588,12 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `autoTruncate` | boolean | Optional. Deprecated: Please use EmbedContentConfig.auto_truncate instead. Whether to silently truncate the input content if it's longer than the maximum sequence length. REST JSON field name: `autoTruncate` (`auto_truncate` in the description). |
+| `autoTruncate` | boolean | Optional. Deprecated: Please use EmbedContentConfig.auto_truncate instead. Whether to silently truncate the input content if it's longer than the maximum sequence length. |
 | `content` | GoogleCloudAiplatformV1Content | Required. The content to be embedded. |
 | `embedContentConfig` | GoogleCloudAiplatformV1EmbedContentRequestEmbedContentConfig | Optional. Configuration for the EmbedContent request. |
 | `model` | string | Required. The name of the publisher model requested to serve the prediction. Format: `projects/{project}/locations/{location}/publishers/*/models/*` |
-| `outputDimensionality` | integer (int32) | Optional. Deprecated: Please use EmbedContentConfig.output_dimensionality instead. Reduced dimension for the output embedding. If set, excessive values in the output embedding are truncated from the end. REST JSON field name: `outputDimensionality` (`output_dimensionality` in the description). |
-| `taskType` | string enum | Optional. Deprecated: Please use EmbedContentConfig.task_type instead. The task type of the embedding. REST JSON field name: `taskType` (`task_type` in the description). Values: `UNSPECIFIED`, `RETRIEVAL_QUERY`, `RETRIEVAL_DOCUMENT`, `SEMANTIC_SIMILARITY`, `CLASSIFICATION`, `CLUSTERING`, `QUESTION_ANSWERING`, `FACT_VERIFICATION`, `CODE_RETRIEVAL_QUERY`. |
+| `outputDimensionality` | integer (int32) | Optional. Deprecated: Please use EmbedContentConfig.output_dimensionality instead. Reduced dimension for the output embedding. If set, excessive values in the output embedding are truncated from the end. |
+| `taskType` | string enum | Optional. Deprecated: Please use EmbedContentConfig.task_type instead. The task type of the embedding. Values: `UNSPECIFIED`, `RETRIEVAL_QUERY`, `RETRIEVAL_DOCUMENT`, `SEMANTIC_SIMILARITY`, `CLASSIFICATION`, `CLUSTERING`, `QUESTION_ANSWERING`, `FACT_VERIFICATION`, `CODE_RETRIEVAL_QUERY`. |
 | `title` | string | Optional. Deprecated: Please use EmbedContentConfig.title instead. The title for the text. |
 
 ### `GoogleCloudAiplatformV1EmbedContentRequestEmbedContentConfig` fields
@@ -1593,7 +1638,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `deployedModels` | `array<GoogleCloudAiplatformV1DeployedModel>` | Output only. The models deployed in this Endpoint. To add or remove DeployedModels use EndpointService.DeployModel and EndpointService.UndeployModel respectively. |
 | `description` | string | The description of the Endpoint. |
 | `displayName` | string | Required. The display name of the Endpoint. The name can be up to 128 characters long and can consist of any UTF-8 characters. |
-| `enablePrivateServiceConnect` | boolean | Deprecated: If true, expose the Endpoint via private service connect. Only one of the fields, network or enable_private_service_connect, can be set. REST JSON field name: `enablePrivateServiceConnect` (`enable_private_service_connect` in the description). |
+| `enablePrivateServiceConnect` | boolean | Deprecated: If true, expose the Endpoint via private service connect. Only one of the fields, network or enable_private_service_connect, can be set. |
 | `encryptionSpec` | GoogleCloudAiplatformV1EncryptionSpec | Customer-managed encryption key spec for an Endpoint. If set, this Endpoint and all sub-resources of this Endpoint will be secured by this key. |
 | `etag` | string | Used to perform consistent read-modify-write updates. If not set, a blind "overwrite" update happens. |
 | `gdcConfig` | GoogleCloudAiplatformV1GdcConfig | Configures the Google Distributed Cloud (GDC) environment for online prediction. Only set this field when the Endpoint is to be deployed in a GDC environment. |
@@ -1686,7 +1731,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `error` | GoogleRpcStatus | Output only. The error of the evaluation run if any. |
 | `evaluateDatasetResponse` | GoogleCloudAiplatformV1EvaluateDatasetResponse | Output only. Results for EvaluationService. |
 | `evaluationRun` | string | Output only. The resource name of the evaluation run. Format: `projects/{project}/locations/{location}/evaluationRuns/{evaluation_run_id}`. |
-| `operationName` | string | Output only. Deprecated: The updated architecture uses evaluation_run instead. REST JSON field name: `evaluationRun` (`evaluation_run` in the description). |
+| `operationName` | string | Output only. Deprecated: The updated architecture uses evaluation_run instead. REST JSON field name of the replacement (a separate field with its own type; see its row): `evaluationRun` (`evaluation_run` in the description). |
 
 ### `GoogleCloudAiplatformV1EvaluateInstancesRequest` fields
 
@@ -1809,7 +1854,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `agentData` | GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentData | Optional. Deprecated: Use `agent_eval_data` instead. Data used for agent evaluation. REST JSON field name: `agentEvalData` (`agent_eval_data` in the description). |
+| `agentData` | GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentData | Optional. Deprecated: Use `agent_eval_data` instead. Data used for agent evaluation. REST JSON field name of the replacement (a separate field with its own type; see its row): `agentEvalData` (`agent_eval_data` in the description). |
 | `agentEvalData` | GoogleCloudAiplatformV1AgentData | Optional. Data used for agent evaluation. |
 | `interactionsDataSource` | GoogleCloudAiplatformV1EvaluationInstanceInteractionsDataSource | Optional. Source for populating `AgentData` from an Interactions API interaction. If set, no other agent data source fields (`cloud_trace_agent_data_source`, `agent_eval_data`, `agent_data`) may be set. The request will be rejected with INVALID_ARGUMENT if multiple agent data sources are provided. |
 | `otherData` | GoogleCloudAiplatformV1EvaluationInstanceMapInstance | Optional. Other data used to populate placeholders based on their key. If a key conflicts with a field in the EvaluationInstance (e.g. `prompt`), the value of the field will take precedence over the value in other_data. |
@@ -1842,7 +1887,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `agentConfig` | GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentConfig | Optional. Deprecated: Use `agent_eval_data` instead. Agent configuration. |
 | `agents` | `map<string, GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentConfig>` | Optional. The static Agent Configuration. This map defines the graph structure of the agent system. Key: agent_id (matches the `author` field in events). Value: The static configuration of the agent (tools, instructions, sub-agents). |
-| `developerInstruction` | GoogleCloudAiplatformV1EvaluationInstanceInstanceData | Optional. Deprecated: Use `agents.developer_instruction` or `turns.events.active_instruction` instead. A field containing instructions from the developer for the agent. REST JSON field name: `developerInstruction` (`developer_instruction` in the description). |
+| `developerInstruction` | GoogleCloudAiplatformV1EvaluationInstanceInstanceData | Optional. Deprecated: Use `agents.developer_instruction` or `turns.events.active_instruction` instead. A field containing instructions from the developer for the agent. |
 | `events` | GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentDataEvents | A list of events. |
 | `tools` | GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentDataTools | List of tools. Deprecated (`deprecated: true` in the Discovery document; see Notes). |
 | `toolsText` | string | A JSON string containing a list of tools available to an agent with info such as name, description, parameters and required parameters. Deprecated (`deprecated: true` in the Discovery document; see Notes). |
@@ -1898,75 +1943,29 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `geminiAgentConfig` | GoogleCloudAiplatformV1GeminiAgentConfig | Optional. Gemini Agent (Vertex AI Agent resource). |
 | `interaction` | string | Required. The interaction to evaluate. Format: `projects/{project}/locations/{location}/interactions/{interaction}`. |
 
-### `GoogleCloudAiplatformV1EvaluationInstanceMapInstance` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `mapInstance` | `map<string, GoogleCloudAiplatformV1EvaluationInstanceInstanceData>` | Optional. Map of instance data. |
-
-### `GoogleCloudAiplatformV1EvaluationItem` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `createTime` | string (google-datetime) | Output only. Timestamp when this item was created. |
-| `displayName` | string | Required. The display name of the EvaluationItem. |
-| `error` | GoogleRpcStatus | Output only. Error for the evaluation item. |
-| `evaluationItemType` | string enum | Required. The type of the EvaluationItem. Values: `EVALUATION_ITEM_TYPE_UNSPECIFIED`, `REQUEST`, `RESULT`. |
-| `evaluationRequest` | GoogleCloudAiplatformV1EvaluationRequest | The request to evaluate. |
-| `evaluationResponse` | GoogleCloudAiplatformV1EvaluationResult | Output only. The response from evaluation. |
-| `gcsUri` | string | The Cloud Storage object where the request or response is stored. |
-| `labels` | `map<string, string>` | Optional. Labels for the EvaluationItem. |
-| `metadata` | any | Optional. Metadata for the EvaluationItem. |
-| `name` | string | Identifier. The resource name of the EvaluationItem. Format: `projects/{project}/locations/{location}/evaluationItems/{evaluation_item}` |
-
-### `GoogleCloudAiplatformV1EvaluationMetric` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `createTime` | string (google-datetime) | Output only. The time when the EvaluationMetric was created. |
-| `description` | string | Optional. A description of the EvaluationMetric. |
-| `displayName` | string | Required. The user-friendly display name for the EvaluationMetric. |
-| `encryptionSpec` | GoogleCloudAiplatformV1EncryptionSpec | Optional. Customer-managed encryption key spec for this EvaluationMetric. If set, this EvaluationMetric will be secured by this key. |
-| `gcsUri` | string | Optional. The Google Cloud Storage URI that stores the metric specification.. |
-| `labels` | `map<string, string>` | Optional. Labels for the evaluation metric. |
-| `metric` | GoogleCloudAiplatformV1Metric | Optional. The metric configuration. Only LLMMetric and CustomCodeExecutionMetric are supported. |
-| `name` | string | Identifier. The resource name of the EvaluationMetric. Format: `projects/{project}/locations/{location}/evaluationMetrics/{evaluation_metric}` |
-| `updateTime` | string (google-datetime) | Output only. The time when the EvaluationMetric was last updated. |
-
-### `GoogleCloudAiplatformV1EvaluationParserConfig` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `customCodeParserConfig` | GoogleCloudAiplatformV1EvaluationParserConfigCustomCodeParserConfig | Optional. Use custom code to parse the LLM response. |
-
-### `GoogleCloudAiplatformV1EvaluationParserConfigCustomCodeParserConfig` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `parsingFunction` | string | Required. Python function for parsing results. The function should be defined within this string. The function takes a list of strings (LLM responses) and should return either a list of dictionaries (for rubrics) or a single dictionary (for a metric result). Example function signature: def parse(responses: list\[str\]) -> list\[dict\[str, Any\]\] \| dict\[str, Any\]: When parsing rubrics, return a list of dictionaries, where each dictionary represents a Rubric. Example for rubrics: \[ { "content": {"property": {"description": "The response is factual."}}, "type": "FACTUALITY", "importance": "HIGH" }, { "content": {"property": {"description": "The response is fluent."}}, "type": "FLUENCY", "importance": "MEDIUM" } \] When parsing critique results, return a dictionary representing a MetricResult. Example for a metric result: { "score": 0.8, "explanation": "The model followed most instructions.", "rubric_verdicts": \[...\] } ... code for result extraction and aggregation |
-
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Corrected from the Discovery document: the `evaluationFunction` description of `CustomCodeExecutionSpec` gives the example function line as "if instance'response' == instance'reference':", with the square brackets dropped. The v1beta1 proto (the `evaluation_function` comment of `CustomCodeExecutionSpec` in https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1beta1/evaluation_service.proto) writes it as `if instance['response']['text'] == instance['reference']['text']:`, which compares the `text` values of the converted input (`{'response': {'text': 'The answer is 4.'}, 'reference': {'text': '4'}}` in the same comment). The public googleapis protos have no v1 `CustomCodeExecutionSpec` (googleapis commit fc38bc195c0db21fbf363f2b6d824b191e7496d1); the v1 Discovery description is the same text. The description in the table is verbatim.
+- Corrected from the Discovery document: the `baseOutputDirectory` description of `CustomJobSpec` gives the environment variables as "AIP_MODEL_DIR = `/model/`", "AIP_CHECKPOINT_DIR = `/checkpoints/`" and "AIP_TENSORBOARD_LOG_DIR = `/logs/`" (and `//model/`, `//checkpoints/` and `//logs/` for a Trial), with the placeholders dropped. The proto comment (`CustomJobSpec.base_output_directory` in https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1/custom_job.proto and https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1beta1/custom_job.proto) gives "AIP_MODEL_DIR = `<base_output_directory>/model/`", "AIP_CHECKPOINT_DIR = `<base_output_directory>/checkpoints/`" and "AIP_TENSORBOARD_LOG_DIR = `<base_output_directory>/logs/`" for a CustomJob, and `<base_output_directory>/<trial_id>/model/`, `<base_output_directory>/<trial_id>/checkpoints/` and `<base_output_directory>/<trial_id>/logs/` for a CustomJob backing a Trial of HyperparameterTuningJob. "a subdirectory of name id" in the same description is "a subdirectory of name `[id][google.cloud.aiplatform.v1.Trial.id]`" in the v1 proto (`v1beta1.Trial.id` in the v1beta1 proto), the ID of the Trial. The description in the table is verbatim.
 - Corrected from the Discovery document: the link https://cloud.google.com//compute/docs/networks-and-firewalls#networks has a double slash after the host name; this page shows it as https://cloud.google.com/compute/docs/networks-and-firewalls#networks.
-- Deprecated: `GoogleCloudAiplatformV1DeployRequestEndpointConfig.dedicatedEndpointEnabled` (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Use dedicated_endpoint_disabled instead." REST JSON field name: `dedicatedEndpointDisabled` (`dedicated_endpoint_disabled` in the description).
-- Deprecated: `GoogleCloudAiplatformV1EmbedContentRequest.autoTruncate` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Please use EmbedContentConfig.auto_truncate instead." REST JSON field name: `autoTruncate` (`auto_truncate` in the description).
-- Deprecated: `GoogleCloudAiplatformV1EmbedContentRequest.outputDimensionality` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Please use EmbedContentConfig.output_dimensionality instead." REST JSON field name: `outputDimensionality` (`output_dimensionality` in the description).
-- Deprecated: `GoogleCloudAiplatformV1EmbedContentRequest.taskType` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Please use EmbedContentConfig.task_type instead." REST JSON field name: `taskType` (`task_type` in the description).
+- A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
+- Deprecated: `GoogleCloudAiplatformV1DeployRequestEndpointConfig.dedicatedEndpointEnabled` (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Use dedicated_endpoint_disabled instead." "The limitations will be removed soon." REST JSON field name of the replacement (a separate field with its own type; see its row): `dedicatedEndpointDisabled` (`dedicated_endpoint_disabled` in the description).
+- Deprecated: `GoogleCloudAiplatformV1EmbedContentRequest.autoTruncate` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Please use EmbedContentConfig.auto_truncate instead."
+- Deprecated: `GoogleCloudAiplatformV1EmbedContentRequest.outputDimensionality` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Please use EmbedContentConfig.output_dimensionality instead."
+- Deprecated: `GoogleCloudAiplatformV1EmbedContentRequest.taskType` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Please use EmbedContentConfig.task_type instead."
 - Deprecated: `GoogleCloudAiplatformV1EmbedContentRequest.title` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Please use EmbedContentConfig.title instead."
-- Deprecated: `GoogleCloudAiplatformV1Endpoint.enablePrivateServiceConnect` (`deprecated: true` in the Discovery document and its description). The Discovery document states no replacement. REST JSON field name: `enablePrivateServiceConnect` (`enable_private_service_connect` in the description).
-- Deprecated: `GoogleCloudAiplatformV1EvaluateDatasetRun.operationName` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: The updated architecture uses evaluation_run instead." REST JSON field name: `evaluationRun` (`evaluation_run` in the description).
-- Deprecated: `GoogleCloudAiplatformV1EvaluationInstance.agentData` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `agent_eval_data` instead." REST JSON field name: `agentEvalData` (`agent_eval_data` in the description).
+- Deprecated: `GoogleCloudAiplatformV1Endpoint.enablePrivateServiceConnect` (`deprecated: true` in the Discovery document and its description). The Discovery document states no replacement.
+- Deprecated: `GoogleCloudAiplatformV1EvaluateDatasetRun.operationName` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: The updated architecture uses evaluation_run instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `evaluationRun` (`evaluation_run` in the description).
+- Deprecated: `GoogleCloudAiplatformV1EvaluationInstance.agentData` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `agent_eval_data` instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `agentEvalData` (`agent_eval_data` in the description).
+- Deprecated: `GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentConfig` (the schema; its Discovery description). Replacement or status stated in the description: "Deprecated: Use `google.cloud.aiplatform.master.AgentConfig` in `agent_eval_data` instead."
+- Deprecated: `GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentData` (the schema; its Discovery description). Replacement or status stated in the description: "Deprecated: Use `agent_eval_data` instead."
 - Deprecated: `GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentData.agentConfig` (its Discovery description). Replacement or status stated in the description: "Deprecated: Use `agent_eval_data` instead."
-- Deprecated: `GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentData.developerInstruction` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `agents.developer_instruction` or `turns.events.active_instruction` instead." REST JSON field name: `developerInstruction` (`developer_instruction` in the description).
+- Deprecated: `GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentData.developerInstruction` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `agents.developer_instruction` or `turns.events.active_instruction` instead."
 - Deprecated: `GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentData.tools` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentData.toolsText` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentDataTools` (the schema; its Discovery description). Replacement or status stated in the description: "Deprecated: Use `agent_eval_data` instead."
 - Deprecated: `GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentDataTools.tool` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
-- Corrected from the Discovery document: the `evaluationFunction` description of `CustomCodeExecutionSpec` gives the example function line as "if instance'response' == instance'reference':", with the square brackets dropped. The v1beta1 proto (the `evaluation_function` comment of `CustomCodeExecutionSpec` in https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1beta1/evaluation_service.proto) writes it as `if instance['response']['text'] == instance['reference']['text']:`, which compares the `text` values of the converted input (`{'response': {'text': 'The answer is 4.'}, 'reference': {'text': '4'}}` in the same comment). The public googleapis protos have no v1 `CustomCodeExecutionSpec` (googleapis commit fc38bc195c0db21fbf363f2b6d824b191e7496d1); the v1 Discovery description is the same text. The description in the table is verbatim.
-- Corrected from the Discovery document: the `baseOutputDirectory` description of `CustomJobSpec` gives the environment variables as "AIP_MODEL_DIR = `/model/`", "AIP_CHECKPOINT_DIR = `/checkpoints/`" and "AIP_TENSORBOARD_LOG_DIR = `/logs/`" (and `//model/`, `//checkpoints/` and `//logs/` for a Trial), with the placeholders dropped. The proto comment (`CustomJobSpec.base_output_directory` in https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1/custom_job.proto and https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1beta1/custom_job.proto) gives "AIP_MODEL_DIR = `<base_output_directory>/model/`", "AIP_CHECKPOINT_DIR = `<base_output_directory>/checkpoints/`" and "AIP_TENSORBOARD_LOG_DIR = `<base_output_directory>/logs/`" for a CustomJob, and `<base_output_directory>/<trial_id>/model/`, `<base_output_directory>/<trial_id>/checkpoints/` and `<base_output_directory>/<trial_id>/logs/` for a CustomJob backing a Trial of HyperparameterTuningJob. "a subdirectory of name id" in the same description is "a subdirectory of name `[id][google.cloud.aiplatform.v1.Trial.id]`" in the v1 proto (`v1beta1.Trial.id` in the v1beta1 proto), the ID of the Trial. The description in the table is verbatim.
-- Deprecated: `GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentConfig` (the schema; its Discovery description). Replacement or status stated in the description: "Deprecated: Use `google.cloud.aiplatform.master.AgentConfig` in `agent_eval_data` instead."
-- Deprecated: `GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentData` (the schema; its Discovery description). Replacement or status stated in the description: "Deprecated: Use `agent_eval_data` instead."
 - Source: https://aiplatform.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)
 
 ## Related

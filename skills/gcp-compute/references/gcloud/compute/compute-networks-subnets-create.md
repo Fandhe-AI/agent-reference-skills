@@ -342,8 +342,40 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute networks subnets create` | `NAME` | POSITIONAL ARGUMENTS | Name of the subnetwork to create. |
+| `gcloud compute networks subnets create` | `--network=NETWORK` | REQUIRED FLAGS | The network to which the subnetwork belongs. |
+| `gcloud compute networks subnets create` | `--[no-]allow-cidr-routes-overlap` | OPTIONAL FLAGS | Allow/disallow this subnetwork's IP address ranges to conflict with existing custom routes. |
+| `gcloud compute networks subnets create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | An optional description of this subnetwork. |
+| `gcloud compute networks subnets create` | `--enable-flow-logs` | OPTIONAL FLAGS | Enable/disable VPC Flow Logs for this subnet. |
+| `gcloud compute networks subnets create` | `--enable-private-ip-google-access` | OPTIONAL FLAGS | Enable/disable access to Google Cloud APIs from this subnet for instances without a public ip address. |
+| `gcloud compute networks subnets create` | `--external-ipv6-prefix=EXTERNAL_IPV6_PREFIX` | OPTIONAL FLAGS | The /64 external IPv6 CIDR range to assign to this subnet. |
+| `gcloud compute networks subnets create` | `--internal-ipv6-prefix=INTERNAL_IPV6_PREFIX` | OPTIONAL FLAGS | The /64 internal IPv6 CIDR range to assign to this subnet. |
+| `gcloud compute networks subnets create` | `--ip-collection=IP_COLLECTION` | OPTIONAL FLAGS | Resource reference to a public delegated prefix. |
+| `gcloud compute networks subnets create` | `--ipv6-access-type=IPV6_ACCESS_TYPE` | OPTIONAL FLAGS | IPv6 access type can be specified only when the subnet is created, or when the subnet is first updated to have a stack type of IPV4\_IPV6. |
+| `gcloud compute networks subnets create` | `--logging-aggregation-interval=LOGGING_AGGREGATION_INTERVAL` | OPTIONAL FLAGS | Can only be specified if VPC Flow Logs for this subnetwork is enabled. |
+| `gcloud compute networks subnets create` | `--logging-filter-expr=LOGGING_FILTER_EXPR` | OPTIONAL FLAGS | Can only be specified if VPC Flow Logs for this subnetwork is enabled. |
+| `gcloud compute networks subnets create` | `--logging-flow-sampling=LOGGING_FLOW_SAMPLING` | OPTIONAL FLAGS | Can only be specified if VPC Flow Logs for this subnetwork is enabled. |
+| `gcloud compute networks subnets create` | `--logging-metadata=LOGGING_METADATA` | OPTIONAL FLAGS | Can only be specified if VPC Flow Logs for this subnetwork is enabled. |
+| `gcloud compute networks subnets create` | `--logging-metadata-fields=[METADATA_FIELD,...]` | OPTIONAL FLAGS | Can only be specified if VPC Flow Logs for this subnetwork is enabled and "metadata" is set to CUSTOM\_METADATA. |
+| `gcloud compute networks subnets create` | `--private-ipv6-google-access-type=PRIVATE_IPV6_GOOGLE_ACCESS_TYPE` | OPTIONAL FLAGS | The private IPv6 google access type for the VMs in this subnet. |
+| `gcloud compute networks subnets create` | `--purpose=PURPOSE` | OPTIONAL FLAGS | The purpose of this subnetwork. |
+| `gcloud compute networks subnets create` | `--range=RANGE` | OPTIONAL FLAGS | The IP space allocated to this subnetwork in CIDR format. |
+| `gcloud compute networks subnets create` | `--region=REGION` | OPTIONAL FLAGS | Region of the subnetwork to create. |
+| `gcloud compute networks subnets create` | `--reserved-internal-range=RESERVED_INTERNAL_RANGE` | OPTIONAL FLAGS | If set, the primary IP range of the subnetwork will be associated with the given internal range resource. |
+| `gcloud compute networks subnets create` | `--resolve-subnet-mask=RESOLVE_SUBNET_MASK` | OPTIONAL FLAGS | Resolve subnet mask can only be set when subnet is created. |
+| `gcloud compute networks subnets create` | `--resource-manager-tags=[KEY=VALUE,...]` | OPTIONAL FLAGS | A comma-separated list of Resource Manager tags to apply to the subnetwork. |
+| `gcloud compute networks subnets create` | `--role=ROLE` | OPTIONAL FLAGS | The role of subnetwork. |
+| `gcloud compute networks subnets create` | `--secondary-range=PROPERTY=VALUE,[...]` | OPTIONAL FLAGS | Adds a secondary IP range to the subnetwork for use in IP aliasing. |
+| `gcloud compute networks subnets create` | `--secondary-range-with-reserved-internal-range=RANGE_NAME=INTERNAL_RANGE_URL,[...]` | OPTIONAL FLAGS | Adds secondary IP ranges that are associated with internal range resources. |
+| `gcloud compute networks subnets create` | `--stack-type=STACK_TYPE` | OPTIONAL FLAGS | The stack type for this subnet. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
