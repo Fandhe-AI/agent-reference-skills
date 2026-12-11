@@ -36,7 +36,7 @@ for p in pathlib.Path(os.environ["REPO_ROOT"], "_/tools/azure").rglob("*"):
 PY
 ```
 
-このアーカイブは分割 PR（`chore/archive-azure-tools-1`〜`-9`）で投入しており、生成器（`gen_rest.py` ほか）・`a_assign_providers.py`・`tools/secret_gate.py` 等と `data/` の判断表は 2/9 以降に入る。全パートがそろうまで復元はできない。なお `data/secret_allow.tsv` は下記の理由で収録していない。
+このアーカイブは分割 PR #2403・#2389・#2404〜#2409・#2415（1/9〜9/9）と、README の追記 1 本で投入した（1/9 はローカルパスを含む履歴を残さないため #2293 を作り直したもの）。なお `data/secret_allow.tsv` は下記の理由で収録していない。
 
 その後、下記「除外したもの」の再取得・再生成を行う。
 
@@ -106,6 +106,11 @@ pin の一覧は `tools/gen_all.sh` の `test "$(git -C ... rev-parse HEAD)" = .
 - `tools/guide_units.py` は長いページを分割するとき、コードブロックの閉じフェンスの直前で切ることがある（閉じフェンスだけが次の part に入る）
 - `tools/gen_rest.py` は `allOf` / `oneOf` / `anyOf` の要素にあるインラインの object を同じ名前で登録するため、複数あると最初の型だけが残り、後続の型のプロパティが生成ページから落ちる
 - `tools/selftest_gen_checks.py` の `SPEC_ROOT` はプレースホルダー（`<SCRATCH>`）のため、復元手順で置き換えるまで自己テストは動かない
+- `tools/guide_check_unit.py` は、統合扱いで出力ページの無い入力ページについて、別のページのどこかにその URL があれば以降の検証を飛ばす（統合先の Notes の出典情報や内容の対応は確かめない）
+- `tools/guide_units.py` は同じ原本（`source_repo` と `source_path`）のページを重複としてまとめるため、同じ原本を別の `?view=` で取得したページの一方が除外される
+- `data/` の割り当て表には未整理の食い違いがある。`Microsoft.AzureFleet` は `assign_providers.tsv` で `azure-networking`、`assign_sdk.tsv` で `azure-virtual-machines`。`assign_providers.tsv` に同じ spec の親子パスの重複行（`anyscale`・`digitalassets`・`Microsoft.GuestConfiguration/Inventory`）がある。`assign_sdk.tsv` には `assign_providers.tsv` との除外判定の食い違いや JS / Python 間の割り当ての食い違いがある。`assign_rbac_roles.tsv` には除外（`OUT`）のサービスの組み込みロールが共通アクション経由で対象スキルに入っている行がある。再開時に割り当て表を突き合わせて整理してから生成する
+- `data/rp_map.tsv` は Learn の表をそのまま取り込んだため、`service` 列に文字化け（`AzureÂ Database for MySQL`）、`namespace` 列に注記（` - registered by default`、`(Azure API for FHIR)` など）が残っている。`data/sdk_packages.tsv` は `@azure/arm-*` だけを mgmt と判定したため、`@azure-rest/arm-*` の 5 件が `plane` 列で `data` になっている。再開時に正規化してから照合に使う
+- `out/units-v7/ISSUE_TEMPLATE.md` と `tools/guide_issue_template.md` は、当時のエージェント作業用テンプレートの写しで、レビュー指摘の扱いなど当時の運用の指示を含む。このリポジトリのどの仕組みからも実行・読み込みはされない。再利用する前に現行の規則に合わせて書き直す
 
 ## 秘密情報ゲートについて
 
