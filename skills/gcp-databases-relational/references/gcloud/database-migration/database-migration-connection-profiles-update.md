@@ -394,8 +394,49 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud database-migration connection-profiles update` | `CONNECTION_PROFILE` | POSITIONAL ARGUMENTS | ID of the connection\_profile or fully qualified identifier for the connection\_profile. |
+| `gcloud database-migration connection-profiles update` | `--region=REGION` | POSITIONAL ARGUMENTS | The Cloud region for the connection\_profile. |
+| `gcloud database-migration connection-profiles update` | `--alloydb-cluster=ALLOYDB_CLUSTER` | FLAGS | If the destination is an AlloyDB cluster, use this field to provide the AlloyDB cluster ID. |
+| `gcloud database-migration connection-profiles update` | `--ca-certificate=CA_CERTIFICATE` | FLAGS | x509 PEM-encoded certificate of the CA that signed the database server's certificate. |
+| `gcloud database-migration connection-profiles update` | `--client-certificate=CLIENT_CERTIFICATE` | FLAGS | x509 PEM-encoded certificate that will be used by the replica to authenticate against the database server. |
+| `gcloud database-migration connection-profiles update` | `--cloudsql-instance=CLOUDSQL_INSTANCE` | FLAGS | If the source or destination is a Cloud SQL database, then use this field to provide the respective Cloud SQL instance ID. |
+| `gcloud database-migration connection-profiles update` | `--cloudsql-project-id=CLOUDSQL_PROJECT_ID` | FLAGS | The project id of the Cloud SQL instance. |
+| `gcloud database-migration connection-profiles update` | `--database=DATABASE` | FLAGS | The name of the specific database within the host. |
+| `gcloud database-migration connection-profiles update` | `--database-service=DATABASE_SERVICE` | FLAGS | database service for the oracle connection profile. |
+| `gcloud database-migration connection-profiles update` | `--dbm-port=DBM_PORT` | FLAGS | The Database Mirroring (DBM) port. |
+| `gcloud database-migration connection-profiles update` | `--display-name=DISPLAY_NAME` | FLAGS | A user-friendly name for the connection profile. |
+| `gcloud database-migration connection-profiles update` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud database-migration connection-profiles update` | `--host=HOST` | FLAGS | IP or hostname of the database. |
+| `gcloud database-migration connection-profiles update` | `--port=PORT` | FLAGS | Network port of the database. |
+| `gcloud database-migration connection-profiles update` | `--private-key=PRIVATE_KEY` | FLAGS | Unencrypted PKCS#1 or PKCS#8 PEM-encoded private key associated with the Client Certificate. |
+| `gcloud database-migration connection-profiles update` | `--ssl-flags=[FLAG=VALUE,...]` | FLAGS | List of SSL flags used for establishing SSL connection to the database. |
+| `gcloud database-migration connection-profiles update` | `--ssl-type=SSL_TYPE` | FLAGS | The type of SSL configuration. |
+| `gcloud database-migration connection-profiles update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud database-migration connection-profiles update` | `--username=USERNAME` | FLAGS | Username that Database Migration Service uses to connect to the database. |
+| `gcloud database-migration connection-profiles update` | `--clear-labels` | FLAGS | Remove all labels. |
+| `gcloud database-migration connection-profiles update` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+| `gcloud database-migration connection-profiles update` | `--disable-iam-authentication` | FLAGS | Disable IAM database authentication for the profile (the official help text repeats the `--enable-iam-authentication` description; see Notes). |
+| `gcloud database-migration connection-profiles update` | `--enable-iam-authentication` | FLAGS | Use IAM database authentication to connect to the database. |
+| `gcloud database-migration connection-profiles update` | `--gcs-bucket=GCS_BUCKET` | FLAGS | Cloud Storage bucket for the source SQL Server connection profile where the backups are stored. |
+| `gcloud database-migration connection-profiles update` | `--gcs-prefix=GCS_PREFIX` | FLAGS | Cloud Storage prefix path within the bucket for the source SQL Server connection profile where the backups are stored. |
+| `gcloud database-migration connection-profiles update` | `--password=PASSWORD` | FLAGS | Password for the user that Database Migration Service uses to connect to the database. |
+| `gcloud database-migration connection-profiles update` | `--prompt-for-password` | FLAGS | Prompt for the password used to connect to the database. |
+| `gcloud database-migration connection-profiles update` | `--private-connection=PRIVATE_CONNECTION` | FLAGS | ID of the private\_connection or fully qualified identifier for the private\_connection. |
+| `gcloud database-migration connection-profiles update` | `--psc-service-attachment=PSC_SERVICE_ATTACHMENT` | FLAGS | ID of the service\_attachment or fully qualified identifier for the service\_attachment. |
+| `gcloud database-migration connection-profiles update` | `--static-ip-connectivity` | FLAGS | use static ip connectivity |
+| `gcloud database-migration connection-profiles update` | `--forward-ssh-hostname=FORWARD_SSH_HOSTNAME` | FLAGS | Hostname for the SSH tunnel. |
+| `gcloud database-migration connection-profiles update` | `--forward-ssh-username=FORWARD_SSH_USERNAME` | FLAGS | Username for the SSH tunnel. |
+| `gcloud database-migration connection-profiles update` | `--forward-ssh-port=FORWARD_SSH_PORT` | FLAGS | Port for the SSH tunnel, default value is 22. Default: 22. |
+| `gcloud database-migration connection-profiles update` | `--forward-ssh-password=FORWARD_SSH_PASSWORD` | FLAGS | SSH password. |
+| `gcloud database-migration connection-profiles update` | `--forward-ssh-private-key=FORWARD_SSH_PRIVATE_KEY` | FLAGS | SSH private key.. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`CONNECTION_PROFILE_ID`), also in their descriptions.
 - Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud database-migration connection-profiles update` (added: `CONNECTION_PROFILE_ID --region=REGION --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); this page adds them to the examples that `gcloud help` writes on one line with the command, as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values. The other `--clear-labels` examples (one in `gcloud database-migration connection-profiles update`) are left verbatim and also omit them; add the same arguments when you run one.
 - Corrected from the official docs (the help text above is verbatim): the `--ca-certificate`, `--client-certificate` and `--private-key` descriptions suggest `--ca-certificate=$(</path/to/certificate_file.pem)` (and the same form for the other two) without quotes; an unquoted command substitution is split on the PEM's spaces and newlines into several arguments. Quote it: `--ca-certificate="$(</path/to/certificate_file.pem)"`, `--client-certificate="$(</path/to/certificate_file.pem)"`, `--private-key="$(</path/to/private_key_file.pem)"`; the `--disable-iam-authentication` description repeats the `--enable-iam-authentication` text ("Use IAM database authentication to connect to the database. The username will be overridden by the DMS service agent principal."); `--disable-iam-authentication` turns IAM database authentication off for the profile (the two flags are mutually exclusive in the SYNOPSIS), so use `--enable-iam-authentication` to turn it on.

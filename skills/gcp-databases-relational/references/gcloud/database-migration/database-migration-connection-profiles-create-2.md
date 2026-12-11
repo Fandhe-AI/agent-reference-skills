@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud database-migration connection-profiles create sqlserver
 
+Adapted (not in the official docs): in this help text, the `sqlserver` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONNECTION_PROFILE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud database-migration connection-profiles create sqlserver - create a
@@ -41,17 +43,19 @@ DESCRIPTION
     Create a Database Migration Service connection profile for SQL Server.
 
 EXAMPLES
-    To create a source connection profile my-source-profile for SQL Server:
+    To create a source connection profile CONNECTION_PROFILE_ID for SQL Server:
 
         $ gcloud database-migration connection-profiles create sqlserver \
-          my-source-profile --region=us-central1 \
-          --gcs-bucket=bucket-name --gcs-prefix=prefix/path
+          CONNECTION_PROFILE_ID --region=us-central1 \
+          --gcs-bucket=bucket-name --gcs-prefix=prefix/path \
+          --project=PROJECT_ID
 
-    To create a destination connection profile my-dest-profile for SQL Server:
+    To create a destination connection profile CONNECTION_PROFILE_ID for SQL Server:
 
         $ gcloud database-migration connection-profiles create sqlserver \
-          my-dest-profile --region=us-central1 \
-          --cloudsql-instance=cloudsql-id
+          CONNECTION_PROFILE_ID --region=us-central1 \
+          --cloudsql-instance=cloudsql-id \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Connection profile resource - The connection profile to create. The
@@ -313,11 +317,12 @@ REGIONAL ENDPOINTS
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud database-migration connection-profiles create sqlserver my-dest-profile \
+gcloud database-migration connection-profiles create sqlserver CONNECTION_PROFILE_ID \
     --region=us-central1 \
     --cloudsql-instance=cloudsql-id \
     --username=USERNAME \
-    --prompt-for-password
+    --prompt-for-password \
+    --project=PROJECT_ID
 ```
 
 ### gcloud alpha database-migration connection-profiles create cloudsql
@@ -367,13 +372,50 @@ SYNOPSIS
           | --static-ip-connectivity] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud database-migration connection-profiles create sqlserver` | `CONNECTION_PROFILE` | POSITIONAL ARGUMENTS | ID of the connection\_profile or fully qualified identifier for the connection\_profile. |
+| `gcloud database-migration connection-profiles create sqlserver` | `--region=REGION` | POSITIONAL ARGUMENTS | The Cloud region for the connection\_profile. |
+| `gcloud database-migration connection-profiles create sqlserver` | `--no-async` | FLAGS | Waits for the operation in progress to complete before returning. |
+| `gcloud database-migration connection-profiles create sqlserver` | `--database=DATABASE` | FLAGS | The name of the specific database within the host. |
+| `gcloud database-migration connection-profiles create sqlserver` | `--display-name=DISPLAY_NAME` | FLAGS | A user-friendly name for the connection profile. |
+| `gcloud database-migration connection-profiles create sqlserver` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud database-migration connection-profiles create sqlserver` | `--labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud database-migration connection-profiles create sqlserver` | `--role=ROLE` | FLAGS | The role of the connection profile. |
+| `gcloud database-migration connection-profiles create sqlserver` | `--ssl-flags=[FLAG=VALUE,...]` | FLAGS | List of SSL flags used for establishing SSL connection to the database. |
+| `gcloud database-migration connection-profiles create sqlserver` | `--ca-certificate=CA_CERTIFICATE` | FLAGS | x509 PEM-encoded certificate of the CA that signed the database server's certificate. |
+| `gcloud database-migration connection-profiles create sqlserver` | `--ssl-type=SSL_TYPE` | FLAGS | The type of SSL configuration. |
+| `gcloud database-migration connection-profiles create sqlserver` | `--gcs-bucket=GCS_BUCKET` | FLAGS | Cloud Storage bucket for the source SQL Server connection profile where the backups are stored. |
+| `gcloud database-migration connection-profiles create sqlserver` | `--gcs-prefix=GCS_PREFIX` | FLAGS | Cloud Storage prefix path within the bucket for the source SQL Server connection profile where the backups are stored. |
+| `gcloud database-migration connection-profiles create sqlserver` | `--provider=PROVIDER` | FLAGS | Database provider, for managed databases. |
+| `gcloud database-migration connection-profiles create sqlserver` | `--host=HOST` | FLAGS | IP or hostname of the database. |
+| `gcloud database-migration connection-profiles create sqlserver` | `--port=PORT` | FLAGS | Network port of the database. |
+| `gcloud database-migration connection-profiles create sqlserver` | `--dbm-port=DBM_PORT` | FLAGS | The Database Mirroring (DBM) port. |
+| `gcloud database-migration connection-profiles create sqlserver` | `--private-connection=PRIVATE_CONNECTION` | FLAGS | ID of the private\_connection or fully qualified identifier for the private\_connection. |
+| `gcloud database-migration connection-profiles create sqlserver` | `--psc-service-attachment=PSC_SERVICE_ATTACHMENT` | FLAGS | ID of the service\_attachment or fully qualified identifier for the service\_attachment. |
+| `gcloud database-migration connection-profiles create sqlserver` | `--static-ip-connectivity` | FLAGS | use static ip connectivity |
+| `gcloud database-migration connection-profiles create sqlserver` | `--forward-ssh-hostname=FORWARD_SSH_HOSTNAME` | FLAGS | Hostname for the SSH tunnel. |
+| `gcloud database-migration connection-profiles create sqlserver` | `--forward-ssh-username=FORWARD_SSH_USERNAME` | FLAGS | Username for the SSH tunnel. |
+| `gcloud database-migration connection-profiles create sqlserver` | `--forward-ssh-port=FORWARD_SSH_PORT` | FLAGS | Port for the SSH tunnel, default value is 22. Default: 22. |
+| `gcloud database-migration connection-profiles create sqlserver` | `--forward-ssh-password=FORWARD_SSH_PASSWORD` | FLAGS | SSH password. |
+| `gcloud database-migration connection-profiles create sqlserver` | `--forward-ssh-private-key=FORWARD_SSH_PRIVATE_KEY` | FLAGS | SSH private key.. |
+| `gcloud database-migration connection-profiles create sqlserver` | `--username=USERNAME` | FLAGS | Username that Database Migration Service uses to connect to the database for metrics and observability. |
+| `gcloud database-migration connection-profiles create sqlserver` | `--cloudsql-instance=CLOUDSQL_INSTANCE` | FLAGS | If the source or destination is a Cloud SQL database, then use this field to provide the respective Cloud SQL instance ID. |
+| `gcloud database-migration connection-profiles create sqlserver` | `--cloudsql-project-id=CLOUDSQL_PROJECT_ID` | FLAGS | The project id of the Cloud SQL instance. |
+| `gcloud database-migration connection-profiles create sqlserver` | `--password=PASSWORD` | FLAGS | Password for the user that Database Migration Service uses to connect to the database. |
+| `gcloud database-migration connection-profiles create sqlserver` | `--prompt-for-password` | FLAGS | Prompt for the password used to connect to the database. |
+
 ## Notes
 
-- Corrected from the official docs (the help text above is verbatim): the `--ca-certificate` description suggests `--ca-certificate=$(</path/to/certificate_file.pem)` without quotes; an unquoted command substitution is split on the PEM's spaces and newlines into several arguments. Quote it: `--ca-certificate="$(</path/to/certificate_file.pem)"`.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `sqlserver` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`CONNECTION_PROFILE_ID`), also in their descriptions.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the SQL Server destination `create` example passes `--cloudsql-instance` alone; the SYNOPSIS groups it with `--username` and `--password` / `--prompt-for-password` (gcloud 593.0.0: "argument --cloudsql-instance: --username (--password | --prompt-for-password) must be specified"), so the runnable form adds `--username=USERNAME --prompt-for-password` (gcloud asks for the password instead of taking it on the command line).
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (the help text above differs only where marked Adapted): the `--ca-certificate` description suggests `--ca-certificate=$(</path/to/certificate_file.pem)` without quotes; an unquoted command substitution is split on the PEM's spaces and newlines into several arguments. Quote it: `--ca-certificate="$(</path/to/certificate_file.pem)"`.
+- Corrected from the official docs (runnable form only; the help text above keeps the official example): the SQL Server destination `create` example passes `--cloudsql-instance` alone; the SYNOPSIS groups it with `--username` and `--password` / `--prompt-for-password` (gcloud 593.0.0: "argument --cloudsql-instance: --username (--password | --prompt-for-password) must be specified"), so the runnable form adds `--username=USERNAME --prompt-for-password` (gcloud asks for the password instead of taking it on the command line).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/database-migration/connection-profiles/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
