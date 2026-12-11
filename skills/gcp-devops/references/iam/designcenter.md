@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/designcenter
 
 ## Signature / Usage
 
-Predefined roles of `designcenter` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `designcenter` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `designcenter.*` namespace). Roles can also include permissions of other services (for example `apphub.applications.create` in `roles/designcenter.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Roles
 
@@ -47,18 +47,21 @@ Predefined roles of `designcenter` (role ID, description, included permissions) 
 
 #### DesignCenter Service Agent (`roles/designcenter.serviceAgent`)
 
-- Gives the DesignCenter API Service Account access to necessary GCP resources. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Gives the DesignCenter API Service Account access to necessary GCP resources.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (78): `apphub.applications.create`, `apphub.applications.delete`, `apphub.applications.get`, `apphub.applications.list`, `apphub.applications.update`, `apphub.boundaries.attach`, `apphub.boundaries.update`, `apphub.discoveredServices.get`, `apphub.discoveredServices.list`, `apphub.discoveredServices.register`, `apphub.discoveredWorkloads.get`, `apphub.discoveredWorkloads.list`, `apphub.discoveredWorkloads.register`, `apphub.operations.get`, `apphub.operations.list`, `apphub.serviceProjectAttachments.get`, `apphub.serviceProjectAttachments.list`, `apphub.serviceProjectAttachments.lookup`, `apphub.services.create`, `apphub.workloads.create`, `cloudbuild.builds.create`, `cloudbuild.builds.get`, `cloudbuild.builds.list`, `config.deploymentgrouprevisions.get`, `config.deploymentgrouprevisions.list`, `config.deploymentgroups.create`, `config.deploymentgroups.delete`, `config.deploymentgroups.deprovision`, `config.deploymentgroups.get`, `config.deploymentgroups.list`, `config.deploymentgroups.provision`, `config.deploymentgroups.update`, `config.deployments.create`, `config.deployments.delete`, `config.deployments.get`, `config.deployments.getState`, `config.deployments.list`, `config.deployments.lock`, `config.deployments.unlock`, `config.deployments.update`, `config.locations.get`, `config.locations.list`, `config.operations.cancel`, `config.operations.delete`, `config.operations.get`, `config.operations.list`, `config.previews.create`, `config.previews.delete`, `config.previews.export`, `config.previews.get`, `config.previews.list`, `config.resources.get`, `config.resources.list`, `config.revisions.get`, `config.revisions.getState`, `config.revisions.list`, `config.terraformversions.get`, `config.terraformversions.list`, `developerconnect.gitRepositoryLinks.get`, `developerconnect.gitRepositoryLinks.gitProxyRead`, `developerconnect.gitRepositoryLinks.gitProxyWrite`, `remotebuildexecution.blobs.get`, `resourcemanager.projects.get`, `storage.buckets.create`, `storage.buckets.delete`, `storage.buckets.get`, `storage.buckets.list`, `storage.buckets.update`, `storage.managedFolders.create`, `storage.managedFolders.delete`, `storage.managedFolders.get`, `storage.managedFolders.getIamPolicy`, `storage.managedFolders.list`, `storage.objects.create`, `storage.objects.delete`, `storage.objects.get`, `storage.objects.list`, `storage.objects.update`
 
-### Example: grant a role
+### Example: inspect a role
 
-Generated example (not in the official docs) granting the first role on this page on a whole project (the role entry on this page does not list the lowest-level resources where it can be granted; granting it on a narrower resource, where the role supports that, limits the scope):
+Generated example (not in the official docs) describing the first role on this page; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud projects add-iam-policy-binding PROJECT_ID \
-  --member="user:EMAIL_ADDRESS" \
-  --role="roles/designcenter.admin"
+gcloud iam roles describe roles/designcenter.admin
 ```
+
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it on the narrowest resource the role supports (this role entry does not list its lowest-level resources). To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+
+## Options / Props
 
 ### Permissions and the roles that contain them
 

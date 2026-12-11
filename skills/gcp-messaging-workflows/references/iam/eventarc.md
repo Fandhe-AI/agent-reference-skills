@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/eventarc
 
 ## Signature / Usage
 
-Predefined roles of `eventarc` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `eventarc` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `eventarc.*` namespace). Roles can also include permissions of other services (for example `resourcemanager.projects.get` in `roles/eventarc.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Roles
 
@@ -65,18 +65,21 @@ Predefined roles of `eventarc` (role ID, description, included permissions) and,
 
 #### Eventarc Service Agent (`roles/eventarc.serviceAgent`)
 
-- Gives Eventarc service account access to managed resources. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Gives Eventarc service account access to managed resources.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (44): `compute.instanceGroupManagers.get`, `compute.networkAttachments.get`, `compute.networkAttachments.update`, `compute.regionOperations.get`, `container.clusters.connect`, `container.clusters.get`, `container.deployments.create`, `container.deployments.delete`, `container.deployments.get`, `container.deployments.update`, `container.namespaces.create`, `container.namespaces.delete`, `container.namespaces.get`, `container.namespaces.list`, `container.serviceAccounts.create`, `container.serviceAccounts.delete`, `container.serviceAccounts.get`, `container.services.get`, `dns.networks.targetWithPeeringZone`, `eventarc.channels.publish`, `eventarc.messageBuses.publish`, `eventarc.operations.get`, `iam.serviceAccounts.actAs`, `iam.serviceAccounts.getAccessToken`, `iam.serviceAccounts.getOpenIdToken`, `pubsub.subscriptions.consume`, `pubsub.subscriptions.create`, `pubsub.subscriptions.delete`, `pubsub.subscriptions.get`, `pubsub.subscriptions.list`, `pubsub.subscriptions.update`, `pubsub.topics.attachSubscription`, `pubsub.topics.create`, `pubsub.topics.delete`, `pubsub.topics.get`, `pubsub.topics.list`, `pubsub.topics.publish`, `pubsub.topics.update`, `run.jobs.get`, `run.services.get`, `serviceusage.services.use`, `storage.buckets.get`, `storage.buckets.update`, `workflows.workflows.get`
 
-### Example: grant a role
+### Example: inspect a role
 
-Generated example (not in the official docs) granting the first role on this page at its lowest-level resource (Project):
+Generated example (not in the official docs) describing the first role on this page; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud projects add-iam-policy-binding PROJECT_ID \
-  --member="user:EMAIL_ADDRESS" \
-  --role="roles/eventarc.admin"
+gcloud iam roles describe roles/eventarc.admin
 ```
+
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it at its lowest-level resource (Project) with `gcloud projects add-iam-policy-binding`. To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+
+## Options / Props
 
 ### Permissions and the roles that contain them
 
