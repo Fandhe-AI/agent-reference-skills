@@ -1048,8 +1048,61 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud deploy rollouts advance` | `ROLLOUT` | POSITIONAL ARGUMENTS | ID of the rollout or fully qualified identifier for the rollout. |
+| `gcloud deploy rollouts advance` | `--delivery-pipeline=DELIVERY_PIPELINE` | POSITIONAL ARGUMENTS | The delivery pipeline associated with the rollout. |
+| `gcloud deploy rollouts advance` | `--region=REGION` | POSITIONAL ARGUMENTS | The Cloud region for the rollout. |
+| `gcloud deploy rollouts advance` | `--release=RELEASE` | POSITIONAL ARGUMENTS | The release associated with the rollout. |
+| `gcloud deploy rollouts advance` | `--override-deploy-policies=[POLICY,...]` | FLAGS | Deploy policies to override |
+| `gcloud deploy rollouts advance` | `--phase-id=PHASE_ID` | FLAGS | Phase ID on a rollout resource |
+| `gcloud deploy rollouts approve` | `ROLLOUT` | POSITIONAL ARGUMENTS | ID of the rollout or fully qualified identifier for the rollout. |
+| `gcloud deploy rollouts approve` | `--delivery-pipeline=DELIVERY_PIPELINE` | POSITIONAL ARGUMENTS | The delivery pipeline associated with the rollout. |
+| `gcloud deploy rollouts approve` | `--region=REGION` | POSITIONAL ARGUMENTS | The Cloud region for the rollout. |
+| `gcloud deploy rollouts approve` | `--release=RELEASE` | POSITIONAL ARGUMENTS | The release associated with the rollout. |
+| `gcloud deploy rollouts approve` | `--override-deploy-policies=[POLICY,...]` | FLAGS | Deploy policies to override |
+| `gcloud deploy rollouts cancel` | `ROLLOUT` | POSITIONAL ARGUMENTS | ID of the rollout or fully qualified identifier for the rollout. |
+| `gcloud deploy rollouts cancel` | `--delivery-pipeline=DELIVERY_PIPELINE` | POSITIONAL ARGUMENTS | The delivery pipeline associated with the rollout. |
+| `gcloud deploy rollouts cancel` | `--region=REGION` | POSITIONAL ARGUMENTS | The Cloud region for the rollout. |
+| `gcloud deploy rollouts cancel` | `--release=RELEASE` | POSITIONAL ARGUMENTS | The release associated with the rollout. |
+| `gcloud deploy rollouts cancel` | `--override-deploy-policies=[POLICY,...]` | FLAGS | Deploy policies to override |
+| `gcloud deploy rollouts describe` | `ROLLOUT` | POSITIONAL ARGUMENTS | ID of the rollout or fully qualified identifier for the rollout. |
+| `gcloud deploy rollouts describe` | `--delivery-pipeline=DELIVERY_PIPELINE` | POSITIONAL ARGUMENTS | The name of the Cloud Deploy delivery pipeline. |
+| `gcloud deploy rollouts describe` | `--region=REGION` | POSITIONAL ARGUMENTS | Location of the rollout. |
+| `gcloud deploy rollouts describe` | `--release=RELEASE` | POSITIONAL ARGUMENTS | The name of the Cloud Deploy release. |
+| `gcloud deploy rollouts ignore-job` | `ROLLOUT` | POSITIONAL ARGUMENTS | ID of the rollout or fully qualified identifier for the rollout. |
+| `gcloud deploy rollouts ignore-job` | `--delivery-pipeline=DELIVERY_PIPELINE` | POSITIONAL ARGUMENTS | The delivery pipeline associated with the rollout. |
+| `gcloud deploy rollouts ignore-job` | `--region=REGION` | POSITIONAL ARGUMENTS | The Cloud region for the rollout. |
+| `gcloud deploy rollouts ignore-job` | `--release=RELEASE` | POSITIONAL ARGUMENTS | The release associated with the rollout. |
+| `gcloud deploy rollouts ignore-job` | `--job-id=JOB_ID` | REQUIRED FLAGS | Job ID on a rollout resource |
+| `gcloud deploy rollouts ignore-job` | `--phase-id=PHASE_ID` | REQUIRED FLAGS | Phase ID on a rollout resource |
+| `gcloud deploy rollouts ignore-job` | `--override-deploy-policies=[POLICY,...]` | OPTIONAL FLAGS | Deploy policies to override |
+| `gcloud deploy rollouts list` | `--release=RELEASE` | REQUIRED FLAGS | ID of the release or fully qualified identifier for the release. |
+| `gcloud deploy rollouts list` | `--delivery-pipeline=DELIVERY_PIPELINE` | REQUIRED FLAGS | The name of the Cloud Deploy delivery pipeline. |
+| `gcloud deploy rollouts list` | `--region=REGION` | REQUIRED FLAGS | Location of the release. |
+| `gcloud deploy rollouts list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud deploy rollouts list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud deploy rollouts list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud deploy rollouts list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud deploy rollouts list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud deploy rollouts reject` | `ROLLOUT` | POSITIONAL ARGUMENTS | ID of the rollout or fully qualified identifier for the rollout. |
+| `gcloud deploy rollouts reject` | `--delivery-pipeline=DELIVERY_PIPELINE` | POSITIONAL ARGUMENTS | The delivery pipeline associated with the rollout. |
+| `gcloud deploy rollouts reject` | `--region=REGION` | POSITIONAL ARGUMENTS | The Cloud region for the rollout. |
+| `gcloud deploy rollouts reject` | `--release=RELEASE` | POSITIONAL ARGUMENTS | The release associated with the rollout. |
+| `gcloud deploy rollouts reject` | `--override-deploy-policies=[POLICY,...]` | FLAGS | Deploy policies to override |
+| `gcloud deploy rollouts retry-job` | `ROLLOUT` | POSITIONAL ARGUMENTS | ID of the rollout or fully qualified identifier for the rollout. |
+| `gcloud deploy rollouts retry-job` | `--delivery-pipeline=DELIVERY_PIPELINE` | POSITIONAL ARGUMENTS | The delivery pipeline associated with the rollout. |
+| `gcloud deploy rollouts retry-job` | `--region=REGION` | POSITIONAL ARGUMENTS | The Cloud region for the rollout. |
+| `gcloud deploy rollouts retry-job` | `--release=RELEASE` | POSITIONAL ARGUMENTS | The release associated with the rollout. |
+| `gcloud deploy rollouts retry-job` | `--job-id=JOB_ID` | REQUIRED FLAGS | Job ID on a rollout resource |
+| `gcloud deploy rollouts retry-job` | `--phase-id=PHASE_ID` | REQUIRED FLAGS | Phase ID on a rollout resource |
+| `gcloud deploy rollouts retry-job` | `--override-deploy-policies=[POLICY,...]` | OPTIONAL FLAGS | Deploy policies to override |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `advance` / `approve` / `cancel` / `ignore-job` / `reject` / `retry-job` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.

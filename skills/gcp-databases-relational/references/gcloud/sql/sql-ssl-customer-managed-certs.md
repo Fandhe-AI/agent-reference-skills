@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud sql ssl customer-managed-certs delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud sql ssl customer-managed-certs delete - delete a customer managed
@@ -28,7 +30,8 @@ EXAMPLES
     instance my-instance, run:
 
         $ gcloud sql ssl customer-managed-certs delete bundle1 \
-            --instance=my-instance
+            --instance=my-instance \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      BUNDLE
@@ -185,6 +188,8 @@ NOTES
 
 ### gcloud sql ssl customer-managed-certs update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud sql ssl customer-managed-certs update - create or update a customer
@@ -214,16 +219,17 @@ EXAMPLES
             --client-cert-file=/path/to/client_cert.pem \
             --client-key-file=/path/to/client_key.pem \
             --primary-dns=primary.example.com \
-            --primary-ipv4-address=10.0.0.1
+            --primary-ipv4-address=10.0.0.1 \
+            --project=PROJECT_ID
 
     To partially update the primary IPv4 address and client certificate of an
     existing bundle bundle1 for my-instance, run:
 
         $ gcloud sql ssl customer-managed-certs update bundle1 \
             --instance=my-instance \
-            --update-mask=primary_dns_record.ipv4_address,\
-        customer_managed_certificates --primary-ipv4-address=10.0.0.2 \
-            --client-cert-file=/path/to/new_client_cert.pem
+            --update-mask=primary_dns_record.ipv4_address,customer_managed_certificates --primary-ipv4-address=10.0.0.2 \
+            --client-cert-file=/path/to/new_client_cert.pem \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      BUNDLE
@@ -307,16 +313,6 @@ NOTES
         $ gcloud alpha sql ssl customer-managed-certs update
 
         $ gcloud beta sql ssl customer-managed-certs update
-```
-
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud sql ssl customer-managed-certs update bundle1 \
-    --instance=my-instance \
-    --update-mask=primary_dns_record.ipv4_address,customer_managed_certificates \
-    --primary-ipv4-address=10.0.0.2 \
-    --client-cert-file=/path/to/new_client_cert.pem
 ```
 
 ### gcloud beta sql ssl customer-managed-certs delete
@@ -409,11 +405,41 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud sql ssl customer-managed-certs delete` | `BUNDLE` | POSITIONAL ARGUMENTS | Customer managed certificate bundle name. |
+| `gcloud sql ssl customer-managed-certs delete` | `--instance=INSTANCE, -i INSTANCE` | REQUIRED FLAGS | Cloud SQL instance ID. |
+| `gcloud sql ssl customer-managed-certs delete` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud sql ssl customer-managed-certs delete` | `--endpoint-mode=ENDPOINT_MODE` | OPTIONAL FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud sql ssl customer-managed-certs list` | `--instance=INSTANCE, -i INSTANCE` | REQUIRED FLAGS | Cloud SQL instance ID. |
+| `gcloud sql ssl customer-managed-certs list` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud sql ssl customer-managed-certs list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud sql ssl customer-managed-certs list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud sql ssl customer-managed-certs list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud sql ssl customer-managed-certs list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud sql ssl customer-managed-certs list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud sql ssl customer-managed-certs update` | `BUNDLE` | POSITIONAL ARGUMENTS | Customer managed certificate bundle name. |
+| `gcloud sql ssl customer-managed-certs update` | `--instance=INSTANCE, -i INSTANCE` | REQUIRED FLAGS | Cloud SQL instance ID. |
+| `gcloud sql ssl customer-managed-certs update` | `--allow-missing` | OPTIONAL FLAGS | If set, and the customer managed certificate bundle configuration is not found, a new customer managed certificate bundle configuration will be created. |
+| `gcloud sql ssl customer-managed-certs update` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud sql ssl customer-managed-certs update` | `--client-cert-file=CLIENT_CERT_FILE` | OPTIONAL FLAGS | Path to a PEM-encoded file containing the peer client certificate. |
+| `gcloud sql ssl customer-managed-certs update` | `--client-key-file=CLIENT_KEY_FILE` | OPTIONAL FLAGS | Path to a PEM-encoded file containing the peer client private key. |
+| `gcloud sql ssl customer-managed-certs update` | `--endpoint-mode=ENDPOINT_MODE` | OPTIONAL FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud sql ssl customer-managed-certs update` | `--intent=INTENT` | OPTIONAL FLAGS | Intent for the customer managed certificate bundle configuration. Default: "PG\_LOGICAL". |
+| `gcloud sql ssl customer-managed-certs update` | `--primary-dns=PRIMARY_DNS` | OPTIONAL FLAGS | DNS name associated with the primary instance in a replication topology. |
+| `gcloud sql ssl customer-managed-certs update` | `--primary-ipv4-address=PRIMARY_IPV4_ADDRESS` | OPTIONAL FLAGS | IPv4 address for the primary DNS name. |
+| `gcloud sql ssl customer-managed-certs update` | `--server-ca-file=SERVER_CA_FILE` | OPTIONAL FLAGS | Path to a PEM-encoded file containing the peer server CA certificate. |
+| `gcloud sql ssl customer-managed-certs update` | `--update-mask=UPDATE_MASK` | OPTIONAL FLAGS | Comma-separated list of fields to be updated. |
+
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/sql/ssl/customer-managed-certs (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
