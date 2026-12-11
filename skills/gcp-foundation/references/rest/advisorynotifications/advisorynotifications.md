@@ -123,7 +123,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. A name of the notification to retrieve. Format: organizations/{organization}/locations/{location}/notifications/{notification} or projects/{projects}/locations/{location}/notifications/{notification}. |
+| `name` | path | string | yes | Required. A name of the notification to retrieve. Format: organizations/{organization}/locations/{location}/notifications/{notification} or projects/{projects}/locations/{location}/notifications/{notification}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/notifications/{notificationsId}`. In the text, `organizations/{organization}/locations/{location}/notifications/{notification}` (route of `advisorynotifications.organizations.locations.notifications.get`) names another route, not this method (see Notes). |
 | `languageCode` | query | string | no | ISO code for requested localization language. If unset, will be interpereted as "en". If the requested language is valid, but not supported for this notification, English will be returned with an "Not applicable" LocalizationState. If the ISO code is invalid (i.e. not a real language), this RPC will throw an error. |
 
 ### `advisorynotifications.projects.locations.notifications.list` parameters

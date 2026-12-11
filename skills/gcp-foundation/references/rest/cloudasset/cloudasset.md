@@ -155,7 +155,7 @@ Base URL: `https://cloudasset.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://cloudasset.googleapis.com/v1p1beta1/{+scope}/resources:searchAll`
 - Searches all the resources within a given accessible Resource Manager scope (project/folder/organization). This RPC gives callers especially administrators the ability to search all the resources within a scope, even if they don't have `.get` permission of all the resources. Callers should have `cloudasset.assets.searchAllResources` permission on the requested scope, otherwise the request will be rejected.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`SearchAllResourcesResponse` (v1p1beta1)](../../rest-schemas/cloudasset/cloudasset-2.md#searchallresourcesresponse-v1p1beta1)
+- Request: —; Response: [`SearchAllResourcesResponse` (v1p1beta1)](../../rest-schemas/cloudasset/cloudasset-1.md#searchallresourcesresponse-v1p1beta1)
 
 ### `cloudasset.savedQueries.create`
 
@@ -344,7 +344,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The format will be projects/{project_number}/feeds/{client-assigned_feed_identifier} or folders/{folder_number}/feeds/{client-assigned_feed_identifier} or organizations/{organization_number}/feeds/{client-assigned_feed_identifier} The client-assigned feed identifier must be unique within the parent project/folder/organization. Format for this method (from its `flatPath`): `{v1Id}/{v1Id1}/feeds/{feedsId}`. In the text, `projects/{project_number}/feeds/{client-assigned_feed_identifier}`, `folders/{folder_number}/feeds/{client-assigned_feed_identifier}`, `organizations/{organization_number}/feeds/{client-assigned_feed_identifier}` name other routes, not this method (see Notes). |
+| `name` | path | string | yes | Required. The format will be projects/{project_number}/feeds/{client-assigned_feed_identifier} or folders/{folder_number}/feeds/{client-assigned_feed_identifier} or organizations/{organization_number}/feeds/{client-assigned_feed_identifier} The client-assigned feed identifier must be unique within the parent project/folder/organization. Format for this method (from its `flatPath`): `{v1Id}/{v1Id1}/feeds/{feedsId}`. |
 
 ### `cloudasset.folders.exportAssets` parameters
 
