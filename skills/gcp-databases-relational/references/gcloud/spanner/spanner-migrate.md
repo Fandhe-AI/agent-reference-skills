@@ -69,7 +69,7 @@ EXAMPLES
 
 ### gcloud alpha spanner migrate schema
 
-Adapted (not in the official docs): in this help text, the `schema` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `schema` example names the target project with the `PROJECT_ID` placeholder and adds the required `--target-profile` (the official example omits it; the value is the one the `data` example uses); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -86,7 +86,7 @@ EXAMPLES
     To generate schema file from the source database:
 
         $ gcloud alpha spanner migrate schema --source=postgresql < \
-            ~/cart.pg_dump \
+            ~/cart.pg_dump --target-profile='instance=spanner-instance' \
             --project=PROJECT_ID
 ```
 

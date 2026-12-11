@@ -50,8 +50,8 @@ EXAMPLES
     To start an asynchronous KMS key update and then wait for background
     re-encryption to converge, run:
 
-        $ gcloud spanner databases update my-database \
-            --instance=my-instance \
+        $ gcloud spanner databases update DATABASE_ID \
+            --instance=INSTANCE_ID \
             --kms-keys="projects/PROJECT_ID/locations/location1/keyRings/ring1/cryptoKeys/key1,projects/PROJECT_ID/locations/location2/keyRings/ring2/cryptoKeys/key2" --async \
             --project=PROJECT_ID
         $ gcloud alpha spanner databases wait-for-reencryption DATABASE_ID \
