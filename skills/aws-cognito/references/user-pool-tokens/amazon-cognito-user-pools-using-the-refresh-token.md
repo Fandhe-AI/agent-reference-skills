@@ -102,11 +102,12 @@ To use the refresh token when refresh token rotation is inactive, use the [Admin
 
 The following is an example request body for a token refresh with the `InitiateAuth` or `AdminInitiateAuth` API.
 
+Adapted (not in the official docs): the `UserPoolId` member is removed from the shared example because `InitiateAuthRequest` does not define it; `AdminInitiateAuth` additionally requires `UserPoolId` as a separate request member.
+
 ```
 {
     "AuthFlow": "REFRESH_TOKEN_AUTH",
     "ClientId": "{{1example23456789}}",
-    "UserPoolId": "{{us-west-2_EXAMPLE}}",
     "AuthParameters": {
         "REFRESH_TOKEN": "{{eyJjd123abcEXAMPLE}}",
         "SECRET_HASH": "{{kT5acwCVrbD6JexhW3EQwnRSe6fLuPTRkEQ50athqv8=}}"
@@ -145,6 +146,7 @@ For more information about requests that you can authorize with either AWS crede
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; callouts are written as GitHub alerts; list markers `+` are written as `-`; links to anchors within the page are written with the page URL; the wording is unchanged.
 - Adapted (not in the official docs): in the `GetTokensFromRefreshToken` request body the comma after the `ClientMetadata` object is removed, because the source example is not valid JSON with it; the Request Syntax in https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_GetTokensFromRefreshToken.html (retrieved 2026-12-11) has no comma after the last member.
+- Adapted (not in the official docs): the `UserPoolId` member of the `REFRESH_TOKEN_AUTH` request body is removed from the example shared by `InitiateAuth` and `AdminInitiateAuth`. The `InitiateAuthRequest` definition has no `UserPoolId`, so the SDK rejects it as an unknown parameter; the `AdminInitiateAuthRequest` definition requires `UserPoolId`, so add it only when calling `AdminInitiateAuth`. See https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_InitiateAuth.html and https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminInitiateAuth.html.
 - Omitted: the example `POST /oauth2/token` request under "OAuth token refresh", because the client ID that the `Authorization: Basic` value encodes does not match the `client_id` value in the request body, so the example is not a consistent request.
 
 ## Related
