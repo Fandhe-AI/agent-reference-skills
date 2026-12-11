@@ -79,23 +79,23 @@ EXAMPLES
 
     To create the component my-component in application template
     APPLICATION_TEMPLATE_ID, space SPACE_ID, project PROJECT_ID and location
-    us-central1 using a shared template my-shared-template and revision rev1
+    us-central1 using a shared template SHARED_TEMPLATE_ID and revision rev1
     present in the same space, run:
 
         $ gcloud design-center spaces application-templates components \
             create my-component --application-template=APPLICATION_TEMPLATE_ID \
             --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
-            --shared-template-revision-uri=my-shared-template/revisions/rev1
+            --shared-template-revision-uri=SHARED_TEMPLATE_ID/revisions/rev1
 
     To create the component my-component in application template
     APPLICATION_TEMPLATE_ID, space SPACE_ID, project PROJECT_ID and location
-    us-central1 using a shared template my-shared-template with its latest
+    us-central1 using a shared template SHARED_TEMPLATE_ID with its latest
     revision present in the same space, run:
 
         $ gcloud design-center spaces application-templates components \
             create my-component --application-template=APPLICATION_TEMPLATE_ID \
             --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
-            --shared-template-revision-uri=my-shared-template
+            --shared-template-revision-uri=SHARED_TEMPLATE_ID
 
     To create the component my-component with a display name My Component in
     application template APPLICATION_TEMPLATE_ID, space SPACE_ID, project PROJECT_ID
