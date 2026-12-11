@@ -145,9 +145,9 @@ EXAMPLES
         $ gcloud compute ssl-certificates delete NAME_ID \
             --project=PROJECT_ID
 
-    To delete certificate resources 'NAME_ID', 'my-cert2' and 'my-cert3', run:
+    To delete certificate resources 'NAME_ID_1', 'NAME_ID_2' and 'NAME_ID_3', run:
 
-        $ gcloud compute ssl-certificates delete NAME_ID my-cert2 my-cert3 \
+        $ gcloud compute ssl-certificates delete NAME_ID_1 NAME_ID_2 NAME_ID_3 \
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
