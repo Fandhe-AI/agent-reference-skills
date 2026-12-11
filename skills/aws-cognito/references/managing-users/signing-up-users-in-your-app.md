@@ -45,7 +45,6 @@ The user account is confirmed, but the user must request a code and reset their 
 
 **Force Change Password**  
 The user account is confirmed and the user can sign in using a temporary password, but on first sign-in, the user must change their password to a new value before doing anything else.  
-User accounts that are created by an administrator or developer start in this state.
 
 **More resources**
 - [Detecting and remediating inactive user accounts with Amazon Cognito](https://aws.amazon.com/blogs/security/detecting-and-remediating-inactive-user-accounts-with-amazon-cognito/)
@@ -281,7 +280,7 @@ User 3 signs into your application with the email address `user3@example.com` an
 
 ### Confirmation and verification processes for user accounts created by administrators or developers
 
-User accounts that are created by an administrator or developer are already in the confirmed state, so users aren't required to enter a confirmation code. The invitation message that the Amazon Cognito service sends to these users includes the username and a temporary password. The user is required to change the password before signing in. For more information, see the [Customize email and SMS messages](https://docs.aws.amazon.com/cognito/latest/developerguide/how-to-create-user-accounts.html#creating-a-new-user-customize-messages) in [Creating user accounts as administrator](https://docs.aws.amazon.com/cognito/latest/developerguide/how-to-create-user-accounts.html) and the Custom Message trigger in [Customizing user pool workflows with Lambda triggers](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-working-with-lambda-triggers.html).
+User accounts that are created by an administrator or developer are already in the confirmed state, so users aren't required to enter a confirmation code. For more information, see the [Customize email and SMS messages](https://docs.aws.amazon.com/cognito/latest/developerguide/how-to-create-user-accounts.html#creating-a-new-user-customize-messages) in [Creating user accounts as administrator](https://docs.aws.amazon.com/cognito/latest/developerguide/how-to-create-user-accounts.html) and the Custom Message trigger in [Customizing user pool workflows with Lambda triggers](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-working-with-lambda-triggers.html).
 
 ### Confirmation and verification processes for imported user accounts
 
@@ -320,6 +319,7 @@ When you test actions that initiate emails, use one of the following email addre
 - Omitted: the sentence that tells the reader to concatenate the client secret with the app client ID and username and base64-encode the result, because it contradicts the HMAC-SHA256 pseudocode later on the same page.
 - Omitted: the "Send a temporary password when a user chooses to reset their password" list item and the "Reset their passwords" callout paragraph, because `ForgotPassword` sends a confirmation code for `ConfirmForgotPassword`, not a temporary password.
 - Omitted: the introductory paragraph about confirmation of self-signed-up, imported and created users (it said imported users must create their password at first sign-in), the sentences saying imported users must always reset their password before signing in (including the "Password Reset Required" imported-users sentence), and the "Disabled" user-status entry that says a user must be disabled before deletion, because they are stated unconditionally and no basis confirming them was found.
+- Omitted: the sentence "User accounts that are created by an administrator or developer start in this state." under **Force Change Password**, and the two sentences about the invitation message with a temporary password and the required password change in the section on accounts created by administrators or developers, because users can be created without a password (https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminCreateUser.html).
 - Corrected from the official docs: the source says "in a `ConfirmSignUp` or `AdminConfirmSignUp` API request"; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminConfirmSignUp.html (retrieved 2026-12-12) describes `AdminConfirmSignUp` as confirming registration as an admin without a confirmation code, so the code is verified in a `ConfirmSignUp` API request.
 
 ## Related

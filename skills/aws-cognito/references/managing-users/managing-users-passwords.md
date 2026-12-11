@@ -121,7 +121,7 @@ With the Essentials or Plus feature tiers, you can also set a policy for passwor
 
 1. Choose a **Password policy mode**. **Cognito defaults** configures your user pool with the recommended minimum settings. You can also choose a **Custom** password policy.
 
-1. Set a **Password minimum length**. All users must sign up or be created with a password whose length is greater than or equal to this value. You can set this minimum value as high as 99, but your users can set passwords up to 256 characters long.
+1. Set a **Password minimum length**. You can set this minimum value as high as 99, but your users can set passwords up to 256 characters long.
 
 1. Configure password complexity rules under **Password requirements**. Choose the character types–numbers, special characters, uppercase letters, and lowercase letters–that you want to require at least one of in each user's password.
 
@@ -149,6 +149,7 @@ To reset access for an expired user account, do one of the following:
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/managing-users-passwords.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/managing-users-passwords.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; callouts are written as GitHub alerts; list markers `+` are written as `-`; links to anchors within the page are written with the page URL; the wording is unchanged.
 - Omitted: the truncated sentence fragment "The following e" at the end of the paragraph that precedes the second `AccountRecoverySetting` example, because the source sentence is cut off.
+- Omitted: the sentence "All users must sign up or be created with a password whose length is greater than or equal to this value." in the **Password minimum length** step, because `AdminCreateUser` can create users without a password (https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminCreateUser.html).
 - Distinction: this page describes user accounts in an Amazon Cognito user pool as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
 - Corrected from the official docs: the source says "[AdminCreateUser](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminSetUserPassword.html)"; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminCreateUser.html (retrieved 2026-12-12) is the AdminCreateUser page, where `MessageAction` `RESEND` is defined.
 - Corrected from the official docs: the source says that all users have passwords assigned and that local users must provide a password when they sign in; the AdminCreateUser and ChangePassword API pages (https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminCreateUser.html, retrieved 2026-12-12) support users without passwords, and the authentication guide (https://docs.aws.amazon.com/cognito/latest/developerguide/authentication.html) describes passwordless sign-in, so the statement is limited to users who use password authentication.
