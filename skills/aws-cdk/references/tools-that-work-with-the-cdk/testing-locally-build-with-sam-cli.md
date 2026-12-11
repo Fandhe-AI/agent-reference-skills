@@ -23,9 +23,8 @@ $ sam build -t <./cdk.out/CdkSamExampleStack.template.json>
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/testing-locally-build-with-sam-cli.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/testing-locally-build-with-sam-cli.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
-- Mechanical change: the spaces just inside the code spans around the `sam build` and `NodejsFunction` links were removed; the wording is unchanged.
 - The `<...>` in the command is a placeholder as published. Building container images for image-type functions needs Docker; see `docker` for container tooling.
-- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged The spaces just inside those code spans around the `sam build` and `NodejsFunction` links were also removed.
 
 ## Related
 
