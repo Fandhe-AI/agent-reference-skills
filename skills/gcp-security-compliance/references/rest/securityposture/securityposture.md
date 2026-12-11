@@ -21,7 +21,7 @@ Base URL: `https://securityposture.googleapis.com`. Methods are listed by `id`; 
 - Versions: v1
 - `GET https://securityposture.googleapis.com/v1/{+name}/locations`
 - Lists information about the supported locations for this service. This method lists locations based on the resource scope provided in the ListLocationsRequest.name field: \* \*\*Global locations\*\*: If `name` is empty, the method lists the public locations available to all projects. \* \*\*Project-specific locations\*\*: If `name` follows the format `projects/{project}`, the method lists locations visible to that specific project. This includes public, private, or other project-specific locations enabled for the project. For gRPC and client library implementations, the resource name is passed as the `name` field. For direct service calls, the resource name is incorporated into the request path based on the specific service implementation and version.
-- In the REST route above, `name` is a required path variable: set it to the organization (`organizations/{organization}`, path pattern `^organizations/[^/]+$`). The Discovery document defines no URL for the empty-`name` case in the description above.
+- In the REST route above, `name` is a required path variable: set it to the project (`projects/{project}`, path pattern `^organizations/[^/]+$`). The Discovery document defines no URL for the empty-`name` case in the description above.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListLocationsResponse`
 

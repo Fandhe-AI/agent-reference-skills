@@ -556,7 +556,7 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Deprecated: `deprecated: true` in the Discovery document
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
-- Request: `GroupAssetsRequest`; Response: [`GroupAssetsResponse` (v1)](../../rest-schemas/securitycenter/securitycenter-3.md#groupassetsresponse), [`GroupAssetsResponse` (v1beta1)](../../rest-schemas/securitycenter/securitycenter-3.md#groupassetsresponse-v1beta1)
+- Request: `GroupAssetsRequest`; Response: [`GroupAssetsResponse` (v1)](../../rest-schemas/securitycenter/securitycenter-2.md#groupassetsresponse), [`GroupAssetsResponse` (v1beta1)](../../rest-schemas/securitycenter/securitycenter-2.md#groupassetsresponse-v1beta1)
 
 ### `securitycenter.organizations.assets.list`
 
