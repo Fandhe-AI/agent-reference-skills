@@ -34,3 +34,10 @@ indent_size = unset
 trim_trailing_whitespace = false
 indent_style = unset
 indent_size = unset
+
+# tools/aws/ は _/tools/aws/ の作業ツールを保管したスナップショット（tools/azure/ と同じ扱い）。
+# TSV の空の末尾列（行末のタブ）と Python の継続行インデントをそのまま保持するため検査しない
+[tools/aws/**]
+trim_trailing_whitespace = false
+indent_style = unset
+indent_size = unset
