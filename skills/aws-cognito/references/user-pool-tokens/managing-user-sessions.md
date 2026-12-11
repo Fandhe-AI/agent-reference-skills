@@ -126,7 +126,7 @@ You can revoke a specific session by its session ID.
 - `RevokeUserSession`: Lets a signed-in user revoke one of their own sessions. The caller authorizes the request with an access token.
 - `AdminRevokeUserSession`: Lets an administrator revoke a user's session. The caller authorizes the request with IAM credentials.
 
-Both operations accept either a token session ID or an SSO session ID. `RevokeUserSession` can't revoke the session that the calling access token belongs to, and the `SessionId` can't identify the caller's own current session; a request that targets it fails. To sign out the current session, use `RevokeToken` or `GlobalSignOut`. Revoking a session revokes all of the tokens for that session and deletes the session record.
+Both operations accept either a token session ID or an SSO session ID. `RevokeUserSession` can't revoke the session that the calling access token belongs to, and the `SessionId` can't identify the caller's own current session. Revoking a session revokes all of the tokens for that session and deletes the session record.
 
 #### Cascade to linked sessions
 
@@ -174,7 +174,9 @@ Because per-client settings require pool-level session tracking to be enabled wh
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/managing-user-sessions.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/managing-user-sessions.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
-- Corrected from the official docs: the source omits that `RevokeUserSession` can't target the caller's current session and says both operations produce the same result; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_RevokeUserSession.html (retrieved 2026-12-11) states "You can't revoke the session that the calling access token belongs to", so the request fails for the current session.
+- Corrected from the official docs: the source says "an SSO session ID. Revoking a session"; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_RevokeUserSession.html (retrieved 2026-12-11) states "You can't revoke the session that the calling access token belongs to", and its `SessionId` member states "This value can't identify the caller's own current session."
+- Corrected from the official docs: the source says "so they produce the same result."; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_RevokeUserSession.html (retrieved 2026-12-11) states "You can't revoke the session that the calling access token belongs to."
+- Corrected from the official docs: the source says "for remote management, when"; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_RevokeUserSession.html (retrieved 2026-12-11) states "You can't revoke the session that the calling access token belongs to."
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; callouts are written as GitHub alerts; list markers `+` are written as `-`; links to anchors within the page are written with the page URL; the wording is unchanged.
 
 ## Related
