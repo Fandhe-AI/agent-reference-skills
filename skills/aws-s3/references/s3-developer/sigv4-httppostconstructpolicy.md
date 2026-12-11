@@ -15,23 +15,25 @@ This section describes the POST policy. For example signature calculations using
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-post-example.html
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```json
- 1. { "expiration": "2015-12-30T12:00:00.000Z",
- 2.   "conditions": [
- 3.     {"bucket": "sigv4examplebucket"},
- 4.     ["starts-with", "$key", "user/user1/"],
- 5.     {"acl": "public-read"},
- 6.     {"success_action_redirect": "http://sigv4examplebucket.s3.amazonaws.com/successful_upload.html"},
- 7.     ["starts-with", "$Content-Type", "image/"],
- 8.     {"x-amz-meta-uuid": "14365123651274"},
- 9.     {"x-amz-server-side-encryption": "AES256"},
-10.     ["starts-with", "$x-amz-meta-tag", ""],
-11. 
-12.     {"x-amz-credential": "AKIAIOSFODNN7EXAMPLE/20151229/us-east-1/s3/aws4_request"},
-13.     {"x-amz-algorithm": "AWS4-HMAC-SHA256"},
-14.     {"x-amz-date": "20151229T000000Z" }
-15.   ]
-16. }
+{ "expiration": "2015-12-30T12:00:00.000Z",
+  "conditions": [
+    {"bucket": "sigv4examplebucket"},
+    ["starts-with", "$key", "user/user1/"],
+    {"acl": "public-read"},
+    {"success_action_redirect": "http://sigv4examplebucket.s3.amazonaws.com/successful_upload.html"},
+    ["starts-with", "$Content-Type", "image/"],
+    {"x-amz-meta-uuid": "14365123651274"},
+    {"x-amz-server-side-encryption": "AES256"},
+    ["starts-with", "$x-amz-meta-tag", ""],
+
+    {"x-amz-credential": "AKIAIOSFODNN7EXAMPLE/20151229/us-east-1/s3/aws4_request"},
+    {"x-amz-algorithm": "AWS4-HMAC-SHA256"},
+    {"x-amz-date": "20151229T000000Z" }
+  ]
+}
 ```
 
 The POST policy always contains the `expiration` and `conditions` elements. The example policy uses two condition matching types (exact matching and starts-with matching). The following sections describe these elements.
@@ -101,6 +103,7 @@ Now that you are acquainted with forms and policies, and understand how signing 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-HTTPPOSTConstructPolicy.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-HTTPPOSTConstructPolicy.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
+- Adapted (not in the official docs): the Markdown twin of the page that the snippet is taken from puts display line numbers (`1.`, `2.`, ...) at the start of every line of 1 code block; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - The "Topics" link list of the source was omitted as a pure link list.
 - The examples intentionally make the uploaded object publicly readable (`public-read` ACL), so anyone can read it; in production keep the object private and grant access with narrower permissions.
 - The access key ID in the examples is the AWS documentation placeholder `AKIAIOSFODNN7EXAMPLE` and the signature values are example values, not real credentials.

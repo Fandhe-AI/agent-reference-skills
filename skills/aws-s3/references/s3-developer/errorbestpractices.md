@@ -34,19 +34,22 @@ As with any distributed system, S3 has protection mechanisms which detect intent
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/developerguide/ErrorResponses.html
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```xml
-1. <?xml version="1.0" encoding="UTF-8"?>
-2. <Error>
-3.   <Code>NoSuchKey</Code>
-4.   <Message>The resource you requested does not exist</Message>
-5.   <Resource>/mybucket/myfoto.jpg</Resource> 
-6.   <RequestId>4442587FB7D0A2F9</RequestId>
-7. </Error>
+<?xml version="1.0" encoding="UTF-8"?>
+<Error>
+  <Code>NoSuchKey</Code>
+  <Message>The resource you requested does not exist</Message>
+  <Resource>/mybucket/myfoto.jpg</Resource> 
+  <RequestId>4442587FB7D0A2F9</RequestId>
+</Error>
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/ErrorBestPractices.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/ErrorBestPractices.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
+- Adapted (not in the official docs): the Markdown twin of the page that the snippet is taken from puts display line numbers (`1.`, `2.`, ...) at the start of every line of 1 code block; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/developerguide/ErrorResponses.html (retrieved 2026-12-02): the source page has no code, so a block from the related page "Error responses" is borrowed.
 
 ## Related

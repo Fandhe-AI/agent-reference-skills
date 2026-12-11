@@ -156,44 +156,50 @@ This example describes how to copy an object by using the Amazon S3 REST API. Fo
 
 This example copies the `flotsam` object from the `{{amzn-s3-demo-bucket1}}` bucket to the `jetsam` object of the `{{amzn-s3-demo-bucket2}}` bucket, preserving its metadata.
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```http
-1. PUT /jetsam HTTP/1.1
-2. Host: {{amzn-s3-demo-bucket2}}.s3.amazonaws.com
-3. x-amz-copy-source: /{{amzn-s3-demo-bucket1}}/flotsam
-4. Authorization: AWS AKIAIOSFODNN7EXAMPLE:ENoSbxYByFA0UGLZUqJN5EUnLDg=
-5. Date: Wed, 20 Feb 2008 22:12:21 +0000
+PUT /jetsam HTTP/1.1
+Host: {{amzn-s3-demo-bucket2}}.s3.amazonaws.com
+x-amz-copy-source: /{{amzn-s3-demo-bucket1}}/flotsam
+Authorization: AWS AKIAIOSFODNN7EXAMPLE:ENoSbxYByFA0UGLZUqJN5EUnLDg=
+Date: Wed, 20 Feb 2008 22:12:21 +0000
 ```
 
 The signature was generated from the following information.
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```
-1. PUT\r\n
-2. \r\n
-3. \r\n
-4. Wed, 20 Feb 2008 22:12:21 +0000\r\n
-5. 
-6. x-amz-copy-source:/{{amzn-s3-demo-bucket1}}/flotsam\r\n
-7. /{{amzn-s3-demo-bucket2}}/jetsam
+PUT\r\n
+\r\n
+\r\n
+Wed, 20 Feb 2008 22:12:21 +0000\r\n
+
+x-amz-copy-source:/{{amzn-s3-demo-bucket1}}/flotsam\r\n
+/{{amzn-s3-demo-bucket2}}/jetsam
 ```
 
 Amazon S3 returns the following response that specifies the ETag of the object and when it was last modified.
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```http
- 1. HTTP/1.1 200 OK
- 2. x-amz-id-2: Vyaxt7qEbzv34BnSu5hctyyNSlHTYZFMWK4FtzO+iX8JQNyaLdTshL0KxatbaOZt
- 3. x-amz-request-id: 6B13C3C5B34AF333
- 4. Date: Wed, 20 Feb 2008 22:13:01 +0000
- 5. 
- 6. Content-Type: application/xml
- 7. Transfer-Encoding: chunked
- 8. Connection: close
- 9. Server: AmazonS3
-10. <?xml version="1.0" encoding="UTF-8"?>
-11. 
-12. <CopyObjectResult>
-13.    <LastModified>2008-02-20T22:13:01</LastModified>
-14.    <ETag>"7e9c608af58950deeb370c98608ed097"</ETag>
-15. </CopyObjectResult>
+HTTP/1.1 200 OK
+x-amz-id-2: Vyaxt7qEbzv34BnSu5hctyyNSlHTYZFMWK4FtzO+iX8JQNyaLdTshL0KxatbaOZt
+x-amz-request-id: 6B13C3C5B34AF333
+Date: Wed, 20 Feb 2008 22:13:01 +0000
+
+Content-Type: application/xml
+Transfer-Encoding: chunked
+Connection: close
+Server: AmazonS3
+<?xml version="1.0" encoding="UTF-8"?>
+
+<CopyObjectResult>
+   <LastModified>2008-02-20T22:13:01</LastModified>
+   <ETag>"7e9c608af58950deeb370c98608ed097"</ETag>
+</CopyObjectResult>
 ```
 
 #### Using the AWS CLI
@@ -272,6 +278,7 @@ To rename an object, use the following procedure.
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/copy-object.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/copy-object.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 3 code blocks; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - Corrected from the official docs: the source says a destination bucket's default encryption configuration can use SSE-C. Default bucket encryption supports only SSE-S3 and SSE-KMS (including DSSE-KMS); `ServerSideEncryptionByDefault` has no SSE-C option. SSE-C is requested per call by sending the customer-provided key headers (`x-amz-server-side-encryption-customer-*`), so a copy into SSE-C needs those headers on the `CopyObject` request (https://docs.aws.amazon.com/AmazonS3/latest/API/API_ServerSideEncryptionByDefault.html).
 - Dropped languages: .NET, Java, PHP, Ruby (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 

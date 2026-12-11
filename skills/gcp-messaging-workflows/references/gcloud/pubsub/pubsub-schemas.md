@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud pubsub schemas commit
 
+Adapted (not in the official docs): in this help text, the `commit` example names the target project with the `PROJECT_ID` placeholder, and the sentence that `gcloud help` runs into the first command ("To commit an equivalent AVRO schema revision, run:") is set apart as its own paragraph with `--project=PROJECT_ID` moved to the end of that command; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud pubsub schemas commit - commit a Pub/Sub schema revision
@@ -27,14 +29,15 @@ EXAMPLES
     requires exactly one-string field named "key", run:
 
         $ gcloud pubsub schemas commit key-schema \
-            --definition="syntax = 'proto3'; message Message { optional \
-        string key = 1; }" --type=protocol-buffer To commit an equivalent \
-            AVRO schema revision, run:
+            --definition="syntax = 'proto3'; message Message { optional string key = 1; }" --type=protocol-buffer \
+            --project=PROJECT_ID
+
+    To commit an equivalent AVRO schema revision, run:
 
         $ gcloud pubsub schemas commit key-schema \
-            --definition="{ 'type': 'record', 'namespace': 'my.ns', 'name': \
-        'KeyMsg', 'fields': [ { 'name': 'key', 'type': 'string' } ] }" \
-            --type=avro
+            --definition="{ 'type': 'record', 'namespace': 'my.ns', 'name': 'KeyMsg', 'fields': [ { 'name': 'key', 'type': 'string' } ] }" \
+            --type=avro \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Schema resource - Name of the schema to revise. This represents a Cloud
@@ -91,14 +94,18 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 ```bash
 gcloud pubsub schemas commit key-schema \
     --definition="syntax = 'proto3'; message Message { optional string key = 1; }" \
-    --type=protocol-buffer
+    --type=protocol-buffer \
+    --project=PROJECT_ID
 
 gcloud pubsub schemas commit key-schema \
     --definition='{ "type": "record", "namespace": "my.ns", "name": "KeyMsg", "fields": [ { "name": "key", "type": "string" } ] }' \
-    --type=avro
+    --type=avro \
+    --project=PROJECT_ID
 ```
 
 ### gcloud pubsub schemas create
+
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the example starts on its own line instead of after "run:" (Notes); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -114,14 +121,19 @@ DESCRIPTION
 
 EXAMPLES
     To create a PROTOCOL_BUFFER schema called "key-schema" that requires
-    exactly one string field named "key", run:        $ gcloud pubsub schemas create key-schema \
-            --definition="syntax = 'proto3'; message Message { optional \
-        string key = 1; }" --type=PROTOCOL_BUFFER
+    exactly one string field named "key", run:
 
-    To create an equivalent AVRO schema, run:        $ gcloud pubsub schemas create key-schema \
+        $ gcloud pubsub schemas create key-schema \
+            --definition="syntax = 'proto3'; message Message { optional string key = 1; }" --type=PROTOCOL_BUFFER \
+            --project=PROJECT_ID
+
+    To create an equivalent AVRO schema, run:
+
+        $ gcloud pubsub schemas create key-schema \
             --definition='{ "type": "record", "namespace": "my.ns", "name":
          "KeyMsg", "fields": [ { "name": "key", "type": "string" } ] }' \
-            --type=AVRO
+            --type=AVRO \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Schema resource - Pub/Sub schema to create. This represents a Cloud
@@ -179,6 +191,8 @@ NOTES
 
 ### gcloud pubsub schemas delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SCHEMA_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud pubsub schemas delete - delete a Pub/Sub schema
@@ -190,9 +204,10 @@ DESCRIPTION
     Delete a Pub/Sub schema.
 
 EXAMPLES
-    To delete a schema called my-schema, run:
+    To delete a schema called SCHEMA_ID, run:
 
-        $ gcloud pubsub schemas delete my-schema
+        $ gcloud pubsub schemas delete SCHEMA_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Schema resource - Pub/Sub schema to delete. This represents a Cloud
@@ -235,6 +250,8 @@ NOTES
 
 ### gcloud pubsub schemas delete-revision
 
+Adapted (not in the official docs): in this help text, the `delete-revision` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud pubsub schemas delete-revision - delete a Pub/Sub schema revision
@@ -249,7 +266,8 @@ EXAMPLES
     To roll back to an existing schema revision called "key-schema" with
     revision_id: "0a0b0c0d", run:
 
-        $ gcloud pubsub schemas delete-revision key-schema@0a0b0c0d
+        $ gcloud pubsub schemas delete-revision key-schema@0a0b0c0d \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Schema resource - Name of the schema revision to delete. This represents a
@@ -288,6 +306,8 @@ NOTES
 
 ### gcloud pubsub schemas describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SCHEMA_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud pubsub schemas describe - show details of a Pub/Sub schema
@@ -299,9 +319,10 @@ DESCRIPTION
     Show details of a Pub/Sub schema.
 
 EXAMPLES
-    To show details about a schema named my-schema, run:
+    To show details about a schema named SCHEMA_ID, run:
 
-        $ gcloud pubsub schemas describe my-schema
+        $ gcloud pubsub schemas describe SCHEMA_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Schema resource - The schema you want to describe. This represents a Cloud
@@ -527,6 +548,8 @@ NOTES
 
 ### gcloud pubsub schemas rollback
 
+Adapted (not in the official docs): in this help text, the `rollback` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud pubsub schemas rollback - roll back a Pub/Sub schema to a specified
@@ -543,7 +566,8 @@ EXAMPLES
     To roll back to an existing schema revision called "key-schema" with
     revision_id: "0a0b0c0d", run:
 
-        $ gcloud pubsub schemas rollback key-schema --revision-id=0a0b0c0d
+        $ gcloud pubsub schemas rollback key-schema --revision-id=0a0b0c0d \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Schema resource - Name of the schema to rollback. This represents a Cloud
@@ -586,6 +610,8 @@ NOTES
 
 ### gcloud pubsub schemas validate-message
 
+Adapted (not in the official docs): in this help text, example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud pubsub schemas validate-message - validate a message against a
@@ -603,10 +629,7 @@ DESCRIPTION
 EXAMPLES
     To validate message against provided PROTOCOL_BUFFER schema, run:
 
-        $ gcloud pubsub schemas validate-message --message="{\"key\": \
-            \"my-key\"}" --message-encoding=JSON --definition="syntax = \
-            'proto3'; message Message { optional string key = 1; \
-            }" --type=PROTOCOL_BUFFER
+        $ gcloud pubsub schemas validate-message --message="{\"key\": \"my-key\"}" --message-encoding=JSON --definition="syntax = 'proto3'; message Message { optional string key = 1; }" --type=PROTOCOL_BUFFER
 
     To validate an equivalent AVRO schema, run:
 
@@ -681,6 +704,8 @@ gcloud pubsub schemas validate-message \
 
 ### gcloud pubsub schemas validate-schema
 
+Adapted (not in the official docs): in this help text, example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud pubsub schemas validate-schema - validate a Pub/Sub schema
@@ -697,8 +722,7 @@ EXAMPLES
     To validate a PROTOCOL_BUFFER schema, run:
 
         $ gcloud pubsub schemas validate-schema \
-            --definition="syntax = 'proto3'; message Message { optional \
-        string key = 1; }" --type=PROTOCOL_BUFFER
+            --definition="syntax = 'proto3'; message Message { optional string key = 1; }" --type=PROTOCOL_BUFFER
 
     To validate an equivalent AVRO schema, run:
 
@@ -988,15 +1012,60 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud pubsub schemas commit` | `SCHEMA` | POSITIONAL ARGUMENTS | ID of the schema or fully qualified identifier for the schema. |
+| `gcloud pubsub schemas commit` | `--type=TYPE` | REQUIRED FLAGS | The type of the schema. |
+| `gcloud pubsub schemas commit` | `--definition=DEFINITION` | REQUIRED FLAGS | The new definition of the schema. |
+| `gcloud pubsub schemas commit` | `--definition-file=PATH_TO_FILE` | REQUIRED FLAGS | File containing the new schema definition. |
+| `gcloud pubsub schemas create` | `SCHEMA` | POSITIONAL ARGUMENTS | ID of the schema or fully qualified identifier for the schema. |
+| `gcloud pubsub schemas create` | `--type=TYPE` | REQUIRED FLAGS | Type of the schema. |
+| `gcloud pubsub schemas create` | `--definition=DEFINITION` | REQUIRED FLAGS | Inline schema definition. |
+| `gcloud pubsub schemas create` | `--definition-file=PATH_TO_FILE` | REQUIRED FLAGS | File containing schema definition. |
+| `gcloud pubsub schemas delete` | `SCHEMA` | POSITIONAL ARGUMENTS | ID of the schema or fully qualified identifier for the schema. |
+| `gcloud pubsub schemas delete-revision` | `SCHEMA` | POSITIONAL ARGUMENTS | ID of the schema or fully qualified identifier for the schema. |
+| `gcloud pubsub schemas describe` | `SCHEMA` | POSITIONAL ARGUMENTS | ID of the schema or fully qualified identifier for the schema. |
+| `gcloud pubsub schemas list` | `--view=VIEW` | FLAGS | There are two possible views, 'basic' and 'full', default is 'basic'. Default: "basic". |
+| `gcloud pubsub schemas list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud pubsub schemas list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud pubsub schemas list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud pubsub schemas list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud pubsub schemas list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud pubsub schemas list-revisions` | `SCHEMA` | POSITIONAL ARGUMENTS | ID of the schema or fully qualified identifier for the schema. |
+| `gcloud pubsub schemas list-revisions` | `--view=VIEW` | FLAGS | There are two possible views, 'basic' and 'full', default is 'basic'. Default: "basic". |
+| `gcloud pubsub schemas list-revisions` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud pubsub schemas list-revisions` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud pubsub schemas list-revisions` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud pubsub schemas list-revisions` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud pubsub schemas list-revisions` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud pubsub schemas rollback` | `SCHEMA` | POSITIONAL ARGUMENTS | ID of the schema or fully qualified identifier for the schema. |
+| `gcloud pubsub schemas rollback` | `--revision-id=REVISION_ID` | REQUIRED FLAGS | The revision to roll back to. |
+| `gcloud pubsub schemas validate-message` | `--message=MESSAGE` | REQUIRED FLAGS | The message to validate against the schema. |
+| `gcloud pubsub schemas validate-message` | `--message-encoding=MESSAGE_ENCODING` | REQUIRED FLAGS | The encoding of the message. |
+| `gcloud pubsub schemas validate-message` | `--schema-name=SCHEMA_NAME` | REQUIRED FLAGS | Name or full path of an existing schema. |
+| `gcloud pubsub schemas validate-message` | `--type=TYPE` | REQUIRED FLAGS | Type of the schema. |
+| `gcloud pubsub schemas validate-message` | `--definition=DEFINITION` | REQUIRED FLAGS | Inline schema definition. |
+| `gcloud pubsub schemas validate-message` | `--definition-file=PATH_TO_FILE` | REQUIRED FLAGS | File containing schema definition. |
+| `gcloud pubsub schemas validate-schema` | `--type=TYPE` | REQUIRED FLAGS | Type of the schema. |
+| `gcloud pubsub schemas validate-schema` | `--definition=DEFINITION` | REQUIRED FLAGS | Inline schema definition. |
+| `gcloud pubsub schemas validate-schema` | `--definition-file=PATH_TO_FILE` | REQUIRED FLAGS | File containing schema definition. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `commit` / `create` / `delete` / `delete-revision` / `rollback` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`SCHEMA_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: the help puts the `gcloud pubsub schemas create` example on the same line as the sentence before it ("... run:        $ gcloud pubsub schemas create ..."); this page starts the example on its own line, so that it is shown and adapted as the other examples are (Adapted).
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (the help text above is verbatim): the `delete-revision` example says `To roll back to an existing schema revision called "key-schema" with revision_id: "0a0b0c0d", run:`, but `gcloud pubsub schemas delete-revision key-schema@0a0b0c0d` deletes that revision ("delete a Pub/Sub schema revision"); to roll back to the revision, run `gcloud pubsub schemas rollback key-schema --revision-id=0a0b0c0d` (the `rollback` example on this page).
-- Corrected from the official docs (runnable form only; the help text above is verbatim): in the `commit` examples `gcloud help` runs the sentence "To commit an equivalent AVRO schema revision, run:" into the first command, so it would be passed as arguments; the runnable form ends the command at `--type=protocol-buffer`.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the AVRO `commit` example quotes the keys and strings of `--definition` with single quotes (`{ 'type': 'record', ... }`), which is not valid JSON; the runnable form uses the double-quoted JSON of the AVRO `validate-schema` example on this page, inside single shell quotes.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the AVRO `validate-message` example omits `--message` and `--message-encoding`, which the SYNOPSIS requires (`--message=MESSAGE --message-encoding=MESSAGE_ENCODING`; gcloud 593.0.0: "Must be specified"); the runnable form adds the same message and encoding as the PROTOCOL_BUFFER example above it (`--message="{\"key\": \"my-key\"}" --message-encoding=JSON`).
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): in the `commit` examples `gcloud help` runs the sentence "To commit an equivalent AVRO schema revision, run:" into the first command, so it would be passed as arguments; the help text above sets the sentence apart as its own paragraph, and the runnable form ends the command at `--type=protocol-buffer`.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the AVRO `commit` example quotes the keys and strings of `--definition` with single quotes (`{ 'type': 'record', ... }`), which is not valid JSON; the runnable form uses the double-quoted JSON of the AVRO `validate-schema` example on this page, inside single shell quotes.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the AVRO `validate-message` example omits `--message` and `--message-encoding`, which the SYNOPSIS requires (`--message=MESSAGE --message-encoding=MESSAGE_ENCODING`; gcloud 593.0.0: "Must be specified"); the runnable form adds the same message and encoding as the PROTOCOL_BUFFER example above it (`--message="{\"key\": \"my-key\"}" --message-encoding=JSON`).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/pubsub/schemas (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud netapp storage-pools create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud netapp storage-pools create - create a Cloud NetApp Storage Pool
@@ -39,7 +41,8 @@ EXAMPLES
           --service-level=standard --capacity=2048 \
           --network=name=default --active-directory=ad1 \
           --kms-config=kms-config1 --enable-ldap=true \
-          --description="example description"
+          --description="example description" \
+          --project=PROJECT_ID
 
     The following command creates a Storage pool named NAME using all possible
     arguments with a shared VPC network in a separate project called
@@ -47,9 +50,9 @@ EXAMPLES
 
         $ gcloud netapp storage-pools create NAME --location=us-central1 \
           --service-level=standard --capacity=2048 \
-          --network=name=projects/VPC_PROJECT/locations/us-central1/\
-        networks/default --active-directory=ad1 --kms-config=kms-config1 \
-            --enable-ldap=true --description="example description"
+          --network=name=projects/VPC_PROJECT/locations/us-central1/networks/default --active-directory=ad1 --kms-config=kms-config1 \
+            --enable-ldap=true --description="example description" \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Storage pool resource - The Storage Pool to create. The arguments in this
@@ -265,10 +268,13 @@ gcloud netapp storage-pools create NAME \
     --active-directory=ad1 \
     --kms-config=kms-config1 \
     --enable-ldap=true \
-    --description="example description"
+    --description="example description" \
+    --project=PROJECT_ID
 ```
 
 ### gcloud netapp storage-pools delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -285,12 +291,14 @@ EXAMPLES
     The following command deletes a Storage Pool named NAME in the given
     location
 
-        $ gcloud netapp storage-pools delete NAME --location=us-central1
+        $ gcloud netapp storage-pools delete NAME --location=us-central1 \
+            --project=PROJECT_ID
 
     To delete a Storage Pool asynchronously, run the following command:
 
         $ gcloud netapp storage-pools delete NAME --location=us-central1 \
-          --async
+          --async \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Storage pool resource - The Storage Pool to delete. The arguments in this
@@ -348,6 +356,8 @@ NOTES
 
 ### gcloud netapp storage-pools describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud netapp storage-pools describe - show metadata for a Cloud NetApp
@@ -364,7 +374,8 @@ EXAMPLES
     The following command describes a Storage Pool named NAME in the given
     location
 
-        $ gcloud netapp storage-pools describe NAME --location=us-central1
+        $ gcloud netapp storage-pools describe NAME --location=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Storage pool resource - The Storage Pool to describe. The arguments in
@@ -478,6 +489,14 @@ NOTES
         $ gcloud alpha netapp storage-pools execute
 
         $ gcloud beta netapp storage-pools execute
+```
+
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`; check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud netapp storage-pools execute STORAGE_POOL_ID \
+    --location=LOCATION ONTAP_COMMAND \
+    --project=PROJECT_ID
 ```
 
 ### gcloud netapp storage-pools list
@@ -674,6 +693,8 @@ NOTES
 
 ### gcloud netapp storage-pools restore-volume
 
+Adapted (not in the official docs): in this help text, the `restore-volume` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`BACKUP_VAULT_ID`, `DATA_SOURCE_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud netapp storage-pools restore-volume - restore a backup to a volume
@@ -710,27 +731,27 @@ DESCRIPTION
 EXAMPLES
     The following command restores full backup from a backup with full resource
     name
-    projects/my-project/locations/us-central1/backupVaults/my-vault/backups/backup-1
+    projects/PROJECT_ID/locations/us-central1/backupVaults/BACKUP_VAULT_ID/backups/backup-1
     to an ONTAP-mode volume with UUID 5dc61a44-3d99-11f1-b8ff-39021cc41d7a in
     Storage Pool named NAME.
 
         $ gcloud netapp storage-pools restore-volume NAME \
           --location=us-central1 \
-          --backup=projects/my-project/locations/us-central1/\
-        backupVaults/my-vault/backups/backup-1 \
-            --volume-uuid=5dc61a44-3d99-11f1-b8ff-39021cc41d7a
+          --backup=projects/PROJECT_ID/locations/us-central1/backupVaults/BACKUP_VAULT_ID/backups/backup-1 \
+            --volume-uuid=5dc61a44-3d99-11f1-b8ff-39021cc41d7a \
+            --project=PROJECT_ID
 
     The following command restores full backup from a GCBDR (BackupDR) backup
     with full resource name
-    projects/my-project/locations/us-central1/backupVaults/my-vault/dataSources/my-ds/backups/backup-1
+    projects/PROJECT_ID/locations/us-central1/backupVaults/BACKUP_VAULT_ID/dataSources/DATA_SOURCE_ID/backups/backup-1
     to an ONTAP-mode volume with UUID 5dc61a44-3d99-11f1-b8ff-39021cc41d7a in
     Storage Pool named NAME.
 
         $ gcloud netapp storage-pools restore-volume NAME \
           --location=us-central1 \
-          --backup=projects/my-project/locations/us-central1/\
-        backupVaults/my-vault/dataSources/my-ds/backups/backup-1 \
-            --volume-uuid=5dc61a44-3d99-11f1-b8ff-39021cc41d7a
+          --backup=projects/PROJECT_ID/locations/us-central1/backupVaults/BACKUP_VAULT_ID/dataSources/DATA_SOURCE_ID/backups/backup-1 \
+            --volume-uuid=5dc61a44-3d99-11f1-b8ff-39021cc41d7a \
+            --project=PROJECT_ID
 
     The following command restores file1.txt from the same backup to an
     ONTAP-mode volume with UUID 5dc61a44-3d99-11f1-b8ff-39021cc41d7a in Storage
@@ -738,11 +759,11 @@ EXAMPLES
 
         $ gcloud netapp storage-pools restore-volume NAME \
           --location=us-central1 \
-          --backup=projects/my-project/locations/us-central1/\
-        backupVaults/my-vault/backups/backup-1 \
+          --backup=projects/PROJECT_ID/locations/us-central1/backupVaults/BACKUP_VAULT_ID/backups/backup-1 \
             --volume-uuid=5dc61a44-3d99-11f1-b8ff-39021cc41d7a \
             --file-list=/path/to/file1.txt \
-            --restore-destination-path=/my_restore_destination
+            --restore-destination-path=/my_restore_destination \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Storage pool resource - The Storage Pool to restore into. The arguments in
@@ -845,28 +866,9 @@ NOTES
         $ gcloud beta netapp storage-pools restore-volume
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud netapp storage-pools restore-volume NAME \
-    --location=us-central1 \
-    --backup=projects/my-project/locations/us-central1/backupVaults/my-vault/backups/backup-1 \
-    --volume-uuid=5dc61a44-3d99-11f1-b8ff-39021cc41d7a
-
-gcloud netapp storage-pools restore-volume NAME \
-    --location=us-central1 \
-    --backup=projects/my-project/locations/us-central1/backupVaults/my-vault/dataSources/my-ds/backups/backup-1 \
-    --volume-uuid=5dc61a44-3d99-11f1-b8ff-39021cc41d7a
-
-gcloud netapp storage-pools restore-volume NAME \
-    --location=us-central1 \
-    --backup=projects/my-project/locations/us-central1/backupVaults/my-vault/backups/backup-1 \
-    --volume-uuid=5dc61a44-3d99-11f1-b8ff-39021cc41d7a \
-    --file-list=/path/to/file1.txt \
-    --restore-destination-path=/my_restore_destination
-```
-
 ### gcloud netapp storage-pools switch
+
+Adapted (not in the official docs): in this help text, the `switch` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -884,13 +886,15 @@ EXAMPLES
     The following command switches zone of a Storage Pool named NAME using the
     required arguments:
 
-        $ gcloud netapp storage-pools switch NAME --location=us-central1
+        $ gcloud netapp storage-pools switch NAME --location=us-central1 \
+            --project=PROJECT_ID
 
     To switch zone of a Storage Pool named NAME asynchronously, run the
     following command:
 
         $ gcloud netapp storage-pools switch NAME --location=us-central1 \
-          --async
+          --async \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Storage pool resource - The Storage Pool to switch. The arguments in this
@@ -948,7 +952,7 @@ NOTES
 
 ### gcloud netapp storage-pools update
 
-Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires (`STORAGE_POOL --location=LOCATION`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`STORAGE_POOL_ID --location=LOCATION --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -973,7 +977,8 @@ EXAMPLES
 
         $ gcloud netapp storage-pools update NAME --location=us-central1 \
           --capacity=4096 --active-directory=ad-2 \
-          --description="new description" --update-labels=key1=val1
+          --description="new description" --update-labels=key1=val1 \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Storage pool resource - The Storage Pool to update. The arguments in this
@@ -1081,11 +1086,11 @@ FLAGS
 
           For example, to remove all labels:
 
-              $ gcloud netapp storage-pools update STORAGE_POOL --location=LOCATION --clear-labels
+              $ gcloud netapp storage-pools update STORAGE_POOL_ID --location=LOCATION --project=PROJECT_ID --clear-labels
 
           To remove all existing labels and create two new labels, foo and baz:
 
-              $ gcloud netapp storage-pools update STORAGE_POOL --location=LOCATION --clear-labels \
+              $ gcloud netapp storage-pools update STORAGE_POOL_ID --location=LOCATION --project=PROJECT_ID --clear-labels \
                 --update-labels foo=bar,baz=qux
 
        --remove-labels=[KEY,...]
@@ -1110,6 +1115,8 @@ NOTES
 ```
 
 ### gcloud netapp storage-pools update-backup-config
+
+Adapted (not in the official docs): in this help text, the `update-backup-config` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`BACKUP_VAULT`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -1136,8 +1143,8 @@ EXAMPLES
         $ gcloud netapp storage-pools update-backup-config NAME \
           --location=us-central1 \
           --volume-uuid=5dc61a44-3d99-11f1-b8ff-39021cc41d7a \
-          --backup-config=backup-vault=my-vault,\
-        enable-scheduled-backups=true
+          --backup-config=backup-vault=BACKUP_VAULT,enable-scheduled-backups=true \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Storage pool resource - The Storage Pool. The arguments in this group can
@@ -1207,15 +1214,6 @@ NOTES
         $ gcloud alpha netapp storage-pools update-backup-config
 
         $ gcloud beta netapp storage-pools update-backup-config
-```
-
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud netapp storage-pools update-backup-config NAME \
-    --location=us-central1 \
-    --volume-uuid=5dc61a44-3d99-11f1-b8ff-39021cc41d7a \
-    --backup-config=backup-vault=my-vault,enable-scheduled-backups=true
 ```
 
 ### gcloud netapp storage-pools validate-directory-service
@@ -1575,13 +1573,100 @@ SYNOPSIS
         (STORAGE_POOL : --location=LOCATION) [--async] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud netapp storage-pools create` | `STORAGE_POOL` | POSITIONAL ARGUMENTS | ID of the storage\_pool or fully qualified identifier for the storage\_pool. |
+| `gcloud netapp storage-pools create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the storage\_pool. |
+| `gcloud netapp storage-pools create` | `--capacity=CAPACITY` | REQUIRED FLAGS | The desired capacity of the Storage Pool in GiB or TiB units.If no capacity unit is specified, GiB is assumed. |
+| `gcloud netapp storage-pools create` | `--network=[name=NAME],[psa-range=PSA-RANGE]` | REQUIRED FLAGS | Network configuration for a Cloud NetApp Files Storage Pool. |
+| `gcloud netapp storage-pools create` | `--service-level=SERVICE_LEVEL` | REQUIRED FLAGS | The service level for the Cloud NetApp Storage Pool. |
+| `gcloud netapp storage-pools create` | `--active-directory=ACTIVE_DIRECTORY` | OPTIONAL FLAGS | ID of the active\_directory or fully qualified identifier for the active\_directory. |
+| `gcloud netapp storage-pools create` | `--allow-auto-tiering=ALLOW_AUTO_TIERING` | OPTIONAL FLAGS | Boolean flag indicating whether Storage Pool is allowed to use auto-tiering |
+| `gcloud netapp storage-pools create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud netapp storage-pools create` | `--custom-performance-enabled=CUSTOM_PERFORMANCE_ENABLED` | OPTIONAL FLAGS | Boolean flag indicating whether Storage Pool is a custom performance Storage Pool or not |
+| `gcloud netapp storage-pools create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | A description of the Cloud NetApp Storage Pool |
+| `gcloud netapp storage-pools create` | `--enable-ldap=ENABLE_LDAP` | OPTIONAL FLAGS | Boolean flag indicating whether Storage Pool is a NFS LDAP Storage Pool or not |
+| `gcloud netapp storage-pools create` | `--kms-config=KMS_CONFIG` | OPTIONAL FLAGS | ID of the kms\_config or fully qualified identifier for the kms\_config. |
+| `gcloud netapp storage-pools create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud netapp storage-pools create` | `--mode=MODE` | OPTIONAL FLAGS | The mode of the Storage Pool. |
+| `gcloud netapp storage-pools create` | `--qos-type=QOS_TYPE` | OPTIONAL FLAGS | Quality of service (QoS) type for the Storage Pool. |
+| `gcloud netapp storage-pools create` | `--replica-zone=REPLICA_ZONE` | OPTIONAL FLAGS | String indicating replica zone for the Storage Pool |
+| `gcloud netapp storage-pools create` | `--scale-type=SCALE_TYPE` | OPTIONAL FLAGS | The scale type of the Storage Pool. default scale type is for standard capacity and performance. scaleout scale type is for higher capacity and performance. |
+| `gcloud netapp storage-pools create` | `--total-iops=TOTAL_IOPS` | OPTIONAL FLAGS | Integer indicating total IOPS of the Storage Pool |
+| `gcloud netapp storage-pools create` | `--total-throughput=TOTAL_THROUGHPUT` | OPTIONAL FLAGS | The total throughput of the Storage Pool in MiB/s or GiB/s units. |
+| `gcloud netapp storage-pools create` | `--type=TYPE` | OPTIONAL FLAGS | The type of the Storage Pool. |
+| `gcloud netapp storage-pools create` | `--zone=ZONE` | OPTIONAL FLAGS | String indicating active zone of the Storage Pool |
+| `gcloud netapp storage-pools delete` | `STORAGE_POOL` | POSITIONAL ARGUMENTS | ID of the storage\_pool or fully qualified identifier for the storage\_pool. |
+| `gcloud netapp storage-pools delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the storage\_pool. |
+| `gcloud netapp storage-pools delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud netapp storage-pools describe` | `STORAGE_POOL` | POSITIONAL ARGUMENTS | ID of the storage\_pool or fully qualified identifier for the storage\_pool. |
+| `gcloud netapp storage-pools describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the storage\_pool. |
+| `gcloud netapp storage-pools execute` | `STORAGE_POOL` | POSITIONAL ARGUMENTS | ID of the storage\_pool or fully qualified identifier for the storage\_pool. |
+| `gcloud netapp storage-pools execute` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the storage\_pool. |
+| `gcloud netapp storage-pools execute` | `ONTAP_COMMAND` | POSITIONAL ARGUMENTS | The ONTAP command to execute. |
+| `gcloud netapp storage-pools list` | `--location=LOCATION` | FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud netapp storage-pools list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud netapp storage-pools list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud netapp storage-pools list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud netapp storage-pools list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud netapp storage-pools list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud netapp storage-pools list-backup-configs` | `STORAGE_POOL` | POSITIONAL ARGUMENTS | ID of the storage\_pool or fully qualified identifier for the storage\_pool. |
+| `gcloud netapp storage-pools list-backup-configs` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the storage\_pool. |
+| `gcloud netapp storage-pools list-backup-configs` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud netapp storage-pools list-backup-configs` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud netapp storage-pools list-backup-configs` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud netapp storage-pools list-backup-configs` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud netapp storage-pools list-backup-configs` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud netapp storage-pools restore-volume` | `STORAGE_POOL` | POSITIONAL ARGUMENTS | ID of the storage\_pool or fully qualified identifier for the storage\_pool. |
+| `gcloud netapp storage-pools restore-volume` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the storage\_pool. |
+| `gcloud netapp storage-pools restore-volume` | `--volume-uuid=VOLUME_UUID` | REQUIRED FLAGS | The UUID of the ONTAP-mode volume to restore to. |
+| `gcloud netapp storage-pools restore-volume` | `--backup=BACKUP` | REQUIRED FLAGS | ID of the backup or fully qualified identifier for the backup. |
+| `gcloud netapp storage-pools restore-volume` | `--backup_vault=BACKUP_VAULT` | REQUIRED FLAGS | The Backup Vault of the backup. |
+| `gcloud netapp storage-pools restore-volume` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud netapp storage-pools restore-volume` | `--file-list=[FILE_LIST,...]` | OPTIONAL FLAGS | List of files to be restored in the form of their absolute path as in source volume. |
+| `gcloud netapp storage-pools restore-volume` | `--restore-destination-path=RESTORE_DESTINATION_PATH` | OPTIONAL FLAGS | Name of the absolute directory path in the destination volume. |
+| `gcloud netapp storage-pools switch` | `STORAGE_POOL` | POSITIONAL ARGUMENTS | ID of the storage\_pool or fully qualified identifier for the storage\_pool. |
+| `gcloud netapp storage-pools switch` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the storage\_pool. |
+| `gcloud netapp storage-pools switch` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud netapp storage-pools update` | `STORAGE_POOL` | POSITIONAL ARGUMENTS | ID of the storage\_pool or fully qualified identifier for the storage\_pool. |
+| `gcloud netapp storage-pools update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the storage\_pool. |
+| `gcloud netapp storage-pools update` | `--active-directory=ACTIVE_DIRECTORY` | FLAGS | ID of the active\_directory or fully qualified identifier for the active\_directory. |
+| `gcloud netapp storage-pools update` | `--allow-auto-tiering=ALLOW_AUTO_TIERING` | FLAGS | Boolean flag indicating whether Storage Pool is allowed to use auto-tiering |
+| `gcloud netapp storage-pools update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud netapp storage-pools update` | `--capacity=CAPACITY` | FLAGS | The desired capacity of the Storage Pool in GiB or TiB units.If no capacity unit is specified, GiB is assumed. |
+| `gcloud netapp storage-pools update` | `--description=DESCRIPTION` | FLAGS | A description of the Cloud NetApp Storage Pool |
+| `gcloud netapp storage-pools update` | `--qos-type=QOS_TYPE` | FLAGS | Quality of service (QoS) type for the Storage Pool. |
+| `gcloud netapp storage-pools update` | `--replica-zone=REPLICA_ZONE` | FLAGS | String indicating replica zone for the Storage Pool |
+| `gcloud netapp storage-pools update` | `--total-iops=TOTAL_IOPS` | FLAGS | Integer indicating total IOPS of the Storage Pool |
+| `gcloud netapp storage-pools update` | `--total-throughput=TOTAL_THROUGHPUT` | FLAGS | The total throughput of the Storage Pool in MiB/s or GiB/s units. |
+| `gcloud netapp storage-pools update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud netapp storage-pools update` | `--zone=ZONE` | FLAGS | String indicating active zone of the Storage Pool |
+| `gcloud netapp storage-pools update` | `--clear-labels` | FLAGS | Remove all labels. |
+| `gcloud netapp storage-pools update` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+| `gcloud netapp storage-pools update-backup-config` | `STORAGE_POOL` | POSITIONAL ARGUMENTS | ID of the storage\_pool or fully qualified identifier for the storage\_pool. |
+| `gcloud netapp storage-pools update-backup-config` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the storage\_pool. |
+| `gcloud netapp storage-pools update-backup-config` | `--backup-config=[backup-policies=BACKUP-POLICIES],[backup-vault=BACKUP-VAULT],[enable-scheduled-backups=ENABLE-SCHEDULED-BACKUPS]` | REQUIRED FLAGS | Backup Config contains backup related config on a volume in ONTAP-mode Storage Pool. |
+| `gcloud netapp storage-pools update-backup-config` | `--volume-uuid=VOLUME_UUID` | REQUIRED FLAGS | The UUID of the volume to update backup config for. |
+| `gcloud netapp storage-pools update-backup-config` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud netapp storage-pools validate-directory-service` | `STORAGE_POOL` | POSITIONAL ARGUMENTS | ID of the storage\_pool or fully qualified identifier for the storage\_pool. |
+| `gcloud netapp storage-pools validate-directory-service` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the storage\_pool. |
+| `gcloud netapp storage-pools validate-directory-service` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud netapp storage-pools validate-directory-service` | `--directory-service-type=DIRECTORY_SERVICE_TYPE` | FLAGS | String indicating directory service type for the Storage Pool |
+
 ## Notes
 
-- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud netapp storage-pools update` (added: `STORAGE_POOL --location=LOCATION`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders. Replace them with your values.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Adapted from the official docs: the help of `gcloud netapp storage-pools execute` has no EXAMPLES in any release track on this page; this page adds a minimal example after its help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values), and `--project=PROJECT_ID`; optional arguments are left out. Before running `gcloud netapp storage-pools execute`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `restore-volume` / `switch` / `update` / `update-backup-config` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is), including the values of keys such as `name` and `network` in `--backup-config=key=value,...` are written as placeholders (`BACKUP_VAULT`, `BACKUP_VAULT_ID`, `DATA_SOURCE_ID`), also in their descriptions.
+- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud netapp storage-pools update` (added: `STORAGE_POOL_ID --location=LOCATION --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the shared VPC example (and the `--network` description) write the long-form network name as `projects/VPC_PROJECT/locations/us-central1/networks/default`; the NetApp API v1 discovery document defines `StoragePool.network` as `projects/{project}/global/networks/{network}`, so the runnable form passes `projects/VPC_PROJECT/global/networks/default` (`name=` is the dictionary key of `--network`).
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the shared VPC example (and the `--network` description) write the long-form network name as `projects/VPC_PROJECT/locations/us-central1/networks/default`; the NetApp API v1 discovery document defines `StoragePool.network` as `projects/{project}/global/networks/{network}`, so the runnable form passes `projects/VPC_PROJECT/global/networks/default` (`name=` is the dictionary key of `--network`).
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/netapp/storage-pools (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

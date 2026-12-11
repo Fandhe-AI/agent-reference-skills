@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud beyondcorp security-gateways create
 
+Adapted (not in the official docs): in this help text, the `gcloud beyondcorp security-gateways create` example adds the arguments that the SYNOPSIS requires (`SECURITY_GATEWAY --location=LOCATION`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud beyondcorp security-gateways create - create securityGateways
@@ -36,7 +38,7 @@ DESCRIPTION
 EXAMPLES
     To create the securityGateway, run:
 
-        $ gcloud beyondcorp security-gateways create
+        $ gcloud beyondcorp security-gateways create SECURITY_GATEWAY --location=LOCATION --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      SecurityGateway resource - Identifier. Name of the resource. The arguments
@@ -284,11 +286,34 @@ SYNOPSIS
           | --service-discovery=[apiGateway=APIGATEWAY]] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud beyondcorp security-gateways create` | `SECURITY_GATEWAY` | POSITIONAL ARGUMENTS | ID of the securityGateway or fully qualified identifier for the securityGateway. |
+| `gcloud beyondcorp security-gateways create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the securityGateway resource. |
+| `gcloud beyondcorp security-gateways create` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud beyondcorp security-gateways create` | `--display-name=DISPLAY_NAME` | FLAGS | An arbitrary user-provided name for the SecurityGateway. |
+| `gcloud beyondcorp security-gateways create` | `--hubs=[HUBS,...]` | FLAGS | Map of Hubs that represents regional data path deployment with Google Cloud Platform region as a key. |
+| `gcloud beyondcorp security-gateways create` | `--request-id=REQUEST_ID` | FLAGS | An optional request ID to identify requests. |
+| `gcloud beyondcorp security-gateways create` | `--proxy-protocol-config-allowed-client-headers=[PROXY_PROTOCOL_CONFIG_ALLOWED_CLIENT_HEADERS,...]` | FLAGS | List of the allowed client header names. |
+| `gcloud beyondcorp security-gateways create` | `--proxy-protocol-config-client-ip` | FLAGS | Client IP configuration. |
+| `gcloud beyondcorp security-gateways create` | `--proxy-protocol-config-gateway-identity=PROXY_PROTOCOL_CONFIG_GATEWAY_IDENTITY` | FLAGS | The security gateway identity configuration. |
+| `gcloud beyondcorp security-gateways create` | `--proxy-protocol-config-metadata-headers=[PROXY_PROTOCOL_CONFIG_METADATA_HEADERS,...]` | FLAGS | Custom resource specific headers along with the values. |
+| `gcloud beyondcorp security-gateways create` | `--contextual-headers-output-type=CONTEXTUAL_HEADERS_OUTPUT_TYPE` | FLAGS | Default output type for all enabled headers. |
+| `gcloud beyondcorp security-gateways create` | `--device-info-output-type=DEVICE_INFO_OUTPUT_TYPE` | FLAGS | The output type details for the delegated device. |
+| `gcloud beyondcorp security-gateways create` | `--dispatch-info-output-type=DISPATCH_INFO_OUTPUT_TYPE` | FLAGS | The output type details for the delegated dispatch information. |
+| `gcloud beyondcorp security-gateways create` | `--group-info-output-type=GROUP_INFO_OUTPUT_TYPE` | FLAGS | The output type of the delegated group information. |
+| `gcloud beyondcorp security-gateways create` | `--user-info-output-type=USER_INFO_OUTPUT_TYPE` | FLAGS | The delegated user's information. |
+| `gcloud beyondcorp security-gateways create` | `--resource-override-path=RESOURCE_OVERRIDE_PATH` | FLAGS | Contains the URI path fragment where HTTP request is sent. |
+| `gcloud beyondcorp security-gateways create` | `--service-discovery=[apiGateway=APIGATEWAY]` | FLAGS | Settings related to the Service Discovery. |
+
 ## Notes
 
-- Incomplete example: the example gives only the command; gcloud 593.0.0 fails with "argument (SECURITY_GATEWAY : --location=LOCATION): Must be specified.". Add the required arguments (see SYNOPSIS and FLAGS on this page).
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples that give only the command): the example of `gcloud beyondcorp security-gateways create` (added: `SECURITY_GATEWAY --location=LOCATION`) in `gcloud help` gives only the command, without the arguments that the SYNOPSIS requires; the example here adds them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/beyondcorp/security-gateways/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

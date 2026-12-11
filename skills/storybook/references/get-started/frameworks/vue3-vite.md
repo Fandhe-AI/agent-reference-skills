@@ -44,17 +44,18 @@ setup((app) => {
 | Name | Type | Description |
 |------|------|-------------|
 | `builder` | `Record<string, any>` | Options for the framework's builder (Vite builder docs). |
-| `docgen` | `'vue-docgen-api' \| 'vue-component-meta' \| boolean` (default `'vue-docgen-api'`, since 8.0) | Docgen tool used to generate controls. `false` disables docgen for build performance. |
+| `docgen` | `'vue-docgen-api' \| 'vue-component-meta' \| boolean` (default: server-side `vue-component-meta`; builder default `'vue-docgen-api'` when `features.docgenServer` is off) | Builder-based docgen tool used to generate controls. Ignored when `docgenServer` is on. Builder docgen is deprecated and will be removed in Storybook 12. `false` (together with `features.docgenServer: false`) disables docgen entirely. |
 
 ## Notes
 
 - Requirements: Vue ≥ 3, Vite ≥ 5.
-- `vue-docgen-api` (the current default, also selected by `true`) is deprecated since Storybook 10.6 and will be removed in the next major version. Set `docgen: 'vue-component-meta'` to migrate, or enable server-side docgen with `features: { experimentalDocgenServer: true }`, which becomes the default in Storybook 11 and also uses `vue-component-meta`.
+- Storybook 11: server-side `vue-component-meta` (`features.docgenServer`, on by default) is the default docgen engine. Builder-side `vue-component-meta` and `vue-docgen-api` are deprecated and will be removed in Storybook 12 (Storybook warns when they run). To migrate, remove `features.docgenServer: false` and the `docgen` option. The server does not translate a custom docgen `tsconfig`; keep `docgenServer: false` to continue using that builder-based configuration.
 - `vue-component-meta` supports SFC, functional, and composition/options API components from `.vue`, `.ts`, `.tsx`, `.js`, `.jsx` files with default or named exports; extracts prop descriptions/JSDoc tags, emitted event types (`defineEmits`), slot types (including `defineSlots`), and exposed properties/methods (`defineExpose`).
-- With `tsconfig` references (e.g. `tsconfig.app.json`), pass `docgen: { plugin: 'vue-component-meta', tsconfig: 'tsconfig.app.json' }`; otherwise component types/descriptions or import aliases like `@/some/import` may be missing.
-- Disabling docgen means argTypes are not inferred automatically, so Controls and docs need manually defined `argTypes`.
+- Vapor mode (Vue 3.6+): install Vue's `vaporInteropPlugin` on the story app with Storybook's `setup` function in `.storybook/preview.ts` (`import { setup } from '@storybook/vue3-vite'; import { vaporInteropPlugin } from 'vue'; setup((app) => { app.use(vaporInteropPlugin); });`) only if the project uses Vapor mode; interop does not cover every edge case yet, and the latest `@vitejs/plugin-vue` is recommended.
+- With builder-based docgen and `tsconfig` references (e.g. `tsconfig.app.json`), pass `docgen: { plugin: 'vue-component-meta', tsconfig: 'tsconfig.app.json' }`; otherwise component types/descriptions or import aliases like `@/some/import` may be missing.
+- Disabling docgen entirely (both `docgenServer: false` and `docgen: false`) means argTypes are not inferred automatically, so Controls and docs need manually defined `argTypes`.
 - Vue 2 is not supported (EOL 2023-12-31); use the latest Storybook 7 for Vue 2 projects.
-- Source: https://storybook.js.org/docs/get-started/frameworks/vue3-vite (Storybook v10.6.2 docs)
+- Source: https://storybook.js.org/docs/get-started/frameworks/vue3-vite (Storybook v11.0.3 docs)
 
 ## Related
 

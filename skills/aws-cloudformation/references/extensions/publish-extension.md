@@ -71,7 +71,7 @@ The tests that CloudFormation runs against your extension are non-exhaustive and
 
 ### Publishing your public extension to the CloudFormation registry
 
-After your extension has passed all necessary test requirements, you can publish it to make it publicly available for use through the CloudFormation registry. Publishing your extension makes it available in all AWS accounts in the Region. Use `[PublishType](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_PublishType.html)` to publish your extension in each desired Region.
+After your extension has passed all necessary test requirements, you can publish it to make it publicly available for use through the CloudFormation registry. Publishing your extension makes it available in all AWS accounts in the Region. Use [`PublishType`](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_PublishType.html) to publish your extension in each desired Region.
 
 #### Versioning your public extension
 
@@ -130,6 +130,7 @@ Resources:
 
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/publish-extension.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/publish-extension.md; retrieved 2026-12-02; guide Document history latest entry 2023-12-08)
 - Snippet taken from https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/publish-extension-stacksets.html (retrieved 2026-12-02): the same publishing steps are repeated in several Regions with a StackSets template.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

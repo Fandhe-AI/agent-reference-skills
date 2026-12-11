@@ -1,0 +1,504 @@
+unit	skill	part	files	lines	bytes	depends_on	status
+azure-ai-search-services-m1	azure-ai-search-services	m1/16	28	4188	270676	none	file
+azure-ai-search-services-m2	azure-ai-search-services	m2/16	5	3781	246104	azure-ai-search-services-m1	file
+azure-ai-search-services-m3	azure-ai-search-services	m3/16	6	4074	287637	azure-ai-search-services-m2	file
+azure-ai-search-services-m4	azure-ai-search-services	m4/16	7	3904	263653	azure-ai-search-services-m3	file
+azure-ai-search-services-m5	azure-ai-search-services	m5/16	7	4044	287671	azure-ai-search-services-m4	file
+azure-ai-search-services-m6	azure-ai-search-services	m6/16	5	3953	235648	azure-ai-search-services-m5	file
+azure-ai-search-services-m7	azure-ai-search-services	m7/16	6	4093	255878	azure-ai-search-services-m6	file
+azure-ai-search-services-m8	azure-ai-search-services	m8/16	6	3537	227584	azure-ai-search-services-m7	file
+azure-ai-search-services-m9	azure-ai-search-services	m9/16	3	4325	218908	azure-ai-search-services-m8	file
+azure-ai-search-services-m10	azure-ai-search-services	m10/16	10	4094	218068	azure-ai-search-services-m9	file
+azure-ai-search-services-m11	azure-ai-search-services	m11/16	7	3080	180121	azure-ai-search-services-m10	file
+azure-ai-search-services-m12	azure-ai-search-services	m12/16	8	3978	252130	azure-ai-search-services-m11	file
+azure-ai-search-services-m13	azure-ai-search-services	m13/16	6	3028	207740	azure-ai-search-services-m12	file
+azure-ai-search-services-m14	azure-ai-search-services	m14/16	3	3914	266686	azure-ai-search-services-m13	file
+azure-ai-search-services-m15	azure-ai-search-services	m15/16	6	4135	316999	azure-ai-search-services-m14	file
+azure-ai-search-services-m16	azure-ai-search-services	m16/16	5	1543	107840	azure-ai-search-services-m15	file
+azure-aks-m1	azure-aks	m1/15	6	3263	232339	azure-aks-3 (last hand-written guide unit, guides-units-v8)	file
+azure-aks-m2	azure-aks	m2/15	10	4328	309239	azure-aks-m1	file
+azure-aks-m3	azure-aks	m3/15	8	4166	295929	azure-aks-m2	file
+azure-aks-m4	azure-aks	m4/15	7	3229	182538	azure-aks-m3	file
+azure-aks-m5	azure-aks	m5/15	13	4221	260506	azure-aks-m4	file
+azure-aks-m6	azure-aks	m6/15	11	4321	292592	azure-aks-m5	file
+azure-aks-m7	azure-aks	m7/15	11	4229	297356	azure-aks-m6	file
+azure-aks-m8	azure-aks	m8/15	7	3986	270958	azure-aks-m7	file
+azure-aks-m9	azure-aks	m9/15	4	3978	279986	azure-aks-m8	file
+azure-aks-m10	azure-aks	m10/15	3	3074	250320	azure-aks-m9	file
+azure-aks-m11	azure-aks	m11/15	5	2977	215741	azure-aks-m10	file
+azure-aks-m12	azure-aks	m12/15	7	4050	265211	azure-aks-m11	file
+azure-aks-m13	azure-aks	m13/15	10	4331	261119	azure-aks-m12	file
+azure-aks-m14	azure-aks	m14/15	10	3202	226201	azure-aks-m13	file
+azure-aks-m15	azure-aks	m15/15	4	2530	165197	azure-aks-m14	file
+azure-analytics-m1	azure-analytics	m1/20	19	4205	274935	azure-analytics-87 (last hand-written guide unit, guides-units-v8)	file
+azure-analytics-m2	azure-analytics	m2/20	14	4129	283043	azure-analytics-m1	file
+azure-analytics-m3	azure-analytics	m3/20	17	4234	259955	azure-analytics-m2	file
+azure-analytics-m4	azure-analytics	m4/20	15	4240	250919	azure-analytics-m3	file
+azure-analytics-m5	azure-analytics	m5/20	9	4334	227642	azure-analytics-m4	file
+azure-analytics-m6	azure-analytics	m6/20	10	3862	242194	azure-analytics-m5	file
+azure-analytics-m7	azure-analytics	m7/20	3	3232	216640	azure-analytics-m6	file
+azure-analytics-m8	azure-analytics	m8/20	3	4250	256467	azure-analytics-m7	file
+azure-analytics-m9	azure-analytics	m9/20	2	2922	173721	azure-analytics-m8	file
+azure-analytics-m10	azure-analytics	m10/20	2	2916	171771	azure-analytics-m9	file
+azure-analytics-m11	azure-analytics	m11/20	3	3098	184758	azure-analytics-m10	file
+azure-analytics-m12	azure-analytics	m12/20	4	3120	206633	azure-analytics-m11	file
+azure-analytics-m13	azure-analytics	m13/20	3	3982	251977	azure-analytics-m12	file
+azure-analytics-m14	azure-analytics	m14/20	4	4295	306873	azure-analytics-m13	file
+azure-analytics-m15	azure-analytics	m15/20	3	3649	244655	azure-analytics-m14	file
+azure-analytics-m16	azure-analytics	m16/20	3	3893	254474	azure-analytics-m15	file
+azure-analytics-m17	azure-analytics	m17/20	3	3268	212948	azure-analytics-m16	file
+azure-analytics-m18	azure-analytics	m18/20	3	3969	220962	azure-analytics-m17	file
+azure-analytics-m19	azure-analytics	m19/20	4	4096	281773	azure-analytics-m18	file
+azure-analytics-m20	azure-analytics	m20/20	3	1857	184861	azure-analytics-m19	file
+azure-apim-integration-m1	azure-apim-integration	m1/14	12	4148	242428	azure-apim-integration-35 (last hand-written guide unit, guides-units-v8)	file
+azure-apim-integration-m2	azure-apim-integration	m2/14	13	4306	254312	azure-apim-integration-m1	file
+azure-apim-integration-m3	azure-apim-integration	m3/14	11	4114	286387	azure-apim-integration-m2	file
+azure-apim-integration-m4	azure-apim-integration	m4/14	4	3766	225190	azure-apim-integration-m3	file
+azure-apim-integration-m5	azure-apim-integration	m5/14	5	3539	229740	azure-apim-integration-m4	file
+azure-apim-integration-m6	azure-apim-integration	m6/14	4	3819	267053	azure-apim-integration-m5	file
+azure-apim-integration-m7	azure-apim-integration	m7/14	3	3881	216828	azure-apim-integration-m6	file
+azure-apim-integration-m8	azure-apim-integration	m8/14	4	3390	271652	azure-apim-integration-m7	file
+azure-apim-integration-m9	azure-apim-integration	m9/14	4	3307	300188	azure-apim-integration-m8	file
+azure-apim-integration-m10	azure-apim-integration	m10/14	4	2925	264549	azure-apim-integration-m9	file
+azure-apim-integration-m11	azure-apim-integration	m11/14	4	3499	302744	azure-apim-integration-m10	file
+azure-apim-integration-m12	azure-apim-integration	m12/14	5	4044	315056	azure-apim-integration-m11	file
+azure-apim-integration-m13	azure-apim-integration	m13/14	3	3057	156076	azure-apim-integration-m12	file
+azure-apim-integration-m14	azure-apim-integration	m14/14	2	2411	139957	azure-apim-integration-m13	file
+azure-app-dev-services-m1	azure-app-dev-services	m1/7	13	3811	247543	azure-app-dev-services-27 (last hand-written guide unit, guides-units-v8)	file
+azure-app-dev-services-m2	azure-app-dev-services	m2/7	8	4156	260709	azure-app-dev-services-m1	file
+azure-app-dev-services-m3	azure-app-dev-services	m3/7	11	3771	249675	azure-app-dev-services-m2	file
+azure-app-dev-services-m4	azure-app-dev-services	m4/7	11	3698	293399	azure-app-dev-services-m3	file
+azure-app-dev-services-m5	azure-app-dev-services	m5/7	8	2345	267445	azure-app-dev-services-m4	file
+azure-app-dev-services-m6	azure-app-dev-services	m6/7	6	3190	275427	azure-app-dev-services-m5	file
+azure-app-dev-services-m7	azure-app-dev-services	m7/7	7	3498	217516	azure-app-dev-services-m6	file
+azure-app-service-swa-m1	azure-app-service-swa	m1/12	20	3753	218579	azure-app-service-swa-22 (last hand-written guide unit, guides-units-v8)	file
+azure-app-service-swa-m2	azure-app-service-swa	m2/12	12	3244	204180	azure-app-service-swa-m1	file
+azure-app-service-swa-m3	azure-app-service-swa	m3/12	4	3977	302795	azure-app-service-swa-m2	file
+azure-app-service-swa-m4	azure-app-service-swa	m4/12	17	4243	266084	azure-app-service-swa-m3	file
+azure-app-service-swa-m5	azure-app-service-swa	m5/12	8	3890	248526	azure-app-service-swa-m4	file
+azure-app-service-swa-m6	azure-app-service-swa	m6/12	4	3837	211241	azure-app-service-swa-m5	file
+azure-app-service-swa-m7	azure-app-service-swa	m7/12	3	4012	233138	azure-app-service-swa-m6	file
+azure-app-service-swa-m8	azure-app-service-swa	m8/12	3	3341	191363	azure-app-service-swa-m7	file
+azure-app-service-swa-m9	azure-app-service-swa	m9/12	3	3959	266706	azure-app-service-swa-m8	file
+azure-app-service-swa-m10	azure-app-service-swa	m10/12	3	4259	277392	azure-app-service-swa-m9	file
+azure-app-service-swa-m11	azure-app-service-swa	m11/12	3	4086	276425	azure-app-service-swa-m10	file
+azure-app-service-swa-m12	azure-app-service-swa	m12/12	2	2748	183708	azure-app-service-swa-m11	file
+azure-architecture-m1	azure-architecture	m1/1	4	1426	89054	azure-architecture-11 (last hand-written guide unit, guides-units-v8)	file
+azure-backup-recovery-m1	azure-backup-recovery	m1/14	16	4254	302984	azure-backup-recovery-39 (last hand-written guide unit, guides-units-v8)	file
+azure-backup-recovery-m2	azure-backup-recovery	m2/14	9	3514	249037	azure-backup-recovery-m1	file
+azure-backup-recovery-m3	azure-backup-recovery	m3/14	13	4211	266261	azure-backup-recovery-m2	file
+azure-backup-recovery-m4	azure-backup-recovery	m4/14	11	3735	276672	azure-backup-recovery-m3	file
+azure-backup-recovery-m5	azure-backup-recovery	m5/14	3	4042	251858	azure-backup-recovery-m4	file
+azure-backup-recovery-m6	azure-backup-recovery	m6/14	5	4302	279689	azure-backup-recovery-m5	file
+azure-backup-recovery-m7	azure-backup-recovery	m7/14	4	4345	265389	azure-backup-recovery-m6	file
+azure-backup-recovery-m8	azure-backup-recovery	m8/14	4	4225	244915	azure-backup-recovery-m7	file
+azure-backup-recovery-m9	azure-backup-recovery	m9/14	3	3444	184674	azure-backup-recovery-m8	file
+azure-backup-recovery-m10	azure-backup-recovery	m10/14	4	3911	226959	azure-backup-recovery-m9	file
+azure-backup-recovery-m11	azure-backup-recovery	m11/14	3	3014	186820	azure-backup-recovery-m10	file
+azure-backup-recovery-m12	azure-backup-recovery	m12/14	3	4338	259293	azure-backup-recovery-m11	file
+azure-backup-recovery-m13	azure-backup-recovery	m13/14	3	4262	221514	azure-backup-recovery-m12	file
+azure-backup-recovery-m14	azure-backup-recovery	m14/14	3	3625	253791	azure-backup-recovery-m13	file
+azure-bicep-arm-m1	azure-bicep-arm	m1/12	18	4316	219566	azure-bicep-arm-36 (last hand-written guide unit, guides-units-v8)	file
+azure-bicep-arm-m2	azure-bicep-arm	m2/12	18	4132	226097	azure-bicep-arm-m1	file
+azure-bicep-arm-m3	azure-bicep-arm	m3/12	3	4276	191871	azure-bicep-arm-m2	file
+azure-bicep-arm-m4	azure-bicep-arm	m4/12	2	2924	131463	azure-bicep-arm-m3	file
+azure-bicep-arm-m5	azure-bicep-arm	m5/12	3	4291	210523	azure-bicep-arm-m4	file
+azure-bicep-arm-m6	azure-bicep-arm	m6/12	3	3271	177628	azure-bicep-arm-m5	file
+azure-bicep-arm-m7	azure-bicep-arm	m7/12	3	4293	260713	azure-bicep-arm-m6	file
+azure-bicep-arm-m8	azure-bicep-arm	m8/12	2	2938	146085	azure-bicep-arm-m7	file
+azure-bicep-arm-m9	azure-bicep-arm	m9/12	10	3603	194413	azure-bicep-arm-m8	file
+azure-bicep-arm-m10	azure-bicep-arm	m10/12	11	4336	277235	azure-bicep-arm-m9	file
+azure-bicep-arm-m11	azure-bicep-arm	m11/12	13	3909	214561	azure-bicep-arm-m10	file
+azure-bicep-arm-m12	azure-bicep-arm	m12/12	3	2310	141988	azure-bicep-arm-m11	file
+azure-cli-azd-m1	azure-cli-azd	m1/2	32	4272	216222	azure-cli-azd-10 (last hand-written guide unit, guides-units-v8)	file
+azure-cli-azd-m2	azure-cli-azd	m2/2	18	2988	166850	azure-cli-azd-m1	file
+azure-communication-services-m1	azure-communication-services	m1/4	13	3909	242064	azure-communication-services-40 (last hand-written guide unit, guides-units-v8)	file
+azure-communication-services-m2	azure-communication-services	m2/4	10	4053	233203	azure-communication-services-m1	file
+azure-communication-services-m3	azure-communication-services	m3/4	13	4212	239399	azure-communication-services-m2	file
+azure-communication-services-m4	azure-communication-services	m4/4	6	2377	140211	azure-communication-services-m3	file
+azure-container-apps-acr-m1	azure-container-apps-acr	m1/14	18	4194	237785	azure-container-apps-acr-21 (last hand-written guide unit, guides-units-v8)	file
+azure-container-apps-acr-m2	azure-container-apps-acr	m2/14	14	4030	230298	azure-container-apps-acr-m1	file
+azure-container-apps-acr-m3	azure-container-apps-acr	m3/14	6	3347	236048	azure-container-apps-acr-m2	file
+azure-container-apps-acr-m4	azure-container-apps-acr	m4/14	5	3587	281016	azure-container-apps-acr-m3	file
+azure-container-apps-acr-m5	azure-container-apps-acr	m5/14	11	4326	265239	azure-container-apps-acr-m4	file
+azure-container-apps-acr-m6	azure-container-apps-acr	m6/14	10	3304	206123	azure-container-apps-acr-m5	file
+azure-container-apps-acr-m7	azure-container-apps-acr	m7/14	14	4273	275831	azure-container-apps-acr-m6	file
+azure-container-apps-acr-m8	azure-container-apps-acr	m8/14	4	3887	204220	azure-container-apps-acr-m7	file
+azure-container-apps-acr-m9	azure-container-apps-acr	m9/14	3	3408	223644	azure-container-apps-acr-m8	file
+azure-container-apps-acr-m10	azure-container-apps-acr	m10/14	3	4215	219491	azure-container-apps-acr-m9	file
+azure-container-apps-acr-m11	azure-container-apps-acr	m11/14	5	4290	281476	azure-container-apps-acr-m10	file
+azure-container-apps-acr-m12	azure-container-apps-acr	m12/14	6	4335	258537	azure-container-apps-acr-m11	file
+azure-container-apps-acr-m13	azure-container-apps-acr	m13/14	4	3474	209119	azure-container-apps-acr-m12	file
+azure-container-apps-acr-m14	azure-container-apps-acr	m14/14	2	1837	119954	azure-container-apps-acr-m13	file
+azure-cosmos-db-nosql-m1	azure-cosmos-db-nosql	m1/9	8	4227	259145	none	file
+azure-cosmos-db-nosql-m2	azure-cosmos-db-nosql	m2/9	14	3206	183069	azure-cosmos-db-nosql-m1	file
+azure-cosmos-db-nosql-m3	azure-cosmos-db-nosql	m3/9	14	4216	257083	azure-cosmos-db-nosql-m2	file
+azure-cosmos-db-nosql-m4	azure-cosmos-db-nosql	m4/9	8	3649	229358	azure-cosmos-db-nosql-m3	file
+azure-cosmos-db-nosql-m5	azure-cosmos-db-nosql	m5/9	4	3318	238583	azure-cosmos-db-nosql-m4	file
+azure-cosmos-db-nosql-m6	azure-cosmos-db-nosql	m6/9	3	4259	241054	azure-cosmos-db-nosql-m5	file
+azure-cosmos-db-nosql-m7	azure-cosmos-db-nosql	m7/9	4	4228	314842	azure-cosmos-db-nosql-m6	file
+azure-cosmos-db-nosql-m8	azure-cosmos-db-nosql	m8/9	5	3739	288986	azure-cosmos-db-nosql-m7	file
+azure-cosmos-db-nosql-m9	azure-cosmos-db-nosql	m9/9	2	1478	84196	azure-cosmos-db-nosql-m8	file
+azure-databricks-m1	azure-databricks	m1/1	7	2702	180759	none	file
+azure-developer-tools-m1	azure-developer-tools	m1/4	18	4235	257624	azure-developer-tools-10 (last hand-written guide unit, guides-units-v8)	file
+azure-developer-tools-m2	azure-developer-tools	m2/4	6	4307	238134	azure-developer-tools-m1	file
+azure-developer-tools-m3	azure-developer-tools	m3/4	5	4085	250501	azure-developer-tools-m2	file
+azure-developer-tools-m4	azure-developer-tools	m4/4	10	3982	255124	azure-developer-tools-m3	file
+azure-enterprise-workloads-m1	azure-enterprise-workloads	m1/7	14	4074	300305	azure-enterprise-workloads-23 (last hand-written guide unit, guides-units-v8)	file
+azure-enterprise-workloads-m2	azure-enterprise-workloads	m2/7	13	4146	307896	azure-enterprise-workloads-m1	file
+azure-enterprise-workloads-m3	azure-enterprise-workloads	m3/7	13	4250	294642	azure-enterprise-workloads-m2	file
+azure-enterprise-workloads-m4	azure-enterprise-workloads	m4/7	3	3809	239366	azure-enterprise-workloads-m3	file
+azure-enterprise-workloads-m5	azure-enterprise-workloads	m5/7	4	3836	241202	azure-enterprise-workloads-m4	file
+azure-enterprise-workloads-m6	azure-enterprise-workloads	m6/7	6	3777	225460	azure-enterprise-workloads-m5	file
+azure-enterprise-workloads-m7	azure-enterprise-workloads	m7/7	4	3531	228324	azure-enterprise-workloads-m6	file
+azure-foundry-agents-m1	azure-foundry-agents	m1/2	10	3771	250239	none	file
+azure-foundry-agents-m2	azure-foundry-agents	m2/2	2	1806	100088	azure-foundry-agents-m1	file
+azure-foundry-models-m1	azure-foundry-models	m1/8	19	4029	246341	none	file
+azure-foundry-models-m2	azure-foundry-models	m2/8	4	1859	263503	azure-foundry-models-m1	file
+azure-foundry-models-m3	azure-foundry-models	m3/8	4	3079	169970	azure-foundry-models-m2	file
+azure-foundry-models-m4	azure-foundry-models	m4/8	4	3599	221196	azure-foundry-models-m3	file
+azure-foundry-models-m5	azure-foundry-models	m5/8	4	4075	258037	azure-foundry-models-m4	file
+azure-foundry-models-m6	azure-foundry-models	m6/8	3	3745	214945	azure-foundry-models-m5	file
+azure-foundry-models-m7	azure-foundry-models	m7/8	3	3825	225963	azure-foundry-models-m6	file
+azure-foundry-models-m8	azure-foundry-models	m8/8	5	3985	288943	azure-foundry-models-m7	file
+azure-functions-host-m1	azure-functions-host	m1/4	9	3836	267533	azure-functions-host-35 (last hand-written guide unit, guides-units-v8)	file
+azure-functions-host-m2	azure-functions-host	m2/4	6	3625	277346	azure-functions-host-m1	file
+azure-functions-host-m3	azure-functions-host	m3/4	17	4183	239040	azure-functions-host-m2	file
+azure-functions-host-m4	azure-functions-host	m4/4	1	890	59709	azure-functions-host-m3	file
+azure-governance-cost-m1	azure-governance-cost	m1/23	30	4293	249142	azure-governance-cost-33 (last hand-written guide unit, guides-units-v8)	file
+azure-governance-cost-m2	azure-governance-cost	m2/23	24	4261	292336	azure-governance-cost-m1	file
+azure-governance-cost-m3	azure-governance-cost	m3/23	18	4348	243029	azure-governance-cost-m2	file
+azure-governance-cost-m4	azure-governance-cost	m4/23	29	3761	288698	azure-governance-cost-m3	file
+azure-governance-cost-m5	azure-governance-cost	m5/23	2	2914	124853	azure-governance-cost-m4	file
+azure-governance-cost-m6	azure-governance-cost	m6/23	2	2934	133327	azure-governance-cost-m5	file
+azure-governance-cost-m7	azure-governance-cost	m7/23	3	4326	209276	azure-governance-cost-m6	file
+azure-governance-cost-m8	azure-governance-cost	m8/23	3	3208	173834	azure-governance-cost-m7	file
+azure-governance-cost-m9	azure-governance-cost	m9/23	3	4331	266613	azure-governance-cost-m8	file
+azure-governance-cost-m10	azure-governance-cost	m10/23	2	2925	138987	azure-governance-cost-m9	file
+azure-governance-cost-m11	azure-governance-cost	m11/23	4	3775	189121	azure-governance-cost-m10	file
+azure-governance-cost-m12	azure-governance-cost	m12/23	3	3583	200514	azure-governance-cost-m11	file
+azure-governance-cost-m13	azure-governance-cost	m13/23	3	3746	262847	azure-governance-cost-m12	file
+azure-governance-cost-m14	azure-governance-cost	m14/23	4	4279	288184	azure-governance-cost-m13	file
+azure-governance-cost-m15	azure-governance-cost	m15/23	9	4054	258008	azure-governance-cost-m14	file
+azure-governance-cost-m16	azure-governance-cost	m16/23	6	3405	223379	azure-governance-cost-m15	file
+azure-governance-cost-m17	azure-governance-cost	m17/23	4	4249	256841	azure-governance-cost-m16	file
+azure-governance-cost-m18	azure-governance-cost	m18/23	8	4174	260528	azure-governance-cost-m17	file
+azure-governance-cost-m19	azure-governance-cost	m19/23	10	3698	217428	azure-governance-cost-m18	file
+azure-governance-cost-m20	azure-governance-cost	m20/23	4	3603	257860	azure-governance-cost-m19	file
+azure-governance-cost-m21	azure-governance-cost	m21/23	6	3738	234713	azure-governance-cost-m20	file
+azure-governance-cost-m22	azure-governance-cost	m22/23	6	4194	278559	azure-governance-cost-m21	file
+azure-governance-cost-m23	azure-governance-cost	m23/23	3	1967	117918	azure-governance-cost-m22	file
+azure-health-data-services-m1	azure-health-data-services	m1/3	18	3603	261028	azure-health-data-services-6 (last hand-written guide unit, guides-units-v8)	file
+azure-health-data-services-m2	azure-health-data-services	m2/3	7	3946	221621	azure-health-data-services-m1	file
+azure-health-data-services-m3	azure-health-data-services	m3/3	2	693	40483	azure-health-data-services-m2	file
+azure-key-vault-security-m1	azure-key-vault-security	m1/14	19	3873	239395	azure-key-vault-security-9 (last hand-written guide unit, guides-units-v8)	file
+azure-key-vault-security-m2	azure-key-vault-security	m2/14	17	4254	239315	azure-key-vault-security-m1	file
+azure-key-vault-security-m3	azure-key-vault-security	m3/14	34	4324	244700	azure-key-vault-security-m2	file
+azure-key-vault-security-m4	azure-key-vault-security	m4/14	10	3246	220957	azure-key-vault-security-m3	file
+azure-key-vault-security-m5	azure-key-vault-security	m5/14	13	4024	229955	azure-key-vault-security-m4	file
+azure-key-vault-security-m6	azure-key-vault-security	m6/14	9	3756	208183	azure-key-vault-security-m5	file
+azure-key-vault-security-m7	azure-key-vault-security	m7/14	7	4041	268975	azure-key-vault-security-m6	file
+azure-key-vault-security-m8	azure-key-vault-security	m8/14	8	3572	217760	azure-key-vault-security-m7	file
+azure-key-vault-security-m9	azure-key-vault-security	m9/14	4	4256	238091	azure-key-vault-security-m8	file
+azure-key-vault-security-m10	azure-key-vault-security	m10/14	5	3252	177781	azure-key-vault-security-m9	file
+azure-key-vault-security-m11	azure-key-vault-security	m11/14	3	4276	251492	azure-key-vault-security-m10	file
+azure-key-vault-security-m12	azure-key-vault-security	m12/14	3	3561	215113	azure-key-vault-security-m11	file
+azure-key-vault-security-m13	azure-key-vault-security	m13/14	3	3716	260525	azure-key-vault-security-m12	file
+azure-key-vault-security-m14	azure-key-vault-security	m14/14	1	772	54037	azure-key-vault-security-m13	file
+azure-machine-learning-m1	azure-machine-learning	m1/11	13	4342	260446	none	file
+azure-machine-learning-m2	azure-machine-learning	m2/11	12	4160	257902	azure-machine-learning-m1	file
+azure-machine-learning-m3	azure-machine-learning	m3/11	10	3976	263476	azure-machine-learning-m2	file
+azure-machine-learning-m4	azure-machine-learning	m4/11	10	4324	263317	azure-machine-learning-m3	file
+azure-machine-learning-m5	azure-machine-learning	m5/11	11	3326	196246	azure-machine-learning-m4	file
+azure-machine-learning-m6	azure-machine-learning	m6/11	5	3263	200169	azure-machine-learning-m5	file
+azure-machine-learning-m7	azure-machine-learning	m7/11	3	4303	252558	azure-machine-learning-m6	file
+azure-machine-learning-m8	azure-machine-learning	m8/11	2	2910	153989	azure-machine-learning-m7	file
+azure-machine-learning-m9	azure-machine-learning	m9/11	3	3835	234276	azure-machine-learning-m8	file
+azure-machine-learning-m10	azure-machine-learning	m10/11	3	3811	277496	azure-machine-learning-m9	file
+azure-machine-learning-m11	azure-machine-learning	m11/11	2	1866	131208	azure-machine-learning-m10	file
+azure-migrate-transfer-m1	azure-migrate-transfer	m1/16	13	3086	205581	azure-migrate-transfer-22 (last hand-written guide unit, guides-units-v8)	file
+azure-migrate-transfer-m2	azure-migrate-transfer	m2/16	8	4098	265830	azure-migrate-transfer-m1	file
+azure-migrate-transfer-m3	azure-migrate-transfer	m3/16	10	4270	298661	azure-migrate-transfer-m2	file
+azure-migrate-transfer-m4	azure-migrate-transfer	m4/16	5	3758	230971	azure-migrate-transfer-m3	file
+azure-migrate-transfer-m5	azure-migrate-transfer	m5/16	5	4016	235034	azure-migrate-transfer-m4	file
+azure-migrate-transfer-m6	azure-migrate-transfer	m6/16	3	3112	176825	azure-migrate-transfer-m5	file
+azure-migrate-transfer-m7	azure-migrate-transfer	m7/16	4	4194	267245	azure-migrate-transfer-m6	file
+azure-migrate-transfer-m8	azure-migrate-transfer	m8/16	6	4247	236758	azure-migrate-transfer-m7	file
+azure-migrate-transfer-m9	azure-migrate-transfer	m9/16	7	4151	231665	azure-migrate-transfer-m8	file
+azure-migrate-transfer-m10	azure-migrate-transfer	m10/16	3	3836	225173	azure-migrate-transfer-m9	file
+azure-migrate-transfer-m11	azure-migrate-transfer	m11/16	4	4010	248497	azure-migrate-transfer-m10	file
+azure-migrate-transfer-m12	azure-migrate-transfer	m12/16	3	3011	188917	azure-migrate-transfer-m11	file
+azure-migrate-transfer-m13	azure-migrate-transfer	m13/16	4	3361	181415	azure-migrate-transfer-m12	file
+azure-migrate-transfer-m14	azure-migrate-transfer	m14/16	6	4003	231893	azure-migrate-transfer-m13	file
+azure-migrate-transfer-m15	azure-migrate-transfer	m15/16	7	3365	203735	azure-migrate-transfer-m14	file
+azure-migrate-transfer-m16	azure-migrate-transfer	m16/16	2	1916	114453	azure-migrate-transfer-m15	file
+azure-monitor-insights-m1	azure-monitor-insights	m1/18	15	3923	262621	azure-monitor-insights-95 (last hand-written guide unit, guides-units-v8)	file
+azure-monitor-insights-m2	azure-monitor-insights	m2/18	12	3717	263821	azure-monitor-insights-m1	file
+azure-monitor-insights-m3	azure-monitor-insights	m3/18	10	4241	320881	azure-monitor-insights-m2	file
+azure-monitor-insights-m4	azure-monitor-insights	m4/18	15	3974	268052	azure-monitor-insights-m3	file
+azure-monitor-insights-m5	azure-monitor-insights	m5/18	13	3272	306431	azure-monitor-insights-m4	file
+azure-monitor-insights-m6	azure-monitor-insights	m6/18	3	4306	217338	azure-monitor-insights-m5	file
+azure-monitor-insights-m7	azure-monitor-insights	m7/18	3	3453	186309	azure-monitor-insights-m6	file
+azure-monitor-insights-m8	azure-monitor-insights	m8/18	3	4296	219882	azure-monitor-insights-m7	file
+azure-monitor-insights-m9	azure-monitor-insights	m9/18	3	4329	196397	azure-monitor-insights-m8	file
+azure-monitor-insights-m10	azure-monitor-insights	m10/18	13	4205	230912	azure-monitor-insights-m9	file
+azure-monitor-insights-m11	azure-monitor-insights	m11/18	8	3146	192506	azure-monitor-insights-m10	file
+azure-monitor-insights-m12	azure-monitor-insights	m12/18	5	3655	245709	azure-monitor-insights-m11	file
+azure-monitor-insights-m13	azure-monitor-insights	m13/18	11	4260	257683	azure-monitor-insights-m12	file
+azure-monitor-insights-m14	azure-monitor-insights	m14/18	6	3297	186398	azure-monitor-insights-m13	file
+azure-monitor-insights-m15	azure-monitor-insights	m15/18	5	4002	284646	azure-monitor-insights-m14	file
+azure-monitor-insights-m16	azure-monitor-insights	m16/18	8	3922	228730	azure-monitor-insights-m15	file
+azure-monitor-insights-m17	azure-monitor-insights	m17/18	6	4288	259066	azure-monitor-insights-m16	file
+azure-monitor-insights-m18	azure-monitor-insights	m18/18	6	3141	190155	azure-monitor-insights-m17	file
+azure-native-isv-m1	azure-native-isv	m1/12	18	3779	269534	azure-native-isv-3 (last hand-written guide unit, guides-units-v8)	file
+azure-native-isv-m2	azure-native-isv	m2/12	11	4023	278940	azure-native-isv-m1	file
+azure-native-isv-m3	azure-native-isv	m3/12	13	3966	277472	azure-native-isv-m2	file
+azure-native-isv-m4	azure-native-isv	m4/12	7	3844	254576	azure-native-isv-m3	file
+azure-native-isv-m5	azure-native-isv	m5/12	5	3905	241783	azure-native-isv-m4	file
+azure-native-isv-m6	azure-native-isv	m6/12	5	4077	231274	azure-native-isv-m5	file
+azure-native-isv-m7	azure-native-isv	m7/12	6	3994	220118	azure-native-isv-m6	file
+azure-native-isv-m8	azure-native-isv	m8/12	6	3764	216236	azure-native-isv-m7	file
+azure-native-isv-m9	azure-native-isv	m9/12	12	4329	257397	azure-native-isv-m8	file
+azure-native-isv-m10	azure-native-isv	m10/12	5	3531	198447	azure-native-isv-m9	file
+azure-native-isv-m11	azure-native-isv	m11/12	4	4003	222742	azure-native-isv-m10	file
+azure-native-isv-m12	azure-native-isv	m12/12	6	3600	214972	azure-native-isv-m11	file
+azure-networking-m1	azure-networking	m1/37	15	4215	310953	azure-networking-91 (last hand-written guide unit, guides-units-v8)	file
+azure-networking-m2	azure-networking	m2/37	14	4049	286080	azure-networking-m1	file
+azure-networking-m3	azure-networking	m3/37	14	4134	287247	azure-networking-m2	file
+azure-networking-m4	azure-networking	m4/37	11	4071	270922	azure-networking-m3	file
+azure-networking-m5	azure-networking	m5/37	14	4113	268024	azure-networking-m4	file
+azure-networking-m6	azure-networking	m6/37	8	4019	279964	azure-networking-m5	file
+azure-networking-m7	azure-networking	m7/37	12	4128	265874	azure-networking-m6	file
+azure-networking-m8	azure-networking	m8/37	12	3681	236325	azure-networking-m7	file
+azure-networking-m9	azure-networking	m9/37	10	3274	240660	azure-networking-m8	file
+azure-networking-m10	azure-networking	m10/37	13	4009	322354	azure-networking-m9	file
+azure-networking-m11	azure-networking	m11/37	12	4145	319447	azure-networking-m10	file
+azure-networking-m12	azure-networking	m12/37	9	3907	286813	azure-networking-m11	file
+azure-networking-m13	azure-networking	m13/37	8	3731	254592	azure-networking-m12	file
+azure-networking-m14	azure-networking	m14/37	13	4324	298341	azure-networking-m13	file
+azure-networking-m15	azure-networking	m15/37	10	4320	281582	azure-networking-m14	file
+azure-networking-m16	azure-networking	m16/37	12	4342	286629	azure-networking-m15	file
+azure-networking-m17	azure-networking	m17/37	10	4123	277169	azure-networking-m16	file
+azure-networking-m18	azure-networking	m18/37	11	4314	288242	azure-networking-m17	file
+azure-networking-m19	azure-networking	m19/37	12	3962	301256	azure-networking-m18	file
+azure-networking-m20	azure-networking	m20/37	3	4142	260681	azure-networking-m19	file
+azure-networking-m21	azure-networking	m21/37	6	3119	210510	azure-networking-m20	file
+azure-networking-m22	azure-networking	m22/37	2	2892	158130	azure-networking-m21	file
+azure-networking-m23	azure-networking	m23/37	4	4282	270467	azure-networking-m22	file
+azure-networking-m24	azure-networking	m24/37	10	4286	277183	azure-networking-m23	file
+azure-networking-m25	azure-networking	m25/37	7	4011	226030	azure-networking-m24	file
+azure-networking-m26	azure-networking	m26/37	3	4175	252072	azure-networking-m25	file
+azure-networking-m27	azure-networking	m27/37	3	4219	227239	azure-networking-m26	file
+azure-networking-m28	azure-networking	m28/37	3	4184	235538	azure-networking-m27	file
+azure-networking-m29	azure-networking	m29/37	3	4133	228451	azure-networking-m28	file
+azure-networking-m30	azure-networking	m30/37	3	3412	218616	azure-networking-m29	file
+azure-networking-m31	azure-networking	m31/37	3	3616	261074	azure-networking-m30	file
+azure-networking-m32	azure-networking	m32/37	3	3371	229151	azure-networking-m31	file
+azure-networking-m33	azure-networking	m33/37	3	3710	260170	azure-networking-m32	file
+azure-networking-m34	azure-networking	m34/37	3	3686	259938	azure-networking-m33	file
+azure-networking-m35	azure-networking	m35/37	5	3815	246260	azure-networking-m34	file
+azure-networking-m36	azure-networking	m36/37	6	4001	243981	azure-networking-m35	file
+azure-networking-m37	azure-networking	m37/37	4	2128	121955	azure-networking-m36	file
+azure-rbac-identity-m1	azure-rbac-identity	m1/9	15	3655	201749	azure-rbac-identity-23 (last hand-written guide unit, guides-units-v8)	file
+azure-rbac-identity-m2	azure-rbac-identity	m2/9	3	4336	196515	azure-rbac-identity-m1	file
+azure-rbac-identity-m3	azure-rbac-identity	m3/9	3	4348	182242	azure-rbac-identity-m2	file
+azure-rbac-identity-m4	azure-rbac-identity	m4/9	3	4029	215922	azure-rbac-identity-m3	file
+azure-rbac-identity-m5	azure-rbac-identity	m5/9	2	2927	154499	azure-rbac-identity-m4	file
+azure-rbac-identity-m6	azure-rbac-identity	m6/9	2	2922	171489	azure-rbac-identity-m5	file
+azure-rbac-identity-m7	azure-rbac-identity	m7/9	2	2895	145860	azure-rbac-identity-m6	file
+azure-rbac-identity-m8	azure-rbac-identity	m8/9	3	4316	241831	azure-rbac-identity-m7	file
+azure-rbac-identity-m9	azure-rbac-identity	m9/9	6	3274	223258	azure-rbac-identity-m8	file
+azure-redis-m1	azure-redis	m1/1	10	4148	300923	none	file
+azure-service-bus-events-m1	azure-service-bus-events	m1/12	12	4206	308012	azure-service-bus-events-36 (last hand-written guide unit, guides-units-v8)	file
+azure-service-bus-events-m2	azure-service-bus-events	m2/12	10	3772	248037	azure-service-bus-events-m1	file
+azure-service-bus-events-m3	azure-service-bus-events	m3/12	14	3908	253062	azure-service-bus-events-m2	file
+azure-service-bus-events-m4	azure-service-bus-events	m4/12	7	4241	279931	azure-service-bus-events-m3	file
+azure-service-bus-events-m5	azure-service-bus-events	m5/12	19	4270	262166	azure-service-bus-events-m4	file
+azure-service-bus-events-m6	azure-service-bus-events	m6/12	13	3238	195179	azure-service-bus-events-m5	file
+azure-service-bus-events-m7	azure-service-bus-events	m7/12	3	4030	264845	azure-service-bus-events-m6	file
+azure-service-bus-events-m8	azure-service-bus-events	m8/12	3	3055	220683	azure-service-bus-events-m7	file
+azure-service-bus-events-m9	azure-service-bus-events	m9/12	5	4044	231642	azure-service-bus-events-m8	file
+azure-service-bus-events-m10	azure-service-bus-events	m10/12	7	4254	262169	azure-service-bus-events-m9	file
+azure-service-bus-events-m11	azure-service-bus-events	m11/12	6	3648	221211	azure-service-bus-events-m10	file
+azure-service-bus-events-m12	azure-service-bus-events	m12/12	3	1968	136243	azure-service-bus-events-m11	file
+azure-service-fabric-m1	azure-service-fabric	m1/8	13	3515	214573	azure-service-fabric-27 (last hand-written guide unit, guides-units-v8)	file
+azure-service-fabric-m2	azure-service-fabric	m2/8	3	3647	272897	azure-service-fabric-m1	file
+azure-service-fabric-m3	azure-service-fabric	m3/8	3	3829	271778	azure-service-fabric-m2	file
+azure-service-fabric-m4	azure-service-fabric	m4/8	3	2484	269763	azure-service-fabric-m3	file
+azure-service-fabric-m5	azure-service-fabric	m5/8	3	1935	280094	azure-service-fabric-m4	file
+azure-service-fabric-m6	azure-service-fabric	m6/8	3	2080	241108	azure-service-fabric-m5	file
+azure-service-fabric-m7	azure-service-fabric	m7/8	4	4196	297253	azure-service-fabric-m6	file
+azure-service-fabric-m8	azure-service-fabric	m8/8	2	1466	100241	azure-service-fabric-m7	file
+azure-services-index-m1	azure-services-index	m1/47	97	4008	306874	none	file
+azure-services-index-m2	azure-services-index	m2/47	7	1707	274977	azure-services-index-m1	file
+azure-services-index-m3	azure-services-index	m3/47	3	1334	294274	azure-services-index-m2	file
+azure-services-index-m4	azure-services-index	m4/47	3	1313	230707	azure-services-index-m3	file
+azure-services-index-m5	azure-services-index	m5/47	3	1735	294347	azure-services-index-m4	file
+azure-services-index-m6	azure-services-index	m6/47	3	1771	294307	azure-services-index-m5	file
+azure-services-index-m7	azure-services-index	m7/47	5	1768	302682	azure-services-index-m6	file
+azure-services-index-m8	azure-services-index	m8/47	9	1932	324235	azure-services-index-m7	file
+azure-services-index-m9	azure-services-index	m9/47	4	1386	238298	azure-services-index-m8	file
+azure-services-index-m10	azure-services-index	m10/47	3	1371	294159	azure-services-index-m9	file
+azure-services-index-m11	azure-services-index	m11/47	3	1502	294359	azure-services-index-m10	file
+azure-services-index-m12	azure-services-index	m12/47	3	1505	294085	azure-services-index-m11	file
+azure-services-index-m13	azure-services-index	m13/47	3	1525	294153	azure-services-index-m12	file
+azure-services-index-m14	azure-services-index	m14/47	3	1477	294450	azure-services-index-m13	file
+azure-services-index-m15	azure-services-index	m15/47	3	1443	294248	azure-services-index-m14	file
+azure-services-index-m16	azure-services-index	m16/47	3	1520	294275	azure-services-index-m15	file
+azure-services-index-m17	azure-services-index	m17/47	3	1454	294308	azure-services-index-m16	file
+azure-services-index-m18	azure-services-index	m18/47	3	1283	294290	azure-services-index-m17	file
+azure-services-index-m19	azure-services-index	m19/47	3	1390	294242	azure-services-index-m18	file
+azure-services-index-m20	azure-services-index	m20/47	3	1465	294283	azure-services-index-m19	file
+azure-services-index-m21	azure-services-index	m21/47	3	1521	294383	azure-services-index-m20	file
+azure-services-index-m22	azure-services-index	m22/47	3	1488	294348	azure-services-index-m21	file
+azure-services-index-m23	azure-services-index	m23/47	3	1436	294393	azure-services-index-m22	file
+azure-services-index-m24	azure-services-index	m24/47	3	1437	294467	azure-services-index-m23	file
+azure-services-index-m25	azure-services-index	m25/47	3	1394	294406	azure-services-index-m24	file
+azure-services-index-m26	azure-services-index	m26/47	3	1409	294343	azure-services-index-m25	file
+azure-services-index-m27	azure-services-index	m27/47	3	1553	294440	azure-services-index-m26	file
+azure-services-index-m28	azure-services-index	m28/47	3	1494	294318	azure-services-index-m27	file
+azure-services-index-m29	azure-services-index	m29/47	3	1526	294246	azure-services-index-m28	file
+azure-services-index-m30	azure-services-index	m30/47	3	1560	294294	azure-services-index-m29	file
+azure-services-index-m31	azure-services-index	m31/47	3	1627	294187	azure-services-index-m30	file
+azure-services-index-m32	azure-services-index	m32/47	3	1446	293973	azure-services-index-m31	file
+azure-services-index-m33	azure-services-index	m33/47	3	1321	294352	azure-services-index-m32	file
+azure-services-index-m34	azure-services-index	m34/47	3	1182	294204	azure-services-index-m33	file
+azure-services-index-m35	azure-services-index	m35/47	3	1397	294333	azure-services-index-m34	file
+azure-services-index-m36	azure-services-index	m36/47	3	1418	294218	azure-services-index-m35	file
+azure-services-index-m37	azure-services-index	m37/47	3	1352	294184	azure-services-index-m36	file
+azure-services-index-m38	azure-services-index	m38/47	3	1376	294124	azure-services-index-m37	file
+azure-services-index-m39	azure-services-index	m39/47	3	1443	294432	azure-services-index-m38	file
+azure-services-index-m40	azure-services-index	m40/47	3	1579	294527	azure-services-index-m39	file
+azure-services-index-m41	azure-services-index	m41/47	4	1465	262989	azure-services-index-m40	file
+azure-services-index-m42	azure-services-index	m42/47	5	2104	233622	azure-services-index-m41	file
+azure-services-index-m43	azure-services-index	m43/47	8	1517	260928	azure-services-index-m42	file
+azure-services-index-m44	azure-services-index	m44/47	20	2177	326549	azure-services-index-m43	file
+azure-services-index-m45	azure-services-index	m45/47	134	4339	301911	azure-services-index-m44	file
+azure-services-index-m46	azure-services-index	m46/47	135	4339	241121	azure-services-index-m45	file
+azure-services-index-m47	azure-services-index	m47/47	6	196	14722	azure-services-index-m46	file
+azure-specialized-services-m1	azure-specialized-services	m1/8	10	4269	312091	azure-specialized-services-13 (last hand-written guide unit, guides-units-v8)	file
+azure-specialized-services-m2	azure-specialized-services	m2/8	16	4349	273427	azure-specialized-services-m1	file
+azure-specialized-services-m3	azure-specialized-services	m3/8	5	4196	251707	azure-specialized-services-m2	file
+azure-specialized-services-m4	azure-specialized-services	m4/8	8	4346	256144	azure-specialized-services-m3	file
+azure-specialized-services-m5	azure-specialized-services	m5/8	4	3247	303044	azure-specialized-services-m4	file
+azure-specialized-services-m6	azure-specialized-services	m6/8	3	1717	278423	azure-specialized-services-m5	file
+azure-specialized-services-m7	azure-specialized-services	m7/8	6	3259	325231	azure-specialized-services-m6	file
+azure-specialized-services-m8	azure-specialized-services	m8/8	5	1931	116234	azure-specialized-services-m7	file
+azure-sql-relational-m1	azure-sql-relational	m1/22	11	4256	307893	azure-sql-relational-43 (last hand-written guide unit, guides-units-v8)	file
+azure-sql-relational-m2	azure-sql-relational	m2/22	22	4318	278210	azure-sql-relational-m1	file
+azure-sql-relational-m3	azure-sql-relational	m3/22	21	4012	258619	azure-sql-relational-m2	file
+azure-sql-relational-m4	azure-sql-relational	m4/22	13	3616	229807	azure-sql-relational-m3	file
+azure-sql-relational-m5	azure-sql-relational	m5/22	15	4305	270248	azure-sql-relational-m4	file
+azure-sql-relational-m6	azure-sql-relational	m6/22	21	4212	253179	azure-sql-relational-m5	file
+azure-sql-relational-m7	azure-sql-relational	m7/22	19	4061	263094	azure-sql-relational-m6	file
+azure-sql-relational-m8	azure-sql-relational	m8/22	6	3845	286141	azure-sql-relational-m7	file
+azure-sql-relational-m9	azure-sql-relational	m9/22	4	3835	235803	azure-sql-relational-m8	file
+azure-sql-relational-m10	azure-sql-relational	m10/22	4	2252	254207	azure-sql-relational-m9	file
+azure-sql-relational-m11	azure-sql-relational	m11/22	4	3362	247092	azure-sql-relational-m10	file
+azure-sql-relational-m12	azure-sql-relational	m12/22	4	3486	225768	azure-sql-relational-m11	file
+azure-sql-relational-m13	azure-sql-relational	m13/22	5	4000	251602	azure-sql-relational-m12	file
+azure-sql-relational-m14	azure-sql-relational	m14/22	4	3393	195373	azure-sql-relational-m13	file
+azure-sql-relational-m15	azure-sql-relational	m15/22	4	2960	197569	azure-sql-relational-m14	file
+azure-sql-relational-m16	azure-sql-relational	m16/22	4	3880	267692	azure-sql-relational-m15	file
+azure-sql-relational-m17	azure-sql-relational	m17/22	5	4240	269351	azure-sql-relational-m16	file
+azure-sql-relational-m18	azure-sql-relational	m18/22	4	3835	217447	azure-sql-relational-m17	file
+azure-sql-relational-m19	azure-sql-relational	m19/22	6	4274	298949	azure-sql-relational-m18	file
+azure-sql-relational-m20	azure-sql-relational	m20/22	5	3709	259546	azure-sql-relational-m19	file
+azure-sql-relational-m21	azure-sql-relational	m21/22	5	3659	257469	azure-sql-relational-m20	file
+azure-sql-relational-m22	azure-sql-relational	m22/22	5	3527	234715	azure-sql-relational-m21	file
+azure-storage-account-m1	azure-storage-account	m1/13	16	4217	317958	azure-storage-account-42 (last hand-written guide unit, guides-units-v8)	file
+azure-storage-account-m2	azure-storage-account	m2/13	15	4059	285928	azure-storage-account-m1	file
+azure-storage-account-m3	azure-storage-account	m3/13	15	3839	318462	azure-storage-account-m2	file
+azure-storage-account-m4	azure-storage-account	m4/13	10	4048	320000	azure-storage-account-m3	file
+azure-storage-account-m5	azure-storage-account	m5/13	11	3821	297821	azure-storage-account-m4	file
+azure-storage-account-m6	azure-storage-account	m6/13	10	3151	224970	azure-storage-account-m5	file
+azure-storage-account-m7	azure-storage-account	m7/13	3	3914	252490	azure-storage-account-m6	file
+azure-storage-account-m8	azure-storage-account	m8/13	4	3818	210708	azure-storage-account-m7	file
+azure-storage-account-m9	azure-storage-account	m9/13	5	2728	320177	azure-storage-account-m8	file
+azure-storage-account-m10	azure-storage-account	m10/13	6	4210	318707	azure-storage-account-m9	file
+azure-storage-account-m11	azure-storage-account	m11/13	3	3360	201952	azure-storage-account-m10	file
+azure-storage-account-m12	azure-storage-account	m12/13	6	4125	318101	azure-storage-account-m11	file
+azure-storage-account-m13	azure-storage-account	m13/13	4	2807	168332	azure-storage-account-m12	file
+azure-storage-solutions-m1	azure-storage-solutions	m1/7	14	4074	272800	azure-storage-solutions-15 (last hand-written guide unit, guides-units-v8)	file
+azure-storage-solutions-m2	azure-storage-solutions	m2/7	12	4080	287194	azure-storage-solutions-m1	file
+azure-storage-solutions-m3	azure-storage-solutions	m3/7	13	4105	327301	azure-storage-solutions-m2	file
+azure-storage-solutions-m4	azure-storage-solutions	m4/7	4	3365	201157	azure-storage-solutions-m3	file
+azure-storage-solutions-m5	azure-storage-solutions	m5/7	4	4278	271978	azure-storage-solutions-m4	file
+azure-storage-solutions-m6	azure-storage-solutions	m6/7	3	3095	224517	azure-storage-solutions-m5	file
+azure-storage-solutions-m7	azure-storage-solutions	m7/7	6	4281	269024	azure-storage-solutions-m6	file
+azure-terraform-m1	azure-terraform	m1/54	37	4274	163902	azure-terraform-4 (last hand-written guide unit, guides-units-v8)	file
+azure-terraform-m2	azure-terraform	m2/54	42	4295	156035	azure-terraform-m1	file
+azure-terraform-m3	azure-terraform	m3/54	56	4342	166872	azure-terraform-m2	file
+azure-terraform-m4	azure-terraform	m4/54	52	4292	167151	azure-terraform-m3	file
+azure-terraform-m5	azure-terraform	m5/54	28	4215	157460	azure-terraform-m4	file
+azure-terraform-m6	azure-terraform	m6/54	45	4336	167421	azure-terraform-m5	held_for_secret_review (do not file)
+azure-terraform-m7	azure-terraform	m7/54	46	4325	186431	azure-terraform-m5	file
+azure-terraform-m8	azure-terraform	m8/54	50	4302	169509	azure-terraform-m7	file
+azure-terraform-m9	azure-terraform	m9/54	47	4205	166654	azure-terraform-m8	file
+azure-terraform-m10	azure-terraform	m10/54	12	3934	171970	azure-terraform-m9	file
+azure-terraform-m11	azure-terraform	m11/54	10	4267	221700	azure-terraform-m10	held_for_secret_review (do not file)
+azure-terraform-m12	azure-terraform	m12/54	91	4349	174721	azure-terraform-m10	held_for_secret_review (do not file)
+azure-terraform-m13	azure-terraform	m13/54	55	4297	180111	azure-terraform-m10	held_for_secret_review (do not file)
+azure-terraform-m14	azure-terraform	m14/54	34	4305	176170	azure-terraform-m10	held_for_secret_review (do not file)
+azure-terraform-m15	azure-terraform	m15/54	34	4181	177519	azure-terraform-m10	held_for_secret_review (do not file)
+azure-terraform-m16	azure-terraform	m16/54	27	4295	190493	azure-terraform-m10	file
+azure-terraform-m17	azure-terraform	m17/54	36	4263	181522	azure-terraform-m16	held_for_secret_review (do not file)
+azure-terraform-m18	azure-terraform	m18/54	27	4321	204950	azure-terraform-m16	held_for_secret_review (do not file)
+azure-terraform-m19	azure-terraform	m19/54	26	4316	200065	azure-terraform-m16	held_for_secret_review (do not file)
+azure-terraform-m20	azure-terraform	m20/54	22	4218	185420	azure-terraform-m16	file
+azure-terraform-m21	azure-terraform	m21/54	34	4285	191317	azure-terraform-m20	held_for_secret_review (do not file)
+azure-terraform-m22	azure-terraform	m22/54	27	4249	176692	azure-terraform-m20	held_for_secret_review (do not file)
+azure-terraform-m23	azure-terraform	m23/54	34	4263	195950	azure-terraform-m20	held_for_secret_review (do not file)
+azure-terraform-m24	azure-terraform	m24/54	33	4272	192357	azure-terraform-m20	file
+azure-terraform-m25	azure-terraform	m25/54	33	4256	171019	azure-terraform-m24	held_for_secret_review (do not file)
+azure-terraform-m26	azure-terraform	m26/54	31	4339	187400	azure-terraform-m24	file
+azure-terraform-m27	azure-terraform	m27/54	21	4285	186971	azure-terraform-m26	file
+azure-terraform-m28	azure-terraform	m28/54	19	4259	221902	azure-terraform-m27	held_for_secret_review (do not file)
+azure-terraform-m29	azure-terraform	m29/54	31	4305	187095	azure-terraform-m27	held_for_secret_review (do not file)
+azure-terraform-m30	azure-terraform	m30/54	20	4249	222302	azure-terraform-m27	held_for_secret_review (do not file)
+azure-terraform-m31	azure-terraform	m31/54	22	3562	171276	azure-terraform-m27	held_for_secret_review (do not file)
+azure-terraform-m32	azure-terraform	m32/54	9	4275	225694	azure-terraform-m27	blocked_by_held (do not file)
+azure-terraform-m33	azure-terraform	m33/54	35	4273	203185	azure-terraform-m27	file
+azure-terraform-m34	azure-terraform	m34/54	26	4274	191337	azure-terraform-m33	held_for_secret_review (do not file)
+azure-terraform-m35	azure-terraform	m35/54	22	4346	183488	azure-terraform-m33	held_for_secret_review (do not file)
+azure-terraform-m36	azure-terraform	m36/54	24	4287	191812	azure-terraform-m33	held_for_secret_review (do not file)
+azure-terraform-m37	azure-terraform	m37/54	28	4248	185426	azure-terraform-m33	held_for_secret_review (do not file)
+azure-terraform-m38	azure-terraform	m38/54	20	4252	193392	azure-terraform-m33	held_for_secret_review (do not file)
+azure-terraform-m39	azure-terraform	m39/54	34	4207	183405	azure-terraform-m33	held_for_secret_review (do not file)
+azure-terraform-m40	azure-terraform	m40/54	25	4193	207888	azure-terraform-m33	held_for_secret_review (do not file)
+azure-terraform-m41	azure-terraform	m41/54	32	4342	190840	azure-terraform-m33	held_for_secret_review (do not file)
+azure-terraform-m42	azure-terraform	m42/54	33	4298	190667	azure-terraform-m33	held_for_secret_review (do not file)
+azure-terraform-m43	azure-terraform	m43/54	33	4290	185494	azure-terraform-m33	held_for_secret_review (do not file)
+azure-terraform-m44	azure-terraform	m44/54	35	4289	192264	azure-terraform-m33	file
+azure-terraform-m45	azure-terraform	m45/54	31	4290	191774	azure-terraform-m44	held_for_secret_review (do not file)
+azure-terraform-m46	azure-terraform	m46/54	30	4260	192526	azure-terraform-m44	held_for_secret_review (do not file)
+azure-terraform-m47	azure-terraform	m47/54	32	4268	197851	azure-terraform-m44	file
+azure-terraform-m48	azure-terraform	m48/54	35	4305	196975	azure-terraform-m47	held_for_secret_review (do not file)
+azure-terraform-m49	azure-terraform	m49/54	31	4204	184416	azure-terraform-m47	held_for_secret_review (do not file)
+azure-terraform-m50	azure-terraform	m50/54	31	4271	195145	azure-terraform-m47	held_for_secret_review (do not file)
+azure-terraform-m51	azure-terraform	m51/54	21	4322	196044	azure-terraform-m47	held_for_secret_review (do not file)
+azure-terraform-m52	azure-terraform	m52/54	18	4318	196242	azure-terraform-m47	held_for_secret_review (do not file)
+azure-terraform-m53	azure-terraform	m53/54	8	4182	220396	azure-terraform-m47	held_for_secret_review (do not file)
+azure-terraform-m54	azure-terraform	m54/54	2	344	20847	azure-terraform-m47	file
+azure-virtual-machines-m1	azure-virtual-machines	m1/22	14	4087	254748	azure-virtual-machines-72 (last hand-written guide unit, guides-units-v8)	file
+azure-virtual-machines-m2	azure-virtual-machines	m2/22	11	3349	303675	azure-virtual-machines-m1	file
+azure-virtual-machines-m3	azure-virtual-machines	m3/22	10	3937	250781	azure-virtual-machines-m2	file
+azure-virtual-machines-m4	azure-virtual-machines	m4/22	13	3680	247446	azure-virtual-machines-m3	file
+azure-virtual-machines-m5	azure-virtual-machines	m5/22	14	4343	286984	azure-virtual-machines-m4	file
+azure-virtual-machines-m6	azure-virtual-machines	m6/22	13	3600	200325	azure-virtual-machines-m5	file
+azure-virtual-machines-m7	azure-virtual-machines	m7/22	14	4017	243050	azure-virtual-machines-m6	file
+azure-virtual-machines-m8	azure-virtual-machines	m8/22	8	3601	267524	azure-virtual-machines-m7	file
+azure-virtual-machines-m9	azure-virtual-machines	m9/22	5	4267	231787	azure-virtual-machines-m8	file
+azure-virtual-machines-m10	azure-virtual-machines	m10/22	3	3403	192969	azure-virtual-machines-m9	file
+azure-virtual-machines-m11	azure-virtual-machines	m11/22	3	3147	260731	azure-virtual-machines-m10	file
+azure-virtual-machines-m12	azure-virtual-machines	m12/22	3	2562	270391	azure-virtual-machines-m11	file
+azure-virtual-machines-m13	azure-virtual-machines	m13/22	4	3389	289764	azure-virtual-machines-m12	file
+azure-virtual-machines-m14	azure-virtual-machines	m14/22	5	4155	320779	azure-virtual-machines-m13	file
+azure-virtual-machines-m15	azure-virtual-machines	m15/22	7	3906	240249	azure-virtual-machines-m14	file
+azure-virtual-machines-m16	azure-virtual-machines	m16/22	3	4178	271173	azure-virtual-machines-m15	file
+azure-virtual-machines-m17	azure-virtual-machines	m17/22	3	3026	244432	azure-virtual-machines-m16	file
+azure-virtual-machines-m18	azure-virtual-machines	m18/22	3	3830	269284	azure-virtual-machines-m17	file
+azure-virtual-machines-m19	azure-virtual-machines	m19/22	3	2991	206360	azure-virtual-machines-m18	file
+azure-virtual-machines-m20	azure-virtual-machines	m20/22	4	3709	255599	azure-virtual-machines-m19	file
+azure-virtual-machines-m21	azure-virtual-machines	m21/22	7	4005	251150	azure-virtual-machines-m20	file
+azure-virtual-machines-m22	azure-virtual-machines	m22/22	5	2369	146892	azure-virtual-machines-m21	file

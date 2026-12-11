@@ -6,7 +6,7 @@ source: https://bigqueryreservation.googleapis.com/$discovery/rest?version=v1
 
 ## Signature / Usage
 
-Base URL: `https://bigqueryreservation.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the Discovery document of that version under Source in Notes.
+Base URL: `https://bigqueryreservation.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `bigqueryreservation.projects.locations.capacityCommitments.create`
 
@@ -320,7 +320,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The admin project and location of the capacity commitments (`projects/{project}/locations/{location}`, from the path pattern). E.g., `projects/myproject/locations/US`. (Corrected from the Discovery document; the original description is quoted in Notes.) |
 | `pageSize` | query | integer (int32) | no | The maximum number of items to return. |
-| `pageToken` | query | string | no | The next_page_token value returned from a previous List request, if any. |
+| `pageToken` | query | string | no | The next_page_token value returned from a previous List request, if any. In the REST JSON response the field is `nextPageToken` (`ListCapacityCommitmentsResponse`); pass its value as `pageToken`. |
 
 ### `bigqueryreservation.projects.locations.capacityCommitments.merge` parameters
 
@@ -372,7 +372,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The parent resource name containing project and location, e.g.: `projects/myproject/locations/US` |
 | `pageSize` | query | integer (int32) | no | The maximum number of items to return per page. |
-| `pageToken` | query | string | no | The next_page_token value returned from a previous List request, if any. |
+| `pageToken` | query | string | no | The next_page_token value returned from a previous List request, if any. In the REST JSON response the field is `nextPageToken` (`ListReservationGroupsResponse`); pass its value as `pageToken`. |
 
 ### `bigqueryreservation.projects.locations.reservationGroups.patch` parameters
 
@@ -407,7 +407,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The parent resource name e.g.: `projects/myproject/locations/US/reservations/team1-prod` Or: `projects/myproject/locations/US/reservations/-` |
 | `pageSize` | query | integer (int32) | no | The maximum number of items to return per page. |
-| `pageToken` | query | string | no | The next_page_token value returned from a previous List request, if any. |
+| `pageToken` | query | string | no | The next_page_token value returned from a previous List request, if any. In the REST JSON response the field is `nextPageToken` (`ListAssignmentsResponse`); pass its value as `pageToken`. |
 
 ### `bigqueryreservation.projects.locations.reservations.assignments.move` parameters
 
@@ -472,7 +472,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The parent resource name containing project and location, e.g.: `projects/myproject/locations/US` |
 | `pageSize` | query | integer (int32) | no | The maximum number of items to return per page. |
-| `pageToken` | query | string | no | The next_page_token value returned from a previous List request, if any. |
+| `pageToken` | query | string | no | The next_page_token value returned from a previous List request, if any. In the REST JSON response the field is `nextPageToken` (`ListReservationsResponse`); pass its value as `pageToken`. |
 
 ### `bigqueryreservation.projects.locations.reservations.patch` parameters
 
@@ -499,7 +499,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The resource name with location (project name could be the wildcard '-'), e.g.: `projects/-/locations/US`. |
 | `pageSize` | query | integer (int32) | no | The maximum number of items to return per page. |
-| `pageToken` | query | string | no | The next_page_token value returned from a previous List request, if any. |
+| `pageToken` | query | string | no | The next_page_token value returned from a previous List request, if any. In the REST JSON response the field is `nextPageToken` (`SearchAllAssignmentsResponse`); pass its value as `pageToken`. |
 | `query` | query | string | no | Please specify resource name as assignee in the query. Examples: \* `assignee=projects/myproject` \* `assignee=folders/123` \* `assignee=organizations/456` |
 
 ### `bigqueryreservation.projects.locations.searchAssignments` parameters
@@ -508,7 +508,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The resource name of the admin project(containing project and location), e.g.: `projects/myproject/locations/US`. |
 | `pageSize` | query | integer (int32) | no | The maximum number of items to return per page. |
-| `pageToken` | query | string | no | The next_page_token value returned from a previous List request, if any. |
+| `pageToken` | query | string | no | The next_page_token value returned from a previous List request, if any. In the REST JSON response the field is `nextPageToken` (`SearchAssignmentsResponse`); pass its value as `pageToken`. |
 | `query` | query | string | no | Please specify resource name as assignee in the query. Examples: \* `assignee=projects/myproject` \* `assignee=folders/123` \* `assignee=organizations/456` |
 
 ### `bigqueryreservation.projects.locations.updateBiReservation` parameters
@@ -526,9 +526,9 @@ Authorization: Bearer ACCESS_TOKEN
 
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `bigqueryreservation` (retrieved 2026-11-14). Resources on this page: projects.
+- Generated from the Discovery document(s) v1 of `bigqueryreservation` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/bigqueryreservation.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261102) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/bigqueryreservation.v1.json). Resources on this page: projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
-- Message schemas (the request and response types named above) are listed under `references/rest-schemas/bigqueryreservation/`; they are the `schemas` section of the Discovery documents in Source.
+- Message schemas (the request and response types named above) are listed under `references/rest-schemas/bigqueryreservation/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Deprecated methods (`deprecated: true` in Discovery): `bigqueryreservation.projects.locations.searchAssignments`. Avoid them in new code.
 - Corrected from the Discovery document: the description of `bigqueryreservation.projects.locations.capacityCommitments.list` is "Lists all the capacity commitments for the admin project.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
 - Path variables whose description starts with "Output only" are still required in the URL: they name the resource that the method acts on, so they are `yes` in the Required column: `name` in `bigqueryreservation.projects.locations.capacityCommitments.patch`, `name` in `bigqueryreservation.projects.locations.reservations.assignments.patch`. The Discovery document gives them the description of the resource field of the same name, and "Output only" applies to that field of the resource, not to the URL. In the parameter tables their description starts with "Required in the URL" in place of the leading "Output only".

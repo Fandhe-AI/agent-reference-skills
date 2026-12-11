@@ -1,0 +1,508 @@
+role	id	category	n_actions	n_not_actions	n_data_actions	n_not_data_actions	providers	note
+Azure AI Administrator	b78c5d69-af96-48a3-bf8d-a8b4d589de94	ai-machine-learning	39	0	0	0	Microsoft.Authorization,Microsoft.CognitiveServices,Microsoft.ContainerRegistry,Microsoft.DataFactory,Microsoft.DocumentDb,Microsoft.Features,Microsoft.Insights,Microsoft.KeyVault,Microsoft.MachineLearningServices,Microsoft.Network,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Search,Microsoft.Storage,Microsoft.Support	
+Azure AI Developer	64702f94-c441-49e6-a78b-ef80e0188fee	ai-machine-learning	7	10	4	0	Microsoft.Authorization,Microsoft.CognitiveServices,Microsoft.MachineLearningServices,Microsoft.Resources	
+Azure AI Enterprise Network Connection Approver	b556d68e-0be0-4f35-a333-ad7ee1ce17ea	ai-machine-learning	90	0	0	0	Microsoft.ApiManagement,Microsoft.Cache,Microsoft.CognitiveServices,Microsoft.ContainerRegistry,Microsoft.DBforMySQL,Microsoft.DBforPostgreSQL,Microsoft.DocumentDB,Microsoft.EventHub,Microsoft.Insights,Microsoft.KeyVault,Microsoft.MachineLearningServices,Microsoft.Network,Microsoft.Search,Microsoft.Sql,Microsoft.Storage	
+Azure AI Inference Deployment Operator	3afb7f49-54cb-416e-8c09-6dc049efa503	ai-machine-learning	3	0	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.Resources	
+AzureML Compute Operator	e503ece1-11d0-4e8e-8e2c-7a6c3bf38815	ai-machine-learning	2	0	0	0	Microsoft.MachineLearningServices	
+AzureML Data Scientist	f6c7c914-8db3-469d-8ca1-694a8f32e121	ai-machine-learning	4	10	0	0	Microsoft.MachineLearningServices	
+AzureML Metrics Writer (preview)	635dd51f-9968-44d3-b7fb-6d9a6bd613ae	ai-machine-learning	1	0	0	0	Microsoft.MachineLearningServices	
+AzureML Registry User	1823dd4f-9b8c-4ab6-ab4e-7397a3684615	ai-machine-learning	2	0	0	0	Microsoft.MachineLearningServices	
+Cognitive Services Contributor	25fbc0a9-bd7c-42a3-aa1a-3b75d497ee68	ai-machine-learning	18	4	0	0	Microsoft.Authorization,Microsoft.CognitiveServices,Microsoft.Features,Microsoft.Insights,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Support	
+Cognitive Services Custom Vision Contributor	c1ff6cc2-c111-46fe-8896-e0ef812ad9f3	ai-machine-learning	1	0	1	0	Microsoft.CognitiveServices	
+Cognitive Services Custom Vision Deployment	5c4089e1-6d96-4d2f-b296-c1bc7137275f	ai-machine-learning	1	0	7	1	Microsoft.CognitiveServices	
+Cognitive Services Custom Vision Labeler	88424f51-ebe7-446f-bc41-7fa16989e96c	ai-machine-learning	1	0	6	1	Microsoft.CognitiveServices	
+Cognitive Services Custom Vision Reader	93586559-c37d-4a6b-ba08-b9f0940c2d73	ai-machine-learning	1	0	2	1	Microsoft.CognitiveServices	
+Cognitive Services Custom Vision Trainer	0a5ae4ab-0d65-4eeb-be61-29fc9b54394b	ai-machine-learning	1	0	1	4	Microsoft.CognitiveServices	
+Cognitive Services Data Reader	b59867f0-fa02-499b-be73-45a86b5b3e1c	ai-machine-learning	0	0	1	0	Microsoft.CognitiveServices	
+Cognitive Services Face Recognizer	9894cab4-e18a-44aa-828b-cb588cd6f2d7	ai-machine-learning	0	0	12	0	Microsoft.CognitiveServices	
+Cognitive Services Immersive Reader User	b2de6794-95db-4659-8781-7e080d3f2b9d	ai-machine-learning	0	0	1	0	Microsoft.CognitiveServices	
+Cognitive Services Language Owner	f07febfe-79bc-46b1-8b37-790e26e6e498	ai-machine-learning	4	0	4	1	Microsoft.Authorization,Microsoft.CognitiveServices	
+Cognitive Services Language Reader	7628b7b8-a8b2-4cdc-b46f-e9b35248918e	ai-machine-learning	3	0	16	1	Microsoft.Authorization,Microsoft.CognitiveServices	
+Cognitive Services Language Writer	f2310ca1-dc64-4889-bb49-c8e0fa3d47a8	ai-machine-learning	3	0	4	7	Microsoft.Authorization,Microsoft.CognitiveServices	
+Cognitive Services LUIS Owner	f72c8140-2111-481c-87ff-72b910f6e3f8	ai-machine-learning	4	0	1	0	Microsoft.Authorization,Microsoft.CognitiveServices	
+Cognitive Services LUIS Reader	18e81cdc-4e98-4e29-a639-e7d10c5a6226	ai-machine-learning	3	0	2	0	Microsoft.Authorization,Microsoft.CognitiveServices	
+Cognitive Services LUIS Writer	6322a993-d5c9-4bed-b113-e49bbea25b27	ai-machine-learning	3	0	1	6	Microsoft.Authorization,Microsoft.CognitiveServices	
+Cognitive Services Metrics Advisor Administrator	cb43c632-a144-4ec5-977c-e80c4affc34a	ai-machine-learning	1	0	1	0	Microsoft.CognitiveServices	
+Cognitive Services Metrics Advisor User	3b20f47b-3825-43cb-8114-4bd2201156a8	ai-machine-learning	1	0	1	1	Microsoft.CognitiveServices	
+Cognitive Services OpenAI Contributor	a001fd3d-188f-4b5d-821b-7da978bf7442	ai-machine-learning	11	0	1	0	Microsoft.Authorization,Microsoft.CognitiveServices	
+Cognitive Services OpenAI User	5e0bd9bd-7b93-4f28-af87-19fc36ad61bd	ai-machine-learning	3	0	16	1	Microsoft.Authorization,Microsoft.CognitiveServices	
+Cognitive Services QnA Maker Editor	f4cc2bf9-21be-47a1-bdf1-5c5804381025	ai-machine-learning	3	0	39	0	Microsoft.Authorization,Microsoft.CognitiveServices	
+Cognitive Services QnA Maker Reader	466ccd10-b268-4a11-b098-b4849f024126	ai-machine-learning	3	0	18	0	Microsoft.Authorization,Microsoft.CognitiveServices	
+Cognitive Services Speech Contributor	0e75ca1e-0464-4b4d-8b93-68208a576181	ai-machine-learning	3	0	8	0	Microsoft.Authorization,Microsoft.CognitiveServices	
+Cognitive Services Speech User	f2dc8367-1007-4938-bd23-fe263f013447	ai-machine-learning	3	0	19	2	Microsoft.Authorization,Microsoft.CognitiveServices	
+Cognitive Services Usages Reader	bba48692-92b0-4667-a9ad-c31c7b334ac2	ai-machine-learning	1	0	0	0	Microsoft.CognitiveServices	
+Cognitive Services User	a97b65f3-24c7-4388-baec-2e87135dc908	ai-machine-learning	13	0	1	0	Microsoft.CognitiveServices,Microsoft.Insights,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Support	
+Foundry Account Owner	e47c6f54-e4a2-4754-9501-8e0985b135e1	ai-machine-learning	21	0	0	0	Microsoft.Authorization,Microsoft.CognitiveServices,Microsoft.Features,Microsoft.Insights,Microsoft.PolicyInsights,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Support	
+Foundry Agent Consumer	eed3b665-ab3a-47b6-8f48-c9382fb1dad6	ai-machine-learning	0	0	1	0	Microsoft.CognitiveServices	
+Foundry Owner	c883944f-8b7b-4483-af10-35834be79c4a	ai-machine-learning	21	0	1	0	Microsoft.AlertsManagement,Microsoft.Authorization,Microsoft.CognitiveServices,Microsoft.Insights,Microsoft.PolicyInsights,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Support	
+Foundry Project Manager	eadc314b-1a2d-4efa-be10-5d325db5065e	ai-machine-learning	10	0	1	0	Microsoft.Authorization,Microsoft.CognitiveServices,Microsoft.Insights,Microsoft.PolicyInsights,Microsoft.Resources	
+Foundry Project Runtime User	142bfaed-a13f-4c2d-bed2-6db62c4a1009	ai-machine-learning	0	0	3	0	Microsoft.CognitiveServices	
+Foundry User	53ca6127-db72-4b80-b1b0-d745d6d5456d	ai-machine-learning	15	0	1	0	Microsoft.Authorization,Microsoft.CognitiveServices,Microsoft.Insights,Microsoft.PolicyInsights,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Support	
+Healthcare Agent Admin	f1082fec-a70f-419f-9230-885d2550fb38	ai-machine-learning	0	0	19	0	Microsoft.HealthBot	
+Healthcare Agent Editor	af854a69-80ce-4ff7-8447-f1118a2e0ca8	ai-machine-learning	0	0	18	0	Microsoft.HealthBot	
+Healthcare Agent Reader	eb5a76d5-50e7-4c33-a449-070e7c9c4cf2	ai-machine-learning	0	0	17	0	Microsoft.HealthBot	
+Search Index Data Contributor	8ebe5a00-799e-43f5-93ac-243d3dce84a7	ai-machine-learning	0	0	2	0	Microsoft.Search	
+Search Index Data Reader	1407120a-92aa-4202-b7e9-c0e197c71c8f	ai-machine-learning	0	0	1	0	Microsoft.Search	
+Search Service Contributor	7ca78c08-252a-4471-8644-bb5ff32d4ba0	ai-machine-learning	7	0	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Search,Microsoft.Support	
+Azure Event Hubs Data Owner	f526a384-b230-433a-b45c-95f59c4a2dec	analytics	1	0	1	0	Microsoft.EventHub	
+Azure Event Hubs Data Receiver	a638d3c7-ab3a-418d-83e6-5f17a39d4fde	analytics	1	0	1	0	Microsoft.EventHub	
+Azure Event Hubs Data Sender	2b629674-e913-4c01-ae53-ef4638d8f975	analytics	1	0	1	0	Microsoft.EventHub	
+Data Factory Contributor	673868aa-7521-48a0-acc6-0f60742d39f5	analytics	9	0	0	0	Microsoft.Authorization,Microsoft.DataFactory,Microsoft.EventGrid,Microsoft.Insights,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Support	
+HDInsight Cluster Operator	61ed4efc-fab3-44fd-b111-e24485cc132a	analytics	9	0	0	0	Microsoft.Authorization,Microsoft.HDInsight,Microsoft.Insights,Microsoft.Resources,Microsoft.Support	
+HDInsight Domain Services Contributor	8d8d5a11-05d3-4bda-a417-a08778121c7c	analytics	3	0	0	0	Microsoft.AAD	
+HDInsight on AKS Cluster Admin	fd036e6b-1266-47a0-b0bb-a05d04831731	analytics	35	0	0	0	Microsoft.Authorization,Microsoft.HDInsight,Microsoft.Insights,Microsoft.ResourceHealth,Microsoft.Resources	
+HDInsight on AKS Cluster Pool Admin	7656b436-37d4-490a-a4ab-d39f838f0042	analytics	30	0	0	0	Microsoft.Authorization,Microsoft.HDInsight,Microsoft.Insights,Microsoft.ResourceHealth,Microsoft.Resources	
+Schema Registry Contributor	5dffeca3-4936-4216-b2bc-10343a5abb25	analytics	1	0	1	0	Microsoft.EventHub	
+Schema Registry Reader	2c56ea50-c6b3-40a6-83c0-9d98858bc7d2	analytics	1	0	1	0	Microsoft.EventHub	
+Stream Analytics Query Tester	1ec5b3c1-b17e-4e25-8312-2acb3c3c5abf	analytics	4	0	0	0	Microsoft.StreamAnalytics	
+Azure Arc VMware VM Contributor	b748a06d-6150-4f8a-aaa9-ce3940cd96cb	compute	56	0	0	0	Microsoft.Authorization,Microsoft.ConnectedVMwarevSphere,Microsoft.HybridCompute,Microsoft.Insights,Microsoft.ResourceHealth,Microsoft.Resources	
+Azure Batch Account Contributor	29fe4964-1e60-436b-bd3a-77fd4c178b3c	compute	5	0	1	0	Microsoft.Authorization,Microsoft.Batch,Microsoft.Insights,Microsoft.Resources	
+Azure Batch Account Reader	11076f67-66f6-4be0-8f6b-f0609fd05cc9	compute	2	0	1	0	Microsoft.Batch,Microsoft.Resources	
+Azure Batch Data Contributor	6aaa78f1-f7de-44ca-8722-c64a23943cae	compute	11	0	2	0	Microsoft.Authorization,Microsoft.Batch,Microsoft.Insights,Microsoft.Resources	
+Azure Batch Job Submitter	48e5e92e-a480-4e71-aa9c-2778f4c13781	compute	5	0	2	0	Microsoft.Batch,Microsoft.Insights,Microsoft.Resources	
+Classic Virtual Machine Contributor	d73bb868-a0df-4d4d-bd69-98a00b01fccb	compute	17	0	0	0	Microsoft.Authorization,Microsoft.ClassicCompute,Microsoft.ClassicNetwork,Microsoft.ClassicStorage,Microsoft.Insights,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Support	
+Compute Fleet Contributor	2bed379c-9fba-455b-99e4-6b911073bcf2	compute	6	0	0	0	Microsoft.Authorization,Microsoft.AzureFleet,Microsoft.Insights,Microsoft.ResourceHealth,Microsoft.Resources	
+Compute Gallery Artifacts Publisher	85a2d0d9-2eba-4c9c-b355-11c2cc0788ab	compute	11	1	0	0	Microsoft.Authorization,Microsoft.Compute,Microsoft.Insights,Microsoft.Resources	
+Compute Gallery Image Reader	cf7c76d2-98a3-4358-a134-615aa78bf44d	compute	2	0	0	0	Microsoft.Compute	
+Compute Gallery Sharing Admin	1ef6a3be-d0ac-425d-8c01-acb62866290b	compute	1	0	0	0	Microsoft.Compute	
+Compute Limit Operator	980cf6f7-edec-4fd1-8e9e-28f70b1d5258	compute	10	0	0	0	Microsoft.ComputeLimit,Microsoft.Insights,Microsoft.Resources	
+Data Operator for Managed Disks	959f8984-c045-4866-89c7-12bf9737be2e	compute	0	0	4	0	Microsoft.Compute	
+Desktop Virtualization Application Group Contributor	86240b0e-9422-4c43-887b-b61143f32ba8	compute	8	0	0	0	Microsoft.Authorization,Microsoft.DesktopVirtualization,Microsoft.Insights,Microsoft.Resources,Microsoft.Support	
+Desktop Virtualization Application Group Reader	aebf23d0-b568-4e86-b8f9-fe83a2c6ab55	compute	9	0	0	0	Microsoft.Authorization,Microsoft.DesktopVirtualization,Microsoft.Insights,Microsoft.Resources,Microsoft.Support	
+Desktop Virtualization Contributor	082f0a83-3be5-4ba1-904c-961cca79b387	compute	6	0	0	0	Microsoft.Authorization,Microsoft.DesktopVirtualization,Microsoft.Insights,Microsoft.Resources,Microsoft.Support	
+Desktop Virtualization Host Pool Contributor	e307426c-f9b6-4e81-87de-d99efb3c32bc	compute	6	0	0	0	Microsoft.Authorization,Microsoft.DesktopVirtualization,Microsoft.Insights,Microsoft.Resources,Microsoft.Support	
+Desktop Virtualization Host Pool Reader	ceadfde2-b300-400a-ab7b-6143895aa822	compute	7	0	0	0	Microsoft.Authorization,Microsoft.DesktopVirtualization,Microsoft.Insights,Microsoft.Resources,Microsoft.Support	
+Desktop Virtualization Power On Contributor	489581de-a3bd-480d-9518-53dea7416b33	compute	14	0	0	0	Microsoft.Authorization,Microsoft.AzureStackHCI,Microsoft.Compute,Microsoft.HybridCompute,Microsoft.Insights,Microsoft.Resources	
+Desktop Virtualization Power On Off Contributor	40c5ff49-9181-41f8-ae61-143b0e78555e	compute	37	0	0	0	Microsoft.Authorization,Microsoft.AzureStackHCI,Microsoft.Compute,Microsoft.ComputeSchedule,Microsoft.DesktopVirtualization,Microsoft.HybridCompute,Microsoft.Insights,Microsoft.Resources	
+Desktop Virtualization Reader	49a72310-ab8d-41df-bbb0-79b649203868	compute	6	0	0	0	Microsoft.Authorization,Microsoft.DesktopVirtualization,Microsoft.Insights,Microsoft.Resources,Microsoft.Support	
+Desktop Virtualization Session Host Operator	2ad6aaab-ead9-4eaa-8ac5-da422f562408	compute	7	0	0	0	Microsoft.Authorization,Microsoft.DesktopVirtualization,Microsoft.Insights,Microsoft.Resources,Microsoft.Support	
+Desktop Virtualization User	1d18fff3-a72a-46b5-b4a9-0b38a3cd7e63	compute	0	0	2	0	Microsoft.DesktopVirtualization	
+Desktop Virtualization User Session Operator	ea4bfff8-7fb4-485a-aadd-d4129a0ffaa6	compute	8	0	0	0	Microsoft.Authorization,Microsoft.DesktopVirtualization,Microsoft.Insights,Microsoft.Resources,Microsoft.Support	
+Desktop Virtualization Virtual Machine Contributor	a959dbd1-f747-45e3-8ba6-dd80f235f97c	compute	59	0	0	0	Microsoft.Authorization,Microsoft.Compute,Microsoft.DesktopVirtualization,Microsoft.Insights,Microsoft.KeyVault,Microsoft.Marketplace,Microsoft.Network,Microsoft.Resources,Microsoft.Storage	
+Desktop Virtualization Workspace Contributor	21efdde3-836f-432b-bf3d-3e8e734d4b2b	compute	7	0	0	0	Microsoft.Authorization,Microsoft.DesktopVirtualization,Microsoft.Insights,Microsoft.Resources,Microsoft.Support	
+Desktop Virtualization Workspace Reader	0fa44ee9-7a7d-466b-9bb2-2bf446b1204d	compute	7	0	0	0	Microsoft.Authorization,Microsoft.DesktopVirtualization,Microsoft.Insights,Microsoft.Resources,Microsoft.Support	
+Disk Backup Reader	3e5e47e6-65f7-47ef-90b5-e5dd4d455f24	compute	3	0	0	0	Microsoft.Authorization,Microsoft.Compute	
+Disk Pool Operator	60fc6e62-5479-42d4-8bf4-67625fcc2840	compute	6	0	0	0	Microsoft.Authorization,Microsoft.Compute,Microsoft.Insights,Microsoft.Resources	
+Disk Restore Operator	b50d9833-a0cb-478e-945f-707fcc997c13	compute	6	0	0	0	Microsoft.Authorization,Microsoft.Compute,Microsoft.Resources	
+Disk Snapshot Contributor	7efff54f-a5b4-42b5-a1c5-5411624893ce	compute	12	0	0	0	Microsoft.Authorization,Microsoft.Compute,Microsoft.Resources,Microsoft.Storage	
+Quantum Workspace Data Contributor	c1410b24-3e69-4857-8f86-4d0a2e603250	compute	6	0	2	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.Quantum,Microsoft.Resources	
+Virtual Machine Administrator Login	1c0163c0-47e6-4577-8991-ea5c82e286e4	compute	7	0	4	0	Microsoft.Compute,Microsoft.HybridCompute,Microsoft.HybridConnectivity,Microsoft.Network	
+Virtual Machine Contributor	9980e02c-c2be-4d73-94e8-173b1dc7cf3c	compute	45	0	0	0	Microsoft.Authorization,Microsoft.Compute,Microsoft.DevTestLab,Microsoft.Insights,Microsoft.Network,Microsoft.RecoveryServices,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.SerialConsole,Microsoft.SqlVirtualMachine,Microsoft.Storage,Microsoft.Support	
+Virtual Machine Data Access Administrator (preview)	66f75aeb-eabe-4b70-9f1e-c350c4c9ad04	compute	14	0	0	0	Microsoft.Authorization,Microsoft.Compute,Microsoft.HybridCompute,Microsoft.Management,Microsoft.Network,Microsoft.Resources,Microsoft.Support	
+Virtual Machine Local User Login	602da2ba-a5c2-41da-b01d-5360126ab525	compute	2	0	0	0	Microsoft.HybridCompute,Microsoft.HybridConnectivity	
+Virtual Machine User Login	fb879df8-f326-4884-b1cf-06f3ad86be52	compute	7	0	2	0	Microsoft.Compute,Microsoft.HybridCompute,Microsoft.HybridConnectivity,Microsoft.Network	
+VM Restore Operator	dfce8971-25e3-42e3-ba33-6055438e3080	compute	41	0	4	0	Microsoft.Authorization,Microsoft.Compute,Microsoft.Insights,Microsoft.Network,Microsoft.Resources,Microsoft.Storage	
+Windows 365 Network Interface Contributor	1f135831-5bbe-4924-9016-264044c00788	compute	15	0	0	0	Microsoft.Network,Microsoft.Resources	
+Windows 365 Network User	7eabc9a4-85f7-4f71-b8ab-75daaccc1033	compute	4	0	0	0	Microsoft.Network	
+Windows Admin Center Administrator Login	a6333a3e-0164-44c3-b281-7a577aff287f	compute	41	0	4	0	Microsoft.AzureStackHCI,Microsoft.Compute,Microsoft.ConnectedVMwarevSphere,Microsoft.HybridCompute,Microsoft.HybridConnectivity,Microsoft.Network	
+AcrDelete	c2f4ef07-c644-48eb-af81-4b1b4947fb11	containers	1	0	0	0	Microsoft.ContainerRegistry	
+AcrImageSigner	6cef56e8-d556-48e5-a04f-b8e64114680f	containers	1	0	1	0	Microsoft.ContainerRegistry	
+AcrPull	7f951dda-4ed3-4680-a7ca-43fe172d538d	containers	1	0	0	0	Microsoft.ContainerRegistry	
+AcrPush	8311e382-0749-4cb8-b61a-304f252e45ec	containers	2	0	0	0	Microsoft.ContainerRegistry	
+AcrQuarantineReader	cdda3590-29a3-44f6-95f2-9f980659eb04	containers	1	0	1	0	Microsoft.ContainerRegistry	
+AcrQuarantineWriter	c8d4ff99-41c3-41a8-9f60-21dfdad59608	containers	2	0	2	0	Microsoft.ContainerRegistry	
+Azure Arc Enabled Kubernetes Cluster User Role	00493d72-78f6-4148-b6c5-d3ce8e4799dd	containers	9	0	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.Kubernetes,Microsoft.Resources,Microsoft.Support	
+Azure Arc Kubernetes Admin	dffb1e0c-446f-4dde-a09f-99eb5cc68b96	containers	7	0	33	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.Kubernetes,Microsoft.Resources,Microsoft.Support	
+Azure Arc Kubernetes Cluster Admin	8393591c-06b9-48a2-a542-1bd6b377f6a2	containers	7	0	1	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.Kubernetes,Microsoft.Resources,Microsoft.Support	
+Azure Arc Kubernetes Reader	06927065-6e3c-475e-b565-1dd2c3a93b60	containers	6	0	29	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.Kubernetes,Microsoft.Resources,Microsoft.Support	
+Azure Arc Kubernetes Viewer	63f0a09d-1495-4db4-a681-037d84835eb4	containers	7	0	29	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.Kubernetes,Microsoft.Resources,Microsoft.Support	
+Azure Arc Kubernetes Writer	5b999177-9696-4545-85c7-50de3797e5a1	containers	7	0	30	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.Kubernetes,Microsoft.Resources,Microsoft.Support	
+Azure Container Instances Contributor Role	5d977122-f97e-4b4d-a52f-6b43003ddb4d	containers	5	0	0	0	Microsoft.Authorization,Microsoft.ContainerInstance,Microsoft.Insights,Microsoft.Resources	
+Azure Container Storage Contributor	95dd08a6-00bd-4661-84bf-f6726f83a4d0	containers	10	0	0	0	Microsoft.Authorization,Microsoft.KubernetesConfiguration,Microsoft.Management,Microsoft.Resources,Microsoft.Support	
+Azure Container Storage Operator	08d4c71a-cc63-4ce4-a9c8-5dd251b4d619	containers	18	0	0	0	Microsoft.Compute,Microsoft.ElasticSan,Microsoft.Network,Microsoft.Resources	
+Azure Container Storage Owner	95de85bd-744d-4664-9dde-11430bc34793	containers	15	0	0	0	Microsoft.Authorization,Microsoft.ElasticSan,Microsoft.KubernetesConfiguration,Microsoft.Management,Microsoft.Resources,Microsoft.Support	
+Azure Kubernetes Fleet Manager Contributor Role	63bb64ad-9799-4770-b5c3-24ed299a07bf	containers	3	0	0	0	Microsoft.ContainerService,Microsoft.Resources	
+Azure Kubernetes Fleet Manager Hub Agent Role	de2b316d-7a2c-4143-b4cd-c148f6a355a1	containers	7	0	0	0	Microsoft.Network	
+Azure Kubernetes Fleet Manager Hub Cluster User Role	850c5848-fc51-4a9a-8823-f220370626e3	containers	2	0	0	0	Microsoft.ContainerService	
+Azure Kubernetes Fleet Manager RBAC Admin	434fb43a-c01c-447e-9f67-c3ad923cfaba	containers	6	0	34	0	Microsoft.Authorization,Microsoft.ContainerService,Microsoft.Resources	
+Azure Kubernetes Fleet Manager RBAC Admin for Member Clusters	d1f699ed-700a-4c77-a22f-29890ac7b115	containers	4	0	1	4	Microsoft.Authorization,Microsoft.ContainerService,Microsoft.Resources	
+Azure Kubernetes Fleet Manager RBAC Cluster Admin	18ab4d3d-a1bf-4477-8ad9-8359bc988f69	containers	6	0	1	1	Microsoft.Authorization,Microsoft.ContainerService,Microsoft.Resources	
+Azure Kubernetes Fleet Manager RBAC Cluster Admin for Member Clusters	79a36d98-eb96-4a76-ae1d-481dc98d2c23	containers	4	0	1	0	Microsoft.Authorization,Microsoft.ContainerService,Microsoft.Resources	
+Azure Kubernetes Fleet Manager RBAC Reader	30b27cfc-9c84-438e-b0ce-70e35255df80	containers	6	0	30	0	Microsoft.Authorization,Microsoft.ContainerService,Microsoft.Resources	
+Azure Kubernetes Fleet Manager RBAC Reader for Member Clusters	463ad26c-fcce-4469-9c7f-5653d8acbab5	containers	4	0	31	0	Microsoft.Authorization,Microsoft.ContainerService,Microsoft.Resources	
+Azure Kubernetes Fleet Manager RBAC Writer	5af6afb3-c06c-4fa4-8848-71a8aee05683	containers	6	0	51	0	Microsoft.Authorization,Microsoft.ContainerService,Microsoft.Resources	
+Azure Kubernetes Fleet Manager RBAC Writer for Member Clusters	50346970-0998-40f2-b47d-f3b8809840f8	containers	4	0	35	0	Microsoft.Authorization,Microsoft.ContainerService,Microsoft.Resources	
+Azure Kubernetes Service Arc Cluster Admin Role	b29efa5f-7782-4dc3-9537-4d5bc70a5e9f	containers	3	0	0	0	Microsoft.HybridContainerService,Microsoft.Kubernetes	
+Azure Kubernetes Service Arc Cluster User Role	233ca253-b031-42ff-9fba-87ef12d6b55f	containers	3	0	0	0	Microsoft.HybridContainerService,Microsoft.Kubernetes	
+Azure Kubernetes Service Arc Contributor Role	5d3f1697-4507-4d08-bb4a-477695db5f82	containers	37	0	0	0	Microsoft.AzureStackHCI,Microsoft.ExtendedLocation,Microsoft.HybridContainerService,Microsoft.Kubernetes,Microsoft.Resources	
+Azure Kubernetes Service Cluster Admin Role	0ab0b1a8-8aac-4efd-b8c2-3ee1fb270be8	containers	4	0	0	0	Microsoft.ContainerService	
+Azure Kubernetes Service Cluster Monitoring User	1afdec4b-e479-420e-99e7-f82237c7c5e6	containers	2	0	0	0	Microsoft.ContainerService	
+Azure Kubernetes Service Cluster User Role	4abbcc35-e782-43d8-92c5-2d3f1bd2253f	containers	2	0	0	0	Microsoft.ContainerService	
+Azure Kubernetes Service Contributor Role	ed7f3fbd-7b88-4dd4-9017-9adb7ce333f8	containers	9	0	0	0	Microsoft.Authorization,Microsoft.ContainerService,Microsoft.Insights,Microsoft.Resources	
+Azure Kubernetes Service Namespace Contributor	289d8817-ee69-43f1-a0af-43a45505b488	containers	5	0	0	0	Microsoft.Authorization,Microsoft.ContainerService,Microsoft.Insights,Microsoft.Resources	
+Azure Kubernetes Service Namespace User	c9f76ca8-b262-4b10-8ed2-09cf0948aa35	containers	2	0	0	0	Microsoft.ContainerService	
+Azure Kubernetes Service RBAC Admin	3498e952-d568-435e-9b2c-8d77e338d7f7	containers	5	0	1	4	Microsoft.Authorization,Microsoft.ContainerService,Microsoft.Resources	
+Azure Kubernetes Service RBAC Cluster Admin	b1ff04bb-8a4e-4dc4-8eb5-8693973ce19b	containers	5	0	1	0	Microsoft.Authorization,Microsoft.ContainerService,Microsoft.Resources	
+Azure Kubernetes Service RBAC Reader	7f6c6a51-bcf8-42ba-9220-52d62157d7db	containers	4	0	31	0	Microsoft.Authorization,Microsoft.ContainerService,Microsoft.Resources	
+Azure Kubernetes Service RBAC Writer	a7ffa36f-339b-4b5c-8bdf-e2c188b2c0eb	containers	4	0	35	0	Microsoft.Authorization,Microsoft.ContainerService,Microsoft.Resources	
+Azure Red Hat OpenShift Cloud Controller Manager	a1f96423-95ce-4224-ab27-4e3dc72facd4	containers	29	0	0	0	Microsoft.Compute,Microsoft.Network	
+Azure Red Hat OpenShift Cluster Ingress Operator	0336e1d3-7a87-462b-b6db-342b63f7802c	containers	6	0	0	0	Microsoft.Network	
+Azure Red Hat OpenShift Disk Storage Operator	5b7237c5-45e1-49d6-bc18-a1f62f400748	containers	16	0	0	0	Microsoft.Compute,Microsoft.Resources	
+Azure Red Hat OpenShift Federated Credential	ef318e2a-8334-4a05-9e4a-295a196c6a6e	containers	4	0	0	0	Microsoft.ManagedIdentity	
+Azure Red Hat OpenShift File Storage Operator	0d7aedc0-15fd-4a67-a412-efad370c947e	containers	30	0	0	0	Microsoft.Network,Microsoft.Storage	
+Azure Red Hat OpenShift Image Registry Operator	8b32b316-c2f5-4ddf-b05b-83dacd2d08b5	containers	25	0	5	0	Microsoft.Network,Microsoft.Resources,Microsoft.Storage	
+Azure Red Hat OpenShift Machine API Operator	0358943c-7e01-48ba-8889-02cc51d78637	containers	35	0	0	0	Microsoft.Compute,Microsoft.ManagedIdentity,Microsoft.Network,Microsoft.Resources	
+Azure Red Hat OpenShift Network Operator	be7a6435-15ae-4171-8f30-4a343eff9e8f	containers	7	0	0	0	Microsoft.Compute,Microsoft.Network	
+Azure Red Hat OpenShift Service Operator	4436bae4-7702-4c84-919b-c4069ff25ee2	containers	10	0	0	0	Microsoft.Network,Microsoft.Storage	
+Connected Cluster Managed Identity CheckAccess Reader	65a14201-8f6c-4c28-bec4-12619c5a9aaa	containers	1	0	0	0	Microsoft.Authorization	
+Container Apps ConnectedEnvironments Contributor	6f4fe6fc-f04f-4d97-8528-8bc18c848dca	containers	9	0	0	0	Microsoft.App,Microsoft.Authorization,Microsoft.Insights,Microsoft.Resources	
+Container Apps ConnectedEnvironments Reader	d5adeb5b-107f-4aca-99ea-4e3f4fc008d5	containers	6	0	0	0	Microsoft.App,Microsoft.Authorization,Microsoft.Insights,Microsoft.Resources	
+Container Apps Contributor	358470bc-b998-42bd-ab17-a7e34c199c0f	containers	14	0	0	0	Microsoft.App,Microsoft.Authorization,Microsoft.Insights	
+Container Apps Jobs Contributor	4e3d2b60-56ae-4dc6-a233-09c8e5a82e68	containers	16	0	0	0	Microsoft.App,Microsoft.Authorization,Microsoft.Insights,Microsoft.Resources,Microsoft.app,microsoft.app	
+Container Apps Jobs Operator	b9a307c4-5aa3-4b52-ba60-2b17c136cd7b	containers	13	0	2	0	Microsoft.App,Microsoft.Authorization,Microsoft.Insights,Microsoft.app,microsoft.app	
+Container Apps Jobs Reader	edd66693-d32a-450b-997d-0158c03976b0	containers	3	0	0	0	Microsoft.App,microsoft.app	
+Container Apps ManagedEnvironments Contributor	57cc5028-e6a7-4284-868d-0611c5923f8d	containers	7	0	0	0	Microsoft.App,Microsoft.Authorization,Microsoft.Insights,Microsoft.Resources	
+Container Apps ManagedEnvironments Reader	1b32c00b-7eff-4c22-93e6-93d11d72d2d8	containers	3	0	0	0	Microsoft.App,Microsoft.Authorization,Microsoft.Insights	
+Container Apps Operator	f3bd1b5c-91fa-40e7-afe7-0c11d331232c	containers	12	0	3	0	Microsoft.App,Microsoft.Authorization,Microsoft.Insights	
+Container Apps SessionPools Contributor	f7669afb-68b2-44b4-9c5f-6d2a47fddda0	containers	15	2	0	0	Microsoft.App,Microsoft.Authorization,Microsoft.Insights,Microsoft.Resources,microsoft.App	
+Container Apps SessionPools Reader	af61e8fc-2633-4b95-bed3-421ad6826515	containers	3	0	0	0	Microsoft.App,Microsoft.Authorization,Microsoft.Insights	
+Container Registry Cache Rule Administrator	df87f177-bb12-4db1-9793-a413691eff94	containers	4	0	0	0	Microsoft.ContainerRegistry	
+Container Registry Cache Rule Reader	c357b964-0002-4b64-a50d-7a28f02edc52	containers	1	0	0	0	Microsoft.ContainerRegistry	
+Container Registry Configuration Reader and Data Access Configuration Reader	69b07be0-09bf-439a-b9a6-e73de851bd59	containers	33	0	0	0	Microsoft.ContainerRegistry,Microsoft.Insights,Microsoft.Network,Microsoft.Resources	
+Container Registry Contributor and Data Access Configuration Administrator	3bc748fc-213d-45c1-8d91-9da5725539b9	containers	58	0	0	0	Microsoft.Authorization,Microsoft.ContainerRegistry,Microsoft.Insights,Microsoft.Network,Microsoft.Resources,Microsoft.Support	
+Container Registry Credential Set Administrator	f094fb07-0703-4400-ad6a-e16dd8000e14	containers	4	0	0	0	Microsoft.ContainerRegistry	
+Container Registry Credential Set Reader	29093635-9924-4f2c-913b-650a12949526	containers	1	0	0	0	Microsoft.ContainerRegistry	
+Container Registry Data Importer and Data Reader	577a9874-89fd-4f24-9dbd-b5034d0ad23a	containers	3	0	3	0	Microsoft.ContainerRegistry	
+Container Registry Repository Catalog Lister	bfdb9389-c9a5-478a-bb2f-ba9ca092c3c7	containers	0	0	1	0	Microsoft.ContainerRegistry	
+Container Registry Repository Contributor	2efddaa5-3f1f-4df3-97df-af3f13818f4c	containers	0	0	6	0	Microsoft.ContainerRegistry	
+Container Registry Repository Reader	b93aa761-3e63-49ed-ac28-beffa264f7ac	containers	0	0	2	0	Microsoft.ContainerRegistry	
+Container Registry Repository Writer	2a1e307c-b015-4ebd-883e-5b7698a07328	containers	0	0	4	0	Microsoft.ContainerRegistry	
+Container Registry Tasks Contributor	fb382eab-e894-4461-af04-94435c366c3f	containers	24	0	0	0	Microsoft.ContainerRegistry,Microsoft.Resources	
+Container Registry Transfer Pipeline Contributor	bf94e731-3a51-4a7c-8c54-a1ab9971dfc1	containers	10	0	0	0	Microsoft.ContainerRegistry	
+Defender Kubernetes API Access	d5a2ae44-610b-4500-93be-660a0c5f5ca6	containers	11	0	0	0	Microsoft.Authorization,Microsoft.ContainerService,Microsoft.Features,Microsoft.Security	
+Kubernetes Cluster - Azure Arc Onboarding	34e09817-6cbe-4d01-b1a2-e0eac5743d41	containers	13	0	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.Kubernetes,Microsoft.KubernetesConfiguration,Microsoft.Resources,Microsoft.Support	
+Kubernetes Extension Contributor	85cb6faf-e071-4c9b-8136-154b5a04f717	containers	9	0	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.KubernetesConfiguration,Microsoft.Resources	
+Service Fabric Cluster Contributor	b6efc156-f0da-4e90-a50a-8c000140b017	containers	10	0	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.Resources,Microsoft.ServiceFabric	
+Service Fabric Managed Cluster Contributor	83f80186-3729-438c-ad2d-39e94d718838	containers	10	0	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.Resources,Microsoft.ServiceFabric	
+Azure Connected SQL Server Onboarding	e8113dce-c529-4d33-91fa-e9b972617508	databases	2	0	0	0	Microsoft.AzureArcData	
+Azure Managed Redis Contributor	3015e5ed-6856-4ab3-b2f0-b8492aa30ca6	databases	9	0	0	0	Microsoft.Authorization,Microsoft.Cache,Microsoft.Insights,Microsoft.ResourceHealth,Microsoft.Resources	
+Azure Managed Redis Reader	f287ba2f-f923-4464-a5bd-721c3951d32d	databases	9	0	0	0	Microsoft.Authorization,Microsoft.Cache,Microsoft.Insights,Microsoft.ResourceHealth,Microsoft.Resources	
+Cosmos DB Account Reader Role	fbdf93bf-df7d-467e-a4d2-9458aa1360c8	databases	7	0	0	0	Microsoft.Authorization,Microsoft.DocumentDB,Microsoft.Insights,Microsoft.Resources,Microsoft.Support	
+Cosmos DB Operator	230815da-be43-4aae-9cb4-875f7bd000aa	databases	8	30	0	0	Microsoft.Authorization,Microsoft.DocumentDb,Microsoft.Insights,Microsoft.Network,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Support	
+CosmosBackupOperator	db7b14f2-5adf-42da-9f96-f2ee17bab5cb	databases	2	0	0	0	Microsoft.DocumentDB	
+CosmosRestoreOperator	5432c526-bc82-444a-b7ba-57c5b0b5b34f	databases	3	0	0	0	Microsoft.DocumentDB	
+DocumentDB Account Contributor	5bd9cd88-fe45-4216-938b-f97437e15450	databases	8	0	0	0	Microsoft.Authorization,Microsoft.DocumentDb,Microsoft.Insights,Microsoft.Network,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Support	
+PostgreSQL Flexible Server Long Term Retention Backup Role	c088a766-074b-43ba-90d4-1fb21feae531	databases	14	0	0	0	Microsoft.DBforPostgreSQL,Microsoft.Resources	
+Redis Cache Contributor	e0f68234-74aa-48ed-b826-c38b57376e17	databases	8	0	0	0	Microsoft.Authorization,Microsoft.Cache,Microsoft.Insights,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Support	
+Semantic Reranker User	6c74a7c5-4a87-40f9-bb03-61e49aecbc78	databases	1	2	1	0	Microsoft.InferenceService	
+SQL DB Contributor	9b7fa17d-e63e-47b0-bb0a-15c516ac86ec	databases	11	24	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Sql,Microsoft.Support	
+SQL Managed Instance Contributor	4939a1f6-9ae0-4e48-a1e0-f2cbe897382d	databases	15	2	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.Network,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Sql,Microsoft.Support	
+SQL Security Manager	056cd41c-7e88-42e1-933e-88ba6a50c9c3	databases	73	0	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.Network,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Security,Microsoft.Sql,Microsoft.Support	
+SQL Server Contributor	6d8ee4ec-f05a-4a1d-8b00-a9b17e38b437	databases	10	30	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Sql,Microsoft.Support	
+Chaos Studio Experiment Contributor	7c2e40b7-25eb-482a-82cb-78ba06cb46d5	devops	5	0	0	0	Microsoft.Authorization,Microsoft.Chaos,Microsoft.Insights,Microsoft.Resources	
+Chaos Studio Operator	1a40e87e-6645-48e0-b27a-0b115d849a20	devops	10	0	0	0	Microsoft.Authorization,Microsoft.Chaos,Microsoft.Insights,Microsoft.Resources	
+Chaos Studio Reader	29e2da8a-229c-4157-8ae8-cc72fc506b74	devops	6	0	0	0	Microsoft.Authorization,Microsoft.Chaos,Microsoft.Insights,Microsoft.Resources	
+Chaos Studio Target Contributor	59a618e3-3c9a-406e-9f03-1a20dd1c55f1	devops	12	0	0	0	Microsoft.Authorization,Microsoft.Chaos,Microsoft.Insights,Microsoft.Resources	
+Deployment Environments Reader	eb960402-bf75-4cc3-8d68-35b34f960f72	devops	4	2	3	0	Microsoft.Authorization,Microsoft.DevCenter,Microsoft.Resources	
+Deployment Environments User	18e40d4e-8d2e-438d-97e1-9528336e149c	devops	4	2	5	0	Microsoft.Authorization,Microsoft.DevCenter,Microsoft.Resources	
+DevCenter Dev Box User	45d50f46-0b78-4001-a660-4198cbe8cd05	devops	4	0	11	0	Microsoft.Authorization,Microsoft.DevCenter,Microsoft.Resources	
+DevCenter Owner	4c6569b6-f23e-4295-9b90-bd4cc4ff3292	devops	6	0	0	0	Microsoft.Authorization,Microsoft.DevCenter,Microsoft.Resources	
+DevCenter Project Admin	331c37c6-af14-46d9-b9f4-e1909e1b95a0	devops	4	2	27	0	Microsoft.Authorization,Microsoft.DevCenter,Microsoft.Resources	
+DevOps Infrastructure Contributor	76153a9e-0edb-49bc-8e01-93c47e6b5180	devops	10	0	0	0	Microsoft.Authorization,Microsoft.DevOpsInfrastructure,Microsoft.Insights,Microsoft.Resources	
+DevTest Labs User	76283e04-6283-4c54-8f91-bcf1374a3c64	devops	32	1	0	0	Microsoft.Authorization,Microsoft.Compute,Microsoft.DevTestLab,Microsoft.Network,Microsoft.Resources,Microsoft.Storage	
+Lab Assistant	ce40b423-cede-4313-a93f-9b28290b72e1	devops	17	0	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.LabServices,Microsoft.Resources	
+Lab Contributor	5daaa2af-1fe8-407c-9122-bba179798270	devops	27	0	1	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.LabServices,Microsoft.Resources	
+Lab Creator	b97fb8bc-a8b2-4522-a38b-dd33c7e65ead	devops	18	0	1	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.LabServices,Microsoft.Resources,Microsoft.Support	
+Lab Operator	a36e6959-b6be-4b12-8e9f-ef4b474d304d	devops	24	0	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.LabServices,Microsoft.Resources	
+Lab Services Contributor	f69b8690-cc87-41d6-b77a-a4bc3c0a966f	devops	5	0	1	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.LabServices,Microsoft.Resources	
+Lab Services Reader	2a5c394f-5eb7-4d4f-9c8e-e8eae39faebc	devops	4	0	0	0	Microsoft.Authorization,Microsoft.LabServices,Microsoft.Resources	
+Load Test Contributor	749a398d-560b-491b-bb21-08924219302e	devops	5	2	3	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.LoadTestService,Microsoft.Resources	
+Load Test Owner	45bb0b16-2f0c-4e78-afaa-a07599b003f6	devops	5	2	1	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.LoadTestService,Microsoft.Resources	
+Load Test Reader	3ae3fb29-0000-4ccd-bf80-542e7b26e081	devops	4	2	3	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.LoadTestService,Microsoft.Resources	
+Playwright Workspace Contributor	78cf819f-0969-4ebe-8759-015c6efcd5bf	devops	7	0	0	0	Microsoft.Authorization,Microsoft.Loadtestservice,Microsoft.Resources	
+Playwright Workspace Owner	45265627-32f7-4da4-9ab0-b1cb0e9ec70b	devops	5	0	0	0	Microsoft.Authorization,Microsoft.Loadtestservice,Microsoft.Resources	
+Playwright Workspace Reader	19d36063-d00b-4ea5-a1ac-a7c4926a0b78	devops	4	0	0	0	Microsoft.Authorization,Microsoft.Loadtestservice,Microsoft.Resources	
+Reader	acdd72a7-3385-48ef-bd42-f606fba81ae7	general	1	0	0	0	*	
+Arc Gateway Manager	f6e92014-8af2-414d-9948-9b1abf559285	hybrid-multicloud	9	0	0	0	Microsoft.Authorization,Microsoft.HybridCompute,Microsoft.Insights,Microsoft.Resources	
+Azure Arc ScVmm Administrator role	a92dfd61-77f9-4aec-a531-19858b406c87	hybrid-multicloud	57	0	0	0	Microsoft.Authorization,Microsoft.ExtendedLocation,Microsoft.HybridCompute,Microsoft.Insights,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.ScVmm	
+Azure Arc ScVmm Private Cloud User	c0781e91-8102-4553-8951-97c6d4243cda	hybrid-multicloud	34	0	0	0	Microsoft.Authorization,Microsoft.ExtendedLocation,Microsoft.Insights,Microsoft.ResourceHealth,Microsoft.Resources,microsoft.scvmm	
+Azure Arc ScVmm Private Clouds Onboarding	6aac74c4-6311-40d2-bbdd-7d01e7c6e3a9	hybrid-multicloud	30	0	0	0	Microsoft.Authorization,Microsoft.ExtendedLocation,Microsoft.Insights,Microsoft.ResourceHealth,Microsoft.Resources,microsoft.scvmm	
+Azure Arc ScVmm VM Contributor	e582369a-e17b-42a5-b10c-874c387c530b	hybrid-multicloud	58	0	0	0	Microsoft.Authorization,Microsoft.ExtendedLocation,Microsoft.HybridCompute,Microsoft.Insights,Microsoft.ResourceHealth,Microsoft.Resources,microsoft.scvmm	
+Azure Resource Bridge Deployment Role	7b1f81f9-4196-4058-8aae-762e593270df	hybrid-multicloud	36	0	0	0	Microsoft.Authorization,Microsoft.AzureStackHCI,Microsoft.ExtendedLocation,Microsoft.GuestConfiguration,Microsoft.HybridConnectivity,Microsoft.HybridContainerService,Microsoft.Kubernetes,Microsoft.KubernetesConfiguration,Microsoft.ResourceConnector,Microsoft.Resources	
+Azure Stack HCI Administrator	bda0d508-adf1-4af0-9c28-88919fc3ae06	hybrid-multicloud	103	0	0	0	Microsoft.Authorization,Microsoft.AzureStackHCI,Microsoft.EdgeMarketplace,Microsoft.ExtendedLocation,Microsoft.GuestConfiguration,Microsoft.HybridCompute,Microsoft.HybridConnectivity,Microsoft.HybridContainerService,Microsoft.Insights,Microsoft.Kubernetes,Microsoft.KubernetesConfiguration,Microsoft.Management,Microsoft.ResourceConnector,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Support	
+Azure Stack HCI Connected InfraVMs	c99c945f-8bd1-4fb1-a903-01460aae6068	hybrid-multicloud	7	0	0	0	Microsoft.HybridCompute	
+Azure Stack HCI Device Management Role	865ae368-6a45-4bd1-8fbf-0d5151f56fc1	hybrid-multicloud	38	0	0	0	Microsoft.Authorization,Microsoft.AzureStackHCI,Microsoft.ExtendedLocation,Microsoft.GuestConfiguration,Microsoft.HybridContainerService,Microsoft.KubernetesConfiguration,Microsoft.ResourceConnector,Microsoft.Resources	
+Azure Stack HCI VM Contributor	874d1c73-6003-4e60-a13a-cb31ea190a85	hybrid-multicloud	75	0	0	0	Microsoft.Authorization,Microsoft.AzureStackHCI,Microsoft.ExtendedLocation,Microsoft.HybridCompute,Microsoft.Insights,Microsoft.KubernetesConfiguration,Microsoft.ResourceHealth,Microsoft.Resources	
+Azure Stack HCI VM Reader	4b3fe76c-f777-4d24-a2d7-b027b0f7b273	hybrid-multicloud	42	0	0	0	Microsoft.Authorization,Microsoft.AzureStackHCI,Microsoft.HybridCompute,Microsoft.Insights,Microsoft.ResourceHealth,Microsoft.Resources	
+Azure Stack Registration Owner	6f12a6df-dd06-4f3e-bcb1-ce8be600526a	hybrid-multicloud	4	0	0	0	Microsoft.AzureStack	
+Hybrid Server Resource Administrator	48b40c6e-82e0-4eb3-90d5-19e40f49b624	hybrid-multicloud	2	0	0	0	Microsoft.HybridCompute	
+Domain Services Contributor	eeaeda52-9324-47f6-8069-5d5bade478b2	identity	69	0	0	0	Microsoft.AAD,Microsoft.Authorization,Microsoft.Insights,Microsoft.Network,Microsoft.Resources	
+Domain Services Reader	361898ef-9ed1-48c2-849c-a832951106bb	identity	28	0	0	0	Microsoft.AAD,Microsoft.Authorization,Microsoft.Insights,Microsoft.Network,Microsoft.Resources	
+Managed Identity Contributor	e40ec5ca-96e0-45a2-b4ff-59039f2c2b59	identity	12	0	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.ManagedIdentity,Microsoft.Resources,Microsoft.Support	
+Managed Identity Operator	f1a07417-d97a-45cb-824c-7a7467783830	identity	7	0	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.ManagedIdentity,Microsoft.Resources,Microsoft.Support	
+API Management Developer Portal Content Editor	c031e6a8-4391-4de0-8d69-4706a7ed3729	integration	8	0	0	0	Microsoft.ApiManagement	
+API Management Service Contributor	312a565d-c81f-4fd8-895a-4e21e48d571c	integration	7	0	0	0	Microsoft.ApiManagement,Microsoft.Authorization,Microsoft.Insights,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Support	
+API Management Service Operator Role	e022efe7-f5ba-4159-bbe4-b44f577e9b61	integration	15	1	0	0	Microsoft.ApiManagement,Microsoft.Authorization,Microsoft.Insights,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Support	
+API Management Service Reader Role	71522526-b88f-4d52-b57f-d31fc3546d0d	integration	8	1	0	0	Microsoft.ApiManagement,Microsoft.Authorization,Microsoft.Insights,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Support	
+API Management Service Workspace API Developer	9565a273-41b9-4368-97d2-aeb0c976a9b3	integration	9	0	0	0	Microsoft.ApiManagement,Microsoft.Authorization	
+API Management Service Workspace API Product Manager	d59a3e9c-6d52-4a5a-aeed-6bf3cf0e31da	integration	12	0	0	0	Microsoft.ApiManagement,Microsoft.Authorization	
+API Management Workspace API Developer	56328988-075d-4c6a-8766-d93edd6725b6	integration	17	0	0	0	Microsoft.ApiManagement,Microsoft.Authorization,Microsoft.Insights,Microsoft.insights	
+API Management Workspace API Product Manager	73c2c328-d004-4c5e-938c-35c6f5679a1f	integration	10	0	0	0	Microsoft.ApiManagement,Microsoft.Authorization,Microsoft.Insights,Microsoft.insights	
+API Management Workspace Contributor	0c34c906-8d99-4cb7-8bb7-33f5b0a1a799	integration	5	0	0	0	Microsoft.ApiManagement,Microsoft.Authorization,Microsoft.Insights,Microsoft.insights	
+API Management Workspace Reader	ef1c2c96-4a77-49e8-b9a4-6179fe1d2fd2	integration	5	0	0	0	Microsoft.ApiManagement,Microsoft.Authorization,Microsoft.Insights,Microsoft.insights	
+App Configuration Contributor	fe86443c-f201-4fc4-9d2a-ac61149fbda0	integration	5	1	0	0	Microsoft.AppConfiguration,Microsoft.Authorization,Microsoft.Insights,Microsoft.Resources	
+App Configuration Data Owner	5ae67dd6-50cb-40e7-96ff-dc2bfa4b606b	integration	0	0	4	0	Microsoft.AppConfiguration	
+App Configuration Data Reader	516239f1-63e1-4d78-a4de-a74fb236a071	integration	0	0	1	0	Microsoft.AppConfiguration	
+App Configuration Reader	175b81b9-6e0d-490a-85e4-0d422273c10c	integration	5	0	0	0	Microsoft.AppConfiguration,Microsoft.Authorization,Microsoft.Insights,Microsoft.Resources	
+Azure API Center Compliance Manager	ede9aaa3-4627-494e-be13-4aa7c256148d	integration	3	0	0	0	Microsoft.ApiCenter	
+Azure API Center Data Reader	c7244dfb-f447-457d-b2ba-3999044d1706	integration	0	0	3	0	Microsoft.ApiCenter	
+Azure API Center Service Contributor	dd24193f-ef65-44e5-8a7e-6fa6e03f7713	integration	7	1	0	0	Microsoft.ApiCenter,Microsoft.Authorization,Microsoft.Insights,Microsoft.ResourceHealth,Microsoft.Resources	
+Azure API Center Service Reader	6cba8790-29c5-48e5-bab1-c7541b01cb04	integration	7	0	0	0	Microsoft.ApiCenter,Microsoft.Authorization,Microsoft.Insights,Microsoft.ResourceHealth,Microsoft.Resources	
+Azure Relay Listener	26e0b698-aa6d-4085-9386-aadae190014d	integration	2	0	1	0	Microsoft.Relay	
+Azure Relay Owner	2787bf04-f1f5-4bfe-8383-c8a24483ee38	integration	1	0	1	0	Microsoft.Relay	
+Azure Relay Sender	26baccc8-eea7-41f1-98f4-1762cc7f685d	integration	2	0	1	0	Microsoft.Relay	
+Azure Resource Notifications System Topics Subscriber	0b962ed2-6d56-471c-bd5f-3477d83a7ba4	integration	10	0	0	0	Microsoft.EventGrid,Microsoft.ResourceNotifications	
+Azure Service Bus Data Owner	090c5cfd-751d-490a-894a-3ce6f1109419	integration	1	0	1	0	Microsoft.ServiceBus	
+Azure Service Bus Data Receiver	4f6d3b9b-027b-4f4c-9142-0e5a2a2247e0	integration	3	0	1	0	Microsoft.ServiceBus	
+Azure Service Bus Data Sender	69a216fc-b8fb-44d8-bc22-1f3c2cd27a39	integration	3	0	1	0	Microsoft.ServiceBus	
+BizTalk Contributor	5e3c6656-6cfa-4708-81fe-0de47ac73342	integration	7	0	0	0	Microsoft.Authorization,Microsoft.BizTalkServices,Microsoft.Insights,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Support	
+DeID Batch Data Owner	8a90fa6b-6997-4a07-8a95-30633a7c97b9	integration	0	0	3	0	Microsoft.HealthDataAIServices	
+DeID Batch Data Reader	b73a14ee-91f5-41b7-bd81-920e12466be9	integration	0	0	1	2	Microsoft.HealthDataAIServices	
+DeID Data Owner	78e4b983-1a0b-472e-8b7d-8d770f7c5890	integration	0	0	1	0	Microsoft.HealthDataAIServices	
+DeID Realtime Data User	bb6577c4-ea0a-40b2-8962-ea18cb8ecd4e	integration	0	0	1	0	Microsoft.HealthDataAIServices	
+DICOM Data Owner	58a3b984-7adf-4c20-983a-32417c86fbc8	integration	0	0	1	0	Microsoft.HealthcareApis	
+DICOM Data Reader	e89c7a3c-2f64-4fa1-a847-3e4c9ba4283a	integration	0	0	1	0	Microsoft.HealthcareApis	
+Durable Task Data Contributor	0ad04412-c4d5-4796-b79c-f76d14c8d402	integration	0	0	1	0	Microsoft.DurableTask	
+Durable Task Data Reader	d6a5505f-6ebb-45a4-896e-ac8274cfc0ac	integration	0	0	2	0	Microsoft.DurableTask	
+Durable Task Worker	80d0d6b0-f522-40a4-8886-a5a11720c375	integration	0	0	1	0	Microsoft.DurableTask	
+EventGrid Contributor	1e241071-0855-49ea-94dc-649edcd759de	integration	6	0	0	0	Microsoft.Authorization,Microsoft.EventGrid,Microsoft.Insights,Microsoft.Resources,Microsoft.Support	
+EventGrid Data Sender	d5a91429-5739-47e2-a06b-3470a27159e7	integration	6	0	1	0	Microsoft.Authorization,Microsoft.EventGrid,Microsoft.Resources	
+EventGrid EventSubscription Contributor	428e0ff0-5e57-4d9c-a221-2c70d0e0a443	integration	9	0	0	0	Microsoft.Authorization,Microsoft.EventGrid,Microsoft.Insights,Microsoft.Resources,Microsoft.Support	
+EventGrid EventSubscription Reader	2414bbcf-6497-4faf-8c65-045460748405	integration	6	0	0	0	Microsoft.Authorization,Microsoft.EventGrid,Microsoft.Resources	
+EventGrid TopicSpaces Publisher	a12b0b94-b317-4dcd-84a8-502ce99884c6	integration	5	0	1	0	Microsoft.Authorization,Microsoft.EventGrid,Microsoft.Insights,Microsoft.Resources	
+EventGrid TopicSpaces Subscriber	4b0f2fd7-60b4-4eca-896f-4435034f8bf5	integration	5	0	1	0	Microsoft.Authorization,Microsoft.EventGrid,Microsoft.Insights,Microsoft.Resources	
+FHIR Data Bulk Operator	804db8d3-32c7-4ad4-a975-3f6f90d5f5f5	integration	0	0	18	0	Microsoft.HealthcareApis	
+FHIR Data Contributor	5a1fc7df-4bf1-4951-a576-89034ee01acd	integration	0	0	2	2	Microsoft.HealthcareApis	
+FHIR Data Converter	a1705bd2-3a8f-45a5-8683-466fcfd5cc24	integration	0	0	2	0	Microsoft.HealthcareApis	
+FHIR Data Exporter	3db33094-8700-4567-8da5-1501d4e7e843	integration	0	0	4	0	Microsoft.HealthcareApis	
+FHIR Data Importer	4465e953-8ced-4406-a58e-0f6e3f3b530b	integration	0	0	2	0	Microsoft.HealthcareApis	
+FHIR Data Reader	4c8d0bbc-75d3-4935-991f-5f3c56d81508	integration	0	0	2	0	Microsoft.HealthcareApis	
+FHIR Data Writer	3f88fce4-5892-4214-ae73-ba5294559913	integration	0	0	18	0	Microsoft.HealthcareApis	
+FHIR SMART User	4ba50f17-9666-485c-a643-ff00808643f0	integration	0	0	8	0	Microsoft.HealthcareApis	
+Integration Service Environment Contributor	a41e2c5b-bd99-4a07-88f4-9bf657a760b8	integration	3	0	0	0	Microsoft.Authorization,Microsoft.Logic,Microsoft.Support	
+Integration Service Environment Developer	c7aa55d3-1abb-444a-a5ca-5e51e485d6ec	integration	4	0	0	0	Microsoft.Authorization,Microsoft.Logic,Microsoft.Support	
+Intelligent Systems Account Contributor	03a6d094-3444-4b3d-88af-7477090a9e5e	integration	7	0	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.IntelligentSystems,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Support	
+Logic App Contributor	87a39d53-fc1b-424a-814c-f7e04687dc9e	integration	21	0	0	0	Microsoft.Authorization,Microsoft.ClassicStorage,Microsoft.Insights,Microsoft.Logic,Microsoft.Resources,Microsoft.Storage,Microsoft.Support,Microsoft.Web	
+Logic App Operator	515c2055-d9d4-4321-b1b9-bd0c9a0f79fe	integration	17	0	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.Logic,Microsoft.Resources,Microsoft.Support,Microsoft.Web	
+Logic Apps Standard Contributor	ad710c24-b039-4e85-a019-deb4a06e8570	integration	13	0	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.Resources,Microsoft.Support,Microsoft.Web	
+Logic Apps Standard Developer	523776ba-4eb2-4600-a3c8-f2dc93da4bdb	integration	25	0	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.Resources,Microsoft.Support,Microsoft.Web,microsoft.web	
+Logic Apps Standard Operator	b70c96e9-66fe-4c09-b6e7-c98e69c98555	integration	19	2	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.Resources,Microsoft.Support,Microsoft.Web,microsoft.web	
+Logic Apps Standard Reader	4accf36b-2c05-432f-91c8-5c532dff4c73	integration	7	0	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.Resources,Microsoft.Support,Microsoft.Web	
+Scheduler Job Collections Contributor	188a0f2f-5c9e-469b-ae67-2aa5ce574b94	integration	7	0	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Scheduler,Microsoft.Support	
+Services Hub Operator	82200a5b-e217-47a5-b665-6d8765ee745b	integration	12	0	0	0	Microsoft.Authorization,Microsoft.Resources,Microsoft.ServicesHub	
+Azure Device Registry Administrator	12675fd7-7f59-493f-9201-f7944860a2f1	internet-of-things	1	0	0	0	Microsoft.DeviceRegistry	
+Azure Device Registry Contributor	a5c3590a-3a1a-4cd4-9648-ea0a32b15137	internet-of-things	7	0	2	0	microsoft.deviceregistry,microsoft.devices	
+Azure Device Registry Credentials Contributor	09267e11-2e06-40b5-8fe4-68cea20794c9	internet-of-things	3	0	0	0	microsoft.deviceregistry	
+Azure Device Registry Onboarding	547f7f0a-69c0-4807-bd9e-0321dfb66a84	internet-of-things	8	0	2	0	Microsoft.DeviceRegistry,Microsoft.Devices,microsoft.deviceregistry	
+Azure Digital Twins Data Owner	bcd981a7-7f74-457b-83e1-cceb9e632ffe	internet-of-things	0	0	7	0	Microsoft.DigitalTwins	
+Azure Digital Twins Data Reader	d57506d4-4c8d-48b1-8587-93c323f6a5a3	internet-of-things	0	0	8	0	Microsoft.DigitalTwins	
+Azure IoT Operations Administrator	5bc02df6-6cd5-43fe-ad3d-4c93cf56cc16	internet-of-things	13	0	0	0	Microsoft.Authorization,Microsoft.DeviceRegistry,Microsoft.Edge,Microsoft.Insights,Microsoft.IoTOperations,Microsoft.Resources	
+Azure IoT Operations Onboarding	7b7c71ed-33fa-4ed2-a91a-e56d5da260b5	internet-of-things	10	0	0	0	Microsoft.Authorization,Microsoft.DeviceRegistry,Microsoft.Edge,Microsoft.Insights,Microsoft.IoTOperations,Microsoft.Resources	
+Device Provisioning Service Data Contributor	dfce44e4-17b7-4bd1-a6d1-04996ec95633	internet-of-things	0	0	1	0	Microsoft.Devices	
+Device Provisioning Service Data Reader	10745317-c249-44a1-a5ce-3a4353c0bbd8	internet-of-things	0	0	1	0	Microsoft.Devices	
+Device Update Administrator	02ca0879-e8e4-47a5-a61e-5c618b76e64a	internet-of-things	6	0	6	0	Microsoft.Authorization,Microsoft.DeviceUpdate,Microsoft.Insights,Microsoft.Resources,Microsoft.Support	
+Device Update Content Administrator	0378884a-3af5-44ab-8323-f5b22f9f3c98	internet-of-things	6	0	3	0	Microsoft.Authorization,Microsoft.DeviceUpdate,Microsoft.Insights,Microsoft.Resources,Microsoft.Support	
+Device Update Content Reader	d1ee9a80-8b14-47f0-bdc2-f4a351625a7b	internet-of-things	6	0	1	0	Microsoft.Authorization,Microsoft.DeviceUpdate,Microsoft.Insights,Microsoft.Resources,Microsoft.Support	
+Device Update Deployments Administrator	e4237640-0e3d-4a46-8fda-70bc94856432	internet-of-things	6	0	4	0	Microsoft.Authorization,Microsoft.DeviceUpdate,Microsoft.Insights,Microsoft.Resources,Microsoft.Support	
+Device Update Deployments Reader	49e2f5d2-7741-4835-8efa-19e1fe35e47f	internet-of-things	6	0	2	0	Microsoft.Authorization,Microsoft.DeviceUpdate,Microsoft.Insights,Microsoft.Resources,Microsoft.Support	
+Device Update Reader	e9dba6fb-3d52-4cf0-bce3-f06ce71b9e0f	internet-of-things	6	0	2	0	Microsoft.Authorization,Microsoft.DeviceUpdate,Microsoft.Insights,Microsoft.Resources,Microsoft.Support	
+Firmware Analysis Admin	9c1607d1-791d-4c68-885d-c7b7aaff7c8a	internet-of-things	4	0	0	0	Microsoft.Authorization,Microsoft.IoTFirmwareDefense,Microsoft.Resources	
+Firmware Analysis Reader	2a94a2fd-3c4f-45d1-847d-6585ba88af94	internet-of-things	5	3	0	0	Microsoft.Authorization,Microsoft.IoTFirmwareDefense,Microsoft.Resources	
+Firmware Analysis User	53b2724d-1e51-44fa-b586-bcace0c82609	internet-of-things	4	5	0	0	Microsoft.Authorization,Microsoft.IoTFirmwareDefense,Microsoft.Resources	
+IoT Hub Data Contributor	4fc6c259-987e-4a07-842e-c321cc9d413f	internet-of-things	0	0	1	0	Microsoft.Devices	
+IoT Hub Data Reader	b447c946-2db7-41ec-983d-d8bf3b1c77e3	internet-of-things	0	0	2	0	Microsoft.Devices	
+IoT Hub Registry Contributor	4ea46cd5-c1b2-4a8e-910b-273211f9ce47	internet-of-things	0	0	1	0	Microsoft.Devices	
+IoT Hub Twin Contributor	494bdba2-168f-4f31-a0a1-191d2f7c028c	internet-of-things	0	0	1	0	Microsoft.Devices	
+Advisor Recommendations Contributor (Assessments and Reviews)	6b534d80-e337-47c4-864f-140f5c7f593d	management-and-governance	4	0	0	0	Microsoft.Advisor	
+Advisor Reviews Contributor	8aac15f0-d885-4138-8afa-bfb5872f7d13	management-and-governance	10	0	0	0	Microsoft.Advisor,Microsoft.Authorization,Microsoft.Insights,Microsoft.Resources	
+Advisor Reviews Reader	c64499e0-74c3-47ad-921c-13865957895c	management-and-governance	3	0	0	0	Microsoft.Advisor	
+Automation Contributor	f353d9bd-d4a6-484e-a77a-8050b599b867	management-and-governance	11	0	0	0	Microsoft.Authorization,Microsoft.Automation,Microsoft.Insights,Microsoft.OperationalInsights,Microsoft.Resources,Microsoft.Support	
+Automation Job Operator	4fe576fe-1146-4730-92eb-48519fa6bf9f	management-and-governance	13	0	0	0	Microsoft.Authorization,Microsoft.Automation,Microsoft.Insights,Microsoft.Resources,Microsoft.Support	
+Automation Operator	d3881f73-407a-4167-8283-e981cbba0404	management-and-governance	21	0	0	0	Microsoft.Authorization,Microsoft.Automation,Microsoft.Insights,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Support	
+Automation Runbook Operator	5fb5aef8-1081-4b8e-bb16-9d5d0385bab5	management-and-governance	6	0	0	0	Microsoft.Authorization,Microsoft.Automation,Microsoft.Insights,Microsoft.Resources,Microsoft.Support	
+Azure Center for SAP solutions administrator	7b0c7e81-271f-4c71-90bf-e30bdfdbc2f7	management-and-governance	57	0	1	0	Microsoft.Advisor,Microsoft.Authorization,Microsoft.Compute,Microsoft.Insights,Microsoft.Network,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Storage,Microsoft.Workloads	
+Azure Center for SAP solutions reader	05352d14-a920-4328-a0de-4cbe7430e26b	management-and-governance	43	0	0	0	Microsoft.Advisor,Microsoft.Authorization,Microsoft.Compute,Microsoft.Insights,Microsoft.Network,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Storage,Microsoft.Workloads	
+Azure Center for SAP solutions service role	aabbc5dd-1af0-458b-a942-81af88f9c138	management-and-governance	55	0	0	0	Microsoft.Compute,Microsoft.Network,Microsoft.Resources,Microsoft.Storage	
+Azure Connected Machine Onboarding	b64e21ea-ac4e-4cdf-9dc9-5b892992bee7	management-and-governance	11	0	0	0	Microsoft.GuestConfiguration,Microsoft.HybridCompute,Microsoft.Insights	
+Azure Connected Machine Resource Administrator	cd570a14-e51a-42ad-bac8-bafd67325302	management-and-governance	12	0	0	0	Microsoft.HybridCompute,Microsoft.Resources	
+Azure Connected Machine Resource Manager	f5819b54-e033-4d82-ac66-4fec3cbf3f4c	management-and-governance	34	0	0	0	Microsoft.Attestation,Microsoft.Authorization,Microsoft.EdgeMarketPlace,Microsoft.EdgeMarketplace,Microsoft.ExtendedLocation,Microsoft.GuestConfiguration,Microsoft.HybridCompute,Microsoft.HybridConnectivity,Microsoft.Resources	
+Azure Customer Lockbox Approver for Subscription	4dae6930-7baf-46f5-909e-0383bc931c46	management-and-governance	6	0	0	0	Microsoft.Authorization,Microsoft.CustomerLockbox,Microsoft.Insights,Microsoft.Resources	
+Billing Reader	fa23ad8b-c56e-40d8-ac0c-ce449e1d2c64	management-and-governance	7	0	0	0	Microsoft.Authorization,Microsoft.Billing,Microsoft.Commerce,Microsoft.Consumption,Microsoft.CostManagement,Microsoft.Management,Microsoft.Support	
+Blueprint Contributor	41077137-e803-4205-871c-5a86e6a753b4	management-and-governance	5	0	0	0	Microsoft.Authorization,Microsoft.Blueprint,Microsoft.Resources,Microsoft.Support	
+Blueprint Operator	437d2ced-4a38-4302-8479-ed2bcb43d090	management-and-governance	5	0	0	0	Microsoft.Authorization,Microsoft.Blueprint,Microsoft.Resources,Microsoft.Support	
+Carbon Optimization Reader	fa0d39e6-28e5-40cf-8521-1eb320653a4c	management-and-governance	2	0	0	0	Microsoft.Carbon	
+Cost Management Contributor	434105ed-43f6-45c7-a02f-909b2ba83430	management-and-governance	10	0	0	0	Microsoft.Advisor,Microsoft.Billing,Microsoft.Consumption,Microsoft.CostManagement,Microsoft.Management,Microsoft.Resources,Microsoft.Support	
+Cost Management Reader	72fafb9e-0641-4937-9268-a91bfd8191a3	management-and-governance	10	0	0	0	Microsoft.Advisor,Microsoft.Billing,Microsoft.Consumption,Microsoft.CostManagement,Microsoft.Management,Microsoft.Resources,Microsoft.Support	
+Essential Machine Management Administrator	34013b0a-565b-43aa-8755-1b7c286f6cf7	management-and-governance	19	0	0	0	Microsoft.Insights,Microsoft.ManagedOps,Microsoft.Monitor,Microsoft.OperationalInsights,Microsoft.OperationsManagement,Microsoft.Resources,Microsoft.Security	
+Hierarchy Settings Administrator	350f8d15-c687-4448-8ae1-157740a3936d	management-and-governance	2	0	0	0	Microsoft.Management	
+Managed Application Contributor Role	641177b8-a67a-45b9-a033-47bc880bb21e	management-and-governance	5	0	0	0	*,Microsoft.Resources,Microsoft.Solutions	
+Managed Application Operator Role	c7393b34-138c-406f-901b-d8cf2b17e6ae	management-and-governance	3	0	0	0	*,Microsoft.Solutions	
+Managed Application Publisher Operator	b9331d33-8a36-4f8c-b097-4f54124fdb44	management-and-governance	3	0	0	0	*,Microsoft.Resources,Microsoft.Solutions	
+Managed Services Registration assignment Delete Role	91c1777a-f3dc-4fae-b103-61d183457e46	management-and-governance	3	0	0	0	Microsoft.ManagedServices	
+Management Group Contributor	5d58bcaf-24a5-4b20-bdb6-eed9f69fbe4c	management-and-governance	7	0	0	0	Microsoft.Authorization,Microsoft.Management	
+Management Group Reader	ac63b705-f282-497d-ac71-919bf39d939d	management-and-governance	3	0	0	0	Microsoft.Authorization,Microsoft.Management	
+New Relic APM Account Contributor	5d28c62d-5b37-4476-8438-e587778df237	management-and-governance	7	0	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Support,NewRelic.APM	
+Policy Insights Data Writer (Preview)	66bb4e9e-b016-4a94-8249-4c0511c2be84	management-and-governance	4	0	2	0	Microsoft.Authorization,Microsoft.PolicyInsights	
+Quota Request Operator	0e5f05e5-9ab9-446b-b98d-1e2157c94125	management-and-governance	14	0	0	0	Microsoft.Authorization,Microsoft.Capacity,Microsoft.Insights,Microsoft.Quota,Microsoft.Resources,Microsoft.Support	
+Reservation Purchaser	f7b75c60-3036-4b75-91c3-6b41c27c1689	management-and-governance	11	0	0	0	Microsoft.Authorization,Microsoft.Capacity,Microsoft.Compute,Microsoft.Consumption,Microsoft.Resources,Microsoft.SQL,Microsoft.Support	
+Reservations Reader	582fc458-8989-419f-a480-75249bc5db7e	management-and-governance	2	0	0	0	Microsoft.Authorization,Microsoft.Capacity	
+Resource Policy Contributor	36243c78-bf99-498c-9df9-86d9f8d28608	management-and-governance	9	0	0	0	*,Microsoft.Authorization,Microsoft.PolicyInsights,Microsoft.Resources,Microsoft.Support	
+Savings plan Purchaser	3d24a3a0-c154-4f6f-a5ed-adc8e01ddb74	management-and-governance	10	0	0	0	Microsoft.Authorization,Microsoft.BIllingBenefits,Microsoft.Billing,Microsoft.BillingBenefits,Microsoft.Capacity,Microsoft.CostManagement,Microsoft.Resources,Microsoft.Support	
+Scheduled Patching Contributor	cd08ab90-6b14-449c-ad9a-8f8e549482c6	management-and-governance	14	0	0	0	Microsoft.Maintenance	
+Service Group Administrator	4e50c84c-c78e-4e37-b47e-e60ffea0a775	management-and-governance	1	2	0	0		
+Service Group Contributor	32e6a4ec-6095-4e37-b54b-12aa350ba81f	management-and-governance	1	2	0	0		
+Service Group Reader	de754d53-652d-4c75-a67f-1e48d8b49c97	management-and-governance	2	0	0	0	*,Microsoft.Authorization	
+Site Recovery Contributor	6670b86e-a3f7-4917-ac9b-5d6ab1be4567	management-and-governance	29	0	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.Network,Microsoft.RecoveryServices,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Storage,Microsoft.Support	
+Site Recovery Operator	494ae006-db33-4328-bf46-533a6560a3ca	management-and-governance	59	0	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.Network,Microsoft.RecoveryServices,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Storage,Microsoft.Support	
+Site Recovery Reader	dbaa88c4-0c30-4179-9fb3-46319faa6149	management-and-governance	32	0	0	0	Microsoft.Authorization,Microsoft.RecoveryServices,Microsoft.Support	
+SRE Agent Administrator	e79298df-d852-4c6d-84f9-5d13249d1e55	management-and-governance	6	0	4	0	Microsoft.App,Microsoft.Authorization,Microsoft.Insights	
+SRE Agent Reader	a4b156ac-253f-4a1a-9851-96d62b71b047	management-and-governance	3	0	4	0	Microsoft.App,Microsoft.Authorization,Microsoft.Insights	
+SRE Agent Standard User	2d84a65a-63b2-4343-bbb6-31105d857bc1	management-and-governance	3	0	10	0	Microsoft.App,Microsoft.Authorization,Microsoft.Insights	
+Support Request Contributor	cfd33db0-3dd1-45e3-aa9d-cdbdf3b6f24e	management-and-governance	3	0	0	0	Microsoft.Authorization,Microsoft.Resources,Microsoft.Support	
+Tag Contributor	4a9ae827-6dc8-4573-8ac7-8239d42aa03f	management-and-governance	8	0	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.Resources,Microsoft.Support	
+Template Spec Contributor	1c9b6475-caf0-4164-b5a1-2142a7116f4b	management-and-governance	4	0	0	0	Microsoft.Authorization,Microsoft.Resources	
+Template Spec Reader	392ae280-861d-42bd-9ea5-08ee6d83b80e	management-and-governance	1	0	0	0	Microsoft.Resources	
+Azure Migrate Decide and Plan Expert	7859c0b0-0bb9-4994-bd12-cd529af7d646	migration	51	0	0	0	Microsoft.ApplicationMigration,Microsoft.Authorization,Microsoft.AzureArcData,Microsoft.DataReplication,Microsoft.DependencyMap,Microsoft.GuestConfiguration,Microsoft.HybridCompute,Microsoft.HybridConnectivity,Microsoft.Insights,Microsoft.KeyVault,Microsoft.Migrate,Microsoft.MySQLDiscovery,Microsoft.Network,Microsoft.OffAzure,Microsoft.RecoveryServices,Microsoft.Resources,Microsoft.Storage,Microsoft.Support	
+Azure Migrate Execute Expert	1cfa4eac-9a23-481c-a793-bfb6958e836b	migration	43	6	0	0	Microsoft.ApplicationMigration,Microsoft.Authorization,Microsoft.Compute,Microsoft.DependencyMap,Microsoft.Insights,Microsoft.Migrate,Microsoft.MySQLDiscovery,Microsoft.Network,Microsoft.OffAzure,Microsoft.RecoveryServices,Microsoft.Resources,Microsoft.Storage,Microsoft.Support	
+Azure Migrate Owner	fd8ea4d5-6509-4db0-bada-356ab233b4fa	migration	66	0	0	0	Microsoft.ApplicationMigration,Microsoft.Authorization,Microsoft.AzureArcData,Microsoft.Compute,Microsoft.DataReplication,Microsoft.DependencyMap,Microsoft.GuestConfiguration,Microsoft.HybridCompute,Microsoft.HybridConnectivity,Microsoft.Insights,Microsoft.KeyVault,Microsoft.Migrate,Microsoft.MySQLDiscovery,Microsoft.Network,Microsoft.OffAzure,Microsoft.RecoveryServices,Microsoft.Resources,Microsoft.Storage,Microsoft.Support	
+Azure Migrate Service Reader	ba480ccd-6499-4709-b581-8f38bb215c63	migration	11	0	0	0	Microsoft.ApplicationMigration,Microsoft.Authorization,Microsoft.Insights,Microsoft.Migrate,Microsoft.MySQLDiscovery,Microsoft.OffAzure,Microsoft.RecoveryServices,Microsoft.Resources	
+Azure Local Migrate Execute Expert	1cfa4eac-9a23-481c-a793-bfb6958e836c	migration	38	6	0	0	Microsoft.ApplicationMigration,Microsoft.Authorization,Microsoft.AzureStackHCI,Microsoft.DataReplication,Microsoft.DependencyMap,Microsoft.ExtendedLocation,Microsoft.Insights,Microsoft.KubernetesConfiguration,Microsoft.Migrate,Microsoft.MySQLDiscovery,Microsoft.OffAzure,Microsoft.ResourceConnector,Microsoft.Resources,Microsoft.Storage,Microsoft.Support	
+Azure Local Migrate Owner	fd8ea4d5-6509-4db0-bada-356ab233b4fb	migration	62	0	0	0	Microsoft.ApplicationMigration,Microsoft.Authorization,Microsoft.AzureArcData,Microsoft.AzureStackHCI,Microsoft.DataReplication,Microsoft.DependencyMap,Microsoft.ExtendedLocation,Microsoft.GuestConfiguration,Microsoft.HybridCompute,Microsoft.HybridConnectivity,Microsoft.Insights,Microsoft.KeyVault,Microsoft.KubernetesConfiguration,Microsoft.Migrate,Microsoft.MySQLDiscovery,Microsoft.Network,Microsoft.OffAzure,Microsoft.RecoveryServices,Microsoft.ResourceConnector,Microsoft.Resources,Microsoft.Storage,Microsoft.Support	
+Migrate Arc Discovery Reader - Preview	5d5dddae-e124-4753-972d-aae60b37deb4	migration	8	0	0	0	Microsoft.AzureArcData,Microsoft.HybridCompute,Microsoft.Resources	
+Application Insights Component Contributor	ae349356-3a1b-4a5e-921d-050484c6347e	monitor	13	0	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Support	
+Application Insights Snapshot Debugger	08954f03-6346-4c2e-81c0-ec3a5cfae23b	monitor	7	0	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.Resources,Microsoft.Support	
+Azure Managed Grafana Workspace Contributor	5c2d7e57-b7c2-4d8a-be4f-82afa42c6e95	monitor	35	0	0	0	Microsoft.Authorization,Microsoft.Dashboard,Microsoft.Insights,Microsoft.Resources	
+Data Purger	150f5e0c-0603-4f03-8c7f-cf70034c4e90	monitor	4	0	0	0	Microsoft.Insights,Microsoft.OperationalInsights	
+Grafana Admin	22926164-76b3-42b3-bc55-97df8dab3e41	monitor	0	0	1	0	Microsoft.Dashboard	
+Grafana Editor	a79a5197-3a5c-4973-a920-486035ffd60f	monitor	0	0	1	0	Microsoft.Dashboard	
+Grafana Limited Viewer	41e04612-9dac-4699-a02b-c82ff2cc3fb5	monitor	0	0	1	0	Microsoft.Dashboard	
+Grafana Viewer	60921a7e-fef1-4a43-9b16-a26c52ad4769	monitor	0	0	1	0	Microsoft.Dashboard	
+Log Analytics Contributor	92aaf0da-9dab-42b6-94a3-d43ce8d16293	monitor	13	0	1	0	*,Microsoft.ClassicCompute,Microsoft.ClassicStorage,Microsoft.Compute,Microsoft.HybridCompute,Microsoft.Insights,Microsoft.OperationalInsights,Microsoft.OperationsManagement,Microsoft.Resources,Microsoft.Storage,Microsoft.Support	
+Log Analytics Data Reader	3b03c2da-16b3-4a49-8834-0f8130efdd3b	monitor	2	0	1	0	Microsoft.OperationalInsights	
+Log Analytics Reader	73c42c96-874c-492b-b04d-ab87d138a893	monitor	4	1	1	0	*,Microsoft.OperationalInsights,Microsoft.Support	
+Monitoring Contributor	749f88d5-cbae-40b8-bcfc-e573ddc772fa	monitor	46	0	0	0	*,Microsoft.AlertsManagement,Microsoft.Insights,Microsoft.Monitor,Microsoft.OperationalInsights,Microsoft.Resources,Microsoft.Support	
+Monitoring Metrics Publisher	3913510d-42f4-4e42-8a64-420c390055eb	monitor	3	0	2	0	Microsoft.Insights,Microsoft.Resources,Microsoft.Support	
+Monitoring Policy Contributor	47be4a87-7950-4631-9daf-b664a405f074	monitor	47	0	0	0	*,Microsoft.AlertsManagement,Microsoft.Insights,Microsoft.Monitor,Microsoft.OperationalInsights,Microsoft.PolicyInsights,Microsoft.Resources,Microsoft.Support	
+Monitoring Reader	43d0d8ad-25c7-4714-9337-8ba259a9fe05	monitor	3	0	0	0	*,Microsoft.OperationalInsights,Microsoft.Support	
+Service Health Security Reader	1a928ab0-1fee-43cf-9266-f9d8c22a8ddb	monitor	11	1	0	0	Microsoft.ResourceHealth	
+Workbook Contributor	e8ddcd69-c73f-4f9f-9844-4100522f16ad	monitor	7	0	0	0	Microsoft.Insights	
+Workbook Reader	b279062a-9be3-42a0-92ae-8b3cf002ec4d	monitor	3	0	0	0	microsoft.insights	
+Azure Front Door Domain Contributor	0ab34830-df19-4f8c-b84e-aa85b8afa6e8	networking	5	0	0	0	Microsoft.Cdn,Microsoft.Resources	
+Azure Front Door Domain Reader	0f99d363-226e-4dca-9920-b807cf8e1a5f	networking	3	0	0	0	Microsoft.Cdn,Microsoft.Resources	
+Azure Front Door Profile Reader	662802e2-50f6-46b0-aed2-e834bacc6d12	networking	17	0	0	0	Microsoft.Authorization,Microsoft.Cdn,Microsoft.Insights,Microsoft.Resources	
+Azure Front Door Secret Contributor	3f2eb865-5811-4578-b90a-6fc6fa0df8e5	networking	5	0	0	0	Microsoft.Cdn,Microsoft.Resources	
+Azure Front Door Secret Reader	0db238c4-885e-4c4f-a933-aa2cef684fca	networking	3	0	0	0	Microsoft.Cdn,Microsoft.Resources	
+CDN Endpoint Contributor	426e0c7f-0c7e-4658-b36f-ff54d6c29b45	networking	8	0	0	0	Microsoft.Authorization,Microsoft.Cdn,Microsoft.Insights,Microsoft.Resources,Microsoft.Support	
+CDN Endpoint Reader	871e35f6-b5c1-49cc-a043-bde969a0f2cd	networking	9	0	0	0	Microsoft.Authorization,Microsoft.Cdn,Microsoft.Insights,Microsoft.Resources,Microsoft.Support	
+CDN Profile Contributor	ec156ff8-a8d1-4d15-830c-5b80698ca432	networking	8	0	0	0	Microsoft.Authorization,Microsoft.Cdn,Microsoft.Insights,Microsoft.Resources,Microsoft.Support	
+CDN Profile Reader	8f96442b-4075-438f-813d-ad51ab4019af	networking	11	0	0	0	Microsoft.Authorization,Microsoft.Cdn,Microsoft.Insights,Microsoft.Resources,Microsoft.Support	
+Classic Network Contributor	b34d265f-36f7-4a0d-a4d4-e158ca92e90f	networking	7	0	0	0	Microsoft.Authorization,Microsoft.ClassicNetwork,Microsoft.Insights,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Support	
+DNS Zone Contributor	befefa01-2a29-4197-83a8-272ff33ce314	networking	7	0	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.Network,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Support	
+Network Contributor	4d97b98b-1d4f-4787-a291-c67834d212e7	networking	7	0	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.Network,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Support	
+Private DNS Zone Contributor	b12aa53e-6015-4669-85d0-8515ebb3ae7f	networking	10	0	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.Network,Microsoft.Resources,Microsoft.Support	
+Traffic Manager Contributor	a4b10055-b0c7-44c2-b00f-c7b5b3550cf7	networking	7	0	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.Network,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Support	
+Contributor	b24988ac-6180-42a0-ab88-20f7382dd24c	privileged	1	11	0	0		
+Owner	8e3af657-a8ff-443c-a75c-2fe8c4bcb635	privileged	1	0	0	0		
+Reservations Administrator	a8889054-8d42-49c9-bc1c-52486c10e7cd	privileged	7	0	0	0	Microsoft.Authorization,Microsoft.Capacity	
+Role Based Access Control Administrator	f58310d9-a9f6-439a-9e8d-f62e7b41a168	privileged	4	0	0	0	*,Microsoft.Authorization,Microsoft.Support	
+User Access Administrator	18d7d88d-d35e-4fb5-a5c3-7773c20a72d9	privileged	3	0	0	0	*,Microsoft.Authorization,Microsoft.Support	
+App Compliance Automation Administrator	0f37683f-2463-46b6-9ce7-9b788b988ba2	security	28	0	0	0	*,Microsoft.AppComplianceAutomation,Microsoft.PolicyInsights,Microsoft.Resources,Microsoft.Security,Microsoft.Storage	
+App Compliance Automation Reader	ffc6bbe0-e443-4c3b-bf54-26581bb2f78e	security	1	0	0	0	*	
+Attestation Contributor	bbf86eb8-f7b4-4cce-96e4-18cddf81d86e	security	3	0	0	0	Microsoft.Attestation	
+Attestation Reader	fd1bd22b-8476-40bc-a0bc-69b95687b9f3	security	2	0	0	0	Microsoft.Attestation	
+Key Vault Administrator	00482a5a-887f-4fb3-b363-3b7fe8e74483	security	10	0	1	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.KeyVault,Microsoft.Resources,Microsoft.Support	
+Key Vault Certificate User	db79e9a7-68ee-4b58-9aeb-b90e7c24fcba	security	0	0	4	0	Microsoft.KeyVault	
+Key Vault Certificates Officer	a4417e6f-fecd-4de8-b567-7b0420556985	security	10	0	3	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.KeyVault,Microsoft.Resources,Microsoft.Support	
+Key Vault Contributor	f25e0fa2-a7c8-4377-a976-54943a77a395	security	6	3	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.KeyVault,Microsoft.Resources,Microsoft.Support	
+Key Vault Crypto Officer	14b46e9e-c2b7-41b4-b07b-48a6ebf60603	security	10	0	2	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.KeyVault,Microsoft.Resources,Microsoft.Support	
+Key Vault Crypto Service Encryption User	e147488a-f6f5-4113-8e2d-b22465e65bf6	security	3	0	3	0	Microsoft.EventGrid,Microsoft.KeyVault	
+Key Vault Crypto Service Release User	08bbd89e-9f13-488c-ac41-acfcb10c90ab	security	0	0	1	0	Microsoft.KeyVault	
+Key Vault Crypto User	12338af0-0e69-4776-bea7-57ae8d297424	security	0	0	9	0	Microsoft.KeyVault	
+Key Vault Data Access Administrator	8b54135c-b56d-4d72-a534-26097cfdc8d8	security	10	0	0	0	Microsoft.Authorization,Microsoft.KeyVault,Microsoft.Management,Microsoft.Resources,Microsoft.Support	
+Key Vault Reader	21090545-7ca7-4776-b22c-e363652d74d2	security	9	0	2	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.KeyVault,Microsoft.Resources,Microsoft.Support	
+Key Vault Secrets Officer	b86a8fe4-44ce-4948-aee5-eccb2c155cd7	security	10	0	1	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.KeyVault,Microsoft.Resources,Microsoft.Support	
+Key Vault Secrets User	4633458b-17de-408a-b874-0445c86b69e6	security	0	0	2	0	Microsoft.KeyVault	
+Locks Contributor	28bf596f-4eb7-45ce-b5bc-6cf482fec137	security	3	0	0	0	Microsoft.Authorization	
+Managed HSM contributor	18500a29-7fe2-46b2-a342-b16a415e101d	security	5	0	0	0	Microsoft.KeyVault	
+Microsoft Sentinel Automation Contributor	f4c81013-99ee-4d62-a7ee-b3f1f648599a	security	7	0	0	0	Microsoft.Authorization,Microsoft.Logic,Microsoft.Web	
+Microsoft Sentinel Contributor	ab8e14d6-4a74-4a29-9ba8-549422addade	security	16	2	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.OperationalInsights,Microsoft.OperationsManagement,Microsoft.Resources,Microsoft.SecurityInsights,Microsoft.Support	
+Microsoft Sentinel Playbook Operator	51d6186e-6489-4900-b93f-92e23144cca5	security	4	0	0	0	Microsoft.Logic,Microsoft.Web	
+Microsoft Sentinel Reader	8d289c81-5878-46d4-8554-54e1e3d8b5cb	security	21	2	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.OperationalInsights,Microsoft.OperationsManagement,Microsoft.Resources,Microsoft.SecurityInsights,Microsoft.Support	
+Microsoft Sentinel Responder	3e150937-b8fe-4cfb-8069-0eaf05ecd056	security	29	4	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.OperationalInsights,Microsoft.OperationsManagement,Microsoft.Resources,Microsoft.SecurityInsights,Microsoft.Support	
+Security Admin	fb1c8493-542b-48eb-b624-b4c8fea62acd	security	14	0	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.IoTFirmwareDefense,Microsoft.IoTSecurity,Microsoft.Management,Microsoft.Resources,Microsoft.Security,Microsoft.Support,Microsoft.operationalInsights	
+Security Assessment Contributor	612c2aa1-cb24-443b-ac28-3ab7272de6f5	security	1	0	0	0	Microsoft.Security	
+Security Manager (Legacy)	e3d13bf0-dd5a-482e-ba6b-9b8433878d10	security	10	0	0	0	Microsoft.Authorization,Microsoft.ClassicCompute,Microsoft.ClassicNetwork,Microsoft.Insights,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Security,Microsoft.Support	
+Security Reader	39bc4728-0917-49c7-9d2c-d95423bc2eb4	security	14	0	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.IoTSecurity,Microsoft.Management,Microsoft.Resources,Microsoft.Security,Microsoft.Support,Microsoft.operationalInsights	
+Avere Contributor	4f8fab4f-1852-4a58-a46a-8eaf358af14a	storage	20	0	3	0	Microsoft.Authorization,Microsoft.Compute,Microsoft.Insights,Microsoft.Network,Microsoft.Resources,Microsoft.Storage,Microsoft.Support	
+Avere Operator	c025889f-8102-4ebf-b32c-fc0c6f0c6bd9	storage	11	0	3	0	Microsoft.Compute,Microsoft.Network,Microsoft.Resources,Microsoft.Storage	
+Azure File Sync Administrator	92b92042-07d9-4307-87f7-36a593fc5850	storage	15	0	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.Resources,Microsoft.Storage,Microsoft.StorageSync,Microsoft.Support	
+Azure File Sync Reader	754c1a27-40dc-4708-8ad4-2bffdeee09e8	storage	1	0	0	0	Microsoft.StorageSync	
+Backup Contributor	5e467623-bb1f-42f4-a55d-6e525e11384b	storage	89	0	0	0	Microsoft.Authorization,Microsoft.DataProtection,Microsoft.Network,Microsoft.RecoveryServices,Microsoft.Resources,Microsoft.Storage,Microsoft.Support	
+Backup MUA Admin	c2a970b4-16a7-4a51-8c84-8a8ea6ee0bb8	storage	26	0	0	0	Microsoft.Authorization,Microsoft.DataProtection,Microsoft.Features,Microsoft.ResourceHealth,Microsoft.Resources	
+Backup MUA Operator	f54b6d04-23c6-443e-b462-9c16ab7b4a52	storage	3	0	0	0	Microsoft.Authorization,Microsoft.DataProtection	
+Backup Operator	00c29273-979b-4161-815c-10b084fb9324	storage	103	0	0	0	Microsoft.Authorization,Microsoft.DataProtection,Microsoft.Network,Microsoft.RecoveryServices,Microsoft.Resources,Microsoft.Storage,Microsoft.Support	
+Backup Reader	a795c7a0-d4a2-40c1-ae25-d81f01202912	storage	64	0	0	0	Microsoft.Authorization,Microsoft.DataProtection,Microsoft.RecoveryServices	
+Classic Storage Account Contributor	86e8f5dc-a6e9-4c67-9d15-de283e8eac25	storage	7	0	0	0	Microsoft.Authorization,Microsoft.ClassicStorage,Microsoft.Insights,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Support	
+Classic Storage Account Key Operator Service Role	985d6b00-f706-48f5-a6fe-d0ca12fb668d	storage	2	0	0	0	Microsoft.ClassicStorage	
+Data Box Contributor	add466c9-e687-43fc-8d98-dfcf8d720be5	storage	6	0	0	0	Microsoft.Authorization,Microsoft.Databox,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Support	
+Data Box Reader	028f4ed7-e2a9-465e-a8f4-9c0ffdfdc027	storage	10	0	0	0	Microsoft.Authorization,Microsoft.Databox,Microsoft.ResourceHealth,Microsoft.Support	
+Data Lake Analytics Developer	47b7735b-770e-4598-a7da-8b91488b4c88	storage	8	14	0	0	Microsoft.Authorization,Microsoft.BigAnalytics,Microsoft.DataLakeAnalytics,Microsoft.Insights,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Support	
+Defender for Storage Data Scanner	1e7ca9b1-60d1-4db8-a914-f2ca1ff27c40	storage	3	0	6	0	Microsoft.Storage	
+Elastic SAN Network Admin	fa6cecf6-5db3-4c43-8470-c540bcb4eafa	storage	5	0	0	0	Microsoft.ElasticSan	
+Elastic SAN Owner	80dcbedb-47ef-405d-95bd-188a1b4ac406	storage	6	0	0	0	Microsoft.Authorization,Microsoft.ElasticSan,Microsoft.ResourceHealth,Microsoft.Resources	
+Elastic SAN Reader	af6a70f8-3c9f-4105-acf1-d719e9fca4ca	storage	5	0	0	0	Microsoft.Authorization,Microsoft.ElasticSan,Microsoft.ResourceHealth,Microsoft.Resources	
+Elastic SAN Volume Group Owner	a8281131-f312-4f34-8d98-ae12be9f0d23	storage	4	0	0	0	Microsoft.Authorization,Microsoft.ElasticSan	
+Reader and Data Access	c12c1c16-33a1-487b-954d-41c89c60f349	storage	3	0	0	0	Microsoft.Storage	
+Storage Account Backup Contributor	e5e2a7ff-d759-4cd2-bb51-3152d37e2eb1	storage	18	0	0	0	Microsoft.Authorization,Microsoft.Features,Microsoft.Resources,Microsoft.Storage	
+Storage Account Contributor	17d1049b-9a84-46fb-8f53-869881c3d3ab	storage	9	0	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.Network,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Storage,Microsoft.Support	
+Storage Account Key Operator Service Role	81a9662b-bebf-436f-a333-f67b29880f12	storage	2	0	0	0	Microsoft.Storage	
+Storage Actions Blob Data Operator	4bad4d9e-2a13-4888-94bb-c8432f6f3040	storage	6	0	8	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.Resources,Microsoft.Storage	
+Storage Actions Contributor	bd8acdb0-202c-4493-a7fe-ef98eefbfbc4	storage	10	0	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.Resources,Microsoft.StorageActions	
+Storage Actions Task Assignment Contributor	77789c21-1643-48a2-8f27-47f858540b51	storage	11	0	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.Resources,Microsoft.Storage	
+Storage Blob Data Contributor	ba92f5b4-2d11-453d-a403-e96b0029c9fe	storage	4	0	5	0	Microsoft.Storage	
+Storage Blob Data Owner	b7e6dc6d-f1e8-4753-8033-0f276bb0955b	storage	2	0	1	0	Microsoft.Storage	
+Storage Blob Data Reader	2a2b9908-6ea1-4ae2-8e65-a410df84e7d1	storage	2	0	1	0	Microsoft.Storage	
+Storage Blob Delegator	db58b8e5-c6ad-4a2a-8342-4190687cbf4a	storage	1	0	0	0	Microsoft.Storage	
+Storage Connector Contributor	9d819e60-1b9f-4871-b492-4e6cdee0b50a	storage	15	0	2	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.Resources,Microsoft.Storage	
+Storage DataShare Contributor	35c49d44-ccc1-4b18-8267-cfb3bacdd396	storage	13	0	1	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.Resources,Microsoft.Storage	
+Storage File Data Privileged Contributor	69566ab7-960f-475b-8e7c-b3118f30c6bd	storage	0	0	6	0	Microsoft.Storage	
+Storage File Data Privileged Reader	b8eda974-7b85-4f76-af95-65846b26df6d	storage	0	0	2	0	Microsoft.Storage	
+Storage File Data SMB Admin	bbf004e3-0e4b-4f86-ae4f-1f8fb47b357b	storage	0	0	7	0	Microsoft.Storage	
+Storage File Data SMB MI Admin	a235d3ee-5935-4cfb-8cc5-a3303ad5995e	storage	0	0	8	0	Microsoft.Storage	
+Storage File Data SMB Share Contributor	0c867c2a-1d8c-454a-a3db-ab2ea1bdc8bb	storage	0	0	3	0	Microsoft.Storage	
+Storage File Data SMB Share Elevated Contributor	a7264617-510b-434b-a828-9731dc254ea7	storage	0	0	4	0	Microsoft.Storage	
+Storage File Data SMB Share Reader	aba4ae5f-2193-4029-9191-0cb91df5e314	storage	0	0	1	0	Microsoft.Storage	
+Storage File Data SMB Take Ownership	5d9bac3f-34b2-432f-bde5-78aa8e73ce6b	storage	0	0	1	0	Microsoft.Storage	
+Storage File Delegator	765a04e0-5de8-4bb2-9bf6-b2a30bc03e91	storage	1	0	0	0	Microsoft.Storage	
+Storage Queue Data Contributor	974c5e8b-45b9-4653-ba55-5f855dd0fb88	storage	3	0	4	0	Microsoft.Storage	
+Storage Queue Data Message Processor	8a0f0c08-91a1-4084-bc3d-661d67233fed	storage	0	0	2	0	Microsoft.Storage	
+Storage Queue Data Message Sender	c6a89b2d-59bc-44d0-9896-0f6e12d7b80a	storage	0	0	1	0	Microsoft.Storage	
+Storage Queue Data Reader	19e7f393-937e-4f77-808e-94535e297925	storage	1	0	1	0	Microsoft.Storage	
+Storage Queue Delegator	7ee386e9-84f0-448e-80a6-f185f6533131	storage	1	0	0	0	Microsoft.Storage	
+Storage Table Data Contributor	0a9a7e1f-b9d0-4cc4-a60d-0319b160aaa3	storage	3	0	5	0	Microsoft.Storage	
+Storage Table Data Reader	76199698-9eea-4c19-bc75-cec21354c6b6	storage	1	0	1	0	Microsoft.Storage	
+Storage Table Delegator	965033a5-c8eb-4f35-b82f-fef460a3606d	storage	1	0	0	0	Microsoft.Storage	
+Azure Maps Data Contributor	8f5e0ce6-4f7b-4dcf-bddf-e6f48634a204	web-and-mobile	0	0	4	0	Microsoft.Maps	
+Azure Maps Data Reader	423170ca-a8f6-4b0f-8487-9e4eb8f49bfa	web-and-mobile	0	0	1	0	Microsoft.Maps	
+Azure Maps Search and Render Data Reader	6be48352-4f82-47c9-ad5e-0acacefdb005	web-and-mobile	0	0	2	0	Microsoft.Maps	
+Azure Spring Apps Application Configuration Service Config File Pattern Reader Role	25211fc6-dc78-40b6-b205-e4ac934fd9fd	web-and-mobile	2	0	1	0	Microsoft.AppPlatform	
+Azure Spring Apps Application Configuration Service Log Reader Role	6593e776-2a30-40f9-8a32-4fe28b77655d	web-and-mobile	2	0	1	0	Microsoft.AppPlatform	
+Azure Spring Apps Connect Role	80558df3-64f9-4c0f-b32d-e5094b036b0b	web-and-mobile	0	0	1	0	Microsoft.AppPlatform	
+Azure Spring Apps Job Log Reader Role	b459aa1d-e3c8-436f-ae21-c0531140f43e	web-and-mobile	3	0	2	0	Microsoft.AppPlatform	
+Azure Spring Apps Remote Debugging Role	a99b0159-1064-4c22-a57b-c9b3caa1c054	web-and-mobile	0	0	1	0	Microsoft.AppPlatform	
+Azure Spring Apps Spring Cloud Gateway Log Reader Role	4301dc2a-25a9-44b0-ae63-3636cf7f2bd2	web-and-mobile	2	0	1	0	Microsoft.AppPlatform	
+Azure Spring Cloud Config Server Contributor	a06f5c24-21a7-4e1a-aa2b-f19eb6684f5b	web-and-mobile	0	0	3	0	Microsoft.AppPlatform	
+Azure Spring Cloud Config Server Reader	d04c6db6-4947-4782-9e91-30a88feb7be7	web-and-mobile	0	0	1	0	Microsoft.AppPlatform	
+Azure Spring Cloud Data Reader	b5537268-8956-4941-a8f0-646150406f0c	web-and-mobile	0	0	1	0	Microsoft.AppPlatform	
+Azure Spring Cloud Service Registry Contributor	f5880b48-c26d-48be-b172-7927bfa1c8f1	web-and-mobile	0	0	3	0	Microsoft.AppPlatform	
+Azure Spring Cloud Service Registry Reader	cff1b556-2399-4e7e-856d-a8f754be7b65	web-and-mobile	0	0	1	0	Microsoft.AppPlatform	
+SignalR AccessKey Reader	04165923-9d83-45d5-8227-78b77b0a687e	web-and-mobile	5	0	0	0	Microsoft.Authorization,Microsoft.Resources,Microsoft.SignalRService,Microsoft.Support	
+SignalR App Server	420fcaa2-552c-430f-98ca-3264be4806c7	web-and-mobile	0	0	3	0	Microsoft.SignalRService	
+SignalR REST API Owner	fd53cd77-2268-407a-8f46-7e7863d0f521	web-and-mobile	0	0	5	0	Microsoft.SignalRService	
+SignalR REST API Reader	ddde6b66-c0df-4114-a159-3618637b3035	web-and-mobile	0	0	3	0	Microsoft.SignalRService	
+SignalR Service Owner	7e4f1700-ea5a-4f59-8f37-079cfe29dce3	web-and-mobile	0	0	1	0	Microsoft.SignalRService	
+SignalR/Web PubSub Contributor	8cf5e20a-e4b2-4e9d-b3a1-5ceb692c2761	web-and-mobile	6	0	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.Resources,Microsoft.SignalRService,Microsoft.Support	
+Web Plan Contributor	2cc479cb-7b4d-49a8-b449-8c00fd0f0a4b	web-and-mobile	9	0	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Support,Microsoft.Web	
+Web PubSub Service Owner	12cf5a90-567b-43ae-8102-96cf46c7d9b4	web-and-mobile	0	0	1	0	Microsoft.SignalRService	
+Web PubSub Service Reader	bfb1c7d2-fb1a-466b-b2ba-aee63b92deaf	web-and-mobile	0	0	1	0	Microsoft.SignalRService	
+Website Contributor	de139f84-1756-47ae-9be6-808fbbe84772	web-and-mobile	13	0	0	0	Microsoft.Authorization,Microsoft.Insights,Microsoft.ResourceHealth,Microsoft.Resources,Microsoft.Support,Microsoft.Web	

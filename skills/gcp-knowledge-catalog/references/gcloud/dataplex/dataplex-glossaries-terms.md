@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud dataplex glossaries terms create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud dataplex glossaries terms create - creates a glossary term
@@ -27,16 +29,15 @@ DESCRIPTION
 
 EXAMPLES
     To create a glossary term test-term in glossary test-glossary in project
-    test-project in location us-central1, with description test description,
+    PROJECT_ID in location us-central1, with description test description,
     displayName displayName and parent
-    projects/test-project/locations/us-central1/glossaries/test-glossary/categories/test-category
+    projects/PROJECT_ID/locations/us-central1/glossaries/test-glossary/categories/test-category
     , run:
 
         $ gcloud dataplex glossaries terms create test-term \
             --glossary=test-glossary --location=us-central1 \
-            --project=test-project \
-            --parent='projects/test-project/locations/us-central1/glossaries\
-        /test-glossary/categories/test-category' \
+            --project=PROJECT_ID \
+            --parent='projects/PROJECT_ID/locations/us-central1/glossaries/test-glossary/categories/test-category' \
             --description='test description' --display-name='displayName'
 
 POSITIONAL ARGUMENTS
@@ -113,19 +114,9 @@ NOTES
         $ gcloud alpha dataplex glossaries terms create
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud dataplex glossaries terms create test-term \
-    --glossary=test-glossary \
-    --location=us-central1 \
-    --project=test-project \
-    --parent='projects/test-project/locations/us-central1/glossaries/test-glossary/categories/test-category' \
-    --description='test description' \
-    --display-name='displayName'
-```
-
 ### gcloud dataplex glossaries terms delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -141,11 +132,11 @@ DESCRIPTION
 
 EXAMPLES
     To delete the glossary term test-term in glossary test-glossary in project
-    test-project in location us-central1, run:
+    PROJECT_ID in location us-central1, run:
 
         $ gcloud dataplex glossaries terms delete test-term \
           --glossary=test-glossary --location=us-central1 \
-          --project=test-project
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Glossary term resource - Arguments and flags that define the glossary term
@@ -208,6 +199,8 @@ NOTES
 
 ### gcloud dataplex glossaries terms describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud dataplex glossaries terms describe - describes a glossary term
@@ -222,11 +215,11 @@ DESCRIPTION
 
 EXAMPLES
     To describe the glossary term test-term in glossary test-glossary in
-    project test-project in loaction us-central1, run:
+    project PROJECT_ID in loaction us-central1, run:
 
         $ gcloud dataplex glossaries terms describe test-term \
             --glossary=test-glossary --location=us-central1 \
-            --project=test-project
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Glossary term resource - Arguments and flags that define the glossary term
@@ -393,6 +386,8 @@ NOTES
 
 ### gcloud dataplex glossaries terms update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder, also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud dataplex glossaries terms update - updates a glossary term
@@ -408,23 +403,22 @@ DESCRIPTION
 
 EXAMPLES
     To update display name, desciption and labels of glossary term test-term in
-    glossary test-glossary in project test-project in location us-central1,
+    glossary test-glossary in project PROJECT_ID in location us-central1,
     run:
 
         $ gcloud dataplex glossaries terms update test-term \
-            --location=us-central1 --project=test-project \
+            --location=us-central1 --project=PROJECT_ID \
             --glossary=test-glossary --description='updated description' \
             --display-name='updated displayName' \
             --labels=key1=value1,key2=value2
 
     To update parent of glossary term test-term in glossary test-glossary in
-    project test-project in location us-central1, run:
+    project PROJECT_ID in location us-central1, run:
 
         $ gcloud dataplex glossaries terms update test-term \
-            --location=us-central1 --project=test-project \
+            --location=us-central1 --project=PROJECT_ID \
             --glossary=test-glossary \
-            --parent='projects/test-project/locations/us-central1/glossaries\
-        /updated-glossary'
+            --parent='projects/PROJECT_ID/locations/us-central1/glossaries/updated-glossary'
 
 POSITIONAL ARGUMENTS
      Glossary term resource - Arguments and flags that define the Dataplex
@@ -499,16 +493,6 @@ NOTES
         $ gcloud alpha dataplex glossaries terms update
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud dataplex glossaries terms update test-term \
-    --location=us-central1 \
-    --project=test-project \
-    --glossary=test-glossary \
-    --parent='projects/test-project/locations/us-central1/glossaries/updated-glossary'
-```
-
 ### gcloud alpha dataplex glossaries terms create
 
 ```text
@@ -573,11 +557,46 @@ SYNOPSIS
         [--labels=[KEY=VALUE,...]] [--parent=PARENT] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud dataplex glossaries terms create` | `GLOSSARY_TERM` | POSITIONAL ARGUMENTS | ID of the glossary term or fully qualified identifier for the glossary term. |
+| `gcloud dataplex glossaries terms create` | `--glossary=GLOSSARY` | POSITIONAL ARGUMENTS | The name of glossary term to use. |
+| `gcloud dataplex glossaries terms create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the Dataplex resource. |
+| `gcloud dataplex glossaries terms create` | `--parent=PARENT` | REQUIRED FLAGS | Immediate parent of the created glossary term. |
+| `gcloud dataplex glossaries terms create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Description of the glossary term. |
+| `gcloud dataplex glossaries terms create` | `--display-name=DISPLAY_NAME` | OPTIONAL FLAGS | Display name of the glossary term. |
+| `gcloud dataplex glossaries terms create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud dataplex glossaries terms delete` | `GLOSSARY_TERM` | POSITIONAL ARGUMENTS | ID of the glossary term or fully qualified identifier for the glossary term. |
+| `gcloud dataplex glossaries terms delete` | `--glossary=GLOSSARY` | POSITIONAL ARGUMENTS | Identifier of the Dataplex Glossary resource. |
+| `gcloud dataplex glossaries terms delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the Dataplex resource. |
+| `gcloud dataplex glossaries terms describe` | `GLOSSARY_TERM` | POSITIONAL ARGUMENTS | ID of the glossary term or fully qualified identifier for the glossary term. |
+| `gcloud dataplex glossaries terms describe` | `--glossary=GLOSSARY` | POSITIONAL ARGUMENTS | Identifier of the Dataplex Glossary resource. |
+| `gcloud dataplex glossaries terms describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the Dataplex resource. |
+| `gcloud dataplex glossaries terms list` | `--glossary=GLOSSARY` | REQUIRED FLAGS | ID of the glossary or fully qualified identifier for the glossary. |
+| `gcloud dataplex glossaries terms list` | `--location=LOCATION` | REQUIRED FLAGS | Location of the Dataplex resource. |
+| `gcloud dataplex glossaries terms list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud dataplex glossaries terms list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud dataplex glossaries terms list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud dataplex glossaries terms list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud dataplex glossaries terms list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud dataplex glossaries terms update` | `GLOSSARY_TERM` | POSITIONAL ARGUMENTS | ID of the glossary term or fully qualified identifier for the glossary term. |
+| `gcloud dataplex glossaries terms update` | `--glossary=GLOSSARY` | POSITIONAL ARGUMENTS | The name of glossary term to use. |
+| `gcloud dataplex glossaries terms update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the Dataplex resource. |
+| `gcloud dataplex glossaries terms update` | `--description=DESCRIPTION` | FLAGS | Description of the glossary term. |
+| `gcloud dataplex glossaries terms update` | `--display-name=DISPLAY_NAME` | FLAGS | Display name of the glossary term. |
+| `gcloud dataplex glossaries terms update` | `--labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud dataplex glossaries terms update` | `--parent=PARENT` | FLAGS | Immediate parent of the created glossary term. |
+
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/dataplex/glossaries/terms (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

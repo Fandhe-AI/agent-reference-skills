@@ -13,13 +13,497 @@ Message types referenced by the methods listed under `references/rest/developerc
 - AccountConnector encapsulates what a platform administrator needs to configure for users to connect to the service providers, which includes, among other fields, the OAuth client ID, client secret, and authorization and token endpoints.
 - Version: v1
 
+### `AddGitRepositoryLinkPullRequestCommentRequest`
+
+- Request message for AddGitRepositoryLinkPullRequestComment.
+- Version: v1
+
+### `AddGitRepositoryLinkPullRequestReviewCommentRequest`
+
+- Request message for AddGitRepositoryLinkPullRequestReviewComment.
+- Version: v1
+
+### `AppHubService`
+
+- AppHubService represents the App Hub Service.
+- Version: v1
+
+### `AppHubWorkload`
+
+- AppHubWorkload represents the App Hub Workload.
+- Version: v1
+
+### `ArtifactConfig`
+
+- The artifact config of the artifact that is deployed.
+- Version: v1
+
+### `ArtifactDeployment`
+
+- The ArtifactDeployment resource represents the deployment of the artifact within the InsightsConfig resource.
+- Version: v1
+
+### `BasicAuthentication`
+
+- Basic authentication with username and password.
+- Version: v1
+
+### `BearerTokenAuthentication`
+
+- Bearer token authentication with a token.
+- Version: v1
+
+### `BitbucketCloudConfig`
+
+- Configuration for connections to an instance of Bitbucket Cloud.
+- Version: v1
+
+### `BitbucketDataCenterConfig`
+
+- Configuration for connections to an instance of Bitbucket Data Center.
+- Version: v1
+
+### `BlameRange`
+
+- BlameRange represents blame information for a range of lines.
+- Version: v1
+
+### `CancelOperationRequest`
+
+- The request message for Operations.CancelOperation.
+- Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
+
+### `Connection`
+
+- Message describing Connection object
+- Version: v1
+
+### `CryptoKeyConfig`
+
+- The crypto key configuration. This field is used by the Customer-managed encryption keys (CMEK) feature.
+- Version: v1
+
+### `CustomOAuthConfig`
+
+- Message for a customized OAuth config.
+- Version: v1
+
+### `DeploymentEvent`
+
+- The DeploymentEvent resource represents the deployment of the artifact within the InsightsConfig resource.
+- Version: v1
+
+### `DiffGitRepositoryLinkCommitResponse`
+
+- Response message for DiffGitRepositoryLinkCommit.
+- Version: v1
+
+### `Empty`
+
+- A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); }
+- Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
+
+### `ExchangeError`
+
+- Message for representing an error from exchanging OAuth tokens.
+- Version: v1
+
+### `FetchAccessTokenRequest`
+
+- Message for fetching an OAuth access token.
+- Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
+
+### `FetchAccessTokenResponse`
+
+- Message for responding to getting an OAuth access token.
+- Version: v1
+
+### `FetchGitHubInstallationsResponse`
+
+- Response of fetching github installations.
+- Version: v1
+
+### `FetchGitRefsResponse`
+
+- Response for fetching git refs.
+- Version: v1
+
+### `FetchGitRepositoryLinkCommitListResponse`
+
+- Response message for FetchGitRepositoryLinkCommitList.
+- Version: v1
+
+### `FetchGitRepositoryLinkCommitResponse`
+
+- Response message for FetchGitRepositoryLinkCommit.
+- Version: v1
+
+### `FetchGitRepositoryLinkFileBlameResponse`
+
+- Response message for FetchGitRepositoryLinkFileBlame.
+- Version: v1
+
+### `FetchGitRepositoryLinkPullRequestListResponse`
+
+- Response message for FetchGitRepositoryLinkPullRequestList.
+- Version: v1
+
+### `FetchLinkableGitRepositoriesResponse`
+
+- Response message for FetchLinkableGitRepositories.
+- Version: v1
+
+### `FetchReadTokenRequest`
+
+- Message for fetching SCM read token.
+- Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
+
+### `FetchReadTokenResponse`
+
+- Message for responding to get read token.
+- Version: v1
+
+### `FetchReadWriteTokenRequest`
+
+- Message for fetching SCM read/write token.
+- Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
+
+### `FetchReadWriteTokenResponse`
+
+- Message for responding to get read/write token.
+- Version: v1
+
+### `FetchUserRepositoriesResponse`
+
+- Response message for FetchUserRepositories.
+- Version: v1
+
+### `FieldVisibility`
+
+- Visibility rules for individual tool parameters (fields). This allows producers to hide specific fields in tools/list and tools/call.
+- Version: v1
+
+### `FileDiff`
+
+- Message for a file diff.
+- Version: v1
+
+### `FinishOAuthResponse`
+
+- Message for responding to finishing an OAuth flow.
+- Version: v1
+
+### `GKEWorkload`
+
+- GKEWorkload represents the Google Kubernetes Engine runtime.
+- Version: v1
+
+### `GenericHTTPEndpointConfig`
+
+- Defines the configuration for connections to an HTTP service provider.
+- Version: v1
+
+### `GitHubConfig`
+
+- Configuration for connections to github.com.
+- Version: v1
+
+### `GitHubEnterpriseConfig`
+
+- Configuration for connections to an instance of GitHub Enterprise.
+- Version: v1
+
+### `GitLabConfig`
+
+- Configuration for connections to gitlab.com.
+- Version: v1
+
+### `GitLabEnterpriseConfig`
+
+- Configuration for connections to an instance of GitLab Enterprise.
+- Version: v1
+
+### `GitProxyConfig`
+
+- Configuration for proxies. For legacy reasons, this message is named `GitProxyConfig`, but it includes settings for both Git and HTTP proxy.
+- Version: v1
+
+### `GitRepositoryLink`
+
+- Message describing the GitRepositoryLink object
+- Version: v1
+
+### `GoogleArtifactAnalysis`
+
+- Google Artifact Analysis configurations.
+- Version: v1
+
+### `GoogleArtifactRegistry`
+
+- Google Artifact Registry configurations.
+- Version: v1
+
+### `GoogleCloudRun`
+
+- GoogleCloudRun represents the Cloud Run runtime.
+- Version: v1
+
+### `HttpBody`
+
+- Message that represents an arbitrary HTTP body. It should only be used for payload formats that can't be represented as JSON, such as raw binary or an HTML page. This message can be used both in streaming and non-streaming API methods in the request as well as the response. It can be used as a top-level request field, which is convenient if one wants to extract parameters from either the URL or HTTP template into the request fields and also want access to the raw HTTP body. Example: message GetResourceRequest { // A unique request id. string request_id = 1; // The raw HTTP body is bound to this field. google.api.HttpBody http_body = 2; } service ResourceService { rpc GetResource(GetResourceRequest) returns (google.api.HttpBody); rpc UpdateResource(google.api.HttpBody) returns (google.protobuf.Empty); } Example with streaming methods: service CaldavService { rpc GetCalendar(stream google.api.HttpBody) returns (stream google.api.HttpBody); rpc UpdateCalendar(stream google.api.HttpBody) returns (stream google.api.HttpBody); } Use of this type only changes how the request and response bodies are handled, all other features will continue to work unchanged.
+- Version: v1
+
+### `InsightsConfig`
+
+- The InsightsConfig resource is the core configuration object to capture events from your Software Development Lifecycle. It acts as the central hub for managing how Developer Connect understands your application, its runtime environments, and the artifacts deployed within them.
+- Version: v1
+
+### `Installation`
+
+- Represents an installation of the GitHub App.
+- Version: v1
+
+### `InstallationState`
+
+- Describes stage and necessary actions to be taken by the user to complete the installation. Used for GitHub and GitHub Enterprise based connections.
+- Version: v1
+
+### `LinkableGitRepository`
+
+- LinkableGitRepository represents a git repository that can be linked to a connection.
+- Version: v1
+
+### `ListAccountConnectorsResponse`
+
+- Message for response to listing AccountConnectors
+- Version: v1
+
+### `ListConnectionsResponse`
+
+- Message for response to listing Connections
+- Version: v1
+
+### `ListDeploymentEventsResponse`
+
+- Response to listing DeploymentEvents.
+- Version: v1
+
+### `ListGitRepositoryLinksResponse`
+
+- Message for response to listing GitRepositoryLinks
+- Version: v1
+
+### `ListInsightsConfigsResponse`
+
+- Request for response to listing InsightsConfigs.
+- Version: v1
+
+### `ListLocationsResponse`
+
+- The response message for Locations.ListLocations.
+- Version: v1
+
+### `ListOperationsResponse`
+
+- The response message for Operations.ListOperations.
+- Version: v1
+
+### `ListUsersResponse`
+
+- Message for response to listing Users
+- Version: v1
+
+### `Location`
+
+- A resource that represents a Google Cloud location.
+- Version: v1
+
+### `McpToolVisibility`
+
+- Profile describing the visibility restriction of an MCP tool. Key: "google.com/tool.profiles/visibility.restriction"
+- Version: v1
+
+### `ModifyGitRepositoryLinkPullRequestRequest`
+
+- Message for modifying SCM Pull Request.
+- Version: v1
+
+### `OAuthCredential`
+
+- Represents an OAuth token of the account that authorized the Connection, and associated metadata.
+- Version: v1
+
+### `OpenGitRepositoryLinkPullRequestRequest`
+
+- Message for opening SCM Pull Request.
+- Version: v1
+
+### `Operation`
+
+- This resource represents a long-running operation that is the result of a network API call.
+- Version: v1
+
+### `OperationMetadata`
+
+- Represents the metadata of the long-running operation.
+- Version: v1
+
+### `ProcessBitbucketCloudWebhookRequest`
+
+- RPC request object accepted by the ProcessBitbucketCloudWebhook RPC method.
+- Version: v1
+
+### `ProcessBitbucketDataCenterWebhookRequest`
+
+- RPC request object accepted by the ProcessBitbucketDataCenterWebhook RPC method.
+- Version: v1
+
+### `ProcessGitHubEnterpriseWebhookRequest`
+
+- RPC request object accepted by the ProcessGitHubEnterpriseWebhook RPC method.
+- Version: v1
+
+### `ProcessGitLabEnterpriseWebhookRequest`
+
+- RPC request object accepted by the ProcessGitLabEnterpriseWebhook RPC method.
+- Version: v1
+
+### `ProcessGitLabWebhookRequest`
+
+- RPC request object accepted by the ProcessGitLabWebhook RPC method.
+- Version: v1
+
+### `Projects`
+
+- Projects represents the projects to track with the InsightsConfig.
+- Version: v1
+
+### `ProviderOAuthConfig`
+
+- ProviderOAuthConfig is the OAuth config for a provider.
+- Version: v1
+
+### `ProxyConfig`
+
+- The proxy configuration.
+- Version: v1
+
+### `PullRequest`
+
+- Message representing a SCM Pull Request.
+- Version: v1
+
+### `PullRequestComment`
+
+- Message representing a SCM Pull Request Comment.
+- Version: v1
+
+### `PullRequestReviewComment`
+
+- Message representing a SCM Pull Request Review Comment (inline on diff).
+- Version: v1
+
+### `RuntimeConfig`
+
+- RuntimeConfig represents the runtimes where the application is deployed.
+- Version: v1
+
+### `SCMCommit`
+
+- SCMCommit represents commit metadata.
+- Version: v1
+
+### `SecureSourceManagerInstanceConfig`
+
+- Configuration for connections to Secure Source Manager instance
+- Version: v1
+
+### `ServiceDirectoryConfig`
+
+- ServiceDirectoryConfig represents Service Directory configuration for a connection.
+- Version: v1
+
+### `StartOAuthResponse`
+
+- Message for responding to starting an OAuth flow.
+- Version: v1
+
+### `Status`
+
+- The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by gRPC (https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the API Design Guide (https://cloud.google.com/apis/design/errors).
+- Version: v1
+
+### `User`
+
+- User represents a user connected to the service providers through a AccountConnector.
+- Version: v1
+
+### `UserCredential`
+
+- Represents a personal access token that authorized the Connection, and associated metadata.
+- Version: v1
+
+### `UserRepository`
+
+- A user repository that can be linked to the account connector. Consists of the repo name and the git proxy URL to forward requests to this repo.
+- Version: v1
+
+### Shape of `AccountConnector`
+
+Generated from the Discovery schema (not in the official docs); values show each field type:
+
+```json
+{
+  "annotations": "map<string, string>",
+  "createTime": "string (google-datetime)",
+  "customOauthConfig": "CustomOAuthConfig",
+  "etag": "string",
+  "labels": "map<string, string>",
+  "name": "string",
+  "oauthStartUri": "string",
+  "providerOauthConfig": "ProviderOAuthConfig",
+  "proxyConfig": "ProxyConfig",
+  "uid": "string",
+  "updateTime": "string (google-datetime)"
+}
+```
+
+### Example `AccountConnector` value
+
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
+
+```json
+{
+  "annotations": {},
+  "createTime": "",
+  "customOauthConfig": {},
+  "etag": "",
+  "labels": {},
+  "name": "",
+  "oauthStartUri": "",
+  "providerOauthConfig": {},
+  "proxyConfig": {},
+  "uid": "",
+  "updateTime": ""
+}
+```
+
+## Options / Props
+
+### `AccountConnector` fields
+
 | Field | Type | Description |
 |---|---|---|
-| `annotations` | object | Optional. Allows users to store small amounts of arbitrary data. |
+| `annotations` | `map<string, string>` | Optional. Allows users to store small amounts of arbitrary data. |
 | `createTime` | string (google-datetime) | Output only. The timestamp when the accountConnector was created. |
 | `customOauthConfig` | CustomOAuthConfig | Custom OAuth config. |
 | `etag` | string | Optional. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. |
-| `labels` | object | Optional. Labels as key value pairs |
+| `labels` | `map<string, string>` | Optional. Labels as key value pairs |
 | `name` | string | Identifier. The resource name of the accountConnector, in the format `projects/{project}/locations/{location}/accountConnectors/{account_connector_id}`. |
 | `oauthStartUri` | string | Output only. Start OAuth flow by clicking on this URL. |
 | `providerOauthConfig` | ProviderOAuthConfig | Optional. Provider OAuth config. |
@@ -27,20 +511,14 @@ Message types referenced by the methods listed under `references/rest/developerc
 | `uid` | string | Output only. A system-assigned unique identifier for the Account Connector. |
 | `updateTime` | string (google-datetime) | Output only. The timestamp when the accountConnector was updated. |
 
-### `AddGitRepositoryLinkPullRequestCommentRequest`
-
-- Request message for AddGitRepositoryLinkPullRequestComment.
-- Version: v1
+### `AddGitRepositoryLinkPullRequestCommentRequest` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `comment` | PullRequestComment | Required. The comment to add. |
 | `pullRequestId` | string | Required. The ID of the Pull Request. |
 
-### `AddGitRepositoryLinkPullRequestReviewCommentRequest`
-
-- Request message for AddGitRepositoryLinkPullRequestReviewComment.
-- Version: v1
+### `AddGitRepositoryLinkPullRequestReviewCommentRequest` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -48,10 +526,7 @@ Message types referenced by the methods listed under `references/rest/developerc
 | `commitId` | string | Optional. The commit SHA to comment on. If not specified, defaults to the HEAD commit of the Pull Request. |
 | `pullRequestId` | string | Required. The ID of the Pull Request. |
 
-### `AppHubService`
-
-- AppHubService represents the App Hub Service.
-- Version: v1
+### `AppHubService` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -59,10 +534,7 @@ Message types referenced by the methods listed under `references/rest/developerc
 | `criticality` | string | Output only. The criticality of the App Hub Service. |
 | `environment` | string | Output only. The environment of the App Hub Service. |
 
-### `AppHubWorkload`
-
-- AppHubWorkload represents the App Hub Workload.
-- Version: v1
+### `AppHubWorkload` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -70,10 +542,7 @@ Message types referenced by the methods listed under `references/rest/developerc
 | `environment` | string | Output only. The environment of the App Hub Workload. |
 | `workload` | string | Required. Output only. Immutable. The name of the App Hub Workload. Format: `projects/{project}/locations/{location}/applications/{application}/workloads/{workload}`. |
 
-### `ArtifactConfig`
-
-- The artifact config of the artifact that is deployed.
-- Version: v1
+### `ArtifactConfig` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -81,10 +550,7 @@ Message types referenced by the methods listed under `references/rest/developerc
 | `googleArtifactRegistry` | GoogleArtifactRegistry | Optional. Set if the artifact is stored in Artifact registry. |
 | `uri` | string | Required. Immutable. The URI of the artifact that is deployed. e.g. `us-docker.pkg.dev/my-project/my-repo/image`. The URI does not include the tag / digest because it captures a lineage of artifacts. |
 
-### `ArtifactDeployment`
-
-- The ArtifactDeployment resource represents the deployment of the artifact within the InsightsConfig resource.
-- Version: v1
+### `ArtifactDeployment` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -93,33 +559,24 @@ Message types referenced by the methods listed under `references/rest/developerc
 | `containerStatusSummary` | string | Output only. The summary of container status of the artifact deployment. Format as `ContainerStatusState-Reason : restartCount` e.g. "Waiting-ImagePullBackOff : 3" |
 | `deployTime` | string (google-datetime) | Output only. The time at which the deployment was deployed. |
 | `id` | string | Output only. Unique identifier of `ArtifactDeployment`. |
-| `sourceCodeUris` | array<string> | Output only. The URIs of the source code, if available. For Cloud Run source deploy for example: `gs://my-bucket/my-folder/1234567890.abcde-fdbe.zip#1234567890` |
-| `sourceCommitUris` | array<string> | Output only. The source commits at which this artifact was built. Extracted from provenance. |
+| `sourceCodeUris` | `array<string>` | Output only. The URIs of the source code, if available. For Cloud Run source deploy for example: `gs://my-bucket/my-folder/1234567890.abcde-fdbe.zip#1234567890` |
+| `sourceCommitUris` | `array<string>` | Output only. The source commits at which this artifact was built. Extracted from provenance. |
 | `undeployTime` | string (google-datetime) | Output only. The time at which the deployment was undeployed, all artifacts are considered undeployed once this time is set. |
 
-### `BasicAuthentication`
-
-- Basic authentication with username and password.
-- Version: v1
+### `BasicAuthentication` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `passwordSecretVersion` | string | The password SecretManager secret version to authenticate as. |
 | `username` | string | Required. The username to authenticate as. |
 
-### `BearerTokenAuthentication`
-
-- Bearer token authentication with a token.
-- Version: v1
+### `BearerTokenAuthentication` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `tokenSecretVersion` | string | Optional. The token SecretManager secret version to authenticate as. |
 
-### `BitbucketCloudConfig`
-
-- Configuration for connections to an instance of Bitbucket Cloud.
-- Version: v1
+### `BitbucketCloudConfig` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -128,10 +585,7 @@ Message types referenced by the methods listed under `references/rest/developerc
 | `webhookSecretSecretVersion` | string | Required. Immutable. SecretManager resource containing the webhook secret used to verify webhook events, formatted as `projects/*/secrets/*/versions/*` or `projects/*/locations/*/secrets/*/versions/*` (if regional secrets are supported in that location). This is used to validate and create webhooks. |
 | `workspace` | string | Required. The Bitbucket Cloud Workspace ID to be connected to Google Cloud Platform. |
 
-### `BitbucketDataCenterConfig`
-
-- Configuration for connections to an instance of Bitbucket Data Center.
-- Version: v1
+### `BitbucketDataCenterConfig` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -143,10 +597,7 @@ Message types referenced by the methods listed under `references/rest/developerc
 | `sslCaCertificate` | string | Optional. SSL certificate authority to trust when making requests to Bitbucket Data Center. |
 | `webhookSecretSecretVersion` | string | Required. Immutable. SecretManager resource containing the webhook secret used to verify webhook events, formatted as `projects/*/secrets/*/versions/*` or `projects/*/locations/*/secrets/*/versions/*` (if regional secrets are supported in that location). This is used to validate webhooks. |
 
-### `BlameRange`
-
-- BlameRange represents blame information for a range of lines.
-- Version: v1
+### `BlameRange` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -154,19 +605,11 @@ Message types referenced by the methods listed under `references/rest/developerc
 | `firstLine` | integer (int32) | The 1-indexed starting line number of the range (inclusive). |
 | `lastLine` | integer (int32) | The 1-indexed ending line number of the range (inclusive). |
 
-### `CancelOperationRequest`
-
-- The request message for Operations.CancelOperation.
-- Version: v1
-
-### `Connection`
-
-- Message describing Connection object
-- Version: v1
+### `Connection` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `annotations` | object | Optional. Allows clients to store small amounts of arbitrary data. |
+| `annotations` | `map<string, string>` | Optional. Allows clients to store small amounts of arbitrary data. |
 | `bitbucketCloudConfig` | BitbucketCloudConfig | Configuration for connections to an instance of Bitbucket Clouds. |
 | `bitbucketDataCenterConfig` | BitbucketDataCenterConfig | Configuration for connections to an instance of Bitbucket Data Center. |
 | `createTime` | string (google-datetime) | Output only. Create timestamp. |
@@ -181,26 +624,20 @@ Message types referenced by the methods listed under `references/rest/developerc
 | `gitlabEnterpriseConfig` | GitLabEnterpriseConfig | Configuration for connections to an instance of GitLab Enterprise. |
 | `httpConfig` | GenericHTTPEndpointConfig | Optional. Configuration for connections to an HTTP service provider. |
 | `installationState` | InstallationState | Output only. Installation state of the Connection. |
-| `labels` | object | Optional. Labels as key value pairs |
+| `labels` | `map<string, string>` | Optional. Labels as key value pairs |
 | `name` | string | Identifier. The resource name of the connection, in the format `projects/{project}/locations/{location}/connections/{connection_id}`. |
 | `reconciling` | boolean | Output only. Set to true when the connection is being set up or updated in the background. |
 | `secureSourceManagerInstanceConfig` | SecureSourceManagerInstanceConfig | Configuration for connections to an instance of Secure Source Manager. |
 | `uid` | string | Output only. A system-assigned unique identifier for the Connection. |
 | `updateTime` | string (google-datetime) | Output only. Update timestamp. |
 
-### `CryptoKeyConfig`
-
-- The crypto key configuration. This field is used by the Customer-managed encryption keys (CMEK) feature.
-- Version: v1
+### `CryptoKeyConfig` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `keyReference` | string | Required. The name of the key which is used to encrypt/decrypt customer data. For key in Cloud KMS, the key should be in the format of `projects/*/locations/*/keyRings/*/cryptoKeys/*`. |
 
-### `CustomOAuthConfig`
-
-- Message for a customized OAuth config.
-- Version: v1
+### `CustomOAuthConfig` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -210,20 +647,17 @@ Message types referenced by the methods listed under `references/rest/developerc
 | `hostUri` | string | Required. The host URI of the OAuth application. |
 | `pkceDisabled` | boolean | Optional. Disable PKCE for this OAuth config. PKCE is enabled by default. |
 | `scmProvider` | string enum | Required. The type of the SCM provider. Values: `SCM_PROVIDER_UNKNOWN`, `GITHUB_ENTERPRISE`, `GITLAB_ENTERPRISE`, `BITBUCKET_DATA_CENTER`. |
-| `scopes` | array<string> | Required. The scopes to be requested during OAuth. |
+| `scopes` | `array<string>` | Required. The scopes to be requested during OAuth. |
 | `serverVersion` | string | Output only. SCM server version installed at the host URI. |
 | `serviceDirectoryConfig` | ServiceDirectoryConfig | Optional. Configuration for using Service Directory to connect to a private service. |
 | `sslCaCertificate` | string | Optional. SSL certificate to use for requests to a private service. |
 | `tokenUri` | string | Required. Immutable. The OAuth2 token request URL. |
 
-### `DeploymentEvent`
-
-- The DeploymentEvent resource represents the deployment of the artifact within the InsightsConfig resource.
-- Version: v1
+### `DeploymentEvent` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `artifactDeployments` | array<ArtifactDeployment> | Output only. The artifact deployments of the DeploymentEvent. Each artifact deployment contains the artifact uri and the runtime configuration uri. For GKE, this would be all the containers images that are deployed in the pod. |
+| `artifactDeployments` | `array<ArtifactDeployment>` | Output only. The artifact deployments of the DeploymentEvent. Each artifact deployment contains the artifact uri and the runtime configuration uri. For GKE, this would be all the containers images that are deployed in the pod. |
 | `createTime` | string (google-datetime) | Output only. The create time of the DeploymentEvent. |
 | `deployTime` | string (google-datetime) | Output only. The time at which the DeploymentEvent was deployed. This would be the min of all ArtifactDeployment deploy_times. |
 | `name` | string | Identifier. The name of the DeploymentEvent. This name is provided by Developer Connect insights. Format: projects/{project}/locations/{location}/insightsConfigs/{insights_config}/deploymentEvents/{uuid} |
@@ -233,124 +667,76 @@ Message types referenced by the methods listed under `references/rest/developerc
 | `undeployTime` | string (google-datetime) | Output only. The time at which the DeploymentEvent was undeployed, all artifacts are considered undeployed once this time is set. This would be the max of all ArtifactDeployment undeploy_times. If any ArtifactDeployment is still active (i.e. does not have an undeploy_time), this field will be empty. |
 | `updateTime` | string (google-datetime) | Output only. The update time of the DeploymentEvent. |
 
-### `DiffGitRepositoryLinkCommitResponse`
-
-- Response message for DiffGitRepositoryLinkCommit.
-- Version: v1
+### `DiffGitRepositoryLinkCommitResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `files` | array<FileDiff> | The file diff extracted from the unified diff. |
+| `files` | `array<FileDiff>` | The file diff extracted from the unified diff. |
 
-### `Empty`
-
-- A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); }
-- Version: v1
-
-### `ExchangeError`
-
-- Message for representing an error from exchanging OAuth tokens.
-- Version: v1
+### `ExchangeError` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `code` | string | https://datatracker.ietf.org/doc/html/rfc6749#section-5.2 - error |
 | `description` | string | https://datatracker.ietf.org/doc/html/rfc6749#section-5.2 - error_description |
 
-### `FetchAccessTokenRequest`
-
-- Message for fetching an OAuth access token.
-- Version: v1
-
-### `FetchAccessTokenResponse`
-
-- Message for responding to getting an OAuth access token.
-- Version: v1
+### `FetchAccessTokenResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `exchangeError` | ExchangeError | The error resulted from exchanging OAuth tokens from the service provider. |
 | `expirationTime` | string (google-datetime) | Expiration timestamp. Can be empty if unknown or non-expiring. |
-| `scopes` | array<string> | The scopes of the access token. |
+| `scopes` | `array<string>` | The scopes of the access token. |
 | `token` | string | The token content. |
 
-### `FetchGitHubInstallationsResponse`
-
-- Response of fetching github installations.
-- Version: v1
+### `FetchGitHubInstallationsResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `installations` | array<Installation> | List of installations available to the OAuth user (for github.com) or all the installations (for GitHub enterprise). |
+| `installations` | `array<Installation>` | List of installations available to the OAuth user (for github.com) or all the installations (for GitHub enterprise). |
 
-### `FetchGitRefsResponse`
-
-- Response for fetching git refs.
-- Version: v1
+### `FetchGitRefsResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `nextPageToken` | string | A token identifying a page of results the server should return. |
-| `refNames` | array<string> | Name of the refs fetched. |
+| `refNames` | `array<string>` | Name of the refs fetched. |
 
-### `FetchGitRepositoryLinkCommitListResponse`
-
-- Response message for FetchGitRepositoryLinkCommitList.
-- Version: v1
+### `FetchGitRepositoryLinkCommitListResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `commits` | array<SCMCommit> | The list of commit metadata. |
-| `nextPageToken` | string | A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. |
+| `commits` | `array<SCMCommit>` | The list of commit metadata. |
+| `nextPageToken` | string | A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
-### `FetchGitRepositoryLinkCommitResponse`
-
-- Response message for FetchGitRepositoryLinkCommit.
-- Version: v1
+### `FetchGitRepositoryLinkCommitResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `commit` | SCMCommit | The commit metadata. |
-| `files` | array<FileDiff> | List of file changes and patch diffs. Omitted when view is `BASIC`. Patch diffs (`FileDiff.patch`) are only populated when `path_filters` is specified in the request. |
+| `files` | `array<FileDiff>` | List of file changes and patch diffs. Omitted when view is `BASIC`. Patch diffs (`FileDiff.patch`) are only populated when `path_filters` is specified in the request. |
 
-### `FetchGitRepositoryLinkFileBlameResponse`
-
-- Response message for FetchGitRepositoryLinkFileBlame.
-- Version: v1
+### `FetchGitRepositoryLinkFileBlameResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `ranges` | array<BlameRange> | The list of blame ranges for the file. |
+| `ranges` | `array<BlameRange>` | The list of blame ranges for the file. |
 
-### `FetchGitRepositoryLinkPullRequestListResponse`
-
-- Response message for FetchGitRepositoryLinkPullRequestList.
-- Version: v1
+### `FetchGitRepositoryLinkPullRequestListResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `nextPageToken` | string | A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. |
-| `pullRequests` | array<PullRequest> | The list of pull requests. |
+| `nextPageToken` | string | A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
+| `pullRequests` | `array<PullRequest>` | The list of pull requests. |
 
-### `FetchLinkableGitRepositoriesResponse`
-
-- Response message for FetchLinkableGitRepositories.
-- Version: v1
+### `FetchLinkableGitRepositoriesResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `linkableGitRepositories` | array<LinkableGitRepository> | The git repositories that can be linked to the connection. |
+| `linkableGitRepositories` | `array<LinkableGitRepository>` | The git repositories that can be linked to the connection. |
 | `nextPageToken` | string | A token identifying a page of results the server should return. |
 
-### `FetchReadTokenRequest`
-
-- Message for fetching SCM read token.
-- Version: v1
-
-### `FetchReadTokenResponse`
-
-- Message for responding to get read token.
-- Version: v1
+### `FetchReadTokenResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -358,15 +744,7 @@ Message types referenced by the methods listed under `references/rest/developerc
 | `gitUsername` | string | The git_username to specify when making a git clone with the token. For example, for GitHub GitRepositoryLinks, this would be "x-access-token" |
 | `token` | string | The token content. |
 
-### `FetchReadWriteTokenRequest`
-
-- Message for fetching SCM read/write token.
-- Version: v1
-
-### `FetchReadWriteTokenResponse`
-
-- Message for responding to get read/write token.
-- Version: v1
+### `FetchReadWriteTokenResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -374,30 +752,21 @@ Message types referenced by the methods listed under `references/rest/developerc
 | `gitUsername` | string | The git_username to specify when making a git clone with the token. For example, for GitHub GitRepositoryLinks, this would be "x-access-token" |
 | `token` | string | The token content. |
 
-### `FetchUserRepositoriesResponse`
-
-- Response message for FetchUserRepositories.
-- Version: v1
+### `FetchUserRepositoriesResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `nextPageToken` | string | A token identifying a page of results the server should return. |
-| `userRepos` | array<UserRepository> | The repositories that the user can access with this account connector. |
+| `userRepos` | `array<UserRepository>` | The repositories that the user can access with this account connector. |
 
-### `FieldVisibility`
-
-- Visibility rules for individual tool parameters (fields). This allows producers to hide specific fields in tools/list and tools/call.
-- Version: v1
+### `FieldVisibility` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `restriction` | string | The visibility restriction labels for this field (comma-separated). |
 | `selector` | string | The name of the parameter in the input_schema or output_schema. |
 
-### `FileDiff`
-
-- Message for a file diff.
-- Version: v1
+### `FileDiff` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -405,29 +774,20 @@ Message types referenced by the methods listed under `references/rest/developerc
 | `path` | string | Relative path to the file in the repository. |
 | `status` | string | Status of change: "ADDED", "MODIFIED", "REMOVED", "RENAMED". |
 
-### `FinishOAuthResponse`
-
-- Message for responding to finishing an OAuth flow.
-- Version: v1
+### `FinishOAuthResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `exchangeError` | ExchangeError | The error resulted from exchanging OAuth tokens from the service provider. |
 
-### `GKEWorkload`
-
-- GKEWorkload represents the Google Kubernetes Engine runtime.
-- Version: v1
+### `GKEWorkload` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `cluster` | string | Required. Immutable. The name of the GKE cluster. Format: `projects/{project}/locations/{location}/clusters/{cluster}`. |
 | `deployment` | string | Output only. The name of the GKE deployment. Format: `projects/{project}/locations/{location}/clusters/{cluster}/namespaces/{namespace}/deployments/{deployment}`. |
 
-### `GenericHTTPEndpointConfig`
-
-- Defines the configuration for connections to an HTTP service provider.
-- Version: v1
+### `GenericHTTPEndpointConfig` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -437,10 +797,7 @@ Message types referenced by the methods listed under `references/rest/developerc
 | `serviceDirectoryConfig` | ServiceDirectoryConfig | Optional. Configuration for using Service Directory to privately connect to a HTTP service provider. This should only be set if the Http service provider is hosted on-premises and not reachable by public internet. If this field is left empty, calls to the HTTP service provider will be made over the public internet. |
 | `sslCaCertificate` | string | Optional. The SSL certificate to use for requests to the HTTP service provider. |
 
-### `GitHubConfig`
-
-- Configuration for connections to github.com.
-- Version: v1
+### `GitHubConfig` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -449,10 +806,7 @@ Message types referenced by the methods listed under `references/rest/developerc
 | `githubApp` | string enum | Required. Immutable. The GitHub Application that was installed to the GitHub user or organization. Values: `GIT_HUB_APP_UNSPECIFIED`, `DEVELOPER_CONNECT`, `FIREBASE`, `GEMINI_CODE_ASSIST`, `DATAFORM`. |
 | `installationUri` | string | Output only. The URI to navigate to in order to manage the installation associated with this GitHubConfig. |
 
-### `GitHubEnterpriseConfig`
-
-- Configuration for connections to an instance of GitHub Enterprise.
-- Version: v1
+### `GitHubEnterpriseConfig` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -468,10 +822,7 @@ Message types referenced by the methods listed under `references/rest/developerc
 | `sslCaCertificate` | string | Optional. SSL certificate to use for requests to GitHub Enterprise. |
 | `webhookSecretSecretVersion` | string | Optional. SecretManager resource containing the webhook secret of the GitHub App, formatted as `projects/*/secrets/*/versions/*` or `projects/*/locations/*/secrets/*/versions/*` (if regional secrets are supported in that location). |
 
-### `GitLabConfig`
-
-- Configuration for connections to gitlab.com.
-- Version: v1
+### `GitLabConfig` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -479,10 +830,7 @@ Message types referenced by the methods listed under `references/rest/developerc
 | `readAuthorizerCredential` | UserCredential | Required. A GitLab personal access token with the minimum `read_api` scope access and a minimum role of `reporter`. The GitLab Projects visible to this Personal Access Token will control which Projects Developer Connect has access to. |
 | `webhookSecretSecretVersion` | string | Required. Immutable. SecretManager resource containing the webhook secret of a GitLab project, formatted as `projects/*/secrets/*/versions/*` or `projects/*/locations/*/secrets/*/versions/*` (if regional secrets are supported in that location). This is used to validate webhooks. |
 
-### `GitLabEnterpriseConfig`
-
-- Configuration for connections to an instance of GitLab Enterprise.
-- Version: v1
+### `GitLabEnterpriseConfig` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -494,99 +842,75 @@ Message types referenced by the methods listed under `references/rest/developerc
 | `sslCaCertificate` | string | Optional. SSL Certificate Authority certificate to use for requests to GitLab Enterprise instance. |
 | `webhookSecretSecretVersion` | string | Required. Immutable. SecretManager resource containing the webhook secret of a GitLab project, formatted as `projects/*/secrets/*/versions/*` or `projects/*/locations/*/secrets/*/versions/*` (if regional secrets are supported in that location). This is used to validate webhooks. |
 
-### `GitProxyConfig`
-
-- Configuration for proxies. For legacy reasons, this message is named `GitProxyConfig`, but it includes settings for both Git and HTTP proxy.
-- Version: v1
+### `GitProxyConfig` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `enabled` | boolean | Optional. Setting this to true allows the Git proxy to be used for performing Git operations on the repositories linked in the connection. |
 | `httpProxyBaseUri` | string | Output only. The base URI for the HTTP proxy endpoint. Has the format `https://{generatedID}-c-h-{shortRegion}.developerconnect.dev` Populated only when enabled is set to true. This endpoint is used by other Google services that integrate with Developer Connect. |
 
-### `GitRepositoryLink`
-
-- Message describing the GitRepositoryLink object
-- Version: v1
+### `GitRepositoryLink` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `annotations` | object | Optional. Allows clients to store small amounts of arbitrary data. |
+| `annotations` | `map<string, string>` | Optional. Allows clients to store small amounts of arbitrary data. |
 | `cloneUri` | string | Required. Git Clone URI. |
 | `createTime` | string (google-datetime) | Output only. Create timestamp. |
 | `deleteTime` | string (google-datetime) | Output only. Delete timestamp. |
 | `etag` | string | Optional. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. |
 | `gitProxyUri` | string | Output only. URI to access the linked repository through the Git proxy. This field is only populated if the Git proxy is enabled for the connection. |
-| `labels` | object | Optional. Labels as key value pairs |
+| `labels` | `map<string, string>` | Optional. Labels as key value pairs |
 | `name` | string | Identifier. Resource name of the repository, in the format `projects/*/locations/*/connections/*/gitRepositoryLinks/*`. |
 | `reconciling` | boolean | Output only. Set to true when the connection is being set up or updated in the background. |
 | `uid` | string | Output only. A system-assigned unique identifier for the GitRepositoryLink. |
 | `updateTime` | string (google-datetime) | Output only. Update timestamp. |
 | `webhookId` | string | Output only. External ID of the webhook created for the repository. |
 
-### `GoogleArtifactAnalysis`
-
-- Google Artifact Analysis configurations.
-- Version: v1
+### `GoogleArtifactAnalysis` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `projectId` | string | Required. The project id of the project where the provenance is stored. |
 
-### `GoogleArtifactRegistry`
-
-- Google Artifact Registry configurations.
-- Version: v1
+### `GoogleArtifactRegistry` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `artifactRegistryPackage` | string | Required. Immutable. The name of the artifact registry package. |
 | `projectId` | string | Required. The host project of Artifact Registry. |
 
-### `GoogleCloudRun`
-
-- GoogleCloudRun represents the Cloud Run runtime.
-- Version: v1
+### `GoogleCloudRun` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `serviceUri` | string | Required. Immutable. The name of the Cloud Run service. Format: `projects/{project}/locations/{location}/services/{service}`. |
 
-### `HttpBody`
-
-- Message that represents an arbitrary HTTP body. It should only be used for payload formats that can't be represented as JSON, such as raw binary or an HTML page. This message can be used both in streaming and non-streaming API methods in the request as well as the response. It can be used as a top-level request field, which is convenient if one wants to extract parameters from either the URL or HTTP template into the request fields and also want access to the raw HTTP body. Example: message GetResourceRequest { // A unique request id. string request_id = 1; // The raw HTTP body is bound to this field. google.api.HttpBody http_body = 2; } service ResourceService { rpc GetResource(GetResourceRequest) returns (google.api.HttpBody); rpc UpdateResource(google.api.HttpBody) returns (google.protobuf.Empty); } Example with streaming methods: service CaldavService { rpc GetCalendar(stream google.api.HttpBody) returns (stream google.api.HttpBody); rpc UpdateCalendar(stream google.api.HttpBody) returns (stream google.api.HttpBody); } Use of this type only changes how the request and response bodies are handled, all other features will continue to work unchanged.
-- Version: v1
+### `HttpBody` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `contentType` | string | The HTTP Content-Type header value specifying the content type of the body. |
 | `data` | string (byte) | The HTTP request/response body as raw binary. |
-| `extensions` | array<object> | Application specific response metadata. Must be set in the first response for streaming APIs. |
+| `extensions` | `array<map<string, any>>` | Application specific response metadata. Must be set in the first response for streaming APIs. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 
-### `InsightsConfig`
-
-- The InsightsConfig resource is the core configuration object to capture events from your Software Development Lifecycle. It acts as the central hub for managing how Developer Connect understands your application, its runtime environments, and the artifacts deployed within them.
-- Version: v1
+### `InsightsConfig` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `annotations` | object | Optional. User specified annotations. See https://google.aip.dev/148#annotations for more details such as format and size limitations. |
+| `annotations` | `map<string, string>` | Optional. User specified annotations. See https://google.aip.dev/148#annotations for more details such as format and size limitations. |
 | `appHubApplication` | string | Optional. The name of the App Hub Application. Format: projects/{project}/locations/{location}/applications/{application} |
-| `artifactConfigs` | array<ArtifactConfig> | Optional. The artifact configurations of the artifacts that are deployed. |
+| `artifactConfigs` | `array<ArtifactConfig>` | Optional. The artifact configurations of the artifacts that are deployed. |
 | `createTime` | string (google-datetime) | Output only. Create timestamp. |
-| `errors` | array<Status> | Output only. Any errors that occurred while setting up the InsightsConfig. Each error will be in the format: `field_name: error_message`, e.g. GetAppHubApplication: Permission denied while getting App Hub application. Please grant permissions to the P4SA. |
-| `labels` | object | Optional. Set of labels associated with an InsightsConfig. |
+| `errors` | `array<Status>` | Output only. Any errors that occurred while setting up the InsightsConfig. Each error will be in the format: `field_name: error_message`, e.g. GetAppHubApplication: Permission denied while getting App Hub application. Please grant permissions to the P4SA. |
+| `labels` | `map<string, string>` | Optional. Set of labels associated with an InsightsConfig. |
 | `name` | string | Identifier. The name of the InsightsConfig. Format: projects/{project}/locations/{location}/insightsConfigs/{insightsConfig} |
 | `projects` | Projects | Optional. The projects to track with the InsightsConfig. |
 | `reconciling` | boolean | Output only. Reconciling (https://google.aip.dev/128#reconciliation). Set to true if the current state of InsightsConfig does not match the user's intended state, and the service is actively updating the resource to reconcile them. This can happen due to user-triggered updates or system actions like failover or maintenance. |
-| `runtimeConfigs` | array<RuntimeConfig> | Output only. The runtime configurations where the application is deployed. |
+| `runtimeConfigs` | `array<RuntimeConfig>` | Output only. The runtime configurations where the application is deployed. |
 | `state` | string enum | Optional. Output only. The state of the InsightsConfig. Values: `STATE_UNSPECIFIED`, `PENDING`, `COMPLETE`, `ERROR`. |
 | `updateTime` | string (google-datetime) | Output only. Update timestamp. |
 
-### `Installation`
-
-- Represents an installation of the GitHub App.
-- Version: v1
+### `Installation` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -594,10 +918,7 @@ Message types referenced by the methods listed under `references/rest/developerc
 | `name` | string | Name of the GitHub user or organization that owns this installation. |
 | `type` | string | Either "user" or "organization". |
 
-### `InstallationState`
-
-- Describes stage and necessary actions to be taken by the user to complete the installation. Used for GitHub and GitHub Enterprise based connections.
-- Version: v1
+### `InstallationState` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -605,129 +926,93 @@ Message types referenced by the methods listed under `references/rest/developerc
 | `message` | string | Output only. Message of what the user should do next to continue the installation. Empty string if the installation is already complete. |
 | `stage` | string enum | Output only. Current step of the installation process. Values: `STAGE_UNSPECIFIED`, `PENDING_CREATE_APP`, `PENDING_USER_OAUTH`, `PENDING_INSTALL_APP`, `COMPLETE`. |
 
-### `LinkableGitRepository`
-
-- LinkableGitRepository represents a git repository that can be linked to a connection.
-- Version: v1
+### `LinkableGitRepository` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `cloneUri` | string | The clone uri of the repository. |
 
-### `ListAccountConnectorsResponse`
-
-- Message for response to listing AccountConnectors
-- Version: v1
+### `ListAccountConnectorsResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `accountConnectors` | array<AccountConnector> | The list of AccountConnectors |
+| `accountConnectors` | `array<AccountConnector>` | The list of AccountConnectors |
 | `nextPageToken` | string | A token identifying a page of results the server should return. |
-| `unreachable` | array<string> | Locations that could not be reached. |
+| `unreachable` | `array<string>` | Locations that could not be reached. |
 
-### `ListConnectionsResponse`
-
-- Message for response to listing Connections
-- Version: v1
+### `ListConnectionsResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `connections` | array<Connection> | The list of Connections. |
+| `connections` | `array<Connection>` | The list of Connections. |
 | `nextPageToken` | string | A token identifying a page of results the server should return. |
-| `unreachable` | array<string> | Locations that could not be reached. |
+| `unreachable` | `array<string>` | Locations that could not be reached. |
 
-### `ListDeploymentEventsResponse`
-
-- Response to listing DeploymentEvents.
-- Version: v1
+### `ListDeploymentEventsResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `deploymentEvents` | array<DeploymentEvent> | The list of DeploymentEvents. |
-| `nextPageToken` | string | A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. |
+| `deploymentEvents` | `array<DeploymentEvent>` | The list of DeploymentEvents. |
+| `nextPageToken` | string | A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
-### `ListGitRepositoryLinksResponse`
-
-- Message for response to listing GitRepositoryLinks
-- Version: v1
+### `ListGitRepositoryLinksResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `gitRepositoryLinks` | array<GitRepositoryLink> | The list of GitRepositoryLinks. |
+| `gitRepositoryLinks` | `array<GitRepositoryLink>` | The list of GitRepositoryLinks. |
 | `nextPageToken` | string | A token identifying a page of results the server should return. |
-| `unreachable` | array<string> | Locations that could not be reached. |
+| `unreachable` | `array<string>` | Locations that could not be reached. |
 
-### `ListInsightsConfigsResponse`
-
-- Request for response to listing InsightsConfigs.
-- Version: v1
+### `ListInsightsConfigsResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `insightsConfigs` | array<InsightsConfig> | The list of InsightsConfigs. |
+| `insightsConfigs` | `array<InsightsConfig>` | The list of InsightsConfigs. |
 | `nextPageToken` | string | A token identifying a page of results the server should return. |
-| `unreachable` | array<string> | Locations that could not be reached. |
+| `unreachable` | `array<string>` | Locations that could not be reached. |
 
-### `ListLocationsResponse`
-
-- The response message for Locations.ListLocations.
-- Version: v1
+### `ListLocationsResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `locations` | array<Location> | A list of locations that matches the specified filter in the request. |
+| `locations` | `array<Location>` | A list of locations that matches the specified filter in the request. |
 | `nextPageToken` | string | The standard List next-page token. |
 
-### `ListOperationsResponse`
-
-- The response message for Operations.ListOperations.
-- Version: v1
+### `ListOperationsResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `nextPageToken` | string | The standard List next-page token. |
-| `operations` | array<Operation> | A list of operations that matches the specified filter in the request. |
-| `unreachable` | array<string> | Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. |
+| `operations` | `array<Operation>` | A list of operations that matches the specified filter in the request. |
+| `unreachable` | `array<string>` | Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. |
 
-### `ListUsersResponse`
-
-- Message for response to listing Users
-- Version: v1
+### `ListUsersResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `nextPageToken` | string | A token identifying a page of results the server should return. |
-| `unreachable` | array<string> | Locations that could not be reached. |
-| `users` | array<User> | The list of Users |
+| `unreachable` | `array<string>` | Locations that could not be reached. |
+| `users` | `array<User>` | The list of Users |
 
-### `Location`
-
-- A resource that represents a Google Cloud location.
-- Version: v1
+### `Location` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `displayName` | string | The friendly name for this location, typically a nearby city name. For example, "Tokyo". |
-| `labels` | object | Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} |
+| `labels` | `map<string, string>` | Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} |
 | `locationId` | string | The canonical id for this location. For example: `"us-east1"`. |
-| `metadata` | object | Service-specific metadata. For example the available capacity at the given location. |
+| `metadata` | `map<string, any>` | Service-specific metadata. For example the available capacity at the given location. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 | `name` | string | Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` |
 
-### `McpToolVisibility`
-
-- Profile describing the visibility restriction of an MCP tool. Key: "google.com/tool.profiles/visibility.restriction"
-- Version: v1
+### `McpToolVisibility` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `fieldVisibility` | array<FieldVisibility> | A list of field-level visibility restrictions. |
+| `fieldVisibility` | `array<FieldVisibility>` | A list of field-level visibility restrictions. |
 | `visibilityEnforcementStrategy` | string enum | The strategy used to enforce visibility restrictions. DO NOT USE. This field is not yet implemented. Values: `VISIBILITY_ENFORCEMENT_STRATEGY_UNSPECIFIED`, `COMBINE`, `OVERRIDE`. |
 | `visibilityRestriction` | string | The visibility restriction labels for the tool itself (e.g., "PRODUCER_DEFINED_PREVIEW"). Multiple labels can be provided as a comma-separated string. |
 
-### `ModifyGitRepositoryLinkPullRequestRequest`
-
-- Message for modifying SCM Pull Request.
-- Version: v1
+### `ModifyGitRepositoryLinkPullRequestRequest` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -737,42 +1022,30 @@ Message types referenced by the methods listed under `references/rest/developerc
 | `state` | string enum | Optional. The state of the Pull Request. Values: `STATE_UNSPECIFIED`, `OPEN`, `CLOSED`. |
 | `title` | string | Optional. The title of the Pull Request. |
 
-### `OAuthCredential`
-
-- Represents an OAuth token of the account that authorized the Connection, and associated metadata.
-- Version: v1
+### `OAuthCredential` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `oauthTokenSecretVersion` | string | Required. A SecretManager resource containing the OAuth token that authorizes the connection. Format: `projects/*/secrets/*/versions/*` or `projects/*/locations/*/secrets/*/versions/*` (if regional secrets are supported in that location). |
 | `username` | string | Output only. The username associated with this token. |
 
-### `OpenGitRepositoryLinkPullRequestRequest`
-
-- Message for opening SCM Pull Request.
-- Version: v1
+### `OpenGitRepositoryLinkPullRequestRequest` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `pullRequest` | PullRequest | Required. The Pull Request details to open. Input fields used: title, body, head_ref, base_ref. |
 
-### `Operation`
-
-- This resource represents a long-running operation that is the result of a network API call.
-- Version: v1
+### `Operation` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `done` | boolean | If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. |
 | `error` | Status | The error result of the operation in case of failure or cancellation. |
-| `metadata` | object | Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. |
+| `metadata` | `map<string, any>` | Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 | `name` | string | The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. |
-| `response` | object | The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. |
+| `response` | `map<string, any>` | The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 
-### `OperationMetadata`
-
-- Represents the metadata of the long-running operation.
-- Version: v1
+### `OperationMetadata` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -784,84 +1057,57 @@ Message types referenced by the methods listed under `references/rest/developerc
 | `target` | string | Output only. Server-defined resource path for the target of the operation. |
 | `verb` | string | Output only. Name of the verb executed by the operation. |
 
-### `ProcessBitbucketCloudWebhookRequest`
-
-- RPC request object accepted by the ProcessBitbucketCloudWebhook RPC method.
-- Version: v1
+### `ProcessBitbucketCloudWebhookRequest` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `body` | HttpBody | Required. HTTP request body. |
 
-### `ProcessBitbucketDataCenterWebhookRequest`
-
-- RPC request object accepted by the ProcessBitbucketDataCenterWebhook RPC method.
-- Version: v1
+### `ProcessBitbucketDataCenterWebhookRequest` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `body` | HttpBody | Required. HTTP request body. |
 
-### `ProcessGitHubEnterpriseWebhookRequest`
-
-- RPC request object accepted by the ProcessGitHubEnterpriseWebhook RPC method.
-- Version: v1
+### `ProcessGitHubEnterpriseWebhookRequest` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `body` | HttpBody | Required. HTTP request body. |
 
-### `ProcessGitLabEnterpriseWebhookRequest`
-
-- RPC request object accepted by the ProcessGitLabEnterpriseWebhook RPC method.
-- Version: v1
+### `ProcessGitLabEnterpriseWebhookRequest` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `body` | HttpBody | Required. HTTP request body. |
 
-### `ProcessGitLabWebhookRequest`
-
-- RPC request object accepted by the ProcessGitLabWebhook RPC method.
-- Version: v1
+### `ProcessGitLabWebhookRequest` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `body` | HttpBody | Required. HTTP request body. |
 
-### `Projects`
-
-- Projects represents the projects to track with the InsightsConfig.
-- Version: v1
+### `Projects` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `projectIds` | array<string> | Optional. The project IDs. Format: {project} |
+| `projectIds` | `array<string>` | Optional. The project IDs. Format: {project} |
 
-### `ProviderOAuthConfig`
-
-- ProviderOAuthConfig is the OAuth config for a provider.
-- Version: v1
+### `ProviderOAuthConfig` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `scopes` | array<string> | Required. User selected scopes to apply to the Oauth config In the event of changing scopes, user records under AccountConnector will be deleted and users will re-auth again. |
+| `scopes` | `array<string>` | Required. User selected scopes to apply to the Oauth config In the event of changing scopes, user records under AccountConnector will be deleted and users will re-auth again. |
 | `systemProviderId` | string enum | Optional. Immutable. Developer Connect provided OAuth. Values: `SYSTEM_PROVIDER_UNSPECIFIED`, `GITHUB`, `GITLAB`, `GOOGLE`, `SENTRY`, `ROVO`, `NEW_RELIC`, `DATASTAX`, `DYNATRACE`, `BITBUCKET_CLOUD`. |
 
-### `ProxyConfig`
-
-- The proxy configuration.
-- Version: v1
+### `ProxyConfig` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `enabled` | boolean | Optional. Setting this to true allows the git and http proxies to perform actions on behalf of the user configured under the account connector. |
 | `httpProxyBaseUri` | string | Output only. The base URI for the HTTP proxy endpoint. Has the format `https://{generatedID}-a-h-{shortRegion}.developerconnect.dev` Populated only when `enabled` is set to `true`. This endpoint is used by other Google services that integrate with Developer Connect. |
 
-### `PullRequest`
-
-- Message representing a SCM Pull Request.
-- Version: v1
+### `PullRequest` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -880,10 +1126,7 @@ Message types referenced by the methods listed under `references/rest/developerc
 | `title` | string | Required. The title of the PR. |
 | `updateTime` | string (google-datetime) | Output only. When the PR was updated. |
 
-### `PullRequestComment`
-
-- Message representing a SCM Pull Request Comment.
-- Version: v1
+### `PullRequestComment` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -893,10 +1136,7 @@ Message types referenced by the methods listed under `references/rest/developerc
 | `id` | string | Output only. The ID of the comment. |
 | `updateTime` | string (google-datetime) | Output only. When the comment was updated. |
 
-### `PullRequestReviewComment`
-
-- Message representing a SCM Pull Request Review Comment (inline on diff).
-- Version: v1
+### `PullRequestReviewComment` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -911,10 +1151,7 @@ Message types referenced by the methods listed under `references/rest/developerc
 | `side` | string enum | Optional. The side of the diff to comment on. Defaults to HEAD. Values: `DIFF_SIDE_UNSPECIFIED`, `BASE`, `HEAD`. |
 | `updateTime` | string (google-datetime) | Output only. When the comment was updated. |
 
-### `RuntimeConfig`
-
-- RuntimeConfig represents the runtimes where the application is deployed.
-- Version: v1
+### `RuntimeConfig` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -925,10 +1162,7 @@ Message types referenced by the methods listed under `references/rest/developerc
 | `state` | string enum | Output only. The state of the Runtime. Values: `STATE_UNSPECIFIED`, `LINKED`, `UNLINKED`. |
 | `uri` | string | Required. Immutable. The URI of the runtime configuration. For GKE, this is the cluster name. For Cloud Run, this is the service name. |
 
-### `SCMCommit`
-
-- SCMCommit represents commit metadata.
-- Version: v1
+### `SCMCommit` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -939,28 +1173,19 @@ Message types referenced by the methods listed under `references/rest/developerc
 | `sha` | string | Full 40-character SCM commit SHA. |
 | `url` | string | The SCM provider's HTML URL link for this commit. |
 
-### `SecureSourceManagerInstanceConfig`
-
-- Configuration for connections to Secure Source Manager instance
-- Version: v1
+### `SecureSourceManagerInstanceConfig` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `instance` | string | Required. Immutable. Secure Source Manager instance resource, formatted as `projects/*/locations/*/instances/*` |
 
-### `ServiceDirectoryConfig`
-
-- ServiceDirectoryConfig represents Service Directory configuration for a connection.
-- Version: v1
+### `ServiceDirectoryConfig` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `service` | string | Required. The Service Directory service name. Format: projects/{project}/locations/{location}/namespaces/{namespace}/services/{service}. |
 
-### `StartOAuthResponse`
-
-- Message for responding to starting an OAuth flow.
-- Version: v1
+### `StartOAuthResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -968,25 +1193,19 @@ Message types referenced by the methods listed under `references/rest/developerc
 | `clientId` | string | The client ID to the OAuth App of the service provider. |
 | `codeChallenge` | string | Please refer to https://datatracker.ietf.org/doc/html/rfc7636#section-4.1 |
 | `codeChallengeMethod` | string | Please refer to https://datatracker.ietf.org/doc/html/rfc7636#section-4.2 |
-| `scopes` | array<string> | The list of scopes requested by the application. |
+| `scopes` | `array<string>` | The list of scopes requested by the application. |
 | `systemProviderId` | string enum | The ID of the system provider. Values: `SYSTEM_PROVIDER_UNSPECIFIED`, `GITHUB`, `GITLAB`, `GOOGLE`, `SENTRY`, `ROVO`, `NEW_RELIC`, `DATASTAX`, `DYNATRACE`, `BITBUCKET_CLOUD`. |
 | `ticket` | string | The ticket to be used for post processing the callback from the service provider. |
 
-### `Status`
-
-- The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by gRPC (https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the API Design Guide (https://cloud.google.com/apis/design/errors).
-- Version: v1
+### `Status` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `code` | integer (int32) | The status code, which should be an enum value of google.rpc.Code. |
-| `details` | array<object> | A list of messages that carry the error details. There is a common set of message types for APIs to use. |
+| `details` | `array<map<string, any>>` | A list of messages that carry the error details. There is a common set of message types for APIs to use. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 | `message` | string | A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. |
 
-### `User`
-
-- User represents a user connected to the service providers through a AccountConnector.
-- Version: v1
+### `User` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -995,20 +1214,14 @@ Message types referenced by the methods listed under `references/rest/developerc
 | `lastTokenRequestTime` | string (google-datetime) | Output only. The timestamp when the token was last requested. |
 | `name` | string | Identifier. Resource name of the user, in the format `projects/*/locations/*/accountConnectors/*/users/*`. |
 
-### `UserCredential`
-
-- Represents a personal access token that authorized the Connection, and associated metadata.
-- Version: v1
+### `UserCredential` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `userTokenSecretVersion` | string | Required. A SecretManager resource containing the user token that authorizes the Developer Connect connection. Format: `projects/*/secrets/*/versions/*` or `projects/*/locations/*/secrets/*/versions/*` (if regional secrets are supported in that location). |
 | `username` | string | Output only. The username associated with this token. |
 
-### `UserRepository`
-
-- A user repository that can be linked to the account connector. Consists of the repo name and the git proxy URL to forward requests to this repo.
-- Version: v1
+### `UserRepository` fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -1016,30 +1229,12 @@ Message types referenced by the methods listed under `references/rest/developerc
 | `displayName` | string | Output only. The user friendly repo name (e.g., myuser/myrepo) |
 | `gitProxyUri` | string | Output only. The Git proxy URL for this repo. For example: https://us-west1-git.developerconnect.dev/a/my-proj/my-ac/myuser/myrepo.git. Populated only when `proxy_config.enabled` is set to `true` in the Account Connector. This URL is used by other Google services that integrate with Developer Connect. |
 
-### Shape of `AccountConnector`
-
-Generated from the Discovery schema (not in the official docs); values show each field type:
-
-```json
-{
-  "annotations": "object",
-  "createTime": "string (google-datetime)",
-  "customOauthConfig": "CustomOAuthConfig",
-  "etag": "string",
-  "labels": "object",
-  "name": "string",
-  "oauthStartUri": "string",
-  "providerOauthConfig": "ProviderOAuthConfig",
-  "proxyConfig": "ProxyConfig",
-  "uid": "string",
-  "updateTime": "string (google-datetime)"
-}
-```
-
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `developerconnect` (retrieved 2026-11-14); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1 of `developerconnect` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/developerconnect.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261025) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/developerconnect.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Corrected from the official docs (the Discovery text above is verbatim): the `ListInsightsConfigsResponse` schema is described as "Request for response to listing InsightsConfigs.", but it is the response message of `developerconnect.projects.locations.insightsConfigs.list` (the method's `response` in the Discovery document), not a request.
+- A field marked `google.protobuf.Any` is `map<string, any>` in the Discovery document, whose definition says "Contains field @type with type URL". The protobuf JSON mapping (https://protobuf.dev/programming-guides/json/) writes it as an object with `@type` and the fields of the embedded message; a message with a special JSON form (such as `Duration`) goes in a `value` field next to `@type`.
+- A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
 - Source: https://developerconnect.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)
 
 ## Related

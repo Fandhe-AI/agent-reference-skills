@@ -182,7 +182,7 @@ The following example uses the `/c` parameter.
 C:\> setx AWS_PAGER "more /c"
 ```
 
-For more information on `more` flags, see `[more](https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/more)` on *Microsoft Docs*.
+For more information on `more` flags, see [`more`](https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/more) on *Microsoft Docs*.
 
 ## Notes
 
@@ -191,6 +191,7 @@ For more information on `more` flags, see `[more](https://docs.microsoft.com/en-
 - Mechanical change: the source's bold callout labels (Note, Tip, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Corrected from the official docs: this page lists `cli_pager` above `AWS_PAGER`, but the environment-variables page states that `AWS_PAGER` overrides the `cli_pager` profile setting, so the order here is `AWS_PAGER`, `cli_pager`, `PAGER` (see `configure-the-aws-cli/cli-configure-envvars.md`).
 - Adapted (not in the official docs): the official `NextToken` / `--starting-token` value decodes to `{"Marker": null, "boto_truncate_amount": 1}`, which resumes after the first item, not after the 100 items of `--max-items 100`. The AWS CLI v2 paginator (https://github.com/aws/aws-cli/blob/2.43.2/awscli/botocore/paginate.py, tag 2.43.2, retrieved 2026-12-03) sets `boto_truncate_amount` to the number of items kept, so both examples use `eyJNYXJrZXIiOiBudWxsLCAiYm90b190cnVuY2F0ZV9hbW91bnQiOiAxMDB9` (`{"Marker": null, "boto_truncate_amount": 100}`), the token that a first service page of more than 100 objects gives; running the botocore 1.44.18 `PageIterator` on a stubbed `ListObjects` response returned this token and resumed at the 101st item. Use the `NextToken` that your own command returns.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

@@ -59,7 +59,8 @@ Examples from the docs: for reanimated, put `'@babel/plugin-proposal-export-name
 - Two options exist for React Native: on-device Native Storybook (high fidelity, limited feature set) and this Web framework (feature-rich: sharing, docs, testing, addons, but limited by `react-native-web` compatibility). Both can be used together by choosing "Both" in the installer; the native side needs additional manual setup.
 - Migrating from the `addon-react-native-web` addon: upgrade Storybook, install this framework and its peer dependencies, set `framework` to `@storybook/react-native-web-vite`, remove `@storybook/addon-react-native-web` from `addons`, and remove the addon and `@storybook/react-webpack5` packages. Designed for Storybook 8.5 and above; older versions are unsupported.
 - The official docs show `pluginReactOptions` as a type-shaped pseudo-config; values here are concrete defaults.
-- Source: https://storybook.js.org/docs/get-started/frameworks/react-native-web-vite (Storybook v10.6.2 docs)
+- Component documentation (Storybook 11): server-side docgen is the default (`react-component-meta`; no docgen configuration or extra packages needed). Builder-side `react-docgen` and `react-docgen-typescript` are deprecated and will be removed in Storybook 12; to use them set `features.docgenServer: false`, set `typescript.reactDocgen` (default `'react-docgen'`), and install the packages for that mode: `react-docgen`, or `@joshwooding/vite-plugin-react-docgen-typescript@^0.7.0` and `react-docgen-typescript`. A missing package stops Storybook with the install command; `typescript.reactDocgen: false` runs without docgen. TypeScript 7.0 projects cannot use server-side docgen (7.1+ can).
+- Source: https://storybook.js.org/docs/get-started/frameworks/react-native-web-vite (Storybook v11.0.3 docs)
 
 ## Related
 

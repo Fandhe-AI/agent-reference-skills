@@ -32,75 +32,88 @@ This section provides an example of client-server interaction using HTTP redirec
 
 Following is a sample PUT to the `quotes.s3.amazonaws.com` bucket.
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```http
-1. PUT /nelson.txt HTTP/1.1
-2. Host: quotes.s3.amazonaws.com
-3. Date: Mon, 15 Oct 2007 22:18:46 +0000
-4. 
-5. Content-Length: 6
-6. Expect: 100-continue
+PUT /nelson.txt HTTP/1.1
+Host: quotes.s3.amazonaws.com
+Date: Mon, 15 Oct 2007 22:18:46 +0000
+
+Content-Length: 6
+Expect: 100-continue
 ```
 
 Amazon S3 returns the following:
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```http
- 1. HTTP/1.1 307 Temporary Redirect
- 2. Location: http://quotes.s3-4c25d83b.amazonaws.com/nelson.txt?rk=8d47490b
- 3. Content-Type: application/xml
- 4. Transfer-Encoding: chunked
- 5. Date: Mon, 15 Oct 2007 22:18:46 GMT
- 6. 
- 7. Server: AmazonS3
- 8. 
- 9. <?xml version="1.0" encoding="UTF-8"?>
-10. <Error>
-11.   <Code>TemporaryRedirect</Code>
-12.   <Message>Please re-send this request to the
-13.   specified temporary endpoint. Continue to use the
-14.   original request endpoint for future requests.
-15.   </Message>
-16.   <Endpoint>quotes.s3-4c25d83b.amazonaws.com</Endpoint>
-17.   <Bucket>quotes</Bucket>
-18. </Error>
+HTTP/1.1 307 Temporary Redirect
+Location: http://quotes.s3-4c25d83b.amazonaws.com/nelson.txt?rk=8d47490b
+Content-Type: application/xml
+Transfer-Encoding: chunked
+Date: Mon, 15 Oct 2007 22:18:46 GMT
+
+Server: AmazonS3
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Error>
+  <Code>TemporaryRedirect</Code>
+  <Message>Please re-send this request to the
+  specified temporary endpoint. Continue to use the
+  original request endpoint for future requests.
+  </Message>
+  <Endpoint>quotes.s3-4c25d83b.amazonaws.com</Endpoint>
+  <Bucket>quotes</Bucket>
+</Error>
 ```
 
 The client follows the redirect response and issues a new request to the `quotes.s3-4c25d83b.amazonaws.com` temporary endpoint.
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```http
-1. PUT /nelson.txt?rk=8d47490b HTTP/1.1
-2. Host: quotes.s3-4c25d83b.amazonaws.com
-3. Date: Mon, 15 Oct 2007 22:18:46 +0000
-4. 
-5. Content-Length: 6
-6. Expect: 100-continue
+PUT /nelson.txt?rk=8d47490b HTTP/1.1
+Host: quotes.s3-4c25d83b.amazonaws.com
+Date: Mon, 15 Oct 2007 22:18:46 +0000
+
+Content-Length: 6
+Expect: 100-continue
 ```
 
 Amazon S3 returns a 100-continue indicating the client should proceed with sending the request body.
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```http
-1. HTTP/1.1 100 Continue
+HTTP/1.1 100 Continue
 ```
 
 The client sends the request body.
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```
-1. ha ha\n
+ha ha\n
 ```
 
 Amazon S3 returns the final response.
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```http
-1. HTTP/1.1 200 OK
-2. Date: Mon, 15 Oct 2007 22:18:48 GMT
-3. 
-4. ETag: "a2c8d6b872054293afd41061e93bc289"
-5. Content-Length: 0
-6. Server: AmazonS3
+HTTP/1.1 200 OK
+Date: Mon, 15 Oct 2007 22:18:48 GMT
+
+ETag: "a2c8d6b872054293afd41061e93bc289"
+Content-Length: 0
+Server: AmazonS3
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTRedirect.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTRedirect.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
+- Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 6 code blocks; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - The example redirect response is a `307 Temporary Redirect` for a bucket named `quotes`; the second request in the example uses the temporary endpoint from the `Location` header, and the source says to continue using the original request endpoint for future requests.
 - Omitted: the first list item under "test the following cases" ("Verify all HTTP request headers are correctly included in the redirected request ... such as Authorization and Date."), because https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sig-v4-header-based-auth.html (retrieved 2026-12-02) states that "the host header and all `x-amz-*` headers, excluding `x-amz-content-sha256`, are required" in the signature, and the redirected request in the example goes to a different host.
 - Corrected from the official docs: the source says "`Expect: Continue` with an unknown HTTP server, you should not wait an indefinite period before sending the request body. This is because some HTTP servers do not recognize 100-continue. However, Amazon S3 does recognize if your request contains an `Expect: Continue`"; the example requests on the same page and https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTCommonRequestHeaders.html (retrieved 2026-12-02) show "Expect: 100-continue" ("Valid Values: 100-continue").

@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud run jobs create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud run jobs create - create a Cloud Run job
@@ -47,12 +49,14 @@ EXAMPLES
     To deploy a new job my-data-transformation on Cloud Run:
 
         $ gcloud run jobs create my-data-transformation \
-          --image=us-docker.pkg.dev/project/image
+          --image=us-docker.pkg.dev/project/image \
+          --project=PROJECT_ID
 
     You may also omit the job name. Then a prompt will be displayed with a
     suggested default value:
 
-        $ gcloud run jobs create --image=us-docker.pkg.dev/project/image
+        $ gcloud run jobs create --image=us-docker.pkg.dev/project/image \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Job resource - Job to create. This represents a Cloud resource. (NOTE)
@@ -497,11 +501,65 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud run jobs create` | `[JOB]` | POSITIONAL ARGUMENTS | ID of the Job or fully qualified identifier for the Job. |
+| `gcloud run jobs create` | `--binary-authorization=POLICY` | FLAGS | Binary Authorization policy to check against. |
+| `gcloud run jobs create` | `--breakglass=JUSTIFICATION` | FLAGS | Justification to bypass Binary Authorization policy constraints and allow the operation. |
+| `gcloud run jobs create` | `--container=CONTAINER` | FLAGS | Specifies a container by name. |
+| `gcloud run jobs create` | `--gpu-type=GPU_TYPE` | FLAGS | The GPU type to use. |
+| `gcloud run jobs create` | `--[no-]gpu-zonal-redundancy` | FLAGS | Set GPU zonal redundancy. |
+| `gcloud run jobs create` | `--key=KEY` | FLAGS | CMEK key reference to encrypt the container with. |
+| `gcloud run jobs create` | `--labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud run jobs create` | `--max-retries=MAX_RETRIES` | FLAGS | Number of times a task is allowed to restart in case of failure before being failed permanently. |
+| `gcloud run jobs create` | `--parallelism=PARALLELISM` | FLAGS | Number of tasks that may run concurrently. |
+| `gcloud run jobs create` | `--region=REGION` | FLAGS | Region in which the resource can be found. |
+| `gcloud run jobs create` | `--service-account=SERVICE_ACCOUNT` | FLAGS | the email address of an IAM service account associated with the revision of the service. |
+| `gcloud run jobs create` | `--set-cloudsql-instances=[CLOUDSQL-INSTANCES,...]` | FLAGS | You can specify a name of a Cloud SQL instance if it's in the same project and region as your Cloud Run resource; otherwise specify \<project\>:\<region\>:\<instance\> for the instance. |
+| `gcloud run jobs create` | `--task-timeout=TASK_TIMEOUT` | FLAGS | Set the maximum time (deadline) a job task attempt can run for. |
+| `gcloud run jobs create` | `--tasks=TASKS` | FLAGS | Number of tasks that must run to completion for the execution to be considered done. Default: 1. |
+| `gcloud run jobs create` | `--vpc-connector=VPC_CONNECTOR` | FLAGS | Set a VPC connector for this resource. |
+| `gcloud run jobs create` | `--vpc-egress=VPC_EGRESS` | FLAGS | Specify which of the outbound traffic to send through Direct VPC egress or the VPC connector for this resource. |
+| `gcloud run jobs create` | `--add-volume=[KEY=VALUE,...]` | FLAGS | Adds a volume to the Cloud Run resource. |
+| `gcloud run jobs create` | `--clear-volumes` | FLAGS | Remove all existing volumes from the Cloud Run resource, including volumes mounted as secrets |
+| `gcloud run jobs create` | `--remove-volume=[VOLUME,...]` | FLAGS | Removes volumes from the Cloud Run resource. |
+| `gcloud run jobs create` | `--add-volume-mount=[volume=NAME,mount-path=MOUNT_PATH,...]` | FLAGS | Adds a mount to the current container. |
+| `gcloud run jobs create` | `--args=[ARG,...]` | FLAGS | Comma-separated arguments passed to the command run by the container image. |
+| `gcloud run jobs create` | `--clear-volume-mounts` | FLAGS | Remove all existing mounts from the current container. |
+| `gcloud run jobs create` | `--command=[COMMAND,...]` | FLAGS | Entrypoint for the container image. |
+| `gcloud run jobs create` | `--cpu=CPU` | FLAGS | Set a CPU limit in Kubernetes cpu units. |
+| `gcloud run jobs create` | `--depends-on=[CONTAINER,...]` | FLAGS | List of container dependencies to add to the current container. |
+| `gcloud run jobs create` | `--gpu=GPU` | FLAGS | Cloud Run supports values 0 or 1. 1 gpu also requires a minimum 4 --cpu value and a minimum 16Gi --memory value. |
+| `gcloud run jobs create` | `--image=IMAGE` | FLAGS | Name of the container image to deploy (e.g. us-docker.pkg.dev/cloudrun/container/job:latest). |
+| `gcloud run jobs create` | `--memory=MEMORY` | FLAGS | Set a memory limit. |
+| `gcloud run jobs create` | `--remove-volume-mount=[MOUNT_PATH,...]` | FLAGS | Removes the volume mounted at the specified path from the current container. |
+| `gcloud run jobs create` | `--startup-probe=[KEY=VALUE,...]` | FLAGS | Comma separated settings for startup probe in the form KEY=VALUE. |
+| `gcloud run jobs create` | `--workdir=WORKDIR` | FLAGS | Working directory of the container process. |
+| `gcloud run jobs create` | `--clear-env-vars` | FLAGS | Remove all environment variables. |
+| `gcloud run jobs create` | `--env-vars-file=FILE_PATH` | FLAGS | Path to a local YAML or ENV file with definitions for all environment variables. |
+| `gcloud run jobs create` | `--set-env-vars=[KEY=VALUE,...]` | FLAGS | List of key-value pairs to set as environment variables. |
+| `gcloud run jobs create` | `--remove-env-vars=[KEY,...]` | FLAGS | List of environment variables to be removed. |
+| `gcloud run jobs create` | `--update-env-vars=[KEY=VALUE,...]` | FLAGS | List of key-value pairs to set as environment variables. |
+| `gcloud run jobs create` | `--clear-secrets` | FLAGS | Remove all secrets. |
+| `gcloud run jobs create` | `--set-secrets=[KEY=VALUE,...]` | FLAGS | List of key-value pairs to set as secrets. |
+| `gcloud run jobs create` | `--remove-secrets=[KEY,...]` | FLAGS | List of secrets to be removed. |
+| `gcloud run jobs create` | `--update-secrets=[KEY=VALUE,...]` | FLAGS | List of key-value pairs to set as secrets. |
+| `gcloud run jobs create` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud run jobs create` | `--execute-now` | FLAGS | Execute the job immediately after the creation or update completes. gcloud exits once the job has started unless the --wait flag is set. |
+| `gcloud run jobs create` | `--wait` | FLAGS | Wait until the execution has completed running before exiting. |
+| `gcloud run jobs create` | `--network=NETWORK` | FLAGS | The VPC network that the Cloud Run job will be able to send traffic to. |
+| `gcloud run jobs create` | `--network-tags=[TAG,...]` | FLAGS | Applies the given network tags (comma separated) to the Cloud Run job. |
+| `gcloud run jobs create` | `--subnet=SUBNET` | FLAGS | The VPC subnetwork that the Cloud Run job will get IPs from. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud run jobs create --vpc-egress all`: "(DEPRECATED) Sends all outbound traffic through Direct VPC egress or the VPC connector. Provides the same functionality as 'all-traffic'. Prefer to use 'all-traffic' instead.".
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/run/jobs/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

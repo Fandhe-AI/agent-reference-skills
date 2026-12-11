@@ -12,9 +12,11 @@ When you enable static website hosting for your bucket, you enter the name of th
 
 The trailing slash at the root-level URL is optional. For example, if you configure your website with `index.html` as the index document, either of the following URLs returns `index.html`.
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```
-1. http://{{example-bucket}}.s3-website.{{Region}}.amazonaws.com/
-2. http://{{example-bucket}}.s3-website.{{Region}}.amazonaws.com
+http://{{example-bucket}}.s3-website.{{Region}}.amazonaws.com/
+http://{{example-bucket}}.s3-website.{{Region}}.amazonaws.com
 ```
 
 For more information about Amazon S3 website endpoints, see [Website endpoints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html).
@@ -32,8 +34,10 @@ In the Amazon S3 console, you can also create a folder in a bucket. For example,
 
 If you create a folder structure in your bucket, you must have an index document at each level. In each folder, the index document must have the same name, for example, `index.html`. When a user specifies a URL that resembles a folder lookup, the presence or absence of a trailing slash determines the behavior of the website. For example, the following URL, with a trailing slash, returns the `photos/index.html` index document.
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```
-1. http://{{bucket-name}}.s3-website.{{Region}}.amazonaws.com/photos/
+http://{{bucket-name}}.s3-website.{{Region}}.amazonaws.com/photos/
 ```
 
 However, if you exclude the trailing slash from the preceding URL, Amazon S3 first looks for an object `photos` in the bucket. If the `photos` object is not found, it searches for an index document, `photos/index.html`. If that document is found, Amazon S3 returns a `302 Found` message and points to the `photos/` key. For subsequent requests to `photos/`, Amazon S3 returns `photos/index.html`. If the index document is not found, Amazon S3 returns an error.
@@ -94,7 +98,7 @@ You can also optionally configure an [error document](https://docs.aws.amazon.co
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/IndexDocumentSupport.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/IndexDocumentSupport.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- The leading `1.` and `2.` in the first code block, and the `1.` in the code block after it, are line numbers as rendered in the source, not part of the URLs.
+- Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 2 code blocks; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 
 ## Related
 

@@ -19,7 +19,7 @@ To run the `ec2` commands, you need to:
 
 ### Create a key pair
 
-To create a key pair, use the `[aws ec2 create-key-pair](https://docs.aws.amazon.com/cli/latest/reference/ec2/create-key-pair.html)` command with the `--query` option, and the `--output text` option to pipe your private key directly into a file.
+To create a key pair, use the [`aws ec2 create-key-pair`](https://docs.aws.amazon.com/cli/latest/reference/ec2/create-key-pair.html) command with the `--query` option, and the `--output text` option to pipe your private key directly into a file.
 
 ```
 $ aws ec2 create-key-pair --key-name {{MyKeyPair}} --query 'KeyMaterial' --output text > {{MyKeyPair.pem}}
@@ -71,7 +71,7 @@ $ chmod 400 {{MyKeyPair.pem}}
 
 A "fingerprint" is generated from your key pair, and you can use it to verify that the private key that you have on your local machine matches the public key that's stored in AWS. 
 
-The fingerprint is an SHA1 hash taken from a DER-encoded copy of the private key. This value is captured when the key pair is created, and is stored in AWS with the public key. You can view the fingerprint in the Amazon EC2 console or by running the AWS CLI command `[aws ec2 describe-key-pairs](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-key-pairs.html)`. 
+The fingerprint is an SHA1 hash taken from a DER-encoded copy of the private key. This value is captured when the key pair is created, and is stored in AWS with the public key. You can view the fingerprint in the Amazon EC2 console or by running the AWS CLI command [`aws ec2 describe-key-pairs`](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-key-pairs.html). 
 
 The following example displays the fingerprint for `MyKeyPair`.
 
@@ -91,7 +91,7 @@ For more information about keys and fingerprints, see [Amazon EC2 Key Pairs](htt
 
 ### Delete your key pair
 
-To delete a key pair, run the `[aws ec2 delete-key-pair](https://docs.aws.amazon.com/cli/latest/reference/ec2/delete-key-pair.html)` command, substituting {{`MyKeyPair`}} with the name of the pair to delete.
+To delete a key pair, run the [`aws ec2 delete-key-pair`](https://docs.aws.amazon.com/cli/latest/reference/ec2/delete-key-pair.html) command, substituting {{`MyKeyPair`}} with the name of the pair to delete.
 
 ```
 $ aws ec2 delete-key-pair --key-name {{MyKeyPair}}
@@ -100,10 +100,10 @@ $ aws ec2 delete-key-pair --key-name {{MyKeyPair}}
 ### References
 
 **AWS CLI reference:**
-- `[aws ec2](https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html)`
-- `[aws ec2 create-key-pair](https://docs.aws.amazon.com/cli/latest/reference/ec2/create-key-pair.html)`
-- `[aws ec2 delete-key-pair](https://docs.aws.amazon.com/cli/latest/reference/ec2/delete-key-pair.html)`
-- `[aws ec2 describe-key-pairs](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-key-pairs.html)`
+- [`aws ec2`](https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html)
+- [`aws ec2 create-key-pair`](https://docs.aws.amazon.com/cli/latest/reference/ec2/create-key-pair.html)
+- [`aws ec2 delete-key-pair`](https://docs.aws.amazon.com/cli/latest/reference/ec2/delete-key-pair.html)
+- [`aws ec2 describe-key-pairs`](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-key-pairs.html)
 
 **Other reference:**
 - [Amazon Elastic Compute Cloud Documentation](https://docs.aws.amazon.com/ec2/)
@@ -116,6 +116,7 @@ $ aws ec2 delete-key-pair --key-name {{MyKeyPair}}
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list-marker and link-text spacing is normalized to satisfy markdownlint, and the Topics list is omitted; the text is unchanged.
 - `aws ec2 delete-key-pair` deletes the key pair registered in AWS; it does not delete a private key file saved on your computer. Delete a key pair only when no instance you still need depends on it for access.
 - The commands in this page are examples run against your own AWS account and incur the usual charges. Resource names, IDs, and ARNs in the examples are placeholders; replace them with your own values and run the commands only in an account and Region where changes are acceptable.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

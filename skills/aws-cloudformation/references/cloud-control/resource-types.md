@@ -83,7 +83,7 @@ For information about how to view an existing resource's current state, which in
 
 ### Viewing a resource type schema using the AWS CLI
 
-- Run `[describe-type](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/describe-type.html)`.
+- Run [`describe-type`](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/describe-type.html).
 
   In the returned output, the `Schema` structure contains the resource type schema.
 
@@ -170,6 +170,7 @@ In addition to accessing the extension registry through the CloudFormation conso
 
 - Source: https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/resource-types.html (Markdown twin https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/resource-types.md; retrieved 2026-12-02; guide Document history latest entry 2025-12-16)
 - Mechanical change: in-page links (`#fragment`) are written as absolute URLs of this page (markdownlint MD051); the text is unchanged.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

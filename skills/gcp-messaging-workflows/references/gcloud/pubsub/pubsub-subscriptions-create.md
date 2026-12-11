@@ -371,6 +371,13 @@ NOTES
         $ gcloud beta pubsub subscriptions create
 ```
 
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud pubsub subscriptions create SUBSCRIPTION_ID \
+    --topic=TOPIC
+```
+
 ### gcloud beta pubsub subscriptions create
 
 ```text
@@ -445,10 +452,57 @@ SYNOPSIS
           : --push-no-wrapper-write-metadata]] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud pubsub subscriptions create` | `SUBSCRIPTION [SUBSCRIPTION ...]` | POSITIONAL ARGUMENTS | IDs of the subscriptions or fully qualified identifiers for the subscriptions. |
+| `gcloud pubsub subscriptions create` | `--topic=TOPIC` | REQUIRED FLAGS | ID of the topic or fully qualified identifier for the topic. |
+| `gcloud pubsub subscriptions create` | `--topic-project=TOPIC_PROJECT` | REQUIRED FLAGS | Project ID of the Google Cloud project for the topic. |
+| `gcloud pubsub subscriptions create` | `--ack-deadline=ACK_DEADLINE` | OPTIONAL FLAGS | The number of seconds the system will wait for a subscriber to acknowledge receiving a message before re-attempting delivery. |
+| `gcloud pubsub subscriptions create` | `--enable-exactly-once-delivery` | OPTIONAL FLAGS | Whether or not to enable exactly-once delivery on the subscription. |
+| `gcloud pubsub subscriptions create` | `--enable-message-ordering` | OPTIONAL FLAGS | Whether to receive messages with the same ordering key in order. |
+| `gcloud pubsub subscriptions create` | `--expiration-period=EXPIRATION_PERIOD` | OPTIONAL FLAGS | The subscription will expire if it is inactive for the given period. |
+| `gcloud pubsub subscriptions create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud pubsub subscriptions create` | `--message-filter=MESSAGE_FILTER` | OPTIONAL FLAGS | Expression to filter messages. |
+| `gcloud pubsub subscriptions create` | `--message-retention-duration=MESSAGE_RETENTION_DURATION` | OPTIONAL FLAGS | How long to retain unacknowledged messages in the subscription's backlog, from the moment a message is published. |
+| `gcloud pubsub subscriptions create` | `--message-transforms-file=MESSAGE_TRANSFORMS_FILE` | OPTIONAL FLAGS | Path to YAML or JSON file containing message transforms. |
+| `gcloud pubsub subscriptions create` | `--retain-acked-messages` | OPTIONAL FLAGS | Whether or not to retain acknowledged messages. |
+| `gcloud pubsub subscriptions create` | `--tags=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of tags KEY=VALUE pairs to bind. |
+| `gcloud pubsub subscriptions create` | `--bigquery-table=BIGQUERY_TABLE` | OPTIONAL FLAGS | A BigQuery table of the form {project}:{dataset\_name}.{table\_name} to which to write messages for this subscription. |
+| `gcloud pubsub subscriptions create` | `--bigquery-service-account-email=BIGQUERY_SERVICE_ACCOUNT_EMAIL` | OPTIONAL FLAGS | The service account email to use when writing to BigQuery. |
+| `gcloud pubsub subscriptions create` | `--drop-unknown-fields` | OPTIONAL FLAGS | If either --use-topic-schema or --use-table-schema is set, whether or not to ignore fields in the message that do not appear in the BigQuery table schema. |
+| `gcloud pubsub subscriptions create` | `--write-metadata` | OPTIONAL FLAGS | Whether or not to write message metadata including message ID, publish timestamp, ordering key, and attributes to BigQuery. |
+| `gcloud pubsub subscriptions create` | `--use-table-schema` | OPTIONAL FLAGS | Whether or not to use the BigQuery table schema when writing messages to BigQuery. |
+| `gcloud pubsub subscriptions create` | `--use-topic-schema` | OPTIONAL FLAGS | Whether or not to use the schema for the subscription's topic (if it exists) when writing messages to BigQuery. |
+| `gcloud pubsub subscriptions create` | `--cloud-storage-bucket=CLOUD_STORAGE_BUCKET` | OPTIONAL FLAGS | A Cloud Storage bucket to which to write messages for this subscription. |
+| `gcloud pubsub subscriptions create` | `--cloud-storage-file-datetime-format=CLOUD_STORAGE_FILE_DATETIME_FORMAT` | OPTIONAL FLAGS | The custom datetime format string for Cloud Storage filename. |
+| `gcloud pubsub subscriptions create` | `--cloud-storage-file-prefix=CLOUD_STORAGE_FILE_PREFIX` | OPTIONAL FLAGS | The prefix for Cloud Storage filename. |
+| `gcloud pubsub subscriptions create` | `--cloud-storage-file-suffix=CLOUD_STORAGE_FILE_SUFFIX` | OPTIONAL FLAGS | The suffix for Cloud Storage filename. |
+| `gcloud pubsub subscriptions create` | `--cloud-storage-max-bytes=CLOUD_STORAGE_MAX_BYTES` | OPTIONAL FLAGS | The maximum bytes that can be written to a Cloud Storage file before a new file is created. |
+| `gcloud pubsub subscriptions create` | `--cloud-storage-max-duration=CLOUD_STORAGE_MAX_DURATION` | OPTIONAL FLAGS | The maximum duration that can elapse before a new Cloud Storage file is created. |
+| `gcloud pubsub subscriptions create` | `--cloud-storage-max-messages=CLOUD_STORAGE_MAX_MESSAGES` | OPTIONAL FLAGS | The maximum number of messages that can be written to a Cloud Storage file before a new file is created. |
+| `gcloud pubsub subscriptions create` | `--cloud-storage-output-format=OUTPUT_FORMAT` | OPTIONAL FLAGS | The output format for data written to Cloud Storage. Default: "text". |
+| `gcloud pubsub subscriptions create` | `--cloud-storage-service-account-email=CLOUD_STORAGE_SERVICE_ACCOUNT_EMAIL` | OPTIONAL FLAGS | The service account email to use when writing to Cloud Storage. |
+| `gcloud pubsub subscriptions create` | `--cloud-storage-use-topic-schema` | OPTIONAL FLAGS | Whether or not to use the schema for the subscription's topic (if it exists) when writing messages to Cloud Storage. |
+| `gcloud pubsub subscriptions create` | `--cloud-storage-write-metadata` | OPTIONAL FLAGS | Whether or not to write the subscription name, message\_id, publish\_time, attributes, and ordering\_key as additional fields in the output. |
+| `gcloud pubsub subscriptions create` | `--max-delivery-attempts=MAX_DELIVERY_ATTEMPTS` | OPTIONAL FLAGS | Maximum number of delivery attempts for any message. |
+| `gcloud pubsub subscriptions create` | `--dead-letter-topic=DEAD_LETTER_TOPIC` | OPTIONAL FLAGS | ID of the dead-letter-topic or fully qualified identifier for the dead-letter-topic. |
+| `gcloud pubsub subscriptions create` | `--dead-letter-topic-project=DEAD_LETTER_TOPIC_PROJECT` | OPTIONAL FLAGS | Project ID of the Google Cloud project for the dead-letter-topic. |
+| `gcloud pubsub subscriptions create` | `--max-retry-delay=MAX_RETRY_DELAY` | OPTIONAL FLAGS | The maximum delay between consecutive deliveries of a given message. |
+| `gcloud pubsub subscriptions create` | `--min-retry-delay=MIN_RETRY_DELAY` | OPTIONAL FLAGS | The minimum delay between consecutive deliveries of a given message. |
+| `gcloud pubsub subscriptions create` | `--push-auth-service-account=SERVICE_ACCOUNT_EMAIL` | OPTIONAL FLAGS | Service account email used as the identity for the generated Open ID Connect token for authenticated push. |
+| `gcloud pubsub subscriptions create` | `--push-auth-token-audience=OPTIONAL_AUDIENCE_OVERRIDE` | OPTIONAL FLAGS | Audience used in the generated Open ID Connect token for authenticated push. |
+| `gcloud pubsub subscriptions create` | `--push-endpoint=PUSH_ENDPOINT` | OPTIONAL FLAGS | A URL to use as the endpoint for this subscription. |
+| `gcloud pubsub subscriptions create` | `--push-no-wrapper` | OPTIONAL FLAGS | When set, the message data is delivered directly as the HTTP body. |
+| `gcloud pubsub subscriptions create` | `--push-no-wrapper-write-metadata` | OPTIONAL FLAGS | When true, writes the Pub/Sub message metadata to x-goog-pubsub-\<KEY\>:\<VAL\> headers of the HTTP request. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Adapted from the official docs: the help of `gcloud pubsub subscriptions create` has no EXAMPLES in any release track on this page; this page adds a minimal example after its help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values); optional arguments are left out. Before running `gcloud pubsub subscriptions create`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/pubsub/subscriptions/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

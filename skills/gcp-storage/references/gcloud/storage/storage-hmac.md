@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud storage hmac create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud storage hmac create - add a service account HMAC
@@ -27,7 +29,8 @@ EXAMPLES
     test.service.account@test_project.iam.gserviceaccount.com:
 
         $ gcloud storage hmac create \
-            test.service.account@test_project.iam.gserviceaccount.com
+            test.service.account@test_project.iam.gserviceaccount.com \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      SERVICE_ACCOUNT
@@ -49,6 +52,8 @@ NOTES
 
 ### gcloud storage hmac delete
 
+Adapted (not in the official docs): in this help text, the `gcloud storage hmac delete` example adds the arguments that the SYNOPSIS requires (`ACCESS_ID`) and the target project (`--project=PROJECT_ID`); the `delete` example names the target project with the `PROJECT_ID` placeholder; the introductory sentence of that second example is reworded because the command takes a required `ACCESS_ID` and has no prompt for choosing a key (the help says "To be prompted for HMAC keys to delete"); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud storage hmac delete - remove a service account HMAC
@@ -64,11 +69,12 @@ DESCRIPTION
 EXAMPLES
     To delete a specific HMAC key:
 
-        $ gcloud storage hmac delete GOOG56JBMFZX6PMPTQ62VD2
+        $ gcloud storage hmac delete GOOG56JBMFZX6PMPTQ62VD2 \
+            --project=PROJECT_ID
 
-    To be prompted for HMAC keys to delete:
+    To delete the HMAC key with a given access ID:
 
-        $ gcloud storage hmac delete
+        $ gcloud storage hmac delete ACCESS_ID --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      ACCESS_ID
@@ -88,13 +94,9 @@ NOTES
         $ gcloud alpha storage hmac delete
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
-
-```bash
-gcloud storage hmac delete ACCESS_ID
-```
-
 ### gcloud storage hmac describe
+
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -111,7 +113,8 @@ DESCRIPTION
 EXAMPLES
     The following command retrieves the HMAC key's metadata:
 
-        $ gcloud storage hmac describe GOOG56JBMFZX6PMPTQ62VD2
+        $ gcloud storage hmac describe GOOG56JBMFZX6PMPTQ62VD2 \
+            --project=PROJECT_ID
 
     Note GOOG56JBMFZX6PMPTQ62VD2 is the ACCESS_ID of the HMAC key.
 
@@ -221,6 +224,8 @@ NOTES
 
 ### gcloud storage hmac update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud storage hmac update - change the status of a service account HMAC
@@ -239,12 +244,14 @@ DESCRIPTION
 EXAMPLES
     To activate an HMAC key:
 
-        $ gcloud storage hmac update GOOG56JBMFZX6PMPTQ62VD2 --activate
+        $ gcloud storage hmac update GOOG56JBMFZX6PMPTQ62VD2 --activate \
+            --project=PROJECT_ID
 
     To set the state of an HMAC key to INACTIVE provided its etag is M42da=:
 
         $ gcloud storage hmac update GOOG56JBMFZX6PMPTQ62VD2 --deactivate \
-            --etag=M42da=
+            --etag=M42da= \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      ACCESS_ID
@@ -333,12 +340,34 @@ SYNOPSIS
         [--etag=ETAG, -e ETAG] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud storage hmac create` | `SERVICE_ACCOUNT` | POSITIONAL ARGUMENTS | The service account email. |
+| `gcloud storage hmac delete` | `ACCESS_ID` | POSITIONAL ARGUMENTS | Access ID for HMAC key to delete. |
+| `gcloud storage hmac describe` | `ACCESS_ID` | POSITIONAL ARGUMENTS | The Access ID (https://cloud.google.com/storage/docs/authentication/hmackeys#overview) of the HMAC key |
+| `gcloud storage hmac list` | `--all, -a` | FLAGS | Shows all keys, including recently deleted keys. |
+| `gcloud storage hmac list` | `--long, -l` | FLAGS | Use long listing format, showing the full metadata for each key excluding the secret. |
+| `gcloud storage hmac list` | `--service-account=SERVICE_ACCOUNT, -u SERVICE_ACCOUNT` | FLAGS | Filter keys for the provided service account email. |
+| `gcloud storage hmac list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud storage hmac list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud storage hmac list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud storage hmac list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud storage hmac list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud storage hmac update` | `ACCESS_ID` | POSITIONAL ARGUMENTS | Access ID for HMAC key to update. |
+| `gcloud storage hmac update` | `--activate` | REQUIRED FLAGS | Sets the state of the specified key to ACTIVE. |
+| `gcloud storage hmac update` | `--deactivate` | REQUIRED FLAGS | Sets the state of the specified key to INACTIVE. |
+| `gcloud storage hmac update` | `--etag=ETAG, -e ETAG` | OPTIONAL FLAGS | If provided, the update will only be performed if the specified etag matches the etag of the stored key. |
+
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the second `delete` example omits the access ID and says gcloud prompts for the keys to delete, but `ACCESS_ID` is a required positional argument (SYNOPSIS) and gcloud 593.0.0 has no prompt for it ("argument ACCESS_ID: Must be specified"); the runnable form passes `ACCESS_ID`.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (examples that give only the command): the example of `gcloud storage hmac delete` (added: `ACCESS_ID`) in `gcloud help` gives only the command, without the arguments that the SYNOPSIS requires; the example here adds them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values. The help's sentence before that example ("To be prompted for HMAC keys to delete") is reworded to "To delete the HMAC key with a given access ID": with `ACCESS_ID` required in the SYNOPSIS there is no prompt to choose a key.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them); the examples that gave only the command add the SYNOPSIS placeholders (see the Corrected line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/storage/hmac (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

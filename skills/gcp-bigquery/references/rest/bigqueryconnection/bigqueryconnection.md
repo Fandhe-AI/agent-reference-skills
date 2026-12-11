@@ -8,7 +8,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://bigqueryconnection.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the Discovery document of that version under Source in Notes.
+Base URL: `https://bigqueryconnection.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `bigqueryconnection.projects.locations.connections.create`
 
@@ -17,6 +17,7 @@ Base URL: `https://bigqueryconnection.googleapis.com`. Methods are listed by `id
 - Creates a new connection.
 - Scopes: `https://www.googleapis.com/auth/bigquery`, `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Connection` (v1)](../../rest-schemas/bigqueryconnection/bigqueryconnection.md#connection), [`Connection` (v1beta1)](../../rest-schemas/bigqueryconnection/bigqueryconnection.md#connection-v1beta1); Response: [`Connection` (v1)](../../rest-schemas/bigqueryconnection/bigqueryconnection.md#connection), [`Connection` (v1beta1)](../../rest-schemas/bigqueryconnection/bigqueryconnection.md#connection-v1beta1)
+- Request body fields that not every version has (Discovery documents): `aws`, `azure`, `cloudResource`, `cloudSpanner`, `configuration`, `kmsKeyName`, `salesforceDataCloud`, `spark` (v1 only). Send only the fields of the version you call.
 
 ### `bigqueryconnection.projects.locations.connections.delete`
 
@@ -48,7 +49,7 @@ Base URL: `https://bigqueryconnection.googleapis.com`. Methods are listed by `id
 - `GET https://bigqueryconnection.googleapis.com/v1/{+parent}/connections`
 - Returns a list of connections in the parent `projects/{projectsId}/locations/{locationsId}`. (Corrected from the Discovery document; the original description is quoted in Notes.)
 - Scopes: `https://www.googleapis.com/auth/bigquery`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`ListConnectionsResponse`](../../rest-schemas/bigqueryconnection/bigqueryconnection.md#listconnectionsresponse) (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in its field table)
+- Request: —; Response: [`ListConnectionsResponse`](../../rest-schemas/bigqueryconnection/bigqueryconnection.md#listconnectionsresponse) (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `bigqueryconnection.projects.locations.connections.patch`
 
@@ -57,6 +58,7 @@ Base URL: `https://bigqueryconnection.googleapis.com`. Methods are listed by `id
 - Updates the specified connection. For security reasons, also resets credential if connection properties are in the update field mask.
 - Scopes: `https://www.googleapis.com/auth/bigquery`, `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Connection` (v1)](../../rest-schemas/bigqueryconnection/bigqueryconnection.md#connection), [`Connection` (v1beta1)](../../rest-schemas/bigqueryconnection/bigqueryconnection.md#connection-v1beta1); Response: [`Connection` (v1)](../../rest-schemas/bigqueryconnection/bigqueryconnection.md#connection), [`Connection` (v1beta1)](../../rest-schemas/bigqueryconnection/bigqueryconnection.md#connection-v1beta1)
+- Request body fields that not every version has (Discovery documents): `aws`, `azure`, `cloudResource`, `cloudSpanner`, `configuration`, `kmsKeyName`, `salesforceDataCloud`, `spark` (v1 only). Send only the fields of the version you call.
 
 ### `bigqueryconnection.projects.locations.connections.setIamPolicy`
 
@@ -125,7 +127,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. Parent resource name. Must be in the form: `projects/{project_id}/locations/{location_id}` |
 | `pageSize` | query | integer (int32) | yes | Required. Page size. |
-| `pageToken` | query | string | no | Page token. |
+| `pageToken` | query | string | no | Page token. In the REST JSON response the field is `nextPageToken` (`ListConnectionsResponse`); pass its value as `pageToken`. |
 
 ### `bigqueryconnection.projects.locations.connections.patch` parameters
 
@@ -154,9 +156,9 @@ Authorization: Bearer ACCESS_TOKEN
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta1 of `bigqueryconnection` (retrieved 2026-11-14). Resources on this page: projects.
+- Generated from the Discovery document(s) v1, v1beta1 of `bigqueryconnection` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/bigqueryconnection.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20260922) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/bigqueryconnection.v1.json, v1beta1 (revision 20240623) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/bigqueryconnection.v1beta1.json). Resources on this page: projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
-- Message schemas (the request and response types named above) are listed under `references/rest-schemas/bigqueryconnection/`; they are the `schemas` section of the Discovery documents in Source.
+- Message schemas (the request and response types named above) are listed under `references/rest-schemas/bigqueryconnection/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Corrected from the Discovery document: the description of `bigqueryconnection.projects.locations.connections.list` is "Returns a list of connections in the given project.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
 - Source: https://bigqueryconnection.googleapis.com/$discovery/rest?version=v1, https://bigqueryconnection.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
 

@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/securedlandingz
 
 ## Signature / Usage
 
-Predefined roles of `securedlandingzone` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `securedlandingzone` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `securedlandingzone.*` namespace). Roles can also include permissions of other services (for example `resourcemanager.projects.get` in `roles/securedlandingzone.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Roles
 
@@ -54,18 +54,21 @@ Predefined roles of `securedlandingzone` (role ID, description, included permiss
 
 #### Secured Landing Zone Service Agent (`roles/securedlandingzone.serviceAgent`)
 
-- Grants Secured Landing Zone service account permissions to manage resources in the customer project > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Grants Secured Landing Zone service account permissions to manage resources in the customer project
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (22): `cloudasset.assets.exportOrgPolicy`, `cloudasset.assets.exportResource`, `cloudasset.feeds.create`, `cloudasset.feeds.delete`, `cloudasset.feeds.update`, `logging.logEntries.list`, `pubsub.subscriptions.consume`, `pubsub.subscriptions.create`, `pubsub.subscriptions.delete`, `pubsub.topics.attachSubscription`, `pubsub.topics.create`, `pubsub.topics.delete`, `pubsub.topics.detachSubscription`, `pubsub.topics.getIamPolicy`, `pubsub.topics.setIamPolicy`, `resourcemanager.projects.get`, `securitycenter.assetsecuritymarks.update`, `securitycenter.findings.list`, `securitycenter.findings.update`, `securitycenter.sources.list`, `securitycenter.sources.update`, `serviceusage.services.use`
 
-### Example: grant a role
+### Example: inspect a role
 
-Generated example (not in the official docs) granting the first role on this page on a whole project (the role entry on this page does not list the lowest-level resources where it can be granted; granting it on a narrower resource, where the role supports that, limits the scope):
+Generated example (not in the official docs) describing the first role on this page; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud projects add-iam-policy-binding PROJECT_ID \
-  --member="user:EMAIL_ADDRESS" \
-  --role="roles/securedlandingzone.admin"
+gcloud iam roles describe roles/securedlandingzone.admin
 ```
+
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it on the narrowest resource the role supports (this role entry does not list its lowest-level resources). To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+
+## Options / Props
 
 ### Permissions and the roles that contain them
 

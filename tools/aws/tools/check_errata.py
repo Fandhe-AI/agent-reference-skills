@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""data/errata.tsv の各行を確かめる（2026-12-02、#1487 round 3）。生成器は import しない。
+使い方: python3 -I check_errata.py <generated root> <api-models-aws dir> [--self-test]
+各行について:
+- E1 モデル: そのモデルの <shape>.<member> の documentation（タグを外し空白を畳んだもの）に match がある（無ければ誤りが直ったか match が古い）。
+- E2 出典: guide_quote が、手元に保存した公式ページ（data/errata-src/ の Markdown twin。URL の .html を .md にし、
+  docs.aws.amazon.com/ の後の / を __ にしたファイル名。Service Authorization Reference の list_*.html は data/sar_full.md）に
+  verbatim である（twin の {{...}} の書き方の違いは比べる前に外す）。
+- E3 ページ: そのモデルの生成ページのどれかの Notes に `<shape>.<member>` と url を含む正誤の行がある。
+--partial: 一部のページだけの木では、シェイプ（または operation）の見出しが木にある行だけ E3 を見る。
+--self-test: match を壊した行・guide_quote を壊した行・ページに無い行で E1・E2・E3 がそれぞれ NG になることを確かめる。"""
+import sys, os, re, csv, json, glob, html
+
+PARTIAL = '--partial' in sys.argv
+
+A = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def plain(d):
+    return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', html.unescape(d or ''))).strip()
+
+
+def norm(t):
+    return re.sub(r'\s+', ' ', t.replace('{{', '').replace('}}', '')).strip()
+
+
+def local_source(url):
+    if '/service-authorization/latest/reference/list_' in url:
+        return os.path.join(A, 'data', 'sar_full.md')
+    rel = url.split('https://docs.aws.amazon.com/', 1)[-1].split('#')[0]
+    rel = re.sub(r'\.html$', '.md', rel)
+    return os.path.join(A, 'data', 'errata-src', rel.replace('/', '__'))
+
+
+def check(e, models, gen):
+    probs = []
+    files = glob.glob(os.path.join(models, 'models', e['model'], 'service', '*', '*.json'))
+    if not files:
+        return [f'E1 no model {e["model"]}']
+    sh = json.load(open(files[0], encoding='utf-8'))['shapes']
+    key = next((k for k in sh if k.endswith('#' + e['shape'])), None)
+    if e['shape'] == '*':    # 全シェイプのそのメンバー（どれか 1 つに match があれば良し）
+        doc = ' '.join(v.get('members', {}).get(e['member'], {}).get('traits', {}).get('smithy.api#documentation', '')
+                       for v in sh.values())
+    elif e['member'] == '-':   # シェイプ自身の説明
+        doc = sh.get(key, {}).get('traits', {}).get('smithy.api#documentation', '') if key else ''
+    else:
+        doc = sh.get(key, {}).get('members', {}).get(e['member'], {}).get('traits', {}).get('smithy.api#documentation', '') if key else ''
+    if e['match'] not in plain(doc):
+        probs.append(f'E1 `{e["shape"]}.{e["member"]}`: match not in the model documentation')
+    src = local_source(e['url'])
+    if not os.path.exists(src):
+        probs.append(f'E2 no saved copy of {e["url"]} ({os.path.basename(src)})')
+    elif norm(e['guide_quote']) not in norm(open(src, encoding='utf-8').read()):
+        probs.append(f'E2 guide_quote not verbatim in {os.path.basename(src)}')
+    pages = glob.glob(os.path.join(gen, '*', 'references', 'api', e['model'], '*.md'))
+    tgt = e['shape'] if e['member'] == '-' else f'{e["shape"]}.{e["member"]}'
+    # --partial（試行 PR の木など一部のページだけの木）: そのシェイプか operation の見出しがある木だけで E3 を見る。operation ページの
+    # 入出力の構造体（<Op>Request 等）は見出しが無いので、その operation の見出しで代える
+    if PARTIAL:
+        base = re.sub(r'(Input|Request|Output|Result|Response)$', '', e['shape'])
+        heads = {f'### {e["shape"]}', f'### `{e["shape"]}`', f'### `{base}`'}
+        if not any(l.rstrip() in heads for p in pages for l in open(p, encoding='utf-8')):
+            return probs
+    tre = (r'[A-Za-z0-9]+\.' + re.escape(e['member'])) if e['shape'] == '*' else re.escape(tgt)
+    if not any(re.search(r'^- (Source inconsistency|Corrected from the official docs): .*`' + tre
+                         + r'`.*' + re.escape(e['url']), open(p, encoding='utf-8').read(), re.M) for p in pages):
+        probs.append(f'E3 no Notes line for `{e["shape"]}.{e["member"]}` on the pages of {e["model"]}')
+    return probs
+
+
+def main():
+    gen, models = sys.argv[1], sys.argv[2]
+    rows = list(csv.DictReader(open(os.path.join(A, 'data', 'errata.tsv'), encoding='utf-8'), delimiter='\t'))
+    bad = 0
+    for i, e in enumerate(rows, 2):
+        for x in check(e, models, gen):
+            bad += 1
+            print(f'NG errata.tsv:{i} {x}')
+    print('errata rows', len(rows), 'findings', bad)
+    rc = 1 if bad else 0
+    if '--self-test' in sys.argv and rows:
+        e = rows[0]
+        for lab, k, v, rule in (('broken match', 'match', 'NO SUCH TEXT IN THE MODEL', 'E1'),
+                                ('broken guide_quote', 'guide_quote', 'NO SUCH TEXT ON THE PAGE', 'E2'),
+                                ('member not on any page', 'member', 'NoSuchMemberForSelfTest', 'E3')):
+            got = [x for x in check(dict(e, **{k: v}), models, gen) if x.startswith(rule)]
+            print(f'self-test {lab}: {rule}', 'NG as expected' if got else 'PASSED (bad)')
+            rc |= 0 if got else 1
+    sys.exit(rc)
+
+
+if __name__ == '__main__':
+    main()

@@ -13,52 +13,53 @@ Message types referenced by the methods listed under `references/rest/dataform/`
 ### `ActionErrorTable`
 
 - Error table information, used to write error data into a BigQuery table.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `ActionIncrementalLoadMode`
 
 - Load definition for incremental load modes
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `ActionLoadConfig`
 
 - Simplified load configuration for actions
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `ActionSimpleLoadMode`
 
 - Simple load definition
-- Version: v1
+- Version: v1 (same fields in v1beta1)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `ActionSqlDefinition`
 
 - Definition of a SQL Data Preparation
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `Assertion`
 
 - Represents an assertion upon a SQL query which is required return zero rows.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `BigQueryAction`
 
 - Represents a workflow action that will run against BigQuery.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `BigQueryUnitTest`
 
 - Represents a BigQuery unit test.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `BigQueryUnitTestAction`
 
 - Represents a workflow action that will run a BigQuery unit test.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `Binding`
 
 - Associates `members`, or principals, with a `role`.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `BranchMetadata`
 
@@ -68,17 +69,20 @@ Message types referenced by the methods listed under `references/rest/dataform/`
 ### `CancelOperationRequest`
 
 - The request message for Operations.CancelOperation.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `CancelWorkflowInvocationRequest`
 
 - `CancelWorkflowInvocation` request message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `CancelWorkflowInvocationResponse`
 
 - `CancelWorkflowInvocation` response message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `CheckoutWorkspaceBranchRequest`
 
@@ -88,92 +92,93 @@ Message types referenced by the methods listed under `references/rest/dataform/`
 ### `CodeCompilationConfig`
 
 - Configures various aspects of Dataform code compilation.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `ColumnDescriptor`
 
 - Describes a column.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CommitAuthor`
 
 - Represents the author of a Git commit.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CommitLogEntry`
 
 - Represents a single commit log.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CommitMetadata`
 
 - Represents a Dataform Git commit.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CommitRepositoryChangesRequest`
 
 - `CommitRepositoryChanges` request message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CommitRepositoryChangesResponse`
 
 - `CommitRepositoryChanges` response message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CommitWorkspaceChangesRequest`
 
 - `CommitWorkspaceChanges` request message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CommitWorkspaceChangesResponse`
 
 - `CommitWorkspaceChanges` response message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `CompilationError`
 
 - An error encountered when attempting to compile a Dataform project.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CompilationResult`
 
 - Represents the result of compiling a Dataform project.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CompilationResultAction`
 
 - Represents a single Dataform action in a compilation result.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `ComputeRepositoryAccessTokenStatusResponse`
 
 - `ComputeRepositoryAccessTokenStatus` response message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `Config`
 
 - Config for all repositories in a given project and location.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `DataEncryptionState`
 
 - Describes encryption state of a resource.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `DataPreparation`
 
 - Defines a compiled Data Preparation entity
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `DataPreparationAction`
 
 - Represents a workflow action that will run a Data Preparation.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `Declaration`
 
 - Represents a relation which is not managed by Dataform but which may be referenced by Dataform actions.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `DeleteBranchRequest`
 
@@ -184,16 +189,18 @@ Message types referenced by the methods listed under `references/rest/dataform/`
 
 - `DeleteBranch` response message.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `DeleteFile`
 
 - Represents the delete file operation.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `DeleteFolderTreeRequest`
 
 - `DeleteFolderTree` request message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `DeleteRepositoryLongRunningRequest`
 
@@ -203,42 +210,43 @@ Message types referenced by the methods listed under `references/rest/dataform/`
 ### `DeleteTeamFolderTreeRequest`
 
 - `DeleteTeamFolderTree` request message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `DirectoryEntry`
 
 - Represents a single entry in a directory.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `DirectorySearchResult`
 
 - Client-facing representation of a directory entry in search results.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `Empty`
 
 - A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); }
-- Version: v1
+- Version: v1 (same fields in v1beta1)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `EndUserAuthConfig`
 
 - Includes configuration options for repository end user authentication.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `EndUserAuthenticationConfig`
 
 - Includes configuration options for end user authentication.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `ErrorTable`
 
 - Error table information, used to write error data into a BigQuery table.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `Expr`
 
 - Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `FetchCurrentWorkspaceBranchResponse`
 
@@ -248,27 +256,27 @@ Message types referenced by the methods listed under `references/rest/dataform/`
 ### `FetchFileDiffResponse`
 
 - `FetchFileDiff` response message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `FetchFileGitStatusesResponse`
 
 - `FetchFileGitStatuses` response message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `FetchGitAheadBehindResponse`
 
 - `FetchGitAheadBehind` response message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `FetchRemoteBranchesResponse`
 
 - `FetchRemoteBranches` response message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `FetchRepositoryHistoryResponse`
 
 - `FetchRepositoryHistory` response message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `FetchWorkspaceBranchesResponse`
 
@@ -283,37 +291,37 @@ Message types referenced by the methods listed under `references/rest/dataform/`
 ### `FileOperation`
 
 - Represents a single file operation to the repository.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `FileSearchResult`
 
 - Client-facing representation of a file entry in search results.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `FilesystemEntryMetadata`
 
 - Represents metadata for a single entry in a filesystem.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `Folder`
 
 - Represents a Dataform Folder. This is a resource that is used to organize Files and other Folders and provide hierarchical access controls.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `FolderContentsEntry`
 
 - Represents a single content entry.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GcsRepositorySnapshotDestination`
 
 - Configures the destination for a repository snapshot.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GcsRepositorySnapshotMetadata`
 
 - Metadata about a repository snapshot stored in Google Cloud Storage.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GitRemoteSettings`
 
@@ -328,174 +336,178 @@ Message types referenced by the methods listed under `references/rest/dataform/`
 ### `IamPolicyOverrideView`
 
 - Contains metadata about the IAM policy override for a given Dataform resource. If is_active is true, this the policy encoded in iam_policy_name is the source of truth for this resource. Will be provided in internal ESV2 views for: Workspaces, Repositories, Folders, TeamFolders.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `IncrementalLoadMode`
 
 - Load definition for incremental load modes
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `IncrementalTableConfig`
 
 - Contains settings for relations of type `INCREMENTAL_TABLE`.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `InstallNpmPackagesRequest`
 
 - `InstallNpmPackages` request message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `InstallNpmPackagesResponse`
 
 - `InstallNpmPackages` response message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `Interval`
 
 - Represents a time interval, encoded as a Timestamp start (inclusive) and a Timestamp end (exclusive). The start must be less than or equal to the end. When the start equals the end, the interval is empty (matches no time). When both start and end are unspecified, the interval matches any time.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `InvocationConfig`
 
 - Includes various configuration options for a workflow invocation. If both `included_targets` and `included_tags` are unset, all actions will be included.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `ListCompilationResultsResponse`
 
 - `ListCompilationResults` response message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `ListLocationsResponse`
 
 - The response message for Locations.ListLocations.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `ListOperationsResponse`
 
 - The response message for Operations.ListOperations.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `ListReleaseConfigsResponse`
 
 - `ListReleaseConfigs` response message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `ListRepositoriesResponse`
 
 - `ListRepositories` response message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `ListWorkflowConfigsResponse`
 
 - `ListWorkflowConfigs` response message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `ListWorkflowInvocationsResponse`
 
 - `ListWorkflowInvocations` response message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `ListWorkspacesResponse`
 
 - `ListWorkspaces` response message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `LoadConfig`
 
 - Simplified load configuration for actions
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `Location`
 
 - A resource that represents a Google Cloud location.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `MakeDirectoryRequest`
 
 - `MakeDirectory` request message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `MakeDirectoryResponse`
 
 - `MakeDirectory` response message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `MoveDirectoryRequest`
 
 - `MoveDirectory` request message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `MoveDirectoryResponse`
 
 - `MoveDirectory` response message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `MoveFileRequest`
 
 - `MoveFile` request message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `MoveFileResponse`
 
 - `MoveFile` response message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `MoveFolderRequest`
 
 - `MoveFolder` request message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `MoveRepositoryRequest`
 
 - `MoveRepository` request message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `Notebook`
 
 - Represents a notebook.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `NotebookAction`
 
 - Represents a workflow action that will run against a Notebook runtime.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `NotebookRuntimeOptions`
 
 - Configures various aspects of Dataform notebook runtime.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `OAuthConfig`
 
 - OAuth configuration for end user authentication.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `Operation`
 
 - This resource represents a long-running operation that is the result of a network API call.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `OperationMetadata`
 
 - Represents the metadata of the long-running operation.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `Operations`
 
 - Represents a list of arbitrary database operations.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `PipelineConfig`
 
 - Defines the pipeline type and path within the Git repository.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `Policy`
 
 - An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the IAM documentation (https://cloud.google.com/iam/help/conditions/resource-policies). The JSON and YAML examples of this description are shown below. For a description of IAM and its features, see the IAM documentation (https://cloud.google.com/iam/docs/).
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
-Adapted (not in the official docs): the JSON example of the Discovery `Policy` description, quoted as a JSON block; only the trailing comma after the `condition.expression` value is removed, so that the block is valid JSON (see Notes).
+Adapted (not in the official docs): the JSON example of the Discovery `Policy` description, quoted as a JSON block; only the trailing comma after the `condition.expression` value is removed, so that the block is valid JSON, and the `domain:google.com` member is written as `domain:example.com` (see Notes).
 
 ```json
 {
@@ -505,7 +517,7 @@ Adapted (not in the official docs): the JSON example of the Discovery `Policy` d
       "members": [
         "user:mike@example.com",
         "group:admins@example.com",
-        "domain:google.com",
+        "domain:example.com",
         "serviceAccount:my-project-id@appspot.gserviceaccount.com"
       ]
     },
@@ -526,14 +538,14 @@ Adapted (not in the official docs): the JSON example of the Discovery `Policy` d
 }
 ```
 
-YAML example from the description (line breaks and indentation restored from the source proto; see Notes):
+Adapted (not in the official docs): the YAML example of the description, with line breaks and indentation restored from the source proto and the `domain:google.com` member written as `domain:example.com` (see Notes).
 
 ```yaml
 bindings:
 - members:
   - user:mike@example.com
   - group:admins@example.com
-  - domain:google.com
+  - domain:example.com
   - serviceAccount:my-project-id@appspot.gserviceaccount.com
   role: roles/resourcemanager.organizationAdmin
 - members:
@@ -550,182 +562,188 @@ version: 3
 ### `PolicyName`
 
 - An internal name for an IAM policy, based on the resource to which the policy applies. Not to be confused with a resource's external full resource name. For more information on this distinction, see (internal link).
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `PrivateResourceMetadata`
 
 - Metadata used to identify if a resource is user scoped.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `PullGitCommitsRequest`
 
 - `PullGitCommits` request message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `PullGitCommitsResponse`
 
 - `PullGitCommits` response message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `PushGitCommitsRequest`
 
 - `PushGitCommits` request message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `PushGitCommitsResponse`
 
 - `PushGitCommits` response message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `QueryCompilationResultActionsResponse`
 
 - `QueryCompilationResultActions` response message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `QueryDirectoryContentsResponse`
 
 - `QueryDirectoryContents` response message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `QueryFolderContentsResponse`
 
 - `QueryFolderContents` response message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `QueryRepositoryDirectoryContentsResponse`
 
 - `QueryRepositoryDirectoryContents` response message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `QueryTeamFolderContentsResponse`
 
 - `QueryTeamFolderContents` response message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `QueryUserRootContentsResponse`
 
 - `QueryUserRootContents` response message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `QueryWorkflowInvocationActionsResponse`
 
 - `QueryWorkflowInvocationActions` response message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `ReadFileResponse`
 
 - `ReadFile` response message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `ReadRepositoryFileResponse`
 
 - `ReadRepositoryFile` response message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `Relation`
 
 - Represents a database relation.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `RelationDescriptor`
 
 - Describes a relation and its columns.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `ReleaseConfig`
 
 - Represents a Dataform release configuration.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `RemoveDirectoryRequest`
 
 - `RemoveDirectory` request message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `RemoveDirectoryResponse`
 
 - `RemoveDirectory` response message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `RemoveFileRequest`
 
 - `RemoveFile` request message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `RemoveFileResponse`
 
 - `RemoveFile` response message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `Repository`
 
 - Represents a Dataform Git repository.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `ResetWorkspaceChangesRequest`
 
 - `ResetWorkspaceChanges` request message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `ResetWorkspaceChangesResponse`
 
 - `ResetWorkspaceChanges` response message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `RootContentsEntry`
 
 - Represents a single content entry.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `ScheduledExecutionRecord`
 
 - A record of an attempt to create a workflow invocation for this workflow config.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `ScheduledReleaseRecord`
 
 - A record of an attempt to create a compilation result for this release config.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `SearchFilesResponse`
 
 - Client-facing representation of a file search response.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `SearchResult`
 
 - Client-facing representation of a search result entry.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `SearchTeamFoldersResponse`
 
 - `SearchTeamFolders` response message.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `SetIamPolicyRequest`
 
 - Request message for `SetIamPolicy` method.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `SimpleLoadMode`
 
 - Simple load definition
-- Version: v1
+- Version: v1 (same fields in v1beta1)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `SqlDefinition`
 
 - Definition of a SQL Data Preparation
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `SshAuthenticationConfig`
 
 - Configures fields for performing SSH authentication.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `Status`
 
 - The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by gRPC (https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the API Design Guide (https://cloud.google.com/apis/design/errors).
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `SyncWorkspaceRefsRequest`
 
@@ -736,6 +754,7 @@ version: 3
 
 - `SyncWorkspaceRefs` response message.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `TableUpdateTrigger`
 
@@ -745,32 +764,32 @@ version: 3
 ### `Target`
 
 - Represents an action identifier. If the action writes output, the output will be written to the referenced database object.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `TeamFolder`
 
 - Represents a Dataform TeamFolder. This is a resource that sits at the project level and is used to organize Repositories and Folders with hierarchical access controls. They provide a team context and stricter access controls.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `TeamFolderContentsEntry`
 
 - Represents a single content entry.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `TeamFolderSearchResult`
 
 - Represents a single content entry.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `TestIamPermissionsRequest`
 
 - Request message for `TestIamPermissions` method.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `TestIamPermissionsResponse`
 
 - Response message for `TestIamPermissions` method.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `TriggerEvaluationRecord`
 
@@ -780,7 +799,7 @@ version: 3
 ### `UncommittedFileChange`
 
 - Represents the Git state of a file with uncommitted changes.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `WorkflowConfig`
 
@@ -795,12 +814,12 @@ version: 3
 ### `WorkflowInvocation`
 
 - Represents a single invocation of a compilation result.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `WorkflowInvocationAction`
 
 - Represents a single action in a workflow invocation.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `WorkflowTrigger`
 
@@ -811,11 +830,6 @@ version: 3
 
 - Represents a trigger configuration for a workflow.
 - Version: v1beta1
-
-### `Workspace`
-
-- Represents a Dataform Git workspace.
-- Version: v1
 
 ### Shape of `ActionErrorTable`
 
@@ -830,7 +844,7 @@ Generated from the Discovery schema (not in the official docs); values show each
 
 ### Example `ActionErrorTable` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED`. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
 
 ```json
 {
@@ -1404,7 +1418,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `nextPageToken` | string | A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 | `unreachable` | `array<string>` | Locations which could not be reached. |
-| `workspaces` | `array<Workspace>` (definitions by version: [`Workspace` (v1)](#workspace), [`Workspace` (v1beta1)](./dataform-2.md#workspace-v1beta1)) | List of workspaces. |
+| `workspaces` | `array<Workspace>` (definitions by version: [`Workspace` (v1)](./dataform-2.md#workspace), [`Workspace` (v1beta1)](./dataform-2.md#workspace-v1beta1)) | List of workspaces. |
 
 ### `LoadConfig` fields
 
@@ -1422,7 +1436,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `displayName` | string | The friendly name for this location, typically a nearby city name. For example, "Tokyo". |
 | `labels` | `map<string, string>` | Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} |
 | `locationId` | string | The canonical id for this location. For example: `"us-east1"`. |
-| `metadata` | `map<string, any>` | Service-specific metadata. For example the available capacity at the given location. |
+| `metadata` | `map<string, any>` | Service-specific metadata. For example the available capacity at the given location. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 | `name` | string | Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` |
 
 ### `MakeDirectoryRequest` fields
@@ -1494,9 +1508,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `done` | boolean | If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. |
 | `error` | Status | The error result of the operation in case of failure or cancellation. |
-| `metadata` | `map<string, any>` | Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. |
+| `metadata` | `map<string, any>` | Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 | `name` | string | The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. |
-| `response` | `map<string, any>` | The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. |
+| `response` | `map<string, any>` | The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 
 ### `OperationMetadata` fields
 
@@ -1778,7 +1792,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `code` | integer (int32) | The status code, which should be an enum value of google.rpc.Code. |
-| `details` | `array<map<string, any>>` | A list of messages that carry the error details. There is a common set of message types for APIs to use. |
+| `details` | `array<map<string, any>>` | A list of messages that carry the error details. There is a common set of message types for APIs to use. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 | `message` | string | A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. |
 
 ### `SyncWorkspaceRefsRequest` fields
@@ -1932,24 +1946,16 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `recentTriggerEvaluationRecords` | `array<TriggerEvaluationRecord>` | Output only. Records of the 10 most recent trigger evaluations, ordered in descending order of `evaluation_time`. Updated whenever the service evaluates the trigger conditions (via polling or upon receiving a push event). |
 | `workflowTriggers` | `array<WorkflowTrigger>` | Required. The trigger definitions to invoke a workflow. |
 
-### `Workspace` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `createTime` | string (google-datetime) | Output only. The timestamp of when the workspace was created. |
-| `dataEncryptionState` | DataEncryptionState | Output only. A data encryption state of a Git repository if this Workspace is protected by a KMS key. |
-| `disableMoves` | boolean | Optional. If set to true, workspaces will not be moved if its linked Repository is moved. Instead, it will be deleted. |
-| `internalMetadata` | string | Output only. All the metadata information that is used internally to serve the resource. For example: timestamps, flags, status fields, etc. The format of this field is a JSON string. |
-| `name` | string | Identifier. The workspace's name. |
-| `privateResourceMetadata` | PrivateResourceMetadata | Output only. Metadata indicating whether this resource is user-scoped. For `Workspace` resources, the `user_scoped` field is always `true`. |
-
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta1 of `dataform` (retrieved 2026-11-14); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1beta1 of `dataform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/dataform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261030) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/dataform.v1.json, v1beta1 (revision 20261030) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/dataform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Adapted from the Discovery document: the JSON and YAML examples of the `Policy` description grant `roles/resourcemanager.organizationAdmin` to `domain:google.com`, a real domain; this page writes that member as `domain:example.com`, a domain reserved for examples (RFC 2606). The examples show the policy format only: do not apply them as they are, and grant each principal only the narrowest role it needs on the target resource.
 - Corrected from the Discovery document: the JSON example in the `Policy` description (the `google.iam.v1` text shared by the IAM methods) has a trailing comma after the `condition.expression` value (`"expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } }`), which is not valid JSON; the same comma is in the proto comment. This page shows the example as a JSON block without that comma. The Discovery text of the YAML example has lost its line breaks and indentation, so the YAML block is taken from the proto comment (`google/iam/v1/policy.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/iam/v1/policy.proto, commit `5ce0245`, retrieved 2026-11-21).
 - Shortened from the Discovery document: the `PolicyName.region` description has one more sentence on regional IAM policies, which points to two Google-internal references (a region list and an FAQ page); they are not reachable outside Google, so the sentence is left out. No public page retrieved for this skill lists the regions of regional IAM policies.
 - Corrected from the Discovery document: the `TestIamPermissionsResponse.permissions` description reads "A subset of `TestPermissionsRequest.permissions` that the caller is allowed."; the same text is in the `google.iam.v1` proto, where the request message of `TestIamPermissions` is `TestIamPermissionsRequest` (`google/iam/v1/iam_policy.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/iam/v1/iam_policy.proto, commit `5ce0245`, retrieved 2026-11-21).
+- A field marked `google.protobuf.Any` is `map<string, any>` in the Discovery document, whose definition says "Contains field @type with type URL". The protobuf JSON mapping (https://protobuf.dev/programming-guides/json/) writes it as an object with `@type` and the fields of the embedded message; a message with a special JSON form (such as `Duration`) goes in a `value` field next to `@type`.
 - Google-internal links in the Discovery descriptions (short links `go/`, `b/`, `cs/`, `google3/` and `yaqs/`, their `http://` forms such as `http://go/...`, and links to Google-internal hosts such as `*.corp.google.com` and `*.googleplex.com`, with or without a scheme) are replaced with `(internal link)`; they are not reachable outside Google.
+- A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
 - Deprecated: `GitRemoteSettings.tokenStatus` (v1) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: The field does not contain any token status information."
 - Deprecated: `GitRemoteSettings.tokenStatus` (v1beta1) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: The field does not contain any token status information." "Instead use https://cloud.google.com/dataform/reference/rest/v1beta1/projects.locations.repositories/computeAccessTokenStatus"
 - Mutually exclusive fields of `ActionLoadConfig`: `replace`, `append`, `maximum`, `unique` are the members of `oneof mode` in the proto (`google/cloud/dataform/v1/dataform.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/dataform/v1/dataform.proto, commit `5ce0245`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.

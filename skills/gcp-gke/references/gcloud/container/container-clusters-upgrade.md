@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud container clusters upgrade
 
+Adapted (not in the official docs): in this help text, the `upgrade` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud container clusters upgrade - upgrade the Kubernetes version of an
@@ -50,17 +52,20 @@ EXAMPLES
     Upgrade the node pool pool-1 of sample-cluster to the Kubernetes version of
     the cluster's master.
 
-        $ gcloud container clusters upgrade sample-cluster --node-pool=pool-1
+        $ gcloud container clusters upgrade sample-cluster --node-pool=pool-1 \
+            --project=PROJECT_ID
 
     Upgrade the node pool pool-1 of sample-cluster to Kubernetes version
     1.14.7-gke.14:
 
         $ gcloud container clusters upgrade sample-cluster \
-            --node-pool=pool-1 --cluster-version="1.14.7-gke.14"
+            --node-pool=pool-1 --cluster-version="1.14.7-gke.14" \
+            --project=PROJECT_ID
 
     Upgrade the master of sample-cluster to the default cluster version:
 
-        $ gcloud container clusters upgrade sample-cluster --master
+        $ gcloud container clusters upgrade sample-cluster --master \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -190,10 +195,29 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud container clusters upgrade` | `NAME` | POSITIONAL ARGUMENTS | The name of the cluster to upgrade. |
+| `gcloud container clusters upgrade` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud container clusters upgrade` | `--cluster-version=CLUSTER_VERSION` | FLAGS | The GKE release version to which to upgrade the cluster's node pools or master. |
+| `gcloud container clusters upgrade` | `--control-plane-soak-duration=CONTROL_PLANE_SOAK_DURATION` | FLAGS | The soak duration for the rollback-able control plane upgrade. |
+| `gcloud container clusters upgrade` | `--image=IMAGE` | FLAGS | The Operating System image for the node pool. |
+| `gcloud container clusters upgrade` | `--image-project=IMAGE_PROJECT` | FLAGS | The Google Cloud project storing the Operating System image for the node pool. |
+| `gcloud container clusters upgrade` | `--image-type=IMAGE_TYPE` | FLAGS | The image type to use for the cluster/node pool. |
+| `gcloud container clusters upgrade` | `--master` | FLAGS | Upgrade the cluster's master. |
+| `gcloud container clusters upgrade` | `--node-pool=NODE_POOL` | FLAGS | The node pool to upgrade. |
+| `gcloud container clusters upgrade` | `--location=LOCATION` | FLAGS | Compute zone or region (e.g. us-central1-a or us-central1) for the cluster. |
+| `gcloud container clusters upgrade` | `--region=REGION` | FLAGS | Compute region (e.g. us-central1) for a regional cluster. |
+| `gcloud container clusters upgrade` | `--zone=ZONE, -z ZONE` | FLAGS | Compute zone (e.g. us-central1-a) for a zonal cluster. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `upgrade` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/container/clusters/upgrade (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

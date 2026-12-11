@@ -23,7 +23,7 @@ To run the `ec2` commands, you need to:
 
 You can create security groups associated with virtual private clouds (VPCs) .
 
-The following `[aws ec2 create-security-group](https://docs.aws.amazon.com/cli/latest/reference/ec2/create-security-group.html)` example shows how to create a security group for a specified VPC.
+The following [`aws ec2 create-security-group`](https://docs.aws.amazon.com/cli/latest/reference/ec2/create-security-group.html) example shows how to create a security group for a specified VPC.
 
 ```
 $ aws ec2 create-security-group --group-name {{my-sg}} --description "{{My security group}}" --vpc-id {{vpc-1a2b3c4d}}
@@ -32,7 +32,7 @@ $ aws ec2 create-security-group --group-name {{my-sg}} --description "{{My secur
 }
 ```
 
-To view the initial information for a security group, run the `[aws ec2 describe-security-groups](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-security-groups.html)` command. You can reference an EC2-VPC security group only by its security group ID (`group-id`, for example `sg-903004f8`), not its name.
+To view the initial information for a security group, run the [`aws ec2 describe-security-groups`](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-security-groups.html) command. You can reference an EC2-VPC security group only by its security group ID (`group-id`, for example `sg-903004f8`), not its name.
 
 ```
 $ aws ec2 describe-security-groups --group-ids {{sg-903004f8}}
@@ -67,7 +67,7 @@ When you run an Amazon EC2 instance, you must enable rules in the security group
 
 For example, if you're launching a Windows instance, you typically add a rule to allow inbound traffic on TCP port 3389 to support Remote Desktop Protocol (RDP). If you're launching a Linux instance, you typically add a rule to allow inbound traffic on TCP port 22 to support SSH connections. 
 
-Use the `[aws ec2 authorize-security-group-ingress](https://docs.aws.amazon.com/cli/latest/reference/ec2/authorize-security-group-ingress.html)` command to add a rule to your security group. A required parameter of this command is the public IP address of your computer, or the network (in the form of an address range) that your computer is attached to, in [CIDR](https://wikipedia.org/wiki/Classless_Inter-Domain_Routing) notation.
+Use the [`aws ec2 authorize-security-group-ingress`](https://docs.aws.amazon.com/cli/latest/reference/ec2/authorize-security-group-ingress.html) command to add a rule to your security group. A required parameter of this command is the public IP address of your computer, or the network (in the form of an address range) that your computer is attached to, in [CIDR](https://wikipedia.org/wiki/Classless_Inter-Domain_Routing) notation.
 
 > [!NOTE]
 > We provide the following service, [https://checkip.global.api.aws/](https://checkip.global.api.aws/), to enable you to determine your public IP address. To find other services that can help you identify your IP address, use your browser to search for "*what is my IP address*". If you connect through an ISP or from behind your firewall using a dynamic IP address (through a NAT gateway from a private network), your address can change periodically. In that case, you must find out the range of IP addresses used by client computers.
@@ -81,7 +81,7 @@ $ curl https://checkip.amazonaws.com
 {{x.x.x.x}}
 ```
 
-You can then add the IP address to your security group by running the `[aws ec2 authorize-security-group-ingress](https://docs.aws.amazon.com/cli/latest/reference/ec2/authorize-security-group-ingress.html)` command.
+You can then add the IP address to your security group by running the [`aws ec2 authorize-security-group-ingress`](https://docs.aws.amazon.com/cli/latest/reference/ec2/authorize-security-group-ingress.html) command.
 
 ```
 $ aws ec2 authorize-security-group-ingress --group-id {{sg-903004f8}} --protocol tcp --port 3389 --cidr {{x.x.x.x/x}}
@@ -97,7 +97,7 @@ $ aws ec2 authorize-security-group-ingress --group-id {{sg-903004f8}} --protocol
 
 Adapted (not in the official docs): the output below also lists the TCP 3389 rule, because `authorize-security-group-ingress` adds rules without replacing existing ones.
 
-To view the changes to the security group, run the `[aws ec2 describe-security-groups](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-security-groups.html)` command.
+To view the changes to the security group, run the [`aws ec2 describe-security-groups`](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-security-groups.html) command.
 
 ```
 $ aws ec2 describe-security-groups --group-ids {{sg-903004f8}}
@@ -150,7 +150,7 @@ $ aws ec2 describe-security-groups --group-ids {{sg-903004f8}}
 
 ### Delete your security group
 
-To delete a security group, run the `[aws ec2 delete-security-group](https://docs.aws.amazon.com/cli/latest/reference/ec2/delete-security-group.html)` command. 
+To delete a security group, run the [`aws ec2 delete-security-group`](https://docs.aws.amazon.com/cli/latest/reference/ec2/delete-security-group.html) command. 
 
 > [!NOTE]
 > You can't delete a security group if it's currently attached to an environment.
@@ -164,11 +164,11 @@ $ aws ec2 delete-security-group --group-id {{sg-903004f8}}
 ### References
 
 **AWS CLI reference:**
-- `[aws ec2](https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html)`
-- `[aws ec2 authorize-security-group-ingress](https://docs.aws.amazon.com/cli/latest/reference/ec2/authorize-security-group-ingress.html)`
-- `[aws ec2 create-security-group](https://docs.aws.amazon.com/cli/latest/reference/ec2/create-security-group.html)`
-- `[aws ec2 delete-security-group](https://docs.aws.amazon.com/cli/latest/reference/ec2/delete-security-group.html)`
-- `[aws ec2 describe-security-groups](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-security-groups.html)`
+- [`aws ec2`](https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html)
+- [`aws ec2 authorize-security-group-ingress`](https://docs.aws.amazon.com/cli/latest/reference/ec2/authorize-security-group-ingress.html)
+- [`aws ec2 create-security-group`](https://docs.aws.amazon.com/cli/latest/reference/ec2/create-security-group.html)
+- [`aws ec2 delete-security-group`](https://docs.aws.amazon.com/cli/latest/reference/ec2/delete-security-group.html)
+- [`aws ec2 describe-security-groups`](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-security-groups.html)
 
 **Other reference:**
 - [Amazon Elastic Compute Cloud Documentation](https://docs.aws.amazon.com/ec2/)
@@ -186,6 +186,7 @@ $ aws ec2 delete-security-group --group-id {{sg-903004f8}}
 - `aws ec2 delete-security-group` deletes the security group; the example in the source uses a placeholder group ID, so check the ID before running it.
 - The `"CidrIp": "0.0.0.0/0"` values in the output examples are default rules that allow all destinations (egress) as displayed by the command. Do not copy `0.0.0.0/0` into an ingress rule you create; restrict ingress rules to the address range you need, as the page's `checkip` note describes.
 - The commands in this page are examples run against your own AWS account and incur the usual charges. Resource names, IDs, and ARNs in the examples are placeholders; replace them with your own values and run the commands only in an account and Region where changes are acceptable.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

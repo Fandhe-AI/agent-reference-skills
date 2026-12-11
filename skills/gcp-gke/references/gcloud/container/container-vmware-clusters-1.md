@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud container vmware clusters create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the example in the `--admin-cluster-membership` description names the project and the existing resources with placeholders (`PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud container vmware clusters create - create an Anthos cluster on
@@ -63,7 +65,8 @@ EXAMPLES
     To create a cluster named my-cluster managed in location us-west1, run:
 
         $ gcloud container vmware clusters create my-cluster \
-            --location=us-west1
+            --location=us-west1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Cluster resource - cluster to create The arguments in this group can be
@@ -106,7 +109,7 @@ REQUIRED FLAGS
      Examples:
 
          $ gcloud container vmware clusters create
-               --admin-cluster-membership=projects/example-project-12345/locations/us-west1/memberships/example-admin-cluster-name
+               --admin-cluster-membership=projects/PROJECT_ID/locations/us-west1/memberships/example-admin-cluster-name
 
      or
 
@@ -464,6 +467,8 @@ NOTES
 
 ### gcloud container vmware clusters delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud container vmware clusters delete - delete an Anthos cluster on
@@ -478,10 +483,11 @@ DESCRIPTION
     Delete an Anthos cluster on VMware.
 
 EXAMPLES
-    To delete a cluster named my-cluster managed in location us-west1, run:
+    To delete a cluster named CLUSTER_ID managed in location us-west1, run:
 
-        $ gcloud container vmware clusters delete my-cluster \
-            --location=us-west1
+        $ gcloud container vmware clusters delete CLUSTER_ID \
+            --location=us-west1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Cluster resource - cluster to delete The arguments in this group can be
@@ -553,6 +559,8 @@ NOTES
 
 ### gcloud container vmware clusters describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud container vmware clusters describe - describe an Anthos cluster on
@@ -566,10 +574,11 @@ DESCRIPTION
     Describe an Anthos cluster on VMware.
 
 EXAMPLES
-    To describe a cluster named my-cluster managed in location us-west1, run:
+    To describe a cluster named CLUSTER_ID managed in location us-west1, run:
 
-        $ gcloud container vmware clusters describe my-cluster \
-            --location=us-west1
+        $ gcloud container vmware clusters describe CLUSTER_ID \
+            --location=us-west1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Cluster resource - cluster to describe The arguments in this group can be
@@ -620,6 +629,8 @@ NOTES
 
 ### gcloud container vmware clusters enroll
 
+Adapted (not in the official docs): in this help text, the `enroll` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`, `MEMBERSHIP_ID`), also in its description; the example in the `--admin-cluster-membership` description names the project and the existing resources with placeholders (`PROJECT_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud container vmware clusters enroll - enroll an Anthos cluster on
@@ -636,15 +647,15 @@ DESCRIPTION
     Enroll an Anthos cluster on VMware.
 
 EXAMPLES
-    To enroll a cluster named my-cluster managed in location us-west1 with
+    To enroll a cluster named CLUSTER_ID managed in location us-west1 with
     admin cluster membership of
-    projects/my-project/locations/us-west1/memberships/my-admin-cluster-membership,
+    projects/PROJECT_ID/locations/us-west1/memberships/MEMBERSHIP_ID,
     run:
 
-        $ gcloud container vmware clusters enroll my-cluster \
+        $ gcloud container vmware clusters enroll CLUSTER_ID \
             --location=us-west1 \
-            --admin-cluster-membership=projects/my-project/locations/\
-        us-west1/memberships/my-admin-cluster-membership
+            --admin-cluster-membership=projects/PROJECT_ID/locations/us-west1/memberships/MEMBERSHIP_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Cluster resource - cluster to enroll The arguments in this group can be
@@ -684,7 +695,7 @@ REQUIRED FLAGS
      Examples:
 
          $ gcloud container vmware clusters enroll
-               --admin-cluster-membership=projects/example-project-12345/locations/us-west1/memberships/example-admin-cluster-name
+               --admin-cluster-membership=projects/PROJECT_ID/locations/us-west1/memberships/example-admin-cluster-name
 
      or
 
@@ -758,14 +769,6 @@ NOTES
         $ gcloud alpha container vmware clusters enroll
 
         $ gcloud beta container vmware clusters enroll
-```
-
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud container vmware clusters enroll my-cluster \
-    --location=us-west1 \
-    --admin-cluster-membership=projects/my-project/locations/us-west1/memberships/my-admin-cluster-membership
 ```
 
 ### gcloud container vmware clusters list
@@ -998,6 +1001,8 @@ NOTES
 
 ### gcloud container vmware clusters update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`), also in its description; the `update` example adds a field to change (`--admin-users=ADMIN_USERS`) (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud container vmware clusters update - update an Anthos cluster on
@@ -1024,10 +1029,11 @@ DESCRIPTION
     Update an Anthos cluster on VMware.
 
 EXAMPLES
-    To update a cluster named my-cluster managed in location us-west1, run:
+    To update a cluster named CLUSTER_ID managed in location us-west1, run:
 
-        $ gcloud container vmware clusters update my-cluster \
-            --location=us-west1
+        $ gcloud container vmware clusters update CLUSTER_ID \
+            --location=us-west1 \
+            --project=PROJECT_ID --admin-users=ADMIN_USERS
 
 POSITIONAL ARGUMENTS
      Cluster resource - cluster to update The arguments in this group can be
@@ -1252,6 +1258,8 @@ NOTES
 
 ### gcloud container vmware clusters upgrade
 
+Adapted (not in the official docs): in this help text, the `upgrade` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud container vmware clusters upgrade - centrally upgrade an Anthos
@@ -1265,11 +1273,12 @@ DESCRIPTION
     Centrally upgrade an Anthos cluster on VMware.
 
 EXAMPLES
-    To upgrade a cluster named my-cluster managed in location us-west1 to
+    To upgrade a cluster named CLUSTER_ID managed in location us-west1 to
     version 1.13.0-gke.1000, run:
 
-        $ gcloud container vmware clusters upgrade my-cluster \
-            --location=us-west1 --version=1.13.0-gke.1000
+        $ gcloud container vmware clusters upgrade CLUSTER_ID \
+            --location=us-west1 --version=1.13.0-gke.1000 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Cluster resource - cluster to upgrade The arguments in this group can be
@@ -1528,13 +1537,125 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud container vmware clusters create` | `CLUSTER` | POSITIONAL ARGUMENTS | ID of the cluster or fully qualified identifier for the cluster. |
+| `gcloud container vmware clusters create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Google Cloud location for the cluster. |
+| `gcloud container vmware clusters create` | `--version=VERSION` | REQUIRED FLAGS | Anthos Cluster on VMware version for the cluster resource |
+| `gcloud container vmware clusters create` | `--admin-cluster-membership=ADMIN_CLUSTER_MEMBERSHIP` | REQUIRED FLAGS | ID of the admin\_cluster\_membership or fully qualified identifier for the admin\_cluster\_membership. |
+| `gcloud container vmware clusters create` | `--admin-cluster-membership-location=ADMIN_CLUSTER_MEMBERSHIP_LOCATION` | REQUIRED FLAGS | Google Cloud location for the admin\_cluster\_membership. |
+| `gcloud container vmware clusters create` | `--admin-cluster-membership-project=ADMIN_CLUSTER_MEMBERSHIP_PROJECT` | REQUIRED FLAGS | Google Cloud project for the admin\_cluster\_membership. |
+| `gcloud container vmware clusters create` | `--control-plane-vip=CONTROL_PLANE_VIP` | REQUIRED FLAGS | VIP for the Kubernetes API of this cluster. |
+| `gcloud container vmware clusters create` | `--ingress-vip=INGRESS_VIP` | REQUIRED FLAGS | VIP for ingress traffic into this cluster. |
+| `gcloud container vmware clusters create` | `--metal-lb-config-address-pools=[addresses=ADDRESSES],[avoid-buggy-ips=AVOID-BUGGY-IPS],[manual-assign=MANUAL-ASSIGN],[pool=POOL]` | REQUIRED FLAGS | MetalLB load balancer configurations. |
+| `gcloud container vmware clusters create` | `--control-plane-node-port=CONTROL_PLANE_NODE_PORT` | REQUIRED FLAGS | NodePort for control plane service. |
+| `gcloud container vmware clusters create` | `--ingress-http-node-port=INGRESS_HTTP_NODE_PORT` | REQUIRED FLAGS | NodePort for ingress service's http. |
+| `gcloud container vmware clusters create` | `--ingress-https-node-port=INGRESS_HTTPS_NODE_PORT` | REQUIRED FLAGS | NodePort for ingress service's https. |
+| `gcloud container vmware clusters create` | `--konnectivity-server-node-port=KONNECTIVITY_SERVER_NODE_PORT` | REQUIRED FLAGS | NodePort for konnectivity service running as a sidecar in each kube-apiserver pod. |
+| `gcloud container vmware clusters create` | `--f5-config-address=F5_CONFIG_ADDRESS` | REQUIRED FLAGS | F5 Big IP load balancer address. |
+| `gcloud container vmware clusters create` | `--f5-config-partition=F5_CONFIG_PARTITION` | REQUIRED FLAGS | F5 Big IP load balancer partition. |
+| `gcloud container vmware clusters create` | `--f5-config-snat-pool=F5_CONFIG_SNAT_POOL` | REQUIRED FLAGS | F5 Big IP load balancer pool name if using SNAT. |
+| `gcloud container vmware clusters create` | `--pod-address-cidr-blocks=POD_ADDRESS` | REQUIRED FLAGS | IPv4 address range for all pods in the cluster. |
+| `gcloud container vmware clusters create` | `--service-address-cidr-blocks=SERVICE_ADDRESS` | REQUIRED FLAGS | IPv4 address range for all services in the cluster. |
+| `gcloud container vmware clusters create` | `--control-plane-ip-block=[gateway=GATEWAY],[ips=IPS],[netmask=NETMASK]` | REQUIRED FLAGS | Static IP addresses for the control plane nodes. |
+| `gcloud container vmware clusters create` | `--dns-search-domains=[DNS_SEARCH_DOMAINS,...]` | REQUIRED FLAGS | DNS search domains. |
+| `gcloud container vmware clusters create` | `--dns-servers=[DNS_SERVERS,...]` | REQUIRED FLAGS | DNS server IP address. |
+| `gcloud container vmware clusters create` | `--ntp-servers=[NTP_SERVERS,...]` | REQUIRED FLAGS | NTP server IP address. |
+| `gcloud container vmware clusters create` | `--enable-dhcp` | REQUIRED FLAGS | Enable DHCP IP allocation for VMware user clusters. |
+| `gcloud container vmware clusters create` | `--static-ip-config-ip-blocks=[gateway=GATEWAY],[ips=IPS],[netmask=NETMASK]` | REQUIRED FLAGS | Static IP configurations. |
+| `gcloud container vmware clusters create` | `--admin-users=ADMIN_USERS` | OPTIONAL FLAGS | Users that will be granted the cluster-admin role on the cluster, providing full access to the cluster. |
+| `gcloud container vmware clusters create` | `--annotations=[KEY=VALUE,...]` | OPTIONAL FLAGS | Annotations on the VMware user cluster. |
+| `gcloud container vmware clusters create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud container vmware clusters create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Description for the resource. |
+| `gcloud container vmware clusters create` | `--disable-aag-config` | OPTIONAL FLAGS | If set, spread nodes across at least three physical hosts (requires at least three hosts). |
+| `gcloud container vmware clusters create` | `--disable-vsphere-csi` | OPTIONAL FLAGS | If set, vSphere CSI components are not deployed in the VMware User Cluster. |
+| `gcloud container vmware clusters create` | `--enable-auto-repair` | OPTIONAL FLAGS | If set, deploy the cluster-health-controller. |
+| `gcloud container vmware clusters create` | `--enable-vm-tracking` | OPTIONAL FLAGS | If set, enable VM tracking. |
+| `gcloud container vmware clusters create` | `--upgrade-policy=[control-plane-only=CONTROL-PLANE-ONLY]` | OPTIONAL FLAGS | If not specified, control-plane-only is set to False. |
+| `gcloud container vmware clusters create` | `--validate-only` | OPTIONAL FLAGS | If set, only validate the request, but do not actually perform the operation. |
+| `gcloud container vmware clusters create` | `--cpus=CPUS` | OPTIONAL FLAGS | Number of CPUs for each admin cluster node that serve as control planes for this VMware user cluster. |
+| `gcloud container vmware clusters create` | `--enable-auto-resize` | OPTIONAL FLAGS | Enable controle plane node auto resize. |
+| `gcloud container vmware clusters create` | `--memory=MEMORY` | OPTIONAL FLAGS | Megabytes of memory for each admin cluster node that serves as a control plane for this VMware User Cluster (default: 8192 MB memory). |
+| `gcloud container vmware clusters create` | `--replicas=REPLICAS` | OPTIONAL FLAGS | Number of control plane nodes for this VMware user cluster. |
+| `gcloud container vmware clusters create` | `--disable-control-plane-v2` | OPTIONAL FLAGS | If set, disable control plane v2. |
+| `gcloud container vmware clusters create` | `--enable-control-plane-v2` | OPTIONAL FLAGS | If set, enable control plane v2. |
+| `gcloud container vmware clusters create` | `--enable-advanced-networking` | OPTIONAL FLAGS | If set, enable advanced networking. |
+| `gcloud container vmware clusters create` | `--enable-dataplane-v2` | OPTIONAL FLAGS | If set, enables Dataplane V2. |
+| `gcloud container vmware clusters create` | `--vcenter-ca-cert-data=VCENTER_CA_CERT_DATA` | OPTIONAL FLAGS | Name of the vCenter CA certificate public key for SSL verification. |
+| `gcloud container vmware clusters create` | `--vcenter-cluster=VCENTER_CLUSTER` | OPTIONAL FLAGS | Name of the vCenter cluster for the user cluster. |
+| `gcloud container vmware clusters create` | `--vcenter-datacenter=VCENTER_DATACENTER` | OPTIONAL FLAGS | Name of the vCenter datacenter for the user cluster. |
+| `gcloud container vmware clusters create` | `--vcenter-datastore=VCENTER_DATASTORE` | OPTIONAL FLAGS | Name of the vCenter datastore for the user cluster. |
+| `gcloud container vmware clusters create` | `--vcenter-folder=VCENTER_FOLDER` | OPTIONAL FLAGS | Name of the vCenter folder for the user cluster. |
+| `gcloud container vmware clusters create` | `--vcenter-resource-pool=VCENTER_RESOURCE_POOL` | OPTIONAL FLAGS | Name of the vCenter resource pool for the user cluster. |
+| `gcloud container vmware clusters create` | `--vcenter-storage-policy-name=VCENTER_STORAGE_POLICY_NAME` | OPTIONAL FLAGS | Name of the vCenter storage policy for the user cluster. |
+| `gcloud container vmware clusters delete` | `CLUSTER` | POSITIONAL ARGUMENTS | ID of the cluster or fully qualified identifier for the cluster. |
+| `gcloud container vmware clusters delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Google Cloud location for the cluster. |
+| `gcloud container vmware clusters delete` | `--allow-missing` | FLAGS | If set, and the Anthos cluster on VMware is not found, the request will succeed but no action will be taken. |
+| `gcloud container vmware clusters delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud container vmware clusters delete` | `--force` | FLAGS | If set, any node pools from the cluster will also be deleted. |
+| `gcloud container vmware clusters delete` | `--ignore-errors` | FLAGS | If set, the deletion of a VMware user cluster resource will succeed even if errors occur during deletion. |
+| `gcloud container vmware clusters delete` | `--validate-only` | FLAGS | If set, only validate the request, but do not actually perform the operation. |
+| `gcloud container vmware clusters describe` | `CLUSTER` | POSITIONAL ARGUMENTS | ID of the cluster or fully qualified identifier for the cluster. |
+| `gcloud container vmware clusters describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Google Cloud location for the cluster. |
+| `gcloud container vmware clusters enroll` | `CLUSTER` | POSITIONAL ARGUMENTS | ID of the cluster or fully qualified identifier for the cluster. |
+| `gcloud container vmware clusters enroll` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Google Cloud location for the cluster. |
+| `gcloud container vmware clusters enroll` | `--admin-cluster-membership=ADMIN_CLUSTER_MEMBERSHIP` | REQUIRED FLAGS | ID of the admin\_cluster\_membership or fully qualified identifier for the admin\_cluster\_membership. |
+| `gcloud container vmware clusters enroll` | `--admin-cluster-membership-location=ADMIN_CLUSTER_MEMBERSHIP_LOCATION` | REQUIRED FLAGS | Google Cloud location for the admin\_cluster\_membership. |
+| `gcloud container vmware clusters enroll` | `--admin-cluster-membership-project=ADMIN_CLUSTER_MEMBERSHIP_PROJECT` | REQUIRED FLAGS | Google Cloud project for the admin\_cluster\_membership. |
+| `gcloud container vmware clusters enroll` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud container vmware clusters enroll` | `--local-name=LOCAL_NAME` | OPTIONAL FLAGS | The object name of the VMware OnPremUserCluster custom resource on the associated admin cluster. |
+| `gcloud container vmware clusters enroll` | `--validate-only` | OPTIONAL FLAGS | If set, only validate the request, but do not actually perform the operation. |
+| `gcloud container vmware clusters list` | `--location=LOCATION` | FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud container vmware clusters list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud container vmware clusters list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud container vmware clusters list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud container vmware clusters list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud container vmware clusters list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud container vmware clusters query-version-config` | `--location=LOCATION` | FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud container vmware clusters query-version-config` | `--cluster=CLUSTER` | FLAGS | ID of the cluster or fully qualified identifier for the cluster. |
+| `gcloud container vmware clusters query-version-config` | `--admin-cluster-membership=ADMIN_CLUSTER_MEMBERSHIP` | FLAGS | ID of the admin\_cluster\_membership or fully qualified identifier for the admin\_cluster\_membership. |
+| `gcloud container vmware clusters query-version-config` | `--admin-cluster-membership-location=ADMIN_CLUSTER_MEMBERSHIP_LOCATION` | FLAGS | Google Cloud location for the admin\_cluster\_membership. Default: "global". |
+| `gcloud container vmware clusters query-version-config` | `--admin-cluster-membership-project=ADMIN_CLUSTER_MEMBERSHIP_PROJECT` | FLAGS | Project ID of the Google Cloud project for the admin\_cluster\_membership. |
+| `gcloud container vmware clusters update` | `CLUSTER` | POSITIONAL ARGUMENTS | ID of the cluster or fully qualified identifier for the cluster. |
+| `gcloud container vmware clusters update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Google Cloud location for the cluster. |
+| `gcloud container vmware clusters update` | `--admin-users=ADMIN_USERS` | FLAGS | Users that will be granted the cluster-admin role on the cluster, providing full access to the cluster. |
+| `gcloud container vmware clusters update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud container vmware clusters update` | `--description=DESCRIPTION` | FLAGS | Description for the resource. |
+| `gcloud container vmware clusters update` | `--metal-lb-config-address-pools=[addresses=ADDRESSES],[avoid-buggy-ips=AVOID-BUGGY-IPS],[manual-assign=MANUAL-ASSIGN],[pool=POOL]` | FLAGS | MetalLB load balancer configurations. |
+| `gcloud container vmware clusters update` | `--static-ip-config-ip-blocks=[gateway=GATEWAY],[ips=IPS],[netmask=NETMASK]` | FLAGS | Static IP configurations. |
+| `gcloud container vmware clusters update` | `--upgrade-policy=[control-plane-only=CONTROL-PLANE-ONLY]` | FLAGS | If not specified, control-plane-only is set to False. |
+| `gcloud container vmware clusters update` | `--validate-only` | FLAGS | If set, only validate the request, but do not actually perform the operation. |
+| `gcloud container vmware clusters update` | `--version=VERSION` | FLAGS | Anthos Cluster on VMware version for the cluster resource |
+| `gcloud container vmware clusters update` | `--add-annotations=[KEY1=VALUE1,KEY2=VALUE2,...]` | FLAGS | Add the given key-value pairs to the current annotations, or update its value if the key already exists. |
+| `gcloud container vmware clusters update` | `--remove-annotations=[KEY1,KEY2,...]` | FLAGS | Remove annotations of the given keys. |
+| `gcloud container vmware clusters update` | `--cpus=CPUS` | FLAGS | Number of CPUs for each admin cluster node that serve as control planes for this VMware user cluster. |
+| `gcloud container vmware clusters update` | `--memory=MEMORY` | FLAGS | Megabytes of memory for each admin cluster node that serves as a control plane for this VMware User Cluster (default: 8192 MB memory). |
+| `gcloud container vmware clusters update` | `--disable-auto-resize` | FLAGS | Disable controle plane node auto resize. |
+| `gcloud container vmware clusters update` | `--enable-auto-resize` | FLAGS | Enable controle plane node auto resize. |
+| `gcloud container vmware clusters update` | `--disable-aag-config` | FLAGS | If set, spread nodes across at least three physical hosts (requires at least three hosts). |
+| `gcloud container vmware clusters update` | `--enable-aag-config` | FLAGS | If set, enable anti-affinity group config. |
+| `gcloud container vmware clusters update` | `--disable-auto-repair` | FLAGS | If set, disables auto repair. |
+| `gcloud container vmware clusters update` | `--enable-auto-repair` | FLAGS | If set, deploy the cluster-health-controller. |
+| `gcloud container vmware clusters update` | `--disable-vsphere-csi` | FLAGS | If set, vSphere CSI components are not deployed in the VMware User Cluster. |
+| `gcloud container vmware clusters update` | `--enable-vsphere-csi` | FLAGS | If set, vSphere CSI components are deployed in the VMware User Cluster. |
+| `gcloud container vmware clusters upgrade` | `CLUSTER` | POSITIONAL ARGUMENTS | ID of the cluster or fully qualified identifier for the cluster. |
+| `gcloud container vmware clusters upgrade` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Google Cloud location for the cluster. |
+| `gcloud container vmware clusters upgrade` | `--version=VERSION` | REQUIRED FLAGS | Anthos Cluster on VMware version for the cluster resource |
+
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `enroll` / `update` / `upgrade` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`CLUSTER_ID`, `MEMBERSHIP_ID`), also in their descriptions.
+- Corrected from the official docs (update example): the `gcloud container vmware clusters update` example in `gcloud help` names no field to change (it passes only the resource to change and its location); the example here adds `--admin-users=ADMIN_USERS`, the first update flag in the SYNOPSIS that takes a single value, and its description says which field it changes. Use the update flags on this page for other fields.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Corrected from the official docs: the value examples in the `--admin-cluster-membership` flag descriptions name a fixed project (such as `fake-project`) and fixed numeric IDs in full resource names; this page writes the placeholders `PROJECT_ID` there (Adapted). Replace them with your values.
 - Corrected from the official docs (the help text above is verbatim): the examples in the `--ingress-vip`, `--control-plane-ip-block`, `--enable-dhcp`, `--metal-lb-config-address-pools` and `--static-ip-config-ip-blocks` descriptions start with `gcloud gcloud container vmware clusters ...`; drop the duplicated `gcloud` (`gcloud container vmware clusters create` / `update`).
 - Incomplete example: the `create` example gives only the cluster name and `--location`; gcloud 593.0.0 rejects it ("Exactly one of (--metal-lb-config-address-pools | ... | [--f5-config-address ...]) must be specified"), because the SYNOPSIS requires `--admin-cluster-membership`, `--version`, `--control-plane-vip` / `--ingress-vip` and a load balancer configuration (MetalLB address pools, the manual node ports, or the F5 BIG-IP flags). Use the SYNOPSIS and flags on this page to complete the command.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/container/vmware/clusters (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

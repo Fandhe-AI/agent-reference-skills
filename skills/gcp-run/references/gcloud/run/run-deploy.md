@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud run deploy
 
+Adapted (not in the official docs): in this help text, the `deploy` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud run deploy - create or update a Cloud Run service
@@ -84,17 +86,20 @@ EXAMPLES
     To deploy a container to the service my-backend on Cloud Run:
 
         $ gcloud run deploy my-backend \
-          --image=us-docker.pkg.dev/project/image
+          --image=us-docker.pkg.dev/project/image \
+          --project=PROJECT_ID
 
     You may also omit the service name. Then a prompt will be displayed with a
     suggested default value:
 
-        $ gcloud run deploy --image=us-docker.pkg.dev/project/image
+        $ gcloud run deploy --image=us-docker.pkg.dev/project/image \
+            --project=PROJECT_ID
 
     To deploy to Cloud Run on Kubernetes Engine, you need to specify a cluster:
 
         $ gcloud run deploy --image=us-docker.pkg.dev/project/image \
-          --cluster=my-cluster
+          --cluster=my-cluster \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Service resource - Service to deploy to. The arguments in this group can
@@ -855,7 +860,8 @@ gcloud run deploy my-service \
     --image=us-docker.pkg.dev/project/image \
     --platform=gke \
     --cluster=my-cluster \
-    --cluster-location=us-central1-a
+    --cluster-location=us-central1-a \
+    --project=PROJECT_ID
 ```
 
 ### gcloud beta run deploy
@@ -1009,13 +1015,124 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud run deploy` | `[SERVICE]` | POSITIONAL ARGUMENTS | ID of the service or fully qualified identifier for the service. |
+| `gcloud run deploy` | `--namespace=NAMESPACE` | POSITIONAL ARGUMENTS | Specific to Cloud Run for Anthos: Kubernetes namespace for the service. |
+| `gcloud run deploy` | `--[no-]allow-unauthenticated` | FLAGS | Whether to enable allowing unauthenticated access to the service. |
+| `gcloud run deploy` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud run deploy` | `--breakglass=JUSTIFICATION` | FLAGS | Justification to bypass Binary Authorization policy constraints and allow the operation. |
+| `gcloud run deploy` | `--clear-vpc-connector` | FLAGS | Remove the VPC connector for this resource. |
+| `gcloud run deploy` | `--concurrency=CONCURRENCY` | FLAGS | Set the maximum number of concurrent requests allowed per container instance. |
+| `gcloud run deploy` | `--container=CONTAINER` | FLAGS | Specifies a container by name. |
+| `gcloud run deploy` | `--[no-]cpu-boost` | FLAGS | Whether to allocate extra CPU to containers on startup to reduce the perceived latency of a cold start request. |
+| `gcloud run deploy` | `--[no-]cpu-throttling` | FLAGS | Whether to throttle the CPU when the container is not actively serving requests. |
+| `gcloud run deploy` | `--[no-]default-url` | FLAGS | Toggles the default url for a run service. |
+| `gcloud run deploy` | `--[no-]deploy-health-check` | FLAGS | Schedules a single instance of the Revision and waits for it to pass its startup probe for the deployment to succeed. |
+| `gcloud run deploy` | `--description=DESCRIPTION` | FLAGS | Provides an optional, human-readable description of the service. |
+| `gcloud run deploy` | `--execution-environment=EXECUTION_ENVIRONMENT` | FLAGS | Selects the execution environment where the application will run. |
+| `gcloud run deploy` | `--gpu-type=GPU_TYPE` | FLAGS | The GPU type to use. |
+| `gcloud run deploy` | `--[no-]gpu-zonal-redundancy` | FLAGS | Set GPU zonal redundancy. |
+| `gcloud run deploy` | `--[no-]iap` | FLAGS | Whether to enable IAP for the Service. |
+| `gcloud run deploy` | `--ingress=INGRESS` | FLAGS | Set the ingress traffic sources allowed to call the service. Default: "all". |
+| `gcloud run deploy` | `--[no-]invoker-iam-check` | FLAGS | Optionally disable invoker IAM checks. |
+| `gcloud run deploy` | `--max=MAX` | FLAGS | The maximum number of container instances to run for this Service. |
+| `gcloud run deploy` | `--max-instances=MAX_INSTANCES` | FLAGS | The maximum number of container instances for this Revision to run or 'default' to remove. |
+| `gcloud run deploy` | `--min=MIN` | FLAGS | The minimum number of container instances to run for this Service or 'default' to remove. |
+| `gcloud run deploy` | `--min-instances=MIN_INSTANCES` | FLAGS | The minimum number of container instances to run for this Revision or 'default' to remove. |
+| `gcloud run deploy` | `--region=REGION` | FLAGS | Region in which the resource can be found. |
+| `gcloud run deploy` | `--regions=REGIONS` | FLAGS | Comma-separated list of regions in which the multi-region Service can be found. |
+| `gcloud run deploy` | `--remove-containers=[CONTAINER,...]` | FLAGS | List of containers to remove. |
+| `gcloud run deploy` | `--revision-suffix=REVISION_SUFFIX` | FLAGS | Specify the suffix of the revision name. |
+| `gcloud run deploy` | `--scaling=SCALING` | FLAGS | The scaling mode to use for this service. |
+| `gcloud run deploy` | `--scaling-concurrency-target=SCALING_CONCURRENCY_TARGET` | FLAGS | This represents the concurrency utilization target threshold for scaling up new instances. |
+| `gcloud run deploy` | `--scaling-cpu-target=SCALING_CPU_TARGET` | FLAGS | This represents the CPU utilization target threshold for scaling up new instances. |
+| `gcloud run deploy` | `--service-account=SERVICE_ACCOUNT` | FLAGS | the email address of an IAM service account associated with the revision of the service. |
+| `gcloud run deploy` | `--[no-]session-affinity` | FLAGS | Whether to enable session affinity for connections to the service. |
+| `gcloud run deploy` | `--tag=TAG` | FLAGS | Traffic tag to assign to the newly created revision. |
+| `gcloud run deploy` | `--timeout=TIMEOUT` | FLAGS | Set the maximum request execution time (timeout). |
+| `gcloud run deploy` | `--no-traffic` | FLAGS | True to avoid sending traffic to the revision being deployed. |
+| `gcloud run deploy` | `--vpc-connector=VPC_CONNECTOR` | FLAGS | Set a VPC connector for this resource. |
+| `gcloud run deploy` | `--vpc-egress=VPC_EGRESS` | FLAGS | Specify which of the outbound traffic to send through Direct VPC egress or the VPC connector for this resource. |
+| `gcloud run deploy` | `--add-cloudsql-instances=[CLOUDSQL-INSTANCES,...]` | FLAGS | Append the given values to the current Cloud SQL instances. |
+| `gcloud run deploy` | `--clear-cloudsql-instances` | FLAGS | Empty the current Cloud SQL instances. |
+| `gcloud run deploy` | `--remove-cloudsql-instances=[CLOUDSQL-INSTANCES,...]` | FLAGS | Remove the given values from the current Cloud SQL instances. |
+| `gcloud run deploy` | `--set-cloudsql-instances=[CLOUDSQL-INSTANCES,...]` | FLAGS | Completely replace the current Cloud SQL instances with the given values. |
+| `gcloud run deploy` | `--add-custom-audiences=[CUSTOM-AUDIENCES,...]` | FLAGS | Append the given values to the current custom audiences. |
+| `gcloud run deploy` | `--clear-custom-audiences` | FLAGS | Empty the current custom audiences. |
+| `gcloud run deploy` | `--remove-custom-audiences=[CUSTOM-AUDIENCES,...]` | FLAGS | Remove the given values from the current custom audiences. |
+| `gcloud run deploy` | `--set-custom-audiences=[CUSTOM-AUDIENCES,...]` | FLAGS | Completely replace the current custom audiences with the given values. |
+| `gcloud run deploy` | `--add-volume=[KEY=VALUE,...]` | FLAGS | Adds a volume to the Cloud Run resource. |
+| `gcloud run deploy` | `--clear-volumes` | FLAGS | Remove all existing volumes from the Cloud Run resource, including volumes mounted as secrets |
+| `gcloud run deploy` | `--remove-volume=[VOLUME,...]` | FLAGS | Removes volumes from the Cloud Run resource. |
+| `gcloud run deploy` | `--add-volume-mount=[volume=NAME,mount-path=MOUNT_PATH,...]` | FLAGS | Adds a mount to the current container. |
+| `gcloud run deploy` | `--args=[ARG,...]` | FLAGS | Comma-separated arguments passed to the command run by the container image. |
+| `gcloud run deploy` | `--[no-]automatic-updates` | FLAGS | Indicates whether automatic base image updates should be enabled for an image built from source. |
+| `gcloud run deploy` | `--clear-volume-mounts` | FLAGS | Remove all existing mounts from the current container. |
+| `gcloud run deploy` | `--cpu=CPU` | FLAGS | Set a CPU limit in Kubernetes cpu units. |
+| `gcloud run deploy` | `--depends-on=[CONTAINER,...]` | FLAGS | List of container dependencies to add to the current container. |
+| `gcloud run deploy` | `--gpu=GPU` | FLAGS | Cloud Run supports values 0 or 1. 1 gpu also requires a minimum 4 --cpu value and a minimum 16Gi --memory value. |
+| `gcloud run deploy` | `--liveness-probe=[KEY=VALUE,...]` | FLAGS | Comma separated settings for liveness probe in the form KEY=VALUE. |
+| `gcloud run deploy` | `--memory=MEMORY` | FLAGS | Set a memory limit. |
+| `gcloud run deploy` | `--port=PORT` | FLAGS | Container port to receive requests at. |
+| `gcloud run deploy` | `--readiness-probe=[KEY=VALUE,...]` | FLAGS | Comma separated settings for readiness probe in the form KEY=VALUE. |
+| `gcloud run deploy` | `--remove-volume-mount=[MOUNT_PATH,...]` | FLAGS | Removes the volume mounted at the specified path from the current container. |
+| `gcloud run deploy` | `--startup-probe=[KEY=VALUE,...]` | FLAGS | Comma separated settings for startup probe in the form KEY=VALUE. |
+| `gcloud run deploy` | `--[no-]use-http2` | FLAGS | Whether to use HTTP/2 for connections to the service. |
+| `gcloud run deploy` | `--workdir=WORKDIR` | FLAGS | Working directory of the container process. |
+| `gcloud run deploy` | `--base-image=BASE_IMAGE` | FLAGS | Specifies the base image to be used for automatic base image updates. |
+| `gcloud run deploy` | `--clear-base-image` | FLAGS | Opts out of automatic base image updates. |
+| `gcloud run deploy` | `--build-env-vars-file=FILE_PATH` | FLAGS | Path to a local YAML file with definitions for all build environment variables. |
+| `gcloud run deploy` | `--clear-build-env-vars` | FLAGS | Remove all build environment variables. |
+| `gcloud run deploy` | `--set-build-env-vars=[KEY=VALUE,...]` | FLAGS | List of key-value pairs to set as build environment variables. |
+| `gcloud run deploy` | `--remove-build-env-vars=[KEY,...]` | FLAGS | List of build environment variables to be removed. |
+| `gcloud run deploy` | `--update-build-env-vars=[KEY=VALUE,...]` | FLAGS | List of key-value pairs to set as build environment variables. |
+| `gcloud run deploy` | `--build-service-account=BUILD_SERVICE_ACCOUNT` | FLAGS | Specifies the service account to use to execute the build. |
+| `gcloud run deploy` | `--clear-build-service-account` | FLAGS | Clears the Cloud Build service account field. |
+| `gcloud run deploy` | `--build-worker-pool=BUILD_WORKER_POOL` | FLAGS | Name of the Cloud Build private pool that should be used to build the function. |
+| `gcloud run deploy` | `--clear-build-worker-pool` | FLAGS | Clears the Cloud Build private pool field. |
+| `gcloud run deploy` | `--clear-env-vars` | FLAGS | Remove all environment variables. |
+| `gcloud run deploy` | `--env-vars-file=FILE_PATH` | FLAGS | Path to a local YAML or ENV file with definitions for all environment variables. |
+| `gcloud run deploy` | `--set-env-vars=[KEY=VALUE,...]` | FLAGS | List of key-value pairs to set as environment variables. |
+| `gcloud run deploy` | `--remove-env-vars=[KEY,...]` | FLAGS | List of environment variables to be removed. |
+| `gcloud run deploy` | `--update-env-vars=[KEY=VALUE,...]` | FLAGS | List of key-value pairs to set as environment variables. |
+| `gcloud run deploy` | `--clear-secrets` | FLAGS | Remove all secrets. |
+| `gcloud run deploy` | `--set-secrets=[KEY=VALUE,...]` | FLAGS | List of key-value pairs to set as secrets. |
+| `gcloud run deploy` | `--remove-secrets=[KEY,...]` | FLAGS | List of secrets to be removed. |
+| `gcloud run deploy` | `--update-secrets=[KEY=VALUE,...]` | FLAGS | List of key-value pairs to set as secrets. |
+| `gcloud run deploy` | `--command=[COMMAND,...]` | FLAGS | Entrypoint for the container image. |
+| `gcloud run deploy` | `--function=FUNCTION` | FLAGS | Specifies that the deployed object is a function. |
+| `gcloud run deploy` | `--image=IMAGE` | FLAGS | Name of the container image to deploy (e.g. us-docker.pkg.dev/cloudrun/container/hello:latest). |
+| `gcloud run deploy` | `--source=SOURCE` | FLAGS | The location of the source to build. |
+| `gcloud run deploy` | `--binary-authorization=POLICY` | FLAGS | Binary Authorization policy to check against. |
+| `gcloud run deploy` | `--clear-binary-authorization` | FLAGS | Remove any previously set Binary Authorization policy. |
+| `gcloud run deploy` | `--clear-encryption-key-shutdown-hours` | FLAGS | Remove any previously set CMEK key shutdown hours setting. |
+| `gcloud run deploy` | `--encryption-key-shutdown-hours=ENCRYPTION_KEY_SHUTDOWN_HOURS` | FLAGS | The number of hours to wait before an automatic shutdown server after CMEK key revocation is detected. |
+| `gcloud run deploy` | `--clear-key` | FLAGS | Remove any previously set CMEK key reference. |
+| `gcloud run deploy` | `--key=KEY` | FLAGS | CMEK key reference to encrypt the container with. |
+| `gcloud run deploy` | `--clear-labels` | FLAGS | Remove all labels. |
+| `gcloud run deploy` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+| `gcloud run deploy` | `--labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud run deploy` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud run deploy` | `--clear-network` | FLAGS | Disconnect this Cloud Run service from the VPC network it is connected to. |
+| `gcloud run deploy` | `--network=NETWORK` | FLAGS | The VPC network that the Cloud Run service will be able to send traffic to. |
+| `gcloud run deploy` | `--subnet=SUBNET` | FLAGS | The VPC subnetwork that the Cloud Run service will get IPs from. |
+| `gcloud run deploy` | `--clear-network-tags` | FLAGS | Clears all existing network tags from the Cloud Run service. |
+| `gcloud run deploy` | `--network-tags=[TAG,...]` | FLAGS | Applies the given network tags (comma separated) to the Cloud Run service. |
+| `gcloud run deploy` | `--clear-post-key-revocation-action-type` | FLAGS | Remove any previously set post CMEK key revocation action type. |
+| `gcloud run deploy` | `--post-key-revocation-action-type=POST_KEY_REVOCATION_ACTION_TYPE` | FLAGS | Action type after CMEK key revocation. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `deploy` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud run deploy --vpc-egress all`: "(DEPRECATED) Sends all outbound traffic through Direct VPC egress or the VPC connector. Provides the same functionality as 'all-traffic'. Prefer to use 'all-traffic' instead.".
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the Cloud Run on GKE example passes `--cluster` without `--platform=gke`; gcloud 593.0.0 rejects it with "The `--cluster` flag is not supported on the fully managed version of Cloud Run. Specify `--platform gke`", so the runnable form adds `--platform=gke`; it also adds `--cluster-location=us-central1-a` (without it and with prompts disabled, gcloud 593.0.0 stops with "You must specify a cluster in a given location") and the service name `my-service` (the example omits the name so that gcloud prompts for one, which fails in a non-interactive shell); `--platform`, `--cluster` and `--cluster-location` are not listed in this help's SYNOPSIS, but gcloud 593.0.0 accepts them.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the Cloud Run on GKE example passes `--cluster` without `--platform=gke`; gcloud 593.0.0 rejects it with "The `--cluster` flag is not supported on the fully managed version of Cloud Run. Specify `--platform gke`", so the runnable form adds `--platform=gke`; it also adds `--cluster-location=us-central1-a` (without it and with prompts disabled, gcloud 593.0.0 stops with "You must specify a cluster in a given location") and the service name `my-service` (the example omits the name so that gcloud prompts for one, which fails in a non-interactive shell); `--platform`, `--cluster` and `--cluster-location` are not listed in this help's SYNOPSIS, but gcloud 593.0.0 accepts them.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/run/deploy (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

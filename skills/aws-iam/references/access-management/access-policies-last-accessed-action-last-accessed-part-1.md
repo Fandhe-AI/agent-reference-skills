@@ -13,7 +13,7 @@ AWS provides action last accessed information in JSON format to streamline the a
 The following table lists the actions for which action last accessed information is available.
 
 > [!IMPORTANT]
-> The `iam:UpdateAccountName` action will be deprecated on April 22, 2026. After April 22, 2026, only the `[account:PutAccountName](https://docs.aws.amazon.com/accounts/latest/reference/API_PutAccountName.html)` permission will control account name update access. We strongly recommend that you update any [service control policies (SCPs)](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html) that control account name updates to use the `account:PutAccountName` permission.
+> The `iam:UpdateAccountName` action will be deprecated on April 22, 2026. After April 22, 2026, only the [`account:PutAccountName`](https://docs.aws.amazon.com/accounts/latest/reference/API_PutAccountName.html) permission will control account name update access. We strongly recommend that you update any [service control policies (SCPs)](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html) that control account name updates to use the `account:PutAccountName` permission.
 
 Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_last-accessed.html
 
@@ -287,6 +287,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_polic
 - Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_last-accessed.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page lists the services and actions for action last accessed information, and the borrowed policy grants the permissions that retrieving last accessed information requires.
 - Caution: the borrowed policy uses `"Resource": "*"` with `iam:Get*` and `iam:List*`; it is an example of the permissions that retrieving this information needs and should be scoped down for real use.
 - The `iam:UpdateAccountName` deprecation date stated by the source (April 22, 2026) precedes the retrieval date of this page; the notice is kept as in the source.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

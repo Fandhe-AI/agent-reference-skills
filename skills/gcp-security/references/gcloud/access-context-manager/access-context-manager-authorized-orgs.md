@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud access-context-manager authorized-orgs create
 
+Adapted (not in the official docs): in this help text, the `create` example names the existing resources with placeholders (`POLICY_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud access-context-manager authorized-orgs create - create a new
@@ -29,7 +31,7 @@ EXAMPLES
     To create a new authorized organizations description:
 
         $ gcloud access-context-manager authorized-orgs create \
-            --orgs=organizations/12345 --policy=9876543
+            --orgs=organizations/12345 --policy=POLICY_ID
 
 POSITIONAL ARGUMENTS
      Authorized orgs desc resource - The authorized organizations description
@@ -109,6 +111,8 @@ NOTES
 
 ### gcloud access-context-manager authorized-orgs delete
 
+Adapted (not in the official docs): in this help text, the `delete` example adds `--policy=POLICY`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud access-context-manager authorized-orgs delete - delete an authorized
@@ -126,7 +130,8 @@ EXAMPLES
     To delete an existing authorized organizations description, run:
 
         $ gcloud access-context-manager authorized-orgs delete \
-            my_authorized_orgs_desc_id
+            my_authorized_orgs_desc_id \
+            --policy=POLICY
 
 POSITIONAL ARGUMENTS
      Authorized orgs desc resource - The authorized organizations description
@@ -182,6 +187,8 @@ NOTES
 
 ### gcloud access-context-manager authorized-orgs describe
 
+Adapted (not in the official docs): in this help text, the `describe` example adds `--policy=POLICY`, which the SYNOPSIS requires with the short ID, for checking a resource before a change (give it the same access policy, organization and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud access-context-manager authorized-orgs describe - show details about
@@ -198,7 +205,8 @@ EXAMPLES
     To get details about an existing authorized organizations description, run:
 
         $ gcloud access-context-manager authorized-orgs describe \
-            my_authorized_orgs_desc_id
+            my_authorized_orgs_desc_id \
+            --policy=POLICY
 
 POSITIONAL ARGUMENTS
      Authorized orgs desc resource - The authorized organizations description
@@ -334,6 +342,8 @@ NOTES
 
 ### gcloud access-context-manager authorized-orgs update
 
+Adapted (not in the official docs): in this help text, the `update` example names the existing resources with placeholders (`AUTHORIZED_ORGS_DESC_ID`), and adds `--policy=POLICY`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud access-context-manager authorized-orgs update - update the
@@ -352,8 +362,9 @@ EXAMPLES
     To update the organizations for an authorized organizations description:
 
         $ gcloud access-context-manager authorized-orgs update \
-            my-authorized-orgs \
-            --add-orgs="organizations/123,organizations/456"
+            AUTHORIZED_ORGS_DESC_ID \
+            --add-orgs="organizations/123,organizations/456" \
+            --policy=POLICY
 
 POSITIONAL ARGUMENTS
      Authorized orgs desc resource - The authorized orgs desc to update. The
@@ -480,11 +491,42 @@ SYNOPSIS
           | --set-orgs=[ORGS,...]] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud access-context-manager authorized-orgs create` | `AUTHORIZED_ORGS_DESC` | POSITIONAL ARGUMENTS | ID of the authorized-orgs-desc or fully qualified identifier for the authorized-orgs-desc. |
+| `gcloud access-context-manager authorized-orgs create` | `--policy=POLICY` | POSITIONAL ARGUMENTS | The ID of the access policy. |
+| `gcloud access-context-manager authorized-orgs create` | `--asset_type=ASSET_TYPE` | REQUIRED FLAGS | The asset type of this authorized organizations description. |
+| `gcloud access-context-manager authorized-orgs create` | `--authorization_direction=AUTHORIZATION_DIRECTION` | REQUIRED FLAGS | Authorization direction of this authorization relationship. |
+| `gcloud access-context-manager authorized-orgs create` | `--authorization_type=AUTHORIZATION_TYPE` | REQUIRED FLAGS | The authorization type of the authorized organizations description. |
+| `gcloud access-context-manager authorized-orgs create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud access-context-manager authorized-orgs create` | `--orgs=[ORGS,...]` | OPTIONAL FLAGS | Comma-separated list of organizations (in the following format: organizations/\<organizationnumber\>). |
+| `gcloud access-context-manager authorized-orgs delete` | `AUTHORIZED_ORGS_DESC` | POSITIONAL ARGUMENTS | ID of the authorized-orgs-desc or fully qualified identifier for the authorized-orgs-desc. |
+| `gcloud access-context-manager authorized-orgs delete` | `--policy=POLICY` | POSITIONAL ARGUMENTS | The ID of the access policy. |
+| `gcloud access-context-manager authorized-orgs delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud access-context-manager authorized-orgs describe` | `AUTHORIZED_ORGS_DESC` | POSITIONAL ARGUMENTS | ID of the authorized-orgs-desc or fully qualified identifier for the authorized-orgs-desc. |
+| `gcloud access-context-manager authorized-orgs describe` | `--policy=POLICY` | POSITIONAL ARGUMENTS | The ID of the access policy. |
+| `gcloud access-context-manager authorized-orgs list` | `--policy=POLICY` | FLAGS | ID of the policy or fully qualified identifier for the policy. |
+| `gcloud access-context-manager authorized-orgs list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud access-context-manager authorized-orgs list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud access-context-manager authorized-orgs list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud access-context-manager authorized-orgs list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud access-context-manager authorized-orgs update` | `AUTHORIZED_ORGS_DESC` | POSITIONAL ARGUMENTS | ID of the authorized\_orgs\_desc or fully qualified identifier for the authorized\_orgs\_desc. |
+| `gcloud access-context-manager authorized-orgs update` | `--policy=POLICY` | POSITIONAL ARGUMENTS | The ID of the access policy. |
+| `gcloud access-context-manager authorized-orgs update` | `--add-orgs=[ORGS,...]` | FLAGS | Append the given values to the current orgs. |
+| `gcloud access-context-manager authorized-orgs update` | `--clear-orgs` | FLAGS | Empty the current orgs. |
+| `gcloud access-context-manager authorized-orgs update` | `--remove-orgs=[ORGS,...]` | FLAGS | Remove the given values from the current orgs. |
+| `gcloud access-context-manager authorized-orgs update` | `--set-orgs=[ORGS,...]` | FLAGS | Completely replace the current orgs with the given values. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here do not add `--project`: an Access Context Manager resource belongs to an access policy or an organization, so `--project` does not select the target (a short ID resolves through `--policy`, `--organization`, or the `access_context_manager/policy` / `access_context_manager/organization` property, which can name a different organization than the one you mean; pass the policy or organization explicitly, or a full resource name). Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same access policy, organization and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`AUTHORIZED_ORGS_DESC_ID`, `POLICY_ID`), also in their descriptions. Examples that omit the `--policy` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--policy=POLICY`.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use placeholders for resource IDs, for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same access policy, organization and ID as the change. Other read-only examples keep the project as the help gives it. Those that omit the `--policy` that the SYNOPSIS requires with the short ID (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--policy=POLICY`.
 - Incomplete example: the `gcloud access-context-manager authorized-orgs create` example omits the `AUTHORIZED_ORGS_DESC` positional argument and `--asset_type`, `--authorization_direction` and `--authorization_type`, which the SYNOPSIS requires (gcloud 593.0.0: "argument --policy: AUTHORIZED_ORGS_DESC must be specified."). Add the required arguments (see FLAGS on this page).
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/access-context-manager/authorized-orgs (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

@@ -58,7 +58,7 @@ To set the storage class when uploading a new object in the console:
 
 You can specify the storage class on an object when you create it using the `PutObject`, `POST Object` Object, and `CreateMultipartUpload` API operations, add the `x-amz-storage-class` request header. If you don't add this header, Amazon S3 uses the default storage class of the bucket, which is S3 Standard (`STANDARD`) unless you configure a different default.
 
-This example request uses the `[PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)` command to set the storage class on a new object to S3 Intelligent-Tiering:
+This example request uses the [`PutObject`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html) command to set the storage class on a new object to S3 Intelligent-Tiering:
 
 ```http
 PUT /my-image.jpg HTTP/1.1
@@ -115,7 +115,7 @@ To change the storage class of an object in the console:
 
 To change the storage class of an existing object, use the following methods.
 
-To change the storage class of an existing object, you make a copy of the object to the same location with a new storage class using the `[CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)` operation. The following example request copies an object to itself with the storage class changed to S3 Intelligent-Tiering:
+To change the storage class of an existing object, you make a copy of the object to the same location with a new storage class using the [`CopyObject`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html) operation. The following example request copies an object to itself with the storage class changed to S3 Intelligent-Tiering:
 
 ```http
 PUT /my-image.jpg HTTP/1.1
@@ -148,6 +148,7 @@ For more information about using conditions in policies and a complete list of A
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/sc-howtoset.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/sc-howtoset.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

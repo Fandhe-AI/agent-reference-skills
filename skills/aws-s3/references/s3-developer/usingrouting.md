@@ -66,21 +66,23 @@ The following are examples of temporary request redirection responses.
 
 ##### REST API temporary redirect response
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```http
- 1. HTTP/1.1 307 Temporary Redirect
- 2. Location: http://awsexamplebucket1.s3-gztb4pa9sq.amazonaws.com/photos/puppy.jpg?rk=e2c69a31
- 3. Content-Type: application/xml
- 4. Transfer-Encoding: chunked
- 5. Date: Fri, 12 Oct 2007 01:12:56 GMT
- 6. Server: AmazonS3
- 7. 
- 8. <?xml version="1.0" encoding="UTF-8"?>
- 9. <Error>
-10.   <Code>TemporaryRedirect</Code>
-11.   <Message>Please re-send this request to the specified temporary endpoint.
-12.   Continue to use the original request endpoint for future requests.</Message>
-13.   <Endpoint>awsexamplebucket1.s3-gztb4pa9sq.amazonaws.com</Endpoint>
-14. </Error>
+HTTP/1.1 307 Temporary Redirect
+Location: http://awsexamplebucket1.s3-gztb4pa9sq.amazonaws.com/photos/puppy.jpg?rk=e2c69a31
+Content-Type: application/xml
+Transfer-Encoding: chunked
+Date: Fri, 12 Oct 2007 01:12:56 GMT
+Server: AmazonS3
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Error>
+  <Code>TemporaryRedirect</Code>
+  <Message>Please re-send this request to the specified temporary endpoint.
+  Continue to use the original request endpoint for future requests.</Message>
+  <Endpoint>awsexamplebucket1.s3-gztb4pa9sq.amazonaws.com</Endpoint>
+</Error>
 ```
 
 ### DNS considerations
@@ -92,6 +94,7 @@ The following are examples of temporary request redirection responses.
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/UsingRouting.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/UsingRouting.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
+- Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 1 code block; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - The two figures referenced by "The following figure and procedure ..." (DNS routing and temporary request redirection) are not reproduced; the numbered steps that follow each sentence are kept.
 - The DNS considerations list names Java and PHP behavior in prose only; the page has no Java or PHP code.
 - Omitted: the "Permanent request redirection" section, because its example says that path-style requests to a bucket created with `<CreateBucketConfiguration>` are permanently redirected; https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html (retrieved 2026-12-02) states "Currently, Amazon S3 supports both virtual-hosted-style and path-style URL access in all AWS Regions."

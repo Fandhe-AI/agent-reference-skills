@@ -4,7 +4,7 @@ Storybook classifies features with four lifecycle labels: Experimental, Preview,
 
 ## Signature / Usage
 
-Experimental features are opt-in via feature flags in the main config (for example, the flags offered by the 10.5 automigration):
+Experimental features are opt-in via feature flags in the main config (for example, `experimentalDocgenServer` in 10.x, which became `docgenServer` and is on by default in Storybook 11):
 
 ```ts
 // .storybook/main.ts
@@ -21,9 +21,9 @@ features: { experimentalDocgenServer: true },
 | Deprecated | Being phased out; removed in an upcoming major release. No active development or bug fixes; migrate to alternatives. Typically removed within the next major release cycle (deprecated in 8.x -> removal expected in 9.0). |
 ## Notes
 
-- Source: https://storybook.js.org/docs/releases/features (Storybook v10.6.2).
+- Source: https://storybook.js.org/docs/releases/features (Storybook v11.0.3).
 
 ## Related
 
 - [Upgrading Storybook](./upgrading.md)
-- [Migration guide for Storybook 10](./migration-guide.md)
+- [Migration guide for Storybook 11](./migration-guide.md)

@@ -38,31 +38,33 @@ To revert a Requester Pays bucket to a regular bucket, you use the value `Bucket
 
 - Use a `PUT` request to set the `Payer` value to `Requester` on a specified bucket.
 
-  Adapted (not in the official docs): the request line is `PUT /?requestPayment HTTP/1.1` with a leading `/` in the request target; the source omitted it.
+  Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed; the request line is `PUT /?requestPayment HTTP/1.1` with a leading `/` in the request target; the source omitted it.
 
   ```http
-  1. PUT /?requestPayment HTTP/1.1
-  2. Host: {{[BucketName]}}.s3.amazonaws.com
-  3. Content-Length: 173
-  4. Date: Wed, 01 Mar 2009 12:00:00 GMT
-  5. Authorization: AWS {{[Signature]}}
-  6.
-  7. <RequestPaymentConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
-  8. <Payer>Requester</Payer>
-  9. </RequestPaymentConfiguration>
+  PUT /?requestPayment HTTP/1.1
+  Host: {{[BucketName]}}.s3.amazonaws.com
+  Content-Length: 173
+  Date: Wed, 01 Mar 2009 12:00:00 GMT
+  Authorization: AWS {{[Signature]}}
+
+  <RequestPaymentConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
+  <Payer>Requester</Payer>
+  </RequestPaymentConfiguration>
   ```
 
 If the request succeeds, Amazon S3 returns a response similar to the following.
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```http
-1. HTTP/1.1 200 OK
-2. x-amz-id-2: [id]
-3. x-amz-request-id: [request_id]
-4. Date: Wed, 01 Mar 2009 12:00:00 GMT
-5. Content-Length: 0
-6. Connection: close
-7. Server: AmazonS3
-8. x-amz-request-charged:requester
+HTTP/1.1 200 OK
+x-amz-id-2: [id]
+x-amz-request-id: [request_id]
+Date: Wed, 01 Mar 2009 12:00:00 GMT
+Content-Length: 0
+Connection: close
+Server: AmazonS3
+x-amz-request-charged:requester
 ```
 
 You can set Requester Pays only at the bucket level. You can't set Requester Pays for specific objects within the bucket.
@@ -75,6 +77,7 @@ You can configure a bucket to be `BucketOwner` or `Requester` at any time. Howev
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysExamples.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysExamples.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 2 code blocks; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - Adapted (not in the official docs): the request target is written `/?requestPayment` so that the request line is well-formed.
 
 ## Related

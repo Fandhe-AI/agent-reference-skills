@@ -6,13 +6,14 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/bigqueryomni
 
 ## Signature / Usage
 
-Predefined roles of `bigqueryomni` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `bigqueryomni` (role ID, description, included permissions).
 
 ### Roles
 
 #### BigQuery Omni Service Agent (`roles/bigqueryomni.serviceAgent`)
 
-- Gives BigQuery Omni access to tables in user projects. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Gives BigQuery Omni access to tables in user projects.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (2): `bigquery.jobs.create`, `bigquery.tables.updateData`
 
 ### Example: inspect a role

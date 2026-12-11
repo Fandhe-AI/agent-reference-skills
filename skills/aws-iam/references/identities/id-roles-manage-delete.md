@@ -35,10 +35,10 @@ The date of the role last activity might not match the last date reported in the
 1. Choose the name of the role to view more information. The role **Summary** page also includes **Last activity**, which displays the last used date for the role. If the role has not been used within the last 400 days, then **Last activity** displays **Not accessed in the tracking period**.
 
 **To view when a role was last used (AWS CLI)**  
-`[aws iam get-role](https://docs.aws.amazon.com/cli/latest/reference/iam/get-role.html)` - Run this command to return information about a role, including the `RoleLastUsed` object. This object contains the `LastUsedDate` and the `Region` in which the role was last used. If `RoleLastUsed` is present but does not contain a value, then the role has not been used within the tracking period.
+[`aws iam get-role`](https://docs.aws.amazon.com/cli/latest/reference/iam/get-role.html) - Run this command to return information about a role, including the `RoleLastUsed` object. This object contains the `LastUsedDate` and the `Region` in which the role was last used. If `RoleLastUsed` is present but does not contain a value, then the role has not been used within the tracking period.
 
 **To view when a role was last used (AWS API)**  
-`[GetRole](https://docs.aws.amazon.com/IAM/latest/APIReference/GetRole.html)` - Call this operation to return information about a role, including the `RoleLastUsed` object. This object contains the `LastUsedDate` and the `Region` in which the role was last used. If `RoleLastUsed` is present but does not contain a value, then the role has not been used within the tracking period.
+[`GetRole`](https://docs.aws.amazon.com/IAM/latest/APIReference/GetRole.html) - Call this operation to return information about a role, including the `RoleLastUsed` object. This object contains the `LastUsedDate` and the `Region` in which the role was last used. If `RoleLastUsed` is present but does not contain a value, then the role has not been used within the tracking period.
 
 ### Deleting a service-linked role
 
@@ -167,6 +167,7 @@ For general information about service-linked roles, see [Create a service-linked
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_manage_delete.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_manage_delete.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Adapted (not in the official docs): the source says "** Summary"; changed only the spacing next to the emphasis or list marker (markdownlint MD037 / list syntax); the wording is unchanged.
 - `delete-role-policy`, `detach-role-policy`, `delete-role` and `delete-instance-profile` delete or detach IAM resources; keep the name flags that identify the target and check them before running.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

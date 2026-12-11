@@ -6,13 +6,14 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/anthossupport
 
 ## Signature / Usage
 
-Predefined roles of `anthossupport` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `anthossupport` (role ID, description, included permissions).
 
 ### Roles
 
 #### Anthos Support Service Agent (`roles/anthossupport.serviceAgent`)
 
-- Gives the Anthos Support Service Agent access to Cloud Platform resource. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Gives the Anthos Support Service Agent access to Cloud Platform resource.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (41): `gkehub.features.get`, `gkehub.features.getIamPolicy`, `gkehub.features.list`, `gkehub.fleet.get`, `gkehub.fleet.getFreeTrial`, `gkehub.gateway.generateCredentials`, `gkehub.gateway.get`, `gkehub.locations.get`, `gkehub.locations.list`, `gkehub.membershipbindings.get`, `gkehub.membershipbindings.list`, `gkehub.membershipfeatures.get`, `gkehub.membershipfeatures.list`, `gkehub.memberships.generateConnectManifest`, `gkehub.memberships.get`, `gkehub.memberships.getIamPolicy`, `gkehub.memberships.list`, `gkehub.memberships.update`, `gkehub.namespaces.get`, `gkehub.namespaces.list`, `gkehub.operations.get`, `gkehub.operations.list`, `gkehub.rbacrolebindings.get`, `gkehub.rbacrolebindings.list`, `gkehub.scopes.get`, `gkehub.scopes.getIamPolicy`, `gkehub.scopes.list`, `gkehub.scopes.listBoundMemberships`, `resourcemanager.projects.get`, `resourcemanager.projects.list`, `serviceusage.catalogs.listMembers`, `serviceusage.consumerpolicy.analyze`, `serviceusage.consumerpolicy.get`, `serviceusage.effectivepolicy.get`, `serviceusage.groups.list`, `serviceusage.groups.listExpandedMembers`, `serviceusage.groups.listMembers`, `serviceusage.services.get`, `serviceusage.services.listApis`, `serviceusage.services.listDependentServices`, `serviceusage.values.test`
 
 ### Example: inspect a role

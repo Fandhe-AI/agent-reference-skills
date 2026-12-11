@@ -262,79 +262,13 @@ Resources:
           CidrIp: 203.0.113.0/24
 ```
 
-#### Referencing resource attributes using the `Fn::GetAtt` function
-
-The following examples show a resource declaration that defines a CloudFront distribution resource and an S3 bucket. The `MyDistribution` resource specifies the DNS name of the `MyBucket` resource using `Fn::GetAtt` function to get the bucket's `DomainName` attribute. You'll notice that the `Fn::GetAtt` function lists its two parameters in an array. For functions that take multiple parameters, you use an array to specify their parameters.
-
-##### JSON
-
-```json
-{
-  "Resources": {
-    "MyBucket": {
-      "Type": "AWS::S3::Bucket"
-    },
-    "MyDistribution": {
-      "Type": "AWS::CloudFront::Distribution",
-      "Properties": {
-        "DistributionConfig": {
-          "Origins": [
-            {
-              "DomainName": {
-                "Fn::GetAtt": [
-                  "MyBucket",
-                  "DomainName"
-                ]
-              },
-              "Id": "MyS3Origin",
-              "S3OriginConfig": {}
-            }
-          ],
-          "Enabled": "true",
-          "DefaultCacheBehavior": {
-            "TargetOriginId": "MyS3Origin",
-            "ForwardedValues": {
-              "QueryString": "false"
-            },
-            "ViewerProtocolPolicy": "allow-all"
-          }
-        }
-      }
-    }
-  }
-}
-```
-
-##### YAML
-
-```yaml
-Resources:
-  MyBucket:
-    Type: AWS::S3::Bucket
-  MyDistribution:
-    Type: AWS::CloudFront::Distribution
-    Properties:
-      DistributionConfig:
-        Origins:
-          - DomainName: !GetAtt 
-              - MyBucket
-              - DomainName
-            Id: MyS3Origin
-            S3OriginConfig: {}
-        Enabled: 'true'
-        DefaultCacheBehavior:
-          TargetOriginId: MyS3Origin
-          ForwardedValues:
-            QueryString: 'false'
-          ViewerProtocolPolicy: allow-all
-```
-
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resources-section-structure.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resources-section-structure.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the Topics link list (page navigation).
 - Corrected from the official docs: `SecurityGroupIds` used `Ref` on `InstanceSecurityGroup`, which has no `VpcId` and therefore returns the group name, not the ID; the examples now use `Fn::GetAtt` / `!GetAtt` with `GroupId`.
 - Adapted from the official docs: the SSH (TCP 22) security group example opened the port to `0.0.0.0/0`; it now uses the placeholder administrator range `203.0.113.0/24` so the example does not expose SSH to the internet.
+- Omitted: the source's example "Referencing resource attributes using the `Fn::GetAtt` function" (its introduction and the JSON and YAML templates of a CloudFront distribution with an S3 origin), because its `DefaultCacheBehavior` sets `ViewerProtocolPolicy` to `allow-all`; https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-cloudfront-distribution-defaultcachebehavior.html (retrieved 2026-12-11), `ViewerProtocolPolicy`: "`allow-all`: Viewers can use HTTP or HTTPS."
 
 ## Related
 

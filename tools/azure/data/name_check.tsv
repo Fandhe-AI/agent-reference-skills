@@ -1,0 +1,42 @@
+planned	verdict	with
+azure-services-index	ok	
+azure-cli-azd	ok	
+azure-bicep-arm	ok	
+azure-rbac-identity	ok	
+azure-functions-host	ok	
+azure-app-service-swa	ok	
+azure-container-apps-acr	ok	
+azure-storage-account	near	azure-storage
+azure-sdk-js	ok	
+azure-sdk-python	ok	
+azure-sdk-rust	ok	
+azure-cosmos-db-nosql	ok	
+azure-sql-relational	ok	
+azure-service-bus-events	ok	
+azure-monitor-insights	ok	
+azure-foundry-models	ok	
+azure-foundry-agents	ok	
+azure-networking	ok	
+azure-aks	ok	
+azure-governance-cost	ok	
+azure-key-vault-security	ok	
+azure-ai-search-services	near	azure-ai
+azure-virtual-machines	ok	
+azure-apim-integration	ok	
+azure-terraform	ok	
+azure-architecture	ok	
+azure-analytics	ok	
+azure-app-dev-services	ok	
+azure-backup-recovery	ok	
+azure-communication-services	ok	
+azure-databricks	ok	
+azure-developer-tools	ok	
+azure-enterprise-workloads	ok	
+azure-health-data-services	ok	
+azure-machine-learning	ok	
+azure-migrate-transfer	ok	
+azure-native-isv	ok	
+azure-redis	ok	
+azure-service-fabric	ok	
+azure-specialized-services	ok	
+azure-storage-solutions	near	azure-storage

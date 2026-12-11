@@ -1,0 +1,589 @@
+provider	plane	spec_path	skill	skill_status	reason	n_ops_stable	n_preview_only
+EnterpriseKnowledgeGraph	resource-manager	EnterpriseKnowledgeGraph/resource-manager	OUT	out	no Azure docs set identified in this measurement (core/legacy/partner-only); confirm	0	7
+Microsoft.Addons	resource-manager	addons/resource-manager/Microsoft.Addons/Addons	OUT	out	no Azure docs set identified in this measurement (core/legacy/partner-only); confirm	0	5
+Microsoft.ADHybridHealthService	resource-manager	adhybridhealthservice/resource-manager/Microsoft.ADHybridHealthService/ADHybridHealthService	OUT	out	plan: Entra tenant management excluded	77	0
+Microsoft.Advisor	resource-manager	advisor/resource-manager/Microsoft.Advisor/Advisor	azure-governance-cost	plan		21	0
+agricultureplatform	resource-manager	agricultureplatform/resource-manager	OUT	out	retired: Data Manager for Agriculture (September 1, 2025)	0	8
+agrifood/AgFoodPlatform	data-plane	agrifood/data-plane/AgFoodPlatform	OUT	out	retired: Data Manager for Agriculture (September 1, 2025)	0	186
+Microsoft.AgFoodPlatform	resource-manager	agrifood/resource-manager/Microsoft.AgFoodPlatform/AgFoodPlatform	OUT	out	retired: Data Manager for Agriculture (September 1, 2025)	0	31
+ai/AIAgents	data-plane	ai/data-plane/AIAgents	azure-foundry-agents	plan	Foundry Agent Service data-plane	42	0
+ai/AIProjects	data-plane	ai/data-plane/AIProjects	azure-foundry-agents	plan	Foundry projects / agents data-plane	29	9
+ai/ContentUnderstanding	data-plane	ai/data-plane/ContentUnderstanding	azure-ai-search-services	plan		15	2
+ai/DocumentIntelligence	data-plane	ai/data-plane/DocumentIntelligence	azure-ai-search-services	plan		34	0
+ai/Face	data-plane	ai/data-plane/Face	azure-ai-search-services	plan		77	3
+ai/HealthInsights	data-plane	ai/data-plane/HealthInsights	OUT	out	retired: Azure AI Health Insights	2	0
+ai/ImageAnalysis	data-plane	ai/data-plane/ImageAnalysis	azure-ai-search-services	plan		2	0
+ai/ModelInference	data-plane	ai/data-plane/ModelInference	azure-foundry-models	plan	Microsoft.CognitiveServices / ai data-plane (Foundry + Foundry Tools); split per sub-spec with azure-ai-search-services	0	4
+ai/OpenAIAssistants	data-plane	ai/data-plane/OpenAIAssistants	azure-foundry-models	plan	Microsoft.CognitiveServices / ai data-plane (Foundry + Foundry Tools); split per sub-spec with azure-ai-search-services	0	40
+ai/VoiceLive	data-plane	ai/data-plane/VoiceLive	azure-ai-search-services	plan	Speech Voice Live	0	0
+Microsoft.AIInfraOptimization	resource-manager	aiinfraoptimization/resource-manager/Microsoft.AIInfraOptimization/AIInfraOptimization	azure-virtual-machines	plan	Instance Metadata Service / AI infra optimization (preview); confirm	0	2
+Microsoft.AlertsManagement	resource-manager	alertsmanagement/resource-manager/Microsoft.AlertsManagement/AlertProcessingRules	azure-monitor-insights	plan		6	0
+Microsoft.AlertsManagement	resource-manager	alertsmanagement/resource-manager/Microsoft.AlertsManagement/AlertRuleRecommendations	azure-monitor-insights	plan		0	2
+Microsoft.AlertsManagement	resource-manager	alertsmanagement/resource-manager/Microsoft.AlertsManagement/AlertsManagement	azure-monitor-insights	plan		7	5
+Microsoft.AlertsManagement	resource-manager	alertsmanagement/resource-manager/Microsoft.AlertsManagement/Legacy	azure-monitor-insights	plan		6	16
+Microsoft.AlertsManagement	resource-manager	alertsmanagement/resource-manager/Microsoft.AlertsManagement/PreviewAlertRule	azure-monitor-insights	plan		0	1
+Microsoft.AlertsManagement	resource-manager	alertsmanagement/resource-manager/Microsoft.AlertsManagement/PrometheusRuleGroups	azure-monitor-insights	plan		6	0
+Microsoft.AlertsManagement	resource-manager	alertsmanagement/resource-manager/Microsoft.AlertsManagement/TenantActivityLogAlerts	azure-monitor-insights	plan		0	6
+Microsoft.AnalysisServices	resource-manager	analysisservices/resource-manager/Microsoft.AnalysisServices/AnalysisServices	azure-analytics	plan		16	0
+anyscale	resource-manager	anyscale/resource-manager	azure-native-isv	proposed-new	Azure Native ISV Services	46	0
+anyscale/Anyscale.Platform	resource-manager	anyscale/resource-manager/Anyscale.Platform/platform	azure-native-isv	proposed-new	Azure Native ISV Services	46	0
+apicenter/ApiCenter	data-plane	apicenter/data-plane/ApiCenter	azure-apim-integration	plan		0	14
+Microsoft.ApiCenter	resource-manager	apicenter/resource-manager/Microsoft.ApiCenter/ApiCenter	azure-apim-integration	plan		45	9
+apimanagement/ApiManagement	data-plane	apimanagement/data-plane/ApiManagement	azure-apim-integration	plan		0	142
+Microsoft.ApiManagement	resource-manager	apimanagement/resource-manager/Microsoft.ApiManagement/AIGateway	azure-apim-integration	plan		61	0
+Microsoft.ApiManagement	resource-manager	apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement	azure-apim-integration	plan		613	23
+app/ContainerApps	data-plane	app/data-plane/ContainerApps	azure-container-apps-acr	plan		0	81
+app/DynamicSessions	data-plane	app/data-plane/DynamicSessions	azure-container-apps-acr	plan		0	11
+Microsoft.App	resource-manager	app/resource-manager/Microsoft.App/ContainerApps	azure-container-apps-acr	plan		173	0
+Microsoft.App	resource-manager	app/resource-manager/Microsoft.App/SreAgent	azure-container-apps-acr	plan		16	0
+Microsoft.AppComplianceAutomation	resource-manager	appcomplianceautomation/resource-manager/Microsoft.AppComplianceAutomation/AppComplianceAutomation	azure-governance-cost	plan		34	0
+appconfiguration/AppConfiguration	data-plane	appconfiguration/data-plane/AppConfiguration	azure-app-dev-services	proposed-new		21	8
+Microsoft.AppConfiguration	resource-manager	appconfiguration/resource-manager/Microsoft.AppConfiguration/AppConfiguration	azure-app-dev-services	proposed-new		29	3
+applicationinsights/Exporters	data-plane	applicationinsights/data-plane/Exporters	azure-monitor-insights	plan		0	1
+applicationinsights/Insights	data-plane	applicationinsights/data-plane/Insights	azure-monitor-insights	plan		0	10
+applicationinsights/LiveMetrics	data-plane	applicationinsights/data-plane/LiveMetrics	azure-monitor-insights	plan		0	2
+Microsoft.Insights	resource-manager	applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights	azure-monitor-insights	plan		67	5
+applink	resource-manager	applink/resource-manager	OUT	out	no Azure docs set identified in this measurement (core/legacy/partner-only); confirm	0	14
+appplatform	resource-manager	appplatform/resource-manager	OUT	out	retiring: Azure Spring Apps (March 31, 2028) -> index only	164	17
+artifactsigning/ArtifactSigning	data-plane	artifactsigning/data-plane/ArtifactSigning	azure-key-vault-security	plan		5	0
+attestation/Attestation	data-plane	attestation/data-plane/Attestation	azure-key-vault-security	plan		15	0
+Microsoft.Attestation	resource-manager	attestation/resource-manager/Microsoft.Attestation/Attestation	azure-key-vault-security	plan		14	0
+Microsoft.Authorization	resource-manager	authorization/resource-manager/Microsoft.Authorization/Authorization	azure-rbac-identity	plan		54	79
+automanage	resource-manager	automanage/resource-manager	OUT	out	retiring: Azure Automanage Best Practices (September 30, 2027) -> index only	37	0
+Microsoft.Automation	resource-manager	automation/resource-manager/Microsoft.Automation/Automation	azure-virtual-machines	plan		172	0
+awsconnector	resource-manager	awsconnector/resource-manager	OUT	out	multicloud connectors (Defender/Arc) - confirm	671	0
+azsadmin/azurebridge	resource-manager	azsadmin/resource-manager/azurebridge	OUT	out	plan: Azure Stack / Azure Local excluded	0	12
+azsadmin/backup	resource-manager	azsadmin/resource-manager/backup	OUT	out	plan: Azure Stack / Azure Local excluded	9	0
+azsadmin/commerce	resource-manager	azsadmin/resource-manager/commerce	OUT	out	plan: Azure Stack / Azure Local excluded	0	3
+azsadmin/compute	resource-manager	azsadmin/resource-manager/compute	OUT	out	plan: Azure Stack / Azure Local excluded	0	25
+azsadmin/containerregistry	resource-manager	azsadmin/resource-manager/containerregistry	OUT	out	plan: Azure Stack / Azure Local excluded	0	14
+azsadmin/containerservice	resource-manager	azsadmin/resource-manager/containerservice	OUT	out	plan: Azure Stack / Azure Local excluded	3	0
+azsadmin/deployment	resource-manager	azsadmin/resource-manager/deployment	OUT	out	plan: Azure Stack / Azure Local excluded	0	28
+azsadmin/fabric	resource-manager	azsadmin/resource-manager/fabric	OUT	out	plan: Azure Stack / Azure Local excluded	0	58
+azsadmin/gallery	resource-manager	azsadmin/resource-manager/gallery	OUT	out	plan: Azure Stack / Azure Local excluded	0	5
+azsadmin/infrastructureinsights	resource-manager	azsadmin/resource-manager/infrastructureinsights	OUT	out	plan: Azure Stack / Azure Local excluded	0	11
+azsadmin/keyvault	resource-manager	azsadmin/resource-manager/keyvault	OUT	out	plan: Azure Stack / Azure Local excluded	0	2
+azsadmin/network	resource-manager	azsadmin/resource-manager/network	OUT	out	plan: Azure Stack / Azure Local excluded	0	13
+azsadmin/storage	resource-manager	azsadmin/resource-manager/storage	OUT	out	plan: Azure Stack / Azure Local excluded	0	17
+azsadmin/subscriptions	resource-manager	azsadmin/resource-manager/subscriptions	OUT	out	plan: Azure Stack / Azure Local excluded	0	51
+azsadmin/update	resource-manager	azsadmin/resource-manager/update	OUT	out	plan: Azure Stack / Azure Local excluded	13	0
+azsadmin/user-subscriptions	resource-manager	azsadmin/resource-manager/user-subscriptions	OUT	out	plan: Azure Stack / Azure Local excluded	0	7
+Microsoft.Kusto	resource-manager	azure-kusto/resource-manager/Microsoft.Kusto/Kusto	azure-analytics	plan		83	0
+azure-native-integrations/Kore.AgentPlatform	resource-manager	azure-native-integrations/resource-manager/Kore.AgentPlatform/AgentPlatform	azure-native-isv	proposed-new	Azure Native ISV Services	0	16
+Microsoft.Aadiam	resource-manager	azureactivedirectory/resource-manager/Microsoft.Aadiam/AzureActiveDirectory	OUT	out	plan: Entra tenant management excluded	12	6
+Microsoft.AzureArcData	resource-manager	azurearcdata/resource-manager/Microsoft.AzureArcData/AzureArcData	OUT	out	plan: Arc excluded	74	6
+Microsoft.AzureData	resource-manager	azuredata/resource-manager/Microsoft.AzureData/AzureData	OUT	out	plan: Arc excluded	0	11
+Microsoft.AzureDataTransfer	resource-manager	azuredatatransfer/resource-manager/Microsoft.AzureDataTransfer/AzureDataTransfer	azure-migrate-transfer	proposed-new		40	28
+Microsoft.DependencyMap	resource-manager	azuredependencymap/resource-manager/Microsoft.DependencyMap/DependencyMap	azure-migrate-transfer	proposed-new	Dependency Map; confirm	0	17
+Microsoft.AzureFleet	resource-manager	azurefleet/resource-manager/Microsoft.AzureFleet/AzureFleet	azure-networking	plan		9	0
+Microsoft.IntegrationSpaces	resource-manager	azureintegrationspaces/resource-manager/Microsoft.IntegrationSpaces/IntegrationSpaces	azure-apim-integration	plan		0	34
+Microsoft.AzureLargeInstance	resource-manager	azurelargeinstance/resource-manager/Microsoft.AzureLargeInstance/AzureLargeInstance	azure-enterprise-workloads	proposed-new		12	4
+Microsoft.AzureResilienceManagement	resource-manager	azureresiliencemanagement/resource-manager/Microsoft.AzureResilienceManagement/AzureResilienceManagement	azure-backup-recovery	proposed-new		75	8
+Microsoft.AzureStack	resource-manager	azurestack/resource-manager/Microsoft.AzureStack/AzureStack	OUT	out	plan: Azure Stack / Azure Local excluded	23	0
+Microsoft.AzureStackHCI	resource-manager	azurestackhci/resource-manager/Microsoft.AzureStackHCI/StackHCI	OUT	out	plan: Azure Stack / Azure Local excluded	132	45
+Microsoft.AzureStackHCI	resource-manager	azurestackhci/resource-manager/Microsoft.AzureStackHCI/StackHCIVM	OUT	out	plan: Azure Stack / Azure Local excluded	51	65
+Microsoft.BareMetalInfrastructure	resource-manager	baremetalinfrastructure/resource-manager/Microsoft.BareMetalInfrastructure/BareMetalInfrastructure	azure-enterprise-workloads	proposed-new		11	5
+batch/Batch	data-plane	batch/data-plane/Batch	azure-virtual-machines	plan		71	0
+Microsoft.Batch	resource-manager	batch/resource-manager/Microsoft.Batch/Batch	azure-virtual-machines	plan		42	0
+Microsoft.Billing	resource-manager	billing/resource-manager/Microsoft.Billing/Billing	azure-governance-cost	plan		188	2
+Microsoft.BillingBenefits	resource-manager	billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits	azure-governance-cost	plan		79	0
+Microsoft.BillingTrust	resource-manager	billingtrust/resource-manager/Microsoft.BillingTrust/BillingTrust	azure-governance-cost	plan	support tickets / self-help diagnostics / billing; confirm	0	10
+Microsoft.Blueprint	resource-manager	blueprint/resource-manager/Microsoft.Blueprint/Blueprint	OUT	out	retiring: Azure Blueprints (January 31, 2027) -> index only	0	21
+Microsoft.BotService	resource-manager	botservice/resource-manager/Microsoft.BotService/BotService	azure-ai-search-services	plan		31	3
+Microsoft.Carbon	resource-manager	carbon/resource-manager/Microsoft.Carbon/Carbon	azure-governance-cost	plan		3	1
+Microsoft.Cdn	resource-manager	cdn/resource-manager/Microsoft.Cdn/Cdn	azure-networking	plan		115	0
+Microsoft.Cdn	resource-manager	cdn/resource-manager/Microsoft.Cdn/EdgeActions	azure-networking	plan		19	0
+Microsoft.CertificateRegistration	resource-manager	certificateregistration/resource-manager/Microsoft.CertificateRegistration/CertificateRegistration	azure-app-service-swa	plan	Microsoft.Web (App Service / Functions / SWA control plane)	23	0
+Microsoft.Chaos	resource-manager	chaos/resource-manager/Microsoft.Chaos/Chaos	azure-backup-recovery	proposed-new		65	0
+cloudhealth/CloudHealth	data-plane	cloudhealth/data-plane/CloudHealth	azure-monitor-insights	plan		0	9
+Microsoft.CloudHealth	resource-manager	cloudhealth/resource-manager/Microsoft.CloudHealth/CloudHealth	azure-monitor-insights	plan		33	0
+Microsoft.Portal	resource-manager	cloudshell/resource-manager/Microsoft.Portal/CloudShell	azure-cli-azd	plan		16	0
+Microsoft.CodeSigning	resource-manager	codesigning/resource-manager/Microsoft.CodeSigning/CodeSigning	azure-key-vault-security	plan		13	1
+cognitiveservices/AnomalyDetector	data-plane	cognitiveservices/data-plane/AnomalyDetector	azure-ai-search-services	plan	retirement status not checked in Phase 0; confirm	10	0
+cognitiveservices/ComputerVision	data-plane	cognitiveservices/data-plane/ComputerVision	azure-ai-search-services	plan	Foundry Tools data-plane (Speech/Language/Vision/...)	20	0
+cognitiveservices/ContentModerator	data-plane	cognitiveservices/data-plane/ContentModerator	azure-ai-search-services	plan	retirement status not checked in Phase 0; confirm	48	0
+cognitiveservices/ContentSafety	data-plane	cognitiveservices/data-plane/ContentSafety	azure-ai-search-services	plan	Foundry Tools data-plane (Speech/Language/Vision/...)	12	3
+cognitiveservices/CustomVisionPrediction	data-plane	cognitiveservices/data-plane/CustomVisionPrediction	OUT	out	retiring: Azure Custom Vision (support until 9/25/2028) -> index only	8	0
+cognitiveservices/CustomVisionTraining	data-plane	cognitiveservices/data-plane/CustomVisionTraining	OUT	out	retiring: Azure Custom Vision (support until 9/25/2028) -> index only	52	52
+cognitiveservices/Face	data-plane	cognitiveservices/data-plane/Face	azure-ai-search-services	plan	Foundry Tools data-plane (Speech/Language/Vision/...)	69	0
+cognitiveservices/FormRecognizer	data-plane	cognitiveservices/data-plane/FormRecognizer	azure-ai-search-services	plan	Foundry Tools data-plane (Speech/Language/Vision/...)	18	0
+cognitiveservices/LUISAuthoring	data-plane	cognitiveservices/data-plane/LUISAuthoring	azure-ai-search-services	plan	LUIS: Language hub lists it under Deprecated services (CLU is the replacement); confirm	173	0
+cognitiveservices/LUISRuntime	data-plane	cognitiveservices/data-plane/LUISRuntime	azure-ai-search-services	plan	LUIS: Language hub lists it under Deprecated services (CLU is the replacement); confirm	4	0
+cognitiveservices/LanguageAnalyzeConversations	data-plane	cognitiveservices/data-plane/LanguageAnalyzeConversations	azure-ai-search-services	plan	Foundry Tools data-plane (Speech/Language/Vision/...)	4	0
+cognitiveservices/LanguageAnalyzeConversationsAuthoring	data-plane	cognitiveservices/data-plane/LanguageAnalyzeConversationsAuthoring	azure-ai-search-services	plan	Foundry Tools data-plane (Speech/Language/Vision/...)	38	10
+cognitiveservices/LanguageAnalyzeDocuments	data-plane	cognitiveservices/data-plane/LanguageAnalyzeDocuments	azure-ai-search-services	plan	Foundry Tools data-plane (Speech/Language/Vision/...)	3	0
+cognitiveservices/LanguageAnalyzeText	data-plane	cognitiveservices/data-plane/LanguageAnalyzeText	azure-ai-search-services	plan	Foundry Tools data-plane (Speech/Language/Vision/...)	4	0
+cognitiveservices/LanguageAnalyzeTextAuthoring	data-plane	cognitiveservices/data-plane/LanguageAnalyzeTextAuthoring	azure-ai-search-services	plan	Foundry Tools data-plane (Speech/Language/Vision/...)	29	20
+cognitiveservices/LanguageQuestionAnswering	data-plane	cognitiveservices/data-plane/LanguageQuestionAnswering	azure-ai-search-services	plan	Foundry Tools data-plane (Speech/Language/Vision/...)	2	0
+cognitiveservices/LanguageQuestionAnsweringAuthoring	data-plane	cognitiveservices/data-plane/LanguageQuestionAnsweringAuthoring	azure-ai-search-services	plan	Foundry Tools data-plane (Speech/Language/Vision/...)	21	2
+cognitiveservices/MetricsAdvisor	data-plane	cognitiveservices/data-plane/MetricsAdvisor	azure-ai-search-services	plan	retirement status not checked in Phase 0; confirm	45	0
+cognitiveservices/OpenAIAuthoring	data-plane	cognitiveservices/data-plane/OpenAIAuthoring	azure-foundry-models	plan	Azure OpenAI data-plane	19	39
+cognitiveservices/OpenAIInference	data-plane	cognitiveservices/data-plane/OpenAIInference	azure-foundry-models	plan	Azure OpenAI data-plane	3	46
+cognitiveservices/Personalizer	data-plane	cognitiveservices/data-plane/Personalizer	OUT	out	retired: Personalizer (25 August 2026)	17	6
+cognitiveservices/SpeakerRecognitionIdentification	data-plane	cognitiveservices/data-plane/SpeakerRecognitionIdentification	azure-ai-search-services	plan	Foundry Tools data-plane (Speech/Language/Vision/...)	8	0
+cognitiveservices/SpeakerRecognitionVerification	data-plane	cognitiveservices/data-plane/SpeakerRecognitionVerification	azure-ai-search-services	plan	Foundry Tools data-plane (Speech/Language/Vision/...)	16	0
+cognitiveservices/SpeechBatchAvatar	data-plane	cognitiveservices/data-plane/SpeechBatchAvatar	azure-ai-search-services	plan	Foundry Tools data-plane (Speech/Language/Vision/...)	5	0
+cognitiveservices/SpeechBatchTextToSpeech	data-plane	cognitiveservices/data-plane/SpeechBatchTextToSpeech	azure-ai-search-services	plan	Foundry Tools data-plane (Speech/Language/Vision/...)	5	0
+cognitiveservices/SpeechTextToSpeech	data-plane	cognitiveservices/data-plane/SpeechTextToSpeech	azure-ai-search-services	plan	Foundry Tools data-plane (Speech/Language/Vision/...)	0	32
+cognitiveservices/SpeechToText	data-plane	cognitiveservices/data-plane/SpeechToText	azure-ai-search-services	plan	Foundry Tools data-plane (Speech/Language/Vision/...)	67	0
+cognitiveservices/SpeechTranscription	data-plane	cognitiveservices/data-plane/SpeechTranscription	azure-ai-search-services	plan	Foundry Tools data-plane (Speech/Language/Vision/...)	1	0
+cognitiveservices/SpeechVideoTranslation	data-plane	cognitiveservices/data-plane/SpeechVideoTranslation	azure-ai-search-services	plan	Foundry Tools data-plane (Speech/Language/Vision/...)	12	0
+cognitiveservices/TextAnalytics	data-plane	cognitiveservices/data-plane/TextAnalytics	azure-ai-search-services	plan	Foundry Tools data-plane (Speech/Language/Vision/...)	4	10
+cognitiveservices/TextToSpeech	data-plane	cognitiveservices/data-plane/TextToSpeech	azure-ai-search-services	plan	Foundry Tools data-plane (Speech/Language/Vision/...)	32	0
+cognitiveservices/TranslatorText	data-plane	cognitiveservices/data-plane/TranslatorText	azure-ai-search-services	plan	Foundry Tools data-plane (Speech/Language/Vision/...)	7	0
+cognitiveservices/UnifiedVision	data-plane	cognitiveservices/data-plane/UnifiedVision	azure-ai-search-services	plan	Foundry Tools data-plane (Speech/Language/Vision/...)	5	0
+Microsoft.CognitiveServices	resource-manager	cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices	azure-foundry-models	plan	Microsoft.CognitiveServices / ai data-plane (Foundry + Foundry Tools); split per sub-spec with azure-ai-search-services	146	56
+Microsoft.Commerce	resource-manager	commerce/resource-manager/Microsoft.Commerce/Commerce	azure-governance-cost	plan		0	2
+communication/CallAutomation	data-plane	communication/data-plane/CallAutomation	azure-communication-services	proposed-new		34	0
+communication/CallingServer	data-plane	communication/data-plane/CallingServer	azure-communication-services	proposed-new		0	15
+communication/Chat	data-plane	communication/data-plane/Chat	azure-communication-services	proposed-new		16	3
+communication/Common	data-plane	communication/data-plane/Common	azure-communication-services	proposed-new		0	0
+communication/Email	data-plane	communication/data-plane/Email	azure-communication-services	proposed-new		2	0
+communication/Identity	data-plane	communication/data-plane/Identity	azure-communication-services	proposed-new		9	0
+communication/JobRouter	data-plane	communication/data-plane/JobRouter	azure-communication-services	proposed-new		33	0
+communication/MediaComposition	data-plane	communication/data-plane/MediaComposition	azure-communication-services	proposed-new		0	6
+communication/Messages	data-plane	communication/data-plane/Messages	azure-communication-services	proposed-new		3	11
+communication/NetworkTraversal	data-plane	communication/data-plane/NetworkTraversal	azure-communication-services	proposed-new		0	1
+communication/OperatorConnect	data-plane	communication/data-plane/OperatorConnect	azure-communication-services	proposed-new		0	4
+communication/PhoneNumbers	data-plane	communication/data-plane/PhoneNumbers	azure-communication-services	proposed-new		20	0
+communication/Rooms	data-plane	communication/data-plane/Rooms	azure-communication-services	proposed-new		7	0
+communication/SipRouting	data-plane	communication/data-plane/SipRouting	azure-communication-services	proposed-new		2	1
+communication/Sms	data-plane	communication/data-plane/Sms	azure-communication-services	proposed-new		5	0
+Microsoft.Communication	resource-manager	communication/resource-manager/Microsoft.Communication/Communication	azure-communication-services	proposed-new		41	0
+Microsoft.Community	resource-manager	communitytraining/resource-manager/Microsoft.Community/Community	OUT	out	no Azure docs set identified in this measurement (core/legacy/partner-only); confirm	7	0
+Microsoft.Compute	resource-manager	compute/resource-manager/Microsoft.Compute/Bulkactions	azure-virtual-machines	plan		19	0
+Microsoft.Compute	resource-manager	compute/resource-manager/Microsoft.Compute/Compute	azure-virtual-machines	plan		310	0
+Microsoft.Compute	resource-manager	compute/resource-manager/Microsoft.Compute/Diagnostic	azure-virtual-machines	plan		0	11
+Microsoft.Compute	resource-manager	compute/resource-manager/Microsoft.Compute/Recommender	azure-virtual-machines	plan		3	4
+Microsoft.Compute	resource-manager	compute/resource-manager/Microsoft.Compute/WorkloadManager	azure-virtual-machines	plan		0	21
+Microsoft.ContainerService	resource-manager	compute/resource-manager/Microsoft.ContainerService/ContainerService	azure-aks	plan	legacy ContainerService spec under compute/	5	0
+computebulkactions	resource-manager	computebulkactions/resource-manager	azure-virtual-machines	plan		0	16
+Microsoft.ComputeLimit	resource-manager	computelimit/resource-manager/Microsoft.ComputeLimit/ComputeLimit	azure-governance-cost	plan		28	0
+Microsoft.ComputeSchedule	resource-manager	computeschedule/resource-manager/Microsoft.ComputeSchedule/ComputeSchedule	azure-virtual-machines	plan		12	22
+confidentialledger/CodeTransparency	data-plane	confidentialledger/data-plane/CodeTransparency	azure-key-vault-security	plan		8	0
+confidentialledger/ConfidentialLedger	data-plane	confidentialledger/data-plane/ConfidentialLedger	azure-key-vault-security	plan		33	0
+confidentialledger/ConfidentialLedgerIdentity	data-plane	confidentialledger/data-plane/ConfidentialLedgerIdentity	azure-key-vault-security	plan		1	0
+Microsoft.ConfidentialLedger	resource-manager	confidentialledger/resource-manager/Microsoft.ConfidentialLedger/ConfidentialLedger	azure-key-vault-security	plan		9	0
+Microsoft.Confluent	resource-manager	confluent/resource-manager/Microsoft.Confluent/Confluent	azure-native-isv	proposed-new	Azure Native ISV Services	43	20
+Microsoft.ConnectedCache	resource-manager	connectedcache/resource-manager/Microsoft.ConnectedCache/ConnectedCache	OUT	out	IT-pro (Windows ESU / Connected Cache), consistent with windows-* IT-pro exclusion; confirm	31	0
+Microsoft.ConnectedVMwarevSphere	resource-manager	connectedvmware/resource-manager/Microsoft.ConnectedVMwarevSphere/ConnectedVMwarevSphere	OUT	out	plan: Arc excluded	61	0
+Microsoft.Consumption	resource-manager	consumption/resource-manager/Microsoft.Consumption/Consumption	azure-governance-cost	plan		32	0
+Microsoft.ContainerInstance	resource-manager	containerinstance/resource-manager/Microsoft.ContainerInstance/ContainerInstance	azure-container-apps-acr	plan		42	13
+containerregistry/Registry	data-plane	containerregistry/data-plane/Registry	azure-container-apps-acr	plan		29	0
+Microsoft.ContainerRegistry	resource-manager	containerregistry/resource-manager/Microsoft.ContainerRegistry/Registry	azure-container-apps-acr	plan		58	0
+Microsoft.ContainerRegistry	resource-manager	containerregistry/resource-manager/Microsoft.ContainerRegistry/RegistryTasks	azure-container-apps-acr	plan		13	12
+Microsoft.ContainerService	resource-manager	containerservice/resource-manager/Microsoft.ContainerService/aimanager	azure-aks	plan		0	31
+Microsoft.ContainerService	resource-manager	containerservice/resource-manager/Microsoft.ContainerService/aks	azure-aks	plan		69	50
+Microsoft.ContainerService	resource-manager	containerservice/resource-manager/Microsoft.ContainerService/deploymentsafeguards	azure-aks	plan		5	0
+Microsoft.ContainerService	resource-manager	containerservice/resource-manager/Microsoft.ContainerService/fleet	azure-aks	plan		42	5
+Microsoft.ContainerService	resource-manager	containerservice/resource-manager/Microsoft.ContainerService/nodecustomization	azure-aks	plan		0	10
+Microsoft.ContainerService	resource-manager	containerservice/resource-manager/Microsoft.ContainerService/preparedimagespecification	azure-aks	plan		0	10
+Microsoft.ContainerStorage	resource-manager	containerstorage/resource-manager/Microsoft.ContainerStorage/ContainerStorage	azure-aks	plan		0	16
+contosowidgetmanager	data-plane	contosowidgetmanager/data-plane	OUT	out	sample / test spec, not a service	5	0
+contosowidgetmanager	resource-manager	contosowidgetmanager/resource-manager	OUT	out	sample / test spec, not a service	7	0
+cosmos-db/Tables	data-plane	cosmos-db/data-plane/Tables	azure-cosmos-db-nosql	plan		14	0
+Microsoft.DocumentDB	resource-manager	cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB	azure-cosmos-db-nosql	plan		237	82
+Microsoft.CostManagement	resource-manager	cost-management/resource-manager/Microsoft.CostManagement/CostManagement	azure-governance-cost	plan		75	0
+Microsoft.CostManagement	resource-manager	cost-management/resource-manager/Microsoft.CostManagement/PriceEstimation	azure-governance-cost	plan		0	3
+Microsoft.AzureActiveDirectory	resource-manager	cpim/resource-manager/Microsoft.AzureActiveDirectory/ExternalIdentities	OUT	out	plan: Entra tenant management excluded	14	7
+Microsoft.CustomerInsights	resource-manager	customer-insights/resource-manager/Microsoft.CustomerInsights/CustomerInsights	OUT	out	plan: Microsoft 365 / Dynamics excluded	66	0
+Microsoft.CustomerLockbox	resource-manager	customerlockbox/resource-manager/Microsoft.CustomerLockbox/CustomerLockbox	azure-key-vault-security	plan		0	7
+Microsoft.CustomProviders	resource-manager	customproviders/resource-manager/Microsoft.CustomProviders/CustomProviders	azure-bicep-arm	plan	ARM core (Microsoft.Resources etc.)	0	11
+Microsoft.Dashboard	resource-manager	dashboard/resource-manager/Microsoft.Dashboard/Dashboard	azure-monitor-insights	plan		32	4
+Microsoft.DatabaseFleetManager	resource-manager	databasefleetmanager/resource-manager/Microsoft.DatabaseFleetManager/DatabaseFleetManager	azure-sql-relational	plan		0	32
+Microsoft.DatabaseWatcher	resource-manager	databasewatcher/resource-manager/Microsoft.DatabaseWatcher/DatabaseWatcher	azure-sql-relational	plan		24	0
+Microsoft.DataBox	resource-manager	databox/resource-manager/Microsoft.DataBox/DataBox	azure-migrate-transfer	proposed-new		18	0
+Microsoft.DataBoxEdge	resource-manager	databoxedge/resource-manager/Microsoft.DataBoxEdge/DataBoxEdge	OUT	out	plan: Azure Stack excluded (Stack Edge / hardware order)	77	0
+Microsoft.Databricks	resource-manager	databricks/resource-manager/Microsoft.Databricks/Databricks	azure-databricks	proposed-new		23	0
+Microsoft.DataCatalog	resource-manager	datacatalog/resource-manager/Microsoft.DataCatalog/DataCatalog	OUT	out	retired: Azure Data Catalog (docs moved to /previous-versions/)	6	0
+Microsoft.Datadog	resource-manager	datadog/resource-manager/Microsoft.Datadog/Datadog	azure-native-isv	proposed-new	Azure Native ISV Services	31	5
+Microsoft.DataFactory	resource-manager	datafactory/resource-manager/Microsoft.DataFactory/DataFactory	azure-analytics	plan		104	0
+datalake-analytics	data-plane	datalake-analytics/data-plane	OUT	out	retired: Data Lake Analytics (29 February 2024)	49	13
+datalake-analytics	resource-manager	datalake-analytics/resource-manager	OUT	out	retired: Data Lake Analytics (29 February 2024)	31	0
+datalake-store/DataLakeStore	data-plane	datalake-store/data-plane/DataLakeStore	OUT	out	retired: Data Lake Storage Gen1	22	0
+Microsoft.DataLakeStore	resource-manager	datalake-store/resource-manager/Microsoft.DataLakeStore/DataLakeStore	OUT	out	retired: Data Lake Storage Gen1	26	0
+Microsoft.DataMigration	resource-manager	datamigration/resource-manager/Microsoft.DataMigration/DataMigration	azure-sql-relational	plan		81	0
+Microsoft.DataProtection	resource-manager	dataprotection/resource-manager/Microsoft.DataProtection/DataProtection	azure-backup-recovery	proposed-new		75	16
+Microsoft.DataShare	resource-manager	datashare/resource-manager/Microsoft.DataShare/DataShare	OUT	out	retiring: Azure Data Share (November 12, 2029; no new accounts) -> index only	53	0
+dell/Dell.Storage	resource-manager	dell/resource-manager/Dell.Storage/DellStorage	azure-native-isv	proposed-new	Azure Native ISV Services	7	0
+Microsoft.DesktopVirtualization	resource-manager	desktopvirtualization/resource-manager/Microsoft.DesktopVirtualization/DesktopVirtualization	OUT	out	plan: Azure Virtual Desktop excluded	80	18
+devcenter/DevCenter	data-plane	devcenter/data-plane/DevCenter	OUT	out	retiring: Microsoft Dev Box (18 September 2028) / Azure Deployment Environments (February 22, 2027) -> index only	61	13
+Microsoft.DevCenter	resource-manager	devcenter/resource-manager/Microsoft.DevCenter/DevCenter	OUT	out	retiring: Microsoft Dev Box (18 September 2028) / Azure Deployment Environments (February 22, 2027) -> index only	117	13
+Microsoft.DevHub	resource-manager	developerhub/resource-manager/Microsoft.DevHub/DeveloperHub	azure-aks	plan	Microsoft.DevHub (AKS automated deployments); confirm	11	17
+deviceprovisioningservices/DeviceProvisioningServices	data-plane	deviceprovisioningservices/data-plane/DeviceProvisioningServices	OUT	out	plan: IoT excluded	3	3
+Microsoft.Devices	resource-manager	deviceprovisioningservices/resource-manager/Microsoft.Devices/DeviceProvisioningServices	OUT	out	plan: IoT excluded	24	0
+Microsoft.DeviceRegistry	resource-manager	deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry	OUT	out	plan: IoT excluded	76	33
+deviceupdate/duiothub	data-plane	deviceupdate/data-plane/duiothub	OUT	out	plan: IoT excluded	50	0
+deviceupdate/sudeviceregistry	data-plane	deviceupdate/data-plane/sudeviceregistry	OUT	out	plan: IoT excluded	0	14
+Microsoft.DeviceUpdate	resource-manager	deviceupdate/resource-manager/Microsoft.DeviceUpdate/DeviceUpdate	OUT	out	plan: IoT excluded	27	0
+Microsoft.DeviceUpdate	resource-manager	deviceupdate/resource-manager/Microsoft.DeviceUpdate/DuDeviceRegistry	OUT	out	plan: IoT excluded	0	12
+Microsoft.DevOps	resource-manager	devops/resource-manager/Microsoft.DevOps/DevOps	OUT	out	plan: Azure DevOps excluded (Managed DevOps Pools docs live under /azure/devops/)	0	8
+Microsoft.DevOpsInfrastructure	resource-manager	devopsinfrastructure/resource-manager/Microsoft.DevOpsInfrastructure/DevOpsInfrastructure	OUT	out	plan: Azure DevOps excluded (Managed DevOps Pools docs live under /azure/devops/)	13	0
+Microsoft.DevSpaces	resource-manager	devspaces/resource-manager/Microsoft.DevSpaces/DevSpaces	OUT	out	retired (Service Fabric Mesh preview / Dev Spaces)	9	0
+Microsoft.DevTestLab	resource-manager	devtestlabs/resource-manager/Microsoft.DevTestLab/DevTestLabs	azure-developer-tools	proposed-new		132	0
+Microsoft.Dynamics365Fraudprotection	resource-manager	dfp/resource-manager/Microsoft.Dynamics365Fraudprotection/FraudProtection	OUT	out	plan: Microsoft 365 / Dynamics excluded	0	8
+digitalassets	resource-manager	digitalassets/resource-manager	OUT	out	no Azure docs set identified in this measurement (core/legacy/partner-only); confirm	0	12
+Microsoft.DigitalAssets	resource-manager	digitalassets/resource-manager/Microsoft.DigitalAssets/DigitalAssets	OUT	out	no Azure docs set identified in this measurement (core/legacy/partner-only); confirm	0	12
+digitaltwins/DigitalTwins	data-plane	digitaltwins/data-plane/DigitalTwins	OUT	out	plan: IoT excluded	0	29
+Microsoft.DigitalTwins	resource-manager	digitaltwins/resource-manager/Microsoft.DigitalTwins/DigitalTwins	OUT	out	plan: IoT excluded	22	0
+Microsoft.Discovery.Bookshelf	data-plane	discovery/data-plane/Microsoft.Discovery.Bookshelf	azure-specialized-services	proposed-new		8	0
+Microsoft.Discovery.Workspace	data-plane	discovery/data-plane/Microsoft.Discovery.Workspace	azure-specialized-services	proposed-new		29	0
+discovery	resource-manager	discovery/resource-manager	azure-specialized-services	proposed-new		63	0
+Microsoft.DelegatedNetwork	resource-manager	dnc/resource-manager/Microsoft.DelegatedNetwork/DelegatedNetwork	azure-networking	plan	DelegatedNetwork / Traffic Collector / GitHub.Network (hosted-runner VNet injection); confirm	19	0
+Microsoft.Network	resource-manager	dns/resource-manager/Microsoft.Network/Dns	azure-networking	plan		14	4
+Microsoft.Network	resource-manager	dnsresolver/resource-manager/Microsoft.Network/DnsResolver	azure-networking	plan		58	0
+Microsoft.DomainRegistration	resource-manager	domainregistration/resource-manager/Microsoft.DomainRegistration/DomainRegistration	azure-app-service-swa	plan	Microsoft.Web (App Service / Functions / SWA control plane)	20	0
+Microsoft.AAD	resource-manager	domainservices/resource-manager/Microsoft.AAD/DomainServices	OUT	out	plan: Entra tenant management excluded	13	1
+Microsoft.DurableTask	resource-manager	durabletask/resource-manager/Microsoft.DurableTask/DurableTask	azure-functions-host	plan		23	18
+dynatrace/Dynatrace.Observability	resource-manager	dynatrace/resource-manager/Dynatrace.Observability/DynatraceObservability	azure-native-isv	proposed-new	Azure Native ISV Services	32	0
+Microsoft.Edge	resource-manager	edge/resource-manager/Microsoft.Edge/configurationmanager	OUT	out	plan: Azure Stack / Azure Local excluded	141	0
+Microsoft.Edge	resource-manager	edge/resource-manager/Microsoft.Edge/configurations	OUT	out	plan: Azure Stack / Azure Local excluded	21	0
+Microsoft.Edge	resource-manager	edge/resource-manager/Microsoft.Edge/disconnectedOperations	OUT	out	plan: Azure Stack / Azure Local excluded	17	0
+Microsoft.Edge	resource-manager	edge/resource-manager/Microsoft.Edge/edge	OUT	out	plan: Azure Stack / Azure Local excluded	1	0
+Microsoft.Edge	resource-manager	edge/resource-manager/Microsoft.Edge/sites	OUT	out	plan: Azure Stack / Azure Local excluded	15	0
+Microsoft.EdgeMarketplace	resource-manager	edgemarketplace/resource-manager/Microsoft.EdgeMarketplace/EdgeMarketplace	OUT	out	plan: Azure Stack / Azure Local excluded	9	0
+Microsoft.EdgeOperator	resource-manager	edgeoperator/resource-manager/Microsoft.EdgeOperator/ObservabilityConfiguration	OUT	out	plan: Azure Stack excluded (Stack Edge / hardware order)	0	1
+Microsoft.EdgeOperator	resource-manager	edgeoperator/resource-manager/Microsoft.EdgeOperator/SystemConfiguration	OUT	out	plan: Azure Stack excluded (Stack Edge / hardware order)	0	2
+Microsoft.EdgeOperator	resource-manager	edgeoperator/resource-manager/Microsoft.EdgeOperator/SystemReadiness	OUT	out	plan: Azure Stack excluded (Stack Edge / hardware order)	0	2
+Microsoft.EdgeOrder	resource-manager	edgeorder/resource-manager/Microsoft.EdgeOrder/EdgeOrder	OUT	out	plan: Azure Stack excluded (Stack Edge / hardware order)	21	0
+Microsoft.EdgeOrderPartner	resource-manager	edgeorderpartner/resource-manager/Microsoft.EdgeOrderPartner/EdgeOrderPartner	OUT	out	plan: Azure Stack excluded (Stack Edge / hardware order)	0	4
+Microsoft.EdgeZones	resource-manager	edgezones/resource-manager/Microsoft.EdgeZones/EdgeZones	azure-networking	plan		5	0
+Microsoft.Education	resource-manager	education/resource-manager/Microsoft.Education/Education	azure-governance-cost	plan		0	21
+Microsoft.Elastic	resource-manager	elastic/resource-manager/Microsoft.Elastic/Elastic	azure-native-isv	proposed-new	Azure Native ISV Services	43	0
+Microsoft.ElasticSan	resource-manager	elasticsan/resource-manager/Microsoft.ElasticSan/ElasticSan	azure-storage-solutions	proposed-new		29	1
+Microsoft.EngagementFabric	resource-manager	engagementfabric/resource-manager/Microsoft.EngagementFabric/EngagementFabric	OUT	out	no Azure docs set identified in this measurement (core/legacy/partner-only); confirm	0	16
+eventgrid/EventGrid	data-plane	eventgrid/data-plane/EventGrid	azure-service-bus-events	plan		3	0
+eventgrid/EventGridNamespace	data-plane	eventgrid/data-plane/EventGridNamespace	azure-service-bus-events	plan		6	0
+eventgrid/EventGridSystemEvents	data-plane	eventgrid/data-plane/EventGridSystemEvents	azure-service-bus-events	plan		0	0
+Microsoft.EventGrid	resource-manager	eventgrid/resource-manager/Microsoft.EventGrid/EventGrid	azure-service-bus-events	plan		170	10
+Microsoft.EventHub	resource-manager	eventhub/resource-manager/Microsoft.EventHub/Eventhub	azure-service-bus-events	plan		68	9
+Microsoft.SecretSyncController	resource-manager	ews/resource-manager/Microsoft.SecretSyncController/SecretSyncController	azure-key-vault-security	plan	Microsoft.SecretSyncController (Key Vault secret sync); confirm	0	13
+Microsoft.ExtendedLocation	resource-manager	extendedlocation/resource-manager/Microsoft.ExtendedLocation/CustomLocations	OUT	out	plan: Arc excluded	8	6
+Microsoft.Fabric	resource-manager	fabric/resource-manager/Microsoft.Fabric/Fabric	OUT	out	plan: Fabric / Power Platform excluded	12	1
+Microsoft.IoTFirmwareDefense	resource-manager	fist/resource-manager/Microsoft.IoTFirmwareDefense/IoTFirmwareDefense	OUT	out	plan: IoT excluded	23	2
+Microsoft.FluidRelay	resource-manager	fluidrelay/resource-manager/Microsoft.FluidRelay/FluidRelay	azure-app-dev-services	proposed-new		12	7
+Microsoft.Network	resource-manager	frontdoor/resource-manager/Microsoft.Network/FrontDoor	azure-networking	plan		38	0
+Microsoft.GcpConnector	resource-manager	gcpconnector/resource-manager/Microsoft.GcpConnector/BigQueryDataset	OUT	out	multicloud connectors (Defender/Arc) - confirm	6	0
+Microsoft.GcpConnector	resource-manager	gcpconnector/resource-manager/Microsoft.GcpConnector/CloudFunction	OUT	out	multicloud connectors (Defender/Arc) - confirm	6	0
+Microsoft.GcpConnector	resource-manager	gcpconnector/resource-manager/Microsoft.GcpConnector/ComputeInstance	OUT	out	multicloud connectors (Defender/Arc) - confirm	4	0
+Microsoft.GcpConnector	resource-manager	gcpconnector/resource-manager/Microsoft.GcpConnector/ContainerClusters	OUT	out	multicloud connectors (Defender/Arc) - confirm	4	0
+Microsoft.GcpConnector	resource-manager	gcpconnector/resource-manager/Microsoft.GcpConnector/GcpConnector	OUT	out	multicloud connectors (Defender/Arc) - confirm	1	0
+Microsoft.GcpConnector	resource-manager	gcpconnector/resource-manager/Microsoft.GcpConnector/SQLAdminInstances	OUT	out	multicloud connectors (Defender/Arc) - confirm	6	0
+Microsoft.GcpConnector	resource-manager	gcpconnector/resource-manager/Microsoft.GcpConnector/StorageBucket	OUT	out	multicloud connectors (Defender/Arc) - confirm	6	0
+github-network/GitHub.Network	resource-manager	github-network/resource-manager/GitHub.Network/GitHubNetwork	azure-networking	plan	DelegatedNetwork / Traffic Collector / GitHub.Network (hosted-runner VNet injection); confirm	7	0
+Microsoft.GraphServices	resource-manager	graphservicesprod/resource-manager/Microsoft.GraphServices/GraphServices	OUT	out	plan: Microsoft 365 / Dynamics excluded	7	0
+Microsoft.GuestConfiguration	resource-manager	guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Assignments	azure-governance-cost	plan		27	0
+Microsoft.GuestConfiguration	resource-manager	guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory	azure-governance-cost	plan		0	33
+Microsoft.GuestConfiguration	resource-manager	guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/preview/2026-03-19-preview	azure-governance-cost	plan		0	33
+Microsoft.HanaOnAzure	resource-manager	hanaonazure/resource-manager/Microsoft.HanaOnAzure/HanaOnAzure	azure-enterprise-workloads	proposed-new		0	10
+Microsoft.HardwareSecurityModules	resource-manager	hardwaresecuritymodules/resource-manager/Microsoft.HardwareSecurityModules/HardwareSecurityModules	azure-key-vault-security	plan		25	11
+hdinsight/HDInsight	data-plane	hdinsight/data-plane/HDInsight	azure-analytics	plan		0	26
+Microsoft.HDInsight	resource-manager	hdinsight/resource-manager/Microsoft.HDInsight/HDInsight	azure-analytics	plan		54	3
+Microsoft.HealthBot	resource-manager	healthbot/resource-manager/Microsoft.HealthBot/HealthBot	azure-health-data-services	proposed-new		9	0
+Microsoft.HealthcareApis	resource-manager	healthcareapis/resource-manager/Microsoft.HealthcareApis/HealthcareApis	azure-health-data-services	proposed-new	Microsoft.HealthcareApis also hosts Azure API for FHIR (deprecated September 30, 2026): mark its operations deprecated in Notes	46	0
+healthdataaiservices/HealthDataAIServices	data-plane	healthdataaiservices/data-plane/HealthDataAIServices	azure-health-data-services	proposed-new		7	0
+Microsoft.HealthDataAIServices	resource-manager	healthdataaiservices/resource-manager/Microsoft.HealthDataAIServices/HealthDataAIServices	azure-health-data-services	proposed-new		12	0
+Microsoft.Help	resource-manager	help/resource-manager/Microsoft.Help/Help	azure-governance-cost	plan	support tickets / self-help diagnostics / billing; confirm	5	15
+Microsoft.HorizonDb	resource-manager	horizondb/resource-manager/Microsoft.HorizonDb/HorizonDb	azure-sql-relational	plan		0	82
+Microsoft.HybridContainerService	resource-manager	hybridaks/resource-manager/Microsoft.HybridContainerService/HybridContainerService	OUT	out	plan: Arc excluded	30	30
+Microsoft.HybridCloud	resource-manager	hybridcloud/resource-manager/Microsoft.HybridCloud/HybridCloud	OUT	out	plan: Arc / hybrid excluded; confirm	0	14
+Microsoft.HybridCompute	resource-manager	hybridcompute/resource-manager/Microsoft.HybridCompute/HybridCompute	OUT	out	plan: Arc excluded	71	0
+Microsoft.HybridConnectivity	resource-manager	hybridconnectivity/resource-manager/Microsoft.HybridConnectivity/HybridConnectivity	OUT	out	plan: Arc excluded	34	0
+Microsoft.Kubernetes	resource-manager	hybridkubernetes/resource-manager/Microsoft.Kubernetes/HybridKubernetes	OUT	out	plan: Arc excluded	8	0
+Microsoft.HybridNetwork	resource-manager	hybridnetwork/resource-manager/Microsoft.HybridNetwork/HybridNetwork	OUT	out	plan: Operator Nexus excluded (Nexus / network fabric / AOSM)	83	0
+Microsoft.VirtualMachineImages	resource-manager	imagebuilder/resource-manager/Microsoft.VirtualMachineImages/ImageBuilder	azure-virtual-machines	plan		15	0
+imds/InstanceMetadataService	data-plane	imds/data-plane/InstanceMetadataService	azure-virtual-machines	plan	Instance Metadata Service / AI infra optimization (preview); confirm	5	0
+Microsoft.Impact	resource-manager	impact/resource-manager/Microsoft.Impact/Impact	azure-monitor-insights	plan	Log Analytics solutions / impact reporting; confirm	0	17
+informatica/Informatica.DataManagement	resource-manager	informatica/resource-manager/Informatica.DataManagement/Informatica	azure-native-isv	proposed-new	Azure Native ISV Services	17	0
+Microsoft.Intune	resource-manager	intune/resource-manager/Microsoft.Intune/Intune	OUT	out	plan: Microsoft 365 / Dynamics excluded	0	33
+iotcentral/IoTCentral	data-plane	iotcentral/data-plane/IoTCentral	OUT	out	plan: IoT excluded	96	24
+Microsoft.IoTCentral	resource-manager	iotcentral/resource-manager/Microsoft.IoTCentral/IoTCentral	OUT	out	plan: IoT excluded	10	6
+Microsoft.Devices	resource-manager	iothub/resource-manager/Microsoft.Devices/IoTHub	OUT	out	plan: IoT excluded	38	0
+Microsoft.IoTOperations	resource-manager	iotoperations/resource-manager/Microsoft.IoTOperations/IoTOperations	OUT	out	plan: IoT excluded	55	40
+Microsoft.IoTOperationsDataProcessor	resource-manager	iotoperationsdataprocessor/resource-manager/Microsoft.IoTOperationsDataProcessor/IoTOperationsDataProcessor	OUT	out	plan: IoT excluded	0	17
+Microsoft.IoTOperationsMQ	resource-manager	iotoperationsmq/resource-manager/Microsoft.IoTOperationsMQ/IoTOperationsMQ	OUT	out	plan: IoT excluded	0	62
+Microsoft.IoTOperationsOrchestrator	resource-manager	iotoperationsorchestrator/resource-manager/Microsoft.IoTOperationsOrchestrator/IoTOperationsOrchestrator	OUT	out	plan: IoT excluded	0	19
+keyvault/Administration	data-plane	keyvault/data-plane/Administration	azure-key-vault-security	plan		25	5
+keyvault/Certificates	data-plane	keyvault/data-plane/Certificates	azure-key-vault-security	plan		27	0
+keyvault/Keys	data-plane	keyvault/data-plane/Keys	azure-key-vault-security	plan		27	0
+keyvault/Legacy	data-plane	keyvault/data-plane/Legacy	azure-key-vault-security	plan		67	0
+keyvault/Secrets	data-plane	keyvault/data-plane/Secrets	azure-key-vault-security	plan		12	0
+keyvault/SecretsStorage	data-plane	keyvault/data-plane/SecretsStorage	azure-key-vault-security	plan		20	0
+keyvault/SecurityDomain	data-plane	keyvault/data-plane/SecurityDomain	azure-key-vault-security	plan		5	0
+Microsoft.KeyVault	resource-manager	keyvault/resource-manager/Microsoft.KeyVault/KeyVault	azure-key-vault-security	plan		48	3
+Microsoft.KubernetesConfiguration	resource-manager	kubernetesconfiguration/resource-manager/Microsoft.KubernetesConfiguration/extensionTypes	azure-aks	plan		0	8
+Microsoft.KubernetesConfiguration	resource-manager	kubernetesconfiguration/resource-manager/Microsoft.KubernetesConfiguration/extensions	azure-aks	plan		6	0
+Microsoft.KubernetesConfiguration	resource-manager	kubernetesconfiguration/resource-manager/Microsoft.KubernetesConfiguration/fluxConfigurations	azure-aks	plan		6	0
+Microsoft.KubernetesConfiguration	resource-manager	kubernetesconfiguration/resource-manager/Microsoft.KubernetesConfiguration/kubernetesResources	azure-aks	plan		0	2
+Microsoft.KubernetesConfiguration	resource-manager	kubernetesconfiguration/resource-manager/Microsoft.KubernetesConfiguration/legacy	azure-aks	plan		18	0
+Microsoft.KubernetesConfiguration	resource-manager	kubernetesconfiguration/resource-manager/Microsoft.KubernetesConfiguration/operations	azure-aks	plan		2	0
+Microsoft.KubernetesConfiguration	resource-manager	kubernetesconfiguration/resource-manager/Microsoft.KubernetesConfiguration/privateLinkScopes	azure-aks	plan		0	12
+Microsoft.KubernetesConfiguration	resource-manager	kubernetesconfiguration/resource-manager/Microsoft.KubernetesConfiguration/upgradeAssessments	azure-aks	plan		0	2
+Microsoft.KubernetesRuntime	resource-manager	kubernetesruntime/resource-manager/Microsoft.KubernetesRuntime/KubernetesRuntime	OUT	out	plan: Arc excluded	18	0
+Microsoft.LabServices	resource-manager	labservices/resource-manager/Microsoft.LabServices/LabServices	OUT	out	retiring: Azure Lab Services (June 28, 2027) -> index only	41	0
+liftrarize/ArizeAi.ObservabilityEval	resource-manager	liftrarize/resource-manager/ArizeAi.ObservabilityEval/ObservabilityEval	azure-native-isv	proposed-new	Azure Native ISV Services	7	0
+liftrcommvault	resource-manager	liftrcommvault/resource-manager	azure-native-isv	proposed-new	Azure Native ISV Services	38	0
+liftrhyperexecute/LambdaTest.HyperExecute	resource-manager	liftrhyperexecute/resource-manager/LambdaTest.HyperExecute/HyperExecute	azure-native-isv	proposed-new	Azure Native ISV Services	7	0
+liftrmongodb/MongoDB.Atlas	resource-manager	liftrmongodb/resource-manager/MongoDB.Atlas/MongoDBAtlas	azure-native-isv	proposed-new	Azure Native ISV Services	7	10
+liftrpinecone/Pinecone.VectorDb	resource-manager	liftrpinecone/resource-manager/Pinecone.VectorDb/PineconeVectorDb	azure-native-isv	proposed-new	Azure Native ISV Services	0	7
+liftrqumulo/Qumulo.Storage	resource-manager	liftrqumulo/resource-manager/Qumulo.Storage/QumuloStorage	azure-native-isv	proposed-new	Azure Native ISV Services	7	0
+Microsoft.WeightsAndBiases	resource-manager	liftrweightsandbiases/resource-manager/Microsoft.WeightsAndBiases/WeightsAndBiases	azure-native-isv	proposed-new	Azure Native ISV Services	7	0
+loadtestservice/loadtesting	data-plane	loadtestservice/data-plane/loadtesting	azure-developer-tools	proposed-new		40	0
+loadtestservice/playwright	data-plane	loadtestservice/data-plane/playwright	azure-developer-tools	proposed-new		7	18
+Microsoft.LoadTestService	resource-manager	loadtestservice/resource-manager/Microsoft.LoadTestService/loadtesting	azure-developer-tools	proposed-new		11	12
+Microsoft.LoadTestService	resource-manager	loadtestservice/resource-manager/Microsoft.LoadTestService/playwright	azure-developer-tools	proposed-new		12	0
+Microsoft.Logic	resource-manager	logic/resource-manager/Microsoft.Logic/Logic	azure-apim-integration	plan		106	6
+Microsoft.M365SecurityAndCompliance	resource-manager	m365securityandcompliance/resource-manager/Microsoft.M365SecurityAndCompliance/M365SecurityAndCompliance	OUT	out	plan: Microsoft 365 / Dynamics excluded	0	74
+machinelearning	resource-manager	machinelearning/resource-manager	azure-machine-learning	proposed-new		9	0
+machinelearningservices/AIAssets	data-plane	machinelearningservices/data-plane/AIAssets	azure-machine-learning	proposed-new		0	16
+machinelearningservices/Artifact	data-plane	machinelearningservices/data-plane/Artifact	azure-machine-learning	proposed-new		18	0
+machinelearningservices/DatasetDataplane	data-plane	machinelearningservices/data-plane/DatasetDataplane	azure-machine-learning	proposed-new		48	0
+machinelearningservices/Datastore	data-plane	machinelearningservices/data-plane/Datastore	azure-machine-learning	proposed-new		8	0
+machinelearningservices/ExecutionTraining	data-plane	machinelearningservices/data-plane/ExecutionTraining	azure-machine-learning	proposed-new		4	0
+machinelearningservices/HyperDrive	data-plane	machinelearningservices/data-plane/HyperDrive	azure-machine-learning	proposed-new		2	0
+machinelearningservices/ModelDataplane	data-plane	machinelearningservices/data-plane/ModelDataplane	azure-machine-learning	proposed-new		18	0
+machinelearningservices/ModelManagement	data-plane	machinelearningservices/data-plane/ModelManagement	azure-machine-learning	proposed-new		23	0
+machinelearningservices/RegistryDiscovery	data-plane	machinelearningservices/data-plane/RegistryDiscovery	azure-machine-learning	proposed-new		2	0
+machinelearningservices/RunHistory	data-plane	machinelearningservices/data-plane/RunHistory	azure-machine-learning	proposed-new		75	0
+machinelearningservices/WorkspaceDataplane	data-plane	machinelearningservices/data-plane/WorkspaceDataplane	azure-machine-learning	proposed-new		0	1
+Microsoft.MachineLearningServices	resource-manager	machinelearningservices/resource-manager/Microsoft.MachineLearningServices/MachineLearningServices	azure-machine-learning	proposed-new		217	73
+Microsoft.Maintenance	resource-manager	maintenance/resource-manager/Microsoft.Maintenance/Maintenance	azure-virtual-machines	plan		32	5
+Microsoft.ManagedNetwork	resource-manager	managednetwork/resource-manager/Microsoft.ManagedNetwork/ManagedNetwork	azure-networking	plan		0	19
+Microsoft.ManagedNetworkFabric	resource-manager	managednetworkfabric/resource-manager/Microsoft.ManagedNetworkFabric/ManagedNetworkFabric	OUT	out	plan: Operator Nexus excluded (Nexus / network fabric / AOSM)	206	12
+managedoperations	resource-manager	managedoperations/resource-manager	azure-monitor-insights	plan		0	6
+Microsoft.ManagedServices	resource-manager	managedservices/resource-manager/Microsoft.ManagedServices/ManagedServices	azure-governance-cost	plan		14	0
+Microsoft.Management	resource-manager	management/resource-manager/Microsoft.Management/ManagementGroups	azure-governance-cost	plan		20	0
+Microsoft.Management	resource-manager	management/resource-manager/Microsoft.Management/ServiceGroups	azure-governance-cost	plan		5	0
+Microsoft.ManagementPartner	resource-manager	managementpartner/resource-manager/Microsoft.ManagementPartner/ManagementPartner	azure-governance-cost	plan		0	6
+manufacturingplatform	resource-manager	manufacturingplatform/resource-manager	azure-specialized-services	proposed-new	Orbital / manufacturing data solutions; confirm	8	0
+maps/AsyncBatchManagement	data-plane	maps/data-plane/AsyncBatchManagement	azure-app-dev-services	proposed-new		0	2
+maps/Geolocation	data-plane	maps/data-plane/Geolocation	azure-app-dev-services	proposed-new		1	0
+maps/Render	data-plane	maps/data-plane/Render	azure-app-dev-services	proposed-new		9	0
+maps/Route	data-plane	maps/data-plane/Route	azure-app-dev-services	proposed-new		10	0
+maps/Search	data-plane	maps/data-plane/Search	azure-app-dev-services	proposed-new		6	0
+maps/Timezone	data-plane	maps/data-plane/Timezone	azure-app-dev-services	proposed-new		6	0
+maps/Traffic	data-plane	maps/data-plane/Traffic	azure-app-dev-services	proposed-new		1	0
+maps/Weather	data-plane	maps/data-plane/Weather	azure-app-dev-services	proposed-new		18	0
+Microsoft.Maps	resource-manager	maps/resource-manager/Microsoft.Maps/Maps	azure-app-dev-services	proposed-new		16	8
+mariadb	resource-manager	mariadb/resource-manager	OUT	out	retired: Azure Database for MariaDB	56	0
+Microsoft.Marketplace	resource-manager	marketplace/resource-manager/Microsoft.Marketplace/Marketplace	OUT	out	Marketplace / commerce APIs - not in plan scope; confirm	45	0
+marketplacecatalog/Marketplace	data-plane	marketplacecatalog/data-plane/Marketplace	OUT	out	Marketplace / commerce APIs - not in plan scope; confirm	2	0
+marketplacecatalog/Products	data-plane	marketplacecatalog/data-plane/Products	OUT	out	Marketplace / commerce APIs - not in plan scope; confirm	3	0
+marketplacecatalog/Reviews	data-plane	marketplacecatalog/data-plane/Reviews	OUT	out	Marketplace / commerce APIs - not in plan scope; confirm	0	2
+marketplacecatalog/Search	data-plane	marketplacecatalog/data-plane/Search	OUT	out	Marketplace / commerce APIs - not in plan scope; confirm	3	0
+Microsoft.Marketplace	resource-manager	marketplacecatalog/resource-manager/Microsoft.Marketplace/Keys	OUT	out	Marketplace / commerce APIs - not in plan scope; confirm	4	0
+Microsoft.Marketplace	resource-manager	marketplacecatalog/resource-manager/Microsoft.Marketplace/Marketplace	OUT	out	Marketplace / commerce APIs - not in plan scope; confirm	2	0
+Microsoft.Marketplace	resource-manager	marketplacecatalog/resource-manager/Microsoft.Marketplace/Products	OUT	out	Marketplace / commerce APIs - not in plan scope; confirm	9	0
+Microsoft.Marketplace	resource-manager	marketplacecatalog/resource-manager/Microsoft.Marketplace/Reviews	OUT	out	Marketplace / commerce APIs - not in plan scope; confirm	0	2
+Microsoft.Marketplace	resource-manager	marketplacecatalog/resource-manager/Microsoft.Marketplace/Search	OUT	out	Marketplace / commerce APIs - not in plan scope; confirm	2	0
+Microsoft.Marketplace	resource-manager	marketplacecatalog/resource-manager/Microsoft.Marketplace/Skus	OUT	out	Marketplace / commerce APIs - not in plan scope; confirm	5	0
+Microsoft.MarketplaceNotifications	resource-manager	marketplacenotifications/resource-manager/Microsoft.MarketplaceNotifications/MarketplaceNotifications	OUT	out	Marketplace / commerce APIs - not in plan scope; confirm	3	0
+Microsoft.MarketplaceOrdering	resource-manager	marketplaceordering/resource-manager/Microsoft.MarketplaceOrdering/MarketplaceOrdering	OUT	out	Marketplace / commerce APIs - not in plan scope; confirm	7	0
+Microsoft.Migrate	resource-manager	migrate/resource-manager/Microsoft.Migrate/AKSAssessments	azure-migrate-transfer	proposed-new		0	14
+Microsoft.Migrate	resource-manager	migrate/resource-manager/Microsoft.Migrate/AssessmentProjects	azure-migrate-transfer	proposed-new		108	4
+Microsoft.Migrate	resource-manager	migrate/resource-manager/Microsoft.Migrate/AvsAssessments	azure-migrate-transfer	proposed-new		0	11
+Microsoft.Migrate	resource-manager	migrate/resource-manager/Microsoft.Migrate/BusinessCases	azure-migrate-transfer	proposed-new		0	22
+Microsoft.Migrate	resource-manager	migrate/resource-manager/Microsoft.Migrate/Collectors	azure-migrate-transfer	proposed-new		0	28
+Microsoft.Migrate	resource-manager	migrate/resource-manager/Microsoft.Migrate/ContainerAppsAssessments	azure-migrate-transfer	proposed-new		0	14
+Microsoft.Migrate	resource-manager	migrate/resource-manager/Microsoft.Migrate/HeterogenousAssessments	azure-migrate-transfer	proposed-new		0	6
+Microsoft.Migrate	resource-manager	migrate/resource-manager/Microsoft.Migrate/MachineAssessments	azure-migrate-transfer	proposed-new		0	11
+Microsoft.Migrate	resource-manager	migrate/resource-manager/Microsoft.Migrate/MigrateProjects	azure-migrate-transfer	proposed-new		43	0
+Microsoft.Migrate	resource-manager	migrate/resource-manager/Microsoft.Migrate/MordernizeProjects	azure-migrate-transfer	proposed-new		0	37
+Microsoft.Migrate	resource-manager	migrate/resource-manager/Microsoft.Migrate/SqlAssessments	azure-migrate-transfer	proposed-new		0	15
+Microsoft.Migrate	resource-manager	migrate/resource-manager/Microsoft.Migrate/Waves	azure-migrate-transfer	proposed-new		0	48
+Microsoft.Migrate	resource-manager	migrate/resource-manager/Microsoft.Migrate/WebAppAssessments	azure-migrate-transfer	proposed-new		0	13
+Microsoft.Migrate	resource-manager	migrate/resource-manager/Microsoft.Migrate/WebAppCompoundAssessments	azure-migrate-transfer	proposed-new		0	7
+Microsoft.OffAzure	resource-manager	migrate/resource-manager/Microsoft.OffAzure/OffAzure	azure-migrate-transfer	proposed-new		199	6
+Microsoft.Migrate	resource-manager	migrateprojects/resource-manager/Microsoft.Migrate/MigrateProjects	azure-migrate-transfer	proposed-new		0	23
+Microsoft.Mission	resource-manager	mission/resource-manager/Microsoft.Mission/Mission	azure-specialized-services	proposed-new		64	1
+Microsoft.DocumentDB	resource-manager	mongocluster/resource-manager/Microsoft.DocumentDB/MongoCluster	azure-cosmos-db-nosql	plan		24	0
+monitor/Ingestion	data-plane	monitor/data-plane/Ingestion	azure-monitor-insights	plan		1	0
+monitor/Insights	data-plane	monitor/data-plane/Insights	azure-monitor-insights	plan		1	0
+monitor/Legacy	data-plane	monitor/data-plane/Legacy	azure-monitor-insights	plan		0	1
+monitor/OperationalInsights	data-plane	monitor/data-plane/OperationalInsights	azure-monitor-insights	plan		7	0
+Microsoft.Insights	resource-manager	monitor/resource-manager/Microsoft.Insights/DataCollectionRuleConfigurationMetadata	azure-monitor-insights	plan		2	0
+Microsoft.Insights	resource-manager	monitor/resource-manager/Microsoft.Insights/Insights	azure-monitor-insights	plan		14	86
+Microsoft.Monitor	resource-manager	monitoringservice/resource-manager/Microsoft.Monitor/Accounts	azure-monitor-insights	plan		23	23
+Microsoft.Monitor	resource-manager	monitoringservice/resource-manager/Microsoft.Monitor/Agents	azure-monitor-insights	plan		0	7
+Microsoft.Monitor	resource-manager	monitoringservice/resource-manager/Microsoft.Monitor/PipelineGroups	azure-monitor-insights	plan		7	0
+Microsoft.Monitor	resource-manager	monitoringservice/resource-manager/Microsoft.Monitor/Slis	azure-monitor-insights	plan		0	5
+Microsoft.ManagedIdentity	resource-manager	msi/resource-manager/Microsoft.ManagedIdentity/ManagedIdentity	azure-rbac-identity	plan		12	0
+Microsoft.DBforMySQL	resource-manager	mysql/resource-manager/Microsoft.DBforMySQL/FlexibleServers	azure-sql-relational	plan		64	4
+Microsoft.DBforMySQL	resource-manager	mysql/resource-manager/Microsoft.DBforMySQL/legacy	azure-sql-relational	plan		65	0
+Microsoft.MySQLDiscovery	resource-manager	mysqldiscovery/resource-manager/Microsoft.MySQLDiscovery/MySQLDiscovery	azure-sql-relational	plan	MySQL discovery (migration assessment); confirm	0	17
+napster	resource-manager	napster/resource-manager	azure-native-isv	proposed-new	Azure Native ISV Services	10	0
+Microsoft.NetApp	resource-manager	netapp/resource-manager/Microsoft.NetApp/NetApp	azure-storage-solutions	proposed-new		119	73
+Microsoft.Network	resource-manager	network/resource-manager/Microsoft.Network/Network	azure-networking	plan		838	0
+Microsoft.NetworkCloud	resource-manager	networkcloud/resource-manager/Microsoft.NetworkCloud/NetworkCloud	OUT	out	plan: Operator Nexus excluded (Nexus / network fabric / AOSM)	144	0
+Microsoft.NetworkFunction	resource-manager	networkfunction/resource-manager/Microsoft.NetworkFunction/TrafficCollector	azure-networking	plan	DelegatedNetwork / Traffic Collector / GitHub.Network (hosted-runner VNet injection); confirm	12	0
+Microsoft.NetworkSecurity	resource-manager	networksecurity/resource-manager/Microsoft.NetworkSecurity/agentFabric	azure-networking	plan		0	26
+Microsoft.NetworkSecurity	resource-manager	networksecurity/resource-manager/Microsoft.NetworkSecurity/neuroShield	azure-networking	plan		0	25
+newrelic/NewRelic.Observability	resource-manager	newrelic/resource-manager/NewRelic.Observability/NewRelicObservability	azure-native-isv	proposed-new	Azure Native ISV Services	35	0
+nginx/Nginx.NginxPlus	resource-manager	nginx/resource-manager/Nginx.NginxPlus/NginxPlus	azure-native-isv	proposed-new	Azure Native ISV Services	26	0
+Microsoft.NotificationHubs	resource-manager	notificationhubs/resource-manager/Microsoft.NotificationHubs/NotificationHubs	azure-app-dev-services	proposed-new		35	0
+Microsoft.OpenEnergyPlatform	resource-manager	oep/resource-manager/Microsoft.OpenEnergyPlatform/OpenEnergyPlatform	azure-specialized-services	proposed-new		0	11
+offazurespringboot	resource-manager	offazurespringboot/resource-manager	azure-migrate-transfer	proposed-new		0	24
+onlineexperimentation/OnlineExperimentation	data-plane	onlineexperimentation/data-plane/OnlineExperimentation	azure-app-dev-services	proposed-new	Online Experimentation (preview); confirm	0	5
+Microsoft.OnlineExperimentation	resource-manager	onlineexperimentation/resource-manager/Microsoft.OnlineExperimentation/OnlineExperimentation	azure-app-dev-services	proposed-new	Online Experimentation (preview); confirm	0	13
+Microsoft.OperationalInsights	resource-manager	operationalinsights/resource-manager/Microsoft.OperationalInsights/OperationalInsights	azure-monitor-insights	plan		85	0
+Microsoft.OperationsManagement	resource-manager	operationsmanagement/resource-manager/Microsoft.OperationsManagement/OperationsManagement	azure-monitor-insights	plan	Log Analytics solutions / impact reporting; confirm	0	15
+oracle/Oracle.Database	resource-manager	oracle/resource-manager/Oracle.Database/OracleDatabase	azure-enterprise-workloads	proposed-new		134	0
+orbital	data-plane	orbital/data-plane	azure-specialized-services	proposed-new	Orbital / manufacturing data solutions; confirm	145	0
+Microsoft.Orbital	resource-manager	orbital/resource-manager/Microsoft.Orbital/Orbital	azure-specialized-services	proposed-new	Orbital / manufacturing data solutions; confirm	20	0
+Microsoft.Orbital	resource-manager	orbital/resource-manager/Microsoft.Orbital/aodg	azure-specialized-services	proposed-new	Orbital / manufacturing data solutions; confirm	22	0
+orbitalplanetarycomputer	resource-manager	orbitalplanetarycomputer/resource-manager	azure-specialized-services	proposed-new		6	0
+paloaltonetworks/PaloAltoNetworks.Cloudngfw	resource-manager	paloaltonetworks/resource-manager/PaloAltoNetworks.Cloudngfw/Cloudngfw	azure-native-isv	proposed-new	Azure Native ISV Services	100	7
+Microsoft.Peering	resource-manager	peering/resource-manager/Microsoft.Peering/Peering	azure-networking	plan		45	0
+Microsoft.PlatformValidation	resource-manager	platformvalidation/resource-manager/Microsoft.PlatformValidation/PlatformValidation	OUT	out	no Azure docs set identified in this measurement (core/legacy/partner-only); confirm	0	25
+playwrighttesting	data-plane	playwrighttesting/data-plane	azure-developer-tools	proposed-new		6	0
+playwrighttesting	resource-manager	playwrighttesting/resource-manager	azure-developer-tools	proposed-new		12	0
+Microsoft.PolicyInsights	resource-manager	policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights	azure-governance-cost	plan		27	53
+Microsoft.Portal	resource-manager	portal/resource-manager/Microsoft.Portal/Portal	azure-cli-azd	plan		0	12
+Microsoft.PortalServices	resource-manager	portalservices/resource-manager/Microsoft.PortalServices/copilotSettings	azure-cli-azd	plan		5	0
+Microsoft.PortalServices	resource-manager	portalservices/resource-manager/Microsoft.PortalServices/extensions	azure-cli-azd	plan		2	0
+Microsoft.DBforPostgreSQL	resource-manager	postgresql/resource-manager/Microsoft.DBforPostgreSQL/PostgreSql	azure-sql-relational	plan		74	0
+Microsoft.DBforPostgreSQL	resource-manager	postgresqlhsc/resource-manager/Microsoft.DBforPostgreSQL/PostgresqlHsc	azure-sql-relational	plan		35	0
+Microsoft.PowerBIdedicated	resource-manager	powerbidedicated/resource-manager/Microsoft.PowerBIdedicated/PowerBIDedicated	OUT	out	plan: Fabric / Power Platform excluded	18	0
+Microsoft.PowerBI	resource-manager	powerbiembedded/resource-manager/Microsoft.PowerBI/PowerbiEmbedded	OUT	out	plan: Fabric / Power Platform excluded	12	0
+Microsoft.PowerBI	resource-manager	powerbiprivatelinks/resource-manager/Microsoft.PowerBI/PowerBIPrivateLinks	OUT	out	plan: Fabric / Power Platform excluded	14	0
+Microsoft.PowerPlatform	resource-manager	powerplatform/resource-manager/Microsoft.PowerPlatform/PowerPlatform	OUT	out	plan: Fabric / Power Platform excluded	0	19
+Microsoft.Network	resource-manager	privatedns/resource-manager/Microsoft.Network/PrivateDns	azure-networking	plan		17	1
+Microsoft.ProfessionalService	resource-manager	professionalservice/resource-manager/Microsoft.ProfessionalService/ProfessionalService	OUT	out	Marketplace / commerce APIs - not in plan scope; confirm	13	0
+Microsoft.ProgramEnrollment	resource-manager	programenrollment/resource-manager/Microsoft.ProgramEnrollment/ProgramEnrollment	OUT	out	Marketplace / commerce APIs - not in plan scope; confirm	0	7
+programmableconnectivity	data-plane	programmableconnectivity/data-plane	OUT	out	operator (telecom) APIs - confirm	0	6
+programmableconnectivity	resource-manager	programmableconnectivity/resource-manager	OUT	out	operator (telecom) APIs - confirm	0	15
+Microsoft.ProviderHub	resource-manager	providerhub/resource-manager/Microsoft.ProviderHub/ProviderHub	OUT	out	no Azure docs set identified in this measurement (core/legacy/partner-only); confirm	77	0
+purestorage/PureStorage.Block	resource-manager	purestorage/resource-manager/PureStorage.Block/PureStorageBlock	azure-native-isv	proposed-new	Azure Native ISV Services	65	0
+purview/account	data-plane	purview/data-plane/account	OUT	out	plan: Purview excluded	0	26
+purview/catalog	data-plane	purview/data-plane/catalog	OUT	out	plan: Purview excluded	0	109
+purview/datamap	data-plane	purview/data-plane/datamap	OUT	out	plan: Purview excluded	96	1
+purview/devopspolicies	data-plane	purview/data-plane/devopspolicies	OUT	out	plan: Purview excluded	0	7
+purview/metadatapolicies	data-plane	purview/data-plane/metadatapolicies	OUT	out	plan: Purview excluded	0	4
+purview/pds	data-plane	purview/data-plane/pds	OUT	out	plan: Purview excluded	3	0
+purview/scanning	data-plane	purview/data-plane/scanning	OUT	out	plan: Purview excluded	58	0
+purview/selfservicepolicies	data-plane	purview/data-plane/selfservicepolicies	OUT	out	plan: Purview excluded	0	3
+purview/share	data-plane	purview/data-plane/share	OUT	out	plan: Purview excluded	0	31
+purview/workflow	data-plane	purview/data-plane/workflow	OUT	out	plan: Purview excluded	0	14
+Microsoft.Purview	resource-manager	purview/resource-manager/Microsoft.Purview/Purview	OUT	out	plan: Purview excluded	26	2
+purviewdatagovernace	data-plane	purviewdatagovernace/data-plane	OUT	out	plan: Purview excluded	0	60
+purviewdatagovernance	data-plane	purviewdatagovernance/data-plane	OUT	out	plan: Purview excluded	0	69
+purviewdatagovernance/DataAccess	data-plane	purviewdatagovernance/data-plane/DataAccess	OUT	out	plan: Purview excluded	0	33
+purviewdatagovernance/DataEstateHealth	data-plane	purviewdatagovernance/data-plane/DataEstateHealth	OUT	out	plan: Purview excluded	0	20
+Microsoft.Purview	resource-manager	purviewpolicy/resource-manager/Microsoft.Purview/PurviewPolicy	OUT	out	plan: Purview excluded	0	2
+quantum/Quantum	data-plane	quantum/data-plane/Quantum	azure-specialized-services	proposed-new		0	18
+Microsoft.Quantum	resource-manager	quantum/resource-manager/Microsoft.Quantum/Quantum	azure-specialized-services	proposed-new		0	12
+Microsoft.Quota	resource-manager	quota/resource-manager/Microsoft.Quota/Quota	azure-governance-cost	plan		33	10
+Microsoft.RecommendationsService	resource-manager	recommendationsservice/resource-manager/Microsoft.RecommendationsService/RecommendationsService	OUT	out	no Azure docs set identified in this measurement (core/legacy/partner-only); confirm	20	0
+Microsoft.RecoveryServices	resource-manager	recoveryservices/resource-manager/Microsoft.RecoveryServices/RecoveryServices	azure-backup-recovery	proposed-new		24	0
+Microsoft.RecoveryServices	resource-manager	recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup	azure-backup-recovery	proposed-new		85	0
+Microsoft.DataReplication	resource-manager	recoveryservicesdatareplication/resource-manager/Microsoft.DataReplication/DataReplication	azure-backup-recovery	proposed-new		50	0
+Microsoft.RecoveryServices	resource-manager	recoveryservicessiterecovery/resource-manager/Microsoft.RecoveryServices/SiteRecovery	azure-backup-recovery	proposed-new		154	0
+Microsoft.RedHatOpenShift	resource-manager	redhatopenshift/resource-manager/Microsoft.RedHatOpenShift/OpenShiftClusters	azure-aks	plan		13	0
+Microsoft.RedHatOpenShift	resource-manager	redhatopenshift/resource-manager/Microsoft.RedHatOpenShift/hcpopenshiftclusters	azure-aks	plan		23	0
+Microsoft.Cache	resource-manager	redis/resource-manager/Microsoft.Cache/Redis	OUT	out	retiring: Azure Cache for Redis (Microsoft.Cache/Redis; retirement timeline announced) -> index only; Managed Redis is redisenterprise	41	0
+Microsoft.Cache	resource-manager	redisenterprise/resource-manager/Microsoft.Cache/RedisEnterprise	azure-redis	proposed-new		38	0
+Microsoft.Relationships	resource-manager	relationships/resource-manager/Microsoft.Relationships/Relationships	azure-governance-cost	plan	support tickets / self-help diagnostics / billing; confirm	15	0
+Microsoft.Relay	resource-manager	relay/resource-manager/Microsoft.Relay/Relay	azure-service-bus-events	plan		42	9
+Microsoft.Capacity	resource-manager	reservations/resource-manager/Microsoft.Capacity/Reservations	azure-governance-cost	plan		28	0
+Microsoft.ResourceConnector	resource-manager	resourceconnector/resource-manager/Microsoft.ResourceConnector/ResourceConnector	OUT	out	plan: Arc excluded	11	0
+Microsoft.ResourceGraph	resource-manager	resourcegraph/resource-manager/Microsoft.ResourceGraph/ResourceGraph	azure-governance-cost	plan		8	25
+Microsoft.ResourceHealth	resource-manager	resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth	azure-monitor-insights	plan		26	0
+Microsoft.Migrate	resource-manager	resourcemover/resource-manager/Microsoft.Migrate/ResourceMover	azure-migrate-transfer	proposed-new		19	0
+Microsoft.Authorization	resource-manager	resources/resource-manager/Microsoft.Authorization/locks	azure-bicep-arm	plan	ARM core (Microsoft.Resources etc.)	17	0
+Microsoft.Authorization	resource-manager	resources/resource-manager/Microsoft.Authorization/policy	azure-governance-cost	plan	Azure Policy REST lives in resources/ spec dir	59	0
+Microsoft.Authorization	resource-manager	resources/resource-manager/Microsoft.Authorization/privatelinks	azure-bicep-arm	plan	ARM core (Microsoft.Resources etc.)	9	0
+Microsoft.Features	resource-manager	resources/resource-manager/Microsoft.Features/features	azure-bicep-arm	plan	ARM core (Microsoft.Resources etc.)	11	0
+Microsoft.Resources	resource-manager	resources/resource-manager/Microsoft.Resources/bicep	azure-bicep-arm	plan	ARM core (Microsoft.Resources etc.)	1	0
+Microsoft.Resources	resource-manager	resources/resource-manager/Microsoft.Resources/changes	azure-bicep-arm	plan	ARM core (Microsoft.Resources etc.)	2	0
+Microsoft.Resources	resource-manager	resources/resource-manager/Microsoft.Resources/databoundaries	azure-bicep-arm	plan	ARM core (Microsoft.Resources etc.)	4	0
+Microsoft.Resources	resource-manager	resources/resource-manager/Microsoft.Resources/deploymentScripts	azure-bicep-arm	plan	ARM core (Microsoft.Resources etc.)	8	0
+Microsoft.Resources	resource-manager	resources/resource-manager/Microsoft.Resources/deploymentStacks	azure-bicep-arm	plan	ARM core (Microsoft.Resources etc.)	33	0
+Microsoft.Resources	resource-manager	resources/resource-manager/Microsoft.Resources/deployments	azure-bicep-arm	plan	ARM core (Microsoft.Resources etc.)	55	0
+Microsoft.Resources	resource-manager	resources/resource-manager/Microsoft.Resources/links	azure-bicep-arm	plan	ARM core (Microsoft.Resources etc.)	6	0
+Microsoft.Resources	resource-manager	resources/resource-manager/Microsoft.Resources/resourceValidator	azure-bicep-arm	plan	ARM core (Microsoft.Resources etc.)	1	0
+Microsoft.Resources	resource-manager	resources/resource-manager/Microsoft.Resources/resources	azure-bicep-arm	plan	ARM core (Microsoft.Resources etc.)	40	2
+Microsoft.Resources	resource-manager	resources/resource-manager/Microsoft.Resources/snapshots	azure-bicep-arm	plan	ARM core (Microsoft.Resources etc.)	0	2
+Microsoft.Resources	resource-manager	resources/resource-manager/Microsoft.Resources/subscriptions	azure-bicep-arm	plan	ARM core (Microsoft.Resources etc.)	7	0
+Microsoft.Resources	resource-manager	resources/resource-manager/Microsoft.Resources/templateSpecs	azure-bicep-arm	plan	ARM core (Microsoft.Resources etc.)	15	0
+Microsoft.Solutions	resource-manager	resources/resource-manager/Microsoft.Solutions/managedapplications	azure-bicep-arm	plan	ARM core (Microsoft.Resources etc.)	25	0
+riskiq/Easm	data-plane	riskiq/data-plane/Easm	azure-key-vault-security	plan		0	42
+Microsoft.Easm	resource-manager	riskiq/resource-manager/Microsoft.Easm/Easm	azure-key-vault-security	plan		0	13
+Microsoft.SaaS	resource-manager	saas/resource-manager/Microsoft.SaaS/Saas	OUT	out	Marketplace / commerce APIs - not in plan scope; confirm	20	0
+Microsoft.Scheduler	resource-manager	scheduler/resource-manager/Microsoft.Scheduler/Scheduler	OUT	out	retired: Azure Scheduler (spec only; no docs set found in this measurement)	15	0
+schemaregistry/SchemaRegistry	data-plane	schemaregistry/data-plane/SchemaRegistry	azure-service-bus-events	plan		6	0
+Microsoft.Scom	resource-manager	scom/resource-manager/Microsoft.Scom/Scom	OUT	out	plan: Arc excluded	0	21
+Microsoft.ScVmm	resource-manager	scvmm/resource-manager/Microsoft.ScVmm/ScVmm	OUT	out	plan: Arc excluded	52	0
+search/Search	data-plane	search/data-plane/Search	azure-ai-search-services	plan		65	8
+Microsoft.Search	resource-manager	search/resource-manager/Microsoft.Search/Search	azure-ai-search-services	plan		28	0
+Microsoft.Security	resource-manager	security/resource-manager/Microsoft.Security/Security	azure-key-vault-security	plan		6	274
+Microsoft.SecurityAndCompliance	resource-manager	securityandcompliance/resource-manager/Microsoft.SecurityAndCompliance/SecurityAndCompliance	OUT	out	plan: Microsoft 365 / Dynamics excluded	74	0
+securityinsights/ThreatIntelligence	data-plane	securityinsights/data-plane/ThreatIntelligence	OUT	out	plan: Sentinel excluded	0	1
+Microsoft.SecurityInsights	resource-manager	securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights	OUT	out	plan: Sentinel excluded	95	78
+Microsoft.SerialConsole	resource-manager	serialconsole/resource-manager/Microsoft.SerialConsole/SerialConsole	azure-virtual-machines	plan		9	0
+Microsoft.OperationalInsights	resource-manager	service-map/resource-manager/Microsoft.OperationalInsights/ServiceMap	azure-monitor-insights	plan		0	25
+servicebus/ServiceBus	data-plane	servicebus/data-plane/ServiceBus	azure-service-bus-events	plan		13	0
+Microsoft.ServiceBus	resource-manager	servicebus/resource-manager/Microsoft.ServiceBus/ServiceBus	azure-service-bus-events	plan		70	0
+servicefabric/ServiceFabric	data-plane	servicefabric/data-plane/ServiceFabric	azure-service-fabric	proposed-new		246	0
+Microsoft.ServiceFabric	resource-manager	servicefabric/resource-manager/Microsoft.ServiceFabric/ServiceFabric	azure-service-fabric	proposed-new		30	2
+Microsoft.ServiceFabric	resource-manager	servicefabricmanagedclusters/resource-manager/Microsoft.ServiceFabric/ServiceFabricManagedClusters	azure-service-fabric	proposed-new		57	9
+Microsoft.ServiceFabricMesh	resource-manager	servicefabricmesh/resource-manager/Microsoft.ServiceFabricMesh/ServiceFabricMesh	OUT	out	retired (Service Fabric Mesh preview / Dev Spaces)	0	36
+Microsoft.ServiceLinker	resource-manager	servicelinker/resource-manager/Microsoft.ServiceLinker/ServiceLinker	azure-app-dev-services	proposed-new		28	0
+Microsoft.ServiceNetworking	resource-manager	servicenetworking/resource-manager/Microsoft.ServiceNetworking/ServiceNetworking	azure-networking	plan		28	0
+Microsoft.SignalRService	resource-manager	signalr/resource-manager/Microsoft.SignalRService/SignalRService	azure-service-bus-events	plan		40	0
+Microsoft.SoftwarePlan	resource-manager	softwareplan/resource-manager/Microsoft.SoftwarePlan/SoftwarePlan	OUT	out	Marketplace / commerce APIs - not in plan scope; confirm	8	0
+Microsoft.Solutions	resource-manager	solutions/resource-manager/Microsoft.Solutions/Solutions	azure-bicep-arm	plan	ARM core (Microsoft.Resources etc.)	31	1
+Microsoft.Sovereign	resource-manager	sovereign/resource-manager/Microsoft.Sovereign/Sovereign	azure-architecture	plan	Microsoft.Sovereign; confirm	0	16
+Microsoft.AzureSphere	resource-manager	sphere/resource-manager/Microsoft.AzureSphere/AzureSphere	OUT	out	plan: IoT excluded	45	0
+splitio	resource-manager	splitio/resource-manager	azure-native-isv	proposed-new	Azure Native ISV Services	0	8
+Microsoft.Sql	resource-manager	sql/resource-manager/Microsoft.Sql/Legacy	azure-sql-relational	plan		107	0
+Microsoft.Sql	resource-manager	sql/resource-manager/Microsoft.Sql/SQL	azure-sql-relational	plan		545	8
+Microsoft.SqlVirtualMachine	resource-manager	sqlvirtualmachine/resource-manager/Microsoft.SqlVirtualMachine/SqlVirtualMachine	azure-sql-relational	plan		22	0
+Microsoft.StandbyPool	resource-manager	standbypool/resource-manager/Microsoft.StandbyPool/StandbyPool	azure-virtual-machines	plan		19	0
+storage/BlobStorage	data-plane	storage/data-plane/BlobStorage	azure-storage-account	plan		71	0
+storage/DataLakeStorage	data-plane	storage/data-plane/DataLakeStorage	azure-storage-account	plan		19	0
+storage/FileStorage	data-plane	storage/data-plane/FileStorage	azure-storage-account	plan		53	0
+storage/QueueStorage	data-plane	storage/data-plane/QueueStorage	azure-storage-account	plan		17	0
+Microsoft.Storage	resource-manager	storage/resource-manager/Microsoft.Storage/Storage	azure-storage-account	plan		139	0
+Microsoft.StorageActions	resource-manager	storageactions/resource-manager/Microsoft.StorageActions/StorageActions	azure-storage-account	plan		11	0
+Microsoft.StorageCache	resource-manager	storagecache/resource-manager/Microsoft.StorageCache/StorageCache	azure-storage-solutions	proposed-new	Microsoft.StorageCache = Managed Lustre (amlFilesystems) + HPC Cache (retired): drop HPC Cache caches operations; confirm	65	0
+Microsoft.StorageDiscovery	resource-manager	storagediscovery/resource-manager/Microsoft.StorageDiscovery/StorageDiscovery	azure-storage-account	plan		12	0
+Microsoft.ImportExport	resource-manager	storageimportexport/resource-manager/Microsoft.ImportExport/StorageImportExport	azure-migrate-transfer	proposed-new		10	0
+Microsoft.StorageMover	resource-manager	storagemover/resource-manager/Microsoft.StorageMover/StorageMover	azure-migrate-transfer	proposed-new		36	0
+Microsoft.StoragePool	resource-manager	storagepool/resource-manager/Microsoft.StoragePool/StoragePool	azure-storage-solutions	proposed-new		18	0
+Microsoft.StorageSync	resource-manager	storagesync/resource-manager/Microsoft.StorageSync/StorageSync	azure-storage-account	plan		46	0
+Microsoft.StreamAnalytics	resource-manager	streamanalytics/resource-manager/Microsoft.StreamAnalytics/StreamAnalytics	azure-analytics	plan		44	6
+Microsoft.Subscription	resource-manager	subscription/resource-manager/Microsoft.Subscription/Subscription	azure-governance-cost	plan		15	6
+Microsoft.Support	resource-manager	support/resource-manager/Microsoft.Support/Support	azure-governance-cost	plan	support tickets / self-help diagnostics / billing; confirm	39	5
+synapse/Synapse	data-plane	synapse/data-plane/Synapse	azure-analytics	plan		23	107
+Microsoft.Synapse	resource-manager	synapse/resource-manager/Microsoft.Synapse/Synapse	azure-analytics	plan		176	0
+Microsoft.Syntex	resource-manager	syntex/resource-manager/Microsoft.Syntex/Syntex	OUT	out	plan: Microsoft 365 / Dynamics excluded	0	7
+Microsoft.AzureTerraform	resource-manager	terraform/resource-manager/Microsoft.AzureTerraform/AzureTerraform	azure-terraform	plan	Microsoft.AzureTerraform (export to Terraform)	0	2
+Microsoft.TestBase	resource-manager	testbase/resource-manager/Microsoft.TestBase/TestBase	OUT	out	plan: Microsoft 365 / Dynamics excluded	0	93
+timeseriesinsights	data-plane	timeseriesinsights/data-plane	OUT	out	plan: IoT excluded	13	0
+timeseriesinsights	resource-manager	timeseriesinsights/resource-manager	OUT	out	plan: IoT excluded	22	5
+Microsoft.Network	resource-manager	trafficmanager/resource-manager/Microsoft.Network/TrafficManager	azure-networking	plan		17	0
+translation/DocumentTranslation	data-plane	translation/data-plane/DocumentTranslation	azure-ai-search-services	plan		8	0
+translation/TextTranslation	data-plane	translation/data-plane/TextTranslation	azure-ai-search-services	plan		3	0
+Microsoft.VerifiedId	resource-manager	verifiedid/resource-manager/Microsoft.VerifiedId/VerifiedId	OUT	out	plan: Entra tenant management excluded	0	7
+Microsoft.VideoIndexer	resource-manager	vi/resource-manager/Microsoft.VideoIndexer/VideoIndexer	azure-ai-search-services	plan		18	0
+Microsoft.AVS	resource-manager	vmware/resource-manager/Microsoft.AVS/AVS	OUT	out	plan: AVS excluded	125	0
+Microsoft.VMwareCloudSimple	resource-manager	vmwarecloudsimple/resource-manager/Microsoft.VMwareCloudSimple/VmwareCloudSimple	OUT	out	plan: AVS excluded	34	0
+Microsoft.Web	resource-manager	web/resource-manager/Microsoft.Web/AppService	azure-app-service-swa	plan	Microsoft.Web (App Service / Functions / SWA control plane)	731	0
+webpubsub/WebPubSub	data-plane	webpubsub/data-plane/WebPubSub	azure-service-bus-events	plan		25	0
+webpubsub/WebPubSubChat	data-plane	webpubsub/data-plane/WebPubSubChat	azure-service-bus-events	plan		0	25
+Microsoft.SignalRService	resource-manager	webpubsub/resource-manager/Microsoft.SignalRService/SignalRService	azure-service-bus-events	plan		44	4
+widget/WidgetAnalytics	data-plane	widget/data-plane/WidgetAnalytics	OUT	out	sample / test spec, not a service	5	0
+Microsoft.Widget	resource-manager	widget/resource-manager/Microsoft.Widget/Widget	OUT	out	sample / test spec, not a service	7	0
+Microsoft.WindowsESU	resource-manager	windowsesu/resource-manager/Microsoft.WindowsESU/WindowsESU	OUT	out	IT-pro (Windows ESU / Connected Cache), consistent with windows-* IT-pro exclusion; confirm	0	7
+Microsoft.WindowsIoT	resource-manager	windowsiot/resource-manager/Microsoft.WindowsIoT/WindowsIotServices	OUT	out	plan: IoT excluded	8	0
+Microsoft.WorkloadMonitor	resource-manager	workloadmonitor/resource-manager/Microsoft.WorkloadMonitor/WorkloadMonitor	azure-monitor-insights	plan		0	5
+Microsoft.Workloads	resource-manager	workloads/resource-manager/Microsoft.Workloads/SAPDiscoverySites	azure-enterprise-workloads	proposed-new		0	18
+Microsoft.Workloads	resource-manager	workloads/resource-manager/Microsoft.Workloads/SAPVirtualInstance	azure-enterprise-workloads	proposed-new		34	0
+Microsoft.Workloads	resource-manager	workloads/resource-manager/Microsoft.Workloads/Workloads	azure-enterprise-workloads	proposed-new		49	0
+Microsoft.Workloads	resource-manager	workloads/resource-manager/Microsoft.Workloads/connectors	azure-enterprise-workloads	proposed-new		0	12
+Microsoft.Workloads	resource-manager	workloads/resource-manager/Microsoft.Workloads/monitors	azure-enterprise-workloads	proposed-new		0	22
+Microsoft.DynamicsTelemetry	resource-manager	dynamicstelemetry/resource-manager/Microsoft.DynamicsTelemetry/DynamicsTelemetry	OUT	out	plan: Microsoft 365 / Dynamics excluded	0	1
+Microsoft.FileShares	resource-manager	fileshares/resource-manager/Microsoft.FileShares/FileShares	azure-storage-account	plan		24	0
+inferenceservice/InferenceService	data-plane	inferenceservice/data-plane/InferenceService	azure-foundry-models	plan	Microsoft.CognitiveServices / ai data-plane (Foundry + Foundry Tools); split per sub-spec with azure-ai-search-services	1	1
+maps/Common	data-plane	maps/data-plane/Common	azure-app-dev-services	proposed-new		0	0
+Microsoft.Marketplace	resource-manager	marketplacecatalog/resource-manager/Microsoft.Marketplace/Solutions	OUT	out	Marketplace / commerce APIs - not in plan scope; confirm	0	5
