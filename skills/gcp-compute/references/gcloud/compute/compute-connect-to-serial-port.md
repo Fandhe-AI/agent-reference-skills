@@ -177,6 +177,7 @@ SYNOPSIS
 
 | Command | Argument | Help section | Description |
 | --- | --- | --- | --- |
+| `gcloud compute connect-to-serial-port` | `[USER@]INSTANCE` | POSITIONAL ARGUMENTS | Specifies the user/instance for the serial port connection. USER specifies the username to authenticate as. If omitted, the current OS user is selected. |
 | `gcloud compute connect-to-serial-port` | `--dry-run` | FLAGS | If provided, the ssh command is printed to standard out rather than being executed. |
 | `gcloud compute connect-to-serial-port` | `--extra-args=KEY=VALUE,[KEY=VALUE,...]` | FLAGS | Optional arguments can be passed to the serial port connection by passing key-value pairs to this flag, such as max-connections=N or replay-lines=N. |
 | `gcloud compute connect-to-serial-port` | `--force-key-file-overwrite` | FLAGS | If enabled, the gcloud command-line tool will regenerate and overwrite the files associated with a broken SSH key without asking for confirmation in both interactive and non-interactive environments. |

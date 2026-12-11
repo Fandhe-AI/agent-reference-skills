@@ -181,6 +181,8 @@ SYNOPSIS
 
 | Command | Argument | Help section | Description |
 | --- | --- | --- | --- |
+| `gcloud compute copy-files` | `[[USER@]INSTANCE:]SRC [[[USER@]INSTANCE:]SRC ...]` | POSITIONAL ARGUMENTS | Specifies the files to copy. |
+| `gcloud compute copy-files` | `[[USER@]INSTANCE:]DEST` | POSITIONAL ARGUMENTS | Specifies a destination for the source files. |
 | `gcloud compute copy-files` | `--dry-run` | FLAGS | Print the equivalent scp/ssh command that would be run to stdout, instead of executing it. |
 | `gcloud compute copy-files` | `--force-key-file-overwrite` | FLAGS | If enabled, the gcloud command-line tool will regenerate and overwrite the files associated with a broken SSH key without asking for confirmation in both interactive and non-interactive environments. |
 | `gcloud compute copy-files` | `--plain` | FLAGS | Suppress the automatic addition of ssh(1)/scp(1) flags. |

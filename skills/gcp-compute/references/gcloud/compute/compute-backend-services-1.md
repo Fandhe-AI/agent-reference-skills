@@ -485,10 +485,11 @@ NOTES
         $ gcloud beta compute backend-services add-backend
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; for each required choice it uses the first alternative (``); check the target first with the `describe` command of the same group where it exists (see Notes).
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; for each required choice it uses the first alternative (`--instance-group=INSTANCE_GROUP`); check the target first with the `describe` command of the same group where it exists (see Notes).
 
 ```bash
-gcloud compute backend-services add-backend BACKEND_SERVICE_NAME_ID
+gcloud compute backend-services add-backend BACKEND_SERVICE_NAME_ID \
+    --instance-group=INSTANCE_GROUP
 ```
 
 ### gcloud compute backend-services add-iam-policy-binding

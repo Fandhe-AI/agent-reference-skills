@@ -422,10 +422,11 @@ NOTES
         $ gcloud beta compute backend-services update-backend
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; for each required choice it uses the first alternative (``); check the target first with the `describe` command of the same group where it exists (see Notes).
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; for each required choice it uses the first alternative (`--instance-group=INSTANCE_GROUP`); check the target first with the `describe` command of the same group where it exists (see Notes).
 
 ```bash
-gcloud compute backend-services update-backend BACKEND_SERVICE_NAME_ID
+gcloud compute backend-services update-backend BACKEND_SERVICE_NAME_ID \
+    --instance-group=INSTANCE_GROUP
 ```
 
 ### gcloud beta compute backend-services add-backend
@@ -457,13 +458,6 @@ SYNOPSIS
           | --max-in-flight-requests=MAX_IN_FLIGHT_REQUESTS
           | --max-in-flight-requests-per-endpoint=MAX_IN_FLIGHT_REQUESTS_PER_ENDPOINT | --max-in-flight-requests-per-instance=MAX_IN_FLIGHT_REQUESTS_PER_INSTANCE | --max-rate=MAX_RATE | --max-rate-per-endpoint=MAX_RATE_PER_ENDPOINT | --max-rate-per-instance=MAX_RATE_PER_INSTANCE]
         [GCLOUD_WIDE_FLAG ...]
-```
-
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; for each required choice it uses the first alternative (`--service=SERVICE`); check the target first with the `describe` command of the same group where it exists (see Notes).
-
-```bash
-gcloud beta compute backend-services add-backend BACKEND_SERVICE_NAME_ID \
-    --service=SERVICE
 ```
 
 ### gcloud beta compute backend-services add-iam-policy-binding
@@ -503,14 +497,6 @@ SYNOPSIS
     gcloud beta compute backend-services add-signed-url-key
         BACKEND_SERVICE_NAME --key-file=LOCAL_FILE_PATH --key-name=KEY_NAME
         [GCLOUD_WIDE_FLAG ...]
-```
-
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
-
-```bash
-gcloud beta compute backend-services add-signed-url-key BACKEND_SERVICE_NAME_ID \
-    --key-file=LOCAL_FILE_PATH \
-    --key-name=KEY_NAME
 ```
 
 ### gcloud beta compute backend-services create
@@ -593,12 +579,6 @@ SYNOPSIS
           ...]] [GCLOUD_WIDE_FLAG ...]
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
-
-```bash
-gcloud beta compute backend-services create BACKEND_SERVICE_NAME_ID
-```
-
 ### gcloud beta compute backend-services delete
 
 ```text
@@ -611,12 +591,6 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
-
-```bash
-gcloud beta compute backend-services delete BACKEND_SERVICE_NAME_ID
-```
-
 ### gcloud beta compute backend-services delete-signed-url-key
 
 ```text
@@ -627,13 +601,6 @@ NAME
 SYNOPSIS
     gcloud beta compute backend-services delete-signed-url-key
         BACKEND_SERVICE_NAME --key-name=KEY_NAME [GCLOUD_WIDE_FLAG ...]
-```
-
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
-
-```bash
-gcloud beta compute backend-services delete-signed-url-key BACKEND_SERVICE_NAME_ID \
-    --key-name=KEY_NAME
 ```
 
 ### gcloud beta compute backend-services describe
@@ -657,12 +624,6 @@ NAME
 SYNOPSIS
     gcloud beta compute backend-services edit BACKEND_SERVICE_NAME
         [--global | --region=REGION] [GCLOUD_WIDE_FLAG ...]
-```
-
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
-
-```bash
-gcloud beta compute backend-services edit BACKEND_SERVICE_NAME_ID
 ```
 
 ### gcloud beta compute backend-services export
@@ -728,12 +689,6 @@ SYNOPSIS
         [--global | --region=REGION] [--filter=EXPRESSION] [--limit=LIMIT]
         [--page-size=PAGE_SIZE] [--sort-by=[FIELD,...]] [--uri]
         [GCLOUD_WIDE_FLAG ...]
-```
-
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders.
-
-```bash
-gcloud beta compute backend-services get-health BACKEND_SERVICE_NAME_ID
 ```
 
 ### gcloud beta compute backend-services get-iam-policy
@@ -806,13 +761,6 @@ SYNOPSIS
           | --network-endpoint-group-region=NETWORK_ENDPOINT_GROUP_REGION
           | --network-endpoint-group-zone=NETWORK_ENDPOINT_GROUP_ZONE])
         [--global | --region=REGION] [GCLOUD_WIDE_FLAG ...]
-```
-
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; for each required choice it uses the first alternative (`--service=SERVICE`); check the target first with the `describe` command of the same group where it exists (see Notes).
-
-```bash
-gcloud beta compute backend-services remove-backend BACKEND_SERVICE_NAME_ID \
-    --service=SERVICE
 ```
 
 ### gcloud beta compute backend-services remove-iam-policy-binding
@@ -952,13 +900,6 @@ SYNOPSIS
           | --no-service-lb-policy]
         [--tls-settings=[authenticationConfig=AUTHENTICATIONCONFIG],[sni=SNI]
           | --no-tls-settings] [GCLOUD_WIDE_FLAG ...]
-```
-
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; it also passes `--affinity-cookie-name=AFFINITY_COOKIE_NAME`, the first update flag in the SYNOPSIS that takes a single value, as the field to change; check the target first with the `describe` command of the same group where it exists (see Notes).
-
-```bash
-gcloud beta compute backend-services update BACKEND_SERVICE_NAME_ID \
-    --affinity-cookie-name=AFFINITY_COOKIE_NAME
 ```
 
 ### gcloud beta compute backend-services update-backend
@@ -1536,7 +1477,7 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Adapted from the official docs: the help of `gcloud beta compute backend-services add-backend` / `gcloud beta compute backend-services add-signed-url-key` / `gcloud beta compute backend-services create` / `gcloud beta compute backend-services delete` / `gcloud beta compute backend-services delete-signed-url-key` / `gcloud beta compute backend-services edit` / `gcloud beta compute backend-services get-health` / `gcloud beta compute backend-services remove-backend` / `gcloud beta compute backend-services update` / `gcloud compute backend-services update-backend` have no EXAMPLES in any release track on this page; this page adds a minimal example after each help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values); optional arguments are left out. Before running `gcloud beta compute backend-services add-backend` / `gcloud beta compute backend-services add-signed-url-key` / `gcloud beta compute backend-services create` / `gcloud beta compute backend-services delete` / `gcloud beta compute backend-services delete-signed-url-key` / `gcloud beta compute backend-services edit` / `gcloud beta compute backend-services remove-backend` / `gcloud beta compute backend-services update` / `gcloud compute backend-services update-backend`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change. The minimal example of `gcloud beta compute backend-services update` also passes `--affinity-cookie-name=AFFINITY_COOKIE_NAME`, the first update flag in the SYNOPSIS that takes a single value, as the field to change; use the update flags on this page for other fields.
+- Adapted from the official docs: the help of `gcloud compute backend-services update-backend` have no EXAMPLES in any release track on this page; this page adds a minimal example after each help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values); optional arguments are left out. Before running `gcloud compute backend-services update-backend`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01).
 - Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
 - Deprecated alpha / beta commands (the 593.0.0 help marks them `(DEPRECATED)` at the start of the DESCRIPTION, which this page leaves out for alpha and beta commands; quoted verbatim): `gcloud alpha compute backend-services set-security-policy`: "This command is deprecated and will not be promoted to beta. Please use "gcloud beta backend-services update" instead.". Do not start new work with them; use the command that the quote names, where it names one.
