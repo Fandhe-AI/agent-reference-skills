@@ -20,11 +20,12 @@ const config: StorybookConfig = {
 export default config;
 ```
 
-Native Svelte stories via the community Svelte CSF addon:
+Native Svelte stories via the built-in Svelte CSF (Storybook 11 ships it with the Svelte frameworks; `defineMeta` is imported from the framework package, not `@storybook/addon-svelte-csf`):
 
 ```svelte
-<script>
-  import { defineMeta } from '@storybook/addon-svelte-csf';
+<script module>
+  // Replace your-framework with svelte-vite or sveltekit
+  import { defineMeta } from '@storybook/your-framework';
 
   import MyComponent from './MyComponent.svelte';
 
@@ -45,21 +46,15 @@ Native Svelte stories via the community Svelte CSF addon:
 | Name | Type | Description |
 |------|------|-------------|
 | `builder` | `Record<string, any>` | Options for the framework's builder (Vite builder docs). |
-| `docgen` | `boolean` (default `true`) | Enable or disable automatic documentation generation for component properties. |
-
-Svelte CSF addon option:
-
-| Name | Description |
-|------|-------------|
-| `legacyTemplate` | Enables the `Template` component for backward compatibility (can add performance overhead). |
+| `docgen` | `boolean` (default `true`) | Turns builder docgen on or off. Builder docgen is used only when `features.docgenServer` is off (server-side docgen is on by default); it is deprecated and will be removed in Storybook 12. Turning docgen off completely needs both `docgenServer: false` and `docgen: false`. |
 
 ## Notes
 
-- Requirements: Svelte ≥ 5, Vite ≥ 5.
-- The Svelte CSF addon (`@storybook/addon-svelte-csf`) is community maintained and lacks some features of the official Svelte framework support. It is preinstalled when initializing with this framework; when migrating, install it (e.g. via the CLI `add` command) and register it in `.storybook/main.js|ts`.
-- Svelte CSF addon v5 changes: `Meta` / `meta` export replaced by `defineMeta` (returns `Story`); the `Template` component replaced by `Story` children; slots replaced by `template` snippets; `autodocs` replaced by `tags`.
-- Disabling `docgen` improves build performance but argTypes are no longer inferred, so Controls and docs need manually defined `argTypes`.
-- Source: https://storybook.js.org/docs/get-started/frameworks/svelte-vite (Storybook v10.6.2 docs)
+- Requirements: Svelte ≥ 5, Vite ≥ 6.3.
+- Svelte CSF is built in to the Svelte frameworks in Storybook 11; the community `@storybook/addon-svelte-csf` addon (and its `legacyTemplate` option and the "Upgrade to Svelte CSF addon v5" guide) is no longer documented. Migrate with the `addon-svelte-csf-to-core` automigration. Svelte CSF supports only stories defined with `defineMeta` (Svelte CSF 3) or `preview.meta` (Svelte CSF 4); `<Meta>`, `<Template>`, `let:args`, and the `id` / `autodocs` / `source` props on `<Story>` must be migrated by hand (use `tags` instead of `autodocs`). A stories file needing a preprocessor outside `<style>` (e.g. TypeScript enums) must move that code to a separate module.
+- Component documentation (Storybook 11): server-side docgen reads Svelte props with `svelte2tsx` and `typescript` 5.9 or 6 (JSDoc in JavaScript projects); it also improves skill output. Projects on TypeScript 7 get no docgen (both docgen paths need TypeScript 5.9 or 6). Builder docgen needs `features.docgenServer: false` and is deprecated.
+- Disabling docgen completely (both `docgenServer` and `docgen`) improves build performance but argTypes are no longer inferred, so Controls and docs need manually defined `argTypes`.
+- Source: https://storybook.js.org/docs/get-started/frameworks/svelte-vite (Storybook v11.0.3 docs)
 
 ## Related
 

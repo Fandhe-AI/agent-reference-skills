@@ -3,8 +3,8 @@
 | Name | Description | Path |
 |------|-------------|------|
 | Addon knowledge base | Quick reference for common addon enhancements… | [addon-knowledge-base.md](./addon-knowledge-base.md) |
-| Addon migration guide | Migrating addons from Storybook 9.x to 10.0… | [addon-migration-guide.md](./addon-migration-guide.md) |
-| Types of addons | Each addon is either UI-based (panels, toolbars, tabs) or a preset… | [addon-types.md](./addon-types.md) |
+| Addon migration guide | Migrating addons from Storybook 10.x to 11.0… | [addon-migration-guide.md](./addon-migration-guide.md) |
+| Types of addons | Each addon is either UI-based (panels, toolbars) or a preset… | [addon-types.md](./addon-types.md) |
 | Addon API | Programmatic API for building addons… | [addons-api.md](./addons-api.md) |
 | Configure addons | Presets, parameters, and channels for addon configuration… | [configure-addons.md](./configure-addons.md) |
 | Install addons | Add addons via `storybook add` CLI or manual installation… | [install-addons.md](./install-addons.md) |

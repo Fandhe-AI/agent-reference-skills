@@ -17,7 +17,7 @@ addons.register(ADDON_ID, () => {
   addons.add(TOOL_ID, {
     type: types.TOOL,
     title: 'My addon',
-    match: ({ tabId, viewMode }) => !tabId && viewMode === 'story',
+    match: ({ viewMode }) => viewMode === 'story',
     render: Tool,
   });
 });
@@ -121,31 +121,29 @@ Integration catalog metadata:
 }
 ```
 
-`match` examples for conditional rendering (view mode and tab):
+`match` examples for conditional rendering (view mode; `tabId` is no longer passed in Storybook 11):
 
 | Expression | Shown when |
 |------------|-----------|
-| `({ tabId }) => tabId === 'my-addon/tab'` | viewing the tab with ID `my-addon/tab` |
 | `({ viewMode }) => viewMode === 'story'` | viewing a story in the canvas |
 | `({ viewMode }) => viewMode === 'docs'` | viewing component documentation |
-| `({ tabId, viewMode }) => !tabId && viewMode === 'story'` | story in canvas, not in a custom tab |
 
 ## Notes
 
-- Two addon categories: UI-based (toolbar, panel, tab) and presets.
+- Two addon categories: UI-based (toolbar, panel) and presets.
 - UI addons must use the same React version as Storybook; for a different React version publish the addon as a standalone package (Addon Kit).
 - Addon Kit uses TypeScript by default; run `eject-ts` to convert to JavaScript.
-- Build system is `tsup` (esbuild). Presets run in Node; manager and preview runtimes provide certain packages globally, so addons need not bundle them. Default entries are `src/Tool.tsx`, `src/Panel.tsx`, `src/Tab.tsx`.
+- Build system is `tsup` (esbuild). Presets run in Node; manager and preview runtimes provide certain packages globally, so addons need not bundle them. Default entries are `src/Tool.tsx`, `src/Panel.tsx` (and `src/Tab.tsx` in the Addon Kit; tab addons are removed in Storybook 11).
 - Applying styles is a side-effect: use decorators and globals to inject and remove stylesheets, and scope CSS to the correct DOM node because docs mode renders multiple story previews on one page (see `src/withGlobals.ts` in the Addon Kit).
 - To be crawled by the integration catalog the package needs a `dist` folder and a `package.json` with module and catalog metadata; the `storybook-addon` keyword makes it discoverable.
 - Publishing: Addon Kit uses Auto for releases (`npx auto create-labels`, then `npm run release`), needs `GH_TOKEN` (GitHub PAT with `repo` and `workflow` scopes) and `NPM_TOKEN` (read and publish) in `.env`; the bundled GitHub Actions workflow publishes on merge to the default branch when `NPM_TOKEN` is set as a repository secret.
-- The `package.json` snippets above reflect the v9-era doc text as shown in the v10.6.2 docs; for Storybook 10 (ESM-only builds, `exports` changes) see the migration guide.
-- Source: https://storybook.js.org/docs/addons/writing-addons (Storybook v10.6.2).
+- The `package.json` snippets above reflect the v9-era doc text as shown in the v10.6.2 docs; for Storybook 10 (ESM-only builds, `exports` changes) see the migration guide. The npm authentication step now links `npm login` (npm CLI v12 docs) instead of `npm adduser`.
+- Source: https://storybook.js.org/docs/addons/writing-addons (Storybook v11.0.3).
 
 ## Related
 
 - [Addon types](./addon-types.md)
 - [Addon API](./addons-api.md)
 - [Write a preset addon](./writing-presets.md)
-- [Addon migration guide for Storybook 10.0](./addon-migration-guide.md)
+- [Addon migration guide for Storybook 11.0](./addon-migration-guide.md)
 - [Add to the integration catalog](./integration-catalog.md)

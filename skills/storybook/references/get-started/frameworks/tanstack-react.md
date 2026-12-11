@@ -68,7 +68,8 @@ Additional exported modules: `@storybook/tanstack-react/react-router` (TanStack 
 - React Server Components are not supported.
 - Migrating from `react-vite`: `npx storybook automigrate react-vite-to-tanstack-react`, or manually replace the package, the `framework` property, and preview imports.
 - Use `@storybook/react-vite` for standard React + Vite projects without TanStack Router.
-- Source: https://storybook.js.org/docs/get-started/frameworks/tanstack-react (Storybook v10.6.2 docs)
+- Component documentation (Storybook 11): server-side docgen is the default (`react-component-meta`; no docgen configuration or extra packages needed). Builder-side `react-docgen` and `react-docgen-typescript` are deprecated and will be removed in Storybook 12; to use them set `features.docgenServer: false`, set `typescript.reactDocgen` (default `'react-docgen'`), and install the packages for that mode: `react-docgen`, or `@joshwooding/vite-plugin-react-docgen-typescript@^0.7.0` and `react-docgen-typescript`. A missing package stops Storybook with the install command; `typescript.reactDocgen: false` runs without docgen. TypeScript 7.0 projects cannot use server-side docgen (7.1+ can).
+- Source: https://storybook.js.org/docs/get-started/frameworks/tanstack-react (Storybook v11.0.3 docs)
 
 ## Related
 

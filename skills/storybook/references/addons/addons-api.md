@@ -57,17 +57,34 @@ Storybook API (`api` from `register`, or `useStorybookApi`):
 
 | Name | Type | Description | Example |
 |------|------|-------------|---------|
+| `layout` | object | Layout options (see below) | `{ navSize: 300 }` |
+| `ui` | object | UI options (see below) | `{ enableShortcuts: true }` |
+| `theme` | object | Storybook theme | `undefined` |
+| `selectedPanel` | string | Id to select an addon panel | `storybook/actions/panel` |
+| `layoutCustomisations` | object | Functions that show or hide UI elements per story (see Features and behavior in `configure`) | `{ showSidebar: ({ viewMode }, defaultValue) => viewMode === 'docs' ? false : defaultValue }` |
+| `sidebar` | object | `showRoots` (boolean), `collapsedRoots` (array of root IDs), `renderLabel` (function returning ReactNode) | `{ showRoots: false }` |
+| `toolbar` | object | Toggle visibility per toolbar item id | `{ fullscreen: { hidden: false } }` |
+
+Options under the `layout` namespace:
+
+| Name | Type | Description | Example |
+|------|------|-------------|---------|
 | `navSize` | number (px) | Sidebar size | `300` |
 | `bottomPanelHeight` | number (px) | Addon panel size at bottom | `200` |
 | `rightPanelWidth` | number (px) | Addon panel size at right | `200` |
 | `panelPosition` | string | Where to show the addon panel | `'bottom'` or `'right'` |
-| `enableShortcuts` | boolean | Enable/disable shortcuts | `true` |
+| `showNav` | boolean | Show/hide the sidebar | `true` |
+| `showPanel` | boolean | Show/hide the addon panel | `true` |
 | `showToolbar` | boolean | Show/hide toolbar | `true` |
-| `theme` | object | Storybook theme | `undefined` |
-| `selectedPanel` | string | Id to select an addon panel | `storybook/actions/panel` |
 | `initialActive` | string | Default active tab on mobile | `sidebar` / `canvas` / `addons` |
-| `sidebar` | object | `showRoots` (boolean), `collapsedRoots` (array of root IDs), `renderLabel` (function returning ReactNode) | `{ showRoots: false }` |
-| `toolbar` | object | Toggle visibility per toolbar item id | `{ fullscreen: { hidden: false } }` |
+
+Options under the `ui` namespace:
+
+| Name | Type | Description | Example |
+|------|------|-------------|---------|
+| `enableShortcuts` | boolean | Enable/disable shortcuts | `true` |
+
+In Storybook 10 and earlier, `layout` and `ui` options could also be passed at the top level of `setConfig`. That shape is removed in Storybook 11; run `npx storybook automigrate set-config-layout` to move them into the right namespace.
 
 Hooks (from `storybook/manager-api`):
 
@@ -132,7 +149,7 @@ export const Panel = () => {
 - The docs' snippets import `addons` from `storybook/preview-api` in some register/getChannel examples while `types` and hooks come from `storybook/manager-api`; the panel/toolbar examples import `addons` from `storybook/manager-api`.
 - Optimize addons using `useStorybookState` / `useGlobals` with `React.memo`, `useMemo`, or `useCallback` to avoid excessive re-renders.
 - The official useChannel snippet uses a non-computed `STORY_CHANGED:` key; a computed key `[STORY_CHANGED]` is required to subscribe to the imported event constant.
-- Source: https://storybook.js.org/docs/addons/addons-api (Storybook v10.6.2).
+- Source: https://storybook.js.org/docs/addons/addons-api (Storybook v11.0.3).
 
 ## Related
 
