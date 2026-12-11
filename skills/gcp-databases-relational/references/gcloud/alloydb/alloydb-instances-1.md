@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud alloydb instances create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`); the example in the `--psc-auto-connections` description names the project and the existing resources with placeholders (`PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud alloydb instances create - creates a new AlloyDB instance within a
@@ -64,14 +66,16 @@ DESCRIPTION
 EXAMPLES
     To create a new primary instance, run:
 
-        $ gcloud alloydb instances create my-instance --cluster=my-cluster \
-            --region=us-central1 --instance-type=PRIMARY --cpu-count=4
+        $ gcloud alloydb instances create my-instance --cluster=CLUSTER_ID \
+            --region=us-central1 --instance-type=PRIMARY --cpu-count=4 \
+            --project=PROJECT_ID
 
     To create a new read pool instance, run:
 
-        $ gcloud alloydb instances create my-instance --cluster=my-cluster \
+        $ gcloud alloydb instances create my-instance --cluster=CLUSTER_ID \
             --region=us-central1 --instance-type=READ_POOL \
-            --read-pool-node-count=1 --cpu-count=4
+            --read-pool-node-count=1 --cpu-count=4 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      INSTANCE
@@ -315,8 +319,8 @@ OPTIONAL FLAGS
         create endpoints for Private Service Connect (PSC) connectivity for the
         instance. Only instances in PSC-enabled clusters are allowed to set
         this field. Both project and network must be specified. (e.g.,
-        --psc-auto-connections=project=project1,network=projects/vpc-host-project1/global/networks/network1
-        --psc-auto-connections=project=project2,network=projects/vpc-host-project2/global/networks/network2).
+        --psc-auto-connections=project=project1,network=projects/PROJECT_ID/global/networks/network1
+        --psc-auto-connections=project=project2,network=projects/PROJECT_ID/global/networks/network2).
         Sets psc_auto_connections value.
 
          network
@@ -414,6 +418,8 @@ NOTES
 
 ### gcloud alloydb instances create-secondary
 
+Adapted (not in the official docs): in this help text, the `create-secondary` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`, `INSTANCE_ID`); the example in the `--psc-auto-connections` description names the project and the existing resources with placeholders (`PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud alloydb instances create-secondary - creates a new AlloyDB SECONDARY
@@ -454,8 +460,9 @@ DESCRIPTION
 EXAMPLES
     To create a new secondary instance, run:
 
-        $ gcloud alloydb instances create-secondary my-instance \
-            --cluster=my-cluster --region=us-central1
+        $ gcloud alloydb instances create-secondary INSTANCE_ID \
+            --cluster=CLUSTER_ID --region=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      INSTANCE
@@ -604,8 +611,8 @@ OPTIONAL FLAGS
         create endpoints for Private Service Connect (PSC) connectivity for the
         instance. Only instances in PSC-enabled clusters are allowed to set
         this field. Both project and network must be specified. (e.g.,
-        --psc-auto-connections=project=project1,network=projects/vpc-host-project1/global/networks/network1
-        --psc-auto-connections=project=project2,network=projects/vpc-host-project2/global/networks/network2).
+        --psc-auto-connections=project=project1,network=projects/PROJECT_ID/global/networks/network1
+        --psc-auto-connections=project=project2,network=projects/PROJECT_ID/global/networks/network2).
         Sets psc_auto_connections value.
 
          network
@@ -665,6 +672,8 @@ NOTES
 
 ### gcloud alloydb instances delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`, `INSTANCE_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud alloydb instances delete - deletes an AlloyDB instance within a
@@ -680,8 +689,9 @@ DESCRIPTION
 EXAMPLES
     To delete an instance, run:
 
-        $ gcloud alloydb instances delete my-instance --cluster=my-cluster \
-            --region=us-central1
+        $ gcloud alloydb instances delete INSTANCE_ID --cluster=CLUSTER_ID \
+            --region=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      INSTANCE
@@ -718,7 +728,7 @@ NOTES
 
 ### gcloud alloydb instances describe
 
-Adapted (not in the official docs): in this help text, the `describe` example passes `--view=basic` instead of the two alternatives `BASIC/FULL` written as one value (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`, `INSTANCE_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the `describe` example passes `--view=basic` instead of the two alternatives `BASIC/FULL` written as one value (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -735,8 +745,9 @@ DESCRIPTION
 EXAMPLES
     To describe an instance, run:
 
-        $ gcloud alloydb instances describe my-instance \
-            --cluster=my-cluster --region=us-central1 --view=basic
+        $ gcloud alloydb instances describe INSTANCE_ID \
+            --cluster=CLUSTER_ID --region=us-central1 --view=basic \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      INSTANCE
@@ -772,6 +783,8 @@ NOTES
 
 ### gcloud alloydb instances failover
 
+Adapted (not in the official docs): in this help text, the `failover` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`, `INSTANCE_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud alloydb instances failover - failover an AlloyDB instance within a
@@ -787,8 +800,9 @@ DESCRIPTION
 EXAMPLES
     To failover an instance, run:
 
-        $ gcloud alloydb instances failover my-instance \
-            --cluster=my-cluster --region=us-central1
+        $ gcloud alloydb instances failover INSTANCE_ID \
+            --cluster=CLUSTER_ID --region=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      INSTANCE
@@ -825,6 +839,8 @@ NOTES
 
 ### gcloud alloydb instances inject-fault
 
+Adapted (not in the official docs): in this help text, the `inject-fault` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`, `INSTANCE_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud alloydb instances inject-fault - inject fault on an AlloyDB instance
@@ -841,8 +857,9 @@ DESCRIPTION
 EXAMPLES
     To Inject fault on an instance, run:
 
-        $ gcloud alloydb instances inject-fault my-instance \
-            --cluster=my-cluster --region=us-central1 --fault-type=stop-vm
+        $ gcloud alloydb instances inject-fault INSTANCE_ID \
+            --cluster=CLUSTER_ID --region=us-central1 --fault-type=stop-vm \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      INSTANCE
@@ -971,6 +988,8 @@ NOTES
 
 ### gcloud alloydb instances restart
 
+Adapted (not in the official docs): in this help text, the `restart` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`, `INSTANCE_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud alloydb instances restart - restarts an AlloyDB instance within a
@@ -986,8 +1005,9 @@ DESCRIPTION
 EXAMPLES
     To restart an instance, run:
 
-        $ gcloud alloydb instances restart my-instance \
-            --cluster=my-cluster --region=us-central1
+        $ gcloud alloydb instances restart INSTANCE_ID \
+            --cluster=CLUSTER_ID --region=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      INSTANCE
@@ -1028,7 +1048,7 @@ NOTES
 
 ### gcloud alloydb instances update
 
-Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires (`INSTANCE --cluster=CLUSTER --region=REGION`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`INSTANCE --cluster=CLUSTER --region=REGION --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`, `INSTANCE_ID`); the example in the `--psc-auto-connections` description names the project and the existing resources with placeholders (`PROJECT_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -1085,9 +1105,10 @@ DESCRIPTION
 EXAMPLES
     To update the number of nodes in the read pool, run:
 
-        $ gcloud alloydb instances update my-read-instance \
-            --cluster=my-cluster --region=us-central1 \
-            --read-pool-node-count=3
+        $ gcloud alloydb instances update INSTANCE_ID \
+            --cluster=CLUSTER_ID --region=us-central1 \
+            --read-pool-node-count=3 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      INSTANCE
@@ -1397,11 +1418,11 @@ OPTIONAL FLAGS
 
           For example, to remove all labels:
 
-              $ gcloud alloydb instances update INSTANCE --cluster=CLUSTER --region=REGION --clear-labels
+              $ gcloud alloydb instances update INSTANCE --cluster=CLUSTER --region=REGION --project=PROJECT_ID --clear-labels
 
           To remove all existing labels and create two new labels, foo and baz:
 
-              $ gcloud alloydb instances update INSTANCE --cluster=CLUSTER --region=REGION --clear-labels \
+              $ gcloud alloydb instances update INSTANCE --cluster=CLUSTER --region=REGION --project=PROJECT_ID --clear-labels \
                 --update-labels foo=bar,baz=qux
 
        --remove-labels=[KEY,...]
@@ -1421,8 +1442,8 @@ OPTIONAL FLAGS
           to create endpoints for Private Service Connect (PSC) connectivity
           for the instance. Only instances in PSC-enabled clusters are allowed
           to set this field. Both project and network must be specified. (e.g.,
-          --psc-auto-connections=project=project1,network=projects/vpc-host-project1/global/networks/network1
-          --psc-auto-connections=project=project2,network=projects/vpc-host-project2/global/networks/network2).
+          --psc-auto-connections=project=project1,network=projects/PROJECT_ID/global/networks/network1
+          --psc-auto-connections=project=project2,network=projects/PROJECT_ID/global/networks/network2).
           Sets psc_auto_connections value.
 
            network
@@ -1515,11 +1536,197 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud alloydb instances create` | `INSTANCE` | POSITIONAL ARGUMENTS | AlloyDB instance ID |
+| `gcloud alloydb instances create` | `--cluster=CLUSTER` | REQUIRED FLAGS | AlloyDB cluster ID |
+| `gcloud alloydb instances create` | `--instance-type=INSTANCE_TYPE` | REQUIRED FLAGS | Specifies instance type. |
+| `gcloud alloydb instances create` | `--region=REGION` | REQUIRED FLAGS | Regional location (e.g. asia-east1, us-east1). |
+| `gcloud alloydb instances create` | `--allocated-ip-range-override=ALLOCATED_IP_RANGE_OVERRIDE` | OPTIONAL FLAGS | Name of the allocated IP range for the private IP AlloyDB instance, for example: "google-managed-services-default". |
+| `gcloud alloydb instances create` | `--allowed-psc-projects=[ALLOWED_PSC_PROJECTS,...]` | OPTIONAL FLAGS | Comma-separated list of allowed consumer projects to create endpoints for Private Service Connect (PSC) connectivity for the instance. |
+| `gcloud alloydb instances create` | `--assign-inbound-public-ip=ASSIGN_INBOUND_PUBLIC_IP` | OPTIONAL FLAGS | Specify to enable or disable public IP on an instance. |
+| `gcloud alloydb instances create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud alloydb instances create` | `--authorized-external-networks=[AUTHORIZED_NETWORK,...]` | OPTIONAL FLAGS | Comma-separated list of authorized external networks to set on the instance. |
+| `gcloud alloydb instances create` | `--availability-type=AVAILABILITY_TYPE` | OPTIONAL FLAGS | Specifies level of availability. |
+| `gcloud alloydb instances create` | `--connection-pooling-client-connection-idle-timeout=CONNECTION_POOLING_CLIENT_CONNECTION_IDLE_TIMEOUT` | OPTIONAL FLAGS | The maximum number of seconds a client is allowed to be idle before it is disconnected. |
+| `gcloud alloydb instances create` | `--connection-pooling-ignore-startup-parameters=[STARTUP_PARAMETERS,...]` | OPTIONAL FLAGS | Comma-separated list of startup parameters that should be ignored by the connection pool. |
+| `gcloud alloydb instances create` | `--connection-pooling-max-client-connections=CONNECTION_POOLING_MAX_CLIENT_CONNECTIONS` | OPTIONAL FLAGS | The max client connections for managed connection pooling. |
+| `gcloud alloydb instances create` | `--connection-pooling-max-pool-size=CONNECTION_POOLING_MAX_POOL_SIZE` | OPTIONAL FLAGS | The max pool size for managed connection pooling. |
+| `gcloud alloydb instances create` | `--connection-pooling-max-prepared-statements=CONNECTION_POOLING_MAX_PREPARED_STATEMENTS` | OPTIONAL FLAGS | The maximum number of prepared statements allowed. |
+| `gcloud alloydb instances create` | `--connection-pooling-min-pool-size=CONNECTION_POOLING_MIN_POOL_SIZE` | OPTIONAL FLAGS | The min pool size for managed connection pooling. |
+| `gcloud alloydb instances create` | `--connection-pooling-pool-mode=CONNECTION_POOLING_POOL_MODE` | OPTIONAL FLAGS | The pool mode for managed connection pooling. |
+| `gcloud alloydb instances create` | `--connection-pooling-query-wait-timeout=CONNECTION_POOLING_QUERY_WAIT_TIMEOUT` | OPTIONAL FLAGS | The query wait timeout for managed connection pooling. |
+| `gcloud alloydb instances create` | `--connection-pooling-server-idle-timeout=CONNECTION_POOLING_SERVER_IDLE_TIMEOUT` | OPTIONAL FLAGS | The server idle timeout for managed connection pooling. |
+| `gcloud alloydb instances create` | `--connection-pooling-server-lifetime=CONNECTION_POOLING_SERVER_LIFETIME` | OPTIONAL FLAGS | The lifetime of a server connection in seconds. |
+| `gcloud alloydb instances create` | `--connection-pooling-stats-users=[STATS_USERS,...]` | OPTIONAL FLAGS | Comma-separated list of database users to access connection pooling stats. |
+| `gcloud alloydb instances create` | `--cpu-count=CPU_COUNT` | OPTIONAL FLAGS | Whole number value indicating how many vCPUs the machine should contain. |
+| `gcloud alloydb instances create` | `--database-flags=FLAG=VALUE,[FLAG=VALUE,...]` | OPTIONAL FLAGS | Comma-separated list of database flags to set on the instance. |
+| `gcloud alloydb instances create` | `--[no-]enable-connection-pooling` | OPTIONAL FLAGS | Enable connection pooling for the instance. |
+| `gcloud alloydb instances create` | `--[no-]enable-psc-auto-connection-policy` | OPTIONAL FLAGS | Enable automatic creation of service connection policies (PSC auto connection policy) for the Private Service Connect (PSC) auto connections of the instance, which are configured with --psc-auto-connections. |
+| `gcloud alloydb instances create` | `--[no-]enable-psc-auto-dns` | OPTIONAL FLAGS | Enable automatic creation of DNS records (PSC auto DNS) for the Private Service Connect (PSC) auto connections of the instance, which are configured with --psc-auto-connections. |
+| `gcloud alloydb instances create` | `--insights-config-query-plans-per-minute=INSIGHTS_CONFIG_QUERY_PLANS_PER_MINUTE` | OPTIONAL FLAGS | Number of query plans to sample every minute. |
+| `gcloud alloydb instances create` | `--insights-config-query-string-length=INSIGHTS_CONFIG_QUERY_STRING_LENGTH` | OPTIONAL FLAGS | Query string length in bytes to be stored by the query insights feature. |
+| `gcloud alloydb instances create` | `--[no-]insights-config-record-application-tags` | OPTIONAL FLAGS | Allow application tags to be recorded by the query insights feature. |
+| `gcloud alloydb instances create` | `--[no-]insights-config-record-client-address` | OPTIONAL FLAGS | Allow the client address to be recorded by the query insights feature. |
+| `gcloud alloydb instances create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud alloydb instances create` | `--machine-type=MACHINE_TYPE` | OPTIONAL FLAGS | Specifies machine type for the instance. |
+| `gcloud alloydb instances create` | `--[no-]observability-config-enabled` | OPTIONAL FLAGS | Enable enhanced query insights feature. |
+| `gcloud alloydb instances create` | `--observability-config-max-query-string-length=OBSERVABILITY_CONFIG_MAX_QUERY_STRING_LENGTH` | OPTIONAL FLAGS | Query string length in bytes to be stored by the enhanced query insights feature. |
+| `gcloud alloydb instances create` | `--[no-]observability-config-preserve-comments` | OPTIONAL FLAGS | Allow preservation of comments in query string recorded by the enhanced query insights feature. |
+| `gcloud alloydb instances create` | `--observability-config-query-plans-per-minute=OBSERVABILITY_CONFIG_QUERY_PLANS_PER_MINUTE` | OPTIONAL FLAGS | Number of query plans to sample every minute. |
+| `gcloud alloydb instances create` | `--[no-]observability-config-record-application-tags` | OPTIONAL FLAGS | Allow application tags to be recorded by the enhanced query insights feature. |
+| `gcloud alloydb instances create` | `--[no-]observability-config-track-active-queries` | OPTIONAL FLAGS | Track actively running queries. |
+| `gcloud alloydb instances create` | `--observability-config-track-wait-events` | OPTIONAL FLAGS | Track wait events during query execution. |
+| `gcloud alloydb instances create` | `--[no-]outbound-public-ip` | OPTIONAL FLAGS | Add outbound Public IP connectivity to an AlloyDB instance. |
+| `gcloud alloydb instances create` | `--psc-auto-connections=[network=NETWORK],[project=PROJECT]` | OPTIONAL FLAGS | Comma-separated list of consumer project and consumer network pairs to create endpoints for Private Service Connect (PSC) connectivity for the instance. |
+| `gcloud alloydb instances create` | `--psc-network-attachment-uri=PSC_NETWORK_ATTACHMENT_URI` | OPTIONAL FLAGS | Full URI of the network attachment that is configured to support outbound connectivity from an AlloyDB instance which uses Private Service Connect (PSC). |
+| `gcloud alloydb instances create` | `--read-pool-node-count=READ_POOL_NODE_COUNT` | OPTIONAL FLAGS | Read capacity, i.e. number of nodes in a read pool instance. |
+| `gcloud alloydb instances create` | `--[no-]require-connectors` | OPTIONAL FLAGS | Enable or disable enforcing connectors only (ex: AuthProxy) connections to the database. |
+| `gcloud alloydb instances create` | `--ssl-mode=SSL_MODE` | OPTIONAL FLAGS | Specify the SSL mode to use when the instance connects to the database. Default: "ENCRYPTED\_ONLY". |
+| `gcloud alloydb instances create` | `--autoscaler-cool-down-period-seconds=AUTOSCALER_COOL_DOWN_PERIOD_SECONDS` | OPTIONAL FLAGS | Cool down period in seconds for the autoscaler. |
+| `gcloud alloydb instances create` | `--autoscaler-max-node-count=AUTOSCALER_MAX_NODE_COUNT` | OPTIONAL FLAGS | Maximum node count for the autoscaler. |
+| `gcloud alloydb instances create` | `--autoscaler-schedule-cron-exp=AUTOSCALER_SCHEDULE_CRON_EXP` | OPTIONAL FLAGS | Cron expression for the autoscaler schedule. |
+| `gcloud alloydb instances create` | `--autoscaler-schedule-description=AUTOSCALER_SCHEDULE_DESCRIPTION` | OPTIONAL FLAGS | Description for the autoscaler schedule. |
+| `gcloud alloydb instances create` | `--autoscaler-schedule-duration-seconds=AUTOSCALER_SCHEDULE_DURATION_SECONDS` | OPTIONAL FLAGS | Duration for which the autoscaler schedule is active in seconds. |
+| `gcloud alloydb instances create` | `--autoscaler-schedule-min-node-count=AUTOSCALER_SCHEDULE_MIN_NODE_COUNT` | OPTIONAL FLAGS | Minimum node count for the autoscaler schedule. |
+| `gcloud alloydb instances create` | `--autoscaler-schedule-time-zone=AUTOSCALER_SCHEDULE_TIME_ZONE` | OPTIONAL FLAGS | Time zone for the autoscaler schedule. |
+| `gcloud alloydb instances create` | `--autoscaler-set-schedule=AUTOSCALER_SET_SCHEDULE` | OPTIONAL FLAGS | The name of the schedule to create for the autoscaler. |
+| `gcloud alloydb instances create` | `--autoscaler-target-connections-count=AUTOSCALER_TARGET_CONNECTIONS_COUNT` | OPTIONAL FLAGS | Target connections count for the autoscaler. |
+| `gcloud alloydb instances create` | `--autoscaler-target-cpu-usage=AUTOSCALER_TARGET_CPU_USAGE` | OPTIONAL FLAGS | Target CPU usage for the autoscaler. |
+| `gcloud alloydb instances create` | `--[no-]enable-autoscaler` | OPTIONAL FLAGS | Enable autoscaler for the instance. |
+| `gcloud alloydb instances create-secondary` | `INSTANCE` | POSITIONAL ARGUMENTS | AlloyDB instance ID |
+| `gcloud alloydb instances create-secondary` | `--cluster=CLUSTER` | REQUIRED FLAGS | AlloyDB cluster ID |
+| `gcloud alloydb instances create-secondary` | `--region=REGION` | REQUIRED FLAGS | Regional location (e.g. asia-east1, us-east1). |
+| `gcloud alloydb instances create-secondary` | `--allocated-ip-range-override=ALLOCATED_IP_RANGE_OVERRIDE` | OPTIONAL FLAGS | Name of the allocated IP range for the private IP AlloyDB instance, for example: "google-managed-services-default". |
+| `gcloud alloydb instances create-secondary` | `--allowed-psc-projects=[ALLOWED_PSC_PROJECTS,...]` | OPTIONAL FLAGS | Comma-separated list of allowed consumer projects to create endpoints for Private Service Connect (PSC) connectivity for the instance. |
+| `gcloud alloydb instances create-secondary` | `--assign-inbound-public-ip=ASSIGN_INBOUND_PUBLIC_IP` | OPTIONAL FLAGS | Specify to enable or disable public IP on an instance. |
+| `gcloud alloydb instances create-secondary` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud alloydb instances create-secondary` | `--authorized-external-networks=[AUTHORIZED_NETWORK,...]` | OPTIONAL FLAGS | Comma-separated list of authorized external networks to set on the instance. |
+| `gcloud alloydb instances create-secondary` | `--availability-type=AVAILABILITY_TYPE` | OPTIONAL FLAGS | Specifies level of availability. |
+| `gcloud alloydb instances create-secondary` | `--connection-pooling-client-connection-idle-timeout=CONNECTION_POOLING_CLIENT_CONNECTION_IDLE_TIMEOUT` | OPTIONAL FLAGS | The maximum number of seconds a client is allowed to be idle before it is disconnected. |
+| `gcloud alloydb instances create-secondary` | `--connection-pooling-ignore-startup-parameters=[STARTUP_PARAMETERS,...]` | OPTIONAL FLAGS | Comma-separated list of startup parameters that should be ignored by the connection pool. |
+| `gcloud alloydb instances create-secondary` | `--connection-pooling-max-client-connections=CONNECTION_POOLING_MAX_CLIENT_CONNECTIONS` | OPTIONAL FLAGS | The max client connections for managed connection pooling. |
+| `gcloud alloydb instances create-secondary` | `--connection-pooling-max-pool-size=CONNECTION_POOLING_MAX_POOL_SIZE` | OPTIONAL FLAGS | The max pool size for managed connection pooling. |
+| `gcloud alloydb instances create-secondary` | `--connection-pooling-max-prepared-statements=CONNECTION_POOLING_MAX_PREPARED_STATEMENTS` | OPTIONAL FLAGS | The maximum number of prepared statements allowed. |
+| `gcloud alloydb instances create-secondary` | `--connection-pooling-min-pool-size=CONNECTION_POOLING_MIN_POOL_SIZE` | OPTIONAL FLAGS | The min pool size for managed connection pooling. |
+| `gcloud alloydb instances create-secondary` | `--connection-pooling-pool-mode=CONNECTION_POOLING_POOL_MODE` | OPTIONAL FLAGS | The pool mode for managed connection pooling. |
+| `gcloud alloydb instances create-secondary` | `--connection-pooling-query-wait-timeout=CONNECTION_POOLING_QUERY_WAIT_TIMEOUT` | OPTIONAL FLAGS | The query wait timeout for managed connection pooling. |
+| `gcloud alloydb instances create-secondary` | `--connection-pooling-server-idle-timeout=CONNECTION_POOLING_SERVER_IDLE_TIMEOUT` | OPTIONAL FLAGS | The server idle timeout for managed connection pooling. |
+| `gcloud alloydb instances create-secondary` | `--connection-pooling-server-lifetime=CONNECTION_POOLING_SERVER_LIFETIME` | OPTIONAL FLAGS | The lifetime of a server connection in seconds. |
+| `gcloud alloydb instances create-secondary` | `--connection-pooling-stats-users=[STATS_USERS,...]` | OPTIONAL FLAGS | Comma-separated list of database users to access connection pooling stats. |
+| `gcloud alloydb instances create-secondary` | `--database-flags=FLAG=VALUE,[FLAG=VALUE,...]` | OPTIONAL FLAGS | Comma-separated list of database flags to set on the instance. |
+| `gcloud alloydb instances create-secondary` | `--[no-]enable-connection-pooling` | OPTIONAL FLAGS | Enable connection pooling for the instance. |
+| `gcloud alloydb instances create-secondary` | `--[no-]enable-psc-auto-connection-policy` | OPTIONAL FLAGS | Enable automatic creation of service connection policies (PSC auto connection policy) for the Private Service Connect (PSC) auto connections of the instance, which are configured with --psc-auto-connections. |
+| `gcloud alloydb instances create-secondary` | `--[no-]enable-psc-auto-dns` | OPTIONAL FLAGS | Enable automatic creation of DNS records (PSC auto DNS) for the Private Service Connect (PSC) auto connections of the instance, which are configured with --psc-auto-connections. |
+| `gcloud alloydb instances create-secondary` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud alloydb instances create-secondary` | `--[no-]outbound-public-ip` | OPTIONAL FLAGS | Add outbound Public IP connectivity to an AlloyDB instance. |
+| `gcloud alloydb instances create-secondary` | `--psc-auto-connections=[network=NETWORK],[project=PROJECT]` | OPTIONAL FLAGS | Comma-separated list of consumer project and consumer network pairs to create endpoints for Private Service Connect (PSC) connectivity for the instance. |
+| `gcloud alloydb instances create-secondary` | `--psc-network-attachment-uri=PSC_NETWORK_ATTACHMENT_URI` | OPTIONAL FLAGS | Full URI of the network attachment that is configured to support outbound connectivity from an AlloyDB instance which uses Private Service Connect (PSC). |
+| `gcloud alloydb instances create-secondary` | `--[no-]require-connectors` | OPTIONAL FLAGS | Enable or disable enforcing connectors only (ex: AuthProxy) connections to the database. |
+| `gcloud alloydb instances create-secondary` | `--ssl-mode=SSL_MODE` | OPTIONAL FLAGS | Specify the SSL mode to use when the instance connects to the database. |
+| `gcloud alloydb instances delete` | `INSTANCE` | POSITIONAL ARGUMENTS | AlloyDB instance ID |
+| `gcloud alloydb instances delete` | `--cluster=CLUSTER` | REQUIRED FLAGS | AlloyDB cluster ID |
+| `gcloud alloydb instances delete` | `--region=REGION` | REQUIRED FLAGS | Regional location (e.g. asia-east1, us-east1). |
+| `gcloud alloydb instances delete` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud alloydb instances describe` | `INSTANCE` | POSITIONAL ARGUMENTS | AlloyDB instance ID |
+| `gcloud alloydb instances describe` | `--cluster=CLUSTER` | REQUIRED FLAGS | AlloyDB cluster ID |
+| `gcloud alloydb instances describe` | `--region=REGION` | REQUIRED FLAGS | Regional location (e.g. asia-east1, us-east1). |
+| `gcloud alloydb instances describe` | `--view=VIEW` | OPTIONAL FLAGS | View of the instance to return. |
+| `gcloud alloydb instances failover` | `INSTANCE` | POSITIONAL ARGUMENTS | AlloyDB instance ID |
+| `gcloud alloydb instances failover` | `--cluster=CLUSTER` | REQUIRED FLAGS | AlloyDB cluster ID |
+| `gcloud alloydb instances failover` | `--region=REGION` | REQUIRED FLAGS | Regional location (e.g. asia-east1, us-east1). |
+| `gcloud alloydb instances failover` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud alloydb instances inject-fault` | `INSTANCE` | POSITIONAL ARGUMENTS | AlloyDB instance ID |
+| `gcloud alloydb instances inject-fault` | `--cluster=CLUSTER` | REQUIRED FLAGS | AlloyDB cluster ID |
+| `gcloud alloydb instances inject-fault` | `--fault-type=FAULT_TYPE` | REQUIRED FLAGS | Specifies fault type. |
+| `gcloud alloydb instances inject-fault` | `--region=REGION` | REQUIRED FLAGS | Regional location (e.g. asia-east1, us-east1). |
+| `gcloud alloydb instances inject-fault` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud alloydb instances list` | `--cluster=CLUSTER` | FLAGS | AlloyDB cluster ID |
+| `gcloud alloydb instances list` | `--region=REGION` | FLAGS | Regional location (e.g. asia-east1, us-east1) of CLUSTER. |
+| `gcloud alloydb instances list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud alloydb instances list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud alloydb instances list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud alloydb instances list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud alloydb instances list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud alloydb instances restart` | `INSTANCE` | POSITIONAL ARGUMENTS | AlloyDB instance ID |
+| `gcloud alloydb instances restart` | `--cluster=CLUSTER` | REQUIRED FLAGS | AlloyDB cluster ID |
+| `gcloud alloydb instances restart` | `--region=REGION` | REQUIRED FLAGS | Regional location (e.g. asia-east1, us-east1). |
+| `gcloud alloydb instances restart` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud alloydb instances restart` | `--node-ids=[NODE_IDS,...]` | OPTIONAL FLAGS | Comma-separated list of node IDs. |
+| `gcloud alloydb instances update` | `INSTANCE` | POSITIONAL ARGUMENTS | AlloyDB instance ID |
+| `gcloud alloydb instances update` | `--cluster=CLUSTER` | REQUIRED FLAGS | AlloyDB cluster ID |
+| `gcloud alloydb instances update` | `--region=REGION` | REQUIRED FLAGS | Regional location (e.g. asia-east1, us-east1). |
+| `gcloud alloydb instances update` | `--activation-policy=ACTIVATION_POLICY` | OPTIONAL FLAGS | Activation Policy for the instance. |
+| `gcloud alloydb instances update` | `--allowed-psc-projects=[ALLOWED_PSC_PROJECTS,...]` | OPTIONAL FLAGS | Comma-separated list of allowed consumer projects to create endpoints for Private Service Connect (PSC) connectivity for the instance. |
+| `gcloud alloydb instances update` | `--assign-inbound-public-ip=ASSIGN_INBOUND_PUBLIC_IP` | OPTIONAL FLAGS | Specify to enable or disable public IP on an instance. |
+| `gcloud alloydb instances update` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud alloydb instances update` | `--authorized-external-networks=[AUTHORIZED_NETWORK,...]` | OPTIONAL FLAGS | Comma-separated list of authorized external networks to set on the instance. |
+| `gcloud alloydb instances update` | `--availability-type=AVAILABILITY_TYPE` | OPTIONAL FLAGS | Specifies level of availability. |
+| `gcloud alloydb instances update` | `--clear-psc-network-attachment-uri` | OPTIONAL FLAGS | Disable outbound connectivity from an AlloyDB instance which uses Private Service Connect (PSC). |
+| `gcloud alloydb instances update` | `--connection-pooling-client-connection-idle-timeout=CONNECTION_POOLING_CLIENT_CONNECTION_IDLE_TIMEOUT` | OPTIONAL FLAGS | The maximum number of seconds a client is allowed to be idle before it is disconnected. |
+| `gcloud alloydb instances update` | `--connection-pooling-ignore-startup-parameters=[STARTUP_PARAMETERS,...]` | OPTIONAL FLAGS | Comma-separated list of startup parameters that should be ignored by the connection pool. |
+| `gcloud alloydb instances update` | `--connection-pooling-max-client-connections=CONNECTION_POOLING_MAX_CLIENT_CONNECTIONS` | OPTIONAL FLAGS | The max client connections for managed connection pooling. |
+| `gcloud alloydb instances update` | `--connection-pooling-max-pool-size=CONNECTION_POOLING_MAX_POOL_SIZE` | OPTIONAL FLAGS | The max pool size for managed connection pooling. |
+| `gcloud alloydb instances update` | `--connection-pooling-max-prepared-statements=CONNECTION_POOLING_MAX_PREPARED_STATEMENTS` | OPTIONAL FLAGS | The maximum number of prepared statements allowed. |
+| `gcloud alloydb instances update` | `--connection-pooling-min-pool-size=CONNECTION_POOLING_MIN_POOL_SIZE` | OPTIONAL FLAGS | The min pool size for managed connection pooling. |
+| `gcloud alloydb instances update` | `--connection-pooling-pool-mode=CONNECTION_POOLING_POOL_MODE` | OPTIONAL FLAGS | The pool mode for managed connection pooling. |
+| `gcloud alloydb instances update` | `--connection-pooling-query-wait-timeout=CONNECTION_POOLING_QUERY_WAIT_TIMEOUT` | OPTIONAL FLAGS | The query wait timeout for managed connection pooling. |
+| `gcloud alloydb instances update` | `--connection-pooling-server-idle-timeout=CONNECTION_POOLING_SERVER_IDLE_TIMEOUT` | OPTIONAL FLAGS | The server idle timeout for managed connection pooling. |
+| `gcloud alloydb instances update` | `--connection-pooling-server-lifetime=CONNECTION_POOLING_SERVER_LIFETIME` | OPTIONAL FLAGS | The lifetime of a server connection in seconds. |
+| `gcloud alloydb instances update` | `--connection-pooling-stats-users=[STATS_USERS,...]` | OPTIONAL FLAGS | Comma-separated list of database users to access connection pooling stats. |
+| `gcloud alloydb instances update` | `--cpu-count=CPU_COUNT` | OPTIONAL FLAGS | Whole number value indicating how many vCPUs the machine should contain. |
+| `gcloud alloydb instances update` | `--database-flags=FLAG=VALUE,[FLAG=VALUE,...]` | OPTIONAL FLAGS | Comma-separated list of database flags to set on the instance. |
+| `gcloud alloydb instances update` | `--[no-]enable-connection-pooling` | OPTIONAL FLAGS | Enable connection pooling for the instance. |
+| `gcloud alloydb instances update` | `--[no-]enable-psc-auto-connection-policy` | OPTIONAL FLAGS | Enable automatic creation of service connection policies (PSC auto connection policy) for the Private Service Connect (PSC) auto connections of the instance, which are configured with --psc-auto-connections. |
+| `gcloud alloydb instances update` | `--[no-]enable-psc-auto-dns` | OPTIONAL FLAGS | Enable automatic creation of DNS records (PSC auto DNS) for the Private Service Connect (PSC) auto connections of the instance, which are configured with --psc-auto-connections. |
+| `gcloud alloydb instances update` | `--insights-config-query-plans-per-minute=INSIGHTS_CONFIG_QUERY_PLANS_PER_MINUTE` | OPTIONAL FLAGS | Number of query plans to sample every minute. |
+| `gcloud alloydb instances update` | `--insights-config-query-string-length=INSIGHTS_CONFIG_QUERY_STRING_LENGTH` | OPTIONAL FLAGS | Query string length in bytes to be stored by the query insights feature. |
+| `gcloud alloydb instances update` | `--[no-]insights-config-record-application-tags` | OPTIONAL FLAGS | Allow application tags to be recorded by the query insights feature. |
+| `gcloud alloydb instances update` | `--[no-]insights-config-record-client-address` | OPTIONAL FLAGS | Allow the client address to be recorded by the query insights feature. |
+| `gcloud alloydb instances update` | `--machine-type=MACHINE_TYPE` | OPTIONAL FLAGS | Specifies machine type for the instance. |
+| `gcloud alloydb instances update` | `--[no-]observability-config-enabled` | OPTIONAL FLAGS | Enable enhanced query insights feature. |
+| `gcloud alloydb instances update` | `--observability-config-max-query-string-length=OBSERVABILITY_CONFIG_MAX_QUERY_STRING_LENGTH` | OPTIONAL FLAGS | Query string length in bytes to be stored by the enhanced query insights feature. |
+| `gcloud alloydb instances update` | `--[no-]observability-config-preserve-comments` | OPTIONAL FLAGS | Allow preservation of comments in query string recorded by the enhanced query insights feature. |
+| `gcloud alloydb instances update` | `--observability-config-query-plans-per-minute=OBSERVABILITY_CONFIG_QUERY_PLANS_PER_MINUTE` | OPTIONAL FLAGS | Number of query plans to sample every minute. |
+| `gcloud alloydb instances update` | `--[no-]observability-config-record-application-tags` | OPTIONAL FLAGS | Allow application tags to be recorded by the enhanced query insights feature. |
+| `gcloud alloydb instances update` | `--[no-]observability-config-track-active-queries` | OPTIONAL FLAGS | Track actively running queries. |
+| `gcloud alloydb instances update` | `--observability-config-track-wait-events` | OPTIONAL FLAGS | Track wait events during query execution. |
+| `gcloud alloydb instances update` | `--[no-]outbound-public-ip` | OPTIONAL FLAGS | Add outbound Public IP connectivity to an AlloyDB instance. |
+| `gcloud alloydb instances update` | `--psc-network-attachment-uri=PSC_NETWORK_ATTACHMENT_URI` | OPTIONAL FLAGS | Full URI of the network attachment that is configured to support outbound connectivity from an AlloyDB instance which uses Private Service Connect (PSC). |
+| `gcloud alloydb instances update` | `--read-pool-node-count=READ_POOL_NODE_COUNT` | OPTIONAL FLAGS | Read capacity, i.e. number of nodes in a read pool instance. |
+| `gcloud alloydb instances update` | `--[no-]require-connectors` | OPTIONAL FLAGS | Enable or disable enforcing connectors only (ex: AuthProxy) connections to the database. |
+| `gcloud alloydb instances update` | `--ssl-mode=SSL_MODE` | OPTIONAL FLAGS | Specify the SSL mode to use when the instance connects to the database. |
+| `gcloud alloydb instances update` | `--update-labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud alloydb instances update` | `--autoscaler-cool-down-period-seconds=AUTOSCALER_COOL_DOWN_PERIOD_SECONDS` | OPTIONAL FLAGS | Cool down period in seconds for the autoscaler. |
+| `gcloud alloydb instances update` | `--autoscaler-max-node-count=AUTOSCALER_MAX_NODE_COUNT` | OPTIONAL FLAGS | Maximum node count for the autoscaler. |
+| `gcloud alloydb instances update` | `--autoscaler-schedule-cron-exp=AUTOSCALER_SCHEDULE_CRON_EXP` | OPTIONAL FLAGS | Cron expression for the autoscaler schedule. |
+| `gcloud alloydb instances update` | `--autoscaler-schedule-description=AUTOSCALER_SCHEDULE_DESCRIPTION` | OPTIONAL FLAGS | Description for the autoscaler schedule. |
+| `gcloud alloydb instances update` | `--autoscaler-schedule-duration-seconds=AUTOSCALER_SCHEDULE_DURATION_SECONDS` | OPTIONAL FLAGS | Duration for which the autoscaler schedule is active in seconds. |
+| `gcloud alloydb instances update` | `--autoscaler-schedule-min-node-count=AUTOSCALER_SCHEDULE_MIN_NODE_COUNT` | OPTIONAL FLAGS | Minimum node count for the autoscaler schedule. |
+| `gcloud alloydb instances update` | `--autoscaler-schedule-time-zone=AUTOSCALER_SCHEDULE_TIME_ZONE` | OPTIONAL FLAGS | Time zone for the autoscaler schedule. |
+| `gcloud alloydb instances update` | `--autoscaler-target-connections-count=AUTOSCALER_TARGET_CONNECTIONS_COUNT` | OPTIONAL FLAGS | Target connections count for the autoscaler. |
+| `gcloud alloydb instances update` | `--autoscaler-target-cpu-usage=AUTOSCALER_TARGET_CPU_USAGE` | OPTIONAL FLAGS | Target CPU usage for the autoscaler. |
+| `gcloud alloydb instances update` | `--[no-]enable-autoscaler` | OPTIONAL FLAGS | Enable autoscaler for the instance. |
+| `gcloud alloydb instances update` | `--autoscaler-delete-schedule=AUTOSCALER_DELETE_SCHEDULE` | OPTIONAL FLAGS | The name of the schedule to delete for the autoscaler. |
+| `gcloud alloydb instances update` | `--autoscaler-disable-schedule=AUTOSCALER_DISABLE_SCHEDULE` | OPTIONAL FLAGS | The name of the schedule to disable for the autoscaler. |
+| `gcloud alloydb instances update` | `--autoscaler-enable-schedule=AUTOSCALER_ENABLE_SCHEDULE` | OPTIONAL FLAGS | The name of the schedule to enable for the autoscaler. |
+| `gcloud alloydb instances update` | `--autoscaler-set-schedule=AUTOSCALER_SET_SCHEDULE` | OPTIONAL FLAGS | The name of the schedule to create or update for the autoscaler. |
+| `gcloud alloydb instances update` | `--clear-labels` | OPTIONAL FLAGS | Remove all labels. |
+| `gcloud alloydb instances update` | `--remove-labels=[KEY,...]` | OPTIONAL FLAGS | List of label keys to remove. |
+| `gcloud alloydb instances update` | `--clear-psc-auto-connections` | OPTIONAL FLAGS | Remove all PSC auto connections for an AlloyDB instance. |
+| `gcloud alloydb instances update` | `--psc-auto-connections=[network=NETWORK],[project=PROJECT]` | OPTIONAL FLAGS | Comma-separated list of consumer project and consumer network pairs to create endpoints for Private Service Connect (PSC) connectivity for the instance. |
+
 ## Notes
 
-- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud alloydb instances update` (added: `INSTANCE --cluster=CLUSTER --region=REGION`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders. Replace them with your values.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `create-secondary` / `delete` / `failover` / `inject-fault` / `restart` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`CLUSTER_ID`, `INSTANCE_ID`), also in their descriptions.
+- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud alloydb instances update` (added: `INSTANCE --cluster=CLUSTER --region=REGION --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
 - Corrected from the official docs: the `describe` example passes `--view=BASIC/FULL`, the two alternatives written as one value; `VIEW must be one of: basic, full` and gcloud 593.0.0 rejects the combined value ("Invalid choice: 'basic/full'. Did you mean 'basic'?"), so this page passes `--view=basic` in the example (Adapted; use `--view=full` for the full view).
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: the value examples in the `--psc-auto-connections` flag descriptions name a fixed project (such as `fake-project`) and fixed numeric IDs in full resource names; this page writes the placeholders `PROJECT_ID` there (Adapted). Replace them with your values.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/alloydb/instances (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

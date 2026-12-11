@@ -1004,8 +1004,69 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud database-migration migration-jobs resume` | `MIGRATION_JOB` | POSITIONAL ARGUMENTS | ID of the migration\_job or fully qualified identifier for the migration\_job. |
+| `gcloud database-migration migration-jobs resume` | `--region=REGION` | POSITIONAL ARGUMENTS | The name of the region. |
+| `gcloud database-migration migration-jobs resume` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud database-migration migration-jobs resume` | `--skip-validation` | FLAGS | Resume the migration job without running prior configuration verification. |
+| `gcloud database-migration migration-jobs start` | `MIGRATION_JOB` | POSITIONAL ARGUMENTS | ID of the migration\_job or fully qualified identifier for the migration\_job. |
+| `gcloud database-migration migration-jobs start` | `--region=REGION` | POSITIONAL ARGUMENTS | The name of the region. |
+| `gcloud database-migration migration-jobs start` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud database-migration migration-jobs start` | `--skip-validation` | FLAGS | Start the migration job without running prior configuration verification. |
+| `gcloud database-migration migration-jobs stop` | `MIGRATION_JOB` | POSITIONAL ARGUMENTS | ID of the migration\_job or fully qualified identifier for the migration\_job. |
+| `gcloud database-migration migration-jobs stop` | `--region=REGION` | POSITIONAL ARGUMENTS | The name of the region. |
+| `gcloud database-migration migration-jobs stop` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud database-migration migration-jobs update` | `MIGRATION_JOB` | POSITIONAL ARGUMENTS | ID of the migration\_job or fully qualified identifier for the migration\_job. |
+| `gcloud database-migration migration-jobs update` | `--region=REGION` | POSITIONAL ARGUMENTS | The Cloud region for the migration\_job. |
+| `gcloud database-migration migration-jobs update` | `--no-async` | FLAGS | Waits for the operation in progress to complete before returning. |
+| `gcloud database-migration migration-jobs update` | `--commit-id=COMMIT_ID` | FLAGS | Commit id for the conversion workspace to use for creating the migration job. |
+| `gcloud database-migration migration-jobs update` | `--destination=DESTINATION` | FLAGS | ID of the connection\_profile or fully qualified identifier for the connection\_profile. |
+| `gcloud database-migration migration-jobs update` | `--display-name=DISPLAY_NAME` | FLAGS | A user-friendly name for the migration job. |
+| `gcloud database-migration migration-jobs update` | `--dump-parallel-level=DUMP_PARALLEL_LEVEL` | FLAGS | Parallelization level during initial dump of the migration job. |
+| `gcloud database-migration migration-jobs update` | `--dump-type=DUMP_TYPE` | FLAGS | The type of the data dump. |
+| `gcloud database-migration migration-jobs update` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud database-migration migration-jobs update` | `--filter=FILTER` | FLAGS | Filter the entities based on AIP-160 (https://google.aip.dev/160) standard. |
+| `gcloud database-migration migration-jobs update` | `--load-parallel-level=LOAD_PARALLEL_LEVEL` | FLAGS | Parallelization level during initial load of the migration job. |
+| `gcloud database-migration migration-jobs update` | `--postgres-max-additional-subscriptions=POSTGRES_MAX_ADDITIONAL_SUBSCRIPTIONS` | FLAGS | Maximum number of additional subscriptions to use for the PostgreSQL migration job. |
+| `gcloud database-migration migration-jobs update` | `--source=SOURCE` | FLAGS | ID of the connection\_profile or fully qualified identifier for the connection\_profile. |
+| `gcloud database-migration migration-jobs update` | `--type=TYPE` | FLAGS | Type of the migration job. |
+| `gcloud database-migration migration-jobs update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud database-migration migration-jobs update` | `--all-databases` | FLAGS | Migrate all databases for the migration job. |
+| `gcloud database-migration migration-jobs update` | `--databases-filter=databaseName,[...]` | FLAGS | A list of databases to be migrated to the destination instance. |
+| `gcloud database-migration migration-jobs update` | `--excluded-schemas-filter=DATABASE.SCHEMA,[...]` | FLAGS | A list of schemas to be excluded from migration to the destination instance. |
+| `gcloud database-migration migration-jobs update` | `--excluded-tables-filter=DATABASE.SCHEMA.TABLE,[...]` | FLAGS | A list of tables to be excluded from migration to the destination instance. |
+| `gcloud database-migration migration-jobs update` | `--schemas-filter=DATABASE.SCHEMA,[...]` | FLAGS | A list of schemas to be migrated to the destination instance. |
+| `gcloud database-migration migration-jobs update` | `--tables-filter=DATABASE.SCHEMA.TABLE,[...]` | FLAGS | A list of tables to be migrated to the destination instance. |
+| `gcloud database-migration migration-jobs update` | `--clear-labels` | FLAGS | Remove all labels. |
+| `gcloud database-migration migration-jobs update` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+| `gcloud database-migration migration-jobs update` | `--dump-flags=[KEY=VALUE,...]` | FLAGS | A list of dump flags. |
+| `gcloud database-migration migration-jobs update` | `--dump-path=DUMP_PATH` | FLAGS | Path to the dump file in Google Cloud Storage, in the format: gs://\[BUCKET\_NAME\]/\[OBJECT\_NAME\]. |
+| `gcloud database-migration migration-jobs update` | `--max-concurrent-cdc-connections=MAX_CONCURRENT_CDC_CONNECTIONS` | FLAGS | Maximum number of connections Database Migration Service will open to the source for CDC phase. |
+| `gcloud database-migration migration-jobs update` | `--max-concurrent-full-dump-connections=MAX_CONCURRENT_FULL_DUMP_CONNECTIONS` | FLAGS | Maximum number of connections Database Migration Service will open to the source for full dump phase. |
+| `gcloud database-migration migration-jobs update` | `--max-concurrent-destination-connections=MAX_CONCURRENT_DESTINATION_CONNECTIONS` | FLAGS | Maximum number of concurrent connections Database Migration Service will open to the destination for data migration. |
+| `gcloud database-migration migration-jobs update` | `--transaction-timeout=TRANSACTION_TIMEOUT` | FLAGS | Timeout for data migration transactions. |
+| `gcloud database-migration migration-jobs update` | `--peer-vpc=PEER_VPC` | FLAGS | Name of the VPC network to peer with the Cloud SQL private network. |
+| `gcloud database-migration migration-jobs update` | `--static-ip` | FLAGS | Use the default IP allowlist method. |
+| `gcloud database-migration migration-jobs update` | `--vm=VM` | FLAGS | Name of VM that will host the SSH tunnel bastion. |
+| `gcloud database-migration migration-jobs update` | `--vm-ip=VM_IP` | FLAGS | Bastion Virtual Machine IP. |
+| `gcloud database-migration migration-jobs update` | `--vm-port=VM_PORT` | FLAGS | Forwarding port for the SSH tunnel. |
+| `gcloud database-migration migration-jobs update` | `--vpc=VPC` | FLAGS | Name of the VPC network where the VM is hosted. |
+| `gcloud database-migration migration-jobs update` | `--sqlserver-databases=databaseName,[...]` | FLAGS | A list of databases to be migrated to the destination Cloud SQL instance. |
+| `gcloud database-migration migration-jobs update` | `--sqlserver-diff-backup` | FLAGS | Enable differential backups. |
+| `gcloud database-migration migration-jobs update` | `--sqlserver-encrypted-databases=SQLSERVER_ENCRYPTED_DATABASES` | FLAGS | A JSON/YAML file describing the encryption settings per database for all encrytped databases. |
+| `gcloud database-migration migration-jobs update` | `--sqlserver-promote-when-ready` | FLAGS | Promote the database when it is ready. |
+| `gcloud database-migration migration-jobs update` | `--sqlserver-dag-linked-server=SQLSERVER_DAG_LINKED_SERVER` | FLAGS | The name of the linked server that points to the source SQL Server instance. |
+| `gcloud database-migration migration-jobs update` | `--sqlserver-dag-source-ag=SQLSERVER_DAG_SOURCE_AG` | FLAGS | The name of the source availability group. |
+| `gcloud database-migration migration-jobs verify` | `MIGRATION_JOB` | POSITIONAL ARGUMENTS | ID of the migration\_job or fully qualified identifier for the migration\_job. |
+| `gcloud database-migration migration-jobs verify` | `--region=REGION` | POSITIONAL ARGUMENTS | The name of the region. |
+| `gcloud database-migration migration-jobs verify` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `resume` / `start` / `stop` / `update` / `verify` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`MIGRATION_JOB_ID`), also in their descriptions.
 - Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud database-migration migration-jobs update` (added: `MIGRATION_JOB_ID --region=REGION --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.

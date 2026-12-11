@@ -554,8 +554,47 @@ REGIONAL ENDPOINTS
     regional/endpoint_mode regional-preferred.
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud database-migration conversion-workspaces mapping-rules list` | `--conversion-workspace=CONVERSION_WORKSPACE` | REQUIRED FLAGS | ID of the conversion\_workspace or fully qualified identifier for the conversion\_workspace. |
+| `gcloud database-migration conversion-workspaces mapping-rules list` | `--region=REGION` | REQUIRED FLAGS | The name of the region. |
+| `gcloud database-migration conversion-workspaces mapping-rules list` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud database-migration conversion-workspaces mapping-rules list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud database-migration conversion-workspaces mapping-rules list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud database-migration conversion-workspaces mapping-rules list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud database-migration conversion-workspaces mapping-rules list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud database-migration conversion-workspaces mapping-rules list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud database-migration conversion-workspaces rollback` | `CONVERSION_WORKSPACE` | POSITIONAL ARGUMENTS | ID of the conversion\_workspace or fully qualified identifier for the conversion\_workspace. |
+| `gcloud database-migration conversion-workspaces rollback` | `--region=REGION` | POSITIONAL ARGUMENTS | The Cloud region for the conversion\_workspace. |
+| `gcloud database-migration conversion-workspaces rollback` | `--no-async` | FLAGS | Waits for the operation in progress to complete before returning. |
+| `gcloud database-migration conversion-workspaces rollback` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud database-migration conversion-workspaces seed` | `CONVERSION_WORKSPACE` | POSITIONAL ARGUMENTS | ID of the conversion\_workspace or fully qualified identifier for the conversion\_workspace. |
+| `gcloud database-migration conversion-workspaces seed` | `--region=REGION` | POSITIONAL ARGUMENTS | The Cloud region for the conversion\_workspace. |
+| `gcloud database-migration conversion-workspaces seed` | `--destination-connection-profile=DESTINATION_CONNECTION_PROFILE` | REQUIRED FLAGS | ID of the connection\_profile or fully qualified identifier for the connection\_profile. |
+| `gcloud database-migration conversion-workspaces seed` | `--gcs-path=GCS_PATH` | REQUIRED FLAGS | The Cloud Storage path containing the schema report files. |
+| `gcloud database-migration conversion-workspaces seed` | `--source-connection-profile=SOURCE_CONNECTION_PROFILE` | REQUIRED FLAGS | ID of the connection\_profile or fully qualified identifier for the connection\_profile. |
+| `gcloud database-migration conversion-workspaces seed` | `--no-async` | OPTIONAL FLAGS | Waits for the operation in progress to complete before returning. |
+| `gcloud database-migration conversion-workspaces seed` | `--[no-]auto-commit` | OPTIONAL FLAGS | Auto-commit the conversion workspace (default: True). |
+| `gcloud database-migration conversion-workspaces seed` | `--endpoint-mode=ENDPOINT_MODE` | OPTIONAL FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud database-migration conversion-workspaces seed` | `--source-database-name-override=SOURCE_DATABASE_NAME_OVERRIDE` | OPTIONAL FLAGS | The database name to use when seeding from a connection profile. |
+| `gcloud database-migration conversion-workspaces update` | `CONVERSION_WORKSPACE` | POSITIONAL ARGUMENTS | ID of the conversion\_workspace or fully qualified identifier for the conversion\_workspace. |
+| `gcloud database-migration conversion-workspaces update` | `--region=REGION` | POSITIONAL ARGUMENTS | The Cloud region for the conversion\_workspace. |
+| `gcloud database-migration conversion-workspaces update` | `--no-async` | FLAGS | Waits for the operation in progress to complete before returning. |
+| `gcloud database-migration conversion-workspaces update` | `--display-name=DISPLAY_NAME` | FLAGS | A user-friendly name for the conversion workspace. |
+| `gcloud database-migration conversion-workspaces update` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud database-migration conversion-workspaces update` | `--global-filter=GLOBAL_FILTER` | FLAGS | Filter the source entities based on AIP-160 (https://google.aip.dev/160) standard. |
+| `gcloud database-migration conversion-workspaces update` | `--source-database-name-override=SOURCE_DATABASE_NAME_OVERRIDE` | FLAGS | The database name to use when seeding from a connection profile. |
+| `gcloud database-migration conversion-workspaces update` | `--[no-]auto-conversion` | FLAGS | Whether to enable Gemini auto-conversion. |
+| `gcloud database-migration conversion-workspaces update` | `--ai-processing-location=AI_PROCESSING_LOCATION` | FLAGS | The location where Gemini features process the conversion workspace data, which can be outside of the conversion workspace region. |
+| `gcloud database-migration conversion-workspaces update` | `--[no-]quality-assessment` | FLAGS | Whether to enable Gemini quality assessment. |
+| `gcloud database-migration conversion-workspaces update` | `--[no-]conversion-assistance` | FLAGS | Whether to enable Gemini conversion assistance. |
+| `gcloud database-migration conversion-workspaces update` | `--[no-]pattern-matching` | FLAGS | Whether to enable Gemini pattern matching. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `rollback` / `seed` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`CONVERSION_WORKSPACE_ID`), also in their descriptions.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
