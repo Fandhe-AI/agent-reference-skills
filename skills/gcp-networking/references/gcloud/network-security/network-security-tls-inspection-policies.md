@@ -282,6 +282,15 @@ NOTES
         $ gcloud beta network-security tls-inspection-policies import
 ```
 
+Adapted (not in the official docs): runnable form of the example(s) above: `$VARIABLE` placeholders are quoted and the corrections listed in Notes are applied.
+
+```bash
+gcloud network-security tls-inspection-policies import TLS_INSPECTION_POLICY_ID \
+    --source=my-tls-inspection-policy.yaml \
+    --location="${REGION}" \
+    --project=PROJECT_ID
+```
+
 ### gcloud network-security tls-inspection-policies list
 
 Adapted (not in the official docs): in this help text, the example starts on its own line instead of after "run:" (Notes); the rest of the help text is verbatim (see Notes).
@@ -375,6 +384,13 @@ NOTES
         $ gcloud alpha network-security tls-inspection-policies list
 
         $ gcloud beta network-security tls-inspection-policies list
+```
+
+Adapted (not in the official docs): runnable form of the example(s) above: `$VARIABLE` placeholders are quoted and the corrections listed in Notes are applied.
+
+```bash
+gcloud network-security tls-inspection-policies list \
+    --location="${REGION}"
 ```
 
 ### gcloud beta network-security tls-inspection-policies delete

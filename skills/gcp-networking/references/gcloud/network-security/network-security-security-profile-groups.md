@@ -408,7 +408,7 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 gcloud network-security security-profile-groups create my-security-profile-group \
     --organization=ORGANIZATION_ID \
     --location=global \
-    --threat-prevention-profile='organizations/1234/locations/global/securityProfiles/SECURITY_PROFILE_ID' \
+    --threat-prevention-profile='organizations/ORGANIZATION_ID/locations/global/securityProfiles/SECURITY_PROFILE_ID' \
     --description='optional description'
 ```
 
@@ -1023,7 +1023,7 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 gcloud network-security security-profile-groups update SECURITY_PROFILE_GROUP_ID \
     --organization=ORGANIZATION_ID \
     --location=global \
-    --threat-prevention-profile='organizations/1234/locations/global/securityProfiles/SECURITY_PROFILE_ID' \
+    --threat-prevention-profile='organizations/ORGANIZATION_ID/locations/global/securityProfiles/SECURITY_PROFILE_ID' \
     --description='New Security Profile of type threat prevention'
 ```
 
