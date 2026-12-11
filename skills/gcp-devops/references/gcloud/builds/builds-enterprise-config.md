@@ -40,13 +40,6 @@ SYNOPSIS
         [--region=REGION] [GCLOUD_WIDE_FLAG ...]
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`; check the target first with the `describe` command of the same group where it exists (see Notes).
-
-```bash
-gcloud alpha builds enterprise-config bitbucketserver delete CONFIG_ID \
-    --project=PROJECT_ID
-```
-
 ### gcloud alpha builds enterprise-config bitbucketserver describe
 
 ```text
@@ -57,13 +50,6 @@ NAME
 SYNOPSIS
     gcloud alpha builds enterprise-config bitbucketserver describe CONFIG
         [--region=REGION] [GCLOUD_WIDE_FLAG ...]
-```
-
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`.
-
-```bash
-gcloud alpha builds enterprise-config bitbucketserver describe CONFIG_ID \
-    --project=PROJECT_ID
 ```
 
 ### gcloud alpha builds enterprise-config bitbucketserver list
@@ -78,13 +64,6 @@ SYNOPSIS
         [--region=REGION] [--filter=EXPRESSION] [--limit=LIMIT]
         [--page-size=PAGE_SIZE] [--sort-by=[FIELD,...]] [--uri]
         [GCLOUD_WIDE_FLAG ...]
-```
-
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`.
-
-```bash
-gcloud alpha builds enterprise-config bitbucketserver list \
-    --project=PROJECT_ID
 ```
 
 ### gcloud alpha builds enterprise-config bitbucketserver update
@@ -102,14 +81,6 @@ SYNOPSIS
         [--region=REGION] [--ssl-ca-file=PATH_TO_FILE] [--user-name=USER_NAME]
         [--webhook-secret-secret-version=WEBHOOK_SECRET_SECRET_VERSION]
         [GCLOUD_WIDE_FLAG ...]
-```
-
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`; it also passes `--admin-access-token-secret-version=ADMIN_ACCESS_TOKEN_SECRET_VERSION`, the first update flag in the SYNOPSIS that takes a single value, as the field to change; check the target first with the `describe` command of the same group where it exists (see Notes).
-
-```bash
-gcloud alpha builds enterprise-config bitbucketserver update CONFIG_ID \
-    --admin-access-token-secret-version=ADMIN_ACCESS_TOKEN_SECRET_VERSION \
-    --project=PROJECT_ID
 ```
 
 ### gcloud alpha builds enterprise-config github create
@@ -136,15 +107,6 @@ SYNOPSIS
         [--name=NAME --region=REGION] [GCLOUD_WIDE_FLAG ...]
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`; for each required choice it uses the first alternative (``); check the target first with the `describe` command of the same group where it exists (see Notes).
-
-```bash
-gcloud alpha builds enterprise-config github create \
-    --app-id=APP_ID \
-    --host-uri=HOST_URI \
-    --project=PROJECT_ID
-```
-
 ### gcloud alpha builds enterprise-config github delete
 
 ```text
@@ -155,13 +117,6 @@ NAME
 SYNOPSIS
     gcloud alpha builds enterprise-config github delete CONFIG
         [--region=REGION] [GCLOUD_WIDE_FLAG ...]
-```
-
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`; check the target first with the `describe` command of the same group where it exists (see Notes).
-
-```bash
-gcloud alpha builds enterprise-config github delete CONFIG_ID \
-    --project=PROJECT_ID
 ```
 
 ### gcloud alpha builds enterprise-config github describe
@@ -176,13 +131,6 @@ SYNOPSIS
         [--region=REGION] [GCLOUD_WIDE_FLAG ...]
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`.
-
-```bash
-gcloud alpha builds enterprise-config github describe CONFIG_ID \
-    --project=PROJECT_ID
-```
-
 ### gcloud alpha builds enterprise-config github list
 
 ```text
@@ -194,13 +142,6 @@ SYNOPSIS
     gcloud alpha builds enterprise-config github list [--region=REGION]
         [--filter=EXPRESSION] [--limit=LIMIT] [--page-size=PAGE_SIZE]
         [--sort-by=[FIELD,...]] [--uri] [GCLOUD_WIDE_FLAG ...]
-```
-
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`.
-
-```bash
-gcloud alpha builds enterprise-config github list \
-    --project=PROJECT_ID
 ```
 
 ### gcloud alpha builds enterprise-config github update
@@ -225,14 +166,6 @@ SYNOPSIS
           --private-key-version-name=PRIVATE_KEY_VERSION_NAME
           --webhook-secret-version-name=WEBHOOK_SECRET_VERSION_NAME]]
         [GCLOUD_WIDE_FLAG ...]
-```
-
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`; it also passes `--app-id=APP_ID`, the first update flag in the SYNOPSIS that takes a single value, as the field to change; check the target first with the `describe` command of the same group where it exists (see Notes).
-
-```bash
-gcloud alpha builds enterprise-config github update CONFIG_ID \
-    --app-id=APP_ID \
-    --project=PROJECT_ID
 ```
 
 ## Options / Props
@@ -316,9 +249,9 @@ gcloud alpha builds enterprise-config github update CONFIG_ID \
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Adapted from the official docs: the help of `gcloud alpha builds enterprise-config bitbucketserver delete` / `gcloud alpha builds enterprise-config bitbucketserver describe` / `gcloud alpha builds enterprise-config bitbucketserver list` / `gcloud alpha builds enterprise-config bitbucketserver update` / `gcloud alpha builds enterprise-config github create` / `gcloud alpha builds enterprise-config github delete` / `gcloud alpha builds enterprise-config github describe` / `gcloud alpha builds enterprise-config github list` / `gcloud alpha builds enterprise-config github update` have no EXAMPLES in any release track on this page; this page adds a minimal example after each help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values), and `--project=PROJECT_ID`; optional arguments are left out. Before running `gcloud alpha builds enterprise-config bitbucketserver delete` / `gcloud alpha builds enterprise-config bitbucketserver update` / `gcloud alpha builds enterprise-config github create` / `gcloud alpha builds enterprise-config github delete` / `gcloud alpha builds enterprise-config github update`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change. The minimal example of `gcloud alpha builds enterprise-config bitbucketserver update` also passes `--admin-access-token-secret-version=ADMIN_ACCESS_TOKEN_SECRET_VERSION`, the first update flag in the SYNOPSIS that takes a single value, as the field to change; use the update flags on this page for other fields. The minimal example of `gcloud alpha builds enterprise-config github update` also passes `--app-id=APP_ID`, the first update flag in the SYNOPSIS that takes a single value, as the field to change; use the update flags on this page for other fields.
+- The help of `gcloud alpha builds enterprise-config bitbucketserver delete` / `describe` / `list` / `update` and `github create` / `delete` / `describe` / `list` / `update` has no EXAMPLES in any release track on this page, and this page adds none: follow the SYNOPSIS above. Before running a command that changes resources or sends a request, check the target with the `describe` command of the same group, with the same project, location and ID as the change.
 - Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
+- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/alpha/builds/enterprise-config (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

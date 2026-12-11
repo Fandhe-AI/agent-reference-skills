@@ -39,7 +39,7 @@ EXAMPLES
 
         $ gcloud builds triggers create bitbucket-cloud \
             --name="my-trigger" \
-            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@my-project.iam.gserviceaccount.com" \
+            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@PROJECT_ID.iam.gserviceaccount.com" \
             --repository="projects/PROJECT_ID/locations/us-central1/connections/myconn/repositories/myrepo" --branch-pattern=".*" \
             --build-config="cloudbuild.yaml" --region=us-central1 \
             --project=PROJECT_ID
@@ -48,7 +48,7 @@ EXAMPLES
 
         $ gcloud builds triggers create bitbucket-cloud \
             --name="my-trigger" \
-            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@my-project.iam.gserviceaccount.com" \
+            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@PROJECT_ID.iam.gserviceaccount.com" \
             --repository="projects/PROJECT_ID/locations/us-central1/connections/myconn/repositories/myrepo" --build-config="cloudbuild.yaml" \
             --pull-request-pattern="^main$" --region=us-central1 \
             --project=PROJECT_ID
@@ -271,7 +271,7 @@ EXAMPLES
 
         $ gcloud builds triggers create bitbucket-data-center \
             --name="my-trigger" \
-            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@my-project.iam.gserviceaccount.com" \
+            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@PROJECT_ID.iam.gserviceaccount.com" \
             --repository="projects/PROJECT_ID/locations/us-central1/connections/myconn/repositories/myrepo" --branch-pattern=".*" \
             --build-config="cloudbuild.yaml" --region=us-central1 \
             --project=PROJECT_ID
@@ -280,7 +280,7 @@ EXAMPLES
 
         $ gcloud builds triggers create bitbucket-data-center \
             --name="my-trigger" \
-            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@my-project.iam.gserviceaccount.com" \
+            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@PROJECT_ID.iam.gserviceaccount.com" \
             --repository="projects/PROJECT_ID/locations/us-central1/connections/myconn/repositories/myrepo" --build-config="cloudbuild.yaml" \
             --pull-request-pattern="^main$" --region=us-central1 \
             --project=PROJECT_ID
@@ -498,7 +498,7 @@ EXAMPLES
 
         $ gcloud builds triggers create bitbucketserver \
             --name="my-trigger" \
-            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@my-project.iam.gserviceaccount.com" \
+            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@PROJECT_ID.iam.gserviceaccount.com" \
             --project-key="GoogleCloudPlatform" \
             --repo-slug="cloud-builders" \
             --bitbucket-server-config-resource="projects/PROJECT_ID/locations/global/bitbucketServerConfigs/BITBUCKET_SERVER_CONFIG_ID" --branch-pattern=".*" \
@@ -509,7 +509,7 @@ EXAMPLES
 
         $ gcloud builds triggers create bitbucketserver \
             --name="my-trigger" \
-            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@my-project.iam.gserviceaccount.com" \
+            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@PROJECT_ID.iam.gserviceaccount.com" \
             --project-key="GoogleCloudPlatform" \
             --repo-slug="cloud-builders" \
             --bitbucket-server-config-resource="projects/PROJECT_ID/locations/global/bitbucketServerConfigs/BITBUCKET_SERVER_CONFIG_ID" --pull-request-pattern="^main$" \
@@ -750,7 +750,7 @@ EXAMPLES
 
         $ gcloud builds triggers create cloud-source-repositories \
             --name="my-trigger" \
-            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@my-project.iam.gserviceaccount.com" --repo="my-repo" \
+            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@PROJECT_ID.iam.gserviceaccount.com" --repo="my-repo" \
             --branch-pattern=".*" --build-config="cloudbuild.yaml" \
             --project=PROJECT_ID
 
@@ -954,7 +954,7 @@ EXAMPLES
     To create a push trigger with a 1st-gen repository for all branches:
 
         $ gcloud builds triggers create github --name="my-trigger" \
-            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@my-project.iam.gserviceaccount.com" \
+            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@PROJECT_ID.iam.gserviceaccount.com" \
             --repo-owner="GoogleCloudPlatform" \
             --repo-name="cloud-builders" --branch-pattern=".*" \
             --build-config="cloudbuild.yaml" \
@@ -963,7 +963,7 @@ EXAMPLES
     To create a pull request trigger with a 1st-gen repository for master:
 
         $ gcloud builds triggers create github --name="my-trigger" \
-            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@my-project.iam.gserviceaccount.com" \
+            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@PROJECT_ID.iam.gserviceaccount.com" \
             --repo-owner="GoogleCloudPlatform" \
             --repo-name="cloud-builders" --pull-request-pattern="^master$" \
             --build-config="cloudbuild.yaml" \
@@ -1227,7 +1227,7 @@ EXAMPLES
     To create a push trigger with a 2nd-gen repository for all branches:
 
         $ gcloud builds triggers create gitlab --name="my-trigger" \
-            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@my-project.iam.gserviceaccount.com" \
+            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@PROJECT_ID.iam.gserviceaccount.com" \
             --repository="projects/PROJECT_ID/locations/us-central1/connections/myconn/repositories/myrepo" --branch-pattern=".*" \
             --build-config="cloudbuild.yaml" --region=us-central1 \
             --project=PROJECT_ID
@@ -1235,7 +1235,7 @@ EXAMPLES
     To create a pull request trigger with a 2nd-gen repository for main:
 
         $ gcloud builds triggers create gitlab --name="my-trigger" \
-            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@my-project.iam.gserviceaccount.com" \
+            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@PROJECT_ID.iam.gserviceaccount.com" \
             --repository="projects/PROJECT_ID/locations/us-central1/connections/myconn/repositories/myrepo" --build-config="cloudbuild.yaml" \
             --pull-request-pattern="^main$" --region=us-central1 \
             --project=PROJECT_ID

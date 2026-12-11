@@ -448,7 +448,7 @@ EXAMPLES
     and install a GitHub App in that server. After following the URL, you can
     get the connection's installation state with The describe command:
 
-        $ gcloud alpha builds connections describe my-ghe-conn \
+        $ gcloud alpha builds connections describe CONNECTION_ID \
             --region=us-central1 \
             --project=PROJECT_ID
 

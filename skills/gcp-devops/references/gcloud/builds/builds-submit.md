@@ -46,7 +46,7 @@ EXAMPLES
     gs://bucket/object.zip:
 
         $ gcloud builds submit "gs://bucket/object.zip" \
-           --tag=gcr.io/my-project/image \
+           --tag=gcr.io/PROJECT_ID/image \
            --project=PROJECT_ID
 
     To submit a build with source located at storage URL gs://bucket/object.zip
@@ -63,7 +63,7 @@ EXAMPLES
 
     To submit a build with local source source.tgz asynchronously:
 
-        $ gcloud builds submit "source.tgz" --tag=gcr.io/my-project/image \
+        $ gcloud builds submit "source.tgz" --tag=gcr.io/PROJECT_ID/image \
             --async \
             --project=PROJECT_ID
 
@@ -79,14 +79,16 @@ EXAMPLES
     projects/PROJECT_ID/locations/us-west1/connections/CONNECTION_ID/repositories/REPOSITORY_ID:
 
         $ gcloud builds submit \
-            "projects/PROJECT_ID/locations/us-west1/connections/CONNECTION_ID/repositories/REPOSITORY_ID" --revision=main
+            "projects/PROJECT_ID/locations/us-west1/connections/CONNECTION_ID/repositories/REPOSITORY_ID" --revision=main \
+            --project=PROJECT_ID
 
     To submit a build with source from a Developer Connect GitRepositoryLink
     resource
     projects/PROJECT_ID/locations/us-west1/connections/CONNECTION_ID/gitRepositoryLinks/GIT_REPOSITORY_LINK_ID:
 
         $ gcloud builds submit \
-            "projects/PROJECT_ID/locations/us-west1/connections/CONNECTION_ID/gitRepositoryLinks/GIT_REPOSITORY_LINK_ID" --revision=main
+            "projects/PROJECT_ID/locations/us-west1/connections/CONNECTION_ID/gitRepositoryLinks/GIT_REPOSITORY_LINK_ID" --revision=main \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      At most one of these can be specified:

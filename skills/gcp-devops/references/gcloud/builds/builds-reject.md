@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud beta builds reject
 
-Adapted (not in the official docs): in this help text, the `reject` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `reject` examples name the target project with the `PROJECT_ID` placeholder, and the for-loop example reads `build-ids.txt` line by line and quotes the ID (the official one splits the file contents unquoted); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -28,8 +28,9 @@ EXAMPLES
 
     To reject multiple pending builds, run the command in a for loop:
 
-        $ for i in $(cat build-ids.txt); do gcloud beta builds reject $i; \
-            done
+        $ while IFS= read -r i; do \
+            gcloud beta builds reject "${i}" --project=PROJECT_ID; \
+            done < build-ids.txt
 ```
 
 ### gcloud alpha builds reject

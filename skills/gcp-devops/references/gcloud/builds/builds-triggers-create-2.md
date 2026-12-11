@@ -254,7 +254,7 @@ EXAMPLES
     branch my-branch in a GitHub repository named my-repo:
 
         $ gcloud builds triggers create pubsub --name=my-pubsub-trigger \
-            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@my-project.iam.gserviceaccount.com" \
+            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@PROJECT_ID.iam.gserviceaccount.com" \
             --topic=projects/PROJECT_ID/topics/TOPIC_ID \
             --repo=https://www.github.com/owner/repo --repo-type=GITHUB \
             --branch=my-branch \
@@ -264,7 +264,7 @@ EXAMPLES
     branch my-branch in a 2nd-gen GitHub repository resource:
 
         $ gcloud builds triggers create pubsub --name=my-pubsub-trigger \
-            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@my-project.iam.gserviceaccount.com" \
+            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@PROJECT_ID.iam.gserviceaccount.com" \
             --repository=projects/PROJECT_ID/locations/us-west1/connections/CONNECTION_ID/repositories/REPOSITORY_ID --branch=my-branch \
             --project=PROJECT_ID
 
@@ -444,7 +444,7 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 gcloud builds triggers create pubsub \
     --build-config=cloudbuild.yaml \
     --name=my-pubsub-trigger \
-    --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@my-project.iam.gserviceaccount.com" \
+    --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@PROJECT_ID.iam.gserviceaccount.com" \
     --topic=projects/PROJECT_ID/topics/TOPIC_ID \
     --repo=https://www.github.com/owner/repo \
     --repo-type=GITHUB \
@@ -455,7 +455,7 @@ gcloud builds triggers create pubsub \
     --topic=projects/PROJECT_ID/topics/TOPIC_ID \
     --build-config=cloudbuild.yaml \
     --name=my-pubsub-trigger \
-    --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@my-project.iam.gserviceaccount.com" \
+    --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@PROJECT_ID.iam.gserviceaccount.com" \
     --repository=projects/PROJECT_ID/locations/us-west1/connections/CONNECTION_ID/repositories/REPOSITORY_ID \
     --branch=my-branch \
     --region=us-west1 \
@@ -495,7 +495,7 @@ EXAMPLES
     my-branch in a GitHub repository named my-repo:
 
         $ gcloud builds triggers create webhook --name=my-webhook-trigger \
-            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@my-project.iam.gserviceaccount.com" \
+            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@PROJECT_ID.iam.gserviceaccount.com" \
             --secret=projects/PROJECT_ID/secrets/SECRET_ID/versions/2 \
             --repo=https://www.github.com/owner/repo --repo-type=GITHUB \
             --branch=my-branch \
@@ -506,7 +506,7 @@ EXAMPLES
     my-branch in a 2nd-gen GitHub repository:
 
         $ gcloud builds triggers create webhook --name=my-webhook-trigger \
-            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@my-project.iam.gserviceaccount.com" \
+            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@PROJECT_ID.iam.gserviceaccount.com" \
             --secret=projects/PROJECT_ID/secrets/SECRET_ID/versions/2 \
             --branch=my-branch \
             --repository=projects/PROJECT_ID/locations/us-west1/connections/CONNECTION_ID/repositories/REPOSITORY_ID \
@@ -690,7 +690,7 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 gcloud builds triggers create webhook \
     --build-config=cloudbuild.yaml \
     --name=my-webhook-trigger \
-    --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@my-project.iam.gserviceaccount.com" \
+    --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@PROJECT_ID.iam.gserviceaccount.com" \
     --secret=projects/PROJECT_ID/secrets/SECRET_ID/versions/2 \
     --repo=https://www.github.com/owner/repo \
     --repo-type=GITHUB \
@@ -700,7 +700,7 @@ gcloud builds triggers create webhook \
 gcloud builds triggers create webhook \
     --build-config=cloudbuild.yaml \
     --name=my-webhook-trigger \
-    --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@my-project.iam.gserviceaccount.com" \
+    --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@PROJECT_ID.iam.gserviceaccount.com" \
     --secret=projects/PROJECT_ID/secrets/SECRET_ID/versions/2 \
     --branch=my-branch \
     --repository=projects/PROJECT_ID/locations/us-west1/connections/CONNECTION_ID/repositories/REPOSITORY_ID \
@@ -791,7 +791,7 @@ SYNOPSIS
 
 ### gcloud beta builds triggers create developer-connect
 
-Adapted (not in the official docs): in this help text, the `developer-connect` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `developer-connect` examples name the target project with the `PROJECT_ID` placeholder, and the pull request example uses `--git-repository-link` (the help text has `--repository`, which this command does not have; see Notes); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -817,7 +817,7 @@ EXAMPLES
 
         $ gcloud beta builds triggers create developer-connect \
             --name="my-trigger" \
-            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@my-project.iam.gserviceaccount.com" \
+            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@PROJECT_ID.iam.gserviceaccount.com" \
             --git-repository-link="projects/PROJECT_ID/locations/us-central1/connections/myconn/gitRepositoryLinks/mylink" --branch-pattern=".*" \
             --build-config="cloudbuild.yaml" --region=us-central1 \
             --project=PROJECT_ID
@@ -826,8 +826,8 @@ EXAMPLES
 
         $ gcloud beta builds triggers create developer-connect \
             --name="my-trigger" \
-            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@my-project.iam.gserviceaccount.com" \
-            --repository="projects/PROJECT_ID/locations/us-central1/connections/myconn/gitRepositoryLinks/mylink" --build-config="cloudbuild.yaml" \
+            --service-account="projects/PROJECT_ID/serviceAccounts/my-byosa@PROJECT_ID.iam.gserviceaccount.com" \
+            --git-repository-link="projects/PROJECT_ID/locations/us-central1/connections/myconn/gitRepositoryLinks/mylink" --build-config="cloudbuild.yaml" \
             --pull-request-pattern="^main$" --region=us-central1 \
             --project=PROJECT_ID
 ```
@@ -1251,9 +1251,10 @@ SYNOPSIS
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the 2nd gen repository examples name a repository in `us-west1` but omit `--region`; without it (and without the `builds/region` property) the trigger is created in, or looked up in, `global`, and the `--region` description of `triggers create` says that a region must be specified for 2nd gen repositories ("global is not supported"); the runnable form adds `--region=us-west1`, the location in the repository name.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the examples omit the build configuration, which the SYNOPSIS requires (one of `--build-config`, `--inline-config` or `--dockerfile`; gcloud 593.0.0: "(--build-config | --inline-config | [--dockerfile ...]) must be specified"); the runnable form adds `--build-config=cloudbuild.yaml`, the value used by the other `builds triggers create` examples.
-- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the second Pub/Sub example ("listens to topic my-topic") omits `--topic`, which the SYNOPSIS requires (gcloud 593.0.0: "--topic must be specified"); the runnable form adds `--topic=projects/my-project/topics/my-topic`, the topic of the first example on this page.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the second Pub/Sub example ("listens to topic my-topic") omits `--topic`, which the SYNOPSIS requires (gcloud 593.0.0: "--topic must be specified"); the runnable form adds `--topic=projects/PROJECT_ID/topics/TOPIC_ID`, the topic of the first example on this page.
 - The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the examples marked Adapted (see the Corrected lines above).
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
+- Corrected from the official docs: the second `developer-connect` example (pull request trigger) in `gcloud help` passes `--repository`, but the SYNOPSIS and `## Options / Props` of this command have only `--git-repository-link` (gcloud 593.0.0); the example here uses `--git-repository-link`, as the first example does.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/builds/triggers/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
