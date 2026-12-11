@@ -516,7 +516,7 @@ SYNOPSIS
 | `gcloud netapp volumes update` | `--source-snapshot=SOURCE_SNAPSHOT` | FLAGS | ID of the snapshot or fully qualified identifier for the snapshot. |
 | `gcloud netapp volumes update` | `--storage-pool=STORAGE_POOL` | FLAGS | ID of the storage\_pool or fully qualified identifier for the storage\_pool. |
 | `gcloud netapp volumes update` | `--throughput-mibps=THROUGHPUT_MIBPS` | FLAGS | The desired throughput of the volume in MiB/s. |
-| `gcloud netapp volumes update` | `--tiering-policy=[tier-action=ENABLED\|PAUSED,...]` | FLAGS | Tiering Policy contains auto tiering policy on a volume. |
+| `gcloud netapp volumes update` | `--tiering-policy=[tier-action=ENABLED|PAUSED,...]` | FLAGS | Tiering Policy contains auto tiering policy on a volume. |
 | `gcloud netapp volumes update` | `--unix-permissions=UNIX_PERMISSIONS` | FLAGS | Unix permissions the mount point will be created with. |
 | `gcloud netapp volumes update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
 | `gcloud netapp volumes update` | `--clear-labels` | FLAGS | Remove all labels. |
