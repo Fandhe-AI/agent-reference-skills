@@ -1,0 +1,37 @@
+learn_path	effective_url	source_repo	public_mirror	license	tier	note
+azure/storage/blobs/storage-blobs-introduction	https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction	azure-docs-pr	azure-docs	CC-BY-4.0	1	
+azure/aks/what-is-aks	https://learn.microsoft.com/en-us/azure/aks/what-is-aks	azure-aks-docs-pr	-	-	2	no public mirror in MicrosoftDocs public repo list
+azure/ai-foundry/what-is-azure-ai-foundry	https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry	azure-ai-docs-pr	-	-	2	no public mirror in MicrosoftDocs public repo list
+azure/cosmos-db/introduction	https://learn.microsoft.com/en-us/azure/cosmos-db/overview	nosql-docs-pr	-	-	2	no public mirror in MicrosoftDocs public repo list
+azure/azure-functions/functions-overview	https://learn.microsoft.com/en-us/azure/azure-functions/functions-overview	azure-docs-pr	azure-docs	CC-BY-4.0	1	
+azure/app-service/overview	https://learn.microsoft.com/en-us/azure/app-service/overview	azure-docs-pr	azure-docs	CC-BY-4.0	1	
+azure/container-apps/overview	https://learn.microsoft.com/en-us/azure/container-apps/overview	azure-docs-pr	azure-docs	CC-BY-4.0	1	
+azure/key-vault/general/overview	https://learn.microsoft.com/en-us/azure/key-vault/general/overview	azure-security-docs-pr	-	-	2	no public mirror in MicrosoftDocs public repo list
+azure/azure-monitor/fundamentals/overview	https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/overview	azure-monitor-docs-pr	azure-monitor-docs	CC-BY-4.0	1	
+azure/role-based-access-control/built-in-roles	https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles	azure-docs-pr	azure-docs	CC-BY-4.0	1	
+azure/role-based-access-control/permissions/compute	https://learn.microsoft.com/en-us/azure/role-based-access-control/permissions/compute	azure-docs-pr	azure-docs	CC-BY-4.0	1	
+rest/api/storagerp/storage-accounts/create	https://learn.microsoft.com/en-us/rest/api/storagerp/storage-accounts/create?view=rest-storagerp-2026-09-01	azure-docs-rest-apis	-	-	2	no public mirror in MicrosoftDocs public repo list
+cli/azure/storage/account	https://learn.microsoft.com/en-us/cli/azure/storage/account?view=azure-cli-latest	azure-docs-cli	azure-docs-cli	CC-BY-4.0	1	
+azure/azure-sql/database/sql-database-paas-overview	https://learn.microsoft.com/en-us/azure/azure-sql/database/sql-database-paas-overview?view=azuresql	sql-docs-pr	sql-docs	CC-BY-4.0	1	
+azure/postgresql/flexible-server/overview	https://learn.microsoft.com/en-us/azure/postgresql/overview	azure-databases-docs-pr	-	-	2	no public mirror in MicrosoftDocs public repo list
+azure/virtual-machines/overview	https://learn.microsoft.com/en-us/azure/virtual-machines/overview	azure-compute-docs-pr	azure-compute-docs	CC-BY-4.0	1	
+azure/virtual-network/virtual-networks-overview	https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview	azure-docs-pr	azure-docs	CC-BY-4.0	1	
+azure/azure-resource-manager/bicep/overview	https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview	azure-docs-pr	azure-docs	CC-BY-4.0	1	
+azure/developer/azure-developer-cli/overview	https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/overview	azure-dev-docs-pr	azure-dev-docs	CC-BY-4.0	1	
+azure/developer/javascript/sdk/azure-sdk-overview					-	HTTP 404
+azure/search/search-what-is-azure-search	https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search	azure-ai-docs-pr	-	-	2	no public mirror in MicrosoftDocs public repo list
+azure/api-management/api-management-key-concepts	https://learn.microsoft.com/en-us/azure/api-management/api-management-key-concepts	azure-docs-pr	azure-docs	CC-BY-4.0	1	
+azure/service-bus-messaging/service-bus-messaging-overview	https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-messaging-overview	azure-docs-pr	azure-docs	CC-BY-4.0	1	
+azure/container-registry/container-registry-intro	https://learn.microsoft.com/en-us/azure/container-registry/container-registry-intro	azure-management-docs-pr	-	-	2	no public mirror in MicrosoftDocs public repo list
+azure/governance/policy/overview	https://learn.microsoft.com/en-us/azure/governance/policy/overview	azure-docs-pr	azure-docs	CC-BY-4.0	1	
+azure/defender-for-cloud/defender-for-cloud-introduction	https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction	defender-docs-pr	-	-	2	no public mirror in MicrosoftDocs public repo list
+azure/architecture/guide/	https://learn.microsoft.com/en-us/azure/architecture/guide/	architecture-center-pr	-	-	2	no public mirror in MicrosoftDocs public repo list
+entra/identity/managed-identities-azure-resources/overview	https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview	entra-docs-pr	entra-docs	MIT	3	LICENSE file MIT; README/ThirdPartyNotices say CC-BY-4.0 docs + MIT code
+azure/machine-learning/overview-what-is-azure-machine-learning	https://learn.microsoft.com/en-us/azure/machine-learning/overview-what-is-azure-machine-learning?view=azureml-api-2	azure-ai-docs-pr	-	-	2	no public mirror in MicrosoftDocs public repo list
+azure/ai-services/openai/overview	https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure	azure-ai-docs-pr	-	-	2	no public mirror in MicrosoftDocs public repo list
+azure/foundry/what-is-foundry	https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry	azure-ai-docs-pr	-	-	2	no public mirror in MicrosoftDocs public repo list
+azure/developer/terraform/overview	https://learn.microsoft.com/en-us/azure/developer/terraform/overview	azure-dev-docs-pr	azure-dev-docs	CC-BY-4.0	1	
+azure/static-web-apps/overview	https://learn.microsoft.com/en-us/azure/static-web-apps/overview	azure-docs-pr	azure-docs	CC-BY-4.0	1	
+azure/event-grid/overview	https://learn.microsoft.com/en-us/azure/event-grid/overview	azure-docs-pr	azure-docs	CC-BY-4.0	1	
+azure/data-factory/introduction	https://learn.microsoft.com/en-us/azure/data-factory/introduction	azure-docs-pr	azure-docs	CC-BY-4.0	1	
+azure/logic-apps/logic-apps-overview	https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview	azure-docs-pr	azure-docs	CC-BY-4.0	1	

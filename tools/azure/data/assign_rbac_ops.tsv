@@ -1,0 +1,153 @@
+provider	azure_service	n_actions	n_data_actions	skills	basis
+Microsoft.AAD	Microsoft Entra Domain Services	16	0	OUT	from assign_providers.tsv
+microsoft.aadiam	Azure Active Directory	28	0	OUT	from assign_providers.tsv
+Microsoft.Addons	core	6	0	OUT	from assign_providers.tsv
+Microsoft.ADHybridHealthService	Microsoft Entra ID	71	0	OUT	from assign_providers.tsv
+Microsoft.Advisor	Azure Advisor	29	0	azure-governance-cost	from assign_providers.tsv
+Microsoft.AlertsManagement	Azure Monitor	38	0	azure-monitor-insights	from assign_providers.tsv
+Microsoft.AnalysisServices	Azure Analysis Services	17	0	azure-analytics	from assign_providers.tsv
+Microsoft.ApiCenter	Azure API Center	155	9	azure-apim-integration	from assign_providers.tsv
+Microsoft.ApiManagement	API Management	512	2	azure-apim-integration	from assign_providers.tsv
+microsoft.app	Azure Container Apps	209	91	azure-container-apps-acr	from assign_providers.tsv
+Microsoft.AppComplianceAutomation	App Compliance Automation Tool for Microsoft 365	40	0	azure-governance-cost	from assign_providers.tsv
+Microsoft.AppConfiguration	Azure App Configuration	46	9	azure-app-dev-services	from assign_providers.tsv
+Microsoft.AppPlatform	Azure Spring Apps	162	16	OUT	spec dir table (namespace suffix)
+Microsoft.Attestation	Azure Attestation Service	23	0	azure-key-vault-security	from assign_providers.tsv
+Microsoft.Authorization	Azure Policy, Azure RBAC, Azure Resource Manager	75	0	azure-bicep-arm;azure-governance-cost;azure-rbac-identity	from assign_providers.tsv
+Microsoft.Automation	Automation	136	0	azure-virtual-machines	from assign_providers.tsv
+Microsoft.AVS	Azure VMware Solution	78	0	OUT	from assign_providers.tsv
+Microsoft.AzureActiveDirectory	Azure Active Directory B2C	21	0	OUT	from assign_providers.tsv
+Microsoft.AzureFleet	Azure Compute Fleet	13	0	azure-networking	from assign_providers.tsv
+Microsoft.AzureSphere	Azure Sphere	49	0	OUT	from assign_providers.tsv
+Microsoft.AzureStack	Azure Stack	25	0	OUT	from assign_providers.tsv
+Microsoft.AzureStackHCI	Azure Local	165	3	OUT	from assign_providers.tsv
+Microsoft.Batch	Batch	63	6	azure-virtual-machines	from assign_providers.tsv
+Microsoft.Billing	Cost Management + Billing	248	0	azure-governance-cost	from assign_providers.tsv
+Microsoft.BillingBenefits	Azure savings plans	36	0	azure-governance-cost	from assign_providers.tsv
+Microsoft.Blueprint	Azure Blueprints	16	0	OUT	from assign_providers.tsv
+Microsoft.BotService	Azure Bot Service	66	0	azure-ai-search-services	from assign_providers.tsv
+Microsoft.Cache	Azure Managed Redis, Azure Cache for Redis	78	0	OUT;azure-redis	from assign_providers.tsv
+Microsoft.Capacity	core	40	0	azure-governance-cost	from assign_providers.tsv
+Microsoft.Carbon	Azure carbon optimization	6	0	azure-governance-cost	from assign_providers.tsv
+Microsoft.Cdn	Content Delivery Network	209	0	azure-networking	from assign_providers.tsv
+Microsoft.CertificateRegistration	App Service Certificates	19	0	azure-app-service-swa	from assign_providers.tsv
+Microsoft.Chaos	Azure Chaos Studio	38	0	azure-backup-recovery	from assign_providers.tsv
+Microsoft.CognitiveServices	Cognitive Services	144	1600	azure-foundry-models	from assign_providers.tsv
+Microsoft.Commerce	core	4	0	azure-governance-cost	from assign_providers.tsv
+Microsoft.Communication	Azure Communication Services	54	0	azure-communication-services	from assign_providers.tsv
+Microsoft.Compute	Virtual Machines, Virtual Machine Scale Sets	296	7	azure-virtual-machines	from assign_providers.tsv
+Microsoft.ComputeLimit	Microsoft Compute Limit	11	0	azure-governance-cost	from assign_providers.tsv
+Microsoft.ComputeSchedule	Azure Virtual Desktop	57	0	azure-virtual-machines	from assign_providers.tsv
+microsoft.connectedvmwarevsphere	Azure Arc-enabled VMware vSphere	63	1	OUT	from assign_providers.tsv
+Microsoft.Consumption	Cost Management	28	0	azure-governance-cost	from assign_providers.tsv
+Microsoft.ContainerInstance	Container Instances	39	0	azure-container-apps-acr	from assign_providers.tsv
+Microsoft.ContainerRegistry	Container Registry	114	14	azure-container-apps-acr	from assign_providers.tsv
+Microsoft.ContainerService	Azure Kubernetes Service (AKS)	157	1370	azure-aks	from assign_providers.tsv
+Microsoft.CostManagement	Cost Management	55	0	azure-governance-cost	from assign_providers.tsv
+Microsoft.CustomerLockbox	Customer Lockbox for Microsoft Azure	11	0	azure-key-vault-security	from assign_providers.tsv
+Microsoft.Dashboard	Azure Managed Grafana	38	4	azure-monitor-insights	from assign_providers.tsv
+Microsoft.DataBox	Azure Data Box	22	0	azure-migrate-transfer	from assign_providers.tsv
+Microsoft.DataBoxEdge	Azure Stack Edge	81	0	OUT	from assign_providers.tsv
+Microsoft.Databricks	Azure Databricks	33	0	azure-databricks	from assign_providers.tsv
+Microsoft.DataFactory	Data Factory	169	1	azure-analytics	from assign_providers.tsv
+Microsoft.DataLakeAnalytics	Data Lake Analytics	38	0	OUT	spec dir table (namespace suffix)
+Microsoft.DataLakeStore	Azure Data Lake Storage Gen2	36	0	OUT	from assign_providers.tsv
+Microsoft.DataMigration	Azure Database Migration Service	60	0	azure-sql-relational	from assign_providers.tsv
+Microsoft.DataProtection	Data Protection	66	0	azure-backup-recovery	from assign_providers.tsv
+Microsoft.DataShare	Azure Data Share	50	0	OUT	from assign_providers.tsv
+Microsoft.DBforMariaDB	Azure Database for MariaDB	75	0	OUT	spec dir table (namespace suffix)
+Microsoft.DBforMySQL	Azure Database for MySQL	152	0	azure-sql-relational	from assign_providers.tsv
+Microsoft.DBforPostgreSQL	Azure Database for PostgreSQL	115	0	azure-sql-relational	from assign_providers.tsv
+Microsoft.DesktopVirtualization	Azure Virtual Desktop	118	2	OUT	from assign_providers.tsv
+Microsoft.DevCenter	Azure Deployment Environments	122	37	OUT	from assign_providers.tsv
+Microsoft.DeviceRegistry	Microsoft.DeviceRegistry	105	1	OUT	from assign_providers.tsv
+Microsoft.Devices	IoT Hub, IoT Hub Device Provisioning Service	83	28	OUT	from assign_providers.tsv
+Microsoft.DeviceUpdate	Device Update for IoT Hub	31	7	OUT	from assign_providers.tsv
+Microsoft.DevOpsInfrastructure	Managed DevOps Pools	15	0	OUT	from assign_providers.tsv
+Microsoft.DevTestLab	Azure Lab Services	114	0	azure-developer-tools	from assign_providers.tsv
+Microsoft.DigitalTwins	Azure Digital Twins	31	23	OUT	from assign_providers.tsv
+Microsoft.DocumentDB	Azure Cosmos DB	341	143	azure-cosmos-db-nosql	from assign_providers.tsv
+Microsoft.DomainRegistration	App Service	24	0	azure-app-service-swa	from assign_providers.tsv
+Microsoft.DurableTask	Durable Functions	25	5	azure-functions-host	from assign_providers.tsv
+Microsoft.Edge	Microsoft.Edge	329	0	OUT	from assign_providers.tsv
+Microsoft.EdgeMarketPlace	Microsoft.EdgeMarketplace	14	0	OUT	from assign_providers.tsv
+Microsoft.ElasticSan	Azure Elastic SAN	33	2	azure-storage-solutions	from assign_providers.tsv
+Microsoft.EventGrid	Event Grid	197	4	azure-service-bus-events	from assign_providers.tsv
+Microsoft.EventHub	Event Hubs	89	7	azure-service-bus-events	from assign_providers.tsv
+Microsoft.ExtendedLocation	Custom locations	14	0	OUT	from assign_providers.tsv
+Microsoft.Fabric	Microsoft Fabric	21	0	OUT	from assign_providers.tsv
+Microsoft.Features	Azure Resource Manager	10	0	azure-bicep-arm	from assign_providers.tsv
+Microsoft.GuestConfiguration	Azure Policy	7	0	azure-governance-cost	from assign_providers.tsv
+Microsoft.HDInsight	HDInsight	74	0	azure-analytics	from assign_providers.tsv
+Microsoft.HealthBot	Azure AI Health Bot	4	75	azure-health-data-services	from assign_providers.tsv
+Microsoft.HealthcareApis	Azure API for FHIR	63	39	azure-health-data-services	from assign_providers.tsv
+Microsoft.HealthDataAIServices	Azure Health Data Services	11	13	azure-health-data-services	from assign_providers.tsv
+Microsoft.HybridCompute	Azure Arc	66	6	OUT	from assign_providers.tsv
+Microsoft.HybridConnectivity	Microsoft.HybridConnectivity	38	0	OUT	from assign_providers.tsv
+Microsoft.HybridContainerService	Microsoft.HybridContainerService	60	0	OUT	from assign_providers.tsv
+Microsoft.InferenceService	Microsoft Inference Service	6	1	azure-foundry-models	spec dir table (namespace suffix)
+Microsoft.Insights	Azure Monitor	493	4	azure-monitor-insights	from assign_providers.tsv
+Microsoft.Intune	Microsoft Monitoring Insights	4	0	OUT	from assign_providers.tsv
+Microsoft.IoTCentral	IoT Central	21	0	OUT	from assign_providers.tsv
+Microsoft.IoTFirmwareDefense	Microsoft Defender for IoT	68	0	OUT	from assign_providers.tsv
+Microsoft.IoTSecurity	IoT security	45	0	OUT	plan: IoT excluded (Defender for IoT)
+Microsoft.KeyVault	Key Vault	70	53	azure-key-vault-security	from assign_providers.tsv
+Microsoft.Kubernetes	Azure Arc-enabled Kubernetes	12	310	OUT	from assign_providers.tsv
+Microsoft.KubernetesConfiguration	Azure Arc-enabled Kubernetes	29	0	azure-aks	from assign_providers.tsv
+Microsoft.Kusto	Azure Data Explorer	85	0	azure-analytics	from assign_providers.tsv
+Microsoft.LabServices	Azure Lab Services	78	1	OUT	from assign_providers.tsv
+Microsoft.LoadTestService	Azure Load Testing	26	12	azure-developer-tools	from assign_providers.tsv
+Microsoft.Logic	Logic Apps	136	0	azure-apim-integration	from assign_providers.tsv
+Microsoft.MachineLearningServices	Machine Learning	324	0	azure-machine-learning	from assign_providers.tsv
+Microsoft.Maintenance	Azure Maintenance, Azure Update Manager	19	0	azure-virtual-machines	from assign_providers.tsv
+Microsoft.ManagedIdentity	Managed identities for Azure resources	12	0	azure-rbac-identity	from assign_providers.tsv
+Microsoft.ManagedOps	Microsoft.ManagedOps	10	0	azure-monitor-insights	managed ops (SDK dir managedops); confirm
+Microsoft.ManagedServices	Azure Lighthouse	11	0	azure-governance-cost	from assign_providers.tsv
+Microsoft.Management	Management Groups	25	0	azure-governance-cost	from assign_providers.tsv
+Microsoft.Maps	Azure Maps	29	19	azure-app-dev-services	from assign_providers.tsv
+Microsoft.Marketplace	core	44	0	OUT	from assign_providers.tsv
+Microsoft.MarketplaceOrdering	core	7	0	OUT	from assign_providers.tsv
+Microsoft.Migrate	Azure Catalyst	347	0	azure-migrate-transfer	from assign_providers.tsv
+microsoft.monitor	Azure Monitor	52	2	azure-monitor-insights	from assign_providers.tsv
+Microsoft.NetApp	Azure NetApp Files	162	0	azure-storage-solutions	from assign_providers.tsv
+Microsoft.Network	Application Gateway, Azure Bastion, Azure DDoS Protection, Azure DNS, Azure ExpressRoute, Azure Firewall, Azure Front Door Service, Azure Private Link, Azure Route Server, Load Balancer, Network Watcher, Traffic Manager, Virtual Network, Virtual Network NAT, Virtual Network Manager, Virtual WAN, VPN Gateway	1103	0	azure-networking	from assign_providers.tsv
+Microsoft.NotificationHubs	Notification Hubs	44	0	azure-app-dev-services	from assign_providers.tsv
+Microsoft.OffAzure	Azure Catalyst	171	0	azure-migrate-transfer	from assign_providers.tsv
+Microsoft.OperationalInsights	Azure Monitor	1036	2	azure-monitor-insights	from assign_providers.tsv
+Microsoft.OperationsManagement	Azure Monitor	11	0	azure-monitor-insights	from assign_providers.tsv
+Microsoft.PolicyInsights	Azure Policy	27	2	azure-governance-cost	from assign_providers.tsv
+Microsoft.Portal	Azure portal	13	0	azure-cli-azd	from assign_providers.tsv
+Microsoft.PowerBIDedicated	Power BI Embedded	31	0	OUT	from assign_providers.tsv
+Microsoft.Purview	Microsoft Purview	35	12	OUT	from assign_providers.tsv
+Microsoft.Quantum	Azure Quantum	15	2	azure-specialized-services	from assign_providers.tsv
+Microsoft.Quota	Azure Quotas	18	0	azure-governance-cost	from assign_providers.tsv
+Microsoft.RecoveryServices	Site Recovery	282	0	azure-backup-recovery	from assign_providers.tsv
+Microsoft.RedHatOpenShift	Azure Red Hat OpenShift	11	0	azure-aks	from assign_providers.tsv
+Microsoft.Relay	Azure Relay	62	2	azure-service-bus-events	from assign_providers.tsv
+Microsoft.ResourceConnector	Microsoft ResourceConnector	12	0	OUT	from assign_providers.tsv
+Microsoft.ResourceGraph	Azure Resource Graph	8	0	azure-governance-cost	from assign_providers.tsv
+Microsoft.ResourceHealth	Azure Service Health	16	0	azure-monitor-insights	from assign_providers.tsv
+Microsoft.ResourceNotifications	Azure Event Grid	12	0	azure-service-bus-events	Event Grid resource notifications; confirm
+Microsoft.Resources	Azure Resource Manager	72	0	azure-bicep-arm	from assign_providers.tsv
+Microsoft.SCVMM	Azure Arc-enabled System Center Virtual Machine Manager (SCVMM)	42	0	OUT	from assign_providers.tsv
+Microsoft.Search	Azure AI Search	67	4	azure-ai-search-services	from assign_providers.tsv
+Microsoft.Security	Security Center	209	0	azure-key-vault-security	from assign_providers.tsv
+Microsoft.SecurityInsights	Microsoft Sentinel	151	0	OUT	from assign_providers.tsv
+Microsoft.ServiceBus	Service Bus	99	4	azure-service-bus-events	from assign_providers.tsv
+Microsoft.ServiceFabric	Service Fabric	45	0	azure-service-fabric	from assign_providers.tsv
+Microsoft.ServicesHub	Services Hub	6	0	azure-governance-cost	Services Hub (support); confirm
+Microsoft.SignalRService	Azure SignalR Service	110	43	azure-service-bus-events	from assign_providers.tsv
+Microsoft.Solutions	Azure Managed Applications	28	0	azure-bicep-arm	from assign_providers.tsv
+Microsoft.Sql	Azure SQL Database, Azure SQL Managed Instance, Azure Synapse Analytics	606	0	azure-sql-relational	from assign_providers.tsv
+Microsoft.SqlVirtualMachine	SQL Server on Azure Virtual Machines	23	0	azure-sql-relational	from assign_providers.tsv
+Microsoft.Storage	Storage	209	34	azure-storage-account	from assign_providers.tsv
+Microsoft.StorageCache	Azure HPC Cache, Azure Managed Lustre	60	0	azure-storage-solutions	from assign_providers.tsv
+Microsoft.StorageSync	Storage	44	0	azure-storage-account	from assign_providers.tsv
+Microsoft.StreamAnalytics	Stream Analytics	56	0	azure-analytics	from assign_providers.tsv
+Microsoft.Subscription	core	13	0	azure-governance-cost	from assign_providers.tsv
+Microsoft.Support	core	12	0	azure-governance-cost	from assign_providers.tsv
+Microsoft.Synapse	Azure Synapse Analytics	190	0	azure-analytics	from assign_providers.tsv
+Microsoft.VideoIndexer	Azure AI Video Indexer	25	0	azure-ai-search-services	from assign_providers.tsv
+Microsoft.VisualStudio	Azure DevOps	13	0	OUT	not an Azure service (Visual Studio)
+microsoft.web	App Service, Azure Functions	682	0	azure-app-service-swa	from assign_providers.tsv
+Microsoft.Workloads	SAP on Azure	110	0	azure-enterprise-workloads	from assign_providers.tsv
