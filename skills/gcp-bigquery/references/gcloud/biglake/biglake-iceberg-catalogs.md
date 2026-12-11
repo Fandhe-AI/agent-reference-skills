@@ -1259,7 +1259,7 @@ SYNOPSIS
 | `gcloud biglake iceberg catalogs create` | `--snowflake-warehouse=SNOWFLAKE_WAREHOUSE` | OPTIONAL FLAGS | The warehouse to connect to in Snowflake. |
 | `gcloud biglake iceberg catalogs create` | `--unity-catalog-name=UNITY_CATALOG_NAME` | OPTIONAL FLAGS | Name of the catalog in Unity Catalog. |
 | `gcloud biglake iceberg catalogs create` | `--unity-instance-name=UNITY_INSTANCE_NAME` | OPTIONAL FLAGS | The instance name is the first part of the URL when you log into your Databricks deployment. |
-| `gcloud biglake iceberg catalogs create` | `--unity-service-principal-application-id=UNITY_SERVICE_PRINCIPAL_APPLICATION_ID` | OPTIONAL FLAGS | Optional. |
+| `gcloud biglake iceberg catalogs create` | `--unity-service-principal-application-id=UNITY_SERVICE_PRINCIPAL_APPLICATION_ID` | OPTIONAL FLAGS | The application ID of the Databricks service principal that will be used to access the Unity Catalog in the OIDC authentication flow. |
 | `gcloud biglake iceberg catalogs create` | `--workday-base-url=WORKDAY_BASE_URL` | OPTIONAL FLAGS | The base URL of the Workday instance. |
 | `gcloud biglake iceberg catalogs create` | `--workday-tenant=WORKDAY_TENANT` | OPTIONAL FLAGS | The Workday tenant name. |
 | `gcloud biglake iceberg catalogs create` | `--kms-key=KMS_KEY` | OPTIONAL FLAGS | ID of the key or fully qualified identifier for the key. |
@@ -1298,7 +1298,7 @@ SYNOPSIS
 | `gcloud biglake iceberg catalogs update` | `--secret-name=SECRET_NAME` | FLAGS | Resource name of the Secret Manager secret, in the format projects/{project\_id}/locations/{location}/secrets/{secret\_id} or projects/{project\_id}/locations/{location}/secrets/{secret\_id}/versions/{version\_id}. |
 | `gcloud biglake iceberg catalogs update` | `--service-directory-name=SERVICE_DIRECTORY_NAME` | FLAGS | The service directory resource name for request routing, in the format projects/{project\_id}/locations/{location}/namespaces/{namespace}/services/{service\_name}. see https://docs.cloud.google.com/lakehouse/docs/set-up-cross-cloud-lakehouse#setup-cci. |
 | `gcloud biglake iceberg catalogs update` | `--snowflake-role=SNOWFLAKE_ROLE` | FLAGS | The specific role to request for the Snowflake catalog. |
-| `gcloud biglake iceberg catalogs update` | `--unity-service-principal-application-id=UNITY_SERVICE_PRINCIPAL_APPLICATION_ID` | FLAGS | Optional. |
+| `gcloud biglake iceberg catalogs update` | `--unity-service-principal-application-id=UNITY_SERVICE_PRINCIPAL_APPLICATION_ID` | FLAGS | The application ID of the Databricks service principal that will be used to access the Unity Catalog in the OIDC authentication flow. |
 | `gcloud biglake iceberg catalogs update` | `--clear-kms-key` | FLAGS | Clear the Cloud KMS key for the catalog and revert to Google-managed encryption. |
 | `gcloud biglake iceberg catalogs update` | `--kms-key=KMS_KEY` | FLAGS | ID of the key or fully qualified identifier for the key. |
 | `gcloud biglake iceberg catalogs update` | `--kms-keyring=KMS_KEYRING` | FLAGS | The KMS keyring of the key. |
