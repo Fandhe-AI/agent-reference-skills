@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud network-security server-tls-policies create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`TRUST_CONFIG_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud network-security server-tls-policies create - create a
@@ -38,8 +40,8 @@ EXAMPLES
         $ gcloud network-security server-tls-policies create \
             my-server-tls-policy --location=global \
             --client-validation-mode=reject-invalid \
-            --client-validation-trust-config=projects/my-project/locations/\
-        global/trustConfigs/my-trust-config
+            --client-validation-trust-config=projects/PROJECT_ID/locations/global/trustConfigs/TRUST_CONFIG_ID \
+            --project=PROJECT_ID
 
     To create a ServerTlsPolicy configured for frontend mTLS on Application
     Load Balancers with validation relaxations, run:
@@ -47,17 +49,16 @@ EXAMPLES
         $ gcloud network-security server-tls-policies create \
             my-server-tls-policy --location=global \
             --client-validation-mode=allow-validation-relaxations \
-            --client-validation-trust-config=projects/my-project/locations/\
-        global/trustConfigs/my-trust-config \
-            --client-validation-relaxations=allow-missing-eku,\
-        allow-expired-leaf-certificate
+            --client-validation-trust-config=projects/PROJECT_ID/locations/global/trustConfigs/TRUST_CONFIG_ID \
+            --client-validation-relaxations=allow-missing-eku,allow-expired-leaf-certificate \
+            --project=PROJECT_ID
 
     To create a ServerTlsPolicy configured for Traffic Director, run:
 
         $ gcloud network-security server-tls-policies create my-td-policy \
             --location=global --allow-open \
-            --client-validation-ca-plugin-instance=google_cloud_private_spif\
-        fe
+            --client-validation-ca-plugin-instance=google_cloud_private_spiffe \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Server TLS policy resource - Name of the ServerTlsPolicy to create. The
@@ -213,27 +214,9 @@ NOTES
         $ gcloud beta network-security server-tls-policies create
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud network-security server-tls-policies create my-server-tls-policy \
-    --location=global \
-    --client-validation-mode=reject-invalid \
-    --client-validation-trust-config=projects/my-project/locations/global/trustConfigs/my-trust-config
-
-gcloud network-security server-tls-policies create my-server-tls-policy \
-    --location=global \
-    --client-validation-mode=allow-validation-relaxations \
-    --client-validation-trust-config=projects/my-project/locations/global/trustConfigs/my-trust-config \
-    --client-validation-relaxations=allow-missing-eku,allow-expired-leaf-certificate
-
-gcloud network-security server-tls-policies create my-td-policy \
-    --location=global \
-    --allow-open \
-    --client-validation-ca-plugin-instance=google_cloud_private_spiffe
-```
-
 ### gcloud network-security server-tls-policies delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SERVER_TLS_POLICY_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -248,10 +231,11 @@ DESCRIPTION
     Delete the specified ServerTlsPolicy.
 
 EXAMPLES
-    To delete a ServerTlsPolicy called 'my-server-tls-policy', run:
+    To delete a ServerTlsPolicy called 'SERVER_TLS_POLICY_ID', run:
 
         $ gcloud network-security server-tls-policies delete \
-            my-server-tls-policy --location=global
+            SERVER_TLS_POLICY_ID --location=global \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Server TLS policy resource - Name of the ServerTlsPolicy you want to
@@ -312,6 +296,8 @@ NOTES
 
 ### gcloud network-security server-tls-policies describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SERVER_TLS_POLICY_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud network-security server-tls-policies describe - describe
@@ -325,10 +311,11 @@ DESCRIPTION
     Describe the specified ServerTlsPolicy.
 
 EXAMPLES
-    To describe a ServerTlsPolicy called 'my-server-tls-policy', run:
+    To describe a ServerTlsPolicy called 'SERVER_TLS_POLICY_ID', run:
 
         $ gcloud network-security server-tls-policies describe \
-            my-server-tls-policy --location=global
+            SERVER_TLS_POLICY_ID --location=global \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Server TLS policy resource - The ServerTlsPolicy you want to describe. The
@@ -384,6 +371,8 @@ NOTES
 
 ### gcloud network-security server-tls-policies export
 
+Adapted (not in the official docs): in this help text, the `export` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SERVER_TLS_POLICY_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud network-security server-tls-policies export - export ServerTlsPolicy
@@ -400,8 +389,9 @@ EXAMPLES
     To export a ServerTlsPolicy, run:
 
         $ gcloud network-security server-tls-policies export \
-            my-server-tls-policy --destination=my-server-tls-policy.yaml \
-            --location=global
+            SERVER_TLS_POLICY_ID --destination=my-server-tls-policy.yaml \
+            --location=global \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Server TLS policy resource - Name of the ServerTlsPolicy to export. The
@@ -465,6 +455,8 @@ NOTES
 
 ### gcloud network-security server-tls-policies import
 
+Adapted (not in the official docs): in this help text, the `import` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud network-security server-tls-policies import - import ServerTlsPolicy
@@ -482,7 +474,8 @@ EXAMPLES
 
         $ gcloud network-security server-tls-policies import \
             my-server-tls-policy --source=my-server-tls-policy.yaml \
-            --location=global
+            --location=global \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Server TLS policy resource - Name of the ServerTlsPolicy to import. The
@@ -644,7 +637,7 @@ NOTES
 
 ### gcloud network-security server-tls-policies update
 
-Adapted (not in the official docs): in this help text, the `--clear-labels` example in the flag descriptions that `gcloud help` writes on one line with the command adds the arguments that the SYNOPSIS requires (`SERVER_TLS_POLICY --location=LOCATION`); the other `--clear-labels` example is left verbatim (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `--clear-labels` example in the flag descriptions that `gcloud help` writes on one line with the command adds the arguments that the SYNOPSIS requires and the target project (`SERVER_TLS_POLICY_ID --location=LOCATION --project=PROJECT_ID`); the other `--clear-labels` example is left verbatim (Notes); the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SERVER_TLS_POLICY_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -671,25 +664,27 @@ DESCRIPTION
 
 EXAMPLES
     To update the client validation mode of a ServerTlsPolicy named
-    my-tls-policy to reject-invalid, run:
+    SERVER_TLS_POLICY_ID to reject-invalid, run:
 
-        $ gcloud network-security server-tls-policies update my-tls-policy \
-            --location=global --client-validation-mode=reject-invalid
+        $ gcloud network-security server-tls-policies update SERVER_TLS_POLICY_ID \
+            --location=global --client-validation-mode=reject-invalid \
+            --project=PROJECT_ID
 
     To update the client validation mode and relaxations of a ServerTlsPolicy
-    named my-tls-policy, run:
+    named SERVER_TLS_POLICY_ID, run:
 
-        $ gcloud network-security server-tls-policies update my-tls-policy \
+        $ gcloud network-security server-tls-policies update SERVER_TLS_POLICY_ID \
             --location=global \
             --client-validation-mode=allow-validation-relaxations \
-            --client-validation-relaxations=allow-missing-eku,\
-        allow-expired-leaf-certificate
+            --client-validation-relaxations=allow-missing-eku,allow-expired-leaf-certificate \
+            --project=PROJECT_ID
 
     To clear all client validation relaxations on a ServerTlsPolicy named
-    my-tls-policy, run:
+    SERVER_TLS_POLICY_ID, run:
 
-        $ gcloud network-security server-tls-policies update my-tls-policy \
-            --location=global --clear-client-validation-relaxations
+        $ gcloud network-security server-tls-policies update SERVER_TLS_POLICY_ID \
+            --location=global --clear-client-validation-relaxations \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Server TLS policy resource - Name of the ServerTlsPolicy to be updated.
@@ -748,7 +743,7 @@ FLAGS
 
           For example, to remove all labels:
 
-              $ gcloud network-security server-tls-policies update SERVER_TLS_POLICY --location=LOCATION --clear-labels
+              $ gcloud network-security server-tls-policies update SERVER_TLS_POLICY_ID --location=LOCATION --project=PROJECT_ID --clear-labels
 
           To remove all existing labels and create two new labels, foo and baz:
 
@@ -851,15 +846,6 @@ NOTES
         $ gcloud alpha network-security server-tls-policies update
 
         $ gcloud beta network-security server-tls-policies update
-```
-
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud network-security server-tls-policies update my-tls-policy \
-    --location=global \
-    --client-validation-mode=allow-validation-relaxations \
-    --client-validation-relaxations=allow-missing-eku,allow-expired-leaf-certificate
 ```
 
 ### gcloud beta network-security server-tls-policies create
@@ -1079,11 +1065,65 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud network-security server-tls-policies create` | `SERVER_TLS_POLICY` | POSITIONAL ARGUMENTS | ID of the server TLS policy or fully qualified identifier for the server TLS policy. |
+| `gcloud network-security server-tls-policies create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud network-security server-tls-policies create` | `--client-validation-mode=CLIENT_VALIDATION_MODE` | REQUIRED FLAGS | Specifies how the client connection is handled when the client presents an invalid certificate or no certificate to the load balancer. |
+| `gcloud network-security server-tls-policies create` | `--client-validation-relaxations=[CLIENT_VALIDATION_RELAXATIONS,...]` | REQUIRED FLAGS | List of validation relaxations to apply when --client-validation-mode is set to allow-validation-relaxations. |
+| `gcloud network-security server-tls-policies create` | `--client-validation-trust-config=CLIENT_VALIDATION_TRUST_CONFIG` | REQUIRED FLAGS | Reference to the Certificate Manager TrustConfig resource (projects/\*/locations/\*/trustConfigs/\* or TrustConfig ID in the same project and location) used to validate client certificates. |
+| `gcloud network-security server-tls-policies create` | `--allow-open` | REQUIRED FLAGS | Determines if the server allows plaintext connections when configured for Traffic Director. |
+| `gcloud network-security server-tls-policies create` | `--client-validation-ca-grpc-endpoint=[TARGET_URI,...]` | REQUIRED FLAGS | List of gRPC endpoint target URIs used to obtain the Certificate Authority certificates to validate peer certificates for Traffic Director. |
+| `gcloud network-security server-tls-policies create` | `--client-validation-ca-plugin-instance=[PLUGIN_INSTANCE,...]` | REQUIRED FLAGS | List of certificate provider plugin instance names used to obtain the Certificate Authority certificates to validate peer certificates for Traffic Director. |
+| `gcloud network-security server-tls-policies create` | `--server-certificate-grpc-endpoint=SERVER_CERTIFICATE_GRPC_ENDPOINT` | REQUIRED FLAGS | Target URI of the gRPC endpoint that provides the server certificate and private key (must start with unix:). |
+| `gcloud network-security server-tls-policies create` | `--server-certificate-plugin-instance=SERVER_CERTIFICATE_PLUGIN_INSTANCE` | REQUIRED FLAGS | Plugin instance name that will be passed to the data plane to load server identity credentials. |
+| `gcloud network-security server-tls-policies create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-security server-tls-policies create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Free-text description of the resource. |
+| `gcloud network-security server-tls-policies create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud network-security server-tls-policies delete` | `SERVER_TLS_POLICY` | POSITIONAL ARGUMENTS | ID of the server TLS policy or fully qualified identifier for the server TLS policy. |
+| `gcloud network-security server-tls-policies delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud network-security server-tls-policies delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-security server-tls-policies describe` | `SERVER_TLS_POLICY` | POSITIONAL ARGUMENTS | ID of the server TLS policy or fully qualified identifier for the server TLS policy. |
+| `gcloud network-security server-tls-policies describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud network-security server-tls-policies export` | `SERVER_TLS_POLICY` | POSITIONAL ARGUMENTS | ID of the server TLS policy or fully qualified identifier for the server TLS policy. |
+| `gcloud network-security server-tls-policies export` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud network-security server-tls-policies export` | `--destination=DESTINATION` | FLAGS | Path to a YAML file where the configuration will be exported. |
+| `gcloud network-security server-tls-policies import` | `SERVER_TLS_POLICY` | POSITIONAL ARGUMENTS | ID of the server TLS policy or fully qualified identifier for the server TLS policy. |
+| `gcloud network-security server-tls-policies import` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud network-security server-tls-policies import` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-security server-tls-policies import` | `--source=SOURCE` | FLAGS | Path to a YAML file containing the configuration export data. |
+| `gcloud network-security server-tls-policies list` | `--location=LOCATION` | FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud network-security server-tls-policies list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud network-security server-tls-policies list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud network-security server-tls-policies list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud network-security server-tls-policies list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud network-security server-tls-policies list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud network-security server-tls-policies update` | `SERVER_TLS_POLICY` | POSITIONAL ARGUMENTS | ID of the server TLS policy or fully qualified identifier for the server TLS policy. |
+| `gcloud network-security server-tls-policies update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud network-security server-tls-policies update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-security server-tls-policies update` | `--description=DESCRIPTION` | FLAGS | Free-text description of the resource. |
+| `gcloud network-security server-tls-policies update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud network-security server-tls-policies update` | `--clear-labels` | FLAGS | Remove all labels. |
+| `gcloud network-security server-tls-policies update` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+| `gcloud network-security server-tls-policies update` | `--client-validation-mode=CLIENT_VALIDATION_MODE` | FLAGS | Determines how the server handles connections when the client presents an invalid certificate or no certificate at all. |
+| `gcloud network-security server-tls-policies update` | `--clear-client-validation-relaxations` | FLAGS | Clear all configured client validation relaxations. |
+| `gcloud network-security server-tls-policies update` | `--client-validation-relaxations=[CLIENT_VALIDATION_RELAXATIONS,...]` | FLAGS | List of X.509 certificate validation relaxations to apply when --client-validation-mode=allow-validation-relaxations. |
+| `gcloud network-security server-tls-policies update` | `--[no-]allow-open` | FLAGS | Determines if server allows plaintext connections. |
+| `gcloud network-security server-tls-policies update` | `--client-validation-ca-grpc-endpoint=[TARGET_URI,...]` | FLAGS | List of gRPC endpoint target URIs used to obtain the Certificate Authority certificates to validate peer certificates for a ServerTlsPolicy configured for Traffic Director. |
+| `gcloud network-security server-tls-policies update` | `--client-validation-ca-plugin-instance=[PLUGIN_INSTANCE,...]` | FLAGS | List of certificate provider plugin instance names used to obtain the Certificate Authority certificates to validate peer certificates for a ServerTlsPolicy configured for Traffic Director. |
+| `gcloud network-security server-tls-policies update` | `--server-certificate-grpc-endpoint=SERVER_CERTIFICATE_GRPC_ENDPOINT` | FLAGS | Target URI of the gRPC endpoint that provides the server certificate and private key (must start with unix:). |
+| `gcloud network-security server-tls-policies update` | `--server-certificate-plugin-instance=SERVER_CERTIFICATE_PLUGIN_INSTANCE` | FLAGS | Plugin instance name, used to locate and load CertificateProvider instance configuration to obtain the server certificate and private key. |
+
 ## Notes
 
-- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud network-security server-tls-policies update` (added: `SERVER_TLS_POLICY --location=LOCATION`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); this page adds them to the examples that `gcloud help` writes on one line with the command, as the SYNOPSIS placeholders. Replace them with your values. The other `--clear-labels` examples (one in `gcloud network-security server-tls-policies update`) are left verbatim and also omit them; add the same arguments when you run one.
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `export` / `import` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`SERVER_TLS_POLICY_ID`, `TRUST_CONFIG_ID`), also in their descriptions.
+- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud network-security server-tls-policies update` (added: `SERVER_TLS_POLICY_ID --location=LOCATION --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); this page adds them to the examples that `gcloud help` writes on one line with the command, as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values. The other `--clear-labels` examples (one in `gcloud network-security server-tls-policies update`) are left verbatim and also omit them; add the same arguments when you run one.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/network-security/server-tls-policies (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

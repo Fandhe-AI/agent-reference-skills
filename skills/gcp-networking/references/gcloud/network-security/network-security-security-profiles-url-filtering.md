@@ -112,8 +112,8 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud network-security security-profiles url-filtering create my-urlf-security-profile \
-    --organization=1234 \
+gcloud network-security security-profiles url-filtering create SECURITY_PROFILE_ID \
+    --organization=ORGANIZATION_ID \
     --location=global \
     --description="New URLF Security Profile"
 ```
@@ -208,8 +208,8 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud network-security security-profiles url-filtering delete my-security-profile \
-    --organization=1234 \
+gcloud network-security security-profiles url-filtering delete SECURITY_PROFILE_ID \
+    --organization=ORGANIZATION_ID \
     --location=global
 ```
 
@@ -510,12 +510,39 @@ SYNOPSIS
         [--sort-by=[FIELD,...]] [--uri] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud network-security security-profiles url-filtering create` | `SECURITY_PROFILE` | POSITIONAL ARGUMENTS | ID of the security\_profile or fully qualified identifier for the security\_profile. |
+| `gcloud network-security security-profiles url-filtering create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the security profile. |
+| `gcloud network-security security-profiles url-filtering create` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | Organization ID to which the changes should apply. |
+| `gcloud network-security security-profiles url-filtering create` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-security security-profiles url-filtering create` | `--description=DESCRIPTION` | FLAGS | Brief description of the security profile |
+| `gcloud network-security security-profiles url-filtering create` | `--labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud network-security security-profiles url-filtering delete` | `SECURITY_PROFILE` | POSITIONAL ARGUMENTS | ID of the security\_profile or fully qualified identifier for the security\_profile. |
+| `gcloud network-security security-profiles url-filtering delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the security profile. |
+| `gcloud network-security security-profiles url-filtering delete` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | Organization ID to which the changes should apply. |
+| `gcloud network-security security-profiles url-filtering delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-security security-profiles url-filtering describe` | `SECURITY_PROFILE` | POSITIONAL ARGUMENTS | ID of the security\_profile or fully qualified identifier for the security\_profile. |
+| `gcloud network-security security-profiles url-filtering describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the security profile. |
+| `gcloud network-security security-profiles url-filtering describe` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | Organization ID to which the changes should apply. |
+| `gcloud network-security security-profiles url-filtering list` | `--location=LOCATION` | REQUIRED FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud network-security security-profiles url-filtering list` | `--organization=ORGANIZATION` | REQUIRED FLAGS | Organization ID of the location. |
+| `gcloud network-security security-profiles url-filtering list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud network-security security-profiles url-filtering list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud network-security security-profiles url-filtering list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud network-security security-profiles url-filtering list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud network-security security-profiles url-filtering list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs: existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`ORGANIZATION_ID`, `SECURITY_PROFILE_ID`), also in their descriptions; replace them with your values.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the example gives only the security profile name; the SYNOPSIS is `(SECURITY_PROFILE : --location=LOCATION --organization=ORGANIZATION)`, and gcloud 593.0.0 fails with "[security_profile] resource missing required data" because `--location` is set only by a fully specified name or the flag (and `--organization` only by a fully specified name or the flag); the runnable form adds `--organization=1234 --location=global`, values that other examples on this page use.
+- Corrected from the official docs (runnable form only; the help text above is verbatim): the example gives only the security profile name; the SYNOPSIS is `(SECURITY_PROFILE : --location=LOCATION --organization=ORGANIZATION)`, and gcloud 593.0.0 fails with "[security_profile] resource missing required data" because `--location` is set only by a fully specified name or the flag (and `--organization` only by a fully specified name or the flag); the runnable form adds `--organization=ORGANIZATION_ID --location=global`, the placeholder organization ID and the location of the other examples on this page.
 - Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Examples are verbatim from `gcloud help`, except the runnable forms marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/network-security/security-profiles/url-filtering (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

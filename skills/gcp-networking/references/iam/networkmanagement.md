@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/networkmanageme
 
 ## Signature / Usage
 
-Predefined roles of `networkmanagement` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `networkmanagement` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `networkmanagement.*` namespace). Roles can also include permissions of other services (for example `resourcemanager.organizations.get` in `roles/networkmanagement.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Roles
 
@@ -42,18 +42,21 @@ Predefined roles of `networkmanagement` (role ID, description, included permissi
 
 #### GCP Network Management Service Agent (`roles/networkmanagement.serviceAgent`)
 
-- Grants the GCP Network Management API the authority to complete analysis based on network configurations from Compute Engine and Container Engine. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Grants the GCP Network Management API the authority to complete analysis based on network configurations from Compute Engine and Container Engine.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (82): `cloudsql.instances.get`, `cloudsql.instances.list`, `compute.addresses.get`, `compute.addresses.list`, `compute.backendServices.get`, `compute.backendServices.list`, `compute.externalVpnGateways.get`, `compute.externalVpnGateways.list`, `compute.firewalls.get`, `compute.firewalls.list`, `compute.forwardingRules.get`, `compute.forwardingRules.list`, `compute.globalAddresses.get`, `compute.globalAddresses.list`, `compute.globalForwardingRules.get`, `compute.globalForwardingRules.list`, `compute.globalNetworkEndpointGroups.get`, `compute.globalNetworkEndpointGroups.list`, `compute.healthChecks.get`, `compute.healthChecks.list`, `compute.httpHealthChecks.get`, `compute.httpHealthChecks.list`, `compute.httpsHealthChecks.get`, `compute.httpsHealthChecks.list`, `compute.instanceGroups.get`, `compute.instanceGroups.list`, `compute.instances.get`, `compute.instances.list`, `compute.networkEndpointGroups.get`, `compute.networkEndpointGroups.list`, `compute.networks.get`, `compute.networks.getEffectiveFirewalls`, `compute.networks.list`, `compute.networks.listPeeringRoutes`, `compute.packetMirrorings.get`, `compute.packetMirrorings.list`, `compute.regionBackendServices.get`, `compute.regionBackendServices.list`, `compute.regionHealthChecks.get`, `compute.regionHealthChecks.list`, `compute.regionNetworkEndpointGroups.get`, `compute.regionNetworkEndpointGroups.list`, `compute.regionTargetHttpProxies.get`, `compute.regionTargetHttpProxies.list`, `compute.regionTargetHttpsProxies.get`, `compute.regionTargetHttpsProxies.list`, `compute.regionTargetTcpProxies.get`, `compute.regionTargetTcpProxies.list`, `compute.regionUrlMaps.get`, `compute.regionUrlMaps.list`, `compute.routers.get`, `compute.routers.list`, `compute.routes.get`, `compute.routes.list`, `compute.subnetworks.get`, `compute.subnetworks.list`, `compute.targetGrpcProxies.get`, `compute.targetGrpcProxies.list`, `compute.targetHttpProxies.get`, `compute.targetHttpProxies.list`, `compute.targetHttpsProxies.get`, `compute.targetHttpsProxies.list`, `compute.targetInstances.get`, `compute.targetInstances.list`, `compute.targetPools.get`, `compute.targetPools.list`, `compute.targetSslProxies.get`, `compute.targetSslProxies.list`, `compute.targetTcpProxies.get`, `compute.targetTcpProxies.list`, `compute.targetVpnGateways.get`, `compute.targetVpnGateways.list`, `compute.urlMaps.get`, `compute.urlMaps.list`, `compute.vpnGateways.get`, `compute.vpnGateways.list`, `compute.vpnTunnels.get`, `compute.vpnTunnels.list`, `container.clusters.get`, `container.clusters.list`, `container.nodes.get`, `container.nodes.list`
 
-### Example: grant a role
+### Example: inspect a role
 
-Generated example (not in the official docs) granting the first role on this page at its lowest-level resource (Project):
+Generated example (not in the official docs) describing the first role on this page; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud projects add-iam-policy-binding PROJECT_ID \
-  --member="user:EMAIL_ADDRESS" \
-  --role="roles/networkmanagement.admin"
+gcloud iam roles describe roles/networkmanagement.admin
 ```
+
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it at its lowest-level resource (Project) with `gcloud projects add-iam-policy-binding`. To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+
+## Options / Props
 
 ### Permissions and the roles that contain them
 

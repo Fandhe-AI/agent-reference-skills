@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud service-extensions wasm-plugins create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud service-extensions wasm-plugins create - create a WasmPlugin
@@ -34,7 +36,8 @@ EXAMPLES
 
         $ gcloud service-extensions wasm-plugins create my-plugin \
             --main-version=v1 \
-            --image=...-docker.pkg.dev/my-project/repository/container:tag
+            --image=...-docker.pkg.dev/my-project/repository/container:tag \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      WasmPlugin resource - The ID of the WasmPlugin resource to create. The
@@ -148,6 +151,8 @@ NOTES
 
 ### gcloud service-extensions wasm-plugins delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`WASM_PLUGIN_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud service-extensions wasm-plugins delete - delete a WasmPlugin
@@ -164,9 +169,10 @@ DESCRIPTION
     also be deleted.
 
 EXAMPLES
-    To delete a WasmPlugin called my-plugin, run:
+    To delete a WasmPlugin called WASM_PLUGIN_ID, run:
 
-        $ gcloud service-extensions wasm-plugins delete my-plugin
+        $ gcloud service-extensions wasm-plugins delete WASM_PLUGIN_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      WasmPlugin resource - The WasmPlugin resource to delete. The arguments in
@@ -228,6 +234,8 @@ NOTES
 
 ### gcloud service-extensions wasm-plugins describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`WASM_PLUGIN_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud service-extensions wasm-plugins describe - show details about a
@@ -243,7 +251,8 @@ DESCRIPTION
 EXAMPLES
     To show details about a WasmPlugin, run:
 
-        $ gcloud service-extensions wasm-plugins describe my-plugin
+        $ gcloud service-extensions wasm-plugins describe WASM_PLUGIN_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      WasmPlugin resource - The WasmPlugin resource that you want to describe.
@@ -390,6 +399,8 @@ NOTES
 
 ### gcloud service-extensions wasm-plugins update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`WASM_PLUGIN_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud service-extensions wasm-plugins update - update a WasmPlugin
@@ -425,19 +436,21 @@ DESCRIPTION
       o the --async flag is disallowed.
 
 EXAMPLES
-    To update a WasmPlugin called my-plugin, run:
+    To update a WasmPlugin called WASM_PLUGIN_ID, run:
 
-        $ gcloud service-extensions wasm-plugins update my-plugin \
+        $ gcloud service-extensions wasm-plugins update WASM_PLUGIN_ID \
             --main-version=new-version --description="A new description." \
-            --labels=label1=value1
+            --labels=label1=value1 \
+            --project=PROJECT_ID
 
-    To update a WasmPlugin called my-plugin and also create a new version
+    To update a WasmPlugin called WASM_PLUGIN_ID and also create a new version
     called v1 and set it as main:
 
-        $ gcloud service-extensions wasm-plugins update my-plugin \
+        $ gcloud service-extensions wasm-plugins update WASM_PLUGIN_ID \
             --main-version=v1 --description="A new description." \
             --labels=label1=value1 \
-            --image=...-docker.pkg.dev/my-project/repository/container:tag
+            --image=...-docker.pkg.dev/my-project/repository/container:tag \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      WasmPlugin resource - The ID of the WasmPlugin to update. The arguments in
@@ -711,11 +724,52 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud service-extensions wasm-plugins create` | `WASM_PLUGIN` | POSITIONAL ARGUMENTS | ID of the WasmPlugin or fully qualified identifier for the WasmPlugin. |
+| `gcloud service-extensions wasm-plugins create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location ID. |
+| `gcloud service-extensions wasm-plugins create` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud service-extensions wasm-plugins create` | `--description=DESCRIPTION` | FLAGS | A human-readable description of the resource. |
+| `gcloud service-extensions wasm-plugins create` | `--labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud service-extensions wasm-plugins create` | `--log-config=[LOG_CONFIG,...]` | FLAGS | Logging options for the activity performed by this plugin. |
+| `gcloud service-extensions wasm-plugins create` | `--image=IMAGE` | FLAGS | URI of the container image containing the plugin's Wasm module, stored in the Artifact Registry. |
+| `gcloud service-extensions wasm-plugins create` | `--main-version=MAIN_VERSION` | FLAGS | ID of the WasmPluginVersion resource that will be created for that WasmPlugin and that will be set as the current main version. |
+| `gcloud service-extensions wasm-plugins create` | `--plugin-config=PLUGIN_CONFIG` | FLAGS | Plugin runtime configuration in the textual format. |
+| `gcloud service-extensions wasm-plugins create` | `--plugin-config-file=PATH_TO_FILE` | FLAGS | Path to a local file containing the plugin runtime configuration. |
+| `gcloud service-extensions wasm-plugins create` | `--plugin-config-uri=PLUGIN_CONFIG_URI` | FLAGS | URI of the container image containing the plugin's runtime configuration, stored in the Artifact Registry. |
+| `gcloud service-extensions wasm-plugins delete` | `WASM_PLUGIN` | POSITIONAL ARGUMENTS | ID of the WasmPlugin or fully qualified identifier for the WasmPlugin. |
+| `gcloud service-extensions wasm-plugins delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location ID. |
+| `gcloud service-extensions wasm-plugins delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud service-extensions wasm-plugins describe` | `WASM_PLUGIN` | POSITIONAL ARGUMENTS | ID of the WasmPlugin or fully qualified identifier for the WasmPlugin. |
+| `gcloud service-extensions wasm-plugins describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location ID. |
+| `gcloud service-extensions wasm-plugins list` | `--location=LOCATION` | FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud service-extensions wasm-plugins list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud service-extensions wasm-plugins list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud service-extensions wasm-plugins list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud service-extensions wasm-plugins list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud service-extensions wasm-plugins list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud service-extensions wasm-plugins update` | `WASM_PLUGIN` | POSITIONAL ARGUMENTS | ID of the WasmPlugin or fully qualified identifier for the WasmPlugin. |
+| `gcloud service-extensions wasm-plugins update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location ID. |
+| `gcloud service-extensions wasm-plugins update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud service-extensions wasm-plugins update` | `--description=DESCRIPTION` | FLAGS | A human-readable description of the resource. |
+| `gcloud service-extensions wasm-plugins update` | `--labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud service-extensions wasm-plugins update` | `--log-config=[LOG_CONFIG,...]` | FLAGS | Logging options for the activity performed by this plugin. |
+| `gcloud service-extensions wasm-plugins update` | `--image=IMAGE` | FLAGS | URI of the container image containing the plugin's Wasm module, stored in the Artifact Registry. |
+| `gcloud service-extensions wasm-plugins update` | `--main-version=MAIN_VERSION` | FLAGS | The ID of the WasmPluginVersion that should be the currently serving one. |
+| `gcloud service-extensions wasm-plugins update` | `--plugin-config=PLUGIN_CONFIG` | FLAGS | Plugin runtime configuration in the textual format. |
+| `gcloud service-extensions wasm-plugins update` | `--plugin-config-file=PATH_TO_FILE` | FLAGS | Path to a local file containing the plugin runtime configuration. |
+| `gcloud service-extensions wasm-plugins update` | `--plugin-config-uri=PLUGIN_CONFIG_URI` | FLAGS | URI of the container image containing the plugin's runtime configuration, stored in the Artifact Registry. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`WASM_PLUGIN_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Corrected from the official docs (the help text above is verbatim): the `--log-config` description of `create` and `update` gives "--log_config=enable=False" as example usage, but the flag is `--log-config` (gcloud 593.0.0: "unrecognized arguments: --log_config=enable=False (did you mean '--log-config'?)"); use `--log-config=enable=False`.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/service-extensions/wasm-plugins (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

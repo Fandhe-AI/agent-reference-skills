@@ -6,13 +6,14 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/networkactions
 
 ## Signature / Usage
 
-Predefined roles of `networkactions` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `networkactions` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it.
 
 ### Roles
 
 #### Network Actions Service Agent (`roles/networkactions.serviceAgent`)
 
-- Gives Network Actions service account access to read required resources. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Gives Network Actions service account access to read required resources.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (2): `artifactregistry.files.download`, `artifactregistry.repositories.downloadArtifacts`
 
 ### Example: inspect a role

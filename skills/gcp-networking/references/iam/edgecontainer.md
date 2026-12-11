@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/edgecontainer
 
 ## Signature / Usage
 
-Predefined roles of `edgecontainer` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `edgecontainer` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `edgecontainer.*` namespace). Roles can also include permissions of other services (for example `resourcemanager.projects.get` in `roles/edgecontainer.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Roles
 
@@ -117,23 +117,27 @@ Predefined roles of `edgecontainer` (role ID, description, included permissions)
 
 #### Edge Container Cluster Service Agent (`roles/edgecontainer.clusterServiceAgent`)
 
-- Grants the Edge Container Cluster Service Account access to manage resources. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Grants the Edge Container Cluster Service Account access to manage resources.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (94): `cloudnotifications.activities.list`, `gkehub.endpoints.connect`, `gkehub.features.create`, `gkehub.features.get`, `gkehub.features.list`, `gkehub.features.update`, `gkehub.fleet.create`, `gkehub.fleet.delete`, `gkehub.fleet.get`, `gkehub.locations.get`, `gkehub.locations.list`, `gkehub.memberships.create`, `gkehub.memberships.delete`, `gkehub.memberships.generateConnectManifest`, `gkehub.memberships.get`, `gkehub.memberships.list`, `gkehub.memberships.update`, `gkehub.operations.cancel`, `gkehub.operations.delete`, `gkehub.operations.get`, `gkehub.operations.list`, `kubernetesmetadata.metadata.config`, `kubernetesmetadata.metadata.publish`, `kubernetesmetadata.metadata.snapshot`, `logging.logEntries.create`, `monitoring.alertPolicies.get`, `monitoring.alertPolicies.list`, `monitoring.alertPolicies.listEffectiveTags`, `monitoring.alertPolicies.listTagBindings`, `monitoring.alerts.get`, `monitoring.alerts.list`, `monitoring.dashboards.create`, `monitoring.dashboards.delete`, `monitoring.dashboards.get`, `monitoring.dashboards.list`, `monitoring.dashboards.listEffectiveTags`, `monitoring.dashboards.listTagBindings`, `monitoring.dashboards.update`, `monitoring.groups.get`, `monitoring.groups.list`, `monitoring.metricDescriptors.create`, `monitoring.metricDescriptors.get`, `monitoring.metricDescriptors.list`, `monitoring.monitoredResourceDescriptors.get`, `monitoring.monitoredResourceDescriptors.list`, `monitoring.notificationChannelDescriptors.get`, `monitoring.notificationChannelDescriptors.list`, `monitoring.notificationChannels.get`, `monitoring.notificationChannels.list`, `monitoring.services.get`, `monitoring.services.list`, `monitoring.slos.get`, `monitoring.slos.list`, `monitoring.snoozes.get`, `monitoring.snoozes.list`, `monitoring.timeSeries.create`, `monitoring.timeSeries.list`, `monitoring.uptimeCheckConfigs.get`, `monitoring.uptimeCheckConfigs.list`, `opsconfigmonitoring.resourceMetadata.list`, `opsconfigmonitoring.resourceMetadata.write`, `resourcemanager.projects.get`, `resourcemanager.projects.list`, `serviceusage.catalogs.listMembers`, `serviceusage.consumerpolicy.analyze`, `serviceusage.consumerpolicy.get`, `serviceusage.consumerpolicy.update`, `serviceusage.contentsecuritypolicy.get`, `serviceusage.effectivemcppolicy.get`, `serviceusage.effectivepolicy.get`, `serviceusage.groups.list`, `serviceusage.groups.listExpandedMembers`, `serviceusage.groups.listMembers`, `serviceusage.mcppolicy.get`, `serviceusage.operations.get`, `serviceusage.quotas.get`, `serviceusage.services.enable`, `serviceusage.services.get`, `serviceusage.services.list`, `serviceusage.services.listApis`, `serviceusage.services.listDependentServices`, `serviceusage.values.test`, `stackdriver.projects.get`, `stackdriver.resourceMetadata.list`, `stackdriver.resourceMetadata.write`, `storage.buckets.create`, `storage.buckets.get`, `storage.buckets.list`, `storage.buckets.update`, `storage.objects.create`, `storage.objects.delete`, `storage.objects.get`, `storage.objects.list`, `storage.objects.update`
 
 #### Edge Container Service Agent (`roles/edgecontainer.serviceAgent`)
 
-- Grants the Edge Container Service Account access to manage resources. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Grants the Edge Container Service Account access to manage resources.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (53): `compute.externalVpnGateways.create`, `compute.externalVpnGateways.delete`, `compute.externalVpnGateways.get`, `compute.externalVpnGateways.use`, `compute.globalOperations.get`, `compute.networks.get`, `compute.networks.updatePolicy`, `compute.regionOperations.get`, `compute.routers.create`, `compute.routers.delete`, `compute.routers.get`, `compute.routers.list`, `compute.routers.update`, `compute.routers.use`, `compute.vpnGateways.create`, `compute.vpnGateways.delete`, `compute.vpnGateways.get`, `compute.vpnGateways.use`, `compute.vpnTunnels.create`, `compute.vpnTunnels.delete`, `compute.vpnTunnels.get`, `gkehub.endpoints.connect`, `gkehub.features.create`, `gkehub.features.get`, `gkehub.features.list`, `gkehub.features.update`, `gkehub.fleet.create`, `gkehub.fleet.delete`, `gkehub.fleet.get`, `gkehub.locations.get`, `gkehub.locations.list`, `gkehub.memberships.create`, `gkehub.memberships.delete`, `gkehub.memberships.generateConnectManifest`, `gkehub.memberships.get`, `gkehub.memberships.list`, `gkehub.memberships.update`, `gkehub.operations.cancel`, `gkehub.operations.delete`, `gkehub.operations.get`, `gkehub.operations.list`, `serviceusage.catalogs.listMembers`, `serviceusage.consumerpolicy.analyze`, `serviceusage.consumerpolicy.get`, `serviceusage.effectivepolicy.get`, `serviceusage.groups.list`, `serviceusage.groups.listExpandedMembers`, `serviceusage.groups.listMembers`, `serviceusage.services.get`, `serviceusage.services.list`, `serviceusage.services.listApis`, `serviceusage.services.listDependentServices`, `serviceusage.values.test`
 
-### Example: grant a role
+### Example: inspect a role
 
-Generated example (not in the official docs) granting the first role on this page on a whole project (the role entry on this page does not list the lowest-level resources where it can be granted; granting it on a narrower resource, where the role supports that, limits the scope):
+Generated example (not in the official docs) describing the first role on this page; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud projects add-iam-policy-binding PROJECT_ID \
-  --member="user:EMAIL_ADDRESS" \
-  --role="roles/edgecontainer.admin"
+gcloud iam roles describe roles/edgecontainer.admin
 ```
+
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it on the narrowest resource the role supports (this role entry does not list its lowest-level resources). To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+
+## Options / Props
 
 ### Permissions and the roles that contain them
 
