@@ -394,8 +394,40 @@ SYNOPSIS
           | --on-host-maintenance=MAINTENANCE_POLICY] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute instances set-scheduling` | `INSTANCE_NAME` | POSITIONAL ARGUMENTS | Name of the instance to operate on. |
+| `gcloud compute instances set-scheduling` | `--clear-min-node-cpu` | FLAGS | Removes the min-node-cpu field from the instance. |
+| `gcloud compute instances set-scheduling` | `--[no-]graceful-shutdown` | FLAGS | Enables or disables graceful shutdown for the instance. |
+| `gcloud compute instances set-scheduling` | `--graceful-shutdown-max-duration=GRACEFUL_SHUTDOWN_MAX_DURATION` | FLAGS | Specifies the maximum time for the graceful shutdown. |
+| `gcloud compute instances set-scheduling` | `--host-error-timeout-seconds=HOST_ERROR_TIMEOUT_SECONDS` | FLAGS | The timeout in seconds for host error detection. |
+| `gcloud compute instances set-scheduling` | `--local-ssd-recovery-timeout=LOCAL_SSD_RECOVERY_TIMEOUT` | FLAGS | Specifies the maximum amount of time a Local Ssd Vm should wait while recovery of the Local Ssd state is attempted. |
+| `gcloud compute instances set-scheduling` | `--maintenance-policy=MAINTENANCE_POLICY` | FLAGS | Specifies the behavior of the VMs when their host machines undergo maintenance. |
+| `gcloud compute instances set-scheduling` | `--min-node-cpu=MIN_NODE_CPU` | FLAGS | Minimum number of virtual CPUs this instance will consume when running on a sole-tenant node. |
+| `gcloud compute instances set-scheduling` | `--[no-]preemptible` | FLAGS | If provided, instances will be preemptible and time-limited. |
+| `gcloud compute instances set-scheduling` | `--preemption-notice-duration=PREEMPTION_NOTICE_DURATION` | FLAGS | Only allowed with --provisioning-model=SPOT. |
+| `gcloud compute instances set-scheduling` | `--provisioning-model=PROVISIONING_MODEL` | FLAGS | Specifies the provisioning model for your VM instances. |
+| `gcloud compute instances set-scheduling` | `--[no-]restart-on-failure` | FLAGS | The instances will be restarted if they are terminated by Compute Engine. |
+| `gcloud compute instances set-scheduling` | `--[no-]skip-guest-os-shutdown` | FLAGS | If enabled, then, when the instance is stopped or deleted, the instance is immediately stopped without giving time to the guest OS to cleanly shut down. |
+| `gcloud compute instances set-scheduling` | `--zone=ZONE` | FLAGS | Zone of the instance to operate on. |
+| `gcloud compute instances set-scheduling` | `--clear-discard-local-ssds-at-termination-timestamp` | FLAGS | Removes the discard-local-ssds-at-termination-timestamp field from the scheduling options. |
+| `gcloud compute instances set-scheduling` | `--discard-local-ssds-at-termination-timestamp=DISCARD_LOCAL_SSDS_AT_TERMINATION_TIMESTAMP` | FLAGS | Required to be set to true and only allowed for VMs that have one or more local SSDs, use --instance-termination-action=STOP, and use either --max-run-duration or --termination-time. |
+| `gcloud compute instances set-scheduling` | `--clear-instance-termination-action` | FLAGS | Disables the termination action for this VM if allowed OR sets termination action to the default value. |
+| `gcloud compute instances set-scheduling` | `--instance-termination-action=INSTANCE_TERMINATION_ACTION` | FLAGS | Specifies the termination action that will be taken upon VM preemption (--provisioning-model=SPOT) or automatic instance termination (--max-run-duration or --termination-time). |
+| `gcloud compute instances set-scheduling` | `--clear-max-run-duration` | FLAGS | Removes the max-run-duration field from the scheduling options. |
+| `gcloud compute instances set-scheduling` | `--max-run-duration=MAX_RUN_DURATION` | FLAGS | Limits how long this VM instance can run, specified as a duration relative to the last time when the VM began running. |
+| `gcloud compute instances set-scheduling` | `--clear-node-affinities` | FLAGS | Removes the node affinities field from the instance. |
+| `gcloud compute instances set-scheduling` | `--node=NODE` | FLAGS | The name of the node to schedule this instance on. |
+| `gcloud compute instances set-scheduling` | `--node-affinity-file=PATH_TO_FILE` | FLAGS | The JSON/YAML file containing the configuration of desired nodes onto which this instance could be scheduled. |
+| `gcloud compute instances set-scheduling` | `--node-group=NODE_GROUP` | FLAGS | The name of the node group to schedule this instance on. |
+| `gcloud compute instances set-scheduling` | `--clear-termination-time` | FLAGS | Removes the termination-time field from the scheduling options. |
+| `gcloud compute instances set-scheduling` | `--termination-time=TERMINATION_TIME` | FLAGS | Limits how long this VM instance can run, specified as a time. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `set-scheduling` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
