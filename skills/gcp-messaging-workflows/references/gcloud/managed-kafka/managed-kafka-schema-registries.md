@@ -53,6 +53,8 @@ EXAMPLES
 
 ### gcloud beta managed-kafka schema-registries describe
 
+Adapted (not in the official docs): in this help text, the `describe` example passes `SCHEMA_REGISTRY_ID` as the positional argument the SYNOPSIS requires, instead of the `--schema_registry` flag, which the command does not have; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud beta managed-kafka schema-registries describe - describe a schema
@@ -66,8 +68,8 @@ EXAMPLES
     Describe the schema registry with all of its fields:
 
         $ gcloud beta managed-kafka schema-registries describe \
-             --project=PROJECT_ID --location=LOCATION_ID \
-             --schema_registry=SCHEMA_REGISTRY_ID
+             SCHEMA_REGISTRY_ID --project=PROJECT_ID \
+             --location=LOCATION_ID
 ```
 
 ### gcloud beta managed-kafka schema-registries list
@@ -141,6 +143,8 @@ SYNOPSIS
 
 ### gcloud alpha managed-kafka schema-registries subjects describe
 
+Adapted (not in the official docs): in this help text, the `subjects describe` example adds the `SUBJECT` positional argument that the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud alpha managed-kafka schema-registries subjects describe - describe a
@@ -155,11 +159,13 @@ EXAMPLES
     Describe the subject in a schema registry with all of its fields:
 
         $ gcloud alpha managed-kafka schema-registries subjects describe \
-             --project=PROJECT_ID --location=LOCATION_ID \
+             SUBJECT --project=PROJECT_ID --location=LOCATION_ID \
              --registry=SCHEMA_REGISTRY_ID
 ```
 
 ### gcloud alpha managed-kafka schema-registries subjects update
+
+Adapted (not in the official docs): in this help text, the `subjects update` examples add the `SUBJECT` positional argument that the SYNOPSIS requires and use the `BACKWARD` compatibility value instead of `BACKWARDS`, which is not a defined value; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -176,20 +182,20 @@ EXAMPLES
     Modify the mode of the subject to READONLY:
 
         $ gcloud alpha managed-kafka schema-registries subjects update \
-            --registry=SCHEMA_REGISTRY --context=CONTEXT \
+            SUBJECT --registry=SCHEMA_REGISTRY --context=CONTEXT \
             --project=PROJECT_ID --location=LOCATION_ID --mode=READONLY
 
-    Modify the compatibility of the subject to BACKWARDS:
+    Modify the compatibility of the subject to BACKWARD:
 
         $ gcloud alpha managed-kafka schema-registries subjects update \
-            --registry=SCHEMA_REGISTRY --context=CONTEXT \
+            SUBJECT --registry=SCHEMA_REGISTRY --context=CONTEXT \
             --project=PROJECT_ID --location=LOCATION_ID \
-            --compatibility=BACKWARDS
+            --compatibility=BACKWARD
 ```
 
 ### gcloud alpha managed-kafka schema-registries update
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` examples name the target project with the `PROJECT_ID` placeholder, add the `SCHEMA_REGISTRY` positional argument and `--location` that the SYNOPSIS requires, and use the `BACKWARD` compatibility value instead of `BACKWARDS`, which is not a defined value; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -204,14 +210,15 @@ SYNOPSIS
 EXAMPLES
     Modify the mode of the schema registry to READONLY:
 
-        $ gcloud alpha managed-kafka schema-registries update --mode=READONLY \
-            --project=PROJECT_ID
+        $ gcloud alpha managed-kafka schema-registries update \
+            SCHEMA_REGISTRY --mode=READONLY \
+            --project=PROJECT_ID --location=LOCATION_ID
 
-    Modify the compatibility of the schema registry to BACKWARDS:
+    Modify the compatibility of the schema registry to BACKWARD:
 
         $ gcloud alpha managed-kafka schema-registries update \
-            --compatibility=BACKWARDS \
-            --project=PROJECT_ID
+            SCHEMA_REGISTRY --compatibility=BACKWARD \
+            --project=PROJECT_ID --location=LOCATION_ID
 ```
 
 ## Options / Props
@@ -252,6 +259,7 @@ EXAMPLES
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the examples marked Adapted (see the Corrected lines above).
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta.
+- Adapted: the `describe`, `subjects describe`, `subjects update` and `update` examples add the positional arguments and `--location` that the SYNOPSIS requires, the `describe` example uses the positional `SCHEMA_REGISTRY_ID` instead of a `--schema_registry` flag the command does not have, and the compatibility examples use `BACKWARD` (the `SchemaConfig.compatibility` values are `NONE`, `BACKWARD`, `BACKWARD_TRANSITIVE`, ...; see https://docs.cloud.google.com/managed-service-for-apache-kafka/docs/reference/rest/v1/SchemaConfig, retrieved 2026-12-11).
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/beta/managed-kafka/schema-registries (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
