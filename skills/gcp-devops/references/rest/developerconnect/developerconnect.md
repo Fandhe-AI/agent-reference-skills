@@ -100,7 +100,7 @@ Base URL: `https://developerconnect.googleapis.com`. Methods are listed by `id`;
 
 - Versions: v1
 - `GET https://developerconnect.googleapis.com/v1/{+parent}/users`
-- Lists Users in the parent `projects/{projectsId}/locations/{locationsId}/accountConnectors/{accountConnectorsId}`, location, and account_connector. (Corrected from the Discovery document; the original description is quoted in Notes.)
+- Lists Users in the parent `projects/{projectsId}/locations/{locationsId}/accountConnectors/{accountConnectorsId}`. (Corrected from the Discovery document; the original description is quoted in Notes.)
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListUsersResponse`
 
@@ -268,7 +268,7 @@ Base URL: `https://developerconnect.googleapis.com`. Methods are listed by `id`;
 
 - Versions: v1
 - `GET https://developerconnect.googleapis.com/v1/{+parent}/gitRepositoryLinks`
-- Lists GitRepositoryLinks in the parent `projects/{projectsId}/locations/{locationsId}/connections/{connectionsId}`, location, and connection. (Corrected from the Discovery document; the original description is quoted in Notes.)
+- Lists GitRepositoryLinks in the parent `projects/{projectsId}/locations/{locationsId}/connections/{connectionsId}`. (Corrected from the Discovery document; the original description is quoted in Notes.)
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListGitRepositoryLinksResponse`
 
@@ -648,7 +648,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `name` | path | string | yes | Required. The resource name of the GitRepositoryLink in the format `projects/*/locations/*/connections/*/gitRepositoryLinks/*`. |
 | `commitSha` | query | string | yes | Required. The commit SHA, or symbolic revision (for example, branch name, tag, or Git reference). |
 | `pathFilters` | query | repeated string | no | Optional. Path patterns or exact paths to filter returned files (only applicable in `FULL` view). When `path_filters` is specified, `FileDiff.patch` is populated for all matching files (use `["**"]` to include patches for all changed files). When `path_filters` is omitted or empty, the full list of `FileDiff` is returned without patch diffs (`FileDiff.patch` is empty). |
-| `view` | query | string enum | no | Optional. The level of commit details to return in the response. Defaults to `FULL` if unspecified. In `FULL` view, `files` metadata (paths and statuses) are returned; `path_filters` must also be specified to populate line patch hunks. Values: `COMMIT_VIEW_UNSPECIFIED`, `BASIC`, `FULL`. `COMMIT_VIEW_UNSPECIFIED` defaults to `BASIC`. |
+| `view` | query | string enum | no | Optional. The level of commit details to return in the response. Defaults to `FULL` if unspecified. In `FULL` view, `files` metadata (paths and statuses) are returned; `path_filters` must also be specified to populate line patch hunks. Values: `COMMIT_VIEW_UNSPECIFIED`, `BASIC`, `FULL`. |
 
 ### `developerconnect.projects.locations.connections.gitRepositoryLinks.fetchCommitList` parameters
 
@@ -896,6 +896,7 @@ Authorization: Bearer ACCESS_TOKEN
 - Corrected from the Discovery document: the description of `developerconnect.projects.locations.connections.gitRepositoryLinks.list` is "Lists GitRepositoryLinks in a given project, location, and connection.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/connections/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
 - Regional endpoints: the Discovery document (`developerconnect` v1, revision 20261025) also lists 43 endpoints of the form `https://developerconnect.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `asia-east1`, `asia-east2`, `asia-northeast1`, `asia-northeast2`, `asia-northeast3`, `asia-south1`, `asia-south2`, `asia-southeast1`, `asia-southeast2`, `asia-southeast3`, `australia-southeast1`, `australia-southeast2`, `europe-central2`, `europe-north1`, `europe-north2`, `europe-southwest1`, `europe-west1`, `europe-west10`, `europe-west12`, `europe-west2`, `europe-west3`, `europe-west4`, `europe-west6`, `europe-west8`, `europe-west9`, `me-central1`, `me-central2`, `me-west1`, `northamerica-northeast1`, `northamerica-northeast2`, `southamerica-east1`, `southamerica-west1`, `us-central1`, `us-central2`, `us-east1`, `us-east4`, `us-east5`, `us-east7`, `us-south1`, `us-west1`, `us-west2`, `us-west3`, `us-west4`. The method URLs above use the global host `https://developerconnect.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://developerconnect.asia-east1.rep.googleapis.com/`) and keep the path.
 - Not confirmed: the `returnPartialSuccess` description of the `operations.list` methods marked "is the common `google.longrunning` text" keeps the example `projects/example/locations/-` because it matches the method's `flatPath`, but the example comes from the common `google.longrunning` text, and neither the Discovery document nor the official docs used here say whether this API supports `-` in place of a location; the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise".
+- The `view` parameter of `fetchCommit` says it defaults to `FULL` if unspecified; the enum text shared with the other `view` parameters (`COMMIT_VIEW_UNSPECIFIED` defaults to `BASIC`) is omitted there because it contradicts that description.
 - Source: https://developerconnect.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)
 
 ## Related
