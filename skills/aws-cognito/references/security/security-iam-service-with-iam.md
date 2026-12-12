@@ -56,10 +56,14 @@ The `Action` element of a JSON policy describes the actions that you can use to 
 
 To see a list of Amazon Cognito actions, see [Actions defined by Amazon Cognito](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazoncognitoidentity.html#amazoncognitoidentity-actions-as-permissions) in the *Service Authorization Reference*.
 
-Policy actions in Amazon Cognito use the following prefix before the action:
+Policy actions in Amazon Cognito use the following prefixes before the action:
+
+Adapted (not in the official docs): the user pools (`cognito-idp`) and Cognito Sync (`cognito-sync`) prefixes are added.
 
 ```
 cognito-identity
+cognito-idp
+cognito-sync
 ```
 
 To specify multiple actions in a single statement, separate them with commas.
@@ -235,6 +239,8 @@ For details about creating or managing Amazon Cognito service-linked roles, see 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/security_iam_service-with-iam.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/security_iam_service-with-iam.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
+- Corrected from the official docs: the source says "Policy actions in Amazon Cognito use the following prefix before the action:"; the source lists only `cognito-identity`, and the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_cognito-idp.html and https://docs.aws.amazon.com/service-authorization/latest/reference/list_cognito-sync.html, retrieved 2026-12-01, see `references/iam-actions/cognito-idp.md` and `cognito-sync.md` in this skill) shows that Amazon Cognito User Pools actions use the prefix `cognito-idp` and Amazon Cognito Sync actions use `cognito-sync`, as the ARNs and user pool operations on this page also do.
+- Adapted (not in the official docs): the prefix code block lists `cognito-idp` and `cognito-sync` in addition to the source's `cognito-identity`, on the basis of the Service Authorization Reference cited in the previous line.
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; callouts are written as GitHub alerts; list markers `+` are written as `-`; links to anchors within the page are written with the page URL; the wording is unchanged.
 - Distinction: this page describes how Amazon Cognito uses IAM. For IAM roles and policies and AWS STS see the `aws-iam` skill.
