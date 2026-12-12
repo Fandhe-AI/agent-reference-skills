@@ -16,6 +16,15 @@ This documentation helps you understand how to apply the shared responsibility m
 
 For user pool–specific protections against malicious sign-up, sign-in, and account takeover—MFA, adaptive authentication, and threat protection—see [Protecting user pools with threat protection](https://docs.aws.amazon.com/cognito/latest/developerguide/managing-security.html).
 
+Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/data-protection.html
+
+```json
+"KeyConfiguration": { 
+   "KeyType": "CUSTOMER_MANAGED_KEY",
+   "KmsKeyArn": "arn:aws:kms:{{us-east-1}}:{{111122223333}}:key/{{a1b2c3d4-5678-90ab-cdef-EXAMPLE22222}}"
+},
+```
+
 ### Compliance validation for Amazon Cognito
 
 Third-party auditors assess the security and compliance of Amazon Cognito as part of multiple AWS compliance programs. These include SOC, PCI, FedRAMP, HIPAA, and others.
@@ -55,15 +64,6 @@ As a managed service, Amazon Cognito is protected by AWS global network security
 You use AWS published API calls to access Amazon Cognito through the network. Clients must support the following:
 - Transport Layer Security (TLS). We require TLS 1.2 and recommend TLS 1.3.
 - Cipher suites with perfect forward secrecy (PFS) such as DHE (Ephemeral Diffie-Hellman) or ECDHE (Elliptic Curve Ephemeral Diffie-Hellman). Most modern systems such as Java 7 and later support these modes.
-
-Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/data-protection.html
-
-```json
-"KeyConfiguration": { 
-   "KeyType": "CUSTOMER_MANAGED_KEY",
-   "KmsKeyArn": "arn:aws:kms:{{us-east-1}}:{{111122223333}}:key/{{a1b2c3d4-5678-90ab-cdef-EXAMPLE22222}}"
-},
-```
 
 ## Notes
 
