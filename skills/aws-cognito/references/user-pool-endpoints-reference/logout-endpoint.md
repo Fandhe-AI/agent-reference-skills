@@ -74,7 +74,8 @@ GET https://mydomain.auth.us-east-1.amazoncognito.com/logout?
 
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/logout-endpoint.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/logout-endpoint.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - Mechanical change: heading levels are shifted under the template sections; definition lists are written as tables; the wording is unchanged.
-- Corrected from the official docs: the source says to register the other app client's sign-in page as an "Allowed callback URL" and calls the endpoint `/oauth2/logout` in the `state` row; the same page says that *logout\_uri* is the app client **sign-out URL** and defines the endpoint as `/logout` everywhere else, so the page to redirect to via *logout\_uri* must be an allowed sign-out URL of the current app client.
+- Corrected from the official docs: the source says "Allowed callback URL"; https://docs.aws.amazon.com/cognito/latest/developerguide/logout-endpoint.html (retrieved 2026-12-11) shows, on the same page, "If the value of `logout_uri` is one of the **Allowed sign-out URLs** for your app client, Amazon Cognito redirects users to that URL." and "This URL must be an authorized sign-out URL for the app client.", so the other app client's sign-in page is registered as an **Allowed sign-out URL**.
+- Corrected from the official docs: the source says "`/oauth2/logout` endpoint"; https://docs.aws.amazon.com/cognito/latest/developerguide/logout-endpoint.html (retrieved 2026-12-11) shows, on the same page, "The `/logout` endpoint is a redirection endpoint.", so the `state` row names the `/logout` endpoint.
 - Distinction: this page describes the OAuth 2.0 / OpenID Connect endpoints of an Amazon Cognito user pool. For other authentication libraries and services see the `better-auth` skill, the `supabase` skill (Auth) and the `gcp-security` skill (Identity Platform).
 
 ## Related

@@ -94,6 +94,8 @@ principal == {{ExampleCorp}}::{{User}}::"{{us-east-1_Example}}|{{973db890-092c-4
 
 When you want to specify a user group in a Verified Permissions policy, use the following format:
 
+Adapted (not in the official docs): the group ID is written as `"[User pool ID]|[Group name]"` instead of `"[Group name]"`.
+
 ```cedar
 permit (
    principal in [Namespace]::[Group Entity]::"[User pool ID]|[Group name]",
@@ -117,7 +119,7 @@ Authorization with Verified Permissions for your apps, and the [attributes for a
 - Mechanical change: heading levels are shifted under the template sections; the **Additional resources** link list is omitted; the callout is written as a GitHub alert; list markers `+` are written as `-`; links to anchors within the page are written with the page URL; the wording is unchanged.
 - Omitted: the figures (images) of the source page are not reproduced; the sentences that refer to them are kept.
 - Omitted: the example that follows "The following example uses the Cedar Policy Language to permit Finance users..." under "Example policy for an Amazon Cognito user" (the introducing paragraph, the Cedar policy, the sentence "The following request body results in an `Allow` response." and the JSON request body), because the request body passes John's ID token in an `accesstoken` key and has no `policyStoreId`, while `IsAuthorizedWithTokenInput` in the Amazon Verified Permissions API model (api-models-aws commit 5f67801665323ce243c208079783ed895324e99a, `models/verifiedpermissions/service/2021-12-01/verifiedpermissions-2021-12-01.json`; https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/API_IsAuthorizedWithToken.html) defines the members `policyStoreId`, `identityToken`, `accessToken`, `action`, `resource`, `context` and `entities`.
-- Corrected from the official docs: the source writes the group ID as `"[Group name]"`; the example policy on this page uses `PetStore::UserGroup::"us-east-1_EXAMPLE|MyGroup"`, so the group ID has the form `user pool ID|group name`.
+- Adapted (not in the official docs): in the user group format, the source writes the group ID as `"[Group name]"`; the example policy on the same page (https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-authorization-with-avp.html, retrieved 2026-12-11) uses `PetStore::UserGroup::"us-east-1_EXAMPLE|MyGroup"` for a user pool group, so the format writes the group ID as `"[User pool ID]|[Group name]"`.
 - Distinction: the comparison of Amazon Verified Permissions with attributes for access control in identity pools involves session tags and IAM roles; for IAM see the `aws-iam` skill. The pre token generation trigger is a Lambda function; for Lambda see the `aws-lambda` skill.
 
 ## Related

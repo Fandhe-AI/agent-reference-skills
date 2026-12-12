@@ -59,6 +59,7 @@ Location: {{https://www.example.com}}?code={{[Authorization code]}}
 
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/saml2-idpresponse-endpoint.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/saml2-idpresponse-endpoint.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
+- Corrected from the official docs: the source says "a `Relaystate` parameter"; https://docs.aws.amazon.com/cognito/latest/developerguide/saml2-idpresponse-endpoint.html (retrieved 2026-12-11) shows, on the same page, the request parameter *RelayState* ("A `RelayState` parameter contains the request parameters that you would otherwise pass to the `oauth2/authorize` endpoint.") and the example request body `SAMLResponse=...&RelayState=...`.
 - Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-`; definition lists are written as tables; the wording is unchanged.
 - Distinction: this page describes the OAuth 2.0 / OpenID Connect endpoints of an Amazon Cognito user pool. For other authentication libraries and services see the `better-auth` skill, the `supabase` skill (Auth) and the `gcp-security` skill (Identity Platform).
 
