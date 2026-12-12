@@ -360,6 +360,8 @@ Amazon Cognito passes event information to your Lambda function. The function th
 
 #### JSON
 
+Adapted (not in the official docs): the `preferredRole` value is changed from an array to a string.
+
 ```json
 {
     "version": "2",
@@ -384,132 +386,10 @@ Amazon Cognito passes event information to your Lambda function. The function th
         "groupConfiguration": {
             "groupsToOverride": ["group-1", "group-2", "group-3"],
             "iamRolesToOverride": ["arn:aws:iam::123456789012:role/sns_caller1", "arn:aws:iam::123456789012:role/sns_caller2", "arn:aws:iam::123456789012:role/sns_caller3"],
-            "preferredRole": ["arn:aws:iam::123456789012:role/sns_caller"]
+            "preferredRole": "arn:aws:iam::123456789012:role/sns_caller"
         },
         "scopes": [
             "aws.cognito.signin.user.admin", "openid", "email", "phone"
-        ]
-    },
-    "response": {
-        "claimsAndScopeOverrideDetails": []
-    }
-}
-```
-
-### Pre token generation event version two example: Add claims with complex objects
-
-This example makes the following modifications to a user's tokens.
-
-1. Adds claims of number, string, boolean, and JSON types to the ID token. This is the only change that version two trigger events makes available to the ID token.
-
-1. Adds claims of number, string, boolean, and JSON types to the access token.
-
-1. Adds three scopes to the access token.
-
-1. Suppresses the `email` claim in the ID and access tokens.
-
-1. Suppresses the `aws.cognito.signin.user.admin` scope in the access token.
-
-#### JavaScript
-
-```javascript
-export const handler = function(event, context) {
-
-    var scopes = ["MyAPI.read", "MyAPI.write", "MyAPI.admin"]
-    var claims = {}
-    claims["aud"]= event.callerContext.clientId;
-    claims["booleanTest"] = false;
-    claims["longTest"] = 9223372036854775807;
-    claims["exponentTest"] = 1.7976931348623157E308;
-    claims["ArrayTest"] = ["test", 9223372036854775807, 1.7976931348623157E308, true];
-    claims["longStringTest"] = "\{\
-        \"first_json_block\": \{\
-            \"key_A\": \"value_A\",\
-            \"key_B\": \"value_B\"\
-        \},\
-        \"second_json_block\": \{\
-            \"key_C\": \{\
-                \"subkey_D\": [\
-                    \"value_D\",\
-                    \"value_E\"\
-                ],\
-                \"subkey_F\": \"value_F\"\
-            \},\
-            \"key_G\": \"value_G\"\
-        \}\
-    \}";
-    claims["jsonTest"] = {
-    	"first_json_block": {
-    		"key_A": "value_A",
-    		"key_B": "value_B"
-    	},
-    	"second_json_block": {
-    		"key_C": {
-    			"subkey_D": [
-    				"value_D",
-    				"value_E"
-    			],
-    			"subkey_F": "value_F"
-    		},
-    		"key_G": "value_G"
-    	}
-    };
-    event.response = {
-        "claimsAndScopeOverrideDetails": {
-            "idTokenGeneration": {
-                "claimsToAddOrOverride": claims,
-                "claimsToSuppress": ["email"]
-            },
-            "accessTokenGeneration": {
-                "claimsToAddOrOverride": claims,
-                "claimsToSuppress": ["email"],
-                "scopesToAdd": scopes,
-                "scopesToSuppress": ["aws.cognito.signin.user.admin"]
-            }
-        }
-    };
-    console.info("EVENT response\n" + JSON.stringify(event, (_, v) => typeof v === 'bigint' ? v.toString() : v, 2))
-    console.info("EVENT response size\n" + JSON.stringify(event, (_, v) => typeof v === 'bigint' ? v.toString() : v).length)
-    // Return to Amazon Cognito
-    context.done(null, event);
-};
-```
-
-Amazon Cognito passes event information to your Lambda function. The function then returns the same event object to Amazon Cognito, with any changes in the response. In the Lambda console, you can set up a test event with data that is relevant to your Lambda trigger. The following is a test event for this code sample:
-
-#### JSON
-
-```json
-{
-    "version": "2",
-    "triggerSource": "TokenGeneration_HostedAuth",
-    "region": "us-west-2",
-    "userPoolId": "us-west-2_EXAMPLE",
-    "userName": "JaneDoe",
-    "callerContext": {
-        "awsSdkVersion": "aws-sdk-unknown-unknown",
-        "clientId": "1example23456789"
-    },
-    "request": {
-        "userAttributes": {
-            "sub": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
-            "cognito:user_status": "CONFIRMED",
-            "email_verified": "true",
-            "phone_number_verified": "true",
-            "phone_number": "+12065551212",
-            "email": "Jane.Doe@example.com"
-        },
-        "groupConfiguration": {
-            "groupsToOverride": ["group-1", "group-2", "group-3"],
-            "iamRolesToOverride": ["arn:aws:iam::123456789012:role/sns_caller1"],
-            "preferredRole": ["arn:aws:iam::123456789012:role/sns_caller1"]
-        },
-        "scopes": [
-            "aws.cognito.signin.user.admin",
-            "phone",
-            "openid",
-            "profile",
-            "email"
         ]
     },
     "response": {
@@ -601,6 +481,8 @@ Amazon Cognito passes event information to your Lambda function. The function th
 - Corrected from the official docs: the source says "1. Suppresses the scope `phone_number` and `aws.cognito.signin.user.admin` from the access token. Removal of `phone_number` prevents"; the resource server page (https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-define-resource-servers.html, retrieved 2026-12-11) states that the OIDC scope `phone` "Authorizes the user attributes `phone_number` and `phone_number_verified`", and the test event of the same example requests the scopes `"aws.cognito.signin.user.admin", "openid", "email", "phone"`.
 - Corrected from the official docs: the source says "The removal of `phone_number` from scopes"; same basis as the previous line.
 - Adapted (not in the official docs): in the JavaScript example, the `scopesToSuppress` entry `"phone_number"` is changed to `"phone"`; basis: the resource server page (https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-define-resource-servers.html, retrieved 2026-12-11) names the scope `phone`, and the test event of the same example requests `"phone"`, so suppressing `"phone_number"` would not remove it.
+- Omitted: the example **Pre token generation event version two example: Add claims with complex objects** (description, JavaScript code, and test event), because its code passes a claims map that contains `aud` in `claimsToAddOrOverride` for both `idTokenGeneration` and `accessTokenGeneration`, while the claims table of the same page (https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-pre-token-generation.html, retrieved 2026-12-11) marks `aud` in the ID token as not addable or modifiable and its note 4 allows adding `aud` only to access tokens.
+- Adapted (not in the official docs): in the test event of **Pre token trigger event version two example: Add and suppress claims, scopes, and groups**, the `preferredRole` value `["arn:aws:iam::123456789012:role/sns_caller"]` is changed to the string `"arn:aws:iam::123456789012:role/sns_caller"`; basis: the request event structure of the same page (https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-pre-token-generation.html, retrieved 2026-12-11) shows `"preferredRole": "string"`.
 - Distinction: AWS Lambda itself is covered by the `aws-lambda` skill; this page covers only how Amazon Cognito uses Lambda triggers, not the Lambda service.
 - Distinction: this page describes Amazon Cognito user pools as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
 

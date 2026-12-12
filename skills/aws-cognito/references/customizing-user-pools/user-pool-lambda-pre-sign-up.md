@@ -71,67 +71,6 @@ If the `email` attribute is selected as an alias, an alias is created for the us
 Set to `true` to set as verified the phone number of a user who is signing up, or `false` otherwise. If `autoVerifyPhone` is set to `true`, the `phone_number` attribute must have a valid, non-null value. Otherwise an error will occur and the user will not be able to complete sign-up.  
 If the `phone_number` attribute is selected as an alias, an alias is created for the user's phone number when `autoVerifyPhone` is set. If an alias with that phone number already exists, the alias is moved to the new user and the previous user's phone number is marked as unverified. For more information, see [Customizing sign-in attributes](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-attributes.html#user-pool-settings-aliases).
 
-### Pre sign-up example: Auto-confirm users from a registered domain
-
-This is example Lambda trigger code. The pre sign-up trigger is invoked immediately before Amazon Cognito processes the sign-up request. It uses a custom attribute **custom:domain** to automatically confirm new users from a particular email domain. Any new users not in the custom domain are added to the user pool, but not automatically confirmed.
-
-#### Node.js
-
-```javascript
-export const handler = async (event, context, callback) => {
-  // Set the user pool autoConfirmUser flag after validating the email domain
-  event.response.autoConfirmUser = false;
-
-  // Split the email address so we can compare domains
-  var address = event.request.userAttributes.email.split("@");
-
-  // This example uses a custom attribute "custom:domain"
-  if (event.request.userAttributes.hasOwnProperty("custom:domain")) {
-    if (event.request.userAttributes["custom:domain"] === address[1]) {
-      event.response.autoConfirmUser = true;
-    }
-  }
-
-  // Return to Amazon Cognito
-  callback(null, event);
-};
-```
-
-#### Python
-
-```
-def lambda_handler(event, context):
-    # It sets the user pool autoConfirmUser flag after validating the email domain
-    event['response']['autoConfirmUser'] = False
-
-    # Split the email address so we can compare domains
-    address = event['request']['userAttributes']['email'].split('@')
-
-    # This example uses a custom attribute 'custom:domain'
-    if 'custom:domain' in event['request']['userAttributes']:
-        if event['request']['userAttributes']['custom:domain'] == address[1]:
-            event['response']['autoConfirmUser'] = True
-
-    # Return to Amazon Cognito
-    return event
-```
-
-Amazon Cognito passes event information to your Lambda function. The function then returns the same event object to Amazon Cognito, with any changes in the response. In the Lambda console, you can set up a test event with data that is relevant to your Lambda trigger. The following is a test event for this code sample:
-
-#### JSON
-
-```
-{
-    "request": {
-        "userAttributes": {
-            "email": "testuser@example.com",
-            "custom:domain": "example.com"
-        }
-    },
-    "response": {}
-}
-```
-
 ### Pre sign-up example: Auto-confirm and auto-verify all users
 
 This example confirms all users and sets the user's `email` and `phone_number` attributes to verified if the attribute is present. Also, if aliasing is enabled, aliases are created for `phone_number` and `email` when auto-verify is set. 
@@ -240,6 +179,7 @@ Amazon Cognito passes event information to your Lambda function. The function th
 
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-pre-sign-up.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-pre-sign-up.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; the **Topics** link lists at the start of pages and sections are omitted; callouts are written as GitHub alerts; the wording is unchanged.
+- Omitted: the example **Pre sign-up example: Auto-confirm users from a registered domain** (description, Node.js and Python code, and test event), because it auto-confirms a user when the user-supplied `custom:domain` attribute equals the domain of the user-supplied email address, so a user who signs up can set both values and be auto-confirmed.
 - Distinction: AWS Lambda itself is covered by the `aws-lambda` skill; this page covers only how Amazon Cognito uses Lambda triggers, not the Lambda service.
 
 ## Related
