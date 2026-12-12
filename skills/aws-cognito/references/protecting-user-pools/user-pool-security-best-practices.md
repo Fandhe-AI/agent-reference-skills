@@ -71,9 +71,9 @@ Although you can create IAM policies with permissions for user authentication op
 
 You can limit levels of user pool administration with least-privilege `Action` lists. The following example policy is for an administrator who can manage IdPs, resource servers, app clients, and the user pool domain, but not users or the user pool.
 
-Adapted (not in the official docs): `cognito-idp:DescribeUserPoolDomain` and `cognito-idp:ListUserPools` are moved to a separate statement with `"Resource": "*"`, because they do not support resource-level permissions.
-
 #### JSON
+
+Adapted (not in the official docs): `cognito-idp:DescribeUserPoolDomain` and `cognito-idp:ListUserPools` are moved to a separate statement with `"Resource": "*"`, because they do not support resource-level permissions.
 
 ```json
 {
@@ -207,7 +207,7 @@ User pools map attributes from IdPs to your user pool based on an [attribute map
 - Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists at the start of pages and sections are omitted; tabs are written as sub-headings; list markers `+` are written as `-`; the wording is unchanged.
 - Distinction: this page describes Amazon Cognito user pools as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
 - Distinction: this page describes IAM policy statements only as Amazon Cognito examples. For IAM roles and policies and AWS STS see the `aws-iam` skill.
-- Corrected from the official docs: the source lists `AccountRecoverySettings` `admin_only` as the setting for administrator confirmation of sign-up; `AccountRecoverySetting` configures account recovery (password reset) only, so that reference is replaced by `AdminConfirmSignUp`, the operation with which an administrator confirms a user (https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminConfirmSignUp.html, retrieved 2026-12-11).
+- Corrected from the official docs: the source says "[CreateUserPool](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateUserPool.html#CognitoUserPools-CreateUserPool-request-AccountRecoverySetting), [UpdateUserPool](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateUserPool.html#CognitoUserPools-UpdateUserPool-request-AccountRecoverySetting)<br />`AccountRecoverySettings` – `admin_only`"; the `AccountRecoverySettingType` definition in the Amazon Cognito Identity Provider API model (https://github.com/aws/api-models-aws, commit 5f67801665323ce243c208079783ed895324e99a, retrieved 2026-12-11) shows that it sets message delivery in forgot-password operations and admin-only password reset, and `AdminConfirmSignUp` (https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminConfirmSignUp.html, retrieved 2026-12-11) is the operation with which an administrator confirms a user's sign-up.
 - Adapted from the official docs: in the administrator example policy, `cognito-idp:DescribeUserPoolDomain` and `cognito-idp:ListUserPools` do not support resource-level permissions in the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazoncognitouserpools.html, retrieved 2026-12-11), so they are in a separate statement with `"Resource": "*"`.
 
 ## Related

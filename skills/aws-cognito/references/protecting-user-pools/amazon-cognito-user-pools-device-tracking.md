@@ -135,14 +135,15 @@ You can display a list of all your user’s devices and their properties. For ex
 **Forget a device**  
 You can delete a user’s device key. You might want to do this when you determine that your user no longer uses a device, or when you detect unusual activity and want to prompt a user to complete MFA again. To register the device again later, you must generate and store a new device key.
 - In a public-client app, submit your user’s device key and access token in [ForgetDevice](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_ForgetDevice.html) API request.
-- In a confidential-client app, sign an [AdminForgetDevice](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminForgetDevice.html) API request with AWS credentials and submit your user’s username, device key, and user pool ID.
+- In a confidential-client app, submit your user’s device key, username, and user pool ID in [AdminForgetDevice](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminForgetDevice.html) API request.
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists at the start of pages and sections are omitted; in-page links whose anchor is not a heading of this page are written as absolute URLs of this page; list markers `+` are written as `-`; the wording is unchanged.
-- Corrected from the official docs: the source says `GetDevice` takes the user's "access key" and `AdminForgetDevice` takes the user's access token; `GetDevice` is authorized with an access token that has the `aws.cognito.signin.user.admin` scope, and `AdminForgetDevice` is authorized with AWS credentials and requires `UserPoolId`, `Username`, and `DeviceKey` (https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_GetDevice.html and https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminForgetDevice.html, retrieved 2026-12-11).
+- Corrected from the official docs: the source says "submit your user’s access key and device key"; `GetDevice` (https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_GetDevice.html, retrieved 2026-12-11) shows that the request takes an access token that has the `aws.cognito.signin.user.admin` scope.
+- Corrected from the official docs: the source says "submit your user’s device key and access token in"; `AdminForgetDevice` (https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminForgetDevice.html, retrieved 2026-12-11) shows that the request requires `UserPoolId`, `Username`, and `DeviceKey` and has no access token parameter.
 
 ## Related
 

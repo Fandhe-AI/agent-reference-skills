@@ -63,7 +63,7 @@ Next, verify the TOTP token. Request sample codes from your user and provide the
 
 1. The user's authenticator app displays a temporary password. The authenticator app bases the password on the secret key you gave to the user.
 
-1. Your user enters their temporary password. Your app passes the temporary password to Amazon Cognito in a [VerifySoftwareToken](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_VerifySoftwareToken.html) API request.
+1. Your user enters their temporary password. Your app passes the temporary password to Amazon Cognito in a [`VerifySoftwareToken`](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_VerifySoftwareToken.html) API request.
 
 1. Amazon Cognito has retained the secret key associated with the user, and generates a TOTP and compares it with the one that your user provided. If they match, `VerifySoftwareToken` returns a `SUCCESS` response.
 
@@ -89,7 +89,7 @@ At this point, your user signs in with the time-based one-time password. The pro
 
 Finally, your app should allow your user to deactivate their TOTP configuration. To delete your user's TOTP software token, use [AdminDeleteSoftwareToken](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminDeleteSoftwareToken.html). After you delete your user's software token, they can no longer sign in with TOTP MFA and can register a new software token. Use this operation when your user loses access to their TOTP-generating device, for example a lost or reset phone. When your user pool requires MFA and no other factor is available, Amazon Cognito returns an `MFA_SETUP` challenge at your user's next sign-in. When your user has another factor available, such as SMS message MFA, sign-in falls back to that factor.
 
-If your user still has access to their TOTP-generating device, you don't need to delete their software token. Amazon Cognito disassociates the existing software token when your user verifies a new one. To deactivate TOTP MFA for a signed-in user, call [SetUserMFAPreference](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_SetUserMFAPreference.html) to modify your user to use no MFA, or only SMS MFA.
+If your user still has access to their TOTP-generating device, you don't need to delete their software token. Amazon Cognito disassociates the existing software token when your user verifies a new one. To deactivate TOTP MFA for your user, call [SetUserMFAPreference](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_SetUserMFAPreference.html) to modify your user to use no MFA, or only SMS MFA.
 
 ### Configuring your AWS WAF web ACL for managed login TOTP MFA
 

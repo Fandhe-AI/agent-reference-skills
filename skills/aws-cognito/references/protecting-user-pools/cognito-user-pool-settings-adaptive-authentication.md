@@ -273,7 +273,7 @@ You can customize notification email messages, and provide both plaintext and HT
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists at the start of pages and sections are omitted; tabs are written as sub-headings; callouts are written as GitHub alerts; in-page links whose anchor is not a heading of this page are written as absolute URLs of this page; list markers `+` are written as `-`; the wording is unchanged.
 - Omitted: the figures (images) of the source page are not reproduced; the sentences that refer to them are kept.
-- Corrected from the official docs: the source says `FeedbackValue` is `valid` or `invalid`; the `FeedbackValueType` enum in the AdminUpdateAuthEventFeedback definition (https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminUpdateAuthEventFeedback.html, retrieved 2026-12-12) is `Valid` or `Invalid`.
+- Corrected from the official docs: the source says "value of `valid` in the API, you tell Amazon Cognito that you trust a user session where Amazon Cognito has evaluated some level of risk. When you select **Set as invalid** in the Amazon Cognito console or provide a `FeedbackValue` value of `invalid`"; the `FeedbackValueType` enum in the AdminUpdateAuthEventFeedback definition (https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminUpdateAuthEventFeedback.html, retrieved 2026-12-12) is `Valid` or `Invalid`.
 
 ## Related
 

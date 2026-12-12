@@ -129,7 +129,7 @@ Amazon Cognito doesn't return an error to Shirley's `aws cognito-idp sign-up` re
 
 ## Notes
 
-- Corrected from the official docs: the source says "Choice-based authentication is unaffected by your `PreventUserExistenceErrors` configuration"; the same page (the `USER_AUTH` choice-based authentication section) says that with `PreventUserExistenceErrors` active Amazon Cognito issues a challenge to nonexistent users, and with it inactive returns `UserNotFound`. The sentence is omitted (retrieved 2026-12-12).
+- Corrected from the official docs: the source says "authentication. Choice-based authentication is unaffected by your `PreventUserExistenceErrors` configuration."; the same page (the `USER_AUTH` choice-based authentication section) says that with `PreventUserExistenceErrors` active Amazon Cognito issues a challenge to nonexistent users, and with it inactive returns `UserNotFound`. The sentence is omitted (retrieved 2026-12-12).
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-managing-errors.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-managing-errors.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists at the start of pages and sections are omitted; in-page links whose anchor is not a heading of this page are written as absolute URLs of this page; list markers `+` are written as `-`; the wording is unchanged.

@@ -165,7 +165,7 @@ Follow these instructions to set up user pool threat protection.
 
       1. **Optional MFA** - If the user has MFA configured, Amazon Cognito always requires the user to provide an additional SMS or time-based one-time password (TOTP) factor when they sign in. If the user does not have MFA configured, they can continue signing in normally.
 
-      1. **Require MFA** - If the user has MFA configured, Amazon Cognito always requires the user to provide an additional SMS or TOTP factor when they sign in. If the user does not have MFA configured, Amazon Cognito blocks the request. To sign in with required MFA, users must have an email address or phone number attribute, or a registered TOTP factor, before the risk response applies. Before you automatically require MFA for your users, configure a mechanism in your app to capture phone numbers for SMS MFA, or to register authenticator apps for TOTP MFA.
+      1. **Require MFA** - If the user has MFA configured, Amazon Cognito always requires the user to provide an additional SMS or TOTP factor when they sign in. If the user does not have MFA configured, Amazon Cognito blocks the request. Before you automatically require MFA for your users, configure a mechanism in your app to capture phone numbers for SMS MFA, or to register authenticator apps for TOTP MFA.
 
       1. **Block sign-in** - Prevent the user from signing in.
 
@@ -294,7 +294,7 @@ To enforce this configuration, you must set `AdvancedSecurityMode` to `ENFORCED`
 
 ## Notes
 
-- Corrected from the official docs: the source says that with **Require MFA**, a user who does not have MFA configured is prompted to set up MFA; the `AccountTakeoverActionType` definition (`MFA_REQUIRED`: "Block the request if a user hasn't set up MFA", https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AccountTakeoverActionType.html, retrieved 2026-12-12; also in `references/api/cognito-identity-provider/shapes-1.md`) says the request is blocked.
+- Corrected from the official docs: the source says "Amazon Cognito prompts them to set up MFA"; the `AccountTakeoverActionType` definition (`MFA_REQUIRED`: "Block the request if a user hasn't set up MFA", https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AccountTakeoverActionType.html, retrieved 2026-12-12; also in `references/api/cognito-identity-provider/shapes-1.md`) says the request is blocked.
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-settings-threat-protection.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-settings-threat-protection.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists at the start of pages and sections are omitted; tabs are written as sub-headings; callouts are written as GitHub alerts; list markers `+` are written as `-`; the wording is unchanged.
 - Omitted: the figures (images) of the source page are not reproduced; the sentences that refer to them are kept.
