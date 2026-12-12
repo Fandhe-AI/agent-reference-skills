@@ -71,70 +71,6 @@ If the `email` attribute is selected as an alias, an alias is created for the us
 Set to `true` to set as verified the phone number of a user who is signing up, or `false` otherwise. If `autoVerifyPhone` is set to `true`, the `phone_number` attribute must have a valid, non-null value. Otherwise an error will occur and the user will not be able to complete sign-up.  
 If the `phone_number` attribute is selected as an alias, an alias is created for the user's phone number when `autoVerifyPhone` is set. If an alias with that phone number already exists, the alias is moved to the new user and the previous user's phone number is marked as unverified. For more information, see [Customizing sign-in attributes](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-attributes.html#user-pool-settings-aliases).
 
-### Pre sign-up example: Auto-confirm and auto-verify all users
-
-This example confirms all users and sets the user's `email` and `phone_number` attributes to verified if the attribute is present. Also, if aliasing is enabled, aliases are created for `phone_number` and `email` when auto-verify is set. 
-
-> [!NOTE]
-> If an alias with the same phone number already exists, the alias is moved to the new user, and the previous user's `phone_number` is marked as unverified. The same is true for email addresses. To prevent this from happening, you can use the user pools [ListUsers API](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_ListUsers.html) to see if there is an existing user who is already using the new user's phone number or email address as an alias.
-
-#### Node.js
-
-```javascript
-exports.handler = (event, context, callback) => {
-  // Confirm the user
-  event.response.autoConfirmUser = true;
-
-  // Set the email as verified if it is in the request
-  if (event.request.userAttributes.hasOwnProperty("email")) {
-    event.response.autoVerifyEmail = true;
-  }
-
-  // Set the phone number as verified if it is in the request
-  if (event.request.userAttributes.hasOwnProperty("phone_number")) {
-    event.response.autoVerifyPhone = true;
-  }
-
-  // Return to Amazon Cognito
-  callback(null, event);
-};
-```
-
-#### Python
-
-```
-def lambda_handler(event, context):
-    # Confirm the user
-    event['response']['autoConfirmUser'] = True
-
-    # Set the email as verified if it is in the request
-    if 'email' in event['request']['userAttributes']:
-        event['response']['autoVerifyEmail'] = True
-
-    # Set the phone number as verified if it is in the request
-    if 'phone_number' in event['request']['userAttributes']:
-        event['response']['autoVerifyPhone'] = True
-
-    # Return to Amazon Cognito
-    return event
-```
-
-Amazon Cognito passes event information to your Lambda function. The function then returns the same event object to Amazon Cognito, with any changes in the response. In the Lambda console, you can set up a test event with data that is relevant to your Lambda trigger. The following is a test event for this code sample:
-
-#### JSON
-
-```
-{
-  "request": {
-    "userAttributes": {
-      "email": "user@example.com",
-      "phone_number": "+12065550100"
-    }
-  },
-  "response": {}
-}
-```
-
 ### Pre sign-up example: Deny sign-up if username has fewer than five characters
 
 This example checks the length of the username in a sign-up request. The example returns an error if the user has entered a name less than five characters long.
@@ -183,6 +119,7 @@ Amazon Cognito passes event information to your Lambda function. The function th
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; the **Topics** link lists at the start of pages and sections are omitted; callouts are written as GitHub alerts; the wording is unchanged.
 - Omitted: the example **Pre sign-up example: Auto-confirm users from a registered domain** (description, Node.js and Python code, and test event), because it auto-confirms a user when the user-supplied `custom:domain` attribute equals the domain of the user-supplied email address, so a user who signs up can set both values and be auto-confirmed.
 - Adapted (not in the official docs): in the Node.js code of **Pre sign-up example: Deny sign-up if username has fewer than five characters**, `return` is added before `callback(error, event);`; basis: without it, when the username is shorter than five characters the function goes on to call `callback(null, event)` as well, while the example is described as one that "returns an error if the user has entered a name less than five characters long".
+- Omitted: the example **Pre sign-up example: Auto-confirm and auto-verify all users** (description, note, Node.js and Python code, and test event), because it sets `autoVerifyEmail` and `autoVerifyPhone` to `true` whenever the sign-up request contains `email` or `phone_number`, so a user can mark an address or number as verified without proving ownership, and the same page states that "If an alias with that email address already exists, the alias is moved to the new user".
 - Distinction: AWS Lambda itself is covered by the `aws-lambda` skill; this page covers only how Amazon Cognito uses Lambda triggers, not the Lambda service.
 
 ## Related

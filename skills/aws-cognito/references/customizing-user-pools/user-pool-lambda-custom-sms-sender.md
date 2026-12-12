@@ -10,7 +10,7 @@ When you assign a custom SMS sender trigger to your user pool, Amazon Cognito in
 
 This trigger serves scenarios where you might want to have greater control over how your user pool sends SMS messages. Your Lambda function can customize the call to Amazon SNS API operations, for example when you want to manage multiple origination IDs or cross AWS Regions. Your function also might redirect messages to another delivery medium or third-party service.
 
-To learn how to configure a custom email sender trigger, see [Activating custom sender Lambda triggers](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-custom-sender-triggers.html#enable-custom-sender-lambda-trigger).
+To learn how to configure a custom SMS sender trigger, see [Activating custom sender Lambda triggers](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-custom-sender-triggers.html#enable-custom-sender-lambda-trigger).
 
 ### Custom SMS sender Lambda trigger sources
 
@@ -57,7 +57,7 @@ The request version. For a custom SMS sender event, the value of this string is 
 The encrypted code that your function can decrypt and send to your user.
 
 **clientMetadata**  
-One or more key-value pairs that you can provide as custom input to the custom SMS sender Lambda function trigger. To pass this data to your Lambda function, you can use the ClientMetadata parameter in the [AdminRespondToAuthChallenge](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminRespondToAuthChallenge.html) and [RespondToAuthChallenge](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_RespondToAuthChallenge.html) API actions. Amazon Cognito doesn't include data from the ClientMetadata parameter in [AdminInitiateAuth](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminInitiateAuth.html) and [InitiateAuth](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_InitiateAuth.html) API operations in the request that it passes to the post authentication function.
+One or more key-value pairs that you can provide as custom input to the custom SMS sender Lambda function trigger. To pass this data to your Lambda function, you can use the ClientMetadata parameter in the [AdminRespondToAuthChallenge](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminRespondToAuthChallenge.html) and [RespondToAuthChallenge](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_RespondToAuthChallenge.html) API actions. Amazon Cognito doesn't include data from the ClientMetadata parameter in [AdminInitiateAuth](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminInitiateAuth.html) and [InitiateAuth](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_InitiateAuth.html) API operations in the request that it passes to the custom SMS sender function.
 
 **userAttributes**  
 One or more key-value pairs that represent user attributes.
@@ -173,6 +173,8 @@ When you deploy this solution to a user pool, all messages that Amazon Cognito u
 
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-custom-sms-sender.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-custom-sms-sender.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; the **Topics** link lists at the start of pages and sections are omitted; callouts are written as GitHub alerts; links to anchors within the page are written with the page URL; the wording is unchanged.
+- Corrected from the official docs: the source says "in the request that it passes to the post authentication function"; the same sentence (https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-custom-sms-sender.html, retrieved 2026-12-11) describes `clientMetadata` as "custom input to the custom SMS sender Lambda function trigger".
+- Corrected from the official docs: the source says "To learn how to configure a custom email sender trigger"; this page (https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-custom-sms-sender.html, retrieved 2026-12-11) is titled "Custom SMS sender Lambda trigger" and its first sentence reads "When you assign a custom SMS sender trigger to your user pool".
 - Distinction: AWS Lambda itself is covered by the `aws-lambda` skill; this page covers only how Amazon Cognito uses Lambda triggers, not the Lambda service.
 - Distinction: IAM roles and policies are covered by the `aws-iam` skill; this page covers only the Amazon Cognito side of the KMS key policy and the Lambda execution role.
 
