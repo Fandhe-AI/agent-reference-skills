@@ -80,6 +80,8 @@ To create a replica user pool, use the [CreateUserPoolReplica](https://docs.aws.
 
 The response includes the replica information:
 
+Adapted (not in the official docs): the response member is `UserPoolReplica` and the status is a value of the API model, as defined in the Amazon Cognito API reference.
+
 ```json
 {
  "UserPoolReplica": {
@@ -121,6 +123,8 @@ To activate the replica for production use, use the [UpdateUserPoolReplica](http
 ```
 
 The response confirms the updated replica status:
+
+Adapted (not in the official docs): the response member is `UserPoolReplica` and the status is a value of the API model, as defined in the Amazon Cognito API reference.
 
 ```json
 {
@@ -270,8 +274,9 @@ For information about routing API and SDK traffic, see [Failover for Amazon Cogn
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-multi-region.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-multi-region.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
-- Corrected from the official docs: the source links `AssociateWebACL` and `DisassociateWebACL` to the Amazon Cognito API reference; https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-waf.html (retrieved 2026-12-11) states that "Amazon Cognito doesn't have a separate API operation that associates a web ACL" and points to the AWS WAF API operation, so the links point to the AWS WAF API reference.
-- Corrected from the official docs: the source shows the `CreateUserPoolReplica` and `UpdateUserPoolReplica` responses with a `Replica` member and the status `PENDING_CREATE`; the API reference models of this skill (`references/api/cognito-identity-provider/`, retrieved 2026-12-11) name the response member `UserPoolReplica` and define the replica status values `CREATING`, `INACTIVE`, `ACTIVE`, and `DELETING`, so the examples use `UserPoolReplica` and `CREATING`.
+- Corrected from the official docs: the source says "[AssociateWebACL](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AssociateWebACL.html)"; https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-waf.html (retrieved 2026-12-11) states that "Amazon Cognito doesn't have a separate API operation that associates a web ACL" and points to the AWS WAF API operation, so the link points to the AWS WAF API reference.
+- Corrected from the official docs: the source says "[DisassociateWebACL](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_DisassociateWebACL.html)"; the API reference models of this skill (`references/api/cognito-identity-provider/`, retrieved 2026-12-11) define no `DisassociateWebACL` operation, and https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-waf.html (retrieved 2026-12-11) grants `wafv2:DisassociateWebACL` for removing a web ACL association, so the link points to the AWS WAF API reference.
+- Adapted (not in the official docs): the source shows the `CreateUserPoolReplica` and `UpdateUserPoolReplica` responses with a `Replica` member and the status `PENDING_CREATE`; the API reference models of this skill (`references/api/cognito-identity-provider/`, retrieved 2026-12-11) name the response member `UserPoolReplica` and define the replica status values `CREATING`, `INACTIVE`, `ACTIVE`, and `DELETING`, so the examples use `UserPoolReplica` and `CREATING`.
 - Mechanical change: heading levels are shifted under the template sections; tabbed sections are written as sub-sections named after the tabs; callouts are written as GitHub alerts; list markers `+` are written as `-`; in-page links (`#...`) are written as full page URLs so that they keep working after the heading shift; the wording is unchanged.
 - Distinction: this page describes Amazon Cognito user pools as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
 
