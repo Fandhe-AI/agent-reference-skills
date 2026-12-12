@@ -151,14 +151,8 @@ Amazon Cognito passes event information to your Lambda function. The Lambda func
 
 ### User pool Lambda trigger common parameters
 
-**version**  
-The version number of your Lambda function.
-
 **triggerSource**  
 The name of the event that triggered the Lambda function. For a description of each triggerSource see [Connecting Lambda triggers to user pool functional operations](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-working-with-lambda-triggers.html#working-with-lambda-trigger-sources).
-
-**region**  
-The AWS Region as an `AWSRegion` instance.
 
 **userPoolId**  
 The ID of the user pool.
@@ -485,6 +479,8 @@ Amazon Cognito also invokes all assigned functions when an event corresponds to 
 - Corrected from the official docs: the source says "`VerifyAuthChallenge_Authentication`"; in both the `InitiateAuth` and the `RespondToAuthChallenge` lists, the trigger source table of the same page (https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-working-with-lambda-triggers.html, retrieved 2026-12-11) lists the Verify auth challenge trigger source as `VerifyAuthChallengeResponse_Authentication`.
 - Omitted: the `VerifyUserAttributes` item and its three trigger source entries (`CustomMessage_VerifyUserAttribute`, `CustomEmailSender_VerifyUserAttribute`, `CustomSMSSender_VerifyUserAttribute`) in **Connecting API operations to Lambda triggers**, because the pinned Amazon Cognito user pools API model (`aws/api-models-aws` commit 5f67801665323ce243c208079783ed895324e99a) has no `VerifyUserAttributes` operation; its `VerifyUserAttribute` operation verifies a code rather than sending one.
 - Corrected from the official docs: in the **Custom sender triggers** table the source says "`CustomSmsSender_SignUp`", "`CustomSmsSender_AdminCreateUser`", "`CustomSmsSender_ForgotPassword`", "`CustomSmsSender_UpdateUserAttribute`", "`CustomSmsSender_VerifyUserAttribute`" and "`CustomSmsSender_Authentication`"; the same page (https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-working-with-lambda-triggers.html, retrieved 2026-12-11) and the custom SMS sender trigger page (https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-custom-sms-sender.html, retrieved 2026-12-11) write these trigger sources as `CustomSMSSender_*`, for example `CustomSMSSender_SignUp`.
+- Omitted: the **version** entry ("The version number of your Lambda function.") in **User pool Lambda trigger common parameters**, because the field is part of the event that Amazon Cognito sends, and no Amazon Cognito page or the pinned API model states what this field contains.
+- Omitted: the **region** entry ("The AWS Region as an `AWSRegion` instance.") in **User pool Lambda trigger common parameters**, because the example events on the same page show `"region"` as a JSON string (for example `"region": "us-west-2"`), and no Amazon Cognito page or the pinned API model defines an `AWSRegion` type for this field.
 - Distinction: AWS Lambda itself is covered by the `aws-lambda` skill; this page covers only how Amazon Cognito uses Lambda triggers, not the Lambda service.
 
 ## Related
