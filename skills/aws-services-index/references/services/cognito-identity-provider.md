@@ -30,7 +30,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2016-04-18` |
 | CLI namespace | `aws cognito-idp` |
 | IAM prefix | `cognito-idp` |
-| Skill | Not yet covered (planned: `aws-cognito`) |
+| Skill | Covered by `aws-cognito` |
 | Guides | not matched (no `llms.txt` whose product equals the model title) |
 
 ## Notes
