@@ -2,7 +2,7 @@
 name: aws-services-index
 description: >
   AWS (Amazon Web Services) の全サービス索引。api-models-aws の 452 サービス (モデル id) から担当 aws-* スキル・収録状況 (収録済み / 未収録（予定） / 対象外)・AWS CLI 名前空間・IAM prefix・sdkId・API version・公式ガイド URL を逆引き。
-  収録済みは aws-iam・aws-s3・aws-lambda・aws-dynamodb・aws-cloudformation。EC2・RDS・SQS・SNS・Bedrock・SageMaker・CloudWatch・ECS・EKS 等は未収録（予定）、IoT・Media Services・Marketplace 等は対象外。
+  収録済みは aws-iam・aws-s3・aws-lambda・aws-dynamodb・aws-cognito・aws-cloudformation。EC2・RDS・SQS・SNS・Bedrock・SageMaker・CloudWatch・ECS・EKS 等は未収録（予定）、IoT・Media Services・Marketplace 等は対象外。
   GCP は gcp-services-index。
 user-invocable: false
 ---
@@ -18,12 +18,12 @@ AWS (Amazon Web Services) 全サービスの索引スキル。サービス名・
 
 | `Skill` 行の表記 | 意味 | 件数 |
 | --- | --- | --- |
-| ``Covered by `<skill>` `` | 収録済み。担当スキルに operation（`references/api/<id>/`）・IAM アクション・ガイドがある | 28 |
-| ``Not yet covered (planned: `<skill>`)`` | 未収録（予定）。担当スキルは作成予定 | 311 |
+| ``Covered by `<skill>` `` | 収録済み。担当スキルに operation（`references/api/<id>/`）・IAM アクション・ガイドがある | 31 |
+| ``Not yet covered (planned: `<skill>`)`` | 未収録（予定）。担当スキルは作成予定 | 308 |
 | `Out of scope` | 対象外（下記「対象外」） | 113 |
 
-- 収録済み（28 サービス）: `aws-iam`（14: `iam` / `sts` / `sso` / `sso-oidc` / `sso-admin` / `identitystore` / `accessanalyzer` / `rolesanywhere` / `signin` / `iam-toolbox` / `account-access` / `account-access-runtime` / `credentialbroker` / `credentialbroker-control`）・`aws-s3`（5: `s3` / `s3-control` / `s3tables` / `s3vectors` / `s3files`）・`aws-lambda`（4: `lambda` / `lambda-core` / `lambda-microvms` / `lambda-web`）・`aws-dynamodb`（3: `dynamodb` / `dynamodb-streams` / `dax`）・`aws-cloudformation`（2: `cloudformation` / `cloudcontrol`）
-- 未収録（予定）の担当スキル（件数）: `aws-governance-ops` 39・`aws-ml-services` 35・`aws-security` 32・`aws-analytics` 32・`aws-networking` 22・`aws-cost-billing` 20・`aws-app-integration` 18・`aws-ec2-compute` 17・`aws-observability` 16・`aws-databases-other` 16・`aws-devtools-cicd` 15・`aws-storage-other` 13・`aws-bedrock` 12・`aws-containers` 5・`aws-apis-graphql` 5・`aws-rds-aurora` 4・`aws-cognito` 3・`aws-amplify` 3・`aws-eks` 2・`aws-well-architected` 1・`aws-sam` 1。担当スキルが作成されたら `Skill` 行を更新する
+- 収録済み（31 サービス）: `aws-iam`（14: `iam` / `sts` / `sso` / `sso-oidc` / `sso-admin` / `identitystore` / `accessanalyzer` / `rolesanywhere` / `signin` / `iam-toolbox` / `account-access` / `account-access-runtime` / `credentialbroker` / `credentialbroker-control`）・`aws-s3`（5: `s3` / `s3-control` / `s3tables` / `s3vectors` / `s3files`）・`aws-lambda`（4: `lambda` / `lambda-core` / `lambda-microvms` / `lambda-web`）・`aws-dynamodb`（3: `dynamodb` / `dynamodb-streams` / `dax`）・`aws-cognito`（3: `cognito-identity-provider` / `cognito-identity` / `cognito-sync`）・`aws-cloudformation`（2: `cloudformation` / `cloudcontrol`）
+- 未収録（予定）の担当スキル（件数）: `aws-governance-ops` 39・`aws-ml-services` 35・`aws-security` 32・`aws-analytics` 32・`aws-networking` 22・`aws-cost-billing` 20・`aws-app-integration` 18・`aws-ec2-compute` 17・`aws-observability` 16・`aws-databases-other` 16・`aws-devtools-cicd` 15・`aws-storage-other` 13・`aws-bedrock` 12・`aws-containers` 5・`aws-apis-graphql` 5・`aws-rds-aurora` 4・`aws-amplify` 3・`aws-eks` 2・`aws-well-architected` 1・`aws-sam` 1。担当スキルが作成されたら `Skill` 行を更新する
 - 横断スキル `aws-cli`（CLI の設定・出力・wait コマンド）・`aws-cdk`（CDK）・`aws-sdk-js` / `aws-sdk-python` / `aws-sdk-rust`（SDK）は特定のサービスのモデルを持たないため、サービスページの `Skill` 行には出ない
 - Service Authorization Reference にだけあり対応するモデルが無い IAM prefix（`s3express`・`rds-db`・`ssmmessages` 等）はページを持たない
 
@@ -85,7 +85,7 @@ skills/aws-services-index/
 
 ## 他スキルとの使い分け
 
-- operation・データ型・IAM アクション・ガイドは担当の `aws-*` 深層スキル（収録済みは `aws-iam` / `aws-s3` / `aws-lambda` / `aws-dynamodb` / `aws-cloudformation`）
+- operation・データ型・IAM アクション・ガイドは担当の `aws-*` 深層スキル（収録済みは `aws-iam` / `aws-s3` / `aws-lambda` / `aws-dynamodb` / `aws-cognito` / `aws-cloudformation`）
 - CLI の共通設定・出力形式・wait コマンドは `aws-cli`、CDK は `aws-cdk`、SDK は `aws-sdk-js` / `aws-sdk-python` / `aws-sdk-rust`
 - Google Cloud のプロダクト索引は `gcp-services-index`。Cloudflare・Supabase・Upstash 等の他社サービスは各スキル
 

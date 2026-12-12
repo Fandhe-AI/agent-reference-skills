@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2014-06-30` |
 | CLI namespace | `aws cognito-sync` |
 | IAM prefix | `cognito-sync` |
-| Skill | Not yet covered (planned: `aws-cognito`) |
+| Skill | Covered by `aws-cognito` |
 | Guides | API Reference: https://docs.aws.amazon.com/cognitosync/latest/APIReference/ |
 
 ## Notes
