@@ -1,6 +1,6 @@
 # Architecture Overview
 
-High-level structure and major subsystems of the Hermes Agent framework (v1.0.0 developer guide).
+High-level structure and major subsystems of the Hermes Agent framework (v1.0.2 developer guide).
 
 ## System Overview
 
@@ -36,7 +36,7 @@ persistence/ (persistence/sqlite/), gateway/session.py
 | `gateway/` | `run.py` (`GatewayRunner` facade, + `run_*.py` siblings), `session.py`, `delivery.py`, `pairing.py`, `hooks.py`, `mirror.py`, `status.py`, `platforms/` (core ingress adapters: api_server, webhook, msgraph_webhook) |
 | `plugins/platforms/` | Bundled platform plugins: telegram, discord, slack, whatsapp, matrix, mattermost, email, sms, feishu, irc, line, teams, google_chat, buzz, ntfy, photon, raft, simplex, whatsapp_cloud, signal, weixin, bluebubbles (Home Assistant is the `homeassistant` catalog plugin; QQ Bot is the official `qqbot` plugin, installed by default; Yuanbao, DingTalk and WeCom are Hermes Labs plugins) |
 | `acp_adapter/`, `cron/`, `plugins/memory/`, `plugins/context_engine/` | ACP server (VS Code / Zed / JetBrains), scheduler (`jobs.py`, `scheduler.py`), memory provider plugins, context engine plugins |
-| `skills/`, `optional-skills/`, `website/`, `tests/` | Bundled skills, official optional skills, Docusaurus docs site, Pytest suite (~25,000 tests across ~1,250 files) |
+| `skills/`, `optional-skills/`, `apps/docs/`, `tests/` | Bundled skills, official optional skills, Fumadocs documentation app, Pytest suite (~25,000 tests across ~1,250 files) |
 
 ## Major Subsystems
 
@@ -126,7 +126,7 @@ Tool registration happens at import time, before any agent instance exists. `dis
 
 ## Notes
 
-- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/architecture (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/developer-guide/architecture (pinned to v1.0.2, retrieved 2026-12-12)
 - Release notes: https://github.com/NousResearch/hermes-agent/releases/tag/v0.22.0
 - v0.22.0 simplified the codebase with no behavior change (source about 1.06M to 698K lines; `gateway/run.py` 34,847 to 5,512 lines, per the v0.22.0 release notes linked above), which is why `run_agent.py`, `cli.py`, `gateway/run.py`, `hermes_state.py`, and tool modules are now facades with sibling modules.
 - Counts such as "70+ tools across ~28 toolsets" are as printed on this page; the Built-in Tools Reference lists ~100 tools.

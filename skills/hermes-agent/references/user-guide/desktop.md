@@ -76,6 +76,8 @@ desktop:
 ## Notes
 
 - Interfaces sharing one agent: Desktop app, Webapp (`hermes webapp`, the Desktop workspace served by the gateway to a browser; the replacement for the deprecated Web Dashboard), CLI (`hermes`) and TUI (`hermes --tui`), and the deprecated Web Dashboard (`hermes dashboard`, slated for removal). Sessions started in one resume in the others.
+- In-app Browser permissions (v1.0.2): pages get video fullscreen and can write to the clipboard (a site's own **Copy** buttons work), but their requests for notifications, location, camera, microphone or reading your clipboard are refused; link-title lookups and remote-gateway sign-in windows get no browser permissions. Open a site in your system browser when it needs any of these.
+- Local HTML previews (v1.0.2) stay in their folder: a local `.html` page can load stylesheets, scripts, images and `fetch` data from its own folder and subfolders only; files elsewhere, and credential files such as `.env` or SSH keys even inside that folder, are refused. A page opened straight from your home folder, a temp folder, a filesystem or drive root, or from anywhere inside the Hermes home or a profile home loads only itself, so a multi-file page must live outside the Hermes home and every profile home (a linked profile counts as inside). Local pages cannot start web workers. Opening another local file as the page (address bar, link, agent) still works.
 - Features: streaming chat with tool activity, right-hand preview rail, in-app browser **Annotate** comment mode, composer history and queue editing, conversation timeline rail, find in page (Cmd/Ctrl+F), status bar (per-session YOLO toggle, context-usage meter, optional cache hit rate and tokens/s), model picker in the composer (sticky UI state that never overwrites the profile default; default is set in Settings -> Model), file browser, Artifacts gallery, tabs / multiple windows / panes, Interface mode (Advanced default, Simple chat-first), minimize to tray, terminal pane (Ctrl+`), live Subagents frame (Steer / Stop), Git review pane (Cmd/Ctrl+G) and worktrees (Cmd/Ctrl+Shift+B), Memory Graph (`/journey`), Quick Entry (default Ctrl/Cmd+Shift+Space), voice, HUD mode (Cmd/Ctrl+Shift+H), command palette (Cmd/Ctrl+K or P), rebindable shortcuts (Cmd/Ctrl+/), UI language switcher, profile export/import.
 - Settings: Providers pane (Applies to scope for profiles, Custom Endpoints with API Mode Auto-detect / Chat Completions / Responses API / Anthropic Messages, saved as `providers.<id>.api_mode`), Keep computer awake, per-task auxiliary reasoning effort, VS Code Marketplace themes. With two or more profiles an **Applies to** chip row selects which agent edits target.
 - The Agents view (formerly Bot Mode) is built in and on by default in Desktop and the Webapp (see bot-mode.md). The machine registry (formerly the gateway registry, Settings -> Machines) and `@name-device` handles are in multi-connection-desktop.md.
@@ -98,7 +100,7 @@ desktop:
 ```bash
 hermes logs gui -f
 ```
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/desktop (v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/user-guide/desktop (v1.0.2, retrieved 2026-12-12)
 
 ### Migration (v0.22 -> v0.23)
 

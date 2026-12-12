@@ -18,7 +18,7 @@ registry.register(
 )
 ```
 
-Primary files: `tools/registry.py`, `model_tools.py`, `toolsets.py`, `tools/terminal_tool.py`, `tools/environments/*`.
+Primary files: `tools/registry.py`, `tools/schemas.py`, `tools/calls.py`, `tools/toolsets.py`, `tools/terminal_tool.py`, `terminal_backends/*`.
 
 Dispatch flow:
 
@@ -27,7 +27,7 @@ Model response with tool_call
     ↓
 agent loop (`agent/conversation_loop.py`, via `run_agent.py`'s `AIAgent` facade)
     ↓
-model_tools.handle_function_call(name, args, task_id, user_task)
+tools.calls.handle_function_call(name, args, task_id, user_task)
     ↓
 [Agent-loop tools?] → handled directly by agent loop (todo, memory, session_search, delegate_task)
     ↓
@@ -37,7 +37,7 @@ registry.dispatch(name, args, **kwargs)
     ↓
 Look up ToolEntry by name
     ↓
-[Async handler?] → bridge via _run_async()
+[Async handler?] → bridge via run_async()
 [Sync handler?]  → call directly
     ↓
 Return result string (or JSON error)
@@ -47,7 +47,7 @@ Return result string (or JSON error)
 
 ## Options / Props
 
-`model_tools.get_tool_definitions(enabled_toolsets, disabled_toolsets, quiet_mode)` filtering:
+`tools.schemas.get_tool_definitions(enabled_toolsets, disabled_toolsets, quiet_mode)` filtering:
 
 | Case | Behavior |
 |------|----------|
@@ -61,17 +61,17 @@ Terminal backends: local, docker, ssh, modal, daytona, vercel_sandbox, plus plug
 
 ## Notes
 
-- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/tools-runtime (pinned to v0.23.1)
+- Source: https://hermesagent.com/docs/developer-guide/tools-runtime (pinned to v1.0.2, retrieved 2026-12-12)
 - `check_fn` examples: API key present, service running, dependency installed (e.g. `browser-harness` importable for `browser_exec`, replacing the former `playwright` binary check).
-- Discovery: `discover_builtin_tools()` scans `tools/*.py` with AST parsing for top-level `registry.register()` calls (skipping `__init__.py`, `registry.py`, `mcp_tool.py`) and imports them. MCP tools (`discover_mcp_tools()`) and plugin tools (`hermes_cli.plugins.discover_plugins()`) are discovered afterwards.
+- Discovery: `tools/schemas.py` calls `discover_builtin_tools()` on import, which imports every module in the `_TOOL_MODULES` list in order; nothing is scanned at startup (v1.0.2; v0.23.1 scanned `tools/*.py` with AST parsing). `scripts/check_tool_discovery.py` (part of `just check`) fails when a module with a top-level `registry.register()` call is missing from the list or a listed module registers nothing. MCP tools (`tools.mcp.manager.discover_mcp_tools()`) and plugin tools (`hermes_cli.plugins.discover_plugins()`) are discovered afterwards.
 - A registration shadowing a tool from a different toolset is rejected unless `override=True`; plugin overrides of built-ins also need `plugins.entries.<plugin_id>.allow_tool_override: true`.
 - `schema["description"]` is the authoritative model-facing description; `description=` only populates `ToolEntry.description`.
 - `check_fn` results are cached per call; exceptions count as unavailable. Toolsets resolve from explicit lists, platform presets (`hermes-cli`, `hermes-telegram`, ...), dynamic MCP toolsets and special sets like `hermes-acp`. Legacy `*_tools` names map via `_LEGACY_TOOLSET_MAP`.
 - Errors: `registry.dispatch()` returns `{"error": "Tool execution failed: ExceptionType: message"}`; `handle_function_call()` adds a second wrapper `{"error": "Error executing tool_name: message"}`.
 - Agent-loop tools (`todo_list`, `memory`, `session_search`, `delegate_task`) are intercepted before registry dispatch; their registry handlers return a stub error.
-- Async bridging via `_run_async()`: persistent loop on CLI, disposable thread with `asyncio.run()` on gateway, per-thread persistent loops in worker threads.
-- Dangerous-command approval (`tools/approval.py`): `DANGEROUS_PATTERNS` list of `(regex, description)`, `detect_dangerous_command(command)`, CLI interactive prompt, gateway async callback, optional smart approval via auxiliary LLM, per-session approvals, permanent allowlist in `config.yaml` `command_allowlist`.
-- Process results: `tools/process_registry_checkpoint.py` owns running-process checkpoints; `tools/process_registry_results.py` writes one atomic, redacted receipt per process under the profile's `logs/process-results/`; reads require the commissioning durable session.
+- Async bridging via `run_async()`: persistent loop on CLI, disposable thread with `asyncio.run()` on gateway, per-thread persistent loops in worker threads.
+- Dangerous-command approval (`approval/gate.py`): `DANGEROUS_PATTERNS` list of `(regex, description)`, `detect_dangerous_command(command)`, CLI interactive prompt, gateway async callback, optional smart approval via auxiliary LLM, per-session approvals, permanent allowlist in `config.yaml` `command_allowlist`.
+- Process results: `terminal_backends/process_registry_checkpoint.py` owns running-process checkpoints; `terminal_backends/process_registry_results.py` writes one atomic, redacted receipt per process under the agent's `logs/process-results/`; reads require the commissioning durable session.
 
 ### Migration (v0.22 -> v0.23)
 

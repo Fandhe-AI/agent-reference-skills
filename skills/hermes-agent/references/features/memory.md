@@ -119,7 +119,7 @@ memory:
 ```
 
 - Setting both `memory_enabled` and `user_profile_enabled` to `false` turns the built-in stores off and drops the `memory` tool from the schema; an external provider set via `memory.provider` is unaffected. Listing `memory` under `agent.disabled_toolsets` also hides external provider tools.
-- With only `memory_enabled: false` (user profile still on), the tool stays because it backs the profile store; the tool schema advertises only the `user` target and writes to `MEMORY.md` are rejected. The inverse configuration advertises only `memory` and rejects `USER.md` writes. (Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/memory, pinned to v0.23.1 — troubleshooting step 4 and Configuration section.)
+- With only `memory_enabled: false` (user profile still on), the tool stays because it backs the profile store; the tool schema advertises only the `user` target and writes to `MEMORY.md` are rejected. The inverse configuration advertises only `memory` and rejects `USER.md` writes. (Source: https://hermesagent.com/docs/user-guide/features/memory, pinned to v1.0.2, retrieved 2026-12-12 — troubleshooting step 4 and Configuration section.)
 - `memory.prefetch_spill_enabled: true` replaces oversized external recall with a head/tail preview and file path (restart after changing).
 
 ## Controlling memory writes (`write_approval`)
@@ -145,9 +145,9 @@ The gate covers writes made through the `memory` tool. It is not a file-system l
 
 ## Notes
 
-- RetainDB and ByteRover (v1.0.0): they found no maintainer and moved to the Hermes Labs plugins repository (built by Nous Research, not supported). Provider name, settings, data directory and tools stay the same; `hermes update` or the next agent start installs the catalog plugin for an agent that names them. See [Memory Providers](./memory-providers.md). (Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/memory-providers)
+- RetainDB and ByteRover (v1.0.0): they found no maintainer and moved to the Hermes Labs plugins repository (built by Nous Research, not supported). Provider name, settings, data directory and tools stay the same; `hermes update` or the next agent start installs the catalog plugin for an agent that names them. See [Memory Providers](./memory-providers.md). (Source: https://hermesagent.com/docs/user-guide/features/memory-providers)
 - With the background refine review disabled (`enabled: false`), automatic post-turn forks do not spawn; manual `/refine` still works, with or without focus text (clarified in v0.23.1).
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/memory (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/user-guide/features/memory (pinned to v1.0.2, retrieved 2026-12-12)
 
 ## Related
 

@@ -42,7 +42,7 @@ Reload after changes with `/reload mcp` (was `/reload-mcp` before v1.0).
 | `enabled` | bool | both | Skip the server entirely when false |
 | `timeout` | number | both | Tool call timeout in seconds (default 300) |
 | `connect_timeout` | number | both | Initial connection timeout in seconds (default 60) |
-| `protocol` | string | both | `auto` (default), `stateless`, or `legacy` handshake negotiation |
+| `protocol` | string | both | Protocol-era negotiation: `auto` (default; probes the 2026-07-28 `server/discover` stateless endpoint first, falls back to the legacy `initialize` handshake), `stateless` (aliases `modern`, `2026-07-28`; same probe-first with legacy fallback), or `legacy` (alias `handshake`; `initialize` handshake only, no `server/discover` probe) |
 | `supports_parallel_tool_calls` | bool | both | Allow tools from this server to run concurrently |
 | `skip_preflight` | bool | HTTP | Bypass the content-type probe (default false) |
 | `transport` | string | HTTP | `sse` to use SSE instead of Streamable HTTP |
@@ -86,7 +86,7 @@ Add-to-Hermes deep link: `hermes://mcp/install?name=NAME&config=BASE64` (`name` 
 - An unset (or empty) `${VAR}` keeps its literal placeholder, with two exceptions. In a remote server's `url` or `headers` the connect fails closed instead of sending the literal placeholder. A stdio server's `env` entry whose whole value is one reference to an unset variable (`GHIDRA_INSTALL_DIR: "${GHIDRA_INSTALL_DIR}"`) is treated as if the entry weren't there; a value that merely contains a reference (`"${OPT_DIR}/bin"`) is still passed with the placeholder, and a variable that is set is always passed as is.
 - OAuth tokens persist to `~/.hermes/mcp-tokens/<server>.json` (named profiles use `~/.hermes/profiles/<name>/mcp-tokens/`). Hermes pins the CIMD callback to ports `27890`-`27894` unless the flow reverts to a random port.
 - `ssl_verify: false` should not be used with real services.
-- Source: https://hermes-agent.nousresearch.com/docs/reference/mcp-config-reference (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/reference/mcp-config-reference (pinned to v1.0.2, retrieved 2026-12-12)
 
 ## Related
 

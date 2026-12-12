@@ -1,11 +1,11 @@
 # Install
 
-Hermes Agent のインストールと依存パッケージ（PM 管理）の操作。対象は v1.0.0 の公式ドキュメント（インストーラーの手順そのものは v0.22.2 から変更なし）。
+Hermes Agent のインストールと依存パッケージ（PM 管理）の操作。対象は v1.0.2 の公式ドキュメント（インストーラーの手順そのものは v0.22.2 から変更なし）。
 
 ## クイックインストール（Linux / macOS / WSL2）
 
 ```bash
-curl -fsSLo hermes-install.sh https://hermes-agent.nousresearch.com/install.sh
+curl -fsSLo hermes-install.sh https://hermesagent.com/install.sh
 less hermes-install.sh   # review before running
 bash hermes-install.sh
 ```
@@ -15,7 +15,7 @@ bash hermes-install.sh
 ## クイックインストール（Windows ネイティブ）
 
 ```powershell
-irm https://hermes-agent.nousresearch.com/install.ps1 -OutFile install.ps1
+irm https://hermesagent.com/install.ps1 -OutFile install.ps1
 notepad install.ps1   # review before running
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
@@ -110,7 +110,7 @@ pkg update
 pkg install hermes-agent
 ```
 
-> **警告**: 公式ドキュメント（v1.0.0）は「Termux パッケージは現在確実には動作しない」と明記している（修正作業中）。安定版（stable）の Termux リリースはまだ公開されておらず、手順は `canary` チャンネルを使う（`stable` の URL は 404）。事前に署名付き APT リポジトリの設定（公開鍵の取得とフィンガープリント検証、`hermes-agent.list` の作成）が必要で、手順は公式の Android / Termux ページを参照する。`install.sh` は Termux では使わない。
+> **警告**: 公式ドキュメント（v1.0.2）は「Termux パッケージは現在確実には動作しない」と明記している（修正作業中）。安定版（stable）の Termux リリースはまだ公開されておらず、手順は `canary` チャンネルを使う（`stable` の URL は 404）。事前に署名付き APT リポジトリの設定（公開鍵の取得とフィンガープリント検証、`hermes-agent.list` の作成）が必要で、手順は公式の Android / Termux ページを参照する。`install.sh` は Termux では使わない。
 
 ## アップデート
 
@@ -140,6 +140,6 @@ v1.0.0 の変更: Termux の APT は `canary` チャンネル（`hermes-canary` 
 
 v0.23 の変更: PM のブラウザ用 optional package は `agent-browser` から `chromium` に改称。JavaScript ツールは npm から pnpm に移行（開発者向けコマンドは `pnpm install --frozen-lockfile` など）。`hermes pm doctor --repair`、`hermes pm install --without <EXTRA>` / `--extra <EXTRA>` が追加。インストーラーは新規インストールを最新 stable リリースに置き、main の先頭には `--channel main`（Windows は `-Channel main`）を渡す。Termux の `chromium` はシステムの `pkg install chromium` があれば使われる（無ければブラウザツールは使えない）。
 
-- Source: https://hermes-agent.nousresearch.com/docs/reference/package-management (pinned to v1.0.0, retrieved 2026-12-09)
-- Source: https://hermes-agent.nousresearch.com/docs/getting-started/updating (pinned to v1.0.0, retrieved 2026-12-09)
-- Source: https://hermes-agent.nousresearch.com/docs/getting-started/termux (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/reference/package-management (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/getting-started/updating (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/getting-started/termux (pinned to v1.0.2, retrieved 2026-12-12)

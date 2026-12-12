@@ -55,6 +55,7 @@ Each provider also has a `<PROVIDER>_BASE_URL` override (for example `GLM_BASE_U
 | `HERMES_TIMEZONE` | IANA timezone override (also exported as `TZ` to `execute_code` children on Linux/macOS) |
 | `HERMES_DUMP_REQUESTS` | Dump API request payloads to log files (`true`/`false`) |
 | `HERMES_PREFILL_MESSAGES_FILE` | JSON file of ephemeral prefill messages injected at API-call time |
+| `HERMES_PROXY_TOKEN` | Pins the caller token `hermes proxy` clients must send as their API key. Unset: the token already published in `proxy_token` is reused, or one is minted. Secret; keep it in the profile's `.env` |
 
 ### Tool APIs
 
@@ -175,7 +176,7 @@ Other platform families documented on the page (in v1.0 the `DINGTALK_*`, `FEISH
 - `HERMES_LOCAL_STT_LANGUAGE` is now only a fallback STT language hint, used when both the provider's own `language` and the global `stt.language` are empty; command backends may apply their own default (`en`).
 - `HERMES_TELEGRAM_TEXT_BATCH_DELAY_SECONDS` is the grace window before flushing Telegram text over 1,024 characters (default `1.5`; shorter text keeps the adaptive 0.18/0.24-second fast paths).
 - `AUXILIARY_WEB_EXTRACT_*`: `web_extract` no longer uses an auxiliary LLM (long pages are truncated deterministically). `HERMES_DESKTOP_DEV_SERVER` / `HERMES_DESKTOP_CDP_PORT` are set by `pnpm run dev` in v0.23 (was `npm run dev`); `HERMES_TUI_DIR` skips the first-launch `pnpm install`. `NOTION_API_KEY` is now listed under the Teams meeting pipeline's Notion sink, not a `notion` skill.
-- Source: https://hermes-agent.nousresearch.com/docs/reference/environment-variables (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/reference/environment-variables (pinned to v1.0.2, retrieved 2026-12-12)
 
 ### Migration (v0.22 -> v0.23)
 

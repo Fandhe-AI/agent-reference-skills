@@ -692,7 +692,7 @@ Headless Hermes backend server (JSON-RPC/WebSocket gateway for the desktop app a
 hermes proxy <subcommand> [options]
 ```
 
-Local OpenAI-compatible HTTP server forwarding to OAuth providers.
+Local OpenAI-compatible HTTP server forwarding to OAuth providers. External apps point at the proxy with the token in `~/.hermes/proxy_token` (`hermes proxy start` also shows it on a terminal); the proxy attaches your real OAuth credentials on the way out.
 
 | Subcommand | Description |
 |------------|-------------|
@@ -1089,7 +1089,7 @@ Human-named workspaces spanning multiple folders/repos; anchors desktop session 
 hermes import <zipfile> [-f|--force]
 ```
 
-Restores a backup into the Hermes home (all archive files overwrite existing ones; `--force` only skips the confirmation prompt). Stop the gateway first. `--keep-host` replaces the agent with the backup but keeps what its host set up (a Hermes Cloud agent's Nous Portal sign-in in `auth.json`, host-owned `config.yaml` keys such as `model` / `providers` / `auxiliary`, and `NOUS_*` / `HERMES_*` / `TOOL_GATEWAY_*` / `API_SERVER_KEY` lines in `.env`); it first writes an undo point `backups/pre-transfer-<time>.zip` (restore with `hermes import <zip> --force --keep-host`; last three kept). `--messaging-off` brings every messaging bot over switched off; `--routines-paused` brings every scheduled job over paused. Inside the Docker image `--keep-host` pauses and restarts the gateway itself. Exits 1 when the archive is damaged (CRC checked before anything is written) or any file could not be restored. `.db` members are written into the existing database file.
+Restores a backup into the Hermes home (all archive files overwrite existing ones; `--force` only skips the confirmation prompt). Stop the gateway first. `--keep-host` replaces the agent with the backup but keeps what its host set up (a Hermes Cloud agent's Nous Portal sign-in in `auth.json`, host-owned `config.yaml` keys such as `model` / `providers` / `auxiliary`, and `NOUS_*` / `HERMES_*` / `TOOL_GATEWAY_*` / `API_SERVER_KEY` lines in `.env`); it first writes an undo point `backups/pre-transfer-<time>.zip` (restore with `hermes import <zip> --force --keep-host`; last three kept). `--messaging-off` brings every messaging bot over switched off; `--routines-paused` brings every scheduled job over paused. Inside the Docker image `--keep-host` pauses and restarts the gateway itself. Exits 1 when the archive is damaged (CRC checked before anything is written) or any file could not be restored. `.db` members are written into the existing database file. A memory provider's files the backup carries from outside the Hermes home (the paths its `backup_paths()` names, such as `~/.honcho`) are restored only under paths that a memory provider installed on this machine declares (a declared path outside your home directory, or the home directory itself, never counts); any other such file is left alone, listed under the import's warnings, and the import ends incomplete. On a new machine the first import installs the memory provider plugins the backup holds without running them; when it also left such files out, it names the plugin folders it added, leaves the gateway service stopped, and ends incomplete (exit status 1) with the command to run the same import again (`hermes -p <profile> import --force -- <zipfile>`), which loads the plugins, restores the files they declare and starts the gateway; files they do not declare stay listed under its warnings. The second run overwrites the whole archive again, so if the first run used `--keep-host`, `--messaging-off` or `--routines-paused`, pass the same options again (the official page shows the printed command without them).
 
 ## `hermes moa`
 
@@ -1215,7 +1215,7 @@ Source checkouts of the official repo default to `stable`; forks and mirrors def
 
 ## Notes
 
-- Source: https://hermes-agent.nousresearch.com/docs/reference/cli-commands (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/reference/cli-commands (pinned to v1.0.2, retrieved 2026-12-12)
 
 ### Migration (v0.23 -> v1.0)
 

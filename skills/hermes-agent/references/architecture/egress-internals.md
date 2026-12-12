@@ -55,13 +55,13 @@ Module layout:
 | `hermes_cli/proxy_cli.py` | Wizard and slash command handlers for `hermes egress {install,setup,start,stop,status,disable,config}` |
 | `hermes_cli/subcommands/egress.py:_dispatch_egress` | Subparser dispatcher, `dest='egress_command'` (disjoint from the OAuth `hermes proxy` with `dest='proxy_command'`) |
 | `hermes_cli/config.py` | `proxy:` block in `DEFAULT_CONFIG` |
-| `tools/environments/docker.py` | `_egress_proxy_args_for_docker()` and Docker-side merge / collision logic |
+| `terminal_backends/docker.py` | `_egress_proxy_args_for_docker()` and Docker-side merge / collision logic |
 
 Filesystem permissions under `~/.hermes/proxy/`: directory `0o700`; `ca.key`, `proxy.yaml`, `mappings.json`, `iron-proxy.pid`, `iron-proxy.nonce`, `audit.log`, `iron-proxy.log` all `0o600`; `ca.crt` `0o644`.
 
 ## Notes
 
-- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/egress-internals (pinned to v0.23.1)
+- Source: https://hermesagent.com/docs/developer-guide/egress-internals (pinned to v1.0.2, retrieved 2026-12-12)
 - Write paths use `os.open(O_WRONLY | O_CREAT | O_NOFOLLOW, 0o600)` plus an `os.fstat().st_uid` check; `shutil.copy2` + `os.chmod` is forbidden (default-umask window).
 - `_build_proxy_subprocess_env` must not use `os.environ.copy()`; it uses `_PROXY_SUBPROCESS_ENV_ALLOWLIST` plus env names referenced by `load_mappings()`.
 - Bind policy (`_default_http_listen`): Docker bridge gateway IP on Linux, loopback on macOS/Windows Docker Desktop, loopback fallback with a warning; never `0.0.0.0` or `:PORT`. On the pinned iron-proxy v0.39 schema `tunnel_listen` (CONNECT + MITM) binds `tunnel_port` and `http_listen` binds `tunnel_port + 1`; the Docker backend sets `HTTPS_PROXY` to `tunnel_port` and `HTTP_PROXY` to `tunnel_port + 1`. Liveness probes use the configured bind host.

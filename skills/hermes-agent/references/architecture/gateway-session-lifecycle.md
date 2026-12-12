@@ -61,7 +61,7 @@ Config keys:
 |---|---|---|---|
 | `group_sessions_per_user` | bool | `true` | Isolate group/channel sessions per user |
 | `thread_sessions_per_user` | bool | `false` | Isolate thread sessions per user |
-| `session_store_max_age_days` | int | `0` | Prune sessions older than N days (0 = disabled) |
+| `session_store_max_age_days` | int | `90` | Hourly, drop routing entries idle longer than N days (0 = disabled); `config.yaml` top level or `gateway.session_store_max_age_days` |
 | `agent.gateway_auto_continue_freshness` | int | `3600` | Seconds for resume freshness window |
 | `agent.gateway_timeout` | int | `1800` | Agent turn timeout |
 | `agent.agent_cache.max_size` | int | `128` | LRU cap on cached AIAgents |
@@ -72,13 +72,13 @@ Config keys:
 
 ## Notes
 
-- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/gateway-session-lifecycle (pinned to v0.23.1)
+- Source: https://hermesagent.com/docs/developer-guide/gateway-session-lifecycle (pinned to v1.0.2, retrieved 2026-12-12)
 - `get_or_create_session()` priority: `suspended=True` -> new `session_id`; `resume_pending=True` -> keep existing; otherwise return existing and bump `updated_at`.
-- `session_id` format: `YYYYMMDD_HHMMSS_<8hex>`. `sessions.json` maps `session_key` -> entry metadata; SQLite (`SessionDB`) is the canonical transcript store.
+- `session_id` format: `YYYYMMDD_HHMMSS_<8hex>`. `sessions.json` maps `session_key` -> entry metadata; SQLite (the storage interface's `sessions` and `messages` repositories) is the canonical transcript store.
 - Key rules: DMs always include `chat_id` when present; group sessions append `participant_id` (`user_id_alt` or `user_id`) when `group_sessions_per_user`; threads are shared by default. WhatsApp identifiers are canonicalized (`canonical_whatsapp_identifier()`).
 - Explicit conversation boundaries only: inactivity and wall-clock time never rotate a conversation; legacy idle/daily reset settings are ignored. `/new`, `/reset`, suspension and crash recovery are the boundaries.
 - Restart recovery: a `.clean_shutdown` marker skips recovery; otherwise `_recover_unclean_sessions()` acts only on durable active-turn markers (persisted but unledgered replies go to the delivery ledger; unreplied turns become `resume_pending` once). `_suspend_stuck_loop_sessions()` counts restarts in `{HERMES_HOME}/restart_counts.json` and suspends after 3+.
-- Queuing: `adapter._pending_messages` is a single next-up slot per session; `_queued_events` is the FIFO overflow for `/queue` (one full agent turn per invocation). `/new` and `/reset` clear queues; `/stop` drops the single-slot follow-up; internal wakes survive these commands.
+- Queuing: `adapter._pending_messages` is a single next-up slot per session; `SessionState.conversation.queued_events` is the FIFO overflow for `/queue` (one full agent turn per invocation). `/new` and `/reset` clear queues; `/stop` drops the single-slot follow-up; internal wakes survive these commands.
 - `SessionContext` is injected via `build_session_context_prompt` (`## Current Session Context`), with optional PII redaction (user IDs -> `user_<12hex>`); Discord and non-`pii_safe` plugin platforms are excluded.
 - Agent cache: LRU `OrderedDict` keyed by `session_key`; `_sweep_agent_cache_under_pressure()` sheds LRU agents over `memory_high_mb`, never mid-turn agents, `protect_recent` sessions, or sessions whose transcript has not reached disk.
 - The gateway key namespace is `main` for the default profile and `<profile>` under multiplexing (see Gateway Internals); the `agent:main:...` examples here are the default-profile form.

@@ -8,12 +8,12 @@ Adapted (not in the official docs): the official one-liners pipe the remote scri
 
 ```bash
 # Install (Linux / macOS / WSL2)
-curl -fsSL -o install.sh https://hermes-agent.nousresearch.com/install.sh
+curl -fsSL -o install.sh https://hermesagent.com/install.sh
 less install.sh   # inspect before running
 bash install.sh
 
 # Install (Windows PowerShell)
-irm https://hermes-agent.nousresearch.com/install.ps1 -OutFile install.ps1
+irm https://hermesagent.com/install.ps1 -OutFile install.ps1
 Get-Content install.ps1   # inspect before running
 .\install.ps1
 
@@ -167,7 +167,7 @@ In order: `hermes doctor`, `hermes model`, `hermes setup`, `hermes sessions list
 - New in v0.23: coming from OpenClaw, Claude Code, Codex CLI or Cursor, a fresh `hermes setup` that finds one of them first offers to import your setup (it installs the `agent-importers` plugin for that).
 - The v0.23.1 provider table no longer lists GitHub Copilot / GitHub Copilot ACP rows on the quickstart page (still see the Providers page for the current catalog).
 - Adapted from the official docs: the install one-liners were split into download, inspect and run steps instead of piping the remote script into the shell.
-- Source: https://hermes-agent.nousresearch.com/docs/getting-started/quickstart (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/getting-started/quickstart (pinned to v1.0.2, retrieved 2026-12-12)
 
 ## Related
 

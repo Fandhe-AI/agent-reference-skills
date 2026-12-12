@@ -67,7 +67,7 @@ Backend support:
 
 ## Notes
 
-- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/browser-supervisor (pinned to v0.23.1)
+- Source: https://hermesagent.com/docs/developer-guide/browser-supervisor (pinned to v1.0.2, retrieved 2026-12-12)
 - `browser_dialog` is response-only; with a single pending dialog `dialog_id` can be omitted. The agent can see iframe nodes in the DOM but cannot click, type or eval inside cross-origin iframes without a CDP session on the child target.
 - The Camofox catalog plugin (`hermes plugins install camofox`) drives a REST-only browser with no CDP surface, so the supervisor does not apply to it.
 - Browserbase's CDP proxy auto-dismisses native dialogs within ~10 ms, so the supervisor injects a bridge script (`Page.addScriptToEvaluateOnNewDocument`) overriding `window.alert` / `confirm` / `prompt` with a synchronous XHR to `hermes-dialog-bridge.invalid`; `Fetch.enable` intercepts it and `respond_to_dialog` fulfills via `Fetch.fulfillRequest`. `pending_dialogs` is empty on Browserbase; use `recent_dialogs` (`closed_by`: `agent`, `auto_policy`, `watchdog`, `remote`; ring buffer of 20).
@@ -76,12 +76,12 @@ Backend support:
 - `frame_tree` is capped at 30 entries plus OOPIF depth 2 (`truncated: true` when hit); use `browser_cdp` with `Page.getFrameTree` for the full tree. For same-origin iframes use `contentWindow` / `contentDocument` from a top-level `Runtime.evaluate`.
 - `browser_dialog` and `browser_cdp` gate on CDP reachability; without a reachable CDP endpoint the dialog tool is hidden. Agents pick OOPIF `frame_id`s from the supervisor's `frame_tree.children[]` (`is_oopif=true`) or from `Page.getFrameTree` via `browser_cdp`.
 - `CapturedCDP.call` blocks its thread (never call from the supervisor's own event loop); a CDP error reply raises `RuntimeError`, no reply in time raises `TimeoutError`; `is_valid()` stays true until the supervisor reconnects, stops or is replaced. This seam is not exposed as a model tool, has no config switch and enforces no origin or consent policy.
-- Files: `tools/browser_supervisor.py`, `tools/browser_supervisor_capture.py`, `tools/browser_dialog_tool.py`, `tools/browser_session_cdp.py` (`ensure_cdp_supervisor` / `stop_cdp_supervisor`, `/browser connect` reattach, dialog-policy config), `tools/browser_session_lifecycle.py` (per-session teardown, supervisor stopped first), `toolsets.py`, `hermes_cli/config.py`.
+- Files: `browser/supervisor.py`, `browser/supervisor_capture.py`, `tools/browser_dialog_tool.py`, `browser/session_cdp.py` (`ensure_cdp_supervisor` / `stop_cdp_supervisor`, `/browser connect` reattach, dialog-policy config), `browser/session_lifecycle.py` (per-session teardown, supervisor stopped first), `tools/toolsets.py`, `hermes_cli/config.py`.
 - Non-goals: live streaming of dialog/frame events to the user, persisting dialog history across sessions, per-iframe policies, replacing `browser_cdp`.
 
 ### Migration (v0.22 -> v0.23)
 
-- The supervisor fields are no longer merged into a `browser_snapshot` tool output (that tool is gone, replaced by `browser_exec`); they live on `CDPSupervisor.snapshot()`. The `browser_navigate` start-hook and `tools/browser_tool.py` references are replaced by `browser_session_cdp.py` / `browser_session_lifecycle.py`. Camofox is no longer a supervisor backend row nor a listed non-goal; see the Camofox note above.
+- The supervisor fields are no longer merged into a `browser_snapshot` tool output (that tool is gone, replaced by `browser_exec`); they live on `CDPSupervisor.snapshot()`. The `browser_navigate` start-hook and `tools/browser_tool.py` references are replaced by `tools/browser_session_cdp.py` / `tools/browser_session_lifecycle.py` (moved to `browser/session_cdp.py` / `browser/session_lifecycle.py` by v1.0.2). Camofox is no longer a supervisor backend row nor a listed non-goal; see the Camofox note above.
 
 ## Related
 

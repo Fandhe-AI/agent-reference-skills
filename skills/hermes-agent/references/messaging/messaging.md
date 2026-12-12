@@ -14,7 +14,7 @@ hermes gateway start/stop/status       # Manage running service
 
 ## Supported Platforms
 
-Per the v1.0.0 Platform Comparison table: Telegram, Discord, Slack, Google Chat, WhatsApp, WhatsApp Cloud API, Signal, SMS, Email, Home Assistant (plugin), Mattermost, Matrix, DingTalk (Hermes Labs plugin), Feishu/Lark (official plugin), WeCom and WeCom Callback (Hermes Labs plugins), Weixin (official plugin, installed by default), BlueBubbles, Photon (iMessage), QQ Bot (official plugin, installed by default), Yuanbao (Labs plugin in v0.23; its `hermes-yuanbao` toolset adds the `yb_*` group/DM/sticker tools), Microsoft Teams, LINE, ntfy, Raft, IRC, Buzz, SimpleX; plus API Server (OpenAI-compatible), Webhooks, and your browser. Hermes Relay (experimental) is a connector system that fronts Discord, Telegram, Slack, and WhatsApp through an external connector that owns the credentials; its capabilities are negotiated per connector at handshake.
+Per the v1.0.2 Platform Comparison table: Telegram, Discord, Slack, Google Chat, WhatsApp, WhatsApp Cloud API, Signal, SMS, Email, Home Assistant (plugin), Mattermost, Matrix, DingTalk (Hermes Labs plugin), Feishu/Lark (official plugin), WeCom and WeCom Callback (Hermes Labs plugins), Weixin (official plugin, installed by default), BlueBubbles, Photon (iMessage), QQ Bot (official plugin, installed by default), Yuanbao (Labs plugin in v0.23; its `hermes-yuanbao` toolset adds the `yb_*` group/DM/sticker tools), Microsoft Teams, LINE, ntfy, Raft, IRC, Buzz, SimpleX; plus API Server (OpenAI-compatible), Webhooks, and your browser. Hermes Relay (experimental) is a connector system that fronts Discord, Telegram, Slack, and WhatsApp through an external connector that owns the credentials; its capabilities are negotiated per connector at handshake.
 
 Home Assistant moved to a catalog plugin in v0.22.0 (toolset `hermes-homeassistant` with `ha_list_entities`, `ha_get_state`, `ha_call_service`, `ha_list_services` comes from the `homeassistant` plugin). One multiplexed gateway per machine serving all profiles is the default in v0.22.0; `hermes update` folds per-profile gateways into it when nothing conflicts (the "one profile per workspace / one gateway per profile" guidance below describes the earlier model; a bot token still cannot be opened by two gateways).
 
@@ -287,11 +287,12 @@ The task runs `wscript.exe` on a generated `.vbs` launcher under `%USERPROFILE%\
 - `GATEWAY_ALLOW_ALL_USERS=true` is not recommended for bots with terminal access.
 - Pairing codes expire after one hour; approve them promptly.
 - Background tasks inherit the model/provider of the session that spawned them but run in fully isolated storage.
+- v1.0.2: when the system service runs as another account than the one running the command (for example `sudo hermes gateway status --system` for a service that runs as you), status skips the checks that read that account's profile configs (duplicate credentials, other profiles' gateways, standalone profiles); run `hermes gateway status` as that account for them. Installing such a unit, or `uninstall --decline`, does not record `gateway.service_install_choice` in that account's config either.
 - On macOS, `hermes gateway install` writes a launchd plist; on Linux without `--system` it installs a systemd user unit.
 - Restart notifications (v1.0): the "shutting down" and "online" home-channel notices come as a pair, whatever stopped the gateway; a `--replace` takeover sends neither; in a restart loop at most `gateway.restart_loop_guard.max_restarts` (default 3) shutdown notices are sent. Set the destination with a `home_channel` object holding both `platform` and `chat_id` (v0.23 docs showed `home_chat_id`), opt out with `gateway_restart_notification: false`. A notice that cannot go out yet is kept until the platform reconnects; a `/restart` reply still undelivered after 30 minutes is discarded.
 - `hermes gateway restart` (v1.0) asks the gateway to restart when idle: it keeps serving, exits at the first moment no work is in flight (warning every `agent.restart_after_turn_timeout` seconds, default 1800, with what it is still waiting on), and lets the supervisor relaunch it.
 - Circuit breakers automatically pause platform adapters during sustained outages and resume when the platform recovers.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging (pinned to v1.0.0)
+- Source: https://hermesagent.com/docs/user-guide/messaging (pinned to v1.0.2, retrieved 2026-12-12)
 
 ## Related
 

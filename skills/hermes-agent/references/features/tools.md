@@ -61,7 +61,7 @@ PTY mode (`pty=true`) enables interactive CLI tools. Completed background comman
 
 ## Container Resources
 
-Configure CPU cores, memory (MB), disk (MB), and filesystem persistence for all container backends (defaults: `container_cpu: 1`, `container_memory: 5120`, `container_disk: 51200`, `container_persistent: true`). For Vercel Sandbox leave `container_disk` at the shared default; custom disk sizing is unsupported. See the Configuration page for the full Docker key set.
+Configure CPU cores, memory (MB), disk (MB), and filesystem persistence for all container backends (defaults: `container_cpu: 1`, `container_memory: 5120`, `container_disk: 51200`, `container_persistent: true`). For Vercel Sandbox leave `container_disk` at the shared default; custom disk sizing is unsupported. `container_cpu` sizes a Vercel sandbox (2048 MB of memory per vCPU), so `container_memory` applies only when `container_cpu` is `0`; a multi-profile gateway needs its own `VERCEL_TOKEN`, `VERCEL_PROJECT_ID` and `VERCEL_TEAM_ID` per profile (`VERCEL_OIDC_TOKEN` is not used). See the Configuration page for the full Docker key set.
 
 ## Security Features
 
@@ -124,7 +124,7 @@ Sudo prompts are handled interactively (password cached for the session) or via 
 - Trailing `&` auto-backgrounding: a foreground command whose only backgrounding is a trailing `&` (e.g. `python3 -m http.server 8765 &`) runs as `background=true` with the `&` removed; the result carries an `auto_backgrounded` note with the `session_id`, and the same approval checks apply. Mixed shapes (`server & curl ...`, `a; b &`, multi-line scripts), `nohup` / `disown` / `setsid` wrappers, command substitutions and commands whose approval category would change without the `&` are still refused with guidance.
 - Repeated waits on a quiet process: two `process(action="wait")` / `poll` calls in a row on a still-running process with no new output turn on `notify_on_complete` for it, and the result tells the agent to stop checking (the exit arrives later as its own message). New output, exit, or any other action resets the count. Applies where a completion can reach the agent (interactive CLI, TUI, desktop app, messaging chats); non-interactive `hermes chat -q`, `hermes -z`, cron, Kanban workers, stateless API requests, delegated subagents and `display.background_process_notifications: off` keep plain polling. To keep plain polling everywhere: `terminal.process_wait_auto_notify: false`.
 - `singularity` and `sprites` are plugin terminal backends (`terminal.backend: singularity` / `sprites`); `terminal.backend` built-ins are local, docker, ssh, modal, daytona, vercel_sandbox. The Sprites setup is described in the Configuration page ("Sprites Backend").
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/tools (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/user-guide/features/tools (pinned to v1.0.2, retrieved 2026-12-12)
 
 ### Migration (v0.22 -> v0.23)
 

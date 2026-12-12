@@ -36,8 +36,9 @@ context:
 Prompt caching TTL:
 
 ```yaml
+# config.yaml — TTL is configurable: "auto" (default), "5m", or "1h"
 prompt_caching:
-  cache_ttl: "5m"   # "5m", "1h", or "auto"
+  cache_ttl: "auto"
 ```
 
 ## Options / Props
@@ -52,7 +53,7 @@ prompt_caching:
 | `protect_last_n` | `20` | Minimum number of recent messages always preserved |
 | `min_tail_user_messages` | `1` | Minimum REAL user messages kept in the uncompressed tail |
 | `protect_first_n` | `3` | (hardcoded) System prompt + first exchange always preserved |
-| `idle_compact_after_seconds` | `0` | Opt-in: compact up front when a session resumes after this many idle seconds |
+| `idle_compact_after_seconds` | `0` | Opt-in: compact up front when a session resumes after this many idle seconds (measured from the newest transcript row before the turn); the gateway also runs it in the background from its cache-edge scan (every 30 s) on every route; per channel via `channel_overrides.<id>.idle_compact_after_seconds` |
 | `codex_gpt55_autoraise` | `true` | Raise trigger to 85% for gpt-5.4/5.5/5.6 and gpt-6 Astra on the ChatGPT Codex OAuth route |
 | `codex_gpt55_autoraise_notice` | `true` | Show the one-time autoraise notice |
 | `codex_app_server_auto` | `native` | `native`, `hermes`, `off`: thread-compaction mode for Codex app-server sessions |
@@ -63,9 +64,9 @@ prompt_caching:
 
 ## Notes
 
-- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/context-compression-and-caching (pinned to v0.23.1)
+- Source: https://hermesagent.com/docs/developer-guide/context-compression-and-caching (pinned to v1.0.2, retrieved 2026-12-12)
 - Prepared compaction (`compression.prepare_ahead: true`, read at agent construction so it applies to the next session or gateway agent rebuild; `agent/prepared_compaction.py`): when the last provider-reported prompt count is within 12% below the trigger (`threshold_tokens`), the turn loop starts one background pass (before a tool batch or at turn end; turn-end passes are skipped for cron runs, delegated children and one-shot sessions `hermes chat -q` / `-z`) that plans the same window as `compress()` and calls the same `_generate_summary` on copies, leaving the live transcript, system prompt and prompt cache untouched. One pass per compaction. At the next automatic threshold compaction the summary is spliced when it still covers the same messages (same session, unchanged head boundary, same message structure: role, tool call ids/names, tool result ids, vouched by durable `message_uid`; a message without uid on one side is compared by text); a dropped/inserted message or a rewind/branch into the window is a miss and compaction summarizes inline. Everything after the candidate boundary is kept as tail. If a pass is still running and would fit, compaction waits for it (ends at the host's deadline, cancellation or session-boundary discard). Manual `/compress`, focus compaction, provider-overflow recovery and compactions where a memory provider contributes summary context run inline; plugin context engines, Codex app-server sessions, native Responses compaction and micro-compaction are not prepared. State is per compressor, in memory only. Metric: `hermes.prepared_compaction.count`.
-- Canonical `/compress` uses the session's frozen `compression.in_place` and `min_tail_user_messages`; in-place soft-archives the current physical transcript, rotating publishes a successor; both keep the logical admission owner and issued input IDs and commit transcript, generation, revision and retry receipt together. Safe-mode sessions use code defaults rather than profile compression settings.
+- Canonical `/compress` uses the session's frozen `compression.in_place` and `min_tail_user_messages`; in-place soft-archives the current physical transcript, rotating publishes a successor; both keep the logical admission owner and issued input IDs and commit transcript, generation, revision and retry receipt together. Safe-mode sessions use code defaults rather than agent compression settings.
 - Lean-mode tail selection budget is also capped at half of a compression trigger above the 2K minimum summary budget (a `threshold_tokens` of 12K on a 1M window would otherwise keep a 25K tail and every pass would refuse as "would grow").
 - Loaded skills across a compaction: every `skill_view` result a pass stubs or summarizes away carries `[SKILL_PRUNED: content lost in compression; reload with skill_view(name='…')]`, the summary lists them under `## Pruned Skills`, and whenever a marker survives the handoff summary ends with a `## Skill Safety Rule` telling the model to reload before relying on the skill. Skills loaded inline by `/skill-name`, bundles, stacked invocations and gateway channel auto-load get the same marker (the summary quotes the typed `/skill-name do X`); skills preloaded with `-s` or `skills.auto_load` live in the system prompt and are never compacted.
 - Codex OAuth autoraise note: the same slug exposes 1.05M on OpenAI's direct API and OpenRouter, and smaller windows through some resellers (the v0.22 page cited 400K on GitHub Copilot). Native Responses compaction routes: `api.openai.com` or the ChatGPT Codex backend only; xAI, plugin providers, OpenRouter, relays and local servers never see the field.
@@ -78,7 +79,12 @@ prompt_caching:
 - Summary budget: `content_tokens x 0.20`, min 2,000, max `min(context_length x 0.05, 12,000)`.
 - Prompt caching strategy `system_and_3`: breakpoints on the system prompt plus the last three non-system messages (Anthropic max 4). Marker: `{"type": "ephemeral"}` or `{"type": "ephemeral", "ttl": "1h"}`. Enabled automatically for Claude models on native Anthropic or OpenRouter.
 - Model identity is part of the provider cache key: any mid-conversation model, fallback or credential change yields zero cache hits on the next request.
-- `"auto"` TTL resolves once per session: `1h` for human-paced sources, `5m` for machine-paced sources (subagent, cron, oneshot, webhook, kanban, api, tool, batch).
+- v1.0.2: the `prompt_caching.cache_ttl` default is `auto` (the page said `5m` before); pin `5m` or `1h` to use one tier everywhere.
+- `"auto"` TTL resolves once per session: `1h` for human-paced sources, `5m` for machine-paced sources (subagent, cron, oneshot, webhook, kanban, api, api_server, tool, batch, curator). Under `auto` a side agent (`/background`, `/btw`, `/refine`) takes `5m`, and a background-review or `/btw` fork routed to a different model is clamped to `5m`.
+- Prompt-cache lifecycle (`agent/prompt_cache_lifecycle/`, no config key): one `PromptCacheWarmer` per agent, driven by the shared clock `agent/prompt_cache_clock.py`. Before the cache expires it decides once: warm (replay the last request as a keep-alive, at most `WARM_BUDGET`=3 idle keep-alives per user message), else compact (cache-edge compaction, trigger `cache_expiry`), else expire and offload cold history. `human_paced` agents warm while idle; subagents, side agents and machine-paced sources do not. Nothing is sent after a compaction until the next user message.
+- Every compaction path summarizes first and archives after: `_plan_compaction_window` is write-free and the originals of removed or shortened tool results are written byte-exact to `cache/pruned/` only once a summary exists (an aborted summary writes no archive).
+- Opaque provider blobs are never priced by their bytes. Replayed reasoning is priced at the reasoning-token count the provider reported for the turn (`display_metadata.reasoning_tokens` on each assistant row) in every local estimate (preflight trigger, tail-budget walk, gateway hygiene); compaction checkpoints still contribute 0, and rows saved before the count existed fall back to a per-provider estimate from the ciphertext length.
+- ChatGPT Codex backend: the advertised 272K window stays the default for the base slugs (500K for GPT-6.1 Sol/Terra and GPT-6.2 Sol); the large (~911K) window is opted into with an explicit `-900k` variant in `/model` (e.g. `gpt-6.2-sol-900k`). The account catalog decides which models get one (`agent/model_metadata.py::codex_extended_window`); without a readable catalog a known list applies.
 - Intermediate context-pressure warnings were removed because they made models give up prematurely.
 - Bedrock context-window cache (`context_length_cache.yaml`): explicit overrides win, provider-confirmed limits persist, failed probes cool down 5 minutes.
 
