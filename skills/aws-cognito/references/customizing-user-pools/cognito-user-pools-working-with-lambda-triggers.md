@@ -190,6 +190,8 @@ Here is an example of passing client metadata to the pre sign-up trigger.
 
 The following is an example [SignUp](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_SignUp.html#CognitoUserPools-SignUp-request-ValidationData) request with client metadata that Amazon Cognito passes to a pre sign-up trigger.
 
+Adapted (not in the official docs): added the missing comma after `ClientMetadata` and removed the trailing comma after `UserAttributes` so that the request body is valid JSON.
+
 ```http
 POST HTTP/1.1
 Host: cognito-idp.us-east-1.amazonaws.com
@@ -208,7 +210,7 @@ Content-Length: <PayloadSizeBytes>
     "ClientMetadata": { 
         "IpAddress" : "192.0.2.252",
         "GeoLocation" : "Netherlands (Kingdom of the) [NL]"
-    }
+    },
     "UserAttributes": [
         {
             "Name": "name",
@@ -222,7 +224,7 @@ Content-Length: <PayloadSizeBytes>
             "Name": "phone_number",
             "Value": "+12065551212"
         }
-    ],
+    ]
 }
 ```
 
@@ -482,6 +484,7 @@ Amazon Cognito also invokes all assigned functions when an event corresponds to 
 - Omitted: the **version** entry ("The version number of your Lambda function.") in **User pool Lambda trigger common parameters**, because the field is part of the event that Amazon Cognito sends, and no Amazon Cognito page or the pinned API model states what this field contains.
 - Omitted: the **region** entry ("The AWS Region as an `AWSRegion` instance.") in **User pool Lambda trigger common parameters**, because the example events on the same page show `"region"` as a JSON string (for example `"region": "us-west-2"`), and no Amazon Cognito page or the pinned API model defines an `AWSRegion` type for this field.
 - Distinction: AWS Lambda itself is covered by the `aws-lambda` skill; this page covers only how Amazon Cognito uses Lambda triggers, not the Lambda service.
+- Adapted from the official docs: the SignUp request example's body was not valid JSON (no comma after the `ClientMetadata` object, a trailing comma after the `UserAttributes` array); only those two commas were changed.
 
 ## Related
 
