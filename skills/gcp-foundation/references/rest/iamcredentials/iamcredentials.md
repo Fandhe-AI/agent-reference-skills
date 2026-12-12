@@ -101,7 +101,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Resource name of service account. Format: `projects/-/serviceAccounts/{service_account_email}` Format for this method (from its `flatPath`): `projects/{projectsId}/serviceAccounts/{serviceAccountsId}`. |
+| `name` | path | string | yes | Required. Resource name of service account. Format: `projects/-/serviceAccounts/{service_account_email}`. Format for this method (from its `flatPath`): `projects/{projectsId}/serviceAccounts/{serviceAccountsId}`. |
 
 ### `iamcredentials.projects.serviceAccounts.signBlob` parameters
 

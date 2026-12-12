@@ -985,20 +985,20 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | The parent resource name where the config to be created, for example: "projects/my-awesome-project" Format for this method (from its `flatPath`): `projects/{projectsId}`. |
+| `parent` | path | string | yes | The parent resource name where the config to be created, for example: "projects/my-awesome-project". Format for this method (from its `flatPath`): `projects/{projectsId}`. |
 | `idpId` | query | string | no | The id of the Idp to create a config for. Call ListDefaultSupportedIdps for list of all default supported Idps. |
 
 ### `identitytoolkit.projects.defaultSupportedIdpConfigs.delete` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | The resource name of the config, for example: "projects/my-awesome-project/defaultSupportedIdpConfigs/google.com" Format for this method (from its `flatPath`): `projects/{projectsId}/defaultSupportedIdpConfigs/{defaultSupportedIdpConfigsId}`. |
+| `name` | path | string | yes | The resource name of the config, for example: "projects/my-awesome-project/defaultSupportedIdpConfigs/google.com". Format for this method (from its `flatPath`): `projects/{projectsId}/defaultSupportedIdpConfigs/{defaultSupportedIdpConfigsId}`. |
 
 ### `identitytoolkit.projects.defaultSupportedIdpConfigs.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | The resource name of the config, for example: "projects/my-awesome-project/defaultSupportedIdpConfigs/google.com" Format for this method (from its `flatPath`): `projects/{projectsId}/defaultSupportedIdpConfigs/{defaultSupportedIdpConfigsId}`. |
+| `name` | path | string | yes | The resource name of the config, for example: "projects/my-awesome-project/defaultSupportedIdpConfigs/google.com". Format for this method (from its `flatPath`): `projects/{projectsId}/defaultSupportedIdpConfigs/{defaultSupportedIdpConfigsId}`. |
 
 ### `identitytoolkit.projects.defaultSupportedIdpConfigs.list` parameters
 
@@ -1012,14 +1012,14 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | The name of the DefaultSupportedIdpConfig resource, for example: "projects/my-awesome-project/defaultSupportedIdpConfigs/google.com" Format for this method (from its `flatPath`): `projects/{projectsId}/defaultSupportedIdpConfigs/{defaultSupportedIdpConfigsId}`. |
+| `name` | path | string | yes | The name of the DefaultSupportedIdpConfig resource, for example: "projects/my-awesome-project/defaultSupportedIdpConfigs/google.com". Format for this method (from its `flatPath`): `projects/{projectsId}/defaultSupportedIdpConfigs/{defaultSupportedIdpConfigsId}`. |
 | `updateMask` | query | string (google-fieldmask) | no | The update mask applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask |
 
 ### `identitytoolkit.projects.getConfig` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | The resource name of the config, for example: "projects/my-awesome-project/config" Format for this method (from its `flatPath`): `projects/{projectsId}/config`. |
+| `name` | path | string | yes | The resource name of the config, for example: "projects/my-awesome-project/config". Format for this method (from its `flatPath`): `projects/{projectsId}/config`. |
 
 ### `identitytoolkit.projects.identityPlatform.initializeAuth` parameters
 
@@ -1031,7 +1031,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | The parent resource name where the config to be created, for example: "projects/my-awesome-project" Format for this method (from its `flatPath`): `projects/{projectsId}`. |
+| `parent` | path | string | yes | The parent resource name where the config to be created, for example: "projects/my-awesome-project". Format for this method (from its `flatPath`): `projects/{projectsId}`. |
 | `inboundSamlConfigId` | query | string | no | The id to use for this config. |
 
 ### `identitytoolkit.projects.inboundSamlConfigs.delete` parameters
@@ -1065,7 +1065,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | The parent resource name where the config to be created, for example: "projects/my-awesome-project" Format for this method (from its `flatPath`): `projects/{projectsId}`. |
+| `parent` | path | string | yes | The parent resource name where the config to be created, for example: "projects/my-awesome-project". Format for this method (from its `flatPath`): `projects/{projectsId}`. |
 | `oauthIdpConfigId` | query | string | no | The id to use for this config. |
 
 ### `identitytoolkit.projects.oauthIdpConfigs.delete` parameters
@@ -1184,20 +1184,20 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | The parent resource name where the config to be created, for example: "projects/my-awesome-project" Format for this method (from its `flatPath`): `projects/{projectsId}/tenants/{tenantsId}`. |
+| `parent` | path | string | yes | The parent resource name where the config to be created, for example: "projects/my-awesome-project". Format for this method (from its `flatPath`): `projects/{projectsId}/tenants/{tenantsId}`. |
 | `idpId` | query | string | no | The id of the Idp to create a config for. Call ListDefaultSupportedIdps for list of all default supported Idps. |
 
 ### `identitytoolkit.projects.tenants.defaultSupportedIdpConfigs.delete` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | The resource name of the config, for example: "projects/my-awesome-project/defaultSupportedIdpConfigs/google.com" Format for this method (from its `flatPath`): `projects/{projectsId}/tenants/{tenantsId}/defaultSupportedIdpConfigs/{defaultSupportedIdpConfigsId}`. |
+| `name` | path | string | yes | The resource name of the config, for example: "projects/my-awesome-project/defaultSupportedIdpConfigs/google.com". Format for this method (from its `flatPath`): `projects/{projectsId}/tenants/{tenantsId}/defaultSupportedIdpConfigs/{defaultSupportedIdpConfigsId}`. |
 
 ### `identitytoolkit.projects.tenants.defaultSupportedIdpConfigs.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | The resource name of the config, for example: "projects/my-awesome-project/defaultSupportedIdpConfigs/google.com" Format for this method (from its `flatPath`): `projects/{projectsId}/tenants/{tenantsId}/defaultSupportedIdpConfigs/{defaultSupportedIdpConfigsId}`. |
+| `name` | path | string | yes | The resource name of the config, for example: "projects/my-awesome-project/defaultSupportedIdpConfigs/google.com". Format for this method (from its `flatPath`): `projects/{projectsId}/tenants/{tenantsId}/defaultSupportedIdpConfigs/{defaultSupportedIdpConfigsId}`. |
 
 ### `identitytoolkit.projects.tenants.defaultSupportedIdpConfigs.list` parameters
 
@@ -1211,7 +1211,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | The name of the DefaultSupportedIdpConfig resource, for example: "projects/my-awesome-project/defaultSupportedIdpConfigs/google.com" Format for this method (from its `flatPath`): `projects/{projectsId}/tenants/{tenantsId}/defaultSupportedIdpConfigs/{defaultSupportedIdpConfigsId}`. |
+| `name` | path | string | yes | The name of the DefaultSupportedIdpConfig resource, for example: "projects/my-awesome-project/defaultSupportedIdpConfigs/google.com". Format for this method (from its `flatPath`): `projects/{projectsId}/tenants/{tenantsId}/defaultSupportedIdpConfigs/{defaultSupportedIdpConfigsId}`. |
 | `updateMask` | query | string (google-fieldmask) | no | The update mask applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask |
 
 ### `identitytoolkit.projects.tenants.delete` parameters
@@ -1236,7 +1236,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | The parent resource name where the config to be created, for example: "projects/my-awesome-project" Format for this method (from its `flatPath`): `projects/{projectsId}/tenants/{tenantsId}`. |
+| `parent` | path | string | yes | The parent resource name where the config to be created, for example: "projects/my-awesome-project". Format for this method (from its `flatPath`): `projects/{projectsId}/tenants/{tenantsId}`. |
 | `inboundSamlConfigId` | query | string | no | The id to use for this config. |
 
 ### `identitytoolkit.projects.tenants.inboundSamlConfigs.delete` parameters
@@ -1278,7 +1278,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | The parent resource name where the config to be created, for example: "projects/my-awesome-project" Format for this method (from its `flatPath`): `projects/{projectsId}/tenants/{tenantsId}`. |
+| `parent` | path | string | yes | The parent resource name where the config to be created, for example: "projects/my-awesome-project". Format for this method (from its `flatPath`): `projects/{projectsId}/tenants/{tenantsId}`. |
 | `oauthIdpConfigId` | query | string | no | The id to use for this config. |
 
 ### `identitytoolkit.projects.tenants.oauthIdpConfigs.delete` parameters
@@ -1312,7 +1312,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required in the URL: names the resource that this method acts on. Resource name of a tenant. For example: "projects/{project-id}/tenants/{tenant-id}" Format for this method (from its `flatPath`): `projects/{projectsId}/tenants/{tenantsId}`. |
+| `name` | path | string | yes | Required in the URL: names the resource that this method acts on. Resource name of a tenant. For example: "projects/{project-id}/tenants/{tenant-id}". Format for this method (from its `flatPath`): `projects/{projectsId}/tenants/{tenantsId}`. |
 | `updateMask` | query | string (google-fieldmask) | no | If provided, only update fields set in the update mask. Otherwise, all settable fields will be updated. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask |
 
 ### `identitytoolkit.projects.tenants.setIamPolicy` parameters
@@ -1331,7 +1331,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required in the URL: names the resource that this method acts on. The name of the Config resource. Example: "projects/my-awesome-project/config" Format for this method (from its `flatPath`): `projects/{projectsId}/config`. |
+| `name` | path | string | yes | Required in the URL: names the resource that this method acts on. The name of the Config resource. Example: "projects/my-awesome-project/config". Format for this method (from its `flatPath`): `projects/{projectsId}/config`. |
 | `updateMask` | query | string (google-fieldmask) | no | The update mask applies to the resource. Fields set in the config but not included in this update mask will be ignored. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask |
 
 ### `identitytoolkit.relyingparty.getProjectConfig` parameters
@@ -1375,6 +1375,7 @@ Authorization: Bearer ACCESS_TOKEN
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/identitytoolkit/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Methods whose description mentions deprecation (this can be about the method itself or about the deprecation status of the resources it handles, such as deprecated images; these methods are not marked `deprecated: true` in Discovery): `identitytoolkit.accounts.signInWithGameCenter`; read the method description above to see which applies and whether it names a replacement.
 - Path variables whose description starts with "Output only" are still required in the URL: they name the resource that the method acts on, so they are `yes` in the Required column: `name` in `identitytoolkit.projects.tenants.patch`, `name` in `identitytoolkit.projects.updateConfig`. The Discovery document gives them the description of the resource field of the same name, and "Output only" applies to that field of the resource, not to the URL. In the parameter tables their description starts with "Required in the URL" in place of the leading "Output only".
+- Added to the Discovery description: the `pageToken` rows of 8 methods (`identitytoolkit.defaultSupportedIdps.list` … `identitytoolkit.projects.tenants.oauthIdpConfigs.list`) end with "In the REST JSON response the field is `nextPageToken` (...); pass its value as `pageToken`."; the Discovery descriptions do not say this. The name and the response type come from the same method in the Discovery document.
 - Source: https://identitytoolkit.googleapis.com/$discovery/rest?version=v3, https://identitytoolkit.googleapis.com/$discovery/rest?version=v2, https://identitytoolkit.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)
 
 ## Related

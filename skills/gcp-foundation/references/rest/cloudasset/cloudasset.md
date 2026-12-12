@@ -326,13 +326,13 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the feed and it must be in the format of: projects/project_number/feeds/feed_id folders/folder_number/feeds/feed_id organizations/organization_number/feeds/feed_id Format for this method (from its `flatPath`): `{v1Id}/{v1Id1}/feeds/{feedsId}`. |
+| `name` | path | string | yes | Required. The name of the feed and it must be in the format of: projects/project_number/feeds/feed_id folders/folder_number/feeds/feed_id organizations/organization_number/feeds/feed_id. Format for this method (from its `flatPath`): `{v1Id}/{v1Id1}/feeds/{feedsId}`. |
 
 ### `cloudasset.feeds.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the Feed and it must be in the format of: projects/project_number/feeds/feed_id folders/folder_number/feeds/feed_id organizations/organization_number/feeds/feed_id Format for this method (from its `flatPath`): `{v1Id}/{v1Id1}/feeds/{feedsId}`. |
+| `name` | path | string | yes | Required. The name of the Feed and it must be in the format of: projects/project_number/feeds/feed_id folders/folder_number/feeds/feed_id organizations/organization_number/feeds/feed_id. Format for this method (from its `flatPath`): `{v1Id}/{v1Id1}/feeds/{feedsId}`. |
 
 ### `cloudasset.feeds.list` parameters
 
@@ -439,13 +439,13 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the saved query to delete. It must be in the format of: \* projects/project_number/savedQueries/saved_query_id \* folders/folder_number/savedQueries/saved_query_id \* organizations/organization_number/savedQueries/saved_query_id Format for this method (from its `flatPath`): `{v1Id}/{v1Id1}/savedQueries/{savedQueriesId}`. |
+| `name` | path | string | yes | Required. The name of the saved query to delete. It must be in the format of: \* projects/project_number/savedQueries/saved_query_id \* folders/folder_number/savedQueries/saved_query_id \* organizations/organization_number/savedQueries/saved_query_id. Format for this method (from its `flatPath`): `{v1Id}/{v1Id1}/savedQueries/{savedQueriesId}`. |
 
 ### `cloudasset.savedQueries.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the saved query and it must be in the format of: \* projects/project_number/savedQueries/saved_query_id \* folders/folder_number/savedQueries/saved_query_id \* organizations/organization_number/savedQueries/saved_query_id Format for this method (from its `flatPath`): `{v1Id}/{v1Id1}/savedQueries/{savedQueriesId}`. |
+| `name` | path | string | yes | Required. The name of the saved query and it must be in the format of: \* projects/project_number/savedQueries/saved_query_id \* folders/folder_number/savedQueries/saved_query_id \* organizations/organization_number/savedQueries/saved_query_id. Format for this method (from its `flatPath`): `{v1Id}/{v1Id1}/savedQueries/{savedQueriesId}`. |
 
 ### `cloudasset.savedQueries.list` parameters
 
@@ -460,7 +460,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | The resource name of the saved query. The format must be: \* projects/project_number/savedQueries/saved_query_id \* folders/folder_number/savedQueries/saved_query_id \* organizations/organization_number/savedQueries/saved_query_id Format for this method (from its `flatPath`): `{v1Id}/{v1Id1}/savedQueries/{savedQueriesId}`. |
+| `name` | path | string | yes | The resource name of the saved query. The format must be: \* projects/project_number/savedQueries/saved_query_id \* folders/folder_number/savedQueries/saved_query_id \* organizations/organization_number/savedQueries/saved_query_id. Format for this method (from its `flatPath`): `{v1Id}/{v1Id1}/savedQueries/{savedQueriesId}`. |
 | `updateMask` | query | string (google-fieldmask) | yes | Required. The list of fields to update. |
 
 ### `cloudasset.analyzeIamPolicy` parameters
@@ -577,6 +577,8 @@ Authorization: Bearer ACCESS_TOKEN
 - Generated from the Discovery document(s) v1, v1p7beta1, v1p5beta1, v1p1beta1, v1beta1 of `cloudasset` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/cloudasset.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261017) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/cloudasset.v1.json, v1p7beta1 (revision 20261017) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/cloudasset.v1p7beta1.json, v1p5beta1 (revision 20261017) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/cloudasset.v1p5beta1.json, v1p1beta1 (revision 20261017) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/cloudasset.v1p1beta1.json, v1beta1 (revision 20261017) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/cloudasset.v1beta1.json). Resources on this page: assets, effectiveIamPolicies, feeds, folders, iamPolicies, operations, organizations, projects, resources, savedQueries, v1.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/cloudasset/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
+- Added to the Discovery description: the `pageToken` rows of 9 methods (`cloudasset.assets.list` … `cloudasset.searchAllResources`) end with "In the REST JSON response the field is `nextPageToken` (...); pass its value as `pageToken`."; the Discovery descriptions do not say this. The name and the response type come from the same method in the Discovery document.
+- Added to the Discovery description: the `pageSize` rows of `cloudasset.iamPolicies.searchAll`, `cloudasset.resources.searchAll`, `cloudasset.searchAllIamPolicies` and `cloudasset.searchAllResources` end with "In the REST JSON response the field is `nextPageToken` (...)."; the Discovery descriptions do not say this. The name and the response type come from the same method in the Discovery document.
 - Source: https://cloudasset.googleapis.com/$discovery/rest?version=v1, https://cloudasset.googleapis.com/$discovery/rest?version=v1p7beta1, https://cloudasset.googleapis.com/$discovery/rest?version=v1p5beta1, https://cloudasset.googleapis.com/$discovery/rest?version=v1p1beta1, https://cloudasset.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
 
 ## Related

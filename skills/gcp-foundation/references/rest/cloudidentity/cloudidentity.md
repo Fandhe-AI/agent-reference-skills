@@ -627,7 +627,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. `UserInvitation` name in the format `customers/{customer}/userinvitations/{user_email_address}` Format for this method (from its `flatPath`): `customers/{customersId}/userinvitations/{userinvitationsId}`. |
+| `name` | path | string | yes | Required. `UserInvitation` name in the format `customers/{customer}/userinvitations/{user_email_address}`. Format for this method (from its `flatPath`): `customers/{customersId}/userinvitations/{userinvitationsId}`. |
 
 ### `cloudidentity.customers.userinvitations.isInvitableUser` parameters
 
@@ -709,7 +709,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required in the URL: names the resource that this method acts on. Resource name (https://cloud.google.com/apis/design/resource_names) of the ClientState in format: `devices/{device}/deviceUsers/{device_user}/clientState/{partner}`, where partner corresponds to the partner storing the data. For partners belonging to the "BeyondCorp Alliance", this is the partner ID specified to you by Google. For all other callers, this is a string of the form: `{customer}-suffix`, where `customer` is your customer ID. The \*suffix\* is any string the caller specifies. This string will be displayed verbatim in the administration console. This suffix is used in setting up Custom Access Levels in Context-Aware Access. Your organization's customer ID can be obtained from the URL: `GET https://www.googleapis.com/admin/directory/v1/customers/my_customer` The `id` field in the response contains the customer ID starting with the letter 'C'. The customer ID to be used in this API is the string after the letter 'C' (not including 'C') Format for this method (from its `flatPath`): `devices/{devicesId}/deviceUsers/{deviceUsersId}/clientStates/{clientStatesId}`. |
+| `name` | path | string | yes | Required in the URL: names the resource that this method acts on. Resource name (https://cloud.google.com/apis/design/resource_names) of the ClientState in format: `devices/{device}/deviceUsers/{device_user}/clientState/{partner}`, where partner corresponds to the partner storing the data. For partners belonging to the "BeyondCorp Alliance", this is the partner ID specified to you by Google. For all other callers, this is a string of the form: `{customer}-suffix`, where `customer` is your customer ID. The \*suffix\* is any string the caller specifies. This string will be displayed verbatim in the administration console. This suffix is used in setting up Custom Access Levels in Context-Aware Access. Your organization's customer ID can be obtained from the URL: `GET https://www.googleapis.com/admin/directory/v1/customers/my_customer` The `id` field in the response contains the customer ID starting with the letter 'C'. The customer ID to be used in this API is the string after the letter 'C' (not including 'C'). Format for this method (from its `flatPath`): `devices/{devicesId}/deviceUsers/{deviceUsersId}/clientStates/{clientStatesId}`. |
 | `customer` | query | string | no | Optional. Resource name (https://cloud.google.com/apis/design/resource_names) of the customer. If you're using this API for your own organization, use `customers/my_customer` If you're using this API to manage another organization, use `customers/{customer}`, where customer is the customer to whom the device belongs. |
 | `updateMask` | query | string (google-fieldmask) | no | Optional. Comma-separated list of fully qualified names of fields to be updated. If not specified, all updatable fields in ClientState are updated. |
 
@@ -803,7 +803,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The security settings to retrieve. Format: `groups/{group_id}/securitySettings` Format for this method (from its `flatPath`): `groups/{groupsId}/securitySettings`. |
+| `name` | path | string | yes | Required. The security settings to retrieve. Format: `groups/{group_id}/securitySettings`. Format for this method (from its `flatPath`): `groups/{groupsId}/securitySettings`. |
 | `readMask` | query | string (google-fieldmask) | no | Field-level read mask of which fields to return. "\*" returns all fields. If not specified, all fields will be returned. May only contain the following field: `member_restriction`. In the REST URL, send each path in lowerCamelCase: `memberRestriction` (see Notes). |
 
 ### `cloudidentity.groups.list` parameters
@@ -839,7 +839,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name (https://cloud.google.com/apis/design/resource_names) of the `Membership` to delete. Must be of the form `groups/{group}/memberships/{membership}` Format for this method (from its `flatPath`): `groups/{groupsId}/memberships/{membershipsId}`. |
+| `name` | path | string | yes | Required. The resource name (https://cloud.google.com/apis/design/resource_names) of the `Membership` to delete. Must be of the form `groups/{group}/memberships/{membership}`. Format for this method (from its `flatPath`): `groups/{groupsId}/memberships/{membershipsId}`. |
 
 ### `cloudidentity.groups.memberships.get` parameters
 
@@ -931,13 +931,13 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name (https://cloud.google.com/apis/design/resource_names) of the InboundOidcSsoProfile to delete. Format: `inboundOidcSsoProfiles/{sso_profile_id}` Format for this method (from its `flatPath`): `inboundOidcSsoProfiles/{inboundOidcSsoProfilesId}`. |
+| `name` | path | string | yes | Required. The resource name (https://cloud.google.com/apis/design/resource_names) of the InboundOidcSsoProfile to delete. Format: `inboundOidcSsoProfiles/{sso_profile_id}`. Format for this method (from its `flatPath`): `inboundOidcSsoProfiles/{inboundOidcSsoProfilesId}`. |
 
 ### `cloudidentity.inboundOidcSsoProfiles.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name (https://cloud.google.com/apis/design/resource_names) of the InboundOidcSsoProfile to get. Format: `inboundOidcSsoProfiles/{sso_profile_id}` Format for this method (from its `flatPath`): `inboundOidcSsoProfiles/{inboundOidcSsoProfilesId}`. |
+| `name` | path | string | yes | Required. The resource name (https://cloud.google.com/apis/design/resource_names) of the InboundOidcSsoProfile to get. Format: `inboundOidcSsoProfiles/{sso_profile_id}`. Format for this method (from its `flatPath`): `inboundOidcSsoProfiles/{inboundOidcSsoProfilesId}`. |
 
 ### `cloudidentity.inboundOidcSsoProfiles.list` parameters
 
@@ -958,13 +958,13 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name (https://cloud.google.com/apis/design/resource_names) of the InboundSamlSsoProfile to delete. Format: `inboundSamlSsoProfiles/{sso_profile_id}` Format for this method (from its `flatPath`): `inboundSamlSsoProfiles/{inboundSamlSsoProfilesId}`. |
+| `name` | path | string | yes | Required. The resource name (https://cloud.google.com/apis/design/resource_names) of the InboundSamlSsoProfile to delete. Format: `inboundSamlSsoProfiles/{sso_profile_id}`. Format for this method (from its `flatPath`): `inboundSamlSsoProfiles/{inboundSamlSsoProfilesId}`. |
 
 ### `cloudidentity.inboundSamlSsoProfiles.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name (https://cloud.google.com/apis/design/resource_names) of the InboundSamlSsoProfile to get. Format: `inboundSamlSsoProfiles/{sso_profile_id}` Format for this method (from its `flatPath`): `inboundSamlSsoProfiles/{inboundSamlSsoProfilesId}`. |
+| `name` | path | string | yes | Required. The resource name (https://cloud.google.com/apis/design/resource_names) of the InboundSamlSsoProfile to get. Format: `inboundSamlSsoProfiles/{sso_profile_id}`. Format for this method (from its `flatPath`): `inboundSamlSsoProfiles/{inboundSamlSsoProfilesId}`. |
 
 ### `cloudidentity.inboundSamlSsoProfiles.idpCredentials.add` parameters
 
@@ -976,13 +976,13 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name (https://cloud.google.com/apis/design/resource_names) of the IdpCredential to delete. Format: `inboundSamlSsoProfiles/{sso_profile_id}/idpCredentials/{idp_credential_id}` Format for this method (from its `flatPath`): `inboundSamlSsoProfiles/{inboundSamlSsoProfilesId}/idpCredentials/{idpCredentialsId}`. |
+| `name` | path | string | yes | Required. The resource name (https://cloud.google.com/apis/design/resource_names) of the IdpCredential to delete. Format: `inboundSamlSsoProfiles/{sso_profile_id}/idpCredentials/{idp_credential_id}`. Format for this method (from its `flatPath`): `inboundSamlSsoProfiles/{inboundSamlSsoProfilesId}/idpCredentials/{idpCredentialsId}`. |
 
 ### `cloudidentity.inboundSamlSsoProfiles.idpCredentials.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name (https://cloud.google.com/apis/design/resource_names) of the IdpCredential to retrieve. Format: `inboundSamlSsoProfiles/{sso_profile_id}/idpCredentials/{idp_credential_id}` Format for this method (from its `flatPath`): `inboundSamlSsoProfiles/{inboundSamlSsoProfilesId}/idpCredentials/{idpCredentialsId}`. |
+| `name` | path | string | yes | Required. The resource name (https://cloud.google.com/apis/design/resource_names) of the IdpCredential to retrieve. Format: `inboundSamlSsoProfiles/{sso_profile_id}/idpCredentials/{idp_credential_id}`. Format for this method (from its `flatPath`): `inboundSamlSsoProfiles/{inboundSamlSsoProfilesId}/idpCredentials/{idpCredentialsId}`. |
 
 ### `cloudidentity.inboundSamlSsoProfiles.idpCredentials.list` parameters
 
@@ -1011,13 +1011,13 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name (https://cloud.google.com/apis/design/resource_names) of the InboundSsoAssignment to delete. Format: `inboundSsoAssignments/{assignment}` Format for this method (from its `flatPath`): `inboundSsoAssignments/{inboundSsoAssignmentsId}`. |
+| `name` | path | string | yes | Required. The resource name (https://cloud.google.com/apis/design/resource_names) of the InboundSsoAssignment to delete. Format: `inboundSsoAssignments/{assignment}`. Format for this method (from its `flatPath`): `inboundSsoAssignments/{inboundSsoAssignmentsId}`. |
 
 ### `cloudidentity.inboundSsoAssignments.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name (https://cloud.google.com/apis/design/resource_names) of the InboundSsoAssignment to fetch. Format: `inboundSsoAssignments/{assignment}` Format for this method (from its `flatPath`): `inboundSsoAssignments/{inboundSsoAssignmentsId}`. |
+| `name` | path | string | yes | Required. The resource name (https://cloud.google.com/apis/design/resource_names) of the InboundSsoAssignment to fetch. Format: `inboundSsoAssignments/{assignment}`. Format for this method (from its `flatPath`): `inboundSsoAssignments/{inboundSsoAssignmentsId}`. |
 
 ### `cloudidentity.inboundSsoAssignments.list` parameters
 
@@ -1082,6 +1082,8 @@ Authorization: Bearer ACCESS_TOKEN
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/cloudidentity/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Path variables whose description starts with "Output only" are still required in the URL: they name the resource that the method acts on, so they are `yes` in the Required column: `name` in `cloudidentity.devices.deviceUsers.clientStates.patch`, `name` in `cloudidentity.groups.patch`, `name` in `cloudidentity.groups.updateSecuritySettings`, `name` in `cloudidentity.inboundOidcSsoProfiles.patch`, `name` in `cloudidentity.inboundSamlSsoProfiles.patch`, `name` in `cloudidentity.inboundSsoAssignments.patch`, `name` in `cloudidentity.policies.patch`. The Discovery document gives them the description of the resource field of the same name, and "Output only" applies to that field of the resource, not to the URL. In the parameter tables their description starts with "Required in the URL" in place of the leading "Output only".
+- Added to the Discovery description: the `pageToken` rows of 18 methods (`cloudidentity.allowlistedDomains.list` … `cloudidentity.policies.list`) end with "In the REST JSON response the field is `nextPageToken` (...); pass its value as `pageToken`."; the Discovery descriptions do not say this. The name and the response type come from the same method in the Discovery document.
+- Added to the Discovery description: the `pageSize` rows of `cloudidentity.groups.list`, `cloudidentity.groups.memberships.list` and `cloudidentity.groups.search` end with "In the REST JSON response the field is `nextPageToken` (...)."; the Discovery descriptions do not say this. The name and the response type come from the same method in the Discovery document.
 - Corrected from the official docs (the Discovery text above is verbatim): the `name` description of `cloudidentity.devices.wipe` gives the DeviceUser format `devices/{device}/deviceUsers/{device_user}`, but the method wipes a whole Device, whose resource name is `devices/{device}` (as in `cloudidentity.devices.get`); the DeviceUser format belongs to `cloudidentity.devices.deviceUsers.wipe`, which wipes only the user account.
 - Corrected from the official docs (the Discovery text above is verbatim): the ClientState name format is written `devices/{device}/deviceUsers/{device_user}/clientState/{partner}`; the collection is `clientStates` (as in the `clientStates.get` and `clientStates.list` paths), so use `.../clientStates/{partner}`.
 - Corrected from the official docs (the Discovery text above is verbatim): the `inboundSsoAssignments.patch` example `/v1/inboundSsoAssignments/0abcdefg1234567&update_mask=rank` lacks the `?` that starts the query string; the request is `PATCH /v1/inboundSsoAssignments/0abcdefg1234567?updateMask=rank` (`updateMask` is the query parameter in the table).

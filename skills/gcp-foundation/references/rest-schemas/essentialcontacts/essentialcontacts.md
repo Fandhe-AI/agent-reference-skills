@@ -93,6 +93,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 ## Notes
 
 - Generated from the Discovery document(s) v1 of `essentialcontacts` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/essentialcontacts.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20260319) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/essentialcontacts.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Added to the Discovery description: the `nextPageToken` rows of `GoogleCloudEssentialcontactsV1ComputeContactsResponse` and `GoogleCloudEssentialcontactsV1ListContactsResponse` end with "In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name)."; the Discovery descriptions do not say this. It restates the `pageToken` query parameter that the list methods define in the same Discovery document.
 - Source: https://essentialcontacts.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)
 
 ## Related

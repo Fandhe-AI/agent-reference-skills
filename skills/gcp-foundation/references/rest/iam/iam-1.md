@@ -1074,13 +1074,13 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the pool to delete. Format: `locations/{location}/workforcePools/{workforce_pool_id}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}`. |
+| `name` | path | string | yes | Required. The name of the pool to delete. Format: `locations/{location}/workforcePools/{workforce_pool_id}`. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}`. |
 
 ### `iam.locations.workforcePools.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the pool to retrieve. Format: `locations/{location}/workforcePools/{workforce_pool_id}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}`. |
+| `name` | path | string | yes | Required. The name of the pool to retrieve. Format: `locations/{location}/workforcePools/{workforce_pool_id}`. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}`. |
 
 ### `iam.locations.workforcePools.getIamPolicy` parameters
 
@@ -1108,27 +1108,27 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Identifier. The resource name of the pool. Format: `locations/{location}/workforcePools/{workforce_pool_id}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}`. |
+| `name` | path | string | yes | Identifier. The resource name of the pool. Format: `locations/{location}/workforcePools/{workforce_pool_id}`. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}`. |
 | `updateMask` | query | string (google-fieldmask) | yes | Required. The list of fields to update. |
 
 ### `iam.locations.workforcePools.providers.create` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The pool to create this provider in. Format: `locations/{location}/workforcePools/{workforce_pool_id}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}`. |
+| `parent` | path | string | yes | Required. The pool to create this provider in. Format: `locations/{location}/workforcePools/{workforce_pool_id}`. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}`. |
 | `workforcePoolProviderId` | query | string | yes | Required. The ID for the provider, which becomes the final component of the resource name. This value must be 4-32 characters, and may contain the characters `[a-z0-9-]`. The prefix `gcp-` is reserved for use by Google, and may not be specified. |
 
 ### `iam.locations.workforcePools.providers.delete` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the provider to delete. Format: `locations/{location}/workforcePools/{workforce_pool_id}/providers/{provider_id}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}`. |
+| `name` | path | string | yes | Required. The name of the provider to delete. Format: `locations/{location}/workforcePools/{workforce_pool_id}/providers/{provider_id}`. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}`. |
 
 ### `iam.locations.workforcePools.providers.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the provider to retrieve. Format: `locations/{location}/workforcePools/{workforce_pool_id}/providers/{provider_id}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}`. |
+| `name` | path | string | yes | Required. The name of the provider to retrieve. Format: `locations/{location}/workforcePools/{workforce_pool_id}/providers/{provider_id}`. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}`. |
 
 ### `iam.locations.workforcePools.providers.keys.create` parameters
 
@@ -1153,7 +1153,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The provider resource to list encryption keys for. Format: `locations/{location}/workforcePools/{workforce_pool_id}/providers/{provider_id}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}`. |
+| `parent` | path | string | yes | Required. The provider resource to list encryption keys for. Format: `locations/{location}/workforcePools/{workforce_pool_id}/providers/{provider_id}`. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}`. |
 | `pageSize` | query | integer (int32) | no | The maximum number of keys to return. If unspecified, all keys are returned. The maximum value is 10; values above 10 are truncated to 10. |
 | `pageToken` | query | string | no | A page token, received from a previous `ListWorkforcePoolProviderKeys` call. Provide this to retrieve the subsequent page. In the REST JSON response the field is `nextPageToken` (`ListWorkforcePoolProviderKeysResponse`); pass its value as `pageToken`. |
 | `showDeleted` | query | boolean | no | Whether to return soft-deleted keys. |
@@ -1174,7 +1174,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The pool to list providers for. Format: `locations/{location}/workforcePools/{workforce_pool_id}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}`. |
+| `parent` | path | string | yes | Required. The pool to list providers for. Format: `locations/{location}/workforcePools/{workforce_pool_id}`. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}`. |
 | `pageSize` | query | integer (int32) | no | The maximum number of providers to return. If unspecified, at most 50 providers are returned. The maximum value is 100; values above 100 are truncated to 100. |
 | `pageToken` | query | string | no | A page token, received from a previous `ListWorkforcePoolProviders` call. Provide this to retrieve the subsequent page. In the REST JSON response the field is `nextPageToken` (`ListWorkforcePoolProvidersResponse`); pass its value as `pageToken`. |
 | `showDeleted` | query | boolean | no | Whether to return soft-deleted providers. |
@@ -1189,7 +1189,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Identifier. The resource name of the provider. Format: `locations/{location}/workforcePools/{workforce_pool_id}/providers/{provider_id}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}`. |
+| `name` | path | string | yes | Identifier. The resource name of the provider. Format: `locations/{location}/workforcePools/{workforce_pool_id}/providers/{provider_id}`. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}`. |
 | `updateMask` | query | string (google-fieldmask) | yes | Required. The list of fields to update. |
 
 ### `iam.locations.workforcePools.providers.scimTenants.create` parameters
@@ -1203,14 +1203,14 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Gemini Enterprise only. The name of the SCIM tenant to delete. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}`. |
+| `name` | path | string | yes | Required. Gemini Enterprise only. The name of the SCIM tenant to delete. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}`. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}`. |
 | `hardDelete` | query | boolean | no | Optional. Deletes the SCIM tenant immediately. This operation cannot be undone. |
 
 ### `iam.locations.workforcePools.providers.scimTenants.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Gemini Enterprise only. The name of the SCIM tenant to retrieve. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}`. |
+| `name` | path | string | yes | Required. Gemini Enterprise only. The name of the SCIM tenant to retrieve. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}`. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}`. |
 
 ### `iam.locations.workforcePools.providers.scimTenants.getIamPolicy` parameters
 
@@ -1231,7 +1231,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Identifier. Gemini Enterprise only. The resource name of the SCIM Tenant. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/ {workforce_pool_provider}/scimTenants/{scim_tenant}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}`. |
+| `name` | path | string | yes | Identifier. Gemini Enterprise only. The resource name of the SCIM Tenant. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/ {workforce_pool_provider}/scimTenants/{scim_tenant}`. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}`. |
 | `updateMask` | query | string (google-fieldmask) | no | Optional. Gemini Enterprise only. The list of fields to update. |
 
 ### `iam.locations.workforcePools.providers.scimTenants.setIamPolicy` parameters
@@ -1257,13 +1257,13 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Gemini Enterprise only. The name of the SCIM token to delete. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}/tokens/{token}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}/tokens/{tokensId}`. |
+| `name` | path | string | yes | Required. Gemini Enterprise only. The name of the SCIM token to delete. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}/tokens/{token}`. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}/tokens/{tokensId}`. |
 
 ### `iam.locations.workforcePools.providers.scimTenants.tokens.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Gemini Enterprise only. The name of the SCIM token to retrieve. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}/tokens/{token}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}/tokens/{tokensId}`. |
+| `name` | path | string | yes | Required. Gemini Enterprise only. The name of the SCIM token to retrieve. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}/tokens/{token}`. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}/tokens/{tokensId}`. |
 
 ### `iam.locations.workforcePools.providers.scimTenants.tokens.list` parameters
 
@@ -1278,20 +1278,20 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Identifier. Gemini Enterprise only. The resource name of the SCIM Token. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/ {workforce_pool_provider}/scimTenants/{scim_tenant}/tokens/{token}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}/tokens/{tokensId}`. |
+| `name` | path | string | yes | Identifier. Gemini Enterprise only. The resource name of the SCIM Token. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/ {workforce_pool_provider}/scimTenants/{scim_tenant}/tokens/{token}`. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}/tokens/{tokensId}`. |
 | `updateMask` | query | string (google-fieldmask) | no | Optional. Gemini Enterprise only. The list of fields to update. |
 
 ### `iam.locations.workforcePools.providers.scimTenants.undelete` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Gemini Enterprise only. The name of the SCIM tenant to undelete. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}`. |
+| `name` | path | string | yes | Required. Gemini Enterprise only. The name of the SCIM tenant to undelete. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}`. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}`. |
 
 ### `iam.locations.workforcePools.providers.undelete` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the provider to undelete. Format: `locations/{location}/workforcePools/{workforce_pool_id}/providers/{provider_id}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}`. |
+| `name` | path | string | yes | Required. The name of the provider to undelete. Format: `locations/{location}/workforcePools/{workforce_pool_id}/providers/{provider_id}`. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}`. |
 
 ### `iam.locations.workforcePools.setIamPolicy` parameters
 
@@ -1303,7 +1303,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name of the WorkforcePoolSubject. Special characters, like `/` and `:`, must be escaped, because all URLs need to conform to the "When to Escape and Unescape" section of RFC3986 (https://www.ietf.org/rfc/rfc2396.txt). Format: `locations/{location}/workforcePools/{workforce_pool_id}/subjects/{subject_id}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/subjects/{subjectsId}`. |
+| `name` | path | string | yes | Required. The resource name of the WorkforcePoolSubject. Special characters, like `/` and `:`, must be escaped, because all URLs need to conform to the "When to Escape and Unescape" section of RFC3986 (https://www.ietf.org/rfc/rfc2396.txt). Format: `locations/{location}/workforcePools/{workforce_pool_id}/subjects/{subject_id}`. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/subjects/{subjectsId}`. |
 
 ### `iam.locations.workforcePools.subjects.operations.get` parameters
 
@@ -1321,7 +1321,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name of the WorkforcePoolSubject. Special characters, like `/` and `:`, must be escaped, because all URLs need to conform to the "When to Escape and Unescape" section of RFC3986 (https://www.ietf.org/rfc/rfc2396.txt). Format: `locations/{location}/workforcePools/{workforce_pool_id}/subjects/{subject_id}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/subjects/{subjectsId}`. |
+| `name` | path | string | yes | Required. The resource name of the WorkforcePoolSubject. Special characters, like `/` and `:`, must be escaped, because all URLs need to conform to the "When to Escape and Unescape" section of RFC3986 (https://www.ietf.org/rfc/rfc2396.txt). Format: `locations/{location}/workforcePools/{workforce_pool_id}/subjects/{subject_id}`. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/subjects/{subjectsId}`. |
 
 ### `iam.locations.workforcePools.testIamPermissions` parameters
 
@@ -1333,7 +1333,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the pool to undelete. Format: `locations/{location}/workforcePools/{workforce_pool_id}` Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}`. |
+| `name` | path | string | yes | Required. The name of the pool to undelete. Format: `locations/{location}/workforcePools/{workforce_pool_id}`. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}`. |
 
 ### `iam.organizations.roles.create` parameters
 
@@ -1453,7 +1453,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Immutable. Identifier. The resource name of the OauthClientCredential. Format: `projects/{project}/locations/{location}/oauthClients/{oauth_client}/credentials/{credential}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/oauthClients/{oauthClientsId}/credentials/{credentialsId}`. |
+| `name` | path | string | yes | Immutable. Identifier. The resource name of the OauthClientCredential. Format: `projects/{project}/locations/{location}/oauthClients/{oauth_client}/credentials/{credential}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/oauthClients/{oauthClientsId}/credentials/{credentialsId}`. |
 | `updateMask` | query | string (google-fieldmask) | yes | Required. The list of fields to update. |
 
 ### `iam.projects.locations.oauthClients.delete` parameters
@@ -1915,6 +1915,7 @@ Authorization: Bearer ACCESS_TOKEN
 - Corrected from the Discovery document: the description of `iam.projects.locations.workloadIdentityPools.list` is "Lists all non-deleted WorkloadIdentityPools in a project. If `show_deleted` is set to `true`, then deleted pools are also listed.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
 - Corrected from the Discovery document: the description of `iam.projects.locations.workloadIdentityPools.providers.keys.list` is "Lists all non-deleted WorkloadIdentityPoolProviderKeys in a project. If show_deleted is set to `true`, then deleted pools are also listed.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+/providers/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
 - Path variables described as "Optional" in the Discovery document are still required by the route shown, so they are `yes` in the Required column: `location` in `iam.locations.workforcePools.create`. Their "Optional" disagrees with the URL template, and the Discovery document defines no URL without that segment; their descriptions in the table are corrected to say that they are required. Where a sibling method covers an alternative parent (another resource's method listed separately), call that method's route instead.
+- Added to the Discovery description: the `pageToken` rows of 16 methods (`iam.locations.workforcePools.list` … `iam.projects.roles.list`) end with "In the REST JSON response the field is `nextPageToken` (...); pass its value as `pageToken`."; the Discovery descriptions do not say this. The name and the response type come from the same method in the Discovery document.
 - Clarified from the Discovery document: where a path variable's description lists resource-name forms of several routes, the sentence "In the text, `X` names another route, not this method" names the forms whose collections differ from the method's `flatPath`; where every form in the description belongs to another route, the cell starts with the format for this method and quotes the Discovery description after it ("The Discovery description reads ..."); substituting such a form into this method's URL sends the request to the other route. The method ID in parentheses is the one method of this Discovery document whose `flatPath` has those collections and that has the same resource and verb (or the same verb, or for a single resource such as `cmekConfig` the matching `get...` / `update...` method); without one, use only the format for this method.
 - Source: https://iam.googleapis.com/$discovery/rest?version=v2, https://iam.googleapis.com/$discovery/rest?version=v1, https://iam.googleapis.com/$discovery/rest?version=v2beta (https://developers.google.com/discovery)
 
