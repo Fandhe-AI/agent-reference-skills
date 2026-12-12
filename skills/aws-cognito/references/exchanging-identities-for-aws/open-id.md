@@ -24,7 +24,7 @@ For information about how to create an OpenID Connect provider, see [Creating Op
 
 1. Choose **OpenID Connect (OIDC)**.
 
-1. Choose an **OIDC identity provider** from the IAM IdPs in your AWS account. If you want to add a new SAML provider, choose **Create new provider** to navigate to the IAM console.
+1. Choose an **OIDC identity provider** from the IAM IdPs in your AWS account. If you want to add a new OIDC provider, choose **Create new provider** to navigate to the IAM console.
 
 1. To set the role that Amazon Cognito requests when it issues credentials to users who have authenticated with this provider, configure **Role settings**.
 
@@ -96,6 +96,7 @@ const client = new S3Client({
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/open-id.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/open-id.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - Mechanical change: heading levels are shifted under the template sections; callouts are written as GitHub alerts; the wording is unchanged.
 - Dropped languages: Android, iOS - Objective-C (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
+- Corrected from the official docs: the source says "SAML"; the same step of https://docs.aws.amazon.com/cognito/latest/developerguide/open-id.html (retrieved 2026-12-11) shows "Choose an **OIDC identity provider** from the IAM IdPs in your AWS account.", so the provider to create is an OIDC provider (the SAML wording is the text of the same step in https://docs.aws.amazon.com/cognito/latest/developerguide/saml-identity-provider.html).
 - Distinction: this page describes Amazon Cognito identity pools, which exchange user identities for temporary AWS credentials. For IAM roles and policies and AWS STS see the `aws-iam` skill.
 
 ## Related

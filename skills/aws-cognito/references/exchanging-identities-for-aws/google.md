@@ -69,32 +69,35 @@ For more information about how to integrate Google into your web app, see [Sign 
 
 To enable login with Google in your application, follow the [Google documentation for Web](https://developers.google.com/identity/gsi/web/guides/overview).
 
-Successful authentication results in a response object that contains an `id_token` that Amazon Cognito uses to authenticate the user and generate a unique identifier:
+Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/getting-credentials.html
 
-```
-import { fromCognitoIdentityPool } from "@aws-sdk/credential-providers";
+```javascript
 import { S3Client } from "@aws-sdk/client-s3";
+import { fromCognitoIdentityPool } from "@aws-sdk/credential-providers";
 
-function signinCallback(authResult) {
-  if (authResult['status']['signed_in']) {
+// Set the region where your identity pool exists (for example, us-east-1 or eu-west-1)
+const region = "REGION";
 
-     // Attach a Cognito identity pool credentials provider to your service client,
-     // passing the Google ID token in the logins map.
-     const client = new S3Client({
-        region: 'REGION',
-        credentials: fromCognitoIdentityPool({
-           identityPoolId: 'IDENTITY_POOL_ID',
-           logins: {
-              'accounts.google.com': authResult['id_token']
-           },
-           clientConfig: { region: 'REGION' }
-        })
-     });
+// Attach the credentials provider to your service client
+const client = new S3Client({
+  region,
+  credentials: fromCognitoIdentityPool({
+    identityPoolId: "IDENTITY_POOL_ID",
+    logins: { // optional tokens, used for authenticated login
+      "graph.facebook.com": "FBTOKEN",
+      "www.amazon.com": "AMAZONTOKEN",
+      "accounts.google.com": "GOOGLETOKEN",
+      "appleid.apple.com": "APPLETOKEN"
+    },
+    clientConfig: { region },
+  }),
+});
 
-     // The provider resolves and caches AWS credentials the first time the
-     // client makes a request. Access AWS resources with client here.
-  }
-}
+// Credentials are resolved lazily when the client first makes a request.
+// To inspect them directly, call the provider and await the result
+// (from inside an async function):
+const credentials = await client.config.credentials();
+const { accessKeyId, secretAccessKey, sessionToken } = credentials;
 ```
 
 ## Notes
@@ -102,6 +105,8 @@ function signinCallback(authResult) {
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/google.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/google.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - Mechanical change: heading levels are shifted under the template sections; callouts are written as GitHub alerts; the wording is unchanged.
 - Dropped languages: Android, iOS - Objective-C, iOS - Swift (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
+- Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/getting-credentials.html (retrieved 2026-12-11): the `fromCognitoIdentityPool` example of that page passes a Google token under the `accounts.google.com` key of the `logins` map, the identity pool setting that this page configures.
+- Omitted: the sentence "Successful authentication results in a response object that contains an `id_token` that Amazon Cognito uses to authenticate the user and generate a unique identifier:" and its JavaScript example, which reads `authResult['status']['signed_in']` and `authResult['id_token']` (the Google Identity Services library that the page links to passes a different object: https://developers.google.com/identity/gsi/web/reference/js-reference (retrieved 2026-12-12) states "When your callback function is invoked, a CredentialResponse object is passed as the parameter." and lists its field `credential` as "The encoded JWT ID token that Google issues.").
 - Distinction: this page describes Amazon Cognito identity pools, which exchange user identities for temporary AWS credentials. For IAM roles and policies and AWS STS see the `aws-iam` skill.
 
 ## Related

@@ -178,6 +178,7 @@ You can also extrapolate the *jwks\_uri* from the issuer or `iss` that you recei
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; callouts are written as GitHub alerts; list markers `+` are written as `-`; the wording is unchanged.
 - Omitted: the figures (images) of the source page are not reproduced; the sentences that refer to them are kept.
+- Source inconsistency: the source says "This type of identity pool doesn't have a default authenticated or unauthenticated role"; https://docs.aws.amazon.com/cognito/latest/developerguide/getting-started-identity-pools-application.html (retrieved 2026-12-11) states "Under **User access**, enable **Authenticated access** and **Guest access**." and "Under **Identity pool properties**, enable **Basic (classic) authentication**." for the same identity pool, and https://docs.aws.amazon.com/cognito/latest/developerguide/identity-pools.html (retrieved 2026-12-11) states "With the basic flow active, you can bypass the role selections you made for your IdPs"; the error quoted on this page names only `RoleMappings`.
 - Distinction: this page describes Amazon Cognito identity pools, which exchange user identities for temporary AWS credentials. For IAM roles and policies and AWS STS see the `aws-iam` skill.
 
 ## Related
