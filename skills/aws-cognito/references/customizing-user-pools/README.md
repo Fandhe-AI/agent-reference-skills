@@ -19,3 +19,5 @@
 | Custom email sender | Custom email sender Lambda trigger. | [user-pool-lambda-custom-email-sender.md](./user-pool-lambda-custom-email-sender.md) |
 | Custom SMS sender | Customize your SMS sender Lambda trigger. | [user-pool-lambda-custom-sms-sender.md](./user-pool-lambda-custom-sms-sender.md) |
 | Email settings | Learn about the difference between default and developer email configuration in user pools. | [user-pool-email.md](./user-pool-email.md) |
+| SMS message settings | Send SMS messages from your Amazon Cognito user pools for sign-in, MFA, and account confirmation. | [user-pool-sms-settings.md](./user-pool-sms-settings.md) |
+| Using Amazon Pinpoint analytics | Configure your Amazon Cognito user pool app client to submit analytics data to an Amazon Pinpoint project. | [cognito-user-pools-pinpoint-integration.md](./cognito-user-pools-pinpoint-integration.md) |
