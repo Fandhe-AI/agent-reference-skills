@@ -76,16 +76,6 @@ Users can set up multiple MFA factors. Only one can be set as preferred. You can
 
 1. One MFA factor is set as preferred.
 
-#### Prevent the use of the same factor for sign-in and MFA
-
-It's possible to configure your user pool in a way that makes one sign-in factor the only available sign-in and MFA option for some or all users. This result can happen when your primary sign-in use case is email-message or SMS-message one-time passwords (OTPs). A user's preferred MFA might be the same type of factor as their sign-in under the following conditions:
-- MFA is required in the user pool.
-- Email and SMS OTP are available sign-in *and* MFA options in the user pool.
-- The user signs in with email or SMS message OTP.
-- They have an email-address attribute but no phone-number attribute, or a phone-number attribute but no email-address attribute.
-
-In this scenario, the user can sign in with an email OTP and complete MFA with an email OTP. This option cancels out the essential function of MFA. Users who sign in with one-time passwords must be able to use different delivery methods for sign-in than for MFA. When users have both SMS and email options, Amazon Cognito automatically assigns a different factor. For example, when a user signs in with email OTP, their preferred MFA is SMS OTP.
-
 #### User pool settings and their effect on MFA options
 
 The configuration of your user pool influences the MFA methods that users can choose. The following are some user pool settings that influence users’ ability to set up MFA.
@@ -273,7 +263,7 @@ Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/cog
 - Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists at the start of pages and sections are omitted; tabs are written as sub-headings; callouts are written as GitHub alerts; in-page links whose anchor is not a heading of this page are written as absolute URLs of this page; list markers `+` are written as `-`; merged pages are written as sub-headings in the order of the parent page's topic list; the wording is unchanged.
 - Omitted: the figures (images) of the source page are not reproduced; the sentences that refer to them are kept. The two inline icons (checkmark and error) in the sentence that explains them are kept as in the source; the same icons at the end of the numbered steps are not reproduced.
 - Distinction: this page describes Amazon Cognito user pools as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
-- Omitted: the steps under "Take the following steps to address same-factor authentication" are not reproduced. The source recommends enabling email and SMS OTP as MFA factors together with required MFA, while the same section states that email OTP sign-in with email OTP MFA cancels out MFA; the step list also ends at an incomplete "Collect" item.
+- Omitted: the section "Prevent the use of the same factor for sign-in and MFA" is not reproduced. It describes a user pool with required MFA and email or SMS OTP as available first sign-in factors, which this page states is not allowed (you can't add `EMAIL_OTP` or `SMS_OTP` to `AllowedFirstAuthFactors` when MFA is required), and its step list ends at an incomplete "Collect" item.
 - Corrected from the official docs: the source says "Only one can be active"; a user can have several MFA factors enabled with `SetUserMFAPreference`, and only one of them is set as preferred. In the `MFA_SETUP` challenge response, the source puts `SESSION` inside `ChallengeResponses`; `Session` is a top-level parameter of `RespondToAuthChallenge` (https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_RespondToAuthChallenge.html, retrieved 2026-12-11).
 
 ## Related

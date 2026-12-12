@@ -64,6 +64,8 @@ To work with a web ACL in your user pool, your AWS Identity and Access Managemen
 
 #### JSON
 
+Adapted (not in the official docs): added the `AllowWebACLCognitoActionsOnWebACL` statement so that the web ACL resource required by `cognito-idp:AssociateWebACL` and `cognito-idp:ListResourcesForWebACL` is allowed.
+
 ```json
 {
 	"Version":"2012-10-17",
@@ -79,6 +81,15 @@ To work with a web ACL in your user pool, your AWS Identity and Access Managemen
 			"Resource": [
 				"arn:aws:cognito-idp:*:{{123456789012}}:userpool/*"
 			]
+		},
+		{
+			"Sid": "AllowWebACLCognitoActionsOnWebACL",
+			"Effect": "Allow",
+			"Action": [
+				"cognito-idp:ListResourcesForWebACL",
+				"cognito-idp:AssociateWebACL"
+			],
+			"Resource": "arn:aws:wafv2:*:{{123456789012}}:*/webacl/*/*"
 		},
 		{
 			"Sid": "AllowWebACLUserPoolWAFv2",
@@ -147,6 +158,7 @@ Logging AWS WAF request data is subject to additional billing by the service whe
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists at the start of pages and sections are omitted; tabs are written as sub-headings; callouts are written as GitHub alerts; in-page links whose anchor is not a heading of this page are written as absolute URLs of this page; list markers `+` are written as `-`; the wording is unchanged.
 - Omitted: the figures (images) of the source page are not reproduced; the sentences that refer to them are kept.
+- Adapted from the official docs: the policy example adds a statement that allows `cognito-idp:AssociateWebACL` and `cognito-idp:ListResourcesForWebACL` on the web ACL ARN, because the IAM actions table of the `aws-cognito` skill (`references/iam-actions/cognito-idp.md`) lists `webacl*` as a required resource type for both actions in addition to `userpool*` for `AssociateWebACL`.
 - Distinction: this page describes how an AWS WAF web ACL is associated with an Amazon Cognito user pool. For IAM roles and policies and AWS STS see the `aws-iam` skill. AWS WAF itself is not covered by a separate skill.
 
 ## Related
