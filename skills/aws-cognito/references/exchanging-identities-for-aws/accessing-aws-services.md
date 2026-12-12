@@ -35,7 +35,7 @@ var dynamodb = new AWS.DynamoDB({region: 'us-west-2'});
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/accessing-aws-services.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/accessing-aws-services.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-`; the wording is unchanged.
 - Dropped languages: Android, Unity, iOS - Objective-C, iOS - Swift (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
-- Deprecated: the JavaScript example uses the AWS SDK for JavaScript v2 global `AWS` namespace (`new AWS.DynamoDB`), not the v3 `fromCognitoIdentityPool` provider of getting-credentials.md; https://docs.aws.amazon.com/sdk-for-javascript/v2/developer-guide/welcome.html (retrieved 2026-12-12) states "The AWS SDK for JavaScript v2 has reached end-of-support."
+- Deprecated: the JavaScript example uses SDK v2 (`new AWS.DynamoDB`); https://docs.aws.amazon.com/sdk-for-javascript/v2/developer-guide/welcome.html (retrieved 2026-12-12) states "The AWS SDK for JavaScript v2 has reached end-of-support."
 - Distinction: this page describes Amazon Cognito identity pools, which exchange user identities for temporary AWS credentials. For IAM roles and policies and AWS STS see the `aws-iam` skill.
 
 ## Related

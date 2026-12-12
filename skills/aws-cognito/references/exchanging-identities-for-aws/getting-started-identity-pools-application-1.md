@@ -85,7 +85,7 @@ For best results with this application, set up and integrate one or more third-p
 
 1. Navigate to the project directory.
 
-   Adapted (not in the official docs): the path is prefixed with `aws-doc-sdk-examples/`, the directory that the `git clone` command of the previous step creates.
+   Adapted (not in the official docs): the path starts at the cloned `aws-doc-sdk-examples` directory.
 
    ```bash
    cd aws-doc-sdk-examples/python/example_code/cognito/scenarios/identity_pools_example_demo/web
@@ -309,7 +309,7 @@ The basic flow provides granular control over the authentication process with se
         **What happens in this step:** Amazon Cognito issues a short-lived OpenID Connect web identity token from cognito-identity.amazonaws.com that represents this `IdentityId`. The token includes OIDC claims that AWS STS evaluates, including aud (your identity pool ID) and amr (authenticated or unauthenticated). Your IAM role's trust policy must require those claims.
       - `AssumeRoleWithWebIdentity()` - Your app calls AWS STS directly to exchange the Amazon Cognito OpenID token for temporary AWS credentials
 
-        Adapted (not in the official docs): added the `RoleSessionName` parameter, with the value from this page's user pool basic flow example.
+        Adapted (not in the official docs): added `RoleSessionName`.
 
         ```json
         POST sts:AssumeRoleWithWebIdentity
@@ -651,7 +651,7 @@ This section shows how you can use a social identity provider to sign in a user 
         ```
       - `AssumeRoleWithWebIdentity()` with the OpenID token
 
-        Adapted (not in the official docs): added the `RoleSessionName` parameter, with the value from this page's user pool basic flow example.
+        Adapted (not in the official docs): added `RoleSessionName`.
 
         ```json
         POST AssumeRoleWithWebIdentity
@@ -1156,10 +1156,10 @@ This section shows how you can use an OIDC identity provider to sign in a user a
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; callouts are written as GitHub alerts; list markers `+` are written as `-`; links to anchors on the same page are written as absolute URLs; the wording is unchanged.
 - Omitted: the figures (images) of the source page are not reproduced; the sentences that refer to them are kept.
 - Adapted (not in the official docs): the source says "** Login"; it is written `**Login` because markdownlint MD037 rejects spaces inside emphasis markers.
-- Adapted (not in the official docs): `cd python/example_code/cognito/scenarios/identity_pools_example_demo/web` is written `cd aws-doc-sdk-examples/python/...`; basis: https://docs.aws.amazon.com/cognito/latest/developerguide/getting-started-identity-pools-application.html (retrieved 2026-12-11) states "Clone the `aws-doc-sdk-examples` repository or otherwise retrieve [this folder in the repo](https://github.com/awsdocs/aws-doc-sdk-examples/tree/main/python/example_code/cognito/scenarios/identity_pools_example_demo/web)."; the folder is inside the cloned repository, and the clone step does not change the working directory.
-- Adapted (not in the official docs): the `AssumeRoleWithWebIdentity` requests of "Guest access with basic flow" and "Social identity provider with basic flow" add `"RoleSessionName": "CognitoIdentityCredentials"`, as the request of "User pool authentication with basic flow" on the same page does; basis: https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithWebIdentity.html (retrieved 2026-12-12) states "AWS STS returns ValidationError when the request omits the RoleSessionName parameter and the token carries no role_session_name claim, or when the two disagree."
+- Adapted (not in the official docs): `cd python/...` is written `cd aws-doc-sdk-examples/python/...`; basis: https://docs.aws.amazon.com/cognito/latest/developerguide/getting-started-identity-pools-application.html (retrieved 2026-12-11) states "Clone the `aws-doc-sdk-examples` repository", and the folder it links is inside that repository.
+- Adapted (not in the official docs): two `AssumeRoleWithWebIdentity` requests add `RoleSessionName` as in the user pool basic flow request; basis: https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithWebIdentity.html (retrieved 2026-12-12) states "AWS STS returns ValidationError when the request omits the RoleSessionName parameter and the token carries no role_session_name claim, or when the two disagree."
 - Corrected from the official docs: the source says "cognito-identity-amazonzaws.com"; https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.html (retrieved 2026-12-11) shows the trust policy principal `"Federated": "cognito-identity.amazonaws.com"`.
-- Omitted: the step "The application exchanges the authorization code with your user pool for JSON web tokens." in "SAML authentication with enhanced flow" and "OIDC authentication with enhanced flow" (the same page states that the app "receives a SAML response via HTTP POST to your callback URL" and uses the SAML provider ARN as the `Logins` key, and that "After successful authentication with the OIDC provider, your app receives an OAuth 2.0 response containing the tokens" with the provider key `example-provider.com/oauth2/default`).
+- Omitted: the step "The application exchanges the authorization code with your user pool for JSON web tokens." in the SAML and OIDC enhanced flows (the same page shows the SAML response and the OIDC provider tokens going to `GetId` directly).
 - Distinction: this page describes Amazon Cognito identity pools, which exchange user identities for temporary AWS credentials. For IAM roles and policies and AWS STS see the `aws-iam` skill.
 
 ## Related

@@ -110,7 +110,7 @@ This section shows how you can use an OIDC identity provider to sign in a user a
         ```
       - `AssumeRoleWithWebIdentity()` with the OpenID token
 
-        Adapted (not in the official docs): added the `RoleSessionName` parameter, with the value from this page's user pool basic flow example.
+        Adapted (not in the official docs): added `RoleSessionName`.
 
         ```json
         POST AssumeRoleWithWebIdentity
@@ -155,8 +155,8 @@ Now that you’ve set up and explored the demo application, you can:
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/getting-started-identity-pools-application.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/getting-started-identity-pools-application.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - Part 2 of 2 of https://docs.aws.amazon.com/cognito/latest/developerguide/getting-started-identity-pools-application.html: lines 1169-1311 of the Markdown twin.
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; list markers `+` are written as `-`; the wording is unchanged.
-- Adapted (not in the official docs): the `AssumeRoleWithWebIdentity` request of "OIDC authentication with basic flow" adds `"RoleSessionName": "CognitoIdentityCredentials"`, as the request of "User pool authentication with basic flow" on the same page (part 1) does; basis: https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithWebIdentity.html (retrieved 2026-12-12) states "AWS STS returns ValidationError when the request omits the RoleSessionName parameter and the token carries no role_session_name claim, or when the two disagree."
-- Omitted: the step "The application exchanges the authorization code with your user pool for JSON web tokens." (the same section states that "After successful authentication with the OIDC provider, your app receives an OAuth 2.0 response containing the tokens", and the `GetId` request uses the provider key `example-provider.com/oauth2/default`).
+- Adapted (not in the official docs): the `AssumeRoleWithWebIdentity` request adds `RoleSessionName` as in the user pool basic flow request (part 1); basis: https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithWebIdentity.html (retrieved 2026-12-12) states "AWS STS returns ValidationError when the request omits the RoleSessionName parameter and the token carries no role_session_name claim, or when the two disagree."
+- Omitted: the step "The application exchanges the authorization code with your user pool for JSON web tokens." (the same section states "After successful authentication with the OIDC provider, your app receives an OAuth 2.0 response containing the tokens").
 - Distinction: this page describes Amazon Cognito identity pools, which exchange user identities for temporary AWS credentials. For IAM roles and policies and AWS STS see the `aws-iam` skill.
 
 ## Related
