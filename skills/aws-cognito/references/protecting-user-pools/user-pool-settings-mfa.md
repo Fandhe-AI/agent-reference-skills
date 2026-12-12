@@ -174,7 +174,7 @@ The following list corresponds to the numbering in the decision logic diagram an
 
    For TOTP MFA, respond with `"ChallengeName": "MFA_SETUP", "ChallengeResponses": {"USERNAME": "[username]"}, "Session": "[Session ID from VerifySoftwareToken]"`.
 
-   1. Prompt them for the factor that they select in response to the `SELECT_MFA_TYPE` challenge. If they successfully respond to the MFA challenge, they're signed in.
+   1. Amazon Cognito completes the `MFA_SETUP` challenge and returns an `AuthenticationResult`, and they're signed in. No `SELECT_MFA_TYPE` challenge follows this response.
 
 ### Configure a user pool for multi-factor authentication
 
