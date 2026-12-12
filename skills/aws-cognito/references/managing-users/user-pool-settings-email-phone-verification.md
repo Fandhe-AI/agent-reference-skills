@@ -18,6 +18,12 @@ Amazon Cognito must verify a phone number or email address to confirm users and 
 
 The verification code or link is valid for 24 hours.
 
+Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-settings-message-customizations.html
+
+```http
+https://{{<your user pool domain>}}/confirmUser/?client_id={{abcdefg12345678}}&user_name={{emailtest}}&confirmation_code={{123456}}
+```
+
 If you choose to require verification for an email address or phone number, Amazon Cognito automatically sends the verification code or link when a user signs up. If the user pool has a [Custom SMS sender Lambda trigger](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-custom-sms-sender.html) or [Custom email sender Lambda trigger](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-custom-email-sender.html) configured, that function is invoked instead.
 
 **Notes**  
@@ -80,12 +86,6 @@ To require attribute update verification with the Amazon Cognito API, you can se
 ### Authorizing Amazon Cognito to send SMS messages on your behalf
 
 To send SMS messages to your users on your behalf, Amazon Cognito needs your permission. To grant that permission, you can create an AWS Identity and Access Management (IAM) role. In the **Authentication methods** menu of the Amazon Cognito console under SMS, choose **Edit** to set a role.
-
-Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-settings-message-customizations.html
-
-```http
-https://{{<your user pool domain>}}/confirmUser/?client_id={{abcdefg12345678}}&user_name={{emailtest}}&confirmation_code={{123456}}
-```
 
 ## Notes
 
