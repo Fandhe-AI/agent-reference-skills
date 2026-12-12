@@ -29,7 +29,7 @@ Authentication between the API operations [InitiateAuth](https://docs.aws.amazon
 
 **Why your custom authentication trigger didn't fire**  
 If your Create auth challenge or Verify auth challenge response function isn't invoked, the cause is usually one of the following:  
-The app client must permit a custom-authentication flow. Activate `ALLOW_CUSTOM_AUTH` (or, for choice-based sign-in, `ALLOW_USER_AUTH`) on the app client, and begin sign-in with the matching flow. A pool that only permits SRP or password authentication never enters the custom challenge sequence.
+The app client must permit a custom-authentication flow. Activate `ALLOW_CUSTOM_AUTH` on the app client, and begin sign-in with the matching flow. A pool that only permits SRP or password authentication never enters the custom challenge sequence.
 Amazon Cognito invokes the three functions in order. It always calls Define auth challenge first, and it calls Create auth challenge and Verify auth challenge response only when your Define auth challenge function returns `challengeName: CUSTOM_CHALLENGE`. If Create isn't running, confirm that Define returns `challengeName: CUSTOM_CHALLENGE` with `issueTokens: false` and `failAuthentication: false`, rather than setting `issueTokens: true` or `failAuthentication: true`.
 All three triggers must be assigned to the user pool. A missing assignment for any one of them breaks the chain.
 
@@ -226,6 +226,7 @@ The following example demonstrates a complete custom authentication flow for a u
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-challenge.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-challenge.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists at the start of pages and sections are omitted; the wording is unchanged.
 - Omitted: the figures (images) of the source page are not reproduced; the sentences that refer to them are kept.
+- Corrected from the official docs: the source says "Activate `ALLOW_CUSTOM_AUTH` (or, for choice-based sign-in, `ALLOW_USER_AUTH`) on the app client"; the `ExplicitAuthFlows` documentation in the Amazon Cognito user pools API model (`aws/api-models-aws` commit 5f67801665323ce243c208079783ed895324e99a; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateUserPoolClient.html) states for `ALLOW_USER_AUTH` that "This flow doesn't include `CUSTOM_AUTH`." and for `ALLOW_CUSTOM_AUTH` "Enable Lambda trigger based authentication."
 - Distinction: AWS Lambda itself is covered by the `aws-lambda` skill; this page covers only how Amazon Cognito uses Lambda triggers, not the Lambda service.
 
 ## Related

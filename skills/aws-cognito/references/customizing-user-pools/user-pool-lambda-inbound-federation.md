@@ -102,7 +102,7 @@ The structure of `request.attributes` varies based on the `providerType`. OIDC a
 
 ### Inbound federation example: Group membership management
 
-This example shows how to map federated identity provider groups to Amazon Cognito user pools groups. This function extracts group membership from the federated response and automatically adds users to corresponding Amazon Cognito groups, eliminating the need for post-authentication triggers.
+This example shows how to map federated identity provider groups to Amazon Cognito user pools groups.
 
 #### Node.js
 
@@ -361,6 +361,7 @@ Expected CloudWatch Logs output:
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-inbound-federation.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-inbound-federation.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; the **Topics** link lists at the start of pages and sections are omitted; callouts are written as GitHub alerts; the wording is unchanged.
 - Omitted: the figures (images) of the source page are not reproduced; the sentences that refer to them are kept.
+- Omitted: the sentence "This function extracts group membership from the federated response and automatically adds users to corresponding Amazon Cognito groups, eliminating the need for post-authentication triggers." in **Inbound federation example: Group membership management**, because the example code only returns the mapped group names in the `custom:user_groups` attribute of `userAttributesToMap`, and the same page states that the trigger "returns modified attributes that Amazon Cognito applies to the user profile".
 - Distinction: AWS Lambda itself is covered by the `aws-lambda` skill; this page covers only how Amazon Cognito uses Lambda triggers, not the Lambda service.
 - Distinction: this page describes Amazon Cognito user pools as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
 
