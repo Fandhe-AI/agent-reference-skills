@@ -75,7 +75,7 @@ The token refresh request fails with an `Invalid refresh token` error.
 **Cause**  
 - The refresh request uses a different app client ID than the one that generated the refresh token.
 - Device tracking is enabled, but the user's device isn't confirmed, or the request doesn't include the device key.
-- Device tracking is enabled, but the initial authentication didn't use the `USER_SRP_AUTH` flow.
+- Device tracking is enabled, but the initial authentication didn't use a flow that supports device tracking (`USER_SRP_AUTH`, `USER_PASSWORD_AUTH`, or `CUSTOM_AUTH`).
 
 **Solution**  
 Apply the following steps based on your user pool configuration and API usage:  
@@ -95,7 +95,7 @@ Apply the following steps based on your user pool configuration and API usage:
   ```
 
   Include `SECRET_HASH` only if your app client has a client secret.
-- **Use `USER_SRP_AUTH` for device tracking:** If you use device tracking, the initial authentication flow must be `USER_SRP_AUTH`.
+- **Use a supported flow for device tracking:** If you use device tracking, choose an `AuthFlow` of `USER_SRP_AUTH`, `USER_PASSWORD_AUTH`, or `CUSTOM_AUTH` for the initial authentication.
 
 For more information, see [Working with user devices in your user pool](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html).
 
@@ -307,10 +307,10 @@ For more information, see [Token endpoint](https://docs.aws.amazon.com/cognito/l
 Browser calls to the `/oauth2/token` endpoint fail with a cross-origin resource sharing (CORS) error.
 
 **Cause**  
-The token endpoint returns `Access-Control-Allow-Origin: *` and supports browser calls only for public clients that use the authorization code grant with PKCE. It doesn't support custom CORS origin policies, and confidential clients aren't meant to call it from a browser.
+The token endpoint returns `Access-Control-Allow-Origin: *`, so you can call it cross-origin from a browser-based app, for example to complete an authorization code grant with PKCE from a public client, or to use the `refresh_token` grant. It doesn't support custom CORS origin policies, so a failure usually comes from another cause such as a malformed request or a confidential client that sends its secret from the browser.
 
 **Solution**  
-For browser-based apps, use a public client with the authorization code grant and PKCE. For confidential clients, exchange the authorization code for tokens from server-side code.
+The recommended setup for browser-based apps is a public client with the authorization code grant and PKCE. For confidential clients, exchange the authorization code for tokens from server-side code.
 
 For more information, see [Token endpoint](https://docs.aws.amazon.com/cognito/latest/developerguide/token-endpoint.html).
 
@@ -340,10 +340,10 @@ For more information, see [Verifying a JSON Web Token](https://docs.aws.amazon.c
 A self-service user pool operation such as `GetUser`, `UpdateUserAttributes`, or `AssociateSoftwareToken` returns `NotAuthorizedException` with `Access Token does not have required scopes`.
 
 **Cause**  
-These operations require the `aws.cognito.signin.user.admin` scope, which is missing from the access token. Tokens from SDK authentication (`InitiateAuth`) include this scope. Tokens from managed login include it only if the app client allows the scope and the request asks for it. Client credentials tokens never include it.
+These operations require the `aws.cognito.signin.user.admin` scope, which is missing from the access token. Tokens from SDK authentication (`InitiateAuth`) include this scope. Tokens from managed login include it when the app client allows the scope and the request asks for it, or when the request omits `scope`, in which case the authorization server uses all scopes associated with the app client. Client credentials tokens never include it.
 
 **Solution**  
-Use an access token that carries `aws.cognito.signin.user.admin`. Authenticate with the Amazon Cognito API, or request the scope in managed login and allow it on the app client. We recommend that you allow only the scopes each app client needs.
+Use an access token that carries `aws.cognito.signin.user.admin`. Authenticate with the Amazon Cognito API, or allow the scope on the app client and request it (or omit `scope` so that all of the client's scopes apply) in managed login. We recommend that you allow only the scopes each app client needs.
 
 For more information, see [Scopes, M2M, and APIs with resource servers](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-define-resource-servers.html).
 
@@ -813,7 +813,7 @@ For additional troubleshooting guidance, you can also explore the following exte
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/troubleshooting.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/troubleshooting.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - Deprecated: https://docs.aws.amazon.com/cognito/latest/developerguide/troubleshooting.html (retrieved 2026-12-11) states "The legacy setting instead returns `UserNotFoundException` with `User does not exist.`"
 - Deprecated: https://docs.aws.amazon.com/cognito/latest/developerguide/troubleshooting.html (retrieved 2026-12-11) states "Amazon Cognito sends SMS messages through AWS End User Messaging SMS, which needs permission for `sms-voice:SendTextMessage`, or through the legacy Amazon SNS path, which needs permission for `sns:Publish`."
-- Source inconsistency: the source says "the initial authentication flow must be `USER_SRP_AUTH`"; the device tracking page https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html (retrieved 2026-12-11) states that "Choose an `AuthFlow` of `USER_SRP_AUTH`, `REFRESH_TOKEN_AUTH`, `USER_PASSWORD_AUTH`, or `CUSTOM_AUTH`." The text is kept as in the source.
+- Corrected from the official docs: the source says "the initial authentication flow must be `USER_SRP_AUTH`"; the device tracking page https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html (retrieved 2026-12-11) states that "Choose an `AuthFlow` of `USER_SRP_AUTH`, `REFRESH_TOKEN_AUTH`, `USER_PASSWORD_AUTH`, or `CUSTOM_AUTH`." The text is corrected to list the flows that the device tracking page allows.
 - Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-`; in-page links (`#...`) are written as full page URLs so that they keep working after the heading shift; the wording is unchanged.
 - Distinction: this page describes Amazon Cognito user pools as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill. Lambda itself is covered by the `aws-lambda` skill (the Lambda triggers section), and IAM roles for identity pools by the `aws-iam` skill.
 

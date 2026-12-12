@@ -82,10 +82,10 @@ The response includes the replica information:
 
 ```json
 {
- "Replica": {
+ "UserPoolReplica": {
     "RegionName": "{{us-west-2}}",
     "UserPoolArn": "arn:aws:cognito-idp:{{us-west-2}}:{{111122223333}}:userpool/{{us-east-1_EXAMPLE}}",
-    "Status": "PENDING_CREATE",
+    "Status": "CREATING",
     "Role": "SECONDARY"
  }
 }
@@ -124,7 +124,7 @@ The response confirms the updated replica status:
 
 ```json
 {
- "Replica": {
+ "UserPoolReplica": {
     "RegionName": "{{us-west-2}}",
     "UserPoolArn": "arn:aws:cognito-idp:{{us-west-2}}:{{111122223333}}:userpool/{{us-east-1_EXAMPLE}}",
     "Status": "ACTIVE",
@@ -271,6 +271,7 @@ For information about routing API and SDK traffic, see [Failover for Amazon Cogn
 
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-multi-region.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-multi-region.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - Corrected from the official docs: the source links `AssociateWebACL` and `DisassociateWebACL` to the Amazon Cognito API reference; https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-waf.html (retrieved 2026-12-11) states that "Amazon Cognito doesn't have a separate API operation that associates a web ACL" and points to the AWS WAF API operation, so the links point to the AWS WAF API reference.
+- Corrected from the official docs: the source shows the `CreateUserPoolReplica` and `UpdateUserPoolReplica` responses with a `Replica` member and the status `PENDING_CREATE`; the API reference models of this skill (`references/api/cognito-identity-provider/`, retrieved 2026-12-11) name the response member `UserPoolReplica` and define the replica status values `CREATING`, `INACTIVE`, `ACTIVE`, and `DELETING`, so the examples use `UserPoolReplica` and `CREATING`.
 - Mechanical change: heading levels are shifted under the template sections; tabbed sections are written as sub-sections named after the tabs; callouts are written as GitHub alerts; list markers `+` are written as `-`; in-page links (`#...`) are written as full page URLs so that they keep working after the heading shift; the wording is unchanged.
 - Distinction: this page describes Amazon Cognito user pools as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
 
