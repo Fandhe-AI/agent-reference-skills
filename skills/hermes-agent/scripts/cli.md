@@ -213,7 +213,7 @@ hermes cloud undo --agent my-agent --archive <the undo point the transfer printe
 
 v1.0.0 の変更: `--max-turns` の既定は無制限（v0.23.1 の表は 500、`agent.max_turns` で変更）。`--safe-mode` はユーザー設定・ルール / メモリ注入・ユーザーおよびサードパーティのプラグイン・シェルフック・MCP サーバーを無効にするが、同梱のプロバイダープロファイルは動き続ける。`--ignore-user-config` は設定を変えないコマンドだけを実行する。`hermes dashboard` と `hermes serve`（チャットのホスト用途）は非推奨で、gateway の Webapp と Hermes Desktop が後継。`hermes import` は `--keep-host`（ホストの Nous サインインとプラットフォーム設定を保ったまま置き換え。事前に undo point を `backups/pre-transfer-<time>.zip` へ作成）・`--messaging-off`・`--routines-paused` を受け付ける。`hermes debug share` の既定はログ本文を含まない許可リスト済みのサマリーを公開ペーストへ送る（`--nous` で全ログを非公開ストレージへ、`--yes` で確認を省略）。
 
-v1.0.2 の変更: `hermes import` でバックアップを復元するとき、メモリプロバイダーが Hermes ホーム外に持つファイル（`backup_paths()` が示すパス。例 `~/.honcho`）は、このマシンに導入済みのメモリプロバイダーが宣言したパスにだけ復元される。それ以外は復元されず警告に列挙され、インポートは不完全（終了コード 1）で終わる。新しいマシンでは最初のインポートがバックアップ内のプロバイダープラグインを実行せずに導入し、gateway は停止したままになる。同じインポートをもう一度実行すると復元と gateway の起動が行われる（`hermes -p <profile> import --force -- <zipfile>`）。CLI の回答は語の途中で切れないよう窓幅で折り返される（`display.answer_wrap: terminal` で端末の折り返しに任せる）。
+v1.0.2 の変更: `hermes import` でバックアップを復元するとき、メモリプロバイダーが Hermes ホーム外に持つファイル（`backup_paths()` が示すパス。例 `~/.honcho`）は、このマシンに導入済みのメモリプロバイダーが宣言したパスにだけ復元される。それ以外は復元されず警告に列挙され、インポートは不完全（終了コード 1）で終わる。新しいマシンでは最初のインポートがバックアップ内のプロバイダープラグインを実行せずに導入し、gateway は停止したままになる。同じインポートをもう一度実行すると復元と gateway の起動が行われる（`hermes -p <profile> import --force -- <zipfile>`）。2 回目もアーカイブ全体を上書きするため、初回に `--keep-host`・`--messaging-off`・`--routines-paused` を付けた場合は同じオプションを付け直す（公式ページが示す表示上のコマンドにはこれらが無い）。CLI の回答は語の途中で切れないよう窓幅で折り返される（`display.answer_wrap: terminal` で端末の折り返しに任せる）。
 
 `hermes --native` と `hermes sync` は v0.22.2 の `reference/cli-commands.md` で確認できなかったため収録していない（v0.23.1 の同ページ差分にも現れない）。
 

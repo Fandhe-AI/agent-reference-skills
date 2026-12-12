@@ -18,6 +18,8 @@ with open_persistence_reader("coder") as reader:
     count = reader.sessions.count_sessions()
 ```
 
+The snippets below run against a handle that is still open: call `store.close()` only after the last operation (the official page lists `close()` in the first block to show how a handle is released).
+
 ```python
 from persistence.conversation.sessions import NewSession
 
