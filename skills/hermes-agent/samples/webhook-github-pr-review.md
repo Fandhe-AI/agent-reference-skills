@@ -51,4 +51,5 @@ curl http://localhost:8644/health
 - Only the first found entry in `skills` is loaded.
 - v1.0.0: set `signature: github` on the route so it accepts only `X-Hub-Signature-256`. For GitLab change the pin to `signature: gitlab` (`X-Gitlab-Token`, or a signing token sent as Standard Webhooks `webhook-signature`); a route left at `signature: github` rejects every GitLab delivery with `404` even with the correct secret.
 - v1.0.0: a bad signature gets the same `404 Unknown route` as an unknown route name (the gateway log says `Invalid signature`), so a 404 can mean a wrong URL path or a secret mismatch; v0.22.2 documented `401 Invalid signature`.
-- Source: https://hermes-agent.nousresearch.com/docs/guides/webhook-github-pr-review (pinned to v1.0.0, retrieved 2026-12-09)
+- v1.0.2: duplicate deliveries (retries and redeliveries) are deduplicated through a 1-hour idempotency cache keyed on a SHA-256 of the signed request body (`X-GitHub-Delivery` is not the key); two events with byte-identical bodies count as one, and re-sending an identical test body returns `"status":"duplicate"`. Rate limiting is 30 req/min per route by default (`extra.rate_limit`); exceeding it returns `429`.
+- Source: https://hermesagent.com/docs/guides/webhook-github-pr-review (pinned to v1.0.2, retrieved 2026-12-12)

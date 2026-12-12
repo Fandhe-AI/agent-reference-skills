@@ -21,13 +21,13 @@ Adapted (not in the official docs): the official one-liners pipe the remote scri
 
 ```bash
 # macOS/Linux/WSL2/Android
-curl -fsSL -o install.sh https://hermes-agent.nousresearch.com/install.sh
+curl -fsSL -o install.sh https://hermesagent.com/install.sh
 less install.sh   # inspect before running
 bash install.sh
 source ~/.bashrc
 
 # Windows PowerShell
-irm https://hermes-agent.nousresearch.com/install.ps1 -OutFile install.ps1
+irm https://hermesagent.com/install.ps1 -OutFile install.ps1
 Get-Content install.ps1   # inspect before running
 .\install.ps1
 ```
@@ -45,7 +45,7 @@ Then run `hermes setup`, at **How do you want to power Hermes?** select **Sign i
 - Selecting a variant without the `:free` suffix moves usage off the no-cost plan
 - For remote hosts, pair this guide with OAuth-over-SSH authentication steps
 - Adapted from the official docs: the install one-liners were split into download, inspect and run steps instead of piping the remote script into the shell.
-- Source: https://hermes-agent.nousresearch.com/docs/guides/run-nemotron-3-ultra-free (v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/guides/run-nemotron-3-ultra-free (v1.0.2, retrieved 2026-12-12)
 
 ## Related
 

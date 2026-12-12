@@ -32,7 +32,7 @@ hermes gateway
 | `whatsapp.reply_prefix` | string | Header on replies (default `☤ **Hermes Agent**`; empty disables) |
 | `whatsapp.send_read_receipts` | bool (default `false`) | Mark accepted inbound messages read |
 | `platforms.whatsapp.extra.bridge_port` | int | Bridge port (launch agent 3000; secondaries pick 3001-3999) |
-| `gateway.platforms.whatsapp.extra.text_batch_delay_seconds` | float (default 0.3, max 2.0) | Debounce quiet period; `0` disables batching |
+| `gateway.platforms.whatsapp.extra.text_batch_delay_seconds` | float (default 0.3, max 2.0) | Debounce quiet period; `0` disables batching. Messages are buffered per sender within the same chat |
 | `gateway.platforms.whatsapp.extra.text_batch_split_delay_seconds` | float (default 1.0, max 4.0) | Extended delay near split threshold |
 | `WHATSAPP_DEBUG` | env | `true` logs raw message events to `bridge.log` |
 
@@ -47,7 +47,7 @@ hermes gateway
 - Responses split at 4,096 characters; Markdown converted (`**bold**` -> `*bold*`, `# Heading` -> `*Heading*`, links -> `text (url)`).
 - Voice in: `.ogg` opus transcribed by STT; voice out: MP3 attachments. Native polls (clarify-as-poll; never for approvals) and location pins supported in bot mode.
 - For a stable business bot see the Cloud API page (official Meta path, needs a public webhook URL).
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging/whatsapp (pinned to v1.0.0)
+- Source: https://hermesagent.com/docs/user-guide/messaging/whatsapp (pinned to v1.0.2, retrieved 2026-12-12)
 
 ### Changes in v1.0.0 (from v0.23.1)
 

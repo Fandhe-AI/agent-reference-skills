@@ -195,10 +195,11 @@ It used to be built in as `hermes mcp serve`. A client configured with `"args": 
 
 - The v0.22.2 user-guide/features/mcp.md still shows the legacy single-underscore form `mcp_<server>_<tool>`, but the Tools Reference, the Toolsets Reference, and the v0.22.2 source `tools/mcp_tool_schema.py` (`MCP_TOOL_NAME_PREFIX = "mcp__"`) use the double-underscore form `mcp__<server>__<tool>`; this page follows the latter. v0.23.1 mcp.md still names the display prefix `mcp_<server>_` in the `tool_costs` paragraph; the same discrepancy stands.
 - `hermes import-agent claude-code` (migrates `mcpServers` from `~/.claude.json` to `mcp_servers`, plus skills and instructions) comes from the `agent-importers` plugin.
+- OAuth pre-registered client: a configured `client_id` / `client_secret` is tied to the authorization server it first signs in with. If the MCP server later points at a different authorization server, Hermes never sends that secret there: it registers a new client with the new server, or fails the sign-in if that server offers no registration. When the server points back at the original one, `hermes mcp login <server>` uses your configured client again; `hermes mcp remove` clears the tie, so a server re-added under the same name starts fresh.
 - HTTP and SSE proxy settings: a `HTTPS_PROXY` / `HTTP_PROXY` / `ALL_PROXY` value without a scheme such as `proxy.corp:3128` is read as `http://proxy.corp:3128`, as `curl` reads it.
 - On a `trust: untrusted` server every tool call asks, including tools annotated `readOnlyHint: true` (untrusted annotations are not trusted), and the prompt carries the cost.
 - Server responses: Hermes accepts up to 10 MiB per HTTP response or per SSE event of a streamed response. On the legacy SSE transport (`transport: sse`) the MCP SDK caps each event at 1 MiB with no way to raise it; if the server also serves Streamable HTTP, remove `transport: sse` from its entry.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/user-guide/features/mcp (pinned to v1.0.2, retrieved 2026-12-12)
 
 ### Tool costs and spend limits
 

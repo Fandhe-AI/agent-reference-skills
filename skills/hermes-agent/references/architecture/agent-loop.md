@@ -69,7 +69,7 @@ Role alternation rules: after system, `User -> Assistant -> ...`; during tool ca
 for each tool_call in response.tool_calls:
     1. Resolve handler from tools/registry.py
     2. Fire pre_tool_call plugin hook
-    3. Check if dangerous command (tools/approval.py)
+    3. Check if dangerous command (approval/gate.py)
        - If dangerous: invoke approval_callback, wait for user
     4. Execute handler with args + task_id
     5. Fire post_tool_call plugin hook
@@ -93,13 +93,13 @@ Agent-level tools intercepted by `agent/tool_executor.py` before `handle_functio
 
 ## Notes
 
-- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/agent-loop (pinned to v0.23.1)
-- The developer-guide Agent Loop page (v0.22.2) says default 50; the Delegation feature page and Delegation Patterns guide both state 250, which is used here.
+- Source: https://hermesagent.com/docs/developer-guide/agent-loop (pinned to v1.0.2, retrieved 2026-12-12)
+- v1.0.2: the default for `delegation.max_iterations` is unlimited (earlier docs said 50 or 250).
 - Interruptible calls: `_interruptible_api_call()` runs the HTTP call in a background thread while the main thread waits on response / interrupt event / timeout. On interrupt the API thread is abandoned and no partial response enters history.
-- Iteration budget: default 500 (`agent.max_turns`); subagents get independent budgets capped at `delegation.max_iterations` (default 250). At 100% the agent stops and returns a summary.
+- Iteration budget: default 500 (`agent.max_turns`); subagents get independent budgets from `delegation.max_iterations`, parsed by the same `resolve_turn_limit` as `agent.max_turns` (default unlimited; a positive integer caps). At 100% the agent stops and returns a summary.
 - Fallback: on 429 / 5xx / 401 / 403 the agent tries `fallback_providers` in order (401/403 attempt credential refresh first). A Codex Responses turn stalled on reasoning-only output (three consecutive continuations) fails over with reason `incomplete_response`. Auxiliary tasks (vision, compression, title generation) have independent chains under `auxiliary.*`.
 - Compression triggers: preflight at >50% of context; gateway auto-compression at 85%. Memory is flushed first, `compression.protect_last_n` (default 20) recent messages are kept, tool call/result pairs are never split.
-- After each turn messages are saved to SQLite via `hermes_state.py` and memory changes flushed to `MEMORY.md` / `USER.md`.
+- After each turn messages are saved to SQLite through the storage interface in `persistence/` and memory changes flushed to `MEMORY.md` / `USER.md`.
 
 ## Related
 

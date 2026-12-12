@@ -149,6 +149,7 @@ docker exec hermes hermes profile delete coder
 - Boot reconciler: a slot comes back only for agents whose recorded run intent is `running` (`desired_state`, written by `hermes gateway start`/`stop`; legacy `gateway_state` on older volumes); a non-standalone agent's slot stays down because its intent starts the root gateway that multiplexes it.
 - `state.db` runs in WAL mode; bind mounts across a VM boundary (virtiofs, 9p/drvfs) can corrupt it. A fresh DB there uses rollback (`DELETE`) mode; for an existing one set `database.journal_mode: delete` or use a named volume (`-v hermes-data:/opt/data`). `hermes doctor` flags the issue.
 - `/opt/hermes` is root-owned and read-only to the runtime user; mutable state belongs under `/opt/data`. The runtime user cannot apt-install; use a derived image (`FROM nousresearch/hermes-agent:latest`, `USER root`, `RUN apt-get ...`) for repeatable system dependencies.
+- `PATH` (v1.0.2): root contexts (PID 1, cont-init and service scripts, root `docker exec`) resolve commands from root-owned directories only (`/opt/hermes/bin`, `/opt/hermes/.venv/bin`, then the system dirs). The `hermes` user's `~/.local/bin` (`/opt/data/.local/bin`: profile aliases, `pip --user`, `uv tool`) sits on the writable data volume, so only processes already running as `hermes` get it (the container's CMD after the privilege drop, the dashboard, supervised gateways, `docker exec <c> hermes ...` via the shim, non-root login shells). A direct, non-login `docker exec`, as root or `--user hermes`, does not find tools installed there by bare name: use a login shell as the `hermes` user (`docker exec -it -u hermes hermes bash -l`, then `work chat`, or `docker exec -u hermes hermes bash -lc 'work chat'`), the profile flag (`docker exec hermes hermes -p work chat`), or the absolute path (`docker exec -u hermes hermes /opt/data/.local/bin/<tool>`).
 - Overriding `entrypoint:` drops the s6 supervision tree and the zombie reaper; add `init: true` (Compose) or `docker run --init`. Browser tools need `--shm-size=1g`.
 - Permission denied: set `HERMES_UID`/`HERMES_GID` (or `PUID`/`PGID`) to the bind mount's owner. `docker exec hermes <cmd>` drops to the `hermes` user (UID 10000) automatically.
 - Logs: per-profile gateway tee'd to `docker logs` and `${HERMES_HOME}/logs/gateways/<profile>/current`; boot reconciler at `${HERMES_HOME}/logs/container-boot.log`; generic logs via `docker exec hermes hermes logs --follow`.
@@ -162,7 +163,7 @@ model:
   base_url: http://vllm:8000/v1
   api_key: "none"
 ```
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/docker (v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/user-guide/docker (v1.0.2, retrieved 2026-12-12)
 
 ### Migration (v0.22 -> v0.23)
 

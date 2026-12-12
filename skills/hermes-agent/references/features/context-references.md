@@ -39,10 +39,10 @@ Summarize this article @url:https://arxiv.org/abs/2301.00001
 - CLI tab completion: `@` lists reference types; `@file:` / `@folder:` complete filesystem paths with sizes.
 - Always blocked from `@file:`: `~/.ssh/id_rsa`, `~/.ssh/id_ed25519`, `~/.ssh/authorized_keys`, `~/.ssh/config`, shell profiles (`~/.bashrc`, `~/.zshrc`, `~/.profile`, `~/.bash_profile`, `~/.zprofile`), `~/.netrc`, `~/.pgpass`, `~/.npmrc`, `~/.pypirc`, `$HERMES_HOME/.env`. Fully blocked directories: `~/.ssh/`, `~/.aws/`, `~/.gnupg/`, `~/.kube/`, `$HERMES_HOME/skills/.hub/`.
 - Paths resolving outside the workspace root are rejected. Binary files (MIME type and null-byte scan) are rejected with a warning; known text extensions bypass MIME detection.
-- Primarily a CLI feature: messaging gateways pass `@` text through unexpanded; the agent can still use `read_file`, `search_files`, `web_extract`.
+- Primarily a CLI feature (tab completion is CLI-only). On messaging platforms the gateway expands references in your own message (including text files you attach), resolved against the gateway's working directory (`terminal.cwd`). Surrounding text stays literal: quoted replies, recent channel history, sender names, image descriptions, voice transcripts, attachment notes, and text a platform adds that you did not write (Slack link previews, mentioned names, shared contacts/places, LINE sticker keywords). A text file attached to someone else's message you reply to, or to a message you forward on Discord/Slack, or another member's file shared on Slack, is passed to the agent as a saved file, not pasted. Other people's text that a platform puts into your message is still scanned: forwarded messages (Discord, Slack, Telegram, WhatsApp), pasted Slack message links, and earlier mail quoted in an email reply. The agent can still use `read_file`, `search_files`, `web_extract`.
 - Expanded content is summarized, not preserved verbatim, when context is compressed; use line ranges for large files.
 - Invalid references produce inline warnings (file not found, binary file, folder not found, git stderr, no content extracted, sensitive credential file, outside workspace) rather than failures.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/context-references (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/user-guide/features/context-references (pinned to v1.0.2, retrieved 2026-12-12)
 
 ## Related
 

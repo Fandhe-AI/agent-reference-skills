@@ -8,12 +8,12 @@ Adapted (not in the official docs): the official one-liners pipe the remote scri
 
 ```bash
 # Linux / macOS / WSL2
-curl -fsSL -o install.sh https://hermes-agent.nousresearch.com/install.sh
+curl -fsSL -o install.sh https://hermesagent.com/install.sh
 less install.sh   # inspect before running
 bash install.sh
 
 # Windows (PowerShell)
-irm https://hermes-agent.nousresearch.com/install.ps1 -OutFile install.ps1
+irm https://hermesagent.com/install.ps1 -OutFile install.ps1
 Get-Content install.ps1   # inspect before running
 .\install.ps1
 
@@ -104,7 +104,7 @@ cd ~/.hermes/hermes-agent && python -c "import pm; pm.sync_venv(['voice'], expli
 - Install method auto-detection: source checkouts use the managed Git update path; Desktop bundles, Docker, Nix, and Termux packages retain their package owner's update mechanism.
 - If `hermes` is not found after install, reload your shell (`source ~/.bashrc` or `source ~/.zshrc`).
 - Adapted from the official docs: the install one-liners were split into download, inspect and run steps instead of piping the remote script into the shell.
-- Source: https://hermes-agent.nousresearch.com/docs/getting-started/installation (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/getting-started/installation (pinned to v1.0.2, retrieved 2026-12-12)
 
 ## Related
 

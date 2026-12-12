@@ -7,10 +7,27 @@ The `x_search` tool searches X posts, profiles and threads using xAI's built-in 
 ```yaml
 # ~/.hermes/config.yaml
 x_search:
+  # Optional credential source preference: "xai-oauth" (SuperGrok/Premium+ OAuth),
+  # "xai" (XAI_API_KEY), or null (auto: prefers XAI_API_KEY when both exist).
+  # provider: xai
+
+  # xAI model used for the Responses call.
+  # grok-4.5 is the recommended default; any Grok model
+  # with x_search tool access works.
   model: grok-4.5
-  # reasoning_effort: low       # low | medium | high | xhigh (xhigh only on models documenting it)
-  timeout_seconds: 180          # minimum 30
-  retries: 2                    # on 5xx / ReadTimeout / ConnectionError
+
+  # Optional reasoning effort: low, medium, high, or xhigh. When omitted,
+  # the selected model's default applies. xhigh is supported only by
+  # models that document it, such as grok-4.20-multi-agent.
+  # reasoning_effort: low
+
+  # Request timeout in seconds. x_search can take 60–120s for
+  # complex queries — the default is generous. Minimum: 30.
+  timeout_seconds: 180
+
+  # Number of automatic retries on 5xx / ReadTimeout / ConnectionError.
+  # Each retry backs off (1.5x attempt seconds, capped at 5s).
+  retries: 2
 ```
 
 ```bash
@@ -34,12 +51,12 @@ Result JSON fields: `answer`, `citations`, `inline_citations` (`url`, `title`, `
 
 ## Notes
 
-- Registers when either `XAI_API_KEY` or an xAI OAuth login is available; when both exist the API key wins (OAuth answers in a degraded explanatory mode with no citations), which means metered API billing. Tools with revoked tokens and failed refresh are hidden from the schema.
+- Registers when either `XAI_API_KEY` or an xAI OAuth login is available; choosing a source saves `x_search.provider` (`xai-oauth` or `xai`); with it unset and both credentials present the API key wins (OAuth answers in a degraded explanatory mode with no citations), which means metered API billing. Tools with revoked tokens and failed refresh are hidden from the schema.
 - `degraded: true` means a narrowing filter (handles or dates) was set and both citation channels were empty, so the answer came from the model's own knowledge and is unsourced.
 - Dates are validated client-side: both must parse as `YYYY-MM-DD`, `from_date` must not be after `to_date` or after today (UTC); a future `to_date` is allowed. Failures return `{"error": "..."}` without an HTTP call.
 - `x_search` is read-only discovery. Posting, replying, liking, DMs, media upload and authenticated reads belong to the `xurl` skill; an `x_search` answer is never evidence that a write happened.
 - Errors: "No xAI credentials available" (set `XAI_API_KEY` or run `hermes auth add xai-oauth`, restart the session); "`x_search` is not enabled for this model" (switch to `grok-4.5` or another model with the tool).
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/x-search (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/user-guide/features/x-search (pinned to v1.0.2, retrieved 2026-12-12)
 
 ## Related
 

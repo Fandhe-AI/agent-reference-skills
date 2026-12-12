@@ -6,14 +6,14 @@ Hermes runs natively on Windows 10 and 11 without WSL, Cygwin, or Docker. Covers
 
 ```powershell
 # download, review, then run
-Invoke-WebRequest https://hermes-agent.nousresearch.com/install.ps1 -OutFile install.ps1
+Invoke-WebRequest https://hermesagent.com/install.ps1 -OutFile install.ps1
 Get-Content install.ps1 | more
 .\install.ps1
 ```
 
 No admin rights required; installs to `%LOCALAPPDATA%\hermes\` and adds `hermes` to the User PATH (open a new terminal afterwards). Installer options are passed to the saved script:
 
-Adapted (not in the official docs): the official page passes options through `& ([scriptblock]::Create((irm https://hermes-agent.nousresearch.com/install.ps1))) -NonInteractive -Channel main`; here the options go to the saved, reviewed script.
+Adapted (not in the official docs): the official page passes options through `& ([scriptblock]::Create((irm https://hermesagent.com/install.ps1))) -NonInteractive -Channel main`; here the options go to the saved, reviewed script.
 
 ```powershell
 .\install.ps1 -NonInteractive -Channel main
@@ -60,10 +60,11 @@ hermes gateway status
 - Uninstall: `hermes uninstall` (review `hermes uninstall --dry-run` first; `--full` also removes data, `--data` removes data only). MSIX/Store installs are removed through Windows Settings -> Apps. Do not recursively delete `%LOCALAPPDATA%\hermes`.
 - Never use `os.kill(pid, 0)` on Windows (it maps to `CTRL_C_EVENT`); use `psutil.pid_exists()` or `gateway.status._pid_exists()`.
 - Common pitfalls: `hermes: command not found` right after install (open a new shell); `WinError 193` (use the `.cmd` variant such as `npx.cmd`); `[scriptblock]::Create(...)` BOM error (official scriptblock form only; the saved-file `-File` / `.\install.ps1` form used on this page does not go through `[scriptblock]::Create`); gateway not staying up (`schtasks /Query /TN Hermes_Gateway /V /FO LIST`); `?` characters in the CLI (check `HERMES_DISABLE_WINDOWS_UTF8`, use Windows Terminal); BOM inside YAML folded scalars breaks parsing.
-- Browser tool (`browser_exec`) is part of Hermes's Python environment. Local browsing launches the pinned Chromium that PM installs (`hermes pm install chromium` if missing); set `browser.executable_path` to use another Chromium-family binary. Cloud browsers are selected in `hermes tools`. On Windows ARM64 the pinned Chromium is the x64 build and runs under x64 emulation. For timeouts run `hermes doctor` and `hermes pm doctor`; a slow first Chromium start can be given more time with `browser.command_timeout` (the launch timeout floor, in seconds).
+- No implicit current-folder search (v1.0.2): Windows looks for a bare program name (`git`, `rg`, `node`, `powershell`) in the parent process's current directory before `PATH` (both `CreateProcess` and `cmd.exe`), so a `git.exe` committed to the repo Hermes works in would run as you. Hermes's entry points (CLI, gateway, TUI, desktop backend) import `hermes_bootstrap` first, which defines `NoDefaultCurrentDirectoryInExePath` in the process environment (the standalone update check sets the same variable). That removes only the implicit lookup: an explicit path (`.\tools\foo.exe`) and a relative `PATH` entry you added yourself (`.`) still work. On Python 3.11, in processes started through those entry points, `shutil.which()` skips the implicit entry for a bare executable name, as Python 3.12+ does when the variable is set. Child processes inherit the variable, including MCP stdio servers; inside `cmd.exe` children, including npm/npx lifecycle scripts, a program in the current folder must be called as `.\foo` if its folder is not already on `PATH` (tools in `node_modules\.bin` are on `PATH` and keep working). Git Bash (the terminal tool) never searched the current folder, so nothing changes there.
+- Browser tool (`browser_exec`) is part of Hermes's Python environment. The self-contained MSIX ships the driver (`browser-harness`) and the pinned Chromium in its payload, signed with the app's certificate so Smart App Control allows it. Without the MSIX, Hermes launches the pinned Chromium that PM installs (`hermes pm install chromium` if missing); that build is unsigned and Smart App Control can block it. Set `browser.executable_path` to use another Chromium-family binary. Cloud browsers are selected in `hermes tools`. On Windows ARM64 the pinned Chromium is the x64 build and runs under x64 emulation. For timeouts run `hermes doctor` and `hermes pm doctor`; a slow first Chromium start can be given more time with `browser.command_timeout` (the launch timeout floor, in seconds).
 - Source note: the WSL2 guide states the dashboard `/chat` embedded terminal pane is WSL2-only, while this page states it works natively through ConPTY. The two pages differ; treat the native availability as dependent on a working `pywinpty`.
-- Adapted: the official page shows a plain `irm | iex` form and `& ([scriptblock]::Create((irm https://hermes-agent.nousresearch.com/install.ps1))) -NonInteractive -Channel main` for options (v0.22.2: `-Branch main`); this page uses the canonical `hermes-agent.nousresearch.com/install.ps1` URL and saves the script with `-OutFile` for review before running instead of piping into `iex`. The BOM pitfall above applies to the official scriptblock form.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/windows-native (v1.0.0, retrieved 2026-12-09)
+- Adapted: the official page shows a plain `irm | iex` form and `& ([scriptblock]::Create((irm https://hermesagent.com/install.ps1))) -NonInteractive -Channel main` for options (v0.22.2: `-Branch main`); this page uses the canonical `hermesagent.com/install.ps1` URL and saves the script with `-OutFile` for review before running instead of piping into `iex`. The BOM pitfall above applies to the official scriptblock form.
+- Source: https://hermesagent.com/docs/user-guide/windows-native (v1.0.2, retrieved 2026-12-12)
 
 ### Migration (v0.22 -> v0.23)
 

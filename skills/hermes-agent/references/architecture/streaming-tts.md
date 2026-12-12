@@ -17,11 +17,11 @@ tts:
 
 Adding a streaming provider:
 
-1. Subclass `StreamingTTSProvider` in `tools/tts_streaming.py`
+1. Subclass `StreamingTTSProvider` in `speech/synthesis/streaming.py`
 2. Set `sample_rate` (and `channels` / `sample_width` if not int16 mono)
 3. Implement `available()` (pure probe, never install anything) and `stream(self, text) -> Iterator[bytes]` yielding raw PCM chunks
 4. Decorate with `@register("yourname")`
-5. Add tests in `tests/tools/test_tts_streaming.py`
+5. Add tests in `tests/speech/test_tts_streaming.py`
 
 ## Options / Props
 
@@ -38,12 +38,12 @@ Gateway adapter seam (override on `BasePlatformAdapter`): `supports_streaming_tt
 
 ## Notes
 
-- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/streaming-tts (pinned to v0.23.1)
-- Pipeline: LLM text deltas -> `tools.tts_streaming.SentenceChunker` (strips `<think>` blocks even when split across deltas, flushes complete sentences) -> registered `StreamingTTSProvider` (raw PCM, int16 mono at the declared `sample_rate`) -> audio sink (`sounddevice.OutputStream` via `tools.tts_tool_speaker.stream_tts_to_speaker`, or the adapter's `write_streaming_tts` through `gateway/streaming_tts_consumer.py`).
-- Providers without a chunked API still get per-sentence playback via the sync `text_to_speech_tool` path. All spoken text goes through `tools.tts_text_normalize.prepare_spoken_text`.
+- Source: https://hermesagent.com/docs/developer-guide/streaming-tts (pinned to v1.0.2, retrieved 2026-12-12)
+- Pipeline: LLM text deltas -> `speech.synthesis.streaming.SentenceChunker` (strips `<think>` blocks even when split across deltas, flushes complete sentences) -> registered `StreamingTTSProvider` (raw PCM, int16 mono at the declared `sample_rate`) -> audio sink (`sounddevice.OutputStream` via `speech.synthesis.speaker.stream_tts_to_speaker`, or the adapter's `write_streaming_tts` through `gateway/streaming_tts_consumer.py`).
+- Providers without a chunked API still get per-sentence playback via the sync `text_to_speech_tool` path. All spoken text goes through `speech.synthesis.text_normalize.prepare_spoken_text`.
 - By default the dispatcher streams with the configured `tts.provider` when it has a chunked API; `tts.streaming.provider` pins a provider (`elevenlabs`, `gemini`, `openai`, `xai`) or `auto` walks `elevenlabs -> gemini -> openai -> xai` and takes the first with resolvable credentials.
 - Credentials resolve through `resolve_provider_secret()` (config > env/.env > credential pool). Streamed bodies are capped at 16 MiB per sentence.
-- Plugin providers (`ctx.register_tts_provider()`) set `streams_pcm = True` and a positive `stream_sample_rate`; adapted by `tools.tts_streaming._PluginPCMStreamer`. The speaker pipeline prefetches up to three sentences, so a plugin's `stream()` must tolerate concurrent calls.
+- Plugin providers (`ctx.register_tts_provider()`) set `streams_pcm = True` and a positive `stream_sample_rate`; adapted by `speech.synthesis.streaming._PluginPCMStreamer`. The speaker pipeline prefetches up to three sentences, so a plugin's `stream()` must tolerate concurrent calls.
 - When streaming audio completes, the whole-file auto-TTS reply is suppressed; if streaming fails before any audio was audible, the gateway falls back to the whole-file voice reply.
 
 ## Related

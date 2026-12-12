@@ -41,7 +41,7 @@ An expired prompt cannot be reopened and a timeout is not counted as a denial; s
 
 ### User-Defined Deny Rules (`approvals.deny`)
 
-`approvals.deny` is a list of fnmatch globs (`*`, `?`, `[...]`, case-insensitive) matched against the whole command text and individual executable-command candidates; matches block the command unconditionally, before `--yolo`, `/yolo`, and `approvals.mode: off`, on all terminal backends including isolated containers. Always quote patterns in YAML (a bare leading `*` is an alias). Changes take effect immediately. Deny rules are a shell-command policy, not an OS sandbox: they do not resolve variables, aliases, functions, or renamed binaries.
+`approvals.deny` is a list of fnmatch globs (`*`, `?`, `[...]`, case-insensitive) matched against the whole command text and individual executable-command candidates; matches block the command unconditionally, before `--yolo`, `/yolo`, and `approvals.mode: off`, on all terminal backends including isolated containers. Always quote patterns in YAML (a bare leading `*` is an alias). Changes take effect immediately. Deny rules are a shell-command policy, not an OS sandbox: they do not resolve variables, aliases, functions, or renamed binaries. A `config.yaml` that cannot be read or parsed keeps its rules through the last-known-good copy; when there is none and the file might declare a `deny` key, or cannot be read at all, every terminal command is blocked until the file is fixed (`hermes config check`). A file that isn't UTF-8 text (for example UTF-16 written by Windows PowerShell 5.1's `>`) counts as unreadable; a broken file that never mentions `deny` keeps working as before.
 
 ```yaml
 approvals:
@@ -65,6 +65,8 @@ Use only in fully trusted environments.
 YOLO and `approvals.mode: off` also skip the `trust: untrusted` MCP prompt (any tool on an untrusted server, including a `readOnlyHint: true` one, runs without asking). `/yolo` covers only the chat it was typed in (v1.0.0: on a messaging platform it takes a gateway admin and a chat only you are in, and is refused in a shared chat or thread); `--yolo` and `HERMES_YOLO_MODE` cover the sessions of the Hermes process they were given to; `approvals.mode: off` covers every chat and cron job of that profile. They do not skip: an MCP server's declared `spend_limit` (still asks; refused where nobody can answer, e.g. a cron job or `hermes chat -q`); questions from an MCP server (elicitation); payment-card fill prompts from the credential vault; and MCP event subscriptions.
 
 **Note:** Even with YOLO mode enabled, a hardline blocklist remains always active. Catastrophic operations (e.g., `rm -rf /`, `rm -rf --no-preserve-root /`, the bash fork bomb, `mkfs.*` on a mounted root device, `dd if=/dev/zero of=/dev/sd*`, piping untrusted URLs to `sh` at the rootfs top level) are blocked unconditionally, before the approval layer sees them, regardless of `--yolo`, `approvals.mode: off`, headless cron `approve` mode, or "allow always". The floor also fails closed on a command whose shell quoting cannot be parsed (`malformed executable payload`).
+
+Where the dangerous-command checks are active (not in the isolated container backends, where only deny rules apply), a command that may expand a variable as a prompt string (any `${name@P}`, quoted, commented or not) or that contains the text `PS4` anywhere (expanded as a prompt string for each `set -x` trace line; a name glued to an option such as `printf -vPS4` still sets it) is handled like a command too complex to scan fully; both are also looked for after `$'...'` escapes are decoded. Only a person may approve such a command, once (smart approval does not decide it), and YOLO, `approvals.mode: off` and unattended approve modes refuse it. Because quoting cannot be judged reliably here, a literal `@P}` or `PS4` in a quoted argument (a `grep` pattern, an `echo` text) gets the same prompt. The other `${name@...}` transforms (`@Q`, `@E`, `@A`, `@U` and so on) do not perform prompt expansion and are unaffected.
 
 ### Dangerous Patterns
 
@@ -101,7 +103,7 @@ The following patterns trigger the approval flow:
 | `pkill`/`killall` hermes/gateway | Self-termination prevention |
 | `gateway run` with `&`/`disown`/`nohup`/`setsid` | Starting gateway outside service manager |
 
-**Note:** When running in `docker`, `modal`, `daytona`, or `vercel_sandbox` backends (or a container plugin backend such as `singularity` or `sprites`), dangerous command checks are skipped — the container itself provides the security boundary.
+**Note:** When running in `docker`, `modal`, `daytona`, or `vercel_sandbox` backends (or a container plugin backend such as `singularity` or `sprites`), dangerous command checks are skipped — the container itself provides the security boundary. On Docker Desktop and OrbStack a networked container can still reach services on the host's loopback address; set `terminal.docker_network: false` to cut it off.
 
 #### `execute_code` scripts
 
@@ -350,6 +352,8 @@ Paths are relative to `~/.hermes/`; they are mounted at `/root/.hermes/` inside 
 
 - Passthrough only affects explicitly declared variables; default security posture is unchanged
 - Credential files are mounted read-only in Docker containers
+- A skill's credential-file declaration is checked against a deny-list: Hermes refuses its own state (`config.yaml`, `state.db` and its sidecars, `SOUL.md`, `sessions/`, `memories/`, `logs/`, `skills/`, `cron/`, also under `profiles/<name>/`) and the master credential stores, by the declared name and by the file it resolves to, and reports a refused entry as a missing credential file. Other files under `HERMES_HOME` are not refused, so install only skills you trust. The `terminal.credential_files` list is operator config and is not limited this way.
+- Hermes' own credentials (bot tokens, the Slack signing secret, dashboard sign-in credentials such as `HERMES_DASHBOARD_BASIC_AUTH_PASSWORD_HASH`, 1Password service-account, Connect and `op signin` session settings) are not inherited by commands the model runs (terminal, `execute_code`, MCP servers) or by credentialed CLIs, and are refused in `env_passthrough` too; Hermes' own 1Password lookups and a restart of a profile's own gateway keep the ones they use
 - Skills Guard scans skill content for suspicious env access before installation
 - Missing or unset variables are never registered and cannot leak
 
@@ -543,7 +547,7 @@ This keeps messaging connections separate from command execution.
 
 ## Notes
 
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/security (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/user-guide/security (pinned to v1.0.2, retrieved 2026-12-12)
 
 ### Changes in v1.0.0
 

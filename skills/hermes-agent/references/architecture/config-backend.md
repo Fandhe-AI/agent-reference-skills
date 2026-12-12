@@ -1,6 +1,6 @@
 # Config Backend Seam
 
-Where a profile's user `config.yaml` is read and written: the `ConfigBackend` seam in `hermes_cli/config_backend.py`, its file and remote backends, and the CI lints that keep callers on it.
+Where an agent's user `config.yaml` is read and written: the `ConfigBackend` seam in `hermes_cli/config_backend.py`, its file and remote backends, and the CI lints that keep callers on it.
 
 ## Signature / Usage
 
@@ -25,8 +25,8 @@ Helpers in `hermes_cli/config_backend.py`:
 | `config_version_or_none(path)` / `version_token(version)` | The version, or None when absent; a number that changes with it (TUI/session `mtime`) |
 | `probe_config_readable(path)` | Raise `OSError` while unreadable; remote raises `ConfigBackendUnavailable` while the plane cannot serve it |
 | `write_config_document(path, doc)` / `write_config_key(path, key, value)` | Writes; callers normally use `atomic_config_write` / `atomic_config_replace` |
-| `write_config_keys(path, {key: value, ...})` | Related keys that must change together (a model switch's `model.*`, TUI `/focus`); remote sends one CAS write, so a lock on any key refuses all |
-| `supports_file_tooling()` / `require_file_tooling(what)` | Gate for tools that copy, edit or back up the file (`config edit`, backup/restore, profile clone) |
+| `write_config_keys(path, {key: value, ...})` | Related keys that must change together (a model switch's `model.*`, TUI `/verbose focus`); remote sends one CAS write, so a lock on any key refuses all |
+| `supports_file_tooling()` / `require_file_tooling(what)` | Gate for tools that copy, edit or back up the file (`config edit`, backup/restore, agent clone) |
 
 ## Notes
 
@@ -36,7 +36,7 @@ Helpers in `hermes_cli/config_backend.py`:
 - With the file backend the managed scope (`/etc/hermes`) stays an overlay on the user layer; the remote backend ignores the managed `config.yaml` (and `hermes doctor` flags it) while the managed `.env` applies in both modes.
 - Lints: `scripts/check_config_yaml_writers.py` rejects a direct YAML dump of a config path; `scripts/check_config_yaml_readers.py` rejects direct `open` / `read_text` / `stat` / `exists` / YAML load of a config path. A true false positive carries `# config-reader: ok — <why>` on the line.
 - Adapted from the official docs: the Signature / Usage snippet is composed from the selector variable and the exemption comment quoted in prose (the page has no code block).
-- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/config-backend (pinned to v0.23.1)
+- Source: https://hermesagent.com/docs/developer-guide/config-backend (pinned to v1.0.2, retrieved 2026-12-12)
 
 ## Related
 

@@ -24,12 +24,12 @@ secrets:
 
 ## Notes
 
-- Configure the command in `config.yaml`, never `.env`. It runs once at startup after `.env` loads; output is parsed as a dotenv blob and goes through the standard precedence ladder.
+- Configure the command in `config.yaml`, never `.env`. It runs once at startup after `.env` loads; stdout is read with the same tokenizer as `.env` (`export` prefixes, `KEY = value`, quoted and multi-line values and `#` comments read as there; `${VAR}` is not expanded; an unquoted value is cut at ` #`, so quote a value that contains one; quoted values decode backslash escapes) and goes through the standard precedence ladder.
 - Output capped at 1 MiB; process group killed on timeout. Helper stderr is discarded on purpose; failures log only exit code / signal / errno, never the command string. Whitespace-only values count as no value.
 - POSIX-only (needs `/bin/sh`); on Windows the source reports unconfigured and startup continues.
 - Startup is never blocked. Errors: `secrets.command.command is empty`, `helper command failed` (run the helper manually to see stderr), `helper output was not a KEY=VALUE map`.
 - For complex CLI wrapping, prefer a secret-source plugin (caching, provenance labels, typed config).
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/secrets/command (pinned to v0.23.1)
+- Source: https://hermesagent.com/docs/user-guide/secrets/command (pinned to v1.0.2, retrieved 2026-12-12)
 
 ## Related
 

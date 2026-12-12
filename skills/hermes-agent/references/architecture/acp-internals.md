@@ -50,7 +50,7 @@ Key files: `acp_adapter/entry.py`, `server.py`, `session.py`, `events.py`, `perm
 
 ## Notes
 
-- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/acp-internals (pinned to v0.23.1)
+- Source: https://hermesagent.com/docs/developer-guide/acp-internals (pinned to v1.0.2, retrieved 2026-12-12)
 - Gateway terminal projection (`acp_adapter/gateway_server.py`): waits for completion of the exact submitted admission. A cancelled admission returns `stopReason: cancelled`; a failed admission raises an ACP request error rather than reporting `end_turn`; ordinary completion returns `end_turn`. Cancellation while waiting for the model suppresses the local `Operation interrupted: waiting for model response` status message (actual partial assistant text stays visible). Terminal outcomes come from the gateway's structured execution result, not assistant prose or a session-wide cancellation flag.
 - Stdout is reserved for ACP JSON-RPC; logs go to stderr.
 - `thinking_callback` is `None` in the ACP bridge; reasoning is forwarded through `step_callback`. Every ACP tool call reaches a terminal status; calls still open at turn end are marked `failed`.
@@ -60,7 +60,7 @@ Key files: `acp_adapter/entry.py`, `server.py`, `session.py`, `events.py`, `perm
 - The editor cwd is bound to the ACP session ID through task-scoped terminal/file overrides.
 - Tool IDs are tracked FIFO per tool name so parallel/repeated same-name calls complete correctly.
 - The approval callback is installed on the terminal tool during a prompt and restored afterward.
-- Limitations: sessions persist to the shared `~/.hermes/state.db` and appear in `session_search`; non-text prompt blocks are ignored; editor UX varies by client. Related: `toolsets.py` (`hermes-acp`), `hermes_cli/main.py` (`hermes acp`), `pyproject.toml` (`[acp]` extra, `hermes-acp` script).
+- Limitations: sessions persist to the shared `~/.hermes/state.db` (through `persistence_assembly.open_persistence`) and appear in `session_search`; non-text prompt blocks are ignored; editor UX varies by client. Related: `tools/toolsets.py` (`hermes-acp`), `hermes_cli/main.py` (`hermes acp`), `pyproject.toml` (`[acp]` extra, `hermes-acp` script).
 
 ## Related
 
