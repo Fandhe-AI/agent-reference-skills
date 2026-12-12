@@ -47,6 +47,7 @@ Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/quo
 
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/tracking-cost-managing.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/tracking-cost-managing.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html (retrieved 2026-12-11): the source page has no code, so the `UpdateProvisionedLimit` request body is borrowed; the "Manage request rates" tip of this page names `UpdateProvisionedLimit` for raising or lowering a provisioned limit.
+- Distinction: this page describes Amazon Cognito user pools as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
 - Mechanical change: list markers `+` are written as `-`; the wording is unchanged.
 
 ## Related

@@ -353,7 +353,7 @@ For more information, see [Scopes, M2M, and APIs with resource servers](https://
 Requests to an Amazon API Gateway API that uses a Amazon Cognito user pool authorizer return `401 Unauthorized`.
 
 **Cause**  
-- You sent an ID token when the method has no OAuth scopes configured, or an access token when scopes are configured.
+- You sent an access token when the method has no OAuth scopes configured, or an ID token when scopes are configured.
 - The token is expired.
 - The token came from a user pool that doesn't match the authorizer.
 - The token's format or header doesn't match the authorizer's identity source.
@@ -650,7 +650,7 @@ The Assertion Consumer Service (ACS) URL registered with your IdP is incorrectly
 
 **Solution**  
 - In the management console for your IdP, update the application with the correct ACS URL format, ensuring it uses the `HTTP POST` binding.
-- **Default domain format:** `https://cognito-idp.{{Region}}.amazonaws.com/{{user-pool-id}}/saml2/idpresponse`
+- **Default domain format:** `https://{{prefix}}.auth.{{Region}}.amazoncognito.com/saml2/idpresponse`
 - **Custom domain format:** `https://{{auth.example.com}}/saml2/idpresponse`
 
 ##### `Invalid relayState from identity provider`
@@ -808,6 +808,8 @@ For additional troubleshooting guidance, you can also explore the following exte
 
 ## Notes
 
+- Corrected from the official docs: the source says "You sent an ID token when the method has no OAuth scopes configured, or an access token when scopes are configured."; https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-accessing-resources-api-gateway-and-lambda.html (retrieved 2026-12-11) states that "The OAuth 2.0 scopes in access tokens can authorize a method and path" and that "ID tokens can serve as generic authentication to an API", so the pairs are reversed here (an access token with scopes, an ID token without).
+- Corrected from the official docs: the source says the default-domain ACS URL is `https://cognito-idp.{{Region}}.amazonaws.com/{{user-pool-id}}/saml2/idpresponse`; the SAML IdP page of this skill (`references/authentication/cognito-user-pools-saml-idp.md`) gives the ACS URL as `https://{{Your user pool domain}}/saml2/idpresponse`, which for a prefix domain is `https://<prefix>.auth.<region>.amazoncognito.com/saml2/idpresponse`, so the default-domain format is corrected to the user pool domain.
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/troubleshooting.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/troubleshooting.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - Deprecated: https://docs.aws.amazon.com/cognito/latest/developerguide/troubleshooting.html (retrieved 2026-12-11) states "The legacy setting instead returns `UserNotFoundException` with `User does not exist.`"
 - Deprecated: https://docs.aws.amazon.com/cognito/latest/developerguide/troubleshooting.html (retrieved 2026-12-11) states "Amazon Cognito sends SMS messages through AWS End User Messaging SMS, which needs permission for `sms-voice:SendTextMessage`, or through the legacy Amazon SNS path, which needs permission for `sns:Publish`."
