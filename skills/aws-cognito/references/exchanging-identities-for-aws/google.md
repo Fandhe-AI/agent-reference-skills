@@ -106,7 +106,7 @@ const { accessKeyId, secretAccessKey, sessionToken } = credentials;
 - Mechanical change: heading levels are shifted under the template sections; callouts are written as GitHub alerts; the wording is unchanged.
 - Dropped languages: Android, iOS - Objective-C, iOS - Swift (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/getting-credentials.html (retrieved 2026-12-11): it passes a Google token under the `accounts.google.com` key of `logins`.
-- Omitted: the sentence "Successful authentication results in a response object that contains an `id_token` that Amazon Cognito uses to authenticate the user and generate a unique identifier:" and its example reading `authResult['status']['signed_in']`; https://developers.google.com/identity/gsi/web/reference/js-reference (retrieved 2026-12-12) states "When your callback function is invoked, a CredentialResponse object is passed as the parameter."
+- Omitted: the sentence "Successful authentication results in a response object that contains an `id_token` ..." and its legacy Google Sign-In example (https://developers.google.com/identity/gsi/web/reference/js-reference (retrieved 2026-12-12): "When your callback function is invoked, a CredentialResponse object is passed as the parameter.").
 - Distinction: this page describes Amazon Cognito identity pools, which exchange user identities for temporary AWS credentials. For IAM roles and policies and AWS STS see the `aws-iam` skill.
 
 ## Related

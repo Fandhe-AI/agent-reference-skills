@@ -19,13 +19,35 @@ After you configure your Amazon Cognito credentials provider and retrieve AWS cr
 - [Creating a service client](https://docs.aws.amazon.com/sdk-for-rust/latest/dg/client.html) in the AWS SDK for Rust Developer Guide
 - [Using clients](https://docs.aws.amazon.com/sdk-for-swift/latest/developer-guide/using-client-services.html) in the AWS SDK for Swift Developer Guide
 
-The following snippet initializes an Amazon DynamoDB client:
-
-### JavaScript
+Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/getting-credentials.html
 
 ```javascript
-// Create a service client with the provider
-var dynamodb = new AWS.DynamoDB({region: 'us-west-2'});
+import { S3Client } from "@aws-sdk/client-s3";
+import { fromCognitoIdentityPool } from "@aws-sdk/credential-providers";
+
+// Set the region where your identity pool exists (for example, us-east-1 or eu-west-1)
+const region = "REGION";
+
+// Attach the credentials provider to your service client
+const client = new S3Client({
+  region,
+  credentials: fromCognitoIdentityPool({
+    identityPoolId: "IDENTITY_POOL_ID",
+    logins: { // optional tokens, used for authenticated login
+      "graph.facebook.com": "FBTOKEN",
+      "www.amazon.com": "AMAZONTOKEN",
+      "accounts.google.com": "GOOGLETOKEN",
+      "appleid.apple.com": "APPLETOKEN"
+    },
+    clientConfig: { region },
+  }),
+});
+
+// Credentials are resolved lazily when the client first makes a request.
+// To inspect them directly, call the provider and await the result
+// (from inside an async function):
+const credentials = await client.config.credentials();
+const { accessKeyId, secretAccessKey, sessionToken } = credentials;
 ```
 
  The credentials provider communicates with Amazon Cognito, retrieving both the unique identifier for authenticated and unauthenticated users as well as temporary, limited-privilege AWS credentials for the AWS Mobile SDK. The retrieved credentials are valid for one hour, and the provider refreshes them when they expire.
@@ -35,7 +57,8 @@ var dynamodb = new AWS.DynamoDB({region: 'us-west-2'});
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/accessing-aws-services.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/accessing-aws-services.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-`; the wording is unchanged.
 - Dropped languages: Android, Unity, iOS - Objective-C, iOS - Swift (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
-- Deprecated: the JavaScript example uses SDK v2 (`new AWS.DynamoDB`); https://docs.aws.amazon.com/sdk-for-javascript/v2/developer-guide/welcome.html (retrieved 2026-12-12) states "The AWS SDK for JavaScript v2 has reached end-of-support."
+- Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/getting-credentials.html (retrieved 2026-12-11): a service client with the identity pool credentials provider.
+- Omitted: the SDK for JavaScript v2 example `new AWS.DynamoDB(...)` and its introduction (https://docs.aws.amazon.com/sdk-for-javascript/v2/developer-guide/welcome.html (retrieved 2026-12-12): "The AWS SDK for JavaScript v2 has reached end-of-support.").
 - Distinction: this page describes Amazon Cognito identity pools, which exchange user identities for temporary AWS credentials. For IAM roles and policies and AWS STS see the `aws-iam` skill.
 
 ## Related

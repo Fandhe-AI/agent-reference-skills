@@ -941,8 +941,6 @@ This section shows how you can use a SAML identity provider to sign in a user an
 
 1. Complete sign-in with your enterprise credentials.
 
-1. The user pool redirects back to your application redirect URI with a SAML assertion.
-
 1. The application exchanges the SAML response with your identity pool for temporary AWS credentials
 
 1. The app displays the **Results** panel in web interface
@@ -1159,7 +1157,7 @@ This section shows how you can use an OIDC identity provider to sign in a user a
 - Adapted (not in the official docs): `cd python/...` is written `cd aws-doc-sdk-examples/python/...`; basis: https://docs.aws.amazon.com/cognito/latest/developerguide/getting-started-identity-pools-application.html (retrieved 2026-12-11) states "Clone the `aws-doc-sdk-examples` repository", and the folder it links is inside that repository.
 - Adapted (not in the official docs): two `AssumeRoleWithWebIdentity` requests add `RoleSessionName` as in the user pool basic flow request; basis: https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithWebIdentity.html (retrieved 2026-12-12) states "AWS STS returns ValidationError when the request omits the RoleSessionName parameter and the token carries no role_session_name claim, or when the two disagree."
 - Corrected from the official docs: the source says "cognito-identity-amazonzaws.com"; https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.html (retrieved 2026-12-11) shows the trust policy principal `"Federated": "cognito-identity.amazonaws.com"`.
-- Omitted: the step "The application exchanges the authorization code with your user pool for JSON web tokens." in the SAML and OIDC enhanced flows (the same page shows the SAML response and the OIDC provider tokens going to `GetId` directly).
+- Omitted: the steps "The user pool redirects back ... with a SAML assertion." and "The application exchanges the authorization code with your user pool for JSON web tokens." (SAML, OIDC enhanced flows); the same page passes the SAML response and the OIDC provider token to `GetId`.
 - Distinction: this page describes Amazon Cognito identity pools, which exchange user identities for temporary AWS credentials. For IAM roles and policies and AWS STS see the `aws-iam` skill.
 
 ## Related

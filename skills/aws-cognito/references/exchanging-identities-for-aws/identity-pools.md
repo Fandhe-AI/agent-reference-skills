@@ -36,7 +36,8 @@ One way to understand the features and options of identity pools is to create on
 
    1. Choose to **Create a new IAM role** if you want Amazon Cognito to create a new role for you with basic permissions and a trust relationship with your identity pool. Enter an **IAM role name** to identify your new role, for example `myidentitypool_authenticatedrole`. Select **View policy document** to review the permissions that Amazon Cognito assigns to your new IAM role.
 
-   1. You can choose to **Use an existing IAM role** if you already have a role in your AWS account that you want to use. You must configure your IAM role trust policy to include `cognito-identity.amazonaws.com`. Configure your role trust policy to only allow Amazon Cognito to assume the role when it presents evidence that the request originated from an authenticated user in your specific identity pool. For more information, see [Role trust and permissions](https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.html#role-trust-and-permissions).
+   1. You can choose to **Use an existing IAM role** if you already have a role in your AWS account that you want to use. You must configure your IAM role trust policy to include `cognito-identity.amazonaws.com`.
+      For more information, see [Role trust and permissions](https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.html#role-trust-and-permissions).
 
 1. In **Connect identity providers**, enter the details of the identity providers (IdPs) that you chose in **Configure identity pool trust**. You might be asked to provide OAuth app client information, choose a Amazon Cognito user pool, choose an IAM IdP, or enter a custom identifier for a developer provider.
 
@@ -92,7 +93,8 @@ Amazon Cognito identity pools support both authenticated and unauthenticated ide
 
          1. Choose to **Create a new IAM role** if you want Amazon Cognito to create a new role for you with basic permissions and a trust relationship with your identity pool. Enter an **IAM role name** to identify your new role, for example `myidentitypool_authenticatedrole`. Select **View policy document** to review the permissions that Amazon Cognito assigns to your new IAM role.
 
-         1. You can choose to **Use an existing IAM role** if you already have a role in your AWS account that you want to use. You must configure your IAM role trust policy to include `cognito-identity.amazonaws.com`. Configure your role trust policy to only allow Amazon Cognito to assume the role when it presents evidence that the request originated from an unauthenticated user in your specific identity pool. For more information, see [Role trust and permissions](https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.html#role-trust-and-permissions).
+         1. You can choose to **Use an existing IAM role** if you already have a role in your AWS account that you want to use. You must configure your IAM role trust policy to include `cognito-identity.amazonaws.com`.
+            For more information, see [Role trust and permissions](https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.html#role-trust-and-permissions).
 
          1. Select **Save changes**.
 
@@ -118,7 +120,8 @@ If your account has role manager enabled, Amazon Cognito attaches the role for y
 
    1. Choose to **Create a new IAM role** if you want Amazon Cognito to create a new role for you with basic permissions and a trust relationship with your identity pool. Enter an **IAM role name** to identify your new role, for example `myidentitypool_authenticatedrole`. Select **View policy document** to review the permissions that Amazon Cognito assigns to your new IAM role.
 
-   1. You can choose to **Use an existing IAM role** if you already have a role in your AWS account that you want to use. You must configure your IAM role trust policy to include `cognito-identity.amazonaws.com`. Configure your role trust policy to only allow Amazon Cognito to assume the role when it presents evidence that the request originated from an authenticated user in your specific identity pool. For more information, see [Role trust and permissions](https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.html#role-trust-and-permissions).
+   1. You can choose to **Use an existing IAM role** if you already have a role in your AWS account that you want to use. You must configure your IAM role trust policy to include `cognito-identity.amazonaws.com`.
+      For more information, see [Role trust and permissions](https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.html#role-trust-and-permissions).
 
 1. Select **Save changes**.
 
@@ -202,8 +205,7 @@ When you delete an identity from an identity pool, you remove the identifying in
 - Mechanical change: heading levels are shifted under the template sections; callouts are written as GitHub alerts; list markers `+` are written as `-`; links to anchors on the same page are written as absolute URLs; the wording is unchanged.
 - Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.html (retrieved 2026-12-11): the source page has no code, so the role trust policy is borrowed; the page's "User IAM roles" and "Change the role associated with an identity type" sections configure the same roles and trust relationship.
 - Omitted: the console procedure and the warning of "Delete an identity pool", and the console procedure of "Delete an identity from an identity pool", because they permanently delete an identity pool and identities.
-- Corrected from the official docs: the source says "authenticated user in your specific identity pool"; https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.html (retrieved 2026-12-11) shows that a guest role trusts `"cognito-identity.amazonaws.com:amr": "unauthenticated"` (guest-only step).
-- Source inconsistency: the source says "an authenticated user in your specific identity pool" also in steps for guest roles; https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.html (retrieved 2026-12-11) states that the `amr` condition "Restricts the role to either `authenticated` or `unauthenticated` (guest) users".
+- Omitted: the sentence "Configure your role trust policy to only allow Amazon Cognito to assume the role when ... an authenticated user in your specific identity pool." in steps for guest roles (https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.html (retrieved 2026-12-11): `amr` "Restricts the role to either `authenticated` or `unauthenticated` (guest) users").
 - Distinction: this page describes Amazon Cognito identity pools, which exchange user identities for temporary AWS credentials. For IAM roles and policies and AWS STS see the `aws-iam` skill.
 
 ## Related

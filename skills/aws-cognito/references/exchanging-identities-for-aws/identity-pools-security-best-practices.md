@@ -22,7 +22,8 @@ For more information about general IAM best practices, see [IAM best practices](
 
 #### Use trust policy conditions in IAM roles
 
-IAM requires that roles for identity pools have at least one trust policy condition. This condition can, for example, set the role’s scope to authenticated users only. AWS STS also requires that cross-account basic authentication requests have two specific conditions: `cognito-identity.amazonaws.com:aud` and `cognito-identity.amazonaws.com:amr`. As a best practice, apply both of these conditions in all IAM roles that trust the identity pools service principal `cognito-identity.amazonaws.com`.
+IAM requires that roles for identity pools have at least one trust policy condition.
+As a best practice, apply both of these conditions in all IAM roles that trust the identity pools service principal `cognito-identity.amazonaws.com`.
 - `cognito-identity.amazonaws.com:aud`: The *aud* claim in the identity pool token must match a trusted identity pool ID.
 - `cognito-identity.amazonaws.com:amr`: The *amr* claim in the identity pool token must be either *authenticated* or *unauthenticated*. With this condition, you can reserve access to a role only to unauthenticated guests, or only to authenticated users. You can further refine the value of this condition to restrict the role to users from a specific provider, for example `graph.facebook.com`.
 
@@ -128,6 +129,7 @@ For more information, see [SAML federation trust scope in identity pools](https:
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/identity-pools-security-best-practices.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/identity-pools-security-best-practices.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; list markers `+` are written as `-`; links to anchors on the same page are written as absolute URLs; the wording is unchanged.
+- Omitted: the sentences "This condition can, for example, ..." and "AWS STS also requires that cross-account ... `amr`." (https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.html (retrieved 2026-12-11): "you can't save a role trust policy that fails to limit supported identity pools with an `aud` condition"; cross-account, STS "checks to see if the role trust policy has an `aud` condition").
 - Distinction: this page describes Amazon Cognito identity pools, which exchange user identities for temporary AWS credentials. For IAM roles and policies and AWS STS see the `aws-iam` skill.
 
 ## Related

@@ -21,7 +21,6 @@ Identity pools accept the following artifacts from providers:
 | Amazon Cognito user pool | ID token |
 | OpenID Connect (OIDC) | ID token |
 | SAML 2.0 | SAML assertion |
-| Social provider | Access token |
 
 ### The enhanced (simplified) authentication flow
 
@@ -49,7 +48,7 @@ Enhanced authentication manages the logic of IAM role selection and credentials 
 
 When you implement the basic authentication flow, your application selects the IAM role that you want users to assume.
 
-1. Your application presents a proof of authentication–a JSON web token or a SAML assertion–from an authorized Amazon Cognito user pool or third-party identity provider in a [GetID](https://docs.aws.amazon.com/cognitoidentity/latest/APIReference/API_GetId.html) request.
+1. Your application presents a proof of authentication–a JSON web token–from an authorized Amazon Cognito user pool or third-party identity provider in a [GetID](https://docs.aws.amazon.com/cognitoidentity/latest/APIReference/API_GetId.html) request.
 
 1. Your identity pool returns an identity ID.
 
@@ -65,7 +64,8 @@ When you implement the basic authentication flow, your application selects the I
 
 The basic workflow gives you more granular control over the credentials that you distribute to your users. The `GetCredentialsForIdentity` request of the enhanced authflow requests a role based on the contents of an access token. The `AssumeRoleWithWebIdentity` request in the classic workflow grants your app a greater ability to request credentials for any AWS Identity and Access Management role that you have configured with a sufficient trust policy. You can also request a custom role session duration.
 
-You can sign in with the Basic authflow in user pools that don't have role mappings. This type of identity pool doesn't have a default authenticated or unauthenticated role, and doesn't have role-based or attribute-based access control configured. When you attempt `GetOpenIdToken` in an identity pool with role mappings, you receive the following error.
+You can sign in with the Basic authflow in user pools that don't have role mappings.
+When you attempt `GetOpenIdToken` in an identity pool with role mappings, you receive the following error.
 
 ```
 Basic (classic) flow is not supported with RoleMappings, please use enhanced flow.
@@ -178,7 +178,8 @@ You can also extrapolate the *jwks\_uri* from the issuer or `iss` that you recei
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; callouts are written as GitHub alerts; list markers `+` are written as `-`; the wording is unchanged.
 - Omitted: the figures (images) of the source page are not reproduced; the sentences that refer to them are kept.
-- Source inconsistency: the source says "This type of identity pool doesn't have a default authenticated or unauthenticated role"; https://docs.aws.amazon.com/cognito/latest/developerguide/identity-pools.html (retrieved 2026-12-11) states that "With the basic flow active, you can bypass the role selections you made for your IdPs", and https://docs.aws.amazon.com/cognito/latest/developerguide/getting-started-identity-pools-application.html sets default roles and basic flow on one pool.
+- Corrected from the official docs: the source says "a JSON web token or a SAML assertion"; https://docs.aws.amazon.com/cognito/latest/developerguide/saml-identity-provider.html (retrieved 2026-12-11) shows "Amazon Cognito only supports the enhanced flow with the SAML-based IdP." (basic flow).
+- Omitted: the row "Social provider \| Access token" (https://docs.aws.amazon.com/cognitoidentity/latest/APIReference/API_GetOpenIdToken.html (retrieved 2026-12-12): "For accounts.google.com, ... always include the id_token.") and the sentence "This type of identity pool doesn't have a default ... role, ..." (https://docs.aws.amazon.com/cognito/latest/developerguide/identity-pools.html (retrieved 2026-12-11): "With the basic flow active, you can bypass the role selections you made for your IdPs").
 - Distinction: this page describes Amazon Cognito identity pools, which exchange user identities for temporary AWS credentials. For IAM roles and policies and AWS STS see the `aws-iam` skill.
 
 ## Related

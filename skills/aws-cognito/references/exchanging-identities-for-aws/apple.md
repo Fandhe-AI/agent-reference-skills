@@ -130,7 +130,6 @@ For more information, see [get-credentials-for-identity](https://docs.aws.amazon
 
 ### Use Sign in with Apple: JavaScript
 
-Apple doesn’t provide an SDK that supports Sign in with Apple for JavaScript. You can use the web flow in a web view instead.
 - To configure Sign in with Apple in your application, follow [Configuring Your Web page for Sign in with Apple](https://developer.apple.com/documentation/signinwithapple/configuring-your-webpage-for-sign-in-with-apple) in the Apple documentation.
 - To add a **Sign in with Apple** button to your JavaScript user interface, follow [Displaying Sign in with Apple buttons on the web](https://developer.apple.com/documentation/signinwithapple/displaying-sign-in-with-apple-buttons-on-the-web) in the Apple documentation.
 - To securely authenticate users with Sign in with Apple, follow [Authenticating Users with Sign in with Apple](https://developer.apple.com/documentation/signinwithapple/authenticating-users-with-sign-in-with-apple) in the Apple documentation.
@@ -167,6 +166,7 @@ function signinCallback(authResult) {
 - Dropped languages: Android, iOS - Objective-C, iOS - Swift (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Omitted: the `aws cognito-identity create-identity-pool` example of the CLI examples section (with its introduction and "For more information" line), because the command omits the required `AllowUnauthenticatedIdentities` setting (`--allow-unauthenticated-identities` / `--no-allow-unauthenticated-identities`) of the `CreateIdentityPool` API (https://github.com/aws/api-models-aws, commit 5f67801665323ce243c208079783ed895324e99a), so it does not run as written.
 - Adapted (not in the official docs): the source says "\+ **icon"; it is written `**\+** icon` because markdownlint MD037 rejects spaces inside emphasis markers.
+- Omitted: "Apple doesn’t provide an SDK that supports Sign in with Apple for JavaScript. You can use the web flow in a web view instead." (https://developer.apple.com/documentation/signinwithapplejs (retrieved 2026-12-12) documents "Sign in with Apple JS").
 - Distinction: this page describes Amazon Cognito identity pools, which exchange user identities for temporary AWS credentials. For IAM roles and policies and AWS STS see the `aws-iam` skill.
 
 ## Related
