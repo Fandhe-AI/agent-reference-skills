@@ -167,8 +167,6 @@ AWS Management Console searches are always prefix ("starts with") searches.
 -  `PaginationToken`: A token to get more results from a previous search. Amazon Cognito expires the pagination token after one hour.
 -  `UserPoolId`: The user pool ID for the user pool on which the search should be performed.
 
-Search results are sorted by the attribute named by the `AttributeName` string, in ascending order.
-
 ### Examples of using the `ListUsers` API
 
 The following example returns all users and includes all attributes.
@@ -233,6 +231,7 @@ If the previous example returns a pagination token, the following example return
 - Distinction: this page describes user accounts in an Amazon Cognito user pool as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
 - Corrected from the official docs: the source says "parameter or request `AttributesToGet` with a value of the literal string `null`"; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_ListUsers.html (retrieved 2026-12-12) states that without the `AttributesToGet` parameter Amazon Cognito returns all attributes.
 - Omitted: the sentence "All searches are case-insensitive.", because the same page marks username and status as case-sensitive.
+- Omitted: the sentence "Search results are sorted by the attribute named by the `AttributeName` string, in ascending order.", because the ListUsers API reference (https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_ListUsers.html, retrieved 2026-12-12) states for `Users` that "The sort order of users isn't guaranteed to follow a single pattern".
 
 ## Related
 
