@@ -4,6 +4,8 @@ Hermes Agent persists session metadata, full message history and model configura
 
 ## Signature / Usage
 
+Adapted (not in the official docs): the official first block calls `store.close()` before the later snippets use `store`; it is moved to the end of the last snippet so the blocks run in order. The three `open_persistence(...)` lines are alternative ways to open a store (pick one), as on the official page.
+
 ```python
 from pathlib import Path
 from persistence_assembly import open_persistence, open_persistence_reader, profile_scope
@@ -11,14 +13,11 @@ from persistence_assembly import open_persistence, open_persistence_reader, prof
 store = open_persistence(profile_scope())          # Default: get_hermes_home() / "state.db"
 store = open_persistence(profile_scope("coder"))   # A named profile's store
 store = open_persistence(profile_scope(home=Path("~/.hermes/cache/scratch/test-home").expanduser()))  # <home>/state.db
-store.close()                                      # Each handle releases its reference once
 
 # Read-only access never creates, migrates or repairs a store
 with open_persistence_reader("coder") as reader:
     count = reader.sessions.count_sessions()
 ```
-
-The snippets below run against a handle that is still open: call `store.close()` only after the last operation (the official page lists `close()` in the first block to show how a handle is released).
 
 ```python
 from persistence.conversation.sessions import NewSession
@@ -52,6 +51,8 @@ msg_id = store.messages.append("sess_abc123", NewMessage(
 ))
 ```
 
+Adapted (not in the official docs): `store.close()` added after the last operation (moved from the first block).
+
 ```python
 # Stored rows with all metadata (TranscriptRow records; as_wire_row() gives the dict)
 rows = store.messages.read_transcript("sess_abc123")
@@ -59,6 +60,8 @@ rows = store.messages.read_transcript("sess_abc123")
 # OpenAI conversation format (for API replay)
 conversation = [m.as_openai_message() for m in store.messages.read_conversation("sess_abc123")]
 # Returns: [{"role": "user", "content": "..."}, {"role": "assistant", ...}]
+
+store.close()                                      # Each handle releases its reference once
 ```
 
 Other operations: `store.sessions.set_title` (`TitleConflict` on a duplicate), `store.sessions.resolve_by_title`, `store.sessions.next_title_in_lineage` (returns e.g. `"Fix Docker Build #2"`), `store.search.search_messages`, `store.maintenance.export_session` / `export_all`, `store.maintenance.prune_sessions(older_than_days=..., source=..., media_root=...)` (returns `PruneResult(count, deleted_ids)`), `store.messages.replace_transcript(session_id, [], ReplaceMode.DESTRUCTIVE)` (clear messages), `store.sessions.delete(session_id, media_root=...)`. Code on an asyncio loop uses `store.aio`. `TranscriptRead` and `ConversationRequest` choose the view (active, display or all rows), the page, and whether to read the compression lineage root to tip.
@@ -110,6 +113,7 @@ _CHECKPOINT_EVERY_N_WRITES = 50
 
 ## Notes
 
+- Adapted: `store.close()` ("Each handle releases its reference once") appears in the official first block; here it runs after the last snippet, because the session and message examples use the same `store`.
 - Source: https://hermesagent.com/docs/developer-guide/session-storage (pinned to v1.0.2, retrieved 2026-12-12)
 - The agent's gateway is the only writer of canonical sessions: `hermes chat`, the TUI, Desktop (local), the API server, ACP, cron, Bot Chat and Kanban workers are clients that admit input to its session authority over `/api/ws`; out-of-process managed workers write through that owner (`RuntimeSessionStore` RPC) and never open `state.db` for transcript writes. Several processes still open the file: the gateway, read-only browsers (dashboard, `hermes sessions list`), maintenance commands, and writers of non-session tables.
 - `session_admissions`, `worker_executions` and `worker_receipts` reference `sessions` with `ON DELETE RESTRICT`: deleting or pruning a session retires its terminal ledger rows in the same transaction and refuses while work is live or `unknown`. An input that was `started` when its owner died becomes `unknown` at the next owner start and is never replayed; its later inputs wait until it is resolved (`prompt.resolve_unknown`).
