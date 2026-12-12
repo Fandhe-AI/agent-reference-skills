@@ -1,7 +1,7 @@
 ---
 name: aws-networking
 description: >
-  AWS (Amazon Web Services) の ARC Region switch (arc-region-switch: CreatePlan・StartPlanExecution・ApprovePlanExecutionStep)・ARC zonal shift / zonal autoshift (arc-zonal-shift: StartZonalShift・UpdateZonalAutoshiftConfiguration・StartPracticeRun)・CloudFront KeyValueStore (cloudfront-keyvaluestore: GetKey・PutKey・UpdateKeys) の API operation・データ型。他のネットワーク系モデル・IAM アクション・ガイドは今後追加。
+  AWS (Amazon Web Services) の ARC Region switch (arc-region-switch: CreatePlan・StartPlanExecution・ApprovePlanExecutionStep)・ARC zonal shift / zonal autoshift (arc-zonal-shift: StartZonalShift・UpdateZonalAutoshiftConfiguration・StartPracticeRun)・CloudFront KeyValueStore (cloudfront-keyvaluestore: GetKey・PutKey・UpdateKeys) の API operation・データ型。
 user-invocable: false
 ---
 
@@ -10,7 +10,7 @@ user-invocable: false
 AWS (Amazon Web Services) のネットワーク系スキル。**現時点で収録しているのは 3 モデル（`arc-region-switch`・`arc-zonal-shift`・`cloudfront-keyvaluestore`）のみ**。
 
 - 収録済み: 3 モデルの全 API operation（`operations-1.md`）とデータ型・エラー型（`shapes-1.md`、Smithy モデル由来）。各 operation に HTTP の要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある
-- 未収録（今後追加）: 上記以外のネットワーク系モデル、IAM アクション（`references/iam-actions/`）、手書きガイド
+- 未収録: 上記以外のネットワーク系モデル、IAM アクション（`references/iam-actions/`）、手書きガイド
 
 参照本文は英語（Smithy モデルからの生成物）。
 
@@ -54,6 +54,7 @@ skills/aws-networking/
 ## 他スキルとの使い分け
 
 - IAM / IAM Identity Center / STS は `aws-iam`
+- VPC・EC2 のネットワーク API は `aws-ec2-compute`
 - AWS サービス名から担当スキルの逆引きは `aws-services-index`
 - Google Cloud のネットワークは `gcp-networking`、ロードバランサー・CDN は `gcp-load-balancing`
 
