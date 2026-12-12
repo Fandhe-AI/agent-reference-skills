@@ -73,7 +73,7 @@ delegation:
 
 ## Notes
 
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/delegation (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/user-guide/features/delegation (pinned to v1.0.2, retrieved 2026-12-12)
 - Subagents know nothing: pass everything needed in `goal` / `context`. `context` and `goal` arrive as the subagent's first user message, context first, kept verbatim through context compression; its system prompt carries nothing task-specific, so subagents of one parent share an identical prompt prefix and can read each other's prompt cache. If the parent has a workspace, the child's system prompt embeds project context files (`.hermes.md` > AGENTS.md chain > CLAUDE.md > `.cursorrules`; SOUL.md excluded), each capped at `context_file_max_chars` or 20,000 characters when unset.
 - `output_schema`: child gets one bounded correction turn on validation failure; result gains `schema_valid` and, on failure, `schema_errors` / `schema_note` while keeping `status: completed` with the raw text in `summary`.
 - Blocked for leaf subagents: `delegate_task`, `clarify`, `memory`, `send_message`, `cronjob_manage` (named `cronjob` in v0.23.1). A child above the leaf depth keeps `delegate_task` when `max_spawn_depth` is 2 or more. Both roles keep `execute_code`.

@@ -163,5 +163,5 @@ v1.0.0 の変更: `hermes gateway tickets (--probe | --serve) [--json]` が追�
 
 v0.23 で追加・変更されたコマンド: `hermes gateway ensure` / `attach`、`stop` / `restart` の `-y` / `--yes` と `restart --detach`（いずれも `reference/cli-commands` の `hermes gateway` 節）。TUI と古典 CLI は同じ attach 経路でプロファイルの共有 gateway に接続する。
 
-- Source: https://hermes-agent.nousresearch.com/docs/reference/cli-commands (pinned to v1.0.0, retrieved 2026-12-09)
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/tui (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/reference/cli-commands (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/user-guide/tui (pinned to v1.0.2, retrieved 2026-12-12)

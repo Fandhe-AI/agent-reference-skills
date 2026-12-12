@@ -57,7 +57,7 @@ Or a systemd timer (`hermes-teams-pipeline-maintain.service` oneshot running `/u
 - `run` re-fetches the meeting artifacts and re-summarizes the stored job into the job store, with an empty pipeline config and no sinks: it does not deliver the summary anywhere. It has no automated test and has not been run against a real tenant.
 - Go-live checklist: Graph credentials, `msgraph_webhook` reachable, client state set, transcript subscription (recording subscription if STT fallback), `ffmpeg`, Teams delivery target verified, Notion / Linear sinks only if needed, `validate` OK, `token-health --force-refresh` OK, renewal scheduled, end-to-end job stored, summary delivered.
 - The source also includes blank operator and change-review worksheets (notification URL, tenant ID, client ID, client state, subscriptions, delivery mode, chat/team/channel, Notion database ID, Linear team ID, store path override, owner).
-- Source: https://hermes-agent.nousresearch.com/docs/guides/operate-teams-meeting-pipeline (v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/guides/operate-teams-meeting-pipeline (v1.0.2, retrieved 2026-12-12)
 
 ## Related
 

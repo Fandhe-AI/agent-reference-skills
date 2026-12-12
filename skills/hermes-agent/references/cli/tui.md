@@ -110,7 +110,7 @@ Per-section defaults: `thinking` expanded, `tools` expanded, `subagents` follows
 - Typing while the agent is busy (`display.busy_input_mode: queue`, the TUI default) submits the message to the gateway immediately; the gateway's durable session queue orders it behind the running turn, survives a gateway crash or restart, and shows as `[queued] …` in the `queued (N)` panel of every client attached to the session (Desktop included).
 - Approval prompts offer "No, and tell Hermes what to do instead" after Deny: the typed instruction is steered into the running turn and the command is denied; if the turn already ended it is queued as the next prompt.
 - A standing `/goal` row shows e.g. `⊙ goal · 3/20 turns · 2 subgoals · …` and repaints as soon as anything changes the goal.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/tui (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/user-guide/tui (pinned to v1.0.2, retrieved 2026-12-12)
 
 ### Migration (v0.22 -> v0.23)
 

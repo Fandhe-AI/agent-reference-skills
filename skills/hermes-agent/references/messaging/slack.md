@@ -63,7 +63,7 @@ Setup: create the app (from the generated manifest, or from scratch), add bot to
 - For Codex-backed peer-agent channels prefer `agent.reasoning_effort: high` or lower; `xhigh` can spend the whole turn in hidden reasoning.
 - Always set `SLACK_ALLOWED_USERS`; without it the gateway denies all messages.
 - `slack.channel_prompts` (v0.23): the ephemeral prompt also applies to slash-command turns (`/hermes <question>` and native `/<command>`). `slack.channel_skill_bindings`: a session started by a slash command (`/hermes <question>`) loads the binding too.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging/slack (pinned to v1.0.0)
+- Source: https://hermesagent.com/docs/user-guide/messaging/slack (pinned to v1.0.2, retrieved 2026-12-12)
 
 ## Related
 

@@ -26,7 +26,7 @@ ls ~/.hermes/memories/
 - Memory (MEMORY.md and USER.md) is a frozen snapshot captured once at session start: a mid-session save persists to disk immediately but appears in the system prompt from the next session (this preserves the prefix cache). The same applies to edits to `SOUL.md` or `AGENTS.md` during a running session; restart the session to pick them up. For long-running gateway conversations you do not want to reset, `hermes sessions refresh-prompts` makes them adopt the updated files on their next turn while keeping the history (see sessions.md, "Refresh Prompts After a Profile Update").
 - SOUL.md and USER.md never feed each other: SOUL.md is a personality file you edit; USER.md is part of persistent memory written by the agent. To populate USER.md, tell the agent ("remember that I prefer concise answers"). Check saved memory with `hermes journey list`.
 - Quick guide: change how the agent talks -> edit `~/.hermes/SOUL.md`; make it remember a fact -> tell it; set project rules -> `AGENTS.md` or `.hermes.md`; temporary personality change -> `/personality` (session-level overlay).
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/which-file-does-what (pinned to v0.23.1)
+- Source: https://hermesagent.com/docs/user-guide/which-file-does-what (pinned to v1.0.2, retrieved 2026-12-12)
 
 ## Related
 

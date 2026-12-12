@@ -55,7 +55,7 @@ platforms:
 - Connection to the daemon is local (`ws://127.0.0.1:5225`); messages are end-to-end encrypted by the SimpleX protocol.
 - Keep `--temp-folder` on the same filesystem as `--files-folder`. Without it the daemon stages downloads in the system temp dir; where that is tmpfs (Fedora and derivatives, among others) the final cross-filesystem move of an XFTP download can fail, leaving the transfer stuck at 100% with an empty destination file. If you set `--files-folder`, also set `platforms.simplex.extra.files_folder` to the same path.
 - The daemon reports received-attachment paths relative to its `--files-folder` and offers no API to query it, so without `files_folder` incoming images and documents never reach the agent (the adapter logs a `relative file path ... but files_folder is unset` warning on each start).
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging/simplex (pinned to v1.0.0)
+- Source: https://hermesagent.com/docs/user-guide/messaging/simplex (pinned to v1.0.2, retrieved 2026-12-12)
 
 ## Related
 

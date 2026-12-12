@@ -163,7 +163,7 @@ hermes migrate relay --all-profiles
 - Enforcement coverage: Hermes can continue without Relay plugins after initialization fails, and skips managed recording and middleware for a later overlapping turn in one session or a model/tool call nested inside an active managed callback. Do not treat this integration as the only security boundary.
 - Migration: the former `observability/nemo_relay` Hermes plugin and the `HERMES_NEMO_RELAY_ATOF_*` / `HERMES_NEMO_RELAY_ATIF_*` variables are no longer the configuration path. `hermes update` migrates supported legacy variables; `hermes migrate relay` writes `<hermes home>/relay-plugins.toml`, sets the override in that agent's `.env` and comments out the old variables. Remove the former plugin entry from `plugins.enabled` yourself.
 - Shared metrics `send: false` does not disable Relay exporters; configuring a Relay exporter does not enable shared metrics.
-- Source: https://hermes-agent.nousresearch.com/docs/integrations/nemo-relay (pinned to v1.0.0, retrieved 2026-12-09; condensed, Windows PowerShell variants and the troubleshooting table are not reproduced)
+- Source: https://hermesagent.com/docs/integrations/nemo-relay (pinned to v1.0.2, retrieved 2026-12-12; condensed, Windows PowerShell variants and the troubleshooting table are not reproduced)
 
 ## Related
 

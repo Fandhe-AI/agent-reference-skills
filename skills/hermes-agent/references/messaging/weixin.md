@@ -56,7 +56,7 @@ hermes gateway
 - Adapted: prefixed `cd ~/.hermes/hermes-agent &&` (as in the upstream ACP / DingTalk / SMS pages) because `pm` lives in the Hermes install checkout.
 - v1.0.0: weixin left Hermes core. Every name stays the same: `WEIXIN_*` environment variables, the `platforms.weixin` block, the saved accounts under `weixin/accounts/` and the `hermes-weixin` toolset. Plugins are installed per agent; restart the gateway after installing so it serves the platform.
 - Upgrading: `hermes update`, or the first start of each agent, installs the plugin from the catalog (honours `security.allow_lazy_installs`; once per agent: a later `hermes plugins remove weixin` stays removed); existing credentials, access policies and home channels keep working.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging/weixin (pinned to v1.0.0; page body from v0.23.1 core docs, 2026-12-09)
+- Source: https://hermesagent.com/docs/user-guide/messaging/weixin (pinned to v1.0.2, retrieved 2026-12-12; page body from v0.23.1 core docs)
 
 ## Related
 

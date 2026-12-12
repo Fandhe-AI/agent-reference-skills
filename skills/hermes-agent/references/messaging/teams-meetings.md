@@ -48,7 +48,7 @@ CLI subcommands: `hermes teams-pipeline validate | list | subscribe | subscripti
 - `hermes teams-pipeline run <job-id>` re-fetches and re-summarizes a stored job without any sink. The plugin's tests run against stand-ins; no real Microsoft 365 tenant has been exercised.
 - Needs a public HTTPS URL for Graph, Graph application credentials, and `ffmpeg` for recording fallback. Non-loopback listener binds require `allowed_source_cidrs`.
 - Bind host is config-only (`extra.host`); there is no `MSGRAPH_WEBHOOK_HOST` env var.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging/teams-meetings (pinned to v1.0.0)
+- Source: https://hermesagent.com/docs/user-guide/messaging/teams-meetings (pinned to v1.0.2, retrieved 2026-12-12)
 
 ## Related
 

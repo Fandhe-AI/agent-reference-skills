@@ -61,7 +61,7 @@ hermes gateway
 - v1.0.0: feishu left Hermes core. Every name stays the same: `FEISHU_*` environment variables, the `platforms.feishu` block, `feishu_comment_rules.json`, the `feishu_doc` / `feishu_drive` toolsets and the tool names. Plugins are installed per agent; restart the gateway after installing so it serves the platform.
 - Upgrading: `hermes update`, or the first start of each agent, installs the plugin from the catalog (honours `security.allow_lazy_installs`; once per agent: a later `hermes plugins remove feishu` stays removed); existing credentials, access policies and home channels keep working.
 - An agent that sets `plugins.isolation: host` loads catalog plugins in the plugin host, where platform adapters cannot run: the plugin installs but Feishu stays off there until that agent loads plugins in-process. Until `FEISHU_APP_ID` and `FEISHU_APP_SECRET` are set, no Feishu adapter starts and the `feishu_doc` / `feishu_drive` tools are not offered to the model.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging/feishu (pinned to v1.0.0; page body from v0.23.1 core docs, 2026-12-09)
+- Source: https://hermesagent.com/docs/user-guide/messaging/feishu (pinned to v1.0.2, retrieved 2026-12-12; page body from v0.23.1 core docs)
 
 ## Related
 

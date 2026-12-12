@@ -125,5 +125,5 @@ v1.0.0 の変更: MCP カタログは廃止された。`hermes mcp install` / `c
 
 v0.23 の変更: `hermes mcp serve` は `mcp-serve` プラグインへ移動。`hermes mcp` の残りのサブコマンド（`add` / `list` / `test` / `configure` / `remove` 等）は変更なし。`hermes acp` は gateway デーモンのビューアになり、`config.yaml` の MCP サーバーを自分では起動しない（`HERMES_ACP_SKIP_CONFIGURED_MCP` は廃止）。サーバーエントリには `events` / `tool_costs` / `spend_limit` / `cost_unit` が追加された（`reference/mcp-config-reference` 参照）。
 
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp (pinned to v1.0.0, retrieved 2026-12-09)
-- Source: https://hermes-agent.nousresearch.com/docs/reference/cli-commands (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/user-guide/features/mcp (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/reference/cli-commands (pinned to v1.0.2, retrieved 2026-12-12)

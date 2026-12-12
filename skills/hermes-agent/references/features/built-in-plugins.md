@@ -105,7 +105,7 @@ gateway:
       on_compaction: false  # rotate after context compaction
       max_turns: 0          # 0 = unlimited; N = turns per segment
 ```
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/built-in-plugins (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/user-guide/features/built-in-plugins (pinned to v1.0.2, retrieved 2026-12-12)
 
 ## Related
 

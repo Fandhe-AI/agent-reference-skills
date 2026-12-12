@@ -53,7 +53,7 @@ Create the app in the DingTalk Developer Console, add the Robot capability, and 
 - Stream reconnect backoff 2s, 5s, 10s, 30s, 60s. Always set `DINGTALK_ALLOWED_USERS`; without it all users are denied.
 - v1.0.0: dingtalk left Hermes core. Every name stays the same: `DINGTALK_*` environment variables, the `platforms.dingtalk` block, the `dingtalk` platform name for cron and webhook delivery and the `hermes-dingtalk` toolset. Plugins are installed per agent; restart the gateway after installing so it serves the platform.
 - Upgrading: an agent whose `config.yaml` predates the move (schema stamp `_config_version` below 55, or recorded use at 55) and that already used the platform gets the plugin installed automatically by `hermes update` or on its first start (honours `security.allow_lazy_installs`; once per agent: a later `hermes plugins remove` stays removed). An agent that sets the platform up after upgrading gets nothing installed: Hermes Labs code is installed only when asked, and the agent and gateway print one line naming `hermes plugins install dingtalk`. If you ran it with settings only in `.env` before upgrading, run that command once. The dashboard and Desktop Channels pages do not offer Hermes Labs platforms in their add list until the plugin is enabled and loaded.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging/dingtalk (pinned to v1.0.0; page body from v0.23.1 core docs, 2026-12-09)
+- Source: https://hermesagent.com/docs/user-guide/messaging/dingtalk (pinned to v1.0.2, retrieved 2026-12-12; page body from v0.23.1 core docs)
 
 ## Related
 

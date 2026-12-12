@@ -132,7 +132,7 @@ SDK export groups: host, plugin contract types, area constants, area payload typ
 - Build tooling in the page is now `pnpm run ...` (`pnpm run build`, `pnpm run i18n:keys` in `apps/desktop`); v0.22.2 said `npm run`.
 - Agents writing desktop plugins should load the bundled `hermes-desktop-plugins` skill (includes `templates/plugin.js`).
 - The Pet bubble, theme / composer / session-row / model-pill, embedding, transcript-directive, and backend (`plugin_api.py`, event push) sections of the source page are summarized only through the tables above; read the source page for their full payload details.
-- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/desktop-plugin-sdk (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/developer-guide/desktop-plugin-sdk (pinned to v1.0.2, retrieved 2026-12-12)
 
 ### Two shells: classic and the redesign
 

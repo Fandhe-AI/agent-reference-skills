@@ -107,5 +107,5 @@ v1.0.0 の変更: 引数なしの `hermes sessions` は端末では `browse` と
 
 v0.23 の変更: `hermes sessions discard` / `archive` / `refresh-prompts` の追加。gateway 稼働中の `hermes sessions prune` は gateway に選択したセッションの削除を依頼する。`hermes sessions optimize`、および gateway 停止中の `prune` は、他の Hermes プロセス（Desktop・dashboard・cron）が `state.db` を保持している間は拒否される（停止するか `--force`）。
 
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/sessions (pinned to v1.0.0, retrieved 2026-12-09)
-- Source: https://hermes-agent.nousresearch.com/docs/reference/cli-commands (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/user-guide/sessions (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/reference/cli-commands (pinned to v1.0.2, retrieved 2026-12-12)

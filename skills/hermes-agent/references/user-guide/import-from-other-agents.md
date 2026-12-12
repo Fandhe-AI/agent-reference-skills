@@ -78,7 +78,7 @@ Grok Bot mapping (`hermes migrate grok-bot` / `hermes import-agent grok-bot --so
 - Non-interactive sessions stop at the preview unless `--yes` is passed. Memory and allowlist/denylist merges deduplicate; existing MCP servers or skills are conflicts skipped unless `--overwrite`; malformed files become per-item errors.
 - Sync: each import records its source digest in `~/.hermes/import-sync.json` (per agent). Unchanged sources are skipped; skills imported by `import-agent` are refreshed in place, while skills you modified are never clobbered. Credential-file changes never trigger a sync. `hermes profile create <name> --clone --sync-imports` carries the manifest over.
 - Sync manifest covers Claude Code, Codex CLI and Cursor imports only.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/import-from-other-agents (v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/user-guide/import-from-other-agents (v1.0.2, retrieved 2026-12-12)
 
 ### Migration (v0.22 -> v0.23)
 

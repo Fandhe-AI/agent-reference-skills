@@ -82,7 +82,7 @@ Auto chain with `provider: auto`: main provider + main model, then `auxiliary.<t
 - Cron: unpinned jobs inherit the chain; a job with its own provider/model/base_url never falls back to it. Subagents inherit the parent chain unless pinned.
 - A custom provider entry naming a `providers.<name>` block inherits its `transport` / `api_mode` unless the entry sets `api_mode` (alias `transport`).
 - The upstream example uses `provider: glm`, which is not in the documented auxiliary provider values above; the main-provider ID for z.ai / GLM is `zai` (integrations/providers.md). Prefer a documented value (e.g. `openrouter` with its model ID), or set an explicit `base_url` + `api_key` for GLM.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/fallback-providers (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/user-guide/features/fallback-providers (pinned to v1.0.2, retrieved 2026-12-12)
 
 ### Migration (v0.22 -> v0.23)
 

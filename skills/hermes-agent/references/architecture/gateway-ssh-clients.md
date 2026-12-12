@@ -87,7 +87,7 @@ Client rules:
 
 ## Notes
 
-- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/gateway-ssh-clients (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/developer-guide/gateway-ssh-clients (pinned to v1.0.2, retrieved 2026-12-12)
 - A host that lists `native-profile-registry` also accepts the `profile` field; a host that lists only `native-http` ignores `profile` and mints for the agent the command runs in, so do not send `profile` to it. A host that does not list `interactive` answers `unsupported_purpose`. A host whose Hermes predates the command exits non-zero and prints no JSON on stdout, which is the signal to use the client's previous SSH path.
 - `windows_service_session` is `true` when the login runs elevated in Windows session 0 (an administrator's OpenSSH login); a host that does not report the key is treated as `false`. It is the value `attach --json` reports in `start_context.windows_service_session`.
 - `endpoint` in the hello line is the same object `attach --json` returns in its `endpoint` field; check that its `instance_id` equals the one `attach` returned (if it differs, the gateway was replaced, so attach again). `code` in an error line is the discovery state (`absent`, `starting`, `draining`, `incompatible`, `inaccessible`, `conflict`).

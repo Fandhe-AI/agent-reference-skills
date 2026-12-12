@@ -128,6 +128,6 @@ v1.0.0 の変更: `hermes plugins config <name>`（別名 `configure` / `setting
 
 v0.23 の変更: `hermes plugins update`（名前なし）で更新可能なプラグインを一括更新できる。
 
-- Source: https://hermes-agent.nousresearch.com/docs/reference/cli-commands (pinned to v1.0.0, retrieved 2026-12-09)
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/import-from-other-agents (pinned to v1.0.0, retrieved 2026-12-09)
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/reference/cli-commands (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/user-guide/import-from-other-agents (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/user-guide/features/mcp (pinned to v1.0.2, retrieved 2026-12-12)

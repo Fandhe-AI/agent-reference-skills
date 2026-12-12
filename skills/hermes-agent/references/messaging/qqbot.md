@@ -60,7 +60,7 @@ platforms:
 - Adapted: prefixed `cd ~/.hermes/hermes-agent &&` (as in the upstream ACP / DingTalk / SMS pages) because `pm` lives in the Hermes install checkout.
 - v1.0.0: QQ Bot left Hermes core. Every name stays the same: `QQ_*` / `QQBOT_*` environment variables, the `platforms.qqbot` block, the `qqbot` platform name and the `hermes-qqbot` toolset. Plugins are installed per agent; restart the gateway after installing so it serves the platform.
 - Upgrading: `hermes update`, or the first start of each agent, installs the plugin from the catalog (honours `security.allow_lazy_installs`; once per agent: a later `hermes plugins remove qqbot` stays removed); existing credentials, access policies and home channels keep working.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging/qqbot (pinned to v1.0.0; page body from v0.23.1 core docs, 2026-12-09)
+- Source: https://hermesagent.com/docs/user-guide/messaging/qqbot (pinned to v1.0.2, retrieved 2026-12-12; page body from v0.23.1 core docs)
 
 ## Related
 

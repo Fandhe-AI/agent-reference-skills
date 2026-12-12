@@ -75,7 +75,7 @@ Key constructor parameters:
 - Not thread-safe: create one `AIAgent` per thread or task.
 - Consider lowering `max_iterations` (e.g. 10) for simple Q&A.
 - Use `skip_memory=True` for stateless API endpoints.
-- Source: https://hermes-agent.nousresearch.com/docs/guides/python-library (pinned to v0.23.1)
+- Source: https://hermesagent.com/docs/guides/python-library (pinned to v1.0.2, retrieved 2026-12-12)
 
 ## Related
 

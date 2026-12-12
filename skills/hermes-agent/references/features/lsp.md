@@ -112,7 +112,7 @@ Per-server keys: `disabled`, `command`, `env`, `initialization_options`. Custom 
 - `bash-language-server` delegates diagnostics to `shellcheck`; without `shellcheck` on PATH Hermes does not start it at all. Install it or `hermes lsp status` shows `Backend warnings`.
 - A crashed server is added to the broken set until `hermes lsp restart` (or `broken_retry_seconds`). Logs: `~/.hermes/logs/agent.log` (`[agent.lsp.client]`).
 - `lsp.enabled: false` disables the subsystem; disable one language with `lsp.servers.<id>.disabled: true`.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/lsp (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/user-guide/features/lsp (pinned to v1.0.2, retrieved 2026-12-12)
 
 ### Migration (v0.22 -> v0.23)
 

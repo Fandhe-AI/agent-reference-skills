@@ -50,7 +50,7 @@ Execution order:
 
 ## Notes
 
-- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/middleware (pinned to v0.23.1)
+- Source: https://hermesagent.com/docs/developer-guide/middleware (pinned to v1.0.2, retrieved 2026-12-12)
 - As with hooks, a middleware callback without `**kwargs` receives only the fields its signature names, so a field added to the payload later does not break it.
 - Middleware only runs for enabled plugins: `hermes plugins enable <plugin-name>`. For isolated testing use one `HERMES_HOME` for enablement and the run:
 

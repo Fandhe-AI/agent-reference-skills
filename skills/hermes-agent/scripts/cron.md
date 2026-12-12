@@ -85,4 +85,4 @@ v1.0.0 の変更: ジョブのプロンプトに入る `[CURRENT RUN TIME: ...]`
 
 v0.23 の変更: `hermes cron cancel`、`--timezone`、`--grace-minutes`、`--catch-up` の追加。ジョブの指定は ID の代わりに名前（大文字小文字を区別しない）も使える（曖昧な場合は候補 ID を示して拒否される）。`script` はコマンドラインではなくファイルで、`--script "echo hi"` は作成時に拒否される。
 
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/cron (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/user-guide/features/cron (pinned to v1.0.2, retrieved 2026-12-12)

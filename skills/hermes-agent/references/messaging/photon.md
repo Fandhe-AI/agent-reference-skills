@@ -36,7 +36,7 @@ hermes pairing approve photon <CODE>
 - Inbound attachments are metadata-only; outbound images, voice, video, documents, native polls and message effects are supported.
 - Cron / `hermes send` reuse the gateway's sidecar via `<hermes-home>/photon-sidecar.json`, so the gateway must be running.
 - Same mention-gating model as BlueBubbles; the iMessage alternative that needs your own Mac is the BlueBubbles page.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging/photon (pinned to v1.0.0)
+- Source: https://hermesagent.com/docs/user-guide/messaging/photon (pinned to v1.0.2, retrieved 2026-12-12)
 
 ### Migration (v0.22 -> v0.23): sidecar file path
 

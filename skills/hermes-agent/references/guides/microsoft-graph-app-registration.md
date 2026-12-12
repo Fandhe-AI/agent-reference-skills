@@ -71,7 +71,7 @@ Common errors:
 - Caveat: Microsoft Graph's own permission table for POST /teams/{id}/channels/{id}/messages lists ChannelMessage.Send as a delegated permission only, and application permissions (Teamwork.Migrate.All) are supported only for message import/migration — app-only (client-credentials) posting to channels or chats is not supported by Graph, so graph delivery_mode as described here may fail; verify against https://learn.microsoft.com/en-us/graph/api/channel-post-messages before relying on it.
 - Secret rotation: create a second secret, update `MSGRAPH_CLIENT_SECRET`, `hermes gateway restart`, verify, then delete the old secret.
 - Next steps: webhook listener setup (Microsoft Graph Webhook Listener page), pipeline configuration (Teams Meetings page, installing the `teams-pipeline` plugin), and outbound delivery (Microsoft Teams page, Meeting Summary Delivery). This credentials setup is a standalone prerequisite and is safe to complete in advance.
-- Source: https://hermes-agent.nousresearch.com/docs/guides/microsoft-graph-app-registration (v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/guides/microsoft-graph-app-registration (v1.0.2, retrieved 2026-12-12)
 
 ## Related
 

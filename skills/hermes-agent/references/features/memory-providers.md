@@ -132,7 +132,7 @@ Supermemory (`$HERMES_HOME/supermemory.json`). Env: `SUPERMEMORY_API_KEY`, `SUPE
 - Provider data is isolated per profile (local paths under `$HERMES_HOME/`, per-profile config files, profile-scoped project names for RetainDB, per-profile `.env` for OpenViking).
 - Memori's `hermes-memori` is an external integration, not a `hermes pm install` package; do not let an external installer pip-install into Hermes's environment.
 - Honcho per-profile host blocks: `hermes profile create coder --clone` (carries `memory.provider: honcho`) lets the Honcho plugin create a `hermes_coder` host block in `honcho.json` (`aiPeer: "coder"`, shared `workspace`, inherited `peerName` / `recallMode` / `writeFrequency` / `observation`); `hermes profile rename` re-keys that block, keeping its peers. Both need a Honcho plugin version with the profile hooks. `hermes honcho sync` backfills host blocks and AI peers for profiles without one (idempotent).
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/memory-providers (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/user-guide/features/memory-providers (pinned to v1.0.2, retrieved 2026-12-12)
 
 ### Migration (v0.22 -> v0.23)
 
