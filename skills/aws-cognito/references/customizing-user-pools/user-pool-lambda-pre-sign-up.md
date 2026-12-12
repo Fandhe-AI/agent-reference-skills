@@ -141,13 +141,15 @@ This example checks the length of the username in a sign-up request. The example
 
 #### Node.js
 
+Adapted (not in the official docs): `return` is added before `callback(error, event);`.
+
 ```javascript
 export const handler = (event, context, callback) => {
     // Impose a condition that the minimum length of the username is 5 is imposed on all user pools.
     if (event.userName.length < 5) {
         var error = new Error("Cannot register users with username less than the minimum length of 5");
         // Return error to Amazon Cognito
-        callback(error, event);
+        return callback(error, event);
     }
     // Return to Amazon Cognito
     callback(null, event);
@@ -180,6 +182,7 @@ Amazon Cognito passes event information to your Lambda function. The function th
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-pre-sign-up.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-pre-sign-up.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; the **Topics** link lists at the start of pages and sections are omitted; callouts are written as GitHub alerts; the wording is unchanged.
 - Omitted: the example **Pre sign-up example: Auto-confirm users from a registered domain** (description, Node.js and Python code, and test event), because it auto-confirms a user when the user-supplied `custom:domain` attribute equals the domain of the user-supplied email address, so a user who signs up can set both values and be auto-confirmed.
+- Adapted (not in the official docs): in the Node.js code of **Pre sign-up example: Deny sign-up if username has fewer than five characters**, `return` is added before `callback(error, event);`; basis: without it, when the username is shorter than five characters the function goes on to call `callback(null, event)` as well, while the example is described as one that "returns an error if the user has entered a name less than five characters long".
 - Distinction: AWS Lambda itself is covered by the `aws-lambda` skill; this page covers only how Amazon Cognito uses Lambda triggers, not the Lambda service.
 
 ## Related
