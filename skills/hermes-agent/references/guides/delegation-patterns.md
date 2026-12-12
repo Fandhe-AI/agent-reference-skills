@@ -52,7 +52,7 @@ delegation:
 - Top-level delegation is asynchronous but process-local: session closure, `/stop`, `/new`, or restart can cancel in-progress work.
 - Failed subagents are reported as `⚠️ Subagent failed — "your goal": <reason>`.
 - Verify subagent summaries yourself.
-- Source: https://hermes-agent.nousresearch.com/docs/guides/delegation-patterns (v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/guides/delegation-patterns (v1.0.2, retrieved 2026-12-12)
 
 ## Related
 

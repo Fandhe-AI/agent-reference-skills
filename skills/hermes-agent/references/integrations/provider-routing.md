@@ -51,7 +51,7 @@ provider_routing:
 - With no `provider_routing` section the aggregator uses its own default routing.
 - Provider routing controls sub-providers behind OpenRouter; for failover to a different provider see Fallback Providers.
 - Gateway mode: the config file is the same. Messaging-platform turns use the copy loaded when the gateway starts; a local `hermes chat` / TUI session reads it from its own profile when the gateway creates the session, so an edit applies to the next new session without a gateway restart, and open sessions keep the values they were created with.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/provider-routing (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/user-guide/features/provider-routing (pinned to v1.0.2, retrieved 2026-12-12)
 
 ## Related
 

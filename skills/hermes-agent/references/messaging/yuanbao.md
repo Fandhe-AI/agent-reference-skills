@@ -57,7 +57,7 @@ Tools from the plugin: `yb_query_group_info`, `yb_query_group_members`, `yb_send
 - Auto-sethome: the first user to message the bot becomes the home channel owner (a first DM upgrades a group home channel to direct). `/sethome` sets it manually.
 - Sends a waiting message on slow responses; message dedup; typing indicator. `hermes gateway run -vv` enables verbose logging.
 - Adapted: the v0.22.2 Hermes page lists YUANBAO_WS_URL / YUANBAO_API_DOMAIN with example.com placeholders, but the same page states both have built-in defaults; they are shown here as commented optional overrides.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging/yuanbao (pinned to v1.0.0)
+- Source: https://hermesagent.com/docs/user-guide/messaging/yuanbao (pinned to v1.0.2, retrieved 2026-12-12)
 
 ### Migration (v0.22 -> v0.23): Yuanbao moved out of core
 

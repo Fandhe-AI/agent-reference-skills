@@ -105,7 +105,7 @@ Declarative PKCE: `OAuthPKCEConfig(client_id, authorize_url, token_url, scopes, 
 - Pip distribution: entry point group `hermes_agent.plugins`; opt-in via `plugins.enabled`; lowest precedence (bundled and `$HERMES_HOME` profiles of the same name win).
 - Testing: point `HERMES_HOME` at a scratch directory, then `hermes -z "hello" --provider my-provider -m some-model`; verify via `hermes doctor`.
 - Reference plugins: `openrouter`, `gemini`, `kimi-coding`, `qwen-oauth`, `nous`, `custom`, `bedrock`.
-- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/model-provider-plugin (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/developer-guide/model-provider-plugin (pinned to v1.0.2, retrieved 2026-12-12)
 
 ### Migration (v0.22 -> v0.23)
 

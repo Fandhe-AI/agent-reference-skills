@@ -66,7 +66,7 @@ The tool result the agent sees is `{filled_fields: 2, identifier_filled: true, o
 - Keychain mode caveats: backups / synced copies of `~/.hermes` hold the vault without its key (run `hermes vault key migrate --to file` before moving a profile to another machine); the OS may prompt, and cron jobs while logged out cannot read the key (local logins fail with a clear error); a deleted keychain entry means lost items (restore the entry or delete `vault.json.enc` to start over). Opt-in, not default.
 - Fill channels: with the Camofox browser plugin (no CDP endpoint) the same origin checks run and the fill goes through its REST evaluate endpoint only when `CAMOFOX_URL` is loopback or HTTPS; in the Desktop in-app Browser the fill goes to that exact tab via the Desktop's authenticated preview request channel. Password-manager session tokens stay in Hermes' memory only (dropped after 30 idle minutes or on Lock) and go only to the single `op` / `bw` command that needs them.
 - Plugin boundary: a third-party plugin running inside the Hermes process can do anything Hermes can, including filling a saved login; if you save logins and install unreviewed plugins, use `plugins.isolation: host` (and `plugins.host.launcher` for a sandbox). Another user on the machine is blocked by `0600`; anyone with a backup or sync copy of `~/.hermes` can decrypt in file mode but gets only ciphertext in keychain mode; an administrator / root or malware with your privileges can decrypt in either mode.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/credential-vault (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/user-guide/features/credential-vault (pinned to v1.0.2, retrieved 2026-12-12)
 
 ## Related
 

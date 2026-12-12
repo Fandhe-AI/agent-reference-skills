@@ -67,7 +67,7 @@ Setup: create an application in the Developer Portal, create the bot, enable **S
 - Documents over the attachment cap are not downloaded, but the agent gets a notice naming the skipped file and its size next to the user's message (v1.0).
 - Editing `discord.allowed_roles`, `discord.allow_from` and the channel lists in `config.yaml` takes effect on the next message without a gateway restart (v1.0), including for every agent a multiplexed gateway serves.
 - v1.0 slash-command keys: forms folded into another command keep their own key, so allowing the parent alone does not allow them: `goal-add` (`/goal add`, `/goal remove`, `/goal subgoals`), `model-runtime` (`/model --runtime`), `status-egress` and `help-pages` (`/help <page>`). A list naming an old command (`subgoal`, `codex-runtime`, `egress`, `commands`) grants its new key, and `topup` grants `billing`.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging/discord (pinned to v1.0.0)
+- Source: https://hermesagent.com/docs/user-guide/messaging/discord (pinned to v1.0.2, retrieved 2026-12-12)
 
 ## Related
 

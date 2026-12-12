@@ -64,7 +64,7 @@ Env: `WECOM_BOT_ID`, `WECOM_SECRET`, `WECOM_ALLOWED_USERS`, `WECOM_HOME_CHANNEL`
 - Heartbeat ping every 30 s; reconnect backoff 2, 5, 10, 30, 60 s; dedup window 5 minutes (max 1000 IDs).
 - v1.0.0: wecom left Hermes core. Every name stays the same: `WECOM_*` environment variables, the `platforms.wecom` block and the `hermes-wecom` toolset. Plugins are installed per agent; restart the gateway after installing so it serves the platform.
 - Upgrading: an agent whose `config.yaml` predates the move (schema stamp `_config_version` below 55, or recorded use at 55) and that already used the platform gets the plugin installed automatically by `hermes update` or on its first start (honours `security.allow_lazy_installs`; once per agent: a later `hermes plugins remove` stays removed). An agent that sets the platform up after upgrading gets nothing installed: Hermes Labs code is installed only when asked, and the agent and gateway print one line naming `hermes plugins install wecom`. If you ran it with settings only in `.env` before upgrading, run that command once. The dashboard and Desktop Channels pages do not offer Hermes Labs platforms in their add list until the plugin is enabled and loaded.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging/wecom (pinned to v1.0.0; page body from v0.23.1 core docs, 2026-12-09)
+- Source: https://hermesagent.com/docs/user-guide/messaging/wecom (pinned to v1.0.2, retrieved 2026-12-12; page body from v0.23.1 core docs)
 
 ## Related
 

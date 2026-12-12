@@ -69,7 +69,7 @@ Delivery target requirements:
 - File-based locking: duplicate gateway processes cause delayed or skipped jobs. Jobs live in `~/.hermes/cron/jobs.json` (`chmod 600`, user-owned).
 - Logs: `~/.hermes/logs/agent.log`, `~/.hermes/logs/errors.log`.
 - Jobs due in the same tick run sequentially; stagger schedules. Filter large script output at the script level.
-- Source: https://hermes-agent.nousresearch.com/docs/guides/cron-troubleshooting (v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/guides/cron-troubleshooting (v1.0.2, retrieved 2026-12-12)
 
 ## Related
 

@@ -86,7 +86,7 @@ Trust gate (config under `plugins.entries.<plugin-id>.llm`):
 - `inherit_from` names a built-in auxiliary task the model picker lists (`compression`, `mcp`, `vision`, `curator`, ...), `background_review`, or a task your plugin (or one loaded before it) already registered; other core `auxiliary.*` blocks are not bases. The slot's route (`provider`, `model`, `base_url`, `api_key`, `api_mode`, the key env, `reasoning_effort`, `extra_body`, `fallback_chain`) carries over only when the operator sets `allow_task_override` for your plugin (`plugins.entries.<plugin>.llm.allow_task_override: true`); without it the task inherits the slot's other settings (such as `timeout`) and runs on its own route (your `defaults`, else the active main model). A chain counts as its root: inheriting another plugin's task that inherits a built-in slot carries the route only when your plugin holds the grant too.
 - Every call runs against the user's paid provider; avoid unbounded loops.
 - Plugin id is the manifest `name:` for flat plugins, or the path-derived key for nested plugins (`image_gen/openai`).
-- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/plugin-llm-access (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/developer-guide/plugin-llm-access (pinned to v1.0.2, retrieved 2026-12-12)
 
 ### From the plugin's frontend: a plugin RPC method (new since v0.22.2)
 

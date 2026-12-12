@@ -61,7 +61,7 @@ The budget is `min(threshold_pct% of context, listing_max_tokens)`, re-evaluated
 - Trade-offs: one extra round trip for cold tools, no system-prompt cache benefit for deferred schemas, local argument validation instead of provider-native validation, dependence on model query quality, and toolset edits invalidate the prompt cache.
 - The catalog is scoped to the session's granted toolsets, so subagents and restricted sessions cannot discover or call outside them.
 - Nous identity for connectors: with no Nous account, the first `manage_connections` action (or connecting an app from the desktop Connectors page) creates a free Nous identity on every surface. Merely opening the Connectors page creates none; until an identity exists it lists the hosted apps from the Nous Portal's public catalog, which needs no sign-in. It does not change your model provider. Until it exists, `tool_search` sends nothing to the gateway and its result says hosted connectors are not set up yet. Opt out with `nous.guest: false`.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/tool-search (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/user-guide/features/tool-search (pinned to v1.0.2, retrieved 2026-12-12)
 
 ### Migration (v0.22 -> v0.23)
 

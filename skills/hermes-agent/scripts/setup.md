@@ -122,5 +122,5 @@ v1.0.0 の変更: 初回の `hermes setup` は「How do you want to power Hermes
 
 v0.23 の変更: 初回 `hermes setup` に他エージェントのインポート提案が加わった。`hermes setup model` 等のセクション指定、`hermes config` / `hermes doctor` / `hermes status` のコマンドは変更なし。
 
-- Source: https://hermes-agent.nousresearch.com/docs/reference/cli-commands (pinned to v1.0.0, retrieved 2026-12-09)
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/import-from-other-agents (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/reference/cli-commands (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/user-guide/import-from-other-agents (pinned to v1.0.2, retrieved 2026-12-12)

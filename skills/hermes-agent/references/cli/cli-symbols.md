@@ -117,7 +117,7 @@ Segments appear only when relevant and drop off first on narrow terminals.
 
 ## Notes
 
-- Source: https://hermes-agent.nousresearch.com/docs/reference/cli-symbols (pinned to v1.0.0, retrieved 2026-12-09).
+- Source: https://hermesagent.com/docs/reference/cli-symbols (pinned to v1.0.2, retrieved 2026-12-12).
 
 ## Related
 

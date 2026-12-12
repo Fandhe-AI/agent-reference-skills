@@ -66,7 +66,7 @@ Dynamic toolsets:
 - `hermes tools` works at tool level (finer than toolsets), persists to `config.yaml`, and disabled tools are filtered out even when their toolset is enabled.
 - Plugin-provided platforms get an implicit `hermes-<platform>` bundle that is not part of `hermes-gateway` (e.g. `hermes-homeassistant`, `hermes-yuanbao`, `hermes-dingtalk`, `hermes-feishu`, `hermes-wecom` / `hermes-wecom-callback`, `hermes-weixin` and `hermes-qqbot` after installing the matching catalog plugin (`weixin` is installed by default); none is a built-in toolset any more in v1.0). The `feishu_doc` / `feishu_drive` toolsets moved to the `feishu` plugin.
 - In `platform_toolsets.<platform>`, a list that names no MCP server gets every enabled server, a list that names servers gets only those, and `no_mcp` drops them all; an explicitly empty list (`email: []`) gets no MCP servers.
-- Source: https://hermes-agent.nousresearch.com/docs/reference/toolsets-reference (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/reference/toolsets-reference (pinned to v1.0.2, retrieved 2026-12-12)
 
 ### Migration (v0.22 -> v0.23)
 

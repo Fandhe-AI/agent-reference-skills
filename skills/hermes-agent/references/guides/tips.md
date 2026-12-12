@@ -72,7 +72,7 @@ Practical guidance for getting the most out of Hermes Agent across prompting, CL
 
 ## Notes
 
-- Source: https://hermes-agent.nousresearch.com/docs/guides/tips (pinned to v0.23.1)
+- Source: https://hermesagent.com/docs/guides/tips (pinned to v1.0.2, retrieved 2026-12-12)
 
 ## Related
 

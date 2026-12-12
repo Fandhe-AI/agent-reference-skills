@@ -216,7 +216,7 @@ A renamed command runs nothing: typing the old name answers one line pointing at
 - Switching models mid-conversation resets the prompt cache.
 - Destructive commands (`/clear`, `/new` / `/reset`, `/undo`, `/exit --delete` / `/quit --delete`) open a modal: Approve Once, Always Approve (persists `approvals.destructive_slash_confirm: false`), or Cancel. Append `now`, `--yes`, or `-y` to skip once; set `approvals.destructive_slash_confirm: false` to disable globally.
 - On the gateway's session, prompts queued mid-run with `/queue` live in the gateway's shared queue: `list`/`rm`/`edit`/`clear` act on every prompt queued there (other windows' too), and `move` is refused for prompts the gateway holds. In classic `hermes chat`, `/backup snapshot restore` closes the local readers and drains the local gateway before restoring offline, then reconnects with the restored history. `/worktree` on exit asks keep / archive / remove for a dirty or unpushed tree. In messaging, `/model reset` clears this chat's session override (memory, persisted copy, any pending `--once` restore) so `channel_overrides` / `config.yaml` decide again. `/refine` works on an idle chat and posts its result in the same chat.
-- Source: https://hermes-agent.nousresearch.com/docs/reference/slash-commands (pinned to v1.0.0, retrieved 2026-12-09). This page is condensed; the official page carries the full per-command descriptions.
+- Source: https://hermesagent.com/docs/reference/slash-commands (pinned to v1.0.2, retrieved 2026-12-12). This page is condensed; the official page carries the full per-command descriptions.
 
 ### Migration (v0.22 -> v0.23)
 

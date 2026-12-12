@@ -32,7 +32,7 @@ Authentication: Hermes Cloud uses the Nous access token in the profile's `auth.j
 - `secrets:` comes from the plane like any other key. Schema migrations run in memory and are not written back; steps that also tidy local files (for example removing a retired section from `SOUL.md`, clearing old `.env` values) do not run. Setting a value that such a migration rewrites (for example `compression.threshold_tokens: 256000` on an older stored schema) is refused. Unknown keys in the fetched document are ignored with a warning.
 - `/etc/hermes/config.yaml` (managed scope) is ignored in remote mode; Hermes warns at startup and `hermes doctor` flags it. The managed `/etc/hermes/.env` still applies.
 - Refused in remote mode: `hermes config edit` (use `hermes config set`), profile clone / rename / distribution install, `hermes backup`, `hermes import`, snapshot restore, `hermes gateway --config <file>`. `hermes doctor` reports the plane URL, profile, profile-level version, lock count and last fetch time.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/remote-config (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/user-guide/remote-config (pinned to v1.0.2, retrieved 2026-12-12)
 
 ## Related
 

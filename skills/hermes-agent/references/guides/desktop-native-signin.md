@@ -52,7 +52,7 @@ Hermes Cloud machines live on **Settings -> Machines -> Hermes Cloud**, which wo
 
 - Account: any Nous sign-in of that Hermes (`hermes auth add nous`, the setup wizard, or the Providers page) lists every machine on the account; sign out with `hermes auth logout nous`. Opening and starting machines needs the `cloud_agents:manage` permission, requested at sign-in; an older login shows **Sign in again**. Hermes running on a Hermes Cloud machine never asks for it. Signing out or switching account removes connections saved automatically for the previous account; connections saved by hand stay.
 - Machines: every machine with a dashboard is saved as a connection (a machine no longer listed is shown as missing, never deleted). Sleeping machines wake when opened, messaged, or chosen with **Use machine** (background polling is held back); a stopped machine is started from the Portal. When the Webapp is served by a Hermes Cloud machine it is shown as **This device**. Connecting needs no second sign-in: Hermes trades the account sign-in for a short-lived pass scoped to that machine and renews it.
-- Source: https://hermes-agent.nousresearch.com/docs/guides/desktop-native-signin (v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/guides/desktop-native-signin (v1.0.2, retrieved 2026-12-12)
 
 ## Related
 

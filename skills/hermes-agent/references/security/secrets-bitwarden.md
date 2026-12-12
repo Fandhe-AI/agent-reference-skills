@@ -64,7 +64,7 @@ secrets:
 - Not recommended for single-machine setups, air-gapped environments, or CI/CD with existing secret injection.
 - Also usable as the egress proxy credential source (`hermes egress setup --from-bitwarden`).
 - `BWS_ACCESS_TOKEN` is stripped from the processes the agent and its tools spawn (terminal, `execute_code`, background processes, cron scripts, CLI helpers). `terminal.env_passthrough` and skill `required_environment_variables` cannot re-allow it, so `bws` run by the agent never sees the token. Hermes's own processes for the same agent still get it (its `bws` child, a gateway it starts or restarts, `key_cmd` helpers). Run `bws` yourself from your own shell.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/secrets/bitwarden (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/user-guide/secrets/bitwarden (pinned to v1.0.2, retrieved 2026-12-12)
 
 ### Migration (v0.22 -> v0.23)
 

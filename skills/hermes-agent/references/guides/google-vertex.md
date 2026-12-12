@@ -55,7 +55,7 @@ Models (require the `google/` prefix): `google/gemini-4-neon`, `google/gemini-4-
 - `/model` switches among configured models; it does not collect credentials.
 - Distinct from the `gemini` provider (Hermes Agent with Gemini: Google AI Ultra plan or Gemini API key). Express-mode keys belong to the Gemini provider with `GEMINI_BASE_URL`.
 - Troubleshooting: "Vertex AI credentials could not be resolved" (set a path or run ADC login; set `vertex.project_id`); 404 on Gemini 3.x / 4 (use `global`); 403 (role / API not enabled).
-- Source: https://hermes-agent.nousresearch.com/docs/guides/google-vertex (v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/guides/google-vertex (v1.0.2, retrieved 2026-12-12)
 
 ## Related
 

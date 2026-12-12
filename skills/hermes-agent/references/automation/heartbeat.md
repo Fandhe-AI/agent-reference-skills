@@ -38,7 +38,7 @@ A heartbeat saved before the change keeps firing, uncapped, on its old schedule.
 
 ## Notes
 
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/heartbeat (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/user-guide/features/heartbeat (pinned to v1.0.2, retrieved 2026-12-12)
 - v1.0.0 change (v0.23.1 documented `/heartbeat every <interval> <prompt>`, `pause`, `resume`, `clear` and `status` as a first-class command): the command is retired into `/loop`. The comparison table above is carried over from the v0.23.1 page and is not part of the v1.0.0 page, which only points at `hermes cron` for durable schedules that run outside a conversation. Semantics of the retired heartbeat (idle-only firing, missed ticks coalescing into one turn, ordinary user-role injection, SessionDB state, gateway quiet mode) are documented on the Recurring Loops page.
 - The v1.0.0 page no longer documents the `/hb` alias or the `/hermes heartbeat ...` Slack form; treat both as retired with `/heartbeat`.
 

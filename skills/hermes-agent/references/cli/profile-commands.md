@@ -108,7 +108,7 @@ distribution_owned:   # optional
 - Private git repositories work with no extra configuration; install shells out to the normal `git` binary.
 - `hermes completion <shell>` supports `bash`, `zsh`, `fish`, with completion for profile names and subcommands.
 - v1.0: the official page now calls a profile an "agent" in prose ("Agent Commands Reference"); the `hermes profile` command, `-p` / `--profile` flag and `profile.yaml` names are unchanged.
-- Source: https://hermes-agent.nousresearch.com/docs/reference/profile-commands (pinned to v1.0.0, retrieved 2026-12-09); `--isolated-auth` / `--no-credentials` from https://hermes-agent.nousresearch.com/docs/reference/cli-commands.
+- Source: https://hermesagent.com/docs/reference/profile-commands (pinned to v1.0.2, retrieved 2026-12-12); `--isolated-auth` / `--no-credentials` from https://hermesagent.com/docs/reference/cli-commands.
 
 ## Related
 

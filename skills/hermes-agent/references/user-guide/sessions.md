@@ -100,7 +100,7 @@ hermes sessions refresh-prompts --session SESSION_ID
 - `/new` (or `/reset`) moves only the view that ran it: other viewers of the same session (Desktop, TUI, `hermes chat --resume`, ACP editor, Telegram topic) stay on the original session and a running turn continues.
 - `repair-prompts` now keys on a missing `skill_manage` guidance line (v0.22.2: the `## Skill Safety` guidance) when the persisted `tools[]` pin contains `skill_manage`.
 - `~/.hermes/sessions/sessions.json` is only a legacy mirror of the `gateway_routing` table in `state.db` (gateway entries only); legacy `*.jsonl` transcripts are no longer read.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/sessions (v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/user-guide/sessions (v1.0.2, retrieved 2026-12-12)
 
 ### Migration (v0.22 -> v0.23)
 

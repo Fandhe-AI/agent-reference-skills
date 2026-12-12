@@ -29,4 +29,4 @@ hermes import-agent --sync --dry-run
 - API keys and credential files are never imported (OpenClaw's allowlisted keys come over only with `--migrate-secrets`); secret-looking MCP env vars / headers are stripped and listed in the report. Configure providers with `hermes setup` or `~/.hermes/.env`.
 - Existing MCP servers / skills are reported as conflicts and skipped unless `--overwrite`. The sync manifest is `~/.hermes/import-sync.json` (per agent) and covers Claude Code, Codex CLI and Cursor imports.
 - Migrate from v0.22: coming from OpenClaw, `hermes claw migrate` still works and is the same as `hermes import-agent openclaw` (see the OpenClaw migration reference).
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/import-from-other-agents (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/user-guide/import-from-other-agents (pinned to v1.0.2, retrieved 2026-12-12)

@@ -45,7 +45,7 @@ Skills by category.
 
 - Install path is `official/<category>/<skill>`. The source catalog does not state the install path of skills whose doc page slug differs from the skill name (for example `axolotl` links to `mlops-training-axolotl`); this is unconfirmed.
 - To contribute a skill: create `optional-skills/<category>/<skill-name>/`, add a `SKILL.md` with standard frontmatter (name, description, version, author), put supporting files in `references/`, `templates/`, or `scripts/`, and open a pull request.
-- Source: https://hermes-agent.nousresearch.com/docs/reference/optional-skills-catalog (pinned to v0.23.1)
+- Source: https://hermesagent.com/docs/reference/optional-skills-catalog (pinned to v1.0.2, retrieved 2026-12-12)
 
 ### Migration (v0.22 -> v0.23)
 

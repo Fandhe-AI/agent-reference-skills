@@ -113,7 +113,7 @@ Trust levels: `builtin`, `official` (`optional-skills/`), `trusted` (openai/skil
 - Installing a skill with a `blueprint:` block registers a suggested cron job (opt-in) reviewed via `/suggestions` (`accept N`, `dismiss N`, `catalog`). Sources: `catalog`, `blueprint`, `usage`, `integration`. Accepting calls `cron.jobs.create_job`; suggestions never auto-create jobs.
 - The hub scanner checks data exfiltration, prompt injection, destructive commands and shell injection. External sources: GitHub identifiers, `skills.sh` identifiers, `/.well-known/skills/index.json` endpoints.
 - `fallback_for_*` use case: a skill that works around a missing primary tool, e.g. a curl-based search skill with `fallback_for_tools: [web_search]` shows only when the `web_search` tool is disabled (v0.22.2 used a `duckduckgo-search` example tied to an unconfigured API key).
-- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/creating-skills (pinned to v0.23.1)
+- Source: https://hermesagent.com/docs/developer-guide/creating-skills (pinned to v1.0.2, retrieved 2026-12-12)
 
 ### Migration (v0.22 -> v0.23)
 

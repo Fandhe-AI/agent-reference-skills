@@ -48,7 +48,7 @@ curl http://localhost:3978/health   # ok
 - Always set `TEAMS_ALLOWED_USERS`; unauthorized messages are silently dropped.
 - Adapted: prefixed `cd ~/.hermes/hermes-agent &&` (as in the upstream ACP / DingTalk / SMS pages) because `pm` lives in the Hermes install checkout.
 - Meeting-summary delivery is handled by this adapter when the `teams-pipeline` catalog plugin is installed (`hermes plugins install teams-pipeline --enable`; see Teams Meetings); the settings only take effect once the plugin binds itself to the `msgraph_webhook` ingress.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging/teams (pinned to v1.0.0)
+- Source: https://hermesagent.com/docs/user-guide/messaging/teams (pinned to v1.0.2, retrieved 2026-12-12)
 
 ## Related
 

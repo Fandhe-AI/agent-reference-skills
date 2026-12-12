@@ -55,7 +55,7 @@ Directory of major capability areas (each has dedicated documentation):
 
 - Three navigation entry points are provided on the page: by experience level, by use-case goal, and a full feature overview table.
 - The learning path page links directly to each feature's detailed documentation section.
-- Source: https://hermes-agent.nousresearch.com/docs/getting-started/learning-path (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermesagent.com/docs/getting-started/learning-path (pinned to v1.0.2, retrieved 2026-12-12)
 - First-time provider setup: `hermes setup --portal` — one OAuth covers a model plus the four Tool Gateway tools (search / image / TTS / browser).
 - For custom tools, start with plugins; the Adding Tools developer page is for built-in Hermes core development.
 - Starting points by level: Beginner reads Installation, Quickstart, CLI Usage, Configuration; Intermediate reads Sessions, Messaging, Tools, Skills, Memory, Cron; Advanced reads Architecture, Adding Tools, Creating Skills, Contributing.
