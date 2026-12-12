@@ -1,0 +1,78 @@
+---
+name: aws-networking
+description: >
+  AWS (Amazon Web Services) の ARC Region switch (arc-region-switch: CreatePlan・StartPlanExecution・ApprovePlanExecutionStep)・ARC zonal shift / zonal autoshift (arc-zonal-shift: StartZonalShift・UpdateZonalAutoshiftConfiguration・StartPracticeRun)・CloudFront KeyValueStore (cloudfront-keyvaluestore: GetKey・PutKey・UpdateKeys) の API operation・データ型。他のネットワーク系モデル・IAM アクション・ガイドは今後追加。
+user-invocable: false
+---
+
+# aws-networking
+
+AWS (Amazon Web Services) のネットワーク系スキル。**現時点で収録しているのは 3 モデル（`arc-region-switch`・`arc-zonal-shift`・`cloudfront-keyvaluestore`）のみ**。
+
+- 収録済み: 3 モデルの全 API operation（`operations-1.md`）とデータ型・エラー型（`shapes-1.md`、Smithy モデル由来）。各 operation に HTTP の要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある
+- 未収録（今後追加）: 上記以外のネットワーク系モデル、IAM アクション（`references/iam-actions/`）、手書きガイド
+
+参照本文は英語（Smithy モデルからの生成物）。
+
+## ディレクトリ構成
+
+```text
+skills/aws-networking/
+  SKILL.md
+  LICENSE.md                      # ライセンス・帰属表示（CC BY-SA 4.0 / MIT-0 / Apache-2.0）
+  references/
+    api/                          # 機械生成: api-models-aws の Smithy モデル
+      README.md
+      arc-region-switch/          # README.md / operations-1.md / shapes-1.md
+      arc-zonal-shift/            # README.md / operations-1.md / shapes-1.md
+      cloudfront-keyvaluestore/   # README.md / operations-1.md / shapes-1.md
+```
+
+`samples/` と `scripts/` は本スキルに無い。
+
+## 探索手順
+
+タスクからカテゴリを引き、カテゴリの README.md で目的のページを特定する。
+
+1. 下記マッピング表でタスクに対応するカテゴリを探す
+2. そのカテゴリの README.md を参照して目的のページを特定する
+3. 該当ページの `.md` を Read して詳細を確認する
+
+補足:
+
+- operation → 各モデルの `README.md` の表から `operations-1.md#<operation 名の小文字>` へ。データ型・エラー型は `shapes-1.md` の `### <型名>` 見出しで引ける
+
+## タスク → カテゴリ マッピング
+
+| タスク | カテゴリ | 参照 README |
+|--------|---------|------------|
+| 収録済みのモデルから目的のものを探したい | api | [references/api/README.md](references/api/README.md) |
+| リージョン切り替えの plan・plan execution・承認ステップ・Route 53 ヘルスチェックの API を知りたい | api (arc-region-switch) | [references/api/arc-region-switch/README.md](references/api/arc-region-switch/README.md) |
+| zonal shift・zonal autoshift・practice run・managed resource の API を知りたい | api (arc-zonal-shift) | [references/api/arc-zonal-shift/README.md](references/api/arc-zonal-shift/README.md) |
+| CloudFront KeyValueStore のキー取得・登録・一括更新の API を知りたい | api (cloudfront-keyvaluestore) | [references/api/cloudfront-keyvaluestore/README.md](references/api/cloudfront-keyvaluestore/README.md) |
+
+## 他スキルとの使い分け
+
+- IAM / IAM Identity Center / STS は `aws-iam`
+- AWS サービス名から担当スキルの逆引きは `aws-services-index`
+- Google Cloud のネットワークは `gcp-networking`、ロードバランサー・CDN は `gcp-load-balancing`
+
+## 出典・ライセンス・改変
+
+出典（各ページの `source:` に pin を記載）:
+
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`arc-region-switch` 2022-07-26・`arc-zonal-shift` 2022-10-30・`cloudfront-keyvaluestore` 2022-07-26）
+- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）、取得 2026-12-01（CC BY-SA 4.0）。`references/iam-actions/` のページは未収録
+- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<model>/<version>/service-2.json` から `xform_name` で導出
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）に載るコマンドのみ
+
+ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
+
+- AWS ドキュメントの本文由来の内容（`references/api/` ページの「IAM actions」行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
+- AWS ドキュメントのコード（ポリシー例等）は MIT-0（`docs.aws.amazon.com` のコードを収録する追加時に適用。現在の収録ページに該当するものは無い）
+- Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
+- Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
+
+改変内容: 抜粋、トピック単位のページへの再構成、`Snippet taken from` による転記、Markdown 表への変換（Smithy JSON AST の変換、`smithy.api#documentation` の HTML の Markdown 化を含む）。
+
+本スキルは Amazon Web Services, Inc. またはその関連会社による承認・推奨を受けていない（AWS does not endorse this skill）。
