@@ -12,7 +12,7 @@ AWS (Amazon Web Services) の Amazon Cognito 系スキル。**現時点で収録
 - 収録済み: `cognito-identity-provider` の全 operation（`operations-1.md`〜`operations-4.md`）とデータ型・エラー型（`shapes-1.md`・`shapes-2.md`）。各 operation に HTTP の要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある
 - 収録済み: `cognito-identity`（identity pools / Federated Identities）と `cognito-sync` の全 operation とデータ型（各 `operations-1.md`・`shapes-1.md`）
 - 収録済み: IAM アクション（`references/iam-actions/` の `cognito-idp.md`・`cognito-identity.md`・`cognito-sync.md`）
-- 収録済み: Developer Guide の手書きガイド（概要、Getting started、設計、サインイン画面、認証、認証の詳細設定と実装〔app client・認証フロー・外部 IdP（social・SAML・OIDC）・属性マッピング〕、サインイン後のリソースアクセス、feature plan、user pool トークン〔ID・access・refresh、失効、JWT 検証、M2M スコープ、token exchange〕、ユーザー管理〔サインアップ・確認、管理者によるユーザー作成、グループ、検索・無効化、パスワード・アカウント回復、CSV インポート・移行トリガー、属性、設定の更新〕）
+- 収録済み: Developer Guide の手書きガイド（概要、Getting started、設計、サインイン画面、認証、認証の詳細設定と実装〔app client・認証フロー・外部 IdP（social・SAML・OIDC）・属性マッピング〕、サインイン後のリソースアクセス、feature plan、user pool トークン〔ID・access・refresh、失効、JWT 検証、M2M スコープ、token exchange〕、ユーザー管理〔サインアップ・確認、管理者によるユーザー作成、グループ、検索・無効化、パスワード・アカウント回復、CSV インポート・移行トリガー、属性、設定の更新〕、user pool のカスタマイズ〔Lambda trigger（pre sign-up・認証前後・inbound federation・custom auth challenge・pre token generation・migrate user・custom message・custom email / SMS sender）、email 設定〕）
 - 未収録（今後追加）: Developer Guide の残りのカテゴリ
 
 参照本文は英語（Smithy モデル・Service Authorization Reference からの生成物、および Developer Guide の Markdown twin の転記）。
@@ -34,6 +34,7 @@ skills/aws-cognito/
     user-pool-feature-plans/
     user-pool-tokens/
     managing-users/
+    customizing-user-pools/
     api/                          # 機械生成: api-models-aws の Smithy モデル
       README.md
       cognito-identity-provider/  # README.md + operations-1.md 〜 operations-4.md + shapes-1.md 〜 shapes-2.md
@@ -59,7 +60,7 @@ skills/aws-cognito/
 - operation → 同 README で名前を探して `operations-1.md`〜`operations-4.md` を開く。operation 名の見出しで引ける
 - identity pools（`cognito-identity`）・Cognito Sync（`cognito-sync`）→ 各 `README.md` から `operations-1.md` / `shapes-1.md` へ
 - IAM アクション・リソース型・condition key → `references/iam-actions/README.md` からプレフィックスごとに `cognito-idp.md` / `cognito-identity.md` / `cognito-sync.md` へ
-- 手書きガイド → 各カテゴリの README.md から。次の見出しは別ページに統合済み（独立ページを持たない）: "Getting started with AWS" → `what-is-amazon-cognito.md`、"Getting started with Amazon Cognito" → `get-started-first-sign-in.md`、"Planning your Amazon Cognito design"・"Common Amazon Cognito scenarios" → `cognito-authentication-approach.md`、"Setting up your sign-in surface"・"Migrating from the classic hosted UI to managed login" → `cognito-user-pools-managed-login.md`、"Managing users"・"Importing users into a user pool" → `managing-users.md` と README、"Turning off features to change feature plans" → `cognito-sign-in-feature-plans.md`、"Authorizing access to client or server resources with Amazon Verified Permissions"・"Accessing resources with API Gateway after sign-in" → `accessing-resources.md`
+- 手書きガイド → 各カテゴリの README.md から。次の見出しは別ページに統合済み（独立ページを持たない）: "Getting started with AWS" → `what-is-amazon-cognito.md`、"Getting started with Amazon Cognito" → `get-started-first-sign-in.md`、"Planning your Amazon Cognito design"・"Common Amazon Cognito scenarios" → `cognito-authentication-approach.md`、"Setting up your sign-in surface"・"Migrating from the classic hosted UI to managed login" → `cognito-user-pools-managed-login.md`、"Managing users"・"Importing users into a user pool" → `managing-users.md` と README、"Customizing user pools"・"Messaging and analytics" → `customizing-user-pools/README.md`、"Turning off features to change feature plans" → `cognito-sign-in-feature-plans.md`、"Authorizing access to client or server resources with Amazon Verified Permissions"・"Accessing resources with API Gateway after sign-in" → `accessing-resources.md`
 
 ## タスク → カテゴリ マッピング
 
@@ -78,6 +79,7 @@ skills/aws-cognito/
 | サインイン後のリソースアクセス: user pool トークンによる Verified Permissions・API Gateway 認可、identity pool で一時 AWS 認証情報を得る（logins map） | accessing-resources | [references/accessing-resources/README.md](references/accessing-resources/README.md) |
 | ID / access / refresh トークンの claims、トークンの失効（RevokeToken・/oauth2/revoke）、セッション管理、JWT 検証（aws-jwt-verify・JWKS）、トークンのキャッシュ、resource server とカスタムスコープ・GetClientToken、token exchange（GetDerivedToken） | user-pool-tokens | [references/user-pool-tokens/README.md](references/user-pool-tokens/README.md) |
 | ユーザー管理: サインアップ・確認（`SignUp`・`ConfirmSignUp`・`SECRET_HASH`）、管理者によるユーザー作成（`AdminCreateUser`・`AdminCreateUserConfig`）、メッセージテンプレート、グループ、検索・無効化（`ListUsers`）、パスワードとアカウント回復（`AccountRecoverySetting`）、CSV インポート・user migration trigger、属性（標準・カスタム・エイリアス）、`UpdateUserPool` | managing-users | [references/managing-users/README.md](references/managing-users/README.md) |
+| Lambda trigger の全体像（`LambdaConfig`・共通 event パラメーター・client metadata）、各 trigger（`PreSignUp`・`PostConfirmation`・`PreAuthentication`・`PostAuthentication`・inbound federation・`DefineAuthChallenge` / `CreateAuthChallenge` / `VerifyAuthChallengeResponse`・`PreTokenGeneration`（event version 1〜3）・`UserMigration`・`CustomMessage`・`CustomEmailSender` / `CustomSMSSender` と KMS）、email 設定（Cognito default / Amazon SES・sending authorization policy） | customizing-user-pools | [references/customizing-user-pools/README.md](references/customizing-user-pools/README.md) |
 | feature plan（Lite / Essentials / Plus）の比較・選択（`UserPoolTier`）、プラン変更時に無効化する機能 | user-pool-feature-plans | [references/user-pool-feature-plans/README.md](references/user-pool-feature-plans/README.md) |
 | `cognito-idp:`・`cognito-identity:`・`cognito-sync:` の IAM アクション・リソース型・condition key と operation の対応 | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
 
