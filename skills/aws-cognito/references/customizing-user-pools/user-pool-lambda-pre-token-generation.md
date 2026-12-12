@@ -210,7 +210,7 @@ The version one token can set group membership, IAM roles, and new claims in ID 
 
 #### Versions two and three
 
-The versions two and three request events add fields that customize the access token. User pools apply changes from version three events to access tokens for machine identities. These versions also add support for complex `claimsToOverride` data types in the response object. Your Lambda function can return the following types of data in the value of `claimsToOverride`:
+The versions two and three request events add fields that customize the access token. User pools apply changes from version three events to access tokens for machine identities. These versions also add support for complex `claimsToAddOrOverride` data types in the response object. Your Lambda function can return the following types of data in the value of `claimsToAddOrOverride`:
 - String
 - Number
 - Boolean
@@ -301,14 +301,16 @@ This example makes the following modifications to a user's tokens.
 
 1. Adds the scopes `openid`, `email`, and `solar-system-data/asteroids.add` to the access token.
 
-1. Suppresses the scope `phone_number` and `aws.cognito.signin.user.admin` from the access token. Removal of `phone_number` prevents retrieval of the user's phone number from `userInfo`. Removal of `aws.cognito.signin.user.admin` prevents API requests by the user to read and modify their own profile with the Amazon Cognito user pools API.
+1. Suppresses the scope `phone` and `aws.cognito.signin.user.admin` from the access token. Removal of `phone` prevents retrieval of the user's phone number from `userInfo`. Removal of `aws.cognito.signin.user.admin` prevents API requests by the user to read and modify their own profile with the Amazon Cognito user pools API.
 
 > [!NOTE]
-> The removal of `phone_number` from scopes only prevents retrieval of a user's phone number if the remaining scopes in the access token include `openid` and at least one more standard scope. For more information, see [About scopes](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-define-resource-servers.html#cognito-user-pools-define-resource-servers-about-scopes).
+> The removal of `phone` from scopes only prevents retrieval of a user's phone number if the remaining scopes in the access token include `openid` and at least one more standard scope. For more information, see [About scopes](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-define-resource-servers.html#cognito-user-pools-define-resource-servers-about-scopes).
 
 1. Sets their ID and access token `cognito:groups` claim to `"new-group-A","new-group-B","new-group-C"`.
 
 #### JavaScript
+
+Adapted (not in the official docs): the `scopesToSuppress` value `"phone_number"` is changed to `"phone"`.
 
 ```javascript
 export const handler = function(event, context) {
@@ -330,7 +332,7 @@ export const handler = function(event, context) {
           "solar-system-data/asteroids.add"
         ],
         "scopesToSuppress": [
-          "phone_number",
+          "phone",
           "aws.cognito.signin.user.admin"
         ]
       },
@@ -595,6 +597,10 @@ Amazon Cognito passes event information to your Lambda function. The function th
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-pre-token-generation.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-pre-token-generation.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; the **Topics** link lists at the start of pages and sections are omitted; callouts are written as GitHub alerts; list markers `+` are written as `-`; links to anchors within the page are written with the page URL; spaces inside link text are removed (MD039); the wording is unchanged.
 - Deprecated: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-pre-token-generation.html (retrieved 2026-12-11) states "User pools that were operational with the **Advanced security features** option on or before November 22, 2024 at 1800 GMT, and that remain on the **Lite** feature tier have access to event versions one and two of the pre token generation trigger. User pools in this legacy tier *without* advanced security features have access to event version one. Version three is *only* available in Essentials and Plus."
+- Corrected from the official docs: the source says "These versions also add support for complex `claimsToOverride` data types in the response object. Your Lambda function can return the following types of data in the value of `claimsToOverride`"; the response parameter table of the same page (https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-pre-token-generation.html, retrieved 2026-12-11) names the field `claimsToAddOrOverride`, and the page has no `claimsToOverride` field.
+- Corrected from the official docs: the source says "1. Suppresses the scope `phone_number` and `aws.cognito.signin.user.admin` from the access token. Removal of `phone_number` prevents"; the resource server page (https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-define-resource-servers.html, retrieved 2026-12-11) states that the OIDC scope `phone` "Authorizes the user attributes `phone_number` and `phone_number_verified`", and the test event of the same example requests the scopes `"aws.cognito.signin.user.admin", "openid", "email", "phone"`.
+- Corrected from the official docs: the source says "The removal of `phone_number` from scopes"; same basis as the previous line.
+- Adapted (not in the official docs): in the JavaScript example, the `scopesToSuppress` entry `"phone_number"` is changed to `"phone"`; basis: the resource server page (https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-define-resource-servers.html, retrieved 2026-12-11) names the scope `phone`, and the test event of the same example requests `"phone"`, so suppressing `"phone_number"` would not remove it.
 - Distinction: AWS Lambda itself is covered by the `aws-lambda` skill; this page covers only how Amazon Cognito uses Lambda triggers, not the Lambda service.
 - Distinction: this page describes Amazon Cognito user pools as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
 

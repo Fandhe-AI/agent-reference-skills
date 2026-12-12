@@ -313,7 +313,7 @@ The following table describes the source strings for the Lambda triggers that Am
   - **Lambda trigger:** Post authentication / **Trigger source:** `PostAuthentication_Authentication`
   - **Lambda trigger:** Define auth challenge / **Trigger source:** `DefineAuthChallenge_Authentication`
   - **Lambda trigger:** Create auth challenge / **Trigger source:** `CreateAuthChallenge_Authentication`
-  - **Lambda trigger:** Verify auth challenge / **Trigger source:** `VerifyAuthChallenge_Authentication`
+  - **Lambda trigger:** Verify auth challenge / **Trigger source:** `VerifyAuthChallengeResponse_Authentication`
   - **Lambda trigger:** Pre token generation / **Trigger source:** `TokenGeneration_Authentication`<br />`TokenGeneration_AuthenticateDevice`<br />`TokenGeneration_RefreshTokens`
   - **Lambda trigger:** Migrate user / **Trigger source:** `UserMigration_Authentication`
   - **Lambda trigger:** Custom message / **Trigger source:** `CustomMessage_Authentication`
@@ -324,7 +324,7 @@ The following table describes the source strings for the Lambda triggers that Am
   - **Lambda trigger:** Post authentication / **Trigger source:** `PostAuthentication_Authentication`
   - **Lambda trigger:** Define auth challenge / **Trigger source:** `DefineAuthChallenge_Authentication`
   - **Lambda trigger:** Create auth challenge / **Trigger source:** `CreateAuthChallenge_Authentication`
-  - **Lambda trigger:** Verify auth challenge / **Trigger source:** `VerifyAuthChallenge_Authentication`
+  - **Lambda trigger:** Verify auth challenge / **Trigger source:** `VerifyAuthChallengeResponse_Authentication`
   - **Lambda trigger:** Pre token generation / **Trigger source:** `TokenGeneration_Authentication`<br />`TokenGeneration_AuthenticateDevice`<br />`TokenGeneration_RefreshTokens`
   - **Lambda trigger:** Custom message / **Trigger source:** `CustomMessage_Authentication`
   - **Lambda trigger:** Custom email sender / **Trigger source:** `CustomEmailSender_AccountTakeOverNotification`<br />`CustomEmailSender_Authentication`
@@ -344,11 +344,6 @@ The following table describes the source strings for the Lambda triggers that Am
   - **Lambda trigger:** Custom message / **Trigger source:** `CustomMessage_UpdateUserAttribute`
   - **Lambda trigger:** Custom email sender / **Trigger source:** `CustomEmailSender_UpdateUserAttribute`
   - **Lambda trigger:** Custom SMS sender / **Trigger source:** `CustomSMSSender_UpdateUserAttribute`
-
-- [VerifyUserAttributes](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_VerifyUserAttributes.html)
-  - **Lambda trigger:** Custom message / **Trigger source:** `CustomMessage_VerifyUserAttribute`
-  - **Lambda trigger:** Custom email sender / **Trigger source:** `CustomEmailSender_VerifyUserAttribute`
-  - **Lambda trigger:** Custom SMS sender / **Trigger source:** `CustomSMSSender_VerifyUserAttribute`
 
 - [GetTokensFromRefreshToken](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_GetTokensFromRefreshToken.html)
   - **Lambda trigger:** Pre token generation
@@ -474,12 +469,12 @@ Amazon Cognito also invokes all assigned functions when an event corresponds to 
 
 | Trigger | triggerSource value | Event | 
 | --- | --- | --- | 
-| Custom sender | `CustomEmailSender_SignUp`<br />`CustomSmsSender_SignUp` | When a user signs up in your user pool. | 
-| Custom sender | `CustomEmailSender_AdminCreateUser`<br />`CustomSmsSender_AdminCreateUser` | When you create a user as an administrator and Amazon Cognito sends them a temporary password. | 
-| Custom sender | `CustomEmailSender_ForgotPassword`<br />`CustomSmsSender_ForgotPassword` | When your user requests a password reset. | 
-| Custom sender | `CustomEmailSender_UpdateUserAttribute`<br />`CustomSmsSender_UpdateUserAttribute` | When a user changes their email address or phone number and Amazon Cognito sends a verification code. | 
-| Custom sender | `CustomEmailSender_VerifyUserAttribute`<br />`CustomSmsSender_VerifyUserAttribute` | When a user adds an email address or phone number and Amazon Cognito sends a verification code. | 
-| Custom sender | `CustomEmailSender_Authentication`<br />`CustomSmsSender_Authentication` | When a user who has configured SMS or email MFA or OTP signs in. | 
+| Custom sender | `CustomEmailSender_SignUp`<br />`CustomSMSSender_SignUp` | When a user signs up in your user pool. | 
+| Custom sender | `CustomEmailSender_AdminCreateUser`<br />`CustomSMSSender_AdminCreateUser` | When you create a user as an administrator and Amazon Cognito sends them a temporary password. | 
+| Custom sender | `CustomEmailSender_ForgotPassword`<br />`CustomSMSSender_ForgotPassword` | When your user requests a password reset. | 
+| Custom sender | `CustomEmailSender_UpdateUserAttribute`<br />`CustomSMSSender_UpdateUserAttribute` | When a user changes their email address or phone number and Amazon Cognito sends a verification code. | 
+| Custom sender | `CustomEmailSender_VerifyUserAttribute`<br />`CustomSMSSender_VerifyUserAttribute` | When a user adds an email address or phone number and Amazon Cognito sends a verification code. | 
+| Custom sender | `CustomEmailSender_Authentication`<br />`CustomSMSSender_Authentication` | When a user who has configured SMS or email MFA or OTP signs in. | 
 | Custom sender | CustomEmailSender\_AccountTakeOverNotification | When your threat protection settings take an automated action against a user's sign-in attempt and the action for the risk level includes a notification. | 
 
 ## Notes
@@ -487,6 +482,9 @@ Amazon Cognito also invokes all assigned functions when an event corresponds to 
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-working-with-lambda-triggers.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-working-with-lambda-triggers.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; the **Topics** link lists at the start of pages and sections are omitted; callouts are written as GitHub alerts; list markers `+` are written as `-`; links to anchors within the page are written with the page URL; emphasis markers that enclose spaces, which would render as literal asterisks, are removed from the link items (MD037); the wording is unchanged.
 - Corrected from the official docs: the source says "[UpdateUserPool](https://docs.aws.amazon.com/)"; the link target of the `UpdateUserPool` operation is its API reference page https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateUserPool.html (retrieved 2026-12-11), as for the `UpdateUserPool` link in the preceding list item of the same page.
+- Corrected from the official docs: the source says "`VerifyAuthChallenge_Authentication`"; in both the `InitiateAuth` and the `RespondToAuthChallenge` lists, the trigger source table of the same page (https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-working-with-lambda-triggers.html, retrieved 2026-12-11) lists the Verify auth challenge trigger source as `VerifyAuthChallengeResponse_Authentication`.
+- Omitted: the `VerifyUserAttributes` item and its three trigger source entries (`CustomMessage_VerifyUserAttribute`, `CustomEmailSender_VerifyUserAttribute`, `CustomSMSSender_VerifyUserAttribute`) in **Connecting API operations to Lambda triggers**, because the pinned Amazon Cognito user pools API model (`aws/api-models-aws` commit 5f67801665323ce243c208079783ed895324e99a) has no `VerifyUserAttributes` operation; its `VerifyUserAttribute` operation verifies a code rather than sending one.
+- Corrected from the official docs: in the **Custom sender triggers** table the source says "`CustomSmsSender_SignUp`", "`CustomSmsSender_AdminCreateUser`", "`CustomSmsSender_ForgotPassword`", "`CustomSmsSender_UpdateUserAttribute`", "`CustomSmsSender_VerifyUserAttribute`" and "`CustomSmsSender_Authentication`"; the same page (https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-working-with-lambda-triggers.html, retrieved 2026-12-11) and the custom SMS sender trigger page (https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-custom-sms-sender.html, retrieved 2026-12-11) write these trigger sources as `CustomSMSSender_*`, for example `CustomSMSSender_SignUp`.
 - Distinction: AWS Lambda itself is covered by the `aws-lambda` skill; this page covers only how Amazon Cognito uses Lambda triggers, not the Lambda service.
 
 ## Related

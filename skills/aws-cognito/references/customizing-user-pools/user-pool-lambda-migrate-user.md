@@ -160,13 +160,11 @@ Amazon Cognito invokes the migrate user trigger only when the user doesn't alrea
 **Amazon Cognito can't invoke the function**  
 If you set the trigger with a resource-based policy on the function rather than through the Amazon Cognito console, the policy must allow the `cognito-idp.amazonaws.com` service principal to call `lambda:InvokeFunction`, scoped to your user pool ARN. The console adds this permission for you; a function wired up with infrastructure as code or the Lambda API needs it added explicitly. Without it, migration fails because Amazon Cognito can't invoke the trigger.
 
-**The user signs in but no profile is created**  
-Amazon Cognito creates the migrated user only when your function returns the response in the exact shape it expects: the `userAttributes` field must be present and must include every attribute marked required on the user pool. A function that authenticates the user but returns an empty or malformed `response` object, or omits a required attribute, completes the sign-in call without persisting a profile. Return `userAttributes` with all required attributes, and set `finalUserStatus` and `messageAction` as needed.
-
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-migrate-user.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-migrate-user.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; the **Topics** link lists at the start of pages and sections are omitted; links to anchors within the page are written with the page URL; the wording is unchanged.
+- Omitted: the troubleshooting item **The user signs in but no profile is created** of **Troubleshooting the migrate user trigger**, because it states that a response that "omits a required attribute, completes the sign-in call without persisting a profile", while the response parameter table of the same page (https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-migrate-user.html, retrieved 2026-12-11) states "If any required attributes are missing during the migration, Amazon Cognito uses default values."
 - Distinction: AWS Lambda itself is covered by the `aws-lambda` skill; this page covers only how Amazon Cognito uses Lambda triggers, not the Lambda service.
 
 ## Related
