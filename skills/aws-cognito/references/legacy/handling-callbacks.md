@@ -71,35 +71,6 @@ onFailure: function(err) {
 
 Conflicts may arise if the same key has been modified on the local store and in the sync store. The `onConflict()` method handles conflict resolution. If you don't implement this method, the synchronization will be aborted when there is a conflict.
 
-```javascript
-onConflict: function(dataset, conflicts, callback) {
-
-   var resolved = [];
-
-   for (var i=0; i<conflicts.length; i++) {
-
-      // Take remote version.
-      resolved.push(conflicts[i].resolveWithRemoteRecord());
-
-      // Or... take local version.
-      // resolved.push(conflicts[i].resolveWithLocalRecord());
-
-      // Or... use custom logic.
-      // var newValue = conflicts[i].getRemoteRecord().getValue() + conflicts[i].getLocalRecord().getValue();
-      // resolved.push(conflicts[i].resovleWithValue(newValue);
-
-   }
-
-   dataset.resolve(resolved, function() {
-      return callback(true);
-   });
-
-   // Or... callback false to stop the synchronization process.
-   // return callback(false);
-
-}
-```
-
 **onDatasetDeleted()**
 
 When a dataset is deleted, the Amazon Cognito client uses the `onDatasetDeleted()` callback to decide whether the local cached copy of the dataset should be deleted too. By default, the dataset is not deleted.
@@ -135,6 +106,7 @@ onDatasetMerged: function(dataset, datasetNames, callback) {
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/handling-callbacks.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/handling-callbacks.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - Dropped languages: Android, Unity, Xamarin, iOS - Objective-C, iOS - Swift (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Source inconsistency: the source says "Applications are notified of the merge through the `onDatasetsMerged()` callback" under **onDatasetMerged()**, while its code defines `onDatasetMerged`, and the synchronize example lists `onDatasetMerged`. The text and the code are kept as in the source.
+- Omitted: the `onConflict()` code example, because its commented custom-logic lines contain the misspelled method `resovleWithValue` and an unclosed `push(` call that cannot be verified against the SDK here. The `onConflict` stub in the `synchronize()` example above remains.
 - Deprecated: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sync-availability-change.html (retrieved 2026-12-11) states "Amazon Cognito Sync is no longer open to new customers."
 - Mechanical change: heading levels are shifted under the template sections; the Note call-out is written as a GitHub alert; the wording is unchanged.
 

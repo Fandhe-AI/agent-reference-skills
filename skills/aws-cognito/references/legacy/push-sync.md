@@ -37,7 +37,7 @@ You can enable push sync via the Amazon Cognito console. From the [console home 
 
 1. Grant SNS Access to Your Application
 
-In the AWS Identity and Access Management console, configure your IAM roles to have full Amazon SNS access, or create a new role that has full Amazon SNS access. The following example role trust policy grants Amazon Cognito Sync a limited ability to assume an IAM role. Amazon Cognito Sync can only assume the role when it does so on behalf of both the identity pool in the `aws:SourceArn` condition and the account in the `aws:SourceAccount` condition.
+The following example role trust policy grants Amazon Cognito Sync a limited ability to assume an IAM role. Amazon Cognito Sync can only assume the role when it does so on behalf of both the identity pool in the `aws:SourceArn` condition and the account in the `aws:SourceAccount` condition.
 
 #### JSON
 
@@ -71,6 +71,7 @@ To learn more about IAM roles, see [Roles (Delegation and Federation)](https://d
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/push-sync.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/push-sync.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - Dropped languages: Android, iOS - Objective-C, iOS - Swift (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only). The three sections "Use push sync in your app" of these platforms are the only app-side code of the source page, so none remains.
 - Source inconsistency: the source describes the console steps "Click the name of the identity pool ... **Manage Identity Pools** ... **Push synchronization**", while the current console steps (https://docs.aws.amazon.com/cognito/latest/developerguide/identity-pools-sync.html, retrieved 2026-12-11) are "Choose the **Identity pool properties** tab. In **Push synchronization**, select **Edit**". Both texts are kept as in their sources; see [Using Amazon Cognito Sync with identity pools](./identity-pools-sync.md).
+- Omitted: the instruction to configure the IAM role with full Amazon SNS access (or create a role with full Amazon SNS access), because it grants broader permissions than publishing to the platform application needs; the trust policy below only limits who can assume the role, not what the role can do.
 - Deprecated: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sync-availability-change.html (retrieved 2026-12-11) states "Amazon Cognito Sync is no longer open to new customers."
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Distinction: the role trust policy and the Amazon SNS access above are IAM concepts of this feature. For IAM roles, policies and AWS STS see the `aws-iam` skill.
