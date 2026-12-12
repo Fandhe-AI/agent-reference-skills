@@ -24,13 +24,6 @@ Typical operations that make a user active are sign-in, sign-up, and password re
 **Manage request rates**  
 You can provision extra request-rate capacity yourself for each adjustable API category. You can raise or lower your provisioned limit on the Amazon Cognito console or with the provisioning API operations, such as `UpdateProvisionedLimit`. Your provisioned limit can increase up to your account-level maximum, and changes take effect immediately. You pay for extra capacity only while you need it. To raise your account-level maximum, see [Requesting a quota increase](https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html#api-request-rate-quotas). To manage provisioned limits, see [Managing provisioned limits](https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html#provisioned-quotas). You might also reduce the volume of requests in your application. For more information, see [Optimize request rates for quota limits](https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html#optimize-quotas).
 
-**Request a new token only when you need one**  
-Machine to machine (M2M) authorization with client credentials grants can reach a high volume of token requests. Each new token request has an effect on your request-rate quota and the size of your bill. To optimize cost, include token expiration settings and token handling in the design of your applications.
-- [Cache access tokens](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-tokens-caching-tokens.html) so that when your application requests a new token, it receives a cached version of a previously issued token. When you implement this method, your caching proxy acts as a guard against applications that request access tokens without awareness of the expiration of previously acquired tokens. Caching tokens is ideal for short-lived microservices like Lambda functions and Docker containers.
-- Implement token-handling mechanisms in your applications that account for token expiration. Don’t request a new token until previous tokens are about to expire. As a best practice, refresh tokens at about 75% of the token lifetime. This practice maximizes token duration while ensuring user continuity in your application.
-
-  Evaluate the confidentiality and availability needs of each application and configure the user pool app client to issue access tokens with an appropriate validity period. Custom token duration works best with longer-lived APIs and servers that can persistently manage the frequency of requests for credentials.
-
 Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html
 
 ```json
@@ -42,6 +35,13 @@ Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/quo
     "RequestedLimitValue": 300
 }
 ```
+
+**Request a new token only when you need one**  
+Machine to machine (M2M) authorization with client credentials grants can reach a high volume of token requests. Each new token request has an effect on your request-rate quota and the size of your bill. To optimize cost, include token expiration settings and token handling in the design of your applications.
+- [Cache access tokens](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-tokens-caching-tokens.html) so that when your application requests a new token, it receives a cached version of a previously issued token. When you implement this method, your caching proxy acts as a guard against applications that request access tokens without awareness of the expiration of previously acquired tokens. Caching tokens is ideal for short-lived microservices like Lambda functions and Docker containers.
+- Implement token-handling mechanisms in your applications that account for token expiration. Don’t request a new token until previous tokens are about to expire. As a best practice, refresh tokens at about 75% of the token lifetime. This practice maximizes token duration while ensuring user continuity in your application.
+
+  Evaluate the confidentiality and availability needs of each application and configure the user pool app client to issue access tokens with an appropriate validity period. Custom token duration works best with longer-lived APIs and servers that can persistently manage the frequency of requests for credentials.
 
 ## Notes
 
