@@ -1,0 +1,76 @@
+---
+name: aws-observability
+description: >
+  AWS (Amazon Web Services) の オブザーバビリティ API リファレンス。CloudWatch investigations / AWS AI Ops (aiops) の
+  CreateInvestigationGroup・PutInvestigationGroupPolicy、Amazon Managed Service for Prometheus (amp) の
+  CreateWorkspace・CreateScraper・CreateRuleGroupsNamespace、CloudWatch Application Insights の
+  Problem・Observation・Workload データ型。他モデル・IAM アクション一覧・ガイドは未収録。
+user-invocable: false
+---
+
+# aws-observability
+
+AWS のオブザーバビリティ系 API を収録するスキル。参照本文は英語（Smithy モデルからの生成物）。
+
+- 収録済み `aiops`: operation 全件とデータ型
+- 収録済み `amp`: operation 全件とデータ型
+- 収録済み `application-insights`: データ型のみ（operation は未収録）
+- 未収録: 残り 13 モデル（`application-signals`・`cloudtrail`・`cloudtrail-data`・`cloudwatch`・`cloudwatch-logs`・`cloudwatchomni`・`devops-guru`・`grafana`・`oam`・`observabilityadmin`・`rum`・`synthetics`・`xray`）、IAM アクション（`references/iam-actions/`）、手書きガイド
+
+## ディレクトリ構成
+
+```text
+skills/aws-observability/
+├── SKILL.md
+├── LICENSE.md
+└── references/
+    └── api/
+        ├── README.md
+        ├── aiops/            README.md, operations-1.md, shapes-1.md
+        ├── amp/              README.md, operations-1.md, shapes-1.md
+        └── application-insights/   README.md, shapes-1.md（データ型のみ）
+```
+
+`samples/` と `scripts/` は本スキルに無い。
+
+## 探索手順
+
+1. 下の「タスク → カテゴリ マッピング」から対象モデルの README を選ぶ
+2. README の索引表で operation またはデータ型のページを特定する
+3. ページを開く。operation の見出しは `` ### `Name` `` 形式、データ型は `### <型名>` で引ける。`application-insights` の operation はまだ無い
+
+## タスク → カテゴリ マッピング
+
+| タスク | 参照先 |
+| --- | --- |
+| 3 モデルの索引から選ぶ | `references/api/README.md` |
+| investigation group の作成・更新・削除、リソースポリシー、タグ (`aiops`) | `references/api/aiops/README.md` |
+| workspace・scraper・rule groups namespace・alert manager・anomaly detector・logging 設定 (`amp`) | `references/api/amp/README.md` |
+| Problem・Observation・Workload 等のデータ型とエラー型 (`application-insights`) | `references/api/application-insights/README.md` |
+
+## 他スキルとの使い分け
+
+- IAM ポリシー・ロールそのものは `aws-iam`
+- サービス名からの逆引きは `aws-services-index`
+- Google Cloud の監視・ログは `gcp-observability`
+
+## 出典・ライセンス・改変
+
+出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
+
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`aiops` 2018-05-10・`amp` 2020-08-01・`application-insights` 2018-11-25）
+- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
+- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）から `xform_name` で導出
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `aiops` / `amp` ページに載るコマンドのみ
+- 手書きガイド: 未収録
+
+ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
+
+- AWS ドキュメントの本文由来の内容（`aiops` / `amp` の operations ページの「IAM actions」行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
+- AWS ドキュメントのコード（MIT-0）: 現在の収録ページにコード例は無い
+- Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
+- Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
+
+改変内容: 抜粋、ページへの再構成、Markdown 表への変換（Smithy モデルの変換を含む）。
+
+本スキルは Amazon Web Services, Inc. またはその関連会社による承認・推奨を受けていない（AWS does not endorse this skill）。
