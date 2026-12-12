@@ -32,7 +32,7 @@ To access the Amazon Cognito console, you must have a minimum set of permissions
 
 You don't need to allow minimum console permissions for users that are making calls only to the AWS CLI or the AWS API. Instead, allow access to only the actions that match the API operation that they're trying to perform.
 
-To ensure that users and roles can still use the Amazon Cognito console, also attach the Amazon Cognito `ConsoleAccess` or `ReadOnly` AWS managed policy to the entities. For more information, see [Adding permissions to a user](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_change-permissions.html#users_change_permissions-add-console) in the *IAM User Guide*.
+To ensure that users and roles can still use the Amazon Cognito console, also attach the Amazon Cognito `AmazonCognitoPowerUser` or `AmazonCognitoReadOnly` AWS managed policy to the entities. For more information, see [Adding permissions to a user](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_change-permissions.html#users_change_permissions-add-console) in the *IAM User Guide*.
 
 ### Allow users to view their own permissions
 
@@ -132,6 +132,7 @@ This example shows how you might create a policy that allows IAM users to view t
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; the **Topics** link lists at the start of pages and sections are omitted; callouts are written as GitHub alerts; list markers `+` are written as `-`; links to anchors within the page are written with the page URL; the wording is unchanged.
 - Distinction: this page describes how Amazon Cognito uses IAM. For IAM roles and policies and AWS STS see the `aws-iam` skill.
+- Corrected from the official docs: the source says "also attach the Amazon Cognito `ConsoleAccess` or `ReadOnly` AWS managed policy to the entities."; https://docs.aws.amazon.com/cognito/latest/developerguide/security-iam-awsmanpol.html (retrieved 2026-12-11, see `security-iam-awsmanpol.md`) lists the AWS managed IAM policies that grant access to Amazon Cognito as `AmazonCognitoPowerUser` (accessing and managing all aspects of identity pools and user pools), `AmazonCognitoReadOnly` (read-only access) and `AmazonCognitoDeveloperAuthenticatedIdentities`; no policy named `ConsoleAccess` or `ReadOnly` is listed.
 
 ## Related
 

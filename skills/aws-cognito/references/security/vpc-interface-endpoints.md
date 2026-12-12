@@ -186,7 +186,7 @@ You can use these context keys in VPC endpoint policies to restrict access based
 
 Amazon Cognito supports controlling access to your resources with [resource control policies](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html) (RCPs). With [network-based condition keys](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-network-properties), RCPs can define the networks and actions that are permitted for AWS PrivateLink access to your user pools and identity pools. The `Action` statements in RCPs can control access to both authenticated and unauthenticated user pool API operations.
 
-For example, the following example policy prevents access to all user pools from a specific VPC.
+For example, the following example policy prevents access to all user pools from outside a specific VPC.
 
 ```json
 {
@@ -241,13 +241,15 @@ For more information, see [Control access to services using endpoint policies](h
 **Example: VPC endpoint policy for user pool actions**  
 The following is an example of a custom endpoint policy for user pools. When you attach this policy to your interface endpoint, it grants access to the listed user pool actions for all principals on all resources.
 
+Adapted (not in the official docs): the assumed-role session ARN uses the `sts` namespace, and the statement for unauthenticated operations names `"Principal": "*"`.
+
 ```json
 {
    "Version": "2012-10-17",
    "Statement": [
       {
          "Principal": { 
-            "AWS": "{{arn:aws:iam::123456789012:assumed-role/MyWebAppRole/MyWebAppSession}}"
+            "AWS": "{{arn:aws:sts::123456789012:assumed-role/MyWebAppRole/MyWebAppSession}}"
          }, 
          "Effect": "Allow",
          "Action": [
@@ -258,6 +260,7 @@ The following is an example of a custom endpoint policy for user pools. When you
          "Resource":"arn:{{aws}}:cognito-idp:{{us-east-1}}:123456789012:userpool/{{us-east-1_EXAMPLE}}"
       },
       {
+         "Principal": "*",
          "Effect": "Allow",
          "Action": [
             "{{cognito-idp}}:{{InitiateAuth}}",
@@ -361,6 +364,9 @@ The following example policy grants access to identity pool administrative actio
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/vpc-interface-endpoints.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/vpc-interface-endpoints.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists at the start of pages and sections are omitted; callouts are written as GitHub alerts; list markers `+` are written as `-`; links to anchors within the page are written with the page URL; the wording is unchanged.
+- Corrected from the official docs: the source says "For example, the following example policy prevents access to all user pools from a specific VPC."; the example policy on the same page (Sid `DenyCognitoAccessOutsideVPC`, `Deny` with `StringNotEqualsIfExists` on `aws:SourceVpc`) denies requests that don't come from the specified VPC, and https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_IfExists (retrieved 2026-12-12) shows that an `...IfExists` condition evaluates to true when the key is not present, so requests without `aws:SourceVpc` (public origin) are denied too.
+- Adapted (not in the official docs): the source's user pool endpoint policy example uses the principal `arn:aws:iam::123456789012:assumed-role/MyWebAppRole/MyWebAppSession`; https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html (retrieved 2026-12-12) shows that assumed-role session ARNs use the `sts` namespace (`arn:aws:sts::account:assumed-role/role-name/role-session-name`). The second statement of the source omits `Principal`; https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html (retrieved 2026-12-12) states that the `Principal` element must be used in resource-based policies, and this page states "Your VPC endpoint policy or RCP must allow all principals for these actions." for unauthenticated operations such as `InitiateAuth`, so `"Principal": "*"` is added.
+- Source inconsistency: the source says "All SDK-based user pool API requests to `cognito-idp` service endpoints accept requests through AWS PrivateLink, with the exception of `CreateUserPoolDomain`." for user pools that might have a domain; the table footnotes on the same page state "The existence of a user pool domain prevents completion of any user pool requests that transit a VPC endpoint." and "User pool must *not* have a domain assigned." for SDK and REST API requests through a VPC endpoint. Both statements are kept verbatim.
 - Distinction: this page describes interface endpoints for Amazon Cognito. For IAM roles and policies and AWS STS see the `aws-iam` skill.
 
 ## Related
