@@ -14,7 +14,7 @@
 # （そのまま wrapper 化すると機能が失われる）。上流 PR #80 で `*-close-superseded`
 # として実装されたため、本ファイルでオプトインして移行する。
 #
-# 参照 SHA の検証記録（2026-08-17 実測）:
+# 導入時の参照 SHA の検証記録（2026-08-17 実測。当時の参照は SHA 固定で、現在は `@latest`）:
 # - 到達性: `gh api repos/Fandhe-AI/actions/compare/main...8dea43ee40a7137f47fa974df2f297d1938ac48c`
 #   → `{"status":"identical","ahead_by":0,"behind_by":0}`。upstream main の祖先であることを
 #   確認した（実測時点では main の tip そのもの）。以後 main が進めば status は behind へ
@@ -33,8 +33,9 @@
 # - 実行時間上限: 呼び出し先ジョブは validate-inputs 5 分・submodule 10 分・skills 15 分の
 #   `timeout-minutes` を持つ（移行前の各ジョブと同値）。reusable workflow を呼ぶジョブ自身には
 #   `timeout-minutes` を設定できないため、上限は上流のこの契約で担保される
-# - タグ未公開（0 tags / 0 releases）のため SHA 固定が必須で、Dependabot による自動更新は
-#   効かない。上流更新時は本記録ごと手で差し替える
+# - 当時はタグ未公開（0 tags / 0 releases）のため SHA 固定にしていた。現在は他の
+#   Fandhe-AI/actions と同じく `@latest` で参照し、上流の更新は自動で届く（オーナー決定
+#   2026-12-11。Fandhe-AI 組織の内部は信用し @latest で参照する）。上記は固定していた当時の SHA の記録
 #
 # runner 選択の根拠（移行前ファイルから引き継ぎ）:
 # 本リポジトリは public のため、組織の runner 方針に従い GitHub ホステッド（ubuntu-latest）を
@@ -69,7 +70,8 @@ concurrency:
 
 jobs:
   update-external:
-    # Fandhe-AI/actions はタグ未公開のため main 追従の最新コミット SHA に固定する
+    # Fandhe-AI/actions は例外なく可変タグ @latest で参照する（latest は main へ自動追従。
+    # オーナー決定 2026-12-11。Fandhe-AI 組織の内部は信用し @latest で参照する）
     uses: Fandhe-AI/actions/.github/workflows/update-external.yml@latest
     permissions:
       contents: read
