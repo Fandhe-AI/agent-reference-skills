@@ -196,7 +196,7 @@ Your application calculates the `SECRET_HASH` for the current user, app client, 
 Base64 ( HMAC_SHA256 ( "Client Secret Key", "Username" + "Client Id" ) )
 ```
 
-The `Username` must be the value sent in the request. For the `REFRESH_TOKEN_AUTH` flow, when the user name isn't a sign-in attribute, use the user's `sub`. To get the client secret, you can:
+For sign-in operations, the `Username` can be the value of any user pool sign-in attribute that the request sent. For the `REFRESH_TOKEN_AUTH` flow, use the `username` claim from the user's access or ID token when `username` is a sign-in attribute (even if the user signed in with an email address or phone number alias), and use the user's `sub` claim when `username` isn't a sign-in attribute. To get the client secret, you can:
 
 1. Open the Amazon Cognito console and navigate to your app client from the **App clients** menu. In the **App client information** section, locate **Client secret**. Choose **Show client secret** and your app client secret appears.
 
@@ -225,7 +225,7 @@ The `SECRET_HASH` value is wrong. The calculation used the wrong user name, clie
 
 **Solution**  
 - Recompute the secret hash with the exact user name sent in the request, the correct client ID, and the current client secret.
-- For the `REFRESH_TOKEN_AUTH` flow, when the user name isn't a sign-in attribute, use the user's `sub` as the user name in the calculation.
+- For the `REFRESH_TOKEN_AUTH` flow, use the `username` claim from the user's token when `username` is a sign-in attribute, and the user's `sub` claim when it isn't, as the user name in the calculation. Do not use the email address or phone number the user signed in with.
 - If the client secret was rotated or deleted, get the current secret and recalculate.
 
 #### `App client {{client-id}} is not configured for secret but secret hash was received`
@@ -813,6 +813,7 @@ For additional troubleshooting guidance, you can also explore the following exte
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/troubleshooting.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/troubleshooting.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - Deprecated: https://docs.aws.amazon.com/cognito/latest/developerguide/troubleshooting.html (retrieved 2026-12-11) states "The legacy setting instead returns `UserNotFoundException` with `User does not exist.`"
 - Deprecated: https://docs.aws.amazon.com/cognito/latest/developerguide/troubleshooting.html (retrieved 2026-12-11) states "Amazon Cognito sends SMS messages through AWS End User Messaging SMS, which needs permission for `sms-voice:SendTextMessage`, or through the legacy Amazon SNS path, which needs permission for `sns:Publish`."
+- Corrected from the official docs: the source says "The `Username` must be the value sent in the request" for the secret hash; the user pool sign-up and sign-in page https://docs.aws.amazon.com/cognito/latest/developerguide/signing-up-users-in-your-app.html (retrieved 2026-12-11) states that for `REFRESH_TOKEN_AUTH` the username element comes from the `username` claim when `username` is a sign-in attribute, and from the `sub` claim otherwise. The text is corrected accordingly.
 - Corrected from the official docs: the source says "the initial authentication flow must be `USER_SRP_AUTH`"; the device tracking page https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html (retrieved 2026-12-11) states that "Choose an `AuthFlow` of `USER_SRP_AUTH`, `REFRESH_TOKEN_AUTH`, `USER_PASSWORD_AUTH`, or `CUSTOM_AUTH`." The text is corrected to list the flows that the device tracking page allows.
 - Corrected from the official docs: the source says the IdP-initiated `RelayState` uses "the required format: `redirect_uri=REDIRECT_URI&state=STATE`"; https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-SAML-session-initiation.html (retrieved 2026-12-11) states that for IdP-initiated SAML "the details of your request must be formatted as a `RelayState` parameter in the body of an `HTTP POST` request" and shows `RelayState=identity_provider%3D...%26client_id%3D...%26redirect_uri%3D...%26response_type%3Dcode%26scope%3D...`, and https://docs.aws.amazon.com/cognito/latest/developerguide/saml2-idpresponse-endpoint.html lists `response_type`, `client_id`, `redirect_uri`, `identity_provider` (or `idp_identifier`), and `scope` as the contents, so the format is corrected to match.
 - Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-`; in-page links (`#...`) are written as full page URLs so that they keep working after the heading shift; the wording is unchanged.
