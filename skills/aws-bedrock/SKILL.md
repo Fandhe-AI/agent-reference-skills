@@ -1,7 +1,7 @@
 ---
 name: aws-bedrock
 description: >
-  AWS (Amazon Web Services) の Amazon Bedrock 系 API の operation・データ型・エラー型。agent-registry-control / agent-registry / agent-discovery の CreateRegistry・CreateRegistryRecord・SubmitRegistryRecordForApproval・SearchDiscoverableRegistryRecords、IAM アクション (agent-registry 接頭辞)、boto3・CLI 名。bedrock・bedrock-runtime 等は今後追加。
+  AWS (Amazon Web Services) の Amazon Bedrock 系 API の operation・データ型・エラー型。agent-registry-control / agent-registry / agent-discovery の CreateRegistry・CreateRegistryRecord・SubmitRegistryRecordForApproval・SearchDiscoverableRegistryRecords、IAM アクション (agent-registry / agent-discovery 接頭辞)、boto3・CLI 名。bedrock・bedrock-runtime 等は今後追加。
 user-invocable: false
 ---
 
