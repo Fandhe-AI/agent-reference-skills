@@ -124,46 +124,13 @@ When you write functions for the Sync Trigger event, observe the following:
 - To add a record, add a new record to the datasetRecords array.
 - Amazon Cognito ignores any omitted record in the response when Amazon Cognitoupdates the record.
 
-**Sample Lambda function**
-
-The following sample Lambda function shows how to access, modify and remove the data.
-
-```javascript
-console.log('Loading function');
-
-exports.handler = function(event, context) {
-    console.log(JSON.stringify(event, null, 2));
-
-    //Check for the event type
-    if (event.eventType === 'SyncTrigger') {
-
-        //Modify value for a key
-        if('SampleKey1' in event.datasetRecords){
-            event.datasetRecords.SampleKey1.newValue = 'ModifyValue1';
-            event.datasetRecords.SampleKey1.op = 'replace';
-        }
-
-        //Remove a key
-        if('SampleKey2' in event.datasetRecords){
-            event.datasetRecords.SampleKey2.op = 'remove';
-        }
-
-        //Add a key
-        if(!('SampleKey3' in event.datasetRecords)){
-            event.datasetRecords.SampleKey3={'newValue':'ModifyValue3', 'op' : 'replace'};
-        }
-
-    }
-    context.done(null, event);
-};
-```
-
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-events.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-events.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - Deprecated: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sync-availability-change.html (retrieved 2026-12-11) states "Amazon Cognito Sync is no longer open to new customers."
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Distinction: the Lambda function and its resource-based policy above are AWS Lambda concepts of this feature. For AWS Lambda functions, runtimes and permissions see the `aws-lambda` skill.
+- Omitted: the source's sample Lambda function (JavaScript), because it removes `SampleKey2` and overwrites `SampleKey1` with a fixed value on every sync, which destroys user data when attached to a Sync Trigger.
 - Mechanical change: list markers `+` are written as `-`; the Note call-outs are written as GitHub alerts; the numbered step that contains a Note and a policy keeps its indentation; the wording is unchanged.
 
 ## Related
