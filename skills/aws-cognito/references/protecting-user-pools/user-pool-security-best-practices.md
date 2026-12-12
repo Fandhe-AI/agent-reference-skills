@@ -29,7 +29,7 @@ The following settings are some of the ways that you can manage public and inter
 | Setting | Available options | Configured on | Effect on public authentication | Console setting | API operation and parameter |
 | --- | --- | --- | --- | --- | --- |
 | [Self-service sign-up](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-admin-create-user-policy.html) | Permit users to sign up for an account or create user accounts as an administrator. | User pool | Prevent public sign-up | Sign-up – Self-service sign-up | [CreateUserPool](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateUserPool.html#CognitoUserPools-CreateUserPool-request-AdminCreateUserConfig), [UpdateUserPool](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateUserPool.html#CognitoUserPools-UpdateUserPool-request-AdminCreateUserConfig)<br />`AdminCreateUserConfig` – `AllowAdminCreateUserOnly` |
-| [Administrator confirmation](https://docs.aws.amazon.com/cognito/latest/developerguide/signing-up-users-in-your-app.html#signing-up-users-in-your-app-and-confirming-them-as-admin) | Send confirmation codes to new users or require administrators to confirm them. | User pool | Prevent confirmation of sign-up without administrator action | Sign-up – Cognito-assisted verification and confirmation | [CreateUserPool](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateUserPool.html#CognitoUserPools-CreateUserPool-request-AccountRecoverySetting), [UpdateUserPool](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateUserPool.html#CognitoUserPools-UpdateUserPool-request-AccountRecoverySetting)<br />`AccountRecoverySettings` – `admin_only` |
+| [Administrator confirmation](https://docs.aws.amazon.com/cognito/latest/developerguide/signing-up-users-in-your-app.html#signing-up-users-in-your-app-and-confirming-them-as-admin) | Send confirmation codes to new users or require administrators to confirm them. | User pool | Prevent confirmation of sign-up without administrator action | Sign-up – Cognito-assisted verification and confirmation | [AdminConfirmSignUp](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminConfirmSignUp.html) |
 | [User disclosure](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-managing-errors.html) | Deliver "user not found" messages at sign-in and password reset or prevent disclosure. | App client | Guard against guessing sign-in name, email address, or phone numbers | App clients – Prevent user existence errors | [CreateUserPoolClient](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateUserPoolClient.html#CognitoUserPools-CreateUserPoolClient-request-PreventUserExistenceErrors), [UpdateUserPoolClient](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateUserPoolClient.html#CognitoUserPools-UpdateUserPoolClient-request-PreventUserExistenceErrors)<br />`PreventUserExistenceErrors` |
 | [Client secret](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-client-apps.html#user-pool-settings-client-app-client-types) | Require or don't require a secret hash at sign-up, sign-in, password reset | App client | Guard against authentication requests from unauthorized sources | App clients – Client secret | [CreateUserPoolClient](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateUserPoolClient.html#CognitoUserPools-CreateUserPoolClient-request-GenerateSecret)<br />`GenerateSecret` |
 | [Web ACLs](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-waf.html) | Enable or don't enable a network firewall for authentication requests | User pool | Limit or prevent access based on administrator-defined request characteristics and IP address rules | AWS WAF – WAF settings | [AssociateWebACL](https://docs.aws.amazon.com/waf/latest/APIReference/API_AssociateWebACL.html#WAF-AssociateWebACL-request-ResourceArn)<br />`ResourceArn` |
@@ -71,6 +71,8 @@ Although you can create IAM policies with permissions for user authentication op
 
 You can limit levels of user pool administration with least-privilege `Action` lists. The following example policy is for an administrator who can manage IdPs, resource servers, app clients, and the user pool domain, but not users or the user pool.
 
+Adapted (not in the official docs): `cognito-idp:DescribeUserPoolDomain` and `cognito-idp:ListUserPools` are moved to a separate statement with `"Resource": "*"`, because they do not support resource-level permissions.
+
 #### JSON
 
 ```json
@@ -93,13 +95,11 @@ You can limit levels of user pool administration with least-privilege `Action` l
         "cognito-idp:DescribeResourceServer",
         "cognito-idp:DescribeUserPool",
         "cognito-idp:DescribeUserPoolClient",
-        "cognito-idp:DescribeUserPoolDomain",
         "cognito-idp:GetIdentityProviderByIdentifier",
         "cognito-idp:GetUICustomization",
         "cognito-idp:ListIdentityProviders",
         "cognito-idp:ListResourceServers",
         "cognito-idp:ListUserPoolClients",
-        "cognito-idp:ListUserPools",
         "cognito-idp:SetUICustomization",
         "cognito-idp:UpdateIdentityProvider",
         "cognito-idp:UpdateManagedLoginBranding",
@@ -109,6 +109,15 @@ You can limit levels of user pool administration with least-privilege `Action` l
       ],
       "Effect": "Allow",
       "Resource": "arn:aws:cognito-idp:us-west-2:123456789012:userpool/us-west-2_EXAMPLE"
+    },
+    {
+      "Sid": "UserPoolClientAdministratorNoResourceLevel",
+      "Action": [
+        "cognito-idp:DescribeUserPoolDomain",
+        "cognito-idp:ListUserPools"
+      ],
+      "Effect": "Allow",
+      "Resource": "*"
     }
   ]
 }
@@ -198,6 +207,8 @@ User pools map attributes from IdPs to your user pool based on an [attribute map
 - Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists at the start of pages and sections are omitted; tabs are written as sub-headings; list markers `+` are written as `-`; the wording is unchanged.
 - Distinction: this page describes Amazon Cognito user pools as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
 - Distinction: this page describes IAM policy statements only as Amazon Cognito examples. For IAM roles and policies and AWS STS see the `aws-iam` skill.
+- Corrected from the official docs: the source lists `AccountRecoverySettings` `admin_only` as the setting for administrator confirmation of sign-up; `AccountRecoverySetting` configures account recovery (password reset) only, so that reference is replaced by `AdminConfirmSignUp`, the operation with which an administrator confirms a user (https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminConfirmSignUp.html, retrieved 2026-12-11).
+- Adapted from the official docs: in the administrator example policy, `cognito-idp:DescribeUserPoolDomain` and `cognito-idp:ListUserPools` do not support resource-level permissions in the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazoncognitouserpools.html, retrieved 2026-12-11), so they are in a separate statement with `"Resource": "*"`.
 
 ## Related
 

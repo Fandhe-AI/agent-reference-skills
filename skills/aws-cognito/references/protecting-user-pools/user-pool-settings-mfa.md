@@ -66,7 +66,7 @@ Before you set up MFA, consider the following:
 
 ### User MFA preferences
 
-Users can set up multiple MFA factors. Only one can be active. You can choose the effective MFA preference for your users in user pool settings or from user prompts. A user pools prompts a user for MFA codes when user pool settings and their own user-level settings meet the following conditions:
+Users can set up multiple MFA factors. Only one can be set as preferred. You can choose the effective MFA preference for your users in user pool settings or from user prompts. A user pools prompts a user for MFA codes when user pool settings and their own user-level settings meet the following conditions:
 
 1. You set MFA to optional or required in your user pool.
 
@@ -85,14 +85,6 @@ It's possible to configure your user pool in a way that makes one sign-in factor
 - They have an email-address attribute but no phone-number attribute, or a phone-number attribute but no email-address attribute.
 
 In this scenario, the user can sign in with an email OTP and complete MFA with an email OTP. This option cancels out the essential function of MFA. Users who sign in with one-time passwords must be able to use different delivery methods for sign-in than for MFA. When users have both SMS and email options, Amazon Cognito automatically assigns a different factor. For example, when a user signs in with email OTP, their preferred MFA is SMS OTP.
-
-Take the following steps to address same-factor authentication when your user pool supports OTP authentication for both sign-in and MFA.
-
-1. Enable both email and SMS OTP as sign-in factors.
-
-1. Enable both email and SMS OTP as MFA factors.
-
-1. Collect
 
 #### User pool settings and their effect on MFA options
 
@@ -168,7 +160,7 @@ The following list corresponds to the numbering in the decision logic diagram an
    > [!NOTE]
    > This step has already been evaluated as **No** if the user has a TOTP authenticator but TOTP MFA is disabled.
 
-   1. If TOTP MFA is enabled, present the user with a `MFA_SETUP` challenge with `SOFTWARE_TOKEN_MFA` in the `MFAS_CAN_SETUP` options. To complete this challenge, you must separately register a TOTP authenticator for the user and respond with `"ChallengeName": "MFA_SETUP", "ChallengeResponses": {"USERNAME": "[username]", "SESSION": "[Session ID from VerifySoftwareToken]}"`.
+   1. If TOTP MFA is enabled, present the user with a `MFA_SETUP` challenge with `SOFTWARE_TOKEN_MFA` in the `MFAS_CAN_SETUP` options. To complete this challenge, you must separately register a TOTP authenticator for the user and respond with `"ChallengeName": "MFA_SETUP", "ChallengeResponses": {"USERNAME": "[username]"}, "Session": "[Session ID from VerifySoftwareToken]"`.
 
    1. After the user responds to the `MFA_SETUP` challenge with the session token from a [VerifySoftwareToken](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_VerifySoftwareToken.html) request, prompt them with an `SOFTWARE_TOKEN_MFA` challenge. If they successfully respond to the MFA challenge, they're signed in.
 
@@ -190,7 +182,7 @@ The following list corresponds to the numbering in the decision logic diagram an
 
 1. If the user hasn't registered a TOTP authenticator and has neither an `email` nor `phone_number` attribute, prompt them with an `MFA_SETUP` challenge. The list in `MFAS_CAN_SETUP` includes all enabled MFA factors in the user pool that aren't the primary account-recovery option. They can respond to this challenge with `ChallengeResponses` for email or TOTP MFA. To set up SMS MFA, add a phone number attribute separately and restart authentication.
 
-   For TOTP MFA, respond with `"ChallengeName": "MFA_SETUP", "ChallengeResponses": {"USERNAME": "[username]", "SESSION": "[Session ID from VerifySoftwareToken]"}`.
+   For TOTP MFA, respond with `"ChallengeName": "MFA_SETUP", "ChallengeResponses": {"USERNAME": "[username]"}, "Session": "[Session ID from VerifySoftwareToken]"`.
 
    For email MFA, respond with `"ChallengeName": "MFA_SETUP", "ChallengeResponses": {"USERNAME": "[username]", "email": "[user's email address]"}`.
 
@@ -281,6 +273,8 @@ Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/cog
 - Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists at the start of pages and sections are omitted; tabs are written as sub-headings; callouts are written as GitHub alerts; in-page links whose anchor is not a heading of this page are written as absolute URLs of this page; list markers `+` are written as `-`; merged pages are written as sub-headings in the order of the parent page's topic list; the wording is unchanged.
 - Omitted: the figures (images) of the source page are not reproduced; the sentences that refer to them are kept. The two inline icons (checkmark and error) in the sentence that explains them are kept as in the source; the same icons at the end of the numbered steps are not reproduced.
 - Distinction: this page describes Amazon Cognito user pools as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
+- Omitted: the steps under "Take the following steps to address same-factor authentication" are not reproduced. The source recommends enabling email and SMS OTP as MFA factors together with required MFA, while the same section states that email OTP sign-in with email OTP MFA cancels out MFA; the step list also ends at an incomplete "Collect" item.
+- Corrected from the official docs: the source says "Only one can be active"; a user can have several MFA factors enabled with `SetUserMFAPreference`, and only one of them is set as preferred. In the `MFA_SETUP` challenge response, the source puts `SESSION` inside `ChallengeResponses`; `Session` is a top-level parameter of `RespondToAuthChallenge` (https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_RespondToAuthChallenge.html, retrieved 2026-12-11).
 
 ## Related
 
