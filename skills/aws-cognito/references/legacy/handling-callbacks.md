@@ -108,6 +108,7 @@ onDatasetMerged: function(dataset, datasetNames, callback) {
 - Source inconsistency: the source says "Applications are notified of the merge through the `onDatasetsMerged()` callback" under **onDatasetMerged()**, while its code defines `onDatasetMerged`, and the synchronize example lists `onDatasetMerged`. The text and the code are kept as in the source.
 - Omitted: the `onConflict()` code example, because its commented custom-logic lines contain the misspelled method `resovleWithValue` and an unclosed `push(` call that cannot be verified against the SDK here. The `onConflict` stub in the `synchronize()` example above remains.
 - Deprecated: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sync-availability-change.html (retrieved 2026-12-11) states "Amazon Cognito Sync is no longer open to new customers."
+- Source: the two introductory paragraphs above (naming `SyncCallback`, `onSuccess()` / `onFailure()` / `onConflict()`, `AWSCognitoDidStartSynchronizeNotification` and `AWSCognitoRecordConflictHandler`) are the official wording of https://docs.aws.amazon.com/cognito/latest/developerguide/handling-callbacks.md (retrieved 2026-12-11), kept verbatim. They name Android and iOS SDK APIs although the Android and iOS sections are dropped from this page (see Dropped languages); only the JavaScript section remains.
 - Mechanical change: heading levels are shifted under the template sections; the Note call-out is written as a GitHub alert; the wording is unchanged.
 
 ## Related
