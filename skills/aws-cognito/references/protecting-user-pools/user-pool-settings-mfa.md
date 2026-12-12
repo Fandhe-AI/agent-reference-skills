@@ -142,7 +142,7 @@ The following list corresponds to the numbering in the decision logic diagram an
 
    1. If they have an available non-recovery email address or phone number, determine whether the corresponding email or SMS MFA factor is enabled.
 
-   1. If they have a non-recovery email address attribute and email MFA is enabled, prompt them with an `EMAIL_OTP` challenge. If they successfully respond to the MFA challenge, they're signed in.
+   1. If they have a non-recovery email address attribute and email MFA is enabled, prompt them with an `EMAIL_MFA` challenge. If they successfully respond to the MFA challenge, they're signed in.
 
    1. If they have a non-recovery phone number attribute and SMS MFA is enabled, prompt them with an `SMS_MFA` challenge. If they successfully respond to the MFA challenge, they're signed in.
 
@@ -158,7 +158,7 @@ The following list corresponds to the numbering in the decision logic diagram an
 
    1. If self-service account recovery is disabled, either attribute can be used for MFA. Determine whether one or both of the email and SMS MFA factors are enabled.
 
-   1. If both attributes are enabled as an MFA factor, prompt the user with a `SELECT_MFA_TYPE` challenge with `MFAS_CAN_SELECT` options `SMS_MFA` and `EMAIL_OTP`.
+   1. If both attributes are enabled as an MFA factor, prompt the user with a `SELECT_MFA_TYPE` challenge with `MFAS_CAN_SELECT` options `SMS_MFA` and `EMAIL_MFA`.
 
    1. Prompt them for the factor that they select in response to the `SELECT_MFA_TYPE` challenge. If they successfully respond to the MFA challenge, they're signed in.
 
@@ -170,7 +170,7 @@ The following list corresponds to the numbering in the decision logic diagram an
 
       1. When they have `email` and `phone_number` attributes, only SMS MFA or email MFA is enabled, and self-service account recovery is disabled.
 
-1. If the user hasn't registered a TOTP authenticator and has neither an `email` nor `phone_number` attribute, prompt them with an `MFA_SETUP` challenge. The list in `MFAS_CAN_SETUP` includes all enabled MFA factors in the user pool that aren't the primary account-recovery option. They can respond to this challenge with `ChallengeResponses` for email or TOTP MFA. To set up SMS MFA, add a phone number attribute separately and restart authentication.
+1. If the user hasn't registered a TOTP authenticator and has neither an `email` nor `phone_number` attribute, prompt them with an `MFA_SETUP` challenge. The list in `MFAS_CAN_SETUP` includes all enabled MFA factors in the user pool that aren't the primary account-recovery option. Only TOTP MFA is set up by responding to this challenge with `ChallengeResponses`. To set up email or SMS MFA, add the `email` or `phone_number` attribute separately and restart authentication with `InitiateAuth` or `AdminInitiateAuth`.
 
    For TOTP MFA, respond with `"ChallengeName": "MFA_SETUP", "ChallengeResponses": {"USERNAME": "[username]"}, "Session": "[Session ID from VerifySoftwareToken]"`.
 
@@ -264,6 +264,7 @@ Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/cog
 - Omitted: the section "Prevent the use of the same factor for sign-in and MFA" is not reproduced. It describes a user pool with required MFA and email or SMS OTP as available first sign-in factors, which this page states is not allowed (you can't add `EMAIL_OTP` or `SMS_OTP` to `AllowedFirstAuthFactors` when MFA is required), and its step list ends at an incomplete "Collect" item.
 - Corrected from the official docs: the source says "Only one can be active"; a user can have several MFA factors enabled with `SetUserMFAPreference`, and only one of them is set as preferred. In the `MFA_SETUP` challenge response, the source puts `SESSION` inside `ChallengeResponses`; `Session` is a top-level parameter of `RespondToAuthChallenge` (https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_RespondToAuthChallenge.html, retrieved 2026-12-11).
 - Corrected from the official docs: the source says that choice-based sign-in only offers `PASSWORD` and `PASSWORD_SRP` when MFA is required; the preceding item of the same list and `SetUserMFAPreference` (https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_SetUserMFAPreference.html, retrieved 2026-12-12) show that `WEB_AUTHN` is also allowed with `MULTI_FACTOR_WITH_USER_VERIFICATION`. The source says that after the `MFA_SETUP` response with the `VerifySoftwareToken` session the user is prompted with a `SOFTWARE_TOKEN_MFA` challenge; `RespondToAuthChallenge` (https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_RespondToAuthChallenge.html, retrieved 2026-12-12) returns the `AuthenticationResult` for a successful `MFA_SETUP` response.
+- Corrected from the official docs: the source says that `MFA_SETUP` can be answered with `ChallengeResponses` for email MFA and names the email MFA challenge `EMAIL_OTP` in the `SELECT_MFA_TYPE` and sign-in steps; the `RespondToAuthChallenge` definition (https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_RespondToAuthChallenge.html, retrieved 2026-12-12) lists only the `USERNAME` and session parameters for `MFA_SETUP`, and gives `EMAIL_MFA` as the `SELECT_MFA_TYPE` answer for email MFA. `EMAIL_OTP` is the first-factor challenge.
 - Omitted: the example response for email MFA in the `MFA_SETUP` challenge, which puts `email` in `ChallengeResponses`; its parameters are not confirmed against the `RespondToAuthChallenge` definition.
 
 ## Related

@@ -63,7 +63,7 @@ Next, verify the TOTP token. Request sample codes from your user and provide the
 
 1. The user's authenticator app displays a temporary password. The authenticator app bases the password on the secret key you gave to the user.
 
-1. Your user enters their temporary password. Your app passes the temporary password to Amazon Cognito in a `[VerifySoftwareToken](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_VerifySoftwareToken.html)` API request.
+1. Your user enters their temporary password. Your app passes the temporary password to Amazon Cognito in a [VerifySoftwareToken](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_VerifySoftwareToken.html) API request.
 
 1. Amazon Cognito has retained the secret key associated with the user, and generates a TOTP and compares it with the one that your user provided. If they match, `VerifySoftwareToken` returns a `SUCCESS` response.
 
