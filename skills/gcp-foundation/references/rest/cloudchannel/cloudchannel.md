@@ -586,7 +586,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The resource name of reseller account in which to create the customer. Parent uses the format: accounts/{account_id} Format for this method (from its `flatPath`): `accounts/{accountsId}/channelPartnerLinks/{channelPartnerLinksId}`. |
+| `parent` | path | string | yes | Required. The resource name of reseller account in which to create the customer. Parent uses the format: accounts/{account_id}. Format for this method (from its `flatPath`): `accounts/{accountsId}/channelPartnerLinks/{channelPartnerLinksId}`. |
 
 ### `cloudchannel.accounts.channelPartnerLinks.customers.delete` parameters
 
@@ -598,13 +598,13 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name of the customer to retrieve. Name uses the format: accounts/{account_id}/customers/{customer_id} Format for this method (from its `flatPath`): `accounts/{accountsId}/channelPartnerLinks/{channelPartnerLinksId}/customers/{customersId}`. |
+| `name` | path | string | yes | Required. The resource name of the customer to retrieve. Name uses the format: accounts/{account_id}/customers/{customer_id}. Format for this method (from its `flatPath`): `accounts/{accountsId}/channelPartnerLinks/{channelPartnerLinksId}/customers/{customersId}`. |
 
 ### `cloudchannel.accounts.channelPartnerLinks.customers.import` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The resource name of the reseller's account. Parent takes the format: accounts/{account_id} or accounts/{account_id}/channelPartnerLinks/{channel_partner_id} Format for this method (from its `flatPath`): `accounts/{accountsId}/channelPartnerLinks/{channelPartnerLinksId}`. |
+| `parent` | path | string | yes | Required. The resource name of the reseller's account. Parent takes the format: accounts/{account_id} or accounts/{account_id}/channelPartnerLinks/{channel_partner_id}. Format for this method (from its `flatPath`): `accounts/{accountsId}/channelPartnerLinks/{channelPartnerLinksId}`. |
 
 ### `cloudchannel.accounts.channelPartnerLinks.customers.list` parameters
 
@@ -619,7 +619,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required in the URL: names the resource that this method acts on. Resource name of the customer. Format: accounts/{account_id}/customers/{customer_id} Format for this method (from its `flatPath`): `accounts/{accountsId}/channelPartnerLinks/{channelPartnerLinksId}/customers/{customersId}`. |
+| `name` | path | string | yes | Required in the URL: names the resource that this method acts on. Resource name of the customer. Format: accounts/{account_id}/customers/{customer_id}. Format for this method (from its `flatPath`): `accounts/{accountsId}/channelPartnerLinks/{channelPartnerLinksId}/customers/{customersId}`. |
 | `updateMask` | query | string (google-fieldmask) | no | The update mask that applies to the resource. Optional. |
 
 ### `cloudchannel.accounts.channelPartnerLinks.get` parameters
@@ -654,7 +654,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The resource name of reseller account in which to create the customer. Parent uses the format: accounts/{account_id} Format for this method (from its `flatPath`): `accounts/{accountsId}`. |
+| `parent` | path | string | yes | Required. The resource name of reseller account in which to create the customer. Parent uses the format: accounts/{account_id}. Format for this method (from its `flatPath`): `accounts/{accountsId}`. |
 
 ### `cloudchannel.accounts.customers.customerRepricingConfigs.create` parameters
 
@@ -705,7 +705,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name of the entitlement to cancel. Name uses the format: accounts/{account_id}/customers/{customer_id}/entitlements/{entitlement_id} Format for this method (from its `flatPath`): `accounts/{accountsId}/customers/{customersId}/entitlements/{entitlementsId}`. |
+| `name` | path | string | yes | Required. The resource name of the entitlement to cancel. Name uses the format: accounts/{account_id}/customers/{customer_id}/entitlements/{entitlement_id}. Format for this method (from its `flatPath`): `accounts/{accountsId}/customers/{customersId}/entitlements/{entitlementsId}`. |
 
 ### `cloudchannel.accounts.customers.entitlements.changeOffer` parameters
 
@@ -735,7 +735,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name of the entitlement to retrieve. Name uses the format: accounts/{account_id}/customers/{customer_id}/entitlements/{entitlement_id} Format for this method (from its `flatPath`): `accounts/{accountsId}/customers/{customersId}/entitlements/{entitlementsId}`. |
+| `name` | path | string | yes | Required. The resource name of the entitlement to retrieve. Name uses the format: accounts/{account_id}/customers/{customer_id}/entitlements/{entitlement_id}. Format for this method (from its `flatPath`): `accounts/{accountsId}/customers/{customersId}/entitlements/{entitlementsId}`. |
 
 ### `cloudchannel.accounts.customers.entitlements.list` parameters
 
@@ -776,13 +776,13 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name of the customer to retrieve. Name uses the format: accounts/{account_id}/customers/{customer_id} Format for this method (from its `flatPath`): `accounts/{accountsId}/customers/{customersId}`. |
+| `name` | path | string | yes | Required. The resource name of the customer to retrieve. Name uses the format: accounts/{account_id}/customers/{customer_id}. Format for this method (from its `flatPath`): `accounts/{accountsId}/customers/{customersId}`. |
 
 ### `cloudchannel.accounts.customers.import` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The resource name of the reseller's account. Parent takes the format: accounts/{account_id} or accounts/{account_id}/channelPartnerLinks/{channel_partner_id} Format for this method (from its `flatPath`): `accounts/{accountsId}`. |
+| `parent` | path | string | yes | Required. The resource name of the reseller's account. Parent takes the format: accounts/{account_id} or accounts/{account_id}/channelPartnerLinks/{channel_partner_id}. Format for this method (from its `flatPath`): `accounts/{accountsId}`. |
 
 ### `cloudchannel.accounts.customers.list` parameters
 
@@ -823,7 +823,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required in the URL: names the resource that this method acts on. Resource name of the customer. Format: accounts/{account_id}/customers/{customer_id} Format for this method (from its `flatPath`): `accounts/{accountsId}/customers/{customersId}`. |
+| `name` | path | string | yes | Required in the URL: names the resource that this method acts on. Resource name of the customer. Format: accounts/{account_id}/customers/{customer_id}. Format for this method (from its `flatPath`): `accounts/{accountsId}/customers/{customersId}`. |
 | `updateMask` | query | string (google-fieldmask) | no | The update mask that applies to the resource. Optional. |
 
 ### `cloudchannel.accounts.customers.provisionCloudIdentity` parameters
@@ -1008,6 +1008,7 @@ Authorization: Bearer ACCESS_TOKEN
 - Deprecated methods (`deprecated: true` in Discovery): `cloudchannel.accounts.reportJobs.fetchReportResults`, `cloudchannel.accounts.reports.list`, `cloudchannel.accounts.reports.run`. Avoid them in new code.
 - Path variables described as "Optional" in the Discovery document are still required by the route shown, so they are `yes` in the Required column: `account` in `cloudchannel.accounts.listSubscribers`, `account` in `cloudchannel.accounts.register`, `account` in `cloudchannel.accounts.unregister`, `integrator` in `cloudchannel.integrators.listSubscribers`, `integrator` in `cloudchannel.integrators.registerSubscriber`, `integrator` in `cloudchannel.integrators.unregisterSubscriber`. Their "Optional" disagrees with the URL template, and the Discovery document defines no URL without that segment; their descriptions in the table are corrected to say that they are required. Where a sibling method covers an alternative parent (another resource's method listed separately), call that method's route instead.
 - Path variables whose description starts with "Output only" are still required in the URL: they name the resource that the method acts on, so they are `yes` in the Required column: `name` in `cloudchannel.accounts.channelPartnerLinks.channelPartnerRepricingConfigs.patch`, `name` in `cloudchannel.accounts.channelPartnerLinks.customers.patch`, `name` in `cloudchannel.accounts.customers.customerRepricingConfigs.patch`, `name` in `cloudchannel.accounts.customers.patch`. The Discovery document gives them the description of the resource field of the same name, and "Output only" applies to that field of the resource, not to the URL. In the parameter tables their description starts with "Required in the URL" in place of the leading "Output only".
+- Added to the Discovery description: the `pageToken` rows of 18 methods (`cloudchannel.accounts.channelPartnerLinks.channelPartnerRepricingConfigs.list` … `cloudchannel.products.skus.list`) end with "In the REST JSON response the field is `nextPageToken` (...); pass its value as `pageToken`."; the Discovery descriptions do not say this. The name and the response type come from the same method in the Discovery document.
 - Shortened from the Discovery document: the `returnPartialSuccess` description of the `operations.list` methods marked "The generic example `projects/example/locations/-` of the text is omitted" is the common `google.longrunning` text, which says "This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`." On those routes the example value does not match the method's `flatPath` (the form of `name` in the table), so it does not fit the route, and neither the Discovery document nor the official docs used here say whether these routes support reading across collections; leave `returnPartialSuccess` unset there unless the product documentation says otherwise (the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise").
 - Source: https://cloudchannel.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)
 

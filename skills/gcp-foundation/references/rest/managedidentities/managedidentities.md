@@ -413,13 +413,13 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The backup resource name using the form: `projects/{project_id}/locations/global/domains/{domain_name}/backups/{backup_id}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global/domains/{domainsId}/backups/{backupsId}`. |
+| `name` | path | string | yes | Required. The backup resource name using the form: `projects/{project_id}/locations/global/domains/{domain_name}/backups/{backup_id}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global/domains/{domainsId}/backups/{backupsId}`. |
 
 ### `managedidentities.projects.locations.global.domains.backups.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The backup resource name using the form: `projects/{project_id}/locations/global/domains/{domain_name}/backups/{backup_id}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global/domains/{domainsId}/backups/{backupsId}`. |
+| `name` | path | string | yes | Required. The backup resource name using the form: `projects/{project_id}/locations/global/domains/{domain_name}/backups/{backup_id}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global/domains/{domainsId}/backups/{backupsId}`. |
 
 ### `managedidentities.projects.locations.global.domains.backups.getIamPolicy` parameters
 
@@ -442,7 +442,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required in the URL: names the resource that this method acts on. The unique name of the Backup in the form of `projects/{project_id}/locations/global/domains/{domain_name}/backups/{name}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global/domains/{domainsId}/backups/{backupsId}`. |
+| `name` | path | string | yes | Required in the URL: names the resource that this method acts on. The unique name of the Backup in the form of `projects/{project_id}/locations/global/domains/{domain_name}/backups/{name}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global/domains/{domainsId}/backups/{backupsId}`. |
 | `updateMask` | query | string (google-fieldmask) | yes | Required. Mask of fields to update. At least one path must be supplied in this field. The elements of the repeated paths field may only include these fields from Backup: \* `labels` |
 
 ### `managedidentities.projects.locations.global.domains.backups.setIamPolicy` parameters
@@ -467,14 +467,14 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The resource project name and location using the form: `projects/{project_id}/locations/global` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global`. |
+| `parent` | path | string | yes | Required. The resource project name and location using the form: `projects/{project_id}/locations/global`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global`. |
 | `domainName` | query | string | yes | Required. The fully qualified domain name. e.g. mydomain.myorganization.com, with the following restrictions: \* Must contain only lowercase letters, numbers, periods and hyphens. \* Must start with a letter. \* Must contain between 2-64 characters. \* Must end with a number or a letter. \* Must not start with period. \* First segment length (mydomain for example above) shouldn't exceed 15 chars. \* The last segment cannot be fully numeric. \* Must be unique within the customer project. |
 
 ### `managedidentities.projects.locations.global.domains.delete` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The domain resource name using the form: `projects/{project_id}/locations/global/domains/{domain_name}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global/domains/{domainsId}`. |
+| `name` | path | string | yes | Required. The domain resource name using the form: `projects/{project_id}/locations/global/domains/{domain_name}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global/domains/{domainsId}`. |
 
 ### `managedidentities.projects.locations.global.domains.detachTrust` parameters
 
@@ -510,7 +510,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The domain resource name using the form: `projects/{project_id}/locations/global/domains/{domain_name}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global/domains/{domainsId}`. |
+| `name` | path | string | yes | Required. The domain resource name using the form: `projects/{project_id}/locations/global/domains/{domain_name}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global/domains/{domainsId}`. |
 
 ### `managedidentities.projects.locations.global.domains.getIamPolicy` parameters
 
@@ -529,7 +529,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The resource name of the domain location using the form: `projects/{project_id}/locations/global` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global`. |
+| `parent` | path | string | yes | Required. The resource name of the domain location using the form: `projects/{project_id}/locations/global`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global`. |
 | `filter` | query | string | no | Optional. A filter specifying constraints of a list operation. For example, `Domain.fqdn="mydomain.myorginization"`. |
 | `orderBy` | query | string | no | Optional. Specifies the ordering of results. See Sorting order (https://cloud.google.com/apis/design/design_patterns#sorting_order) for more information. |
 | `pageSize` | query | integer (int32) | no | Optional. The maximum number of items to return. If not specified, a default value of 1000 will be used. Regardless of the page_size value, the response may include a partial list. Callers should rely on a response's next_page_token to determine if there are additional results to list. In the REST JSON response the field is `nextPageToken` (`ListDomainsResponse`). |
@@ -558,7 +558,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Resource name for the domain to which the backup belongs Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global/domains/{domainsId}`. |
+| `name` | path | string | yes | Required. Resource name for the domain to which the backup belongs. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global/domains/{domainsId}`. |
 
 ### `managedidentities.projects.locations.global.domains.setIamPolicy` parameters
 
@@ -570,7 +570,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. SQLIntegration resource name using the form: `projects/{project_id}/locations/global/domains/{domain}/sqlIntegrations/{name}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global/domains/{domainsId}/sqlIntegrations/{sqlIntegrationsId}`. |
+| `name` | path | string | yes | Required. SQLIntegration resource name using the form: `projects/{project_id}/locations/global/domains/{domain}/sqlIntegrations/{name}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global/domains/{domainsId}/sqlIntegrations/{sqlIntegrationsId}`. |
 
 ### `managedidentities.projects.locations.global.domains.sqlIntegrations.list` parameters
 
@@ -633,20 +633,20 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. Resource project name and location using the form: `projects/{project_id}/locations/global` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global`. |
+| `parent` | path | string | yes | Required. Resource project name and location using the form: `projects/{project_id}/locations/global`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global`. |
 | `peeringId` | query | string | yes | Required. Peering Id, unique name to identify peering. It should follow the regex format "^(?:\[a-z\](?:\[-a-z0-9\]{0,61}\[a-z0-9\])?)$" |
 
 ### `managedidentities.projects.locations.global.peerings.delete` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Peering resource name using the form: `projects/{project_id}/locations/global/peerings/{peering_id}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global/peerings/{peeringsId}`. |
+| `name` | path | string | yes | Required. Peering resource name using the form: `projects/{project_id}/locations/global/peerings/{peering_id}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global/peerings/{peeringsId}`. |
 
 ### `managedidentities.projects.locations.global.peerings.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Peering resource name using the form: `projects/{project_id}/locations/global/peerings/{peering_id}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global/peerings/{peeringsId}`. |
+| `name` | path | string | yes | Required. Peering resource name using the form: `projects/{project_id}/locations/global/peerings/{peering_id}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global/peerings/{peeringsId}`. |
 
 ### `managedidentities.projects.locations.global.peerings.getIamPolicy` parameters
 
@@ -659,7 +659,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The resource name of the peering location using the form: `projects/{project_id}/locations/global` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global`. |
+| `parent` | path | string | yes | Required. The resource name of the peering location using the form: `projects/{project_id}/locations/global`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global`. |
 | `filter` | query | string | no | Optional. Filter specifying constraints of a list operation. For example, `peering.authorized_network="projects/myprojectid/global/networks/mynetwork"`. |
 | `orderBy` | query | string | no | Optional. Specifies the ordering of results following syntax at https://cloud.google.com/apis/design/design_patterns#sorting_order. |
 | `pageSize` | query | integer (int32) | no | Optional. The maximum number of items to return. If not specified, a default value of 1000 will be used by the service. Regardless of the page_size value, the response may include a partial list and a caller should only rely on response's next_page_token to determine if there are more instances left to be queried. In the REST JSON response the field is `nextPageToken` (`ListPeeringsResponse`). |
@@ -703,6 +703,8 @@ Authorization: Bearer ACCESS_TOKEN
 - Corrected from the Discovery document: the description of `managedidentities.projects.locations.global.domains.list` is "Lists domains in a project.", but the path pattern of `parent` is `^projects/[^/]+/locations/global$`, so a call covers only that parent; the summary of this method on this page names that parent.
 - Corrected from the Discovery document: the description of `managedidentities.projects.locations.global.peerings.list` is "Lists Peerings in a given project.", but the path pattern of `parent` is `^projects/[^/]+/locations/global$`, so a call covers only that parent; the summary of this method on this page names that parent.
 - Path variables whose description starts with "Output only" are still required in the URL: they name the resource that the method acts on, so they are `yes` in the Required column: `name` in `managedidentities.projects.locations.global.domains.backups.patch`, `name` in `managedidentities.projects.locations.global.peerings.patch`. The Discovery document gives them the description of the resource field of the same name, and "Output only" applies to that field of the resource, not to the URL. In the parameter tables their description starts with "Required in the URL" in place of the leading "Output only".
+- Added to the Discovery description: the `pageToken` rows of `managedidentities.projects.locations.global.domains.backups.list`, `managedidentities.projects.locations.global.domains.list`, `managedidentities.projects.locations.global.domains.sqlIntegrations.list`, `managedidentities.projects.locations.global.operations.list`, `managedidentities.projects.locations.global.peerings.list` and `managedidentities.projects.locations.list` end with "In the REST JSON response the field is `nextPageToken` (...); pass its value as `pageToken`."; the Discovery descriptions do not say this. The name and the response type come from the same method in the Discovery document.
+- Added to the Discovery description: the `pageSize` rows of `managedidentities.projects.locations.global.domains.backups.list`, `managedidentities.projects.locations.global.domains.list`, `managedidentities.projects.locations.global.domains.sqlIntegrations.list` and `managedidentities.projects.locations.global.peerings.list` end with "In the REST JSON response the field is `nextPageToken` (...)."; the Discovery descriptions do not say this. The name and the response type come from the same method in the Discovery document.
 - Shortened from the Discovery document: the `returnPartialSuccess` description of the `operations.list` methods marked "The generic example `projects/example/locations/-` of the text is omitted" is the common `google.longrunning` text, which says "This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`." On those routes the example value does not match the method's `flatPath` (the form of `name` in the table), so it does not fit the route, and neither the Discovery document nor the official docs used here say whether these routes support reading across collections; leave `returnPartialSuccess` unset there unless the product documentation says otherwise (the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise").
 - Field masks in a REST URL: the descriptions list proto field names in snake_case. In a REST URL the field mask is the JSON form, and the protobuf `field_mask.proto` (tag v33.1, https://github.com/protocolbuffers/protobuf/blob/v33.1/src/google/protobuf/field_mask.proto) says under "JSON Encoding of Field Masks": "In JSON, a field mask is encoded as a single string where paths are separated by a comma. Fields name in each path are converted to/from lower-camel naming conventions.".
 - Source: https://managedidentities.googleapis.com/$discovery/rest?version=v1, https://managedidentities.googleapis.com/$discovery/rest?version=v1beta1, https://managedidentities.googleapis.com/$discovery/rest?version=v1alpha1 (https://developers.google.com/discovery)

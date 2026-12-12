@@ -435,7 +435,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the billing account service to retrieve. Format: billingAccounts/{billing_account}/services/{service} Format for this method (from its `flatPath`): `billingAccounts/{billingAccountsId}/services/{servicesId}`. |
+| `name` | path | string | yes | Required. The name of the billing account service to retrieve. Format: billingAccounts/{billing_account}/services/{service}. Format for this method (from its `flatPath`): `billingAccounts/{billingAccountsId}/services/{servicesId}`. |
 
 ### `cloudbilling.billingAccounts.services.list` parameters
 
@@ -455,7 +455,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the BillingAccountSkuGroup to retrieve. Format: billingAccounts/{billing_account}/skuGroups/{sku_group} Format for this method (from its `flatPath`): `billingAccounts/{billingAccountsId}/skuGroups/{skuGroupsId}`. |
+| `name` | path | string | yes | Required. The name of the BillingAccountSkuGroup to retrieve. Format: billingAccounts/{billing_account}/skuGroups/{sku_group}. Format for this method (from its `flatPath`): `billingAccounts/{billingAccountsId}/skuGroups/{skuGroupsId}`. |
 
 ### `cloudbilling.billingAccounts.skuGroups.list` parameters
 
@@ -469,13 +469,13 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the billing account SKU group SKU to retrieve. Format: billingAccounts/{billing_account}/skuGroups/{sku_group}/skus/{sku} Format for this method (from its `flatPath`): `billingAccounts/{billingAccountsId}/skuGroups/{skuGroupsId}/skus/{skusId}`. |
+| `name` | path | string | yes | Required. The name of the billing account SKU group SKU to retrieve. Format: billingAccounts/{billing_account}/skuGroups/{sku_group}/skus/{sku}. Format for this method (from its `flatPath`): `billingAccounts/{billingAccountsId}/skuGroups/{skuGroupsId}/skus/{skusId}`. |
 
 ### `cloudbilling.billingAccounts.skuGroups.skus.list` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The billing account SKU group to list billing account SKU group SKUs from. Format: billingAccounts/{billing_account}/skuGroups/{sku_group} Format for this method (from its `flatPath`): `billingAccounts/{billingAccountsId}/skuGroups/{skuGroupsId}`. |
+| `parent` | path | string | yes | Required. The billing account SKU group to list billing account SKU group SKUs from. Format: billingAccounts/{billing_account}/skuGroups/{sku_group}. Format for this method (from its `flatPath`): `billingAccounts/{billingAccountsId}/skuGroups/{skuGroupsId}`. |
 | `pageSize` | query | integer (int32) | no | Maximum number of billing account SKU group SKUs to return. Results may return fewer than this value. Default value is 50 and maximum value is 5000. |
 | `pageToken` | query | string | no | Page token received from a previous ListBillingAccountSkuGroupSkus call to retrieve the next page of results. If this field is empty, the first page is returned. In the REST JSON response the field is `nextPageToken` (`GoogleCloudBillingBillingaccountskugroupskusV1betaListBillingAccountSkuGroupSkusResponse`); pass its value as `pageToken`. |
 
@@ -483,13 +483,13 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the billing account SKU to retrieve. Format: billingAccounts/{billing_account}/skus/{sku} Format for this method (from its `flatPath`): `billingAccounts/{billingAccountsId}/skus/{skusId}`. |
+| `name` | path | string | yes | Required. The name of the billing account SKU to retrieve. Format: billingAccounts/{billing_account}/skus/{sku}. Format for this method (from its `flatPath`): `billingAccounts/{billingAccountsId}/skus/{skusId}`. |
 
 ### `cloudbilling.billingAccounts.skus.list` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The billing account to list billing account SKU from. Format: billingAccounts/{billing_account} Format for this method (from its `flatPath`): `billingAccounts/{billingAccountsId}`. |
+| `parent` | path | string | yes | Required. The billing account to list billing account SKU from. Format: billingAccounts/{billing_account}. Format for this method (from its `flatPath`): `billingAccounts/{billingAccountsId}`. |
 | `filter` | query | string | no | Options for how to filter the billing account SKUs. Currently, only filter on `billing_account_service` is supported. Only !=, = operators are supported. Examples: - billing_account_service = "billingAccounts/012345-567890-ABCDEF/services/DA34-426B-A397" |
 | `pageSize` | query | integer (int32) | no | Maximum number of billing account SKUs to return. Results may return fewer than this value. Default value is 50 and maximum value is 5000. |
 | `pageToken` | query | string | no | Page token received from a previous ListBillingAccountSkus call to retrieve the next page of results. If this field is empty, the first page is returned. In the REST JSON response the field is `nextPageToken` (`GoogleCloudBillingBillingaccountskusV1betaListBillingAccountSkusResponse`); pass its value as `pageToken`. |
@@ -498,7 +498,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Name of the billing account price to retrieve. Format: billingAccounts/{billing_account}/skus/{sku}/price Format for this method (from its `flatPath`): `billingAccounts/{billingAccountsId}/skus/{skusId}/price`. |
+| `name` | path | string | yes | Required. Name of the billing account price to retrieve. Format: billingAccounts/{billing_account}/skus/{sku}/price. Format for this method (from its `flatPath`): `billingAccounts/{billingAccountsId}/skus/{skusId}/price`. |
 | `currencyCode` | query | string | no | Optional. ISO-4217 currency code for the price. If not specified, the currency of the billing account is used. |
 
 ### `cloudbilling.billingAccounts.skus.prices.list` parameters
@@ -535,7 +535,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required in the URL (corrected from the Discovery document, which begins with "Optional."; see Notes). The parent to create a billing account from. Format: - `billingAccounts/{billing_account_id}`, for example, `billingAccounts/012345-567890-ABCDEF` Format for this method (from its `flatPath`): `organizations/{organizationsId}`. |
+| `parent` | path | string | yes | Required in the URL (corrected from the Discovery document, which begins with "Optional."; see Notes). The parent to create a billing account from. Format: - `billingAccounts/{billing_account_id}`, for example, `billingAccounts/012345-567890-ABCDEF`. Format for this method (from its `flatPath`): `organizations/{organizationsId}`. |
 
 ### `cloudbilling.organizations.billingAccounts.list` parameters
 
@@ -587,7 +587,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the SKU group to retrieve. Format: skuGroups/{sku_group} Format for this method (from its `flatPath`): `skuGroups/{skuGroupsId}`. |
+| `name` | path | string | yes | Required. The name of the SKU group to retrieve. Format: skuGroups/{sku_group}. Format for this method (from its `flatPath`): `skuGroups/{skuGroupsId}`. |
 
 ### `cloudbilling.skuGroups.list` parameters
 
@@ -600,13 +600,13 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the SKU group SKU to retrieve. Format: skuGroups/{sku_group}/skus/{sku} Format for this method (from its `flatPath`): `skuGroups/{skuGroupsId}/skus/{skusId}`. |
+| `name` | path | string | yes | Required. The name of the SKU group SKU to retrieve. Format: skuGroups/{sku_group}/skus/{sku}. Format for this method (from its `flatPath`): `skuGroups/{skuGroupsId}/skus/{skusId}`. |
 
 ### `cloudbilling.skuGroups.skus.list` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The SkuGroup to list SkuGroupSku from. Format: skuGroups/{sku_group} Format for this method (from its `flatPath`): `skuGroups/{skuGroupsId}`. |
+| `parent` | path | string | yes | Required. The SkuGroup to list SkuGroupSku from. Format: skuGroups/{sku_group}. Format for this method (from its `flatPath`): `skuGroups/{skuGroupsId}`. |
 | `pageSize` | query | integer (int32) | no | Maximum number of SKU group SKUs to return. Results may return fewer than this value. Default value is 50 and maximum value is 5000. |
 | `pageToken` | query | string | no | Page token received from a previous ListSkuGroupSkus call to retrieve the next page of results. If this field is empty, the first page is returned. In the REST JSON response the field is `nextPageToken` (`GoogleCloudBillingSkugroupskusV1betaListSkuGroupSkusResponse`); pass its value as `pageToken`. |
 
@@ -614,7 +614,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Name of the latest price to retrieve. Format: skus/{sku}/price Format for this method (from its `flatPath`): `skus/{skusId}/price`. |
+| `name` | path | string | yes | Required. Name of the latest price to retrieve. Format: skus/{sku}/price. Format for this method (from its `flatPath`): `skus/{skusId}/price`. |
 | `currencyCode` | query | string | no | Optional. ISO-4217 currency code for the price. If not specified, USD will be used. |
 
 ### `cloudbilling.skus.prices.list` parameters
@@ -636,7 +636,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name of the task. Format: tasks/{task_id} Format for this method (from its `flatPath`): `tasks/{tasksId}`. |
+| `name` | path | string | yes | Required. The resource name of the task. Format: tasks/{task_id}. Format for this method (from its `flatPath`): `tasks/{tasksId}`. |
 | `historyLength` | query | integer (int32) | no | The number of most recent messages from the task's history to retrieve. |
 | `tenant` | query | string | no | Optional tenant, provided as a path parameter. Experimental, might still change for 1.0 release. |
 
@@ -644,7 +644,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent task resource for this config. Format: tasks/{task_id} Format for this method (from its `flatPath`): `tasks/{tasksId}/pushNotificationConfigs`. |
+| `parent` | path | string | yes | Required. The parent task resource for this config. Format: tasks/{task_id}. Format for this method (from its `flatPath`): `tasks/{tasksId}/pushNotificationConfigs`. |
 | `configId` | query | string | yes | Required. The ID for the new config. |
 | `tenant` | query | string | no | Optional tenant, provided as a path parameter. Experimental, might still change for 1.0 release. |
 
@@ -659,7 +659,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | The resource name of the config to retrieve. Format: tasks/{task_id}/pushNotificationConfigs/{config_id} Format for this method (from its `flatPath`): `tasks/{tasksId}/pushNotificationConfigs/{pushNotificationConfigsId}`. |
+| `name` | path | string | yes | The resource name of the config to retrieve. Format: tasks/{task_id}/pushNotificationConfigs/{config_id}. Format for this method (from its `flatPath`): `tasks/{tasksId}/pushNotificationConfigs/{pushNotificationConfigsId}`. |
 | `tenant` | query | string | no | Optional tenant, provided as a path parameter. Experimental, might still change for 1.0 release. |
 
 ### `cloudbilling.tasks.pushNotificationConfigs.list` parameters
@@ -690,6 +690,7 @@ Authorization: Bearer ACCESS_TOKEN
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/cloudbilling/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Path variables described as "Optional" in the Discovery document are still required by the route shown, so they are `yes` in the Required column: `parent` in `cloudbilling.billingAccounts.subAccounts.create`, `parent` in `cloudbilling.billingAccounts.subAccounts.list`, `parent` in `cloudbilling.organizations.billingAccounts.create`, `parent` in `cloudbilling.organizations.billingAccounts.list`. Their "Optional" disagrees with the URL template, and the Discovery document defines no URL without that segment; their descriptions in the table are corrected to say that they are required. Where a sibling method covers an alternative parent (another resource's method listed separately), call that method's route instead.
+- Added to the Discovery description: the `pageToken` rows of 15 methods (`cloudbilling.billingAccounts.list` … `cloudbilling.tasks.pushNotificationConfigs.list`) end with "In the REST JSON response the field is `nextPageToken` (...); pass its value as `pageToken`."; the Discovery descriptions do not say this. The name and the response type come from the same method in the Discovery document.
 - Field masks in a REST URL: the descriptions list proto field names in snake_case. In a REST URL the field mask is the JSON form, and the protobuf `field_mask.proto` (tag v33.1, https://github.com/protocolbuffers/protobuf/blob/v33.1/src/google/protobuf/field_mask.proto) says under "JSON Encoding of Field Masks": "In JSON, a field mask is encoded as a single string where paths are separated by a comma. Fields name in each path are converted to/from lower-camel naming conventions.".
 - Source: https://cloudbilling.googleapis.com/$discovery/rest?version=v1, https://cloudbilling.googleapis.com/$discovery/rest?version=v1beta (https://developers.google.com/discovery)
 
