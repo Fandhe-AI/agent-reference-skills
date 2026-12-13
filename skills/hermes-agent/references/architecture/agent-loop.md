@@ -93,7 +93,7 @@ Agent-level tools intercepted by `agent/tool_executor.py` before `handle_functio
 
 ## Notes
 
-- Source: https://hermesagent.com/docs/developer-guide/agent-loop (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/developer-guide/agent-loop (pinned to v1.0.3, retrieved 2026-12-13)
 - v1.0.2: the default for `delegation.max_iterations` is unlimited (earlier docs said 50 or 250).
 - Interruptible calls: `_interruptible_api_call()` runs the HTTP call in a background thread while the main thread waits on response / interrupt event / timeout. On interrupt the API thread is abandoned and no partial response enters history.
 - Iteration budget: default 500 (`agent.max_turns`); subagents get independent budgets from `delegation.max_iterations`, parsed by the same `resolve_turn_limit` as `agent.max_turns` (default unlimited; a positive integer caps). At 100% the agent stops and returns a summary.

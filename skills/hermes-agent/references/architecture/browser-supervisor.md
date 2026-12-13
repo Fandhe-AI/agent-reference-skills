@@ -67,7 +67,7 @@ Backend support:
 
 ## Notes
 
-- Source: https://hermesagent.com/docs/developer-guide/browser-supervisor (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/developer-guide/browser-supervisor (pinned to v1.0.3, retrieved 2026-12-13)
 - `browser_dialog` is response-only; with a single pending dialog `dialog_id` can be omitted. The agent can see iframe nodes in the DOM but cannot click, type or eval inside cross-origin iframes without a CDP session on the child target.
 - The Camofox catalog plugin (`hermes plugins install camofox`) drives a REST-only browser with no CDP surface, so the supervisor does not apply to it.
 - Browserbase's CDP proxy auto-dismisses native dialogs within ~10 ms, so the supervisor injects a bridge script (`Page.addScriptToEvaluateOnNewDocument`) overriding `window.alert` / `confirm` / `prompt` with a synchronous XHR to `hermes-dialog-bridge.invalid`; `Fetch.enable` intercepts it and `respond_to_dialog` fulfills via `Fetch.fulfillRequest`. `pending_dialogs` is empty on Browserbase; use `recent_dialogs` (`closed_by`: `agent`, `auto_policy`, `watchdog`, `remote`; ring buffer of 20).

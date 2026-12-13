@@ -37,7 +37,7 @@ Other RPCs: `session.list({limit, scope?, workspace?, picker?, query?, cursor?})
 - `session.transcript` reads without attaching or building an agent: rows carry `row_kind` (`"message"` or `"compaction"`), pages hold at most `limit` (1-500, default 100) rows and 2 MiB, opaque cursor, `order: "oldest"` (default, also the poll) or `"latest"`, and `reset: true` when compaction, rotation, rewind or rewrite invalidates the cursor. `subagent_id` reads a delegated child.
 - Cold restart restores valid private policies and routes; missing, malformed, foreign-agent or mismatched policy fails closed. Never-started queued inputs resume through the authority FIFO; interrupted started inputs become `unknown`, are never replayed and pause followers. Compression and local reset keep the creation `session_id`, policy and principal/agent binding on the stable logical row; reset starts empty history. Create an independent conversation with `session.create` and a new request ID.
 - Verification tests named by the page: `tests/gateway/test_operator_cross_surface.py`, `test_session_operator_scope.py`, `test_local_session.py`, `test_session_policy.py`, `test_local_session_recovery.py`, `test_local_session_lineage.py` (loopback integration evidence; not native launcher, cross-authentication crash, or compression-summary certification).
-- Source: https://hermesagent.com/docs/developer-guide/gateway-local-sessions (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/developer-guide/gateway-local-sessions (pinned to v1.0.3, retrieved 2026-12-13)
 
 ## Related
 

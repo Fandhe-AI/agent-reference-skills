@@ -38,7 +38,7 @@ Not supported; PRs to fix them are not accepted and compatibility code may be re
 - Users on unsupported distribution methods are directed to switch to a supported installation method.
 - Updated against Hermes docs v1.0.2 (earlier revisions: v0.22.2, v0.23.1, v1.0.0): the earlier "macOS on Intel is unsupported" line became a conditional build (see Build targets above), and the Nix note changed from a stability remark to "Nix owns runtime installation and updates".
 - Changed in v0.23.1 and unchanged in v1.0.0: the conditional Intel macOS build (`release.py release --with macos-intel`) is gone; no Intel macOS (`x64`) bundle is built or tested. The Tier 2 Android / Termux row still mentions `--with termux` (and `windows` and `macos-arm64`) from the v0.22.2 table, which this diff did not touch.
-- Source: https://hermesagent.com/docs/getting-started/platform-support (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/getting-started/platform-support (pinned to v1.0.3, retrieved 2026-12-13)
 
 ## Related
 

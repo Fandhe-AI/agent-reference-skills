@@ -40,7 +40,7 @@ Exit status: 0 completed admission, 1 failed execution/connection, 2 unsupported
 - Official-page discrepancy (both kept as written): this page describes the client in `hermes_cli/gateway_chat.py` with the limited in-client command set above, whereas Gateway Command Parity says normal `hermes chat` is main's `HermesCLI` with a gateway-backed agent and session store, and that the narrower `gateway_chat_commands.py` routes belong to the `--stream-json` / safe-mode transport client. Read the in-client command list and option-rejection table here as this initial-migration client's behaviour, and check gateway-command-parity.md for what a normal CLI session supports.
 - Not full classic CLI parity: legacy presentation, slash registry parity, interactive history editing, auto-reconnect, lost-ACK durable client journals, remote login bootstrap, cold-owner resume and native Windows/macOS QA remain outstanding; the client preserves an explicit remote URL's authentication and never mints remote credentials.
 - `tests/hermes_cli/test_gateway_chat_native.py` covers native tmux/PTY fresh input, detach, resume and one-shot against a loopback model. The test receipt reports `caller_cwd_effect_verified`; on an older runtime explicit `--in` must reject, which does not count as cwd parity.
-- Source: https://hermesagent.com/docs/developer-guide/gateway-classic-cli (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/developer-guide/gateway-classic-cli (pinned to v1.0.3, retrieved 2026-12-13)
 
 ## Related
 

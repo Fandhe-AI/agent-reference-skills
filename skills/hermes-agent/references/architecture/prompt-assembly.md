@@ -57,7 +57,7 @@ platform_hints:
 
 ## Notes
 
-- Source: https://hermesagent.com/docs/developer-guide/prompt-assembly (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/developer-guide/prompt-assembly (pinned to v1.0.3, retrieved 2026-12-13)
 - API-call-time-only layers (not in the cached prompt): `ephemeral_system_prompt`, prefill messages, gateway-derived session context overlays, later-turn Honcho/external recall injected into the current-turn user message. `pre_llm_call` plugin context is appended to the current turn's user message.
 - Memory/profile snapshots live in the volatile tier; mid-session writes update disk but not the built prompt until a rebuild (new session or compression-triggered rebuild).
 - Inside the context tier shared project files come before worktree-specific text so sessions of one project in different git worktrees share a prompt prefix.
