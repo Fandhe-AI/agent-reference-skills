@@ -142,6 +142,34 @@
 | `PurchaseReservedDBInstancesOffering` | Purchases a reserved DB instance offering. | [operations-6.md](operations-6.md#purchasereserveddbinstancesoffering) |
 | `RebootDBCluster` | You might need to reboot your DB cluster, usually for maintenance reasons. | [operations-6.md](operations-6.md#rebootdbcluster) |
 | `RebootDBInstance` | You might need to reboot your DB instance, usually for maintenance reasons. | [operations-6.md](operations-6.md#rebootdbinstance) |
+| `RebootDBShardGroup` | You might need to reboot your DB shard group, usually for maintenance reasons. | [operations-7.md](operations-7.md#rebootdbshardgroup) |
+| `RegisterDBProxyTargets` | Associate one or more `DBProxyTarget` data structures with a `DBProxyTargetGroup`. | [operations-7.md](operations-7.md#registerdbproxytargets) |
+| `RemoveFromGlobalCluster` | Detaches an Aurora secondary cluster from an Aurora global database cluster. | [operations-7.md](operations-7.md#removefromglobalcluster) |
+| `RemoveRoleFromDBCluster` | Removes the asssociation of an Amazon Web Services Identity and Access Management (IAM) role from a DB cluster. | [operations-7.md](operations-7.md#removerolefromdbcluster) |
+| `RemoveRoleFromDBInstance` | Disassociates an Amazon Web Services Identity and Access Management (IAM) role from a DB instance. | [operations-7.md](operations-7.md#removerolefromdbinstance) |
+| `RemoveSourceIdentifierFromSubscription` | Removes a source identifier from an existing RDS event notification subscription. | [operations-7.md](operations-7.md#removesourceidentifierfromsubscription) |
+| `RemoveTagsFromResource` | Removes metadata tags from an Amazon RDS resource. | [operations-7.md](operations-7.md#removetagsfromresource) |
+| `ResetDBClusterParameterGroup` | Modifies the parameters of a DB cluster parameter group to the default value. | [operations-7.md](operations-7.md#resetdbclusterparametergroup) |
+| `ResetDBParameterGroup` | Modifies the parameters of a DB parameter group to the engine/system default value. | [operations-7.md](operations-7.md#resetdbparametergroup) |
+| `RestoreDBClusterFromS3` | Creates an Amazon Aurora DB cluster from MySQL data stored in an Amazon S3 bucket. | [operations-7.md](operations-7.md#restoredbclusterfroms3) |
+| `RestoreDBClusterFromSnapshot` | Creates a new DB cluster from a DB snapshot or DB cluster snapshot. | [operations-7.md](operations-7.md#restoredbclusterfromsnapshot) |
+| `RestoreDBClusterToPointInTime` | Restores a DB cluster to an arbitrary point in time. | [operations-7.md](operations-7.md#restoredbclustertopointintime) |
+| `RestoreDBInstanceFromDBSnapshot` | Creates a new DB instance from a DB snapshot. | [operations-7.md](operations-7.md#restoredbinstancefromdbsnapshot) |
+| `RestoreDBInstanceFromS3` | Amazon Relational Database Service (Amazon RDS) supports importing MySQL databases by using backup files. | [operations-7.md](operations-7.md#restoredbinstancefroms3) |
+| `RestoreDBInstanceToPointInTime` | Restores a DB instance to an arbitrary point in time. | [operations-7.md](operations-7.md#restoredbinstancetopointintime) |
+| `RevokeDBSecurityGroupIngress` | Revokes ingress from a DBSecurityGroup for previously authorized IP ranges or EC2 or VPC security groups. | [operations-7.md](operations-7.md#revokedbsecuritygroupingress) |
+| `StartActivityStream` | Starts a database activity stream to monitor activity on the database. | [operations-7.md](operations-7.md#startactivitystream) |
+| `StartDBCluster` | Starts an Amazon Aurora DB cluster that was stopped using the Amazon Web Services console, the stop-db-cluster CLI ... | [operations-7.md](operations-7.md#startdbcluster) |
+| `StartDBInstance` | Starts an Amazon RDS DB instance that was stopped using the Amazon Web Services console, the stop-db-instance CLI ... | [operations-7.md](operations-7.md#startdbinstance) |
+| `StartDBInstanceAutomatedBackupsReplication` | Enables replication of automated backups to a different Amazon Web Services Region. | [operations-7.md](operations-7.md#startdbinstanceautomatedbackupsreplication) |
+| `StartExportTask` | Starts an export of DB snapshot or DB cluster data to Amazon S3. | [operations-8.md](operations-8.md#startexporttask) |
+| `StopActivityStream` | Stops a database activity stream that was started using the Amazon Web Services console, the `start-activity-stream` ... | [operations-8.md](operations-8.md#stopactivitystream) |
+| `StopDBCluster` | Stops an Amazon Aurora DB cluster. | [operations-8.md](operations-8.md#stopdbcluster) |
+| `StopDBInstance` | Stops an Amazon RDS DB instance temporarily. | [operations-8.md](operations-8.md#stopdbinstance) |
+| `StopDBInstanceAutomatedBackupsReplication` | Stops automated backup replication for a DB instance. | [operations-8.md](operations-8.md#stopdbinstanceautomatedbackupsreplication) |
+| `SwitchoverBlueGreenDeployment` | Switches over a blue/green deployment. | [operations-8.md](operations-8.md#switchoverbluegreendeployment) |
+| `SwitchoverGlobalCluster` | Switches over the specified secondary DB cluster to be the new primary DB cluster in the global database cluster. | [operations-8.md](operations-8.md#switchoverglobalcluster) |
+| `SwitchoverReadReplica` | Switches over an Oracle standby database in an Oracle Data Guard environment, making it the new primary database. | [operations-8.md](operations-8.md#switchoverreadreplica) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `rds`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `rds`. | [shapes-2.md](shapes-2.md) |
 | Data types (shapes-3) | Structures, unions, enums and errors referenced by the operations of `rds`. | [shapes-3.md](shapes-3.md) |

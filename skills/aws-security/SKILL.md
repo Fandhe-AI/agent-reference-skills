@@ -18,7 +18,7 @@ AWS (Amazon Web Services) のセキュリティ系スキル。**現時点で収�
 - 収録済み: `directory-service-data` の全 operation（`operations-1.md`）とデータ型（`shapes-1.md`）
 - 収録済み: `directory-service` の全 operation（`operations-1.md`・`operations-2.md`）とデータ型（`shapes-1.md`）
 - 収録済み: `fms` の全 operation（`operations-1.md`）とデータ型（`shapes-1.md`・`shapes-2.md`）
-- データ型のみ収録（operation は未収録）: `guardduty` のデータ型の一部（`shapes-1.md`・`shapes-2.md`）
+- データ型のみ収録（operation は未収録）: `guardduty` のデータ型の一部（`shapes-1.md`〜`shapes-4.md`）
 - 未収録: 他のセキュリティ系モデル、IAM アクション（`references/iam-actions/`）
 - 手書きガイド: 未収録（範囲は未定）
 
@@ -78,6 +78,8 @@ skills/aws-security/
         README.md
         shapes-1.md
         shapes-2.md
+        shapes-3.md
+        shapes-4.md
 ```
 
 `samples/` と `scripts/` は本スキルに無い。
@@ -99,7 +101,7 @@ skills/aws-security/
 - `directory-service` の operation → README.md の表から `operations-1.md` / `operations-2.md` の `### <operation 名>` へ。データ型は `shapes-1.md`
 - `directory-service-data` の operation → README.md の表から `operations-1.md` の `### <operation 名>` へ。データ型は `shapes-1.md`
 - `fms` の operation → README.md の表から `operations-1.md` の `### <operation 名>` へ。データ型は `shapes-1.md` / `shapes-2.md`
-- `guardduty` のデータ型 → README.md の表から `shapes-1.md` / `shapes-2.md` へ。operation はまだ無い
+- `guardduty` のデータ型 → README.md の表から `shapes-1.md`〜`shapes-4.md` へ。operation はまだ無い
 
 ## タスク → カテゴリ マッピング
 
