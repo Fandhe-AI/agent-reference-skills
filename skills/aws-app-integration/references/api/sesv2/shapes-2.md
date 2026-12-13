@@ -1,0 +1,749 @@
+---
+source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sesv2/service/2019-09-27/sesv2-2019-09-27.json
+---
+
+# Amazon Simple Email Service data types (sesv2) (part 2/2)
+
+## Signature / Usage
+
+Structures, unions, enums and errors referenced by the operations of `sesv2`.
+
+Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sesv2/service/2019-09-27/sesv2-2019-09-27.json#L13187-L13199 (shape `SendingPausedException`, lines 13187-13199 of the model file, verbatim):
+
+```json
+    "com.amazonaws.sesv2#SendingPausedException": {
+      "type": "structure",
+      "members": {
+        "message": {
+          "target": "com.amazonaws.sesv2#ErrorMessage"
+        }
+      },
+      "traits": {
+        "smithy.api#documentation": "<p>The message can't be sent because the account's ability to send email is currently\n            paused.</p>",
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 400
+      }
+    },
+```
+
+## Options / Props
+
+### BulkEmailContent
+
+- Kind: structure
+- An object that contains the body of the message. You can specify a template message.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Template` | [Template](shapes-2.md#template) | no |  | The template to use for the bulk email message. |
+
+### ConfigurationOverrides
+
+- Kind: structure
+- An object that overrides settings for a single email sending request. An override applies only to the message or messages in the request that contains it. It doesn't change your account-level settings, and it doesn't change the configuration set that the request uses.<br>A setting that you don't override keeps the value that would otherwise apply to the message. Depending on the setting, that value comes from the configuration set that the message uses, from your account-level settings, or from the Amazon SES default.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Tracking` | [TrackingConfigurationOverrides](shapes-2.md#trackingconfigurationoverrides) | no |  | An object that overrides the open and click tracking settings that would otherwise apply to the message. |
+
+### Contact
+
+- Kind: structure
+- A contact is the end-user who is receiving the email.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `EmailAddress` | string | no |  | The contact's email address. |
+| `TopicPreferences` | list<[TopicPreference](shapes-2.md#topicpreference)> | no |  | The contact's preference for being opted-in to or opted-out of a topic. |
+| `TopicDefaultPreferences` | list<[TopicPreference](shapes-2.md#topicpreference)> | no |  | The default topic preferences applied to the contact. |
+| `UnsubscribeAll` | boolean | no | model default `false` | A boolean value status noting if the contact is unsubscribed from all contact list topics. |
+| `LastUpdatedTimestamp` | timestamp | no |  | A timestamp noting the last time the contact's information was updated. |
+
+### DailyVolume
+
+- Kind: structure
+- An object that contains information about the volume of email sent on each day of the analysis period.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `StartDate` | timestamp | no |  | The date that the DailyVolume metrics apply to, in Unix time. |
+| `VolumeStatistics` | [VolumeStatistics](shapes-2.md#volumestatistics) | no |  | An object that contains inbox placement metrics for a specific day in the analysis period. |
+| `DomainIspPlacements` | list<[DomainIspPlacement](shapes-1.md#domainispplacement)> | no |  | An object that contains inbox placement metrics for a specified day in the analysis period, broken out by the recipient's email provider. |
+
+### DedicatedIp
+
+- Kind: structure
+- Contains information about a dedicated IP address that is associated with your Amazon SES account.<br>To learn more about requesting dedicated IP addresses, see [Requesting and Relinquishing Dedicated IP Addresses](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/dedicated-ip-case.html) in the Amazon SES Developer Guide.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Ip` | string | yes |  | An IPv4 address. |
+| `WarmupStatus` | [WarmupStatus](shapes-2.md#warmupstatus) | yes |  | The warm-up status of a dedicated IP address. The status can have one of the following values:<br>- `IN_PROGRESS` – The IP address isn't ready to use because the dedicated IP warm-up process is ongoing.<br>- `DONE` – The dedicated IP warm-up process is complete, and the IP address is ready to use.<br>- `NOT_APPLICABLE` – The warm-up status doesn't apply to this IP address. This status is used for IP addresses in managed dedicated IP pools, where Amazon SES automatically handles the warm-up process. |
+| `WarmupPercentage` | integer | yes |  | Indicates the progress of your dedicated IP warm-up:<br>- `0-100` – For standard dedicated IP addresses, this shows the warm-up completion percentage. A value of 100 means the IP address is fully warmed up and ready for use.<br>- `-1` – Appears for IP addresses in managed dedicated pools where Amazon SES automatically handles the warm-up process, making the percentage not applicable. |
+| `PoolName` | string | no |  | The name of the dedicated IP pool that the IP address is associated with. |
+
+### DedicatedIpPool
+
+- Kind: structure
+- Contains information about a dedicated IP pool.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `PoolName` | string | yes |  | The name of the dedicated IP pool. |
+| `ScalingMode` | [ScalingMode](shapes-2.md#scalingmode) | yes |  | The type of the dedicated IP pool.<br>- `STANDARD` – A dedicated IP pool where you can control which IPs are part of the pool.<br>- `MANAGED` – A dedicated IP pool where the reputation and number of IPs are automatically managed by Amazon SES. |
+
+### DeliveryOptions
+
+- Kind: structure
+- Used to associate a configuration set with a dedicated IP pool.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `TlsPolicy` | [TlsPolicy](shapes-2.md#tlspolicy) | no |  | Specifies whether messages that use the configuration set are required to use Transport Layer Security (TLS). If the value is `REQUIRE`, messages are only delivered if a TLS connection can be established. If the value is `OPTIONAL`, messages can be delivered in plain text if a TLS connection can't be established. |
+| `SendingPoolName` | string | no |  | The name of the dedicated IP pool to associate with the configuration set. |
+| `MaxDeliverySeconds` | long | no | range 300..50400 | The maximum amount of time, in seconds, that Amazon SES API v2 will attempt delivery of email. If specified, the value must greater than or equal to 300 seconds (5 minutes) and less than or equal to 50400 seconds (840 minutes). |
+| `SharedPoolDeliveryMode` | [SharedPoolDeliveryMode](shapes-2.md#sharedpooldeliverymode) | no |  | The shared pool delivery mode for email that you send with the configuration set from shared IP addresses. This setting overrides the shared pool delivery mode of your account. Can be one of the following:<br>- `GLOBAL` – Amazon SES delivers from your sending Region first and, when it improves your deliverability, also uses Amazon SES shared IP addresses with established sending history in other Amazon Web Services Regions within the same Amazon Web Services partition.<br>- `REGIONAL` – Amazon SES delivers your email only from shared IP addresses in your sending Region.<br>- `ACCOUNT` – The configuration set uses the shared pool delivery mode of your account.<br>If you don't specify a value, the configuration set uses the shared pool delivery mode of your account. |
+
+### EmailContent
+
+- Kind: structure
+- An object that defines the entire content of the email, including the message headers, body content, and attachments. For a simple email message, you specify the subject and provide both text and HTML versions of the message body. You can also add attachments to simple and templated messages. For a raw message, you provide a complete MIME-formatted message, which can include custom headers and attachments.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Simple` | [Message](shapes-1.md#message) | no |  | The simple email message. The message consists of a subject, message body and attachments list. |
+| `Raw` | [RawMessage](shapes-1.md#rawmessage) | no |  | The raw email message. The message has to meet the following criteria:<br>- The message has to contain a header and a body, separated by one blank line.<br>- All of the required header fields must be present in the message.<br>- Each part of a multipart MIME message must be formatted properly.<br>- If you include attachments, they must be in a file format that the Amazon SES API v2 supports.<br>- The raw data of the message needs to base64-encoded if you are accessing Amazon SES directly through the HTTPS interface. If you are accessing Amazon SES using an Amazon Web Services SDK, the SDK takes care of the base 64-encoding for you.<br>- If any of the MIME parts in your message contain content that is outside of the 7-bit ASCII character range, you should encode that content to ensure that recipients' email clients render the message properly.<br>- The length of any single line of text in the message can't exceed 1,000 characters. This restriction is defined in [RFC 5321](https://tools.ietf.org/html/rfc5321). |
+| `Template` | [Template](shapes-2.md#template) | no |  | The template to use for the email message. |
+
+### EventDestination
+
+- Kind: structure
+- In the Amazon SES API v2, events include message sends, deliveries, opens, clicks, bounces, complaints and delivery delays. Event destinations are places that you can send information about these events to. For example, you can send event data to Amazon SNS to receive notifications when you receive bounces or complaints, or you can use Amazon Kinesis Data Firehose to stream data to Amazon S3 for long-term storage.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Name` | string | yes |  | A name that identifies the event destination. |
+| `Enabled` | boolean | no | model default `false` | If `true`, the event destination is enabled. When the event destination is enabled, the specified event types are sent to the destinations in this `EventDestinationDefinition`.<br>If `false`, the event destination is disabled. When the event destination is disabled, events aren't sent to the specified destinations. |
+| `MatchingEventTypes` | list<[EventType](shapes-1.md#eventtype)> | yes |  | The types of events that Amazon SES sends to the specified event destinations.<br>- `SEND` - The send request was successful and SES will attempt to deliver the message to the recipient’s mail server. (If account-level or global suppression is being used, SES will still count it as a send, but delivery is suppressed.)<br>- `REJECT` - SES accepted the email, but determined that it contained a virus and didn’t attempt to deliver it to the recipient’s mail server.<br>- `BOUNCE` - (Hard bounce) The recipient's mail server permanently rejected the email. (Soft bounces are only included when SES fails to deliver the email after retrying for a period of time.)<br>- `COMPLAINT` - The email was successfully delivered to the recipient’s mail server, but the recipient marked it as spam.<br>- `DELIVERY` - SES successfully delivered the email to the recipient's mail server.<br>- `OPEN` - The recipient received the message and opened it in their email client.<br>- `CLICK` - The recipient clicked one or more links in the email.<br>- `RENDERING_FAILURE` - The email wasn't sent because of a template rendering issue. This event type can occur when template data is missing, or when there is a mismatch between template parameters and data. (This event type only occurs when you send email using the [`SendEmail`](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_SendEmail.html) or [`SendBulkEmail`](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_SendBulkEmail.html) API operations.)<br>- `DELIVERY_DELAY` - The email couldn't be delivered to the recipient’s mail server because a temporary issue occurred. Delivery delays can occur, for example, when the recipient's inbox is full, or when the receiving email server experiences a transient issue.<br>- `SUBSCRIPTION` - The email was successfully delivered, but the recipient updated their subscription preferences by clicking on an unsubscribe link as part of your [subscription management](https://docs.aws.amazon.com/ses/latest/dg/sending-email-subscription-management.html). |
+| `KinesisFirehoseDestination` | [KinesisFirehoseDestination](shapes-1.md#kinesisfirehosedestination) | no |  | An object that defines an Amazon Kinesis Data Firehose destination for email events. You can use Amazon Kinesis Data Firehose to stream data to other services, such as Amazon S3 and Amazon Redshift. |
+| `CloudWatchDestination` | [CloudWatchDestination](shapes-1.md#cloudwatchdestination) | no |  | An object that defines an Amazon CloudWatch destination for email events. You can use Amazon CloudWatch to monitor and gain insights on your email sending metrics. |
+| `SnsDestination` | [SnsDestination](shapes-2.md#snsdestination) | no |  | An object that defines an Amazon SNS destination for email events. You can use Amazon SNS to send notifications when certain email events occur. |
+| `EventBridgeDestination` | [EventBridgeDestination](shapes-1.md#eventbridgedestination) | no |  | An object that defines an Amazon EventBridge destination for email events. You can use Amazon EventBridge to send notifications when certain email events occur. |
+| `PinpointDestination` | [PinpointDestination](shapes-1.md#pinpointdestination) | no |  | An object that defines an Amazon Pinpoint project destination for email events. You can send email event data to a Amazon Pinpoint project to view metrics using the Transactional Messaging dashboards that are built in to Amazon Pinpoint. For more information, see [Transactional Messaging Charts](https://docs.aws.amazon.com/pinpoint/latest/userguide/analytics-transactional-messages.html) in the Amazon Pinpoint User Guide. |
+
+### EventDestinationDefinition
+
+- Kind: structure
+- An object that defines the event destination. Specifically, it defines which services receive events from emails sent using the configuration set that the event destination is associated with. Also defines the types of events that are sent to the event destination.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Enabled` | boolean | no | model default `false` | If `true`, the event destination is enabled. When the event destination is enabled, the specified event types are sent to the destinations in this `EventDestinationDefinition`.<br>If `false`, the event destination is disabled. When the event destination is disabled, events aren't sent to the specified destinations. |
+| `MatchingEventTypes` | list<[EventType](shapes-1.md#eventtype)> | no |  | An array that specifies which events the Amazon SES API v2 should send to the destinations in this `EventDestinationDefinition`. |
+| `KinesisFirehoseDestination` | [KinesisFirehoseDestination](shapes-1.md#kinesisfirehosedestination) | no |  | An object that defines an Amazon Kinesis Data Firehose destination for email events. You can use Amazon Kinesis Data Firehose to stream data to other services, such as Amazon S3 and Amazon Redshift. |
+| `CloudWatchDestination` | [CloudWatchDestination](shapes-1.md#cloudwatchdestination) | no |  | An object that defines an Amazon CloudWatch destination for email events. You can use Amazon CloudWatch to monitor and gain insights on your email sending metrics. |
+| `SnsDestination` | [SnsDestination](shapes-2.md#snsdestination) | no |  | An object that defines an Amazon SNS destination for email events. You can use Amazon SNS to send notifications when certain email events occur. |
+| `EventBridgeDestination` | [EventBridgeDestination](shapes-1.md#eventbridgedestination) | no |  | An object that defines an Amazon EventBridge destination for email events. You can use Amazon EventBridge to send notifications when certain email events occur. |
+| `PinpointDestination` | [PinpointDestination](shapes-1.md#pinpointdestination) | no |  | An object that defines an Amazon Pinpoint project destination for email events. You can send email event data to a Amazon Pinpoint project to view metrics using the Transactional Messaging dashboards that are built in to Amazon Pinpoint. For more information, see [Transactional Messaging Charts](https://docs.aws.amazon.com/pinpoint/latest/userguide/analytics-transactional-messages.html) in the Amazon Pinpoint User Guide. |
+
+### IdentityInfo
+
+- Kind: structure
+- Information about an email identity.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `IdentityType` | [IdentityType](shapes-1.md#identitytype) | no |  | The email identity type. Note: the `MANAGED_DOMAIN` type is not supported for email identity types. |
+| `IdentityName` | string | no | length 1.. | The address or domain of the identity. |
+| `SendingEnabled` | boolean | no | model default `false` | Indicates whether or not you can send email from the identity.<br>An identity is an email address or domain that you send email from. Before you can send email from an identity, you have to demostrate that you own the identity, and that you authorize Amazon SES to send email from that identity. |
+| `VerificationStatus` | [VerificationStatus](shapes-2.md#verificationstatus) | no |  | The verification status of the identity. The status can be one of the following:<br>- `PENDING` – The verification process was initiated, but Amazon SES hasn't yet been able to verify the identity.<br>- `SUCCESS` – The verification process completed successfully.<br>- `FAILED` – The verification process failed.<br>- `TEMPORARY_FAILURE` – A temporary issue is preventing Amazon SES from determining the verification status of the identity.<br>- `NOT_STARTED` – The verification process hasn't been initiated for the identity. |
+
+### ImportDestination
+
+- Kind: structure
+- An object that contains details about the resource destination the import job is going to target.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `SuppressionListDestination` | [SuppressionListDestination](shapes-2.md#suppressionlistdestination) | no |  | An object that contains the action of the import job towards suppression list. |
+| `ContactListDestination` | [ContactListDestination](shapes-1.md#contactlistdestination) | no |  | An object that contains the action of the import job towards a contact list. |
+
+### ImportJobSummary
+
+- Kind: structure
+- A summary of the import job.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `JobId` | string | no | length 1.. |  |
+| `ImportDestination` | [ImportDestination](shapes-2.md#importdestination) | no |  |  |
+| `JobStatus` | [JobStatus](shapes-1.md#jobstatus) | no |  |  |
+| `CreatedTimestamp` | timestamp | no |  | The date and time when the import job was created. |
+| `ProcessedRecordsCount` | integer | no |  | The current number of records processed. |
+| `FailedRecordsCount` | integer | no |  | The number of records that failed processing because of invalid input or other reasons. |
+
+### ListContactsFilter
+
+- Kind: structure
+- A filter that can be applied to a list of contacts.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `FilteredStatus` | [SubscriptionStatus](shapes-2.md#subscriptionstatus) | no |  | The status by which you are filtering: `OPT_IN` or `OPT_OUT`. |
+| `TopicFilter` | [TopicFilter](shapes-2.md#topicfilter) | no |  | Used for filtering by a specific topic preference. |
+
+### MessageSecurityOptions
+
+- Kind: structure
+- An object that defines the message-level security options that apply to messages that you send using the configuration set. Currently, these options determine whether Amazon SES API v2 adds an S/MIME signature to your messages and, if so, the format of that signature.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `SigningScheme` | [SigningScheme](shapes-2.md#signingscheme) | no |  | The signing scheme that Amazon SES API v2 applies to messages sent with the configuration set. |
+
+### MultiRegionEndpoint
+
+- Kind: structure
+- An object that contains multi-region endpoint (global-endpoint) properties.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `EndpointName` | string | no | length 1..64; pattern `^[\w\-_]+$` | The name of the multi-region endpoint (global-endpoint). |
+| `Status` | [Status](shapes-2.md#status) | no |  | The status of the multi-region endpoint (global-endpoint).<br>- `CREATING` – The resource is being provisioned.<br>- `READY` – The resource is ready to use.<br>- `FAILED` – The resource failed to be provisioned.<br>- `DELETING` – The resource is being deleted as requested. |
+| `EndpointId` | string | no |  | The ID of the multi-region endpoint (global-endpoint). |
+| `Regions` | list<string> | no |  | Primary and secondary regions between which multi-region endpoint splits sending traffic. |
+| `CreatedTimestamp` | timestamp | no |  | The time stamp of when the multi-region endpoint (global-endpoint) was created. |
+| `LastUpdatedTimestamp` | timestamp | no |  | The time stamp of when the multi-region endpoint (global-endpoint) was last updated. |
+
+### OverallVolume
+
+- Kind: structure
+- An object that contains information about email that was sent from the selected domain.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `VolumeStatistics` | [VolumeStatistics](shapes-2.md#volumestatistics) | no |  | An object that contains information about the numbers of messages that arrived in recipients' inboxes and junk mail folders. |
+| `ReadRatePercent` | double | no |  | The percentage of emails that were sent from the domain that were read by their recipients. |
+| `DomainIspPlacements` | list<[DomainIspPlacement](shapes-1.md#domainispplacement)> | no |  | An object that contains inbox and junk mail placement metrics for individual email providers. |
+
+### ReputationEntity
+
+- Kind: structure
+- An object that contains information about a reputation entity, including its reference, type, policy, status records, and reputation impact.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `ReputationEntityReference` | string | no | length 1.. | The unique identifier for the reputation entity. For resource-type entities, this is the Amazon Resource Name (ARN) of the resource. |
+| `ReputationEntityType` | [ReputationEntityType](shapes-1.md#reputationentitytype) | no |  | The type of reputation entity. Currently, only `RESOURCE` type entities are supported. |
+| `ReputationManagementPolicy` | string | no | length 1.. | The Amazon Resource Name (ARN) of the reputation management policy applied to this entity. This is an Amazon Web Services Amazon SES-managed policy. |
+| `CustomerManagedStatus` | [StatusRecord](shapes-2.md#statusrecord) | no |  | The customer-managed status record for this reputation entity, including the current status, cause description, and last updated timestamp. |
+| `AwsSesManagedStatus` | [StatusRecord](shapes-2.md#statusrecord) | no |  | The Amazon Web Services Amazon SES-managed status record for this reputation entity, including the current status, cause description, and last updated timestamp. |
+| `SendingStatusAggregate` | [SendingStatus](shapes-2.md#sendingstatus) | no |  | The aggregate sending status that determines whether the entity is allowed to send emails. This status is derived from both the customer-managed and Amazon Web Services Amazon SES-managed statuses. If either the customer-managed status or the Amazon Web Services Amazon SES-managed status is `DISABLED`, the aggregate status will be `DISABLED` and the entity will not be allowed to send emails. When the customer-managed status is set to `REINSTATED`, the entity can continue sending even if there are active reputation findings, provided the Amazon Web Services Amazon SES-managed status also permits sending. The entity can only send emails when both statuses permit sending. |
+| `ReputationImpact` | [RecommendationImpact](shapes-1.md#recommendationimpact) | no |  | The reputation impact level for this entity, representing the highest impact reputation finding currently active. Reputation findings can be retrieved using the `ListRecommendations` operation. |
+
+### ScalingMode
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `STANDARD` |  |
+| `MANAGED` |  |
+
+### SendQuota
+
+- Kind: structure
+- An object that contains information about the per-day and per-second sending limits for your Amazon SES account in the current Amazon Web Services Region.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Max24HourSend` | double | no | model default `0` | The maximum number of emails that you can send in the current Amazon Web Services Region over a 24-hour period. A value of -1 signifies an unlimited quota. (This value is also referred to as your sending quota.) |
+| `MaxSendRate` | double | no | model default `0` | The maximum number of emails that you can send per second in the current Amazon Web Services Region. This value is also called your maximum sending rate or your maximum TPS (transactions per second) rate. |
+| `SentLast24Hours` | double | no | model default `0` | The number of emails sent from your Amazon SES account in the current Amazon Web Services Region over the past 24 hours. |
+
+### SendingOptions
+
+- Kind: structure
+- Used to enable or disable email sending for messages that use this configuration set in the current Amazon Web Services Region.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `SendingEnabled` | boolean | no | model default `false` | If `true`, email sending is enabled for the configuration set. If `false`, email sending is disabled for the configuration set. |
+
+### SendingPausedException
+
+- Kind: structure (error, client, HTTP 400)
+- The message can't be sent because the account's ability to send email is currently paused.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `message` | string | no |  |  |
+
+### SendingStatus
+
+- Kind: enum
+- The sending status for a reputation entity. This can be one of the following:<br>- `ENABLED` – Sending is allowed for this entity.<br>- `DISABLED` – Sending is prevented for this entity.<br>- `REINSTATED` – Sending is allowed even if there are active reputation findings.
+
+| Value | Description |
+|---|---|
+| `ENABLED` |  |
+| `REINSTATED` |  |
+| `DISABLED` |  |
+
+### SharedPoolDeliveryMode
+
+- Kind: enum
+- The shared pool delivery mode for a configuration set. See `DeliveryOptions$SharedPoolDeliveryMode` for the list of supported values and their meanings.
+
+| Value | Description |
+|---|---|
+| `GLOBAL` |  |
+| `REGIONAL` |  |
+| `ACCOUNT` |  |
+
+### SignatureFormat
+
+- Kind: enum
+- The format of the S/MIME signature that's applied to a message. The following value is supported:<br>- `DETACHED` – The signature is carried in a separate MIME part alongside the signed content.
+
+| Value | Description |
+|---|---|
+| `DETACHED` |  |
+
+### SigningScheme
+
+- Kind: union
+- Specifies the signing scheme to apply to messages sent with a configuration set. This is a union type, so you specify exactly one of its members.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `DefaultScheme` | [DefaultSigningScheme](shapes-1.md#defaultsigningscheme) | no |  | Use the default signing behavior. When you select this option, Amazon SES API v2 doesn't add an S/MIME signature to messages sent with the configuration set. |
+| `SmimeScheme` | [SmimeSigningScheme](shapes-2.md#smimesigningscheme) | no |  | Sign messages sent with the configuration set using S/MIME. For signing to apply, the email identity used to send a message must have an active S/MIME certificate association. |
+
+### SmimeSigningScheme
+
+- Kind: structure
+- Specifies that Amazon SES API v2 signs messages sent with the configuration set using S/MIME.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `SignatureFormat` | [SignatureFormat](shapes-2.md#signatureformat) | no |  | The format of the S/MIME signature that Amazon SES API v2 applies to messages. |
+
+### SnsDestination
+
+- Kind: structure
+- An object that defines an Amazon SNS destination for email events. You can use Amazon SNS to send notifications when certain email events occur.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `TopicArn` | string | yes | length 1.. | The Amazon Resource Name (ARN) of the Amazon SNS topic to publish email events to. For more information about Amazon SNS topics, see the [Amazon SNS Developer Guide](https://docs.aws.amazon.com/sns/latest/dg/CreateTopic.html). |
+
+### Status
+
+- Kind: enum
+- The status of the multi-region endpoint (global-endpoint).<br>- `CREATING` – The resource is being provisioned.<br>- `READY` – The resource is ready to use.<br>- `FAILED` – The resource failed to be provisioned.<br>- `DELETING` – The resource is being deleted as requested.
+
+| Value | Description |
+|---|---|
+| `CREATING` |  |
+| `READY` |  |
+| `FAILED` |  |
+| `DELETING` |  |
+
+### StatusRecord
+
+- Kind: structure
+- An object that contains status information for a reputation entity, including the current status, cause description, and timestamp.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Status` | [SendingStatus](shapes-2.md#sendingstatus) | no |  | The current sending status. This can be one of the following:<br>- `ENABLED` – Sending is allowed.<br>- `DISABLED` – Sending is prevented.<br>- `REINSTATED` – Sending is allowed even with active reputation findings. |
+| `Cause` | string | no | length 1..512 | A description of the reason for the current status, or null if no specific cause is available. |
+| `LastUpdatedTimestamp` | timestamp | no |  | The timestamp when this status was last updated. |
+
+### SubscriptionStatus
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `OPT_IN` |  |
+| `OPT_OUT` |  |
+
+### SuppressedDestination
+
+- Kind: structure
+- An object that contains information about an email address that is on the suppression list for your account or for a specific tenant.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `EmailAddress` | string | yes |  | The email address that is on the suppression list for your account or for a specific tenant. |
+| `Reason` | [SuppressionListReason](shapes-2.md#suppressionlistreason) | yes |  | The reason that the address was added to the suppression list for your account or for a specific tenant. |
+| `LastUpdateTime` | timestamp | yes |  | The date and time when the suppressed destination was last updated, shown in Unix time format. |
+| `Attributes` | [SuppressedDestinationAttributes](shapes-2.md#suppresseddestinationattributes) | no |  | An optional value that can contain additional information about the reasons that the address was added to the suppression list for your account or for a specific tenant. |
+| `TenantName` | string | no | length 1.. | The name of the tenant that the suppressed destination belongs to. This field is present only when the suppressed destination is on a tenant's suppression list. |
+
+### SuppressedDestinationAttributes
+
+- Kind: structure
+- An object that contains additional attributes that are related an email address that is on the suppression list for your account or for a specific tenant.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `MessageId` | string | no |  | The unique identifier of the email message that caused the email address to be added to the suppression list for your account or for a specific tenant. |
+| `FeedbackId` | string | no |  | A unique identifier that's generated when an email address is added to the suppression list for your account or for a specific tenant. |
+
+### SuppressedDestinationSummary
+
+- Kind: structure
+- A summary that describes the suppressed email address.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `EmailAddress` | string | yes |  | The email address that's on the suppression list for your account or for a specific tenant. |
+| `Reason` | [SuppressionListReason](shapes-2.md#suppressionlistreason) | yes |  | The reason that the address was added to the suppression list for your account or for a specific tenant. |
+| `LastUpdateTime` | timestamp | yes |  | The date and time when the suppressed destination was last updated, shown in Unix time format. |
+
+### SuppressionAttributes
+
+- Kind: structure
+- An object that contains information about the email address suppression preferences for your account in the current Amazon Web Services Region.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `SuppressedReasons` | list<[SuppressionListReason](shapes-2.md#suppressionlistreason)> | no |  | A list that contains the reasons that email addresses will be automatically added to the suppression list for your account. This list can contain any or all of the following:<br>- `COMPLAINT` – Amazon SES adds an email address to the suppression list for your account when a message sent to that address results in a complaint.<br>- `BOUNCE` – Amazon SES adds an email address to the suppression list for your account when a message sent to that address results in a hard bounce. |
+| `ValidationAttributes` | [SuppressionValidationAttributes](shapes-2.md#suppressionvalidationattributes) | no |  |  |
+
+### SuppressionConditionThreshold
+
+- Kind: structure
+- Contains Auto Validation settings, allowing you to suppress sending to specific destination(s) if they do not meet required threshold. For details on Auto Validation, see [Auto Validation](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/email-validation.html).
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `ConditionThresholdEnabled` | [FeatureStatus](shapes-1.md#featurestatus) | yes |  | Indicates whether Auto Validation is enabled for suppression. Set to `ENABLED` to enable the Auto Validation feature, or set to `DISABLED` to disable it. |
+| `OverallConfidenceThreshold` | [SuppressionConfidenceThreshold](shapes-2.md#suppressionconfidencethreshold) | no |  | The overall confidence threshold used to determine suppression decisions. |
+
+### SuppressionConfidenceThreshold
+
+- Kind: structure
+- Contains the confidence threshold settings for Auto Validation.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `ConfidenceVerdictThreshold` | [SuppressionConfidenceVerdictThreshold](shapes-2.md#suppressionconfidenceverdictthreshold) | yes |  | The confidence level threshold for suppression decisions. |
+
+### SuppressionConfidenceVerdictThreshold
+
+- Kind: enum
+- The confidence level threshold for suppression validation:<br>- `MEDIUM` – Allows emails to be sent to addresses with medium or high delivery likelihood.<br>- `HIGH` – Allows emails to be sent only to addresses with high delivery likelihood.<br>- `MANAGED` – Managed confidence threshold where Amazon SES automatically determines the appropriate level.
+
+| Value | Description |
+|---|---|
+| `MEDIUM` |  |
+| `HIGH` |  |
+| `MANAGED` |  |
+
+### SuppressionListDestination
+
+- Kind: structure
+- An object that contains details about the action of suppression list.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `SuppressionListImportAction` | [SuppressionListImportAction](shapes-2.md#suppressionlistimportaction) | yes |  | The type of action to perform on the address. The following are possible values:<br>- PUT: add the addresses to the suppression list. If the record already exists, it will override it with the new value.<br>- DELETE: remove the addresses from the suppression list. |
+
+### SuppressionListImportAction
+
+- Kind: enum
+- The type of action to perform on the address. The following are possible values:<br>- PUT: add the addresses to the suppression list.<br>- DELETE: remove the address from the suppression list.
+
+| Value | Description |
+|---|---|
+| `DELETE` |  |
+| `PUT` |  |
+
+### SuppressionListReason
+
+- Kind: enum
+- The reason that the address was added to the suppression list for your account or for a specific tenant. The value can be one of the following:<br>- `COMPLAINT` – Amazon SES added an email address to the suppression list for your account or for a specific tenant because a message sent to that address results in a complaint.<br>- `BOUNCE` – Amazon SES added an email address to the suppression list for your account or for a specific tenant because a message sent to that address results in a hard bounce.
+
+| Value | Description |
+|---|---|
+| `BOUNCE` |  |
+| `COMPLAINT` |  |
+
+### SuppressionListScope
+
+- Kind: enum
+- The suppression scope that determines which suppression list Amazon SES uses. Can be one of the following:<br>- `TENANT` – Use the tenant's own suppression list.<br>- `ACCOUNT` – Use the account-level suppression list.
+
+| Value | Description |
+|---|---|
+| `ACCOUNT` |  |
+| `TENANT` |  |
+
+### SuppressionOptions
+
+- Kind: structure
+- An object that contains information about the suppression list preferences for your account or for a specific tenant.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `SuppressedReasons` | list<[SuppressionListReason](shapes-2.md#suppressionlistreason)> | no |  | A list that contains the reasons that email addresses are automatically added to the suppression list for your account or for a specific tenant. This list can contain any or all of the following:<br>- `COMPLAINT` – Amazon SES adds an email address to the suppression list for your account or for a specific tenant when a message sent to that address results in a complaint.<br>- `BOUNCE` – Amazon SES adds an email address to the suppression list for your account or for a specific tenant when a message sent to that address results in a hard bounce. |
+| `SuppressionScope` | [SuppressionListScope](shapes-2.md#suppressionlistscope) | no |  | The suppression scope for the configuration set. This overrides the tenant or account suppression scope for emails sent using this configuration set. Can be one of the following:<br>- `TENANT` – Use the tenant's suppression list.<br>- `ACCOUNT` – Use the account-level suppression list. |
+| `ValidationOptions` | [SuppressionValidationOptions](shapes-2.md#suppressionvalidationoptions) | no |  |  |
+
+### SuppressionValidationAttributes
+
+- Kind: structure
+- Structure containing validation attributes used for suppressing sending to specific destination on account level.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `ConditionThreshold` | [SuppressionConditionThreshold](shapes-2.md#suppressionconditionthreshold) | yes |  | Specifies the condition threshold settings for account-level suppression. |
+
+### SuppressionValidationOptions
+
+- Kind: structure
+- Contains validation options for email address suppression.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `ConditionThreshold` | [SuppressionConditionThreshold](shapes-2.md#suppressionconditionthreshold) | yes |  | Specifies the condition threshold settings for suppression validation. |
+
+### Tag
+
+- Kind: structure
+- An object that defines the tags that are associated with a resource. A tag is a label that you optionally define and associate with a resource. Tags can help you categorize and manage resources in different ways, such as by purpose, owner, environment, or other criteria. A resource can have as many as 50 tags.<br>Each tag consists of a required tag key and an associated tag value, both of which you define. A tag key is a general label that acts as a category for a more specific tag value. A tag value acts as a descriptor within a tag key. A tag key can contain as many as 128 characters. A tag value can contain as many as 256 characters. The characters can be Unicode letters, digits, white space, or one of the following symbols: \_ . : / = + -. The following additional restrictions apply to tags:<br>- Tag keys and values are case sensitive.<br>- For each associated resource, each tag key must be unique and it can have only one value.<br>- The `aws:` prefix is reserved for use by Amazon Web Services; you can’t use it in any tag keys or values that you define. In addition, you can't edit or remove tag keys or values that use this prefix. Tags that use this prefix don’t count against the limit of 50 tags per resource.<br>- You can associate tags with public or shared resources, but the tags are available only for your Amazon Web Services account, not any other accounts that share the resource. In addition, the tags are available only for resources that are located in the specified Amazon Web Services Region for your Amazon Web Services account.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Key` | string | yes |  | One part of a key-value pair that defines a tag. The maximum length of a tag key is 128 characters. The minimum length is 1 character. |
+| `Value` | string | yes |  | The optional part of a key-value pair that defines a tag. The maximum length of a tag value is 256 characters. The minimum length is 0 characters. If you don't want a resource to have a specific tag value, don't specify a value for this parameter. If you don't specify a value, Amazon SES sets the value to an empty string. |
+
+### Template
+
+- Kind: structure
+- An object that defines the email template to use for an email message, and the values to use for any message variables in that template. An email template is a type of message template that contains content that you want to reuse in email messages that you send. You can specifiy the email template by providing the name or ARN of an email template previously saved in your Amazon SES account or by providing the full template content.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `TemplateName` | string | no | length 1.. | The name of the template. You will refer to this name when you send email using the `SendEmail` or `SendBulkEmail` operations. |
+| `TemplateArn` | string | no | length 1.. | The Amazon Resource Name (ARN) of the template. |
+| `TemplateContent` | [EmailTemplateContent](shapes-1.md#emailtemplatecontent) | no |  | The content of the template.<br>Note:<br>Amazon SES supports only simple substitions when you send email using the `SendEmail` or `SendBulkEmail` operations and you provide the full template content in the request. |
+| `TemplateData` | string | no | length 0..262144 | An object that defines the values to use for message variables in the template. This object is a set of key-value pairs. Each key defines a message variable in the template. The corresponding value defines the value to use for that variable. |
+| `Headers` | list<[MessageHeader](shapes-1.md#messageheader)> | no | length 0..15 | The list of message headers that will be added to the email message. |
+| `Attachments` | list<[Attachment](shapes-1.md#attachment)> | no |  | The List of attachments to include in your email. All recipients will receive the same attachments. |
+
+### Tenant
+
+- Kind: structure
+- A structure that contains details about a tenant.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `TenantName` | string | no | length 1.. | The name of the tenant. |
+| `TenantId` | string | no |  | A unique identifier for the tenant. |
+| `TenantArn` | string | no | length 1.. | The Amazon Resource Name (ARN) of the tenant. |
+| `CreatedTimestamp` | timestamp | no |  | The date and time when the tenant was created. |
+| `Tags` | list<[Tag](shapes-2.md#tag)> | no |  | An array of objects that define the tags (keys and values) associated with the tenant. |
+| `SendingStatus` | [SendingStatus](shapes-2.md#sendingstatus) | no |  | The status of sending capability for the tenant:<br>- `ENABLED` – Sending is allowed for the tenant.<br>- `DISABLED` – Sending is prevented for the tenant.<br>- `REINSTATED` – Sending is allowed even if there are active reputation findings. |
+| `SuppressionAttributes` | [TenantSuppressionAttributes](shapes-2.md#tenantsuppressionattributes) | no |  | An object that contains information about the suppression list preferences for the tenant. |
+
+### TenantInfo
+
+- Kind: structure
+- A structure that contains basic information about a tenant.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `TenantName` | string | no | length 1.. | The name of the tenant. |
+| `TenantId` | string | no |  | A unique identifier for the tenant. |
+| `TenantArn` | string | no | length 1.. | The Amazon Resource Name (ARN) of the tenant. |
+| `CreatedTimestamp` | timestamp | no |  | The date and time when the tenant was created. |
+| `SendingStatus` | [SendingStatus](shapes-2.md#sendingstatus) | no |  | The status of sending capability for the tenant:<br>- `ENABLED` – Sending is allowed for the tenant.<br>- `DISABLED` – Sending is prevented for the tenant.<br>- `REINSTATED` – Sending is allowed even if there are active reputation findings. |
+
+### TenantResource
+
+- Kind: structure
+- A structure that contains information about a resource associated with a tenant.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `ResourceType` | [ResourceType](shapes-1.md#resourcetype) | no |  | The type of resource associated with the tenant. Valid values are `EMAIL_IDENTITY`, `CONFIGURATION_SET`, or `EMAIL_TEMPLATE`. |
+| `ResourceArn` | string | no | length 1.. | The Amazon Resource Name (ARN) of the resource associated with the tenant. |
+
+### TenantSuppressionAttributes
+
+- Kind: structure
+- An object that contains the suppression list preferences for a tenant.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `SuppressedReasons` | list<[SuppressionListReason](shapes-2.md#suppressionlistreason)> | no |  | A list that contains the reasons that email addresses are automatically added to the suppression list for the tenant. This list can contain any or all of the following:<br>- `COMPLAINT` – Amazon SES adds an email address to the suppression list when a message sent to that address results in a complaint.<br>- `BOUNCE` – Amazon SES adds an email address to the suppression list when a message sent to that address results in a hard bounce. |
+| `SuppressionScope` | [SuppressionListScope](shapes-2.md#suppressionlistscope) | no |  | The suppression scope for the tenant. Can be one of the following:<br>- `TENANT` – The tenant uses its own suppression list.<br>- `ACCOUNT` – The tenant uses the account-level suppression list.<br>Note:<br>If you don't specify a suppression scope, the tenant defaults to `ACCOUNT` scope and uses the account-level suppression list. |
+
+### TlsPolicy
+
+- Kind: enum
+- Specifies whether messages that use the configuration set are required to use Transport Layer Security (TLS). If the value is `REQUIRE`, messages are only delivered if a TLS connection can be established. If the value is `OPTIONAL`, messages can be delivered in plain text if a TLS connection can't be established.
+
+| Value | Description |
+|---|---|
+| `REQUIRE` |  |
+| `OPTIONAL` |  |
+
+### TooManyRequestsException
+
+- Kind: structure (error, client, HTTP 429)
+- Too many requests have been made to the operation.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `message` | string | no |  |  |
+
+### Topic
+
+- Kind: structure
+- An interest group, theme, or label within a list. Lists can have multiple topics.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `TopicName` | string | yes |  | The name of the topic. |
+| `DisplayName` | string | yes |  | The name of the topic the contact will see. |
+| `Description` | string | no |  | A description of what the topic is about, which the contact will see. |
+| `DefaultSubscriptionStatus` | [SubscriptionStatus](shapes-2.md#subscriptionstatus) | yes |  | The default subscription status to be applied to a contact if the contact has not noted their preference for subscribing to a topic. |
+
+### TopicFilter
+
+- Kind: structure
+- Used for filtering by a specific topic preference.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `TopicName` | string | no |  | The name of a topic on which you wish to apply the filter. |
+| `UseDefaultIfPreferenceUnavailable` | boolean | no | model default `false` | Notes that the default subscription status should be applied to a contact because the contact has not noted their preference for subscribing to a topic. |
+
+### TopicPreference
+
+- Kind: structure
+- The contact's preference for being opted-in to or opted-out of a topic.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `TopicName` | string | yes |  | The name of the topic. |
+| `SubscriptionStatus` | [SubscriptionStatus](shapes-2.md#subscriptionstatus) | yes |  | The contact's subscription status to a topic which is either `OPT_IN` or `OPT_OUT`. |
+
+### TrackingConfigurationOverrides
+
+- Kind: structure
+- An object that overrides, for a single email sending request, the engagement tracking settings that would otherwise apply. Use these overrides to turn open tracking or click tracking on or off for an individual message, for example to suppress tracking in a transactional message that you send from an account or a configuration set that has tracking enabled.<br>Without an override, engagement tracking is determined by your account-level `EngagementMetrics` setting, which you configure using the `PutAccountVdmAttributes` operation, by the `EngagementMetrics` setting of the configuration set that the message uses, which you configure using the `PutConfigurationSetVdmOptions` operation, and by whether that configuration set has an event destination whose `MatchingEventTypes` include the `OPEN` or `CLICK` event types.<br>For more information about tracking open and click events, see the [Amazon SES Developer Guide](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/event-publishing.html).
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `OpenTrackingEnabled` | [FeatureStatus](shapes-1.md#featurestatus) | no |  | Specifies whether Amazon SES tracks when the recipient opens this message. Can be one of the following:<br>- `ENABLED` – Amazon SES tracks opens for this message, even when your account-level and configuration set settings don't enable open tracking.<br>- `DISABLED` – Amazon SES doesn't track opens for this message, even when your account-level or configuration set settings enable open tracking. Amazon SES doesn't add the tracking image to the message.<br>If you don't specify this value, Amazon SES uses the open tracking setting that would otherwise apply to the message. |
+| `ClickTrackingEnabled` | [FeatureStatus](shapes-1.md#featurestatus) | no |  | Specifies whether Amazon SES tracks when the recipient clicks a link in this message. Can be one of the following:<br>- `ENABLED` – Amazon SES tracks clicks for this message, even when your account-level and configuration set settings don't enable click tracking.<br>- `DISABLED` – Amazon SES doesn't track clicks for this message, even when your account-level or configuration set settings enable click tracking. Amazon SES doesn't rewrite the links in the message.<br>If you don't specify this value, Amazon SES uses the click tracking setting that would otherwise apply to the message.<br>Note:<br>Enabling open or click tracking with an override doesn't create an event destination. Amazon SES records the resulting open and click events in VDM, where you can review them using VDM metrics and Message Insights. To also receive these events at a destination that you own, the configuration set that the message uses must have an event destination that publishes open and click events. |
+
+### TrackingOptions
+
+- Kind: structure
+- An object that defines the tracking options for a configuration set. When you use the Amazon SES API v2 to send an email, it contains an invisible image that's used to track when recipients open your email. If your email contains links, those links are changed slightly in order to track when recipients click them.<br>These images and links include references to a domain operated by Amazon Web Services. You can optionally configure the Amazon SES to use a domain that you operate for these images and links.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `CustomRedirectDomain` | string | yes |  | The domain to use for tracking open and click events. |
+| `HttpsPolicy` | [HttpsPolicy](shapes-1.md#httpspolicy) | no |  | The https policy to use for tracking open and click events. |
+
+### VdmAttributes
+
+- Kind: structure
+- The VDM attributes that apply to your Amazon SES account.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `VdmEnabled` | [FeatureStatus](shapes-1.md#featurestatus) | yes |  | Specifies the status of your VDM configuration. Can be one of the following:<br>- `ENABLED` – Amazon SES enables VDM for your account.<br>- `DISABLED` – Amazon SES disables VDM for your account. |
+| `DashboardAttributes` | [DashboardAttributes](shapes-1.md#dashboardattributes) | no |  | Specifies additional settings for your VDM configuration as applicable to the Dashboard. |
+| `GuardianAttributes` | [GuardianAttributes](shapes-1.md#guardianattributes) | no |  | Specifies additional settings for your VDM configuration as applicable to the Guardian. |
+
+### VdmOptions
+
+- Kind: structure
+- An object that defines the VDM settings that apply to emails that you send using the configuration set.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `DashboardOptions` | [DashboardOptions](shapes-1.md#dashboardoptions) | no |  | Specifies additional settings for your VDM configuration as applicable to the Dashboard. |
+| `GuardianOptions` | [GuardianOptions](shapes-1.md#guardianoptions) | no |  | Specifies additional settings for your VDM configuration as applicable to the Guardian. |
+
+### VerificationError
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `SERVICE_ERROR` |  |
+| `DNS_SERVER_ERROR` |  |
+| `HOST_NOT_FOUND` |  |
+| `TYPE_NOT_FOUND` |  |
+| `INVALID_VALUE` |  |
+| `REPLICATION_ACCESS_DENIED` |  |
+| `REPLICATION_PRIMARY_NOT_FOUND` |  |
+| `REPLICATION_PRIMARY_BYO_DKIM_NOT_SUPPORTED` |  |
+| `REPLICATION_REPLICA_AS_PRIMARY_NOT_SUPPORTED` |  |
+| `REPLICATION_PRIMARY_INVALID_REGION` |  |
+
+### VerificationInfo
+
+- Kind: structure
+- An object that contains additional information about the verification status for the identity.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `LastCheckedTimestamp` | timestamp | no |  | The last time a verification attempt was made for this identity. |
+| `LastSuccessTimestamp` | timestamp | no |  | The last time a successful verification was made for this identity. |
+| `ErrorType` | [VerificationError](shapes-2.md#verificationerror) | no |  | Provides the reason for the failure describing why Amazon SES was not able to successfully verify the identity. Below are the possible values:<br>- `INVALID_VALUE` – Amazon SES was able to find the record, but the value contained within the record was invalid. Ensure you have published the correct values for the record.<br>- `TYPE_NOT_FOUND` – The queried hostname exists but does not have the requested type of DNS record. Ensure that you have published the correct type of DNS record.<br>- `HOST_NOT_FOUND` – The queried hostname does not exist or was not reachable at the time of the request. Ensure that you have published the required DNS record(s).<br>- `SERVICE_ERROR` – A temporary issue is preventing Amazon SES from determining the verification status of the domain.<br>- `DNS_SERVER_ERROR` – The DNS server encountered an issue and was unable to complete the request.<br>- `REPLICATION_ACCESS_DENIED` – The verification failed because the user does not have the required permissions to replicate the DKIM key from the primary region. Ensure you have the necessary permissions in both primary and replica regions.<br>- `REPLICATION_PRIMARY_NOT_FOUND` – The verification failed because no corresponding identity was found in the specified primary region. Ensure the identity exists in the primary region before attempting replication.<br>- `REPLICATION_PRIMARY_BYO_DKIM_NOT_SUPPORTED` – The verification failed because the identity in the primary region is configured with Bring Your Own DKIM (BYODKIM). DKIM key replication is only supported for identities using Easy DKIM.<br>- `REPLICATION_REPLICA_AS_PRIMARY_NOT_SUPPORTED` – The verification failed because the specified primary identity is a replica of another identity, and multi-level replication is not supported; the primary identity must be a non-replica identity.<br>- `REPLICATION_PRIMARY_INVALID_REGION` – The verification failed due to an invalid primary region specified. Ensure you provide a valid Amazon Web Services region where Amazon SES is available and different from the replica region. |
+| `SOARecord` | [SOARecord](shapes-1.md#soarecord) | no |  | An object that contains information about the start of authority (SOA) record associated with the identity. |
+
+### VerificationStatus
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `PENDING` |  |
+| `SUCCESS` |  |
+| `FAILED` |  |
+| `TEMPORARY_FAILURE` |  |
+| `NOT_STARTED` |  |
+
+### VolumeStatistics
+
+- Kind: structure
+- An object that contains information about the amount of email that was delivered to recipients.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `InboxRawCount` | long | no |  | The total number of emails that arrived in recipients' inboxes. |
+| `SpamRawCount` | long | no |  | The total number of emails that arrived in recipients' spam or junk mail folders. |
+| `ProjectedInbox` | long | no |  | An estimate of the percentage of emails sent from the current domain that will arrive in recipients' inboxes. |
+| `ProjectedSpam` | long | no |  | An estimate of the percentage of emails sent from the current domain that will arrive in recipients' spam or junk mail folders. |
+
+### WarmupStatus
+
+- Kind: enum
+- The warmup status of a dedicated IP.
+
+| Value | Description |
+|---|---|
+| `IN_PROGRESS` |  |
+| `DONE` |  |
+| `NOT_APPLICABLE` |  |
+
+## Notes
+
+- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sesv2/service/2019-09-27/sesv2-2019-09-27.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+
+## Related
+
+- [README](README.md)
