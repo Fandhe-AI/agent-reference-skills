@@ -4,3 +4,4 @@
 |---|---|---|
 | Amazon Appflow (`appflow`) | Welcome to the Amazon AppFlow API reference. | [appflow/README.md](appflow/README.md) |
 | Amazon AppIntegrations Service (`appintegrations`) | The Amazon AppIntegrations service enables you to configure and reuse connections to external applications. | [appintegrations/README.md](appintegrations/README.md) |
+| AWS B2B Data Interchange (`b2bi`) | This is the Amazon Web Services B2B Data Interchange API Reference. | [b2bi/README.md](b2bi/README.md) |

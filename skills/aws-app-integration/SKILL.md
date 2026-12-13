@@ -1,18 +1,19 @@
 ---
 name: aws-app-integration
 description: >
-  AWS (Amazon Web Services) の Amazon AppFlow API (appflow) の operation (CreateFlow・StartFlow・DescribeFlow・CreateConnectorProfile・RegisterConnector) とデータ型・エラー型、Amazon AppIntegrations Service (appintegrations) のデータ型。残りのモデル・IAM アクション・ガイドは今後追加。
+  AWS (Amazon Web Services) の Amazon AppFlow API (appflow) の operation (CreateFlow・StartFlow・DescribeFlow・CreateConnectorProfile・RegisterConnector) とデータ型・エラー型、Amazon AppIntegrations (appintegrations) の operation (CreateDataIntegration・CreateEventIntegration) とデータ型、AWS B2B Data Interchange (b2bi) の operation (CreatePartnership・StartTransformerJob) とデータ型。残りは今後追加。
 user-invocable: false
 ---
 
 # aws-app-integration
 
-AWS (Amazon Web Services) のアプリケーション統合系スキル。**現時点で収録しているのは `appflow`（Amazon AppFlow）の API リファレンスと、`appintegrations`（Amazon AppIntegrations Service）のデータ型のみ**。
+AWS (Amazon Web Services) のアプリケーション統合系スキル。**現時点で収録しているのは `appflow`（Amazon AppFlow）・`appintegrations`（Amazon AppIntegrations Service）・`b2bi`（AWS B2B Data Interchange）の API リファレンスのみ**。
 
 - 収録済み:
   - `appflow`: 全 operation（`operations-1.md`）とデータ型・エラー型（`shapes-1.md`・`shapes-2.md`）。各 operation に HTTP 要求行・CLI・boto3・IAM actions の行を載せる
-  - `appintegrations`: データ型・エラー型のみ（`shapes-1.md`、Smithy モデル由来）。operation は未収録
-- 未収録（今後追加）: `appintegrations` の operation、このスキルの残りのモデル（`eventbridge`・`sqs`・`sns`・`sfn`・`ses` 等）、IAM アクション（`references/iam-actions/`）、手書きガイド（範囲は未定）
+  - `appintegrations`: 全 operation（`operations-1.md`）とデータ型・エラー型（`shapes-1.md`）
+  - `b2bi`: 全 operation（`operations-1.md`・`operations-2.md`）とデータ型・エラー型（`shapes-1.md`）
+- 未収録（今後追加）: このスキルの残りのモデル（`eventbridge`・`sqs`・`sns`・`sfn`・`ses` 等）、IAM アクション（`references/iam-actions/`）、手書きガイド（範囲は未定）
 
 参照本文は英語（Smithy モデルからの生成物）。
 
@@ -31,7 +32,13 @@ skills/aws-app-integration/
         shapes-1.md               # データ型・エラー型（part 1/2）
         shapes-2.md               # データ型・エラー型（part 2/2）
       appintegrations/
-        README.md                 # データ型のみ（operation は未収録）
+        README.md                 # operation 一覧とデータ型
+        operations-1.md           # 全 operation
+        shapes-1.md               # データ型・エラー型
+      b2bi/
+        README.md                 # operation 一覧とデータ型
+        operations-1.md           # operation（part 1/2）
+        operations-2.md           # operation（part 2/2）
         shapes-1.md               # データ型・エラー型
 ```
 
@@ -49,7 +56,7 @@ skills/aws-app-integration/
 
 - operation（`CreateFlow`・`StartFlow`・`DescribeFlow`・`CreateConnectorProfile`・`RegisterConnector` 等）は `references/api/appflow/operations-1.md` の `### \`Name\`` 見出しで引ける
 - データ型・エラー型は `shapes-N.md` の `### <型名>` 見出しで引ける
-- `appintegrations` の operation はまだ収録していない
+- `appintegrations` の operation（`CreateDataIntegration`・`CreateEventIntegration` 等）は `references/api/appintegrations/operations-1.md`、`b2bi` の operation（`CreatePartnership`・`StartTransformerJob` 等）は `references/api/b2bi/operations-1.md`・`operations-2.md` の同じ見出し形式で引ける
 
 ## タスク → カテゴリ マッピング
 
@@ -57,7 +64,8 @@ skills/aws-app-integration/
 |--------|---------|------------|
 | 収録済みのモデルから目的のものを探したい | api | [references/api/README.md](references/api/README.md) |
 | AppFlow の flow・connector profile・connector の operation、要求・応答、エラー、CLI / boto3 名、IAM アクション名を知りたい | api (appflow) | [references/api/appflow/README.md](references/api/appflow/README.md) |
-| AppIntegrations のデータ型・エラー型（構造体・列挙型）を知りたい | api (appintegrations) | [references/api/appintegrations/README.md](references/api/appintegrations/README.md) |
+| AppIntegrations の operation（データ統合・イベント統合・アプリケーション）、要求・応答、エラー、CLI / boto3 名、データ型を知りたい | api (appintegrations) | [references/api/appintegrations/README.md](references/api/appintegrations/README.md) |
+| B2B Data Interchange の operation（capability・partnership・profile・transformer、`StartTransformerJob`）、要求・応答、エラー、CLI / boto3 名、データ型を知りたい | api (b2bi) | [references/api/b2bi/README.md](references/api/b2bi/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -71,7 +79,7 @@ skills/aws-app-integration/
 
 出典（各ページの `source:` に pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/appflow/service/2020-08-23/appflow-2020-08-23.json`・`models/appintegrations/service/2020-07-29/appintegrations-2020-07-29.json`
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/appflow/service/2020-08-23/appflow-2020-08-23.json`・`models/appintegrations/service/2020-07-29/appintegrations-2020-07-29.json`・`models/b2bi/service/2022-06-23/b2bi-2022-06-23.json`
 - operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `service-2.json` から `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）に載るコマンドのみ
