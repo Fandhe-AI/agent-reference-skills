@@ -16,7 +16,7 @@ AWS (Amazon Web Services) の EC2・コンピュート系スキル（部分版�
 - 収録済み: `dlm` の 8 operation とデータ型（全部）
 - 収録済み: `ebs` の 6 operation とデータ型（全部）
 - 収録済み: `ec2-instance-connect` の 2 operation とデータ型（全部）
-- 一部収録: `ec2` はデータ型のみ（`shapes-1.md`〜`shapes-10.md`、part 1–10/15）。operation は未収録
+- 一部収録: `ec2` はデータ型のみ（`shapes-1.md`〜`shapes-12.md`、part 1–12/15）。operation は未収録
 - 未収録のモデル: `elastic-beanstalk`・`elastic-load-balancing`・`elastic-load-balancing-v2`・`elb-proxy`・`evs`・`imagebuilder`・`lightsail`・`pcs`・`rbin`
 - 未収録: IAM アクションのページ（`references/iam-actions/`）、手書きガイド
 
@@ -72,6 +72,8 @@ skills/aws-ec2-compute/
         shapes-8.md
         shapes-9.md
         shapes-10.md
+        shapes-11.md
+        shapes-12.md
       ec2-instance-connect/
         README.md
         operations-1.md
@@ -89,7 +91,7 @@ skills/aws-ec2-compute/
 補足:
 - operation の入出力・エラーは `operations-*.md`（`auto-scaling` は PutScalingPolicy が `operations-2.md`、StartInstanceRefresh が `operations-3.md` のように分割されるため README の表で operation 名から引く）、型は `shapes-*.md`
 - `batch` の operation は `operations-1.md`・`operations-2.md`（README の表で operation 名から引く）、データ型は `shapes-1.md`・`shapes-2.md`
-- `ec2` は現時点でデータ型の `shapes-1.md`〜`shapes-10.md` のみ（README の表で part を引く）
+- `ec2` は現時点でデータ型の `shapes-1.md`〜`shapes-12.md` のみ（README の表で part を引く）
 - `IAM actions` / `boto3:` / `CLI:` の行は operation ごとに付く
 
 ## タスク → カテゴリ マッピング
@@ -104,7 +106,7 @@ skills/aws-ec2-compute/
 | CreateLifecyclePolicy・GetLifecyclePolicies・UpdateLifecyclePolicy の入出力・エラー、データ型 | api (dlm) | [dlm](references/api/dlm/README.md) |
 | StartSnapshot・PutSnapshotBlock・CompleteSnapshot・ListChangedBlocks の入出力・エラー、データ型 | api (ebs) | [ebs](references/api/ebs/README.md) |
 | SendSSHPublicKey・SendSerialConsoleSSHPublicKey の入出力・エラー、データ型 | api (ec2-instance-connect) | [ec2-instance-connect](references/api/ec2-instance-connect/README.md) |
-| EC2 のデータ型（part 1–10/15。operation は未収録） | api (ec2) | [ec2](references/api/ec2/README.md) |
+| EC2 のデータ型（part 1–12/15。operation は未収録） | api (ec2) | [ec2](references/api/ec2/README.md) |
 
 ## 他スキルとの使い分け
 

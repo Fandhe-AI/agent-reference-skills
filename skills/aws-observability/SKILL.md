@@ -20,7 +20,7 @@ AWS のオブザーバビリティ系 API を収録するスキル。参照本�
 - 収録済み `cloudtrail-data`: operation 全件とデータ型
 - 収録済み `cloudtrail`: operation 全件とデータ型
 - 収録済み `cloudwatch-logs`: operation 全件（`operations-1.md`・`operations-2.md`）とデータ型（`shapes-1.md`・`shapes-2.md`）
-- 収録済み `cloudwatch`: データ型のみ（`shapes-1.md`。operation は未収録）
+- 収録済み `cloudwatch`: operation 全件（`operations-1.md`・`operations-2.md`）とデータ型（`shapes-1.md`）
 - 未収録: 残り 8 モデル（`cloudwatchomni`・`devops-guru`・`grafana`・`oam`・`observabilityadmin`・`rum`・`synthetics`・`xray`）、IAM アクション（`references/iam-actions/`）、手書きガイド
 
 ## ディレクトリ構成
@@ -38,7 +38,7 @@ skills/aws-observability/
         ├── application-signals/    README.md, operations-1.md, shapes-1.md
         ├── cloudtrail/             README.md, operations-1.md, operations-2.md, shapes-1.md
         ├── cloudtrail-data/        README.md, operations-1.md, shapes-1.md
-        ├── cloudwatch/             README.md, shapes-1.md
+        ├── cloudwatch/             README.md, operations-1.md, operations-2.md, shapes-1.md
         └── cloudwatch-logs/        README.md, operations-1.md, operations-2.md, shapes-1.md, shapes-2.md
 ```
 
@@ -61,7 +61,7 @@ skills/aws-observability/
 | SLO・instrumentation configuration・service の操作とデータ型 | api (application-signals) | [references/api/application-signals/README.md](references/api/application-signals/README.md) |
 | trail・event data store・channel・dashboard・Lake query・import・Insights の操作とデータ型 | api (cloudtrail) | [references/api/cloudtrail/README.md](references/api/cloudtrail/README.md) |
 | CloudTrail Lake へのイベント取り込み（`PutAuditEvents`） | api (cloudtrail-data) | [references/api/cloudtrail-data/README.md](references/api/cloudtrail-data/README.md) |
-| Amazon CloudWatch のデータ型（structure・enum・error。operation は未収録） | api (cloudwatch) | [references/api/cloudwatch/README.md](references/api/cloudwatch/README.md) |
+| メトリクスの送信・取得（`PutMetricData`・`GetMetricData`）、alarm（`PutMetricAlarm`・`DescribeAlarms`）、dashboard（`PutDashboard`）、anomaly detector・Contributor Insights rule・metric stream（`PutMetricStream`）・alarm mute rule の操作とデータ型 | api (cloudwatch) | [references/api/cloudwatch/README.md](references/api/cloudwatch/README.md) |
 | log group・log stream の作成・削除、`PutLogEvents`・`GetLogEvents`・`FilterLogEvents`、`StartQuery`・`StartLiveTail`、export / import task、delivery、anomaly detector、保持ポリシー・サブスクリプションフィルター・メトリクスフィルター、データ保護・インデックス・リソースポリシーの操作とデータ型 | api (cloudwatch-logs) | [references/api/cloudwatch-logs/README.md](references/api/cloudwatch-logs/README.md) |
 
 ## 他スキルとの使い分け
