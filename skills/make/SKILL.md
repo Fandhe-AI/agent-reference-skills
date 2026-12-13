@@ -79,7 +79,7 @@ skills/make/
     inspect.md
     plan-and-preview.md
     verify.md
-    bin/                             # Claude が明示的に実行する補助 CLI（Node.js 標準ライブラリのみ）
+    bin/                             # エージェントが明示的に実行する補助 CLI（Node.js 標準ライブラリのみ）
       inspect-repo.mjs
       validate-plan.mjs
       preview-sample.mjs
@@ -124,7 +124,7 @@ skills/make/
 | consult/audit/plan/apply/verify の安全境界、再実行可能な setup、並列 worktree 分離、clean の対象範囲を調べる | operations | [references/operations/README.md](references/operations/README.md) |
 | 出典台帳、GNU Make のよくある失敗パターンと診断手順を調べる | maintenance | [references/maintenance/README.md](references/maintenance/README.md) |
 | 動くサンプル（増分ビルド、Rust crate/workspace、Node、混在、CI テンプレート、適用計画）を見たい | samples | [samples/README.md](samples/README.md) |
-| Claude が使う調査・計画検証・プレビュー・検証スクリプトの実行方法を知りたい | scripts | [scripts/README.md](scripts/README.md) |
+| エージェントが使う調査・計画検証・プレビュー・検証スクリプトの実行方法を知りたい | scripts | [scripts/README.md](scripts/README.md) |
 | 補助スクリプトの回帰テスト・終了コード契約・eval-cases を知りたい | tests | [tests/README.md](tests/README.md) |
 
 ## 利用パターン
