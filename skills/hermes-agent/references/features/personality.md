@@ -85,7 +85,7 @@ Activate via `/personality codereviewer`. Built-in personalities are available o
 ## Notes
 
 - In the desktop app you can also add a custom personality without editing the file: open an agent's Settings > Chat, pick Custom... in the Personality menu, and give it a name and a system prompt (a description is optional). It is saved to that agent's `config.yaml` under `personalities:` and selected for new chats; Edit and Delete appear next to the setting while it is selected.
-- Source: https://hermesagent.com/docs/user-guide/features/personality (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/user-guide/features/personality (pinned to v1.0.3, retrieved 2026-12-13)
 
 ## Related
 

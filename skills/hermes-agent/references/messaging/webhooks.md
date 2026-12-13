@@ -86,7 +86,7 @@ hermes webhook test github-issues --payload '{"issue": {"number": 42, "title": "
 - `hermes webhook subscribe` prints the URL and a masked form of the HMAC secret; the full secret is stored under the route's name in `~/.hermes/webhook_subscriptions.json` (pass `--secret` to choose your own). New subscriptions are pinned to `--signature generic` unless you pass `--signature github`, `gitlab` or `linear`; updating keeps the existing pin. The dashboard's New subscription form has the same Signature select (default `generic`); `POST /api/webhooks` takes an optional `signature` (anything else is a `422`).
 - `hermes webhook test` signs the way the route's `signature` pin expects: `X-Hub-Signature-256` for `github`, `X-Gitlab-Token` for `gitlab`, `Linear-Signature` for `linear`, `X-Webhook-Signature-V2` + `X-Webhook-Timestamp` for `generic` or unpinned routes. Without `--payload` each run sends a body with a fresh random `id` (a new delivery); a `--payload` body is sent as given, so repeating the same `--payload` is the same delivery on a `github`, `gitlab` or `linear` route (and on a `generic` route within the same second) and returns `duplicate`, or `503` once the route has been edited; change a field such as an `id` to send a new delivery.
 - Troubleshooting (v1.0): a route with `signature` set rejects every other scheme with the same `404 Unknown route` (look for `is pinned to signature` in the gateway log); a bad signature also returns that `404`, so check the gateway log for `Invalid signature` warnings.
-- Source: https://hermesagent.com/docs/user-guide/messaging/webhooks (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/user-guide/messaging/webhooks (pinned to v1.0.3, retrieved 2026-12-13)
 
 ## Related
 

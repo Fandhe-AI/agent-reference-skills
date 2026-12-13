@@ -104,7 +104,7 @@ cd ~/.hermes/hermes-agent && python -c "import pm; pm.sync_venv(['voice'], expli
 - Install method auto-detection: source checkouts use the managed Git update path; Desktop bundles, Docker, Nix, and Termux packages retain their package owner's update mechanism.
 - If `hermes` is not found after install, reload your shell (`source ~/.bashrc` or `source ~/.zshrc`).
 - Adapted from the official docs: the install one-liners were split into download, inspect and run steps instead of piping the remote script into the shell.
-- Source: https://hermesagent.com/docs/getting-started/installation (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/getting-started/installation (pinned to v1.0.3, retrieved 2026-12-13)
 
 ## Related
 

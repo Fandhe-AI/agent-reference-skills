@@ -67,7 +67,7 @@ hermes_gateway_previous_exit{hermes_previous_exit=~"oom_kill_cgroup|watchdog_mem
 
 ## Notes
 
-- Source: https://hermesagent.com/docs/developer-guide/gateway-monitoring (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/developer-guide/gateway-monitoring (pinned to v1.0.3, retrieved 2026-12-13)
 - Never exported: prompts, messages, tool arguments/results, job names, destinations, schedules, raw errors, session history, usage analytics, audit logs, detailed traces. Trajectory capture is a separate plane (NeMo Relay SDK integration).
 - `active_agents` counts foreground turns + in-flight cron + API runs; `background_work` counts detached work (task-granular); `background_delegations` counts async delegation units (alert against `delegation.max_concurrent_children`).
 - The OpenTelemetry SDK belongs to the `otlp` extra and installs on first use when policy permits. If the SDK or endpoint is missing the gateway runs unaffected; terminal cron events make one bounded fail-open flush of up to one second.
