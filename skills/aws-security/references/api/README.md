@@ -12,3 +12,5 @@
 | AWS Directory Service Data (`directory-service-data`) | Amazon Web Services Directory Service Data is an extension of Directory Service. | [directory-service-data/README.md](directory-service-data/README.md) |
 | Firewall Management Service (`fms`) | This is the Firewall Manager API Reference. | [fms/README.md](fms/README.md) |
 | Amazon GuardDuty (`guardduty`) | Amazon GuardDuty is a continuous security monitoring service that analyzes and processes the following foundational ... | [guardduty/README.md](guardduty/README.md) |
+| Amazon Inspector (`inspector`) | Amazon Inspector enables you to analyze the behavior of your AWS resources and to identify potential security issues. | [inspector/README.md](inspector/README.md) |
+| Inspector Scan (`inspector-scan`) | Amazon Inspector Scan is a vulnerability discovery service that scans a provided Software Bill of Materials (SBOM) for ... | [inspector-scan/README.md](inspector-scan/README.md) |
