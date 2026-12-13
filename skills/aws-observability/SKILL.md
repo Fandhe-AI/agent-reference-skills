@@ -41,12 +41,12 @@ skills/aws-observability/
 
 ## タスク → カテゴリ マッピング
 
-| タスク | 参照先 |
-| --- | --- |
-| 3 モデルの索引から選ぶ | `references/api/README.md` |
-| investigation group の作成・更新・削除、リソースポリシー、タグ (`aiops`) | `references/api/aiops/README.md` |
-| workspace・scraper・rule groups namespace・alert manager・anomaly detector・logging 設定 (`amp`) | `references/api/amp/README.md` |
-| Problem・Observation・Workload 等のデータ型とエラー型 (`application-insights`) | `references/api/application-insights/README.md` |
+| タスク | カテゴリ | 参照 README |
+|--------|---------|------------|
+| 3 モデルの索引から選ぶ | api | [references/api/README.md](references/api/README.md) |
+| investigation group の作成・更新・削除、リソースポリシー、タグ | api (aiops) | [references/api/aiops/README.md](references/api/aiops/README.md) |
+| workspace・scraper・rule groups namespace・alert manager・anomaly detector・logging 設定 | api (amp) | [references/api/amp/README.md](references/api/amp/README.md) |
+| Problem・Observation・Workload 等のデータ型とエラー型 | api (application-insights) | [references/api/application-insights/README.md](references/api/application-insights/README.md) |
 
 ## 他スキルとの使い分け
 
