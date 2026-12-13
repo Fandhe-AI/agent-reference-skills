@@ -1,7 +1,7 @@
 ---
 name: aws-app-integration
 description: >
-  AWS (Amazon Web Services) の Amazon AppFlow API (appflow) の operation (CreateFlow・StartFlow・DescribeFlow・CreateConnectorProfile・RegisterConnector) とデータ型・エラー型、Amazon AppIntegrations Service (appintegrations) の operation (CreateDataIntegration・CreateEventIntegration) とデータ型、AWS B2B Data Interchange (b2bi) の operation (CreatePartnership・StartTransformerJob) とデータ型。残りのモデル・IAM アクション・ガイドは今後追加。
+  AWS (Amazon Web Services) の Amazon AppFlow API (appflow) の operation (CreateFlow・StartFlow・DescribeFlow・CreateConnectorProfile・RegisterConnector) とデータ型・エラー型、Amazon AppIntegrations (appintegrations) の operation (CreateDataIntegration・CreateEventIntegration) とデータ型、AWS B2B Data Interchange (b2bi) の operation (CreatePartnership・StartTransformerJob) とデータ型。残りは今後追加。
 user-invocable: false
 ---
 
