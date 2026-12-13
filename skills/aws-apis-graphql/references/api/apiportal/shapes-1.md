@@ -376,7 +376,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `operationName` | string | no | length 1..255 | The operation name shown as the page title, from 1 to 255 characters. |
-| `apiUrl` | string | no | pattern `^https?://[A-Za-z0-9.-]+(:[0-9]{1,5})?(/[^\s<>"'`]\*)?$`; length 1..1024 | The invoke URL shown on the page and used for Try-It and the portal's allowed-domain list: http(s)://host[:port]\[/path], with no whitespace, quotes or angle brackets. On this request member only, as ApiEndpoint is also returned in responses. |
+| `apiUrl` | string | no | pattern ``^https?://[A-Za-z0-9.-]+(:[0-9]{1,5})?(/[^\s<>"'`]\*)?$``; length 1..1024 | The invoke URL shown on the page and used for Try-It and the portal's allowed-domain list: http(s)://host[:port]\[/path], with no whitespace, quotes or angle brackets. On this request member only, as ApiEndpoint is also returned in responses. |
 | `body` | string | no | length 1..32768 | The Markdown body of the page, from 1 to 32,768 characters. |
 
 ### DisplayOrder
