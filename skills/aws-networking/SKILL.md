@@ -1,7 +1,7 @@
 ---
 name: aws-networking
 description: >
-  AWS (Amazon Web Services) の ARC Region switch (arc-region-switch: CreatePlan・StartPlanExecution・ApprovePlanExecutionStep)・ARC zonal shift / zonal autoshift (arc-zonal-shift: StartZonalShift・UpdateZonalAutoshiftConfiguration・StartPracticeRun)・CloudFront KeyValueStore (cloudfront-keyvaluestore: GetKey・PutKey・UpdateKeys)・CloudFront (cloudfront: UpdateVpcOrigin・VerifyDnsConfiguration) の API・データ型。
+  AWS (Amazon Web Services) の ARC Region switch (arc-region-switch: CreatePlan・StartPlanExecution・ApprovePlanExecutionStep)・ARC zonal shift / zonal autoshift (arc-zonal-shift: StartZonalShift・UpdateZonalAutoshiftConfiguration・StartPracticeRun)・CloudFront KeyValueStore (cloudfront-keyvaluestore: GetKey・PutKey・UpdateKeys)・CloudFront (UpdateVpcOrigin・VerifyDnsConfiguration) の API operation・データ型。
 user-invocable: false
 ---
 
