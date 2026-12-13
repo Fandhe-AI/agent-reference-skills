@@ -5,3 +5,4 @@
 | Agent Discovery (`agent-discovery`) | Agent Discovery lets you search public records for AI agents, tools, skills, and other resources that their publishers ... | [agent-discovery/README.md](agent-discovery/README.md) |
 | Agent Registry (`agent-registry`) | Agent Registry lets callers discover, list, and retrieve approved records published to a registry. | [agent-registry/README.md](agent-registry/README.md) |
 | Agent Registry Control (`agent-registry-control`) | Amazon Web Services Agent Registry is a managed catalog for publishing and discovering resources such as MCP servers, ... | [agent-registry-control/README.md](agent-registry-control/README.md) |
+| Agents for Amazon Bedrock Runtime (`bedrock-agent-runtime`) | Contains APIs related to model invocation and querying of knowledge bases. | [bedrock-agent-runtime/README.md](bedrock-agent-runtime/README.md) |
