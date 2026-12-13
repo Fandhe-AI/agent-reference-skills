@@ -14,3 +14,4 @@
 | Amazon EventBridge Pipes (`pipes`) | Amazon EventBridge Pipes connects event sources to targets. | [pipes/README.md](pipes/README.md) |
 | Amazon EventBridge Scheduler (`scheduler`) | Amazon EventBridge Scheduler is a serverless scheduler that allows you to create, run, and manage tasks from one ... | [scheduler/README.md](scheduler/README.md) |
 | Schemas (`schemas`) | Amazon EventBridge Schema Registry | [schemas/README.md](schemas/README.md) |
+| Amazon Simple Email Service (`ses`) | This document contains reference information for the Amazon Simple Email Service (Amazon SES) API, version 2010-12-01. | [ses/README.md](ses/README.md) |
