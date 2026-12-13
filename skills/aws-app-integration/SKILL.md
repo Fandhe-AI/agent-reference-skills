@@ -99,7 +99,7 @@ skills/aws-app-integration/
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - AWS ドキュメントの本文由来の内容（`references/api/` ページの「IAM actions」行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコードは MIT-0（現在の収録ページにポリシー例・コード例は無い）
+- AWS ドキュメントのコードは MIT-0（現在の収録ページに docs.aws.amazon.com 由来のポリシー例・コード例は無い。operations ページの要求行（`Generated example`、公式外の生成例）と shapes ページのモデル抜粋（`Snippet taken from`）は Smithy モデル由来で Apache-2.0）
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
