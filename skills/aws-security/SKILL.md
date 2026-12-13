@@ -1,7 +1,7 @@
 ---
 name: aws-security
 description: >
-  AWS (Amazon Web Services) の Certificate Manager(acm:RequestCertificate・DescribeCertificate・ExportCertificate・ImportCertificate・ACME endpoint)、Private CA(acm-pca:CreateCertificateAuthority・IssueCertificate・RevokeCertificate)、CloudHSM(cloudhsm-v2:CreateCluster・InitializeCluster・CreateHapg)、continuum・detective・directory-service・directory-service-data・fms・guardduty・inspector・inspector-scan API・型
+  AWS (Amazon Web Services) の Certificate Manager(acm:RequestCertificate・DescribeCertificate・ExportCertificate・ImportCertificate・ACME endpoint)、Private CA(acm-pca:CreateCertificateAuthority・IssueCertificate)、CloudHSM(cloudhsm-v2:CreateCluster・InitializeCluster、cloudhsm:CreateHapg)、continuum・detective・directory-service・directory-service-data・fms・guardduty・inspector・inspector-scan API・型
 user-invocable: false
 ---
 
