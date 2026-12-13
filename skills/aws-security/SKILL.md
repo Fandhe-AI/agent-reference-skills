@@ -116,7 +116,7 @@ skills/aws-security/
 | Firewall Manager のポリシー・compliance・resource set・通知・管理者アカウントの operation（`PutPolicy`・`GetComplianceDetail`・`PutResourceSet`）、データ型を知りたい | api (fms) | [references/api/fms/README.md](references/api/fms/README.md) |
 | GuardDuty の detector の作成・更新（`CreateDetector`・`UpdateDetector`）、finding の取得・一覧（`GetFindings`・`ListFindings`）、member の招待（`InviteMembers`）、マルウェアスキャン（`StartMalwareScan`）などの operation、データ型を知りたい | api (guardduty) | [references/api/guardduty/README.md](references/api/guardduty/README.md) |
 | SBOM の脆弱性スキャン（`ScanSbom`）の operation、データ型を知りたい | api (inspector-scan) | [references/api/inspector-scan/README.md](references/api/inspector-scan/README.md) |
-| Amazon Inspector（`inspector`）の assessment target・template・run（`CreateAssessmentTemplate`・`StartAssessmentRun`）、finding（`ListFindings`）、exclusion、event subscription、レポート（`GetAssessmentReport`）の operation、データ型を知りたい | api (inspector) | [references/api/inspector/README.md](references/api/inspector/README.md) |
+| Amazon Inspector Classic（`inspector`。AWS General Reference の full shutdown 表で End of Support Date は May 20, 2026。現行の Amazon Inspector は別モデルの `inspector2`）の assessment target・template・run（`CreateAssessmentTemplate`・`StartAssessmentRun`）、finding（`ListFindings`）、exclusion、event subscription、レポート（`GetAssessmentReport`）の operation、データ型を知りたい | api (inspector) | [references/api/inspector/README.md](references/api/inspector/README.md) |
 | Inspector2 のデータ型を知りたい（一部のみ、operation は未収録） | api (inspector2) | [references/api/inspector2/README.md](references/api/inspector2/README.md) |
 
 ## 他スキルとの使い分け
