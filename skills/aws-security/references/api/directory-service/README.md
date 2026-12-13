@@ -49,4 +49,37 @@
 | `DisableRadius` | Disables multi-factor authentication (MFA) with the Remote Authentication Dial In User Service (RADIUS) server for an ... | [operations-1.md](operations-1.md#disableradius) |
 | `DisableSso` | Disables single-sign on for a directory. | [operations-1.md](operations-1.md#disablesso) |
 | `EnableCAEnrollmentPolicy` | Enables certificate authority (CA) enrollment policy for the specified directory. | [operations-1.md](operations-1.md#enablecaenrollmentpolicy) |
+| `EnableClientAuthentication` | Enables alternative client authentication methods for the specified directory. | [operations-2.md](operations-2.md#enableclientauthentication) |
+| `EnableDirectoryDataAccess` | Enables access to directory data via the Directory Service Data API for the specified directory. | [operations-2.md](operations-2.md#enabledirectorydataaccess) |
+| `EnableLDAPS` | Activates the switch for the specific directory to always use LDAP secure calls. | [operations-2.md](operations-2.md#enableldaps) |
+| `EnableRadius` | Enables multi-factor authentication (MFA) with the Remote Authentication Dial In User Service (RADIUS) server for an AD ... | [operations-2.md](operations-2.md#enableradius) |
+| `EnableSso` | Enables single sign-on for a directory. | [operations-2.md](operations-2.md#enablesso) |
+| `GetDirectoryLimits` | Obtains directory limit information for the current Region. | [operations-2.md](operations-2.md#getdirectorylimits) |
+| `GetSnapshotLimits` | Obtains the manual snapshot limits for a directory. | [operations-2.md](operations-2.md#getsnapshotlimits) |
+| `ListADAssessments` | Retrieves a list of directory assessments for the specified directory or all assessments in your account. | [operations-2.md](operations-2.md#listadassessments) |
+| `ListCertificates` | For the specified directory, lists all the certificates registered for a secure LDAP or client certificate ... | [operations-2.md](operations-2.md#listcertificates) |
+| `ListIpRoutes` | Lists the address blocks that you have added to a directory. | [operations-2.md](operations-2.md#listiproutes) |
+| `ListLogSubscriptions` | Lists the active log subscriptions for the Amazon Web Services account. | [operations-2.md](operations-2.md#listlogsubscriptions) |
+| `ListSchemaExtensions` | Lists all schema extensions applied to a Microsoft AD Directory. | [operations-2.md](operations-2.md#listschemaextensions) |
+| `ListTagsForResource` | Lists all tags on a directory. | [operations-2.md](operations-2.md#listtagsforresource) |
+| `RegisterCertificate` | Registers a certificate for a secure LDAP or client certificate authentication. | [operations-2.md](operations-2.md#registercertificate) |
+| `RegisterEventTopic` | Associates a directory with an Amazon SNS topic. | [operations-2.md](operations-2.md#registereventtopic) |
+| `RejectSharedDirectory` | Rejects a directory sharing request that was sent from the directory owner account. | [operations-2.md](operations-2.md#rejectshareddirectory) |
+| `RemoveIpRoutes` | Removes IP address blocks from a directory. | [operations-2.md](operations-2.md#removeiproutes) |
+| `RemoveRegion` | Stops all replication and removes the domain controllers from the specified Region. | [operations-2.md](operations-2.md#removeregion) |
+| `RemoveTagsFromResource` | Removes tags from a directory. | [operations-2.md](operations-2.md#removetagsfromresource) |
+| `ResetUserPassword` | Resets the password for any user in your Managed Microsoft AD or Simple AD directory. | [operations-2.md](operations-2.md#resetuserpassword) |
+| `RestoreFromSnapshot` | Restores a directory using an existing directory snapshot. | [operations-2.md](operations-2.md#restorefromsnapshot) |
+| `ShareDirectory` | Shares a specified directory (`DirectoryId`) in your Amazon Web Services account (directory owner) with another Amazon ... | [operations-2.md](operations-2.md#sharedirectory) |
+| `StartADAssessment` | Initiates a directory assessment to validate your self-managed AD environment for hybrid domain join. | [operations-2.md](operations-2.md#startadassessment) |
+| `StartSchemaExtension` | Applies a schema extension to a Microsoft AD directory. | [operations-2.md](operations-2.md#startschemaextension) |
+| `UnshareDirectory` | Stops the directory sharing between the directory owner and consumer accounts. | [operations-2.md](operations-2.md#unsharedirectory) |
+| `UpdateConditionalForwarder` | Updates a conditional forwarder that has been set up for your Amazon Web Services directory. | [operations-2.md](operations-2.md#updateconditionalforwarder) |
+| `UpdateDirectorySetup` | Updates directory configuration for the specified update type. | [operations-2.md](operations-2.md#updatedirectorysetup) |
+| `UpdateHybridAD` | Updates the configuration of an existing hybrid directory. | [operations-2.md](operations-2.md#updatehybridad) |
+| `UpdateNumberOfDomainControllers` | Adds or removes domain controllers to or from the directory. | [operations-2.md](operations-2.md#updatenumberofdomaincontrollers) |
+| `UpdateRadius` | Updates the Remote Authentication Dial In User Service (RADIUS) server information for an AD Connector or Microsoft AD ... | [operations-2.md](operations-2.md#updateradius) |
+| `UpdateSettings` | Updates the configurable settings for the specified directory. | [operations-2.md](operations-2.md#updatesettings) |
+| `UpdateTrust` | Updates the trust that has been set up between your Managed Microsoft AD directory and an self-managed Active Directory. | [operations-2.md](operations-2.md#updatetrust) |
+| `VerifyTrust` | Directory Service for Microsoft Active Directory allows you to configure and verify trust relationships. | [operations-2.md](operations-2.md#verifytrust) |
 | Data types | Structures, unions, enums and errors referenced by the operations of `directory-service`. | [shapes-1.md](shapes-1.md) |
