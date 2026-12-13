@@ -149,6 +149,34 @@
 | `SynchronizeGatewayTargets` | Synchronizes the gateway targets by fetching the latest tool definitions from the target endpoints. | [operations-3.md](operations-3.md#synchronizegatewaytargets) |
 | `TagResource` | Associates the specified tags to a resource with the specified resourceArn. | [operations-3.md](operations-3.md#tagresource) |
 | `UntagResource` | Removes the specified tags from the specified resource. | [operations-3.md](operations-3.md#untagresource) |
+| `UpdateAgentInsightStore` | Updates the enablement status or encryption configuration of an Agent Insight Store. | [operations-4.md](operations-4.md#updateagentinsightstore) |
+| `UpdateAgentRuntime` | Updates an existing Amazon Secure Agent. | [operations-4.md](operations-4.md#updateagentruntime) |
+| `UpdateAgentRuntimeEndpoint` | Updates an existing Amazon Bedrock AgentCore Runtime endpoint. | [operations-4.md](operations-4.md#updateagentruntimeendpoint) |
+| `UpdateApiKeyCredentialProvider` | Updates an existing API key credential provider. | [operations-4.md](operations-4.md#updateapikeycredentialprovider) |
+| `UpdateCapacityProvider` | Updates a capacity provider. | [operations-4.md](operations-4.md#updatecapacityprovider) |
+| `UpdateConfigurationBundle` | Updates a configuration bundle by creating a new version with the specified changes. | [operations-4.md](operations-4.md#updateconfigurationbundle) |
+| `UpdateConsentPortal` | Updates an existing consent portal. | [operations-4.md](operations-4.md#updateconsentportal) |
+| `UpdateDataset` | Updates a dataset's metadata. | [operations-4.md](operations-4.md#updatedataset) |
+| `UpdateDatasetExamples` | Updates multiple existing examples in-place on DRAFT. | [operations-4.md](operations-4.md#updatedatasetexamples) |
+| `UpdateEvaluator` | Updates a custom evaluator's configuration, description, or evaluation level. | [operations-4.md](operations-4.md#updateevaluator) |
+| `UpdateGateway` | Updates an existing gateway. | [operations-4.md](operations-4.md#updategateway) |
+| `UpdateGatewayRateLimit` | Updates the entries of a gateway rate limit. | [operations-4.md](operations-4.md#updategatewayratelimit) |
+| `UpdateGatewayRule` | Updates a gateway rule's priority, conditions, actions, or description. | [operations-4.md](operations-4.md#updategatewayrule) |
+| `UpdateGatewayTarget` | Updates an existing gateway target. | [operations-4.md](operations-4.md#updategatewaytarget) |
+| `UpdateHarness` | Operation to update a harness. | [operations-4.md](operations-4.md#updateharness) |
+| `UpdateHarnessEndpoint` | Operation to update a harness endpoint. | [operations-4.md](operations-4.md#updateharnessendpoint) |
+| `UpdateMemory` | Update an Amazon Bedrock AgentCore Memory resource memory. | [operations-4.md](operations-4.md#updatememory) |
+| `UpdateOauth2CredentialProvider` | Updates an existing OAuth2 credential provider. | [operations-4.md](operations-4.md#updateoauth2credentialprovider) |
+| `UpdateOnlineEvaluationConfig` | Updates an online evaluation configuration's settings, including rules, data sources, evaluators, and execution status. | [operations-4.md](operations-4.md#updateonlineevaluationconfig) |
+| `UpdatePaymentConnector` | Updates an existing payment connector. | [operations-4.md](operations-4.md#updatepaymentconnector) |
+| `UpdatePaymentCredentialProvider` | Updates an existing payment credential provider with new authentication credentials. | [operations-4.md](operations-4.md#updatepaymentcredentialprovider) |
+| `UpdatePaymentManager` | Updates an existing payment manager. | [operations-4.md](operations-4.md#updatepaymentmanager) |
+| `UpdatePolicy` | Updates an existing policy within the AgentCore Policy system. | [operations-4.md](operations-4.md#updatepolicy) |
+| `UpdatePolicyEngine` | Updates an existing policy engine within the AgentCore Policy system. | [operations-4.md](operations-4.md#updatepolicyengine) |
+| `UpdateRegistry` | Updates an existing registry. | [operations-4.md](operations-4.md#updateregistry) |
+| `UpdateRegistryRecord` | Updates an existing registry record. | [operations-4.md](operations-4.md#updateregistryrecord) |
+| `UpdateRegistryRecordStatus` | Updates the status of a registry record. | [operations-4.md](operations-4.md#updateregistryrecordstatus) |
+| `UpdateWorkloadIdentity` | Updates an existing workload identity. | [operations-4.md](operations-4.md#updateworkloadidentity) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `bedrock-agentcore-control`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `bedrock-agentcore-control`. | [shapes-2.md](shapes-2.md) |
 | Data types (shapes-3) | Structures, unions, enums and errors referenced by the operations of `bedrock-agentcore-control`. | [shapes-3.md](shapes-3.md) |
