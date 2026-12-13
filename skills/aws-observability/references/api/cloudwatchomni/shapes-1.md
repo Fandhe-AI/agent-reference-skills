@@ -187,7 +187,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### AlertEvaluation
 
 - Kind: structure
-- Evaluation cadence. `intervalSeconds` must be one of {30, 60, 120, 300, 600, 900, 1800, 3600}; `pendingDurationSeconds` and `recoveryDurationSeconds` must be multiples of `intervalSeconds`. A duration of 0 means fire/clear immediately with no delay. On UpdateAlert a supplied evaluation block is replaced whole, not merged: an omitted `pendingDurationSeconds` or `recoveryDurationSeconds` is cleared to unset (no such duration), not preserved and not defaulted to 0. `intervalSeconds` is required whenever the block is present. All enforced server-side / by the front-door validator.
+- Evaluation cadence. {@code intervalSeconds} must be one of {30, 60, 120, 300, 600, 900, 1800, 3600}; {@code pendingDurationSeconds} and {@code recoveryDurationSeconds} must be multiples of {@code intervalSeconds}. A duration of 0 means fire/clear immediately with no delay. On UpdateAlert a supplied evaluation block is replaced whole, not merged: an omitted {@code pendingDurationSeconds} or {@code recoveryDurationSeconds} is cleared to unset (no such duration), not preserved and not defaulted to 0. {@code intervalSeconds} is required whenever the block is present. All enforced server-side / by the front-door validator.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -198,16 +198,16 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### AlertFilterCriteria
 
 - Kind: structure
-- Filter criteria for ListAlerts. All members are optional; each omitted member is unconstrained. At most one of `names`, `namePrefix`, `ids` may be provided (mutually exclusive; the service rejects more than one). The remaining members combine with AND.
+- Filter criteria for ListAlerts. All members are optional; each omitted member is unconstrained. At most one of {@code names}, {@code namePrefix}, {@code ids} may be provided (mutually exclusive; the service rejects more than one). The remaining members combine with AND.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `names` | list<string> | no | length 1..50 | Filter to alerts whose name exactly matches any entry (OR semantics). Mutually exclusive with `namePrefix` and `ids`. |
-| `namePrefix` | string | no | length 1..256; pattern `^[a-zA-Z0-9_.@~()-]+$` | Filter to alerts whose name starts with this prefix. Mutually exclusive with `names` and `ids`. |
-| `ids` | list<string> | no | length 1..50 | Filter to alerts whose AlertId exactly matches any entry (OR semantics). Mutually exclusive with `names` and `namePrefix`. |
+| `names` | list<string> | no | length 1..50 | Filter to alerts whose name exactly matches any entry (OR semantics). Mutually exclusive with {@code namePrefix} and {@code ids}. |
+| `namePrefix` | string | no | length 1..256; pattern `^[a-zA-Z0-9_.@~()-]+$` | Filter to alerts whose name starts with this prefix. Mutually exclusive with {@code names} and {@code ids}. |
+| `ids` | list<string> | no | length 1..50 | Filter to alerts whose {@link AlertId} exactly matches any entry (OR semantics). Mutually exclusive with {@code names} and {@code namePrefix}. |
 | `stateValue` | list<[AlertState](shapes-1.md#alertstate)> | no | length ..4 | Filter to alerts currently in any of these states (OR semantics). |
 | `notificationsEnabled` | boolean | no |  | Filter to alerts by whether notifications are enabled. |
-| `sloIds` | list<string> | no | length 1..50 | Filter to alerts whose `rule.sloRule.sloId` matches any entry (OR semantics). Alerts with a telemetryRule never match, and an unknown id matches nothing. Combines with the other filters using AND; it is not part of the `names`, `namePrefix`, `ids` exclusion. |
+| `sloIds` | list<string> | no | length 1..50 | Filter to alerts whose {@code rule.sloRule.sloId} matches any entry (OR semantics). Alerts with a telemetryRule never match, and an unknown id matches nothing. Combines with the other filters using AND; it is not part of the {@code names}, {@code namePrefix}, {@code ids} exclusion. |
 
 ### AlertSortField
 
@@ -232,14 +232,14 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### AlertState
 
 - Kind: enum
-- Flat alert state. Severity is folded in: a WARNING/CRITICAL alert reports that state directly. `NODATA` indicates the evaluation produced no data (subject to the rule's noData.treatAs handling).
+- Flat alert state. Severity is folded in: a WARNING/CRITICAL alert reports that state directly. {@code NODATA} indicates the evaluation produced no data (subject to the rule's noData.treatAs handling).
 
 | Value | Description |
 |---|---|
 | `OK` | The alert is within its normal threshold. |
 | `WARNING` | The alert is breaching its warning threshold. |
 | `CRITICAL` | The alert is breaching its critical threshold. |
-| `NODATA` | The evaluation produced no data. For a telemetry alert, reported only when `rule.telemetryRule.noData.treatAs` resolves to `NODATA`, which is also the behaviour when `noData` is omitted. An SLO alert reports NODATA while the SLO has no published measurement for the window. |
+| `NODATA` | The evaluation produced no data. For a telemetry alert, reported only when {@code rule.telemetryRule.noData.treatAs} resolves to {@code NODATA}, which is also the behaviour when {@code noData} is omitted. An SLO alert reports NODATA while the SLO has no published measurement for the window. |
 
 ### AlertStateData
 
@@ -259,7 +259,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `value` | [AlertState](shapes-1.md#alertstate) | yes |  | Current flat state. |
 | `transitionedAt` | timestamp | no |  | When the alert transitioned to its current state. |
-| `contributorSummary` | [ContributorSummary](shapes-1.md#contributorsummary) | no |  | Counts of contributors currently breaching each severity threshold. Present only when contributor-level tracking is active; absent until the first contributor breaches a `WARNING` or `CRITICAL` threshold. |
+| `contributorSummary` | [ContributorSummary](shapes-1.md#contributorsummary) | no |  | Counts of contributors currently breaching each severity threshold. Present only when contributor-level tracking is active; absent until the first contributor breaches a {@code WARNING} or {@code CRITICAL} threshold. |
 | `data` | [AlertStateData](shapes-1.md#alertstatedata) | no |  | Structured detail about why the alert is in its current state. |
 
 ### AlertSummary
@@ -270,7 +270,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `name` | string | yes |  | The name of the alert. |
-| `alertId` | string | no | length 32..32; pattern `^[0-9a-f]{32}$` | The stable alert identifier (see Alert#alertId). Use it to address the alert; it is also the ARN's resource id. |
+| `alertId` | string | no | length 32..32; pattern `^[0-9a-f]{32}$` | The stable alert identifier (see {@link Alert#alertId}). Use it to address the alert; it is also the ARN's resource id. |
 | `spaceId` | string | no | pattern `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$` | The ID of the space the alert belongs to. |
 | `sloId` | string | no | length 32..32; pattern `^[0-9a-f]{32}$` | The SLO the alert is built on. Present only for alerts with an sloRule; absent for telemetry alerts. |
 | `profileId` | string | no | length 1..64; pattern `^[a-zA-Z0-9_-]+$` | The ID of the access profile associated with the alert. |
@@ -1102,7 +1102,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### NoData
 
 - Kind: structure
-- Configures how the alert reacts when an evaluation produces no data. `treatAs` carries the resulting state; defaults to `NODATA` when omitted.
+- Configures how the alert reacts when an evaluation produces no data. {@code treatAs} carries the resulting state; defaults to {@code NODATA} when omitted.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -1188,7 +1188,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `type` | [NotificationTargetType](shapes-1.md#notificationtargettype) | yes |  | The type of notification target. |
-| `arn` | string | yes | length 1..1024; length 1..2048; pattern `^arn:.+$` | The Amazon Resource Name (ARN) of the notification target. For `slack` and `pagerduty`, an integration ARN as returned by `ListIntegrations`. |
+| `arn` | string | yes | length 1..1024; length 1..2048; pattern `^arn:.+$` | The Amazon Resource Name (ARN) of the notification target. For {@code slack} and {@code pagerduty}, an integration ARN as returned by {@code ListIntegrations}. |
 | `metadata` | map<string, string> | no | length ..20 | Additional target-specific metadata. |
 
 ### NotificationTargetType
@@ -1201,12 +1201,12 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `sns` | Amazon SNS topic target. |
 | `slack` | Slack target. |
 | `pagerduty` | PagerDuty target. |
-| `investigation` | Investigation target. When the alert enters one of the rule's trigger states, CloudWatch requests an investigation of the alert. While an investigation of the alert is open, later requests for the alert join it instead of starting another. The target's `arn` is the ARN of an external agent integration, as returned by `ListIntegrations`. When the alert is saved, the integration must be an active external agent integration in the caller's account and this endpoint's Region. `trigger.stateValues` must name the states that request an investigation, from `WARNING`, `CRITICAL` and `NODATA`. An omitted or empty list, which means any state, is rejected, as is `OK`: a recovery has nothing to investigate. Any metadata key is rejected. |
+| `investigation` | Investigation target. When the alert enters one of the rule's trigger states, CloudWatch requests an investigation of the alert. While an investigation of the alert is open, later requests for the alert join it instead of starting another. The target's {@code arn} is the ARN of an external agent integration, as returned by {@code ListIntegrations}. When the alert is saved, the integration must be an active external agent integration in the caller's account and this endpoint's Region. {@code trigger.stateValues} must name the states that request an investigation, from {@code WARNING}, {@code CRITICAL} and {@code NODATA}. An omitted or empty list, which means any state, is rejected, as is {@code OK}: a recovery has nothing to investigate. Any metadata key is rejected. |
 
 ### NotificationTrigger
 
 - Kind: structure
-- Trigger conditions for a notification rule. `stateValues` entries combine with OR semantics; empty / omitted = any state.
+- Trigger conditions for a notification rule. {@code stateValues} entries combine with OR semantics; empty / omitted = any state.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|

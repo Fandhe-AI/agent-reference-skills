@@ -222,7 +222,7 @@ Example from the model (`smithy.api#examples` of `CreateScraper`, lines 2052-209
                 "exampleTag": "exampleValue"
               }
             }
-          }
+          },
 ```
 
 Example from the model (`smithy.api#examples` of `CreateScraper`, lines 2091-2128 of the model file, verbatim): CreateScraper with generic VPC config with mandatory securityGroupIds and subnetIds
