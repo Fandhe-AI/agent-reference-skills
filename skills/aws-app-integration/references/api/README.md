@@ -9,3 +9,5 @@
 | Amazon EventBridge (`eventbridge`) | Amazon EventBridge helps you to respond to state changes in your Amazon Web Services resources. | [eventbridge/README.md](eventbridge/README.md) |
 | Amazon EventBridgeV2 (`eventbridgev2`) | Amazon EventBridge event bus API. | [eventbridgev2/README.md](eventbridgev2/README.md) |
 | MailManager (`mailmanager`) | The Amazon SES Mail Manager API contains operations and data types that comprise the Mail Manager feature of Amazon ... | [mailmanager/README.md](mailmanager/README.md) |
+| AmazonMQ (`mq`) | Amazon MQ is a managed message broker service for Apache ActiveMQ and RabbitMQ that makes it easy to set up and operate ... | [mq/README.md](mq/README.md) |
+| Amazon Pinpoint Email Service (`pinpoint-email`) | Welcome to the Amazon Pinpoint Email API Reference. | [pinpoint-email/README.md](pinpoint-email/README.md) |
