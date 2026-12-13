@@ -48,6 +48,107 @@
 | `DeleteGateway` | Deletes a gateway. | [operations-1.md](operations-1.md#deletegateway) |
 | `DeleteGatewayRateLimit` | Deletes a gateway rate limit. | [operations-1.md](operations-1.md#deletegatewayratelimit) |
 | `DeleteGatewayRule` | Deletes a gateway rule. | [operations-1.md](operations-1.md#deletegatewayrule) |
+| `DeleteGatewayTarget` | Deletes a gateway target. | [operations-2.md](operations-2.md#deletegatewaytarget) |
+| `DeleteHarness` | Operation to delete a Harness. | [operations-2.md](operations-2.md#deleteharness) |
+| `DeleteHarnessEndpoint` | Operation to delete a harness endpoint. | [operations-2.md](operations-2.md#deleteharnessendpoint) |
+| `DeleteMemory` | Deletes an Amazon Bedrock AgentCore Memory resource. | [operations-2.md](operations-2.md#deletememory) |
+| `DeleteOauth2CredentialProvider` | Deletes an OAuth2 credential provider. | [operations-2.md](operations-2.md#deleteoauth2credentialprovider) |
+| `DeleteOnlineEvaluationConfig` | Deletes an online evaluation configuration and stops any ongoing evaluation processes associated with it. | [operations-2.md](operations-2.md#deleteonlineevaluationconfig) |
+| `DeletePaymentConnector` | Deletes a payment connector. | [operations-2.md](operations-2.md#deletepaymentconnector) |
+| `DeletePaymentCredentialProvider` | Deletes a payment credential provider and its associated stored credentials. | [operations-2.md](operations-2.md#deletepaymentcredentialprovider) |
+| `DeletePaymentManager` | Deletes a payment manager. | [operations-2.md](operations-2.md#deletepaymentmanager) |
+| `DeletePolicy` | Deletes an existing policy from the AgentCore Policy system. | [operations-2.md](operations-2.md#deletepolicy) |
+| `DeletePolicyEngine` | Deletes an existing policy engine from the AgentCore Policy system. | [operations-2.md](operations-2.md#deletepolicyengine) |
+| `DeleteRegistry` | Deletes a registry. | [operations-2.md](operations-2.md#deleteregistry) |
+| `DeleteRegistryRecord` | Deletes a registry record. | [operations-2.md](operations-2.md#deleteregistryrecord) |
+| `DeleteResourcePolicy` | Deletes the resource-based policy for a specified resource. | [operations-2.md](operations-2.md#deleteresourcepolicy) |
+| `DeleteWorkloadIdentity` | Deletes a workload identity. | [operations-2.md](operations-2.md#deleteworkloadidentity) |
+| `GetAgentInsightStore` | Returns the account's service-defined default Agent Insight Store. | [operations-2.md](operations-2.md#getagentinsightstore) |
+| `GetAgentRuntime` | Gets an Amazon Bedrock AgentCore Runtime. | [operations-2.md](operations-2.md#getagentruntime) |
+| `GetAgentRuntimeEndpoint` | Gets information about an Amazon Secure AgentEndpoint. | [operations-2.md](operations-2.md#getagentruntimeendpoint) |
+| `GetApiKeyCredentialProvider` | Retrieves information about an API key credential provider. | [operations-2.md](operations-2.md#getapikeycredentialprovider) |
+| `GetBrowser` | Gets information about a custom browser. | [operations-2.md](operations-2.md#getbrowser) |
+| `GetBrowserProfile` | Gets information about a browser profile. | [operations-2.md](operations-2.md#getbrowserprofile) |
+| `GetCapacityProvider` | Retrieves information about a capacity provider, including its status, permissions configuration, and compute ... | [operations-2.md](operations-2.md#getcapacityprovider) |
+| `GetCodeInterpreter` | Gets information about a custom code interpreter. | [operations-2.md](operations-2.md#getcodeinterpreter) |
+| `GetConfigurationBundle` | Gets the latest version of a configuration bundle. | [operations-2.md](operations-2.md#getconfigurationbundle) |
+| `GetConfigurationBundleVersion` | Gets a specific version of a configuration bundle by its version identifier. | [operations-2.md](operations-2.md#getconfigurationbundleversion) |
+| `GetConsentPortal` | Retrieves information about a consent portal. | [operations-2.md](operations-2.md#getconsentportal) |
+| `GetDataset` | Retrieves dataset metadata. | [operations-2.md](operations-2.md#getdataset) |
+| `GetEvaluator` | Retrieves detailed information about an evaluator, including its configuration, status, and metadata. | [operations-2.md](operations-2.md#getevaluator) |
+| `GetGateway` | Retrieves information about a specific Gateway. | [operations-2.md](operations-2.md#getgateway) |
+| `GetGatewayRateLimit` | Retrieves information about a gateway rate limit. | [operations-2.md](operations-2.md#getgatewayratelimit) |
+| `GetGatewayRule` | Retrieves detailed information about a specific gateway rule. | [operations-2.md](operations-2.md#getgatewayrule) |
+| `GetGatewayTarget` | Retrieves information about a specific gateway target. | [operations-2.md](operations-2.md#getgatewaytarget) |
+| `GetHarness` | Operation to get a single harness. | [operations-2.md](operations-2.md#getharness) |
+| `GetHarnessEndpoint` | Operation to get a single harness endpoint. | [operations-2.md](operations-2.md#getharnessendpoint) |
+| `GetMemory` | Retrieve an existing Amazon Bedrock AgentCore Memory resource. | [operations-2.md](operations-2.md#getmemory) |
+| `GetOauth2CredentialProvider` | Retrieves information about an OAuth2 credential provider. | [operations-2.md](operations-2.md#getoauth2credentialprovider) |
+| `GetOnlineEvaluationConfig` | Retrieves detailed information about an online evaluation configuration, including its rules, data sources, evaluators, ... | [operations-2.md](operations-2.md#getonlineevaluationconfig) |
+| `GetPaymentConnector` | Retrieves information about a specific payment connector. | [operations-2.md](operations-2.md#getpaymentconnector) |
+| `GetPaymentCredentialProvider` | Retrieves information about a specific payment credential provider. | [operations-2.md](operations-2.md#getpaymentcredentialprovider) |
+| `GetPaymentManager` | Retrieves information about a specific payment manager. | [operations-2.md](operations-2.md#getpaymentmanager) |
+| `GetPolicy` | Retrieves detailed information about a specific policy within the AgentCore Policy system. | [operations-2.md](operations-2.md#getpolicy) |
+| `GetPolicyEngine` | Retrieves detailed information about a specific policy engine within the AgentCore Policy system. | [operations-2.md](operations-2.md#getpolicyengine) |
+| `GetPolicyEngineSummary` | Retrieves a metadata-only summary of a specific policy engine without decrypting customer content. | [operations-2.md](operations-2.md#getpolicyenginesummary) |
+| `GetPolicyGeneration` | Retrieves information about a policy generation request within the AgentCore Policy system. | [operations-2.md](operations-2.md#getpolicygeneration) |
+| `GetPolicyGenerationSummary` | Retrieves a metadata-only summary of a specific policy generation request without decrypting customer content. | [operations-2.md](operations-2.md#getpolicygenerationsummary) |
+| `GetPolicySummary` | Retrieves a metadata-only summary of a specific policy without decrypting customer content. | [operations-2.md](operations-2.md#getpolicysummary) |
+| `GetRegistry` | Retrieves information about a specific registry. | [operations-2.md](operations-2.md#getregistry) |
+| `GetRegistryRecord` | Retrieves information about a specific registry record. | [operations-3.md](operations-3.md#getregistryrecord) |
+| `GetResourcePolicy` | Retrieves the resource-based policy for a specified resource. | [operations-3.md](operations-3.md#getresourcepolicy) |
+| `GetTokenVault` | Retrieves information about a token vault. | [operations-3.md](operations-3.md#gettokenvault) |
+| `GetWorkloadIdentity` | Retrieves information about a workload identity. | [operations-3.md](operations-3.md#getworkloadidentity) |
+| `ListAgentInsightStores` | Lists the account's service-defined default Agent Insight Store. | [operations-3.md](operations-3.md#listagentinsightstores) |
+| `ListAgentRuntimeEndpoints` | Lists all endpoints for a specific Amazon Secure Agent. | [operations-3.md](operations-3.md#listagentruntimeendpoints) |
+| `ListAgentRuntimeVersions` | Lists all versions of a specific Amazon Secure Agent. | [operations-3.md](operations-3.md#listagentruntimeversions) |
+| `ListAgentRuntimeVersionsByCapacityProvider` | Lists the agent runtime versions that are associated with a capacity provider. | [operations-3.md](operations-3.md#listagentruntimeversionsbycapacityprovider) |
+| `ListAgentRuntimes` | Lists all Amazon Secure Agents in your account. | [operations-3.md](operations-3.md#listagentruntimes) |
+| `ListApiKeyCredentialProviders` | Lists all API key credential providers in your account. | [operations-3.md](operations-3.md#listapikeycredentialproviders) |
+| `ListBrowserProfiles` | Lists all browser profiles in your account. | [operations-3.md](operations-3.md#listbrowserprofiles) |
+| `ListBrowsers` | Lists all custom browsers in your account. | [operations-3.md](operations-3.md#listbrowsers) |
+| `ListCapacityProviders` | Lists the capacity providers in your account and returns summary information for each one. | [operations-3.md](operations-3.md#listcapacityproviders) |
+| `ListCodeInterpreters` | Lists all custom code interpreters in your account. | [operations-3.md](operations-3.md#listcodeinterpreters) |
+| `ListConfigurationBundleVersions` | Lists all versions of a configuration bundle, with optional filtering by branch name or creation source. | [operations-3.md](operations-3.md#listconfigurationbundleversions) |
+| `ListConfigurationBundles` | Lists all configuration bundles in the account. | [operations-3.md](operations-3.md#listconfigurationbundles) |
+| `ListConsentPortals` | Lists all of the consent portals in your account. | [operations-3.md](operations-3.md#listconsentportals) |
+| `ListDatasetExamples` | Returns paginated examples from the dataset. | [operations-3.md](operations-3.md#listdatasetexamples) |
+| `ListDatasetVersions` | Lists all published versions of a dataset, sorted by version number descending (newest first). | [operations-3.md](operations-3.md#listdatasetversions) |
+| `ListDatasets` | Lists all datasets in the caller's account, paginated. | [operations-3.md](operations-3.md#listdatasets) |
+| `ListEvaluators` | Lists all available evaluators, including both builtin evaluators provided by the service and custom evaluators created ... | [operations-3.md](operations-3.md#listevaluators) |
+| `ListGatewayRateLimits` | Lists all rate limits for a gateway. | [operations-3.md](operations-3.md#listgatewayratelimits) |
+| `ListGatewayRules` | Lists all rules for a gateway. | [operations-3.md](operations-3.md#listgatewayrules) |
+| `ListGatewayTargets` | Lists all targets for a specific gateway. | [operations-3.md](operations-3.md#listgatewaytargets) |
+| `ListGateways` | Lists all gateways in the account. | [operations-3.md](operations-3.md#listgateways) |
+| `ListHarnessEndpoints` | Operation to list the endpoints of a harness. | [operations-3.md](operations-3.md#listharnessendpoints) |
+| `ListHarnessVersions` | Operation to list the versions of a Harness. | [operations-3.md](operations-3.md#listharnessversions) |
+| `ListHarnesses` | Operation to list harnesses. | [operations-3.md](operations-3.md#listharnesses) |
+| `ListMemories` | Lists the available Amazon Bedrock AgentCore Memory resources in the current Amazon Web Services Region. | [operations-3.md](operations-3.md#listmemories) |
+| `ListOauth2CredentialProviders` | Lists all OAuth2 credential providers in your account. | [operations-3.md](operations-3.md#listoauth2credentialproviders) |
+| `ListOnlineEvaluationConfigs` | Lists all online evaluation configurations in the account, providing summary information about each configuration's ... | [operations-3.md](operations-3.md#listonlineevaluationconfigs) |
+| `ListPaymentConnectors` | Lists all payment connectors for a specified payment manager. | [operations-3.md](operations-3.md#listpaymentconnectors) |
+| `ListPaymentCredentialProviders` | Lists all payment credential providers in the account. | [operations-3.md](operations-3.md#listpaymentcredentialproviders) |
+| `ListPaymentManagers` | Lists all payment managers in the account. | [operations-3.md](operations-3.md#listpaymentmanagers) |
+| `ListPolicies` | Retrieves a list of policies within the AgentCore Policy engine. | [operations-3.md](operations-3.md#listpolicies) |
+| `ListPolicyEngineSummaries` | Retrieves a paginated list of metadata-only policy engine summaries without decrypting customer content. | [operations-3.md](operations-3.md#listpolicyenginesummaries) |
+| `ListPolicyEngines` | Retrieves a list of policy engines within the AgentCore Policy system. | [operations-3.md](operations-3.md#listpolicyengines) |
+| `ListPolicyGenerationAssets` | Retrieves a list of generated policy assets from a policy generation request within the AgentCore Policy system. | [operations-3.md](operations-3.md#listpolicygenerationassets) |
+| `ListPolicyGenerationSummaries` | Retrieves a paginated list of metadata-only policy generation summaries within a policy engine without decrypting ... | [operations-3.md](operations-3.md#listpolicygenerationsummaries) |
+| `ListPolicyGenerations` | Retrieves a list of policy generation requests within the AgentCore Policy system. | [operations-3.md](operations-3.md#listpolicygenerations) |
+| `ListPolicySummaries` | Retrieves a paginated list of metadata-only policy summaries within a policy engine without decrypting customer content. | [operations-3.md](operations-3.md#listpolicysummaries) |
+| `ListRegistries` | Lists all registries in the account. | [operations-3.md](operations-3.md#listregistries) |
+| `ListRegistryRecords` | Lists registry records within a registry. | [operations-3.md](operations-3.md#listregistryrecords) |
+| `ListTagsForResource` | Lists the tags associated with the specified resource. | [operations-3.md](operations-3.md#listtagsforresource) |
+| `ListWorkloadIdentities` | Lists all workload identities in your account. | [operations-3.md](operations-3.md#listworkloadidentities) |
+| `PutResourcePolicy` | Creates or updates a resource-based policy for a resource with the specified resourceArn. | [operations-3.md](operations-3.md#putresourcepolicy) |
+| `ResetTokenVaultKeyMaterial` | Resets the key material for a token vault whose customer managed KMS key has been deleted, and re-encrypts the token ... | [operations-3.md](operations-3.md#resettokenvaultkeymaterial) |
+| `RotatePaymentConnectorCredentials` | Replaces the service-managed credentials of a payment connector with newly issued credentials. | [operations-3.md](operations-3.md#rotatepaymentconnectorcredentials) |
+| `SetTokenVaultCMK` | Sets the customer master key (CMK) for a token vault. | [operations-3.md](operations-3.md#settokenvaultcmk) |
+| `StartPolicyGeneration` | Initiates the AI-powered generation of Dogwood policies from natural language descriptions within the AgentCore Policy ... | [operations-3.md](operations-3.md#startpolicygeneration) |
+| `SubmitRegistryRecordForApproval` | Submits a registry record for approval. | [operations-3.md](operations-3.md#submitregistryrecordforapproval) |
+| `SynchronizeGatewayTargets` | Synchronizes the gateway targets by fetching the latest tool definitions from the target endpoints. | [operations-3.md](operations-3.md#synchronizegatewaytargets) |
+| `TagResource` | Associates the specified tags to a resource with the specified resourceArn. | [operations-3.md](operations-3.md#tagresource) |
+| `UntagResource` | Removes the specified tags from the specified resource. | [operations-3.md](operations-3.md#untagresource) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `bedrock-agentcore-control`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `bedrock-agentcore-control`. | [shapes-2.md](shapes-2.md) |
 | Data types (shapes-3) | Structures, unions, enums and errors referenced by the operations of `bedrock-agentcore-control`. | [shapes-3.md](shapes-3.md) |
