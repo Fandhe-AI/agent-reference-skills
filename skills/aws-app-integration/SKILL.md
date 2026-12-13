@@ -13,7 +13,7 @@ AWS (Amazon Web Services) のアプリケーション統合系スキル。**現�
   - `appflow`: 全 operation（`operations-1.md`）とデータ型・エラー型（`shapes-1.md`・`shapes-2.md`）。各 operation に HTTP 要求行・CLI・boto3・IAM actions の行を載せる
   - `appintegrations`: 全 operation（`operations-1.md`）とデータ型・エラー型（`shapes-1.md`）
   - `b2bi`: 全 operation（`operations-1.md`・`operations-2.md`）とデータ型・エラー型（`shapes-1.md`）
-  - `cloudwatch-events`: 全 operation（`operations-1.md`）とデータ型・エラー型（`shapes-1.md`）。各 operation の CLI・boto3・IAM actions の行はページ上で "not listed"（対応なし）
+  - `cloudwatch-events`: 全 operation（`operations-1.md`）とデータ型・エラー型（`shapes-1.md`）。このモデル自身の CLI 名前空間・boto3 client・SAR の SDK client は無く、各 operation の CLI・boto3・IAM actions の行は "not listed for this model" に続けて、同じ API を提供する `eventbridge` モデル名での `aws events` コマンド・boto3 client `events` のメソッド・`events:` の IAM action を示す
   - `eventbridge`（データ型のみ）: データ型・エラー型（`shapes-1.md`）。operation は未収録
 - 未収録（今後追加）: このスキルの残りのモデル（`eventbridgev2`・`sqs`・`sns`・`sfn`・`ses` 等）、IAM アクション（`references/iam-actions/`）、手書きガイド（範囲は未定）
 
@@ -76,7 +76,7 @@ skills/aws-app-integration/
 | AppFlow の flow・connector profile・connector の operation、要求・応答、エラー、CLI / boto3 名、IAM アクション名を知りたい | api (appflow) | [references/api/appflow/README.md](references/api/appflow/README.md) |
 | AppIntegrations の operation（データ統合・イベント統合・アプリケーション）、要求・応答、エラー、CLI / boto3 名、データ型を知りたい | api (appintegrations) | [references/api/appintegrations/README.md](references/api/appintegrations/README.md) |
 | B2B Data Interchange の operation（capability・partnership・profile・transformer、`StartTransformerJob`）、要求・応答、エラー、CLI / boto3 名、データ型を知りたい | api (b2bi) | [references/api/b2bi/README.md](references/api/b2bi/README.md) |
-| CloudWatch Events の event bus・rule・target・archive・replay・connection・API destination 等の operation、要求・応答、エラー、HTTP 要求行、データ型を知りたい（CLI / boto3 / IAM は載っていない） | api (cloudwatch-events) | [references/api/cloudwatch-events/README.md](references/api/cloudwatch-events/README.md) |
+| CloudWatch Events の event bus・rule・target・archive・replay・connection・API destination 等の operation、要求・応答、エラー、HTTP 要求行、データ型、`eventbridge` モデル名での `aws events` コマンド・boto3 client `events`・`events:` IAM action を知りたい | api (cloudwatch-events) | [references/api/cloudwatch-events/README.md](references/api/cloudwatch-events/README.md) |
 | EventBridge のデータ型・エラー型を知りたい（データ型のみ） | api (eventbridge) | [references/api/eventbridge/README.md](references/api/eventbridge/README.md) |
 
 ## 他スキルとの使い分け

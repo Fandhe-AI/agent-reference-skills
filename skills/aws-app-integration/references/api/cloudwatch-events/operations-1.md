@@ -21,9 +21,9 @@ X-Amz-Target: AWSEvents.ActivateEventSource
 
 - Activates a partner event source that has been deactivated. Once activated, your matching event bus will start receiving events from the event source.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.ActivateEventSource`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events activate-event-source` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `activate_event_source` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:ActivateEventSource`
 
 Request (`ActivateEventSourceRequest`):
 
@@ -39,9 +39,9 @@ Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationex
 
 - Cancels the specified replay.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.CancelReplay`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events cancel-replay` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `cancel_replay` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:CancelReplay`
 
 Request (`CancelReplayRequest`):
 
@@ -63,9 +63,9 @@ Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationex
 
 - Creates an API destination, which is an HTTP invocation endpoint configured as a target for events.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.CreateApiDestination`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events create-api-destination` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `create_api_destination` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:CreateApiDestination`
 
 Request (`CreateApiDestinationRequest`):
 
@@ -93,9 +93,9 @@ Errors: [`InternalException`](shapes-1.md#internalexception), [`LimitExceededExc
 
 - Creates an archive of events with the specified settings. When you create an archive, incoming events might not immediately start being sent to the archive. Allow a short period of time for changes to take effect. If you do not specify a pattern to filter events sent to the archive, all events are sent to the archive except replayed events. Replayed events are not sent to an archive.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.CreateArchive`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events create-archive` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `create_archive` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:CreateArchive`, `events:TagResource`
 
 Request (`CreateArchiveRequest`):
 
@@ -122,9 +122,9 @@ Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationex
 
 - Creates a connection. A connection defines the authorization type and credentials to use for authorization with an API destination HTTP endpoint.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.CreateConnection`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events create-connection` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `create_connection` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:CreateConnection`
 
 Request (`CreateConnectionRequest`):
 
@@ -150,9 +150,9 @@ Errors: [`InternalException`](shapes-1.md#internalexception), [`LimitExceededExc
 
 - Creates a new event bus within your account. This can be a custom event bus which you can use to receive events from your custom applications and services, or it can be a partner event bus which can be matched to a partner event source.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.CreateEventBus`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events create-event-bus` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `create_event_bus` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:CreateEventBus`, `events:TagResource`
 
 Request (`CreateEventBusRequest`):
 
@@ -174,9 +174,9 @@ Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationex
 
 - Called by an SaaS partner to create a partner event source. This operation is not used by Amazon Web Services customers.<br>Each partner event source can be used by one Amazon Web Services account to create a matching partner event bus in that Amazon Web Services account. A SaaS partner must create one partner event source for each Amazon Web Services account that wants to receive those event types.<br>A partner event source creates events based on resources within the SaaS partner's service or application.<br>An Amazon Web Services account that creates a partner event bus that matches the partner event source can use that event bus to receive events from the partner, and then process them using Amazon Web Services Events rules and targets.<br>Partner event source names follow this format:<br>`partner_name/event_namespace/event_name`<br>partner_name is determined during partner registration and identifies the partner to Amazon Web Services customers. event_namespace is determined by the partner and is a way for the partner to categorize their events. event_name is determined by the partner, and should uniquely identify an event-generating resource within the partner system. The combination of event_namespace and event_name should help Amazon Web Services customers decide whether to create an event bus to receive these events.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.CreatePartnerEventSource`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events create-partner-event-source` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `create_partner_event_source` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:CreatePartnerEventSource`
 
 Request (`CreatePartnerEventSourceRequest`):
 
@@ -197,9 +197,9 @@ Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationex
 
 - You can use this operation to temporarily stop receiving events from the specified partner event source. The matching event bus is not deleted.<br>When you deactivate a partner event source, the source goes into PENDING state. If it remains in PENDING state for more than two weeks, it is deleted.<br>To activate a deactivated partner event source, use [ActivateEventSource](https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_ActivateEventSource.html).
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.DeactivateEventSource`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events deactivate-event-source` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `deactivate_event_source` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:DeactivateEventSource`
 
 Request (`DeactivateEventSourceRequest`):
 
@@ -215,9 +215,9 @@ Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationex
 
 - Removes all authorization parameters from the connection. This lets you remove the secret from the connection so you can reuse it without having to create a new connection.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.DeauthorizeConnection`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events deauthorize-connection` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `deauthorize_connection` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:DeauthorizeConnection`
 
 Request (`DeauthorizeConnectionRequest`):
 
@@ -241,9 +241,9 @@ Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationex
 
 - Deletes the specified API destination.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.DeleteApiDestination`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events delete-api-destination` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `delete_api_destination` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:DeleteApiDestination`
 
 Request (`DeleteApiDestinationRequest`):
 
@@ -261,9 +261,9 @@ Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationex
 
 - Deletes the specified archive.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.DeleteArchive`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events delete-archive` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `delete_archive` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:DeleteArchive`
 
 Request (`DeleteArchiveRequest`):
 
@@ -281,9 +281,9 @@ Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationex
 
 - Deletes a connection.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.DeleteConnection`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events delete-connection` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `delete_connection` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:DeleteConnection`
 
 Request (`DeleteConnectionRequest`):
 
@@ -307,9 +307,9 @@ Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationex
 
 - Deletes the specified custom event bus or partner event bus. All rules associated with this event bus need to be deleted. You can't delete your account's default event bus.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.DeleteEventBus`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events delete-event-bus` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `delete_event_bus` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:DeleteEventBus`
 
 Request (`DeleteEventBusRequest`):
 
@@ -325,9 +325,9 @@ Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationex
 
 - This operation is used by SaaS partners to delete a partner event source. This operation is not used by Amazon Web Services customers.<br>When you delete an event source, the status of the corresponding partner event bus in the Amazon Web Services customer account becomes DELETED.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.DeletePartnerEventSource`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events delete-partner-event-source` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `delete_partner_event_source` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:DeletePartnerEventSource`
 
 Request (`DeletePartnerEventSourceRequest`):
 
@@ -344,9 +344,9 @@ Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationex
 
 - Deletes the specified rule.<br>Before you can delete the rule, you must remove all targets, using [RemoveTargets](https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_RemoveTargets.html).<br>When you delete a rule, incoming events might continue to match to the deleted rule. Allow a short period of time for changes to take effect.<br>If you call delete rule multiple times for the same rule, all calls will succeed. When you call delete rule for a non-existent custom eventbus, `ResourceNotFoundException` is returned.<br>Managed rules are rules created and managed by another Amazon Web Services service on your behalf. These rules are created by those other Amazon Web Services services to support functionality in those services. You can delete these rules using the `Force` option, but you should do so only if you are sure the other service is not still using that rule.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.DeleteRule`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events delete-rule` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `delete_rule` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:DeleteRule`
 
 Request (`DeleteRuleRequest`):
 
@@ -364,9 +364,9 @@ Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationex
 
 - Retrieves details about an API destination.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.DescribeApiDestination`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events describe-api-destination` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `describe_api_destination` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:DescribeApiDestination`
 
 Request (`DescribeApiDestinationRequest`):
 
@@ -395,9 +395,9 @@ Errors: [`InternalException`](shapes-1.md#internalexception), [`ResourceNotFound
 
 - Retrieves details about an archive.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.DescribeArchive`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events describe-archive` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `describe_archive` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:DescribeArchive`
 
 Request (`DescribeArchiveRequest`):
 
@@ -427,9 +427,9 @@ Errors: [`InternalException`](shapes-1.md#internalexception), [`ResourceAlreadyE
 
 - Retrieves details about a connection.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.DescribeConnection`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events describe-connection` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `describe_connection` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:DescribeConnection`
 
 Request (`DescribeConnectionRequest`):
 
@@ -459,9 +459,9 @@ Errors: [`InternalException`](shapes-1.md#internalexception), [`ResourceNotFound
 
 - Displays details about an event bus in your account. This can include the external Amazon Web Services accounts that are permitted to write events to your default event bus, and the associated policy. For custom event buses and partner event buses, it displays the name, ARN, policy, state, and creation time.<br>To enable your account to receive events from other accounts on its default event bus, use [PutPermission](https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_PutPermission.html).<br>For more information about partner event buses, see [CreateEventBus](https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_CreateEventBus.html).
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.DescribeEventBus`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events describe-event-bus` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `describe_event_bus` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:DescribeEventBus`
 
 Request (`DescribeEventBusRequest`):
 
@@ -483,9 +483,9 @@ Errors: [`InternalException`](shapes-1.md#internalexception), [`ResourceNotFound
 
 - This operation lists details about a partner event source that is shared with your account.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.DescribeEventSource`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events describe-event-source` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `describe_event_source` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:DescribeEventSource`
 
 Request (`DescribeEventSourceRequest`):
 
@@ -510,9 +510,9 @@ Errors: [`InternalException`](shapes-1.md#internalexception), [`OperationDisable
 
 - An SaaS partner can use this operation to list details about a partner event source that they have created. Amazon Web Services customers do not use this operation. Instead, Amazon Web Services customers can use [DescribeEventSource](https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_DescribeEventSource.html) to see details about a partner event source that is shared with them.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.DescribePartnerEventSource`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events describe-partner-event-source` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `describe_partner_event_source` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:DescribePartnerEventSource`
 
 Request (`DescribePartnerEventSourceRequest`):
 
@@ -533,9 +533,9 @@ Errors: [`InternalException`](shapes-1.md#internalexception), [`OperationDisable
 
 - Retrieves details about a replay. Use `DescribeReplay` to determine the progress of a running replay. A replay processes events to replay based on the time in the event, and replays them using 1 minute intervals. If you use `StartReplay` and specify an `EventStartTime` and an `EventEndTime` that covers a 20 minute time range, the events are replayed from the first minute of that 20 minute range first. Then the events from the second minute are replayed. You can use `DescribeReplay` to determine the progress of a replay. The value returned for `EventLastReplayedTime` indicates the time within the specified time range associated with the last event replayed.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.DescribeReplay`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events describe-replay` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `describe_replay` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:DescribeReplay`
 
 Request (`DescribeReplayRequest`):
 
@@ -566,9 +566,9 @@ Errors: [`InternalException`](shapes-1.md#internalexception), [`ResourceNotFound
 
 - Describes the specified rule.<br>DescribeRule does not list the targets of a rule. To see the targets associated with a rule, use [ListTargetsByRule](https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_ListTargetsByRule.html).
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.DescribeRule`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events describe-rule` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `describe_rule` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:DescribeRule`
 
 Request (`DescribeRuleRequest`):
 
@@ -598,9 +598,9 @@ Errors: [`InternalException`](shapes-1.md#internalexception), [`ResourceNotFound
 
 - Disables the specified rule. A disabled rule won't match any events, and won't self-trigger if it has a schedule expression.<br>When you disable a rule, incoming events might continue to match to the disabled rule. Allow a short period of time for changes to take effect.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.DisableRule`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events disable-rule` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `disable_rule` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:DisableRule`
 
 Request (`DisableRuleRequest`):
 
@@ -617,9 +617,9 @@ Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationex
 
 - Enables the specified rule. If the rule does not exist, the operation fails.<br>When you enable a rule, incoming events might not immediately start matching to a newly enabled rule. Allow a short period of time for changes to take effect.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.EnableRule`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events enable-rule` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `enable_rule` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:EnableRule`
 
 Request (`EnableRuleRequest`):
 
@@ -636,9 +636,9 @@ Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationex
 
 - Retrieves a list of API destination in the account in the current Region.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.ListApiDestinations`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events list-api-destinations` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `list_api_destinations` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:ListApiDestinations`
 
 Request (`ListApiDestinationsRequest`):
 
@@ -662,9 +662,9 @@ Errors: [`InternalException`](shapes-1.md#internalexception)
 
 - Lists your archives. You can either list all the archives or you can provide a prefix to match to the archive names. Filter parameters are exclusive.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.ListArchives`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events list-archives` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `list_archives` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:ListArchives`
 
 Request (`ListArchivesRequest`):
 
@@ -689,9 +689,9 @@ Errors: [`InternalException`](shapes-1.md#internalexception), [`ResourceNotFound
 
 - Retrieves a list of connections from the account.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.ListConnections`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events list-connections` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `list_connections` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:ListConnections`
 
 Request (`ListConnectionsRequest`):
 
@@ -715,9 +715,9 @@ Errors: [`InternalException`](shapes-1.md#internalexception)
 
 - Lists all the event buses in your account, including the default event bus, custom event buses, and partner event buses.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.ListEventBuses`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events list-event-buses` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `list_event_buses` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:ListEventBuses`
 
 Request (`ListEventBusesRequest`):
 
@@ -740,9 +740,9 @@ Errors: [`InternalException`](shapes-1.md#internalexception)
 
 - You can use this to see all the partner event sources that have been shared with your Amazon Web Services account. For more information about partner event sources, see [CreateEventBus](https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_CreateEventBus.html).
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.ListEventSources`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events list-event-sources` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `list_event_sources` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:ListEventSources`
 
 Request (`ListEventSourcesRequest`):
 
@@ -765,9 +765,9 @@ Errors: [`InternalException`](shapes-1.md#internalexception), [`OperationDisable
 
 - An SaaS partner can use this operation to display the Amazon Web Services account ID that a particular partner event source name is associated with. This operation is not used by Amazon Web Services customers.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.ListPartnerEventSourceAccounts`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events list-partner-event-source-accounts` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `list_partner_event_source_accounts` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:ListPartnerEventSourceAccounts`
 
 Request (`ListPartnerEventSourceAccountsRequest`):
 
@@ -790,9 +790,9 @@ Errors: [`InternalException`](shapes-1.md#internalexception), [`OperationDisable
 
 - An SaaS partner can use this operation to list all the partner event source names that they have created. This operation is not used by Amazon Web Services customers.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.ListPartnerEventSources`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events list-partner-event-sources` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `list_partner_event_sources` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:ListPartnerEventSources`
 
 Request (`ListPartnerEventSourcesRequest`):
 
@@ -815,9 +815,9 @@ Errors: [`InternalException`](shapes-1.md#internalexception), [`OperationDisable
 
 - Lists your replays. You can either list all the replays or you can provide a prefix to match to the replay names. Filter parameters are exclusive.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.ListReplays`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events list-replays` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `list_replays` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:ListReplays`
 
 Request (`ListReplaysRequest`):
 
@@ -842,9 +842,9 @@ Errors: [`InternalException`](shapes-1.md#internalexception)
 
 - Lists the rules for the specified target. You can see which of the rules in Amazon EventBridge can invoke a specific target in your account.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.ListRuleNamesByTarget`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events list-rule-names-by-target` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `list_rule_names_by_target` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:ListRuleNamesByTarget`
 
 Request (`ListRuleNamesByTargetRequest`):
 
@@ -868,9 +868,9 @@ Errors: [`InternalException`](shapes-1.md#internalexception), [`ResourceNotFound
 
 - Lists your Amazon EventBridge rules. You can either list all the rules or you can provide a prefix to match to the rule names.<br>ListRules does not list the targets of a rule. To see the targets associated with a rule, use [ListTargetsByRule](https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_ListTargetsByRule.html).
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.ListRules`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events list-rules` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `list_rules` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:ListRules`
 
 Request (`ListRulesRequest`):
 
@@ -894,9 +894,9 @@ Errors: [`InternalException`](shapes-1.md#internalexception), [`ResourceNotFound
 
 - Displays the tags associated with an EventBridge resource. In EventBridge, rules and event buses can be tagged.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.ListTagsForResource`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events list-tags-for-resource` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `list_tags_for_resource` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:ListTagsForResource`
 
 Request (`ListTagsForResourceRequest`):
 
@@ -916,9 +916,9 @@ Errors: [`InternalException`](shapes-1.md#internalexception), [`ResourceNotFound
 
 - Lists the targets assigned to the specified rule.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.ListTargetsByRule`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events list-targets-by-rule` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `list_targets_by_rule` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:ListTargetsByRule`
 
 Request (`ListTargetsByRuleRequest`):
 
@@ -942,9 +942,9 @@ Errors: [`InternalException`](shapes-1.md#internalexception), [`ResourceNotFound
 
 - Sends custom events to Amazon EventBridge so that they can be matched to rules.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.PutEvents`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events put-events` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `put_events` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:PutEvents`
 
 Request (`PutEventsRequest`):
 
@@ -965,9 +965,9 @@ Errors: [`InternalException`](shapes-1.md#internalexception)
 
 - This is used by SaaS partners to write events to a customer's partner event bus. Amazon Web Services customers do not use this operation.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.PutPartnerEvents`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events put-partner-events` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `put_partner_events` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:PutPartnerEvents`
 
 Request (`PutPartnerEventsRequest`):
 
@@ -988,9 +988,9 @@ Errors: [`InternalException`](shapes-1.md#internalexception), [`OperationDisable
 
 - Running `PutPermission` permits the specified Amazon Web Services account or Amazon Web Services organization to put events to the specified event bus. Amazon EventBridge (CloudWatch Events) rules in your account are triggered by these events arriving to an event bus in your account.<br>For another account to send events to your account, that external account must have an EventBridge rule with your account's event bus as a target.<br>To enable multiple Amazon Web Services accounts to put events to your event bus, run `PutPermission` once for each of these accounts. Or, if all the accounts are members of the same Amazon Web Services organization, you can run `PutPermission` once specifying `Principal` as "\*" and specifying the Amazon Web Services organization ID in `Condition`, to grant permissions to all accounts in that organization.<br>If you grant permissions using an organization, then accounts in that organization must specify a `RoleArn` with proper permissions when they use `PutTarget` to add your account's event bus as a target. For more information, see [Sending and Receiving Events Between Amazon Web Services Accounts](https://docs.aws.amazon.com/eventbridge/latest/userguide/eventbridge-cross-account-event-delivery.html) in the Amazon EventBridge User Guide.<br>The permission policy on the event bus cannot exceed 10 KB in size.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.PutPermission`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events put-permission` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `put_permission` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:PutPermission`
 
 Request (`PutPermissionRequest`):
 
@@ -1011,9 +1011,9 @@ Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationex
 
 - Creates or updates the specified rule. Rules are enabled by default, or based on value of the state. You can disable a rule using [DisableRule](https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_DisableRule.html).<br>A single rule watches for events from a single event bus. Events generated by Amazon Web Services services go to your account's default event bus. Events generated by SaaS partner services or applications go to the matching partner event bus. If you have custom applications or services, you can specify whether their events go to your default event bus or a custom event bus that you have created. For more information, see [CreateEventBus](https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_CreateEventBus.html).<br>If you are updating an existing rule, the rule is replaced with what you specify in this `PutRule` command. If you omit arguments in `PutRule`, the old values for those arguments are not kept. Instead, they are replaced with null values.<br>When you create or update a rule, incoming events might not immediately start matching to new or updated rules. Allow a short period of time for changes to take effect.<br>A rule must contain at least an EventPattern or ScheduleExpression. Rules with EventPatterns are triggered when a matching event is observed. Rules with ScheduleExpressions self-trigger based on the given schedule. A rule can have both an EventPattern and a ScheduleExpression, in which case the rule triggers on matching events as well as on a schedule.<br>When you initially create a rule, you can optionally assign one or more tags to the rule. Tags can help you organize and categorize your resources. You can also use them to scope user permissions, by granting a user permission to access or change only rules with certain tag values. To use the `PutRule` operation and assign tags, you must have both the `events:PutRule` and `events:TagResource` permissions.<br>If you are updating an existing rule, any tags you specify in the `PutRule` operation are ignored. To update the tags of an existing rule, use [TagResource](https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_TagResource.html) and [UntagResource](https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_UntagResource.html).<br>Most services in Amazon Web Services treat : or / as the same character in Amazon Resource Names (ARNs). However, EventBridge uses an exact match in event patterns and rules. Be sure to use the correct ARN characters when creating event patterns so that they match the ARN syntax in the event you want to match.<br>In EventBridge, it is possible to create rules that lead to infinite loops, where a rule is fired repeatedly. For example, a rule might detect that ACLs have changed on an S3 bucket, and trigger software to change them to the desired state. If the rule is not written carefully, the subsequent change to the ACLs fires the rule again, creating an infinite loop.<br>To prevent this, write the rules so that the triggered actions do not re-fire the same rule. For example, your rule could fire only if ACLs are found to be in a bad state, instead of after any change.<br>An infinite loop can quickly cause higher than expected charges. We recommend that you use budgeting, which alerts you when charges exceed your specified limit. For more information, see [Managing Your Costs with Budgets](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/budgets-managing-costs.html).
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.PutRule`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events put-rule` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `put_rule` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:PutRule`, `events:TagResource`, `iam:PassRole`
 - Also named in the description (not mapped to this operation by the Service Authorization Reference): `events:PutRule`, `events:TagResource`
 
 Request (`PutRuleRequest`):
@@ -1041,9 +1041,9 @@ Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationex
 
 - Adds the specified targets to the specified rule, or updates the targets if they are already associated with the rule.<br>Targets are the resources that are invoked when a rule is triggered.<br>You can configure the following as targets for Events:<br>- [API destination](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-api-destinations.html)<br>- Amazon API Gateway REST API endpoints<br>- API Gateway<br>- Batch job queue<br>- CloudWatch Logs group<br>- CodeBuild project<br>- CodePipeline<br>- Amazon EC2 `CreateSnapshot` API call<br>- Amazon EC2 `RebootInstances` API call<br>- Amazon EC2 `StopInstances` API call<br>- Amazon EC2 `TerminateInstances` API call<br>- Amazon ECS tasks<br>- Event bus in a different Amazon Web Services account or Region.<br>You can use an event bus in the US East (N. Virginia) us-east-1, US West (Oregon) us-west-2, or Europe (Ireland) eu-west-1 Regions as a target for a rule.<br>- Firehose delivery stream (Firehose)<br>- Inspector assessment template (Amazon Inspector)<br>- Kinesis stream (Kinesis Data Stream)<br>- Lambda function<br>- Redshift clusters (Data API statement execution)<br>- Amazon SNS topic<br>- Amazon SQS queues (includes FIFO queues<br>- SSM Automation<br>- SSM OpsItem<br>- SSM Run Command<br>- Step Functions state machines<br>Creating rules with built-in targets is supported only in the Amazon Web Services Management Console. The built-in targets are `EC2 CreateSnapshot API call`, `EC2 RebootInstances API call`, `EC2 StopInstances API call`, and `EC2 TerminateInstances API call`.<br>For some target types, `PutTargets` provides target-specific parameters. If the target is a Kinesis data stream, you can optionally specify which shard the event goes to by using the `KinesisParameters` argument. To invoke a command on multiple EC2 instances with one rule, you can use the `RunCommandParameters` field.<br>To be able to make API calls against the resources that you own, Amazon EventBridge needs the appropriate permissions. For Lambda and Amazon SNS resources, EventBridge relies on resource-based policies. For EC2 instances, Kinesis Data Streams, Step Functions state machines and API Gateway REST APIs, EventBridge relies on IAM roles that you specify in the `RoleARN` argument in `PutTargets`. For more information, see [Authentication and Access Control](https://docs.aws.amazon.com/eventbridge/latest/userguide/auth-and-access-control-eventbridge.html) in the Amazon EventBridge User Guide.<br>If another Amazon Web Services account is in the same region and has granted you permission (using `PutPermission`), you can send events to that account. Set that account's event bus as a target of the rules in your account. To send the matched events to the other account, specify that account's event bus as the `Arn` value when you run `PutTargets`. If your account sends events to another account, your account is charged for each sent event. Each event sent to another account is charged as a custom event. The account receiving the event is not charged. For more information, see [Amazon EventBridge Pricing](http://aws.amazon.com/eventbridge/pricing/).<br>Note:<br>`Input`, `InputPath`, and `InputTransformer` are not available with `PutTarget` if the target is an event bus of a different Amazon Web Services account.<br>If you are setting the event bus of another account as the target, and that account granted permission to your account through an organization instead of directly by the account ID, then you must specify a `RoleArn` with proper permissions in the `Target` structure. For more information, see [Sending and Receiving Events Between Amazon Web Services Accounts](https://docs.aws.amazon.com/eventbridge/latest/userguide/eventbridge-cross-account-event-delivery.html) in the Amazon EventBridge User Guide.<br>For more information about enabling cross-account events, see [PutPermission](https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_PutPermission.html).<br>Input, InputPath, and InputTransformer are mutually exclusive and optional parameters of a target. When a rule is triggered due to a matched event:<br>- If none of the following arguments are specified for a target, then the entire event is passed to the target in JSON format (unless the target is Amazon EC2 Run Command or Amazon ECS task, in which case nothing from the event is passed to the target).<br>- If Input is specified in the form of valid JSON, then the matched event is overridden with this constant.<br>- If InputPath is specified in the form of JSONPath (for example, `$.detail`), then only the part of the event specified in the path is passed to the target (for example, only the detail part of the event is passed).<br>- If InputTransformer is specified, then one or more specified JSONPaths are extracted from the event and used as values in a template that you specify as the input to the target.<br>When you specify `InputPath` or `InputTransformer`, you must use JSON dot notation, not bracket notation.<br>When you add targets to a rule and the associated rule triggers soon after, new or updated targets might not be immediately invoked. Allow a short period of time for changes to take effect.<br>This action can partially fail if too many requests are made at the same time. If that happens, `FailedEntryCount` is non-zero in the response and each entry in `FailedEntries` provides the ID of the failed target and the error code.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.PutTargets`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events put-targets` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `put_targets` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:PutTargets`, `iam:PassRole`
 
 Request (`PutTargetsRequest`):
 
@@ -1066,9 +1066,9 @@ Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationex
 
 - Revokes the permission of another Amazon Web Services account to be able to put events to the specified event bus. Specify the account to revoke by the `StatementId` value that you associated with the account when you granted it permission with `PutPermission`. You can find the `StatementId` by using [DescribeEventBus](https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_DescribeEventBus.html).
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.RemovePermission`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events remove-permission` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `remove_permission` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:RemovePermission`
 
 Request (`RemovePermissionRequest`):
 
@@ -1086,9 +1086,9 @@ Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationex
 
 - Removes the specified targets from the specified rule. When the rule is triggered, those targets are no longer be invoked.<br>When you remove a target, when the associated rule triggers, removed targets might continue to be invoked. Allow a short period of time for changes to take effect.<br>This action can partially fail if too many requests are made at the same time. If that happens, `FailedEntryCount` is non-zero in the response and each entry in `FailedEntries` provides the ID of the failed target and the error code.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.RemoveTargets`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events remove-targets` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `remove_targets` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:RemoveTargets`
 
 Request (`RemoveTargetsRequest`):
 
@@ -1112,9 +1112,9 @@ Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationex
 
 - Starts the specified replay. Events are not necessarily replayed in the exact same order that they were added to the archive. A replay processes events to replay based on the time in the event, and replays them using 1 minute intervals. If you specify an `EventStartTime` and an `EventEndTime` that covers a 20 minute time range, the events are replayed from the first minute of that 20 minute range first. Then the events from the second minute are replayed. You can use `DescribeReplay` to determine the progress of a replay. The value returned for `EventLastReplayedTime` indicates the time within the specified time range associated with the last event replayed.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.StartReplay`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events start-replay` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `start_replay` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:StartReplay`, `events:TagResource`
 
 Request (`StartReplayRequest`):
 
@@ -1142,9 +1142,9 @@ Errors: [`InternalException`](shapes-1.md#internalexception), [`InvalidEventPatt
 
 - Assigns one or more tags (key-value pairs) to the specified EventBridge resource. Tags can help you organize and categorize your resources. You can also use them to scope user permissions by granting a user permission to access or change only resources with certain tag values. In EventBridge, rules and event buses can be tagged.<br>Tags don't have any semantic meaning to Amazon Web Services and are interpreted strictly as strings of characters.<br>You can use the `TagResource` action with a resource that already has tags. If you specify a new tag key, this tag is appended to the list of tags associated with the resource. If you specify a tag key that is already associated with the resource, the new tag value that you specify replaces the previous value for that tag.<br>You can associate as many as 50 tags with a resource.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.TagResource`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events tag-resource` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `tag_resource` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:TagResource`
 
 Request (`TagResourceRequest`):
 
@@ -1163,9 +1163,9 @@ Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationex
 
 - Tests whether the specified event pattern matches the provided event.<br>Most services in Amazon Web Services treat : or / as the same character in Amazon Resource Names (ARNs). However, EventBridge uses an exact match in event patterns and rules. Be sure to use the correct ARN characters when creating event patterns so that they match the ARN syntax in the event you want to match.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.TestEventPattern`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events test-event-pattern` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `test_event_pattern` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:TestEventPattern`
 
 Request (`TestEventPatternRequest`):
 
@@ -1186,9 +1186,9 @@ Errors: [`InternalException`](shapes-1.md#internalexception), [`InvalidEventPatt
 
 - Removes one or more tags from the specified EventBridge resource. In Amazon EventBridge (CloudWatch Events), rules and event buses can be tagged.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.UntagResource`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events untag-resource` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `untag_resource` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:UntagResource`
 
 Request (`UntagResourceRequest`):
 
@@ -1207,9 +1207,9 @@ Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationex
 
 - Updates an API destination.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.UpdateApiDestination`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events update-api-destination` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `update_api_destination` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:UpdateApiDestination`
 
 Request (`UpdateApiDestinationRequest`):
 
@@ -1237,9 +1237,9 @@ Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationex
 
 - Updates the specified archive.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.UpdateArchive`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events update-archive` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `update_archive` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:UpdateArchive`
 
 Request (`UpdateArchiveRequest`):
 
@@ -1265,9 +1265,9 @@ Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationex
 
 - Updates settings for a connection.
 - HTTP: `POST /` with `X-Amz-Target: AWSEvents.UpdateConnection`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (no boto3 client for this service in botocore 1.44.15)
-- IAM actions: not listed in the Service Authorization Reference
+- CLI: not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events update-connection` is the command of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07`
+- boto3: not listed for this model (no botocore 1.44.15 client has serviceId `CloudWatch Events`); `update_connection` (client `events`) serves this operation under model `eventbridge` (botocore serviceId `EventBridge`)
+- IAM actions: not listed for this model; the Service Authorization Reference maps this operation under the name of model eventbridge (sdkId EventBridge) to `events:UpdateConnection`
 
 Request (`UpdateConnectionRequest`):
 
@@ -1293,10 +1293,11 @@ Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationex
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cloudwatch-events/service/2015-10-07/cloudwatch-events-2015-10-07.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/reference_policies_actions-resources-contextkeys.html (no section maps operations of this service) (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation. "Also named in the description" lists permissions that the operation's own description names but the reference does not map to it.
-- Source: https://github.com/boto/botocore/tree/1.44.15/botocore/data (no client directory for this service) (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_eventbridge.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation. "Also named in the description" lists permissions that the operation's own description names but the reference does not map to it.
+- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/events/2015-10-07/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- `cloudwatch-events` (sdkId `CloudWatch Events`) has no AWS CLI v2 namespace, botocore client or Service Authorization Reference SDK client of its own. The same API (endpoint prefix `events`, API version `2015-10-07`) is served under model `eventbridge` (sdkId `EventBridge`), whose operations include all of this model's: botocore `botocore/data/events/2015-10-07/service-2.json` has serviceId `EventBridge`, the CLI namespace is `events`, and the reference maps the operations under that model's SDK client. Lines that start with "not listed for this model" name the command, method and actions under model `eventbridge`.
 - Not published: not compared for this service. The Service Authorization Reference JSON (used only for a local cross-check; it states no license) is matched to operations by boto3 client name, and this service has none.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/ (no namespace for this service) (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/events/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
 
 ## Related
 
