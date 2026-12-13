@@ -271,7 +271,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `enabledMemoryTypes` | list<[MemoryType](shapes-1.md#memorytype)> | yes | length 1..1 | The type of memory that is stored. |
-| `storageDays` | integer | no | range 0..365; default `30` | The number of days the agent is configured to retain the conversational context. |
+| `storageDays` | integer | no | range 0..365; model default `30` | The number of days the agent is configured to retain the conversational context. |
 | `sessionSummaryConfiguration` | [SessionSummaryConfiguration](shapes-2.md#sessionsummaryconfiguration) | no |  | Contains the configuration for SESSION_SUMMARY memory type enabled for the agent. |
 
 ### MetadataAttribute
@@ -635,7 +635,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `latency` | [PerformanceConfigLatency](shapes-2.md#performanceconfiglatency) | no | default `"standard"` | The latency optimization setting. |
+| `latency` | [PerformanceConfigLatency](shapes-2.md#performanceconfiglatency) | no | model default `"standard"` | The latency optimization setting. |
 
 ### PineconeConfiguration
 
@@ -691,7 +691,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `promptArn` | string | yes | pattern `^$\|^(arn:aws(-cn\|-us-gov\|-eusc\|-iso(-[b-f])?)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:prompt/[0-9a-zA-Z]{10}(?::[0-9]{1,5})?)$`; default `""` | The Amazon Resource Name (ARN) of the prompt from Prompt management. |
+| `promptArn` | string | yes | pattern `^$\|^(arn:aws(-cn\|-us-gov\|-eusc\|-iso(-[b-f])?)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:prompt/[0-9a-zA-Z]{10}(?::[0-9]{1,5})?)$`; model default `""` | The Amazon Resource Name (ARN) of the prompt from Prompt management. |
 
 ### PromptGenAiResource
 
@@ -1089,7 +1089,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `bucketName` | string | yes | length 0..63; pattern `^$\|^[a-z0-9][\.\-a-z0-9]{1,61}[a-z0-9]$`; default `""` | The name of the Amazon S3 bucket from which to retrieve data. |
+| `bucketName` | string | yes | length 0..63; pattern `^$\|^[a-z0-9][\.\-a-z0-9]{1,61}[a-z0-9]$`; model default `""` | The name of the Amazon S3 bucket from which to retrieve data. |
 
 ### RetrievalFlowNodeServiceConfiguration
 
@@ -1451,7 +1451,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `bucketName` | string | yes | length 0..63; pattern `^$\|^[a-z0-9][\.\-a-z0-9]{1,61}[a-z0-9]$`; default `""` | The name of the Amazon S3 bucket in which to store the input into the node. |
+| `bucketName` | string | yes | length 0..63; pattern `^$\|^[a-z0-9][\.\-a-z0-9]{1,61}[a-z0-9]$`; model default `""` | The name of the Amazon S3 bucket in which to store the input into the node. |
 
 ### StorageFlowNodeServiceConfiguration
 

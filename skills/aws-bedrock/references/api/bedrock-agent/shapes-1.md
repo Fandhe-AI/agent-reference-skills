@@ -191,7 +191,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `agentAliasArn` | string | yes | length ..2048; pattern `^$\|^arn:aws(-cn\|-us-gov\|-eusc\|-iso(-[b-f])?)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:agent-alias/[0-9a-zA-Z]{10}/[0-9a-zA-Z]{10}$`; default `""` | The Amazon Resource Name (ARN) of the alias of the agent to invoke. |
+| `agentAliasArn` | string | yes | length ..2048; pattern `^$\|^arn:aws(-cn\|-us-gov\|-eusc\|-iso(-[b-f])?)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:agent-alias/[0-9a-zA-Z]{10}/[0-9a-zA-Z]{10}$`; model default `""` | The Amazon Resource Name (ARN) of the alias of the agent to invoke. |
 
 ### AgentKnowledgeBase
 
@@ -636,7 +636,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `deletionProtectionStatus` | [EnabledOrDisabledState](shapes-1.md#enabledordisabledstate) | yes |  | Enable or disable deletion protection for the connector. |
-| `deletionProtectionThreshold` | integer | no | range 0..100; default `15` | The threshold is the maximum percentage of documents that a sync job can delete from your index. If a sync would delete more than this percentage, the sync skips its delete phase, leaving your indexed documents in place. Not supported for the Custom connector. |
+| `deletionProtectionThreshold` | integer | no | range 0..100; model default `15` | The threshold is the maximum percentage of documents that a sync job can delete from your index. If a sync would delete more than this percentage, the sync skips its delete phase, leaving your indexed documents in place. Not supported for the Custom connector. |
 
 ### DocumentAccessControlEntry
 
@@ -1166,14 +1166,14 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `numberOfDocumentsScanned` | primitivelong | no | default `0` | The total number of source documents that were scanned. Includes new, updated, and unchanged documents. |
-| `numberOfMetadataDocumentsScanned` | primitivelong | no | default `0` | The total number of metadata files that were scanned. Includes new, updated, and unchanged files. |
-| `numberOfNewDocumentsIndexed` | primitivelong | no | default `0` | The number of new source documents in the data source that were successfully indexed. |
-| `numberOfModifiedDocumentsIndexed` | primitivelong | no | default `0` | The number of modified source documents in the data source that were successfully indexed. |
-| `numberOfMetadataDocumentsModified` | primitivelong | no | default `0` | The number of metadata files that were updated or deleted. |
-| `numberOfDocumentsDeleted` | primitivelong | no | default `0` | The number of source documents that were deleted. |
-| `numberOfDocumentsFailed` | primitivelong | no | default `0` | The number of source documents that failed to be ingested. |
-| `numberOfDocumentsSkipped` | primitivelong | no | default `0` | The number of source documents that were skipped during ingestion. |
+| `numberOfDocumentsScanned` | primitivelong | no | model default `0` | The total number of source documents that were scanned. Includes new, updated, and unchanged documents. |
+| `numberOfMetadataDocumentsScanned` | primitivelong | no | model default `0` | The total number of metadata files that were scanned. Includes new, updated, and unchanged files. |
+| `numberOfNewDocumentsIndexed` | primitivelong | no | model default `0` | The number of new source documents in the data source that were successfully indexed. |
+| `numberOfModifiedDocumentsIndexed` | primitivelong | no | model default `0` | The number of modified source documents in the data source that were successfully indexed. |
+| `numberOfMetadataDocumentsModified` | primitivelong | no | model default `0` | The number of metadata files that were updated or deleted. |
+| `numberOfDocumentsDeleted` | primitivelong | no | model default `0` | The number of source documents that were deleted. |
+| `numberOfDocumentsFailed` | primitivelong | no | model default `0` | The number of source documents that failed to be ingested. |
+| `numberOfDocumentsSkipped` | primitivelong | no | model default `0` | The number of source documents that were skipped during ingestion. |
 
 ### IngestionJobStatus
 
@@ -1337,7 +1337,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `lambdaArn` | string | yes | length ..2048; pattern `^$\|^arn:aws(-cn\|-us-gov\|-eusc\|-iso(-[b-f])?)?:lambda:([a-z]{2,}-){2,}\d:\d{12}:function:[a-zA-Z0-9-_\.]+(:(\$LATEST\|[a-zA-Z0-9-_]+))?$`; default `""` | The Amazon Resource Name (ARN) of the Lambda function to invoke. |
+| `lambdaArn` | string | yes | length ..2048; pattern `^$\|^arn:aws(-cn\|-us-gov\|-eusc\|-iso(-[b-f])?)?:lambda:([a-z]{2,}-){2,}\d:\d{12}:function:[a-zA-Z0-9-_\.]+(:(\$LATEST\|[a-zA-Z0-9-_]+))?$`; model default `""` | The Amazon Resource Name (ARN) of the Lambda function to invoke. |
 
 ### LastDayOfMonth
 
@@ -1353,8 +1353,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `botAliasArn` | string | yes | length ..78; pattern `^$\|^arn:aws(-cn\|-us-gov\|-eusc\|-iso(-[b-f])?)?:lex:([a-z]{2,}-){2,}\d:\d{12}:bot-alias/[0-9a-zA-Z]+/[0-9a-zA-Z]+$`; default `""` | The Amazon Resource Name (ARN) of the Amazon Lex bot alias to invoke. |
-| `localeId` | string | yes | length 0..10; default `""` | The Region to invoke the Amazon Lex bot in. |
+| `botAliasArn` | string | yes | length ..78; pattern `^$\|^arn:aws(-cn\|-us-gov\|-eusc\|-iso(-[b-f])?)?:lex:([a-z]{2,}-){2,}\d:\d{12}:bot-alias/[0-9a-zA-Z]+/[0-9a-zA-Z]+$`; model default `""` | The Amazon Resource Name (ARN) of the Amazon Lex bot alias to invoke. |
+| `localeId` | string | yes | length 0..10; model default `""` | The Region to invoke the Amazon Lex bot in. |
 
 ### LoopControllerFlowNodeConfiguration
 
@@ -1364,7 +1364,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `continueCondition` | [FlowCondition](shapes-1.md#flowcondition) | yes |  | Specifies the condition that determines when the flow exits the DoWhile loop. The loop executes until this condition evaluates to true. |
-| `maxIterations` | integer | no | range 1..1000; default `10` | Specifies the maximum number of times the DoWhile loop can iterate before the flow exits the loop. |
+| `maxIterations` | integer | no | range 1..1000; model default `10` | Specifies the maximum number of times the DoWhile loop can iterate before the flow exits the loop. |
 
 ### LoopIncompatibleNodeTypeFlowValidationDetails
 

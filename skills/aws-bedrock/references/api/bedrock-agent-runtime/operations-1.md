@@ -36,7 +36,7 @@ Request (`AgenticRetrieveStreamRequest`):
 | `userContext` | [UserContext](shapes-3.md#usercontext) | body | no | sensitive | Contains information about the user making the request. This is used for access control filtering to ensure that retrieval results only include documents the user is authorized to access. |
 | `memoryConfiguration` | [AgenticRetrieveMemoryConfiguration](shapes-1.md#agenticretrievememoryconfiguration) | body | no |  | The configuration for using an Amazon Bedrock AgentCore Memory resource with this retrieval. |
 | `retrievalInstructionConfiguration` | [AgenticRetrieveInstructionConfiguration](shapes-1.md#agenticretrieveinstructionconfiguration) | body | no |  | A retrieval instruction to apply to this request. |
-| `generateResponse` | boolean | body | no | default `true` | Whether to generate a response based on the retrieved results. |
+| `generateResponse` | boolean | body | no | model default `true` | Whether to generate a response based on the retrieved results. |
 
 Response (`AgenticRetrieveStreamResponse`):
 
@@ -605,7 +605,7 @@ Request (`ListInvocationStepsRequest`):
 |---|---|---|---|---|---|
 | `invocationIdentifier` | string | body | no | pattern `^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$` | The unique identifier (in UUID format) for the invocation to list invocation steps for. |
 | `nextToken` | string | query `nextToken` | no | length 1..2048; pattern `^\S*$` | If the total number of results is greater than the `maxResults` value provided in the request, enter the token returned in the `nextToken` field in the response in this field to return the next batch of results. |
-| `maxResults` | integer | query `maxResults` | no | range 1..1000; default `10` | The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the `nextToken` field when making another request to return the next batch of results. |
+| `maxResults` | integer | query `maxResults` | no | range 1..1000; model default `10` | The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the `nextToken` field when making another request to return the next batch of results. |
 | `sessionIdentifier` | string | uri | yes | pattern `^(arn:aws(-[^:]+)?:bedrock:[a-z0-9-]+:[0-9]{12}:session/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})\|([a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})$` | The unique identifier for the session associated with the invocation steps. You can specify either the session's `sessionId` or its Amazon Resource Name (ARN). |
 
 Response (`ListInvocationStepsResponse`):
@@ -632,7 +632,7 @@ Request (`ListInvocationsRequest`):
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
 | `nextToken` | string | query `nextToken` | no | length 1..2048; pattern `^\S*$` | If the total number of results is greater than the `maxResults` value provided in the request, enter the token returned in the `nextToken` field in the response in this field to return the next batch of results. |
-| `maxResults` | integer | query `maxResults` | no | range 1..1000; default `10` | The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the `nextToken` field when making another request to return the next batch of results. |
+| `maxResults` | integer | query `maxResults` | no | range 1..1000; model default `10` | The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the `nextToken` field when making another request to return the next batch of results. |
 | `sessionIdentifier` | string | uri | yes | pattern `^(arn:aws(-[^:]+)?:bedrock:[a-z0-9-]+:[0-9]{12}:session/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})\|([a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})$` | The unique identifier for the session to list invocations for. You can specify either the session's `sessionId` or its Amazon Resource Name (ARN). |
 
 Response (`ListInvocationsResponse`):
@@ -658,7 +658,7 @@ Request (`ListSessionsRequest`):
 
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
-| `maxResults` | integer | query `maxResults` | no | range 1..1000; default `10` | The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the `nextToken` field when making another request to return the next batch of results. |
+| `maxResults` | integer | query `maxResults` | no | range 1..1000; model default `10` | The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the `nextToken` field when making another request to return the next batch of results. |
 | `nextToken` | string | query `nextToken` | no | length 1..2048; pattern `^\S*$` | If the total number of results is greater than the `maxResults` value provided in the request, enter the token returned in the `nextToken` field in the response in this field to return the next batch of results. |
 
 Response (`ListSessionsResponse`):
