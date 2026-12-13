@@ -45,6 +45,54 @@
 | `DeleteDBClusterParameterGroup` | Deletes a specified DB cluster parameter group. | [operations-2.md](operations-2.md#deletedbclusterparametergroup) |
 | `DeleteDBClusterSnapshot` | Deletes a DB cluster snapshot. | [operations-2.md](operations-2.md#deletedbclustersnapshot) |
 | `DeleteDBInstance` | Deletes a previously provisioned DB instance. | [operations-2.md](operations-2.md#deletedbinstance) |
+| `DeleteDBInstanceAutomatedBackup` | Deletes automated backups using the `DbiResourceId` value of the source DB instance or the Amazon Resource Name (ARN) ... | [operations-3.md](operations-3.md#deletedbinstanceautomatedbackup) |
+| `DeleteDBParameterGroup` | Deletes a specified DB parameter group. | [operations-3.md](operations-3.md#deletedbparametergroup) |
+| `DeleteDBProxy` | Deletes an existing DB proxy. | [operations-3.md](operations-3.md#deletedbproxy) |
+| `DeleteDBProxyEndpoint` | Deletes a `DBProxyEndpoint`. | [operations-3.md](operations-3.md#deletedbproxyendpoint) |
+| `DeleteDBSecurityGroup` | Deletes a DB security group. | [operations-3.md](operations-3.md#deletedbsecuritygroup) |
+| `DeleteDBShardGroup` | Deletes an Aurora Limitless Database DB shard group. | [operations-3.md](operations-3.md#deletedbshardgroup) |
+| `DeleteDBSnapshot` | Deletes a DB snapshot. | [operations-3.md](operations-3.md#deletedbsnapshot) |
+| `DeleteDBSubnetGroup` | Deletes a DB subnet group. | [operations-3.md](operations-3.md#deletedbsubnetgroup) |
+| `DeleteEventSubscription` | Deletes an RDS event notification subscription. | [operations-3.md](operations-3.md#deleteeventsubscription) |
+| `DeleteGlobalCluster` | Deletes a global database cluster. | [operations-3.md](operations-3.md#deleteglobalcluster) |
+| `DeleteIntegration` | Deletes a zero-ETL integration with Amazon Redshift. | [operations-3.md](operations-3.md#deleteintegration) |
+| `DeleteOptionGroup` | Deletes an existing option group. | [operations-3.md](operations-3.md#deleteoptiongroup) |
+| `DeleteTenantDatabase` | Deletes a tenant database from your DB instance. | [operations-3.md](operations-3.md#deletetenantdatabase) |
+| `DeregisterDBProxyTargets` | Remove the association between one or more `DBProxyTarget` data structures and a `DBProxyTargetGroup`. | [operations-3.md](operations-3.md#deregisterdbproxytargets) |
+| `DescribeAccountAttributes` | Lists all of the attributes for a customer account. | [operations-3.md](operations-3.md#describeaccountattributes) |
+| `DescribeBlueGreenDeployments` | Describes one or more blue/green deployments. | [operations-3.md](operations-3.md#describebluegreendeployments) |
+| `DescribeCertificates` | Lists the set of certificate authority (CA) certificates provided by Amazon RDS for this Amazon Web Services account. | [operations-3.md](operations-3.md#describecertificates) |
+| `DescribeDBCapacityReservations` | Describes one or more DB capacity reservations. | [operations-3.md](operations-3.md#describedbcapacityreservations) |
+| `DescribeDBClusterAutomatedBackups` | Displays backups for both current and deleted DB clusters. | [operations-3.md](operations-3.md#describedbclusterautomatedbackups) |
+| `DescribeDBClusterBacktracks` | Returns information about backtracks for a DB cluster. | [operations-3.md](operations-3.md#describedbclusterbacktracks) |
+| `DescribeDBClusterEndpoints` | Returns information about endpoints for an Amazon Aurora DB cluster. | [operations-3.md](operations-3.md#describedbclusterendpoints) |
+| `DescribeDBClusterParameterGroups` | Returns a list of `DBClusterParameterGroup` descriptions. | [operations-3.md](operations-3.md#describedbclusterparametergroups) |
+| `DescribeDBClusterParameters` | Returns the detailed parameter list for a particular DB cluster parameter group. | [operations-3.md](operations-3.md#describedbclusterparameters) |
+| `DescribeDBClusterSnapshotAttributes` | Returns a list of DB cluster snapshot attribute names and values for a manual DB cluster snapshot. | [operations-3.md](operations-3.md#describedbclustersnapshotattributes) |
+| `DescribeDBClusterSnapshots` | Returns information about DB cluster snapshots. | [operations-4.md](operations-4.md#describedbclustersnapshots) |
+| `DescribeDBClusters` | Describes existing Amazon Aurora DB clusters and Multi-AZ DB clusters. | [operations-4.md](operations-4.md#describedbclusters) |
+| `DescribeDBEngineVersions` | Describes the properties of specific versions of DB engines. | [operations-4.md](operations-4.md#describedbengineversions) |
+| `DescribeDBInstanceAutomatedBackups` | Displays backups for both current and deleted instances. | [operations-4.md](operations-4.md#describedbinstanceautomatedbackups) |
+| `DescribeDBInstances` | Describes provisioned RDS instances. | [operations-4.md](operations-4.md#describedbinstances) |
+| `DescribeDBLogFiles` | Returns a list of DB log files for the DB instance. | [operations-4.md](operations-4.md#describedblogfiles) |
+| `DescribeDBMajorEngineVersions` | Describes the properties of specific major versions of DB engines. | [operations-4.md](operations-4.md#describedbmajorengineversions) |
+| `DescribeDBParameterGroups` | Returns a list of `DBParameterGroup` descriptions. | [operations-4.md](operations-4.md#describedbparametergroups) |
+| `DescribeDBParameters` | Returns the detailed parameter list for a particular DB parameter group. | [operations-4.md](operations-4.md#describedbparameters) |
+| `DescribeDBProxies` | Returns information about DB proxies. | [operations-4.md](operations-4.md#describedbproxies) |
+| `DescribeDBProxyEndpoints` | Returns information about DB proxy endpoints. | [operations-4.md](operations-4.md#describedbproxyendpoints) |
+| `DescribeDBProxyTargetGroups` | Returns information about DB proxy target groups, represented by `DBProxyTargetGroup` data structures. | [operations-4.md](operations-4.md#describedbproxytargetgroups) |
+| `DescribeDBProxyTargets` | Returns information about `DBProxyTarget` objects. | [operations-4.md](operations-4.md#describedbproxytargets) |
+| `DescribeDBRecommendations` | Describes the recommendations to resolve the issues for your DB instances, DB clusters, and DB parameter groups. | [operations-4.md](operations-4.md#describedbrecommendations) |
+| `DescribeDBSecurityGroups` | Returns a list of `DBSecurityGroup` descriptions. | [operations-4.md](operations-4.md#describedbsecuritygroups) |
+| `DescribeDBShardGroups` | Describes existing Aurora Limitless Database DB shard groups. | [operations-4.md](operations-4.md#describedbshardgroups) |
+| `DescribeDBSnapshotAttributes` | Returns a list of DB snapshot attribute names and values for a manual DB snapshot. | [operations-4.md](operations-4.md#describedbsnapshotattributes) |
+| `DescribeDBSnapshotTenantDatabases` | Describes the tenant databases that exist in a DB snapshot. | [operations-4.md](operations-4.md#describedbsnapshottenantdatabases) |
+| `DescribeDBSnapshots` | Returns information about DB snapshots. | [operations-4.md](operations-4.md#describedbsnapshots) |
+| `DescribeDBSubnetGroups` | Returns a list of DBSubnetGroup descriptions. | [operations-4.md](operations-4.md#describedbsubnetgroups) |
+| `DescribeEngineDefaultClusterParameters` | Returns the default engine and system parameter information for the cluster database engine. | [operations-4.md](operations-4.md#describeenginedefaultclusterparameters) |
+| `DescribeEngineDefaultParameters` | Returns the default engine and system parameter information for the specified database engine. | [operations-4.md](operations-4.md#describeenginedefaultparameters) |
+| `DescribeEventCategories` | Displays a list of categories for all event source types, or, if specified, for a specified source type. | [operations-4.md](operations-4.md#describeeventcategories) |
+| `DescribeEventSubscriptions` | Lists all the subscription descriptions for a customer account. | [operations-4.md](operations-4.md#describeeventsubscriptions) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `rds`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `rds`. | [shapes-2.md](shapes-2.md) |
 | Data types (shapes-3) | Structures, unions, enums and errors referenced by the operations of `rds`. | [shapes-3.md](shapes-3.md) |
