@@ -21,13 +21,14 @@ voice:
   silence_duration: 3.0        # Seconds of silence before auto-stop
   auto_tts: false              # Enable automatic spoken replies in gateway chats
   auto_tts_mode: "all"         # "all" (legacy default) | "voice_only"
+  concise_responses: true      # Brief, speakable replies when the reply is heard (CLI, TUI, Desktop, messaging)
 
 stt:
-  provider: "groq"             # local | groq | openai | mistral | xai | elevenlabs | deepinfra
+  provider: "groq"             # local | groq | openai | mistral | xai | elevenlabs | deepinfra | gemini
   # local uses faster-whisper (free, CPU-based)
 
 tts:
-  provider: "edge"             # edge (free) | elevenlabs | openai | neutts | minimax | mistral | gemini | xai | kittentts | piper
+  provider: "edge"             # edge (free) | elevenlabs | openai | neutts | minimax | mistral | gemini | xai | deepinfra | kittentts | piper
   edge:
     voice: "en-US-AriaNeural"
 ```
@@ -54,4 +55,5 @@ GROQ_API_KEY=gsk_...
 - v1.0.0: `voice.auto_tts` now reads "enable automatic spoken replies in gateway chats" and `voice.auto_tts_mode` (`all` legacy default | `voice_only`) is new; `voice.beep_enabled: false` disables the record start/stop beeps; with `stt.enabled: true` the agent gets the quoted transcript followed by a `[User sent audio: <path>]` line so the recording stays reachable. When Desktop connects to a remote machine, it fetches the active agent's STT/TTS settings and calls the providers directly (`GET /api/audio/voice-config`); host-only providers (local whisper, `edge` TTS, command providers, plugins) fall back to the relay path.
 - Edge TTS supports 322 voices across 74 languages and requires no API key.
 - Discord voice channels require the Opus codec: `brew install opus` (macOS) or `sudo apt install libopus0` (Linux).
-- Source: https://hermesagent.com/docs/user-guide/features/voice-mode (pinned to v1.0.2, retrieved 2026-12-12)
+- v1.0.3: `voice.concise_responses` (default `true`) adds a short speakable-reply note to turns whose reply is heard; set `false` for typed-like dictation. `stt.provider` accepts `gemini` and `tts.provider` accepts `deepinfra`.
+- Source: https://hermesagent.com/docs/user-guide/features/voice-mode (pinned to v1.0.3, retrieved 2026-12-13)

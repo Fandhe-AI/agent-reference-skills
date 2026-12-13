@@ -58,7 +58,7 @@ secrets:
 - Cache: `<hermes_home>/op_cache.json` (0600, atomic), values only, invalidated when token/account/`OP_SESSION_*`/references change, not written on per-reference errors.
 - Security: the `op` child gets a minimal allowlisted env (auth/session vars, `PATH`, `HOME`, `OP_CONFIG_DIR`, `XDG_CONFIG_HOME`); set `OP_CONFIG_DIR` when `~/.config` is not writable. References must start with `op://` and are passed after `--`. Hermes refuses to overwrite the token env var itself.
 - `OP_SERVICE_ACCOUNT_TOKEN` is stripped from the processes the agent and its tools spawn (terminal, `execute_code`, background processes, cron scripts, CLI helpers). `terminal.env_passthrough` and skill `required_environment_variables` cannot re-allow it, so `op` run by the agent never sees the token. Hermes's own processes for the same agent still get it (its `op` child, a gateway it starts or restarts, `key_cmd` helpers such as `op read`). To run `op` with the service account yourself, use your own shell; for `op` in the agent's terminal, use the desktop app integration or a Connect server.
-- Source: https://hermesagent.com/docs/user-guide/secrets/onepassword (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/user-guide/secrets/onepassword (pinned to v1.0.3, retrieved 2026-12-13)
 
 ### Migration (v0.22 -> v0.23)
 

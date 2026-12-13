@@ -83,7 +83,7 @@ Delivery modes:
 | Unified package | `$HERMES_HOME/plugins/<id>/desktop/plugin.js` | none (same disk pipeline) |
 | Bundled | `apps/desktop/src/plugins/<id>/plugin.tsx` | app's Vite build |
 
-`PluginContext` members: `source`, `register(c)` / `registerMany(cs)` (return disposers), `registerSettingsPage(page)`, `rest(path, opts)` and `socket(path, onMessage)` (plugin's `/api/plugins/<id>` namespace), `onEvent(type, listener)`, `onDispose(fn)`, scoped `setTimeout` / `setInterval` / `addEventListener`, `os` (`notify`, `openExternal`, `revealPath`, `writeClipboard`), `files` (`dataFolder`, `folders`, `requestFolder`, `list`, `readText`, `writeText`, `rename`, `trash`, `readDataUrl`, `stat`, `release`), `preview` (`isAvailable`, `executeJavaScript`; needs the declared capability + per-origin user consent), `pet` (`say`, `clear`, `visible`), `storage` (`get`, `set`, `remove`, keys `hermes.plugin.<id>.*`), `runAction(id)`, `listActions()`.
+`PluginContext` members: `source`, `register(c)` / `registerMany(cs)` (return disposers), `registerSettingsPage(page)`, `rest(path, opts)` and `socket(path, onMessage)` (plugin's `/api/plugins/<id>` namespace), `onEvent(type, listener)`, `onRequest(name, handler)` (answer your own Python half's `ctx.request_client(...)`), `onDispose(fn)`, scoped `setTimeout` / `setInterval` / `addEventListener`, `os` (`notify`, `openExternal`, `revealPath`, `writeClipboard`), `files` (`dataFolder`, `folders`, `requestFolder`, `list`, `readText`, `writeText`, `rename`, `trash`, `readDataUrl`, `stat`, `release`), `preview` (`isAvailable`, `executeJavaScript`; needs the declared capability + per-origin user consent), `pet` (`say`, `clear`, `visible`), `storage` (`get`, `set`, `remove`, keys `hermes.plugin.<id>.*`), `runAction(id)`, `listActions()`.
 
 Contribution areas:
 
@@ -105,7 +105,7 @@ Contribution areas:
 | Appearance settings | `APPEARANCE_AREAS.extra` | `render` |
 | Plugin settings page | `SETTINGS_PLUGINS_AREA` | `ctx.registerSettingsPage({ id, title, render, icon?, order?, children? })` |
 
-`host.state` atoms (readonly; `.get()` in handlers, `useValue(atom)` in components): `activeSessionId`, `awaitingResponse`, `busy`, `busyBySession`, `focusedSessionId`, `focusedSessionProfile`, `focusedStoredSessionId`, `focusedUsage`, `cwd`, `gateway`, `model`, `profile`, `viewport`.
+`host.state` atoms (readonly; `.get()` in handlers, `useValue(atom)` in components): `activeSessionId`, `awaitingResponse`, `busy`, `busyBySession`, `focusedSessionId`, `focusedSessionProfile`, `focusedStoredSessionId`, `focusedUsage`, `cwd`, `gateway`, `model`, `profile`, `gatewayProfile`, `viewport`.
 
 `host` verbs: `notify({ kind, message, title?, detail?, action? })`, `notifyError(error, fallbackMessage)`, `navigate('/route')`, `openSession(id, { profile?, intent? })`, `newChat(profile?)`, `openWorkspace(id, { render, title?, minWidth?, onClose?, approvalScope? })` (`approvalScope: 'per-profile'` for a room of several profiles shows a per-profile approvals hint in the statusbar instead of the active profile's mode), `setProfileBackend({ plugin, profile, purpose?, prepare? | url, token })` -> `{ applied }`, `clearProfileBackend({ plugin, profile, beforeApply? })` -> `{ applied }`, `profileBackendFeatures` (`{ prepare, purpose, beforeApply }`), `paneVisibility(paneId)`, `onEvent(type, fn)`, `logs(...)`, `status()`, `restartGateway()`, `profileRoutes()`, `requestProfile(route, method, params?, timeoutMs?, { spawnPriority? })`, `request(method, params?)`, `spellcheck.{addWord, removeWord}` (Chromium spell-check dictionary; one bounded word, resolves `false` otherwise), `sessions.{pin, reorder, reorderPinned, setColor}`, `skills.{list, setEnabled}`, `toolsets.{list, setEnabled}`, `profiles.list`, `pluginDecisions`, `i18n.{registerAppLocale, languageOptions}`.
 
@@ -132,7 +132,11 @@ SDK export groups: host, plugin contract types, area constants, area payload typ
 - Build tooling in the page is now `pnpm run ...` (`pnpm run build`, `pnpm run i18n:keys` in `apps/desktop`); v0.22.2 said `npm run`.
 - Agents writing desktop plugins should load the bundled `hermes-desktop-plugins` skill (includes `templates/plugin.js`).
 - The Pet bubble, theme / composer / session-row / model-pill, embedding, transcript-directive, and backend (`plugin_api.py`, event push) sections of the source page are summarized only through the tables above; read the source page for their full payload details.
-- Source: https://hermesagent.com/docs/developer-guide/desktop-plugin-sdk (pinned to v1.0.2, retrieved 2026-12-12)
+- v1.0.3: `host.state.profile` names the agent the plugin is being used for (owner of the focused chat, or a draft's agent, else the window's own agent); it follows focus live and `ctx.rest` / `ctx.socket` go to that agent's backend. The new `host.state.gatewayProfile` is the agent the window's gateway socket is homed on (read it with `connectionId` and `gateway` to fence work to the socket); `focusedSessionProfile` now has the same value as `profile` (v1.0.2 recommended it over `profile` for per-bot readouts). The desktop half is app-level: one copy runs whichever agent is on screen.
+- v1.0.3: an installed unified package (catalog, Git URL, `file://`) is refreshed when any file of its desktop half differs from the copy or its `plugin.yaml` version changed (v1.0.2: when the source `plugin.js` was newer), and something asks (Rescan, install/update, restart). Only the live file watch stays linked-only.
+- v1.0.3: `<SandboxedFrame src="https://app.example.com" siteOrigin />` keeps an `https:` page's own origin (adds `allow-same-origin` to the frame's tokens) for hosted web apps that need their own `localStorage` / IndexedDB; ignored for `data:`, `http:` and an `src` on the app's own origin. Give it only to a site you trust as much as your plugin; older hosts ignore the prop (check `typeof sdk.frameSandboxFor === 'function'`).
+- v1.0.3: new Helpers exports `useActiveComposerClaim` (with the `ComposerFeature` / `ComposerInsertMode` types), `useSurfaceDictation`, `DictationStrip`, `OVERLAY_SURFACE_SELECTOR`, `isEditableTarget`, `isImeComposing`, and `useI18nConfigStatus`; `useI18n` also returns `isLoadingConfig` / `configLoadError`.
+- Source: https://hermesagent.com/docs/developer-guide/desktop-plugin-sdk (pinned to v1.0.3, retrieved 2026-12-13)
 
 ### Two shells: classic and the redesign
 
@@ -364,6 +368,54 @@ ctx.onEvent('tool.complete', ({ payload }) => clearRefineProgress(payload.tool_i
 ```
 
 Payload fields: `tool_id`, `name` (`mcp__<server>__<tool>`), `progress`, `total` (`number | null`), `percent` (`0`–`100` when `total` is set, else `null`), `message` (`string | null`). Throttled to one per 500 ms per call (first update and the one reaching `total` always arrive); never stored in the transcript.
+
+### A surface of your own that takes typing (new in v1.0.3)
+
+A plugin pane with its own input (the group rooms are one) holds the app's active-composer key while the user works in it. Requests aimed at "the active composer" then reach that input instead of the chat beside it in a split: Escape-to-stop, type-to-focus, the focus and dictation keys, `host.composer` verbs addressed to `null`, and unfocused image pastes.
+
+```tsx
+import { DictationStrip, useActiveComposerClaim, useSurfaceDictation } from '@hermes/plugin-sdk'
+
+// owner: the connection and profile your surface belongs to (recording, STT settings, transcription)
+const dictation = useSurfaceDictation({ focusInput, onTranscript: text => append(text), owner })
+
+const { holds } = useActiveComposerClaim(surfaceRef, {
+  target: 'my-plugin:room-1',
+  focus: typeChar => { input.focus(); if (typeChar) append(typeChar) },
+  insert: (text, mode) => { append(text); return true },
+  draft: { read: () => draft, write: text => { setDraft(text); return true } },
+  dictate: dictation.dictate,
+  escape: true, // your own Escape handler stops or dismisses
+  available: feature => !locked // withdraw a feature for a moment
+})
+
+{dictation.status !== 'idle' && (
+  <DictationStrip activity={dictation.activity} cancel={dictation.cancel}
+    onStop={dictation.dictate} onStopAndSend={dictation.stopAndSend} />
+)}
+```
+
+A click or focus inside `surfaceRef` claims the key, and one anywhere else hands it back; a dialog, menu, popover or the command palette opened over the surface does not count as leaving it. Each handler you pass is a feature the key covers; a feature you leave out, or that `available` withdraws, goes on to the chat that held the key before the claim. Voice conversations, submits, ref chips, the model menu, screenshots, approval keys and the HUD always go to that chat. `holds()` tells whether the user's last click or focus was inside the surface. Render `DictationStrip` whenever `status` is not `idle` so the open mic stays visible.
+
+### Answering your Python half: `ctx.onRequest` (new in v1.0.3)
+
+A plugin tool sometimes needs its desktop half to act and report back. The Python half calls `ctx.request_client(session_id, name, payload, timeout=60)` (see [Build a Hermes Plugin](./plugins.md)); the backend asks the windows viewing that chat one at a time with a `plugin.request` for your plugin, and each routes it to the handler you registered.
+
+```javascript
+register(ctx) {
+  if (typeof ctx.onRequest !== 'function') return // older host
+  ctx.onRequest('canvas.run', async request => {
+    // request: { payload, sessionId, windowShowsSession, windowServesProfile, signal, decline }
+    if (!request.windowShowsSession) return request.decline()
+    return await runOnMyCanvas(request.payload, request.signal) // JSON → the Python call's return value
+  })
+}
+```
+
+- Only your own Python half reaches your handlers. The returned (or resolved) value must be JSON-encodable; a throw answers the call with `PluginClientRequestError(reason="failed")`.
+- One call runs your handler in at most one window: a window that returns `request.decline()` (or has no handler for the name) passes it to the next; once every window declined, the Python side gets `reason="unanswered"` at once. A window that disconnects after receiving the request may still be running it, so the call is not passed on.
+- `windowServesProfile` is true when the chat belongs to the (connection, profile) your `ctx.rest` calls go to; `windowShowsSession` is true only when it does and this window shows the chat. Decline a request whose `windowServesProfile` is false.
+- `signal` aborts when the Python side stops waiting, or when this window switches to another profile or gateway; check `signal.aborted` before each `ctx.rest` write. The request is never replayed to a window that reconnects.
 
 ## Related
 

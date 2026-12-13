@@ -54,7 +54,7 @@ Auxiliary task slots (one dashboard row per task; plugins can register more; eac
 | Approval | `approval_mode: smart` — fast/cheap model decides auto-approval |
 | Review | The `/review` reviewer subagent; `auto` uses the main model, pin a different (often stronger) model for reviews |
 | MCP | MCP tool routing; usually `auto` |
-| Voice Chat | Spoken voice-chat replies; unset model and effort follow the live session, optionally select a faster model or explicit effort; GPT-Live voice chat ignores this slot |
+| Voice Chat | Spoken voice-chat replies. Point it at a faster model than your main one; reasoning is off on voice turns by default (`""` inherits the session's thinking, which keeps Anthropic's cache shared with typed turns). GPT-Live, Grok and Gemini live voice never use this model, but their task delegations take its reasoning effort |
 | Triage Specifier | `hermes kanban specify` |
 | Kanban Decomposer | Splits a triage task into child tasks |
 | Profile Describer | `hermes profile describe --auto` |
@@ -150,7 +150,8 @@ curl -X POST -H "Content-Type: application/json" -H "X-Hermes-Session-Token: $TO
 - Legacy top-level `custom_providers:` (with `base_url`) is auto-migrated to the `providers:` dict on `hermes update` (config v12).
 - `model_aliases:` entries take precedence over `model.aliases:`; user aliases shadow built-in short names. If an alias sets neither `api_key` nor `key_env`, the key resolves from the alias host, never from the previously active provider.
 - The REST session token rotates on every server restart unless you provision it: start the dashboard with `HERMES_DASHBOARD_SESSION_TOKEN=<token>` (or `file:<path>`) to script against it with a known token. No dashboard page carries it (v1.0.2; earlier versions injected it into the dashboard HTML).
-- Source: https://hermesagent.com/docs/user-guide/configuring-models (pinned to v1.0.2, retrieved 2026-12-12)
+- v1.0.3: the Voice Chat slot row changed: reasoning is off on voice turns by default (v1.0.2: unset model and effort followed the live session), and GPT-Live, Grok and Gemini live voice never use this model but their task delegations take its reasoning effort.
+- Source: https://hermesagent.com/docs/user-guide/configuring-models (pinned to v1.0.3, retrieved 2026-12-13)
 
 ### Migration (v0.22 -> v0.23)
 

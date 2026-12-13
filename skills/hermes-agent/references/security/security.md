@@ -547,7 +547,7 @@ This keeps messaging connections separate from command execution.
 
 ## Notes
 
-- Source: https://hermesagent.com/docs/user-guide/security (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/user-guide/security (pinned to v1.0.3, retrieved 2026-12-13)
 
 ### Changes in v1.0.0
 

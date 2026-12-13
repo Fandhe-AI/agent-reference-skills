@@ -87,7 +87,7 @@ filters:
 - GitLab: authenticates with `X-Gitlab-Token` (plain match) or, when a signing token is configured, a Standard Webhooks `webhook-signature`; set the route's pin to `signature: gitlab` (a route left at `signature: github` rejects every GitLab delivery with `404`, even with the correct secret); filter with `X-GitLab-Event` values like `Merge Request Hook`; payload fields differ (`{object_attributes.title}`, `{object_attributes.iid}`).
 - Never use `INSECURE_NO_AUTH` in production. Duplicate deliveries (retries and redeliveries) are deduplicated by a 1-hour idempotency cache keyed on a SHA-256 of the signed request body (`X-GitHub-Delivery` is not signed, so it is not the key); two events with byte-identical bodies count as one, and re-sending an identical test body returns `"status":"duplicate"` (change a field such as `number` to send a new delivery).
 - Troubleshooting: `404 Unknown route` (route key vs URL, or a secret mismatch: a bad signature gets the same 404 so route names can't be probed; the gateway log says `Invalid signature`), `429` (rate limit), no comment (`gh` missing or unauthenticated). GitHub's Recent Deliveries tab shows exact requests and responses. Ignored events (e.g. `ping`) log only at DEBUG.
-- Source: https://hermesagent.com/docs/guides/webhook-github-pr-review (v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/guides/webhook-github-pr-review (v1.0.3, retrieved 2026-12-13)
 
 ## Related
 

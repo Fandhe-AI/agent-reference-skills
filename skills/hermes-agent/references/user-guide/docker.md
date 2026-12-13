@@ -163,7 +163,8 @@ model:
   base_url: http://vllm:8000/v1
   api_key: "none"
 ```
-- Source: https://hermesagent.com/docs/user-guide/docker (v1.0.2, retrieved 2026-12-12)
+- v1.0.3: neither a main push nor a pull-request preview image (`vX.Y.Z-prN-<sha7>` or `…-desktop`, built for maintainers, not a release, may be deleted) advances `stable` / `latest`; only the full release promotion does.
+- Source: https://hermesagent.com/docs/user-guide/docker (v1.0.3, retrieved 2026-12-13)
 
 ### Migration (v0.22 -> v0.23)
 

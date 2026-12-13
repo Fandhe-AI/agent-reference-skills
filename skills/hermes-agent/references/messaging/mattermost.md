@@ -43,7 +43,7 @@ Setup: enable bot accounts (System Console -> Integrations -> Bot Accounts -> En
 - Finding your user ID (v0.23): the profile dialog (avatar -> Profile) does not show it. Use System Console -> User Management -> Users (admins), `https://your-mattermost-server/api/v4/users/me` in a logged-in browser tab (the `id` field), `curl -s -H "Authorization: Bearer YOUR_BOT_TOKEN" https://your-mattermost-server/api/v4/users/username/YOUR_USERNAME`, or `mmctl user list --all` (admins; prints `<id>: <username> (<email>)`).
 - Always set `MATTERMOST_ALLOWED_USERS`; without it the gateway denies all users.
 - v1.0: inbound attachments are downloaded only for senders the gateway authorizes, and each is capped by `gateway.max_inbound_media_bytes`.
-- Source: https://hermesagent.com/docs/user-guide/messaging/mattermost (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/user-guide/messaging/mattermost (pinned to v1.0.3, retrieved 2026-12-13)
 
 ## Related
 

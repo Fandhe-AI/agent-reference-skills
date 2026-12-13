@@ -1,6 +1,6 @@
 # Architecture Overview
 
-High-level structure and major subsystems of the Hermes Agent framework (v1.0.2 developer guide).
+High-level structure and major subsystems of the Hermes Agent framework (v1.0.3 developer guide).
 
 ## System Overview
 
@@ -126,7 +126,7 @@ Tool registration happens at import time, before any agent instance exists. `dis
 
 ## Notes
 
-- Source: https://hermesagent.com/docs/developer-guide/architecture (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/developer-guide/architecture (pinned to v1.0.3, retrieved 2026-12-13)
 - Release notes: https://github.com/NousResearch/hermes-agent/releases/tag/v0.22.0
 - v0.22.0 simplified the codebase with no behavior change (source about 1.06M to 698K lines; `gateway/run.py` 34,847 to 5,512 lines, per the v0.22.0 release notes linked above), which is why `run_agent.py`, `cli.py`, `gateway/run.py`, `hermes_state.py`, and tool modules are now facades with sibling modules.
 - Counts such as "70+ tools across ~28 toolsets" are as printed on this page; the Built-in Tools Reference lists ~100 tools.

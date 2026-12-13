@@ -26,6 +26,8 @@ hermes -z "summarize this repo" --usage-file ~/.hermes/cache/scratch/usage.json
 
 親スクリプトから応答を取得しやすい形式。`--usage-file` は使用量を JSON で書き出す。
 
+v1.0.3 の変更: gateway を自分で起動する必要があるワンショット実行（端末なしの `hermes chat -q`、`-Q`、`hermes -z`）は、dashboard と同様に sessions-only の gateway を起動する。クエリは実行するが、エージェントのメッセージングプラットフォームには接続せず、スケジュールジョブも動かさず、アイドルになると自動で終了する。すでに稼働中の gateway はそのまま使い、インストール済みの gateway サービスは完全な gateway として起動する。後から完全な gateway（サービス、`hermes gateway run`、Hermes Desktop、`hermes webapp`）を起動すると sessions-only のものは置き換えられる。
+
 ## モデルを指定して起動
 
 ```bash
@@ -219,5 +221,5 @@ v1.0.2 の変更: `hermes import` でバックアップを復元するとき、�
 
 v0.22 -> v0.23 の変更: `hermes import-agent` / `hermes claw` はコアからプラグインへ移動、`hermes -s ...` の例は公式の `hermes chat -s ...` に合わせた、`hermes -w` / `hermes chat --verbose` はクラシック CLI が拒否するため前者を `hermes --tui -w` に置き換え後者を削除した（worktree の `hermes --tui -w` 形式は v0.23.1 の CLI ガイドの記述に基づく）。
 
-- Source: https://hermesagent.com/docs/reference/cli-commands (pinned to v1.0.2, retrieved 2026-12-12)
-- Source: https://hermesagent.com/docs/user-guide/cli (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/reference/cli-commands (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/user-guide/cli (pinned to v1.0.3, retrieved 2026-12-13)

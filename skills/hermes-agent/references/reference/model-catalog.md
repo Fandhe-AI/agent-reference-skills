@@ -67,7 +67,7 @@ Fetch behaviour: `/model` or `hermes model` fetches only when the disk cache is 
 - GUI pickers read `~/.hermes/provider_models_cache.json` and refresh in the background; `/model --refresh` busts the cache and probes every provider live.
 - Maintainers regenerate the manifest with `python scripts/build_model_catalog.py`, then PR both generated copies, `apps/docs/public/api/model-catalog.json` (canonical) and `website/static/api/model-catalog.json` (kept byte-identical for released clients that still fetch its raw GitHub URL).
 - Model IDs above are copied from the schema example in the docs, not a current recommendation.
-- Source: https://hermesagent.com/docs/reference/model-catalog (pinned to v1.0.2, retrieved 2026-12-12). v0.23.1 changed the schema example's default model id (`z-ai/glm-5.2` -> `z-ai/glm-5.3`); v1.0.2 made `apps/docs/public/api/model-catalog.json` the canonical generated copy (see above).
+- Source: https://hermesagent.com/docs/reference/model-catalog (pinned to v1.0.3, retrieved 2026-12-13). v0.23.1 changed the schema example's default model id (`z-ai/glm-5.2` -> `z-ai/glm-5.3`); v1.0.2 made `apps/docs/public/api/model-catalog.json` the canonical generated copy (see above).
 
 ## Related
 

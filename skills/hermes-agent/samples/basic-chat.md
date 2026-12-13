@@ -30,4 +30,4 @@ hermes -r "my-project"
 - Resume: `hermes --continue` / `hermes -c` for the most recent session; `--resume <session>` / `-r <session>` by ID or title (`latest` also works).
 - Use `Alt+Enter` or `Ctrl+J` for multi-line input (e.g. pasting code blocks).
 - `hermes doctor` runs diagnostics if the session fails to start.
-- Source: https://hermesagent.com/docs/getting-started/quickstart (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/getting-started/quickstart (pinned to v1.0.3, retrieved 2026-12-13)

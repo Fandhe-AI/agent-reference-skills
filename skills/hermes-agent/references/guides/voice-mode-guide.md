@@ -51,6 +51,7 @@ voice:
   max_recording_seconds: 120
   auto_tts: false
   auto_tts_mode: "all"  # all (legacy default) | voice_only
+  concise_responses: true
   silence_threshold: 200
   silence_duration: 3.0
 stt:
@@ -82,6 +83,7 @@ tts:
 | `voice.max_recording_seconds` | Maximum recording duration |
 | `voice.auto_tts` | Automatically speak all responses |
 | `voice.auto_tts_mode` | `all` (legacy default) or `voice_only` |
+| `voice.concise_responses` | v1.0.3: brief, speakable replies when the reply is heard (default `true`; `false` makes dictation behave like typed input) |
 | `voice.silence_threshold` | Microphone sensitivity; higher = less sensitive |
 | `voice.silence_duration` | Seconds of silence before recording stops |
 | `stt.provider` | Speech-to-text backend (`local`, `groq`, etc.) |

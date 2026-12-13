@@ -61,9 +61,10 @@ def register(ctx):
 - YAML values must be text (numbers, lists, booleans, empty values are rejected). Avoid YAML reserved words (`on`, `off`, `yes`, `no`) as keys.
 - Core strings use named placeholders (`{count}`); keep every `{name}` from English or Hermes falls back to the untranslated string. TUI/Desktop function-valued entries use positional placeholders (`{0} of {1} sessions`).
 - Key sets for TUI and Desktop are exported in `locales/_keys.tui.json` and `locales/_keys.desktop.json`; the validator checks against them and warns about keys absent from the English catalog.
+- v1.0.3: the redesigned Desktop interface keeps some wording outside the catalog, one area at a time. `pl.desktop.yaml` translates it under `redesign.<area>.*` (for example `redesign.settingsHome.sections.account.title`, `redesign.connections.page.title`); these keys are in `_keys.desktop.json` too. A list entry takes its position as the last key segment (`redesign.pinnedEmpty.0`).
 - Personal overlay without a plugin: `~/.hermes/locales/en.yaml` (partial, e.g. `approval.denied`); applies per profile.
 - Troubleshooting: an id must match its file name (`pl` needs `locales/pl.yaml`); a language listed but English in TUI/Desktop means the pack lacks `.tui.yaml` / `.desktop.yaml`.
-- Source: https://hermesagent.com/docs/user-guide/features/language-packs (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/user-guide/features/language-packs (pinned to v1.0.3, retrieved 2026-12-13)
 
 ## Related
 

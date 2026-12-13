@@ -66,7 +66,8 @@ Dynamic toolsets:
 - `hermes tools` works at tool level (finer than toolsets), persists to `config.yaml`, and disabled tools are filtered out even when their toolset is enabled.
 - Plugin-provided platforms get an implicit `hermes-<platform>` bundle that is not part of `hermes-gateway` (e.g. `hermes-homeassistant`, `hermes-yuanbao`, `hermes-dingtalk`, `hermes-feishu`, `hermes-wecom` / `hermes-wecom-callback`, `hermes-weixin` and `hermes-qqbot` after installing the matching catalog plugin (`weixin` is installed by default); none is a built-in toolset any more in v1.0). The `feishu_doc` / `feishu_drive` toolsets moved to the `feishu` plugin.
 - In `platform_toolsets.<platform>`, a list that names no MCP server gets every enabled server, a list that names servers gets only those, and `no_mcp` drops them all; an explicitly empty list (`email: []`) gets no MCP servers.
-- Source: https://hermesagent.com/docs/reference/toolsets-reference (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/reference/toolsets-reference (pinned to v1.0.3, retrieved 2026-12-13)
+- v1.0.3: `discord` and `discord_admin` are not user switches: `hermes tools` and the Desktop/dashboard toolset lists leave them out (the official page still shows `/tools enable discord` as an in-session example; both are kept as published). `context_engine` is on whenever `context.engine` names a plugin engine and is not a switch, so choose the engine instead (`hermes plugins`, or the agent's Memory & Context page in Desktop).
 
 ### Migration (v0.22 -> v0.23)
 
