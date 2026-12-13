@@ -20,7 +20,8 @@ AWS のオブザーバビリティ系 API を収録するスキル。参照本�
 - 収録済み `cloudtrail-data`: operation 全件とデータ型
 - 収録済み `cloudtrail`: operation 全件とデータ型
 - 収録済み `cloudwatch-logs`: operation 全件（`operations-1.md`・`operations-2.md`）とデータ型（`shapes-1.md`・`shapes-2.md`）
-- 未収録: 残り 9 モデル（`cloudwatch`・`cloudwatchomni`・`devops-guru`・`grafana`・`oam`・`observabilityadmin`・`rum`・`synthetics`・`xray`）、IAM アクション（`references/iam-actions/`）、手書きガイド
+- 収録済み `cloudwatch`: データ型のみ（`shapes-1.md`。operation は未収録）
+- 未収録: 残り 8 モデル（`cloudwatchomni`・`devops-guru`・`grafana`・`oam`・`observabilityadmin`・`rum`・`synthetics`・`xray`）、IAM アクション（`references/iam-actions/`）、手書きガイド
 
 ## ディレクトリ構成
 
@@ -37,6 +38,7 @@ skills/aws-observability/
         ├── application-signals/    README.md, operations-1.md, shapes-1.md
         ├── cloudtrail/             README.md, operations-1.md, operations-2.md, shapes-1.md
         ├── cloudtrail-data/        README.md, operations-1.md, shapes-1.md
+        ├── cloudwatch/             README.md, shapes-1.md
         └── cloudwatch-logs/        README.md, operations-1.md, operations-2.md, shapes-1.md, shapes-2.md
 ```
 
@@ -52,13 +54,14 @@ skills/aws-observability/
 
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
-| 7 モデルの索引から選ぶ | api | [references/api/README.md](references/api/README.md) |
+| 8 モデルの索引から選ぶ | api | [references/api/README.md](references/api/README.md) |
 | investigation group の作成・更新・削除、リソースポリシー、タグ | api (aiops) | [references/api/aiops/README.md](references/api/aiops/README.md) |
 | workspace・scraper・rule groups namespace・alert manager・anomaly detector・logging 設定 | api (amp) | [references/api/amp/README.md](references/api/amp/README.md) |
 | Application Insights の application・problem・observation・workload の操作、データ型とエラー型 | api (application-insights) | [references/api/application-insights/README.md](references/api/application-insights/README.md) |
 | SLO・instrumentation configuration・service の操作とデータ型 | api (application-signals) | [references/api/application-signals/README.md](references/api/application-signals/README.md) |
 | trail・event data store・channel・dashboard・Lake query・import・Insights の操作とデータ型 | api (cloudtrail) | [references/api/cloudtrail/README.md](references/api/cloudtrail/README.md) |
 | CloudTrail Lake へのイベント取り込み（`PutAuditEvents`） | api (cloudtrail-data) | [references/api/cloudtrail-data/README.md](references/api/cloudtrail-data/README.md) |
+| Amazon CloudWatch のデータ型（structure・enum・error。operation は未収録） | api (cloudwatch) | [references/api/cloudwatch/README.md](references/api/cloudwatch/README.md) |
 | log group・log stream の作成・削除、`PutLogEvents`・`GetLogEvents`・`FilterLogEvents`、`StartQuery`・`StartLiveTail`、export / import task、delivery、anomaly detector、保持ポリシー・サブスクリプションフィルター・メトリクスフィルター、データ保護・インデックス・リソースポリシーの操作とデータ型 | api (cloudwatch-logs) | [references/api/cloudwatch-logs/README.md](references/api/cloudwatch-logs/README.md) |
 
 ## 他スキルとの使い分け
@@ -71,7 +74,7 @@ skills/aws-observability/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`aiops` 2018-05-10・`amp` 2020-08-01・`application-insights` 2018-11-25・`application-signals` 2024-04-15・`cloudtrail` 2013-11-01・`cloudtrail-data` 2021-08-11・`cloudwatch-logs` 2014-03-28）
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`aiops` 2018-05-10・`amp` 2020-08-01・`application-insights` 2018-11-25・`application-signals` 2024-04-15・`cloudtrail` 2013-11-01・`cloudtrail-data` 2021-08-11・`cloudwatch` 2010-08-01・`cloudwatch-logs` 2014-03-28）
 - operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）から `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の各サービスのページに載るコマンドのみ（operation ページの `CLI:` 行）

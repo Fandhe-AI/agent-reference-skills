@@ -8,4 +8,5 @@
 | Amazon CloudWatch Application Signals (`application-signals`) | Use CloudWatch Application Signals for comprehensive observability of your cloud-based applications. | [application-signals/README.md](application-signals/README.md) |
 | AWS CloudTrail (`cloudtrail`) | This is the CloudTrail API Reference. | [cloudtrail/README.md](cloudtrail/README.md) |
 | AWS CloudTrail Data Service (`cloudtrail-data`) | The CloudTrail Data Service lets you ingest events into CloudTrail from any source in your hybrid environments, such as ... | [cloudtrail-data/README.md](cloudtrail-data/README.md) |
+| Amazon CloudWatch (`cloudwatch`) | Amazon CloudWatch enables you to publish, monitor, and manage various metrics, as well as configure alarm actions based ... | [cloudwatch/README.md](cloudwatch/README.md) |
 | Amazon CloudWatch Logs (`cloudwatch-logs`) | You can use Amazon CloudWatch Logs to monitor, store, and access your log files from EC2 instances, CloudTrail, and ... | [cloudwatch-logs/README.md](cloudwatch-logs/README.md) |
