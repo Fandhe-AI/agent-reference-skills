@@ -67,7 +67,7 @@ skills/aws-rds-aurora/
 | Aurora DSQL のクラスター・ストリーム・ポリシーの API を知りたい | api (dsql) | [references/api/dsql/README.md](references/api/dsql/README.md) |
 | Performance Insights のメトリクス・ディメンション・分析レポートの API を知りたい | api (pi) | [references/api/pi/README.md](references/api/pi/README.md) |
 | RDS Data API で SQL 実行・トランザクションを行う API を知りたい | api (rds-data) | [references/api/rds-data/README.md](references/api/rds-data/README.md) |
-| Amazon RDS (`rds`) の DB クラスター・タグ・IAM ロール関連 operation（`operations-2.md` までの 43 件）とデータ型・エラー型を知りたい | api (rds) | [references/api/rds/README.md](references/api/rds/README.md) |
+| Amazon RDS (`rds`) の DB クラスター・タグ・IAM ロール関連、DB インスタンス・リードレプリカ・スナップショット・DB プロキシ・パラメータ / オプション / サブネットグループ・イベント購読・グローバルクラスターの作成系と一部の削除系 operation（`operations-2.md` までの 43 件）とデータ型・エラー型を知りたい | api (rds) | [references/api/rds/README.md](references/api/rds/README.md) |
 
 ## 他スキルとの使い分け
 
