@@ -1,22 +1,22 @@
 ---
 name: aws-app-integration
 description: >
-  AWS (Amazon Web Services) の AppFlow API (appflow)・AppIntegrations (appintegrations)・B2B Data Interchange (b2bi)・CloudWatch Events (cloudwatch-events)・EventBridge (eventbridge、eventbridgev2 はデータ型のみ) の operation・データ型・エラー型。CreateFlow・StartFlow・DescribeFlow・CreateConnectorProfile・RegisterConnector・CreateDataIntegration・CreateEventIntegration・CreatePartnership・StartTransformerJob・PutEvents・PutRule。
+  AWS (Amazon Web Services) の AppFlow・AppIntegrations・B2B Data Interchange (b2bi)・CloudWatch Events (cloudwatch-events)・EventBridge・eventbridgev2・MailManager・MQ (mq)・pinpoint-email の operation・データ型・エラー型。CreateFlow・StartFlow・DescribeFlow・CreateConnectorProfile・RegisterConnector・CreateDataIntegration・CreateEventIntegration・CreatePartnership・StartTransformerJob・PutEvents・PutRule・CreateBroker・SendEmail。
 user-invocable: false
 ---
 
 # aws-app-integration
 
-AWS (Amazon Web Services) のアプリケーション統合系スキル。**現時点で収録しているのは `appflow`（Amazon AppFlow）・`appintegrations`（Amazon AppIntegrations Service）・`b2bi`（AWS B2B Data Interchange）・`cloudwatch-events`（Amazon CloudWatch Events）・`eventbridge`（Amazon EventBridge）・`eventbridgev2`（Amazon EventBridgeV2、データ型のみ）の API リファレンスのみ**。
+AWS (Amazon Web Services) のアプリケーション統合系スキル。**現時点で収録しているのは下記モデルの API リファレンスのみ**。
 
-- 収録済み:
-  - `appflow`: 全 operation（`operations-1.md`）とデータ型・エラー型（`shapes-1.md`・`shapes-2.md`）。各 operation に HTTP 要求行・CLI・boto3・IAM actions の行を載せる
-  - `appintegrations`: 全 operation（`operations-1.md`）とデータ型・エラー型（`shapes-1.md`）
-  - `b2bi`: 全 operation（`operations-1.md`・`operations-2.md`）とデータ型・エラー型（`shapes-1.md`）
-  - `cloudwatch-events`: 全 operation（`operations-1.md`）とデータ型・エラー型（`shapes-1.md`）。このモデル自身の CLI 名前空間・boto3 client・SAR の SDK client は無く、各 operation の CLI・boto3・IAM actions の行は "not listed for this model" に続けて、同じ API を提供する `eventbridge` モデル名での `aws events` コマンド・boto3 client `events` のメソッド・`events:` の IAM action を示す
-  - `eventbridge`: 全 operation（`operations-1.md`・`operations-2.md`）とデータ型・エラー型（`shapes-1.md`）
-  - `eventbridgev2`（データ型のみ）: データ型・エラー型（`shapes-1.md`）。operation は未収録
-- 未収録（今後追加）: このスキルの残りのモデル（`eventbridgev2` の operation・`sqs`・`sns`・`sfn`・`ses` 等）、IAM アクション（`references/iam-actions/`）、手書きガイド（範囲は未定）
+- 収録済み（各モデル共通: 全 operation を `operations-N.md`、データ型・エラー型を `shapes-N.md` に収録。各 operation に HTTP 要求行・CLI・boto3・IAM actions の行を載せる）:
+  - `appflow`（Amazon AppFlow）・`appintegrations`（Amazon AppIntegrations Service）・`b2bi`（AWS B2B Data Interchange）・`eventbridge`（Amazon EventBridge）
+  - `cloudwatch-events`（Amazon CloudWatch Events）: このモデル自身の CLI 名前空間・boto3 client・SAR の SDK client は無く、各 operation の CLI・boto3・IAM actions の行は "not listed for this model" に続けて、同じ API の `eventbridge` モデル名での `aws events`・boto3 client `events`・`events:` を示す
+  - `eventbridgev2`（Amazon EventBridgeV2）: CLI は `aws eventsv2`、boto3 client は `eventbridgev2`、IAM は `events:`
+  - `mailmanager`（Amazon SES Mail Manager）: CLI は `aws mailmanager`、boto3 client は `mailmanager`、IAM は主に `ses:`
+  - `mq`（Amazon MQ、モデル名 AmazonMQ API）: CLI は `aws mq`、boto3 client は `mq`、IAM は `mq:`
+  - `pinpoint-email`（Amazon Pinpoint Email Service）: CLI は `aws pinpoint-email`、boto3 client は `pinpoint-email`、IAM は `ses:`
+- 未収録（今後追加）: このスキルの残りのモデル（`sqs`・`sns`・`sfn`・`ses` 等）、IAM アクション（`references/iam-actions/`）、手書きガイド（範囲は未定）
 
 参照本文は英語（Smithy モデルからの生成物）。
 
@@ -29,35 +29,18 @@ skills/aws-app-integration/
   references/
     api/                          # 機械生成: api-models-aws の Smithy モデル
       README.md
-      appflow/
-        README.md                 # operation 一覧とデータ型
-        operations-1.md           # 全 operation
-        shapes-1.md               # データ型・エラー型（part 1/2）
-        shapes-2.md               # データ型・エラー型（part 2/2）
-      appintegrations/
-        README.md                 # operation 一覧とデータ型
-        operations-1.md           # 全 operation
-        shapes-1.md               # データ型・エラー型
-      b2bi/
-        README.md                 # operation 一覧とデータ型
-        operations-1.md           # operation（part 1/2）
-        operations-2.md           # operation（part 2/2）
-        shapes-1.md               # データ型・エラー型
-      cloudwatch-events/
-        README.md                 # operation 一覧とデータ型
-        operations-1.md           # 全 operation
-        shapes-1.md               # データ型・エラー型
-      eventbridge/
-        README.md                 # operation 一覧とデータ型
-        operations-1.md           # operation（part 1/2）
-        operations-2.md           # operation（part 2/2）
-        shapes-1.md               # データ型・エラー型
-      eventbridgev2/
-        README.md                 # データ型（operation は未収録）
-        shapes-1.md               # データ型・エラー型
+      appflow/  # README.md・operations-1.md・shapes-1.md・shapes-2.md
+      appintegrations/  # README.md・operations-1.md・shapes-1.md
+      b2bi/  # README.md・operations-1.md・operations-2.md・shapes-1.md
+      cloudwatch-events/  # README.md・operations-1.md・shapes-1.md
+      eventbridge/  # README.md・operations-1.md・operations-2.md・shapes-1.md
+      eventbridgev2/  # README.md・operations-1.md・shapes-1.md
+      mailmanager/  # README.md・operations-1.md・operations-2.md・shapes-1.md・shapes-2.md
+      mq/  # README.md・operations-1.md・shapes-1.md
+      pinpoint-email/  # README.md・operations-1.md・shapes-1.md
 ```
 
-`samples/` と `scripts/` は本スキルに無い。
+各モデルの `README.md` は operation 一覧とデータ型の索引、`operations-N.md` は operation、`shapes-N.md` はデータ型・エラー型。`samples/` と `scripts/` は本スキルに無い。
 
 ## 探索手順
 
@@ -69,10 +52,8 @@ skills/aws-app-integration/
 
 補足:
 
-- operation（`CreateFlow`・`StartFlow`・`DescribeFlow`・`CreateConnectorProfile`・`RegisterConnector` 等）は `references/api/appflow/operations-1.md` の `### \`Name\`` 見出しで引ける
+- operation は各モデルの `operations-N.md` の `### \`Name\`` 見出しで引ける。例: `appflow` の `CreateFlow`・`StartFlow`、`appintegrations` の `CreateDataIntegration`、`b2bi` の `StartTransformerJob`、`cloudwatch-events` / `eventbridge` の `PutRule`・`PutTargets`、`eventbridgev2` の `PutRawEvents`、`mailmanager` の `CreateIngressPoint`、`mq` の `CreateBroker`・`RebootBroker`、`pinpoint-email` の `SendEmail`・`CreateEmailIdentity`
 - データ型・エラー型は `shapes-N.md` の `### <型名>` 見出しで引ける
-- `appintegrations` の operation（`CreateDataIntegration`・`CreateEventIntegration` 等）は `references/api/appintegrations/operations-1.md`、`b2bi` の operation（`CreatePartnership`・`StartTransformerJob` 等）は `references/api/b2bi/operations-1.md`・`operations-2.md` の同じ見出し形式で引ける
-- `cloudwatch-events` の operation（`PutEvents`・`PutRule` 等）は `references/api/cloudwatch-events/operations-1.md` の同じ見出し形式で引ける。`eventbridge` の operation（`PutTargets`・`StartReplay` 等）は `references/api/eventbridge/operations-1.md`・`operations-2.md`、`eventbridgev2` はデータ型のみ（`references/api/eventbridgev2/shapes-1.md`）
 
 ## タスク → カテゴリ マッピング
 
@@ -80,11 +61,14 @@ skills/aws-app-integration/
 |--------|---------|------------|
 | 収録済みのモデルから目的のものを探したい | api | [references/api/README.md](references/api/README.md) |
 | AppFlow の flow・connector profile・connector の operation、要求・応答、エラー、CLI / boto3 名、IAM アクション名を知りたい | api (appflow) | [references/api/appflow/README.md](references/api/appflow/README.md) |
-| AppIntegrations の operation（データ統合・イベント統合・アプリケーション）、要求・応答、エラー、CLI / boto3 名、データ型を知りたい | api (appintegrations) | [references/api/appintegrations/README.md](references/api/appintegrations/README.md) |
-| B2B Data Interchange の operation（capability・partnership・profile・transformer、`StartTransformerJob`）、要求・応答、エラー、CLI / boto3 名、データ型を知りたい | api (b2bi) | [references/api/b2bi/README.md](references/api/b2bi/README.md) |
+| AppIntegrations の operation（データ統合・イベント統合・アプリケーション）、要求・応答、エラー、データ型を知りたい | api (appintegrations) | [references/api/appintegrations/README.md](references/api/appintegrations/README.md) |
+| B2B Data Interchange の operation（capability・partnership・profile・transformer、`StartTransformerJob`）、要求・応答、エラー、データ型を知りたい | api (b2bi) | [references/api/b2bi/README.md](references/api/b2bi/README.md) |
 | CloudWatch Events の event bus・rule・target・archive・replay・connection・API destination 等の operation、要求・応答、エラー、HTTP 要求行、データ型、`eventbridge` モデル名での `aws events` コマンド・boto3 client `events`・`events:` IAM action を知りたい | api (cloudwatch-events) | [references/api/cloudwatch-events/README.md](references/api/cloudwatch-events/README.md) |
 | EventBridge の event bus・rule・target・archive・replay・connection・API destination・global endpoint・partner event source 等の operation、要求・応答、エラー、CLI / boto3 名、IAM アクション名、データ型を知りたい | api (eventbridge) | [references/api/eventbridge/README.md](references/api/eventbridge/README.md) |
-| EventBridgeV2 のデータ型・エラー型を知りたい（データ型のみ） | api (eventbridgev2) | [references/api/eventbridgev2/README.md](references/api/eventbridgev2/README.md) |
+| EventBridgeV2 の event bus・event source・subscriber・resource policy の operation（`PutEvents`・`PutRawEvents`）、CLI（`aws eventsv2`）/ boto3 名、IAM アクション名、データ型を知りたい | api (eventbridgev2) | [references/api/eventbridgev2/README.md](references/api/eventbridgev2/README.md) |
+| Mail Manager の ingress point・rule set・traffic policy・relay・archive・address list・Add On の operation、要求・応答、エラー、`ses:` IAM アクション名、データ型を知りたい | api (mailmanager) | [references/api/mailmanager/README.md](references/api/mailmanager/README.md) |
+| Amazon MQ の broker・configuration・user の operation（`CreateBroker`・`RebootBroker`・`Promote`）、要求・応答、エラー、`mq:` IAM アクション名、データ型を知りたい | api (mq) | [references/api/mq/README.md](references/api/mq/README.md) |
+| Pinpoint Email の configuration set・dedicated IP pool・email identity・deliverability の operation（`SendEmail`・`CreateEmailIdentity`）、要求・応答、エラー、`ses:` IAM アクション名、データ型を知りたい | api (pinpoint-email) | [references/api/pinpoint-email/README.md](references/api/pinpoint-email/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -98,7 +82,7 @@ skills/aws-app-integration/
 
 出典（各ページの `source:` に pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/appflow/service/2020-08-23/appflow-2020-08-23.json`・`models/appintegrations/service/2020-07-29/appintegrations-2020-07-29.json`・`models/b2bi/service/2022-06-23/b2bi-2022-06-23.json`・`models/cloudwatch-events/service/2015-10-07/cloudwatch-events-2015-10-07.json`・`models/eventbridge/service/2015-10-07/eventbridge-2015-10-07.json`・`models/eventbridgev2/service/2025-05-15/eventbridgev2-2025-05-15.json`
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`: appflow 2020-08-23、appintegrations 2020-07-29、b2bi 2022-06-23、cloudwatch-events 2015-10-07、eventbridge 2015-10-07、eventbridgev2 2025-05-15、mailmanager 2023-10-17、mq 2017-11-27、pinpoint-email 2018-07-26
 - operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `service-2.json` から `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）に載るコマンドのみ
