@@ -1,17 +1,18 @@
 ---
 name: aws-ec2-compute
 description: >
-  AWS (Amazon Web Services) の Application Auto Scaling (application-auto-scaling) API。RegisterScalableTarget・PutScalingPolicy・PutScheduledAction・DescribeScalingActivities の入出力・エラー・データ型。AWS Auto Scaling Plans (auto-scaling-plans) はデータ型 ScalingPlan・ScalingInstruction のみ。EC2 系の残りモデルは今後追加。boto3・CLI 名対応。
+  AWS (Amazon Web Services) の Application Auto Scaling (application-auto-scaling) API。RegisterScalableTarget・PutScalingPolicy・PutScheduledAction・DescribeScalingActivities の入出力・エラー・データ型。Auto Scaling Plans (auto-scaling-plans) の CreateScalingPlan・UpdateScalingPlan・DescribeScalingPlans、ScalingPlan・ScalingInstruction。Auto Scaling (auto-scaling) のデータ型 AutoScalingGroup のみ。EC2 系の残りは今後追加。boto3・CLI 名対応。
 user-invocable: false
 ---
 
 # aws-ec2-compute
 
-AWS (Amazon Web Services) の EC2・コンピュート系スキル（部分版）。現時点では Auto Scaling 系 2 モデルだけを収録する。
+AWS (Amazon Web Services) の EC2・コンピュート系スキル（部分版）。現時点では Auto Scaling 系 3 モデルだけを収録する。
 
 - 収録済み: `application-auto-scaling` の 14 operation とデータ型（全部）
-- 収録済み（データ型のみ）: `auto-scaling-plans`。operation は未収録
-- 未収録のモデル: `auto-scaling`・`batch`・`dlm`・`ebs`・`ec2`・`ec2-instance-connect`・`elastic-beanstalk`・`elastic-load-balancing`・`elastic-load-balancing-v2`・`elb-proxy`・`evs`・`imagebuilder`・`lightsail`・`pcs`・`rbin`
+- 収録済み: `auto-scaling-plans` の 6 operation とデータ型（全部）
+- 収録済み（データ型のみ）: `auto-scaling`。operation は未収録（`shapes-1.md`・`shapes-2.md`）
+- 未収録のモデル: `batch`・`dlm`・`ebs`・`ec2`・`ec2-instance-connect`・`elastic-beanstalk`・`elastic-load-balancing`・`elastic-load-balancing-v2`・`elb-proxy`・`evs`・`imagebuilder`・`lightsail`・`pcs`・`rbin`
 - 未収録: IAM アクションのページ（`references/iam-actions/`）、手書きガイド（範囲は未定）
 
 参照本文は英語（Smithy モデル由来）。
@@ -29,8 +30,13 @@ skills/aws-ec2-compute/
         README.md
         operations-1.md
         shapes-1.md
+      auto-scaling/
+        README.md
+        shapes-1.md
+        shapes-2.md
       auto-scaling-plans/
         README.md
+        operations-1.md
         shapes-1.md
 ```
 
@@ -43,7 +49,7 @@ skills/aws-ec2-compute/
 3. 該当ページを Read する
 
 補足:
-- operation の入出力・エラーは `operations-1.md`、型は `shapes-1.md`
+- operation の入出力・エラーは `operations-1.md`、型は `shapes-*.md`
 - `IAM actions` / `boto3:` / `CLI:` の行は operation ごとに付く
 
 ## タスク → カテゴリ マッピング
@@ -52,23 +58,25 @@ skills/aws-ec2-compute/
 | --- | --- | --- |
 | 収録モデルの索引 | api | [api](references/api/README.md) |
 | RegisterScalableTarget・PutScalingPolicy・PutScheduledAction・DescribeScalingActivities・GetPredictiveScalingForecast の入出力・エラー、データ型 | api (application-auto-scaling) | [application-auto-scaling](references/api/application-auto-scaling/README.md) |
-| ScalingPlan・ScalingInstruction などのデータ型（operation は未収録） | api (auto-scaling-plans) | [auto-scaling-plans](references/api/auto-scaling-plans/README.md) |
+| CreateScalingPlan・UpdateScalingPlan・DescribeScalingPlans・GetScalingPlanResourceForecastData の入出力・エラー、ScalingPlan・ScalingInstruction などのデータ型 | api (auto-scaling-plans) | [auto-scaling-plans](references/api/auto-scaling-plans/README.md) |
+| AutoScalingGroup・LaunchTemplateSpecification・MixedInstancesPolicy・WarmPoolConfiguration などのデータ型（operation は未収録） | api (auto-scaling) | [auto-scaling](references/api/auto-scaling/README.md) |
 
 ## 他スキルとの使い分け
 
 - IAM / STS は `aws-iam`、サービス名から担当スキルを引くには `aws-services-index`
 - サーバーレス関数は `aws-lambda`、CloudFormation は `aws-cloudformation`
 - SDK の一般的な使い方は `aws-sdk-js`・`aws-sdk-python`・`aws-sdk-rust`
+- EKS は `aws-eks`
 - Google Cloud の Compute Engine は `gcp-compute`
 
 ## 出典・ライセンス・改変
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`application-auto-scaling` 2016-02-06・`auto-scaling-plans` 2018-01-06）
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`application-auto-scaling` 2016-02-06・`auto-scaling` 2011-01-01・`auto-scaling-plans` 2018-01-06）
 - operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）から `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `application-autoscaling` ページに載るもの
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `application-autoscaling`・`autoscaling-plans` ページに載るもの
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
