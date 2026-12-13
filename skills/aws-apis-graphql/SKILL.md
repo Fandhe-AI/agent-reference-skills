@@ -1,7 +1,7 @@
 ---
 name: aws-apis-graphql
 description: >
-  AWS (Amazon Web Services) の Amazon API Gateway (api-gateway) REST API の全 operation（CreateApiKey〜GetDocumentationVersions〜UpdateVpcLink）・データ型・エラー型。CreateRestApi・CreateDeployment・CreateStage・CreateAuthorizer・CreateUsagePlan、IAM actions 行（apigateway:POST 等）、boto3・CLI 名（apigateway）。apigatewaymanagementapi の PostToConnection・DeleteConnection。部分収録: apigatewayv2 はデータ型のみ、apiportal・appsync 未収録。
+  AWS (Amazon Web Services) の Amazon API Gateway (api-gateway) REST API の全 operation（CreateApiKey〜UpdateVpcLink）・データ型・エラー型。CreateRestApi・CreateDeployment・CreateStage・CreateAuthorizer・CreateUsagePlan、IAM actions 行（apigateway:POST 等）、boto3・CLI 名（apigateway）。apigatewaymanagementapi の PostToConnection・DeleteConnection。部分収録: apigatewayv2 はデータ型のみ、apiportal・appsync 未収録。
 user-invocable: false
 ---
 
