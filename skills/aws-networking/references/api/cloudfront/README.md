@@ -116,6 +116,57 @@
 | `ListDistributionsByKeyGroup` | Gets a list of distribution IDs for distributions that have a cache behavior that references the specified key group. | [operations-2.md](operations-2.md#listdistributionsbykeygroup) |
 | `ListDistributionsByOriginRequestPolicyId` | Gets a list of distribution IDs for distributions that have a cache behavior that's associated with the specified ... | [operations-2.md](operations-2.md#listdistributionsbyoriginrequestpolicyid) |
 | `ListDistributionsByOwnedResource` | Lists the CloudFront distributions that are associated with the specified resource that you own. | [operations-2.md](operations-2.md#listdistributionsbyownedresource) |
+| `ListDistributionsByRealtimeLogConfig` | Gets a list of distributions that have a cache behavior that's associated with the specified real-time log ... | [operations-3.md](operations-3.md#listdistributionsbyrealtimelogconfig) |
+| `ListDistributionsByResponseHeadersPolicyId` | Gets a list of distribution IDs for distributions that have a cache behavior that's associated with the specified ... | [operations-3.md](operations-3.md#listdistributionsbyresponseheaderspolicyid) |
+| `ListDistributionsByTrustStore` | Lists distributions by trust store. | [operations-3.md](operations-3.md#listdistributionsbytruststore) |
+| `ListDistributionsByVpcOriginId` | List CloudFront distributions by their VPC origin ID. | [operations-3.md](operations-3.md#listdistributionsbyvpcoriginid) |
+| `ListDistributionsByWebACLId` | List the distributions that are associated with a specified WAF web ACL. | [operations-3.md](operations-3.md#listdistributionsbywebaclid) |
+| `ListDomainConflicts` | Lists existing domain associations that conflict with the domain that you specify. | [operations-3.md](operations-3.md#listdomainconflicts) |
+| `ListFieldLevelEncryptionConfigs` | List all field-level encryption configurations that have been created in CloudFront for this account. | [operations-3.md](operations-3.md#listfieldlevelencryptionconfigs) |
+| `ListFieldLevelEncryptionProfiles` | Request a list of field-level encryption profiles that have been created in CloudFront for this account. | [operations-3.md](operations-3.md#listfieldlevelencryptionprofiles) |
+| `ListFunctions` | Gets a list of all CloudFront functions in your Amazon Web Services account. | [operations-3.md](operations-3.md#listfunctions) |
+| `ListInvalidations` | Lists invalidation batches. | [operations-3.md](operations-3.md#listinvalidations) |
+| `ListInvalidationsForDistributionTenant` | Lists the invalidations for a distribution tenant. | [operations-3.md](operations-3.md#listinvalidationsfordistributiontenant) |
+| `ListKeyGroups` | Gets a list of key groups. | [operations-3.md](operations-3.md#listkeygroups) |
+| `ListKeyValueStores` | Specifies the key value stores to list. | [operations-3.md](operations-3.md#listkeyvaluestores) |
+| `ListOriginAccessControls` | Gets the list of CloudFront origin access controls (OACs) in this Amazon Web Services account. | [operations-3.md](operations-3.md#listoriginaccesscontrols) |
+| `ListOriginRequestPolicies` | Gets a list of origin request policies. | [operations-3.md](operations-3.md#listoriginrequestpolicies) |
+| `ListPublicKeys` | List all public keys that have been added to CloudFront for this account. | [operations-3.md](operations-3.md#listpublickeys) |
+| `ListRealtimeLogConfigs` | Gets a list of real-time log configurations. | [operations-3.md](operations-3.md#listrealtimelogconfigs) |
+| `ListResponseHeadersPolicies` | Gets a list of response headers policies. | [operations-3.md](operations-3.md#listresponseheaderspolicies) |
+| `ListStreamingDistributions` | List streaming distributions. | [operations-3.md](operations-3.md#liststreamingdistributions) |
+| `ListTagsForResource` | List tags for a CloudFront resource. | [operations-3.md](operations-3.md#listtagsforresource) |
+| `ListTrustStores` | Lists trust stores. | [operations-3.md](operations-3.md#listtruststores) |
+| `ListVpcOrigins` | List the CloudFront VPC origins in your account. | [operations-3.md](operations-3.md#listvpcorigins) |
+| `PublishConnectionFunction` | Publishes a connection function. | [operations-3.md](operations-3.md#publishconnectionfunction) |
+| `PublishFunction` | Publishes a CloudFront function by copying the function code from the `DEVELOPMENT` stage to `LIVE`. | [operations-3.md](operations-3.md#publishfunction) |
+| `PutResourcePolicy` | Creates a resource control policy for a given CloudFront resource. | [operations-3.md](operations-3.md#putresourcepolicy) |
+| `TagResource` | Add tags to a CloudFront resource. | [operations-3.md](operations-3.md#tagresource) |
+| `TestConnectionFunction` | Tests a connection function. | [operations-3.md](operations-3.md#testconnectionfunction) |
+| `TestFunction` | Tests a CloudFront function. | [operations-3.md](operations-3.md#testfunction) |
+| `UntagResource` | Remove tags from a CloudFront resource. | [operations-3.md](operations-3.md#untagresource) |
+| `UpdateAnycastIpList` | Updates an Anycast static IP list. | [operations-3.md](operations-3.md#updateanycastiplist) |
+| `UpdateCachePolicy` | Updates a cache policy configuration. | [operations-3.md](operations-3.md#updatecachepolicy) |
+| `UpdateCloudFrontOriginAccessIdentity` | Update an origin access identity. | [operations-3.md](operations-3.md#updatecloudfrontoriginaccessidentity) |
+| `UpdateConnectionFunction` | Updates a connection function. | [operations-3.md](operations-3.md#updateconnectionfunction) |
+| `UpdateConnectionGroup` | Updates a connection group. | [operations-3.md](operations-3.md#updateconnectiongroup) |
+| `UpdateContinuousDeploymentPolicy` | Updates a continuous deployment policy. | [operations-3.md](operations-3.md#updatecontinuousdeploymentpolicy) |
+| `UpdateDistribution` | Updates the configuration for a CloudFront distribution. | [operations-3.md](operations-3.md#updatedistribution) |
+| `UpdateDistributionTenant` | Updates a distribution tenant. | [operations-3.md](operations-3.md#updatedistributiontenant) |
+| `UpdateDistributionWithStagingConfig` | Copies the staging distribution's configuration to its corresponding primary distribution. | [operations-3.md](operations-3.md#updatedistributionwithstagingconfig) |
+| `UpdateDomainAssociation` | Moves a domain from its current standard distribution or distribution tenant to another one. | [operations-3.md](operations-3.md#updatedomainassociation) |
+| `UpdateFieldLevelEncryptionConfig` | Update a field-level encryption configuration. | [operations-3.md](operations-3.md#updatefieldlevelencryptionconfig) |
+| `UpdateFieldLevelEncryptionProfile` | Update a field-level encryption profile. | [operations-3.md](operations-3.md#updatefieldlevelencryptionprofile) |
+| `UpdateFunction` | Updates a CloudFront function. | [operations-3.md](operations-3.md#updatefunction) |
+| `UpdateKeyGroup` | Updates a key group. | [operations-3.md](operations-3.md#updatekeygroup) |
+| `UpdateKeyValueStore` | Specifies the key value store to update. | [operations-3.md](operations-3.md#updatekeyvaluestore) |
+| `UpdateOriginAccessControl` | Updates a CloudFront origin access control. | [operations-3.md](operations-3.md#updateoriginaccesscontrol) |
+| `UpdateOriginRequestPolicy` | Updates an origin request policy configuration. | [operations-3.md](operations-3.md#updateoriginrequestpolicy) |
+| `UpdatePublicKey` | Update public key information. | [operations-3.md](operations-3.md#updatepublickey) |
+| `UpdateRealtimeLogConfig` | Updates a real-time log configuration. | [operations-3.md](operations-3.md#updaterealtimelogconfig) |
+| `UpdateResponseHeadersPolicy` | Updates a response headers policy. | [operations-3.md](operations-3.md#updateresponseheaderspolicy) |
+| `UpdateStreamingDistribution` | Update a streaming distribution. | [operations-3.md](operations-3.md#updatestreamingdistribution) |
+| `UpdateTrustStore` | Updates a trust store. | [operations-3.md](operations-3.md#updatetruststore) |
 | `UpdateVpcOrigin` | Update an Amazon CloudFront VPC origin in your account. | [operations-4.md](operations-4.md#updatevpcorigin) |
 | `VerifyDnsConfiguration` | Verify the DNS configuration for your domain names. | [operations-4.md](operations-4.md#verifydnsconfiguration) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `cloudfront`. | [shapes-1.md](shapes-1.md) |
