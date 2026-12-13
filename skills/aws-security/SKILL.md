@@ -1,18 +1,21 @@
 ---
 name: aws-security
 description: >
-  AWS (Amazon Web Services) の AWS Certificate Manager (acm) (RequestCertificate・DescribeCertificate・ExportCertificate・ImportCertificate・ACME endpoint・証明書 inventory) CertificateStatus、AWS Private CA (acm-pca: CreateCertificateAuthority・IssueCertificate・RevokeCertificate)、AWS CloudHSM (cloudhsm-v2: CreateCluster・InitializeCluster、cloudhsm Classic: CreateHapg) の API operation・データ型。他は今後追加。
+  AWS (Amazon Web Services) の ACM (RequestCertificate・DescribeCertificate・ExportCertificate・ImportCertificate・ACME endpoint・証明書 inventory・CertificateStatus)・Private CA (CreateCertificateAuthority・IssueCertificate・RevokeCertificate)・CloudHSM (cloudhsm-v2: CreateCluster・InitializeCluster、cloudhsm: CreateHapg)・continuum (CreateCodeScan)・detective (StartInvestigation)・directory-service-data の API・データ型。
 user-invocable: false
 ---
 
 # aws-security
 
-AWS (Amazon Web Services) のセキュリティ系スキル。**現時点で収録しているのは `acm`（AWS Certificate Manager）・`acm-pca`（AWS Certificate Manager Private Certificate Authority）・`cloudhsm-v2`（AWS CloudHSM）・`cloudhsm`（AWS CloudHSM Classic）の API のみ**。
+AWS (Amazon Web Services) のセキュリティ系スキル。**現時点で収録しているのは `acm`（AWS Certificate Manager）・`acm-pca`（AWS Certificate Manager Private Certificate Authority）・`cloudhsm-v2`（AWS CloudHSM）・`cloudhsm`（AWS CloudHSM Classic）・`continuum`（AWS Continuum）・`detective`（Amazon Detective）・`directory-service-data`（AWS Directory Service Data）の API のみ**。
 
 - 収録済み: `acm-pca` の全 operation（`operations-1.md`。各 operation に HTTP の要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある）と、データ型・エラー型（`shapes-1.md`）
 - 収録済み: `acm` の全 operation（`operations-1.md`・`operations-2.md`）とデータ型・エラー型（`shapes-1.md`・`shapes-2.md`）
 - 収録済み: `cloudhsm-v2` の全 operation（`operations-1.md`）とデータ型（`shapes-1.md`）
 - 収録済み: `cloudhsm`（Classic）の全 operation（`operations-1.md`）とデータ型（`shapes-1.md`）
+- 収録済み: `continuum` の全 operation（`operations-1.md`）とデータ型（`shapes-1.md`・`shapes-2.md`）
+- 収録済み: `detective` の全 operation（`operations-1.md`）とデータ型（`shapes-1.md`）
+- 収録済み: `directory-service-data` のデータ型のみ（`shapes-1.md`。operation は未収録）
 - 未収録: 他のセキュリティ系モデル、IAM アクション（`references/iam-actions/`）
 - 手書きガイド: 未収録（範囲は未定）
 
@@ -45,6 +48,18 @@ skills/aws-security/
         README.md
         operations-1.md
         shapes-1.md
+      continuum/
+        README.md
+        operations-1.md
+        shapes-1.md
+        shapes-2.md
+      detective/
+        README.md
+        operations-1.md
+        shapes-1.md
+      directory-service-data/
+        README.md
+        shapes-1.md
 ```
 
 `samples/` と `scripts/` は本スキルに無い。
@@ -62,6 +77,8 @@ skills/aws-security/
 - `acm-pca` の operation → `references/api/acm-pca/README.md` の表から `operations-1.md` の `### <operation 名>` へ。データ型・エラー型は `shapes-1.md` の `### <型名>` で引ける
 - `acm` の operation（証明書・ACME endpoint・inventory・member account・タグ）→ `references/api/acm/README.md` の表から `operations-1.md` / `operations-2.md` の `### <operation 名>` へ。データ型・エラー型は `shapes-1.md`・`shapes-2.md`
 - `cloudhsm-v2` / `cloudhsm` の operation → 各 README.md の表から `operations-1.md` の `### <operation 名>` へ。データ型は `shapes-1.md`。`cloudhsm` は Classic で、CLI 名はモデル上 AWS CLI v2 に載らない
+- `continuum` / `detective` の operation → 各 README.md の表から `operations-1.md` の `### <operation 名>` へ。データ型は `shapes-N.md`
+- `directory-service-data` → README.md から `shapes-1.md` へ。operation 名・CLI・boto3・IAM には触れない
 
 ## タスク → カテゴリ マッピング
 
@@ -72,6 +89,9 @@ skills/aws-security/
 | ACM の証明書の取得・インポート・エクスポート・削除・タグ・ACME endpoint・証明書 inventory・member account の operation、ステータス・種別・ドメイン検証などのデータ型、エラー型を知りたい | api (acm) | [references/api/acm/README.md](references/api/acm/README.md) |
 | CloudHSM のクラスター・HSM・バックアップ・リソースポリシー・タグの operation、データ型を知りたい | api (cloudhsm-v2) | [references/api/cloudhsm-v2/README.md](references/api/cloudhsm-v2/README.md) |
 | CloudHSM Classic の HAPG・HSM・Luna クライアント・タグの operation、データ型を知りたい | api (cloudhsm) | [references/api/cloudhsm/README.md](references/api/cloudhsm/README.md) |
+| environment・collector・integration・code scan・finding・issue・resource policy の operation、データ型を知りたい | api (continuum) | [references/api/continuum/README.md](references/api/continuum/README.md) |
+| behavior graph・member・invitation・investigation・datasource package・organization 管理者・タグの operation、データ型を知りたい | api (detective) | [references/api/detective/README.md](references/api/detective/README.md) |
+| user・group のデータ型を知りたい（operation は未収録） | api (directory-service-data) | [references/api/directory-service-data/README.md](references/api/directory-service-data/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -84,10 +104,10 @@ skills/aws-security/
 
 出典（各ページの `source:` に pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/acm-pca/service/2017-08-22/acm-pca-2017-08-22.json` 、`models/acm/service/2015-12-08/acm-2015-12-08.json`、`models/cloudhsm-v2/service/2017-04-28/cloudhsm-v2-2017-04-28.json`、`models/cloudhsm/service/2014-05-30/cloudhsm-2014-05-30.json`
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/acm-pca/service/2017-08-22/acm-pca-2017-08-22.json` 、`models/acm/service/2015-12-08/acm-2015-12-08.json`、`models/cloudhsm-v2/service/2017-04-28/cloudhsm-v2-2017-04-28.json`、`models/cloudhsm/service/2014-05-30/cloudhsm-2014-05-30.json`、`models/continuum/service/2022-07-26/continuum-2022-07-26.json`、`models/detective/service/2018-10-26/detective-2018-10-26.json`、`models/directory-service-data/service/2023-05-31/directory-service-data-2023-05-31.json`
 - operation ページの `IAM actions` 行: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）。`references/iam-actions/` はまだ無い
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）から `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `acm-pca`・`acm`・`cloudhsmv2` ページに載るコマンドのみ（`cloudhsm` Classic は載らない）
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `acm-pca`・`acm`・`cloudhsmv2`・`continuum`・`detective` ページに載るコマンドのみ（`cloudhsm` Classic は載らない）
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
