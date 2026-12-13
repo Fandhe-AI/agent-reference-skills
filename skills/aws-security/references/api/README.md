@@ -11,3 +11,4 @@
 | AWS Directory Service (`directory-service`) | Directory Service is a web service that makes it easy for you to setup and run directories in the Amazon Web Services ... | [directory-service/README.md](directory-service/README.md) |
 | AWS Directory Service Data (`directory-service-data`) | Amazon Web Services Directory Service Data is an extension of Directory Service. | [directory-service-data/README.md](directory-service-data/README.md) |
 | Firewall Management Service (`fms`) | This is the Firewall Manager API Reference. | [fms/README.md](fms/README.md) |
+| Amazon GuardDuty (`guardduty`) | Amazon GuardDuty is a continuous security monitoring service that analyzes and processes the following foundational ... | [guardduty/README.md](guardduty/README.md) |
