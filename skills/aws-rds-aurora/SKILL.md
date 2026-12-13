@@ -7,10 +7,10 @@ user-invocable: false
 
 # aws-rds-aurora
 
-AWS (Amazon Web Services) の Amazon RDS / Amazon Aurora 系スキル。**現時点の収録は `dsql`・`pi`・`rds-data` の API operation とデータ型、`rds` の operation の一部（139 件）とデータ型**。
+AWS (Amazon Web Services) の Amazon RDS / Amazon Aurora 系スキル。**現時点の収録は `dsql`・`pi`・`rds-data` の API operation とデータ型、`rds` の operation の一部（140 件）とデータ型**。
 
 - 収録済み: `dsql`（Amazon Aurora DSQL、16 operation）・`pi`（Performance Insights、14 operation）・`rds-data`（RDS Data API、6 operation）の全 operation とデータ型（各 `operations-1.md`・`shapes-1.md`）。各 operation に HTTP 要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある
-- 収録済み（一部）: `rds`（Amazon Relational Database Service）の operation `operations-1.md`（`AddRoleToDBCluster`〜`CreateDBClusterEndpoint` の 19 件）・`operations-2.md`（`CreateDBClusterParameterGroup`〜`DeleteDBInstance` の 24 件）・`operations-3.md`（`DeleteDBInstanceAutomatedBackup`〜`DescribeDBClusterSnapshotAttributes` の 24 件）・`operations-4.md`（`DescribeDBClusterSnapshots`〜`DescribeEventSubscriptions` の 24 件）・`operations-5.md`（`DescribeEvents`〜`ModifyDBCapacityReservation` の 25 件）・`operations-6.md`（`ModifyDBCluster`〜`RebootDBCluster` の 23 件）とデータ型 `shapes-1.md`〜`shapes-3.md`。各 operation に HTTP 要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある
+- 収録済み（一部）: `rds`（Amazon Relational Database Service）の operation `operations-1.md`（`AddRoleToDBCluster`〜`CreateDBClusterEndpoint` の 19 件）・`operations-2.md`（`CreateDBClusterParameterGroup`〜`DeleteDBInstance` の 24 件）・`operations-3.md`（`DeleteDBInstanceAutomatedBackup`〜`DescribeDBClusterSnapshotAttributes` の 24 件）・`operations-4.md`（`DescribeDBClusterSnapshots`〜`DescribeEventSubscriptions` の 24 件）・`operations-5.md`（`DescribeEvents`〜`ModifyDBCapacityReservation` の 25 件）・`operations-6.md`（`ModifyDBCluster`〜`RebootDBInstance` の 24 件）とデータ型 `shapes-1.md`〜`shapes-3.md`。各 operation に HTTP 要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある
 - 未収録（今後追加。範囲は未定）: `rds` の残りの operation（`operations-7.md` 以降）、手書きガイド
 
 参照本文は英語（Smithy モデルからの生成物）。
@@ -37,13 +37,13 @@ skills/aws-rds-aurora/
         operations-1.md
         shapes-1.md
       rds/
-        README.md                 # operation の一部（139 件）とデータ型
+        README.md                 # operation の一部（140 件）とデータ型
         operations-1.md           # operation（19 件）
         operations-2.md           # operation（24 件）
         operations-3.md           # operation（24 件）
         operations-4.md           # operation（24 件）
         operations-5.md           # operation（25 件）
-        operations-6.md           # operation（23 件）
+        operations-6.md           # operation（24 件）
         shapes-1.md               # データ型（3 分割）
         shapes-2.md
         shapes-3.md
@@ -71,7 +71,7 @@ skills/aws-rds-aurora/
 | Aurora DSQL のクラスター・ストリーム・ポリシーの API を知りたい | api (dsql) | [references/api/dsql/README.md](references/api/dsql/README.md) |
 | Performance Insights のメトリクス・ディメンション・分析レポートの API を知りたい | api (pi) | [references/api/pi/README.md](references/api/pi/README.md) |
 | RDS Data API で SQL 実行・トランザクションを行う API を知りたい | api (rds-data) | [references/api/rds-data/README.md](references/api/rds-data/README.md) |
-| Amazon RDS (`rds`) の DB クラスター・タグ・IAM ロール関連、DB インスタンス・リードレプリカ・スナップショット・DB プロキシ・パラメータ / オプション / サブネットグループ・イベント購読・グローバルクラスターの作成系、残りの削除系（DB インスタンスの自動バックアップ・パラメータグループ・DB プロキシ・シャードグループ・スナップショット・サブネットグループ・イベント購読・グローバルクラスター・統合・オプショングループ・テナント DB）、`DeregisterDBProxyTargets`、Describe 系（アカウント属性・blue/green・証明書・キャパシティ予約・クラスター・インスタンス・スナップショット・エンジンバージョン・ログファイル・パラメータ・プロキシ・推奨事項・セキュリティグループ・サブネットグループ・イベントカテゴリ・イベント購読・イベント・エクスポートタスク・グローバルクラスター・統合・オプショングループ / オプション・orderable なインスタンスオプション・保留中のメンテナンス・リザーブド DB インスタンスとオファリング・Serverless v2 プラットフォームバージョン・ソースリージョン・テナント DB・有効なインスタンス変更）、HTTP エンドポイントの有効化 / 無効化、ログファイルの部分ダウンロード、フェイルオーバー（DB クラスター / グローバルクラスター）、タグ一覧、Modify 系（アクティビティストリーム・証明書・Serverless v1 のキャパシティ・CEV・キャパシティ予約・DB クラスター / エンドポイント / パラメータグループ / スナップショット属性・DB インスタンス・パラメータグループ・DB プロキシ / エンドポイント / ターゲットグループ・推奨事項・シャードグループ・スナップショット / 属性・サブネットグループ・イベント購読・グローバルクラスター・統合・オプショングループ・テナント DB）、リードレプリカ / リードレプリカ DB クラスターの昇格、リザーブド DB インスタンスの購入、DB クラスターの再起動の operation（`operations-6.md` までの 139 件）とデータ型・エラー型を知りたい | api (rds) | [references/api/rds/README.md](references/api/rds/README.md) |
+| Amazon RDS (`rds`) の DB クラスター・タグ・IAM ロール関連、DB インスタンス・リードレプリカ・スナップショット・DB プロキシ・パラメータ / オプション / サブネットグループ・イベント購読・グローバルクラスターの作成系、残りの削除系（DB インスタンスの自動バックアップ・パラメータグループ・DB プロキシ・シャードグループ・スナップショット・サブネットグループ・イベント購読・グローバルクラスター・統合・オプショングループ・テナント DB）、`DeregisterDBProxyTargets`、Describe 系（アカウント属性・blue/green・証明書・キャパシティ予約・クラスター・インスタンス・スナップショット・エンジンバージョン・ログファイル・パラメータ・プロキシ・推奨事項・セキュリティグループ・サブネットグループ・イベントカテゴリ・イベント購読・イベント・エクスポートタスク・グローバルクラスター・統合・オプショングループ / オプション・orderable なインスタンスオプション・保留中のメンテナンス・リザーブド DB インスタンスとオファリング・Serverless v2 プラットフォームバージョン・ソースリージョン・テナント DB・有効なインスタンス変更）、HTTP エンドポイントの有効化 / 無効化、ログファイルの部分ダウンロード、フェイルオーバー（DB クラスター / グローバルクラスター）、タグ一覧、Modify 系（アクティビティストリーム・証明書・Serverless v1 のキャパシティ・CEV・キャパシティ予約・DB クラスター / エンドポイント / パラメータグループ / スナップショット属性・DB インスタンス・パラメータグループ・DB プロキシ / エンドポイント / ターゲットグループ・推奨事項・シャードグループ・スナップショット / 属性・サブネットグループ・イベント購読・グローバルクラスター・統合・オプショングループ・テナント DB）、リードレプリカ / リードレプリカ DB クラスターの昇格、リザーブド DB インスタンスの購入、DB クラスター・DB インスタンスの再起動の operation（`operations-6.md` までの 140 件）とデータ型・エラー型を知りたい | api (rds) | [references/api/rds/README.md](references/api/rds/README.md) |
 
 ## 他スキルとの使い分け
 
