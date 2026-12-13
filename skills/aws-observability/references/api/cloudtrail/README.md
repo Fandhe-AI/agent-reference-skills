@@ -54,4 +54,12 @@
 | `StartEventDataStoreIngestion` | Starts the ingestion of live events on an event data store specified as either an ARN or the ID portion of the ARN. | [operations-1.md](operations-1.md#starteventdatastoreingestion) |
 | `StartImport` | Starts an import of logged trail events from a source S3 bucket to a destination event data store. | [operations-1.md](operations-1.md#startimport) |
 | `StartLogging` | Starts the recording of Amazon Web Services API calls and log file delivery for a trail. | [operations-1.md](operations-1.md#startlogging) |
+| `StartQuery` | Starts a CloudTrail Lake query. | [operations-2.md](operations-2.md#startquery) |
+| `StopEventDataStoreIngestion` | Stops the ingestion of live events on an event data store specified as either an ARN or the ID portion of the ARN. | [operations-2.md](operations-2.md#stopeventdatastoreingestion) |
+| `StopImport` | Stops a specified import. | [operations-2.md](operations-2.md#stopimport) |
+| `StopLogging` | Suspends the recording of Amazon Web Services API calls and log file delivery for the specified trail. | [operations-2.md](operations-2.md#stoplogging) |
+| `UpdateChannel` | Updates a channel specified by a required channel ARN or UUID. | [operations-2.md](operations-2.md#updatechannel) |
+| `UpdateDashboard` | Updates the specified dashboard. | [operations-2.md](operations-2.md#updatedashboard) |
+| `UpdateEventDataStore` | Updates an event data store. | [operations-2.md](operations-2.md#updateeventdatastore) |
+| `UpdateTrail` | Updates trail settings that control what events you are logging, and how to handle log files. | [operations-2.md](operations-2.md#updatetrail) |
 | Data types | Structures, unions, enums and errors referenced by the operations of `cloudtrail`. | [shapes-1.md](shapes-1.md) |
