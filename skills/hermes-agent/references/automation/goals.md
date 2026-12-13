@@ -8,7 +8,7 @@
 /goal Fix every failing test in tests/hermes_cli/ and make sure scripts/run_tests.sh passes for that directory
 ```
 
-Flow: `Goal set (20-turn budget)` -> turn runs -> judge returns `done` / `continue` / `blocked` (plus `wait`) -> `Continuing toward goal (1/20)` ... -> `Goal achieved` or `Goal paused - N/20 turns used`.
+Flow: `Goal set (20-turn budget)` -> turn runs -> judge returns `done` / `continue` / `needs_user` / `blocked` (plus `wait`) -> `Continuing toward goal (1/20)` ... -> `Goal achieved` or `Goal paused - N/20 turns used`.
 
 ## Options / Props
 
@@ -59,8 +59,9 @@ auxiliary:
 
 ## Notes
 
-- Source: https://hermesagent.com/docs/user-guide/features/goals (pinned to v1.0.2, retrieved 2026-12-12)
-- Judge sees the goal text, the agent's last final response (last ~4 KB) and live background processes; replies with one-line JSON `{"verdict": "done" | "blocked" | "continue" | "wait", "reason": "..."}` (wait verdicts add `wait_on_session` / `wait_on_pid` / `wait_for_seconds`; legacy `{"done": <bool>, "reason": "..."}` still accepted). `blocked` pauses the goal with the reason. Judge errors are treated as `continue` (fail-open); the turn budget (`goals.max_turns`, default 20) is the backstop.
+- Source: https://hermesagent.com/docs/user-guide/features/goals (pinned to v1.0.3, retrieved 2026-12-13)
+- Judge sees the goal text, the agent's last final response (last ~4 KB) and live background processes; replies with one-line JSON `{"verdict": "done" | "blocked" | "needs_user" | "continue" | "wait", "reason": "..."}` (wait verdicts add `wait_on_session` / `wait_on_pid` / `wait_for_seconds`; legacy `{"done": <bool>, "reason": "..."}` still accepted). `blocked` (unachievable as stated) pauses the goal with `🚫 Goal judged unachievable — paused` until `/goal resume` or a replacement `/goal <text>`; replying never restarts it. Judge errors are treated as `continue` (fail-open); the turn budget (`goals.max_turns`, default 20) is the backstop.
+- v1.0.3: new `needs_user` verdict: the agent waits on something only you can do or answer (sign in, paste a key, pick an option). The goal pauses with `⏸ Goal waiting on you`. Each reply you send afterwards gets one judge call asking whether the blocker is cleared. In the classic CLI the goal also checks on its own about 2, 5 and 10 minutes later (one short goal turn each, counted against the turn budget, where the agent tests the blocker with its tools and takes no other action); a check that finds it cleared resumes the goal, and after three automatic checks that do not, it holds until `/goal resume`. In the TUI, Desktop and messaging platforms, which have no timed checks, each reply's check counts toward the three. `/goal pause` (or Ctrl+C) also holds until `/goal resume`. All-gates-pass judging now decides done/blocked/needs_user/continue/wait.
 - Wait barriers: pid/session waits capped at 30 minutes; persisted with the goal; cleared by pause / resume / clear.
 - Quality gates run before the judge; a failing gate skips the judge and its exit code plus output tail (~3 KB) become the continuation prompt. Defaults: 3 retries and 5-minute timeout per gate; exhausted gate auto-pauses the goal. On messaging platforms `/goal gate add` requires an explicitly configured gateway admin.
 - v1.0.0 renamed `/subgoal` to `/goal add` (`/subgoal` with no args is now `/goal subgoals`, `/subgoal remove <N>` is `/goal remove <N>` and `/subgoal clear` is `/goal remove all`); the official page no longer mentions a `/subgoal` command. On a messaging platform, a `/goal` sent as the caption of a photo or file keeps that attachment on the kickoff turn.

@@ -841,7 +841,7 @@ Produces a copy-pasteable setup summary (version, OS, model, API key status, fea
 hermes debug share [options]
 ```
 
-Uploads a debug summary to a public paste service (paste.rs, then dpaste.com), or with `--nous` sends the full redacted logs to private Nous storage. The public paste is an allowlisted summary (versions, install kind, connected platforms, which config keys are set, error counts), never log lines or message text.
+Uploads a debug summary to a public paste service (paste.rs, then dpaste.com), or with `--nous` sends the full redacted logs to private Nous storage. The public paste is an allowlisted summary (versions, install kind, connected platforms, which config keys are set, error counts), never log lines or message text. The **Debug share** button on the Desktop and dashboard System pages sends the full bundle (always redacted) for the profile you are viewing.
 
 | Flag | Description |
 |------|-------------|
@@ -1215,7 +1215,8 @@ Source checkouts of the official repo default to `stable`; forks and mirrors def
 
 ## Notes
 
-- Source: https://hermesagent.com/docs/reference/cli-commands (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/reference/cli-commands (pinned to v1.0.3, retrieved 2026-12-13)
+- v1.0.3: the Desktop and dashboard System pages have a **Debug share** button that sends the private `--nous` bundle (always redacted); the v1.0.2 page described a dashboard "Share debug report" button that uploaded the public summary, and the gateway `/debug upload` command alone now uploads that summary.
 
 ### Migration (v0.23 -> v1.0)
 

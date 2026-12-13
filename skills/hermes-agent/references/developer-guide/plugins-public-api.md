@@ -44,6 +44,7 @@ Single-name entries (module: names):
 | `tools.skills_sync` / `tools.skill_usage` | `dir_hash` / `read_skill_name` |
 | `gateway.session_context` | `get_session_env` |
 | `agent.redact` | `redact_sensitive_text` |
+| `hermes_cli.plugin_rpc` | `PluginClientRequestError` |
 | `hermes_cli.plugin_session` | `session_client`, `turn_client`, `turn_origin`, `session_viewers`, `active_clients`, `webhook_delivery_platforms`, `session_source`, `in_delegated_child`, `fork_origin` |
 | `agent.browser_page_backend` | `BrowserPageBackend` |
 | `agent.credential_pool_plugin` | `external_process_pool_key` |
@@ -89,7 +90,7 @@ Single-name entries (module: names):
 - `hermes_state` is no longer a whole-module entry: it is deprecated (removed in v0.27.0) and only the names listed in the table above remain allowed; use the `persistence` storage interface modules (whole-module entries above) instead. `hermes_state_registry` (`acquire`, `release`, `release_or_close`) and `hermes_time` (`deadline_clock`) are single-name entries.
 - Standard library, third-party packages, the plugin's own modules and imports under `if TYPE_CHECKING:` are never flagged.
 - Adapted from the official docs: the Signature / Usage import is borrowed from the Delegation Provider Plugins page (the public API page has no code block).
-- Source: https://hermesagent.com/docs/developer-guide/plugins/public-api (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/developer-guide/plugins/public-api (pinned to v1.0.3, retrieved 2026-12-13)
 
 ## Related
 

@@ -33,7 +33,7 @@ Skills by category.
 | media | `gif-search` (Tenor via curl + jq), `songsee` (audio spectrograms) |
 | mlops | `accelerate`, `axolotl`, `chroma`, `dspy`, `evaluating-llms-harness`, `faiss`, `flash-attention`, `lambda-labs`, `llama-cpp`, `modal`, `nemo-curator`, `obliteratus`, `peft`, `pytorch-fsdp`, `pytorch-lightning`, `saelens`, `segment-anything-model`, `serving-llms-vllm`, `simpo`, `slime`, `tensorrt-llm`, `torchtitan`, `unsloth` |
 | payments | `stripe-link-cli`, `stripe-projects` |
-| productivity | `box`, `canvas`, `decision-questionnaire`, `here-now`, `live-dashboard`, `memento-flashcards`, `property-listings`, `shop`, `siyuan`, `telephony` |
+| productivity | `box`, `canvas`, `decision-questionnaire`, `google-workspace` (gws CLI or Python), `here-now`, `live-dashboard`, `memento-flashcards`, `property-listings`, `shop`, `siyuan`, `telephony` |
 | research | `bioinformatics`, `blogwatcher`, `darwinian-evolver`, `domain-intel`, `drug-discovery`, `gitnexus-explorer`, `llm-wiki`, `osint-investigation`, `parallel-cli`, `qmd`, `research-paper-writing`, `rss-feeds`, `scrapling` |
 | security | `1password`, `godmode`, `oss-forensics`, `sherlock`, `unbroker`, `web-pentest` |
 | smart-home | `openhue` |
@@ -45,7 +45,8 @@ Skills by category.
 
 - Install path is `official/<category>/<skill>`. The source catalog does not state the install path of skills whose doc page slug differs from the skill name (for example `axolotl` links to `mlops-training-axolotl`); this is unconfirmed.
 - To contribute a skill: create `optional-skills/<category>/<skill-name>/`, add a `SKILL.md` with standard frontmatter (name, description, version, author), put supporting files in `references/`, `templates/`, or `scripts/`, and open a pull request.
-- Source: https://hermesagent.com/docs/reference/optional-skills-catalog (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/reference/optional-skills-catalog (pinned to v1.0.3, retrieved 2026-12-13)
+- v1.0.3: `google-workspace` moved here from the bundled catalog (path `optional-skills/productivity/google-workspace`; install with `hermes skills install official/productivity/google-workspace`). When signed in to Nous Portal, the hosted Gmail, Google Calendar, Drive, Docs, Sheets, Slides and Tasks connectors need no Google Cloud project or OAuth client; use this skill for your own OAuth client, Contacts, or the `gws` CLI.
 
 ### Migration (v0.22 -> v0.23)
 

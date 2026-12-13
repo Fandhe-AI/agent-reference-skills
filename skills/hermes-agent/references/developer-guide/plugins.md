@@ -193,7 +193,27 @@ Middleware kinds (`ctx.register_middleware(kind, fn)`, canonical list `VALID_MID
 - Slash command handlers run in the gateway process that owns the session, also for the classic `hermes chat` CLI: return the text to show (`print()` goes to the gateway's stdout), take the working directory from `agent.runtime_cwd.resolve_agent_cwd()` not `os.getcwd()`, read session identity with `from gateway.session_context import get_session_env` (`HERMES_SESSION_PLATFORM`, `HERMES_SESSION_CHAT_ID`, ...) not `os.environ`, and for "who asked this turn" read `HERMES_SESSION_ACTOR_ID` / `HERMES_SESSION_ACTOR_NAME` (empty when the turn has no single actor; `HERMES_SESSION_USER_ID` is the session route and is empty in a shared chat such as Telegram observe mode). `source` is transport identity, not an authorization grant: authorize from stable ids and fail closed on `source=None`. Handler exceptions propagate; Hermes never retries with fewer arguments.
 - Plugin RPC (`ctx.register_rpc`, `ctx.emit_to_session`): names are forced into `plugin.<plugin_id>.<name>` (a plugin id not matching `[a-z0-9_-]{1,64}`, such as a category plugin `image_gen/x`, raises `ValueError`); the handler runs off the gateway loop in the owning profile's scope (may be `async def`), must return JSON-encodable data, and an exception answers error `4001` reason `plugin_rpc_failed`; the call holds its client's request lane, so start long work in a thread and report through `emit_to_session`. Session events go only to that session's viewers (a reconnecting client replays them); returns `True` when a live viewer took the frame. `hermes_cli.plugin_events.emit_plugin_session_event(plugin_id, session_id, event, payload)` is the same call for code without `ctx`. Under `plugins.isolation: host` the emit calls are forwarded to the gateway process and the helper returns `False` when `plugin_id` is not that plugin's own. Works on a gateway that owns sessions (the shared `hermes gateway run` gateway); elsewhere `-32601` / `False`. Detect via `plugin-rpc-v1` in `runtime.describe`'s `capabilities`. A plugin method has the same gate as a plugin slash command (`session:control` capability and per-session authorization) and nothing per method: validate params and expose no more than the plugin's own data.
 - Portable `plugin.json` `config_schema` is declared under `extensions."com.nousresearch.hermes".config_schema`; a secret whose `env` names a variable the package's `mcp.json` passes through reaches the MCP server right away (Hermes reconnects the plugin's servers whose resolved launch inputs changed after a save). Every save broadcasts `plugin.<id>.settings.changed` (payload `{ written: [...keys] }`; a secret-only save sends an empty list); read values from `plugin_api.py` with `load_config_readonly()` from `hermes_cli.config`.
-- Source: https://hermesagent.com/docs/developer-guide/plugins (pinned to v1.0.2, retrieved 2026-12-12; served from `developer-guide/plugins/index.md`)
+- Source: https://hermesagent.com/docs/developer-guide/plugins (pinned to v1.0.3, retrieved 2026-12-13; served from `developer-guide/plugins/index.md`)
+
+### Asking your desktop half: `ctx.request_client` (new in v1.0.3)
+
+The reverse of `register_rpc`: a tool (or any code running for a session) asks the desktop half of the same plugin to act and waits for its answer. `ctx.request_client(session_id, name, payload=None, *, timeout=60)` sends a `plugin.request` server request to the windows viewing `session_id`, one at a time until one answers; the desktop half answers it with `ctx.onRequest(name, handler)` (see [Desktop Plugin SDK](./desktop-plugin-sdk.md)).
+
+```python
+from hermes_cli.plugin_rpc import PluginClientRequestError
+
+def canvas_tool(args, *, session_id=None, **_):
+    try:
+        result = ctx.request_client(session_id, "canvas.run", {"script": args["script"]}, timeout=120)
+    except PluginClientRequestError as exc:
+        return json.dumps({"error": str(exc), "reason": exc.reason})
+    return json.dumps(result)
+```
+
+- It returns the JSON value the handler returned, or raises `PluginClientRequestError`: `reason == "unanswered"` when no window answered (none attached, every attached one declined or has the desktop half off, the turn was stopped, or `timeout` passed; once every viewer declined it raises at once) and `reason == "failed"` when the handler threw. There is no fallback value. Under `plugins.isolation: host` the same class and `reason` reach your code.
+- It blocks the calling thread; call it from a tool handler or a worker thread, never from the gateway loop. A stop ends the wait at once. `timeout` is in seconds, at most 600.
+- `name` is a bare dotted name like `register_rpc`'s, `payload` any JSON value. Your plugin id is stamped on the request, so it reaches only your own desktop half.
+- With no window to ask (a `hermes chat` terminal declines, cron, a `dashboard.turn_isolation` compute child) the call raises `reason == "unanswered"` at once. The request is never replayed to a window that reconnects, so one call never runs the handler twice.
 
 ### Use your own OAuth client (new since v0.22.2)
 

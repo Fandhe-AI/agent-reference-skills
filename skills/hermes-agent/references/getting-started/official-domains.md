@@ -40,7 +40,7 @@ Outside `nousresearch.com` (and `hermesagent.com`):
 | Source | Official identifier |
 |---|---|
 | GitHub | `NousResearch` organization and its `hermes-agent` repository (source, releases, Nix flake); `raw.githubusercontent.com/NousResearch/hermes-agent/...` is the same repository |
-| Docker Hub | `nousresearch/hermes-agent` (only the `nousresearch` namespace is official) |
+| Docker Hub | `nousresearch/hermes-agent` (only the `nousresearch` namespace is official; tags containing `-pr<N>-` are pull-request previews, not releases) |
 | X (Twitter) | `@NousResearch` |
 | Discord | `discord.gg/NousResearch` |
 
@@ -52,7 +52,7 @@ Outside `nousresearch.com` (and `hermesagent.com`):
 - If a suspicious message arrives: do not click shortened or off-domain links, do not enter credentials or connect wallets, report the account to the platform, and check the host name against the rule above. Impersonation is external abuse handled by platform reports, not code changes.
 - Hermes Agent is MIT-licensed and free to self-host; nobody legitimate asks payment for the open-source agent itself.
 - Adapted from the official docs: the official `install.sh` / `install.ps1` one-liners run the downloaded script directly; the snippets above split them into download, inspect, run.
-- Source: https://hermesagent.com/docs/getting-started/official-domains (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/getting-started/official-domains (pinned to v1.0.3, retrieved 2026-12-13)
 
 ## Related
 
