@@ -1,7 +1,7 @@
 ---
 name: aws-apis-graphql
 description: >
-  AWS (Amazon Web Services) の Amazon API Gateway (api-gateway) REST API の全 operation（CreateApiKey〜UpdateVpcLink）・データ型・エラー型。CreateRestApi・CreateDeployment・CreateStage・CreateAuthorizer・CreateUsagePlan、IAM actions 行（apigateway:POST 等）、boto3・CLI 名（apigateway）。apigatewaymanagementapi の PostToConnection・DeleteConnection。部分収録: apigatewayv2 はデータ型のみ、apiportal・appsync 未収録。
+  AWS (Amazon Web Services) の Amazon API Gateway (api-gateway) REST API の全 operation（CreateApiKey〜UpdateVpcLink）・データ型・エラー型。CreateRestApi・CreateDeployment・CreateStage・CreateAuthorizer・CreateUsagePlan、IAM actions 行（apigateway:POST 等）、boto3・CLI 名（apigateway）。apigatewaymanagementapi の PostToConnection・DeleteConnection。apigatewayv2 の CreateApi・CreateRoute・CreateIntegration。部分収録: apiportal・appsync 未収録。
 user-invocable: false
 ---
 
@@ -11,7 +11,7 @@ AWS (Amazon Web Services) の API 公開・GraphQL 系スキル（API Gateway・
 
 - 収録済み: `api-gateway`（Amazon API Gateway、REST API）。operation は `operations-1.md`〜`operations-3.md`、データ型・エラー型は `shapes-1.md`
 - 収録済み: `apigatewaymanagementapi`（`operations-1.md`・`shapes-1.md`）
-- 一部: `apigatewayv2` はデータ型のみ（`shapes-1.md`）。operation は未収録
+- 収録済み: `apigatewayv2`（Amazon API Gateway V2）。operation は `operations-1.md`〜`operations-3.md`、データ型・エラー型は `shapes-1.md`
 - 未収録: `apiportal`・`appsync`
 - 未収録: IAM アクションのページ（`references/iam-actions/`）
 - 未収録: 手書きガイド
@@ -39,6 +39,9 @@ skills/aws-apis-graphql/
         shapes-1.md
       apigatewayv2/
         README.md
+        operations-1.md
+        operations-2.md
+        operations-3.md
         shapes-1.md
 ```
 
@@ -52,7 +55,7 @@ skills/aws-apis-graphql/
 
 補足:
 - operation は `operations-N.md` の `### <Operation>` 見出し（例: `CreateRestApi`、`UpdateVpcLink`）、型は `shapes-1.md` の見出し（例: `Authorizer`）で引ける。位置は各 README の表が示す
-- `api-gateway` の operation の `IAM actions` 行は Service Authorization Reference 由来
+- `api-gateway` と `apigatewayv2` の operation の `IAM actions` 行は Service Authorization Reference 由来
 - 範囲外の operation・モデルは未収録のため、このスキルでは引けない
 
 ## タスク → カテゴリ マッピング
@@ -62,7 +65,7 @@ skills/aws-apis-graphql/
 | 収録モデルの索引 | api | [api](references/api/README.md) |
 | API Gateway の operation（CreateRestApi・CreateDeployment・CreateStage・CreateAuthorizer・CreateUsagePlan・GetExport・UpdateVpcLink 等）の入出力・エラー、データ型 | api (api-gateway) | [api-gateway](references/api/api-gateway/README.md) |
 | WebSocket 接続の管理（PostToConnection・GetConnection・DeleteConnection）の入出力・エラー | api (apigatewaymanagementapi) | [apigatewaymanagementapi](references/api/apigatewaymanagementapi/README.md) |
-| API Gateway V2 のデータ型（operation は未収録） | api (apigatewayv2) | [apigatewayv2](references/api/apigatewayv2/README.md) |
+| API Gateway V2 の operation（CreateApi・CreateRoute・CreateIntegration・CreateStage・UpdateVpcLink 等）の入出力・エラー、データ型 | api (apigatewayv2) | [apigatewayv2](references/api/apigatewayv2/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -77,8 +80,8 @@ skills/aws-apis-graphql/
 
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/api-gateway/service/2015-07-09/api-gateway-2015-07-09.json`、`models/apigatewaymanagementapi/service/2018-11-29/apigatewaymanagementapi-2018-11-29.json`、`models/apigatewayv2/service/2018-11-29/apigatewayv2-2018-11-29.json`
 - operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_apigateway.html`・`list_apigatewayv2.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
-- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `apigateway/2015-07-09/service-2.json` と `apigatewaymanagementapi/2018-11-29/service-2.json` から `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `apigateway`・`apigatewaymanagementapi` ページに載るコマンドのみ。`apigatewaymanagementapi` は Service Authorization Reference に対応が無い
+- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `apigateway/2015-07-09/service-2.json` と `apigatewaymanagementapi/2018-11-29/service-2.json`、`apigatewayv2/2018-11-29/service-2.json` から `xform_name` で導出
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `apigateway`・`apigatewaymanagementapi`・`apigatewayv2` ページに載るコマンドのみ。`apigatewaymanagementapi` は Service Authorization Reference に対応が無い
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
