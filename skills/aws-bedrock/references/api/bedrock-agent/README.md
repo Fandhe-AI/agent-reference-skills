@@ -53,6 +53,41 @@
 | `IngestKnowledgeBaseDocuments` | Ingests documents directly into the knowledge base that is connected to the data source. | [operations-1.md](operations-1.md#ingestknowledgebasedocuments) |
 | `ListAgentActionGroups` | Lists the action groups for an agent and information about each one. | [operations-1.md](operations-1.md#listagentactiongroups) |
 | `ListAgentAliases` | Lists the aliases of an agent and information about each one. | [operations-1.md](operations-1.md#listagentaliases) |
+| `ListAgentCollaborators` | Retrieve a list of an agent's collaborators. | [operations-2.md](operations-2.md#listagentcollaborators) |
+| `ListAgentKnowledgeBases` | Lists knowledge bases associated with an agent and information about each one. | [operations-2.md](operations-2.md#listagentknowledgebases) |
+| `ListAgentVersions` | Lists the versions of an agent and information about each version. | [operations-2.md](operations-2.md#listagentversions) |
+| `ListAgents` | Lists the agents belonging to an account and information about each agent. | [operations-2.md](operations-2.md#listagents) |
+| `ListDataSources` | Lists the data sources in a knowledge base and information about each one. | [operations-2.md](operations-2.md#listdatasources) |
+| `ListFlowAliases` | Returns a list of aliases for a flow. | [operations-2.md](operations-2.md#listflowaliases) |
+| `ListFlowVersions` | Returns a list of information about each flow. | [operations-2.md](operations-2.md#listflowversions) |
+| `ListFlows` | Returns a list of flows and information about each flow. | [operations-2.md](operations-2.md#listflows) |
+| `ListIngestionJobs` | Lists the data ingestion jobs for a data source. | [operations-2.md](operations-2.md#listingestionjobs) |
+| `ListKnowledgeBaseDocuments` | Retrieves all the documents contained in a data source that is connected to a knowledge base. | [operations-2.md](operations-2.md#listknowledgebasedocuments) |
+| `ListKnowledgeBases` | Lists the knowledge bases in an account. | [operations-2.md](operations-2.md#listknowledgebases) |
+| `ListPrompts` | Returns either information about the working draft (`DRAFT` version) of each prompt in an account, or information about ... | [operations-2.md](operations-2.md#listprompts) |
+| `ListRetrievalInstructionVersions` | Lists the numbered versions of a retrieval instruction, newest first. | [operations-2.md](operations-2.md#listretrievalinstructionversions) |
+| `ListRetrievalInstructions` | Lists the retrieval instructions in the caller's account. | [operations-2.md](operations-2.md#listretrievalinstructions) |
+| `ListTagsForResource` | List all the tags for the resource you specify. | [operations-2.md](operations-2.md#listtagsforresource) |
+| `ListVpcConfigurations` | Returns a paginated list of the VPC configurations for a knowledge base. | [operations-2.md](operations-2.md#listvpcconfigurations) |
+| `PrepareAgent` | Creates a `DRAFT` version of the agent that can be used for internal testing. | [operations-2.md](operations-2.md#prepareagent) |
+| `PrepareFlow` | Prepares the `DRAFT` version of a flow so that it can be invoked. | [operations-2.md](operations-2.md#prepareflow) |
+| `PutResourcePolicy` | Associates a resource policy with a knowledge base. | [operations-2.md](operations-2.md#putresourcepolicy) |
+| `StartIngestionJob` | Begins a data ingestion job. | [operations-2.md](operations-2.md#startingestionjob) |
+| `StopIngestionJob` | Stops a currently running data ingestion job. | [operations-2.md](operations-2.md#stopingestionjob) |
+| `TagResource` | Associate tags with a resource. | [operations-2.md](operations-2.md#tagresource) |
+| `UntagResource` | Remove tags from a resource. | [operations-2.md](operations-2.md#untagresource) |
+| `UpdateAgent` | Updates the configuration of an agent. | [operations-2.md](operations-2.md#updateagent) |
+| `UpdateAgentActionGroup` | Updates the configuration for an action group for an agent. | [operations-2.md](operations-2.md#updateagentactiongroup) |
+| `UpdateAgentAlias` | Updates configurations for an alias of an agent. | [operations-2.md](operations-2.md#updateagentalias) |
+| `UpdateAgentCollaborator` | Updates an agent's collaborator. | [operations-2.md](operations-2.md#updateagentcollaborator) |
+| `UpdateAgentKnowledgeBase` | Updates the configuration for a knowledge base that has been associated with an agent. | [operations-2.md](operations-2.md#updateagentknowledgebase) |
+| `UpdateDataSource` | Updates the configurations for a data source connector. | [operations-2.md](operations-2.md#updatedatasource) |
+| `UpdateFlow` | Modifies a flow. | [operations-2.md](operations-2.md#updateflow) |
+| `UpdateFlowAlias` | Modifies the alias of a flow. | [operations-2.md](operations-2.md#updateflowalias) |
+| `UpdateKnowledgeBase` | Updates the configuration of a knowledge base with the fields that you specify. | [operations-2.md](operations-2.md#updateknowledgebase) |
+| `UpdatePrompt` | Modifies a prompt in your prompt library. | [operations-2.md](operations-2.md#updateprompt) |
+| `UpdateRetrievalInstruction` | Updates the content of a retrieval instruction. | [operations-2.md](operations-2.md#updateretrievalinstruction) |
+| `ValidateFlowDefinition` | Validates the definition of a flow. | [operations-2.md](operations-2.md#validateflowdefinition) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `bedrock-agent`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `bedrock-agent`. | [shapes-2.md](shapes-2.md) |
 | Data types (shapes-3) | Structures, unions, enums and errors referenced by the operations of `bedrock-agent`. | [shapes-3.md](shapes-3.md) |
