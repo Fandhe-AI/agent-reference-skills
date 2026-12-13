@@ -32,11 +32,13 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 - Kind: structure
 - An event from a source outside of Amazon Web Services that you want CloudTrail to log.
 
+Adapted (not in the official docs): the checksum command in the `eventDataChecksum` row quotes the variable as `"${eventdata}"` to prevent word splitting and pathname expansion.
+
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `id` | string | yes | length 1..128; pattern `^[-_A-Za-z0-9]+$` | The original event ID from the source event. |
 | `eventData` | string | yes |  | The content of an audit event that comes from the event, such as `userIdentity`, `userAgent`, and `eventSource`. |
-| `eventDataChecksum` | string | no |  | A checksum is a base64-SHA256 algorithm that helps you verify that CloudTrail receives the event that matches with the checksum. Calculate the checksum by running a command like the following:<br>`printf %s $eventdata \| openssl dgst -binary -sha256 \| base64` |
+| `eventDataChecksum` | string | no |  | A checksum is a base64-SHA256 algorithm that helps you verify that CloudTrail receives the event that matches with the checksum. Calculate the checksum by running a command like the following:<br>`printf %s "${eventdata}" \| openssl dgst -binary -sha256 \| base64` |
 
 ### AuditEventResultEntry
 
@@ -116,6 +118,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cloudtrail-data/service/2021-08-11/cloudtrail-data-2021-08-11.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Adapted from the official docs: the `eventDataChecksum` example `printf %s $eventdata` is changed to `printf %s "${eventdata}"` so the variable is quoted (no word splitting or globbing).
 
 ## Related
 
