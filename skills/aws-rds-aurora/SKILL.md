@@ -1,18 +1,18 @@
 ---
 name: aws-rds-aurora
 description: >
-  AWS (Amazon Web Services) の Amazon RDS(rds:CreateDBCluster・CreateDBInstance・CreateDBSnapshot・DeleteDBCluster・CreateDBProxy・DescribeDBInstances・RestoreDBClusterFromSnapshot・StopDBInstance)・Aurora DSQL(dsql:CreateCluster・GetCluster・CreateStream)・Performance Insights(pi:GetResourceMetrics・DescribeDimensionKeys)・RDS Data API(rds-data:ExecuteStatement・BeginTransaction) の API・データ型・IAM アクション
+  AWS (Amazon Web Services) の Amazon RDS(rds:CreateDBCluster・CreateDBInstance・CreateDBSnapshot・DeleteDBCluster・CreateDBProxy・DescribeDBInstances・RestoreDBClusterFromSnapshot・StopDBInstance)・Aurora DSQL(dsql:CreateCluster・GetCluster・CreateStream)・Performance Insights(pi:GetResourceMetrics・DescribeDimensionKeys)・RDS Data API(rds-data:ExecuteStatement・BeginTransaction)・rds-db の API・データ型・IAM アクション
 user-invocable: false
 ---
 
 # aws-rds-aurora
 
-AWS (Amazon Web Services) の Amazon RDS / Amazon Aurora 系スキル。**現時点の収録は `rds`・`dsql`・`pi`・`rds-data` の API operation とデータ型、`dsql`・`pi` の IAM アクション**。
+AWS (Amazon Web Services) の Amazon RDS / Amazon Aurora 系スキル。**機械生成分（`references/api/` の 4 モデルと `references/iam-actions/` の 5 prefix）はすべて収録済み**。
 
 - 収録済み: `dsql`（Amazon Aurora DSQL、16 operation）・`pi`（Performance Insights、14 operation）・`rds-data`（RDS Data API、6 operation）の全 operation とデータ型（各 `operations-1.md`・`shapes-1.md`）。各 operation に HTTP 要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある
 - 収録済み: `rds`（Amazon Relational Database Service）の全 operation（`operations-1.md`〜`operations-8.md`、168 件）とデータ型（`shapes-1.md`〜`shapes-3.md`）
-- 収録済み: `dsql`・`pi` の IAM アクション・リソース型・condition key（`references/iam-actions/` の `dsql.md`・`pi.md`）
-- 未収録（今後追加）: `dsql:`・`pi:` 以外の IAM アクション（`rds:`・`rds-data:` 等）、手書きガイド
+- 収録済み: IAM アクション・リソース型・condition key（`references/iam-actions/` の `dsql`・`pi`・`rds`（`rds-1.md`・`rds-2.md` の 2 分割）・`rds-data`・`rds-db`）。`rds-db` は Amazon RDS IAM Authentication の IAM prefix で、API モデルは無い
+- 未収録: 手書きガイド（範囲は未定）
 
 参照本文は英語（Smithy モデル・Service Authorization Reference からの生成物）。
 
@@ -54,6 +54,10 @@ skills/aws-rds-aurora/
       README.md
       dsql.md
       pi.md
+      rds-1.md                    # rds part 1/2
+      rds-2.md                    # rds part 2/2
+      rds-data.md
+      rds-db.md
 ```
 
 `samples/` と `scripts/` は本スキルに無い。
@@ -69,7 +73,9 @@ skills/aws-rds-aurora/
 - operation は README の名前から `operations-1.md#<小文字の operation 名>` へ。型は `shapes-1.md` の `### <型名>` 見出しで引ける
 - `rds` の型は `shapes-1.md`〜`shapes-3.md` の `### <型名>` で引ける。どのページにあるかは README から順にたどるか grep する
 - `rds` の operation は README の名前から `operations-1.md`〜`operations-8.md` のいずれかの `#<小文字の operation 名>` へ
-- IAM アクション・リソース型・condition key は `references/iam-actions/README.md` から `dsql.md` / `pi.md` へ
+- IAM アクション・リソース型・condition key は `references/iam-actions/README.md` から `dsql.md` / `pi.md` / `rds-1.md`・`rds-2.md` / `rds-data.md` / `rds-db.md` へ
+- `rds` の IAM は 2 分割。Actions・Resource types・Condition keys と operation 対応表の前半は `rds-1.md`、対応表の続きは `rds-2.md`
+- `rds-db` は operation 対応表を持たない
 
 ## タスク → カテゴリ マッピング
 
@@ -80,7 +86,8 @@ skills/aws-rds-aurora/
 | Performance Insights のメトリクス・ディメンション・分析レポートの API を知りたい | api (pi) | [references/api/pi/README.md](references/api/pi/README.md) |
 | RDS Data API で SQL 実行・トランザクションを行う API を知りたい | api (rds-data) | [references/api/rds-data/README.md](references/api/rds-data/README.md) |
 | Amazon RDS (`rds`) の DB クラスター・DB インスタンス・スナップショット・DB プロキシ・リストア・開始 / 停止・blue/green など全 operation とデータ型・エラー型を知りたい | api (rds) | [references/api/rds/README.md](references/api/rds/README.md) |
-| `dsql:`・`pi:` の IAM アクション・リソース型・condition key と operation の対応を知りたい | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
+| `dsql:`・`pi:`・`rds:`・`rds-data:`・`rds-db:` の IAM アクション・リソース型・condition key と operation の対応を知りたい | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
+| IAM データベース認証（`rds-db:connect`）のアクションを知りたい | iam-actions (rds-db) | [references/iam-actions/README.md](references/iam-actions/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -95,15 +102,18 @@ skills/aws-rds-aurora/
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`dsql` 2018-05-10・`pi` 2018-02-27・`rds-data` 2018-08-01・`rds` 2014-10-31）
-- IAM アクション・リソース型・condition key（`references/iam-actions/`、`list_dsql.html`・`list_pi.html`）と operation ページの「IAM actions」行（`dsql`・`pi`・`rds-data`・`rds`）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
+- IAM アクション・リソース型・condition key（`references/iam-actions/`、`list_dsql.html`・`list_pi.html`・`list_rds.html`・`list_rds-data.html`・`list_rds-db.html`）と operation ページの「IAM actions」行（`dsql`・`pi`・`rds-data`・`rds`）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - `iam-actions/dsql.md` のポリシー例: Amazon Aurora DSQL User Guide `security_iam_id-based-policy-examples` の Markdown twin、取得 2026-12-01（CC BY-SA 4.0、コードは MIT-0）
+- `iam-actions/rds-1.md`・`rds-2.md` のポリシー例: Amazon RDS User Guide `security_iam_id-based-policy-examples-create-and-modify-examples` の Markdown twin、取得 2026-12-01（CC BY-SA 4.0、コードは MIT-0）
+- `iam-actions/rds-db.md` のポリシー例: Amazon RDS User Guide `UsingWithRDS.IAMDBAuth.IAMPolicy` の Markdown twin、取得 2026-12-14（CC BY-SA 4.0、コードは MIT-0）
+- `iam-actions/rds-data.md` のポリシー例: Amazon Aurora User Guide `data-api.access` の Markdown twin、取得 2026-12-14（CC BY-SA 4.0、コードは MIT-0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<model>/<version>/service-2.json` から `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）に載るコマンドのみ
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - `docs.aws.amazon.com` の本文由来の内容（`references/iam-actions/`、operation ページの「IAM actions」行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコードは MIT-0（`iam-actions/dsql.md` のポリシー例（`Snippet taken from`）。`pi.md` は No policy example）
+- AWS ドキュメントのコードは MIT-0（`iam-actions/dsql.md`・`rds-1.md`・`rds-2.md`・`rds-data.md`・`rds-db.md` のポリシー例（`Snippet taken from`）。`pi.md` は No policy example）
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
