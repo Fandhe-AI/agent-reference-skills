@@ -21,7 +21,7 @@ AWS のオブザーバビリティ系 API を収録するスキル。参照本�
 - 収録済み `cloudtrail`: operation 全件とデータ型
 - 収録済み `cloudwatch-logs`: operation 全件（`operations-1.md`・`operations-2.md`）とデータ型（`shapes-1.md`・`shapes-2.md`）
 - 収録済み `cloudwatch`: operation 全件（`operations-1.md`・`operations-2.md`）とデータ型（`shapes-1.md`）
-- 収録済み `cloudwatchomni`: データ型のみ（`shapes-1.md`〜`shapes-3.md`、operation は未収録）
+- 収録済み `cloudwatchomni`: operation の一部（`operations-1.md`・`operations-2.md`。`operations-3.md`・`operations-4.md` は未収録）とデータ型（`shapes-1.md`〜`shapes-3.md`）
 - 未収録: 残り 7 モデル（`devops-guru`・`grafana`・`oam`・`observabilityadmin`・`rum`・`synthetics`・`xray`）、IAM アクション（`references/iam-actions/`）、手書きガイド
 
 ## ディレクトリ構成
@@ -41,7 +41,7 @@ skills/aws-observability/
         ├── cloudtrail-data/        README.md, operations-1.md, shapes-1.md
         ├── cloudwatch/             README.md, operations-1.md, operations-2.md, shapes-1.md
         ├── cloudwatch-logs/        README.md, operations-1.md, operations-2.md, shapes-1.md, shapes-2.md
-        └── cloudwatchomni/         README.md, shapes-1.md, shapes-2.md, shapes-3.md
+        └── cloudwatchomni/         README.md, operations-1.md, operations-2.md, shapes-1.md, shapes-2.md, shapes-3.md
 ```
 
 `samples/` と `scripts/` は本スキルに無い。
@@ -51,7 +51,7 @@ skills/aws-observability/
 1. 下の「タスク → カテゴリ マッピング」から対象モデルの README を選ぶ
 2. README の索引表で operation またはデータ型のページを特定する
 3. ページを開く。operation の見出しは `` ### `Name` `` 形式、データ型は `### <型名>` で引ける
-4. `cloudwatchomni` は現状データ型のみ。`shapes-1.md`〜`shapes-3.md` の `### <型名>` で引く
+4. `cloudwatchomni` の operation は `operations-1.md`・`operations-2.md`（README の索引表にある分）にある。データ型は `shapes-1.md`〜`shapes-3.md` の `### <型名>` で引く
 
 ## タスク → カテゴリ マッピング
 
@@ -66,7 +66,7 @@ skills/aws-observability/
 | CloudTrail Lake へのイベント取り込み（`PutAuditEvents`） | api (cloudtrail-data) | [references/api/cloudtrail-data/README.md](references/api/cloudtrail-data/README.md) |
 | メトリクスの送信・取得（`PutMetricData`・`GetMetricData`）、alarm（`PutMetricAlarm`・`DescribeAlarms`）、dashboard（`PutDashboard`）、anomaly detector・Contributor Insights rule・metric stream（`PutMetricStream`）・alarm mute rule の操作とデータ型 | api (cloudwatch) | [references/api/cloudwatch/README.md](references/api/cloudwatch/README.md) |
 | log group・log stream の作成・削除、`PutLogEvents`・`GetLogEvents`・`FilterLogEvents`、`StartQuery`・`StartLiveTail`、export / import task、delivery、anomaly detector、保持ポリシー・サブスクリプションフィルター・メトリクスフィルター、データ保護・インデックス・リソースポリシーの操作とデータ型 | api (cloudwatch-logs) | [references/api/cloudwatch-logs/README.md](references/api/cloudwatch-logs/README.md) |
-| CloudWatch Omni のデータ型・エラー型（operation は未収録） | api (cloudwatchomni) | [references/api/cloudwatchomni/README.md](references/api/cloudwatchomni/README.md) |
+| CloudWatch Omni の space・domain・access grant・access profile・alert・dashboard（`CreateOmniDashboard`）・SLO（`CreateOmniSlo`・`BatchGetOmniSloReport`）・experiment・integration・lookup・view・telemetry query（`GetTelemetryQueryResults`）の操作（operation は一部）とデータ型・エラー型 | api (cloudwatchomni) | [references/api/cloudwatchomni/README.md](references/api/cloudwatchomni/README.md) |
 
 ## 他スキルとの使い分け
 
