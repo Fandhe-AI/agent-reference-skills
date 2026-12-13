@@ -7,3 +7,4 @@
 | AWS B2B Data Interchange (`b2bi`) | This is the Amazon Web Services B2B Data Interchange API Reference. | [b2bi/README.md](b2bi/README.md) |
 | Amazon CloudWatch Events (`cloudwatch-events`) | Amazon EventBridge helps you to respond to state changes in your Amazon Web Services resources. | [cloudwatch-events/README.md](cloudwatch-events/README.md) |
 | Amazon EventBridge (`eventbridge`) | Amazon EventBridge helps you to respond to state changes in your Amazon Web Services resources. | [eventbridge/README.md](eventbridge/README.md) |
+| Amazon EventBridgeV2 (`eventbridgev2`) | Amazon EventBridge event bus API. | [eventbridgev2/README.md](eventbridgev2/README.md) |
