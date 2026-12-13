@@ -8,6 +8,36 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `rds-data:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `rds-data` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/data-api.access.html (lines 19-43 of its Markdown twin https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/data-api.access.md, retrieved 2026-12-14, verbatim: a policy example from the service's own documentation):
+
+```json
+{
+    "Version":"2012-10-17",
+    "Statement": [
+        {
+            "Sid": "SecretsManagerDbCredentialsAccess",
+            "Effect": "Allow",
+            "Action": [
+                "secretsmanager:GetSecretValue"
+            ],
+            "Resource": "{{arn:aws:secretsmanager:*:*:secret:rds-db-credentials/*}}"
+        },
+        {
+            "Sid": "RDSDataServiceAccess",
+            "Effect": "Allow",
+            "Action": [
+                "rds-data:BatchExecuteStatement",
+                "rds-data:BeginTransaction",
+                "rds-data:CommitTransaction",
+                "rds-data:ExecuteStatement",
+                "rds-data:RollbackTransaction"
+            ],
+            "Resource": "{{arn:aws:rds:us-east-2:111122223333:cluster:prod}}"
+        }
+    ]
+}
+```
+
 ## Options / Props
 
 ### Actions
@@ -48,7 +78,7 @@ Use `rds-data:<Action>` in the `Action` element of an IAM policy. The tables bel
 ## Notes
 
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_rds-data.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: the 2 policy example(s) naming `rds-data:` found in the AWS documentation contain values that look like credentials (matched by the secret-pattern check of this repository and neither a documented AWS example credential nor marked `EXAMPLE`), so none is shown.
+- Source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/data-api.access.html (retrieved 2026-12-14 as the Markdown twin https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/data-api.access.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related
