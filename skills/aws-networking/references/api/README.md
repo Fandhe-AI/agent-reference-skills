@@ -10,3 +10,4 @@
 | AWS Global Accelerator (`global-accelerator`) | This is the Global Accelerator API Reference. | [global-accelerator/README.md](global-accelerator/README.md) |
 | Interconnect (`interconnect`) | Provides managed connections between your AWS network resources and select partner network resources. | [interconnect/README.md](interconnect/README.md) |
 | Amazon CloudWatch Internet Monitor (`internetmonitor`) | Amazon CloudWatch Internet Monitor provides visibility into how internet issues impact the performance and availability ... | [internetmonitor/README.md](internetmonitor/README.md) |
+| AWS Network Firewall (`network-firewall`) | This is the API Reference for Network Firewall. | [network-firewall/README.md](network-firewall/README.md) |
