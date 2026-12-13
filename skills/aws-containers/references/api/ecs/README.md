@@ -2,6 +2,47 @@
 
 | Name | Description | Path |
 |---|---|---|
+| `AssociateGatewayWithCluster` | Associates a gateway with an Amazon ECS cluster. | [operations-1.md](operations-1.md#associategatewaywithcluster) |
+| `ContinueServiceDeployment` | Continues or rolls back an Amazon ECS service deployment that is paused at a lifecycle hook. | [operations-1.md](operations-1.md#continueservicedeployment) |
+| `CreateCapacityProvider` | Creates a capacity provider. | [operations-1.md](operations-1.md#createcapacityprovider) |
+| `CreateCluster` | Creates a new Amazon ECS cluster. | [operations-1.md](operations-1.md#createcluster) |
+| `CreateDaemon` | Creates a new daemon in the specified cluster and capacity providers. | [operations-1.md](operations-1.md#createdaemon) |
+| `CreateExpressGatewayService` | Creates an Express service that simplifies deploying containerized web applications on Amazon ECS with managed Amazon ... | [operations-1.md](operations-1.md#createexpressgatewayservice) |
+| `CreateGateway` | Creates a gateway. | [operations-1.md](operations-1.md#creategateway) |
+| `CreateService` | Runs and maintains your desired number of tasks from a specified task definition. | [operations-1.md](operations-1.md#createservice) |
+| `CreateTaskSet` | Create a task set in the specified cluster and service. | [operations-1.md](operations-1.md#createtaskset) |
+| `DeleteAccountSetting` | Disables an account setting for a specified user, role, or the root user for an account. | [operations-1.md](operations-1.md#deleteaccountsetting) |
+| `DeleteAttributes` | Deletes one or more custom attributes from an Amazon ECS resource. | [operations-1.md](operations-1.md#deleteattributes) |
+| `DeleteCapacityProvider` | Deletes the specified capacity provider. | [operations-1.md](operations-1.md#deletecapacityprovider) |
+| `DeleteCluster` | Deletes the specified cluster. | [operations-1.md](operations-1.md#deletecluster) |
+| `DeleteDaemon` | Deletes the specified daemon. | [operations-1.md](operations-1.md#deletedaemon) |
+| `DeleteDaemonTaskDefinition` | Deletes the specified daemon task definition. | [operations-1.md](operations-1.md#deletedaemontaskdefinition) |
+| `DeleteExpressGatewayService` | Deletes an Express service and removes all associated Amazon Web Services resources. | [operations-1.md](operations-1.md#deleteexpressgatewayservice) |
+| `DeleteGateway` | Deletes a gateway. | [operations-1.md](operations-1.md#deletegateway) |
+| `DeleteService` | Deletes a specified service within a cluster. | [operations-1.md](operations-1.md#deleteservice) |
+| `DeleteTaskDefinitions` | Deletes one or more task definitions. | [operations-1.md](operations-1.md#deletetaskdefinitions) |
+| `DeleteTaskSet` | Deletes a specified task set within a service. | [operations-1.md](operations-1.md#deletetaskset) |
+| `DeregisterContainerInstance` | Deregisters an Amazon ECS container instance from the specified cluster. | [operations-1.md](operations-1.md#deregistercontainerinstance) |
+| `DeregisterTaskDefinition` | Deregisters the specified task definition by family and revision. | [operations-1.md](operations-1.md#deregistertaskdefinition) |
+| `DescribeCapacityProviders` | Describes one or more of your capacity providers. | [operations-2.md](operations-2.md#describecapacityproviders) |
+| `DescribeClusters` | Describes one or more of your clusters. | [operations-2.md](operations-2.md#describeclusters) |
+| `DescribeContainerInstances` | Describes one or more container instances. | [operations-2.md](operations-2.md#describecontainerinstances) |
+| `DescribeDaemon` | Describes the specified daemon. | [operations-2.md](operations-2.md#describedaemon) |
+| `DescribeDaemonDeployments` | Describes one or more of your daemon deployments. | [operations-2.md](operations-2.md#describedaemondeployments) |
+| `DescribeDaemonRevisions` | Describes one or more of your daemon revisions. | [operations-2.md](operations-2.md#describedaemonrevisions) |
+| `DescribeDaemonTaskDefinition` | Describes a daemon task definition. | [operations-2.md](operations-2.md#describedaemontaskdefinition) |
+| `DescribeExpressGatewayService` | Retrieves detailed information about an Express service, including current status, configuration, managed ... | [operations-2.md](operations-2.md#describeexpressgatewayservice) |
+| `DescribeGateway` | Describes a gateway, including its configuration, status, and the type-specific infrastructure settings that it uses. | [operations-2.md](operations-2.md#describegateway) |
+| `DescribeGatewayResources` | Returns the infrastructure that a gateway has created and manages, so that you can follow the traffic path from ... | [operations-2.md](operations-2.md#describegatewayresources) |
+| `DescribeGatewayRoute` | Describes a gateway route, including its status, the service it routes traffic to, and the service-specific ... | [operations-2.md](operations-2.md#describegatewayroute) |
+| `DescribeServiceDeployments` | Describes one or more of your service deployments. | [operations-2.md](operations-2.md#describeservicedeployments) |
+| `DescribeServiceRevisions` | Describes one or more service revisions. | [operations-2.md](operations-2.md#describeservicerevisions) |
+| `DescribeServices` | Describes the specified services running in your cluster. | [operations-2.md](operations-2.md#describeservices) |
+| `DescribeTaskDefinition` | Describes a task definition. | [operations-2.md](operations-2.md#describetaskdefinition) |
+| `DescribeTaskSets` | Describes the task sets in the specified cluster and service. | [operations-2.md](operations-2.md#describetasksets) |
+| `DescribeTasks` | Describes a specified task or tasks. | [operations-2.md](operations-2.md#describetasks) |
+| `DisassociateGatewayFromCluster` | Removes the association between a gateway and an Amazon ECS cluster. | [operations-2.md](operations-2.md#disassociategatewayfromcluster) |
+| `DiscoverPollEndpoint` | Returns an endpoint for the Amazon ECS agent to poll for updates. | [operations-2.md](operations-2.md#discoverpollendpoint) |
 | `ExecuteCommand` | Runs a command remotely on a container within a task. | [operations-3.md](operations-3.md#executecommand) |
 | `GetTaskProtection` | Retrieves the protection status of tasks in an Amazon ECS service. | [operations-3.md](operations-3.md#gettaskprotection) |
 | `ListAccountSettings` | Lists the account settings for a specified principal. | [operations-3.md](operations-3.md#listaccountsettings) |

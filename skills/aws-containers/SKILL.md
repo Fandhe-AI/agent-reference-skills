@@ -13,7 +13,7 @@ AWS (Amazon Web Services) のコンテナ系スキル。現時点では API モ�
 - 収録済み: `apprunner` の 37 operation（operations-1）とデータ型（shapes-1）
 - 収録済み: `ecr-public` の operation（operations-1 / operations-2）とデータ型（shapes-1）
 - 収録済み: `ecr` の operation（operations-1 / operations-2）とデータ型（shapes-1 / shapes-2）
-- 一部収録: `ecs` はデータ型（shapes-1〜shapes-4、全 4 ページ）と operation の一部（`operations-3.md`、part 3/5）。operations-1 / 2 / 4 / 5 は未収録
+- 一部収録: `ecs` はデータ型（shapes-1〜shapes-4、全 4 ページ）と operation の一部（`operations-1.md`〜`operations-3.md`、part 1–3/5）。operations-4 / 5 は未収録
 - 未収録: IAM アクションのページ（`references/iam-actions/`）と手書きガイド
 
 参照本文は英語。
@@ -31,7 +31,7 @@ skills/aws-containers/
       apprunner/             # operations-1 + shapes-1
       ecr/                   # operations-1 / operations-2 + shapes-1 / shapes-2
       ecr-public/            # operations-1 / operations-2 + shapes-1
-      ecs/                   # operations-3 + shapes-1〜shapes-4
+      ecs/                   # operations-1〜operations-3 + shapes-1〜shapes-4
 ```
 
 `samples/` と `scripts/` は無い。
@@ -56,7 +56,7 @@ skills/aws-containers/
 | CreateService / StartDeployment / UpdateService 等 App Runner の operation、データ型・エラー型 | api (apprunner) | [apprunner](references/api/apprunner/README.md) |
 | CreateRepository / PutImage / PutLifecyclePolicy / StartImageScan / CreatePullThroughCacheRule 等 ECR の operation、データ型・エラー型 | api (ecr) | [ecr](references/api/ecr/README.md) |
 | CreateRepository / PutImage / GetAuthorizationToken 等 ECR Public の operation、データ型・エラー型 | api (ecr-public) | [ecr-public](references/api/ecr-public/README.md) |
-| ExecuteCommand / ListTasks / ListServices / PutAccountSetting 等 ECS の operation（operations-3 のみ）、データ型（shapes-1〜4） | api (ecs) | [ecs](references/api/ecs/README.md) |
+| CreateCluster / CreateService / DescribeTasks / DescribeServices / ExecuteCommand / ListTasks 等 ECS の operation（operations-1〜3。4 / 5 は未収録）、データ型（shapes-1〜4） | api (ecs) | [ecs](references/api/ecs/README.md) |
 
 ## 他スキルとの使い分け
 
