@@ -1,7 +1,7 @@
 ---
 name: aws-ec2-compute
 description: >
-  AWS (Amazon Web Services) の Application Auto Scaling (application-auto-scaling) RegisterScalableTarget・PutScalingPolicy、Auto Scaling Plans (auto-scaling-plans) CreateScalingPlan・ScalingInstruction、Auto Scaling (auto-scaling) CreateAutoScalingGroup・UpdateAutoScalingGroup・StartInstanceRefresh・PutLifecycleHook の入出力・エラー・データ型 AutoScalingGroup。EC2 系の残りは今後追加。boto3・CLI 名対応。
+  AWS (Amazon Web Services) の Auto Scaling CreateAutoScalingGroup・UpdateAutoScalingGroup・PutScalingPolicy・SetDesiredCapacity・StartInstanceRefresh・PutLifecycleHook・DetachInstances、Application Auto Scaling RegisterScalableTarget・PutScheduledAction・DescribeScalingActivities、Plans CreateScalingPlan・UpdateScalingPlan・DescribeScalingPlans の入出力・エラー・データ型。EC2 系の残りは今後追加。boto3・CLI 名対応。
 user-invocable: false
 ---
 
@@ -52,7 +52,7 @@ skills/aws-ec2-compute/
 3. 該当ページを Read する
 
 補足:
-- operation の入出力・エラーは `operations-1.md`、型は `shapes-*.md`
+- operation の入出力・エラーは `operations-*.md`（`auto-scaling` は PutScalingPolicy が `operations-2.md`、StartInstanceRefresh が `operations-3.md` のように分割されるため README の表で operation 名から引く）、型は `shapes-*.md`
 - `IAM actions` / `boto3:` / `CLI:` の行は operation ごとに付く
 
 ## タスク → カテゴリ マッピング
@@ -70,7 +70,7 @@ skills/aws-ec2-compute/
 - サーバーレス関数は `aws-lambda`、CloudFormation は `aws-cloudformation`
 - SDK の一般的な使い方は `aws-sdk-js`・`aws-sdk-python`・`aws-sdk-rust`
 - EKS は `aws-eks`
-- CloudFront・Route 53・Direct Connect 等は `aws-networking`（VPC・サブネット・セキュリティグループ・ELB の operation は本スキルの `ec2` / `elastic-load-balancing*` モデル側）
+- CloudFront・Route 53・Direct Connect 等は `aws-networking`（VPC・サブネット・セキュリティグループ・ELB の operation は本スキルの `ec2` / `elastic-load-balancing*` モデル側に収録予定で、現時点では未収録）
 - Google Cloud の Compute Engine は `gcp-compute`
 
 ## 出典・ライセンス・改変
