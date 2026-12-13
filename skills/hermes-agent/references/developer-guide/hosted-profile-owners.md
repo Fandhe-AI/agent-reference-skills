@@ -22,7 +22,7 @@ hosted_rooms:
 - The destination reverse-checks room ownership, membership, durable task identity, hosted generation and frozen prompt with the source at submit and again before dequeue, and keeps a source-namespaced binding in its own database. An unavailable source or destination fails closed; retained work is not silently rerouted. The producer interface is private (not available to public WebSocket clients); local same-OS-user trust applies to the control sockets.
 - Recovery: startup publishes adapters before hosted recovery and canonical supervision replaces the legacy room driver. Completed retries recover the same receipt without new inference. Started work after an owner crash is unknown and pauses followers; Retry cannot replay it. The owner must use Discard with the exact room, member, task and hosted generation (repeating it recovers a lost acknowledgement).
 - Desktop discovers canonical groups and sends controls to the captured connection, agent and room; unknown work offers confirmed Discard, never Retry. Renderer-only groups need explicit new canonical-room creation (history is not replayed). The canonical workspace handles text and execution controls; attachment publication is a separate room capability.
-- Source: https://hermesagent.com/docs/developer-guide/hosted-profile-owners (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/developer-guide/hosted-profile-owners (pinned to v1.0.3, retrieved 2026-12-13)
 
 ## Related
 

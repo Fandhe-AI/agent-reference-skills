@@ -52,7 +52,7 @@ Desktop deep link: `hermes://plugin/install?catalog=NAME` (reviewed pin) or `her
 - Submission is a pull request adding one `plugin-catalog/<name>.yaml`; the plugin must be public, pin an exact commit, pass `hermes plugins validate`, never update itself, and extend Hermes only through public hooks and the Desktop SDK.
 - Examples: `snyk` entry pins the Snyk CLI MCP server and bundles `snyk-security-scan`.
 - Tier filters on the browse page are Official / Verified / Community. The `desktop surface` lint no longer lists "patching built-in prototypes" among refused moves (still refuses `eval` and imports other than `@hermes/plugin-sdk` / `react`, including remote scripts).
-- Source: https://hermesagent.com/docs/user-guide/features/plugin-catalog (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/user-guide/features/plugin-catalog (pinned to v1.0.3, retrieved 2026-12-13)
 
 ## Related
 

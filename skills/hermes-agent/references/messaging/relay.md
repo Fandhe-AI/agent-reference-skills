@@ -48,7 +48,7 @@ platforms:
 - 401 at enroll: re-login (`hermes auth add nous`); 403: token invalid / expired / used / other tenant. WebSocket close 4401 after a successful handshake means the secret was revoked and relay is disabled.
 - Use native adapters (Telegram, Discord, ...) if you run your own bots directly.
 - Inbound attachments missing, with a log line saying a `/relay/media/` URL "is not on the relay origin" (v1.0 docs): the gateway sends its bearer only to the origin of `GATEWAY_RELAY_URL`, but the connector mints re-host URLs from its `PUBLIC_BASE_URL`. Point both at the same scheme, host and port.
-- Source: https://hermesagent.com/docs/user-guide/messaging/relay (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/user-guide/messaging/relay (pinned to v1.0.3, retrieved 2026-12-13)
 
 ## Related
 

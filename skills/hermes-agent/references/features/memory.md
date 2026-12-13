@@ -147,7 +147,7 @@ The gate covers writes made through the `memory` tool. It is not a file-system l
 
 - RetainDB and ByteRover (v1.0.0): they found no maintainer and moved to the Hermes Labs plugins repository (built by Nous Research, not supported). Provider name, settings, data directory and tools stay the same; `hermes update` or the next agent start installs the catalog plugin for an agent that names them. See [Memory Providers](./memory-providers.md). (Source: https://hermesagent.com/docs/user-guide/features/memory-providers)
 - With the background refine review disabled (`enabled: false`), automatic post-turn forks do not spawn; manual `/refine` still works, with or without focus text (clarified in v0.23.1).
-- Source: https://hermesagent.com/docs/user-guide/features/memory (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/user-guide/features/memory (pinned to v1.0.3, retrieved 2026-12-13)
 
 ## Related
 

@@ -32,7 +32,7 @@ fallback_providers:
 
 ## Notes
 
-- Source: https://hermesagent.com/docs/developer-guide/provider-runtime (pinned to v1.0.2, retrieved 2026-12-12). The fallback YAML above is from https://hermesagent.com/docs/user-guide/features/fallback-providers.
+- Source: https://hermesagent.com/docs/developer-guide/provider-runtime (pinned to v1.0.3, retrieved 2026-12-13). The fallback YAML above is from https://hermesagent.com/docs/user-guide/features/fallback-providers.
 - A plugin under `plugins/model-providers/<your-provider>/` that calls `register_provider()` is enough; no branch is needed in the resolver. See Adding Providers and the Model Provider Plugin guide for first-class providers.
 - Provider families include AI Gateway (Vercel), OpenRouter, Nous Portal, OpenAI Codex, Anthropic (native), Google / Gemini, Alibaba / DashScope, DeepSeek, Z.AI, Kimi / Moonshot, MiniMax, Kilo Code, Hugging Face, OpenCode Zen / Go, AWS Bedrock, Azure Foundry, NVIDIA NIM, xAI (Grok), Arcee, GMI Cloud, StepFun, Qwen OAuth, Xiaomi, Ollama Cloud, LM Studio, Tencent TokenHub, Custom (`provider: custom`), and named custom providers (`providers:` dict in `config.yaml`; legacy `custom_providers` list still read). See `plugins/model-providers/` for the complete set.
 - The saved model/provider choice is the source of truth, so a stale shell export cannot silently override the endpoint last chosen in `hermes model`.

@@ -61,7 +61,7 @@ Terminal backends: local, docker, ssh, modal, daytona, vercel_sandbox, plus plug
 
 ## Notes
 
-- Source: https://hermesagent.com/docs/developer-guide/tools-runtime (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/developer-guide/tools-runtime (pinned to v1.0.3, retrieved 2026-12-13)
 - `check_fn` examples: API key present, service running, dependency installed (e.g. `browser-harness` importable for `browser_exec`, replacing the former `playwright` binary check).
 - Discovery: `tools/schemas.py` calls `discover_builtin_tools()` on import, which imports every module in the `_TOOL_MODULES` list in order; nothing is scanned at startup (v1.0.2; v0.23.1 scanned `tools/*.py` with AST parsing). `scripts/check_tool_discovery.py` (part of `just check`) fails when a module with a top-level `registry.register()` call is missing from the list or a listed module registers nothing. MCP tools (`tools.mcp.manager.discover_mcp_tools()`) and plugin tools (`hermes_cli.plugins.discover_plugins()`) are discovered afterwards.
 - A registration shadowing a tool from a different toolset is rejected unless `override=True`; plugin overrides of built-ins also need `plugins.entries.<plugin_id>.allow_tool_override: true`.

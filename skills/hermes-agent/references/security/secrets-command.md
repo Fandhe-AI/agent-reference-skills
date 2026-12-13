@@ -29,7 +29,7 @@ secrets:
 - POSIX-only (needs `/bin/sh`); on Windows the source reports unconfigured and startup continues.
 - Startup is never blocked. Errors: `secrets.command.command is empty`, `helper command failed` (run the helper manually to see stderr), `helper output was not a KEY=VALUE map`.
 - For complex CLI wrapping, prefer a secret-source plugin (caching, provenance labels, typed config).
-- Source: https://hermesagent.com/docs/user-guide/secrets/command (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/user-guide/secrets/command (pinned to v1.0.3, retrieved 2026-12-13)
 
 ## Related
 
