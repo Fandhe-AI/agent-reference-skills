@@ -93,6 +93,31 @@
 | `DescribeEngineDefaultParameters` | Returns the default engine and system parameter information for the specified database engine. | [operations-4.md](operations-4.md#describeenginedefaultparameters) |
 | `DescribeEventCategories` | Displays a list of categories for all event source types, or, if specified, for a specified source type. | [operations-4.md](operations-4.md#describeeventcategories) |
 | `DescribeEventSubscriptions` | Lists all the subscription descriptions for a customer account. | [operations-4.md](operations-4.md#describeeventsubscriptions) |
+| `DescribeEvents` | Returns events related to DB instances, DB clusters, DB parameter groups, DB security groups, DB snapshots, DB cluster ... | [operations-5.md](operations-5.md#describeevents) |
+| `DescribeExportTasks` | Returns information about a snapshot or cluster export to Amazon S3. | [operations-5.md](operations-5.md#describeexporttasks) |
+| `DescribeGlobalClusters` | Returns information about Aurora global database clusters. | [operations-5.md](operations-5.md#describeglobalclusters) |
+| `DescribeIntegrations` | Describe one or more zero-ETL integrations with Amazon Redshift. | [operations-5.md](operations-5.md#describeintegrations) |
+| `DescribeOptionGroupOptions` | Describes all available options for the specified engine. | [operations-5.md](operations-5.md#describeoptiongroupoptions) |
+| `DescribeOptionGroups` | Describes the available option groups. | [operations-5.md](operations-5.md#describeoptiongroups) |
+| `DescribeOrderableDBInstanceOptions` | Describes the orderable DB instance options for a specified DB engine. | [operations-5.md](operations-5.md#describeorderabledbinstanceoptions) |
+| `DescribePendingMaintenanceActions` | Returns a list of resources (for example, DB instances) that have at least one pending maintenance action. | [operations-5.md](operations-5.md#describependingmaintenanceactions) |
+| `DescribeReservedDBInstances` | Returns information about reserved DB instances for this account, or about a specified reserved DB instance. | [operations-5.md](operations-5.md#describereserveddbinstances) |
+| `DescribeReservedDBInstancesOfferings` | Lists available reserved DB instance offerings. | [operations-5.md](operations-5.md#describereserveddbinstancesofferings) |
+| `DescribeServerlessV2PlatformVersions` | Describes the properties of specific platform versions for Aurora Serverless v2. | [operations-5.md](operations-5.md#describeserverlessv2platformversions) |
+| `DescribeSourceRegions` | Returns a list of the source Amazon Web Services Regions where the current Amazon Web Services Region can create a read ... | [operations-5.md](operations-5.md#describesourceregions) |
+| `DescribeTenantDatabases` | Describes the tenant databases in a DB instance that uses the multi-tenant configuration. | [operations-5.md](operations-5.md#describetenantdatabases) |
+| `DescribeValidDBInstanceModifications` | You can call `DescribeValidDBInstanceModifications` to learn what modifications you can make to your DB instance. | [operations-5.md](operations-5.md#describevaliddbinstancemodifications) |
+| `DisableHttpEndpoint` | Disables the HTTP endpoint for the specified DB cluster. | [operations-5.md](operations-5.md#disablehttpendpoint) |
+| `DownloadDBLogFilePortion` | Downloads all or a portion of the specified log file, up to 1 MB in size. | [operations-5.md](operations-5.md#downloaddblogfileportion) |
+| `EnableHttpEndpoint` | Enables the HTTP endpoint for the DB cluster. | [operations-5.md](operations-5.md#enablehttpendpoint) |
+| `FailoverDBCluster` | Forces a failover for a DB cluster. | [operations-5.md](operations-5.md#failoverdbcluster) |
+| `FailoverGlobalCluster` | Promotes the specified secondary DB cluster to be the primary DB cluster in the global database cluster to fail over or ... | [operations-5.md](operations-5.md#failoverglobalcluster) |
+| `ListTagsForResource` | Lists all tags on an Amazon RDS resource. | [operations-5.md](operations-5.md#listtagsforresource) |
+| `ModifyActivityStream` | Changes the audit policy state of a database activity stream to either locked (default) or unlocked. | [operations-5.md](operations-5.md#modifyactivitystream) |
+| `ModifyCertificates` | Override the system-default Secure Sockets Layer/Transport Layer Security (SSL/TLS) certificate for Amazon RDS for new ... | [operations-5.md](operations-5.md#modifycertificates) |
+| `ModifyCurrentDBClusterCapacity` | Set the capacity of an Aurora Serverless v1 DB cluster to a specific value. | [operations-5.md](operations-5.md#modifycurrentdbclustercapacity) |
+| `ModifyCustomDBEngineVersion` | Modifies the status of a custom engine version (CEV). | [operations-5.md](operations-5.md#modifycustomdbengineversion) |
+| `ModifyDBCapacityReservation` | Modifies a DB capacity reservation. | [operations-5.md](operations-5.md#modifydbcapacityreservation) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `rds`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `rds`. | [shapes-2.md](shapes-2.md) |
 | Data types (shapes-3) | Structures, unions, enums and errors referenced by the operations of `rds`. | [shapes-3.md](shapes-3.md) |

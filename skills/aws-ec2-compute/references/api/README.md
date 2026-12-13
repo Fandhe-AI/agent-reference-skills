@@ -6,3 +6,7 @@
 | Auto Scaling (`auto-scaling`) | The DescribeAutoScalingGroups API operation might be throttled when retrieving details for an Auto Scaling group that ... | [auto-scaling/README.md](auto-scaling/README.md) |
 | AWS Auto Scaling Plans (`auto-scaling-plans`) | Use AWS Auto Scaling to create scaling plans for your applications to automatically scale your scalable AWS resources. | [auto-scaling-plans/README.md](auto-scaling-plans/README.md) |
 | AWS Batch (`batch`) | Using Batch, you can run batch computing workloads on the Amazon Web Services Cloud. | [batch/README.md](batch/README.md) |
+| Amazon Data Lifecycle Manager (`dlm`) | With Amazon Data Lifecycle Manager, you can manage the lifecycle of your Amazon Web Services resources. | [dlm/README.md](dlm/README.md) |
+| Amazon Elastic Block Store (`ebs`) | You can use the Amazon Elastic Block Store (Amazon EBS) direct APIs to create Amazon EBS snapshots, write data directly ... | [ebs/README.md](ebs/README.md) |
+| Amazon Elastic Compute Cloud (`ec2`) | This is the Amazon EC2 API Reference. | [ec2/README.md](ec2/README.md) |
+| AWS EC2 Instance Connect (`ec2-instance-connect`) | This is the Amazon EC2 Instance Connect API Reference. | [ec2-instance-connect/README.md](ec2-instance-connect/README.md) |
