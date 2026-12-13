@@ -7,13 +7,14 @@ user-invocable: false
 
 # aws-networking
 
-AWS (Amazon Web Services) のネットワーク系スキル。**現時点で収録しているのは 8 モデル（`arc-region-switch`・`arc-zonal-shift`・`cloudfront-keyvaluestore`・`cloudfront`・`direct-connect`・`global-accelerator`・`interconnect`・`internetmonitor`）のみ**。
+AWS (Amazon Web Services) のネットワーク系スキル。**現時点で収録しているのは 9 モデル（`arc-region-switch`・`arc-zonal-shift`・`cloudfront-keyvaluestore`・`cloudfront`・`direct-connect`・`global-accelerator`・`interconnect`・`internetmonitor`・`network-firewall`）のみ**。
 
 - 収録済み: `arc-region-switch`・`arc-zonal-shift`・`cloudfront-keyvaluestore` の全 API operation（`operations-1.md`）とデータ型・エラー型（`shapes-1.md`、Smithy モデル由来）。各 operation に HTTP の要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある
 - 収録済み: `cloudfront` の全 operation（`operations-1.md`〜`operations-4.md`）とデータ型（`shapes-1.md`〜`shapes-4.md`）
 - 収録済み: `direct-connect` の全 operation（`operations-1.md`〜`operations-2.md`）とデータ型・エラー型（`shapes-1.md`）
 - 収録済み: `global-accelerator`・`interconnect` の全 operation（`operations-1.md`）とデータ型（`shapes-1.md`）
-- データ型のみ収録（operation は未収録）: `internetmonitor`（`shapes-1.md`）
+- 収録済み: `internetmonitor` の全 operation（`operations-1.md`）とデータ型（`shapes-1.md`）
+- データ型のみ収録（operation は未収録）: `network-firewall`（`shapes-1.md`〜`shapes-2.md`）
 - 未収録: 上記以外のネットワーク系モデル、IAM アクション（`references/iam-actions/`）、手書きガイド
 
 参照本文は英語（Smithy モデルからの生成物）。
@@ -34,7 +35,8 @@ skills/aws-networking/
       direct-connect/             # README.md / operations-1.md〜operations-2.md / shapes-1.md
       global-accelerator/         # README.md / operations-1.md / shapes-1.md
       interconnect/               # README.md / operations-1.md / shapes-1.md
-      internetmonitor/            # README.md / shapes-1.md（データ型のみ）
+      internetmonitor/            # README.md / operations-1.md / shapes-1.md
+      network-firewall/           # README.md / shapes-1.md〜shapes-2.md（データ型のみ）
 ```
 
 `samples/` と `scripts/` は本スキルに無い。
@@ -49,7 +51,7 @@ skills/aws-networking/
 
 補足:
 
-- operation → 各モデルの `README.md` の表から `operations-1.md#<operation 名の小文字>` へ。データ型・エラー型は `shapes-1.md` の `### <型名>` 見出しで引ける。`cloudfront` の operation は `operations-1.md`〜`operations-4.md` の `#<operation 名の小文字>` へ。`direct-connect` の operation は `operations-1.md`〜`operations-2.md` の `#<operation 名の小文字>` へ。`internetmonitor` は README から `shapes-1.md`（データ型）のみ
+- operation → 各モデルの `README.md` の表から `operations-1.md#<operation 名の小文字>` へ。データ型・エラー型は `shapes-1.md` の `### <型名>` 見出しで引ける。`cloudfront` の operation は `operations-1.md`〜`operations-4.md` の `#<operation 名の小文字>` へ。`direct-connect` の operation は `operations-1.md`〜`operations-2.md` の `#<operation 名の小文字>` へ。`network-firewall` は README から `shapes-1.md`〜`shapes-2.md`（データ型のみ）の `### <型名>` へ
 
 ## タスク → カテゴリ マッピング
 
@@ -63,7 +65,8 @@ skills/aws-networking/
 | Direct Connect の connection・LAG・virtual interface・Direct Connect gateway・interconnect などの operation（CreateConnection・CreateLag・CreatePrivateVirtualInterface・CreateDirectConnectGateway 等）とデータ型（構造体・enum・エラー型）を知りたい | api (direct-connect) | [references/api/direct-connect/README.md](references/api/direct-connect/README.md) |
 | Global Accelerator の accelerator・listener・endpoint group・custom routing・BYOIP・cross-account attachment の operation（CreateAccelerator・CreateListener・CreateEndpointGroup 等）とデータ型を知りたい | api (global-accelerator) | [references/api/global-accelerator/README.md](references/api/global-accelerator/README.md) |
 | パートナーネットワークとの managed connection・connection proposal・environment・attach point の operation（AcceptConnectionProposal 等）とデータ型を知りたい（Direct Connect の interconnect とは別のモデル `interconnect`） | api (interconnect) | [references/api/interconnect/README.md](references/api/interconnect/README.md) |
-| CloudWatch Internet Monitor のデータ型（構造体・enum・エラー型）を知りたい（operation は未収録） | api (internetmonitor) | [references/api/internetmonitor/README.md](references/api/internetmonitor/README.md) |
+| CloudWatch Internet Monitor の monitor・health event・internet event・query の operation（CreateMonitor・GetHealthEvent・StartQuery 等）とデータ型を知りたい | api (internetmonitor) | [references/api/internetmonitor/README.md](references/api/internetmonitor/README.md) |
+| AWS Network Firewall のデータ型（構造体・enum・エラー型）を知りたい（operation は未収録） | api (network-firewall) | [references/api/network-firewall/README.md](references/api/network-firewall/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -76,7 +79,7 @@ skills/aws-networking/
 
 出典（各ページの `source:` に pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`arc-region-switch` 2022-07-26・`arc-zonal-shift` 2022-10-30・`cloudfront-keyvaluestore` 2022-07-26・`cloudfront` 2020-05-31・`direct-connect` 2012-10-25・`global-accelerator` 2018-08-08・`interconnect` 2022-07-26・`internetmonitor` 2021-06-03）
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`arc-region-switch` 2022-07-26・`arc-zonal-shift` 2022-10-30・`cloudfront-keyvaluestore` 2022-07-26・`cloudfront` 2020-05-31・`direct-connect` 2012-10-25・`global-accelerator` 2018-08-08・`interconnect` 2022-07-26・`internetmonitor` 2021-06-03・`network-firewall` 2020-11-12）
 - operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）、取得 2026-12-01（CC BY-SA 4.0）。`references/iam-actions/` のページは未収録
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<model>/<version>/service-2.json` から `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）に載るコマンドのみ
