@@ -38,4 +38,10 @@
 | `PutRegistryCatalogData` | Create or update the catalog data for a public registry. | [operations-1.md](operations-1.md#putregistrycatalogdata) |
 | `PutRepositoryCatalogData` | Creates or updates the catalog data for a repository in a public registry. | [operations-1.md](operations-1.md#putrepositorycatalogdata) |
 | `SetImageStatus` | Sets the status of an image in a premium repository to `ACTIVE` or `DEPRECATED`. | [operations-1.md](operations-1.md#setimagestatus) |
+| `SetPremiumRepositoryPolicy` | Applies a repository policy to the specified premium repository to control access permissions. | [operations-2.md](operations-2.md#setpremiumrepositorypolicy) |
+| `SetRepositoryPolicy` | Applies a repository policy to the specified public repository to control access permissions. | [operations-2.md](operations-2.md#setrepositorypolicy) |
+| `SetRepositoryState` | Sets the state of a premium repository. | [operations-2.md](operations-2.md#setrepositorystate) |
+| `TagResource` | Associates the specified tags to a resource with the specified `resourceArn`. | [operations-2.md](operations-2.md#tagresource) |
+| `UntagResource` | Deletes specified tags from a resource. | [operations-2.md](operations-2.md#untagresource) |
+| `UploadLayerPart` | Uploads an image layer part to Amazon ECR. | [operations-2.md](operations-2.md#uploadlayerpart) |
 | Data types | Structures, unions, enums and errors referenced by the operations of `ecr-public`. | [shapes-1.md](shapes-1.md) |
