@@ -1,7 +1,7 @@
 ---
 name: aws-networking
 description: >
-  AWS (Amazon Web Services) の ARC Region switch (arc-region-switch: CreatePlan・StartPlanExecution・ApprovePlanExecutionStep)・ARC zonal shift / zonal autoshift (arc-zonal-shift: StartZonalShift・UpdateZonalAutoshiftConfiguration・StartPracticeRun)・CloudFront KeyValueStore (cloudfront-keyvaluestore: GetKey・PutKey・UpdateKeys)・CloudFront (cloudfront: データ型) の API operation・データ型。
+  AWS (Amazon Web Services) の ARC Region switch (arc-region-switch: CreatePlan・StartPlanExecution・ApprovePlanExecutionStep)・ARC zonal shift / zonal autoshift (arc-zonal-shift: StartZonalShift・UpdateZonalAutoshiftConfiguration・StartPracticeRun)・CloudFront KeyValueStore (cloudfront-keyvaluestore: GetKey・PutKey・UpdateKeys)・CloudFront (cloudfront: UpdateVpcOrigin・VerifyDnsConfiguration) の API・データ型。
 user-invocable: false
 ---
 
@@ -10,7 +10,7 @@ user-invocable: false
 AWS (Amazon Web Services) のネットワーク系スキル。**現時点で収録しているのは 4 モデル（`arc-region-switch`・`arc-zonal-shift`・`cloudfront-keyvaluestore`・`cloudfront`）のみ**。
 
 - 収録済み: 3 モデルの全 API operation（`operations-1.md`）とデータ型・エラー型（`shapes-1.md`、Smithy モデル由来）。各 operation に HTTP の要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある
-- 収録済み（一部）: `cloudfront` はデータ型のみ（`shapes-1.md`・`shapes-2.md`）。operation と `shapes-3.md`・`shapes-4.md` は未収録
+- 収録済み（一部）: `cloudfront` はデータ型（`shapes-1.md`〜`shapes-4.md`）と operation 2 件（`UpdateVpcOrigin`・`VerifyDnsConfiguration`、`operations-4.md`）。それ以外の operation（`operations-1.md`〜`operations-3.md`）は未収録
 - 未収録: 上記以外のネットワーク系モデル、IAM アクション（`references/iam-actions/`）、手書きガイド
 
 参照本文は英語（Smithy モデルからの生成物）。
@@ -27,7 +27,7 @@ skills/aws-networking/
       arc-region-switch/          # README.md / operations-1.md / shapes-1.md
       arc-zonal-shift/            # README.md / operations-1.md / shapes-1.md
       cloudfront-keyvaluestore/   # README.md / operations-1.md / shapes-1.md
-      cloudfront/                 # README.md / shapes-1.md / shapes-2.md
+      cloudfront/                 # README.md / operations-4.md / shapes-1.md〜shapes-4.md
 ```
 
 `samples/` と `scripts/` は本スキルに無い。
@@ -42,7 +42,7 @@ skills/aws-networking/
 
 補足:
 
-- operation → 各モデルの `README.md` の表から `operations-1.md#<operation 名の小文字>` へ。データ型・エラー型は `shapes-1.md` の `### <型名>` 見出しで引ける。`cloudfront` は operation 未収録のため README にはデータ型の行のみ（`shapes-1.md`・`shapes-2.md`）
+- operation → 各モデルの `README.md` の表から `operations-1.md#<operation 名の小文字>` へ。データ型・エラー型は `shapes-1.md` の `### <型名>` 見出しで引ける。`cloudfront` の operation は `UpdateVpcOrigin`・`VerifyDnsConfiguration` のみ（`operations-4.md`）で、他は未収録
 
 ## タスク → カテゴリ マッピング
 
@@ -52,7 +52,7 @@ skills/aws-networking/
 | リージョン切り替えの plan・plan execution・承認ステップ・Route 53 ヘルスチェックの API を知りたい | api (arc-region-switch) | [references/api/arc-region-switch/README.md](references/api/arc-region-switch/README.md) |
 | zonal shift・zonal autoshift・practice run・managed resource の API を知りたい | api (arc-zonal-shift) | [references/api/arc-zonal-shift/README.md](references/api/arc-zonal-shift/README.md) |
 | CloudFront KeyValueStore のキー取得・登録・一括更新の API を知りたい | api (cloudfront-keyvaluestore) | [references/api/cloudfront-keyvaluestore/README.md](references/api/cloudfront-keyvaluestore/README.md) |
-| CloudFront のデータ型（構造体・enum・エラー型）を知りたい | api (cloudfront) | [references/api/cloudfront/README.md](references/api/cloudfront/README.md) |
+| CloudFront の operation（UpdateVpcOrigin・VerifyDnsConfiguration）とデータ型（構造体・enum・エラー型）を知りたい | api (cloudfront) | [references/api/cloudfront/README.md](references/api/cloudfront/README.md) |
 
 ## 他スキルとの使い分け
 
