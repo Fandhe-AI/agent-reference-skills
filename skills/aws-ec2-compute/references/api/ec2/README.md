@@ -8,3 +8,5 @@
 | Data types (shapes-4) | Structures, unions, enums and errors referenced by the operations of `ec2`. | [shapes-4.md](shapes-4.md) |
 | Data types (shapes-5) | Structures, unions, enums and errors referenced by the operations of `ec2`. | [shapes-5.md](shapes-5.md) |
 | Data types (shapes-6) | Structures, unions, enums and errors referenced by the operations of `ec2`. | [shapes-6.md](shapes-6.md) |
+| Data types (shapes-7) | Structures, unions, enums and errors referenced by the operations of `ec2`. | [shapes-7.md](shapes-7.md) |
+| Data types (shapes-8) | Structures, unions, enums and errors referenced by the operations of `ec2`. | [shapes-8.md](shapes-8.md) |
