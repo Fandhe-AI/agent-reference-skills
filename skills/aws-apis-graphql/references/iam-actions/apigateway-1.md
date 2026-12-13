@@ -90,9 +90,9 @@ Use `apigateway:<Action>` in the `Action` element of an IAM policy. The tables b
 | `MethodResponse` | `arn:${Partition}:apigateway:${Region}::/restapis/${RestApiId}/resources/${ResourceId}/methods/${HttpMethodType}/responses/${StatusCode}` | `aws:ResourceTag/${TagKey}` |
 | `Model` | `arn:${Partition}:apigateway:${Region}::/apis/${ApiId}/models/${ModelId}, arn:${Partition}:apigateway:${Region}::/restapis/${RestApiId}/models/${ModelName}` | `aws:ResourceTag/${TagKey}` |
 | `Models` | `arn:${Partition}:apigateway:${Region}::/apis/${ApiId}/models, arn:${Partition}:apigateway:${Region}::/restapis/${RestApiId}/models` | `aws:ResourceTag/${TagKey}` |
-| `PrivateBasePathMapping` | `arn:${Partition}:apigateway:${Region}::/domainnames/${DomainName}\+${DomainIdentifier}/basepathmappings/${BasePath}` | `aws:ResourceTag/${TagKey}` |
-| `PrivateBasePathMappings` | `arn:${Partition}:apigateway:${Region}::/domainnames/${DomainName}\+${DomainIdentifier}/basepathmappings` | `aws:ResourceTag/${TagKey}` |
-| `PrivateDomainName` | `arn:${Partition}:apigateway:${Region}:${Account}:/domainnames/${DomainName}\+${DomainIdentifier}` | `apigateway:Request/EndpointType`, `apigateway:Resource/EndpointType`, `apigateway:Resource/RoutingMode`, `aws:ResourceTag/${TagKey}` |
+| `PrivateBasePathMapping` | `arn:${Partition}:apigateway:${Region}::/domainnames/${DomainName}+${DomainIdentifier}/basepathmappings/${BasePath}` | `aws:ResourceTag/${TagKey}` |
+| `PrivateBasePathMappings` | `arn:${Partition}:apigateway:${Region}::/domainnames/${DomainName}+${DomainIdentifier}/basepathmappings` | `aws:ResourceTag/${TagKey}` |
+| `PrivateDomainName` | `arn:${Partition}:apigateway:${Region}:${Account}:/domainnames/${DomainName}+${DomainIdentifier}` | `apigateway:Request/EndpointType`, `apigateway:Resource/EndpointType`, `apigateway:Resource/RoutingMode`, `aws:ResourceTag/${TagKey}` |
 | `RequestValidator` | `arn:${Partition}:apigateway:${Region}::/restapis/${RestApiId}/requestvalidators/${RequestValidatorId}` | `aws:ResourceTag/${TagKey}` |
 | `RequestValidators` | `arn:${Partition}:apigateway:${Region}::/restapis/${RestApiId}/requestvalidators` | `aws:ResourceTag/${TagKey}` |
 | `Resource` | `arn:${Partition}:apigateway:${Region}::/restapis/${RestApiId}/resources/${ResourceId}` | `aws:ResourceTag/${TagKey}` |

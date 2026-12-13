@@ -22,7 +22,7 @@ Use `execute-api:<Action>` in the `Action` element of an IAM policy. The tables 
 
 | Resource type | ARN | Condition keys |
 |---|---|---|
-| `execute-api-domain` | `arn:${Partition}:execute-api:${Region}:${Account}:/domainnames/${DomainName}\+${DomainIdentifier}` | not listed |
+| `execute-api-domain` | `arn:${Partition}:execute-api:${Region}:${Account}:/domainnames/${DomainName}+${DomainIdentifier}` | not listed |
 | `execute-api-general` | `arn:${Partition}:execute-api:${Region}:${Account}:${ApiId}/${Stage}/${Method}/${ApiSpecificResourcePath}` | `execute-api:viaDomainArn` |
 
 ### Condition keys
