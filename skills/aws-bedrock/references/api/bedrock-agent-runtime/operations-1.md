@@ -676,7 +676,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 - HTTP: `GET /tags/{resourceArn}` (success 200)
 - CLI: `aws bedrock-agent-runtime list-tags-for-resource`
 - boto3: `list_tags_for_resource` (client `bedrock-agent-runtime`)
-- IAM actions: `bedrock:CallWithBearerToken`
+- IAM actions: `bedrock:CallWithBearerToken`, `bedrock:ListTagsForResource`
 - Read-only
 
 Request (`ListTagsForResourceRequest`):
@@ -914,7 +914,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`BadGatew
 - HTTP: `POST /tags/{resourceArn}` (success 200)
 - CLI: `aws bedrock-agent-runtime tag-resource`
 - boto3: `tag_resource` (client `bedrock-agent-runtime`)
-- IAM actions: `bedrock:CallWithBearerToken`
+- IAM actions: `bedrock:CallWithBearerToken`, `bedrock:TagResource`
 
 Request (`TagResourceRequest`):
 
@@ -935,7 +935,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 - HTTP: `DELETE /tags/{resourceArn}` (success 200)
 - CLI: `aws bedrock-agent-runtime untag-resource`
 - boto3: `untag_resource` (client `bedrock-agent-runtime`)
-- IAM actions: `bedrock:CallWithBearerToken`
+- IAM actions: `bedrock:CallWithBearerToken`, `bedrock:UntagResource`
 - Idempotent
 
 Request (`UntagResourceRequest`):
@@ -982,8 +982,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/bedrock-agent-runtime/service/2023-07-26/bedrock-agent-runtime-2023-07-26.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation (or that every action it maps is documented for another API; see the line below).
-- Checked against the actions table of the Service Authorization Reference: the "API operations defined by" entry of these operations lists actions whose own entries in the actions table link to an operation of another API (the reference lists same-named operations of several APIs under one entry); only those actions are left out. `ListTagsForResource`: the entry lists `bedrock:CallWithBearerToken`, `bedrock:ListTagsForResource`; the actions table links `bedrock:ListTagsForResource` to https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListTagsForResource.html, so that action is not shown; kept: `bedrock:CallWithBearerToken` | `TagResource`: the entry lists `bedrock:CallWithBearerToken`, `bedrock:TagResource`; the actions table links `bedrock:TagResource` to https://docs.aws.amazon.com/bedrock/latest/APIReference/API_TagResource.html, so that action is not shown; kept: `bedrock:CallWithBearerToken` | `UntagResource`: the entry lists `bedrock:CallWithBearerToken`, `bedrock:UntagResource`; the actions table links `bedrock:UntagResource` to https://docs.aws.amazon.com/bedrock/latest/APIReference/API_UntagResource.html, so that action is not shown; kept: `bedrock:CallWithBearerToken`.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
 - Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/bedrock-agent-runtime/2023-07-26/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - Source: https://docs.aws.amazon.com/cli/latest/reference/bedrock-agent-runtime/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
