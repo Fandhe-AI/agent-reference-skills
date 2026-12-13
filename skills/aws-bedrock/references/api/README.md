@@ -7,4 +7,5 @@
 | Agent Registry Control (`agent-registry-control`) | Amazon Web Services Agent Registry is a managed catalog for publishing and discovering resources such as MCP servers, ... | [agent-registry-control/README.md](agent-registry-control/README.md) |
 | Agents for Amazon Bedrock (`bedrock-agent`) | Describes the API operations for creating and managing Amazon Bedrock agents. | [bedrock-agent/README.md](bedrock-agent/README.md) |
 | Agents for Amazon Bedrock Runtime (`bedrock-agent-runtime`) | Contains APIs related to model invocation and querying of knowledge bases. | [bedrock-agent-runtime/README.md](bedrock-agent-runtime/README.md) |
+| Amazon Bedrock AgentCore (`bedrock-agentcore`) | Welcome to the Amazon Bedrock AgentCore Data Plane API reference. | [bedrock-agentcore/README.md](bedrock-agentcore/README.md) |
 | Amazon Bedrock AgentCore Control (`bedrock-agentcore-control`) | Welcome to the Amazon Bedrock AgentCore Control plane API reference. | [bedrock-agentcore-control/README.md](bedrock-agentcore-control/README.md) |
