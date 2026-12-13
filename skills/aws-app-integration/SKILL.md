@@ -1,7 +1,7 @@
 ---
 name: aws-app-integration
 description: >
-  AWS (Amazon Web Services) の AppFlow・AppIntegrations・B2B Data Interchange (b2bi)・CloudWatch Events (cloudwatch-events)・EventBridge・eventbridgev2・pipes・scheduler・schemas・MailManager・MQ・pinpoint-email・ses・sesv2 の operation・データ型・エラー型。CreateFlow・CreatePartnership・PutEvents・PutRule・CreatePipe・CreateSchedule・CreateSchema・CreateBroker・SendEmail・SendRawEmail・SendBounce・CreateEmailIdentity・CreateTenant。
+  AWS (Amazon Web Services) の AppFlow (appflow)・AppIntegrations (appintegrations)・B2B Data Interchange (b2bi)・CloudWatch Events (cloudwatch-events)・EventBridge (eventbridge)・eventbridgev2・pipes・scheduler・schemas・MailManager・MQ・pinpoint-email・ses・sesv2 の operation・型。CreateFlow・CreatePartnership・PutEvents・PutRule・CreatePipe・CreateSchedule・CreateSchema・CreateBroker・SendEmail・SendRawEmail・SendBounce。
 user-invocable: false
 ---
 
@@ -72,7 +72,7 @@ skills/aws-app-integration/
 | AppFlow の flow・connector profile・connector の operation を知りたい | api (appflow) | [references/api/appflow/README.md](references/api/appflow/README.md) |
 | AppIntegrations の operation（データ統合・イベント統合・アプリケーション）を知りたい | api (appintegrations) | [references/api/appintegrations/README.md](references/api/appintegrations/README.md) |
 | B2B Data Interchange の operation（capability・partnership・profile・transformer、`StartTransformerJob`）を知りたい | api (b2bi) | [references/api/b2bi/README.md](references/api/b2bi/README.md) |
-| CloudWatch Events の event bus・rule・target・archive・replay・connection・API destination 等の operation を知りたい | api (cloudwatch-events) | [references/api/cloudwatch-events/README.md](references/api/cloudwatch-events/README.md) |
+| CloudWatch Events の event bus・rule・target・archive・replay・connection・API destination 等の operation、`eventbridge` モデル名での `aws events` コマンド・boto3 client `events`・`events:` IAM action を知りたい | api (cloudwatch-events) | [references/api/cloudwatch-events/README.md](references/api/cloudwatch-events/README.md) |
 | EventBridge の event bus・rule・target・archive・replay・connection・API destination・global endpoint・partner event source 等の operation を知りたい | api (eventbridge) | [references/api/eventbridge/README.md](references/api/eventbridge/README.md) |
 | EventBridgeV2 の event bus・event source・subscriber・resource policy の operation（`PutEvents`・`PutRawEvents`）、CLI（`aws eventsv2`）を知りたい | api (eventbridgev2) | [references/api/eventbridgev2/README.md](references/api/eventbridgev2/README.md) |
 | Mail Manager の ingress point・rule set・traffic policy・relay・archive・address list・Add On の operation を知りたい | api (mailmanager) | [references/api/mailmanager/README.md](references/api/mailmanager/README.md) |
