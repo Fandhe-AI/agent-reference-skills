@@ -1,6 +1,6 @@
 # Agent Reference Skills
 
-Claude Code / Codex / OpenCode 用のスキル（リファレンスドキュメント）とエージェント定義のコレクション。
+Claude Code / Codex / OpenCode / Hermes Agent / Gemini CLI / Muse Code 用のスキル（リファレンスドキュメント）とエージェント定義のコレクション。
 
 公式ドキュメントから抽出・構造化した markdown を [Agent Skills](https://agentskills.io) 形式（`SKILL.md`）のスキルとして提供する。コーディングエージェントがコード作成・レビュー時に自動でライブラリの API リファレンスを参照できるようになる。
 
@@ -24,12 +24,12 @@ npx skills add Fandhe-AI/agent-reference-skills --skill vitest --skill zod --ski
 npx skills add Fandhe-AI/agent-reference-skills --all
 ```
 
-### 導入先エージェントの指定（Claude Code / Codex / OpenCode）
+### 導入先エージェントの指定（Claude Code / Codex / OpenCode / Hermes Agent / Gemini CLI / Muse Code）
 
 `-a`（`--agent`）で導入先を指定する。省略すると対話で選択する（`-y` 付きで省略した場合、実測では `.agents/skills/` と `.claude/skills/` の symlink が作られた）。
 
 ```bash
-# Claude Code + Codex + OpenCode に導入
+# Claude Code + Codex + OpenCode に導入（Gemini CLI・Hermes Agent・Muse Code は下の節）
 npx skills add Fandhe-AI/agent-reference-skills --skill vitest -a claude-code -a codex -a opencode
 
 # Codex と OpenCode のみ
@@ -43,6 +43,24 @@ npx skills add Fandhe-AI/agent-reference-skills --skill vitest -a codex -a openc
 | `-a claude-code` のみ | `.claude/skills/<name>/` に配置 |
 
 `--copy` フラグでシンボリックリンクの代わりにファイルコピーにできる。OpenCode は `.claude/skills/` も互換パスとして読むが、Codex は `.agents/skills/` のみを読む。
+
+#### Hermes Agent・Gemini CLI・Muse Code に入れる
+
+`-a codex` で `.agents/skills/` に入れれば、Codex・OpenCode に加えて Gemini CLI・Hermes Agent・Muse Code も同じ場所から読む。
+
+```bash
+# 1 回で Codex・OpenCode・Gemini CLI・Hermes Agent・Muse Code に導入（project の .agents/skills）
+npx skills add Fandhe-AI/agent-reference-skills --skill vitest -a codex -y
+```
+
+| ツール | 導入後に必要なこと | 根拠 |
+| --- | --- | --- |
+| Gemini CLI | フォルダを trust する（未 trust だと project のスキルは 0 件）。AGENTS.md を読ませるなら設定の `context.fileName` に `["AGENTS.md","GEMINI.md"]` を置く。`gemini skills list` で確認する | trust と一覧は実測（0.41.2）。`context.fileName` は docs |
+| Hermes Agent | `hermes skills trust` を実行する（実行前は 0 件）。`-a hermes-agent`（`.hermes/skills/`）と同じリポで併用しない。同名が両方にあると警告なしで両方とも一覧から消える | 実測（v1.0.3） |
+| Muse Code | skills CLI に agent ID が無いので `-a codex` で入れる。project のスキルは workspace を trust したときだけ読まれる。`.claude/skills/` も走査するため同名を両方に置くと重複し得る。`muse skills list` で確認する | docs のみ（未導入・未実測） |
+
+- Claude Code だけは `-a claude-code`（`.claude/skills/`）で入れる。上の表のとおり併用もできる。
+- `-g` で global に入れるとき、`-a codex -g` の `~/.agents/skills/` は Codex・Gemini CLI・Muse Code が読む（実測ではなく skills CLI と各ツールの docs による）。Hermes Agent は `-a hermes-agent -g`（`~/.hermes/skills/`）で入れる。
 
 ### 必要なスキルだけを入れる
 
