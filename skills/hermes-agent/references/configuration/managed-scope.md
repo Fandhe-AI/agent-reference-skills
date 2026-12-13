@@ -65,7 +65,7 @@ Precedence (highest wins, for pinned keys only):
 - v1 limitations: the managed `.env` is world-readable (`0644`), so use it for non-sensitive values only; the agent's own subprocess shell can set a different env value; root or a user with write access makes it advisory.
 - Out of scope for v1: hard boundary against the agent, native macOS/Windows locations, `managed.d/` drop-ins, signed files, MDM delivery, group-scoped secret permissions.
 - When the managed `config.yaml` pins a non-empty `terminal.backend`, an agent `.env` or `.op.env` that exists but cannot be read (a sandbox launcher withholds them and passes the keys as environment) loads as absent with a warning; without that pin the read error still stops Hermes.
-- Source: https://hermesagent.com/docs/user-guide/managed-scope (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/user-guide/managed-scope (pinned to v1.0.3, retrieved 2026-12-13)
 
 ## Related
 

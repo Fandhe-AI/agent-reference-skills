@@ -56,7 +56,7 @@ Tools (`homeassistant` toolset):
 - HA events are always authorized (no allowlist or pairing). WebSocket heartbeat 30s; reconnect backoff 5s, 10s, 30s, 60s.
 - Blocked service domains: `shell_command`, `command_line`, `python_script`, `pyscript`, `hassio`, `rest_command`. Entity IDs must match `^[a-z_][a-z0-9_]*\.[a-z0-9_]+$`.
 - Releases that bundled Home Assistant: `hermes update` auto-installs the plugin per agent; the old `hermes-agent[homeassistant]` extra is removed. `ha_*` tools sit behind Tool Search when it is on.
-- Source: https://hermesagent.com/docs/user-guide/messaging/homeassistant (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/user-guide/messaging/homeassistant (pinned to v1.0.3, retrieved 2026-12-13)
 
 ## Related
 

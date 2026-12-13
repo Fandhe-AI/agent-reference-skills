@@ -42,7 +42,7 @@ Summarize this article @url:https://arxiv.org/abs/2301.00001
 - Primarily a CLI feature (tab completion is CLI-only). On messaging platforms the gateway expands references in your own message (including text files you attach), resolved against the gateway's working directory (`terminal.cwd`). Surrounding text stays literal: quoted replies, recent channel history, sender names, image descriptions, voice transcripts, attachment notes, and text a platform adds that you did not write (Slack link previews, mentioned names, shared contacts/places, LINE sticker keywords). A text file attached to someone else's message you reply to, or to a message you forward on Discord/Slack, or another member's file shared on Slack, is passed to the agent as a saved file, not pasted. Other people's text that a platform puts into your message is still scanned: forwarded messages (Discord, Slack, Telegram, WhatsApp), pasted Slack message links, and earlier mail quoted in an email reply. The agent can still use `read_file`, `search_files`, `web_extract`.
 - Expanded content is summarized, not preserved verbatim, when context is compressed; use line ranges for large files.
 - Invalid references produce inline warnings (file not found, binary file, folder not found, git stderr, no content extracted, sensitive credential file, outside workspace) rather than failures.
-- Source: https://hermesagent.com/docs/user-guide/features/context-references (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/user-guide/features/context-references (pinned to v1.0.3, retrieved 2026-12-13)
 
 ## Related
 

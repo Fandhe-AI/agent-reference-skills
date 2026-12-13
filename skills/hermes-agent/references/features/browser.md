@@ -118,7 +118,7 @@ browser_cdp(method="Runtime.evaluate",
 - Real-profile browsing, cookie loss: your browser may delete the copied cookies when it starts on the copy (it cannot decrypt them because the copy's encryption key differs, e.g. Chrome's app-bound cookie encryption on Windows). Hermes checks the started copy's cookie jar against the snapshot, stops a copy that lost them and says so; to browse signed in, start your browser with a debugging port and attach it with `/browser connect`.
 - Limitations: cloud sessions expire per provider plan; cloud sessions consume credits (local Chromium and `/browser connect` are free); Lightpanda has no screenshots and one page per session; no terminal, no `browser_exec`.
 - Prefer `web_search` / `web_extract` for simple retrieval; use the browser to interact (click, fill forms, dynamic content).
-- Source: https://hermesagent.com/docs/user-guide/features/browser (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/user-guide/features/browser (pinned to v1.0.3, retrieved 2026-12-13)
 
 ### Migration (v0.22 -> v0.23)
 
