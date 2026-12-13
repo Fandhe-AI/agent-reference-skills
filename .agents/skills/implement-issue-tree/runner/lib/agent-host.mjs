@@ -141,6 +141,7 @@ export const EXEC_RULES = Object.freeze([
   rule('worktree:free-disk-bytes', 'measure-free-disk.sh', [null], 'envelope', null),
   rule('rate-limit:measure', 'measure-rate-limit.sh', [null], 'envelope', null),
   rule('detect:external-checks', 'repo-scan.sh', ['external-checks'], 'envelope', null),
+  rule('detect:cwd-repo', 'repo-scan.sh', ['cwd-repo'], 'envelope', null),
   rule('plan:skip-labels', 'repo-scan.sh', ['skip-labels'], 'envelope', null),
   rule('plan:human-result:#\\d+', 'human-result.sh', [null], 'envelope', null),
   rule('merge:added-files(?::#\\d+)?', 'observe-pr.sh', ['added-files'], 'envelope', null),
