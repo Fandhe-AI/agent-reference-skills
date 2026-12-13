@@ -118,6 +118,29 @@
 | `ModifyCurrentDBClusterCapacity` | Set the capacity of an Aurora Serverless v1 DB cluster to a specific value. | [operations-5.md](operations-5.md#modifycurrentdbclustercapacity) |
 | `ModifyCustomDBEngineVersion` | Modifies the status of a custom engine version (CEV). | [operations-5.md](operations-5.md#modifycustomdbengineversion) |
 | `ModifyDBCapacityReservation` | Modifies a DB capacity reservation. | [operations-5.md](operations-5.md#modifydbcapacityreservation) |
+| `ModifyDBCluster` | Modifies the settings of an Amazon Aurora DB cluster or a Multi-AZ DB cluster. | [operations-6.md](operations-6.md#modifydbcluster) |
+| `ModifyDBClusterEndpoint` | Modifies the properties of an endpoint in an Amazon Aurora DB cluster. | [operations-6.md](operations-6.md#modifydbclusterendpoint) |
+| `ModifyDBClusterParameterGroup` | Modifies the parameters of a DB cluster parameter group. | [operations-6.md](operations-6.md#modifydbclusterparametergroup) |
+| `ModifyDBClusterSnapshotAttribute` | Adds an attribute and values to, or removes an attribute and values from, a manual DB cluster snapshot. | [operations-6.md](operations-6.md#modifydbclustersnapshotattribute) |
+| `ModifyDBInstance` | Modifies settings for a DB instance. | [operations-6.md](operations-6.md#modifydbinstance) |
+| `ModifyDBParameterGroup` | Modifies the parameters of a DB parameter group. | [operations-6.md](operations-6.md#modifydbparametergroup) |
+| `ModifyDBProxy` | Changes the settings for an existing DB proxy. | [operations-6.md](operations-6.md#modifydbproxy) |
+| `ModifyDBProxyEndpoint` | Changes the settings for an existing DB proxy endpoint. | [operations-6.md](operations-6.md#modifydbproxyendpoint) |
+| `ModifyDBProxyTargetGroup` | Modifies the properties of a `DBProxyTargetGroup`. | [operations-6.md](operations-6.md#modifydbproxytargetgroup) |
+| `ModifyDBRecommendation` | Updates the recommendation status and recommended action status for the specified recommendation. | [operations-6.md](operations-6.md#modifydbrecommendation) |
+| `ModifyDBShardGroup` | Modifies the settings of an Aurora Limitless Database DB shard group. | [operations-6.md](operations-6.md#modifydbshardgroup) |
+| `ModifyDBSnapshot` | Updates a manual DB snapshot with a new engine version. | [operations-6.md](operations-6.md#modifydbsnapshot) |
+| `ModifyDBSnapshotAttribute` | Adds an attribute and values to, or removes an attribute and values from, a manual DB snapshot. | [operations-6.md](operations-6.md#modifydbsnapshotattribute) |
+| `ModifyDBSubnetGroup` | Modifies an existing DB subnet group. | [operations-6.md](operations-6.md#modifydbsubnetgroup) |
+| `ModifyEventSubscription` | Modifies an existing RDS event notification subscription. | [operations-6.md](operations-6.md#modifyeventsubscription) |
+| `ModifyGlobalCluster` | Modifies a setting for an Amazon Aurora global database cluster. | [operations-6.md](operations-6.md#modifyglobalcluster) |
+| `ModifyIntegration` | Modifies a zero-ETL integration with Amazon Redshift. | [operations-6.md](operations-6.md#modifyintegration) |
+| `ModifyOptionGroup` | Modifies an existing option group. | [operations-6.md](operations-6.md#modifyoptiongroup) |
+| `ModifyTenantDatabase` | Modifies an existing tenant database in a DB instance. | [operations-6.md](operations-6.md#modifytenantdatabase) |
+| `PromoteReadReplica` | Promotes a read replica DB instance to a standalone DB instance. | [operations-6.md](operations-6.md#promotereadreplica) |
+| `PromoteReadReplicaDBCluster` | Promotes a read replica DB cluster to a standalone DB cluster. | [operations-6.md](operations-6.md#promotereadreplicadbcluster) |
+| `PurchaseReservedDBInstancesOffering` | Purchases a reserved DB instance offering. | [operations-6.md](operations-6.md#purchasereserveddbinstancesoffering) |
+| `RebootDBCluster` | You might need to reboot your DB cluster, usually for maintenance reasons. | [operations-6.md](operations-6.md#rebootdbcluster) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `rds`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `rds`. | [shapes-2.md](shapes-2.md) |
 | Data types (shapes-3) | Structures, unions, enums and errors referenced by the operations of `rds`. | [shapes-3.md](shapes-3.md) |
