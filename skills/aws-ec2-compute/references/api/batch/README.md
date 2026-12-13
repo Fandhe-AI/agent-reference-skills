@@ -29,5 +29,26 @@
 | `GetJobQueueSnapshot` | Provides a snapshot of job queue state, including ordering of `RUNNABLE` jobs, as well as capacity utilization for ... | [operations-1.md](operations-1.md#getjobqueuesnapshot) |
 | `ListConsumableResources` | Returns a list of Batch consumable resources. | [operations-1.md](operations-1.md#listconsumableresources) |
 | `ListJobs` | Returns a list of Batch jobs. | [operations-1.md](operations-1.md#listjobs) |
+| `ListJobsByConsumableResource` | Returns a list of Batch jobs that require a specific consumable resource. | [operations-2.md](operations-2.md#listjobsbyconsumableresource) |
+| `ListQuotaShares` | Returns a list of Batch quota shares associated with a job queue. | [operations-2.md](operations-2.md#listquotashares) |
+| `ListSchedulingPolicies` | Returns a list of Batch scheduling policies. | [operations-2.md](operations-2.md#listschedulingpolicies) |
+| `ListServiceJobs` | Returns a list of service jobs for a specified job queue. | [operations-2.md](operations-2.md#listservicejobs) |
+| `ListTagsForResource` | Lists the tags for an Batch resource. | [operations-2.md](operations-2.md#listtagsforresource) |
+| `RegisterJobDefinition` | Registers an Batch job definition. | [operations-2.md](operations-2.md#registerjobdefinition) |
+| `SubmitJob` | Submits an Batch job from a job definition. | [operations-2.md](operations-2.md#submitjob) |
+| `SubmitServiceJob` | Submits a service job to a specified job queue to run on SageMaker AI. | [operations-2.md](operations-2.md#submitservicejob) |
+| `TagResource` | Associates the specified tags to a resource with the specified `resourceArn`. | [operations-2.md](operations-2.md#tagresource) |
+| `TerminateJob` | Terminates a job in a job queue. | [operations-2.md](operations-2.md#terminatejob) |
+| `TerminateJobs` | Terminates up to 50 jobs in a job queue. | [operations-2.md](operations-2.md#terminatejobs) |
+| `TerminateServiceJob` | Terminates a service job in a job queue. | [operations-2.md](operations-2.md#terminateservicejob) |
+| `TerminateServiceJobs` | Terminates up to 50 service jobs in a job queue. | [operations-2.md](operations-2.md#terminateservicejobs) |
+| `UntagResource` | Deletes specified tags from an Batch resource. | [operations-2.md](operations-2.md#untagresource) |
+| `UpdateComputeEnvironment` | Updates an Batch compute environment. | [operations-2.md](operations-2.md#updatecomputeenvironment) |
+| `UpdateConsumableResource` | Updates a consumable resource. | [operations-2.md](operations-2.md#updateconsumableresource) |
+| `UpdateJobQueue` | Updates a job queue. | [operations-2.md](operations-2.md#updatejobqueue) |
+| `UpdateQuotaShare` | Updates a quota share. | [operations-2.md](operations-2.md#updatequotashare) |
+| `UpdateSchedulingPolicy` | Updates a scheduling policy. | [operations-2.md](operations-2.md#updateschedulingpolicy) |
+| `UpdateServiceEnvironment` | Updates a service environment. | [operations-2.md](operations-2.md#updateserviceenvironment) |
+| `UpdateServiceJob` | Updates the priority of a specified service job in an Batch job queue. | [operations-2.md](operations-2.md#updateservicejob) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `batch`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `batch`. | [shapes-2.md](shapes-2.md) |
