@@ -348,7 +348,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### EventCategory
 
 - Kind: enum
-- Specifies the event category for which aggregation configuration is enabled. Valid value is Data.
+- Specifies the event category. Valid value is `insight`.
 
 | Value | Description |
 |---|---|
@@ -1464,6 +1464,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cloudtrail/service/2013-11-01/cloudtrail-2013-11-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Corrected from the official docs: the model documentation of `EventCategory` says "Specifies the event category for which aggregation configuration is enabled. Valid value is Data."; this enum is the type of the `LookupEvents` request parameter `EventCategory` and its only value in the same model is `insight`, while `Data` is the only value of `EventCategoryAggregation`, the type of `AggregationConfiguration.EventCategory`, whose API Reference page (https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_AggregationConfiguration.html, retrieved 2026-12-13) describes it as "Specifies the event category for which aggregation should be performed." with "Valid Values: `Data`". The AWS CloudTrail API Reference (LookupEvents, request parameter `EventCategory`) (https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_LookupEvents.html, retrieved 2026-12-13) states "Specifies the event category. If you do not specify an event category, events of the category are not returned in the response. For example, if you do not specify `insight` as the value of `EventCategory`, no Insights events are returned. Type: String Valid Values: `insight`". The page shows the corrected text "Specifies the event category. Valid value is `insight`." instead of the model text.
 
 ## Related
 
