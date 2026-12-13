@@ -35,7 +35,9 @@ Response (`StartInstanceRefreshAnswer`):
 
 Errors: [`InstanceRefreshInProgressFault`](shapes-1.md#instancerefreshinprogressfault), [`LimitExceededFault`](shapes-1.md#limitexceededfault), [`ResourceContentionFault`](shapes-1.md#resourcecontentionfault)
 
-Example from the model (`smithy.api#examples` of `StartInstanceRefresh`, lines 11584-11610 of the model file, verbatim): To start an instance refresh
+Example from the model (`smithy.api#examples` of `StartInstanceRefresh`, lines 11584-11610 of the model file): To start an instance refresh
+
+Adapted (not in the official docs): the launch template version in `DesiredConfiguration` is changed from `$Latest` to the numbered version `1` because the example sets `"AutoRollback": true`, and a rollback is not supported when the Auto Scaling group uses the launch template's `$Latest` or `$Default` version (see Notes).
 
 ```json
           {
@@ -46,7 +48,7 @@ Example from the model (`smithy.api#examples` of `StartInstanceRefresh`, lines 1
               "DesiredConfiguration": {
                 "LaunchTemplate": {
                   "LaunchTemplateName": "my-template-for-auto-scaling",
-                  "Version": "$Latest"
+                  "Version": "1"
                 }
               },
               "Preferences": {
@@ -249,6 +251,7 @@ Example from the model (`smithy.api#examples` of `UpdateAutoScalingGroup`, lines
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/auto-scaling/service/2011-01-01/auto-scaling-2011-01-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_autoscaling.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
 - Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/autoscaling/2011-01-01/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Adapted from the official docs: in the `StartInstanceRefresh` example "To start an instance refresh", `"Version": "$Latest"` is changed to `"Version": "1"`. The example sets `"AutoRollback": true`, while the model documentation of `RefreshPreferences.AutoRollback` says a rollback is not supported when "The Auto Scaling group uses the launch template's `$Latest` or `$Default` version", and the Amazon EC2 Auto Scaling User Guide (https://docs.aws.amazon.com/autoscaling/ec2/userguide/instance-refresh-rollback.html, retrieved 2026-12-13) states "You can only roll back to a previous version of a launch template if the version is a specific numbered version. The rollback option is not available if the Auto Scaling group is configured to use the `$Latest` or `$Default` launch template version." Its auto rollback example uses `"Version": "1"`.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - Source: https://docs.aws.amazon.com/cli/latest/reference/autoscaling/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
 
