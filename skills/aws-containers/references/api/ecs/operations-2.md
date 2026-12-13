@@ -77,7 +77,7 @@ Example from the model (`smithy.api#examples` of `DescribeCapacityProviders`, li
                 }
               ]
             }
-          }
+          },
 ```
 
 Example from the model (`smithy.api#examples` of `DescribeCapacityProviders`, lines 9433-9469 of the model file, verbatim): To describe a specific capacity provider
@@ -841,7 +841,7 @@ Example from the model (`smithy.api#examples` of `DescribeServiceDeployments`, l
               ],
               "failures": []
             }
-          }
+          },
 ```
 
 Example from the model (`smithy.api#examples` of `DescribeServiceDeployments`, lines 11105-11167 of the model file, verbatim): To describe a service deployment with a paused lifecycle hook
@@ -973,7 +973,7 @@ Example from the model (`smithy.api#examples` of `DescribeServiceRevisions`, lin
               ],
               "failures": []
             }
-          }
+          },
 ```
 
 Example from the model (`smithy.api#examples` of `DescribeServiceRevisions`, lines 11299-11333 of the model file, verbatim): To describe a service revision with a monitoring configuration
@@ -1093,7 +1093,7 @@ Example from the model (`smithy.api#examples` of `DescribeServices`, lines 11416
                 }
               ]
             }
-          }
+          },
 ```
 
 Example from the model (`smithy.api#examples` of `DescribeServices`, lines 11465-11520 of the model file, verbatim): To describe a service with a pause lifecycle hook
@@ -1469,7 +1469,6 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ClientEx
 - Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/ecs/2014-11-13/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - Source: https://docs.aws.amazon.com/cli/latest/reference/ecs/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
-- Adapted from the model: in the verbatim `smithy.api#examples` excerpts, the trailing comma that separates list elements in the model is dropped from the last line of each fence so that each fence parses as JSON.
 
 ## Related
 

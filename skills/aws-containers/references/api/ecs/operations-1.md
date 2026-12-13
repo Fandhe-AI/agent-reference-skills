@@ -91,7 +91,7 @@ Example from the model (`smithy.api#examples` of `ContinueServiceDeployment`, li
             "output": {
               "serviceDeploymentArn": "arn:aws:ecs:us-east-1:123456789012:service-deployment/MyCluster/MyService/r9i43YFjvgF_xlg7m2eJ1r"
             }
-          }
+          },
 ```
 
 Example from the model (`smithy.api#examples` of `ContinueServiceDeployment`, lines 4135-4146 of the model file, verbatim): To roll back a paused service deployment
@@ -497,7 +497,7 @@ Example from the model (`smithy.api#examples` of `CreateService`, lines 5178-522
                 "taskDefinition": "arn:aws:ecs:us-east-1:012345678910:task-definition/default/hello_world:6"
               }
             }
-          }
+          },
 ```
 
 Example from the model (`smithy.api#examples` of `CreateService`, lines 5228-5282 of the model file, verbatim): To create a new service behind a load balancer
@@ -557,7 +557,7 @@ Example from the model (`smithy.api#examples` of `CreateService`, lines 5228-528
                 "taskDefinition": "arn:aws:ecs:us-east-1:012345678910:task-definition/default/console-sample-app-static:6"
               }
             }
-          }
+          },
 ```
 
 Example from the model (`smithy.api#examples` of `CreateService`, lines 5283-5350 of the model file, verbatim): To create a service with a pause lifecycle hook
@@ -630,7 +630,7 @@ Example from the model (`smithy.api#examples` of `CreateService`, lines 5283-535
                 "taskDefinition": "arn:aws:ecs:us-east-1:012345678910:task-definition/ecs-demo:1"
               }
             }
-          }
+          },
 ```
 
 Example from the model (`smithy.api#examples` of `CreateService`, lines 5351-5386 of the model file, verbatim): To create a service with a monitoring configuration
@@ -804,7 +804,7 @@ Example from the model (`smithy.api#examples` of `DeleteAccountSetting`, lines 7
                 "principalArn": "arn:aws:iam::<aws_account_id>:user/principalName"
               }
             }
-          }
+          },
 ```
 
 Example from the model (`smithy.api#examples` of `DeleteAccountSetting`, lines 7348-7362 of the model file, verbatim): To delete the account settings for a specific IAM user or IAM role
@@ -1407,9 +1407,9 @@ Example from the model (`smithy.api#examples` of `DeregisterTaskDefinition`, lin
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ecs.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
 - Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/ecs/2014-11-13/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
+- Corrected from the official docs: the model documentation of `CreateClusterRequest.capacityProviders` says "The PutCapacityProvider API operation is used to update the list of available capacity providers for a cluster after the cluster is created."; the model has no operation `PutCapacityProvider`, and the linked page https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_PutCapacityProvider.html returns 404 (checked 2026-12-14); the operation that updates the capacity providers of an existing cluster is `PutClusterCapacityProviders`. The API Reference page of CreateCluster repeats the model text. The Amazon ECS API Reference (PutClusterCapacityProviders) (https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_PutClusterCapacityProviders.html, retrieved 2026-12-14) states "Modifies the available capacity providers and the default capacity provider strategy for a cluster.". The table shows the corrected text "The short name of one or more capacity providers to associate with the cluster. A capacity provider must be associated with a cluster before it can be included as part of the default capacity provider strategy of the cluster or used in a capacity provider strategy when calling the [CreateService](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_CreateService.html) or [RunTask](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_RunTask.html) actions.<br>If specifying a capacity provider that uses an Auto Scaling group, the capacity provider must be created but not associated with another cluster. New Auto Scaling group capacity providers can be created with the [CreateCapacityProvider](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_CreateCapacityProvider.html) API operation.<br>To use a Fargate capacity provider, specify either the `FARGATE` or `FARGATE_SPOT` capacity providers. The Fargate capacity providers are available to all accounts and only need to be associated with a cluster to be used.<br>The [PutClusterCapacityProviders](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_PutClusterCapacityProviders.html) API operation is used to update the list of available capacity providers for a cluster after the cluster is created." instead of the model text.
+- Corrected from the official docs: the model documentation of `CreateTaskSetRequest.capacityProviderStrategy` says "New capacity providers can be created with the CreateCapacityProviderProviderAPI operation."; the model has no operation `CreateCapacityProviderProvider`, and the linked page https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_CreateCapacityProviderProvider.html returns 404 (checked 2026-12-14); the operation that creates a capacity provider is `CreateCapacityProvider`. The API Reference page of CreateTaskSet repeats the model text. The Amazon ECS API Reference (CreateCapacityProvider) (https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_CreateCapacityProvider.html, retrieved 2026-12-14) states "Creates a capacity provider.". The table shows the corrected text "The capacity provider strategy to use for the task set.<br>A capacity provider strategy consists of one or more capacity providers along with the `base` and `weight` to assign to them. A capacity provider must be associated with the cluster to be used in a capacity provider strategy. The [PutClusterCapacityProviders](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_PutClusterCapacityProviders.html) API is used to associate a capacity provider with a cluster. Only capacity providers with an `ACTIVE` or `UPDATING` status can be used.<br>If a `capacityProviderStrategy` is specified, the `launchType` parameter must be omitted. If no `capacityProviderStrategy` or `launchType` is specified, the `defaultCapacityProviderStrategy` for the cluster is used.<br>If specifying a capacity provider that uses an Auto Scaling group, the capacity provider must already be created. New capacity providers can be created with the [CreateCapacityProvider](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_CreateCapacityProvider.html)API operation.<br>To use a Fargate capacity provider, specify either the `FARGATE` or `FARGATE_SPOT` capacity providers. The Fargate capacity providers are available to all accounts and only need to be associated with a cluster to be used.<br>The [PutClusterCapacityProviders](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_PutClusterCapacityProviders.html) API operation is used to update the list of available capacity providers for a cluster after the cluster is created." instead of the model text.
 - Source: https://docs.aws.amazon.com/cli/latest/reference/ecs/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
-- Corrected from the official docs: the model's descriptions of `CreateCluster` `capacityProviders` and `CreateTaskSet` `capacityProviderStrategy` name the non-existent operations `PutCapacityProvider` and `CreateCapacityProviderProvider`; replaced with `PutClusterCapacityProviders` and `CreateCapacityProvider` (the operations listed in this file and in the ECS API Reference https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_PutClusterCapacityProviders.html, retrieved 2026-12-14), links included.
-- Adapted from the model: in the verbatim `smithy.api#examples` excerpts, the trailing comma that separates list elements in the model is dropped from the last line of each fence so that each fence parses as JSON.
 
 ## Related
 
