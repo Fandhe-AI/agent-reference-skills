@@ -1,7 +1,7 @@
 ---
 name: aws-networking
 description: >
-  AWS (Amazon Web Services) の CloudFront CreateDistribution・CreateInvalidation・UpdateVpcOrigin、Direct Connect CreateConnection・CreateLag・VirtualInterface・DirectConnectGateway、Global Accelerator CreateAccelerator、interconnect AcceptConnectionProposal、CloudWatch Internet Monitor、KeyValueStore GetKey・PutKey、Region switch CreatePlan・StartPlanExecution、zonal shift StartZonalShift・StartPracticeRun の API。
+  AWS の CloudFront CreateDistribution・CreateInvalidation・UpdateVpcOrigin、Direct Connect (direct-connect) CreateConnection・VirtualInterface・DirectConnectGateway、Global Accelerator、interconnect、Internet Monitor、KeyValueStore (cloudfront-keyvaluestore) GetKey・PutKey、ARC Region switch (arc-region-switch) CreatePlan・StartPlanExecution、zonal shift / autoshift (arc-zonal-shift) StartZonalShift・StartPracticeRun の API。
 user-invocable: false
 ---
 
