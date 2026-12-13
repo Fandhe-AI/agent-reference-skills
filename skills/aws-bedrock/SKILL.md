@@ -7,13 +7,13 @@ user-invocable: false
 
 # aws-bedrock
 
-AWS (Amazon Web Services) の Amazon Bedrock 系スキル。現時点では API モデル `agent-registry-control`・`agent-registry`・`agent-discovery` の operation と、データ型・エラー型を収録する。`bedrock-agent-runtime` と `bedrock-agent` は全 operation とデータ型、`bedrock-agentcore-control` はデータ型の一部を収録する。
+AWS (Amazon Web Services) の Amazon Bedrock 系スキル。現時点では API モデル `agent-registry-control`・`agent-registry`・`agent-discovery` の operation と、データ型・エラー型を収録する。`bedrock-agent-runtime` と `bedrock-agent` は全 operation とデータ型、`bedrock-agentcore-control` は全データ型（operation は未収録）を収録する。
 
 - 収録済み: `agent-registry-control`（24 operation）・`agent-registry`（3 operation）・`agent-discovery`（1 operation）の全 operation（`operations-1.md`）とデータ型・エラー型（`shapes-1.md`）。各 operation に HTTP の要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある
 - 収録済み: `bedrock-agent-runtime`（Agents for Amazon Bedrock Runtime、35 operation）の全 operation（`operations-1.md`）とデータ型・エラー型（`shapes-1.md`〜`shapes-3.md`）。IAM アクションは `bedrock:` 接頭辞
 - 収録済み: `bedrock-agent`（Agents for Amazon Bedrock、86 operation）の全 operation（`operations-1.md`・`operations-2.md`）とデータ型・エラー型（`shapes-1.md`〜`shapes-3.md`）
-- 収録済み（一部）: `bedrock-agentcore-control`（Amazon Bedrock AgentCore Control）はデータ型のみ（operation は未収録）。`shapes-1.md`・`shapes-2.md`（part 1/5・2/5）。`shapes-3.md`〜`shapes-5.md` と `operations-*.md` は未収録
-- 未収録: 残りの 6 モデル（`bedrock`・`bedrock-agentcore`・`bedrock-data-automation`・`bedrock-data-automation-runtime`・`bedrock-runtime`・`nova-act`）、`bedrock-agentcore-control` の残りのページ、IAM アクションのページ（`references/iam-actions/`）、手書きガイド
+- 収録済み: `bedrock-agentcore-control`（Amazon Bedrock AgentCore Control）はデータ型のみ（operation は未収録）。`shapes-1.md`〜`shapes-5.md`（part 1/5〜5/5）。`operations-*.md` は未収録
+- 未収録: 残りの 6 モデル（`bedrock`・`bedrock-agentcore`・`bedrock-data-automation`・`bedrock-data-automation-runtime`・`bedrock-runtime`・`nova-act`）、`bedrock-agentcore-control` の operation ページ（`operations-*.md`）、IAM アクションのページ（`references/iam-actions/`）、手書きガイド
 
 参照本文は英語（Smithy モデルからの生成物）。
 
@@ -31,7 +31,7 @@ skills/aws-bedrock/
       agent-registry-control/     # README.md + operations-1.md + shapes-1.md
       bedrock-agent/              # README.md + operations-1.md・operations-2.md + shapes-1.md〜shapes-3.md
       bedrock-agent-runtime/      # README.md + operations-1.md + shapes-1.md〜shapes-3.md
-      bedrock-agentcore-control/  # README.md + shapes-1.md・shapes-2.md（データ型 part 1/5・2/5 のみ）
+      bedrock-agentcore-control/  # README.md + shapes-1.md〜shapes-5.md（データ型のみ、operation は未収録）
 ```
 
 `samples/` と `scripts/` は本スキルに無い。
@@ -48,7 +48,7 @@ skills/aws-bedrock/
 
 - operation → 各モデルの README で名前を探して `operations-1.md` を開く（`bedrock-agent` は README で `operations-1.md` / `operations-2.md` のどちらかを引く）。operation 名の見出しで引ける
 - データ型・エラー型 → 同 README から `shapes-1.md`（`bedrock-agent-runtime` は `shapes-1.md`〜`shapes-3.md`、`bedrock-agent` も `shapes-1.md`〜`shapes-3.md`）へ。型は `### <型名>` 見出しで引ける
-- `bedrock-agentcore-control` は README に `shapes-1.md`・`shapes-2.md` の 2 行しか無い。型は両ページを `### <型名>` で grep して引く
+- `bedrock-agentcore-control` は README に `shapes-1.md`〜`shapes-5.md` の 5 行のみ（operation の行は無い）。型は 5 ページを `### <型名>` で grep して引く
 
 ## タスク → カテゴリ マッピング
 

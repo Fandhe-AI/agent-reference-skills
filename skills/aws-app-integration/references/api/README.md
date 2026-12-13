@@ -11,3 +11,6 @@
 | MailManager (`mailmanager`) | The Amazon SES Mail Manager API contains operations and data types that comprise the Mail Manager feature of Amazon ... | [mailmanager/README.md](mailmanager/README.md) |
 | AmazonMQ (`mq`) | Amazon MQ is a managed message broker service for Apache ActiveMQ and RabbitMQ that makes it easy to set up and operate ... | [mq/README.md](mq/README.md) |
 | Amazon Pinpoint Email Service (`pinpoint-email`) | Welcome to the Amazon Pinpoint Email API Reference. | [pinpoint-email/README.md](pinpoint-email/README.md) |
+| Amazon EventBridge Pipes (`pipes`) | Amazon EventBridge Pipes connects event sources to targets. | [pipes/README.md](pipes/README.md) |
+| Amazon EventBridge Scheduler (`scheduler`) | Amazon EventBridge Scheduler is a serverless scheduler that allows you to create, run, and manage tasks from one ... | [scheduler/README.md](scheduler/README.md) |
+| Schemas (`schemas`) | Amazon EventBridge Schema Registry | [schemas/README.md](schemas/README.md) |

@@ -14,7 +14,7 @@ AWS (Amazon Web Services) のネットワーク系スキル。**現時点で収�
 - 収録済み: `direct-connect` の全 operation（`operations-1.md`〜`operations-2.md`）とデータ型・エラー型（`shapes-1.md`）
 - 収録済み: `global-accelerator`・`interconnect` の全 operation（`operations-1.md`）とデータ型（`shapes-1.md`）
 - 収録済み: `internetmonitor` の全 operation（`operations-1.md`）とデータ型（`shapes-1.md`）
-- データ型のみ収録（operation は未収録）: `network-firewall`（`shapes-1.md`〜`shapes-2.md`）
+- 収録済み: `network-firewall` の全 operation（`operations-1.md`〜`operations-2.md`）とデータ型（`shapes-1.md`〜`shapes-2.md`）
 - 未収録: 上記以外のネットワーク系モデル、IAM アクション（`references/iam-actions/`）、手書きガイド
 
 参照本文は英語（Smithy モデルからの生成物）。
@@ -36,7 +36,7 @@ skills/aws-networking/
       global-accelerator/         # README.md / operations-1.md / shapes-1.md
       interconnect/               # README.md / operations-1.md / shapes-1.md
       internetmonitor/            # README.md / operations-1.md / shapes-1.md
-      network-firewall/           # README.md / shapes-1.md〜shapes-2.md（データ型のみ）
+      network-firewall/           # README.md / operations-1.md〜operations-2.md / shapes-1.md〜shapes-2.md
 ```
 
 `samples/` と `scripts/` は本スキルに無い。
@@ -51,7 +51,7 @@ skills/aws-networking/
 
 補足:
 
-- operation → 各モデルの `README.md` の表から `operations-1.md#<operation 名の小文字>` へ。データ型・エラー型は `shapes-1.md` の `### <型名>` 見出しで引ける。`cloudfront` の operation は `operations-1.md`〜`operations-4.md` の `#<operation 名の小文字>` へ。`direct-connect` の operation は `operations-1.md`〜`operations-2.md` の `#<operation 名の小文字>` へ。`network-firewall` は README から `shapes-1.md`〜`shapes-2.md`（データ型のみ）の `### <型名>` へ
+- operation → 各モデルの `README.md` の表から `operations-1.md#<operation 名の小文字>` へ。データ型・エラー型は `shapes-1.md` の `### <型名>` 見出しで引ける。`cloudfront` の operation は `operations-1.md`〜`operations-4.md` の `#<operation 名の小文字>` へ。`direct-connect` の operation は `operations-1.md`〜`operations-2.md` の `#<operation 名の小文字>` へ。`network-firewall` の operation は `operations-1.md`〜`operations-2.md` の `#<operation 名の小文字>` へ、データ型は `shapes-1.md`〜`shapes-2.md` の `### <型名>` へ
 
 ## タスク → カテゴリ マッピング
 
@@ -66,7 +66,7 @@ skills/aws-networking/
 | Global Accelerator の accelerator・listener・endpoint group・custom routing・BYOIP・cross-account attachment の operation（CreateAccelerator・CreateListener・CreateEndpointGroup 等）とデータ型を知りたい | api (global-accelerator) | [references/api/global-accelerator/README.md](references/api/global-accelerator/README.md) |
 | パートナーネットワークとの managed connection・connection proposal・environment・attach point の operation（AcceptConnectionProposal 等）とデータ型を知りたい（Direct Connect の interconnect とは別のモデル `interconnect`） | api (interconnect) | [references/api/interconnect/README.md](references/api/interconnect/README.md) |
 | CloudWatch Internet Monitor の monitor・health event・internet event・query の operation（CreateMonitor・GetHealthEvent・StartQuery 等）とデータ型を知りたい | api (internetmonitor) | [references/api/internetmonitor/README.md](references/api/internetmonitor/README.md) |
-| AWS Network Firewall のデータ型（構造体・enum・エラー型）を知りたい（operation は未収録） | api (network-firewall) | [references/api/network-firewall/README.md](references/api/network-firewall/README.md) |
+| AWS Network Firewall の firewall・firewall policy・rule group・TLS inspection configuration・analysis report・flow capture の operation（CreateFirewall・CreateFirewallPolicy・CreateRuleGroup・CreateTLSInspectionConfiguration・StartAnalysisReport 等）とデータ型（構造体・enum・エラー型）を知りたい | api (network-firewall) | [references/api/network-firewall/README.md](references/api/network-firewall/README.md) |
 
 ## 他スキルとの使い分け
 
