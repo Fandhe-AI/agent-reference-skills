@@ -1,17 +1,17 @@
 ---
 name: aws-rds-aurora
 description: >
-  AWS (Amazon Web Services) の Amazon Aurora DSQL (dsql: CreateCluster・GetCluster・CreateStream)・Performance Insights (pi: GetResourceMetrics・DescribeDimensionKeys)・RDS Data API (rds-data: ExecuteStatement・BeginTransaction) の API operation とデータ型、Amazon RDS (rds) のデータ型（全 3 ページ）。rds の operation・IAM アクション (rds)・ガイドは今後追加。
+  AWS (Amazon Web Services) の Amazon Aurora DSQL (dsql: CreateCluster・GetCluster・CreateStream)・Performance Insights (pi: GetResourceMetrics・DescribeDimensionKeys)・RDS Data API (rds-data: ExecuteStatement・BeginTransaction) の API operation とデータ型、Amazon RDS (rds: CreateDBCluster・AddTagsToResource・BacktrackDBCluster) の operation 先頭 19 件とデータ型。rds の残りの operation・ガイドは今後追加。
 user-invocable: false
 ---
 
 # aws-rds-aurora
 
-AWS (Amazon Web Services) の Amazon RDS / Amazon Aurora 系スキル。**現時点の収録は `dsql`・`pi`・`rds-data` の API operation とデータ型、`rds` のデータ型のみ**。
+AWS (Amazon Web Services) の Amazon RDS / Amazon Aurora 系スキル。**現時点の収録は `dsql`・`pi`・`rds-data` の API operation とデータ型、`rds` の operation の一部（先頭 19 件）とデータ型**。
 
 - 収録済み: `dsql`（Amazon Aurora DSQL、16 operation）・`pi`（Performance Insights、14 operation）・`rds-data`（RDS Data API、6 operation）の全 operation とデータ型（各 `operations-1.md`・`shapes-1.md`）。各 operation に HTTP 要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある
-- 収録済み（一部）: `rds`（Amazon Relational Database Service）のデータ型 `shapes-1.md`〜`shapes-3.md`（データ型のみ・operation は未収録）
-- 未収録（今後追加。範囲は未定）: `rds` の operation、`rds` を含む IAM アクション（Service Authorization Reference）、手書きガイド
+- 収録済み（一部）: `rds`（Amazon Relational Database Service）の operation `operations-1.md`（`AddRoleToDBCluster`〜`CreateDBClusterEndpoint` の 19 件のみ）とデータ型 `shapes-1.md`〜`shapes-3.md`。各 operation に HTTP 要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある
+- 未収録（今後追加。範囲は未定）: `rds` の残りの operation（`operations-2.md` 以降）、手書きガイド
 
 参照本文は英語（Smithy モデルからの生成物）。
 
@@ -37,7 +37,8 @@ skills/aws-rds-aurora/
         operations-1.md
         shapes-1.md
       rds/
-        README.md                 # データ型のみ（operation は未収録）
+        README.md                 # operation の一部（19 件）とデータ型
+        operations-1.md           # operation（先頭 19 件のみ）
         shapes-1.md               # データ型（3 分割）
         shapes-2.md
         shapes-3.md
@@ -55,7 +56,7 @@ skills/aws-rds-aurora/
 
 - operation は README の名前から `operations-1.md#<小文字の operation 名>` へ。型は `shapes-1.md` の `### <型名>` 見出しで引ける
 - `rds` の型は `shapes-1.md`〜`shapes-3.md` の `### <型名>` で引ける。どのページにあるかは README から順にたどるか grep する
-- `rds` は operation を収録していない。DB インスタンス・クラスターの操作は未収録
+- `rds` の operation は README の名前から `operations-1.md#<小文字の operation 名>` へ。ただし先頭 19 件のみで、README に無い operation は未収録
 
 ## タスク → カテゴリ マッピング
 
@@ -65,7 +66,7 @@ skills/aws-rds-aurora/
 | Aurora DSQL のクラスター・ストリーム・ポリシーの API を知りたい | api (dsql) | [references/api/dsql/README.md](references/api/dsql/README.md) |
 | Performance Insights のメトリクス・ディメンション・分析レポートの API を知りたい | api (pi) | [references/api/pi/README.md](references/api/pi/README.md) |
 | RDS Data API で SQL 実行・トランザクションを行う API を知りたい | api (rds-data) | [references/api/rds-data/README.md](references/api/rds-data/README.md) |
-| Amazon RDS (`rds`) のデータ型・エラー型を知りたい | api (rds) | [references/api/rds/README.md](references/api/rds/README.md) |
+| Amazon RDS (`rds`) の DB クラスター・タグ・IAM ロール関連 operation（先頭 19 件）とデータ型・エラー型を知りたい | api (rds) | [references/api/rds/README.md](references/api/rds/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -80,7 +81,7 @@ skills/aws-rds-aurora/
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`dsql` 2018-05-10・`pi` 2018-02-27・`rds-data` 2018-08-01・`rds` 2014-10-31）
-- operation ページの「IAM actions」行（`dsql`・`pi`・`rds-data`）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
+- operation ページの「IAM actions」行（`dsql`・`pi`・`rds-data`・`rds`）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<model>/<version>/service-2.json` から `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）に載るコマンドのみ
 

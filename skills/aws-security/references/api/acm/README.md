@@ -32,5 +32,30 @@
 | `ListCertificates` | Retrieves a list of certificate ARNs and domain names. | [operations-1.md](operations-1.md#listcertificates) |
 | `ListInventoryFindings` | Lists the open findings for one certificate. | [operations-1.md](operations-1.md#listinventoryfindings) |
 | `ListInventoryRelatedResources` | Lists the resources that one certificate maps to: AWS Certificate Manager certificates, AWS Private Certificate ... | [operations-1.md](operations-1.md#listinventoryrelatedresources) |
+| `ListInventoryUsages` | Lists the places where one certificate was observed in use, such as load balancers and Amazon CloudFront distributions. | [operations-2.md](operations-2.md#listinventoryusages) |
+| `ListTagsForCertificate` | Lists the tags that have been applied to the ACM certificate. | [operations-2.md](operations-2.md#listtagsforcertificate) |
+| `ListTagsForResource` | Lists the tags associated with an ACM resource. | [operations-2.md](operations-2.md#listtagsforresource) |
+| `PutAccountConfiguration` | Adds or modifies account-level configurations in ACM. | [operations-2.md](operations-2.md#putaccountconfiguration) |
+| `PutInventoryConfiguration` | Sets the organization's configuration for Certificate inventory for organizations, and returns it. | [operations-2.md](operations-2.md#putinventoryconfiguration) |
+| `RemoveTagsFromCertificate` | Remove one or more tags from an ACM certificate. | [operations-2.md](operations-2.md#removetagsfromcertificate) |
+| `RenewCertificate` | Renews an eligible ACM certificate. | [operations-2.md](operations-2.md#renewcertificate) |
+| `RenewMemberCertificate` | Renews an AWS Certificate Manager (ACM) certificate in a member account of the caller's organization. | [operations-2.md](operations-2.md#renewmembercertificate) |
+| `RequestCertificate` | Requests an ACM certificate for use with other Amazon Web Services services. | [operations-2.md](operations-2.md#requestcertificate) |
+| `ResendValidationEmail` | Resends the email that requests domain ownership validation. | [operations-2.md](operations-2.md#resendvalidationemail) |
+| `RestoreMemberCertificateAuthority` | Restores a deleted private certificate authority (CA) in a member account of the caller's organization. | [operations-2.md](operations-2.md#restoremembercertificateauthority) |
+| `RevokeAcmeAccount` | Revokes an ACME account, preventing it from requesting or revoking certificates. | [operations-2.md](operations-2.md#revokeacmeaccount) |
+| `RevokeAcmeExternalAccountBinding` | Revokes an external account binding, preventing new ACME accounts from being registered using this binding. | [operations-2.md](operations-2.md#revokeacmeexternalaccountbinding) |
+| `RevokeCertificate` | Revokes a public ACM certificate. | [operations-2.md](operations-2.md#revokecertificate) |
+| `RevokeMemberCertificate` | Revokes an AWS Certificate Manager (ACM) certificate in a member account of the caller's organization, and returns the ... | [operations-2.md](operations-2.md#revokemembercertificate) |
+| `RevokeMemberIssuedCertificate` | Revokes a certificate that a private certificate authority (CA) in a member account of the caller's organization issued. | [operations-2.md](operations-2.md#revokememberissuedcertificate) |
+| `SearchCertificates` | Retrieves a list of certificates matching search criteria. | [operations-2.md](operations-2.md#searchcertificates) |
+| `SearchInventory` | Searches Certificate inventory for organizations and returns one page of certificates, with the number that match. | [operations-2.md](operations-2.md#searchinventory) |
+| `TagResource` | Adds one or more tags to an ACM resource. | [operations-2.md](operations-2.md#tagresource) |
+| `UntagResource` | Removes one or more tags from an ACM resource. | [operations-2.md](operations-2.md#untagresource) |
+| `UpdateAcmeDomainValidation` | Updates the prevalidation configuration of an existing domain validation. | [operations-2.md](operations-2.md#updateacmedomainvalidation) |
+| `UpdateAcmeEndpoint` | Updates the configuration of an existing ACME endpoint. | [operations-2.md](operations-2.md#updateacmeendpoint) |
+| `UpdateCertificateOptions` | Updates certificate options. | [operations-2.md](operations-2.md#updatecertificateoptions) |
+| `UpdateMemberCertificateAuthority` | Updates the status or the revocation configuration of a private certificate authority (CA) in a member account of the ... | [operations-2.md](operations-2.md#updatemembercertificateauthority) |
+| `UpdateMemberCertificateOptions` | Updates the options of an AWS Certificate Manager (ACM) certificate in a member account of the caller's organization. | [operations-2.md](operations-2.md#updatemembercertificateoptions) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `acm`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `acm`. | [shapes-2.md](shapes-2.md) |
