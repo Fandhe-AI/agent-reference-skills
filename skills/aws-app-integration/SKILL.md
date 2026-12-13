@@ -1,7 +1,7 @@
 ---
 name: aws-app-integration
 description: >
-  AWS (Amazon Web Services) の AppFlow API・AppIntegrations・B2B Data Interchange (b2bi)・CloudWatch Events (cloudwatch-events)・EventBridge・eventbridgev2・MailManager の operation・データ型・エラー型。CreateFlow・StartFlow・DescribeFlow・CreateConnectorProfile・RegisterConnector・CreateDataIntegration・CreateEventIntegration・CreatePartnership・StartTransformerJob・PutEvents・PutRule・CreateSubscriber・CreateIngressPoint。
+  AWS (Amazon Web Services) の AppFlow (appflow)・AppIntegrations (appintegrations)・B2B Data Interchange (b2bi)・CloudWatch Events (cloudwatch-events)・EventBridge (eventbridge)・eventbridgev2・MailManager の operation・データ型・エラー型。CreateFlow・StartFlow・CreateConnectorProfile・RegisterConnector・CreateDataIntegration・CreateEventIntegration・CreatePartnership・StartTransformerJob・PutEvents・PutRule・CreateSubscriber。
 user-invocable: false
 ---
 
