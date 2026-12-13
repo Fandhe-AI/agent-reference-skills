@@ -16,3 +16,4 @@
 | Schemas (`schemas`) | Amazon EventBridge Schema Registry | [schemas/README.md](schemas/README.md) |
 | Amazon Simple Email Service (`ses`) | This document contains reference information for the Amazon Simple Email Service (Amazon SES) API, version 2010-12-01. | [ses/README.md](ses/README.md) |
 | Amazon Simple Email Service (`sesv2`) | Amazon SES is an Amazon Web Services service that you can use to send email messages to your customers. | [sesv2/README.md](sesv2/README.md) |
+| AWS Step Functions (`sfn`) | With Step Functions, you can create workflows, also called state machines, to build distributed applications, automate ... | [sfn/README.md](sfn/README.md) |
