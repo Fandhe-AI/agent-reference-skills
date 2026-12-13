@@ -280,10 +280,10 @@ compression:
   summary_model: "google/gemini-3-flash-preview"
   summary_provider: "auto"                           # auto, openrouter, nous, codex, main, etc.
   summary_base_url: null                             # Custom OpenAI-compatible endpoint
-  prepare_ahead: false                               # Opt-in (v0.23.1): prepare the next summary in the background near the trigger
+  prepare_ahead: true                               # Prepare the next summary in the background — see below
 ```
 
-`prepare_ahead` writes the next compaction summary in the background once the session is close to the trigger; if the summarized messages still match when compaction fires, the prepared summary is used (compaction waits for one still being written). It spends an auxiliary call that may go unused, does not apply to manual `/compress`, plugin context engines or native compaction, and switches itself off after the first compaction when a memory provider adds context to summaries.
+`prepare_ahead` (v1.0.3: default `true`; v1.0.2 default `false`; set `false` to write every summary when compaction runs) writes the next compaction summary in the background once the session is close to the trigger; if the summarized messages still match when compaction fires, or when you type a plain `/compress`, the prepared summary is used (compaction waits for one still being written). A prepared summary that would not make the conversation smaller is skipped. A finished summary survives closing or switching chats (saved with the session); `/new` and `/reset` discard it; `/compress <focus>` and `/compress here [N]` always write a new summary. It spends an auxiliary call that may go unused, does not apply to plugin context engines or native compaction, and switches itself off after the first compaction when a memory provider adds context to summaries.
 
 | `summary_provider` | `summary_base_url` | Result |
 |--------------------|--------------------|--------|
@@ -428,7 +428,7 @@ tts:
 
   openai:
     model: "gpt-4o-mini-tts"
-    voice: "alloy"                       # alloy, echo, fable, onyx, nova, shimmer
+    voice: ""                   # unset: marin on gpt-*-tts (OpenAI/Nous), alloy on tts-1 / custom servers
     base_url: "https://api.openai.com/v1"  # Override for compatible endpoints
 
   neutts:
@@ -487,6 +487,8 @@ STT_OPENAI_BASE_URL=https://api.openai.com/v1
 
 Fallback chain: `local` → `groq` → `openai` if requested provider is unavailable.
 
+v1.0.3: `gemini` is a new `stt.provider` (Gemini Transcribe 1, `stt.gemini.model` default `gemini-transcribe-1`; reads `GEMINI_API_KEY` or `GOOGLE_API_KEY`). `stt.gemini.mode: smart` drops filler words and applies spoken self-corrections; the default `verbatim` keeps every word. `stt.gemini.language` wins over `stt.language`; blank auto-detects. Gemini does not support an STT `prompt`, gets the cloud pre-upload silence trim, and has a 70 MB inline-audio upload limit (longer recordings are re-encoded, then split at pauses).
+
 Language hint: the first nonempty of `stt.<provider>.language` -> `stt.language` -> `HERMES_LOCAL_STT_LANGUAGE` wins; a blank value means "continue to the next source", not "force auto-detection". The global default is `stt.language: "en"`, so a blank provider language still resolves to `en`. For auto-detection with local faster-whisper set both blank and remove any `HERMES_LOCAL_STT_LANGUAGE`:
 
 ```yaml
@@ -504,14 +506,19 @@ ElevenLabs also accepts `stt.elevenlabs.language_code`. Command backends fall ba
 ```yaml
 voice:
   record_key: "ctrl+b"         # Push-to-talk key
-  max_recording_seconds: 120   # Hard stop for long recordings
+  max_recording_seconds: 120    # Hard stop for long recordings (CLI, TUI, Desktop); 0 = no limit
   auto_tts: false              # Enable automatic spoken replies in gateway chats
   auto_tts_mode: "all"         # "all" (legacy default) | "voice_only" (audio only when the triggering message is voice)
+  concise_responses: true       # Brief, speakable replies on turns whose reply is heard
+  instructions: ""              # Your own words for every voice conversation (spoken turns + GPT-Live)
   silence_threshold: 200       # RMS threshold for speech detection
   silence_duration: 3.0        # Seconds of silence before auto-stop
+  streaming_stt: "auto"         # Desktop Voice Chat live STT: auto | on (also dictation) | off
+  endpoint_ms: 600              # Desktop Voice Chat end-of-turn hold for a finished-sounding turn
+  endpoint_max_ms: 1400         # ...and for one that trails off
 ```
 
-CLI commands: `/voice on` to enable microphone mode, press `record_key` to start/stop recording, `/voice tts` to toggle spoken replies.
+CLI commands: `/voice on` to enable microphone mode, press `record_key` to start/stop recording, `/voice tts` to toggle spoken replies. Set `concise_responses: false` when dictation should behave like typed input, without the short spoken-reply guidance Hermes adds on turns whose reply is heard (CLI/TUI/Desktop voice, messaging chats in `/voice` mode). `voice.instructions` holds your own words for every voice conversation (spoken turns and the GPT-Live persona). This does not change transcription language, TTS, tools, or persisted conversation history.
 
 ## Streaming
 
@@ -788,7 +795,7 @@ Defaults:
 
 ## Notes
 
-- Source: https://hermesagent.com/docs/user-guide/configuration (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/user-guide/configuration (pinned to v1.0.3, retrieved 2026-12-13)
 - This page is a condensed digest; the v1.0.2 source is much larger. Only the changes since v0.23.1 (v1.0.0 and v1.0.2) are folded in above and below.
 
 ### Credentials written by Hermes (v1.0)
@@ -824,6 +831,7 @@ model:
 - `dashboard.sessions: gateway | legacy` (default `gateway`): who runs a standalone `hermes serve` / `hermes dashboard`'s chats. `dashboard.public_url` is legacy and dashboard-only; the Webapp reads `webapp.public_url`. `dashboard` is deprecated in favor of the gateway Webapp; sign-in is set up with `hermes webapp register` / `hermes webapp password`.
 - `onboarding.step` (internal resume position for the sessionless first-run guide) is new; `onboarding.run` now covers the guide or the classic onboarding chat.
 - Voice chat (v1.0.2): with `auxiliary.voice_chat` unset or empty, voice turns inherit the live session's model and thinking settings, including session-scoped `/model` and `/reasoning` choices; with `provider: auto` or `main`, an empty model also follows the live session. A separate voice model with `reasoning_effort` unset or empty still inherits the live session's thinking settings. Set `auxiliary.voice_chat.reasoning_effort: low` or `none` only as an explicit latency/cost opt-in (on Anthropic, differing thinking settings between typed and voice turns can split the message cache). Saved `reasoning_effort: none` values stay explicit overrides and are not migrated; remove the value or set it to `""` to inherit.
+- v1.0.3 voice chat: reasoning is off on voice turns by default again. With `provider: auto` (or `main`) and an empty model, voice turns run on the live session's model but with thinking off (`auxiliary.voice_chat.reasoning_effort: none`; a model that cannot switch reasoning off gets its lowest accepted level); the session's effort returns on the next typed turn. Live-voice delegations (GPT-Live, Grok Voice, Gemini Live) take the same effort on the session's own model. To keep one Anthropic message-cache namespace at the cost of slower spoken replies, set `reasoning_effort: ""`. This supersedes the v1.0.2 inherit-by-default behavior above.
 - Auxiliary examples now use `google/gemini-3.5-flash-lite` instead of `google/gemini-2.5-flash`, and the Codex route example model is `gpt-6-sol`.
 
 ### Webapp

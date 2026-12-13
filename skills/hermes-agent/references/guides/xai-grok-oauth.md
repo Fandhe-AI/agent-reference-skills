@@ -61,9 +61,10 @@ hermes config set model.provider xai
 - The chat catalog derives live from the on-disk `models.dev` cache, with `grok-4.6` pinned on top.
 - Terminal refresh failure (`invalid_grant`, revoked, HTTP 4xx) quarantines the refresh token locally; run `hermes auth add xai-oauth` again. A timed-out device-code approval needs a re-run.
 - "No xAI credentials found": log in or set `XAI_API_KEY`.
+- v1.0.3: the desktop Grok Voice engine (`voice.voice_chat_mode: grok-live`) mints its short-lived realtime token with the SuperGrok / X Premium+ sign-in, so no API key is needed. With both a sign-in and an xAI API key (`XAI_API_KEY` or `voice.grok_live.api_key`), `voice.grok_live.auth: auto` (the default) uses the sign-in first and the key only when xAI refuses the sign-in or its allowance is used up; `subscription` and `api_key` pin one of them.
 - Logout clears the singleton OAuth entry in `auth.json` and credential-pool rows for `xai-oauth`.
 - Comparing the two products? Hermes Agent vs Grok Bot (https://hermesagent.com/compare/grok-bot) covers model choice, platforms and pricing with sources.
-- Source: https://hermesagent.com/docs/guides/xai-grok-oauth (v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/guides/xai-grok-oauth (v1.0.3, retrieved 2026-12-13)
 - Distance: the xAI Grok API itself (endpoints, xAI SDK, models) is covered by the xai-grok-api skill.
 
 ## Related

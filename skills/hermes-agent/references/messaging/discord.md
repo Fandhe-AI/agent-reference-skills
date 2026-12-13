@@ -23,7 +23,7 @@ Setup: create an application in the Developer Portal, create the bot, enable **S
 |------|------|-------------|
 | `DISCORD_BOT_TOKEN` | env (required) | Bot token |
 | `DISCORD_ALLOWED_USERS` | env | Comma-separated user IDs (usernames resolved on connect; needs Server Members Intent) |
-| `DISCORD_ALLOWED_ROLES` | env | Role IDs, OR semantics with users; auto-enables Server Members Intent |
+| `DISCORD_ALLOWED_ROLES` | env | Role IDs; a member with an allowed role in the guild where the message or slash command originated is authorized, OR with users; auto-enables Server Members Intent. Role authorization in DMs is off unless `discord.dm_role_auth_guild` is set |
 | `DISCORD_ALLOW_ALL_USERS` / `GATEWAY_ALLOW_ALL_USERS` | env (default `false`) | Explicit allow-all opt-in |
 | `DISCORD_HOME_CHANNEL` / `DISCORD_HOME_CHANNEL_NAME` | env | Home channel for cron output (`/sethome`) |
 | `DISCORD_REQUIRE_MENTION` | env (default `true`) | Respond in server channels only when @mentioned |
@@ -45,6 +45,7 @@ Setup: create an application in the Developer Portal, create the bot, enable **S
 | `DISCORD_MAX_ATTACHMENT_BYTES` | env (default `33554432`) | Per-attachment download cap; `0` = unlimited |
 | `HERMES_DISCORD_TEXT_BATCH_DELAY_SECONDS` / `_SPLIT_DELAY_SECONDS` | env (default `0.6` / `2.0`) | Text batching windows |
 | `approvals.discord_prompt_timeout` | seconds (default 300, min 30) | New in v0.23. Lifetime of Discord's interactive button views (command approvals, clarify questions, update prompts, slash-command confirmations); same platform-safe upper bound as `approvals.timeout` |
+| `discord.dm_role_auth_guild` | string guild ID (default `""`) | Optional trusted guild ID: when set, a DM sender's membership and allowed roles are checked there (no other mutual guild is scanned). User allowlist entries and approved Hermes pairings authorize independently |
 | `discord.channel_prompts` | mapping | Ephemeral per-channel/thread system prompts |
 | `discord.missed_message_backfill` | mapping | Opt-in replay after reconnect (`enabled`, `channels`, `window_seconds`, `limit`, `max_dispatches`, `max_attempts`) |
 | `discord.voice_fx` | mapping | Ambient bed + verbal acks in voice channels (off by default) |
@@ -67,7 +68,10 @@ Setup: create an application in the Developer Portal, create the bot, enable **S
 - Documents over the attachment cap are not downloaded, but the agent gets a notice naming the skipped file and its size next to the user's message (v1.0).
 - Editing `discord.allowed_roles`, `discord.allow_from` and the channel lists in `config.yaml` takes effect on the next message without a gateway restart (v1.0), including for every agent a multiplexed gateway serves.
 - v1.0 slash-command keys: forms folded into another command keep their own key, so allowing the parent alone does not allow them: `goal-add` (`/goal add`, `/goal remove`, `/goal subgoals`), `model-runtime` (`/model --runtime`), `status-egress` and `help-pages` (`/help <page>`). A list naming an old command (`subgoal`, `codex-runtime`, `egress`, `commands`) grants its new key, and `topup` grants `billing`.
-- Source: https://hermesagent.com/docs/user-guide/messaging/discord (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/user-guide/messaging/discord (pinned to v1.0.3, retrieved 2026-12-13)
+- v1.0.3: role authorization is guild-scoped. `DISCORD_ALLOWED_ROLES` checks roles only in the guild where a server message or slash command originated, never in other mutual guilds; v1.0.2 scanned mutual guilds for DMs and authorized a user with an allowed role in any shared server. DMs now need `discord.dm_role_auth_guild` in `config.yaml`, for example `discord:` / `  dm_role_auth_guild: "123456789012345678"`.
+- v1.0.3: without an allowlist or approved Hermes pairing the gateway denies access unless `DISCORD_ALLOW_ALL_USERS=true`, `GATEWAY_ALLOW_ALL_USERS=true`, or `DISCORD_ALLOWED_CHANNELS` explicitly scopes guild access (the v1.0.2 text said without `DISCORD_ALLOWED_USERS` or `DISCORD_ALLOWED_ROLES`).
+- v1.0.3: the `discord` section of `config.yaml` mirrors most env vars and includes config-only settings such as `dm_role_auth_guild`. For bridged platform settings an explicit `config.yaml` key overrides an inherited process env var, while values in `~/.hermes/.env` (or the managed `.env`) still take precedence over `config.yaml` (v1.0.2 said an env var that is already set wins over `config.yaml`).
 
 ## Related
 

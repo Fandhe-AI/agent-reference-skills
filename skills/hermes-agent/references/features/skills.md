@@ -70,9 +70,16 @@ Trusted roots are stored in `skills.trusted_project_dirs`; `skills.project_disco
 On install and every `hermes update`, bundled skills sync into `~/.hermes/skills/` with a manifest `~/.hermes/skills/.bundled_manifest` of origin hashes. Unchanged skills update; changed ones are treated as user-modified and skipped. To abandon edits:
 
 ```bash
-hermes skills reset google-workspace              # clear manifest entry; keeps your copy, re-baselines
-hermes skills reset google-workspace --restore    # also replace your copy with the bundled version
-hermes skills reset google-workspace --restore --yes
+# Safe: clears the manifest entry for this skill. Your current copy is preserved,
+# but the next sync re-baselines against it so future updates work normally.
+hermes skills reset himalaya
+
+# Full restore: also deletes your local copy and re-copies the current bundled
+# version. Use this when you want the pristine upstream skill back.
+hermes skills reset himalaya --restore
+
+# Non-interactive (e.g. in scripts or TUI mode) — skip the --restore confirmation.
+hermes skills reset himalaya --restore --yes
 ```
 
 Also available in chat as `/skills reset <name> [--restore]`. Each profile has its own manifest.
@@ -239,7 +246,8 @@ Skills surface as slash commands (`/skill-name`) and respond to natural language
 - Locking one skill: `hermes curator lock <skill>` (or the lock switch in Desktop) keeps it readable and auto-loadable, but `skill_manage`, `write_file`, `patch` and `terminal` all refuse to change it in every kind of session; your own edits still work. See the curator page, "Locking a skill". `skills.guard_agent_created` is a content scanner, independent of the write-approval gate.
 - Conditional activation example (v0.23.1): a curl-based search skill declaring `fallback_for_toolsets: [web]` stays hidden while the web toolset is available and appears only when it is disabled (the v0.22.2 example used the built-in `duckduckgo-search` skill).
 - Vendor skill repos listed in v0.23.1 as install sources and `trusted`: `wandb/skills`, `qdrant/skills`, `pinecone-io/skills`, `makenotion/skills`, `Airtable/skills`, `Shopify/Shopify-AI-Toolkit`. Official optional skill identifiers are now exemplified by `official/security/1password` and `official/mcp/fastmcp`.
-- Source: https://hermesagent.com/docs/user-guide/features/skills (pinned to v1.0.2, retrieved 2026-12-12)
+- Source: https://hermesagent.com/docs/user-guide/features/skills (pinned to v1.0.3, retrieved 2026-12-13)
+- v1.0.3: the official `hermes skills reset` examples use `himalaya` instead of `google-workspace` (v1.0.2 used `google-workspace`), because `google-workspace` is no longer a bundled skill in v1.0.3 (it moved to the optional skills; `hermes skills install official/productivity/google-workspace`). The reset commands themselves are unchanged. The `/skills reset himalaya` slash form is the same command in chat.
 
 ## Related
 
