@@ -1,7 +1,7 @@
 ---
 name: aws-rds-aurora
 description: >
-  AWS (Amazon Web Services) の Amazon Aurora DSQL (dsql: CreateCluster・GetCluster・CreateStream)・Performance Insights (pi: GetResourceMetrics・DescribeDimensionKeys)・RDS Data API (rds-data: ExecuteStatement・BeginTransaction) の API operation とデータ型、Amazon RDS (rds) のデータ型。rds の operation・IAM アクション (rds)・ガイドは今後追加。
+  AWS (Amazon Web Services) の Amazon Aurora DSQL (dsql: CreateCluster・GetCluster・CreateStream)・Performance Insights (pi: GetResourceMetrics・DescribeDimensionKeys)・RDS Data API (rds-data: ExecuteStatement・BeginTransaction) の API operation とデータ型、Amazon RDS (rds) のデータ型（全 3 ページ）。rds の operation・IAM アクション (rds)・ガイドは今後追加。
 user-invocable: false
 ---
 
@@ -10,8 +10,8 @@ user-invocable: false
 AWS (Amazon Web Services) の Amazon RDS / Amazon Aurora 系スキル。**現時点の収録は `dsql`・`pi`・`rds-data` の API operation とデータ型、`rds` のデータ型のみ**。
 
 - 収録済み: `dsql`（Amazon Aurora DSQL、16 operation）・`pi`（Performance Insights、14 operation）・`rds-data`（RDS Data API、6 operation）の全 operation とデータ型（各 `operations-1.md`・`shapes-1.md`）。各 operation に HTTP 要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある
-- 収録済み（一部）: `rds`（Amazon Relational Database Service）のデータ型 `shapes-1.md` のみ。operation は未収録
-- 未収録（今後追加。範囲は未定）: `rds` の operation と残りのデータ型、`rds` を含む IAM アクション（Service Authorization Reference）、手書きガイド
+- 収録済み（一部）: `rds`（Amazon Relational Database Service）のデータ型 `shapes-1.md`〜`shapes-3.md`（データ型のみ・operation は未収録）
+- 未収録（今後追加。範囲は未定）: `rds` の operation、`rds` を含む IAM アクション（Service Authorization Reference）、手書きガイド
 
 参照本文は英語（Smithy モデルからの生成物）。
 
@@ -38,7 +38,9 @@ skills/aws-rds-aurora/
         shapes-1.md
       rds/
         README.md                 # データ型のみ（operation は未収録）
-        shapes-1.md               # データ型（shapes は 3 分割のうち 1 つ目のみ）
+        shapes-1.md               # データ型（3 分割）
+        shapes-2.md
+        shapes-3.md
 ```
 
 `samples/` と `scripts/` は本スキルに無い。
@@ -52,6 +54,7 @@ skills/aws-rds-aurora/
 補足:
 
 - operation は README の名前から `operations-1.md#<小文字の operation 名>` へ。型は `shapes-1.md` の `### <型名>` 見出しで引ける
+- `rds` の型は `shapes-1.md`〜`shapes-3.md` の `### <型名>` で引ける。どのページにあるかは README から順にたどるか grep する
 - `rds` は operation を収録していない。DB インスタンス・クラスターの操作は未収録
 
 ## タスク → カテゴリ マッピング
