@@ -11,3 +11,5 @@
 | Interconnect (`interconnect`) | Provides managed connections between your AWS network resources and select partner network resources. | [interconnect/README.md](interconnect/README.md) |
 | Amazon CloudWatch Internet Monitor (`internetmonitor`) | Amazon CloudWatch Internet Monitor provides visibility into how internet issues impact the performance and availability ... | [internetmonitor/README.md](internetmonitor/README.md) |
 | AWS Network Firewall (`network-firewall`) | This is the API Reference for Network Firewall. | [network-firewall/README.md](network-firewall/README.md) |
+| Network Flow Monitor (`networkflowmonitor`) | Network Flow Monitor is a feature of Amazon CloudWatch Network Monitoring that provides visibility into the performance ... | [networkflowmonitor/README.md](networkflowmonitor/README.md) |
+| AWS Network Manager (`networkmanager`) | Amazon Web Services enables you to centrally manage your Amazon Web Services Cloud WAN core network and your Transit ... | [networkmanager/README.md](networkmanager/README.md) |
