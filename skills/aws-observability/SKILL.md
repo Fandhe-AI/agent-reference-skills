@@ -1,10 +1,11 @@
 ---
 name: aws-observability
 description: >
-  AWS (Amazon Web Services) の オブザーバビリティ API リファレンス。CloudWatch investigations / AWS AI Ops (aiops) の
-  CreateInvestigationGroup・PutInvestigationGroupPolicy、Amazon Managed Service for Prometheus (amp) の
-  CreateWorkspace・CreateScraper・CreateRuleGroupsNamespace、CloudWatch Application Insights の
-  Problem・Observation・Workload データ型。他モデル・IAM アクション一覧・ガイドは未収録。
+  AWS (Amazon Web Services) の オブザーバビリティ API リファレンス。CloudWatch investigations (aiops) の
+  CreateInvestigationGroup、Managed Service for Prometheus (amp) の CreateWorkspace・CreateScraper、
+  Application Insights の DescribeProblem・Observation・Workload、Application Signals の
+  CreateServiceLevelObjective・CreateInstrumentationConfiguration、CloudTrail Data の PutAuditEvents。
+  IAM アクション・ガイドは未収録。
 user-invocable: false
 ---
 
@@ -14,8 +15,10 @@ AWS のオブザーバビリティ系 API を収録するスキル。参照本�
 
 - 収録済み `aiops`: operation 全件とデータ型
 - 収録済み `amp`: operation 全件とデータ型
-- 収録済み `application-insights`: データ型のみ（operation は未収録）
-- 未収録: 残り 13 モデル（`application-signals`・`cloudtrail`・`cloudtrail-data`・`cloudwatch`・`cloudwatch-logs`・`cloudwatchomni`・`devops-guru`・`grafana`・`oam`・`observabilityadmin`・`rum`・`synthetics`・`xray`）、IAM アクション（`references/iam-actions/`）、手書きガイド
+- 収録済み `application-insights`: operation 全件とデータ型
+- 収録済み `application-signals`: operation 全件とデータ型
+- 収録済み `cloudtrail-data`: operation 全件とデータ型
+- 未収録: 残り 11 モデル（`cloudtrail`・`cloudwatch`・`cloudwatch-logs`・`cloudwatchomni`・`devops-guru`・`grafana`・`oam`・`observabilityadmin`・`rum`・`synthetics`・`xray`）、IAM アクション（`references/iam-actions/`）、手書きガイド
 
 ## ディレクトリ構成
 
@@ -28,7 +31,9 @@ skills/aws-observability/
         ├── README.md
         ├── aiops/            README.md, operations-1.md, shapes-1.md
         ├── amp/              README.md, operations-1.md, shapes-1.md
-        └── application-insights/   README.md, shapes-1.md（データ型のみ）
+        ├── application-insights/   README.md, operations-1.md, shapes-1.md
+        ├── application-signals/    README.md, operations-1.md, shapes-1.md
+        └── cloudtrail-data/        README.md, operations-1.md, shapes-1.md
 ```
 
 `samples/` と `scripts/` は本スキルに無い。
@@ -37,16 +42,18 @@ skills/aws-observability/
 
 1. 下の「タスク → カテゴリ マッピング」から対象モデルの README を選ぶ
 2. README の索引表で operation またはデータ型のページを特定する
-3. ページを開く。operation の見出しは `` ### `Name` `` 形式、データ型は `### <型名>` で引ける。`application-insights` の operation はまだ無い
+3. ページを開く。operation の見出しは `` ### `Name` `` 形式、データ型は `### <型名>` で引ける
 
 ## タスク → カテゴリ マッピング
 
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
-| 3 モデルの索引から選ぶ | api | [references/api/README.md](references/api/README.md) |
+| 5 モデルの索引から選ぶ | api | [references/api/README.md](references/api/README.md) |
 | investigation group の作成・更新・削除、リソースポリシー、タグ | api (aiops) | [references/api/aiops/README.md](references/api/aiops/README.md) |
 | workspace・scraper・rule groups namespace・alert manager・anomaly detector・logging 設定 | api (amp) | [references/api/amp/README.md](references/api/amp/README.md) |
-| Problem・Observation・Workload 等のデータ型とエラー型 | api (application-insights) | [references/api/application-insights/README.md](references/api/application-insights/README.md) |
+| Application Insights の application・problem・observation・workload の操作、データ型とエラー型 | api (application-insights) | [references/api/application-insights/README.md](references/api/application-insights/README.md) |
+| SLO・instrumentation configuration・service の操作とデータ型 | api (application-signals) | [references/api/application-signals/README.md](references/api/application-signals/README.md) |
+| CloudTrail Lake へのイベント取り込み（`PutAuditEvents`） | api (cloudtrail-data) | [references/api/cloudtrail-data/README.md](references/api/cloudtrail-data/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -58,15 +65,15 @@ skills/aws-observability/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`aiops` 2018-05-10・`amp` 2020-08-01・`application-insights` 2018-11-25）
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`aiops` 2018-05-10・`amp` 2020-08-01・`application-insights` 2018-11-25・`application-signals` 2024-04-15・`cloudtrail-data` 2021-08-11）
 - operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）から `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `aiops` / `amp` ページに載るコマンドのみ
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の各サービスのページに載るコマンドのみ（operation ページの `CLI:` 行）
 - 手書きガイド: 未収録
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
-- AWS ドキュメントの本文由来の内容（`aiops` / `amp` の operations ページの「IAM actions」行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
+- AWS ドキュメントの本文由来の内容（各 operations ページの「IAM actions」行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
 - AWS ドキュメントのコード（MIT-0）: 現在の収録ページにコード例は無い
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
