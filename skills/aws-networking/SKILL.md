@@ -1,7 +1,7 @@
 ---
 name: aws-networking
 description: >
-  AWS (Amazon Web Services) の Route 53 Domains (route53domains) RegisterDomain・TransferDomain、CloudFront CreateDistribution・CreateInvalidation・UpdateVpcOrigin、Direct Connect (direct-connect) CreateConnection・CreateLag・VirtualInterface・DirectConnectGateway、KeyValueStore GetKey・PutKey、ARC Region switch CreatePlan・StartPlanExecution、zonal shift (arc-zonal-shift) StartZonalShift・StartPracticeRun の API・型。
+  AWS (Amazon Web Services) の Route 53 Domains (route53domains) RegisterDomain・TransferDomain、CloudFront CreateDistribution・CreateInvalidation・UpdateVpcOrigin、Direct Connect (direct-connect) CreateConnection・CreateLag・VirtualInterface・DirectConnectGateway、KeyValueStore GetKey・PutKey、ARC Region switch CreatePlan・StartPlanExecution、zonal shift (arc-zonal-shift) StartZonalShift・StartPracticeRun API・型。
 user-invocable: false
 ---
 
