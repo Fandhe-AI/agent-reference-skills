@@ -8,3 +8,4 @@
 | Amazon CloudWatch Events (`cloudwatch-events`) | Amazon EventBridge helps you to respond to state changes in your Amazon Web Services resources. | [cloudwatch-events/README.md](cloudwatch-events/README.md) |
 | Amazon EventBridge (`eventbridge`) | Amazon EventBridge helps you to respond to state changes in your Amazon Web Services resources. | [eventbridge/README.md](eventbridge/README.md) |
 | Amazon EventBridgeV2 (`eventbridgev2`) | Amazon EventBridge event bus API. | [eventbridgev2/README.md](eventbridgev2/README.md) |
+| MailManager (`mailmanager`) | The Amazon SES Mail Manager API contains operations and data types that comprise the Mail Manager feature of Amazon ... | [mailmanager/README.md](mailmanager/README.md) |
