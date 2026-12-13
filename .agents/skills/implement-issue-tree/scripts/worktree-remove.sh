@@ -3,6 +3,7 @@
 # 使い方（通常は run-verified.sh 経由。ホストがコマンドを組み立て、掃除エージェントが 1 回実行する）:
 #   bash worktree-remove.sh remove --mode superseded --path <worktree>
 #   bash worktree-remove.sh remove --mode discard [--path <worktree>] [--branch <branch> --base <base>] [--head <40 桁の sha>] [--expect-branch <branch>] [--require-missing]
+#   bash worktree-remove.sh remove --mode ephemeral --path <worktree> --head <40 桁の sha> [--exclude <保護パス>]...
 #   bash worktree-remove.sh sweep --file _/issue-trees/N.json     （標準入力: 削除候補のパスの JSON 配列）
 #   bash worktree-remove.sh check-absent --path <worktree> [--repo-root <メイン worktree>]   （読み取り専用: そのパスが不在かだけを観測する）
 # 役割: 登録の確認 → lock の扱い → 汚れの確認 → 削除 → ブランチ削除を固定のコマンド列にし、確認した状態のまま削除する
@@ -10,6 +11,7 @@
 #   discard     Recover の破棄・継続。汚れ・初期化済み submodule があれば保持する（--force なし）。--branch があれば worktree が無くなったあとでブランチも消す（消す前の先頭 sha を出す。base と同名は消さない）。結びつけの引数は、削除の前に同じプロセスで照合し、違えば何も消さない:
 #     --path + --branch は worktree の HEAD が --branch と一致すること / --expect-branch は同じ照合だけでブランチは消さない（--path が要る・--branch と併用しない） / --head <sha> は HEAD のコミットが一致すること（マージ済み PR の head との一致で未 push のコミットが無いことを確かめる。squash は base との差分で見分けられない）/
 #     --require-missing は実体がまだ無いときだけ消す（check-absent が prunable と言ったあとにパスへ worktree が作り直される TOCTOU で、実体のある worktree を消さない。--branch / --head / --expect-branch と併用しない）
+#   ephemeral   merged 確定後の review・pr-create の worktree。detached・HEAD が --head と一致・汚れなし・初期化済み submodule なしのときだけ消す（--force なし。ブランチ上は一致しても保持）。--exclude（複数可）は実体のパスで照合する保護パス。--branch・--base・--expect-branch・--require-missing は取らない。詳細: references/script-trust-model.md
 #   sweep       ラン終了時の残骸回収。候補ごとに superseded と同じ規則で消す。状態ファイルが failed / blocked / monitoring のイシューに記録した worktree・登録されていないパス・メイン worktree は消さない。保持の照合は、記録も候補も字面の正規化と実在する祖先を実体にした形の両方で大小を畳んで行う。状態ファイルを読めなければ何も消さない
 #   check-absent  削除を一切しない不在専用の確認（人が worktree を手で消した後の再実行で、状態の worktree 記録を捨ててよいかの根拠）。`git worktree list --porcelain` の読み取りとパスの実在の観測だけ。--path は正規化してから照合する。大小だけが違う登録と一致するときは unknown。--repo-root（無ければ最寄りの実在する祖先）の属するリポジトリとカレントの共通 git ディレクトリが違う・求められないときも unknown
 #     absent = 登録もパスも無い / prunable = 登録だけ残り実体が無い（lock なし・ブランチ上。登録の掃除はこのモードでしない。ホストが remove --mode discard --path <旧パス> で登録だけ片づける）。ホストが不在として扱うのはこの 2 語だけ。ほかは保全側: prunable-detached（登録だけ残り detached または HEAD 0000…。登録がコミットの唯一の参照かもしれない）/ prunable-locked / present / unregistered-present / main / unknown
@@ -29,11 +31,12 @@
 # 出力: 標準出力の最後の 1 行が `WORKTREE_REMOVE_RESULT {json}`。値は固定語彙と件数のみ（パスは sweep の removed だけで、検証済みの候補のパスに限る）。結果を出せたら削除の失敗や保持を含め exit 0。保持の語:
 #   main / cwd = メイン worktree・カレントがその中（消さない）/ retained-branch-mismatch = --path と --branch（または --expect-branch）で worktree の HEAD が違う（detached を含む）/ retained-head-mismatch = --head と HEAD のコミットが違う（読めない・unborn を含む。毎ラン再試行させない決定的な状態）/
 #   retained-unregistered = --head・--expect-branch・--branch・--require-missing のいずれかを --path と一緒に与えたとき、登録が無いのに実体がある（未 push の作業が残るかもしれない。--branch つきならブランチも残す。--path なしの --branch だけ・superseded・sweep は従来どおり not-registered）/ retained-present = --require-missing で登録も実体もある /
+#   retained-protected = ephemeral で --path が --exclude の保護パスと（実体のパスでも）一致 / retained-branch = ephemeral でブランチ上の worktree（実体の無い登録を含む。消さない）/
 #   retained-detached = --head を与えたとき HEAD が一致しても detached、または実体の無い登録が detached・HEAD 0000… で lock なし（登録がコミットの唯一の参照かもしれず、superseded・discard・sweep のすべてで消さない）/ retained-unobservable = 観測に失敗した（git status 自体の失敗・--head 指定時の HEAD の一過性の読み取り失敗・登録が無くパスの有無を確かめられない）。何も消さず、ホストは次のランで再試行する /
 #   retained-broken = git の対象が worktree 自身でない（.git の破損・wr_gitlink_check の不一致・toplevel の不一致・管理ディレクトリのシンボリックリンク）。決定的な状態なのでホストは記録する側（rev-parse の一過性の失敗と区別できないときもこちらへ倒す）。retained-dirty / retained-head-mismatch / retained-broken は観測した結果の保持で、retained-unobservable は観測できなかったという別の語
 #   branchSha は消す前（または消さなかった）ブランチの先頭 sha で、ブランチの削除に失敗したとき（failed）は空。
 #   check-absent: remove と同じ形で mode が check-absent、worktree が上の語、branch は none、dirty は 0、retained は absent・prunable 以外で true
-#   remove: {"ok":bool,"mode":"…","worktree":"removed|not-registered|skipped|main|cwd|retained-dirty|retained-broken|retained-submodule|retained-locked|retained-branch-mismatch|retained-head-mismatch|retained-detached|retained-unregistered|retained-unobservable|failed",
+#   remove: {"ok":bool,"mode":"…","worktree":"removed|not-registered|skipped|main|cwd|retained-dirty|retained-broken|retained-submodule|retained-locked|retained-branch-mismatch|retained-head-mismatch|retained-branch|retained-protected|retained-detached|retained-unregistered|retained-unobservable|failed",
 #            "branch":"none|deleted|absent|keep-base|keep|failed","branchSha":"<40 桁 | 空>","dirty":N,"unlocked":bool,"retained":bool[,"holder":"removed|retained-…|failed"][,"pruneSkipped":N]}
 #   sweep:  {"ok":true,"mode":"sweep","removed":["…"],"retained":N,"skipped":N,"failed":N,"reason":"…"[,"pruneSkipped":N]}（reason は空 / state-unreadable / invalid-input。後 2 者では何も消さない）
 # 終了コード: 0 結果の行を出力した / 2 使い方の誤り（結果の行なし）/ 3 git・jq が無い。互換: macOS（BSD userland・bash 3.2）と Linux（GNU・busybox）
@@ -56,7 +59,7 @@ script_dir=$(cd "$(dirname "$0")" && pwd -P) || exit 3
 wr_trust_cwd
 
 usage() {
-  echo "使い方: worktree-remove.sh remove --mode (superseded|discard) [--path P] [--branch B --base BASE] [--head SHA] [--expect-branch B] [--require-missing] / sweep --file _/issue-trees/N.json（候補は標準入力）/ check-absent --path P [--repo-root R]" >&2
+  echo "使い方: worktree-remove.sh remove --mode (superseded|discard|ephemeral) [--path P] [--branch B --base BASE] [--head SHA] [--expect-branch B] [--require-missing] / sweep --file _/issue-trees/N.json（候補は標準入力）/ check-absent --path P [--repo-root R]" >&2
   [ $# -eq 0 ] || echo "worktree-remove: $1" >&2
   exit 2
 }
@@ -80,11 +83,14 @@ require_missing=0
 file=""
 repo_root=""
 repo_root_set=0
+# --exclude（ephemeral 専用・複数可）で渡された保護パスを改行区切りで持つ
+excludes=""
 while [ $# -gt 0 ]; do
   case "$1" in
-    --mode | --path | --branch | --base | --head | --expect-branch | --file | --repo-root)
+    --mode | --path | --branch | --base | --head | --expect-branch | --file | --repo-root | --exclude)
       [ $# -ge 2 ] || usage "$1 に値が無い"
       case "$1" in
+        --exclude) excludes="${excludes}${2}"$'\n' ;;
         --mode) mode=$2 ;;
         --path) path=$2 ;;
         --branch) branch=$2 ;;
@@ -112,7 +118,7 @@ T_UNLOCKED=false
 # $5 = 1 のとき、登録が無いのに実体のパスがあるものを retained-unregistered にする（discard の --head / --expect-branch / --require-missing。空 = not-registered のまま）
 # $6 = 1 のとき、実体が無いときだけ消す（discard の --require-missing と --branch の後始末。実体がある・lock ありは何も消さず、unlock もしない。lock は pid の生死を問わず retained-locked）
 remove_one() {
-  local m=$1 path=$2 expect=${3:-} expect_sha=${4:-} unreg_guard=${5:-0} req_missing=${6:-0} wt_sha wt_head wt_full sr_rc wt_unborn lreal list top real cwd_real plan lockact alive cur_start status_out ls_out sub_init gd gl_base gl_raw rc kmsg krc kw pw pself pout prc xw
+  local m=$1 path=$2 expect=${3:-} expect_sha=${4:-} unreg_guard=${5:-0} req_missing=${6:-0} wt_sha wt_head wt_full wt_sym_rc sr_rc wt_unborn lreal list top real cwd_real plan lockact alive cur_start status_out ls_out sub_init gd gl_base gl_raw rc kmsg krc kw pw pself pout prc xw
   T_WT=""
   T_DIRTY=0
   T_UNLOCKED=false
@@ -131,6 +137,14 @@ remove_one() {
     wr_find_entry "${list}" "${lreal}"
     if [ "${WR_REGISTERED}" = 1 ]; then path=${lreal}; fi
   fi
+  # ephemeral: 保護パス（--exclude）と実体のパスでも照合する。ホストの字面の照合は祖先のシンボリックリンク経由の別名を見分けられないので、削除するこのプロセスで比べる
+  if [ "${m}" = ephemeral ] && [ -n "${excludes}" ]; then
+    xw=$(wr_loose_real "${path}")
+    while IFS= read -r pw; do
+      [ -n "${pw}" ] || continue
+      if [ "$(wr_norm_path "${pw}")" = "${path}" ] || [ "$(wr_loose_real "${pw}")" = "${xw}" ]; then T_WT='retained-protected'; return 0; fi
+    done <<<"${excludes}"
+  fi
   if [ "${WR_MAIN}" = 1 ]; then T_WT=main; return 0; fi
   if [ "${WR_REGISTERED}" != 1 ]; then
     # 登録は無いが実体のパスがある（登録だけが失われたチェックアウト）。--head / --expect-branch を結びつけられた discard で『登録が無い = もう無い』と返すと、ホストは消えたものとして
@@ -138,7 +152,7 @@ remove_one() {
     # 実体の有無を確かめられないとき（祖先を検索・読み取りできず stat が失敗する）は、読めない親の下の実体が『無い』ように見える。
     # 『もう無い』と言えないので、モードを問わず retained-unobservable（何も消さない・追跡から外さない）で返す。判定は check-absent / --require-missing と同じ wr_path_state
     if [ "$(wr_path_state "${path}")" = unknown ]; then T_WT='retained-unobservable'; return 0; fi
-    if [ "${m}" = discard ] && [ "${unreg_guard}" = 1 ] && { [ -e "${path}" ] || [ -L "${path}" ]; }; then T_WT='retained-unregistered'; else T_WT='not-registered'; fi
+    if { [ "${m}" = discard ] || [ "${m}" = ephemeral ]; } && [ "${unreg_guard}" = 1 ] && { [ -e "${path}" ] || [ -L "${path}" ]; }; then T_WT='retained-unregistered'; else T_WT='not-registered'; fi
     return 0
   fi
   # --require-missing: 確認と削除を同じプロセスで行う。登録があるのに実体が（もう）ある = check-absent のあとに作り直された worktree かもしれないので消さない
@@ -191,6 +205,8 @@ remove_one() {
   # 実体の無い登録で、detached または HEAD が 0000…（ブランチ ref が無い）ものは、登録がそのコミットの唯一の参照かもしれない（消すと到達不能になる）。
   # 消さずに保持する（superseded・discard・sweep のすべて。lock を外すのもこの確認のあと）。ブランチ上の登録は HEAD をブランチ ref が持つので失うものが無い
   if [ ! -e "${path}" ] && [ ! -L "${path}" ] && [ "${WR_DETACHED}" = 1 ]; then T_WT='retained-detached'; return 0; fi
+  # ephemeral は実体を観測できないブランチ上の登録を消さない（全条件を同じプロセスで確かめられない）
+  if [ "${m}" = ephemeral ] && [ ! -e "${path}" ] && [ ! -L "${path}" ]; then T_WT='retained-branch'; return 0; fi
 
   # 汚れの確認。実体があるときだけ。git の対象がこの worktree 自身であることを確かめる（.git が壊れていると git は親のリポジトリを
   # 見てしまい、メインの status を読んでしまう）
@@ -200,6 +216,7 @@ remove_one() {
   wt_head=""
   wt_sha=""
   wt_unborn=0
+  wt_sym_rc=128
   if [ -d "${path}" ]; then
     top=""
     gd=""
@@ -219,7 +236,9 @@ remove_one() {
       wr_count_status "${status_out}"
       # この worktree が実際に指すブランチ（toplevel がこの worktree 自身だと確かめた後に、削除と同じプロセスで読む）
       wt_head=$(git --no-optional-locks -c core.fsmonitor=false -C "${path}" symbolic-ref -q --short HEAD 2>/dev/null) || wt_head=""
-      wt_full=$(git --no-optional-locks -c core.fsmonitor=false -C "${path}" symbolic-ref -q HEAD 2>/dev/null) || wt_full=""
+      # 終了コードは ephemeral の detached 判定用（0 = ブランチ上・1 = detached・それ以外 = 観測不能）
+      wt_sym_rc=0
+      wt_full=$(git --no-optional-locks -c core.fsmonitor=false -C "${path}" symbolic-ref -q HEAD 2>/dev/null) || { wt_sym_rc=$?; wt_full=""; }
       wt_sha=$(git --no-optional-locks -c core.fsmonitor=false -C "${path}" rev-parse -q --verify 'HEAD^{commit}' 2>/dev/null) || wt_sha=""
       # コミットを読めなかった理由の見分け: HEAD が指す ref（フル名。refs/heads の外を指す HEAD も同じに扱う）が無いと git が終了コード 1 で言ったときだけ unborn（決定的）。
       # ref はあるのに読めない・show-ref 自体が別の理由で失敗した（1 以外）ときは unborn にせず、一過性の観測失敗（retained-unobservable）として残す
@@ -269,6 +288,16 @@ remove_one() {
     case "$(wr_head_check "${expect_sha}" "${wt_sha}" "${wt_head}" "${wt_unborn}")" in
       ok) ;;
       retain-detached) T_WT='retained-detached'; return 0 ;;
+      retain-unobservable) T_WT='retained-unobservable'; return 0 ;;
+      *) T_WT='retained-head-mismatch'; return 0 ;;
+    esac
+  fi
+
+  # ephemeral: detached を肯定的に観測し（symbolic-ref の終了コード 1）、HEAD が --head と一致するときだけ消す
+  if [ "${m}" = ephemeral ]; then
+    case "$(wr_ephemeral_check "${expect_sha}" "${wt_sha}" "${wt_sym_rc}")" in
+      ok) ;;
+      retain-branch) T_WT='retained-branch'; return 0 ;;
       retain-unobservable) T_WT='retained-unobservable'; return 0 ;;
       *) T_WT='retained-head-mismatch'; return 0 ;;
     esac
@@ -386,11 +415,20 @@ if [ "${cmd}" = check-absent ]; then
 fi
 if [ "${cmd}" = remove ]; then
   case "${mode}" in
-    superseded | discard) ;;
-    *) usage "--mode は superseded か discard" ;;
+    superseded | discard | ephemeral) ;;
+    *) usage "--mode は superseded か discard か ephemeral" ;;
   esac
   if [ -n "${path}" ]; then wr_valid_path "${path}" || usage "--path の形が不正"; fi
-  [ -n "${path}" ] || [ "${mode}" = discard ] || usage "superseded には --path が要る"
+  [ -n "${path}" ] || [ "${mode}" = discard ] || usage "${mode} には --path が要る"
+  if [ "${mode}" = ephemeral ]; then
+    [ -n "${path}" ] && [ "${head_set}" -eq 1 ] || usage "ephemeral には --path と --head が要る"
+    [ -z "${branch}${base}${expect_branch}${file}" ] && [ "${expect_set}" -eq 0 ] && [ "${require_missing}" -eq 0 ] || usage "ephemeral は --path と --head と --exclude だけを取る"
+    while IFS= read -r pw; do
+      [ -z "${pw}" ] || wr_valid_path "${pw}" || usage "--exclude の形が不正"
+    done <<<"${excludes}"
+  elif [ -n "${excludes}" ]; then
+    usage "--exclude は ephemeral 専用"
+  fi
   if [ -n "${branch}" ]; then
     [ "${mode}" = discard ] || usage "--branch は discard 専用"
     wr_valid_branch "${branch}" || usage "--branch の形が不正"
@@ -403,7 +441,7 @@ if [ "${cmd}" = remove ]; then
     wr_valid_branch "${expect_branch}" || usage "--expect-branch の形が不正"
   fi
   if [ "${head_set}" -eq 1 ]; then
-    [ "${mode}" = discard ] || usage "--head は discard 専用"
+    [ "${mode}" = discard ] || [ "${mode}" = ephemeral ] || usage "--head は discard か ephemeral 専用"
     [ -n "${path}" ] || usage "--head には --path が要る"
     wr_valid_head "${head}" || usage "--head は 40 桁の小文字 16 進"
   fi
@@ -416,6 +454,7 @@ if [ "${cmd}" = remove ]; then
 
   if [ -n "${path}" ]; then
     unreg_guard=0
+    if [ "${mode}" = ephemeral ]; then unreg_guard=1; fi
     if [ "${mode}" = discard ] && { [ -n "${head}" ] || [ -n "${expect_branch}" ] || [ -n "${branch}" ] || [ "${require_missing}" -eq 1 ]; }; then unreg_guard=1; fi
     remove_one "${mode}" "${path}" "${branch:-${expect_branch}}" "${head}" "${unreg_guard}" "${require_missing}"
   else

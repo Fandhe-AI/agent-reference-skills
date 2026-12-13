@@ -180,7 +180,7 @@ wr_lock_action() {
   fi
 }
 
-# 汚れ・submodule の観測 → 削除の方法。$1 = モード（superseded / discard）、$2 = 汚れの行数（-1 = 確認できなかった）、
+# 汚れ・submodule の観測 → 削除の方法。$1 = モード（superseded / discard / ephemeral。ephemeral は discard と同じ判定で --force を使わない）、$2 = 汚れの行数（-1 = 確認できなかった）、
 # $3 = 汚れのうち submodule 由来の行数、$4 = 初期化済み submodule の数。標準出力:
 #   plain             --force なしで消す（discard で汚れも初期化済み submodule も無い）
 #   force             --force で消す（superseded。汚れていても消すが、submodule に未記録の変更・初期化済み submodule があれば保持）
@@ -202,7 +202,7 @@ wr_plan() {
         echo force
       fi
       ;;
-    discard)
+    discard | ephemeral)
       if [ "$2" -lt -1 ]; then
         echo retain-broken
       elif [ "$2" -lt 0 ]; then
@@ -744,10 +744,29 @@ wr_head_check() {
   fi
 }
 
+# ephemeral の最終判定（git は呼ばない）。$1 = --head の sha、$2 = worktree の HEAD のコミット（読めなければ空）、$3 = symbolic-ref -q HEAD の終了コード。
+# 標準出力: ok / retain-branch / retain-unobservable / retain-head-mismatch。
+# - 順序: ブランチ上（0）→ 観測不能（0・1 以外）→ コミットが空 → sha 不一致 → ok。
+# - ブランチ上は sha が一致しても保持する（並列実装中の別イシューの worktree を消さないための主な防御）。
+wr_ephemeral_check() {
+  case "${3:-}" in
+    0) echo retain-branch; return 0 ;;
+    1) ;;
+    *) echo retain-unobservable; return 0 ;;
+  esac
+  if [ -z "${2:-}" ]; then
+    echo retain-unobservable
+  elif [ -z "${1:-}" ] || [ "$1" != "$2" ]; then
+    echo retain-head-mismatch
+  else
+    echo ok
+  fi
+}
+
 # 結果の ok。$1 = モード、$2 = worktree の結果、$3 = ブランチの結果。
 # check-absent: 不在と読める語（absent・prunable）のときだけ ok
 # superseded: worktree が残っても非致命（ok。retained で区別する）。ただしメイン worktree を指していた（main）・カレントがその中（cwd）は異常として ok にしない。
-# discard: worktree が無くなり、ブランチも（指定があれば）消えたか元から無いときだけ ok
+# discard / ephemeral: worktree が無くなり、ブランチも（指定があれば）消えたか元から無いときだけ ok
 wr_ok() {
   case "$1" in
     superseded)
@@ -758,7 +777,7 @@ wr_ok() {
       [ "$2" = absent ] || [ "$2" = prunable ]
       return $?
       ;;
-    discard)
+    discard | ephemeral)
       wr_wt_gone "$2" || return 1
       case "$3" in
         none | deleted | absent | keep-base) return 0 ;;
