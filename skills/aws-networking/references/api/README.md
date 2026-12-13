@@ -13,3 +13,4 @@
 | AWS Network Firewall (`network-firewall`) | This is the API Reference for Network Firewall. | [network-firewall/README.md](network-firewall/README.md) |
 | Network Flow Monitor (`networkflowmonitor`) | Network Flow Monitor is a feature of Amazon CloudWatch Network Monitoring that provides visibility into the performance ... | [networkflowmonitor/README.md](networkflowmonitor/README.md) |
 | AWS Network Manager (`networkmanager`) | Amazon Web Services enables you to centrally manage your Amazon Web Services Cloud WAN core network and your Transit ... | [networkmanager/README.md](networkmanager/README.md) |
+| Amazon CloudWatch Network Monitor (`networkmonitor`) | Amazon CloudWatch Network Monitor is an Amazon Web Services active network monitoring service that identifies if a ... | [networkmonitor/README.md](networkmonitor/README.md) |
