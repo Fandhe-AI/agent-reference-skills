@@ -58,4 +58,72 @@
 | `GetDocumentationParts` | Gets documentation parts. | [operations-1.md](operations-1.md#getdocumentationparts) |
 | `GetDocumentationVersion` | Gets a documentation version. | [operations-1.md](operations-1.md#getdocumentationversion) |
 | `GetDocumentationVersions` | Gets documentation versions. | [operations-1.md](operations-1.md#getdocumentationversions) |
+| `GetDomainName` | Represents a domain name that is contained in a simpler, more intuitive URL that can be called. | [operations-2.md](operations-2.md#getdomainname) |
+| `GetDomainNameAccessAssociations` | Represents a collection on DomainNameAccessAssociations resources. | [operations-2.md](operations-2.md#getdomainnameaccessassociations) |
+| `GetDomainNames` | Represents a collection of DomainName resources. | [operations-2.md](operations-2.md#getdomainnames) |
+| `GetExport` | Exports a deployed version of a RestApi in a specified format. | [operations-2.md](operations-2.md#getexport) |
+| `GetGatewayResponse` | Gets a GatewayResponse of a specified response type on the given RestApi. | [operations-2.md](operations-2.md#getgatewayresponse) |
+| `GetGatewayResponses` | Gets the GatewayResponses collection on the given RestApi. | [operations-2.md](operations-2.md#getgatewayresponses) |
+| `GetIntegration` | Get the integration settings. | [operations-2.md](operations-2.md#getintegration) |
+| `GetIntegrationResponse` | Represents a get integration response. | [operations-2.md](operations-2.md#getintegrationresponse) |
+| `GetMethod` | Describe an existing Method resource. | [operations-2.md](operations-2.md#getmethod) |
+| `GetMethodResponse` | Describes a MethodResponse resource. | [operations-2.md](operations-2.md#getmethodresponse) |
+| `GetModel` | Describes an existing model defined for a RestApi resource. | [operations-2.md](operations-2.md#getmodel) |
+| `GetModelTemplate` | Generates a sample mapping template that can be used to transform a payload into the structure of a model. | [operations-2.md](operations-2.md#getmodeltemplate) |
+| `GetModels` | Describes existing Models defined for a RestApi resource. | [operations-2.md](operations-2.md#getmodels) |
+| `GetRequestValidator` | Gets a RequestValidator of a given RestApi. | [operations-2.md](operations-2.md#getrequestvalidator) |
+| `GetRequestValidators` | Gets the RequestValidators collection of a given RestApi. | [operations-2.md](operations-2.md#getrequestvalidators) |
+| `GetResource` | Lists information about a resource. | [operations-2.md](operations-2.md#getresource) |
+| `GetResources` | Lists information about a collection of Resource resources. | [operations-2.md](operations-2.md#getresources) |
+| `GetRestApi` | Lists the RestApi resource in the collection. | [operations-2.md](operations-2.md#getrestapi) |
+| `GetRestApis` | Lists the RestApis resources for your collection. | [operations-2.md](operations-2.md#getrestapis) |
+| `GetSdk` | Generates a client SDK for a RestApi and Stage. | [operations-2.md](operations-2.md#getsdk) |
+| `GetSdkType` | Gets an SDK type. | [operations-2.md](operations-2.md#getsdktype) |
+| `GetSdkTypes` | Gets SDK types | [operations-2.md](operations-2.md#getsdktypes) |
+| `GetStage` | Gets information about a Stage resource. | [operations-2.md](operations-2.md#getstage) |
+| `GetStages` | Gets information about one or more Stage resources. | [operations-2.md](operations-2.md#getstages) |
+| `GetTags` | Gets the Tags collection for a given resource. | [operations-2.md](operations-2.md#gettags) |
+| `GetUsage` | Gets the usage data of a usage plan in a specified time interval. | [operations-2.md](operations-2.md#getusage) |
+| `GetUsagePlan` | Gets a usage plan of a given plan identifier. | [operations-2.md](operations-2.md#getusageplan) |
+| `GetUsagePlanKey` | Gets a usage plan key of a given key identifier. | [operations-2.md](operations-2.md#getusageplankey) |
+| `GetUsagePlanKeys` | Gets all the usage plan keys representing the API keys added to a specified usage plan. | [operations-2.md](operations-2.md#getusageplankeys) |
+| `GetUsagePlans` | Gets all the usage plans of the caller's account. | [operations-2.md](operations-2.md#getusageplans) |
+| `GetVpcLink` | Gets a specified VPC link under the caller's account in a region. | [operations-2.md](operations-2.md#getvpclink) |
+| `GetVpcLinks` | Gets the VpcLinks collection under the caller's account in a selected region. | [operations-2.md](operations-2.md#getvpclinks) |
+| `ImportApiKeys` | Import API keys from an external source, such as a CSV-formatted file. | [operations-2.md](operations-2.md#importapikeys) |
+| `ImportDocumentationParts` | Imports documentation parts | [operations-2.md](operations-2.md#importdocumentationparts) |
+| `ImportRestApi` | A feature of the API Gateway control service for creating a new API from an external API definition file. | [operations-2.md](operations-2.md#importrestapi) |
+| `PutGatewayResponse` | Creates a customization of a GatewayResponse of a specified response type and status code on the given RestApi. | [operations-2.md](operations-2.md#putgatewayresponse) |
+| `PutIntegration` | Sets up a method's integration. | [operations-2.md](operations-2.md#putintegration) |
+| `PutIntegrationResponse` | Represents a put integration. | [operations-2.md](operations-2.md#putintegrationresponse) |
+| `PutMethod` | Add a method to an existing Resource resource. | [operations-2.md](operations-2.md#putmethod) |
+| `PutMethodResponse` | Adds a MethodResponse to an existing Method resource. | [operations-2.md](operations-2.md#putmethodresponse) |
+| `PutRestApi` | A feature of the API Gateway control service for updating an existing API with an input of external API definitions. | [operations-2.md](operations-2.md#putrestapi) |
+| `RejectDomainNameAccessAssociation` | Rejects a domain name access association with a private custom domain name. | [operations-2.md](operations-2.md#rejectdomainnameaccessassociation) |
+| `TagResource` | Adds or updates a tag on a given resource. | [operations-2.md](operations-2.md#tagresource) |
+| `TestInvokeAuthorizer` | Simulate the execution of an Authorizer in your RestApi with headers, parameters, and an incoming request body. | [operations-2.md](operations-2.md#testinvokeauthorizer) |
+| `TestInvokeMethod` | Simulate the invocation of a Method in your RestApi with headers, parameters, and an incoming request body. | [operations-2.md](operations-2.md#testinvokemethod) |
+| `UntagResource` | Removes a tag from a given resource. | [operations-2.md](operations-2.md#untagresource) |
+| `UpdateAccount` | Changes information about the current Account resource. | [operations-2.md](operations-2.md#updateaccount) |
+| `UpdateApiKey` | Changes information about an ApiKey resource. | [operations-2.md](operations-2.md#updateapikey) |
+| `UpdateAuthorizer` | Updates an existing Authorizer resource. | [operations-2.md](operations-2.md#updateauthorizer) |
+| `UpdateBasePathMapping` | Changes information about the BasePathMapping resource. | [operations-3.md](operations-3.md#updatebasepathmapping) |
+| `UpdateClientCertificate` | Changes information about an ClientCertificate resource. | [operations-3.md](operations-3.md#updateclientcertificate) |
+| `UpdateDeployment` | Changes information about a Deployment resource. | [operations-3.md](operations-3.md#updatedeployment) |
+| `UpdateDocumentationPart` | Updates a documentation part. | [operations-3.md](operations-3.md#updatedocumentationpart) |
+| `UpdateDocumentationVersion` | Updates a documentation version. | [operations-3.md](operations-3.md#updatedocumentationversion) |
+| `UpdateDomainName` | Changes information about the DomainName resource. | [operations-3.md](operations-3.md#updatedomainname) |
+| `UpdateGatewayResponse` | Updates a GatewayResponse of a specified response type on the given RestApi. | [operations-3.md](operations-3.md#updategatewayresponse) |
+| `UpdateIntegration` | Represents an update integration. | [operations-3.md](operations-3.md#updateintegration) |
+| `UpdateIntegrationResponse` | Represents an update integration response. | [operations-3.md](operations-3.md#updateintegrationresponse) |
+| `UpdateMethod` | Updates an existing Method resource. | [operations-3.md](operations-3.md#updatemethod) |
+| `UpdateMethodResponse` | Updates an existing MethodResponse resource. | [operations-3.md](operations-3.md#updatemethodresponse) |
+| `UpdateModel` | Changes information about a model. | [operations-3.md](operations-3.md#updatemodel) |
+| `UpdateRequestValidator` | Updates a RequestValidator of a given RestApi. | [operations-3.md](operations-3.md#updaterequestvalidator) |
+| `UpdateResource` | Changes information about a Resource resource. | [operations-3.md](operations-3.md#updateresource) |
+| `UpdateRestApi` | Changes information about the specified API. | [operations-3.md](operations-3.md#updaterestapi) |
+| `UpdateStage` | Changes information about a Stage resource. | [operations-3.md](operations-3.md#updatestage) |
+| `UpdateUsage` | Grants a temporary extension to the remaining quota of a usage plan associated with a specified API key. | [operations-3.md](operations-3.md#updateusage) |
+| `UpdateUsagePlan` | Updates a usage plan of a given plan Id. | [operations-3.md](operations-3.md#updateusageplan) |
+| `UpdateVpcLink` | Updates an existing VpcLink of a specified identifier. | [operations-3.md](operations-3.md#updatevpclink) |
 | Data types | Structures, unions, enums and errors referenced by the operations of `api-gateway`. | [shapes-1.md](shapes-1.md) |
