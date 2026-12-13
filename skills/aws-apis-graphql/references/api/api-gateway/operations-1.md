@@ -30,8 +30,8 @@ Request (`CreateApiKeyRequest`):
 |---|---|---|---|---|---|
 | `name` | string | body | no |  | The name of the ApiKey. |
 | `description` | string | body | no |  | The description of the ApiKey. |
-| `enabled` | boolean | body | no | default `false` | Specifies whether the ApiKey can be used by callers. |
-| `generateDistinctId` | boolean | body | no | default `false` | Specifies whether (`true`) or not (`false`) the key identifier is distinct from the created API key value. This parameter is deprecated and should not be used. |
+| `enabled` | boolean | body | no | model default `false` | Specifies whether the ApiKey can be used by callers. |
+| `generateDistinctId` | boolean | body | no | model default `false` | Specifies whether (`true`) or not (`false`) the key identifier is distinct from the created API key value. This parameter is deprecated and should not be used. |
 | `value` | string | body | no |  | Specifies a value of the API key. |
 | `stageKeys` | list<[StageKey](shapes-1.md#stagekey)> | body | no |  | DEPRECATED FOR USAGE PLANS - Specifies stages associated with the API key. |
 | `customerId` | string | body | no |  | An Amazon Web Services Marketplace customer identifier, when integrating with the Amazon Web Services SaaS Marketplace. |
@@ -46,7 +46,7 @@ Response (`ApiKey`):
 | `name` | string | body |  | The name of the API Key. |
 | `customerId` | string | body |  | An Amazon Web Services Marketplace customer identifier, when integrating with the Amazon Web Services SaaS Marketplace. |
 | `description` | string | body |  | The description of the API Key. |
-| `enabled` | boolean | body | default `false` | Specifies whether the API Key can be used by callers. |
+| `enabled` | boolean | body | model default `false` | Specifies whether the API Key can be used by callers. |
 | `createdDate` | timestamp | body |  | The timestamp when the API Key was created. |
 | `lastUpdatedDate` | timestamp | body |  | The timestamp when the API Key was last updated. |
 | `stageKeys` | list<string> | body |  | A list of Stage resources that are associated with the ApiKey resource. |
@@ -342,8 +342,8 @@ Request (`CreateRequestValidatorRequest`):
 |---|---|---|---|---|---|
 | `restApiId` | string | uri | yes |  | The string identifier of the associated RestApi. |
 | `name` | string | body | no |  | The name of the to-be-created RequestValidator. |
-| `validateRequestBody` | boolean | body | no | default `false` | A Boolean flag to indicate whether to validate request body according to the configured model schema for the method (`true`) or not (`false`). |
-| `validateRequestParameters` | boolean | body | no | default `false` | A Boolean flag to indicate whether to validate request parameters, `true`, or not `false`. |
+| `validateRequestBody` | boolean | body | no | model default `false` | A Boolean flag to indicate whether to validate request body according to the configured model schema for the method (`true`) or not (`false`). |
+| `validateRequestParameters` | boolean | body | no | model default `false` | A Boolean flag to indicate whether to validate request parameters, `true`, or not `false`. |
 
 Response (`RequestValidator`):
 
@@ -351,8 +351,8 @@ Response (`RequestValidator`):
 |---|---|---|---|---|
 | `id` | string | body |  | The identifier of this RequestValidator. |
 | `name` | string | body |  | The name of this RequestValidator |
-| `validateRequestBody` | boolean | body | default `false` | A Boolean flag to indicate whether to validate a request body according to the configured Model schema. |
-| `validateRequestParameters` | boolean | body | default `false` | A Boolean flag to indicate whether to validate request parameters (`true`) or not (`false`). |
+| `validateRequestBody` | boolean | body | model default `false` | A Boolean flag to indicate whether to validate a request body according to the configured Model schema. |
+| `validateRequestParameters` | boolean | body | model default `false` | A Boolean flag to indicate whether to validate request parameters (`true`) or not (`false`). |
 
 Errors: [`BadRequestException`](shapes-1.md#badrequestexception), [`ConflictException`](shapes-1.md#conflictexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NotFoundException`](shapes-1.md#notfoundexception), [`TooManyRequestsException`](shapes-1.md#toomanyrequestsexception), [`UnauthorizedException`](shapes-1.md#unauthorizedexception)
 
@@ -406,7 +406,7 @@ Request (`CreateRestApiRequest`):
 | `endpointConfiguration` | [EndpointConfiguration](shapes-1.md#endpointconfiguration) | body | no |  | The endpoint configuration of this RestApi showing the endpoint types and IP address types of the API. |
 | `policy` | string | body | no |  | A stringified JSON policy document that applies to this RestApi regardless of the caller and Method configuration. |
 | `tags` | map<string, string> | body | no |  | The key-value map of strings. The valid character set is [a-zA-Z+-=.\_:/]. The tag key can be up to 128 characters and must not start with `aws:`. The tag value can be up to 256 characters. |
-| `disableExecuteApiEndpoint` | boolean | body | no | default `false` | Specifies whether clients can invoke your API by using the default `execute-api` endpoint. By default, clients can invoke your API with the default `https://{api_id}.execute-api.{region}.amazonaws.com` endpoint. To require that clients use a custom domain name to invoke your API, disable the default endpoint |
+| `disableExecuteApiEndpoint` | boolean | body | no | model default `false` | Specifies whether clients can invoke your API by using the default `execute-api` endpoint. By default, clients can invoke your API with the default `https://{api_id}.execute-api.{region}.amazonaws.com` endpoint. To require that clients use a custom domain name to invoke your API, disable the default endpoint |
 | `securityPolicy` | [SecurityPolicy](shapes-1.md#securitypolicy) | body | no |  | The Transport Layer Security (TLS) version + cipher suite for this RestApi. |
 | `endpointAccessMode` | [EndpointAccessMode](shapes-1.md#endpointaccessmode) | body | no |  | The endpoint access mode of the RestApi. Only available for RestApis that use security policies that start with `SecurityPolicy_`. |
 
@@ -426,7 +426,7 @@ Response (`RestApi`):
 | `endpointConfiguration` | [EndpointConfiguration](shapes-1.md#endpointconfiguration) | body |  | The endpoint configuration of this RestApi showing the endpoint types and IP address types of the API. |
 | `policy` | string | body |  | A stringified JSON policy document that applies to this RestApi regardless of the caller and Method configuration. |
 | `tags` | map<string, string> | body |  | The collection of tags. Each tag element is associated with a given resource. |
-| `disableExecuteApiEndpoint` | boolean | body | default `false` | Specifies whether clients can invoke your API by using the default `execute-api` endpoint. By default, clients can invoke your API with the default `https://{api_id}.execute-api.{region}.amazonaws.com` endpoint. To require that clients use a custom domain name to invoke your API, disable the default endpoint. |
+| `disableExecuteApiEndpoint` | boolean | body | model default `false` | Specifies whether clients can invoke your API by using the default `execute-api` endpoint. By default, clients can invoke your API with the default `https://{api_id}.execute-api.{region}.amazonaws.com` endpoint. To require that clients use a custom domain name to invoke your API, disable the default endpoint. |
 | `rootResourceId` | string | body |  | The API's root resource ID. |
 | `securityPolicy` | [SecurityPolicy](shapes-1.md#securitypolicy) | body |  | The Transport Layer Security (TLS) version + cipher suite for this RestApi. |
 | `endpointAccessMode` | [EndpointAccessMode](shapes-1.md#endpointaccessmode) | body |  | The endpoint access mode of the RestApi. |
@@ -451,12 +451,12 @@ Request (`CreateStageRequest`):
 | `stageName` | string | body | yes |  | The name for the Stage resource. Stage names can only contain alphanumeric characters, hyphens, and underscores. Maximum length is 128 characters. |
 | `deploymentId` | string | body | yes |  | The identifier of the Deployment resource for the Stage resource. |
 | `description` | string | body | no |  | The description of the Stage resource. |
-| `cacheClusterEnabled` | boolean | body | no | default `false` | Whether cache clustering is enabled for the stage. |
+| `cacheClusterEnabled` | boolean | body | no | model default `false` | Whether cache clustering is enabled for the stage. |
 | `cacheClusterSize` | [CacheClusterSize](shapes-1.md#cacheclustersize) | body | no |  | The stage's cache capacity in GB. For more information about choosing a cache size, see [Enabling API caching to enhance responsiveness](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html). |
 | `variables` | map<string, string> | body | no |  | A map that defines the stage variables for the new Stage resource. Variable names can have alphanumeric and underscore characters, and the values must match `[A-Za-z0-9-._~:/?#&=,]+`. |
 | `documentationVersion` | string | body | no |  | The version of the associated API documentation. |
 | `canarySettings` | [CanarySettings](shapes-1.md#canarysettings) | body | no |  | The canary deployment settings of this stage. |
-| `tracingEnabled` | boolean | body | no | default `false` | Specifies whether active tracing with X-ray is enabled for the Stage. |
+| `tracingEnabled` | boolean | body | no | model default `false` | Specifies whether active tracing with X-ray is enabled for the Stage. |
 | `tags` | map<string, string> | body | no |  | The key-value map of strings. The valid character set is [a-zA-Z+-=.\_:/]. The tag key can be up to 128 characters and must not start with `aws:`. The tag value can be up to 256 characters. |
 
 Response (`Stage`):
@@ -467,15 +467,15 @@ Response (`Stage`):
 | `clientCertificateId` | string | body |  | The identifier of a client certificate for an API stage. |
 | `stageName` | string | body |  | The name of the stage is the first path segment in the Uniform Resource Identifier (URI) of a call to API Gateway. Stage names can only contain alphanumeric characters, hyphens, and underscores. Maximum length is 128 characters. |
 | `description` | string | body |  | The stage's description. |
-| `cacheClusterEnabled` | boolean | body | default `false` | Specifies whether a cache cluster is enabled for the stage. To activate a method-level cache, set `CachingEnabled` to `true` for a method. |
+| `cacheClusterEnabled` | boolean | body | model default `false` | Specifies whether a cache cluster is enabled for the stage. To activate a method-level cache, set `CachingEnabled` to `true` for a method. |
 | `cacheClusterSize` | [CacheClusterSize](shapes-1.md#cacheclustersize) | body |  | The stage's cache capacity in GB. For more information about choosing a cache size, see [Enabling API caching to enhance responsiveness](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html). |
 | `cacheClusterStatus` | [CacheClusterStatus](shapes-1.md#cacheclusterstatus) | body |  | The status of the cache cluster for the stage, if enabled. |
-| `methodSettings` | map<string, [MethodSetting](shapes-1.md#methodsetting)> | body |  | A map that defines the method settings for a Stage resource. Keys (designated as `/{method_setting_key` below) are method paths defined as `{resource_path}/{http_method}` for an individual method override, or `/\*/\*` for overriding all methods in the stage. |
+| `methodSettings` | map<string, [MethodSetting](shapes-1.md#methodsetting)> | body |  | A map that defines the method settings for a Stage resource. Keys (designated as `/{method_setting_key` below) are method paths defined as `{resource_path}/{http_method}` for an individual method override, or `/*/*` for overriding all methods in the stage. |
 | `variables` | map<string, string> | body |  | A map that defines the stage variables for a Stage resource. Variable names can have alphanumeric and underscore characters, and the values must match `[A-Za-z0-9-._~:/?#&=,]+`. |
 | `documentationVersion` | string | body |  | The version of the associated API documentation. |
 | `accessLogSettings` | [AccessLogSettings](shapes-1.md#accesslogsettings) | body |  | Settings for logging access in this stage. |
 | `canarySettings` | [CanarySettings](shapes-1.md#canarysettings) | body |  | Settings for the canary deployment in this stage. |
-| `tracingEnabled` | boolean | body | default `false` | Specifies whether active tracing with X-ray is enabled for the Stage. |
+| `tracingEnabled` | boolean | body | model default `false` | Specifies whether active tracing with X-ray is enabled for the Stage. |
 | `webAclArn` | string | body |  | The ARN of the WebAcl associated with the Stage. |
 | `tags` | map<string, string> | body |  | The collection of tags. Each tag element is associated with a given resource. |
 | `createdDate` | timestamp | body |  | The timestamp when the stage was created. |
@@ -1107,7 +1107,7 @@ Response (`ApiKey`):
 | `name` | string | body |  | The name of the API Key. |
 | `customerId` | string | body |  | An Amazon Web Services Marketplace customer identifier, when integrating with the Amazon Web Services SaaS Marketplace. |
 | `description` | string | body |  | The description of the API Key. |
-| `enabled` | boolean | body | default `false` | Specifies whether the API Key can be used by callers. |
+| `enabled` | boolean | body | model default `false` | Specifies whether the API Key can be used by callers. |
 | `createdDate` | timestamp | body |  | The timestamp when the API Key was created. |
 | `lastUpdatedDate` | timestamp | body |  | The timestamp when the API Key was last updated. |
 | `stageKeys` | list<string> | body |  | A list of Stage resources that are associated with the ApiKey resource. |
@@ -1140,7 +1140,7 @@ Response (`ApiKeys`):
 |---|---|---|---|---|
 | `warnings` | list<string> | body |  | A list of warning messages logged during the import of API keys when the `failOnWarnings` option is set to true. |
 | `items` | list<[ApiKey](shapes-1.md#apikey)> | body |  | The current page of elements from this collection. |
-| `position` | string | query `position` |  | The current pagination position in the paged result set. |
+| `position` | string | body |  | The current pagination position in the paged result set. |
 
 Errors: [`BadRequestException`](shapes-1.md#badrequestexception), [`NotFoundException`](shapes-1.md#notfoundexception), [`TooManyRequestsException`](shapes-1.md#toomanyrequestsexception), [`UnauthorizedException`](shapes-1.md#unauthorizedexception)
 
@@ -1198,7 +1198,7 @@ Response (`Authorizers`):
 | Name | Type | In | Constraints | Description |
 |---|---|---|---|---|
 | `items` | list<[Authorizer](shapes-1.md#authorizer)> | body |  | The current page of elements from this collection. |
-| `position` | string | query `position` |  | The current pagination position in the paged result set. |
+| `position` | string | body |  | The current pagination position in the paged result set. |
 
 Errors: [`BadRequestException`](shapes-1.md#badrequestexception), [`NotFoundException`](shapes-1.md#notfoundexception), [`TooManyRequestsException`](shapes-1.md#toomanyrequestsexception), [`UnauthorizedException`](shapes-1.md#unauthorizedexception)
 
@@ -1251,7 +1251,7 @@ Response (`BasePathMappings`):
 | Name | Type | In | Constraints | Description |
 |---|---|---|---|---|
 | `items` | list<[BasePathMapping](shapes-1.md#basepathmapping)> | body |  | The current page of elements from this collection. |
-| `position` | string | query `position` |  | The current pagination position in the paged result set. |
+| `position` | string | body |  | The current pagination position in the paged result set. |
 
 Errors: [`BadRequestException`](shapes-1.md#badrequestexception), [`NotFoundException`](shapes-1.md#notfoundexception), [`TooManyRequestsException`](shapes-1.md#toomanyrequestsexception), [`UnauthorizedException`](shapes-1.md#unauthorizedexception)
 
@@ -1303,7 +1303,7 @@ Response (`ClientCertificates`):
 | Name | Type | In | Constraints | Description |
 |---|---|---|---|---|
 | `items` | list<[ClientCertificate](shapes-1.md#clientcertificate)> | body |  | The current page of elements from this collection. |
-| `position` | string | query `position` |  | The current pagination position in the paged result set. |
+| `position` | string | body |  | The current pagination position in the paged result set. |
 
 Errors: [`BadRequestException`](shapes-1.md#badrequestexception), [`NotFoundException`](shapes-1.md#notfoundexception), [`TooManyRequestsException`](shapes-1.md#toomanyrequestsexception), [`UnauthorizedException`](shapes-1.md#unauthorizedexception)
 
@@ -1356,7 +1356,7 @@ Response (`Deployments`):
 | Name | Type | In | Constraints | Description |
 |---|---|---|---|---|
 | `items` | list<[Deployment](shapes-1.md#deployment)> | body |  | The current page of elements from this collection. |
-| `position` | string | query `position` |  | The current pagination position in the paged result set. |
+| `position` | string | body |  | The current pagination position in the paged result set. |
 
 Errors: [`BadRequestException`](shapes-1.md#badrequestexception), [`NotFoundException`](shapes-1.md#notfoundexception), [`ServiceUnavailableException`](shapes-1.md#serviceunavailableexception), [`TooManyRequestsException`](shapes-1.md#toomanyrequestsexception), [`UnauthorizedException`](shapes-1.md#unauthorizedexception)
 
@@ -1410,7 +1410,7 @@ Response (`DocumentationParts`):
 | Name | Type | In | Constraints | Description |
 |---|---|---|---|---|
 | `items` | list<[DocumentationPart](shapes-1.md#documentationpart)> | body |  | The current page of elements from this collection. |
-| `position` | string | query `position` |  | The current pagination position in the paged result set. |
+| `position` | string | body |  | The current pagination position in the paged result set. |
 
 Errors: [`BadRequestException`](shapes-1.md#badrequestexception), [`NotFoundException`](shapes-1.md#notfoundexception), [`TooManyRequestsException`](shapes-1.md#toomanyrequestsexception), [`UnauthorizedException`](shapes-1.md#unauthorizedexception)
 
@@ -1460,7 +1460,7 @@ Response (`DocumentationVersions`):
 | Name | Type | In | Constraints | Description |
 |---|---|---|---|---|
 | `items` | list<[DocumentationVersion](shapes-1.md#documentationversion)> | body |  | The current page of elements from this collection. |
-| `position` | string | query `position` |  | The current pagination position in the paged result set. |
+| `position` | string | body |  | The current pagination position in the paged result set. |
 
 Errors: [`BadRequestException`](shapes-1.md#badrequestexception), [`NotFoundException`](shapes-1.md#notfoundexception), [`TooManyRequestsException`](shapes-1.md#toomanyrequestsexception), [`UnauthorizedException`](shapes-1.md#unauthorizedexception)
 
@@ -1470,6 +1470,7 @@ Errors: [`BadRequestException`](shapes-1.md#badrequestexception), [`NotFoundExce
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_apigateway.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_apigatewayv2.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
 - Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/apigateway/2015-07-09/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
+- Corrected from the official docs: the model documentation of `Stage.methodSettings` says or `/\*/\*` for overriding all methods in the stage.; the backslashes are Markdown escapes left inside the code element (a code span shows them literally); the key for all methods is `/*/*` (resource path `/*` and HTTP method `*`). The API Reference page of `Stage` (https://docs.aws.amazon.com/apigateway/latest/api/API_Stage.html, retrieved 2026-12-13) repeats the model text. The CloudFormation Template Reference (AWS::ApiGateway::Stage MethodSetting, `HttpMethod` / `ResourcePath`) (https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-apigateway-stage-methodsetting.html, retrieved 2026-12-13) states "To apply settings to multiple resources and methods, specify an asterisk (`*`) for the `HttpMethod` and `/*` for the `ResourcePath`.". The table shows the corrected text "A map that defines the method settings for a Stage resource. Keys (designated as `/{method_setting_key` below) are method paths defined as `{resource_path}/{http_method}` for an individual method override, or `/*/*` for overriding all methods in the stage." instead of the model text.
 - Source: https://docs.aws.amazon.com/cli/latest/reference/apigateway/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
 
 ## Related
