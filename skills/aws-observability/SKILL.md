@@ -1,11 +1,11 @@
 ---
 name: aws-observability
 description: >
-  AWS (Amazon Web Services) の オブザーバビリティ API リファレンス。CloudWatch investigations (aiops) の
-  CreateInvestigationGroup、Managed Service for Prometheus (amp) の CreateWorkspace・CreateScraper、
-  Application Insights の DescribeProblem・Observation・Workload、Application Signals の
-  CreateServiceLevelObjective・CreateInstrumentationConfiguration、CloudTrail Data の PutAuditEvents。
-  IAM アクション・ガイドは未収録。
+  AWS (Amazon Web Services) の オブザーバビリティ API リファレンス。CloudWatch investigations / AWS AI Ops (aiops) の
+  CreateInvestigationGroup・PutInvestigationGroupPolicy、Managed Service for Prometheus (amp) の
+  CreateWorkspace・CreateScraper・CreateRuleGroupsNamespace、Application Insights の DescribeProblem、
+  Application Signals の CreateServiceLevelObjective、CloudTrail Data の PutAuditEvents。
+  他モデル・IAM アクション・ガイドは未収録。
 user-invocable: false
 ---
 
