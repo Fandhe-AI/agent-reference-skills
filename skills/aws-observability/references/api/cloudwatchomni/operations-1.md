@@ -311,7 +311,7 @@ Request (`CreateAlertInput`):
 |---|---|---|---|---|
 | `spaceId` | string | yes | pattern `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$` | The unique ID of the space to create the alert in. |
 | `profileId` | string | yes | length 1..64; pattern `^[a-zA-Z0-9_-]+$` | The ID of the access profile the alert uses to evaluate its query and execute notifications. The caller supplies it: there is no managed alert profile, and the service does not pick one on the caller's behalf. |
-| `name` | string | yes | length 1..256; pattern `^[a-zA-Z0-9_.@~()-]+$` | Alert name, for display. Max 256 (the AlarmName budget). Not the alert's identity: the backend mints a separate uuid as the {@link AlertId}, so the name need not be unique within a space and addressing an alert never depends on it. UpdateAlert accepts a new name to rename the alert. |
+| `name` | string | yes | length 1..256; pattern `^[a-zA-Z0-9_.@~()-]+$` | Alert name, for display. Max 256 (the AlarmName budget). Not the alert's identity: the backend mints a separate uuid as the AlertId, so the name need not be unique within a space and addressing an alert never depends on it. UpdateAlert accepts a new name to rename the alert. |
 | `description` | string | no | length ..1024 | An optional description of the alert. |
 | `rule` | [Rule](shapes-2.md#rule) | yes |  | The rule that defines how the alert is evaluated. |
 | `notificationsEnabled` | boolean | no |  | Whether actions (notifications) are enabled for this alert. Defaults to true when omitted. |
@@ -324,7 +324,7 @@ Response (`CreateAlertOutput`):
 | Name | Type | Constraints | Description |
 |---|---|---|---|
 | `alertArn` | string | length 1..2048; pattern `^arn:.+$` | Deprecated. Use `alert.alertArn`, which carries the same value. Kept so an existing caller keeps working while it moves to `alert`. |
-| `alert` | [Alert](shapes-2.md#alert) |  | The alert that was created. The same `Alert` shape GetAlert returns, so a caller need not read the alert back to learn its timestamps or its minted alert id. {@code alert.state} is absent here — see the `state` member of `Alert`. Every other member is populated exactly as GetAlert populates it. |
+| `alert` | [Alert](shapes-2.md#alert) |  | The alert that was created. The same `Alert` shape GetAlert returns, so a caller need not read the alert back to learn its timestamps or its minted alert id. `alert.state` is absent here — see the `state` member of `Alert`. Every other member is populated exactly as GetAlert populates it. |
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceQuotaExceededException`](shapes-2.md#servicequotaexceededexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
 
@@ -397,7 +397,7 @@ Example from the model (`smithy.api#examples` of `CreateAlert`, lines 3531-3597 
                 "alertArn": "arn:aws:cloudwatch:us-east-1:123456789012:alert/d4e5f6a78b9c4d0e9f1a2b3c4d5e6f70"
               }
             }
-          },
+          }
 ```
 
 Example from the model (`smithy.api#examples` of `CreateAlert`, lines 3598-3693 of the model file, verbatim): Create an alert from a PromQL query
@@ -1391,7 +1391,7 @@ Example from the model (`smithy.api#examples` of `DeleteOmniSlo`, lines 6627-663
               "sloId": "9f8e7d6c5b4a49382716051a2b3c4d5e"
             },
             "output": {}
-          },
+          }
 ```
 
 Example from the model (`smithy.api#examples` of `DeleteOmniSlo`, lines 6636-6645 of the model file, verbatim): Delete an SLO that alerts reference

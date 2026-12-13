@@ -50,12 +50,12 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### Alert
 
 - Kind: structure
-- Full alert entity, returned by both CreateAlert and GetAlert. A create and a read of the same alert describe it identically except for {@code state}, which only the read paths populate. UpdateAlert returns an empty response.
+- Full alert entity, returned by both CreateAlert and GetAlert. A create and a read of the same alert describe it identically except for `state`, which only the read paths populate. UpdateAlert returns an empty response.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `name` | string | yes |  | The name of the alert. |
-| `alertId` | string | no | length 32..32; pattern `^[0-9a-f]{32}$` | The stable alert identifier (see {@link AlertId}), minted on create and immutable across updates. Use it (not {@code name}) to address the alert on GetAlert/UpdateAlert/DeleteAlert; it is also the ARN's resource id. |
+| `alertId` | string | no | length 32..32; pattern `^[0-9a-f]{32}$` | The stable alert identifier (see AlertId), minted on create and immutable across updates. Use it (not `name`) to address the alert on GetAlert/UpdateAlert/DeleteAlert; it is also the ARN's resource id. |
 | `description` | string | no |  | An optional description of the alert. |
 | `accountId` | string | yes | length 12..12; pattern `^[0-9]{12}$` | The AWS account ID that owns the alert. |
 | `spaceId` | string | no | pattern `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$` | The ID of the space the alert belongs to. |
@@ -71,7 +71,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### AlertCondition
 
 - Kind: structure
-- The condition that determines when the alert fires. On UpdateAlert a supplied condition is replaced whole, not merged: an omitted {@code warningThreshold} or {@code criticalThreshold} removes that tier, and an omitted {@code thresholdField} clears it. A condition must keep at least one tier. {@code thresholdMode} and {@code comparator} are optional at the Smithy level (so a single-tier condition is expressible) but are required whenever a threshold is present; enforced by the service-side validator.
+- The condition that determines when the alert fires. On UpdateAlert a supplied condition is replaced whole, not merged: an omitted `warningThreshold` or `criticalThreshold` removes that tier, and an omitted `thresholdField` clears it. A condition must keep at least one tier. `thresholdMode` and `comparator` are optional at the Smithy level (so a single-tier condition is expressible) but are required whenever a threshold is present; enforced by the service-side validator.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -675,7 +675,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### Scope
 
 - Kind: enum
-- Whether an integration is account-scoped (customer-created) or organization-scoped (created by an org-enablement rule on behalf of the destination account). Mirrors the {@code Scope} discriminator used by CloudWatch Centralization / Observability Admin.
+- Whether an integration is account-scoped (customer-created) or organization-scoped (created by an org-enablement rule on behalf of the destination account). Mirrors the `Scope` discriminator used by CloudWatch Centralization / Observability Admin.
 
 | Value | Description |
 |---|---|
