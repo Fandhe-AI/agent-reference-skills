@@ -8,4 +8,5 @@
 | AWS CloudHSM V2 (`cloudhsm-v2`) | For more information about CloudHSM, see CloudHSM and the CloudHSM User Guide. | [cloudhsm-v2/README.md](cloudhsm-v2/README.md) |
 | AWS Continuum (`continuum`) | AWS Continuum finds, validates, prioritizes, and remediates code vulnerabilities across the source repositories and AWS ... | [continuum/README.md](continuum/README.md) |
 | Amazon Detective (`detective`) | Detective uses machine learning and purpose-built visualizations to help you to analyze and investigate security issues ... | [detective/README.md](detective/README.md) |
+| AWS Directory Service (`directory-service`) | Directory Service is a web service that makes it easy for you to setup and run directories in the Amazon Web Services ... | [directory-service/README.md](directory-service/README.md) |
 | AWS Directory Service Data (`directory-service-data`) | Amazon Web Services Directory Service Data is an extension of Directory Service. | [directory-service-data/README.md](directory-service-data/README.md) |
