@@ -14,3 +14,4 @@
 | Amazon GuardDuty (`guardduty`) | Amazon GuardDuty is a continuous security monitoring service that analyzes and processes the following foundational ... | [guardduty/README.md](guardduty/README.md) |
 | Amazon Inspector (`inspector`) | Amazon Inspector enables you to analyze the behavior of your AWS resources and to identify potential security issues. | [inspector/README.md](inspector/README.md) |
 | Inspector Scan (`inspector-scan`) | Amazon Inspector Scan is a vulnerability discovery service that scans a provided Software Bill of Materials (SBOM) for ... | [inspector-scan/README.md](inspector-scan/README.md) |
+| Inspector2 (`inspector2`) | Amazon Inspector is a vulnerability discovery service that automates continuous scanning for security vulnerabilities ... | [inspector2/README.md](inspector2/README.md) |
