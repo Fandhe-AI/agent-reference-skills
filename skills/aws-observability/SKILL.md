@@ -2,9 +2,9 @@
 name: aws-observability
 description: >
   AWS (Amazon Web Services) のオブザーバビリティ。cloudtrail：CreateTrail・LookupEvents、CloudTrail
-  Data：PutAuditEvents、cloudwatch-logs、CloudWatch Omni (cloudwatchomni)、CloudWatch
+  Data：PutAuditEvents、cloudwatch-logs、cloudwatchomni、CloudWatch
   investigations/AWS AI Ops (aiops)：CreateInvestigationGroup・PutInvestigationGroupPolicy、Managed
-  Service for Prometheus (amp)：CreateWorkspace・CreateScraper・CreateRuleGroupsNamespace、Application
+  Service for Prometheus (amp)：CreateWorkspace・CreateRuleGroupsNamespace、Application
   Insights：DescribeProblem、Application Signals：CreateServiceLevelObjective
 user-invocable: false
 ---
