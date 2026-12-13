@@ -396,7 +396,7 @@ Example from the model (`smithy.api#examples` of `ModifyDBClusterEndpoint`, line
 
 ### `ModifyDBClusterParameterGroup`
 
-- Modifies the parameters of a DB cluster parameter group. To modify more than one parameter, submit a list of the following: `ParameterName`, `ParameterValue`, and `ApplyMethod`. A maximum of 20 parameters can be modified in a single request.<br>Important:<br>There are two types of parameters - dynamic parameters and static parameters. Changes to dynamic parameters are applied to the DB cluster immediately without a reboot. Changes to static parameters are applied only after the DB cluster is rebooted. For an Aurora DB cluster, reboot each DB instance of the cluster using the `RebootDBInstance` operation; the `RebootDBCluster` operation can be used only for a non-Aurora Multi-AZ DB cluster. You can use the Parameter Groups option of the [Amazon RDS console](https://console.aws.amazon.com/rds/) or the `DescribeDBClusterParameters` operation to verify that your DB cluster parameter group has been created or modified.<br>For more information on Amazon Aurora DB clusters, see [What is Amazon Aurora?](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html) in the Amazon Aurora User Guide.<br>For more information on Multi-AZ DB clusters, see [Multi-AZ DB cluster deployments](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html) in the Amazon RDS User Guide.
+- Modifies the parameters of a DB cluster parameter group. To modify more than one parameter, submit a list of the following: `ParameterName`, `ParameterValue`, and `ApplyMethod`. A maximum of 20 parameters can be modified in a single request.<br>Important:<br>There are two types of parameters - dynamic parameters and static parameters. Changes to dynamic parameters are applied to the DB cluster immediately without a reboot. Changes to static parameters are applied only after the DB cluster is rebooted. For an Aurora DB cluster, reboot the writer DB instance and then the reader DB instances with the `RebootDBInstance` operation; the `RebootDBCluster` operation is only for a non-Aurora Multi-AZ DB cluster. You can use the Parameter Groups option of the [Amazon RDS console](https://console.aws.amazon.com/rds/) or the `DescribeDBClusterParameters` operation to verify that your DB cluster parameter group has been created or modified.<br>For more information on Amazon Aurora DB clusters, see [What is Amazon Aurora?](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html) in the Amazon Aurora User Guide.<br>For more information on Multi-AZ DB clusters, see [Multi-AZ DB cluster deployments](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html) in the Amazon RDS User Guide.
 - HTTP: `POST /` with `Action=ModifyDBClusterParameterGroup`
 - CLI: `aws rds modify-db-cluster-parameter-group`
 - boto3: `modify_db_cluster_parameter_group` (client `rds`)
@@ -1403,15 +1403,64 @@ Response (`RebootDBClusterResult`):
 
 Errors: [`DBClusterNotFoundFault`](shapes-1.md#dbclusternotfoundfault), [`InvalidDBClusterStateFault`](shapes-2.md#invaliddbclusterstatefault), [`InvalidDBInstanceStateFault`](shapes-2.md#invaliddbinstancestatefault)
 
+### `RebootDBInstance`
+
+- You might need to reboot your DB instance, usually for maintenance reasons. For example, if you make certain modifications, or if you change the DB parameter group associated with the DB instance, you must reboot the instance for the changes to take effect.<br>Rebooting a DB instance restarts the database engine service. Rebooting a DB instance results in a momentary outage, during which the DB instance status is set to rebooting.<br>For more information about rebooting, see [Rebooting a DB Instance](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_RebootInstance.html) in the Amazon RDS User Guide.<br>This command doesn't apply to RDS Custom.<br>If your DB instance is part of a Multi-AZ DB cluster, you can reboot the DB cluster with the `RebootDBCluster` operation.
+- HTTP: `POST /` with `Action=RebootDBInstance`
+- CLI: `aws rds reboot-db-instance`
+- boto3: `reboot_db_instance` (client `rds`)
+- IAM actions: `rds:RebootDBInstance`
+
+Request (`RebootDBInstanceMessage`):
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `DBInstanceIdentifier` | string | yes |  | The DB instance identifier. This parameter is stored as a lowercase string.<br>Constraints:<br>- Must match the identifier of an existing DBInstance. |
+| `ForceFailover` | boolean | no |  | Specifies whether the reboot is conducted through a Multi-AZ failover.<br>Constraint: You can't enable force failover if the instance isn't configured for Multi-AZ. |
+
+Response (`RebootDBInstanceResult`):
+
+| Name | Type | Constraints | Description |
+|---|---|---|---|
+| `DBInstance` | [DBInstance](shapes-3.md#dbinstance) |  |  |
+
+Errors: [`DBInstanceNotFoundFault`](shapes-1.md#dbinstancenotfoundfault), [`InvalidDBInstanceStateFault`](shapes-2.md#invaliddbinstancestatefault), [`KMSKeyNotAccessibleFault`](shapes-2.md#kmskeynotaccessiblefault)
+
+Example from the model (`smithy.api#examples` of `RebootDBInstance`, lines 29154-29174 of the model file, verbatim): To reboot a DB instance
+
+```json
+          {
+            "title": "To reboot a DB instance",
+            "documentation": "The following example starts a reboot of the specified DB instance.",
+            "input": {
+              "DBInstanceIdentifier": "test-mysql-instance"
+            },
+            "output": {
+              "DBInstance": {
+                "DBInstanceIdentifier": "test-mysql-instance",
+                "DBInstanceClass": "db.t3.micro",
+                "Engine": "mysql",
+                "DBInstanceStatus": "rebooting",
+                "MasterUsername": "admin",
+                "Endpoint": {
+                  "Address": "test-mysql-instance.############.us-west-2.rds.amazonaws.com",
+                  "Port": 3306,
+                  "HostedZoneId": "Z1PVIF0EXAMPLE"
+                }
+              }
+            }
+          }
+```
+
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_rds.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
 - Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/rds/2014-10-31/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Omitted: the official example of `PurchaseReservedDBInstancesOffering` ("To purchase a reserved DB instance") is not shown: its input sets `ReservedDBInstancesOfferingId`, a required member of `PurchaseReservedDBInstancesOfferingMessage` (`smithy.api#required` in the same model), to an empty string, so the example cannot be run as written.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
+- Corrected from the official docs: the model documentation of `ModifyDBClusterParameterGroup` says "Changes to static parameters are applied only after the DB cluster is rebooted, which can be done using `RebootDBCluster` operation."; `RebootDBCluster` is for a non-Aurora Multi-AZ DB cluster only (its model documentation in the same model has the sentence quoted below), and for Aurora the Amazon Aurora User Guide (Modifying parameters in a DB cluster parameter group, https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_WorkingWithParamGroups.ModifyingCluster.html, retrieved 2026-12-13) states "Reboot the primary (writer) DB instance in the cluster to apply the changes to it." and "Then reboot the reader DB instances to apply the changes to them.", and its page Rebooting a DB instance within an Aurora cluster (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-reboot-db-instance.html, retrieved 2026-12-13) says to call the `RebootDBInstance` operation to reboot a DB instance by using the Amazon RDS API. The API Reference page of `ModifyDBClusterParameterGroup` (https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_ModifyDBClusterParameterGroup.html, retrieved 2026-12-13) repeats the model text. The Amazon RDS API Reference (RebootDBCluster) (https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_RebootDBCluster.html, retrieved 2026-12-13) states "Use this operation only for a non-Aurora Multi-AZ DB cluster.". The page shows the corrected text "Modifies the parameters of a DB cluster parameter group. To modify more than one parameter, submit a list of the following: `ParameterName`, `ParameterValue`, and `ApplyMethod`. A maximum of 20 parameters can be modified in a single request.<br>Important:<br>There are two types of parameters - dynamic parameters and static parameters. Changes to dynamic parameters are applied to the DB cluster immediately without a reboot. Changes to static parameters are applied only after the DB cluster is rebooted. For an Aurora DB cluster, reboot the writer DB instance and then the reader DB instances with the `RebootDBInstance` operation; the `RebootDBCluster` operation is only for a non-Aurora Multi-AZ DB cluster. You can use the Parameter Groups option of the [Amazon RDS console](https://console.aws.amazon.com/rds/) or the `DescribeDBClusterParameters` operation to verify that your DB cluster parameter group has been created or modified.<br>For more information on Amazon Aurora DB clusters, see [What is Amazon Aurora?](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html) in the Amazon Aurora User Guide.<br>For more information on Multi-AZ DB clusters, see [Multi-AZ DB cluster deployments](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html) in the Amazon RDS User Guide." instead of the model text.
 - Corrected from the official docs: the model documentation of `ModifyDBClusterMessage.DatabaseInsightsMode` says "you must set the PerformanceInsightsEnabled parameter to true"; the request of `ModifyDBCluster` (`ModifyDBClusterMessage`) has no `PerformanceInsightsEnabled` member, and the request parameter that turns on Performance Insights is `EnablePerformanceInsights` (`PerformanceInsightsEnabled` is a member of the `DBCluster` response structure); the same applies to the second sentence about changing from `advanced` to `standard`. The API Reference page repeats the model text under `DatabaseInsightsMode`. The Amazon RDS API Reference (ModifyDBCluster, request parameter `EnablePerformanceInsights`) (https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_ModifyDBCluster.html, retrieved 2026-12-13) states "Specifies whether to turn on Performance Insights for the DB cluster.". The table shows the corrected text "Specifies the mode of Database Insights to enable for the DB cluster.<br>If you change the value from `standard` to `advanced`, you must set the `EnablePerformanceInsights` parameter to `true` and the `PerformanceInsightsRetentionPeriod` parameter to 465.<br>If you change the value from `advanced` to `standard`, you can set the `EnablePerformanceInsights` parameter to `true` to collect detailed database counter and per-query metrics.<br>Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters" instead of the model text.
-- Omitted: the official example of `PurchaseReservedDBInstancesOffering` ("To purchase a reserved DB instance") is not shown: its required input `ReservedDBInstancesOfferingId` is an empty string, so the example cannot be run as written.
-- Corrected from the official docs: the model documentation of `ModifyDBClusterParameterGroup` says that changes to static parameters are applied after the DB cluster is rebooted "using `RebootDBCluster` operation"; the model documentation of `RebootDBCluster` on this page states "Use this operation only for a non-Aurora Multi-AZ DB cluster", so for an Aurora DB cluster the DB instances are rebooted with `RebootDBInstance` (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json, retrieved 2026-12-13). The table shows the corrected sentence instead of the model text.
 - 1 official example(s) of the operations on this page are not shown: the secret-pattern gate matched a value that is neither one of the documented AWS example credentials on its allowlist nor a value containing the uppercase placeholder marker `EXAMPLE`.
 - Source: https://docs.aws.amazon.com/cli/latest/reference/rds/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
 

@@ -141,6 +141,7 @@
 | `PromoteReadReplicaDBCluster` | Promotes a read replica DB cluster to a standalone DB cluster. | [operations-6.md](operations-6.md#promotereadreplicadbcluster) |
 | `PurchaseReservedDBInstancesOffering` | Purchases a reserved DB instance offering. | [operations-6.md](operations-6.md#purchasereserveddbinstancesoffering) |
 | `RebootDBCluster` | You might need to reboot your DB cluster, usually for maintenance reasons. | [operations-6.md](operations-6.md#rebootdbcluster) |
+| `RebootDBInstance` | You might need to reboot your DB instance, usually for maintenance reasons. | [operations-6.md](operations-6.md#rebootdbinstance) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `rds`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `rds`. | [shapes-2.md](shapes-2.md) |
 | Data types (shapes-3) | Structures, unions, enums and errors referenced by the operations of `rds`. | [shapes-3.md](shapes-3.md) |
