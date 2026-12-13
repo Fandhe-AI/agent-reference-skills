@@ -105,13 +105,14 @@ skills/aws-rds-aurora/
 - IAM アクション・リソース型・condition key（`references/iam-actions/`、`list_dsql.html`・`list_pi.html`・`list_rds.html`・`list_rds-data.html`・`list_rds-db.html`）と operation ページの「IAM actions」行（`dsql`・`pi`・`rds-data`・`rds`）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - `iam-actions/dsql.md` のポリシー例: Amazon Aurora DSQL User Guide `security_iam_id-based-policy-examples` の Markdown twin、取得 2026-12-01（CC BY-SA 4.0、コードは MIT-0）
 - `iam-actions/rds-1.md`・`rds-2.md` のポリシー例: Amazon RDS User Guide `security_iam_id-based-policy-examples-create-and-modify-examples` の Markdown twin、取得 2026-12-01（CC BY-SA 4.0、コードは MIT-0）
+- `iam-actions/rds-db.md` のポリシー例: Amazon RDS User Guide `UsingWithRDS.IAMDBAuth.IAMPolicy` の Markdown twin、取得 2026-12-14（CC BY-SA 4.0、コードは MIT-0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<model>/<version>/service-2.json` から `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）に載るコマンドのみ
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - `docs.aws.amazon.com` の本文由来の内容（`references/iam-actions/`、operation ページの「IAM actions」行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコードは MIT-0（`iam-actions/dsql.md`・`rds-1.md`・`rds-2.md` のポリシー例（`Snippet taken from`）。`pi.md`・`rds-data.md`・`rds-db.md` は No policy example）
+- AWS ドキュメントのコードは MIT-0（`iam-actions/dsql.md`・`rds-1.md`・`rds-2.md`・`rds-db.md` のポリシー例（`Snippet taken from`）。`pi.md`・`rds-data.md` は No policy example。`rds-data.md` は Amazon Aurora User Guide `data-api.access` に 2 件の例があるが、どちらも ARN の `secret:` を本リポジトリの秘密情報検査が値と判定するため載せない）
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
