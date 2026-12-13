@@ -1,17 +1,18 @@
 ---
 name: aws-containers
 description: >
-  AWS (Amazon Web Services) の App Mesh (app-mesh) API・Envoy ベースのサービスメッシュ。CreateMesh・CreateVirtualNode・CreateVirtualService・CreateGatewayRoute の入出力・エラー・データ型、boto3・CLI 名 (appmesh)、IAM アクション (appmesh:)。App Runner (apprunner) はデータ型のみ。
+  AWS (Amazon Web Services) の App Mesh (app-mesh) API・Envoy ベースのサービスメッシュ、App Runner (apprunner) API、ECR Public (ecr-public) API。CreateMesh・CreateVirtualNode・CreateVirtualService・CreateGatewayRoute・CreateService・StartDeployment・CreateRepository・PutImage の入出力・エラー・データ型、boto3・CLI 名 (appmesh / apprunner / ecr-public)、IAM アクション (appmesh: / apprunner: / ecr-public:)。ECR Public の operation は一部。
 user-invocable: false
 ---
 
 # aws-containers
 
-AWS (Amazon Web Services) のコンテナ系スキル。現時点では API モデル `app-mesh` の全 operation とデータ型、`apprunner` のデータ型を収録する。
+AWS (Amazon Web Services) のコンテナ系スキル。現時点では API モデル `app-mesh`・`apprunner` の全 operation とデータ型、`ecr-public` のデータ型と operation の一部を収録する。
 
 - 収録済み: `app-mesh` の 38 operation とデータ型（shapes-1 / shapes-2）
-- 収録済み（データ型のみ）: `apprunner`。operation は未収録
-- 未収録のモデル: `ecr`・`ecr-public`・`ecs`
+- 収録済み: `apprunner` の 37 operation（operations-1）とデータ型（shapes-1）
+- 一部収録: `ecr-public` はデータ型（shapes-1）と operation の一部（operations-1）。残りの operation は未収録
+- 未収録のモデル: `ecr`・`ecs`
 - 未収録: IAM アクションのページ（`references/iam-actions/`）と手書きガイド
 
 参照本文は英語。
@@ -26,7 +27,8 @@ skills/aws-containers/
     api/                     # 機械生成: Smithy モデル
       README.md
       app-mesh/              # operations-1 + shapes-1 / shapes-2
-      apprunner/             # shapes-1（データ型のみ）
+      apprunner/             # operations-1 + shapes-1
+      ecr-public/            # operations-1 + shapes-1（operation は一部）
 ```
 
 `samples/` と `scripts/` は無い。
@@ -38,7 +40,7 @@ skills/aws-containers/
 3. 該当ページを Read する
 
 補足:
-- operation の入出力・エラー・boto3 名・CLI 名 → `references/api/app-mesh/operations-1.md`、型は `shapes-N.md`
+- operation の入出力・エラー・boto3 名・CLI 名 → 各モデルの `operations-N.md`、型は `shapes-N.md`
 - `IAM actions` 行は Service Authorization Reference 由来
 - `Generated example (not in the official docs)` の要求行は Smithy モデル由来
 
@@ -48,7 +50,8 @@ skills/aws-containers/
 |---|---|---|
 | 収録モデルの索引 | api | [api](references/api/README.md) |
 | CreateMesh / CreateVirtualNode / CreateVirtualService / CreateGatewayRoute 等 App Mesh の operation、データ型・エラー型 | api (app-mesh) | [app-mesh](references/api/app-mesh/README.md) |
-| App Runner のデータ型（operation は未収録） | api (apprunner) | [apprunner](references/api/apprunner/README.md) |
+| CreateService / StartDeployment / UpdateService 等 App Runner の operation、データ型・エラー型 | api (apprunner) | [apprunner](references/api/apprunner/README.md) |
+| CreateRepository / PutImage / GetAuthorizationToken 等 ECR Public の operation（一部）、データ型 | api (ecr-public) | [ecr-public](references/api/ecr-public/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -61,10 +64,10 @@ skills/aws-containers/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`app-mesh` 2019-01-25・`apprunner` 2020-05-15
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`app-mesh` 2019-01-25・`apprunner` 2020-05-15・`ecr-public` 2020-10-30
 - `operations-1.md` の `IAM actions` 行: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `service-2.json` から導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7 の `appmesh` ページに載るコマンドのみ
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7 の `appmesh`・`apprunner`・`ecr-public` ページに載るコマンドのみ
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
