@@ -1,17 +1,18 @@
 ---
 name: aws-bedrock
 description: >
-  AWS (Amazon Web Services) の Amazon Bedrock 系 API の operation・データ型・エラー型。agent-registry-control / agent-registry / agent-discovery の CreateRegistry・CreateRegistryRecord・SubmitRegistryRecordForApproval・SearchDiscoverableRegistryRecords、IAM アクション (agent-registry / agent-discovery 接頭辞)、boto3・CLI 名。bedrock-agent-runtime のデータ型 SessionState・Trace。bedrock・bedrock-runtime 等は今後追加。
+  AWS (Amazon Web Services) の Amazon Bedrock 系 API の operation・データ型・エラー型。agent-registry-control / agent-registry / agent-discovery の CreateRegistry・CreateRegistryRecord・SubmitRegistryRecordForApproval・SearchDiscoverableRegistryRecords、bedrock-agent-runtime の InvokeAgent・RetrieveAndGenerate と SessionState・Trace 型、bedrock-agent の型、IAM アクション (bedrock 等の接頭辞)、boto3・CLI 名。bedrock・bedrock-runtime 等は今後追加。
 user-invocable: false
 ---
 
 # aws-bedrock
 
-AWS (Amazon Web Services) の Amazon Bedrock 系スキル。現時点では API モデル `agent-registry-control`・`agent-registry`・`agent-discovery` の operation と、データ型・エラー型を収録する。`bedrock-agent-runtime` はデータ型のみ収録する。
+AWS (Amazon Web Services) の Amazon Bedrock 系スキル。現時点では API モデル `agent-registry-control`・`agent-registry`・`agent-discovery` の operation と、データ型・エラー型を収録する。`bedrock-agent-runtime` は全 operation とデータ型、`bedrock-agent` はデータ型の一部のみ収録する。
 
 - 収録済み: `agent-registry-control`（24 operation）・`agent-registry`（3 operation）・`agent-discovery`（1 operation）の全 operation（`operations-1.md`）とデータ型・エラー型（`shapes-1.md`）。各 operation に HTTP の要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある
-- 収録済み（一部）: `bedrock-agent-runtime`（Agents for Amazon Bedrock Runtime）のデータ型・エラー型のみ（`shapes-1.md`〜`shapes-3.md`）。operation は未収録
-- 未収録: 残りの 8 モデル（`bedrock`・`bedrock-agent`・`bedrock-agentcore`・`bedrock-agentcore-control`・`bedrock-data-automation`・`bedrock-data-automation-runtime`・`bedrock-runtime`・`nova-act`）、`bedrock-agent-runtime` の operation、IAM アクションのページ（`references/iam-actions/`）、手書きガイド
+- 収録済み: `bedrock-agent-runtime`（Agents for Amazon Bedrock Runtime、35 operation）の全 operation（`operations-1.md`）とデータ型・エラー型（`shapes-1.md`〜`shapes-3.md`）。IAM アクションは `bedrock:` 接頭辞
+- 収録済み（一部）: `bedrock-agent`（Agents for Amazon Bedrock）のデータ型のみ（`shapes-1.md`・`shapes-2.md`。part 3/3 は未収録）。operation は未収録
+- 未収録: 残りの 7 モデル（`bedrock`・`bedrock-agentcore`・`bedrock-agentcore-control`・`bedrock-data-automation`・`bedrock-data-automation-runtime`・`bedrock-runtime`・`nova-act`）、`bedrock-agent` の operation と残りのデータ型、IAM アクションのページ（`references/iam-actions/`）、手書きガイド
 
 参照本文は英語（Smithy モデルからの生成物）。
 
@@ -27,7 +28,8 @@ skills/aws-bedrock/
       agent-discovery/            # README.md + operations-1.md + shapes-1.md
       agent-registry/             # README.md + operations-1.md + shapes-1.md
       agent-registry-control/     # README.md + operations-1.md + shapes-1.md
-      bedrock-agent-runtime/      # README.md + shapes-1.md〜shapes-3.md（データ型のみ）
+      bedrock-agent/              # README.md + shapes-1.md・shapes-2.md（データ型のみ、一部）
+      bedrock-agent-runtime/      # README.md + operations-1.md + shapes-1.md〜shapes-3.md
 ```
 
 `samples/` と `scripts/` は本スキルに無い。
@@ -43,7 +45,7 @@ skills/aws-bedrock/
 補足:
 
 - operation → 各モデルの README で名前を探して `operations-1.md` を開く。operation 名の見出しで引ける
-- データ型・エラー型 → 同 README から `shapes-1.md`（`bedrock-agent-runtime` は `shapes-1.md`〜`shapes-3.md`）へ。型は `### <型名>` 見出しで引ける
+- データ型・エラー型 → 同 README から `shapes-1.md`（`bedrock-agent-runtime` は `shapes-1.md`〜`shapes-3.md`、`bedrock-agent` は `shapes-1.md`・`shapes-2.md`）へ。型は `### <型名>` 見出しで引ける
 
 ## タスク → カテゴリ マッピング
 
@@ -53,7 +55,8 @@ skills/aws-bedrock/
 | registry・registry record・publisher の作成、更新、承認申請、タグ付け（`CreateRegistry`・`CreateRegistryRecord`・`SubmitRegistryRecordForApproval`） | `agent-registry-control` | `references/api/agent-registry-control/README.md` |
 | 承認済み record の一覧、検索、取得（`SearchDiscoverableRegistryRecords`・`ListDiscoverableRegistryRecords`） | `agent-registry` | `references/api/agent-registry/README.md` |
 | 公開 record の検索（`SearchPublicRecords`） | `agent-discovery` | `references/api/agent-discovery/README.md` |
-| Agents for Amazon Bedrock Runtime のデータ型（構造体・union・enum・エラー）を探す | `bedrock-agent-runtime` | `references/api/bedrock-agent-runtime/README.md` |
+| エージェント・Knowledge Base の実行時 API（`InvokeAgent`・`Retrieve`・`RetrieveAndGenerate`・`InvokeFlow`・`CreateSession`）とそのデータ型を探す | `bedrock-agent-runtime` | `references/api/bedrock-agent-runtime/README.md` |
+| Agents for Amazon Bedrock のデータ型（構造体・union・enum・エラー）を探す | `bedrock-agent` | `references/api/bedrock-agent/README.md` |
 
 ## 他スキルとの使い分け
 
@@ -69,16 +72,16 @@ skills/aws-bedrock/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`agent-discovery` 2022-07-26・`agent-registry` 2025-12-01・`agent-registry-control` 2025-12-01・`bedrock-agent-runtime` 2023-07-26）
-- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_agent-discovery.html`・`list_agent-registry.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`agent-discovery` 2022-07-26・`agent-registry` 2025-12-01・`agent-registry-control` 2025-12-01・`bedrock-agent` 2023-06-05・`bedrock-agent-runtime` 2023-07-26）
+- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_agent-discovery.html`・`list_agent-registry.html`・`list_bedrock.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - 手書きガイド: 未収録
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<model>/<version>/service-2.json`（版は上記と同じ）から `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `agent-discovery` / `agent-registry` / `agent-registry-control` ページに載るコマンドのみ
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `agent-discovery` / `agent-registry` / `agent-registry-control` / `bedrock-agent-runtime` ページに載るコマンドのみ
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - AWS ドキュメントの本文由来の内容（`references/api/` ページの「IAM actions」行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（ポリシー例、ガイドのコード例）は MIT-0。収録ページにポリシー例は無い。`bedrock-agent-runtime` の shapes ページには Smithy モデル抜粋の fence があり（`Snippet taken from`）、Apache-2.0 の対象
+- AWS ドキュメントのコード（ポリシー例、ガイドのコード例）は MIT-0。収録ページにポリシー例は無い。`bedrock-agent-runtime`・`bedrock-agent` の shapes ページには Smithy モデル抜粋の fence があり（`Snippet taken from`）、Apache-2.0 の対象
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
