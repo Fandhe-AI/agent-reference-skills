@@ -7,13 +7,13 @@ user-invocable: false
 
 # aws-bedrock
 
-AWS (Amazon Web Services) の Amazon Bedrock 系スキル。現時点では API モデル `agent-registry-control`・`agent-registry`・`agent-discovery` の operation と、データ型・エラー型を収録する。`bedrock-agent-runtime` と `bedrock-agent` は全 operation とデータ型、`bedrock-agentcore-control` は全データ型と operation の一部（part 1/4）を収録する。
+AWS (Amazon Web Services) の Amazon Bedrock 系スキル。現時点では API モデル `agent-registry-control`・`agent-registry`・`agent-discovery` の operation と、データ型・エラー型を収録する。`bedrock-agent-runtime` と `bedrock-agent` は全 operation とデータ型、`bedrock-agentcore-control` は全データ型と operation の一部（part 1〜3/4）を収録する。
 
 - 収録済み: `agent-registry-control`（24 operation）・`agent-registry`（3 operation）・`agent-discovery`（1 operation）の全 operation（`operations-1.md`）とデータ型・エラー型（`shapes-1.md`）。各 operation に HTTP の要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある
 - 収録済み: `bedrock-agent-runtime`（Agents for Amazon Bedrock Runtime、35 operation）の全 operation（`operations-1.md`）とデータ型・エラー型（`shapes-1.md`〜`shapes-3.md`）。IAM アクションは `bedrock:` 接頭辞
 - 収録済み: `bedrock-agent`（Agents for Amazon Bedrock、86 operation）の全 operation（`operations-1.md`・`operations-2.md`）とデータ型・エラー型（`shapes-1.md`〜`shapes-3.md`）
-- 収録済み: `bedrock-agentcore-control`（Amazon Bedrock AgentCore Control）の operation の一部（`operations-1.md`、part 1/4、46 operation、`AddDatasetExamples`〜`DeleteGatewayRule`）と全データ型（`shapes-1.md`〜`shapes-5.md`）。IAM アクションは `bedrock-agentcore:` 接頭辞
-- 未収録: 残りの 6 モデル（`bedrock`・`bedrock-agentcore`・`bedrock-data-automation`・`bedrock-data-automation-runtime`・`bedrock-runtime`・`nova-act`）、`bedrock-agentcore-control` の残りの operation ページ（`operations-2.md`〜`operations-4.md`）、IAM アクションのページ（`references/iam-actions/`）、手書きガイド
+- 収録済み: `bedrock-agentcore-control`（Amazon Bedrock AgentCore Control）の operation の一部（`operations-1.md`〜`operations-3.md`、part 1〜3/4、`AddDatasetExamples`〜`UntagResource`）と全データ型（`shapes-1.md`〜`shapes-5.md`）。IAM アクションは `bedrock-agentcore:` 接頭辞
+- 未収録: 残りの 6 モデル（`bedrock`・`bedrock-agentcore`・`bedrock-data-automation`・`bedrock-data-automation-runtime`・`bedrock-runtime`・`nova-act`）、`bedrock-agentcore-control` の残りの operation ページ（`operations-4.md`）、IAM アクションのページ（`references/iam-actions/`）、手書きガイド
 
 参照本文は英語（Smithy モデルからの生成物）。
 
@@ -31,7 +31,7 @@ skills/aws-bedrock/
       agent-registry-control/     # README.md + operations-1.md + shapes-1.md
       bedrock-agent/              # README.md + operations-1.md・operations-2.md + shapes-1.md〜shapes-3.md
       bedrock-agent-runtime/      # README.md + operations-1.md + shapes-1.md〜shapes-3.md
-      bedrock-agentcore-control/  # README.md + operations-1.md + shapes-1.md〜shapes-5.md（operation は part 1/4 のみ）
+      bedrock-agentcore-control/  # README.md + operations-1.md〜operations-3.md + shapes-1.md〜shapes-5.md（operation は part 1〜3/4）
 ```
 
 `samples/` と `scripts/` は本スキルに無い。
@@ -48,7 +48,7 @@ skills/aws-bedrock/
 
 - operation → 各モデルの README で名前を探して `operations-1.md` を開く（`bedrock-agent` は README で `operations-1.md` / `operations-2.md` のどちらかを引く）。operation 名の見出しで引ける
 - データ型・エラー型 → 同 README から `shapes-1.md`（`bedrock-agent-runtime` は `shapes-1.md`〜`shapes-3.md`、`bedrock-agent` も `shapes-1.md`〜`shapes-3.md`）へ。型は `### <型名>` 見出しで引ける
-- `bedrock-agentcore-control` は README で operation 名を引くと `operations-1.md` に行く。README に無い operation は未収録。型は `shapes-1.md`〜`shapes-5.md` を `### <型名>` で grep して引く
+- `bedrock-agentcore-control` は README で operation 名を引き、Path 列の `operations-1.md`〜`operations-3.md` を開く。README に無い operation は未収録。型は `shapes-1.md`〜`shapes-5.md` を `### <型名>` で grep して引く
 
 ## タスク → カテゴリ マッピング
 
@@ -60,7 +60,7 @@ skills/aws-bedrock/
 | 公開 record の検索（`SearchPublicRecords`） | `agent-discovery` | `references/api/agent-discovery/README.md` |
 | エージェント・Knowledge Base の実行時 API（`InvokeAgent`・`Retrieve`・`RetrieveAndGenerate`・`InvokeFlow`・`CreateSession`）とそのデータ型を探す | `bedrock-agent-runtime` | `references/api/bedrock-agent-runtime/README.md` |
 | Agents for Amazon Bedrock の agent・action group・alias・collaborator・knowledge base・data source・flow の作成・取得・削除（`CreateAgent`・`CreateKnowledgeBase`・`CreateFlow`・`IngestKnowledgeBaseDocuments`）、更新・準備・取り込み・一覧（`PrepareAgent`・`StartIngestionJob`・`UpdateKnowledgeBase`・`ListAgents`）とデータ型を探す | `bedrock-agent` | `references/api/bedrock-agent/README.md` |
-| Amazon Bedrock AgentCore Control の AgentCore Runtime・gateway・memory・browser の作成・削除（`CreateAgentRuntime`・`CreateGateway`・`CreateMemory`・`CreateBrowser`）とデータ型を探す | `bedrock-agentcore-control` | `references/api/bedrock-agentcore-control/README.md` |
+| Amazon Bedrock AgentCore Control の AgentCore Runtime・gateway・memory・browser の作成・取得・一覧・削除・タグ付け（`CreateAgentRuntime`・`GetAgentRuntime`・`ListGateways`・`GetMemory`・`SynchronizeGatewayTargets`）とデータ型を探す | `bedrock-agentcore-control` | `references/api/bedrock-agentcore-control/README.md` |
 
 ## 他スキルとの使い分け
 
