@@ -1,6 +1,6 @@
 # Architecture Overview
 
-High-level structure and major subsystems of the Hermes Agent framework (v1.0.2 developer guide).
+High-level structure and major subsystems of the Hermes Agent framework (v1.0.3 developer guide).
 
 ## System Overview
 

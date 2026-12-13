@@ -796,7 +796,7 @@ Defaults:
 ## Notes
 
 - Source: https://hermesagent.com/docs/user-guide/configuration (pinned to v1.0.3, retrieved 2026-12-13)
-- This page is a condensed digest; the v1.0.2 source is much larger. Only the changes since v0.23.1 (v1.0.0 and v1.0.2) are folded in above and below.
+- This page is a condensed digest; the v1.0.3 source is much larger. Only the changes since v0.23.1 (v1.0.0, v1.0.2 and v1.0.3) are folded in above and below.
 
 ### Credentials written by Hermes (v1.0)
 
