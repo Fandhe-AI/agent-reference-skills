@@ -1,13 +1,13 @@
 ---
 name: aws-security
 description: >
-  AWS (Amazon Web Services) の AWS Certificate Manager (acm) (RequestCertificate・DescribeCertificate・ExportCertificate・ImportCertificate・ACME endpoint・証明書 inventory・CertificateStatus)、Private CA (acm-pca: CreateCertificateAuthority・IssueCertificate・RevokeCertificate)、CloudHSM (cloudhsm-v2: CreateCluster・InitializeCluster、cloudhsm Classic: CreateHapg)、continuum・detective・directory-service-data の API・型
+  AWS (Amazon Web Services) の AWS Certificate Manager (acm: RequestCertificate・DescribeCertificate・ExportCertificate・ImportCertificate・ACME endpoint・証明書 inventory)、Private CA (acm-pca: CreateCertificateAuthority・IssueCertificate・RevokeCertificate)、CloudHSM (cloudhsm-v2: CreateCluster・InitializeCluster、cloudhsm Classic: CreateHapg)、continuum・detective・directory-service・directory-service-data の API・型
 user-invocable: false
 ---
 
 # aws-security
 
-AWS (Amazon Web Services) のセキュリティ系スキル。**現時点で収録しているのは `acm`（AWS Certificate Manager）・`acm-pca`（AWS Certificate Manager Private Certificate Authority）・`cloudhsm-v2`（AWS CloudHSM）・`cloudhsm`（AWS CloudHSM Classic）・`continuum`（AWS Continuum）・`detective`（Amazon Detective）・`directory-service-data`（AWS Directory Service Data）の API のみ**。
+AWS (Amazon Web Services) のセキュリティ系スキル。**現時点で収録しているのは `acm`（AWS Certificate Manager）・`acm-pca`（AWS Certificate Manager Private Certificate Authority）・`cloudhsm-v2`（AWS CloudHSM）・`cloudhsm`（AWS CloudHSM Classic）・`continuum`（AWS Continuum）・`detective`（Amazon Detective）・`directory-service`（AWS Directory Service）・`directory-service-data`（AWS Directory Service Data）の API のみ**。
 
 - 収録済み: `acm-pca` の全 operation（`operations-1.md`。各 operation に HTTP の要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある）と、データ型・エラー型（`shapes-1.md`）
 - 収録済み: `acm` の全 operation（`operations-1.md`・`operations-2.md`）とデータ型・エラー型（`shapes-1.md`・`shapes-2.md`）
@@ -15,7 +15,8 @@ AWS (Amazon Web Services) のセキュリティ系スキル。**現時点で収�
 - 収録済み: `cloudhsm`（Classic）の全 operation（`operations-1.md`）とデータ型（`shapes-1.md`）
 - 収録済み: `continuum` の全 operation（`operations-1.md`）とデータ型（`shapes-1.md`・`shapes-2.md`）
 - 収録済み: `detective` の全 operation（`operations-1.md`）とデータ型（`shapes-1.md`）
-- 収録済み: `directory-service-data` のデータ型のみ（`shapes-1.md`。operation は未収録）
+- 収録済み: `directory-service-data` の全 operation（`operations-1.md`）とデータ型（`shapes-1.md`）
+- 一部収録: `directory-service` の operation の前半（`operations-1.md`、`AcceptSharedDirectory`〜`EnableCAEnrollmentPolicy`）とデータ型（`shapes-1.md`）。後半の operation は未収録
 - 未収録: 他のセキュリティ系モデル、IAM アクション（`references/iam-actions/`）
 - 手書きガイド: 未収録（範囲は未定）
 
@@ -57,8 +58,13 @@ skills/aws-security/
         README.md
         operations-1.md
         shapes-1.md
+      directory-service/
+        README.md
+        operations-1.md
+        shapes-1.md
       directory-service-data/
         README.md
+        operations-1.md
         shapes-1.md
 ```
 
@@ -78,7 +84,8 @@ skills/aws-security/
 - `acm` の operation（証明書・ACME endpoint・inventory・member account・タグ）→ `references/api/acm/README.md` の表から `operations-1.md` / `operations-2.md` の `### <operation 名>` へ。データ型・エラー型は `shapes-1.md`・`shapes-2.md`
 - `cloudhsm-v2` / `cloudhsm` の operation → 各 README.md の表から `operations-1.md` の `### <operation 名>` へ。データ型は `shapes-1.md`。`cloudhsm` は Classic で、CLI 名はモデル上 AWS CLI v2 に載らない
 - `continuum` / `detective` の operation → 各 README.md の表から `operations-1.md` の `### <operation 名>` へ。データ型は `shapes-N.md`
-- `directory-service-data` → README.md から `shapes-1.md` へ。operation 名・CLI・boto3・IAM には触れない
+- `directory-service` の operation → README.md の表から `operations-1.md` の `### <operation 名>` へ。データ型は `shapes-1.md`。後半の operation はまだ無い
+- `directory-service-data` の operation → README.md の表から `operations-1.md` の `### <operation 名>` へ。データ型は `shapes-1.md`
 
 ## タスク → カテゴリ マッピング
 
@@ -91,7 +98,8 @@ skills/aws-security/
 | CloudHSM Classic の HAPG・HSM・Luna クライアント・タグの operation、データ型を知りたい | api (cloudhsm) | [references/api/cloudhsm/README.md](references/api/cloudhsm/README.md) |
 | environment・collector・integration・code scan・finding・issue・resource policy の operation、データ型を知りたい | api (continuum) | [references/api/continuum/README.md](references/api/continuum/README.md) |
 | behavior graph・member・invitation・investigation・datasource package・organization 管理者・タグの operation、データ型を知りたい | api (detective) | [references/api/detective/README.md](references/api/detective/README.md) |
-| user・group のデータ型を知りたい（operation は未収録） | api (directory-service-data) | [references/api/directory-service-data/README.md](references/api/directory-service-data/README.md) |
+| Microsoft AD・Simple AD・AD Connector の作成（`CreateMicrosoftAD`・`ConnectDirectory`）、trust（`CreateTrust`）、snapshot（`CreateSnapshot`）などの operation（前半のみ）、データ型を知りたい | api (directory-service) | [references/api/directory-service/README.md](references/api/directory-service/README.md) |
+| user・group・group member の作成・更新・削除・検索（`CreateUser`・`AddGroupMember`・`SearchUsers`）の operation、データ型を知りたい | api (directory-service-data) | [references/api/directory-service-data/README.md](references/api/directory-service-data/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -104,10 +112,10 @@ skills/aws-security/
 
 出典（各ページの `source:` に pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/acm-pca/service/2017-08-22/acm-pca-2017-08-22.json` 、`models/acm/service/2015-12-08/acm-2015-12-08.json`、`models/cloudhsm-v2/service/2017-04-28/cloudhsm-v2-2017-04-28.json`、`models/cloudhsm/service/2014-05-30/cloudhsm-2014-05-30.json`、`models/continuum/service/2022-07-26/continuum-2022-07-26.json`、`models/detective/service/2018-10-26/detective-2018-10-26.json`、`models/directory-service-data/service/2023-05-31/directory-service-data-2023-05-31.json`
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/acm-pca/service/2017-08-22/acm-pca-2017-08-22.json` 、`models/acm/service/2015-12-08/acm-2015-12-08.json`、`models/cloudhsm-v2/service/2017-04-28/cloudhsm-v2-2017-04-28.json`、`models/cloudhsm/service/2014-05-30/cloudhsm-2014-05-30.json`、`models/continuum/service/2022-07-26/continuum-2022-07-26.json`、`models/detective/service/2018-10-26/detective-2018-10-26.json`、`models/directory-service/service/2015-04-16/directory-service-2015-04-16.json`、`models/directory-service-data/service/2023-05-31/directory-service-data-2023-05-31.json`
 - operation ページの `IAM actions` 行: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）。`references/iam-actions/` はまだ無い
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）から `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `acm-pca`・`acm`・`cloudhsmv2`・`continuum`・`detective` ページに載るコマンドのみ（`cloudhsm` Classic は載らない）
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `acm-pca`・`acm`・`cloudhsmv2`・`continuum`・`detective`・`ds`・`ds-data` ページに載るコマンドのみ（`cloudhsm` Classic は載らない）
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
