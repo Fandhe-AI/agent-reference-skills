@@ -65,6 +65,31 @@
 | `PutAccountSetting` | Modifies an account setting. | [operations-3.md](operations-3.md#putaccountsetting) |
 | `PutAccountSettingDefault` | Modifies an account setting for all users on an account for whom no individual account setting has been specified. | [operations-3.md](operations-3.md#putaccountsettingdefault) |
 | `PutAttributes` | Create or update an attribute on an Amazon ECS resource. | [operations-3.md](operations-3.md#putattributes) |
+| `PutClusterCapacityProviders` | Modifies the available capacity providers and the default capacity provider strategy for a cluster. | [operations-4.md](operations-4.md#putclustercapacityproviders) |
+| `RegisterContainerInstance` | Registers an EC2 instance into the specified cluster. | [operations-4.md](operations-4.md#registercontainerinstance) |
+| `RegisterDaemonTaskDefinition` | Registers a new daemon task definition from the supplied `family` and `containerDefinitions`. | [operations-4.md](operations-4.md#registerdaemontaskdefinition) |
+| `RegisterTaskDefinition` | Registers a new task definition from the supplied `family` and `containerDefinitions`. | [operations-4.md](operations-4.md#registertaskdefinition) |
+| `RunTask` | Starts a new task using the specified task definition. | [operations-4.md](operations-4.md#runtask) |
+| `StartTask` | Starts a new task from the specified task definition on the specified container instance or instances. | [operations-4.md](operations-4.md#starttask) |
+| `StopServiceDeployment` | Stops an ongoing service deployment. | [operations-4.md](operations-4.md#stopservicedeployment) |
+| `StopTask` | Stops a running task. | [operations-4.md](operations-4.md#stoptask) |
+| `SubmitAttachmentStateChanges` | Sent to acknowledge that an attachment changed states. | [operations-4.md](operations-4.md#submitattachmentstatechanges) |
+| `SubmitContainerStateChange` | Sent to acknowledge that a container changed states. | [operations-4.md](operations-4.md#submitcontainerstatechange) |
+| `SubmitTaskStateChange` | Sent to acknowledge that a task changed states. | [operations-4.md](operations-4.md#submittaskstatechange) |
+| `TagResource` | Associates the specified tags to a resource with the specified `resourceArn`. | [operations-4.md](operations-4.md#tagresource) |
+| `UntagResource` | Deletes specified tags from a resource. | [operations-4.md](operations-4.md#untagresource) |
+| `UpdateCapacityProvider` | Modifies the parameters for a capacity provider. | [operations-4.md](operations-4.md#updatecapacityprovider) |
+| `UpdateCluster` | Updates the cluster. | [operations-4.md](operations-4.md#updatecluster) |
+| `UpdateClusterSettings` | Modifies the settings to use for a cluster. | [operations-4.md](operations-4.md#updateclustersettings) |
+| `UpdateContainerAgent` | Updates the Amazon ECS container agent on a specified container instance. | [operations-4.md](operations-4.md#updatecontaineragent) |
+| `UpdateContainerInstancesState` | Modifies the status of an Amazon ECS container instance. | [operations-5.md](operations-5.md#updatecontainerinstancesstate) |
+| `UpdateDaemon` | Updates the specified daemon. | [operations-5.md](operations-5.md#updatedaemon) |
+| `UpdateExpressGatewayService` | Updates an existing Express service configuration. | [operations-5.md](operations-5.md#updateexpressgatewayservice) |
+| `UpdateGateway` | Modifies the configuration of a gateway. | [operations-5.md](operations-5.md#updategateway) |
+| `UpdateService` | Modifies the parameters of a service. | [operations-5.md](operations-5.md#updateservice) |
+| `UpdateServicePrimaryTaskSet` | Modifies which task set in a service is the primary task set. | [operations-5.md](operations-5.md#updateserviceprimarytaskset) |
+| `UpdateTaskProtection` | Updates the protection status of a task. | [operations-5.md](operations-5.md#updatetaskprotection) |
+| `UpdateTaskSet` | Modifies a task set. | [operations-5.md](operations-5.md#updatetaskset) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `ecs`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `ecs`. | [shapes-2.md](shapes-2.md) |
 | Data types (shapes-3) | Structures, unions, enums and errors referenced by the operations of `ecs`. | [shapes-3.md](shapes-3.md) |
