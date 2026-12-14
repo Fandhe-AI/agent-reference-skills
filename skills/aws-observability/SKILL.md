@@ -13,8 +13,9 @@ user-invocable: false
 
 AWS のオブザーバビリティ系 API を収録するスキル。参照本文は英語（Smithy モデルからの生成物）。
 
-- 収録済み（operation 全件とデータ型、分割ページ無し）: `aiops`・`amp`・`application-insights`・`application-signals`・`cloudtrail-data`・`cloudtrail`・`grafana`・`oam`・`rum`・`synthetics`
+- 収録済み（operation 全件とデータ型、分割ページ無し）: `aiops`・`amp`・`application-insights`・`application-signals`・`cloudtrail-data`・`grafana`・`oam`・`rum`・`synthetics`
 - 収録済み `cloudwatch-logs`: operation 全件（`operations-1.md`・`operations-2.md`）とデータ型（`shapes-1.md`・`shapes-2.md`）
+- 収録済み `cloudtrail`: operation 全件（`operations-1.md`・`operations-2.md`）とデータ型（`shapes-1.md`）
 - 収録済み `cloudwatch`: operation 全件（`operations-1.md`・`operations-2.md`）とデータ型（`shapes-1.md`）
 - 収録済み `cloudwatchomni`: operation 全件（`operations-1.md`〜`operations-4.md`）とデータ型（`shapes-1.md`〜`shapes-3.md`）
 - 収録済み `devops-guru`・`observabilityadmin`: operation 全件（`operations-1.md`）とデータ型（`shapes-1.md`・`shapes-2.md`）
