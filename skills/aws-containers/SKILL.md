@@ -1,7 +1,7 @@
 ---
 name: aws-containers
 description: >
-  AWS (Amazon Web Services) の App Mesh (app-mesh)・Envoy サービスメッシュ、App Runner (apprunner)、ECR (ecr)・ECR Public (ecr-public)・ECS (ecs) API。CreateMesh・CreateVirtualNode・CreateVirtualService・CreateService・StartDeployment・CreateRepository・PutImage・PutLifecyclePolicy・ExecuteCommand・RunTask の入出力・エラー・データ型、boto3・CLI 名・IAM アクション (appmesh:・appmesh-preview:・apprunner:・ecr:・ecr-public:・ecs:・ecs-mcp:)。
+  AWS (Amazon Web Services) の App Mesh (app-mesh) API・Envoy ベースのサービスメッシュ、App Runner (apprunner) API、ECR (ecr) / ECR Public (ecr-public)・ECS (ecs) API・型。CreateMesh・CreateVirtualNode・CreateVirtualService・CreateGatewayRoute・CreateService・StartDeployment・CreateRepository・PutImage・PutLifecyclePolicy・ExecuteCommand・ListTasks の入出力・エラー・データ型、boto3・CLI 名・IAM アクション (appmesh:・apprunner:・ecr:・ecr-public:・ecs:)。
 user-invocable: false
 ---
 
