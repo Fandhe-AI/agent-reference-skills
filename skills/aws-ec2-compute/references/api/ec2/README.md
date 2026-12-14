@@ -2,6 +2,55 @@
 
 | Name | Description | Path |
 |---|---|---|
+| `AcceptAddressTransfer` | Accepts an Elastic IP address transfer. | [operations-1.md](operations-1.md#acceptaddresstransfer) |
+| `AcceptCapacityReservationBillingOwnership` | Accepts a request to assign billing of the available capacity of a shared Capacity Reservation to your account. | [operations-1.md](operations-1.md#acceptcapacityreservationbillingownership) |
+| `AcceptReservedInstancesExchangeQuote` | Accepts the Convertible Reserved Instance exchange quote described in the GetReservedInstancesExchangeQuote call. | [operations-1.md](operations-1.md#acceptreservedinstancesexchangequote) |
+| `AcceptTransitGatewayClientVpnAttachment` | Accepts a Transit Gateway attachment request for a Client VPN endpoint. | [operations-1.md](operations-1.md#accepttransitgatewayclientvpnattachment) |
+| `AcceptTransitGatewayMulticastDomainAssociations` | Accepts a request to associate subnets with a transit gateway multicast domain. | [operations-1.md](operations-1.md#accepttransitgatewaymulticastdomainassociations) |
+| `AcceptTransitGatewayPeeringAttachment` | Accepts a transit gateway peering attachment request. | [operations-1.md](operations-1.md#accepttransitgatewaypeeringattachment) |
+| `AcceptTransitGatewaySseConnectAttachment` | Accepts an SSE Connect attachment to a transit gateway. | [operations-1.md](operations-1.md#accepttransitgatewaysseconnectattachment) |
+| `AcceptTransitGatewayVpcAttachment` | Accepts a request to attach a VPC to a transit gateway. | [operations-1.md](operations-1.md#accepttransitgatewayvpcattachment) |
+| `AcceptVpcEndpointConnections` | Accepts connection requests to your VPC endpoint service. | [operations-1.md](operations-1.md#acceptvpcendpointconnections) |
+| `AcceptVpcPeeringConnection` | Accept a VPC peering connection request. | [operations-1.md](operations-1.md#acceptvpcpeeringconnection) |
+| `AdvertiseByoipCidr` | Advertises an IPv4 or IPv6 address range that is provisioned for use with your Amazon Web Services resources through ... | [operations-1.md](operations-1.md#advertisebyoipcidr) |
+| `AllocateAddress` | Allocates an Elastic IP address to your Amazon Web Services account. | [operations-1.md](operations-1.md#allocateaddress) |
+| `AllocateHosts` | Allocates a Dedicated Host to your account. | [operations-1.md](operations-1.md#allocatehosts) |
+| `AllocateIpamPoolCidr` | Allocate a CIDR from an IPAM pool. | [operations-1.md](operations-1.md#allocateipampoolcidr) |
+| `ApplySecurityGroupsToClientVpnTargetNetwork` | Applies a security group to the association between the target network and the Client VPN endpoint. | [operations-1.md](operations-1.md#applysecuritygroupstoclientvpntargetnetwork) |
+| `AssignIpv6Addresses` | Assigns the specified IPv6 addresses to the specified network interface. | [operations-1.md](operations-1.md#assignipv6addresses) |
+| `AssignPrivateIpAddresses` | Assigns the specified secondary private IP addresses to the specified network interface. | [operations-1.md](operations-1.md#assignprivateipaddresses) |
+| `AssignPrivateNatGatewayAddress` | Assigns private IPv4 addresses to a private NAT gateway. | [operations-1.md](operations-1.md#assignprivatenatgatewayaddress) |
+| `AssociateAddress` | Associates an Elastic IP address, or carrier IP address (for instances that are in subnets in Wavelength Zones) with an ... | [operations-1.md](operations-1.md#associateaddress) |
+| `AssociateApplicationStatusCheck` | Associates an application status check with instances or tags. | [operations-1.md](operations-1.md#associateapplicationstatuscheck) |
+| `AssociateCapacityReservationBillingOwner` | Initiates a request to assign billing of the unused capacity of a shared Capacity Reservation to a consumer account ... | [operations-1.md](operations-1.md#associatecapacityreservationbillingowner) |
+| `AssociateClientVpnTargetNetwork` | Associates a target network with a Client VPN endpoint. | [operations-1.md](operations-1.md#associateclientvpntargetnetwork) |
+| `AssociateDhcpOptions` | Associates a set of DHCP options (that you've previously created) with the specified VPC, or associates no DHCP options ... | [operations-1.md](operations-1.md#associatedhcpoptions) |
+| `AssociateEnclaveCertificateIamRole` | Associates an Identity and Access Management (IAM) role with an Certificate Manager (ACM) certificate. | [operations-1.md](operations-1.md#associateenclavecertificateiamrole) |
+| `AssociateIamInstanceProfile` | Associates an IAM instance profile with a running or stopped instance. | [operations-1.md](operations-1.md#associateiaminstanceprofile) |
+| `AssociateInstanceEventWindow` | Associates one or more targets with an event window. | [operations-1.md](operations-1.md#associateinstanceeventwindow) |
+| `AssociateIpamByoasn` | Associates your Autonomous System Number (ASN) with a BYOIP CIDR that you own in the same Amazon Web Services Region. | [operations-1.md](operations-1.md#associateipambyoasn) |
+| `AssociateIpamResourceDiscovery` | Associates an IPAM resource discovery with an Amazon VPC IPAM. | [operations-1.md](operations-1.md#associateipamresourcediscovery) |
+| `AssociateKmsKeyId` | Associates an additional KMS key with an encrypted Amazon EBS snapshot. | [operations-1.md](operations-1.md#associatekmskeyid) |
+| `AssociateNatGatewayAddress` | Associates Elastic IP addresses (EIPs) and private IPv4 addresses with a public NAT gateway. | [operations-1.md](operations-1.md#associatenatgatewayaddress) |
+| `AssociateNetworkingFlexCostAllocationPolicy` | Associates a flex cost allocation policy with one or more network resources. | [operations-1.md](operations-1.md#associatenetworkingflexcostallocationpolicy) |
+| `AssociateRouteServer` | Associates a route server with a VPC to enable dynamic route updates. | [operations-1.md](operations-1.md#associaterouteserver) |
+| `AssociateRouteTable` | Associates a subnet in your VPC or an internet gateway or virtual private gateway attached to your VPC with a route ... | [operations-1.md](operations-1.md#associateroutetable) |
+| `AssociateSecurityGroupVpc` | Associates a security group with another VPC in the same Region. | [operations-1.md](operations-1.md#associatesecuritygroupvpc) |
+| `AssociateSubnetCidrBlock` | Associates a CIDR block with your subnet. | [operations-1.md](operations-1.md#associatesubnetcidrblock) |
+| `AssociateTransitGatewayMulticastDomain` | Associates the specified subnets and transit gateway attachments with the specified transit gateway multicast domain. | [operations-1.md](operations-1.md#associatetransitgatewaymulticastdomain) |
+| `AssociateTransitGatewayPolicyTable` | Associates the specified transit gateway attachment with a transit gateway policy table. | [operations-1.md](operations-1.md#associatetransitgatewaypolicytable) |
+| `AssociateTransitGatewayRouteTable` | Associates the specified attachment with the specified transit gateway route table. | [operations-1.md](operations-1.md#associatetransitgatewayroutetable) |
+| `AssociateTrunkInterface` | Associates a branch network interface with a trunk network interface. | [operations-1.md](operations-1.md#associatetrunkinterface) |
+| `AssociateVpcCidrBlock` | Associates a CIDR block with your VPC. | [operations-1.md](operations-1.md#associatevpccidrblock) |
+| `AttachClassicLinkVpc` | Links an EC2-Classic instance to a ClassicLink-enabled VPC through one or more of the VPC security groups. | [operations-1.md](operations-1.md#attachclassiclinkvpc) |
+| `AttachImageWatermark` | Attaches a watermark to a non-public AMI. | [operations-1.md](operations-1.md#attachimagewatermark) |
+| `AttachInternetGateway` | Attaches an internet gateway or a virtual private gateway to a VPC, enabling connectivity between the internet and the ... | [operations-1.md](operations-1.md#attachinternetgateway) |
+| `AttachNetworkInterface` | Attaches a network interface to an instance. | [operations-1.md](operations-1.md#attachnetworkinterface) |
+| `AttachVerifiedAccessTrustProvider` | Attaches the specified Amazon Web Services Verified Access trust provider to the specified Amazon Web Services Verified ... | [operations-1.md](operations-1.md#attachverifiedaccesstrustprovider) |
+| `AttachVolume` | Attaches an Amazon EBS volume to a `running` or `stopped` instance, and exposes it to the instance with the specified ... | [operations-1.md](operations-1.md#attachvolume) |
+| `AttachVpnGateway` | Attaches an available virtual private gateway to a VPC. | [operations-1.md](operations-1.md#attachvpngateway) |
+| `AuthorizeClientVpnIngress` | Adds an ingress authorization rule to a Client VPN endpoint. | [operations-1.md](operations-1.md#authorizeclientvpningress) |
+| `AuthorizeSecurityGroupEgress` | Adds the specified outbound (egress) rules to a security group. | [operations-1.md](operations-1.md#authorizesecuritygroupegress) |
 | `DescribeIpamPolicies` | Describes one or more IPAM policies. | [operations-9.md](operations-9.md#describeipampolicies) |
 | `DescribeIpamPoolAllocations` | Describes IPAM pool allocations. | [operations-9.md](operations-9.md#describeipampoolallocations) |
 | `DescribeIpamPools` | Get information about your IPAM pools. | [operations-9.md](operations-9.md#describeipampools) |
@@ -98,3 +147,4 @@
 | Data types (shapes-12) | Structures, unions, enums and errors referenced by the operations of `ec2`. | [shapes-12.md](shapes-12.md) |
 | Data types (shapes-13) | Structures, unions, enums and errors referenced by the operations of `ec2`. | [shapes-13.md](shapes-13.md) |
 | Data types (shapes-14) | Structures, unions, enums and errors referenced by the operations of `ec2`. | [shapes-14.md](shapes-14.md) |
+| Data types (shapes-15) | Structures, unions, enums and errors referenced by the operations of `ec2`. | [shapes-15.md](shapes-15.md) |
