@@ -20,3 +20,5 @@
 | AWS Route53 Recovery Control Config (`route53-recovery-control-config`) | Recovery Control Configuration API Reference for Amazon Route 53 Application Recovery Controller | [route53-recovery-control-config/README.md](route53-recovery-control-config/README.md) |
 | AWS Route53 Recovery Readiness (`route53-recovery-readiness`) | Recovery readiness | [route53-recovery-readiness/README.md](route53-recovery-readiness/README.md) |
 | Amazon Route 53 Global Resolver (`route53globalresolver`) | Amazon Route 53 Global Resolver is a global, internet-accessible DNS resolver that enables customers to resolve and ... | [route53globalresolver/README.md](route53globalresolver/README.md) |
+| Route 53 Profiles (`route53profiles`) | With Amazon Route 53 Profiles you can share Route 53 configurations with VPCs and Amazon Web Services accounts | [route53profiles/README.md](route53profiles/README.md) |
+| Amazon Route 53 Resolver (`route53resolver`) | When you create a VPC using Amazon VPC, you automatically get DNS resolution within the VPC from Route 53 Resolver. | [route53resolver/README.md](route53resolver/README.md) |

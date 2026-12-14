@@ -7,10 +7,11 @@ user-invocable: false
 
 # aws-networking
 
-AWS (Amazon Web Services) のネットワーク系スキル。収録は下記ディレクトリ構成の 18 モデル。
+AWS (Amazon Web Services) のネットワーク系スキル。収録は下記ディレクトリ構成の 20 モデル。
 
 - 収録済み: 各モデルの全 API operation（`operations-N.md`）とデータ型・エラー型（`shapes-N.md`、Smithy モデル由来）。各 operation に HTTP の要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある
-- 未収録: 上記以外のネットワーク系モデル、IAM アクション（`references/iam-actions/`）、手書きガイド
+- データ型のみ: `route53resolver`（`shapes-1.md`、operation は未収録）
+- 未収録: 上記以外のネットワーク系モデル、`route53resolver` の operation、IAM アクション（`references/iam-actions/`）、手書きガイド
 
 参照本文は英語（Smithy モデルからの生成物）。
 
@@ -41,6 +42,8 @@ skills/aws-networking/
       route53-recovery-control-config/ # README.md / operations-1.md / shapes-1.md
       route53-recovery-readiness/ # README.md / operations-1.md / shapes-1.md
       route53globalresolver/      # README.md / operations-1.md〜operations-2.md / shapes-1.md
+      route53profiles/            # README.md / operations-1.md / shapes-1.md
+      route53resolver/            # README.md / shapes-1.md
 ```
 
 `samples/` と `scripts/` は本スキルに無い。
@@ -80,6 +83,8 @@ skills/aws-networking/
 | Route 53 ARC のコントロールプレーン（cluster・control panel・routing control・safety rule、CreateCluster・CreateControlPanel・CreateSafetyRule 等）の operation とデータ型を知りたい | api (route53-recovery-control-config) | [references/api/route53-recovery-control-config/README.md](references/api/route53-recovery-control-config/README.md) |
 | Route 53 ARC readiness check の recovery group・cell・resource set・readiness check の operation（CreateRecoveryGroup・CreateReadinessCheck・GetReadinessCheckStatus 等）とデータ型を知りたい | api (route53-recovery-readiness) | [references/api/route53-recovery-readiness/README.md](references/api/route53-recovery-readiness/README.md) |
 | Route 53 Global Resolver の resolver・DNS view・firewall rule・access source / token の operation（CreateGlobalResolver・CreateDNSView・CreateFirewallRule 等）とデータ型を知りたい | api (route53globalresolver) | [references/api/route53globalresolver/README.md](references/api/route53globalresolver/README.md) |
+| Route 53 Profiles の profile・VPC との association・resource association の operation（CreateProfile 等）とデータ型を知りたい | api (route53profiles) | [references/api/route53profiles/README.md](references/api/route53profiles/README.md) |
+| Route 53 Resolver のデータ型を知りたい（operation は未収録） | api (route53resolver) | [references/api/route53resolver/README.md](references/api/route53resolver/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -92,7 +97,7 @@ skills/aws-networking/
 
 出典（各ページの `source:` に pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`arc-region-switch` 2022-07-26・`arc-zonal-shift` 2022-10-30・`cloudfront-keyvaluestore` 2022-07-26・`cloudfront` 2020-05-31・`direct-connect` 2012-10-25・`global-accelerator` 2018-08-08・`interconnect` 2022-07-26・`internetmonitor` 2021-06-03・`network-firewall` 2020-11-12・`networkflowmonitor` 2023-04-19・`networkmanager` 2019-07-05・`networkmonitor` 2023-08-01・`route-53-domains` 2014-05-15・`route-53` 2013-04-01・`route53-recovery-cluster` 2019-12-02・`route53-recovery-control-config` 2020-11-02・`route53-recovery-readiness` 2019-12-02・`route53globalresolver` 2022-09-27）
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`arc-region-switch` 2022-07-26・`arc-zonal-shift` 2022-10-30・`cloudfront-keyvaluestore` 2022-07-26・`cloudfront` 2020-05-31・`direct-connect` 2012-10-25・`global-accelerator` 2018-08-08・`interconnect` 2022-07-26・`internetmonitor` 2021-06-03・`network-firewall` 2020-11-12・`networkflowmonitor` 2023-04-19・`networkmanager` 2019-07-05・`networkmonitor` 2023-08-01・`route-53-domains` 2014-05-15・`route-53` 2013-04-01・`route53-recovery-cluster` 2019-12-02・`route53-recovery-control-config` 2020-11-02・`route53-recovery-readiness` 2019-12-02・`route53globalresolver` 2022-09-27・`route53profiles` 2018-05-10・`route53resolver` 2018-04-01）
 - operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）、取得 2026-12-01（CC BY-SA 4.0）。`references/iam-actions/` のページは未収録
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<model>/<version>/service-2.json` から `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）に載るコマンドのみ
