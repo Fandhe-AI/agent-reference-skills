@@ -315,6 +315,59 @@
 | `GetManagedResourceVisibility` | Retrieves the managed resource visibility configuration for the account. | [operations-14.md](operations-14.md#getmanagedresourcevisibility) |
 | `GetNetworkInsightsAccessScopeAnalysisFindings` | Gets the findings for the specified Network Access Scope analysis. | [operations-14.md](operations-14.md#getnetworkinsightsaccessscopeanalysisfindings) |
 | `GetNetworkInsightsAccessScopeContent` | Gets the content for the specified Network Access Scope. | [operations-14.md](operations-14.md#getnetworkinsightsaccessscopecontent) |
+| `GetNetworkingFlexCostAllocationPolicyVersions` | Retrieves the versions of a flex cost allocation policy. | [operations-15.md](operations-15.md#getnetworkingflexcostallocationpolicyversions) |
+| `GetPasswordData` | Retrieves the encrypted administrator password for a running Windows instance. | [operations-15.md](operations-15.md#getpassworddata) |
+| `GetReservedInstancesExchangeQuote` | Returns a quote and exchange information for exchanging one or more specified Convertible Reserved Instances for a new ... | [operations-15.md](operations-15.md#getreservedinstancesexchangequote) |
+| `GetRouteServerAssociations` | Gets information about the associations for the specified route server. | [operations-15.md](operations-15.md#getrouteserverassociations) |
+| `GetRouteServerPropagations` | Gets information about the route propagations for the specified route server. | [operations-15.md](operations-15.md#getrouteserverpropagations) |
+| `GetRouteServerRoutingDatabase` | Gets the routing database for the specified route server. | [operations-15.md](operations-15.md#getrouteserverroutingdatabase) |
+| `GetSecurityGroupsForVpc` | Gets security groups that can be associated by the Amazon Web Services account making the request with network ... | [operations-15.md](operations-15.md#getsecuritygroupsforvpc) |
+| `GetSerialConsoleAccessStatus` | Retrieves the access status of your account to the EC2 serial console of all instances. | [operations-15.md](operations-15.md#getserialconsoleaccessstatus) |
+| `GetSnapshotBlockPublicAccessState` | Gets the current state of block public access for snapshots setting for the account and Region. | [operations-15.md](operations-15.md#getsnapshotblockpublicaccessstate) |
+| `GetSpotPlacementScores` | Calculates the Spot placement score for a Region or Availability Zone based on the specified target capacity and ... | [operations-15.md](operations-15.md#getspotplacementscores) |
+| `GetSubnetCidrReservations` | Gets information about the subnet CIDR reservations. | [operations-15.md](operations-15.md#getsubnetcidrreservations) |
+| `GetTransitGatewayAttachmentNatConfiguration` | Describes the NAT configuration for the specified transit gateway attachment. | [operations-15.md](operations-15.md#gettransitgatewayattachmentnatconfiguration) |
+| `GetTransitGatewayAttachmentPropagations` | Lists the route tables to which the specified resource attachment propagates routes. | [operations-15.md](operations-15.md#gettransitgatewayattachmentpropagations) |
+| `GetTransitGatewayMeteringPolicyEntries` | Retrieves the entries for a transit gateway metering policy. | [operations-15.md](operations-15.md#gettransitgatewaymeteringpolicyentries) |
+| `GetTransitGatewayMulticastDomainAssociations` | Gets information about the associations for the transit gateway multicast domain. | [operations-15.md](operations-15.md#gettransitgatewaymulticastdomainassociations) |
+| `GetTransitGatewayPolicyTableAssociations` | Gets a list of the transit gateway policy table associations. | [operations-15.md](operations-15.md#gettransitgatewaypolicytableassociations) |
+| `GetTransitGatewayPolicyTableEntries` | Returns a list of transit gateway policy table entries. | [operations-15.md](operations-15.md#gettransitgatewaypolicytableentries) |
+| `GetTransitGatewayPrefixListReferences` | Gets information about the prefix list references in a specified transit gateway route table. | [operations-15.md](operations-15.md#gettransitgatewayprefixlistreferences) |
+| `GetTransitGatewayRouteTableAssociations` | Gets information about the associations for the specified transit gateway route table. | [operations-15.md](operations-15.md#gettransitgatewayroutetableassociations) |
+| `GetTransitGatewayRouteTablePropagations` | Gets information about the route table propagations for the specified transit gateway route table. | [operations-15.md](operations-15.md#gettransitgatewayroutetablepropagations) |
+| `GetVerifiedAccessEndpointPolicy` | Get the Verified Access policy associated with the endpoint. | [operations-15.md](operations-15.md#getverifiedaccessendpointpolicy) |
+| `GetVerifiedAccessEndpointTargets` | Gets the targets for the specified network CIDR endpoint for Verified Access. | [operations-15.md](operations-15.md#getverifiedaccessendpointtargets) |
+| `GetVerifiedAccessGroupPolicy` | Shows the contents of the Verified Access policy associated with the group. | [operations-15.md](operations-15.md#getverifiedaccessgrouppolicy) |
+| `GetVpcResourcesBlockingEncryptionEnforcement` | Gets information about resources in a VPC that are blocking encryption enforcement. | [operations-15.md](operations-15.md#getvpcresourcesblockingencryptionenforcement) |
+| `GetVpnConnectionDeviceSampleConfiguration` | Download an Amazon Web Services-provided sample configuration file to be used with the customer gateway device ... | [operations-15.md](operations-15.md#getvpnconnectiondevicesampleconfiguration) |
+| `GetVpnConnectionDeviceTypes` | Obtain a list of customer gateway devices for which sample configuration files can be provided. | [operations-15.md](operations-15.md#getvpnconnectiondevicetypes) |
+| `GetVpnTunnelReplacementStatus` | Get details of available tunnel endpoint maintenance. | [operations-15.md](operations-15.md#getvpntunnelreplacementstatus) |
+| `ImportClientVpnClientCertificateRevocationList` | Uploads a client certificate revocation list to the specified Client VPN endpoint. | [operations-15.md](operations-15.md#importclientvpnclientcertificaterevocationlist) |
+| `ImportImage` | Import single or multi-volume disk images or EBS snapshots into an Amazon Machine Image (AMI). | [operations-15.md](operations-15.md#importimage) |
+| `ImportInstance` | Creates an import instance task using metadata from the specified disk image. | [operations-15.md](operations-15.md#importinstance) |
+| `ImportKeyPair` | Imports the public key from an RSA or ED25519 key pair that you created using a third-party tool. | [operations-15.md](operations-15.md#importkeypair) |
+| `ImportSnapshot` | Imports a disk into an EBS snapshot. | [operations-15.md](operations-15.md#importsnapshot) |
+| `ImportVolume` | Creates an import volume task using metadata from the specified disk image. | [operations-15.md](operations-15.md#importvolume) |
+| `ListImagesInRecycleBin` | Lists one or more AMIs that are currently in the Recycle Bin. | [operations-15.md](operations-15.md#listimagesinrecyclebin) |
+| `ListSnapshotsInRecycleBin` | Lists one or more snapshots that are currently in the Recycle Bin. | [operations-15.md](operations-15.md#listsnapshotsinrecyclebin) |
+| `ListVolumesInRecycleBin` | Lists one or more volumes that are currently in the Recycle Bin. | [operations-15.md](operations-15.md#listvolumesinrecyclebin) |
+| `LockSnapshot` | Locks an Amazon EBS snapshot in either governance or compliance mode to protect it against accidental or malicious ... | [operations-15.md](operations-15.md#locksnapshot) |
+| `ModifyAccountVpcEncryptionControl` | Modifies the account-level VPC Encryption Control configuration. | [operations-15.md](operations-15.md#modifyaccountvpcencryptioncontrol) |
+| `ModifyAddressAttribute` | Modifies an attribute of the specified Elastic IP address. | [operations-15.md](operations-15.md#modifyaddressattribute) |
+| `ModifyApplicationStatusCheck` | Modifies an existing application status check. | [operations-15.md](operations-15.md#modifyapplicationstatuscheck) |
+| `ModifyAvailabilityZoneGroup` | Changes the opt-in status of the specified zone group for your account. | [operations-15.md](operations-15.md#modifyavailabilityzonegroup) |
+| `ModifyCapacityReservation` | Modifies a Capacity Reservation's capacity, instance eligibility, and the conditions under which it is to be released. | [operations-15.md](operations-15.md#modifycapacityreservation) |
+| `ModifyCapacityReservationFleet` | Modifies a Capacity Reservation Fleet. | [operations-15.md](operations-15.md#modifycapacityreservationfleet) |
+| `ModifyClientVpnEndpoint` | Modifies the specified Client VPN endpoint. | [operations-15.md](operations-15.md#modifyclientvpnendpoint) |
+| `ModifyClientVpnEndpointAuthorizationPolicy` | Creates or updates the authorization policy for a Client VPN endpoint. | [operations-15.md](operations-15.md#modifyclientvpnendpointauthorizationpolicy) |
+| `ModifyDefaultCreditSpecification` | Modifies the default credit option for CPU usage of burstable performance instances. | [operations-15.md](operations-15.md#modifydefaultcreditspecification) |
+| `ModifyEbsDefaultKmsKeyId` | Changes the default KMS key for EBS encryption by default for your account in this Region. | [operations-15.md](operations-15.md#modifyebsdefaultkmskeyid) |
+| `ModifyFleet` | Modifies the specified EC2 Fleet. | [operations-15.md](operations-15.md#modifyfleet) |
+| `ModifyFpgaImageAttribute` | Modifies the specified attribute of the specified Amazon FPGA Image (AFI). | [operations-15.md](operations-15.md#modifyfpgaimageattribute) |
+| `ModifyHosts` | Modify the auto-placement setting of a Dedicated Host. | [operations-15.md](operations-15.md#modifyhosts) |
+| `ModifyIdFormat` | Modifies the ID format for the specified resource on a per-Region basis. | [operations-15.md](operations-15.md#modifyidformat) |
+| `ModifyIdentityIdFormat` | Modifies the ID format of a resource for a specified IAM user, IAM role, or the root user for an account; or all IAM ... | [operations-15.md](operations-15.md#modifyidentityidformat) |
+| `ModifyImageAttribute` | Modifies the specified attribute of the specified AMI. | [operations-15.md](operations-15.md#modifyimageattribute) |
 | `ReplaceNetworkAclEntry` | Replaces an entry (rule) in a network ACL. | [operations-18.md](operations-18.md#replacenetworkaclentry) |
 | `ReplaceRoute` | Replaces an existing route within a route table in a VPC. | [operations-18.md](operations-18.md#replaceroute) |
 | `ReplaceRouteTableAssociation` | Changes the route table associated with a given subnet, internet gateway, or virtual private gateway in a VPC. | [operations-18.md](operations-18.md#replaceroutetableassociation) |
