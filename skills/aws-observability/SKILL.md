@@ -13,14 +13,13 @@ user-invocable: false
 
 AWS のオブザーバビリティ系 API を収録するスキル。参照本文は英語（Smithy モデルからの生成物）。
 
-- 収録済み（operation 全件とデータ型、分割ページ無し）: `aiops`・`amp`・`application-insights`・`application-signals`・`cloudtrail-data`・`grafana`・`oam`・`rum`・`synthetics`
+- 収録済み（operation 全件とデータ型、分割ページ無し）: `aiops`・`amp`・`application-insights`・`application-signals`・`cloudtrail-data`・`grafana`・`oam`・`rum`・`synthetics`・`xray`
 - 収録済み `cloudwatch-logs`: operation 全件（`operations-1.md`・`operations-2.md`）とデータ型（`shapes-1.md`・`shapes-2.md`）
-- 収録済み `cloudtrail`: operation 全件（`operations-1.md`・`operations-2.md`）とデータ型（`shapes-1.md`）
-- 収録済み `cloudwatch`: operation 全件（`operations-1.md`・`operations-2.md`）とデータ型（`shapes-1.md`）
+- 収録済み `cloudtrail`・`cloudwatch`: operation 全件（`operations-1.md`・`operations-2.md`）とデータ型（`shapes-1.md`）
 - 収録済み `cloudwatchomni`: operation 全件（`operations-1.md`〜`operations-4.md`）とデータ型（`shapes-1.md`〜`shapes-3.md`）
 - 収録済み `devops-guru`・`observabilityadmin`: operation 全件（`operations-1.md`）とデータ型（`shapes-1.md`・`shapes-2.md`）
-- 収録済み `xray`: データ型のみ（`shapes-1.md`。operation は未収録）
-- 未収録: `xray` の operation、IAM アクション（`references/iam-actions/`）、手書きガイド
+- 収録済み（IAM）: `references/iam-actions/` の 12 サービス
+- 未収録: 上記以外のサービスの IAM アクション、手書きガイド
 
 ## ディレクトリ構成
 
@@ -29,24 +28,25 @@ skills/aws-observability/
 ├── SKILL.md
 ├── LICENSE.md
 └── references/
-    └── api/
-        ├── README.md
-        ├── aiops/            README.md, operations-1.md, shapes-1.md
-        ├── amp/              README.md, operations-1.md, shapes-1.md
-        ├── application-insights/   README.md, operations-1.md, shapes-1.md
-        ├── application-signals/    README.md, operations-1.md, shapes-1.md
-        ├── cloudtrail/             README.md, operations-1.md, operations-2.md, shapes-1.md
-        ├── cloudtrail-data/        README.md, operations-1.md, shapes-1.md
-        ├── cloudwatch/             README.md, operations-1.md, operations-2.md, shapes-1.md
-        ├── cloudwatch-logs/        README.md, operations-1.md, operations-2.md, shapes-1.md, shapes-2.md
-        ├── cloudwatchomni/         README.md, operations-1.md, operations-2.md, operations-3.md, operations-4.md, shapes-1.md, shapes-2.md, shapes-3.md
-        ├── devops-guru/            README.md, operations-1.md, shapes-1.md, shapes-2.md
-        ├── grafana/                README.md, operations-1.md, shapes-1.md
-        ├── oam/                    README.md, operations-1.md, shapes-1.md
-        ├── observabilityadmin/     README.md, operations-1.md, shapes-1.md, shapes-2.md
-        ├── rum/                    README.md, operations-1.md, shapes-1.md
-        ├── synthetics/             README.md, operations-1.md, shapes-1.md
-        └── xray/                   README.md, shapes-1.md
+    ├── api/
+    │   ├── README.md
+    │   ├── aiops/  README.md, operations-1.md, shapes-1.md
+    │   ├── amp/  README.md, operations-1.md, shapes-1.md
+    │   ├── application-insights/  README.md, operations-1.md, shapes-1.md
+    │   ├── application-signals/  README.md, operations-1.md, shapes-1.md
+    │   ├── cloudtrail/  README.md, operations-1.md, operations-2.md, shapes-1.md
+    │   ├── cloudtrail-data/  README.md, operations-1.md, shapes-1.md
+    │   ├── cloudwatch/  README.md, operations-1.md, operations-2.md, shapes-1.md
+    │   ├── cloudwatch-logs/  README.md, operations-1.md, operations-2.md, shapes-1.md, shapes-2.md
+    │   ├── cloudwatchomni/  README.md, operations-1.md, operations-2.md, operations-3.md, operations-4.md, shapes-1.md, shapes-2.md, shapes-3.md
+    │   ├── devops-guru/  README.md, operations-1.md, shapes-1.md, shapes-2.md
+    │   ├── grafana/  README.md, operations-1.md, shapes-1.md
+    │   ├── oam/  README.md, operations-1.md, shapes-1.md
+    │   ├── observabilityadmin/  README.md, operations-1.md, shapes-1.md, shapes-2.md
+    │   ├── rum/  README.md, operations-1.md, shapes-1.md
+    │   ├── synthetics/  README.md, operations-1.md, shapes-1.md
+    │   └── xray/  README.md, operations-1.md, shapes-1.md
+    └── iam-actions/  README.md, aiops.md, application-signals.md, application-signals-mcp.md, applicationinsights.md, aps.md, cloudtrail.md, cloudtrail-data.md, cloudwatch.md, devops-guru.md, grafana.md, logs.md, oam.md
 ```
 
 `samples/` と `scripts/` は本スキルに無い。
@@ -57,6 +57,7 @@ skills/aws-observability/
 2. README の索引表で operation またはデータ型のページを特定する
 3. ページを開く。operation の見出しは `` ### `Name` `` 形式、データ型は `### <型名>` で引ける
 4. 分割ページのあるモデル（`cloudwatchomni`・`devops-guru`・`observabilityadmin` 等）は README の Path 列でページを引く
+5. IAM アクションは `references/iam-actions/README.md` から prefix（`logs`・`aps` 等。モデル名と異なる）で引く
 
 ## タスク → カテゴリ マッピング
 
@@ -78,7 +79,8 @@ skills/aws-observability/
 | CloudWatch Observability Admin の telemetry rule（組織単位を含む）・centralization rule・telemetry pipeline（`CreateTelemetryPipeline`）・connector・S3 Tables / dataset integration・telemetry evaluation（`StartTelemetryEvaluation`）の操作とデータ型 | api (observabilityadmin) | [references/api/observabilityadmin/README.md](references/api/observabilityadmin/README.md) |
 | CloudWatch RUM の app monitor（`CreateAppMonitor`・`GetAppMonitorData`）・イベント送信（`PutRumEvents`）・metrics destination（`PutRumMetricsDestination`）の操作とデータ型・エラー型 | api (rum) | [references/api/rum/README.md](references/api/rum/README.md) |
 | CloudWatch Synthetics の canary（`CreateCanary`・`StartCanary`・`GetCanaryRuns`）・group（`CreateGroup`）の操作とデータ型・エラー型 | api (synthetics) | [references/api/synthetics/README.md](references/api/synthetics/README.md) |
-| AWS X-Ray のデータ型（`Trace`・`TraceSummary`・`SamplingRule`・`Segment`。operation は未収録） | api (xray) | [references/api/xray/README.md](references/api/xray/README.md) |
+| AWS X-Ray の trace（`PutTraceSegments`・`GetTraceSummaries`・`BatchGetTraces`）・sampling rule・group・insight・service graph の操作とデータ型 | api (xray) | [references/api/xray/README.md](references/api/xray/README.md) |
+| IAM アクション・リソース型・condition key、operation との対応 | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -91,15 +93,15 @@ skills/aws-observability/
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`aiops` 2018-05-10・`amp` 2020-08-01・`application-insights` 2018-11-25・`application-signals` 2024-04-15・`cloudtrail` 2013-11-01・`cloudtrail-data` 2021-08-11・`cloudwatch` 2010-08-01・`cloudwatch-logs` 2014-03-28・`cloudwatchomni` 2025-01-01・`devops-guru` 2020-12-01・`grafana` 2020-08-18・`oam` 2022-06-10・`observabilityadmin` 2018-05-10・`rum` 2018-05-10・`synthetics` 2017-10-11・`xray` 2016-04-12）
-- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
+- IAM アクション・リソース型・condition key（`references/iam-actions/`）と operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）から `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の各サービスのページに載るコマンドのみ（operation ページの `CLI:` 行）
 - 手書きガイド: 未収録
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
-- AWS ドキュメントの本文由来の内容（各 operations ページの「IAM actions」行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（MIT-0）: 現在の収録ページに該当するコード例は無い。operations ページの要求行（`Generated example`、公式外の生成例）と shapes ページの model 抜粋（`Snippet taken from`、Apache-2.0）は Smithy モデル由来
+- AWS ドキュメントの本文由来の内容（`references/iam-actions/`、各 operations ページの「IAM actions」行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
+- AWS ドキュメントのコード（ポリシー例）は MIT-0（`iam-actions/` の `cloudtrail.md`・`cloudtrail-data.md`・`cloudwatch.md`・`devops-guru.md`・`logs.md`）。operations ページの要求行（`Generated example`）と shapes ページの model 抜粋（`Snippet taken from`、Apache-2.0）は Smithy モデル由来
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
