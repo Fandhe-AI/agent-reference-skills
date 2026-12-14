@@ -14,3 +14,8 @@
 | `grafana` | IAM actions of Amazon Managed Grafana (25 actions, 1 resource types, 3 condition keys) | [grafana.md](grafana.md) |
 | `logs` | IAM actions of Amazon CloudWatch Logs (133 actions, 9 resource types, 7 condition keys) | [logs.md](logs.md) |
 | `oam` | IAM actions of Amazon CloudWatch Observability Access Manager (15 actions, 2 resource types, 4 condition keys) | [oam.md](oam.md) |
+| `observabilityadmin` | IAM actions of Amazon CloudWatch Observability Admin Service (58 actions, 8 resource types, 13 condition keys) | [observabilityadmin.md](observabilityadmin.md) |
+| `rum` | IAM actions of AWS CloudWatch RUM (20 actions, 1 resource types, 3 condition keys) | [rum.md](rum.md) |
+| `synthetics` | IAM actions of Amazon CloudWatch Synthetics (22 actions, 2 resource types, 4 condition keys) | [synthetics.md](synthetics.md) |
+| `workload-telemetry` | IAM actions of AWS Workload Telemetry Service (1 actions, 0 resource types, 0 condition keys) | [workload-telemetry.md](workload-telemetry.md) |
+| `xray` | IAM actions of AWS X-Ray (44 actions, 2 resource types, 6 condition keys) | [xray.md](xray.md) |

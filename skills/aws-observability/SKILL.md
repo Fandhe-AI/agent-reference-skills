@@ -18,8 +18,8 @@ AWS のオブザーバビリティ系 API を収録するスキル。参照本�
 - 収録済み `cloudtrail`・`cloudwatch`: operation 全件（`operations-1.md`・`operations-2.md`）とデータ型（`shapes-1.md`）
 - 収録済み `cloudwatchomni`: operation 全件（`operations-1.md`〜`operations-4.md`）とデータ型（`shapes-1.md`〜`shapes-3.md`）
 - 収録済み `devops-guru`・`observabilityadmin`: operation 全件（`operations-1.md`）とデータ型（`shapes-1.md`・`shapes-2.md`）
-- 収録済み（IAM）: `references/iam-actions/` の 12 サービス
-- 未収録: 上記以外のサービスの IAM アクション、手書きガイド
+- 収録済み（IAM）: `references/iam-actions/` の 17 サービス
+- 未収録: 手書きガイド
 
 ## ディレクトリ構成
 
@@ -46,7 +46,7 @@ skills/aws-observability/
     │   ├── rum/  README.md, operations-1.md, shapes-1.md
     │   ├── synthetics/  README.md, operations-1.md, shapes-1.md
     │   └── xray/  README.md, operations-1.md, shapes-1.md
-    └── iam-actions/  README.md, aiops.md, application-signals.md, application-signals-mcp.md, applicationinsights.md, aps.md, cloudtrail.md, cloudtrail-data.md, cloudwatch.md, devops-guru.md, grafana.md, logs.md, oam.md
+    └── iam-actions/  README.md, aiops.md, application-signals.md, application-signals-mcp.md, applicationinsights.md, aps.md, cloudtrail.md, cloudtrail-data.md, cloudwatch.md, devops-guru.md, grafana.md, logs.md, oam.md, observabilityadmin.md, rum.md, synthetics.md, workload-telemetry.md, xray.md
 ```
 
 `samples/` と `scripts/` は本スキルに無い。
@@ -101,7 +101,7 @@ skills/aws-observability/
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - AWS ドキュメントの本文由来の内容（`references/iam-actions/`、各 operations ページの「IAM actions」行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（ポリシー例）は MIT-0（`iam-actions/` の `cloudtrail.md`・`cloudtrail-data.md`・`cloudwatch.md`・`devops-guru.md`・`logs.md`）。operations ページの要求行（`Generated example`）と shapes ページの model 抜粋（`Snippet taken from`、Apache-2.0）は Smithy モデル由来
+- AWS ドキュメントのコード（ポリシー例）は MIT-0（`iam-actions/` の `cloudtrail.md`・`cloudtrail-data.md`・`cloudwatch.md`・`devops-guru.md`・`logs.md`・`xray.md`）。operations ページの要求行（`Generated example`）と shapes ページの model 抜粋（`Snippet taken from`、Apache-2.0）は Smithy モデル由来
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
