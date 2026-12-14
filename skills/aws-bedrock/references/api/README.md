@@ -9,3 +9,5 @@
 | Agents for Amazon Bedrock Runtime (`bedrock-agent-runtime`) | Contains APIs related to model invocation and querying of knowledge bases. | [bedrock-agent-runtime/README.md](bedrock-agent-runtime/README.md) |
 | Amazon Bedrock AgentCore (`bedrock-agentcore`) | Welcome to the Amazon Bedrock AgentCore Data Plane API reference. | [bedrock-agentcore/README.md](bedrock-agentcore/README.md) |
 | Amazon Bedrock AgentCore Control (`bedrock-agentcore-control`) | Welcome to the Amazon Bedrock AgentCore Control plane API reference. | [bedrock-agentcore-control/README.md](bedrock-agentcore-control/README.md) |
+| Data Automation for Amazon Bedrock (`bedrock-data-automation`) | Amazon Bedrock Data Automation BuildTime | [bedrock-data-automation/README.md](bedrock-data-automation/README.md) |
+| Runtime for Amazon Bedrock Data Automation (`bedrock-data-automation-runtime`) | Amazon Bedrock Data Automation Runtime | [bedrock-data-automation-runtime/README.md](bedrock-data-automation-runtime/README.md) |
