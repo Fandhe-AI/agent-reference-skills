@@ -19,3 +19,4 @@
 | Route53 Recovery Cluster (`route53-recovery-cluster`) | Welcome to the Routing Control (Recovery Cluster) API Reference Guide for Amazon Route 53 Application Recovery ... | [route53-recovery-cluster/README.md](route53-recovery-cluster/README.md) |
 | AWS Route53 Recovery Control Config (`route53-recovery-control-config`) | Recovery Control Configuration API Reference for Amazon Route 53 Application Recovery Controller | [route53-recovery-control-config/README.md](route53-recovery-control-config/README.md) |
 | AWS Route53 Recovery Readiness (`route53-recovery-readiness`) | Recovery readiness | [route53-recovery-readiness/README.md](route53-recovery-readiness/README.md) |
+| Amazon Route 53 Global Resolver (`route53globalresolver`) | Amazon Route 53 Global Resolver is a global, internet-accessible DNS resolver that enables customers to resolve and ... | [route53globalresolver/README.md](route53globalresolver/README.md) |
