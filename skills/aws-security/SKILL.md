@@ -22,21 +22,80 @@ skills/aws-security/
   references/
     api/
       README.md
-      acm/                      # README.md・operations-1〜operations-2.md・shapes-1〜shapes-2.md
-      acm-pca/                  # README.md・operations-1.md・shapes-1.md
-      cloudhsm/                 # README.md・operations-1.md・shapes-1.md
-      cloudhsm-v2/              # README.md・operations-1.md・shapes-1.md
-      continuum/                # README.md・operations-1.md・shapes-1〜shapes-2.md
-      detective/                # README.md・operations-1.md・shapes-1.md
-      directory-service/        # README.md・operations-1〜operations-2.md・shapes-1.md
-      directory-service-data/   # README.md・operations-1.md・shapes-1.md
-      fms/                      # README.md・operations-1.md・shapes-1〜shapes-2.md
-      guardduty/                # README.md・operations-1〜operations-2.md・shapes-1〜shapes-5.md
-      inspector/                # README.md・operations-1〜operations-2.md・shapes-1.md
-      inspector-scan/           # README.md・operations-1.md・shapes-1.md
-      inspector2/               # README.md・operations-1〜operations-2.md・shapes-1〜shapes-3.md
-      kms/                      # README.md・operations-1〜operations-2.md・shapes-1.md
-      macie2/                   # README.md・shapes-1〜shapes-2.md
+      acm/
+        README.md
+        operations-1.md
+        operations-2.md
+        shapes-1.md
+        shapes-2.md
+      acm-pca/
+        README.md
+        operations-1.md
+        shapes-1.md
+      cloudhsm/
+        README.md
+        operations-1.md
+        shapes-1.md
+      cloudhsm-v2/
+        README.md
+        operations-1.md
+        shapes-1.md
+      continuum/
+        README.md
+        operations-1.md
+        shapes-1.md
+        shapes-2.md
+      detective/
+        README.md
+        operations-1.md
+        shapes-1.md
+      directory-service/
+        README.md
+        operations-1.md
+        operations-2.md
+        shapes-1.md
+      directory-service-data/
+        README.md
+        operations-1.md
+        shapes-1.md
+      fms/
+        README.md
+        operations-1.md
+        shapes-1.md
+        shapes-2.md
+      guardduty/
+        README.md
+        operations-1.md
+        operations-2.md
+        shapes-1.md
+        shapes-2.md
+        shapes-3.md
+        shapes-4.md
+        shapes-5.md
+      inspector/
+        README.md
+        operations-1.md
+        operations-2.md
+        shapes-1.md
+      inspector-scan/
+        README.md
+        operations-1.md
+        shapes-1.md
+      inspector2/
+        README.md
+        operations-1.md
+        operations-2.md
+        shapes-1.md
+        shapes-2.md
+        shapes-3.md
+      kms/
+        README.md
+        operations-1.md
+        operations-2.md
+        shapes-1.md      macie2/
+        README.md
+        shapes-1.md
+        shapes-2.md
 ```
 
 ## 探索手順
