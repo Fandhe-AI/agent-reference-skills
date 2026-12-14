@@ -2,5 +2,57 @@
 
 | Name | Description | Path |
 |---|---|---|
+| `AuthorizePaymentIntent` | Authorize a payment intent with its stored payment connector. | [operations-1.md](operations-1.md#authorizepaymentintent) |
+| `BatchCreateMemoryRecords` | Creates multiple memory records in a single batch operation for the specified memory with custom content. | [operations-1.md](operations-1.md#batchcreatememoryrecords) |
+| `BatchDeleteMemoryRecords` | Deletes multiple memory records in a single batch operation from the specified memory. | [operations-1.md](operations-1.md#batchdeletememoryrecords) |
+| `BatchUpdateMemoryRecords` | Updates multiple memory records with custom content in a single batch operation within the specified memory. | [operations-1.md](operations-1.md#batchupdatememoryrecords) |
+| `CancelPaymentIntent` | Cancel a payment intent. | [operations-1.md](operations-1.md#cancelpaymentintent) |
+| `CapturePaymentIntent` | Capture previously-authorized funds for a payment intent (FUTURE capture strategy). | [operations-1.md](operations-1.md#capturepaymentintent) |
+| `CompleteResourceTokenAuth` | Confirms the user authentication session for obtaining OAuth2.0 tokens for a resource. | [operations-1.md](operations-1.md#completeresourcetokenauth) |
+| `CreateABTest` | Creates an A/B test for comparing agent configurations. | [operations-1.md](operations-1.md#createabtest) |
+| `CreateBuyerApprovalUrl` | Create an opaque URL for collecting buyer approval of the current PaymentIntent version. | [operations-1.md](operations-1.md#createbuyerapprovalurl) |
+| `CreateEvent` | Creates an event in an AgentCore Memory resource. | [operations-1.md](operations-1.md#createevent) |
+| `CreatePaymentInstrument` | Create a new payment instrument for a connector. | [operations-1.md](operations-1.md#createpaymentinstrument) |
+| `CreatePaymentIntent` | Create a new payment intent. | [operations-1.md](operations-1.md#createpaymentintent) |
+| `CreatePaymentSession` | Create a new payment session. | [operations-1.md](operations-1.md#createpaymentsession) |
+| `DeleteABTest` | Deletes an A/B test and its associated gateway rules. | [operations-1.md](operations-1.md#deleteabtest) |
+| `DeleteBatchEvaluation` | Deletes a batch evaluation and its associated results. | [operations-1.md](operations-1.md#deletebatchevaluation) |
+| `DeleteCapacityProviderSession` | Deletes a session associated with a capacity provider in Amazon Bedrock AgentCore and makes the session unavailable for ... | [operations-1.md](operations-1.md#deletecapacityprovidersession) |
+| `DeleteDatasetGeneration` | Deletes the record of a dataset generation. | [operations-1.md](operations-1.md#deletedatasetgeneration) |
+| `DeleteEvent` | Deletes an event from an AgentCore Memory resource. | [operations-1.md](operations-1.md#deleteevent) |
+| `DeleteMemoryRecord` | Deletes a memory record from an AgentCore Memory resource. | [operations-1.md](operations-1.md#deletememoryrecord) |
+| `DeletePaymentInstrument` | Deletes a payment instrument. | [operations-1.md](operations-1.md#deletepaymentinstrument) |
+| `DeletePaymentSession` | Deletes a payment session. | [operations-1.md](operations-1.md#deletepaymentsession) |
+| `DeleteRecommendation` | Deletes a recommendation and its associated results. | [operations-1.md](operations-1.md#deleterecommendation) |
+| `Evaluate` | Performs on-demand evaluation of agent traces using a specified evaluator. | [operations-1.md](operations-1.md#evaluate) |
+| `GetABTest` | Retrieves detailed information about an A/B test, including its configuration, status, and statistical results. | [operations-1.md](operations-1.md#getabtest) |
+| `GetAgentCard` | Retrieves the A2A agent card associated with an AgentCore Runtime agent. | [operations-1.md](operations-1.md#getagentcard) |
+| `GetAgentInsight` | Amazon Bedrock AgentCore Agent Insights identifies patterns detected across your agent sessions. | [operations-1.md](operations-1.md#getagentinsight) |
+| `GetBatchEvaluation` | Retrieves detailed information about a batch evaluation, including its status, configuration, results, and any error ... | [operations-1.md](operations-1.md#getbatchevaluation) |
+| `GetBrowserSession` | Retrieves detailed information about a specific browser session in Amazon Bedrock AgentCore. | [operations-1.md](operations-1.md#getbrowsersession) |
+| `GetCodeInterpreterSession` | Retrieves detailed information about a specific code interpreter session in Amazon Bedrock AgentCore. | [operations-1.md](operations-1.md#getcodeinterpretersession) |
+| `GetDatasetGeneration` | Gets a dataset generation, including its status, the request it was started with, its progress counts, its redaction ... | [operations-1.md](operations-1.md#getdatasetgeneration) |
+| `GetEvent` | Retrieves information about a specific event in an AgentCore Memory resource. | [operations-1.md](operations-1.md#getevent) |
+| `GetMemoryRecord` | Retrieves a specific memory record from an AgentCore Memory resource. | [operations-1.md](operations-1.md#getmemoryrecord) |
+| `GetPaymentInstrument` | Get a payment instrument by ID. | [operations-1.md](operations-1.md#getpaymentinstrument) |
+| `GetPaymentInstrumentBalance` | Get the balance of a payment instrument. | [operations-1.md](operations-1.md#getpaymentinstrumentbalance) |
+| `GetPaymentIntent` | Get a payment intent by ID. | [operations-1.md](operations-1.md#getpaymentintent) |
+| `GetPaymentSession` | Get a payment session. | [operations-1.md](operations-1.md#getpaymentsession) |
+| `GetRecommendation` | Retrieves detailed information about a recommendation, including its configuration, status, and results. | [operations-1.md](operations-1.md#getrecommendation) |
+| `GetResourceApiKey` | Retrieves the API key associated with an API key credential provider. | [operations-1.md](operations-1.md#getresourceapikey) |
+| `GetResourceOauth2Token` | Returns the OAuth 2.0 token of the provided resource. | [operations-1.md](operations-1.md#getresourceoauth2token) |
+| `GetResourcePaymentToken` | Generates authentication tokens for payment providers that use vendor-specific authentication mechanisms. | [operations-1.md](operations-1.md#getresourcepaymenttoken) |
+| `GetWorkloadAccessToken` | Obtains a workload access token for agentic workloads not acting on behalf of a user. | [operations-1.md](operations-1.md#getworkloadaccesstoken) |
+| `GetWorkloadAccessTokenForJWT` | Obtains a workload access token for agentic workloads acting on behalf of a user, using a JWT token. | [operations-1.md](operations-1.md#getworkloadaccesstokenforjwt) |
+| `GetWorkloadAccessTokenForUserId` | Obtains a workload access token for agentic workloads acting on behalf of a user, using the user's ID. | [operations-1.md](operations-1.md#getworkloadaccesstokenforuserid) |
+| `IngestData` | Submits content directly for ingestion to generate long-term memory records in a AgentCore Memory resource. | [operations-1.md](operations-1.md#ingestdata) |
+| `InitiatePaymentIntent` | Initiate the approved payment intent with its stored payment connector. | [operations-1.md](operations-1.md#initiatepaymentintent) |
+| `InvokeAgentRuntime` | Sends a request to an agent or tool hosted in an Amazon Bedrock AgentCore Runtime and receives responses in real-time. | [operations-1.md](operations-1.md#invokeagentruntime) |
+| `InvokeAgentRuntimeCommand` | Executes a command in a runtime session container and streams the output back to the caller. | [operations-1.md](operations-1.md#invokeagentruntimecommand) |
+| `InvokeBrowser` | Invokes an operating system-level action on a browser session in Amazon Bedrock AgentCore. | [operations-1.md](operations-1.md#invokebrowser) |
+| `InvokeCodeInterpreter` | Executes code within an active code interpreter session in Amazon Bedrock AgentCore. | [operations-1.md](operations-1.md#invokecodeinterpreter) |
+| `InvokeHarness` | Operation to invoke a Harness. | [operations-1.md](operations-1.md#invokeharness) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `bedrock-agentcore`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `bedrock-agentcore`. | [shapes-2.md](shapes-2.md) |
+| Data types (shapes-3) | Structures, unions, enums and errors referenced by the operations of `bedrock-agentcore`. | [shapes-3.md](shapes-3.md) |
+| Data types (shapes-4) | Structures, unions, enums and errors referenced by the operations of `bedrock-agentcore`. | [shapes-4.md](shapes-4.md) |
