@@ -10,7 +10,7 @@ user-invocable: false
 AWS (Amazon Web Services) のセキュリティ系スキル（部分版）。現時点では下記モデルの API のみ収録する。
 
 - 収録済み（全 operation とデータ型・エラー型）: `acm`・`acm-pca`・`cloudhsm-v2`・`cloudhsm`（Classic）・`continuum`・`detective`・`directory-service`・`directory-service-data`・`fms`・`guardduty`・`inspector`・`inspector-scan`
-- データ型の一部のみ（operation は未収録）: `inspector2`（`shapes-1.md`）
+- 一部（全データ型と operation の前半）: `inspector2`（`shapes-1.md`〜`shapes-3.md`・`operations-1.md`。`operations-2.md` は未収録）
 - 未収録: 他のセキュリティ系モデル、IAM アクション（`references/iam-actions/`）、手書きガイド（範囲は未定）
 
 参照本文は英語（Smithy モデルからの生成物）。`samples/` と `scripts/` は本スキルに無い。
@@ -85,7 +85,10 @@ skills/aws-security/
         shapes-1.md
       inspector2/
         README.md
+        operations-1.md
         shapes-1.md
+        shapes-2.md
+        shapes-3.md
 ```
 
 ## 探索手順
@@ -98,7 +101,7 @@ skills/aws-security/
 
 - 各モデルの operation は `references/api/<model>/README.md` の表から `operations-N.md` の `### <operation 名>` へ。データ型・エラー型は `shapes-N.md` の `### <型名>`
 - `cloudhsm` は Classic で、CLI 名はモデル上 AWS CLI v2 に載らない
-- `inspector2` はデータ型の一部（`shapes-1.md`）のみで operation ページは無い
+- `inspector2` の operation は `operations-1.md`（`AssociateMember`〜`ListCisScanResultsAggregatedByChecks`）のみ収録、残り（`operations-2.md`）は未収録
 
 ## タスク → カテゴリ マッピング
 
@@ -117,7 +120,7 @@ skills/aws-security/
 | GuardDuty の detector の作成・更新（`CreateDetector`・`UpdateDetector`）、finding の取得・一覧（`GetFindings`・`ListFindings`）、member の招待（`InviteMembers`）、マルウェアスキャン（`StartMalwareScan`）などの operation、データ型を知りたい | api (guardduty) | [references/api/guardduty/README.md](references/api/guardduty/README.md) |
 | SBOM の脆弱性スキャン（`ScanSbom`）の operation、データ型を知りたい | api (inspector-scan) | [references/api/inspector-scan/README.md](references/api/inspector-scan/README.md) |
 | Amazon Inspector Classic（`inspector`。AWS General Reference の full shutdown 表で End of Support Date は May 20, 2026。現行の Amazon Inspector は別モデルの `inspector2`）の assessment target・template・run（`CreateAssessmentTemplate`・`StartAssessmentRun`）、finding（`ListFindings`）、exclusion、event subscription、レポート（`GetAssessmentReport`）の operation、データ型を知りたい | api (inspector) | [references/api/inspector/README.md](references/api/inspector/README.md) |
-| Inspector2 のデータ型を知りたい（一部のみ、operation は未収録） | api (inspector2) | [references/api/inspector2/README.md](references/api/inspector2/README.md) |
+| Amazon Inspector（`inspector2`）の有効化（`Enable`）、member（`AssociateMember`・`GetMember`）、filter（`CreateFilter`）、findings レポート（`CreateFindingsReport`）、SBOM エクスポート（`CreateSbomExport`）、CIS スキャン設定（`CreateCisScanConfiguration`）の operation（一部、`operations-1.md` のみ）、データ型を知りたい | api (inspector2) | [references/api/inspector2/README.md](references/api/inspector2/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -133,7 +136,7 @@ skills/aws-security/
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/acm-pca/service/2017-08-22/acm-pca-2017-08-22.json` 、`models/acm/service/2015-12-08/acm-2015-12-08.json`、`models/cloudhsm-v2/service/2017-04-28/cloudhsm-v2-2017-04-28.json`、`models/cloudhsm/service/2014-05-30/cloudhsm-2014-05-30.json`、`models/continuum/service/2022-07-26/continuum-2022-07-26.json`、`models/detective/service/2018-10-26/detective-2018-10-26.json`、`models/directory-service/service/2015-04-16/directory-service-2015-04-16.json`、`models/directory-service-data/service/2023-05-31/directory-service-data-2023-05-31.json`、`models/fms/service/2018-01-01/fms-2018-01-01.json`、`models/guardduty/service/2017-11-28/guardduty-2017-11-28.json`、`models/inspector-scan/service/2023-08-08/inspector-scan-2023-08-08.json`、`models/inspector/service/2016-02-16/inspector-2016-02-16.json`、`models/inspector2/service/2020-06-08/inspector2-2020-06-08.json`
 - operation ページの `IAM actions` 行: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）。`references/iam-actions/` はまだ無い
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）から `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `acm-pca`・`acm`・`cloudhsmv2`・`continuum`・`detective`・`ds`・`ds-data`・`fms`・`guardduty`・`inspector`・`inspector-scan` ページに載るコマンドのみ（`cloudhsm` Classic は載らない）
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `acm-pca`・`acm`・`cloudhsmv2`・`continuum`・`detective`・`ds`・`ds-data`・`fms`・`guardduty`・`inspector`・`inspector-scan`・`inspector2` ページに載るコマンドのみ（`cloudhsm` Classic は載らない）
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 

@@ -14,4 +14,5 @@
 | Network Flow Monitor (`networkflowmonitor`) | Network Flow Monitor is a feature of Amazon CloudWatch Network Monitoring that provides visibility into the performance ... | [networkflowmonitor/README.md](networkflowmonitor/README.md) |
 | AWS Network Manager (`networkmanager`) | Amazon Web Services enables you to centrally manage your Amazon Web Services Cloud WAN core network and your Transit ... | [networkmanager/README.md](networkmanager/README.md) |
 | Amazon CloudWatch Network Monitor (`networkmonitor`) | Amazon CloudWatch Network Monitor is an Amazon Web Services active network monitoring service that identifies if a ... | [networkmonitor/README.md](networkmonitor/README.md) |
+| Amazon Route 53 (`route-53`) | Amazon Route 53 is a highly available and scalable Domain Name System (DNS) web service. | [route-53/README.md](route-53/README.md) |
 | Amazon Route 53 Domains (`route-53-domains`) | Amazon Route 53 API actions let you register domain names and perform related operations. | [route-53-domains/README.md](route-53-domains/README.md) |
