@@ -1,11 +1,11 @@
 ---
 name: aws-observability
 description: >
-  AWS (Amazon Web Services) の。cloudtrail：CreateTrail・LookupEvents、CloudTrail
-  Data：PutAuditEvents、cloudwatch-logs、CloudWatch
-  investigations/AWS AI Ops (aiops)：CreateInvestigationGroup・PutInvestigationGroupPolicy、Managed
-  Service for Prometheus (amp)：CreateWorkspace、Application
-  Insights：DescribeProblem、Application Signals：CreateServiceLevelObjective、DevOps Guru、Grafana、Observability Access Manager
+  AWS (Amazon Web Services) のオブザーバビリティ。CloudTrail (CreateTrail・LookupEvents)、
+  CloudTrail Data (PutAuditEvents)、CloudWatch Logs、CloudWatch investigations / AI Ops、
+  Managed Service for Prometheus (amp：CreateWorkspace・CreateScraper・CreateRuleGroupsNamespace)、
+  Application Insights、Application Signals、DevOps Guru (ListInsights)、Grafana、
+  Observability Access Manager (OAM：CreateSink)
 user-invocable: false
 ---
 
