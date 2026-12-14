@@ -9,9 +9,9 @@ user-invocable: false
 
 AWS (Amazon Web Services) のネットワーク系スキル。収録は下記ディレクトリ構成の 22 モデル。
 
-- 収録済み: `vpc-lattice` を除く各モデルの全 API operation（`operations-N.md`）とデータ型・エラー型（`shapes-N.md`、Smithy モデル由来）。各 operation に HTTP の要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある
-- データ型のみ: `vpc-lattice`（Amazon VPC Lattice、`shapes-1.md`、operation は未収録）
-- 未収録: 上記以外のネットワーク系モデル、`vpc-lattice` の operation、IAM アクション（`references/iam-actions/`）、手書きガイド
+- 収録済み: 各モデルの全 API operation（`operations-N.md`）とデータ型・エラー型（`shapes-N.md`、Smithy モデル由来）。各 operation に HTTP の要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある
+- 収録済み（一部）: IAM アクション（`references/iam-actions/` の `arc-region-switch.md`・`arc-zonal-shift.md`・`cloudfront-keyvaluestore.md`・`cloudfront.md`）
+- 未収録: 上記以外のネットワーク系モデル、上記以外のプレフィックスの IAM アクション、手書きガイド
 
 参照本文は英語（Smithy モデルからの生成物）。
 
@@ -45,7 +45,13 @@ skills/aws-networking/
       route53profiles/            # README.md / operations-1.md / shapes-1.md
       route53resolver/            # README.md / operations-1.md〜operations-2.md / shapes-1.md
       servicediscovery/           # README.md / operations-1.md〜operations-2.md / shapes-1.md
-      vpc-lattice/                # README.md / shapes-1.md
+      vpc-lattice/                # README.md / operations-1.md〜operations-2.md / shapes-1.md
+    iam-actions/                  # 機械生成: Service Authorization Reference
+      README.md
+      arc-region-switch.md
+      arc-zonal-shift.md
+      cloudfront-keyvaluestore.md
+      cloudfront.md
 ```
 
 `samples/` と `scripts/` は本スキルに無い。
@@ -60,6 +66,7 @@ skills/aws-networking/
 
 補足:
 
+- IAM アクション・リソース型・condition key → `references/iam-actions/README.md` からプレフィックスごとのページへ
 - operation → 各モデルの `README.md` の表から `operations-N.md#<operation 名の小文字>` へ。データ型・エラー型は `shapes-N.md` の `### <型名>` 見出しで引ける（N は各モデルの README の Path 列のとおり）
 
 ## タスク → カテゴリ マッピング
@@ -88,7 +95,8 @@ skills/aws-networking/
 | Route 53 Profiles の profile・VPC との association・resource association の operation（CreateProfile 等）とデータ型を知りたい | api (route53profiles) | [references/api/route53profiles/README.md](references/api/route53profiles/README.md) |
 | Route 53 Resolver の endpoint・rule・query logging・DNS Firewall の operation（CreateResolverEndpoint・CreateResolverRule・CreateFirewallRule 等）とデータ型を知りたい | api (route53resolver) | [references/api/route53resolver/README.md](references/api/route53resolver/README.md) |
 | AWS Cloud Map の namespace・service・instance の登録と検出の operation（CreateService・RegisterInstance・DiscoverInstances 等）とデータ型を知りたい | api (servicediscovery) | [references/api/servicediscovery/README.md](references/api/servicediscovery/README.md) |
-| Amazon VPC Lattice のデータ型を知りたい（operation は未収録） | api (vpc-lattice) | [references/api/vpc-lattice/README.md](references/api/vpc-lattice/README.md) |
+| Amazon VPC Lattice の service network・service・listener・rule・target group・resource configuration の operation（CreateServiceNetwork・CreateService・CreateListener・CreateTargetGroup 等）とデータ型を知りたい | api (vpc-lattice) | [references/api/vpc-lattice/README.md](references/api/vpc-lattice/README.md) |
+| `arc-region-switch:`・`arc-zonal-shift:`・`cloudfront:`・`cloudfront-keyvaluestore:` の IAM アクション・リソース型・condition key と operation の対応を知りたい | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -102,14 +110,15 @@ skills/aws-networking/
 出典（各ページの `source:` に pin を記載）:
 
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`arc-region-switch` 2022-07-26・`arc-zonal-shift` 2022-10-30・`cloudfront-keyvaluestore` 2022-07-26・`cloudfront` 2020-05-31・`direct-connect` 2012-10-25・`global-accelerator` 2018-08-08・`interconnect` 2022-07-26・`internetmonitor` 2021-06-03・`network-firewall` 2020-11-12・`networkflowmonitor` 2023-04-19・`networkmanager` 2019-07-05・`networkmonitor` 2023-08-01・`route-53-domains` 2014-05-15・`route-53` 2013-04-01・`route53-recovery-cluster` 2019-12-02・`route53-recovery-control-config` 2020-11-02・`route53-recovery-readiness` 2019-12-02・`route53globalresolver` 2022-09-27・`route53profiles` 2018-05-10・`route53resolver` 2018-04-01・`servicediscovery` 2017-03-14・`vpc-lattice` 2022-11-30）
-- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）、取得 2026-12-01（CC BY-SA 4.0）。`references/iam-actions/` のページは未収録
+- IAM アクション・リソース型・condition key（`references/iam-actions/`）と operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
+- IAM ポリシー例（`references/iam-actions/cloudfront.md`）: IAM User Guide `https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_policies.html`、取得 2026-12-01（MIT-0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<model>/<version>/service-2.json` から `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）に載るコマンドのみ
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
-- AWS ドキュメントの本文由来の内容（`references/api/` ページの「IAM actions」行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（ポリシー例等）は MIT-0（`docs.aws.amazon.com` のコードを収録する追加時に適用。現在の収録ページに該当するものは無い）
+- AWS ドキュメントの本文由来の内容（`references/api/` ページの「IAM actions」行と `references/iam-actions/`）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
+- AWS ドキュメントのコード（ポリシー例等）は MIT-0（`docs.aws.amazon.com` のコードを収録する追加時に適用。現在は `references/iam-actions/cloudfront.md` のポリシー例が該当し、他の 3 ページの Notes は No policy example）
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
