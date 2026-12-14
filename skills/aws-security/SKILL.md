@@ -9,8 +9,7 @@ user-invocable: false
 
 AWS (Amazon Web Services) のセキュリティ系スキル（部分版）。現時点では下記モデルの API のみ収録する。参照本文は英語（Smithy モデルからの生成物）。`samples/` と `scripts/` は本スキルに無い。
 
-- 収録済み（全 operation とデータ型・エラー型）: `acm`・`acm-pca`・`cloudhsm-v2`・`cloudhsm`（Classic）・`continuum`・`detective`・`directory-service`・`directory-service-data`・`fms`・`guardduty`・`inspector`・`inspector-scan`・`inspector2`
-- 一部（全データ型と operation の前半）: `kms`（`shapes-1.md`・`operations-1.md`。`operations-2.md` は未収録）
+- 収録済み（全 operation とデータ型・エラー型）: `acm`・`acm-pca`・`cloudhsm-v2`・`cloudhsm`（Classic）・`continuum`・`detective`・`directory-service`・`directory-service-data`・`fms`・`guardduty`・`inspector`・`inspector-scan`・`inspector2`・`kms`
 - 未収録: 他のセキュリティ系モデル、IAM アクション（`references/iam-actions/`）、手書きガイド（範囲は未定）
 
 ## ディレクトリ構成
@@ -91,6 +90,7 @@ skills/aws-security/
       kms/
         README.md
         operations-1.md
+        operations-2.md
         shapes-1.md
 ```
 
@@ -123,7 +123,7 @@ skills/aws-security/
 | SBOM の脆弱性スキャン（`ScanSbom`）の operation、データ型を知りたい | api (inspector-scan) | [references/api/inspector-scan/README.md](references/api/inspector-scan/README.md) |
 | Amazon Inspector Classic（`inspector`。AWS General Reference の full shutdown 表で End of Support Date は May 20, 2026。現行の Amazon Inspector は別モデルの `inspector2`）の assessment target・template・run（`CreateAssessmentTemplate`・`StartAssessmentRun`）、finding（`ListFindings`）、exclusion、event subscription、レポート（`GetAssessmentReport`）の operation、データ型を知りたい | api (inspector) | [references/api/inspector/README.md](references/api/inspector/README.md) |
 | Amazon Inspector（`inspector2`）の有効化（`Enable`）、member（`AssociateMember`・`GetMember`）、filter（`CreateFilter`）、findings レポート（`CreateFindingsReport`）、SBOM エクスポート（`CreateSbomExport`）、CIS スキャン設定（`CreateCisScanConfiguration`）・findings の一覧（`ListFindings`）・coverage（`ListCoverage`）・オンデマンドスキャン（`StartOnDemandScan`）・CIS セッション（`StartCisSession`）・設定の更新（`UpdateConfiguration`・`UpdateOrganizationConfiguration`）の operation、データ型を知りたい | api (inspector2) | [references/api/inspector2/README.md](references/api/inspector2/README.md) |
-| AWS Key Management Service（`kms`）の KMS key の作成・説明（`CreateKey`・`DescribeKey`）、暗号化・復号（`Encrypt`・`Decrypt`）、データキー生成（`GenerateDataKey`）、grant（`CreateGrant`）の operation（一部、`operations-1.md` のみ）、データ型・エラー型を知りたい | api (kms) | [references/api/kms/README.md](references/api/kms/README.md) |
+| AWS Key Management Service（`kms`）の KMS key の作成・説明（`CreateKey`・`DescribeKey`）、暗号化・復号（`Encrypt`・`Decrypt`）、データキー生成（`GenerateDataKey`）、grant（`CreateGrant`・`RevokeGrant`）、署名・検証（`Sign`・`Verify`）、再暗号化（`ReEncrypt`）、削除の予約（`ScheduleKeyDeletion`）の operation、データ型・エラー型を知りたい | api (kms) | [references/api/kms/README.md](references/api/kms/README.md) |
 
 ## 他スキルとの使い分け
 
