@@ -1,16 +1,17 @@
 ---
 name: aws-networking
 description: >
-  AWS (Amazon Web Services) の Route 53 Domains RegisterDomain・TransferDomain、CloudFront CreateDistribution・CreateInvalidation・UpdateVpcOrigin、Direct Connect CreateConnection・CreateLag・VirtualInterface・DirectConnectGateway、cloudfront-keyvaluestore GetKey・PutKey、arc-region-switch CreatePlan・StartPlanExecution、arc-zonal-shift autoshift StartZonalShift・StartPracticeRun の API・型。
+  AWS (Amazon Web Services) の Route 53 Domains RegisterDomain・TransferDomain、route-53 (DNS) 型、CloudFront CreateDistribution・CreateInvalidation・UpdateVpcOrigin、Direct Connect CreateConnection・CreateLag・VirtualInterface・DirectConnectGateway、cloudfront-keyvaluestore GetKey・PutKey、arc-region-switch CreatePlan・StartPlanExecution、arc-zonal-shift autoshift StartZonalShift・StartPracticeRun の API・型。
 user-invocable: false
 ---
 
 # aws-networking
 
-AWS (Amazon Web Services) のネットワーク系スキル。**現時点で収録しているのは 13 モデル（`arc-region-switch`・`arc-zonal-shift`・`cloudfront-keyvaluestore`・`cloudfront`・`direct-connect`・`global-accelerator`・`interconnect`・`internetmonitor`・`network-firewall`・`networkflowmonitor`・`networkmanager`・`networkmonitor`・`route-53-domains`）のみ**。
+AWS (Amazon Web Services) のネットワーク系スキル。**現時点で収録しているのは 14 モデル（`arc-region-switch`・`arc-zonal-shift`・`cloudfront-keyvaluestore`・`cloudfront`・`direct-connect`・`global-accelerator`・`interconnect`・`internetmonitor`・`network-firewall`・`networkflowmonitor`・`networkmanager`・`networkmonitor`・`route-53-domains`・`route-53`）のみ。うち `route-53` はデータ型のみ**。
 
-- 収録済み: 上記 13 モデルの全 API operation（`operations-N.md`）とデータ型・エラー型（`shapes-N.md`、Smithy モデル由来）。各 operation に HTTP の要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある
-- 未収録: 上記以外のネットワーク系モデル（`route-53` を含む）、IAM アクション（`references/iam-actions/`）、手書きガイド
+- 収録済み: `route-53` を除く上記 13 モデルの全 API operation（`operations-N.md`）とデータ型・エラー型（`shapes-N.md`、Smithy モデル由来）。各 operation に HTTP の要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある
+- 収録済み（データ型のみ）: `route-53`（Amazon Route 53）の `shapes-1.md`・`shapes-2.md`（part 1〜2/2）。operation は未収録
+- 未収録: 上記以外のネットワーク系モデル、`route-53` の operation、IAM アクション（`references/iam-actions/`）、手書きガイド
 
 参照本文は英語（Smithy モデルからの生成物）。
 
@@ -36,6 +37,7 @@ skills/aws-networking/
       networkmanager/             # README.md / operations-1.md〜operations-3.md / shapes-1.md〜shapes-2.md
       networkmonitor/             # README.md / operations-1.md / shapes-1.md
       route-53-domains/           # README.md / operations-1.md / shapes-1.md
+      route-53/                   # README.md / shapes-1.md〜shapes-2.md（データ型のみ）
 ```
 
 `samples/` と `scripts/` は本スキルに無い。
@@ -50,6 +52,7 @@ skills/aws-networking/
 
 補足:
 
+- `route-53` は現状データ型のみ。README の Data types 行から `shapes-1.md`・`shapes-2.md` を開き、`### <型名>` 見出しで引く
 - operation → 各モデルの `README.md` の表から `operations-N.md#<operation 名の小文字>` へ。データ型・エラー型は `shapes-N.md` の `### <型名>` 見出しで引ける（N は各モデルの README の Path 列のとおり）
 
 ## タスク → カテゴリ マッピング
@@ -69,7 +72,8 @@ skills/aws-networking/
 | Network Flow Monitor の monitor・scope・performance monitor・top contributors / workload insights の query の operation（CreateMonitor・CreateScope・CreatePerformanceMonitor・StartQueryMonitorTopContributors 等）とデータ型を知りたい | api (networkflowmonitor) | [references/api/networkflowmonitor/README.md](references/api/networkflowmonitor/README.md) |
 | AWS Network Manager の Cloud WAN core network・Transit Gateway ネットワークの operation（CreateGlobalNetwork・CreateCoreNetwork・CreateVpcAttachment・StartRouteAnalysis 等）とデータ型を知りたい | api (networkmanager) | [references/api/networkmanager/README.md](references/api/networkmanager/README.md) |
 | CloudWatch Network Monitor の monitor・probe の operation（CreateMonitor・CreateProbe・UpdateProbe 等）とデータ型を知りたい | api (networkmonitor) | [references/api/networkmonitor/README.md](references/api/networkmonitor/README.md) |
-| Route 53 のドメイン登録・移管・更新・ネームサーバー・DS (delegation signer) レコードの operation（RegisterDomain・TransferDomain・CheckDomainAvailability・UpdateDomainNameservers 等）とデータ型を知りたい（未収録の `route-53` とは別のモデル） | api (route-53-domains) | [references/api/route-53-domains/README.md](references/api/route-53-domains/README.md) |
+| Route 53 のドメイン登録・移管・更新・ネームサーバー・DS (delegation signer) レコードの operation（RegisterDomain・TransferDomain・CheckDomainAvailability・UpdateDomainNameservers 等）とデータ型を知りたい（`route-53` とは別のモデル） | api (route-53-domains) | [references/api/route-53-domains/README.md](references/api/route-53-domains/README.md) |
+| Route 53（DNS）のデータ型（構造体・enum・エラー型。part 1〜2/2、operation は未収録）を知りたい | api (route-53) | [references/api/route-53/README.md](references/api/route-53/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -82,7 +86,7 @@ skills/aws-networking/
 
 出典（各ページの `source:` に pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`arc-region-switch` 2022-07-26・`arc-zonal-shift` 2022-10-30・`cloudfront-keyvaluestore` 2022-07-26・`cloudfront` 2020-05-31・`direct-connect` 2012-10-25・`global-accelerator` 2018-08-08・`interconnect` 2022-07-26・`internetmonitor` 2021-06-03・`network-firewall` 2020-11-12・`networkflowmonitor` 2023-04-19・`networkmanager` 2019-07-05・`networkmonitor` 2023-08-01・`route-53-domains` 2014-05-15）
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`arc-region-switch` 2022-07-26・`arc-zonal-shift` 2022-10-30・`cloudfront-keyvaluestore` 2022-07-26・`cloudfront` 2020-05-31・`direct-connect` 2012-10-25・`global-accelerator` 2018-08-08・`interconnect` 2022-07-26・`internetmonitor` 2021-06-03・`network-firewall` 2020-11-12・`networkflowmonitor` 2023-04-19・`networkmanager` 2019-07-05・`networkmonitor` 2023-08-01・`route-53-domains` 2014-05-15・`route-53` 2013-04-01）
 - operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）、取得 2026-12-01（CC BY-SA 4.0）。`references/iam-actions/` のページは未収録
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<model>/<version>/service-2.json` から `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）に載るコマンドのみ
