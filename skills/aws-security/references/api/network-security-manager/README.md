@@ -1,4 +1,4 @@
-# AWS Network Security Manager Customer API API (network-security-manager)
+# AWS Network Security Manager Customer API (network-security-manager)
 
 | Name | Description | Path |
 |---|---|---|
