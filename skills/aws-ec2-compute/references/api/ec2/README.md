@@ -92,6 +92,70 @@
 | `DescribePrefixLists` | Describes available Amazon Web Services services in a prefix list format, which includes the prefix list name and ... | [operations-9.md](operations-9.md#describeprefixlists) |
 | `DescribePrincipalIdFormat` | Describes the ID format settings for the root user and all IAM roles and IAM users that have explicitly specified a ... | [operations-9.md](operations-9.md#describeprincipalidformat) |
 | `DescribePublicIpv4Pools` | Describes the specified IPv4 address pools. | [operations-9.md](operations-9.md#describepublicipv4pools) |
+| `DescribeRegions` | Describes the Regions that are enabled for your account, or all Regions. | [operations-10.md](operations-10.md#describeregions) |
+| `DescribeReplaceRootVolumeTasks` | Describes a root volume replacement task. | [operations-10.md](operations-10.md#describereplacerootvolumetasks) |
+| `DescribeReservedInstances` | Describes one or more of the Reserved Instances that you purchased. | [operations-10.md](operations-10.md#describereservedinstances) |
+| `DescribeReservedInstancesListings` | Describes your account's Reserved Instance listings in the Reserved Instance Marketplace. | [operations-10.md](operations-10.md#describereservedinstanceslistings) |
+| `DescribeReservedInstancesModifications` | Describes the modifications made to your Reserved Instances. | [operations-10.md](operations-10.md#describereservedinstancesmodifications) |
+| `DescribeReservedInstancesOfferings` | Describes Reserved Instance offerings that are available for purchase. | [operations-10.md](operations-10.md#describereservedinstancesofferings) |
+| `DescribeRouteServerEndpoints` | Describes one or more route server endpoints. | [operations-10.md](operations-10.md#describerouteserverendpoints) |
+| `DescribeRouteServerPeers` | Describes one or more route server peers. | [operations-10.md](operations-10.md#describerouteserverpeers) |
+| `DescribeRouteServers` | Describes one or more route servers. | [operations-10.md](operations-10.md#describerouteservers) |
+| `DescribeRouteTables` | Describes your route tables. | [operations-10.md](operations-10.md#describeroutetables) |
+| `DescribeScheduledInstanceAvailability` | Finds available schedules that meet the specified criteria. | [operations-10.md](operations-10.md#describescheduledinstanceavailability) |
+| `DescribeScheduledInstances` | Describes the specified Scheduled Instances or all your Scheduled Instances. | [operations-10.md](operations-10.md#describescheduledinstances) |
+| `DescribeSecondaryInterfaces` | Describes one or more of your secondary interfaces. | [operations-10.md](operations-10.md#describesecondaryinterfaces) |
+| `DescribeSecondaryNetworkAclAssociations` | Describes one or more secondary network ACL associations. | [operations-10.md](operations-10.md#describesecondarynetworkaclassociations) |
+| `DescribeSecondaryNetworkAclEntries` | Describes the entries in your secondary network ACLs. | [operations-10.md](operations-10.md#describesecondarynetworkaclentries) |
+| `DescribeSecondaryNetworkAcls` | Describes one or more secondary network ACLs. | [operations-10.md](operations-10.md#describesecondarynetworkacls) |
+| `DescribeSecondaryNetworks` | Describes one or more secondary networks. | [operations-10.md](operations-10.md#describesecondarynetworks) |
+| `DescribeSecondarySubnets` | Describes one or more of your secondary subnets. | [operations-10.md](operations-10.md#describesecondarysubnets) |
+| `DescribeSecurityGroupReferences` | Describes the VPCs on the other side of a VPC peering or Transit Gateway connection that are referencing the security ... | [operations-10.md](operations-10.md#describesecuritygroupreferences) |
+| `DescribeSecurityGroupRules` | Describes one or more of your security group rules. | [operations-10.md](operations-10.md#describesecuritygrouprules) |
+| `DescribeSecurityGroupVpcAssociations` | Describes security group VPC associations made with AssociateSecurityGroupVpc. | [operations-10.md](operations-10.md#describesecuritygroupvpcassociations) |
+| `DescribeSecurityGroups` | Describes the specified security groups or all of your security groups. | [operations-10.md](operations-10.md#describesecuritygroups) |
+| `DescribeServiceLinkVirtualInterfaces` | Describes the Outpost service link virtual interfaces. | [operations-10.md](operations-10.md#describeservicelinkvirtualinterfaces) |
+| `DescribeSnapshotAttribute` | Describes the specified attribute of the specified snapshot. | [operations-10.md](operations-10.md#describesnapshotattribute) |
+| `DescribeSnapshotTierStatus` | Describes the storage tier status of one or more Amazon EBS snapshots. | [operations-10.md](operations-10.md#describesnapshottierstatus) |
+| `DescribeSnapshots` | Describes the specified EBS snapshots available to you or all of the EBS snapshots available to you. | [operations-10.md](operations-10.md#describesnapshots) |
+| `DescribeSpotDatafeedSubscription` | Describes the data feed for Spot Instances. | [operations-10.md](operations-10.md#describespotdatafeedsubscription) |
+| `DescribeSpotFleetInstances` | Describes the running instances for the specified Spot Fleet. | [operations-10.md](operations-10.md#describespotfleetinstances) |
+| `DescribeSpotFleetRequestHistory` | Describes the events for the specified Spot Fleet request during the specified time. | [operations-10.md](operations-10.md#describespotfleetrequesthistory) |
+| `DescribeSpotFleetRequests` | Describes your Spot Fleet requests. | [operations-11.md](operations-11.md#describespotfleetrequests) |
+| `DescribeSpotInstanceRequests` | Describes the specified Spot Instance requests. | [operations-11.md](operations-11.md#describespotinstancerequests) |
+| `DescribeSpotPriceHistory` | Describes the Spot price history. | [operations-11.md](operations-11.md#describespotpricehistory) |
+| `DescribeStaleSecurityGroups` | Describes the stale security group rules for security groups referenced across a VPC peering connection, transit ... | [operations-11.md](operations-11.md#describestalesecuritygroups) |
+| `DescribeStoreImageTasks` | Describes the progress of the AMI store tasks. | [operations-11.md](operations-11.md#describestoreimagetasks) |
+| `DescribeSubnets` | Describes your subnets. | [operations-11.md](operations-11.md#describesubnets) |
+| `DescribeTags` | Describes the specified tags for your EC2 resources. | [operations-11.md](operations-11.md#describetags) |
+| `DescribeTrafficMirrorFilterRules` | Describe traffic mirror filters that determine the traffic that is mirrored. | [operations-11.md](operations-11.md#describetrafficmirrorfilterrules) |
+| `DescribeTrafficMirrorFilters` | Describes one or more Traffic Mirror filters. | [operations-11.md](operations-11.md#describetrafficmirrorfilters) |
+| `DescribeTrafficMirrorSessions` | Describes one or more Traffic Mirror sessions. | [operations-11.md](operations-11.md#describetrafficmirrorsessions) |
+| `DescribeTrafficMirrorTargets` | Information about one or more Traffic Mirror targets. | [operations-11.md](operations-11.md#describetrafficmirrortargets) |
+| `DescribeTransitGatewayAttachments` | Describes one or more attachments between resources and transit gateways. | [operations-11.md](operations-11.md#describetransitgatewayattachments) |
+| `DescribeTransitGatewayConnectPeers` | Describes one or more Connect peers. | [operations-11.md](operations-11.md#describetransitgatewayconnectpeers) |
+| `DescribeTransitGatewayConnects` | Describes one or more Connect attachments. | [operations-11.md](operations-11.md#describetransitgatewayconnects) |
+| `DescribeTransitGatewayMeteringPolicies` | Describes one or more transit gateway metering policies. | [operations-11.md](operations-11.md#describetransitgatewaymeteringpolicies) |
+| `DescribeTransitGatewayMulticastDomains` | Describes one or more transit gateway multicast domains. | [operations-11.md](operations-11.md#describetransitgatewaymulticastdomains) |
+| `DescribeTransitGatewayNetworkFunctionAttachments` | Describes one or more network function attachments. | [operations-11.md](operations-11.md#describetransitgatewaynetworkfunctionattachments) |
+| `DescribeTransitGatewayPeeringAttachments` | Describes your transit gateway peering attachments. | [operations-11.md](operations-11.md#describetransitgatewaypeeringattachments) |
+| `DescribeTransitGatewayPolicyTables` | Describes one or more transit gateway route policy tables. | [operations-11.md](operations-11.md#describetransitgatewaypolicytables) |
+| `DescribeTransitGatewayRouteTableAnnouncements` | Describes one or more transit gateway route table advertisements. | [operations-11.md](operations-11.md#describetransitgatewayroutetableannouncements) |
+| `DescribeTransitGatewayRouteTables` | Describes one or more transit gateway route tables. | [operations-11.md](operations-11.md#describetransitgatewayroutetables) |
+| `DescribeTransitGatewayVpcAttachments` | Describes one or more VPC attachments. | [operations-11.md](operations-11.md#describetransitgatewayvpcattachments) |
+| `DescribeTransitGateways` | Describes one or more transit gateways. | [operations-11.md](operations-11.md#describetransitgateways) |
+| `DescribeTrunkInterfaceAssociations` | Describes one or more network interface trunk associations. | [operations-11.md](operations-11.md#describetrunkinterfaceassociations) |
+| `DescribeVerifiedAccessEndpoints` | Describes the specified Amazon Web Services Verified Access endpoints. | [operations-11.md](operations-11.md#describeverifiedaccessendpoints) |
+| `DescribeVerifiedAccessGroups` | Describes the specified Verified Access groups. | [operations-11.md](operations-11.md#describeverifiedaccessgroups) |
+| `DescribeVerifiedAccessInstanceLoggingConfigurations` | Describes the specified Amazon Web Services Verified Access instances. | [operations-11.md](operations-11.md#describeverifiedaccessinstanceloggingconfigurations) |
+| `DescribeVerifiedAccessInstances` | Describes the specified Amazon Web Services Verified Access instances. | [operations-11.md](operations-11.md#describeverifiedaccessinstances) |
+| `DescribeVerifiedAccessTrustProviders` | Describes the specified Amazon Web Services Verified Access trust providers. | [operations-11.md](operations-11.md#describeverifiedaccesstrustproviders) |
+| `DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements` | Describes the allowed advertisements for your virtual edge network gateways. | [operations-11.md](operations-11.md#describevirtualedgenetworkgatewayallowedadvertisements) |
+| `DescribeVirtualEdgeNetworkGatewayRouteTableAssociations` | Describes one or more virtual edge network gateway route table associations. | [operations-11.md](operations-11.md#describevirtualedgenetworkgatewayroutetableassociations) |
+| `DescribeVirtualEdgeNetworkGatewayRouteTableFib` | Describes the forwarding information base (FIB) of a virtual edge network gateway route table. | [operations-11.md](operations-11.md#describevirtualedgenetworkgatewayroutetablefib) |
+| `DescribeVirtualEdgeNetworkGatewayRouteTableRib` | Describes the routing information base (RIB) of a virtual edge network gateway route table. | [operations-11.md](operations-11.md#describevirtualedgenetworkgatewayroutetablerib) |
+| `DescribeVirtualEdgeNetworkGatewayRouteTables` | Describes one or more virtual edge network gateway route tables. | [operations-11.md](operations-11.md#describevirtualedgenetworkgatewayroutetables) |
+| `DescribeVirtualEdgeNetworkGatewayRoutes` | Describes the static routes in your virtual edge network gateway route tables. | [operations-11.md](operations-11.md#describevirtualedgenetworkgatewayroutes) |
 | `ReplaceNetworkAclEntry` | Replaces an entry (rule) in a network ACL. | [operations-18.md](operations-18.md#replacenetworkaclentry) |
 | `ReplaceRoute` | Replaces an existing route within a route table in a VPC. | [operations-18.md](operations-18.md#replaceroute) |
 | `ReplaceRouteTableAssociation` | Changes the route table associated with a given subnet, internet gateway, or virtual private gateway in a VPC. | [operations-18.md](operations-18.md#replaceroutetableassociation) |
