@@ -13,3 +13,4 @@
 | Data Automation for Amazon Bedrock (`bedrock-data-automation`) | Amazon Bedrock Data Automation BuildTime | [bedrock-data-automation/README.md](bedrock-data-automation/README.md) |
 | Runtime for Amazon Bedrock Data Automation (`bedrock-data-automation-runtime`) | Amazon Bedrock Data Automation Runtime | [bedrock-data-automation-runtime/README.md](bedrock-data-automation-runtime/README.md) |
 | Amazon Bedrock Runtime (`bedrock-runtime`) | Describes the API operations for running inference using Amazon Bedrock models. | [bedrock-runtime/README.md](bedrock-runtime/README.md) |
+| Nova Act Service (`nova-act`) | The Nova Act service provides a REST API for managing AI-powered workflow automation. | [nova-act/README.md](nova-act/README.md) |
