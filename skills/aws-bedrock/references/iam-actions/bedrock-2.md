@@ -1,0 +1,355 @@
+---
+source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock.html
+---
+
+# Amazon Bedrock IAM actions, resources and condition keys (`bedrock`) (part 2/2)
+
+## Signature / Usage
+
+Use `bedrock:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `bedrock` from the Service Authorization Reference. This prefix is split into 2 pages; each page continues the tables of the previous one.
+
+## Options / Props
+
+### Resource types (continued)
+
+| Resource type | ARN | Condition keys |
+|---|---|---|
+| `project` | `arn:${Partition}:bedrock:${Region}:${Account}:project/${ResourceId}` | `aws:ResourceTag/${TagKey}` |
+| `prompt` | `arn:${Partition}:bedrock:${Region}:${Account}:prompt/${PromptId}` | `aws:ResourceTag/${TagKey}` |
+| `prompt-router` | `arn:${Partition}:bedrock:${Region}:${Account}:prompt-router/${ResourceId}` | `aws:ResourceTag/${TagKey}` |
+| `prompt-version` | `arn:${Partition}:bedrock:${Region}:${Account}:prompt/${PromptId}:${PromptVersion}` | `aws:ResourceTag/${TagKey}` |
+| `provisioned-model` | `arn:${Partition}:bedrock:${Region}:${Account}:provisioned-model/${ResourceId}` | `aws:ResourceTag/${TagKey}` |
+| `retrieval-instruction` | `arn:${Partition}:bedrock:${Region}:${Account}:retrieval-instruction/${RetrievalInstructionId}` | `aws:ResourceTag/${TagKey}` |
+| `session` | `arn:${Partition}:bedrock:${Region}:${Account}:session/${SessionId}` | `aws:ResourceTag/${TagKey}` |
+| `system-tool` | `arn:${Partition}:bedrock::${Account}:system-tool/${ResourceId}` | not listed |
+| `trusted-access-program` | `arn:${Partition}:bedrock::aws:trusted-access-program/${ProgramId}` | not listed |
+
+### Condition keys
+
+| Condition key | Description | Type |
+|---|---|---|
+| `aws:RequestTag/${TagKey}` | Filters access by creating requests based on the allowed set of values for each of the mandatory tags | String |
+| `aws:ResourceTag/${TagKey}` | Filters access by having actions based on the tag value associated with the resource | String |
+| `aws:TagKeys` | Filters access by creating requests based on the presence of mandatory tags in the request | ArrayOfString |
+| `bedrock:BearerTokenType` | Filters access by the Short-term or Long-term bearer tokens | String |
+| `bedrock:DataRetentionMode` | Filters access by the specified Data Retention Mode | String |
+| `bedrock:GuardrailIdentifier` | Filters access by the GuardrailIdentifier containing the GuardrailArn or the GuardrailArn:NumericVersion | ARN |
+| `bedrock:InferenceProfileArn` | Filters access by the specified inference profile | ARN |
+| `bedrock:InlineAgentName` | Filters access by the Inline Agent Names, this will be used in InvokeInlineAgent API names | String |
+| `bedrock:ModelArn` | Filters access by the model associated with a request authorized against a project | ARN |
+| `bedrock:ProjectArn` | Filters access by the project associated with a request | ARN |
+| `bedrock:PromptRouterArn` | Filters access by the specified prompt router | ARN |
+| `bedrock:Provider` | Filters access by the provider of a trusted access program | String |
+| `bedrock:ServiceTier` | Filters access by the specified ServiceTier | String |
+| `bedrock:ThirdPartyKnowledgeBaseCredentialsSecretArn` | Filters access by the secretArn containing the credentials of the third party platform | ARN |
+| `bedrock:TrustedAccessProgramOptIn` | Filters access by the requested trusted access program opt-in preference | String |
+
+### API operations and the actions they authorize
+
+| Operation | SDK client | IAM actions |
+|---|---|---|
+| `ArchiveProject` | `bedrock` | `bedrock:ArchiveProject` |
+| `BatchDeleteAdvancedPromptOptimizationJob` | `bedrock` | `bedrock:BatchDeleteAdvancedPromptOptimizationJob` |
+| `BatchDeleteEvaluationJob` | `bedrock` | `bedrock:BatchDeleteEvaluationJob` |
+| `CancelAutomatedReasoningPolicyBuildWorkflow` | `bedrock` | `bedrock:CancelAutomatedReasoningPolicyBuildWorkflow` |
+| `CreateAdvancedPromptOptimizationJob` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:CreateAdvancedPromptOptimizationJob`, `bedrock:TagResource` |
+| `CreateAutomatedReasoningPolicy` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:CreateAutomatedReasoningPolicy`, `bedrock:TagResource` |
+| `CreateAutomatedReasoningPolicyTestCase` | `bedrock` | `bedrock:CreateAutomatedReasoningPolicyTestCase` |
+| `CreateAutomatedReasoningPolicyVersion` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:CreateAutomatedReasoningPolicyVersion`, `bedrock:TagResource` |
+| `CreateCustomModel` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:CreateCustomModel`, `bedrock:TagResource`, `iam:PassRole` |
+| `CreateCustomModelDeployment` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:CreateCustomModelDeployment`, `bedrock:TagResource` |
+| `CreateEvaluationJob` | `bedrock` | `bedrock:CreateEvaluationJob`, `bedrock:TagResource`, `iam:PassRole` |
+| `CreateFoundationModelAgreement` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:CreateFoundationModelAgreement` |
+| `CreateGuardrail` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:CreateGuardrail`, `bedrock:TagResource` |
+| `CreateGuardrailVersion` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:CreateGuardrailVersion` |
+| `CreateInferenceProfile` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:CreateInferenceProfile`, `bedrock:TagResource` |
+| `CreateMarketplaceModelEndpoint` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:CreateMarketplaceModelEndpoint`, `iam:PassRole` |
+| `CreateModelCopyJob` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:CreateModelCopyJob`, `bedrock:TagResource` |
+| `CreateModelCustomizationJob` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:CreateModelCustomizationJob`, `bedrock:TagResource`, `iam:PassRole` |
+| `CreateModelImportJob` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:CreateModelImportJob`, `bedrock:TagResource`, `iam:PassRole` |
+| `CreateModelInvocationJob` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:CreateModelInvocationJob`, `bedrock:TagResource`, `iam:PassRole` |
+| `CreateProject` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:CreateProject`, `bedrock:TagResource` |
+| `CreatePromptRouter` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:CreatePromptRouter`, `bedrock:TagResource` |
+| `CreateProvisionedModelThroughput` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:CreateProvisionedModelThroughput`, `bedrock:TagResource` |
+| `DeleteAccountDataRetentionStorage` | `bedrock` | `bedrock:DeleteAccountDataRetentionStorage` |
+| `DeleteAutomatedReasoningPolicy` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:DeleteAutomatedReasoningPolicy` |
+| `DeleteAutomatedReasoningPolicyBuildWorkflow` | `bedrock` | `bedrock:DeleteAutomatedReasoningPolicyBuildWorkflow` |
+| `DeleteAutomatedReasoningPolicyTestCase` | `bedrock` | `bedrock:DeleteAutomatedReasoningPolicyTestCase` |
+| `DeleteCustomModel` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:DeleteCustomModel` |
+| `DeleteCustomModelDeployment` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:DeleteCustomModelDeployment` |
+| `DeleteEnforcedGuardrailConfiguration` | `bedrock` | `bedrock:DeleteEnforcedGuardrailConfiguration` |
+| `DeleteFoundationModelAgreement` | `bedrock` | `bedrock:DeleteFoundationModelAgreement` |
+| `DeleteGuardrail` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:DeleteGuardrail` |
+| `DeleteImportedModel` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:DeleteImportedModel` |
+| `DeleteInferenceProfile` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:DeleteInferenceProfile` |
+| `DeleteMarketplaceModelEndpoint` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:DeleteMarketplaceModelEndpoint` |
+| `DeleteModelInvocationLoggingConfiguration` | `bedrock` | `bedrock:DeleteModelInvocationLoggingConfiguration` |
+| `DeleteOrganizationDataRetentionStorage` | `bedrock` | `bedrock:DeleteOrganizationDataRetentionStorage` |
+| `DeleteProjectDataRetentionStorage` | `bedrock` | `bedrock:DeleteProjectDataRetentionStorage` |
+| `DeletePromptRouter` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:DeletePromptRouter` |
+| `DeleteProvisionedModelThroughput` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:DeleteProvisionedModelThroughput` |
+| `DeleteResourcePolicy` | `bedrock` | `bedrock:DeleteResourcePolicy`, `bedrock:PutResourcePolicy` |
+| `DeregisterMarketplaceModelEndpoint` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:DeregisterMarketplaceModelEndpoint` |
+| `ExportAutomatedReasoningPolicyVersion` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:ExportAutomatedReasoningPolicyVersion` |
+| `GetAccountDataRetention` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:GetAccountDataRetention` |
+| `GetAccountDataRetentionStorage` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:GetAccountDataRetentionStorage` |
+| `GetAdvancedPromptOptimizationJob` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:GetAdvancedPromptOptimizationJob` |
+| `GetAutomatedReasoningPolicy` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:GetAutomatedReasoningPolicy` |
+| `GetAutomatedReasoningPolicyAnnotations` | `bedrock` | `bedrock:GetAutomatedReasoningPolicyAnnotations` |
+| `GetAutomatedReasoningPolicyBuildWorkflow` | `bedrock` | `bedrock:GetAutomatedReasoningPolicyBuildWorkflow` |
+| `GetAutomatedReasoningPolicyBuildWorkflowResultAssets` | `bedrock` | `bedrock:GetAutomatedReasoningPolicyBuildWorkflowResultAssets` |
+| `GetAutomatedReasoningPolicyNextScenario` | `bedrock` | `bedrock:GetAutomatedReasoningPolicyNextScenario` |
+| `GetAutomatedReasoningPolicyTestCase` | `bedrock` | `bedrock:GetAutomatedReasoningPolicyTestCase` |
+| `GetAutomatedReasoningPolicyTestResult` | `bedrock` | `bedrock:GetAutomatedReasoningPolicyTestResult` |
+| `GetCustomModel` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:GetCustomModel` |
+| `GetCustomModelDeployment` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:GetCustomModelDeployment` |
+| `GetEvaluationJob` | `bedrock` | `bedrock:GetEvaluationJob` |
+| `GetFoundationModel` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:GetFoundationModel` |
+| `GetFoundationModelAvailability` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:GetFoundationModelAvailability` |
+| `GetGuardrail` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:GetGuardrail` |
+| `GetImportedModel` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:GetImportedModel` |
+| `GetInferenceProfile` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:GetInferenceProfile` |
+| `GetMarketplaceModelEndpoint` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:GetMarketplaceModelEndpoint` |
+| `GetModelCopyJob` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:GetModelCopyJob` |
+| `GetModelCustomizationJob` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:GetModelCustomizationJob` |
+| `GetModelImportJob` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:GetModelImportJob` |
+| `GetModelInvocationJob` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:GetModelInvocationJob` |
+| `GetModelInvocationLoggingConfiguration` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:GetModelInvocationLoggingConfiguration` |
+| `GetOrganizationDataRetentionStorage` | `bedrock` | `bedrock:GetOrganizationDataRetentionStorage` |
+| `GetProject` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:GetProject` |
+| `GetProjectDataRetentionStorage` | `bedrock` | `bedrock:GetProjectDataRetentionStorage` |
+| `GetPromptRouter` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:GetPromptRouter` |
+| `GetProvisionedModelThroughput` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:GetProvisionedModelThroughput` |
+| `GetResourcePolicy` | `bedrock` | `bedrock:GetResourcePolicy` |
+| `GetTrustedAccessProgram` | `bedrock` | `bedrock:GetTrustedAccessProgram` |
+| `GetTrustedAccessProgramAccountEnrollment` | `bedrock` | `bedrock:GetTrustedAccessProgramAccountEnrollment` |
+| `GetTrustedAccessProgramOrganizationEnrollment` | `bedrock` | `bedrock:GetTrustedAccessProgramOrganizationEnrollment` |
+| `GetTrustedAccessProgramProjectEnrollment` | `bedrock` | `bedrock:GetTrustedAccessProgramProjectEnrollment` |
+| `GetUseCaseForModelAccess` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:GetUseCaseForModelAccess` |
+| `ListAdvancedPromptOptimizationJobs` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:ListAdvancedPromptOptimizationJobs` |
+| `ListAutomatedReasoningPolicies` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:ListAutomatedReasoningPolicies` |
+| `ListAutomatedReasoningPolicyBuildWorkflows` | `bedrock` | `bedrock:ListAutomatedReasoningPolicyBuildWorkflows` |
+| `ListAutomatedReasoningPolicyTestCases` | `bedrock` | `bedrock:ListAutomatedReasoningPolicyTestCases` |
+| `ListAutomatedReasoningPolicyTestResults` | `bedrock` | `bedrock:ListAutomatedReasoningPolicyTestResults` |
+| `ListCustomModelDeployments` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:ListCustomModelDeployments` |
+| `ListCustomModels` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:ListCustomModels` |
+| `ListEnforcedGuardrailsConfiguration` | `bedrock` | `bedrock:ListEnforcedGuardrailsConfiguration` |
+| `ListEvaluationJobs` | `bedrock` | `bedrock:ListEvaluationJobs` |
+| `ListFoundationModelAgreementOffers` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:ListFoundationModelAgreementOffers` |
+| `ListFoundationModels` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:ListFoundationModels` |
+| `ListGuardrails` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:ListGuardrails` |
+| `ListImportedModels` | `bedrock` | `bedrock:ListImportedModels` |
+| `ListInferenceProfiles` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:ListInferenceProfiles` |
+| `ListMarketplaceModelEndpoints` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:ListMarketplaceModelEndpoints` |
+| `ListModelCopyJobs` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:ListModelCopyJobs` |
+| `ListModelCustomizationJobs` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:ListModelCustomizationJobs` |
+| `ListModelImportJobs` | `bedrock` | `bedrock:ListModelImportJobs` |
+| `ListModelInvocationJobs` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:ListModelInvocationJobs` |
+| `ListProjects` | `bedrock` | `bedrock:ListProjects` |
+| `ListPromptRouters` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:ListPromptRouters` |
+| `ListProvisionedModelThroughputs` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:ListProvisionedModelThroughputs` |
+| `ListTagsForResource` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:ListTagsForResource` |
+| `ListTrustedAccessPrograms` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:ListTrustedAccessPrograms` |
+| `PutAccountDataRetention` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:PutAccountDataRetention` |
+| `PutAccountDataRetentionStorage` | `bedrock` | `bedrock:PutAccountDataRetentionStorage` |
+| `PutEnforcedGuardrailConfiguration` | `bedrock` | `bedrock:PutEnforcedGuardrailConfiguration` |
+| `PutModelInvocationLoggingConfiguration` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:PutModelInvocationLoggingConfiguration`, `iam:PassRole` |
+| `PutOrganizationDataRetentionStorage` | `bedrock` | `bedrock:PutOrganizationDataRetentionStorage` |
+| `PutProjectDataRetentionStorage` | `bedrock` | `bedrock:PutProjectDataRetentionStorage` |
+| `PutResourcePolicy` | `bedrock` | `bedrock:PutResourcePolicy` |
+| `PutTrustedAccessProgramAccountEnrollment` | `bedrock` | `bedrock:PutTrustedAccessProgramAccountEnrollment` |
+| `PutTrustedAccessProgramOrganizationEnrollment` | `bedrock` | `bedrock:PutTrustedAccessProgramOrganizationEnrollment` |
+| `PutTrustedAccessProgramProjectEnrollment` | `bedrock` | `bedrock:PutTrustedAccessProgramProjectEnrollment` |
+| `PutUseCaseForModelAccess` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:PutUseCaseForModelAccess` |
+| `RegisterMarketplaceModelEndpoint` | `bedrock` | `bedrock:RegisterMarketplaceModelEndpoint` |
+| `StartAutomatedReasoningPolicyBuildWorkflow` | `bedrock` | `bedrock:StartAutomatedReasoningPolicyBuildWorkflow` |
+| `StartAutomatedReasoningPolicyTestWorkflow` | `bedrock` | `bedrock:InvokeAutomatedReasoningPolicy`, `bedrock:StartAutomatedReasoningPolicyTestWorkflow` |
+| `StartTrustedAccessProgramAccountApplication` | `bedrock` | `bedrock:StartTrustedAccessProgramAccountApplication` |
+| `StartTrustedAccessProgramOrganizationApplication` | `bedrock` | `bedrock:StartTrustedAccessProgramOrganizationApplication` |
+| `StartTrustedAccessProgramProjectApplication` | `bedrock` | `bedrock:StartTrustedAccessProgramProjectApplication` |
+| `StopAdvancedPromptOptimizationJob` | `bedrock` | `bedrock:StopAdvancedPromptOptimizationJob` |
+| `StopEvaluationJob` | `bedrock` | `bedrock:StopEvaluationJob` |
+| `StopModelCustomizationJob` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:StopModelCustomizationJob` |
+| `StopModelInvocationJob` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:StopModelInvocationJob` |
+| `TagResource` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:TagResource` |
+| `UntagResource` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:UntagResource` |
+| `UpdateAutomatedReasoningPolicy` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:UpdateAutomatedReasoningPolicy` |
+| `UpdateAutomatedReasoningPolicyAnnotations` | `bedrock` | `bedrock:UpdateAutomatedReasoningPolicyAnnotations` |
+| `UpdateAutomatedReasoningPolicyTestCase` | `bedrock` | `bedrock:UpdateAutomatedReasoningPolicyTestCase` |
+| `UpdateCustomModelDeployment` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:UpdateCustomModelDeployment` |
+| `UpdateGuardrail` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:UpdateGuardrail` |
+| `UpdateMarketplaceModelEndpoint` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:UpdateMarketplaceModelEndpoint`, `iam:PassRole` |
+| `UpdateProvisionedModelThroughput` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:UpdateProvisionedModelThroughput` |
+| `AssociateAgentCollaborator` | `bedrock-agent` | `bedrock:AssociateAgentCollaborator` |
+| `AssociateAgentKnowledgeBase` | `bedrock-agent` | `bedrock:AssociateAgentKnowledgeBase` |
+| `CreateAgent` | `bedrock-agent` | `bedrock:CreateAgent`, `bedrock:TagResource`, `iam:PassRole` |
+| `CreateAgentActionGroup` | `bedrock-agent` | `bedrock:CreateAgentActionGroup` |
+| `CreateAgentAlias` | `bedrock-agent` | `bedrock:CreateAgentAlias`, `bedrock:TagResource` |
+| `CreateDataSource` | `bedrock-agent` | `bedrock:CreateDataSource` |
+| `CreateFlow` | `bedrock-agent` | `bedrock:CreateFlow`, `bedrock:TagResource`, `iam:PassRole` |
+| `CreateFlowAlias` | `bedrock-agent` | `bedrock:CreateFlowAlias`, `bedrock:TagResource` |
+| `CreateFlowVersion` | `bedrock-agent` | `bedrock:CreateFlowVersion` |
+| `CreateKnowledgeBase` | `bedrock-agent` | `bedrock:AssociateThirdPartyKnowledgeBase`, `bedrock:CreateKnowledgeBase`, `bedrock:TagResource`, `iam:PassRole` |
+| `CreatePrompt` | `bedrock-agent` | `bedrock:CreatePrompt`, `bedrock:TagResource` |
+| `CreatePromptVersion` | `bedrock-agent` | `bedrock:CreatePromptVersion`, `bedrock:TagResource` |
+| `CreateRetrievalInstruction` | `bedrock-agent` | `bedrock:CreateRetrievalInstruction`, `bedrock:TagResource` |
+| `CreateRetrievalInstructionVersion` | `bedrock-agent` | `bedrock:CreateRetrievalInstructionVersion` |
+| `DeleteAgent` | `bedrock-agent` | `bedrock:DeleteAgent` |
+| `DeleteAgentActionGroup` | `bedrock-agent` | `bedrock:DeleteAgentActionGroup` |
+| `DeleteAgentAlias` | `bedrock-agent` | `bedrock:DeleteAgentAlias` |
+| `DeleteAgentVersion` | `bedrock-agent` | `bedrock:DeleteAgentVersion` |
+| `DeleteDataSource` | `bedrock-agent` | `bedrock:DeleteDataSource` |
+| `DeleteFlow` | `bedrock-agent` | `bedrock:DeleteFlow` |
+| `DeleteFlowAlias` | `bedrock-agent` | `bedrock:DeleteFlowAlias` |
+| `DeleteFlowVersion` | `bedrock-agent` | `bedrock:DeleteFlowVersion` |
+| `DeleteKnowledgeBase` | `bedrock-agent` | `bedrock:DeleteKnowledgeBase` |
+| `DeleteKnowledgeBaseDocuments` | `bedrock-agent` | `bedrock:AssociateThirdPartyKnowledgeBase`, `bedrock:DeleteKnowledgeBaseDocuments`, `bedrock:StartIngestionJob` |
+| `DeletePrompt` | `bedrock-agent` | `bedrock:DeletePrompt` |
+| `DeleteResourcePolicy` | `bedrock-agent` | not listed |
+| `DeleteRetrievalInstruction` | `bedrock-agent` | `bedrock:DeleteRetrievalInstruction` |
+| `DisassociateAgentCollaborator` | `bedrock-agent` | `bedrock:DisassociateAgentCollaborator` |
+| `DisassociateAgentKnowledgeBase` | `bedrock-agent` | `bedrock:DisassociateAgentKnowledgeBase` |
+| `GetAgent` | `bedrock-agent` | `bedrock:GetAgent` |
+| `GetAgentActionGroup` | `bedrock-agent` | `bedrock:GetAgentActionGroup` |
+| `GetAgentAlias` | `bedrock-agent` | `bedrock:GetAgentAlias` |
+| `GetAgentCollaborator` | `bedrock-agent` | `bedrock:GetAgentCollaborator` |
+| `GetAgentKnowledgeBase` | `bedrock-agent` | `bedrock:GetAgentKnowledgeBase` |
+| `GetAgentVersion` | `bedrock-agent` | `bedrock:GetAgentVersion` |
+| `GetDataSource` | `bedrock-agent` | `bedrock:GetDataSource` |
+| `GetFlow` | `bedrock-agent` | `bedrock:GetFlow` |
+| `GetFlowAlias` | `bedrock-agent` | `bedrock:GetFlowAlias` |
+| `GetFlowVersion` | `bedrock-agent` | `bedrock:GetFlowVersion` |
+| `GetIngestionJob` | `bedrock-agent` | `bedrock:GetIngestionJob` |
+| `GetKnowledgeBase` | `bedrock-agent` | `bedrock:GetKnowledgeBase` |
+| `GetKnowledgeBaseDocuments` | `bedrock-agent` | `bedrock:GetKnowledgeBaseDocuments` |
+| `GetPrompt` | `bedrock-agent` | `bedrock:GetPrompt` |
+| `GetResourcePolicy` | `bedrock-agent` | not listed |
+| `GetRetrievalInstruction` | `bedrock-agent` | `bedrock:GetRetrievalInstruction` |
+| `IngestKnowledgeBaseDocuments` | `bedrock-agent` | `bedrock:AssociateThirdPartyKnowledgeBase`, `bedrock:IngestKnowledgeBaseDocuments`, `bedrock:StartIngestionJob` |
+| `ListAgentActionGroups` | `bedrock-agent` | `bedrock:ListAgentActionGroups` |
+| `ListAgentAliases` | `bedrock-agent` | `bedrock:ListAgentAliases` |
+| `ListAgentCollaborators` | `bedrock-agent` | `bedrock:ListAgentCollaborators` |
+| `ListAgentKnowledgeBases` | `bedrock-agent` | `bedrock:ListAgentKnowledgeBases` |
+| `ListAgentVersions` | `bedrock-agent` | `bedrock:ListAgentVersions` |
+| `ListAgents` | `bedrock-agent` | `bedrock:ListAgents` |
+| `ListDataSources` | `bedrock-agent` | `bedrock:ListDataSources` |
+| `ListFlowAliases` | `bedrock-agent` | `bedrock:ListFlowAliases` |
+| `ListFlowVersions` | `bedrock-agent` | `bedrock:ListFlowVersions` |
+| `ListFlows` | `bedrock-agent` | `bedrock:ListFlows` |
+| `ListIngestionJobs` | `bedrock-agent` | `bedrock:ListIngestionJobs` |
+| `ListKnowledgeBaseDocuments` | `bedrock-agent` | `bedrock:ListKnowledgeBaseDocuments` |
+| `ListKnowledgeBases` | `bedrock-agent` | `bedrock:ListKnowledgeBases` |
+| `ListPrompts` | `bedrock-agent` | `bedrock:ListPrompts` |
+| `ListRetrievalInstructionVersions` | `bedrock-agent` | `bedrock:ListRetrievalInstructionVersions` |
+| `ListRetrievalInstructions` | `bedrock-agent` | `bedrock:ListRetrievalInstructions` |
+| `ListTagsForResource` | `bedrock-agent` | `bedrock:CallWithBearerToken`, `bedrock:ListTagsForResource` |
+| `PrepareAgent` | `bedrock-agent` | `bedrock:PrepareAgent` |
+| `PrepareFlow` | `bedrock-agent` | `bedrock:PrepareFlow` |
+| `PutResourcePolicy` | `bedrock-agent` | not listed |
+| `StartIngestionJob` | `bedrock-agent` | `bedrock:AssociateThirdPartyKnowledgeBase`, `bedrock:StartIngestionJob` |
+| `StopIngestionJob` | `bedrock-agent` | `bedrock:StopIngestionJob` |
+| `TagResource` | `bedrock-agent` | `bedrock:CallWithBearerToken`, `bedrock:TagResource` |
+| `UntagResource` | `bedrock-agent` | `bedrock:CallWithBearerToken`, `bedrock:UntagResource` |
+| `UpdateAgent` | `bedrock-agent` | `bedrock:UpdateAgent`, `iam:PassRole` |
+| `UpdateAgentActionGroup` | `bedrock-agent` | `bedrock:UpdateAgentActionGroup` |
+| `UpdateAgentAlias` | `bedrock-agent` | `bedrock:UpdateAgentAlias` |
+| `UpdateAgentCollaborator` | `bedrock-agent` | `bedrock:UpdateAgentCollaborator` |
+| `UpdateAgentKnowledgeBase` | `bedrock-agent` | `bedrock:UpdateAgentKnowledgeBase` |
+| `UpdateDataSource` | `bedrock-agent` | `bedrock:UpdateDataSource` |
+| `UpdateFlow` | `bedrock-agent` | `bedrock:UpdateFlow`, `iam:PassRole` |
+| `UpdateFlowAlias` | `bedrock-agent` | `bedrock:UpdateFlowAlias` |
+| `UpdateKnowledgeBase` | `bedrock-agent` | `bedrock:AssociateThirdPartyKnowledgeBase`, `bedrock:UpdateKnowledgeBase`, `iam:PassRole` |
+| `UpdatePrompt` | `bedrock-agent` | `bedrock:UpdatePrompt` |
+| `UpdateRetrievalInstruction` | `bedrock-agent` | `bedrock:UpdateRetrievalInstruction` |
+| `ValidateFlowDefinition` | `bedrock-agent` | `bedrock:ValidateFlowDefinition` |
+| `AgenticRetrieveStream` | `bedrock-agent-runtime` | `bedrock:AgenticRetrieveStream`, `bedrock:Retrieve` |
+| `CheckIngestedDocumentAcl` | `bedrock-agent-runtime` | `bedrock:CheckIngestedDocumentAcl` |
+| `CreateInvocation` | `bedrock-agent-runtime` | `bedrock:CreateInvocation` |
+| `CreateSession` | `bedrock-agent-runtime` | `bedrock:CreateSession`, `bedrock:TagResource` |
+| `DeleteAgentMemory` | `bedrock-agent-runtime` | `bedrock:DeleteAgentMemory` |
+| `DeleteSession` | `bedrock-agent-runtime` | `bedrock:DeleteSession` |
+| `EndSession` | `bedrock-agent-runtime` | `bedrock:EndSession` |
+| `GenerateQuery` | `bedrock-agent-runtime` | `bedrock:GenerateQuery`, `bedrock:GetKnowledgeBase` |
+| `GetAgentMemory` | `bedrock-agent-runtime` | `bedrock:GetAgentMemory` |
+| `GetDocumentContent` | `bedrock-agent-runtime` | `bedrock:GetDocumentContent`, `bedrock:Retrieve` |
+| `GetExecutionFlowSnapshot` | `bedrock-agent-runtime` | `bedrock:GetExecutionFlowSnapshot` |
+| `GetFlowExecution` | `bedrock-agent-runtime` | `bedrock:GetFlowExecution` |
+| `GetIngestedDocumentAcl` | `bedrock-agent-runtime` | `bedrock:GetIngestedDocumentAcl` |
+| `GetInvocationStep` | `bedrock-agent-runtime` | `bedrock:GetInvocationStep` |
+| `GetSession` | `bedrock-agent-runtime` | `bedrock:GetSession` |
+| `InvokeAgent` | `bedrock-agent-runtime` | `bedrock:InvokeAgent` |
+| `InvokeFlow` | `bedrock-agent-runtime` | `bedrock:InvokeFlow` |
+| `InvokeInlineAgent` | `bedrock-agent-runtime` | `bedrock:InvokeInlineAgent` |
+| `ListFlowExecutionEvents` | `bedrock-agent-runtime` | `bedrock:ListFlowExecutionEvents` |
+| `ListFlowExecutions` | `bedrock-agent-runtime` | `bedrock:ListFlowExecutions` |
+| `ListInvocationSteps` | `bedrock-agent-runtime` | `bedrock:ListInvocations`, `bedrock:ListInvocationSteps` |
+| `ListInvocations` | `bedrock-agent-runtime` | `bedrock:ListInvocations` |
+| `ListSessions` | `bedrock-agent-runtime` | `bedrock:ListSessions` |
+| `ListTagsForResource` | `bedrock-agent-runtime` | `bedrock:CallWithBearerToken`, `bedrock:ListTagsForResource` |
+| `OptimizePrompt` | `bedrock-agent-runtime` | `bedrock:OptimizePrompt` |
+| `PutInvocationStep` | `bedrock-agent-runtime` | `bedrock:PutInvocationStep` |
+| `Rerank` | `bedrock-agent-runtime` | `bedrock:Rerank` |
+| `Retrieve` | `bedrock-agent-runtime` | `bedrock:Retrieve` |
+| `RetrieveAndGenerate` | `bedrock-agent-runtime` | `bedrock:RetrieveAndGenerate` |
+| `RetrieveAndGenerateStream` | `bedrock-agent-runtime` | `bedrock:RetrieveAndGenerate` |
+| `StartFlowExecution` | `bedrock-agent-runtime` | `bedrock:StartFlowExecution` |
+| `StopFlowExecution` | `bedrock-agent-runtime` | `bedrock:StopFlowExecution` |
+| `TagResource` | `bedrock-agent-runtime` | `bedrock:CallWithBearerToken`, `bedrock:TagResource` |
+| `UntagResource` | `bedrock-agent-runtime` | `bedrock:CallWithBearerToken`, `bedrock:UntagResource` |
+| `UpdateSession` | `bedrock-agent-runtime` | `bedrock:UpdateSession` |
+| `CopyBlueprintStage` | `bedrock-data-automation` | `bedrock:CopyBlueprintStage` |
+| `CreateBlueprint` | `bedrock-data-automation` | `bedrock:CreateBlueprint`, `bedrock:TagResource` |
+| `CreateBlueprintVersion` | `bedrock-data-automation` | `bedrock:CreateBlueprintVersion` |
+| `CreateDataAutomationLibrary` | `bedrock-data-automation` | `bedrock:CreateDataAutomationLibrary`, `bedrock:TagResource` |
+| `CreateDataAutomationProject` | `bedrock-data-automation` | `bedrock:CreateDataAutomationProject`, `bedrock:TagResource` |
+| `DeleteBlueprint` | `bedrock-data-automation` | `bedrock:DeleteBlueprint` |
+| `DeleteDataAutomationLibrary` | `bedrock-data-automation` | `bedrock:DeleteDataAutomationLibrary` |
+| `DeleteDataAutomationProject` | `bedrock-data-automation` | `bedrock:DeleteDataAutomationProject` |
+| `GetBlueprint` | `bedrock-data-automation` | `bedrock:GetBlueprint` |
+| `GetBlueprintOptimizationStatus` | `bedrock-data-automation` | `bedrock:GetBlueprintOptimizationStatus` |
+| `GetDataAutomationLibrary` | `bedrock-data-automation` | `bedrock:GetDataAutomationLibrary` |
+| `GetDataAutomationLibraryEntity` | `bedrock-data-automation` | `bedrock:GetDataAutomationLibraryEntity` |
+| `GetDataAutomationLibraryIngestionJob` | `bedrock-data-automation` | `bedrock:GetDataAutomationLibraryIngestionJob` |
+| `GetDataAutomationProject` | `bedrock-data-automation` | `bedrock:GetDataAutomationProject` |
+| `InvokeBlueprintOptimizationAsync` | `bedrock-data-automation` | `bedrock:InvokeBlueprintOptimizationAsync`, `bedrock:TagResource` |
+| `InvokeDataAutomationLibraryIngestionJob` | `bedrock-data-automation` | `bedrock:InvokeDataAutomationLibraryIngestionJob`, `bedrock:TagResource` |
+| `ListBlueprints` | `bedrock-data-automation` | `bedrock:ListBlueprints` |
+| `ListDataAutomationLibraries` | `bedrock-data-automation` | `bedrock:ListDataAutomationLibraries` |
+| `ListDataAutomationLibraryEntities` | `bedrock-data-automation` | `bedrock:ListDataAutomationLibraryEntities` |
+| `ListDataAutomationLibraryIngestionJobs` | `bedrock-data-automation` | `bedrock:ListDataAutomationLibraryIngestionJobs` |
+| `ListDataAutomationProjects` | `bedrock-data-automation` | `bedrock:ListDataAutomationProjects` |
+| `ListTagsForResource` | `bedrock-data-automation` | `bedrock:CallWithBearerToken`, `bedrock:ListTagsForResource` |
+| `TagResource` | `bedrock-data-automation` | `bedrock:CallWithBearerToken`, `bedrock:TagResource` |
+| `UntagResource` | `bedrock-data-automation` | `bedrock:CallWithBearerToken`, `bedrock:UntagResource` |
+| `UpdateBlueprint` | `bedrock-data-automation` | `bedrock:UpdateBlueprint` |
+| `UpdateDataAutomationLibrary` | `bedrock-data-automation` | `bedrock:UpdateDataAutomationLibrary` |
+| `UpdateDataAutomationProject` | `bedrock-data-automation` | `bedrock:UpdateDataAutomationProject` |
+| `GetDataAutomationStatus` | `bedrock-data-automation-runtime` | `bedrock:GetDataAutomationStatus` |
+| `InvokeDataAutomation` | `bedrock-data-automation-runtime` | `bedrock:InvokeDataAutomation` |
+| `InvokeDataAutomationAsync` | `bedrock-data-automation-runtime` | `bedrock:InvokeDataAutomationAsync`, `bedrock:TagResource` |
+| `ListTagsForResource` | `bedrock-data-automation-runtime` | `bedrock:CallWithBearerToken`, `bedrock:ListTagsForResource` |
+| `TagResource` | `bedrock-data-automation-runtime` | `bedrock:CallWithBearerToken`, `bedrock:TagResource` |
+| `UntagResource` | `bedrock-data-automation-runtime` | `bedrock:CallWithBearerToken`, `bedrock:UntagResource` |
+| `ApplyGuardrail` | `bedrock-runtime` | `bedrock:ApplyGuardrail`, `bedrock:CallWithBearerToken`, `bedrock:InvokeAutomatedReasoningPolicy` |
+| `Converse` | `bedrock-runtime` | `bedrock:ApplyGuardrail`, `bedrock:CallWithBearerToken`, `bedrock:InvokeModel`, `bedrock:InvokeTool` |
+| `ConverseStream` | `bedrock-runtime` | `bedrock:ApplyGuardrail`, `bedrock:CallWithBearerToken`, `bedrock:InvokeModelWithResponseStream`, `bedrock:InvokeTool` |
+| `CountTokens` | `bedrock-runtime` | `bedrock:CallWithBearerToken`, `bedrock:CountTokens` |
+| `GetAsyncInvoke` | `bedrock-runtime` | `bedrock:CallWithBearerToken`, `bedrock:GetAsyncInvoke` |
+| `InvokeGuardrailChecks` | `bedrock-runtime` | `bedrock:CallWithBearerToken`, `bedrock:InvokeGuardrailChecks` |
+| `InvokeModel` | `bedrock-runtime` | `bedrock:ApplyGuardrail`, `bedrock:CallWithBearerToken`, `bedrock:InvokeModel`, `bedrock:InvokeTool` |
+| `InvokeModelWithBidirectionalStream` | `bedrock-runtime` | `bedrock:InvokeModel` |
+| `InvokeModelWithResponseStream` | `bedrock-runtime` | `bedrock:ApplyGuardrail`, `bedrock:CallWithBearerToken`, `bedrock:InvokeModel`, `bedrock:InvokeModelWithResponseStream` |
+| `ListAsyncInvokes` | `bedrock-runtime` | `bedrock:CallWithBearerToken`, `bedrock:ListAsyncInvokes` |
+| `StartAsyncInvoke` | `bedrock-runtime` | `bedrock:CallWithBearerToken`, `bedrock:InvokeModel`, `bedrock:TagResource` |
+
+## Notes
+
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there, except the rows of "API operations and the actions they authorize" named under "Checked against the actions table" below. "not listed" means the documentation has no value.
+- No policy example: none of the searched AWS documentation pages (1 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `bedrock:`.
+- Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
+- Checked against the actions table: the "API operations defined by" entry of the reference lists same-named operations of several APIs under one item. For the rows of `DeleteResourcePolicy` (SDK client `bedrock-agent`), `GetResourcePolicy` (SDK client `bedrock-agent`), `PutResourcePolicy` (SDK client `bedrock-agent`), the entry lists actions whose own entries in the actions table link to an operation of another API. Those actions are left out of these rows, the other actions of the entry are kept, and actions whose entries in the actions table link to this API's operation are added (the same mapping as the API reference pages generated from the service models). "not listed" in these rows means that no action remains.
+- Other parts of this prefix: [bedrock-1.md](bedrock-1.md).
+
+## Related
+
+- [README](README.md)
