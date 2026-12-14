@@ -8,7 +8,7 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `appmesh:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `appmesh` from the Service Authorization Reference.
 
-Snippet taken from https://docs.aws.amazon.com/app-mesh/latest/userguide/security_iam_id-based-policy-examples.html (lines 105-114 of its Markdown twin https://docs.aws.amazon.com/app-mesh/latest/userguide/security_iam_id-based-policy-examples.md, retrieved 2026-12-01, verbatim: a policy example from the service's own documentation):
+Snippet taken from https://docs.aws.amazon.com/app-mesh/latest/userguide/security_iam_id-based-policy-examples.html (lines 130-142 of its Markdown twin https://docs.aws.amazon.com/app-mesh/latest/userguide/security_iam_id-based-policy-examples.md, retrieved 2026-12-01, verbatim: a policy example from the service's own documentation):
 
 ```json
 {
@@ -16,8 +16,11 @@ Snippet taken from https://docs.aws.amazon.com/app-mesh/latest/userguide/securit
     "Statement": [
         {
             "Effect": "Allow",
-            "Action": "appmesh:CreateMesh",
-            "Resource": "arn:aws:appmesh:*:{{123456789012}}:CreateMesh"
+            "Action": [
+                "appmesh:DescribeMesh",
+                "appmesh:ListMeshes"
+            ],
+            "Resource": "*"
         }
     ]
 }
