@@ -8,16 +8,23 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `sqs:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `sqs` from the Service Authorization Reference.
 
-Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_policy-examples.html (lines 150-157 of its Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_policy-examples.md, retrieved 2026-12-01, verbatim: a policy example from the IAM User Guide):
+Snippet taken from https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-basic-examples-of-sqs-policies.html (lines 23-37 of its Markdown twin https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-basic-examples-of-sqs-policies.md, retrieved 2026-12-14, verbatim: a policy example from the service's own documentation):
 
 ```json
 {
-  "Version":"2012-10-17",
-  "Statement": {
-    "Effect": "Allow",
-    "Action": "sqs:*",
-    "Resource": "arn:aws:sqs:*:123456789012:queue1"
-  }
+   "Version":"2012-10-17",		 	 	 
+   "Id": "Queue1_Policy_UUID",
+   "Statement": [{
+      "Sid":"Queue1_SendMessage",
+      "Effect": "Allow",
+      "Principal": {
+         "AWS": [ 
+            "111122223333"
+         ]
+      },
+      "Action": "sqs:SendMessage",
+      "Resource": "arn:aws:sqs:us-east-2:444455556666:queue1"
+   }]  
 }
 ```
 
@@ -93,7 +100,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_cre
 ## Notes
 
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_sqs.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_policy-examples.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_policy-examples.md). The policy example in Signature / Usage is copied from this page of the IAM User Guide (code in the AWS documentation: MIT-0).
+- Source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-basic-examples-of-sqs-policies.html (retrieved 2026-12-14 as the Markdown twin https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-basic-examples-of-sqs-policies.md). The policy example in Signature / Usage (Example 1) is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related
