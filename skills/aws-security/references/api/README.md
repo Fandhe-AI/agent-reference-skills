@@ -16,3 +16,4 @@
 | Inspector Scan (`inspector-scan`) | Amazon Inspector Scan is a vulnerability discovery service that scans a provided Software Bill of Materials (SBOM) for ... | [inspector-scan/README.md](inspector-scan/README.md) |
 | Inspector2 (`inspector2`) | Amazon Inspector is a vulnerability discovery service that automates continuous scanning for security vulnerabilities ... | [inspector2/README.md](inspector2/README.md) |
 | AWS Key Management Service (`kms`) | Key Management Service (KMS) is an encryption and key management web service. | [kms/README.md](kms/README.md) |
+| Amazon Macie 2 (`macie2`) | Amazon Macie | [macie2/README.md](macie2/README.md) |
