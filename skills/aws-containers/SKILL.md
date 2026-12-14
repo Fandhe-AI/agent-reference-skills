@@ -1,7 +1,7 @@
 ---
 name: aws-containers
 description: >
-  AWS (Amazon Web Services) の App Mesh (app-mesh)・Envoy サービスメッシュ、App Runner (apprunner)、ECR (ecr)・ECR Public (ecr-public)・ECS (ecs) API。CreateMesh・CreateVirtualNode・CreateVirtualService・CreateGatewayRoute・CreateService・StartDeployment・CreateRepository・PutImage・PutLifecyclePolicy・ExecuteCommand・ListTasks・RunTask・StopTask の入出力・エラー・データ型、boto3・CLI 名・IAM アクション (appmesh:・apprunner:・ecr:・ecr-public:・ecs:)。
+  AWS (Amazon Web Services) の App Mesh (app-mesh)・Envoy サービスメッシュ、App Runner (apprunner)、ECR (ecr)・ECR Public (ecr-public)・ECS (ecs) API。CreateMesh・CreateVirtualNode・CreateVirtualService・CreateService・StartDeployment・CreateRepository・PutImage・PutLifecyclePolicy・ExecuteCommand・RunTask の入出力・エラー・データ型、boto3・CLI 名・IAM アクション (appmesh:・appmesh-preview:・apprunner:・ecr:・ecr-public:・ecs:・ecs-mcp:)。
 user-invocable: false
 ---
 
@@ -81,7 +81,7 @@ skills/aws-containers/
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`app-mesh` 2019-01-25・`apprunner` 2020-05-15・`ecr` 2015-09-21・`ecr-public` 2020-10-30・`ecs` 2014-11-13
-- `references/iam-actions/` と各モデルの `operations-N.md` の `IAM actions` 行: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の `list_appmesh.html`・`list_appmesh-preview.html`・`list_apprunner.html`・`list_ecr.html`・`list_ecr-public.html`・`list_ecs-mcp.html`（Markdown twin）、取得 2026-12-01（CC BY-SA 4.0）
+- `references/iam-actions/` と各モデルの `operations-N.md` の `IAM actions` 行: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の `list_appmesh.html`・`list_appmesh-preview.html`・`list_apprunner.html`・`list_ecr.html`・`list_ecr-public.html`・`list_ecs.html`・`list_ecs-mcp.html`（Markdown twin）、取得 2026-12-01（CC BY-SA 4.0）
 - `iam-actions/appmesh.md` のポリシー例: App Mesh User Guide `security_iam_id-based-policy-examples`、取得 2026-12-01（コードは MIT-0）
 - `iam-actions/ecs-mcp.md` のポリシー例: Amazon ECS Developer Guide `ecs-mcp-getting-started`、取得 2026-12-01（コードは MIT-0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `service-2.json` から導出
