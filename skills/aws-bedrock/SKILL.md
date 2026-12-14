@@ -44,7 +44,7 @@ skills/aws-bedrock/
       bedrock-data-automation-runtime/  # 同上
       bedrock-runtime/            # README.md + operations-1.md + shapes-1.md・shapes-2.md
       nova-act/                   # README.md + operations-1.md + shapes-1.md
-  iam-actions/                    # 機械生成: Service Authorization Reference
+    iam-actions/                  # 機械生成: Service Authorization Reference
       README.md                   # prefix → ページの索引
       <prefix>.md                 # bedrock・bedrock-agentcore は -1.md・-2.md に分割
 ```
