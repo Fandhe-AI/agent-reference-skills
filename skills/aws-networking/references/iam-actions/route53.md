@@ -8,33 +8,24 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `route53:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `route53` from the Service Authorization Reference.
 
-Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_aws_deny-requested-region.html (lines 18-44 of its Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_aws_deny-requested-region.md, retrieved 2026-12-01, verbatim: a policy example from the IAM User Guide):
+Snippet taken from https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/access-control-managing-permissions.html (lines 331-350 of its Markdown twin https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/access-control-managing-permissions.md, retrieved 2026-12-01, verbatim: a policy example from the service's own documentation):
 
 ```json
 {
-    "Version":"2012-10-17",
-    "Statement": [
+    "Version":"2012-10-17",		 	 	 
+    "Statement":[
         {
-            "Sid": "DenyAllOutsideRequestedRegions",
-            "Effect": "Deny",
-            "NotAction": [
-                "{{cloudfront:*",
-                "iam:*",
-                "organizations:*",
-                "route53:*",
-                "support:*}}"
+            "Effect":"Allow",
+            "Action":[
+                "route53:GetHostedZone", 
+                "route53:ListResourceRecordSets"
             ],
-            "Resource": "*",
-            "Condition": {
-                "StringNotEquals": {
-                    "aws:RequestedRegion": [
-                        "{{eu-central-1",
-                        "eu-west-1",
-                        "eu-west-2",
-                        "eu-west-3}}"
-                    ]
-                }
-            }
+            "Resource":"*"
+        },
+        {
+            "Effect":"Allow",
+            "Action":["route53:ListHostedZones"],
+            "Resource":"*"
         }
     ]
 }
