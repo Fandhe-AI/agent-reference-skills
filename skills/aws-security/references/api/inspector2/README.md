@@ -48,6 +48,44 @@
 | `ListAccountPermissions` | Lists the permissions an account has to configure Amazon Inspector. | [operations-1.md](operations-1.md#listaccountpermissions) |
 | `ListCisScanConfigurations` | Lists CIS scan configurations. | [operations-1.md](operations-1.md#listcisscanconfigurations) |
 | `ListCisScanResultsAggregatedByChecks` | Lists scan results aggregated by checks. | [operations-1.md](operations-1.md#listcisscanresultsaggregatedbychecks) |
+| `ListCisScanResultsAggregatedByTargetResource` | Lists scan results aggregated by a target resource. | [operations-2.md](operations-2.md#listcisscanresultsaggregatedbytargetresource) |
+| `ListCisScans` | Returns a CIS scan list. | [operations-2.md](operations-2.md#listcisscans) |
+| `ListCodeSecurityIntegrations` | Lists all code security integrations in your account. | [operations-2.md](operations-2.md#listcodesecurityintegrations) |
+| `ListCodeSecurityScanConfigurationAssociations` | Lists the associations between code repositories and Amazon Inspector code security scan configurations. | [operations-2.md](operations-2.md#listcodesecurityscanconfigurationassociations) |
+| `ListCodeSecurityScanConfigurations` | Lists all code security scan configurations in your account. | [operations-2.md](operations-2.md#listcodesecurityscanconfigurations) |
+| `ListConnectorScanConfigurations` | Lists scan configurations for Amazon Web Services Config connectors. | [operations-2.md](operations-2.md#listconnectorscanconfigurations) |
+| `ListConnectors` | Lists connectors in your account. | [operations-2.md](operations-2.md#listconnectors) |
+| `ListCoverage` | Lists coverage details for your environment. | [operations-2.md](operations-2.md#listcoverage) |
+| `ListCoverageStatistics` | Lists Amazon Inspector coverage statistics for your environment. | [operations-2.md](operations-2.md#listcoveragestatistics) |
+| `ListDelegatedAdminAccounts` | Lists information about the Amazon Inspector delegated administrator of your organization. | [operations-2.md](operations-2.md#listdelegatedadminaccounts) |
+| `ListFilters` | Lists the filters associated with your account. | [operations-2.md](operations-2.md#listfilters) |
+| `ListFindingAggregations` | Lists aggregated finding data for your environment based on specific criteria. | [operations-2.md](operations-2.md#listfindingaggregations) |
+| `ListFindings` | Lists findings for your environment. | [operations-2.md](operations-2.md#listfindings) |
+| `ListMembers` | List members associated with the Amazon Inspector delegated administrator for your organization. | [operations-2.md](operations-2.md#listmembers) |
+| `ListOnDemandScans` | Lists the on-demand scans for a resource. | [operations-2.md](operations-2.md#listondemandscans) |
+| `ListTagsForResource` | Lists all tags attached to a given resource. | [operations-2.md](operations-2.md#listtagsforresource) |
+| `ListUsageTotals` | Lists the Amazon Inspector usage totals over the last 30 days. | [operations-2.md](operations-2.md#listusagetotals) |
+| `ResetEncryptionKey` | Resets an encryption key. | [operations-2.md](operations-2.md#resetencryptionkey) |
+| `SearchVulnerabilities` | Lists Amazon Inspector coverage details for a specific vulnerability. | [operations-2.md](operations-2.md#searchvulnerabilities) |
+| `SendCisSessionHealth` | Sends a CIS session health. | [operations-2.md](operations-2.md#sendcissessionhealth) |
+| `SendCisSessionTelemetry` | Sends a CIS session telemetry. | [operations-2.md](operations-2.md#sendcissessiontelemetry) |
+| `StartCisSession` | Starts a CIS session. | [operations-2.md](operations-2.md#startcissession) |
+| `StartCodeSecurityScan` | Initiates a code security scan on a specified repository. | [operations-2.md](operations-2.md#startcodesecurityscan) |
+| `StartOnDemandScan` | Starts an on-demand scan of the specified resource, such as an Amazon Machine Image (AMI). | [operations-2.md](operations-2.md#startondemandscan) |
+| `StopCisSession` | Stops a CIS session. | [operations-2.md](operations-2.md#stopcissession) |
+| `TagResource` | Adds tags to a resource. | [operations-2.md](operations-2.md#tagresource) |
+| `UntagResource` | Removes tags from a resource. | [operations-2.md](operations-2.md#untagresource) |
+| `UpdateCisScanConfiguration` | Updates a CIS scan configuration. | [operations-2.md](operations-2.md#updatecisscanconfiguration) |
+| `UpdateCodeSecurityIntegration` | Updates an existing code security integration. | [operations-2.md](operations-2.md#updatecodesecurityintegration) |
+| `UpdateCodeSecurityScanConfiguration` | Updates an existing code security scan configuration. | [operations-2.md](operations-2.md#updatecodesecurityscanconfiguration) |
+| `UpdateConfiguration` | Updates the scan configuration for your Amazon Inspector account. | [operations-2.md](operations-2.md#updateconfiguration) |
+| `UpdateConnector` | Updates the description or provider-specific configuration details of an existing connector. | [operations-2.md](operations-2.md#updateconnector) |
+| `UpdateConnectorScanConfiguration` | Updates scan configuration settings for resources associated with an Amazon Web Services Config connector. | [operations-2.md](operations-2.md#updateconnectorscanconfiguration) |
+| `UpdateEc2DeepInspectionConfiguration` | Activates, deactivates Amazon Inspector deep inspection, or updates custom paths for your account. | [operations-2.md](operations-2.md#updateec2deepinspectionconfiguration) |
+| `UpdateEncryptionKey` | Updates an encryption key. | [operations-2.md](operations-2.md#updateencryptionkey) |
+| `UpdateFilter` | Specifies the action that is to be applied to the findings that match the filter. | [operations-2.md](operations-2.md#updatefilter) |
+| `UpdateOrgEc2DeepInspectionConfiguration` | Updates the Amazon Inspector deep inspection custom paths for your organization. | [operations-2.md](operations-2.md#updateorgec2deepinspectionconfiguration) |
+| `UpdateOrganizationConfiguration` | Updates the configurations for your Amazon Inspector organization. | [operations-2.md](operations-2.md#updateorganizationconfiguration) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `inspector2`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `inspector2`. | [shapes-2.md](shapes-2.md) |
 | Data types (shapes-3) | Structures, unions, enums and errors referenced by the operations of `inspector2`. | [shapes-3.md](shapes-3.md) |
