@@ -8,7 +8,9 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `networkmanager:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `networkmanager` from the Service Authorization Reference.
 
-Snippet taken from https://docs.aws.amazon.com/network-manager/latest/tgwnm/nm-security-iam.html (lines 201-236 of its Markdown twin https://docs.aws.amazon.com/network-manager/latest/tgwnm/nm-security-iam.md, retrieved 2026-12-01, verbatim: a policy example from the service's own documentation):
+Snippet taken from https://docs.aws.amazon.com/network-manager/latest/tgwnm/nm-security-iam.html (lines 201-236 of its Markdown twin https://docs.aws.amazon.com/network-manager/latest/tgwnm/nm-security-iam.md, retrieved 2026-12-01, verbatim except the `{{` `}}` markers, see the Adapted line below):
+
+Adapted (not in the official docs): the double curly braces `{{...}}` that the Markdown twin wraps around placeholder values are removed, leaving the bare placeholder values.
 
 ```json
 {
@@ -20,8 +22,8 @@ Snippet taken from https://docs.aws.amazon.com/network-manager/latest/tgwnm/nm-s
                 "networkmanager:CreateSite"
             ],
             "Resource": [
-                "arn:aws:networkmanager::{{111122223333}}:global-network/global-network-{{1122334455aabbccd}}",
-                "arn:aws:networkmanager::{{111122223333}}:site/*"
+                "arn:aws:networkmanager::111122223333:global-network/global-network-1122334455aabbccd",
+                "arn:aws:networkmanager::111122223333:site/*"
             ]
         },
         {
@@ -30,9 +32,9 @@ Snippet taken from https://docs.aws.amazon.com/network-manager/latest/tgwnm/nm-s
                 "networkmanager:CreateDevice"
             ],
             "Resource": [
-                "arn:aws:networkmanager::{{111122223333}}:global-network/global-network-{{1122334455aabbccd}}",
-                "arn:aws:networkmanager::{{111122223333}}:site/*",
-                "arn:aws:networkmanager::{{111122223333}}:device/*"
+                "arn:aws:networkmanager::111122223333:global-network/global-network-1122334455aabbccd",
+                "arn:aws:networkmanager::111122223333:site/*",
+                "arn:aws:networkmanager::111122223333:device/*"
             ]
         },
         {
@@ -41,8 +43,8 @@ Snippet taken from https://docs.aws.amazon.com/network-manager/latest/tgwnm/nm-s
                 "networkmanager:CreateLink"
             ],
             "Resource": [
-                "arn:aws:networkmanager::{{111122223333}}:global-network/global-network-{{1122334455aabbccd}}",
-                "arn:aws:networkmanager::{{111122223333}}:link/*"
+                "arn:aws:networkmanager::111122223333:global-network/global-network-1122334455aabbccd",
+                "arn:aws:networkmanager::111122223333:link/*"
             ]
         }
     ]
@@ -316,7 +318,7 @@ Snippet taken from https://docs.aws.amazon.com/network-manager/latest/tgwnm/nm-s
 ## Notes
 
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_networkmanager.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- Source: https://docs.aws.amazon.com/network-manager/latest/tgwnm/nm-security-iam.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/network-manager/latest/tgwnm/nm-security-iam.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
+- Source: https://docs.aws.amazon.com/network-manager/latest/tgwnm/nm-security-iam.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/network-manager/latest/tgwnm/nm-security-iam.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0). Adapted from the official docs: the `{{...}}` markers that the Markdown twin puts around placeholder values are removed so the policy is valid JSON; the values are unchanged.
 - Not published: the Service Authorization Reference JSON lists 25 actions, 4 action/resource-type pairs, 2 resource types for this prefix that the documentation page does not list. They are not on this page: the JSON states no license, so it is used only for a local cross-check (counts only).
 
 ## Related
