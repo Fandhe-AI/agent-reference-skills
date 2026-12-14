@@ -10,7 +10,9 @@ user-invocable: false
 AWS (Amazon Web Services) のアプリケーション統合系スキル。**収録しているのは下記モデルの API リファレンスと、IAM アクションの一部のみ**。
 
 - 収録済み（全 operation を `operations-N.md`、型を `shapes-N.md` に収録。各 operation に要求行・CLI・boto3・IAM actions の行）:
-  - 名前が一致するモデル: `appflow`・`appintegrations`・`b2bi`・`eventbridge`・`pipes`・`scheduler`・`schemas`・`ses`・`sns`・`sqs`・`swf`（CLI・boto3 client・IAM はモデル名と同じ。`swf` は `swf:`）
+  - 名前が一致するモデル: `appflow`・`b2bi`・`pipes`・`scheduler`・`schemas`・`ses`・`sns`・`sqs`・`swf`（CLI・boto3 client・IAM はモデル名と同じ）
+  - `appintegrations`: CLI は `aws appintegrations`、boto3 client は `appintegrations`、IAM は `app-integrations:`
+  - `eventbridge`: CLI は `aws events`、boto3 client は `events`、IAM は `events:`
   - `cloudwatch-events`: CLI・boto3・IAM は `aws events`・client `events`・`events:`
   - `eventbridgev2`: CLI は `aws eventsv2`、boto3 client は `eventbridgev2`、IAM は `events:`
   - `mailmanager`・`sesv2`: CLI・boto3 client はモデル名と同じ、IAM は主に `ses:`
