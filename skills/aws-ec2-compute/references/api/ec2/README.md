@@ -260,6 +260,61 @@
 | `ExportImage` | Exports an Amazon Machine Image (AMI) to a VM file. | [operations-13.md](operations-13.md#exportimage) |
 | `ExportTransitGatewayRoutes` | Exports routes from the specified transit gateway route table to the specified S3 bucket. | [operations-13.md](operations-13.md#exporttransitgatewayroutes) |
 | `ExportVerifiedAccessInstanceClientConfiguration` | Exports the client configuration for a Verified Access instance. | [operations-13.md](operations-13.md#exportverifiedaccessinstanceclientconfiguration) |
+| `GetActiveVpnTunnelStatus` | Returns the currently negotiated security parameters for an active VPN tunnel, including IKE version, DH groups, ... | [operations-14.md](operations-14.md#getactivevpntunnelstatus) |
+| `GetAllowedImagesSettings` | Gets the current state of the Allowed AMIs setting and the list of Allowed AMIs criteria at the account level in the ... | [operations-14.md](operations-14.md#getallowedimagessettings) |
+| `GetAssociatedEnclaveCertificateIamRoles` | Returns the IAM roles that are associated with the specified ACM (ACM) certificate. | [operations-14.md](operations-14.md#getassociatedenclavecertificateiamroles) |
+| `GetAssociatedIpv6PoolCidrs` | Gets information about the IPv6 CIDR block associations for a specified IPv6 address pool. | [operations-14.md](operations-14.md#getassociatedipv6poolcidrs) |
+| `GetAwsNetworkPerformanceData` | Gets network performance data. | [operations-14.md](operations-14.md#getawsnetworkperformancedata) |
+| `GetCapacityManagerAttributes` | Retrieves the current configuration and status of EC2 Capacity Manager for your account, including enablement status, ... | [operations-14.md](operations-14.md#getcapacitymanagerattributes) |
+| `GetCapacityManagerMetricData` | Retrieves capacity usage metrics for your EC2 resources. | [operations-14.md](operations-14.md#getcapacitymanagermetricdata) |
+| `GetCapacityManagerMetricDimensions` | Retrieves the available dimension values for capacity metrics within a specified time range. | [operations-14.md](operations-14.md#getcapacitymanagermetricdimensions) |
+| `GetCapacityManagerMonitoredTagKeys` | Retrieves the tag keys that are currently being monitored by EC2 Capacity Manager. | [operations-14.md](operations-14.md#getcapacitymanagermonitoredtagkeys) |
+| `GetCapacityManagerSupportabilityScores` | Scores how well each instance type and Availability Zone combination can support a capacity request, based on current ... | [operations-14.md](operations-14.md#getcapacitymanagersupportabilityscores) |
+| `GetCapacityReservationUsage` | Gets usage information about a Capacity Reservation. | [operations-14.md](operations-14.md#getcapacityreservationusage) |
+| `GetClientVpnEndpointAuthorizationPolicy` | Describes the authorization policy for a Client VPN endpoint. | [operations-14.md](operations-14.md#getclientvpnendpointauthorizationpolicy) |
+| `GetCoipPoolUsage` | Describes the allocations from the specified customer-owned address pool. | [operations-14.md](operations-14.md#getcoippoolusage) |
+| `GetConsoleOutput` | Gets the console output for the specified instance. | [operations-14.md](operations-14.md#getconsoleoutput) |
+| `GetConsoleScreenshot` | Retrieve a JPG-format screenshot of a running instance to help with troubleshooting. | [operations-14.md](operations-14.md#getconsolescreenshot) |
+| `GetDeclarativePoliciesReportSummary` | Retrieves a summary of the account status report. | [operations-14.md](operations-14.md#getdeclarativepoliciesreportsummary) |
+| `GetDefaultCreditSpecification` | Describes the default credit option for CPU usage of a burstable performance instance family. | [operations-14.md](operations-14.md#getdefaultcreditspecification) |
+| `GetEbsDefaultKmsKeyId` | Describes the default KMS key for EBS encryption by default for your account in this Region. | [operations-14.md](operations-14.md#getebsdefaultkmskeyid) |
+| `GetEbsEncryptionByDefault` | Describes whether EBS encryption by default is enabled for your account in the current Region. | [operations-14.md](operations-14.md#getebsencryptionbydefault) |
+| `GetEnabledIpamPolicy` | Gets the enabled IPAM policy. | [operations-14.md](operations-14.md#getenabledipampolicy) |
+| `GetFlowLogsIntegrationTemplate` | Generates a CloudFormation template that streamlines and automates the integration of VPC flow logs with Amazon Athena. | [operations-14.md](operations-14.md#getflowlogsintegrationtemplate) |
+| `GetGroupsForCapacityReservation` | Lists the resource groups to which a Capacity Reservation has been added. | [operations-14.md](operations-14.md#getgroupsforcapacityreservation) |
+| `GetHostReservationPurchasePreview` | Preview a reservation purchase with configurations that match those of your Dedicated Host. | [operations-14.md](operations-14.md#gethostreservationpurchasepreview) |
+| `GetImageAncestry` | Retrieves the ancestry chain of the specified AMI, tracing its lineage back to the root AMI. | [operations-14.md](operations-14.md#getimageancestry) |
+| `GetImageBlockPublicAccessState` | Gets the current state of block public access for AMIs at the account level in the specified Amazon Web Services Region. | [operations-14.md](operations-14.md#getimageblockpublicaccessstate) |
+| `GetImageFindings` | Describes the Amazon Inspector vulnerability findings for the specified AMI. | [operations-14.md](operations-14.md#getimagefindings) |
+| `GetInstanceMetadataDefaults` | Gets the default instance metadata service (IMDS) settings that are set at the account level in the specified Amazon ... | [operations-14.md](operations-14.md#getinstancemetadatadefaults) |
+| `GetInstanceTpmEkPub` | Gets the public endorsement key associated with the Nitro Trusted Platform Module (NitroTPM) for the specified instance. | [operations-14.md](operations-14.md#getinstancetpmekpub) |
+| `GetInstanceTypesFromInstanceRequirements` | Returns a list of instance types with the specified instance attributes. | [operations-14.md](operations-14.md#getinstancetypesfrominstancerequirements) |
+| `GetInstanceUefiData` | A binary representation of the UEFI variable store. | [operations-14.md](operations-14.md#getinstanceuefidata) |
+| `GetIpamAddressHistory` | Retrieve historical information about a CIDR within an IPAM scope. | [operations-14.md](operations-14.md#getipamaddresshistory) |
+| `GetIpamDiscoveredAccounts` | Gets IPAM discovered accounts. | [operations-14.md](operations-14.md#getipamdiscoveredaccounts) |
+| `GetIpamDiscoveredPublicAddresses` | Gets the public IP addresses that have been discovered by IPAM. | [operations-14.md](operations-14.md#getipamdiscoveredpublicaddresses) |
+| `GetIpamDiscoveredResourceCidrs` | Returns the resource CIDRs that are monitored as part of a resource discovery. | [operations-14.md](operations-14.md#getipamdiscoveredresourcecidrs) |
+| `GetIpamDiscoveredRoutes` | Retrieves Border Gateway Protocol (BGP) routes discovered by IPAM resource discovery for a specified Region. | [operations-14.md](operations-14.md#getipamdiscoveredroutes) |
+| `GetIpamInternetRegistryAssociationAsns` | Retrieves Autonomous System Numbers (ASNs) registered with an internet registry for an IPAM internet registry ... | [operations-14.md](operations-14.md#getipaminternetregistryassociationasns) |
+| `GetIpamInternetRegistryAssociationCidrs` | Retrieves IP address CIDRs registered with an internet registry for an IPAM internet registry association. | [operations-14.md](operations-14.md#getipaminternetregistryassociationcidrs) |
+| `GetIpamPolicyAllocationRules` | Gets the allocation rules for an IPAM policy. | [operations-14.md](operations-14.md#getipampolicyallocationrules) |
+| `GetIpamPolicyOrganizationTargets` | Gets the Amazon Web Services Organizations targets for an IPAM policy. | [operations-14.md](operations-14.md#getipampolicyorganizationtargets) |
+| `GetIpamPoolAllocations` | Get a list of all the CIDR allocations in an IPAM pool. | [operations-14.md](operations-14.md#getipampoolallocations) |
+| `GetIpamPoolCidrs` | Get the CIDRs provisioned to an IPAM pool. | [operations-14.md](operations-14.md#getipampoolcidrs) |
+| `GetIpamPrefixListResolverRules` | Retrieves the CIDR selection rules for an IPAM prefix list resolver. | [operations-14.md](operations-14.md#getipamprefixlistresolverrules) |
+| `GetIpamPrefixListResolverVersionEntries` | Retrieves the CIDR entries for a specific version of an IPAM prefix list resolver. | [operations-14.md](operations-14.md#getipamprefixlistresolverversionentries) |
+| `GetIpamPrefixListResolverVersions` | Retrieves version information for an IPAM prefix list resolver. | [operations-14.md](operations-14.md#getipamprefixlistresolverversions) |
+| `GetIpamResourceCidrs` | Returns resource CIDRs managed by IPAM in a given scope. | [operations-14.md](operations-14.md#getipamresourcecidrs) |
+| `GetIpamRouteOriginAuthorizations` | Retrieves the current Route Origin Authorizations (ROAs) published to the RPKI for an IPAM internet registry ... | [operations-14.md](operations-14.md#getipamrouteoriginauthorizations) |
+| `GetIpamRouteProtectionFindings` | Retrieves route protection findings for an IPAM. | [operations-14.md](operations-14.md#getipamrouteprotectionfindings) |
+| `GetIpamRoutingPolicyRegistrationDeltas` | Retrieves the history of routing policy registration changes for an IPAM internet registry association. | [operations-14.md](operations-14.md#getipamroutingpolicyregistrationdeltas) |
+| `GetIpamRoutingPolicyRegistrations` | Retrieves routing policy registrations for an IPAM internet registry association. | [operations-14.md](operations-14.md#getipamroutingpolicyregistrations) |
+| `GetLaunchTemplateData` | Retrieves the configuration data of the specified instance. | [operations-14.md](operations-14.md#getlaunchtemplatedata) |
+| `GetManagedPrefixListAssociations` | Gets information about the resources that are associated with the specified managed prefix list. | [operations-14.md](operations-14.md#getmanagedprefixlistassociations) |
+| `GetManagedPrefixListEntries` | Gets information about the entries for a specified managed prefix list. | [operations-14.md](operations-14.md#getmanagedprefixlistentries) |
+| `GetManagedResourceVisibility` | Retrieves the managed resource visibility configuration for the account. | [operations-14.md](operations-14.md#getmanagedresourcevisibility) |
+| `GetNetworkInsightsAccessScopeAnalysisFindings` | Gets the findings for the specified Network Access Scope analysis. | [operations-14.md](operations-14.md#getnetworkinsightsaccessscopeanalysisfindings) |
+| `GetNetworkInsightsAccessScopeContent` | Gets the content for the specified Network Access Scope. | [operations-14.md](operations-14.md#getnetworkinsightsaccessscopecontent) |
 | `ReplaceNetworkAclEntry` | Replaces an entry (rule) in a network ACL. | [operations-18.md](operations-18.md#replacenetworkaclentry) |
 | `ReplaceRoute` | Replaces an existing route within a route table in a VPC. | [operations-18.md](operations-18.md#replaceroute) |
 | `ReplaceRouteTableAssociation` | Changes the route table associated with a given subnet, internet gateway, or virtual private gateway in a VPC. | [operations-18.md](operations-18.md#replaceroutetableassociation) |
