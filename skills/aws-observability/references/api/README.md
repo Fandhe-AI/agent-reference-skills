@@ -11,3 +11,4 @@
 | Amazon CloudWatch (`cloudwatch`) | Amazon CloudWatch enables you to publish, monitor, and manage various metrics, as well as configure alarm actions based ... | [cloudwatch/README.md](cloudwatch/README.md) |
 | Amazon CloudWatch Logs (`cloudwatch-logs`) | You can use Amazon CloudWatch Logs to monitor, store, and access your log files from EC2 instances, CloudTrail, and ... | [cloudwatch-logs/README.md](cloudwatch-logs/README.md) |
 | CloudWatch Omni (`cloudwatchomni`) | CloudWatch Omni is a unified observability experience built on Amazon CloudWatch. | [cloudwatchomni/README.md](cloudwatchomni/README.md) |
+| Amazon DevOps Guru (`devops-guru`) | Amazon DevOps Guru is a fully managed service that helps you identify anomalous behavior in business critical ... | [devops-guru/README.md](devops-guru/README.md) |
