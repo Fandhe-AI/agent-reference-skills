@@ -1,7 +1,7 @@
 ---
 name: aws-security
 description: >
-  AWS (Amazon Web Services) の Certificate Manager(acm:RequestCertificate・DescribeCertificate・ExportCertificate・ImportCertificate・ACME endpoint・証明書 inventory)、Private CA(acm-pca:CreateCertificateAuthority・IssueCertificate・RevokeCertificate)、CloudHSM(cloudhsm-v2:CreateCluster・InitializeCluster、cloudhsm Classic:CreateHapg)、continuum・detective・directory-service・directory-service-data・fms・guardduty API・型
+  AWS (Amazon Web Services) の AWS Key Management Service (KMS、データ型のみ)・Certificate Manager (acm:RequestCertificate・DescribeCertificate・ExportCertificate・ImportCertificate)・Private CA (acm-pca:IssueCertificate・RevokeCertificate)・CloudHSM (cloudhsm-v2:CreateCluster・Classic)・GuardDuty・Detective・Inspector (inspector2)・Directory Service (Data 含む)・Firewall Manager (fms)・continuum API・型
 user-invocable: false
 ---
 
@@ -141,7 +141,7 @@ skills/aws-security/
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - `docs.aws.amazon.com` の本文由来の内容（`IAM actions` 行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコードは MIT-0（現時点の収録ページにコード例・ポリシー例は無い）
+- AWS ドキュメントのコードは MIT-0（AWS ドキュメント由来のコード例・ポリシー例は無く、`references/api/` の fence はいずれも Smithy モデル由来で Apache-2.0）
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
