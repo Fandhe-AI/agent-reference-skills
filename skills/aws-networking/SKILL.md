@@ -111,14 +111,13 @@ skills/aws-networking/
 
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`arc-region-switch` 2022-07-26・`arc-zonal-shift` 2022-10-30・`cloudfront-keyvaluestore` 2022-07-26・`cloudfront` 2020-05-31・`direct-connect` 2012-10-25・`global-accelerator` 2018-08-08・`interconnect` 2022-07-26・`internetmonitor` 2021-06-03・`network-firewall` 2020-11-12・`networkflowmonitor` 2023-04-19・`networkmanager` 2019-07-05・`networkmonitor` 2023-08-01・`route-53-domains` 2014-05-15・`route-53` 2013-04-01・`route53-recovery-cluster` 2019-12-02・`route53-recovery-control-config` 2020-11-02・`route53-recovery-readiness` 2019-12-02・`route53globalresolver` 2022-09-27・`route53profiles` 2018-05-10・`route53resolver` 2018-04-01・`servicediscovery` 2017-03-14・`vpc-lattice` 2022-11-30）
 - IAM アクション・リソース型・condition key（`references/iam-actions/`）と operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
-- IAM ポリシー例（`references/iam-actions/cloudfront.md`）: IAM User Guide `https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_policies.html`、取得 2026-12-01（MIT-0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<model>/<version>/service-2.json` から `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）に載るコマンドのみ
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - AWS ドキュメントの本文由来の内容（`references/api/` ページの「IAM actions」行と `references/iam-actions/`）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（ポリシー例等）は MIT-0（`docs.aws.amazon.com` のコードを収録する追加時に適用。現在は `references/iam-actions/cloudfront.md` のポリシー例が該当し、他の 3 ページの Notes は No policy example）
+- AWS ドキュメントのコード（ポリシー例等）は MIT-0（`docs.aws.amazon.com` のコードを収録する追加時に適用。現在は該当するポリシー例なし。`references/iam-actions/` の各ページの Notes は No policy example）
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 

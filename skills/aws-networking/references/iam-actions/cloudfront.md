@@ -8,24 +8,6 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `cloudfront:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `cloudfront` from the Service Authorization Reference.
 
-Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_policies.html (lines 280-292 of its Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_policies.md, retrieved 2026-12-01, verbatim: a policy example from the IAM User Guide):
-
-```json
-{
-    "Version":"2012-10-17",
-    "Statement": [
-        {
-        "Effect": "Allow",
-        "Action": "cloudfront:*",
-        "Resource": [
-            "arn:aws:cloudfront:*",
-            "{{arn:aws:s3:::amzn-s3-demo-bucket}}"
-        ]
-        }
-    ]
-}
-```
-
 ## Options / Props
 
 ### Actions
@@ -409,7 +391,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot
 ## Notes
 
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudfront.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there, except the rows of "API operations and the actions they authorize" named under "Added from the actions table" below. "not listed" means the documentation has no value.
-- Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_policies.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_policies.md). The policy example in Signature / Usage is copied from this page of the IAM User Guide (code in the AWS documentation: MIT-0).
+- No policy example: the only AWS documentation JSON policy whose `Action` names `cloudfront:` (the IAM User Guide troubleshooting page https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_policies.html, retrieved 2026-12-01) is an example of a faulty policy (an invalid S3 ARN with braces and a resource that does not apply to the CloudFront action), not a usage example, so no policy example is shown.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 - Added from the actions table: the "API operations defined by" entry of the reference does not list the following actions for these rows, but their own entries in the actions table link to the operation's API Reference page, so they are added to the row (the same mapping as the API reference pages generated from the service models). `UpdateDistributionWithStagingConfig` (SDK client not listed): `cloudfront:UpdateDistributionWithStagingConfig` (linked to https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_UpdateDistributionWithStagingConfig.html).
 
