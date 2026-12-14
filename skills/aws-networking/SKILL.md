@@ -1,17 +1,17 @@
 ---
 name: aws-networking
 description: >
-  AWS (Amazon Web Services) の Route 53 Domains RegisterDomain・TransferDomain、route-53 (DNS) 型、CloudFront CreateDistribution・CreateInvalidation・UpdateVpcOrigin、Direct Connect CreateConnection・CreateLag・VirtualInterface・DirectConnectGateway、cloudfront-keyvaluestore GetKey・PutKey、arc-region-switch CreatePlan・StartPlanExecution、arc-zonal-shift autoshift StartZonalShift・StartPracticeRun の API・型。
+  AWS (Amazon Web Services) の Route 53 Domains RegisterDomain・TransferDomain、route-53 (DNS) HostedZone 型、CloudFront CreateDistribution・CreateInvalidation・UpdateVpcOrigin、Direct Connect CreateConnection・CreateLag・VirtualInterface・DirectConnectGateway、cloudfront-keyvaluestore GetKey・PutKey、arc-region-switch CreatePlan・StartPlanExecution、arc-zonal-shift autoshift StartZonalShift・StartPracticeRun API・型。
 user-invocable: false
 ---
 
 # aws-networking
 
-AWS (Amazon Web Services) のネットワーク系スキル。**現時点で収録しているのは 14 モデル（`arc-region-switch`・`arc-zonal-shift`・`cloudfront-keyvaluestore`・`cloudfront`・`direct-connect`・`global-accelerator`・`interconnect`・`internetmonitor`・`network-firewall`・`networkflowmonitor`・`networkmanager`・`networkmonitor`・`route-53-domains`・`route-53`）のみ。うち `route-53` はデータ型のみ**。
+AWS (Amazon Web Services) のネットワーク系スキル。**現時点で収録しているのは 14 モデル（`arc-region-switch`・`arc-zonal-shift`・`cloudfront-keyvaluestore`・`cloudfront`・`direct-connect`・`global-accelerator`・`interconnect`・`internetmonitor`・`network-firewall`・`networkflowmonitor`・`networkmanager`・`networkmonitor`・`route-53-domains`・`route-53`）のみ。うち `route-53` は一部**。
 
 - 収録済み: `route-53` を除く上記 13 モデルの全 API operation（`operations-N.md`）とデータ型・エラー型（`shapes-N.md`、Smithy モデル由来）。各 operation に HTTP の要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある
-- 収録済み（データ型のみ）: `route-53`（Amazon Route 53）の `shapes-1.md`・`shapes-2.md`（part 1〜2/2）。operation は未収録
-- 未収録: 上記以外のネットワーク系モデル、`route-53` の operation、IAM アクション（`references/iam-actions/`）、手書きガイド
+- 収録済み（一部）: `route-53`（Amazon Route 53）の `operations-1.md`（README の表にある operation）と `shapes-1.md`・`shapes-2.md`（データ型 part 1〜2/2）。残りの operation は未収録
+- 未収録: 上記以外のネットワーク系モデル、`route-53` の残りの operation、IAM アクション（`references/iam-actions/`）、手書きガイド
 
 参照本文は英語（Smithy モデルからの生成物）。
 
@@ -37,7 +37,7 @@ skills/aws-networking/
       networkmanager/             # README.md / operations-1.md〜operations-3.md / shapes-1.md〜shapes-2.md
       networkmonitor/             # README.md / operations-1.md / shapes-1.md
       route-53-domains/           # README.md / operations-1.md / shapes-1.md
-      route-53/                   # README.md / shapes-1.md〜shapes-2.md（データ型のみ）
+      route-53/                   # README.md / operations-1.md / shapes-1.md〜shapes-2.md
 ```
 
 `samples/` と `scripts/` は本スキルに無い。
@@ -52,7 +52,7 @@ skills/aws-networking/
 
 補足:
 
-- `route-53` は現状データ型のみ。README の Data types 行から `shapes-1.md`・`shapes-2.md` を開き、`### <型名>` 見出しで引く
+- `route-53` の operation は一部（`operations-1.md` のみ）。README の表から `operations-1.md#<小文字名>` へ進み、データ型は `shapes-1.md`・`shapes-2.md` を `### <型名>` 見出しで引く
 - operation → 各モデルの `README.md` の表から `operations-N.md#<operation 名の小文字>` へ。データ型・エラー型は `shapes-N.md` の `### <型名>` 見出しで引ける（N は各モデルの README の Path 列のとおり）
 
 ## タスク → カテゴリ マッピング
@@ -73,7 +73,7 @@ skills/aws-networking/
 | AWS Network Manager の Cloud WAN core network・Transit Gateway ネットワークの operation（CreateGlobalNetwork・CreateCoreNetwork・CreateVpcAttachment・StartRouteAnalysis 等）とデータ型を知りたい | api (networkmanager) | [references/api/networkmanager/README.md](references/api/networkmanager/README.md) |
 | CloudWatch Network Monitor の monitor・probe の operation（CreateMonitor・CreateProbe・UpdateProbe 等）とデータ型を知りたい | api (networkmonitor) | [references/api/networkmonitor/README.md](references/api/networkmonitor/README.md) |
 | Route 53 のドメイン登録・移管・更新・ネームサーバー・DS (delegation signer) レコードの operation（RegisterDomain・TransferDomain・CheckDomainAvailability・UpdateDomainNameservers 等）とデータ型を知りたい（`route-53` とは別のモデル） | api (route-53-domains) | [references/api/route-53-domains/README.md](references/api/route-53-domains/README.md) |
-| Route 53（DNS）のデータ型（構造体・enum・エラー型。part 1〜2/2、operation は未収録）を知りたい | api (route-53) | [references/api/route-53/README.md](references/api/route-53/README.md) |
+| Route 53（DNS）の hosted zone・resource record set・health check・DNSSEC key-signing key・traffic policy の operation（CreateHostedZone・ChangeResourceRecordSets・CreateHealthCheck 等。一部のみ収録）とデータ型を知りたい | api (route-53) | [references/api/route-53/README.md](references/api/route-53/README.md) |
 
 ## 他スキルとの使い分け
 
