@@ -143,6 +143,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### InvalidIdFormat
 
 - Kind: structure (error, client)
+- Deprecated: exception has been included in ReceiptHandleIsInvalid
 - The specified receipt handle isn't valid for the current version.
 
 (no members)
