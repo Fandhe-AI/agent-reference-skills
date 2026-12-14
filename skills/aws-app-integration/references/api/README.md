@@ -18,3 +18,5 @@
 | Amazon Simple Email Service (`sesv2`) | Amazon SES is an Amazon Web Services service that you can use to send email messages to your customers. | [sesv2/README.md](sesv2/README.md) |
 | AWS Step Functions (`sfn`) | With Step Functions, you can create workflows, also called state machines, to build distributed applications, automate ... | [sfn/README.md](sfn/README.md) |
 | Amazon Simple Notification Service (`sns`) | Amazon Simple Notification Service (Amazon SNS) is a web service that enables you to build distributed web-enabled ... | [sns/README.md](sns/README.md) |
+| Amazon Simple Queue Service (`sqs`) | Welcome to the Amazon SQS API Reference. | [sqs/README.md](sqs/README.md) |
+| Amazon Simple Workflow Service (`swf`) | The Amazon Simple Workflow Service (Amazon SWF) makes it easy to build applications that use Amazon's cloud to ... | [swf/README.md](swf/README.md) |
