@@ -55,6 +55,86 @@
 | `GetAutomatedReasoningPolicyNextScenario` | Retrieves the next test scenario for validating an Automated Reasoning policy. | [operations-1.md](operations-1.md#getautomatedreasoningpolicynextscenario) |
 | `GetAutomatedReasoningPolicyTestCase` | Retrieves details about a specific Automated Reasoning policy test. | [operations-1.md](operations-1.md#getautomatedreasoningpolicytestcase) |
 | `GetAutomatedReasoningPolicyTestResult` | Retrieves the test result for a specific Automated Reasoning policy test. | [operations-1.md](operations-1.md#getautomatedreasoningpolicytestresult) |
+| `GetCustomModel` | Get the properties associated with a Amazon Bedrock custom model that you have created. | [operations-2.md](operations-2.md#getcustommodel) |
+| `GetCustomModelDeployment` | Retrieves information about a custom model deployment, including its status, configuration, and metadata. | [operations-2.md](operations-2.md#getcustommodeldeployment) |
+| `GetEvaluationJob` | Gets information about an evaluation job, such as the status of the job. | [operations-2.md](operations-2.md#getevaluationjob) |
+| `GetFoundationModel` | Get details about a Amazon Bedrock foundation model. | [operations-2.md](operations-2.md#getfoundationmodel) |
+| `GetFoundationModelAvailability` | Get information about the Foundation model availability. | [operations-2.md](operations-2.md#getfoundationmodelavailability) |
+| `GetGuardrail` | Gets details about a guardrail. | [operations-2.md](operations-2.md#getguardrail) |
+| `GetImportedModel` | Gets properties associated with a customized model you imported. | [operations-2.md](operations-2.md#getimportedmodel) |
+| `GetInferenceProfile` | Gets information about an inference profile. | [operations-2.md](operations-2.md#getinferenceprofile) |
+| `GetMarketplaceModelEndpoint` | Retrieves details about a specific endpoint for a model from Amazon Bedrock Marketplace. | [operations-2.md](operations-2.md#getmarketplacemodelendpoint) |
+| `GetModelCopyJob` | Retrieves information about a model copy job. | [operations-2.md](operations-2.md#getmodelcopyjob) |
+| `GetModelCustomizationJob` | Retrieves the properties associated with a model-customization job, including the status of the job. | [operations-2.md](operations-2.md#getmodelcustomizationjob) |
+| `GetModelImportJob` | Retrieves the properties associated with import model job, including the status of the job. | [operations-2.md](operations-2.md#getmodelimportjob) |
+| `GetModelInvocationJob` | Gets details about a batch inference job. | [operations-2.md](operations-2.md#getmodelinvocationjob) |
+| `GetModelInvocationLoggingConfiguration` | Get the current configuration values for model invocation logging. | [operations-2.md](operations-2.md#getmodelinvocationloggingconfiguration) |
+| `GetOrganizationDataRetentionStorage` | Returns the organization's retention storage configuration for a model provider. | [operations-2.md](operations-2.md#getorganizationdataretentionstorage) |
+| `GetProject` | Retrieves a project. | [operations-2.md](operations-2.md#getproject) |
+| `GetProjectDataRetentionStorage` | Returns a project's retention storage configuration for a model provider. | [operations-2.md](operations-2.md#getprojectdataretentionstorage) |
+| `GetPromptRouter` | Retrieves details about a prompt router. | [operations-2.md](operations-2.md#getpromptrouter) |
+| `GetProvisionedModelThroughput` | Returns details for a Provisioned Throughput. | [operations-2.md](operations-2.md#getprovisionedmodelthroughput) |
+| `GetResourcePolicy` | Gets the resource policy document for a Bedrock resource | [operations-2.md](operations-2.md#getresourcepolicy) |
+| `GetTrustedAccessProgram` | Gets trusted access program details and resolves participation for your account and its current organization. | [operations-2.md](operations-2.md#gettrustedaccessprogram) |
+| `GetTrustedAccessProgramAccountEnrollment` | Gets the calling account's stored enrollment setting for a trusted access program. | [operations-2.md](operations-2.md#gettrustedaccessprogramaccountenrollment) |
+| `GetTrustedAccessProgramOrganizationEnrollment` | Gets the current organization's stored enrollment setting for a trusted access program. | [operations-2.md](operations-2.md#gettrustedaccessprogramorganizationenrollment) |
+| `GetTrustedAccessProgramProjectEnrollment` | Gets a named project's stored enrollment setting for a trusted access program. | [operations-2.md](operations-2.md#gettrustedaccessprogramprojectenrollment) |
+| `GetUseCaseForModelAccess` | Get usecase for model access. | [operations-2.md](operations-2.md#getusecaseformodelaccess) |
+| `ListAdvancedPromptOptimizationJobs` | Lists the advanced prompt optimization jobs in your account. | [operations-2.md](operations-2.md#listadvancedpromptoptimizationjobs) |
+| `ListAutomatedReasoningPolicies` | Lists all Automated Reasoning policies in your account, with optional filtering by policy ARN. | [operations-2.md](operations-2.md#listautomatedreasoningpolicies) |
+| `ListAutomatedReasoningPolicyBuildWorkflows` | Lists all build workflows for an Automated Reasoning policy, showing the history of policy creation and modification ... | [operations-2.md](operations-2.md#listautomatedreasoningpolicybuildworkflows) |
+| `ListAutomatedReasoningPolicyTestCases` | Lists tests for an Automated Reasoning policy. | [operations-2.md](operations-2.md#listautomatedreasoningpolicytestcases) |
+| `ListAutomatedReasoningPolicyTestResults` | Lists test results for an Automated Reasoning policy, showing how the policy performed against various test scenarios ... | [operations-2.md](operations-2.md#listautomatedreasoningpolicytestresults) |
+| `ListCustomModelDeployments` | Lists custom model deployments in your account. | [operations-2.md](operations-2.md#listcustommodeldeployments) |
+| `ListCustomModels` | Returns a list of the custom models that you have created with the `CreateModelCustomizationJob` operation. | [operations-2.md](operations-2.md#listcustommodels) |
+| `ListEnforcedGuardrailsConfiguration` | Lists the account-level enforced guardrail configurations. | [operations-2.md](operations-2.md#listenforcedguardrailsconfiguration) |
+| `ListEvaluationJobs` | Lists all existing evaluation jobs. | [operations-2.md](operations-2.md#listevaluationjobs) |
+| `ListFoundationModelAgreementOffers` | Get the offers associated with the specified model. | [operations-2.md](operations-2.md#listfoundationmodelagreementoffers) |
+| `ListFoundationModels` | Lists Amazon Bedrock foundation models that you can use. | [operations-2.md](operations-2.md#listfoundationmodels) |
+| `ListGuardrails` | Lists details about all the guardrails in an account. | [operations-2.md](operations-2.md#listguardrails) |
+| `ListImportedModels` | Returns a list of models you've imported. | [operations-2.md](operations-2.md#listimportedmodels) |
+| `ListInferenceProfiles` | Returns a list of inference profiles that you can use. | [operations-2.md](operations-2.md#listinferenceprofiles) |
+| `ListMarketplaceModelEndpoints` | Lists the endpoints for models from Amazon Bedrock Marketplace in your Amazon Web Services account. | [operations-2.md](operations-2.md#listmarketplacemodelendpoints) |
+| `ListModelCopyJobs` | Returns a list of model copy jobs that you have submitted. | [operations-2.md](operations-2.md#listmodelcopyjobs) |
+| `ListModelCustomizationJobs` | Returns a list of model customization jobs that you have submitted. | [operations-2.md](operations-2.md#listmodelcustomizationjobs) |
+| `ListModelImportJobs` | Returns a list of import jobs you've submitted. | [operations-2.md](operations-2.md#listmodelimportjobs) |
+| `ListModelInvocationJobs` | Lists all batch inference jobs in the account. | [operations-2.md](operations-2.md#listmodelinvocationjobs) |
+| `ListProjects` | Lists the account's projects. | [operations-2.md](operations-2.md#listprojects) |
+| `ListPromptRouters` | Retrieves a list of prompt routers. | [operations-2.md](operations-2.md#listpromptrouters) |
+| `ListProvisionedModelThroughputs` | Lists the Provisioned Throughputs in the account. | [operations-2.md](operations-2.md#listprovisionedmodelthroughputs) |
+| `ListTagsForResource` | List the tags associated with the specified resource. | [operations-2.md](operations-2.md#listtagsforresource) |
+| `ListTrustedAccessPrograms` | Lists all trusted access programs visible to your account, ordered by program ID. | [operations-3.md](operations-3.md#listtrustedaccessprograms) |
+| `PutAccountDataRetention` | Sets the account-wide data retention mode for Amazon Bedrock. | [operations-3.md](operations-3.md#putaccountdataretention) |
+| `PutAccountDataRetentionStorage` | Creates or replaces the calling account's retention storage record for a model provider. | [operations-3.md](operations-3.md#putaccountdataretentionstorage) |
+| `PutEnforcedGuardrailConfiguration` | Sets the account-level enforced guardrail configuration. | [operations-3.md](operations-3.md#putenforcedguardrailconfiguration) |
+| `PutModelInvocationLoggingConfiguration` | Set the configuration values for model invocation logging. | [operations-3.md](operations-3.md#putmodelinvocationloggingconfiguration) |
+| `PutOrganizationDataRetentionStorage` | Creates or replaces the organization's retention storage record for a model provider. | [operations-3.md](operations-3.md#putorganizationdataretentionstorage) |
+| `PutProjectDataRetentionStorage` | Creates or replaces a project's retention storage record for a model provider. | [operations-3.md](operations-3.md#putprojectdataretentionstorage) |
+| `PutResourcePolicy` | Adds a resource policy for a Bedrock resource. | [operations-3.md](operations-3.md#putresourcepolicy) |
+| `PutTrustedAccessProgramAccountEnrollment` | Sets your account's enrollment preference for a trusted access program. | [operations-3.md](operations-3.md#puttrustedaccessprogramaccountenrollment) |
+| `PutTrustedAccessProgramOrganizationEnrollment` | Sets the current organization's enrollment preference for a trusted access program. | [operations-3.md](operations-3.md#puttrustedaccessprogramorganizationenrollment) |
+| `PutTrustedAccessProgramProjectEnrollment` | Sets a named project's enrollment preference for a trusted access program. | [operations-3.md](operations-3.md#puttrustedaccessprogramprojectenrollment) |
+| `PutUseCaseForModelAccess` | Put usecase for model access. | [operations-3.md](operations-3.md#putusecaseformodelaccess) |
+| `RegisterMarketplaceModelEndpoint` | Registers an existing Amazon SageMaker endpoint with Amazon Bedrock Marketplace, allowing it to be used with Amazon ... | [operations-3.md](operations-3.md#registermarketplacemodelendpoint) |
+| `StartAutomatedReasoningPolicyBuildWorkflow` | Starts a new build workflow for an Automated Reasoning policy. | [operations-3.md](operations-3.md#startautomatedreasoningpolicybuildworkflow) |
+| `StartAutomatedReasoningPolicyTestWorkflow` | Initiates a test workflow to validate Automated Reasoning policy tests. | [operations-3.md](operations-3.md#startautomatedreasoningpolicytestworkflow) |
+| `StartTrustedAccessProgramAccountApplication` | Prepare a provider application handoff for the calling account. | [operations-3.md](operations-3.md#starttrustedaccessprogramaccountapplication) |
+| `StartTrustedAccessProgramOrganizationApplication` | Prepare a provider application handoff for the calling account's current organization. | [operations-3.md](operations-3.md#starttrustedaccessprogramorganizationapplication) |
+| `StartTrustedAccessProgramProjectApplication` | Prepare a provider application handoff for a named project. | [operations-3.md](operations-3.md#starttrustedaccessprogramprojectapplication) |
+| `StopAdvancedPromptOptimizationJob` | Stops an advanced prompt optimization job that is in progress. | [operations-3.md](operations-3.md#stopadvancedpromptoptimizationjob) |
+| `StopEvaluationJob` | Stops an evaluation job that is current being created or running. | [operations-3.md](operations-3.md#stopevaluationjob) |
+| `StopModelCustomizationJob` | Stops an active model customization job. | [operations-3.md](operations-3.md#stopmodelcustomizationjob) |
+| `StopModelInvocationJob` | Stops a batch inference job. | [operations-3.md](operations-3.md#stopmodelinvocationjob) |
+| `TagResource` | Associate tags with a resource. | [operations-3.md](operations-3.md#tagresource) |
+| `UntagResource` | Remove one or more tags from a resource. | [operations-3.md](operations-3.md#untagresource) |
+| `UpdateAutomatedReasoningPolicy` | Updates an existing Automated Reasoning policy with new rules, variables, or configuration. | [operations-3.md](operations-3.md#updateautomatedreasoningpolicy) |
+| `UpdateAutomatedReasoningPolicyAnnotations` | Updates the annotations for an Automated Reasoning policy build workflow. | [operations-3.md](operations-3.md#updateautomatedreasoningpolicyannotations) |
+| `UpdateAutomatedReasoningPolicyTestCase` | Updates an existing Automated Reasoning policy test. | [operations-3.md](operations-3.md#updateautomatedreasoningpolicytestcase) |
+| `UpdateCustomModelDeployment` | Updates a custom model deployment with a new custom model. | [operations-3.md](operations-3.md#updatecustommodeldeployment) |
+| `UpdateGuardrail` | Updates a guardrail with the values you specify. | [operations-3.md](operations-3.md#updateguardrail) |
+| `UpdateMarketplaceModelEndpoint` | Updates the configuration of an existing endpoint for a model from Amazon Bedrock Marketplace. | [operations-3.md](operations-3.md#updatemarketplacemodelendpoint) |
+| `UpdateProject` | Updates one mutable project field per call: exactly one of `name` or `dataRetention` must be set. | [operations-3.md](operations-3.md#updateproject) |
+| `UpdateProvisionedModelThroughput` | Updates the name or associated model for a Provisioned Throughput. | [operations-3.md](operations-3.md#updateprovisionedmodelthroughput) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `bedrock`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `bedrock`. | [shapes-2.md](shapes-2.md) |
 | Data types (shapes-3) | Structures, unions, enums and errors referenced by the operations of `bedrock`. | [shapes-3.md](shapes-3.md) |
