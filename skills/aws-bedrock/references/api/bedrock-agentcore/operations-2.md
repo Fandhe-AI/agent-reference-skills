@@ -893,7 +893,7 @@ Request (`StopRuntimeSessionRequest`):
 |---|---|---|---|---|---|
 | `runtimeSessionId` | string | header `X-Amzn-Bedrock-AgentCore-Runtime-Session-Id` | yes | length 33..256 | The ID of the session that you want to stop. |
 | `agentRuntimeArn` | string | uri | yes |  | The ARN of the agent that contains the session that you want to stop. |
-| `qualifier` | string | query `qualifier` | no |  | Optional qualifier to specify an agent alias, such as `prod` or `dev`. If you don't provide a value, the DEFAULT alias is used. |
+| `qualifier` | string | query `qualifier` | no |  | Optional qualifier to specify an agent alias, such as `prod`code> or `dev`. If you don't provide a value, the DEFAULT alias is used. |
 | `clientToken` | string | body | no | length 33..256; pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$` | Idempotent token used to identify the request. If you use the same token with multiple requests, the same response is returned. Use ClientToken to prevent the same request from being processed more than once. |
 
 Response (`StopRuntimeSessionResponse`):
