@@ -25,7 +25,9 @@ AWS のオブザーバビリティ系 API を収録するスキル。参照本�
 - 収録済み `devops-guru`: operation 全件（`operations-1.md`）とデータ型（`shapes-1.md`・`shapes-2.md`）
 - 収録済み `grafana`: operation 全件とデータ型
 - 収録済み `oam`: operation 全件とデータ型
-- 未収録: 残り 4 モデル（`observabilityadmin`・`rum`・`synthetics`・`xray`）、IAM アクション（`references/iam-actions/`）、手書きガイド
+- 収録済み `observabilityadmin`: operation 全件（`operations-1.md`）とデータ型（`shapes-1.md`・`shapes-2.md`）
+- 収録済み `rum`: データ型のみ（`shapes-1.md`。operation は未収録）
+- 未収録: 残り 2 モデル（`synthetics`・`xray`）、`rum` の operation、IAM アクション（`references/iam-actions/`）、手書きガイド
 
 ## ディレクトリ構成
 
@@ -47,7 +49,9 @@ skills/aws-observability/
         ├── cloudwatchomni/         README.md, operations-1.md, operations-2.md, operations-3.md, operations-4.md, shapes-1.md, shapes-2.md, shapes-3.md
         ├── devops-guru/            README.md, operations-1.md, shapes-1.md, shapes-2.md
         ├── grafana/                README.md, operations-1.md, shapes-1.md
-        └── oam/                    README.md, operations-1.md, shapes-1.md
+        ├── oam/                    README.md, operations-1.md, shapes-1.md
+        ├── observabilityadmin/     README.md, operations-1.md, shapes-1.md, shapes-2.md
+        └── rum/                    README.md, shapes-1.md
 ```
 
 `samples/` と `scripts/` は本スキルに無い。
@@ -59,12 +63,13 @@ skills/aws-observability/
 3. ページを開く。operation の見出しは `` ### `Name` `` 形式、データ型は `### <型名>` で引ける
 4. `cloudwatchomni` の operation は `operations-1.md`〜`operations-4.md` にある。データ型は `shapes-1.md`〜`shapes-3.md` の `### <型名>` で引く
 5. `devops-guru` のデータ型は `shapes-1.md`・`shapes-2.md` の `### <型名>` で引く
+6. `observabilityadmin` のデータ型は `shapes-1.md`・`shapes-2.md` の `### <型名>` で引く
 
 ## タスク → カテゴリ マッピング
 
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
-| 12 モデルの索引から選ぶ | api | [references/api/README.md](references/api/README.md) |
+| 14 モデルの索引から選ぶ | api | [references/api/README.md](references/api/README.md) |
 | investigation group の作成・更新・削除、リソースポリシー、タグ | api (aiops) | [references/api/aiops/README.md](references/api/aiops/README.md) |
 | workspace・scraper・rule groups namespace・alert manager・anomaly detector・logging 設定 | api (amp) | [references/api/amp/README.md](references/api/amp/README.md) |
 | Application Insights の application・problem・observation・workload の操作、データ型とエラー型 | api (application-insights) | [references/api/application-insights/README.md](references/api/application-insights/README.md) |
@@ -77,6 +82,8 @@ skills/aws-observability/
 | DevOps Guru の insight（`ListInsights`）・anomaly・notification channel（`AddNotificationChannel`）・cost estimation（`StartCostEstimation`）・resource collection・service integration の操作とデータ型・エラー型 | api (devops-guru) | [references/api/devops-guru/README.md](references/api/devops-guru/README.md) |
 | Amazon Managed Grafana の workspace（`CreateWorkspace`）・API key・service account / token・認証（`UpdateWorkspaceAuthentication`）・permission・license の操作とデータ型 | api (grafana) | [references/api/grafana/README.md](references/api/grafana/README.md) |
 | CloudWatch Observability Access Manager の monitoring account の sink（`CreateSink`・`PutSinkPolicy`）・source account の link（`CreateLink`）の操作とデータ型 | api (oam) | [references/api/oam/README.md](references/api/oam/README.md) |
+| CloudWatch Observability Admin の telemetry rule（組織単位を含む）・centralization rule・telemetry pipeline（`CreateTelemetryPipeline`）・connector・S3 Tables / dataset integration・telemetry evaluation（`StartTelemetryEvaluation`）の操作とデータ型 | api (observabilityadmin) | [references/api/observabilityadmin/README.md](references/api/observabilityadmin/README.md) |
+| CloudWatch RUM のデータ型・エラー型（`AppMonitor` 等。operation は未収録） | api (rum) | [references/api/rum/README.md](references/api/rum/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -88,7 +95,7 @@ skills/aws-observability/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`aiops` 2018-05-10・`amp` 2020-08-01・`application-insights` 2018-11-25・`application-signals` 2024-04-15・`cloudtrail` 2013-11-01・`cloudtrail-data` 2021-08-11・`cloudwatch` 2010-08-01・`cloudwatch-logs` 2014-03-28・`cloudwatchomni` 2025-01-01・`devops-guru` 2020-12-01・`grafana` 2020-08-18・`oam` 2022-06-10）
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`aiops` 2018-05-10・`amp` 2020-08-01・`application-insights` 2018-11-25・`application-signals` 2024-04-15・`cloudtrail` 2013-11-01・`cloudtrail-data` 2021-08-11・`cloudwatch` 2010-08-01・`cloudwatch-logs` 2014-03-28・`cloudwatchomni` 2025-01-01・`devops-guru` 2020-12-01・`grafana` 2020-08-18・`oam` 2022-06-10・`observabilityadmin` 2018-05-10・`rum` 2018-05-10）
 - operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）から `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の各サービスのページに載るコマンドのみ（operation ページの `CLI:` 行）
