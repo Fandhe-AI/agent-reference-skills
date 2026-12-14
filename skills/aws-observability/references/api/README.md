@@ -16,3 +16,5 @@
 | CloudWatch Observability Access Manager (`oam`) | Use Amazon CloudWatch Observability Access Manager to create and manage links between source accounts and monitoring ... | [oam/README.md](oam/README.md) |
 | CloudWatch Observability Admin Service (`observabilityadmin`) | You can use Amazon CloudWatch Observability Admin to discover and understand the state of telemetry configuration in ... | [observabilityadmin/README.md](observabilityadmin/README.md) |
 | CloudWatch RUM (`rum`) | With Amazon CloudWatch RUM, you can perform real-user monitoring to collect client-side data about your web application ... | [rum/README.md](rum/README.md) |
+| Synthetics (`synthetics`) | You can use Amazon CloudWatch Synthetics to continually monitor your services. | [synthetics/README.md](synthetics/README.md) |
+| AWS X-Ray (`xray`) | Amazon Web Services X-Ray provides APIs for managing debug traces and retrieving service maps and other data created by ... | [xray/README.md](xray/README.md) |
