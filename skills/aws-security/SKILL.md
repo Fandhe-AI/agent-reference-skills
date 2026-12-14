@@ -92,7 +92,8 @@ skills/aws-security/
         README.md
         operations-1.md
         operations-2.md
-        shapes-1.md      macie2/
+        shapes-1.md
+      macie2/
         README.md
         shapes-1.md
         shapes-2.md
