@@ -7,11 +7,11 @@ user-invocable: false
 
 # aws-networking
 
-AWS (Amazon Web Services) のネットワーク系スキル。収録は下記ディレクトリ構成の 21 モデル。
+AWS (Amazon Web Services) のネットワーク系スキル。収録は下記ディレクトリ構成の 22 モデル。
 
-- 収録済み: 各モデルの全 API operation（`operations-N.md`）とデータ型・エラー型（`shapes-N.md`、Smithy モデル由来）。各 operation に HTTP の要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある
-- データ型のみ: `servicediscovery`（AWS Cloud Map、`shapes-1.md`、operation は未収録）
-- 未収録: 上記以外のネットワーク系モデル、`servicediscovery` の operation、IAM アクション（`references/iam-actions/`）、手書きガイド
+- 収録済み: `vpc-lattice` を除く各モデルの全 API operation（`operations-N.md`）とデータ型・エラー型（`shapes-N.md`、Smithy モデル由来）。各 operation に HTTP の要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある
+- データ型のみ: `vpc-lattice`（Amazon VPC Lattice、`shapes-1.md`、operation は未収録）
+- 未収録: 上記以外のネットワーク系モデル、`vpc-lattice` の operation、IAM アクション（`references/iam-actions/`）、手書きガイド
 
 参照本文は英語（Smithy モデルからの生成物）。
 
@@ -44,7 +44,8 @@ skills/aws-networking/
       route53globalresolver/      # README.md / operations-1.md〜operations-2.md / shapes-1.md
       route53profiles/            # README.md / operations-1.md / shapes-1.md
       route53resolver/            # README.md / operations-1.md〜operations-2.md / shapes-1.md
-      servicediscovery/           # README.md / shapes-1.md
+      servicediscovery/           # README.md / operations-1.md〜operations-2.md / shapes-1.md
+      vpc-lattice/                # README.md / shapes-1.md
 ```
 
 `samples/` と `scripts/` は本スキルに無い。
@@ -86,7 +87,8 @@ skills/aws-networking/
 | Route 53 Global Resolver の resolver・DNS view・firewall rule・access source / token の operation（CreateGlobalResolver・CreateDNSView・CreateFirewallRule 等）とデータ型を知りたい | api (route53globalresolver) | [references/api/route53globalresolver/README.md](references/api/route53globalresolver/README.md) |
 | Route 53 Profiles の profile・VPC との association・resource association の operation（CreateProfile 等）とデータ型を知りたい | api (route53profiles) | [references/api/route53profiles/README.md](references/api/route53profiles/README.md) |
 | Route 53 Resolver の endpoint・rule・query logging・DNS Firewall の operation（CreateResolverEndpoint・CreateResolverRule・CreateFirewallRule 等）とデータ型を知りたい | api (route53resolver) | [references/api/route53resolver/README.md](references/api/route53resolver/README.md) |
-| AWS Cloud Map のデータ型を知りたい（operation は未収録） | api (servicediscovery) | [references/api/servicediscovery/README.md](references/api/servicediscovery/README.md) |
+| AWS Cloud Map の namespace・service・instance の登録と検出の operation（CreateService・RegisterInstance・DiscoverInstances 等）とデータ型を知りたい | api (servicediscovery) | [references/api/servicediscovery/README.md](references/api/servicediscovery/README.md) |
+| Amazon VPC Lattice のデータ型を知りたい（operation は未収録） | api (vpc-lattice) | [references/api/vpc-lattice/README.md](references/api/vpc-lattice/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -99,7 +101,7 @@ skills/aws-networking/
 
 出典（各ページの `source:` に pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`arc-region-switch` 2022-07-26・`arc-zonal-shift` 2022-10-30・`cloudfront-keyvaluestore` 2022-07-26・`cloudfront` 2020-05-31・`direct-connect` 2012-10-25・`global-accelerator` 2018-08-08・`interconnect` 2022-07-26・`internetmonitor` 2021-06-03・`network-firewall` 2020-11-12・`networkflowmonitor` 2023-04-19・`networkmanager` 2019-07-05・`networkmonitor` 2023-08-01・`route-53-domains` 2014-05-15・`route-53` 2013-04-01・`route53-recovery-cluster` 2019-12-02・`route53-recovery-control-config` 2020-11-02・`route53-recovery-readiness` 2019-12-02・`route53globalresolver` 2022-09-27・`route53profiles` 2018-05-10・`route53resolver` 2018-04-01・`servicediscovery` 2017-03-14）
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`arc-region-switch` 2022-07-26・`arc-zonal-shift` 2022-10-30・`cloudfront-keyvaluestore` 2022-07-26・`cloudfront` 2020-05-31・`direct-connect` 2012-10-25・`global-accelerator` 2018-08-08・`interconnect` 2022-07-26・`internetmonitor` 2021-06-03・`network-firewall` 2020-11-12・`networkflowmonitor` 2023-04-19・`networkmanager` 2019-07-05・`networkmonitor` 2023-08-01・`route-53-domains` 2014-05-15・`route-53` 2013-04-01・`route53-recovery-cluster` 2019-12-02・`route53-recovery-control-config` 2020-11-02・`route53-recovery-readiness` 2019-12-02・`route53globalresolver` 2022-09-27・`route53profiles` 2018-05-10・`route53resolver` 2018-04-01・`servicediscovery` 2017-03-14・`vpc-lattice` 2022-11-30）
 - operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）、取得 2026-12-01（CC BY-SA 4.0）。`references/iam-actions/` のページは未収録
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<model>/<version>/service-2.json` から `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）に載るコマンドのみ
