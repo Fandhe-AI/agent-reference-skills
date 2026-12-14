@@ -7,15 +7,15 @@ user-invocable: false
 
 # aws-containers
 
-AWS (Amazon Web Services) のコンテナ系スキル。API モデル `app-mesh`・`apprunner`・`ecr`・`ecr-public`・`ecs` の全 operation とデータ型と、IAM アクションの一部を収録する。
+AWS (Amazon Web Services) のコンテナ系スキル。API モデル `app-mesh`・`apprunner`・`ecr`・`ecr-public`・`ecs` の全 operation とデータ型と、IAM アクションを収録する。
 
 - 収録済み: `app-mesh` の 38 operation とデータ型（shapes-1 / shapes-2）
 - 収録済み: `apprunner` の 37 operation（operations-1）とデータ型（shapes-1）
 - 収録済み: `ecr-public` の operation（operations-1 / operations-2）とデータ型（shapes-1）
 - 収録済み: `ecr` の operation（operations-1 / operations-2）とデータ型（shapes-1 / shapes-2）
 - 収録済み: `ecs` の operation（operations-1〜operations-5）とデータ型（shapes-1〜shapes-4）
-- 収録済み（一部）: IAM アクション（`references/iam-actions/` の `appmesh`・`appmesh-preview`・`apprunner`・`ecr`・`ecr-public`・`ecs-mcp`）。`appmesh-preview` と `ecs-mcp` は API モデルを持たない IAM prefix
-- 未収録: `ecs` の IAM アクションページと手書きガイド（範囲は未定）
+- 収録済み: IAM アクション（`references/iam-actions/` の `appmesh`・`appmesh-preview`・`apprunner`・`ecr`・`ecr-public`・`ecs`・`ecs-mcp`）。`appmesh-preview` と `ecs-mcp` は API モデルを持たない IAM prefix
+- 未収録: 手書きガイド（範囲は未定）
 
 参照本文は英語。
 
@@ -40,6 +40,7 @@ skills/aws-containers/
       apprunner.md
       ecr.md
       ecr-public.md
+      ecs.md
       ecs-mcp.md
 ```
 
@@ -67,7 +68,7 @@ skills/aws-containers/
 | CreateRepository / PutImage / PutLifecyclePolicy / StartImageScan / CreatePullThroughCacheRule 等 ECR の operation、データ型・エラー型 | api (ecr) | [ecr](references/api/ecr/README.md) |
 | CreateRepository / PutImage / GetAuthorizationToken 等 ECR Public の operation、データ型・エラー型 | api (ecr-public) | [ecr-public](references/api/ecr-public/README.md) |
 | CreateCluster / CreateService / DescribeTasks / DescribeServices / ExecuteCommand / ListTasks / RunTask / StopTask / RegisterTaskDefinition / UpdateService / UpdateCluster 等 ECS の operation（operations-1〜5）、データ型（shapes-1〜4） | api (ecs) | [ecs](references/api/ecs/README.md) |
-| IAM ポリシーの Action・リソースタイプ・condition key（`appmesh`・`appmesh-preview`・`apprunner`・`ecr`・`ecr-public`・`ecs-mcp`。`ecs` は未収録） | iam-actions | [iam-actions](references/iam-actions/README.md) |
+| IAM ポリシーの Action・リソースタイプ・condition key（`appmesh`・`appmesh-preview`・`apprunner`・`ecr`・`ecr-public`・`ecs`・`ecs-mcp`） | iam-actions | [iam-actions](references/iam-actions/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -83,6 +84,7 @@ skills/aws-containers/
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`app-mesh` 2019-01-25・`apprunner` 2020-05-15・`ecr` 2015-09-21・`ecr-public` 2020-10-30・`ecs` 2014-11-13
 - `references/iam-actions/` と各モデルの `operations-N.md` の `IAM actions` 行: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の `list_appmesh.html`・`list_appmesh-preview.html`・`list_apprunner.html`・`list_ecr.html`・`list_ecr-public.html`・`list_ecs.html`・`list_ecs-mcp.html`（Markdown twin）、取得 2026-12-01（CC BY-SA 4.0）
 - `iam-actions/appmesh.md` のポリシー例: App Mesh User Guide `security_iam_id-based-policy-examples`、取得 2026-12-01（コードは MIT-0）
+- `iam-actions/ecs.md` のポリシー例: IAM User Guide `reference_policies_condition_examples-single-valued-context-keys`、取得 2026-12-01（コードは MIT-0）
 - `iam-actions/ecs-mcp.md` のポリシー例: Amazon ECS Developer Guide `ecs-mcp-getting-started`、取得 2026-12-01（コードは MIT-0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `service-2.json` から導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7 の `appmesh`・`apprunner`・`ecr`・`ecr-public`・`ecs` ページに載るコマンドのみ
@@ -90,7 +92,7 @@ skills/aws-containers/
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - AWS ドキュメントの本文由来の内容（`references/iam-actions/` と各 `operations-N.md` の `IAM actions` 行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコードは MIT-0（`iam-actions/appmesh.md`・`ecs-mcp.md` のポリシー例が該当）
+- AWS ドキュメントのコードは MIT-0（`iam-actions/appmesh.md`・`ecs.md`・`ecs-mcp.md` のポリシー例が該当）
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
