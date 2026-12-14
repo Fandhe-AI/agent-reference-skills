@@ -17,3 +17,4 @@
 | Inspector2 (`inspector2`) | Amazon Inspector is a vulnerability discovery service that automates continuous scanning for security vulnerabilities ... | [inspector2/README.md](inspector2/README.md) |
 | AWS Key Management Service (`kms`) | Key Management Service (KMS) is an encryption and key management web service. | [kms/README.md](kms/README.md) |
 | Amazon Macie 2 (`macie2`) | Amazon Macie | [macie2/README.md](macie2/README.md) |
+| AWS Network Security Manager Customer API (`network-security-manager`) | AWS Network Security Manager helps you centrally configure and deploy network security protections across your ... | [network-security-manager/README.md](network-security-manager/README.md) |
