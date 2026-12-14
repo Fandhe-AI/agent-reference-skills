@@ -23,3 +23,4 @@
 | Route 53 Profiles (`route53profiles`) | With Amazon Route 53 Profiles you can share Route 53 configurations with VPCs and Amazon Web Services accounts | [route53profiles/README.md](route53profiles/README.md) |
 | Amazon Route 53 Resolver (`route53resolver`) | When you create a VPC using Amazon VPC, you automatically get DNS resolution within the VPC from Route 53 Resolver. | [route53resolver/README.md](route53resolver/README.md) |
 | AWS Cloud Map (`servicediscovery`) | With Cloud Map, you can configure public DNS, private DNS, or HTTP namespaces that your microservice applications run ... | [servicediscovery/README.md](servicediscovery/README.md) |
+| Amazon VPC Lattice (`vpc-lattice`) | Amazon VPC Lattice is a fully managed application networking service that you use to connect, secure, and monitor all ... | [vpc-lattice/README.md](vpc-lattice/README.md) |
