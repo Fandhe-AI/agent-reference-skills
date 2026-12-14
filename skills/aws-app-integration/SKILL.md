@@ -1,7 +1,7 @@
 ---
 name: aws-app-integration
 description: >
-  AWS (Amazon Web Services) の AppFlow・AppIntegrations・B2B Data Interchange(b2bi)・CloudWatch Events・EventBridge・eventbridgev2・pipes・scheduler・schemas・MailManager・MQ・pinpoint-email・ses・sesv2・Step Functions(sfn)・SNS(sns)・sqs・swf の API・型。StartExecution・Publish・Subscribe・CreateFlow・CreatePartnership・PutEvents・PutRule・CreatePipe・CreateSchedule・CreateSchema・CreateBroker・SendEmail・SendRawEmail・SendBounce。
+  AWS (Amazon Web Services) の AppFlow・AppIntegrations・B2B Data Interchange (b2bi)・CloudWatch Events・EventBridge・eventbridgev2・pipes・scheduler・schemas・MailManager・MQ・pinpoint-email・ses・sesv2・Step Functions (sfn)・SNS (sns)・sqs・swf の operation・型。StartExecution・Publish・Subscribe・CreateFlow・CreatePartnership・PutEvents・PutRule・CreatePipe・CreateSchedule・CreateSchema・CreateBroker・SendEmail・SendRawEmail。
 user-invocable: false
 ---
 
@@ -11,12 +11,12 @@ AWS (Amazon Web Services) のアプリケーション統合系スキル。**現�
 
 - 収録済み（全 operation を `operations-N.md`、データ型・エラー型を `shapes-N.md` に収録。各 operation に要求行・CLI・boto3・IAM actions の行）:
   - `appflow`（Amazon AppFlow）・`appintegrations`（Amazon AppIntegrations Service）・`b2bi`（AWS B2B Data Interchange）・`eventbridge`（Amazon EventBridge）・`pipes`（Amazon EventBridge Pipes）・`scheduler`（Amazon EventBridge Scheduler）・`schemas`（Schemas、Amazon EventBridge Schema Registry）・`ses`（Amazon Simple Email Service）・`sns`（Amazon Simple Notification Service）・`sqs`（Amazon Simple Queue Service）
-  - `cloudwatch-events`（Amazon CloudWatch Events）
-  - `eventbridgev2`（Amazon EventBridgeV2）: CLI は `aws eventsv2`
-  - `mailmanager`（Amazon SES Mail Manager）: IAM は主に `ses:`
-  - `mq`（Amazon MQ、モデル名 AmazonMQ API）
-  - `pinpoint-email`（Amazon Pinpoint Email Service）: IAM は `ses:`
-  - `sesv2`（Amazon Simple Email Service API）: IAM は主に `ses:`
+  - `cloudwatch-events`（Amazon CloudWatch Events）: CLI・boto3・IAM は `aws events`・client `events`・`events:`
+  - `eventbridgev2`（Amazon EventBridgeV2）: CLI は `aws eventsv2`、boto3 client は `eventbridgev2`、IAM は `events:`
+  - `mailmanager`（Amazon SES Mail Manager）: CLI は `aws mailmanager`、boto3 client は `mailmanager`、IAM は主に `ses:`
+  - `mq`（Amazon MQ、モデル名 AmazonMQ API）: CLI は `aws mq`、boto3 client は `mq`、IAM は `mq:`
+  - `pinpoint-email`（Amazon Pinpoint Email Service）: CLI は `aws pinpoint-email`、boto3 client は `pinpoint-email`、IAM は `ses:`
+  - `sesv2`（Amazon Simple Email Service API）: CLI は `aws sesv2`、boto3 client は `sesv2`、IAM は主に `ses:`
   - `sfn`（AWS Step Functions）: CLI は `aws stepfunctions`、boto3 client は `stepfunctions`、IAM は `states:`
   - `swf`（Amazon Simple Workflow Service）: データ型のみ（`shapes-1.md`。operation と `shapes-2.md` は未収録）
 - 未収録（今後追加）: `swf` の operation（`operations-1.md`）と `shapes-2.md`、IAM アクション（`references/iam-actions/`）、手書きガイド（範囲は未定）
@@ -64,7 +64,7 @@ skills/aws-app-integration/
 
 補足:
 
-- operation は各モデルの `operations-N.md` の `### \`Name\`` 見出しで引ける。例: `appflow` の `CreateFlow`、`cloudwatch-events` / `eventbridge` の `PutRule`、`pipes` の `CreatePipe`、`scheduler` の `CreateSchedule`、`schemas` の `SearchSchemas`、`ses` の `SendRawEmail`、`sfn` の `StartExecution`、`sns` の `Publish`、`sqs` の `SendMessage`・`ReceiveMessage`
+- operation は各モデルの `operations-N.md` の `### \`Name\`` 見出しで引ける。例: `appflow` の `CreateFlow`、`cloudwatch-events` / `eventbridge` の `PutRule`、`pipes` の `CreatePipe`、`scheduler` の `CreateSchedule`、`schemas` の `SearchSchemas`、`ses` の `SendRawEmail`・`VerifyDomainIdentity`、`sesv2` の `CreateEmailIdentity`・`SendEmail`・`SendBulkEmail`、`sfn` の `StartExecution`、`sns` の `Publish`、`sqs` の `SendMessage`・`ReceiveMessage`
 - データ型・エラー型は `shapes-N.md` の `### <型名>` 見出しで引ける
 
 ## タスク → カテゴリ マッピング
@@ -75,19 +75,19 @@ skills/aws-app-integration/
 | AppFlow の flow・connector profile・connector の operation を知りたい | api (appflow) | [references/api/appflow/README.md](references/api/appflow/README.md) |
 | AppIntegrations の operation（データ統合・イベント統合・アプリケーション）を知りたい | api (appintegrations) | [references/api/appintegrations/README.md](references/api/appintegrations/README.md) |
 | B2B Data Interchange の operation（capability・partnership・profile・transformer、`StartTransformerJob`）を知りたい | api (b2bi) | [references/api/b2bi/README.md](references/api/b2bi/README.md) |
-| CloudWatch Events の event bus・rule・target・archive・replay・connection・API destination 等の operation を知りたい | api (cloudwatch-events) | [references/api/cloudwatch-events/README.md](references/api/cloudwatch-events/README.md) |
-| EventBridge の event bus・rule・target・archive・replay・connection・API destination・global endpoint 等の operation を知りたい | api (eventbridge) | [references/api/eventbridge/README.md](references/api/eventbridge/README.md) |
-| EventBridgeV2 の event bus・event source・subscriber・resource policy の operation（`PutEvents`）、CLI（`aws eventsv2`）を知りたい | api (eventbridgev2) | [references/api/eventbridgev2/README.md](references/api/eventbridgev2/README.md) |
+| CloudWatch Events の event bus・rule・target・archive・replay・connection・API destination 等の operation、`aws events`・client `events`・`events:` を知りたい | api (cloudwatch-events) | [references/api/cloudwatch-events/README.md](references/api/cloudwatch-events/README.md) |
+| EventBridge の event bus・rule・target・archive・replay・connection・API destination・global endpoint・partner event source 等の operation を知りたい | api (eventbridge) | [references/api/eventbridge/README.md](references/api/eventbridge/README.md) |
+| EventBridgeV2 の event bus・event source・subscriber・resource policy の operation（`PutEvents`・`PutRawEvents`）、CLI（`aws eventsv2`）を知りたい | api (eventbridgev2) | [references/api/eventbridgev2/README.md](references/api/eventbridgev2/README.md) |
 | Mail Manager の ingress point・rule set・traffic policy・relay・archive・address list・Add On の operation を知りたい | api (mailmanager) | [references/api/mailmanager/README.md](references/api/mailmanager/README.md) |
-| Amazon MQ の broker・configuration・user の operation（`CreateBroker`）を知りたい | api (mq) | [references/api/mq/README.md](references/api/mq/README.md) |
+| Amazon MQ の broker・configuration・user の operation（`CreateBroker`・`RebootBroker`・`Promote`）を知りたい | api (mq) | [references/api/mq/README.md](references/api/mq/README.md) |
 | Pinpoint Email の configuration set・dedicated IP pool・email identity・deliverability の operation（`SendEmail`・`CreateEmailIdentity`）を知りたい | api (pinpoint-email) | [references/api/pinpoint-email/README.md](references/api/pinpoint-email/README.md) |
-| EventBridge Pipes の pipe の operation（`CreatePipe`・`StartPipe`）を知りたい | api (pipes) | [references/api/pipes/README.md](references/api/pipes/README.md) |
-| EventBridge Scheduler の schedule・schedule group の operation（`CreateSchedule`）を知りたい | api (scheduler) | [references/api/scheduler/README.md](references/api/scheduler/README.md) |
+| EventBridge Pipes の pipe の operation（`CreatePipe`・`StartPipe`・`StopPipe`）を知りたい | api (pipes) | [references/api/pipes/README.md](references/api/pipes/README.md) |
+| EventBridge Scheduler の schedule・schedule group の operation（`CreateSchedule`・`UpdateSchedule`）を知りたい | api (scheduler) | [references/api/scheduler/README.md](references/api/scheduler/README.md) |
 | Schemas（EventBridge Schema Registry）の registry・schema・discoverer・code binding の operation（`CreateSchema`・`SearchSchemas`）を知りたい | api (schemas) | [references/api/schemas/README.md](references/api/schemas/README.md) |
-| SES (`ses`) の送信（`SendRawEmail`）・identity 検証・receipt rule・template・configuration set の operation を知りたい | api (ses) | [references/api/ses/README.md](references/api/ses/README.md) |
-| SES v2 (`sesv2`) の email identity・configuration set・contact list・template・export / import job・tenant の operation（`CreateEmailIdentity`）、送信（`SendEmail`・`SendBulkEmail`）を知りたい | api (sesv2) | [references/api/sesv2/README.md](references/api/sesv2/README.md) |
-| Step Functions (`sfn`) の state machine・execution・activity・alias・version・Map Run の operation（`StartExecution`）を知りたい | api (sfn) | [references/api/sfn/README.md](references/api/sfn/README.md) |
-| SNS (`sns`) の topic・subscription・platform application / endpoint・SMS sandbox の operation（`Publish`・`Subscribe`）を知りたい | api (sns) | [references/api/sns/README.md](references/api/sns/README.md) |
+| SES (`ses`) の送信（`SendRawEmail`・`SendTemplatedEmail`）・identity 検証・receipt rule・template・configuration set の operation を知りたい | api (ses) | [references/api/ses/README.md](references/api/ses/README.md) |
+| SES v2 (`sesv2`) の email identity・configuration set・contact list・template・export / import job・multi-region endpoint・tenant の operation（`CreateEmailIdentity`・`CreateContactList`）、送信（`SendEmail`・`SendBulkEmail`）・suppression を知りたい | api (sesv2) | [references/api/sesv2/README.md](references/api/sesv2/README.md) |
+| Step Functions (`sfn`) の state machine・execution・activity・alias・version・Map Run の operation（`StartExecution`・`SendTaskSuccess`）を知りたい | api (sfn) | [references/api/sfn/README.md](references/api/sfn/README.md) |
+| SNS (`sns`) の topic・subscription・platform application / endpoint・SMS sandbox の operation（`Publish`・`Subscribe`・`CreateTopic`）を知りたい | api (sns) | [references/api/sns/README.md](references/api/sns/README.md) |
 | SQS (`sqs`) の queue・message の operation（`SendMessage`・`ReceiveMessage`・`CreateQueue`）を知りたい | api (sqs) | [references/api/sqs/README.md](references/api/sqs/README.md) |
 | SWF (`swf`) のデータ型（`shapes-1.md`。operation は未収録）を知りたい | api (swf) | [references/api/swf/README.md](references/api/swf/README.md) |
 
