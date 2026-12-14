@@ -51,6 +51,51 @@
 | `AttachVpnGateway` | Attaches an available virtual private gateway to a VPC. | [operations-1.md](operations-1.md#attachvpngateway) |
 | `AuthorizeClientVpnIngress` | Adds an ingress authorization rule to a Client VPN endpoint. | [operations-1.md](operations-1.md#authorizeclientvpningress) |
 | `AuthorizeSecurityGroupEgress` | Adds the specified outbound (egress) rules to a security group. | [operations-1.md](operations-1.md#authorizesecuritygroupegress) |
+| `AuthorizeSecurityGroupIngress` | Adds the specified inbound (ingress) rules to a security group. | [operations-2.md](operations-2.md#authorizesecuritygroupingress) |
+| `BatchModifyIpamRoutingPolicyRegistrations` | Modifies multiple routing policy registrations in a single operation. | [operations-2.md](operations-2.md#batchmodifyipamroutingpolicyregistrations) |
+| `BundleInstance` | Bundles an Amazon instance store-backed Windows instance. | [operations-2.md](operations-2.md#bundleinstance) |
+| `CancelBundleTask` | Cancels a bundling operation for an instance store-backed Windows instance. | [operations-2.md](operations-2.md#cancelbundletask) |
+| `CancelCapacityReservation` | Cancels the specified Capacity Reservation, releases the reserved capacity, and changes the Capacity Reservation's ... | [operations-2.md](operations-2.md#cancelcapacityreservation) |
+| `CancelCapacityReservationFleets` | Cancels one or more Capacity Reservation Fleets. | [operations-2.md](operations-2.md#cancelcapacityreservationfleets) |
+| `CancelConversionTask` | Cancels an active conversion task. | [operations-2.md](operations-2.md#cancelconversiontask) |
+| `CancelDeclarativePoliciesReport` | Cancels the generation of an account status report. | [operations-2.md](operations-2.md#canceldeclarativepoliciesreport) |
+| `CancelExportTask` | Cancels an active export task. | [operations-2.md](operations-2.md#cancelexporttask) |
+| `CancelImageLaunchPermission` | Removes your Amazon Web Services account from the launch permissions for the specified AMI. | [operations-2.md](operations-2.md#cancelimagelaunchpermission) |
+| `CancelImportTask` | Cancels an in-process import virtual machine or import snapshot task. | [operations-2.md](operations-2.md#cancelimporttask) |
+| `CancelReservedInstancesListing` | Cancels the specified Reserved Instance listing in the Reserved Instance Marketplace. | [operations-2.md](operations-2.md#cancelreservedinstanceslisting) |
+| `CancelSpotFleetRequests` | Cancels the specified Spot Fleet requests. | [operations-2.md](operations-2.md#cancelspotfleetrequests) |
+| `CancelSpotInstanceRequests` | Cancels one or more Spot Instance requests. | [operations-2.md](operations-2.md#cancelspotinstancerequests) |
+| `ConfirmProductInstance` | Determines whether a product code is associated with an instance. | [operations-2.md](operations-2.md#confirmproductinstance) |
+| `CopyFpgaImage` | Copies the specified Amazon FPGA Image (AFI) to the current Region. | [operations-2.md](operations-2.md#copyfpgaimage) |
+| `CopyImage` | Initiates an AMI copy operation. | [operations-2.md](operations-2.md#copyimage) |
+| `CopySnapshot` | Creates an exact copy of an Amazon EBS snapshot. | [operations-2.md](operations-2.md#copysnapshot) |
+| `CopyVolumes` | Creates a crash-consistent, point-in-time copy of an existing Amazon EBS volume within the same Availability Zone. | [operations-2.md](operations-2.md#copyvolumes) |
+| `CreateApplicationStatusCheck` | Creates an application status check for monitoring the health of applications running on your instances. | [operations-2.md](operations-2.md#createapplicationstatuscheck) |
+| `CreateCapacityManagerDataExport` | Creates a new data export configuration for EC2 Capacity Manager. | [operations-2.md](operations-2.md#createcapacitymanagerdataexport) |
+| `CreateCapacityReservation` | Creates a new Capacity Reservation with the specified attributes. | [operations-2.md](operations-2.md#createcapacityreservation) |
+| `CreateCapacityReservationBySplitting` | Create a new Capacity Reservation by splitting the capacity of the source Capacity Reservation. | [operations-2.md](operations-2.md#createcapacityreservationbysplitting) |
+| `CreateCapacityReservationCancellationQuote` | Generates a cancellation quote for a future-dated Capacity Reservation that is within its commitment duration. | [operations-2.md](operations-2.md#createcapacityreservationcancellationquote) |
+| `CreateCapacityReservationDateChangeQuote` | Generates a quote for changing the start date of a future-dated Capacity Reservation that has not yet been delivered. | [operations-2.md](operations-2.md#createcapacityreservationdatechangequote) |
+| `CreateCapacityReservationFleet` | Creates a Capacity Reservation Fleet. | [operations-2.md](operations-2.md#createcapacityreservationfleet) |
+| `CreateCarrierGateway` | Creates a carrier gateway. | [operations-2.md](operations-2.md#createcarriergateway) |
+| `CreateClientVpnEndpoint` | Creates a Client VPN endpoint. | [operations-2.md](operations-2.md#createclientvpnendpoint) |
+| `CreateClientVpnRoute` | Adds a route to a network to a Client VPN endpoint. | [operations-2.md](operations-2.md#createclientvpnroute) |
+| `CreateCoipCidr` | Creates a range of customer-owned IP addresses. | [operations-2.md](operations-2.md#createcoipcidr) |
+| `CreateCoipPool` | Creates a pool of customer-owned IP (CoIP) addresses. | [operations-2.md](operations-2.md#createcoippool) |
+| `CreateCustomerGateway` | Provides information to Amazon Web Services about your customer gateway device. | [operations-2.md](operations-2.md#createcustomergateway) |
+| `CreateDefaultSubnet` | Creates a default subnet with a size `/20` IPv4 CIDR block in the specified Availability Zone in your default VPC. | [operations-2.md](operations-2.md#createdefaultsubnet) |
+| `CreateDefaultVpc` | Creates a default VPC with a size `/16` IPv4 CIDR block and a default subnet in each Availability Zone. | [operations-2.md](operations-2.md#createdefaultvpc) |
+| `CreateDelegateMacVolumeOwnershipTask` | Delegates ownership of the Amazon EBS root volume for an Apple silicon Mac instance to an administrative user. | [operations-2.md](operations-2.md#createdelegatemacvolumeownershiptask) |
+| `CreateDhcpOptions` | Creates a custom set of DHCP options. | [operations-2.md](operations-2.md#createdhcpoptions) |
+| `CreateEgressOnlyInternetGateway` | [IPv6 only] Creates an egress-only internet gateway for your VPC. | [operations-2.md](operations-2.md#createegressonlyinternetgateway) |
+| `CreateFleet` | Creates an EC2 Fleet that contains the configuration information for On-Demand Instances and Spot Instances. | [operations-2.md](operations-2.md#createfleet) |
+| `CreateFlowLogs` | Creates one or more flow logs to capture information about IP traffic for a specific network interface, subnet, or VPC. | [operations-2.md](operations-2.md#createflowlogs) |
+| `CreateFpgaImage` | Creates an Amazon FPGA Image (AFI) from the specified design checkpoint (DCP). | [operations-2.md](operations-2.md#createfpgaimage) |
+| `CreateImage` | Creates an Amazon EBS-backed AMI from an Amazon EBS-backed instance that is either running or stopped. | [operations-2.md](operations-2.md#createimage) |
+| `CreateImageUsageReport` | Creates a report that shows how your image is used across other Amazon Web Services accounts. | [operations-2.md](operations-2.md#createimageusagereport) |
+| `CreateInstanceConnectEndpoint` | Creates an EC2 Instance Connect Endpoint. | [operations-2.md](operations-2.md#createinstanceconnectendpoint) |
+| `CreateInstanceEventWindow` | Creates an event window in which scheduled events for the associated Amazon EC2 instances can run. | [operations-2.md](operations-2.md#createinstanceeventwindow) |
+| `CreateInstanceExportTask` | Exports a running or stopped instance to an Amazon S3 bucket. | [operations-2.md](operations-2.md#createinstanceexporttask) |
 | `DescribeIpamPolicies` | Describes one or more IPAM policies. | [operations-9.md](operations-9.md#describeipampolicies) |
 | `DescribeIpamPoolAllocations` | Describes IPAM pool allocations. | [operations-9.md](operations-9.md#describeipampoolallocations) |
 | `DescribeIpamPools` | Get information about your IPAM pools. | [operations-9.md](operations-9.md#describeipampools) |
