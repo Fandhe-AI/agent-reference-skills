@@ -11,3 +11,4 @@
 | Amazon Bedrock AgentCore Control (`bedrock-agentcore-control`) | Welcome to the Amazon Bedrock AgentCore Control plane API reference. | [bedrock-agentcore-control/README.md](bedrock-agentcore-control/README.md) |
 | Data Automation for Amazon Bedrock (`bedrock-data-automation`) | Amazon Bedrock Data Automation BuildTime | [bedrock-data-automation/README.md](bedrock-data-automation/README.md) |
 | Runtime for Amazon Bedrock Data Automation (`bedrock-data-automation-runtime`) | Amazon Bedrock Data Automation Runtime | [bedrock-data-automation-runtime/README.md](bedrock-data-automation-runtime/README.md) |
+| Amazon Bedrock Runtime (`bedrock-runtime`) | Describes the API operations for running inference using Amazon Bedrock models. | [bedrock-runtime/README.md](bedrock-runtime/README.md) |
