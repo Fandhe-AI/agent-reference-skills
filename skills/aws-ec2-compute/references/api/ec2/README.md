@@ -156,6 +156,110 @@
 | `DescribeVirtualEdgeNetworkGatewayRouteTableRib` | Describes the routing information base (RIB) of a virtual edge network gateway route table. | [operations-11.md](operations-11.md#describevirtualedgenetworkgatewayroutetablerib) |
 | `DescribeVirtualEdgeNetworkGatewayRouteTables` | Describes one or more virtual edge network gateway route tables. | [operations-11.md](operations-11.md#describevirtualedgenetworkgatewayroutetables) |
 | `DescribeVirtualEdgeNetworkGatewayRoutes` | Describes the static routes in your virtual edge network gateway route tables. | [operations-11.md](operations-11.md#describevirtualedgenetworkgatewayroutes) |
+| `DescribeVirtualEdgeNetworkGateways` | Describes one or more virtual edge network gateways. | [operations-12.md](operations-12.md#describevirtualedgenetworkgateways) |
+| `DescribeVirtualEdgeNetworkRouteServerPeers` | Describes one or more virtual edge network route server peers. | [operations-12.md](operations-12.md#describevirtualedgenetworkrouteserverpeers) |
+| `DescribeVolumeAttribute` | Describes the specified attribute of the specified volume. | [operations-12.md](operations-12.md#describevolumeattribute) |
+| `DescribeVolumeStatus` | Describes the status of the specified volumes. | [operations-12.md](operations-12.md#describevolumestatus) |
+| `DescribeVolumes` | Describes the specified EBS volumes or all of your EBS volumes. | [operations-12.md](operations-12.md#describevolumes) |
+| `DescribeVolumesModifications` | Describes the most recent volume modification request for the specified EBS volumes. | [operations-12.md](operations-12.md#describevolumesmodifications) |
+| `DescribeVpcAttribute` | Describes the specified attribute of the specified VPC. | [operations-12.md](operations-12.md#describevpcattribute) |
+| `DescribeVpcBlockPublicAccessExclusions` | Describe VPC Block Public Access (BPA) exclusions. | [operations-12.md](operations-12.md#describevpcblockpublicaccessexclusions) |
+| `DescribeVpcBlockPublicAccessOptions` | Describe VPC Block Public Access (BPA) options. | [operations-12.md](operations-12.md#describevpcblockpublicaccessoptions) |
+| `DescribeVpcClassicLink` | Describes the ClassicLink status of the specified VPCs. | [operations-12.md](operations-12.md#describevpcclassiclink) |
+| `DescribeVpcClassicLinkDnsSupport` | Describes the ClassicLink DNS support status of one or more VPCs. | [operations-12.md](operations-12.md#describevpcclassiclinkdnssupport) |
+| `DescribeVpcEncryptionControls` | Describes one or more VPC Encryption Control configurations. | [operations-12.md](operations-12.md#describevpcencryptioncontrols) |
+| `DescribeVpcEndpointAssociations` | Describes the VPC resources, VPC endpoint services, Amazon Lattice services, or service networks associated with the ... | [operations-12.md](operations-12.md#describevpcendpointassociations) |
+| `DescribeVpcEndpointConnectionNotifications` | Describes the connection notifications for VPC endpoints and VPC endpoint services. | [operations-12.md](operations-12.md#describevpcendpointconnectionnotifications) |
+| `DescribeVpcEndpointConnections` | Describes the VPC endpoint connections to your VPC endpoint services, including any endpoints that are pending your ... | [operations-12.md](operations-12.md#describevpcendpointconnections) |
+| `DescribeVpcEndpointServiceConfigurations` | Describes the VPC endpoint service configurations in your account (your services). | [operations-12.md](operations-12.md#describevpcendpointserviceconfigurations) |
+| `DescribeVpcEndpointServicePermissions` | Describes the principals (service consumers) that are permitted to discover your VPC endpoint service. | [operations-12.md](operations-12.md#describevpcendpointservicepermissions) |
+| `DescribeVpcEndpointServices` | Describes available services to which you can create a VPC endpoint. | [operations-12.md](operations-12.md#describevpcendpointservices) |
+| `DescribeVpcEndpoints` | Describes your VPC endpoints. | [operations-12.md](operations-12.md#describevpcendpoints) |
+| `DescribeVpcPeeringConnections` | Describes your VPC peering connections. | [operations-12.md](operations-12.md#describevpcpeeringconnections) |
+| `DescribeVpcs` | Describes your VPCs. | [operations-12.md](operations-12.md#describevpcs) |
+| `DescribeVpnConcentrators` | Describes one or more of your VPN concentrators. | [operations-12.md](operations-12.md#describevpnconcentrators) |
+| `DescribeVpnConnections` | Describes one or more of your VPN connections. | [operations-12.md](operations-12.md#describevpnconnections) |
+| `DescribeVpnGateways` | Describes one or more of your virtual private gateways. | [operations-12.md](operations-12.md#describevpngateways) |
+| `DetachClassicLinkVpc` | Unlinks (detaches) a linked EC2-Classic instance from a VPC. | [operations-12.md](operations-12.md#detachclassiclinkvpc) |
+| `DetachImageWatermark` | Removes a watermark from the specified AMI. | [operations-12.md](operations-12.md#detachimagewatermark) |
+| `DetachInternetGateway` | Detaches an internet gateway from a VPC, disabling connectivity between the internet and the VPC. | [operations-12.md](operations-12.md#detachinternetgateway) |
+| `DetachNetworkInterface` | Detaches a network interface from an instance. | [operations-12.md](operations-12.md#detachnetworkinterface) |
+| `DetachVerifiedAccessTrustProvider` | Detaches the specified Amazon Web Services Verified Access trust provider from the specified Amazon Web Services ... | [operations-12.md](operations-12.md#detachverifiedaccesstrustprovider) |
+| `DetachVolume` | Detaches an EBS volume from an instance. | [operations-12.md](operations-12.md#detachvolume) |
+| `DetachVpnGateway` | Detaches a virtual private gateway from a VPC. | [operations-12.md](operations-12.md#detachvpngateway) |
+| `DisableAddressTransfer` | Disables Elastic IP address transfer. | [operations-12.md](operations-12.md#disableaddresstransfer) |
+| `DisableAllowedImagesSettings` | Disables Allowed AMIs for your account in the specified Amazon Web Services Region. | [operations-12.md](operations-12.md#disableallowedimagessettings) |
+| `DisableApplicationStatusCheckSuppression` | Disables suppression of application status checks for the specified instances. | [operations-12.md](operations-12.md#disableapplicationstatuschecksuppression) |
+| `DisableAwsNetworkPerformanceMetricSubscription` | Disables Infrastructure Performance metric subscriptions. | [operations-12.md](operations-12.md#disableawsnetworkperformancemetricsubscription) |
+| `DisableCapacityManager` | Disables EC2 Capacity Manager for your account. | [operations-12.md](operations-12.md#disablecapacitymanager) |
+| `DisableEbsEncryptionByDefault` | Disables EBS encryption by default for your account in the current Region. | [operations-12.md](operations-12.md#disableebsencryptionbydefault) |
+| `DisableFastLaunch` | Discontinue Windows fast launch for a Windows AMI, and clean up existing pre-provisioned snapshots. | [operations-12.md](operations-12.md#disablefastlaunch) |
+| `DisableFastSnapshotRestores` | Disables fast snapshot restores for the specified snapshots in the specified Availability Zones. | [operations-12.md](operations-12.md#disablefastsnapshotrestores) |
+| `DisableImage` | Sets the AMI state to `disabled` and removes all launch permissions from the AMI. | [operations-12.md](operations-12.md#disableimage) |
+| `DisableImageBlockPublicAccess` | Disables block public access for AMIs at the account level in the specified Amazon Web Services Region. | [operations-12.md](operations-12.md#disableimageblockpublicaccess) |
+| `DisableImageDeprecation` | Cancels the deprecation of the specified AMI. | [operations-12.md](operations-12.md#disableimagedeprecation) |
+| `DisableImageDeregistrationProtection` | Disables deregistration protection for an AMI. | [operations-12.md](operations-12.md#disableimagederegistrationprotection) |
+| `DisableInstanceSqlHaStandbyDetections` | Disable Amazon EC2 instances running in an SQL Server High Availability cluster from SQL Server High Availability ... | [operations-12.md](operations-12.md#disableinstancesqlhastandbydetections) |
+| `DisableIpamOrganizationAdminAccount` | Disable the IPAM account. | [operations-13.md](operations-13.md#disableipamorganizationadminaccount) |
+| `DisableIpamPolicy` | Disables an IPAM policy. | [operations-13.md](operations-13.md#disableipampolicy) |
+| `DisableRouteServerPropagation` | Disables route propagation from a route server to a specified route table. | [operations-13.md](operations-13.md#disablerouteserverpropagation) |
+| `DisableSerialConsoleAccess` | Disables access to the EC2 serial console of all instances for your account. | [operations-13.md](operations-13.md#disableserialconsoleaccess) |
+| `DisableSnapshotBlockPublicAccess` | Disables the block public access for snapshots setting at the account level for the specified Amazon Web Services ... | [operations-13.md](operations-13.md#disablesnapshotblockpublicaccess) |
+| `DisableTransitGatewayRouteTablePropagation` | Disables the specified resource attachment from propagating routes to the specified propagation route table. | [operations-13.md](operations-13.md#disabletransitgatewayroutetablepropagation) |
+| `DisableVgwRoutePropagation` | Disables a virtual private gateway (VGW) from propagating routes to a specified route table of a VPC. | [operations-13.md](operations-13.md#disablevgwroutepropagation) |
+| `DisableVpcClassicLink` | Disables ClassicLink for a VPC. | [operations-13.md](operations-13.md#disablevpcclassiclink) |
+| `DisableVpcClassicLinkDnsSupport` | Disables ClassicLink DNS support for a VPC. | [operations-13.md](operations-13.md#disablevpcclassiclinkdnssupport) |
+| `DisassociateAddress` | Disassociates an Elastic IP address from the instance or network interface it's associated with. | [operations-13.md](operations-13.md#disassociateaddress) |
+| `DisassociateApplicationStatusCheck` | Disassociates an application status check from instances or tags. | [operations-13.md](operations-13.md#disassociateapplicationstatuscheck) |
+| `DisassociateCapacityReservationBillingOwner` | Cancels a pending request to assign billing of the unused capacity of a Capacity Reservation to a consumer account, or ... | [operations-13.md](operations-13.md#disassociatecapacityreservationbillingowner) |
+| `DisassociateClientVpnTargetNetwork` | Disassociates a target network from the specified Client VPN endpoint. | [operations-13.md](operations-13.md#disassociateclientvpntargetnetwork) |
+| `DisassociateEnclaveCertificateIamRole` | Disassociates an IAM role from an Certificate Manager (ACM) certificate. | [operations-13.md](operations-13.md#disassociateenclavecertificateiamrole) |
+| `DisassociateIamInstanceProfile` | Disassociates an IAM instance profile from a running or stopped instance. | [operations-13.md](operations-13.md#disassociateiaminstanceprofile) |
+| `DisassociateInstanceEventWindow` | Disassociates one or more targets from an event window. | [operations-13.md](operations-13.md#disassociateinstanceeventwindow) |
+| `DisassociateIpamByoasn` | Remove the association between your Autonomous System Number (ASN) and your BYOIP CIDR. | [operations-13.md](operations-13.md#disassociateipambyoasn) |
+| `DisassociateIpamResourceDiscovery` | Disassociates a resource discovery from an Amazon VPC IPAM. | [operations-13.md](operations-13.md#disassociateipamresourcediscovery) |
+| `DisassociateKmsKeyId` | Removes an associated KMS key from an Amazon EBS snapshot. | [operations-13.md](operations-13.md#disassociatekmskeyid) |
+| `DisassociateNatGatewayAddress` | Disassociates secondary Elastic IP addresses (EIPs) from a public NAT gateway. | [operations-13.md](operations-13.md#disassociatenatgatewayaddress) |
+| `DisassociateNetworkingFlexCostAllocationPolicy` | Disassociates a flex cost allocation policy from one or more network resources. | [operations-13.md](operations-13.md#disassociatenetworkingflexcostallocationpolicy) |
+| `DisassociateRouteServer` | Disassociates a route server from a VPC. | [operations-13.md](operations-13.md#disassociaterouteserver) |
+| `DisassociateRouteTable` | Disassociates a subnet or gateway from a route table. | [operations-13.md](operations-13.md#disassociateroutetable) |
+| `DisassociateSecurityGroupVpc` | Disassociates a security group from a VPC. | [operations-13.md](operations-13.md#disassociatesecuritygroupvpc) |
+| `DisassociateSubnetCidrBlock` | Disassociates a CIDR block from a subnet. | [operations-13.md](operations-13.md#disassociatesubnetcidrblock) |
+| `DisassociateTransitGatewayMulticastDomain` | Disassociates the specified subnets from the transit gateway multicast domain. | [operations-13.md](operations-13.md#disassociatetransitgatewaymulticastdomain) |
+| `DisassociateTransitGatewayPolicyTable` | Removes the association between an an attachment and a policy table. | [operations-13.md](operations-13.md#disassociatetransitgatewaypolicytable) |
+| `DisassociateTransitGatewayRouteTable` | Disassociates a resource attachment from a transit gateway route table. | [operations-13.md](operations-13.md#disassociatetransitgatewayroutetable) |
+| `DisassociateTrunkInterface` | Removes an association between a branch network interface with a trunk network interface. | [operations-13.md](operations-13.md#disassociatetrunkinterface) |
+| `DisassociateVpcCidrBlock` | Disassociates a CIDR block from a VPC. | [operations-13.md](operations-13.md#disassociatevpccidrblock) |
+| `EnableAddressTransfer` | Enables Elastic IP address transfer. | [operations-13.md](operations-13.md#enableaddresstransfer) |
+| `EnableAllowedImagesSettings` | Enables Allowed AMIs for your account in the specified Amazon Web Services Region. | [operations-13.md](operations-13.md#enableallowedimagessettings) |
+| `EnableApplicationStatusCheckSuppression` | Suppresses application status checks for the specified instances. | [operations-13.md](operations-13.md#enableapplicationstatuschecksuppression) |
+| `EnableAwsNetworkPerformanceMetricSubscription` | Enables Infrastructure Performance subscriptions. | [operations-13.md](operations-13.md#enableawsnetworkperformancemetricsubscription) |
+| `EnableCapacityManager` | Enables EC2 Capacity Manager for your account. | [operations-13.md](operations-13.md#enablecapacitymanager) |
+| `EnableEbsEncryptionByDefault` | Enables EBS encryption by default for your account in the current Region. | [operations-13.md](operations-13.md#enableebsencryptionbydefault) |
+| `EnableFastLaunch` | When you enable Windows fast launch for a Windows AMI, images are pre-provisioned, using snapshots to launch instances ... | [operations-13.md](operations-13.md#enablefastlaunch) |
+| `EnableFastSnapshotRestores` | Enables fast snapshot restores for the specified snapshots in the specified Availability Zones. | [operations-13.md](operations-13.md#enablefastsnapshotrestores) |
+| `EnableImage` | Re-enables a disabled AMI. | [operations-13.md](operations-13.md#enableimage) |
+| `EnableImageBlockPublicAccess` | Enables block public access for AMIs at the account level in the specified Amazon Web Services Region. | [operations-13.md](operations-13.md#enableimageblockpublicaccess) |
+| `EnableImageDeprecation` | Enables deprecation of the specified AMI at the specified date and time. | [operations-13.md](operations-13.md#enableimagedeprecation) |
+| `EnableImageDeregistrationProtection` | Enables deregistration protection for an AMI. | [operations-13.md](operations-13.md#enableimagederegistrationprotection) |
+| `EnableInstanceSqlHaStandbyDetections` | Enable Amazon EC2 instances running in an SQL Server High Availability cluster for SQL Server High Availability ... | [operations-13.md](operations-13.md#enableinstancesqlhastandbydetections) |
+| `EnableIpamInternetRegistryAssociation` | Enables Resource Public Key Infrastructure (RPKI) on an existing IPAM internet registry association by providing BGP ... | [operations-13.md](operations-13.md#enableipaminternetregistryassociation) |
+| `EnableIpamOrganizationAdminAccount` | Enable an Organizations member account as the IPAM admin account. | [operations-13.md](operations-13.md#enableipamorganizationadminaccount) |
+| `EnableIpamPolicy` | Enables an IPAM policy. | [operations-13.md](operations-13.md#enableipampolicy) |
+| `EnableReachabilityAnalyzerOrganizationSharing` | Establishes a trust relationship between Reachability Analyzer and Organizations. | [operations-13.md](operations-13.md#enablereachabilityanalyzerorganizationsharing) |
+| `EnableRouteServerPropagation` | Defines which route tables the route server can update with routes. | [operations-13.md](operations-13.md#enablerouteserverpropagation) |
+| `EnableSerialConsoleAccess` | Enables access to the EC2 serial console of all instances for your account. | [operations-13.md](operations-13.md#enableserialconsoleaccess) |
+| `EnableSnapshotBlockPublicAccess` | Enables or modifies the block public access for snapshots setting at the account level for the specified Amazon Web ... | [operations-13.md](operations-13.md#enablesnapshotblockpublicaccess) |
+| `EnableTransitGatewayRouteTablePropagation` | Enables the specified attachment to propagate routes to the specified propagation route table. | [operations-13.md](operations-13.md#enabletransitgatewayroutetablepropagation) |
+| `EnableVgwRoutePropagation` | Enables a virtual private gateway (VGW) to propagate routes to the specified route table of a VPC. | [operations-13.md](operations-13.md#enablevgwroutepropagation) |
+| `EnableVolumeIO` | Enables I/O operations for a volume that had I/O operations disabled because the data on the volume was potentially ... | [operations-13.md](operations-13.md#enablevolumeio) |
+| `EnableVpcClassicLink` | Enables a VPC for ClassicLink. | [operations-13.md](operations-13.md#enablevpcclassiclink) |
+| `EnableVpcClassicLinkDnsSupport` | Enables a VPC to support DNS hostname resolution for ClassicLink. | [operations-13.md](operations-13.md#enablevpcclassiclinkdnssupport) |
+| `ExportClientVpnClientCertificateRevocationList` | Downloads the client certificate revocation list for the specified Client VPN endpoint. | [operations-13.md](operations-13.md#exportclientvpnclientcertificaterevocationlist) |
+| `ExportClientVpnClientConfiguration` | Downloads the contents of the Client VPN endpoint configuration file for the specified Client VPN endpoint. | [operations-13.md](operations-13.md#exportclientvpnclientconfiguration) |
+| `ExportImage` | Exports an Amazon Machine Image (AMI) to a VM file. | [operations-13.md](operations-13.md#exportimage) |
+| `ExportTransitGatewayRoutes` | Exports routes from the specified transit gateway route table to the specified S3 bucket. | [operations-13.md](operations-13.md#exporttransitgatewayroutes) |
+| `ExportVerifiedAccessInstanceClientConfiguration` | Exports the client configuration for a Verified Access instance. | [operations-13.md](operations-13.md#exportverifiedaccessinstanceclientconfiguration) |
 | `ReplaceNetworkAclEntry` | Replaces an entry (rule) in a network ACL. | [operations-18.md](operations-18.md#replacenetworkaclentry) |
 | `ReplaceRoute` | Replaces an existing route within a route table in a VPC. | [operations-18.md](operations-18.md#replaceroute) |
 | `ReplaceRouteTableAssociation` | Changes the route table associated with a given subnet, internet gateway, or virtual private gateway in a VPC. | [operations-18.md](operations-18.md#replaceroutetableassociation) |
