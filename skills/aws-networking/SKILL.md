@@ -7,11 +7,11 @@ user-invocable: false
 
 # aws-networking
 
-AWS (Amazon Web Services) のネットワーク系スキル。**現時点で収録しているのは 14 モデル（`arc-region-switch`・`arc-zonal-shift`・`cloudfront-keyvaluestore`・`cloudfront`・`direct-connect`・`global-accelerator`・`interconnect`・`internetmonitor`・`network-firewall`・`networkflowmonitor`・`networkmanager`・`networkmonitor`・`route-53-domains`・`route-53`）のみ。うち `route-53` は一部**。
+AWS (Amazon Web Services) のネットワーク系スキル。収録は下記ディレクトリ構成の 17 モデル。
 
-- 収録済み: `route-53` を除く上記 13 モデルの全 API operation（`operations-N.md`）とデータ型・エラー型（`shapes-N.md`、Smithy モデル由来）。各 operation に HTTP の要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある
-- 収録済み（一部）: `route-53`（Amazon Route 53）の `operations-1.md`（README の表にある operation）と `shapes-1.md`・`shapes-2.md`（データ型 part 1〜2/2）。残りの operation は未収録
-- 未収録: 上記以外のネットワーク系モデル、`route-53` の残りの operation、IAM アクション（`references/iam-actions/`）、手書きガイド
+- 収録済み: 各モデルの全 API operation（`operations-N.md`）とデータ型・エラー型（`shapes-N.md`、Smithy モデル由来）。各 operation に HTTP の要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある
+- `route53-recovery-readiness` はデータ型のみ（`shapes-1.md`）。operation は未収録
+- 未収録: 上記以外のネットワーク系モデル、`route53-recovery-readiness` の operation、IAM アクション（`references/iam-actions/`）、手書きガイド
 
 参照本文は英語（Smithy モデルからの生成物）。
 
@@ -20,24 +20,27 @@ AWS (Amazon Web Services) のネットワーク系スキル。**現時点で収�
 ```text
 skills/aws-networking/
   SKILL.md
-  LICENSE.md                      # ライセンス・帰属表示（CC BY-SA 4.0 / MIT-0 / Apache-2.0）
+  LICENSE.md # ライセンス・帰属表示（CC BY-SA 4.0 / MIT-0 / Apache-2.0）
   references/
     api/                          # 機械生成: api-models-aws の Smithy モデル
       README.md
-      arc-region-switch/          # README.md / operations-1.md / shapes-1.md
-      arc-zonal-shift/            # README.md / operations-1.md / shapes-1.md
-      cloudfront-keyvaluestore/   # README.md / operations-1.md / shapes-1.md
-      cloudfront/                 # README.md / operations-1.md〜operations-4.md / shapes-1.md〜shapes-4.md
-      direct-connect/             # README.md / operations-1.md〜operations-2.md / shapes-1.md
-      global-accelerator/         # README.md / operations-1.md / shapes-1.md
-      interconnect/               # README.md / operations-1.md / shapes-1.md
-      internetmonitor/            # README.md / operations-1.md / shapes-1.md
-      network-firewall/           # README.md / operations-1.md〜operations-2.md / shapes-1.md〜shapes-2.md
-      networkflowmonitor/         # README.md / operations-1.md / shapes-1.md
-      networkmanager/             # README.md / operations-1.md〜operations-3.md / shapes-1.md〜shapes-2.md
-      networkmonitor/             # README.md / operations-1.md / shapes-1.md
-      route-53-domains/           # README.md / operations-1.md / shapes-1.md
-      route-53/                   # README.md / operations-1.md / shapes-1.md〜shapes-2.md
+      arc-region-switch/ # README.md / operations-1.md / shapes-1.md
+      arc-zonal-shift/ # README.md / operations-1.md / shapes-1.md
+      cloudfront-keyvaluestore/ # README.md / operations-1.md / shapes-1.md
+      cloudfront/ # README.md / operations-1.md〜operations-4.md / shapes-1.md〜shapes-4.md
+      direct-connect/ # README.md / operations-1.md〜operations-2.md / shapes-1.md
+      global-accelerator/ # README.md / operations-1.md / shapes-1.md
+      interconnect/ # README.md / operations-1.md / shapes-1.md
+      internetmonitor/ # README.md / operations-1.md / shapes-1.md
+      network-firewall/ # README.md / operations-1.md〜operations-2.md / shapes-1.md〜shapes-2.md
+      networkflowmonitor/ # README.md / operations-1.md / shapes-1.md
+      networkmanager/ # README.md / operations-1.md〜operations-3.md / shapes-1.md〜shapes-2.md
+      networkmonitor/ # README.md / operations-1.md / shapes-1.md
+      route-53-domains/ # README.md / operations-1.md / shapes-1.md
+      route-53/ # README.md / operations-1.md〜operations-2.md / shapes-1.md〜shapes-2.md
+      route53-recovery-cluster/ # README.md / operations-1.md / shapes-1.md
+      route53-recovery-control-config/ # README.md / operations-1.md / shapes-1.md
+      route53-recovery-readiness/ # README.md / shapes-1.md
 ```
 
 `samples/` と `scripts/` は本スキルに無い。
@@ -52,7 +55,7 @@ skills/aws-networking/
 
 補足:
 
-- `route-53` の operation は一部（`operations-1.md` のみ）。README の表から `operations-1.md#<小文字名>` へ進み、データ型は `shapes-1.md`・`shapes-2.md` を `### <型名>` 見出しで引く
+- `route53-recovery-readiness` のデータ型は `shapes-1.md` の `### <型名>` で引く
 - operation → 各モデルの `README.md` の表から `operations-N.md#<operation 名の小文字>` へ。データ型・エラー型は `shapes-N.md` の `### <型名>` 見出しで引ける（N は各モデルの README の Path 列のとおり）
 
 ## タスク → カテゴリ マッピング
@@ -63,17 +66,20 @@ skills/aws-networking/
 | リージョン切り替えの plan・plan execution・承認ステップ・Route 53 ヘルスチェックの API を知りたい | api (arc-region-switch) | [references/api/arc-region-switch/README.md](references/api/arc-region-switch/README.md) |
 | zonal shift・zonal autoshift・practice run・managed resource の API を知りたい | api (arc-zonal-shift) | [references/api/arc-zonal-shift/README.md](references/api/arc-zonal-shift/README.md) |
 | CloudFront KeyValueStore のキー取得・登録・一括更新の API を知りたい | api (cloudfront-keyvaluestore) | [references/api/cloudfront-keyvaluestore/README.md](references/api/cloudfront-keyvaluestore/README.md) |
-| CloudFront の distribution・invalidation・cache policy・function・origin access control などの operation（CreateDistribution・CreateInvalidation・DescribeFunction・ListDistributionsByOwnedResource 等）とデータ型（構造体・enum・エラー型）を知りたい | api (cloudfront) | [references/api/cloudfront/README.md](references/api/cloudfront/README.md) |
-| Direct Connect の connection・LAG・virtual interface・Direct Connect gateway・interconnect などの operation（CreateConnection・CreateLag・CreatePrivateVirtualInterface・CreateDirectConnectGateway 等）とデータ型（構造体・enum・エラー型）を知りたい | api (direct-connect) | [references/api/direct-connect/README.md](references/api/direct-connect/README.md) |
+| CloudFront の distribution・invalidation・cache policy・function・origin access control などの operation（CreateDistribution・CreateInvalidation 等）とデータ型を知りたい | api (cloudfront) | [references/api/cloudfront/README.md](references/api/cloudfront/README.md) |
+| Direct Connect の connection・LAG・virtual interface・Direct Connect gateway・interconnect などの operation（CreateConnection・CreateLag 等）とデータ型を知りたい | api (direct-connect) | [references/api/direct-connect/README.md](references/api/direct-connect/README.md) |
 | Global Accelerator の accelerator・listener・endpoint group・custom routing・BYOIP・cross-account attachment の operation（CreateAccelerator・CreateListener・CreateEndpointGroup 等）とデータ型を知りたい | api (global-accelerator) | [references/api/global-accelerator/README.md](references/api/global-accelerator/README.md) |
 | パートナーネットワークとの managed connection・connection proposal・environment・attach point の operation（AcceptConnectionProposal 等）とデータ型を知りたい（Direct Connect の interconnect とは別のモデル `interconnect`） | api (interconnect) | [references/api/interconnect/README.md](references/api/interconnect/README.md) |
 | CloudWatch Internet Monitor の monitor・health event・internet event・query の operation（CreateMonitor・GetHealthEvent・StartQuery 等）とデータ型を知りたい | api (internetmonitor) | [references/api/internetmonitor/README.md](references/api/internetmonitor/README.md) |
-| AWS Network Firewall の firewall・firewall policy・rule group・TLS inspection configuration・analysis report・flow capture の operation（CreateFirewall・CreateFirewallPolicy・CreateRuleGroup・CreateTLSInspectionConfiguration・StartAnalysisReport 等）とデータ型（構造体・enum・エラー型）を知りたい | api (network-firewall) | [references/api/network-firewall/README.md](references/api/network-firewall/README.md) |
-| Network Flow Monitor の monitor・scope・performance monitor・top contributors / workload insights の query の operation（CreateMonitor・CreateScope・CreatePerformanceMonitor・StartQueryMonitorTopContributors 等）とデータ型を知りたい | api (networkflowmonitor) | [references/api/networkflowmonitor/README.md](references/api/networkflowmonitor/README.md) |
-| AWS Network Manager の Cloud WAN core network・Transit Gateway ネットワークの operation（CreateGlobalNetwork・CreateCoreNetwork・CreateVpcAttachment・StartRouteAnalysis 等）とデータ型を知りたい | api (networkmanager) | [references/api/networkmanager/README.md](references/api/networkmanager/README.md) |
+| AWS Network Firewall の firewall・firewall policy・rule group・TLS inspection configuration・analysis report・flow capture の operation（CreateFirewall・CreateRuleGroup 等）とデータ型を知りたい | api (network-firewall) | [references/api/network-firewall/README.md](references/api/network-firewall/README.md) |
+| Network Flow Monitor の monitor・scope・performance monitor・top contributors / workload insights の query の operation（CreateMonitor・CreateScope 等）とデータ型を知りたい | api (networkflowmonitor) | [references/api/networkflowmonitor/README.md](references/api/networkflowmonitor/README.md) |
+| AWS Network Manager の Cloud WAN core network・Transit Gateway ネットワークの operation（CreateGlobalNetwork・CreateCoreNetwork 等）とデータ型を知りたい | api (networkmanager) | [references/api/networkmanager/README.md](references/api/networkmanager/README.md) |
 | CloudWatch Network Monitor の monitor・probe の operation（CreateMonitor・CreateProbe・UpdateProbe 等）とデータ型を知りたい | api (networkmonitor) | [references/api/networkmonitor/README.md](references/api/networkmonitor/README.md) |
-| Route 53 のドメイン登録・移管・更新・ネームサーバー・DS (delegation signer) レコードの operation（RegisterDomain・TransferDomain・CheckDomainAvailability・UpdateDomainNameservers 等）とデータ型を知りたい（`route-53` とは別のモデル） | api (route-53-domains) | [references/api/route-53-domains/README.md](references/api/route-53-domains/README.md) |
-| Route 53（DNS）の hosted zone・resource record set・health check・DNSSEC key-signing key・traffic policy の operation（CreateHostedZone・ChangeResourceRecordSets・CreateHealthCheck 等。一部のみ収録）とデータ型を知りたい | api (route-53) | [references/api/route-53/README.md](references/api/route-53/README.md) |
+| Route 53 のドメイン登録・移管・更新・ネームサーバー・DS (delegation signer) レコードの operation（RegisterDomain・TransferDomain 等）とデータ型を知りたい（`route-53` とは別のモデル） | api (route-53-domains) | [references/api/route-53-domains/README.md](references/api/route-53-domains/README.md) |
+| Route 53（DNS）の hosted zone・resource record set・health check・DNSSEC key-signing key・traffic policy の operation（CreateHostedZone・ChangeResourceRecordSets・CreateHealthCheck 等）とデータ型を知りたい | api (route-53) | [references/api/route-53/README.md](references/api/route-53/README.md) |
+| Route 53 Application Recovery Controller のデータプレーン（routing control の状態取得・更新、GetRoutingControlState・UpdateRoutingControlState 等）の operation とデータ型を知りたい | api (route53-recovery-cluster) | [references/api/route53-recovery-cluster/README.md](references/api/route53-recovery-cluster/README.md) |
+| Route 53 ARC のコントロールプレーン（cluster・control panel・routing control・safety rule、CreateCluster・CreateControlPanel・CreateSafetyRule 等）の operation とデータ型を知りたい | api (route53-recovery-control-config) | [references/api/route53-recovery-control-config/README.md](references/api/route53-recovery-control-config/README.md) |
+| Route 53 ARC readiness check のデータ型を知りたい（operation は未収録） | api (route53-recovery-readiness) | [references/api/route53-recovery-readiness/README.md](references/api/route53-recovery-readiness/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -86,7 +92,7 @@ skills/aws-networking/
 
 出典（各ページの `source:` に pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`arc-region-switch` 2022-07-26・`arc-zonal-shift` 2022-10-30・`cloudfront-keyvaluestore` 2022-07-26・`cloudfront` 2020-05-31・`direct-connect` 2012-10-25・`global-accelerator` 2018-08-08・`interconnect` 2022-07-26・`internetmonitor` 2021-06-03・`network-firewall` 2020-11-12・`networkflowmonitor` 2023-04-19・`networkmanager` 2019-07-05・`networkmonitor` 2023-08-01・`route-53-domains` 2014-05-15・`route-53` 2013-04-01）
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`arc-region-switch` 2022-07-26・`arc-zonal-shift` 2022-10-30・`cloudfront-keyvaluestore` 2022-07-26・`cloudfront` 2020-05-31・`direct-connect` 2012-10-25・`global-accelerator` 2018-08-08・`interconnect` 2022-07-26・`internetmonitor` 2021-06-03・`network-firewall` 2020-11-12・`networkflowmonitor` 2023-04-19・`networkmanager` 2019-07-05・`networkmonitor` 2023-08-01・`route-53-domains` 2014-05-15・`route-53` 2013-04-01・`route53-recovery-cluster` 2019-12-02・`route53-recovery-control-config` 2020-11-02・`route53-recovery-readiness` 2019-12-02）
 - operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）、取得 2026-12-01（CC BY-SA 4.0）。`references/iam-actions/` のページは未収録
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<model>/<version>/service-2.json` から `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）に載るコマンドのみ
