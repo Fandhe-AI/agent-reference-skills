@@ -419,6 +419,62 @@
 | `ModifyTransitGatewayVpcAttachment` | Modifies the specified VPC attachment. | [operations-16.md](operations-16.md#modifytransitgatewayvpcattachment) |
 | `ModifyVerifiedAccessEndpoint` | Modifies the configuration of the specified Amazon Web Services Verified Access endpoint. | [operations-16.md](operations-16.md#modifyverifiedaccessendpoint) |
 | `ModifyVerifiedAccessEndpointPolicy` | Modifies the specified Amazon Web Services Verified Access endpoint policy. | [operations-16.md](operations-16.md#modifyverifiedaccessendpointpolicy) |
+| `ModifyVerifiedAccessGroup` | Modifies the specified Amazon Web Services Verified Access group configuration. | [operations-17.md](operations-17.md#modifyverifiedaccessgroup) |
+| `ModifyVerifiedAccessGroupPolicy` | Modifies the specified Amazon Web Services Verified Access group policy. | [operations-17.md](operations-17.md#modifyverifiedaccessgrouppolicy) |
+| `ModifyVerifiedAccessInstance` | Modifies the configuration of the specified Amazon Web Services Verified Access instance. | [operations-17.md](operations-17.md#modifyverifiedaccessinstance) |
+| `ModifyVerifiedAccessInstanceLoggingConfiguration` | Modifies the logging configuration for the specified Amazon Web Services Verified Access instance. | [operations-17.md](operations-17.md#modifyverifiedaccessinstanceloggingconfiguration) |
+| `ModifyVerifiedAccessTrustProvider` | Modifies the configuration of the specified Amazon Web Services Verified Access trust provider. | [operations-17.md](operations-17.md#modifyverifiedaccesstrustprovider) |
+| `ModifyVolume` | You can modify several parameters of an existing EBS volume, including volume size, volume type, and IOPS capacity. | [operations-17.md](operations-17.md#modifyvolume) |
+| `ModifyVolumeAttribute` | Modifies a volume attribute. | [operations-17.md](operations-17.md#modifyvolumeattribute) |
+| `ModifyVpcAttribute` | Modifies the specified attribute of the specified VPC. | [operations-17.md](operations-17.md#modifyvpcattribute) |
+| `ModifyVpcBlockPublicAccessExclusion` | Modify VPC Block Public Access (BPA) exclusions. | [operations-17.md](operations-17.md#modifyvpcblockpublicaccessexclusion) |
+| `ModifyVpcBlockPublicAccessOptions` | Modify VPC Block Public Access (BPA) options. | [operations-17.md](operations-17.md#modifyvpcblockpublicaccessoptions) |
+| `ModifyVpcEncryptionControl` | Modifies the encryption control configuration for a VPC. | [operations-17.md](operations-17.md#modifyvpcencryptioncontrol) |
+| `ModifyVpcEndpoint` | Modifies attributes of a specified VPC endpoint. | [operations-17.md](operations-17.md#modifyvpcendpoint) |
+| `ModifyVpcEndpointConnectionNotification` | Modifies a connection notification for VPC endpoint or VPC endpoint service. | [operations-17.md](operations-17.md#modifyvpcendpointconnectionnotification) |
+| `ModifyVpcEndpointPayerResponsibility` | Modifies the billing account for VPC endpoint usage/charges. | [operations-17.md](operations-17.md#modifyvpcendpointpayerresponsibility) |
+| `ModifyVpcEndpointServiceConfiguration` | Modifies the attributes of the specified VPC endpoint service configuration. | [operations-17.md](operations-17.md#modifyvpcendpointserviceconfiguration) |
+| `ModifyVpcEndpointServicePayerResponsibility` | Modifies the payer responsibility for your VPC endpoint service. | [operations-17.md](operations-17.md#modifyvpcendpointservicepayerresponsibility) |
+| `ModifyVpcEndpointServicePermissions` | Modifies the permissions for your VPC endpoint service. | [operations-17.md](operations-17.md#modifyvpcendpointservicepermissions) |
+| `ModifyVpcPeeringConnectionOptions` | Modifies the VPC peering connection options on one side of a VPC peering connection. | [operations-17.md](operations-17.md#modifyvpcpeeringconnectionoptions) |
+| `ModifyVpcTenancy` | Modifies the instance tenancy attribute of the specified VPC. | [operations-17.md](operations-17.md#modifyvpctenancy) |
+| `ModifyVpnConnection` | Modifies the customer gateway or the target gateway of an Amazon Web Services Site-to-Site VPN connection. | [operations-17.md](operations-17.md#modifyvpnconnection) |
+| `ModifyVpnConnectionOptions` | Modifies the connection options for your Site-to-Site VPN connection. | [operations-17.md](operations-17.md#modifyvpnconnectionoptions) |
+| `ModifyVpnTunnelCertificate` | Modifies the VPN tunnel endpoint certificate. | [operations-17.md](operations-17.md#modifyvpntunnelcertificate) |
+| `ModifyVpnTunnelOptions` | Modifies the options for a VPN tunnel in an Amazon Web Services Site-to-Site VPN connection. | [operations-17.md](operations-17.md#modifyvpntunneloptions) |
+| `MonitorInstances` | Enables detailed monitoring for a running instance. | [operations-17.md](operations-17.md#monitorinstances) |
+| `MoveAddressToVpc` | Moves an Elastic IP address from the EC2-Classic platform to the EC2-VPC platform. | [operations-17.md](operations-17.md#moveaddresstovpc) |
+| `MoveByoipCidrToIpam` | Move a BYOIPv4 CIDR to IPAM from a public IPv4 pool. | [operations-17.md](operations-17.md#movebyoipcidrtoipam) |
+| `MoveCapacityReservationInstances` | Move available capacity from a source Capacity Reservation to a destination Capacity Reservation. | [operations-17.md](operations-17.md#movecapacityreservationinstances) |
+| `ProvisionByoipCidr` | Provisions an IPv4 or IPv6 address range for use with your Amazon Web Services resources through bring your own IP ... | [operations-17.md](operations-17.md#provisionbyoipcidr) |
+| `ProvisionIpamByoasn` | Provisions your Autonomous System Number (ASN) for use in your Amazon Web Services account. | [operations-17.md](operations-17.md#provisionipambyoasn) |
+| `ProvisionIpamPoolCidr` | Provision a CIDR to an IPAM pool. | [operations-17.md](operations-17.md#provisionipampoolcidr) |
+| `ProvisionPublicIpv4PoolCidr` | Provision a CIDR to a public IPv4 pool. | [operations-17.md](operations-17.md#provisionpublicipv4poolcidr) |
+| `PurchaseCapacityBlock` | Purchase the Capacity Block for use with your account. | [operations-17.md](operations-17.md#purchasecapacityblock) |
+| `PurchaseCapacityBlockExtension` | Purchase the Capacity Block extension for use with your account. | [operations-17.md](operations-17.md#purchasecapacityblockextension) |
+| `PurchaseHostReservation` | Purchase a reservation with configurations that match those of your Dedicated Host. | [operations-17.md](operations-17.md#purchasehostreservation) |
+| `PurchaseReservedInstancesOffering` | Purchases a Reserved Instance for use with your account. | [operations-17.md](operations-17.md#purchasereservedinstancesoffering) |
+| `PurchaseScheduledInstances` | Purchases the Scheduled Instances with the specified schedule. | [operations-17.md](operations-17.md#purchasescheduledinstances) |
+| `RebootInstances` | Requests a reboot of the specified instances. | [operations-17.md](operations-17.md#rebootinstances) |
+| `RegisterImage` | Registers an AMI. | [operations-17.md](operations-17.md#registerimage) |
+| `RegisterInstanceEventNotificationAttributes` | Registers a set of tag keys to include in scheduled event notifications for your resources. | [operations-17.md](operations-17.md#registerinstanceeventnotificationattributes) |
+| `RegisterTransitGatewayMulticastGroupMembers` | Registers members (network interfaces) with the transit gateway multicast group. | [operations-17.md](operations-17.md#registertransitgatewaymulticastgroupmembers) |
+| `RegisterTransitGatewayMulticastGroupSources` | Registers sources (network interfaces) with the specified transit gateway multicast group. | [operations-17.md](operations-17.md#registertransitgatewaymulticastgroupsources) |
+| `RejectCapacityReservationBillingOwnership` | Rejects a request to assign billing of the available capacity of a shared Capacity Reservation to your account. | [operations-17.md](operations-17.md#rejectcapacityreservationbillingownership) |
+| `RejectTransitGatewayClientVpnAttachment` | Rejects a Transit Gateway attachment request for a Client VPN endpoint. | [operations-17.md](operations-17.md#rejecttransitgatewayclientvpnattachment) |
+| `RejectTransitGatewayMulticastDomainAssociations` | Rejects a request to associate cross-account subnets with a transit gateway multicast domain. | [operations-17.md](operations-17.md#rejecttransitgatewaymulticastdomainassociations) |
+| `RejectTransitGatewayPeeringAttachment` | Rejects a transit gateway peering attachment request. | [operations-17.md](operations-17.md#rejecttransitgatewaypeeringattachment) |
+| `RejectTransitGatewaySseConnectAttachment` | Rejects an SSE Connect attachment to a transit gateway. | [operations-17.md](operations-17.md#rejecttransitgatewaysseconnectattachment) |
+| `RejectTransitGatewayVpcAttachment` | Rejects a request to attach a VPC to a transit gateway. | [operations-17.md](operations-17.md#rejecttransitgatewayvpcattachment) |
+| `RejectVpcEndpointConnections` | Rejects VPC endpoint connection requests to your VPC endpoint service. | [operations-17.md](operations-17.md#rejectvpcendpointconnections) |
+| `RejectVpcPeeringConnection` | Rejects a VPC peering connection request. | [operations-17.md](operations-17.md#rejectvpcpeeringconnection) |
+| `ReleaseAddress` | Releases the specified Elastic IP address. | [operations-17.md](operations-17.md#releaseaddress) |
+| `ReleaseHosts` | When you no longer want to use an On-Demand Dedicated Host it can be released. | [operations-17.md](operations-17.md#releasehosts) |
+| `ReleaseIpamPoolAllocation` | Release an allocation within an IPAM pool. | [operations-17.md](operations-17.md#releaseipampoolallocation) |
+| `ReplaceIamInstanceProfileAssociation` | Replaces an IAM instance profile for the specified running instance. | [operations-17.md](operations-17.md#replaceiaminstanceprofileassociation) |
+| `ReplaceImageCriteriaInAllowedImagesSettings` | Sets or replaces the criteria for Allowed AMIs. | [operations-17.md](operations-17.md#replaceimagecriteriainallowedimagessettings) |
+| `ReplaceImageInstanceTypeSpecification` | Replaces or removes the instance type specification for an AMI. | [operations-17.md](operations-17.md#replaceimageinstancetypespecification) |
+| `ReplaceNetworkAclAssociation` | Changes which network ACL a subnet is associated with. | [operations-17.md](operations-17.md#replacenetworkaclassociation) |
 | `ReplaceNetworkAclEntry` | Replaces an entry (rule) in a network ACL. | [operations-18.md](operations-18.md#replacenetworkaclentry) |
 | `ReplaceRoute` | Replaces an existing route within a route table in a VPC. | [operations-18.md](operations-18.md#replaceroute) |
 | `ReplaceRouteTableAssociation` | Changes the route table associated with a given subnet, internet gateway, or virtual private gateway in a VPC. | [operations-18.md](operations-18.md#replaceroutetableassociation) |
@@ -460,6 +516,15 @@
 | `UnassignIpv6Addresses` | Unassigns the specified IPv6 addresses or Prefix Delegation prefixes from a network interface. | [operations-18.md](operations-18.md#unassignipv6addresses) |
 | `UnassignPrivateIpAddresses` | Unassigns the specified secondary private IP addresses or IPv4 Prefix Delegation prefixes from a network interface. | [operations-18.md](operations-18.md#unassignprivateipaddresses) |
 | `UnassignPrivateNatGatewayAddress` | Unassigns secondary private IPv4 addresses from a private NAT gateway. | [operations-18.md](operations-18.md#unassignprivatenatgatewayaddress) |
+| `UnlockSnapshot` | Unlocks a snapshot that is locked in governance mode or that is locked in compliance mode but still in the cooling-off ... | [operations-19.md](operations-19.md#unlocksnapshot) |
+| `UnmonitorInstances` | Disables detailed monitoring for a running instance. | [operations-19.md](operations-19.md#unmonitorinstances) |
+| `UpdateCapacityManagerMonitoredTagKeys` | Activates or deactivates tag keys for monitoring by EC2 Capacity Manager. | [operations-19.md](operations-19.md#updatecapacitymanagermonitoredtagkeys) |
+| `UpdateCapacityManagerOrganizationsAccess` | Updates the Organizations access setting for EC2 Capacity Manager. | [operations-19.md](operations-19.md#updatecapacitymanagerorganizationsaccess) |
+| `UpdateInterruptibleCapacityReservationAllocation` | Modifies the number of instances allocated to an interruptible reservation, allowing you to add more capacity or ... | [operations-19.md](operations-19.md#updateinterruptiblecapacityreservationallocation) |
+| `UpdateSecurityGroupRuleDescriptionsEgress` | Updates the description of an egress (outbound) security group rule. | [operations-19.md](operations-19.md#updatesecuritygroupruledescriptionsegress) |
+| `UpdateSecurityGroupRuleDescriptionsIngress` | Updates the description of an ingress (inbound) security group rule. | [operations-19.md](operations-19.md#updatesecuritygroupruledescriptionsingress) |
+| `ValidateSecurityGroupQuotasForInterface` | Validates whether the specified security groups can be associated with a single network interface. | [operations-19.md](operations-19.md#validatesecuritygroupquotasforinterface) |
+| `WithdrawByoipCidr` | Stops advertising an address range that is provisioned as an address pool. | [operations-19.md](operations-19.md#withdrawbyoipcidr) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `ec2`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `ec2`. | [shapes-2.md](shapes-2.md) |
 | Data types (shapes-3) | Structures, unions, enums and errors referenced by the operations of `ec2`. | [shapes-3.md](shapes-3.md) |
