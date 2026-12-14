@@ -2,6 +2,88 @@
 
 | Name | Description | Path |
 |---|---|---|
+| `DescribeIpamPolicies` | Describes one or more IPAM policies. | [operations-9.md](operations-9.md#describeipampolicies) |
+| `DescribeIpamPoolAllocations` | Describes IPAM pool allocations. | [operations-9.md](operations-9.md#describeipampoolallocations) |
+| `DescribeIpamPools` | Get information about your IPAM pools. | [operations-9.md](operations-9.md#describeipampools) |
+| `DescribeIpamPrefixListResolverTargets` | Describes one or more IPAM prefix list resolver Targets. | [operations-9.md](operations-9.md#describeipamprefixlistresolvertargets) |
+| `DescribeIpamPrefixListResolvers` | Describes one or more IPAM prefix list resolvers. | [operations-9.md](operations-9.md#describeipamprefixlistresolvers) |
+| `DescribeIpamResourceDiscoveries` | Describes IPAM resource discoveries. | [operations-9.md](operations-9.md#describeipamresourcediscoveries) |
+| `DescribeIpamResourceDiscoveryAssociations` | Describes resource discovery association with an Amazon VPC IPAM. | [operations-9.md](operations-9.md#describeipamresourcediscoveryassociations) |
+| `DescribeIpamScopes` | Get information about your IPAM scopes. | [operations-9.md](operations-9.md#describeipamscopes) |
+| `DescribeIpams` | Get information about your IPAM pools. | [operations-9.md](operations-9.md#describeipams) |
+| `DescribeIpv6Pools` | Describes your IPv6 address pools. | [operations-9.md](operations-9.md#describeipv6pools) |
+| `DescribeKeyPairs` | Describes the specified key pairs or all of your key pairs. | [operations-9.md](operations-9.md#describekeypairs) |
+| `DescribeLaunchTemplateVersions` | Describes one or more versions of a specified launch template. | [operations-9.md](operations-9.md#describelaunchtemplateversions) |
+| `DescribeLaunchTemplates` | Describes one or more launch templates. | [operations-9.md](operations-9.md#describelaunchtemplates) |
+| `DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociations` | Describes the associations between virtual interface groups and local gateway route tables. | [operations-9.md](operations-9.md#describelocalgatewayroutetablevirtualinterfacegroupassociations) |
+| `DescribeLocalGatewayRouteTableVpcAssociations` | Describes the specified associations between VPCs and local gateway route tables. | [operations-9.md](operations-9.md#describelocalgatewayroutetablevpcassociations) |
+| `DescribeLocalGatewayRouteTables` | Describes one or more local gateway route tables. | [operations-9.md](operations-9.md#describelocalgatewayroutetables) |
+| `DescribeLocalGatewayVirtualInterfaceGroups` | Describes the specified local gateway virtual interface groups. | [operations-9.md](operations-9.md#describelocalgatewayvirtualinterfacegroups) |
+| `DescribeLocalGatewayVirtualInterfaces` | Describes the specified local gateway virtual interfaces. | [operations-9.md](operations-9.md#describelocalgatewayvirtualinterfaces) |
+| `DescribeLocalGateways` | Describes one or more local gateways. | [operations-9.md](operations-9.md#describelocalgateways) |
+| `DescribeLockedSnapshots` | Describes the lock status for a snapshot. | [operations-9.md](operations-9.md#describelockedsnapshots) |
+| `DescribeMacHosts` | Describes the specified EC2 Mac Dedicated Host or all of your EC2 Mac Dedicated Hosts. | [operations-9.md](operations-9.md#describemachosts) |
+| `DescribeMacModificationTasks` | Describes a System Integrity Protection (SIP) modification task or volume ownership delegation task for an Amazon EC2 ... | [operations-9.md](operations-9.md#describemacmodificationtasks) |
+| `DescribeManagedPrefixLists` | Describes your managed prefix lists and any Amazon Web Services-managed prefix lists. | [operations-9.md](operations-9.md#describemanagedprefixlists) |
+| `DescribeMetricCategories` | Describes the specified metric categories, or all of your metric categories. | [operations-9.md](operations-9.md#describemetriccategories) |
+| `DescribeMovingAddresses` | Describes your Elastic IP addresses that are being moved from or being restored to the EC2-Classic platform. | [operations-9.md](operations-9.md#describemovingaddresses) |
+| `DescribeNatGateways` | Describes your NAT gateways. | [operations-9.md](operations-9.md#describenatgateways) |
+| `DescribeNetworkAcls` | Describes your network ACLs. | [operations-9.md](operations-9.md#describenetworkacls) |
+| `DescribeNetworkInsightsAccessScopeAnalyses` | Describes the specified Network Access Scope analyses. | [operations-9.md](operations-9.md#describenetworkinsightsaccessscopeanalyses) |
+| `DescribeNetworkInsightsAccessScopes` | Describes the specified Network Access Scopes. | [operations-9.md](operations-9.md#describenetworkinsightsaccessscopes) |
+| `DescribeNetworkInsightsAnalyses` | Describes one or more of your network insights analyses. | [operations-9.md](operations-9.md#describenetworkinsightsanalyses) |
+| `DescribeNetworkInsightsPaths` | Describes one or more of your paths. | [operations-9.md](operations-9.md#describenetworkinsightspaths) |
+| `DescribeNetworkInterfaceAttribute` | Describes a network interface attribute. | [operations-9.md](operations-9.md#describenetworkinterfaceattribute) |
+| `DescribeNetworkInterfacePermissions` | Describes the permissions for your network interfaces. | [operations-9.md](operations-9.md#describenetworkinterfacepermissions) |
+| `DescribeNetworkInterfaces` | Describes the specified network interfaces or all your network interfaces. | [operations-9.md](operations-9.md#describenetworkinterfaces) |
+| `DescribeNetworkingFlexCostAllocationPolicies` | Describes one or more of your flex cost allocation policies. | [operations-9.md](operations-9.md#describenetworkingflexcostallocationpolicies) |
+| `DescribeNetworkingFlexCostAllocationPolicyAssociations` | Describes the associations between your flex cost allocation policies and network resources. | [operations-9.md](operations-9.md#describenetworkingflexcostallocationpolicyassociations) |
+| `DescribeOutpostLags` | Describes the Outposts link aggregation groups (LAGs). | [operations-9.md](operations-9.md#describeoutpostlags) |
+| `DescribePlacementGroups` | Describes the specified placement groups or all of your placement groups. | [operations-9.md](operations-9.md#describeplacementgroups) |
+| `DescribePrefixLists` | Describes available Amazon Web Services services in a prefix list format, which includes the prefix list name and ... | [operations-9.md](operations-9.md#describeprefixlists) |
+| `DescribePrincipalIdFormat` | Describes the ID format settings for the root user and all IAM roles and IAM users that have explicitly specified a ... | [operations-9.md](operations-9.md#describeprincipalidformat) |
+| `DescribePublicIpv4Pools` | Describes the specified IPv4 address pools. | [operations-9.md](operations-9.md#describepublicipv4pools) |
+| `ReplaceNetworkAclEntry` | Replaces an entry (rule) in a network ACL. | [operations-18.md](operations-18.md#replacenetworkaclentry) |
+| `ReplaceRoute` | Replaces an existing route within a route table in a VPC. | [operations-18.md](operations-18.md#replaceroute) |
+| `ReplaceRouteTableAssociation` | Changes the route table associated with a given subnet, internet gateway, or virtual private gateway in a VPC. | [operations-18.md](operations-18.md#replaceroutetableassociation) |
+| `ReplaceTransitGatewayRoute` | Replaces the specified route in the specified transit gateway route table. | [operations-18.md](operations-18.md#replacetransitgatewayroute) |
+| `ReplaceVpnTunnel` | Trigger replacement of specified VPN tunnel. | [operations-18.md](operations-18.md#replacevpntunnel) |
+| `ReportInstanceStatus` | Submits feedback about the status of an instance. | [operations-18.md](operations-18.md#reportinstancestatus) |
+| `RequestSpotFleet` | Creates a Spot Fleet request. | [operations-18.md](operations-18.md#requestspotfleet) |
+| `RequestSpotInstances` | Creates a Spot Instance request. | [operations-18.md](operations-18.md#requestspotinstances) |
+| `ResetAddressAttribute` | Resets the attribute of the specified IP address. | [operations-18.md](operations-18.md#resetaddressattribute) |
+| `ResetEbsDefaultKmsKeyId` | Resets the default KMS key for EBS encryption for your account in this Region to the Amazon Web Services managed KMS ... | [operations-18.md](operations-18.md#resetebsdefaultkmskeyid) |
+| `ResetFpgaImageAttribute` | Resets the specified attribute of the specified Amazon FPGA Image (AFI) to its default value. | [operations-18.md](operations-18.md#resetfpgaimageattribute) |
+| `ResetImageAttribute` | Resets an attribute of an AMI to its default value. | [operations-18.md](operations-18.md#resetimageattribute) |
+| `ResetInstanceAttribute` | Resets an attribute of an instance to its default value. | [operations-18.md](operations-18.md#resetinstanceattribute) |
+| `ResetNetworkInterfaceAttribute` | Resets a network interface attribute. | [operations-18.md](operations-18.md#resetnetworkinterfaceattribute) |
+| `ResetSnapshotAttribute` | Resets permission settings for the specified snapshot. | [operations-18.md](operations-18.md#resetsnapshotattribute) |
+| `RestoreAddressToClassic` | Restores an Elastic IP address that was previously moved to the EC2-VPC platform back to the EC2-Classic platform. | [operations-18.md](operations-18.md#restoreaddresstoclassic) |
+| `RestoreImageFromRecycleBin` | Restores an AMI from the Recycle Bin. | [operations-18.md](operations-18.md#restoreimagefromrecyclebin) |
+| `RestoreManagedPrefixListVersion` | Restores the entries from a previous version of a managed prefix list to a new version of the prefix list. | [operations-18.md](operations-18.md#restoremanagedprefixlistversion) |
+| `RestoreSnapshotFromRecycleBin` | Restores a snapshot from the Recycle Bin. | [operations-18.md](operations-18.md#restoresnapshotfromrecyclebin) |
+| `RestoreSnapshotTier` | Restores an archived Amazon EBS snapshot for use temporarily or permanently, or modifies the restore period or restore ... | [operations-18.md](operations-18.md#restoresnapshottier) |
+| `RestoreVolumeFromRecycleBin` | Restores a volume from the Recycle Bin. | [operations-18.md](operations-18.md#restorevolumefromrecyclebin) |
+| `RevokeClientVpnIngress` | Removes an ingress authorization rule from a Client VPN endpoint. | [operations-18.md](operations-18.md#revokeclientvpningress) |
+| `RevokeSecurityGroupEgress` | Removes the specified outbound (egress) rules from the specified security group. | [operations-18.md](operations-18.md#revokesecuritygroupegress) |
+| `RevokeSecurityGroupIngress` | Removes the specified inbound (ingress) rules from a security group. | [operations-18.md](operations-18.md#revokesecuritygroupingress) |
+| `RunInstances` | Launches the specified number of instances using an AMI for which you have permissions. | [operations-18.md](operations-18.md#runinstances) |
+| `RunScheduledInstances` | Launches the specified Scheduled Instances. | [operations-18.md](operations-18.md#runscheduledinstances) |
+| `SearchLocalGatewayRoutes` | Searches for routes in the specified local gateway route table. | [operations-18.md](operations-18.md#searchlocalgatewayroutes) |
+| `SearchTransitGatewayMulticastGroups` | Searches one or more transit gateway multicast groups and returns the group membership information. | [operations-18.md](operations-18.md#searchtransitgatewaymulticastgroups) |
+| `SearchTransitGatewayRoutes` | Searches for routes in the specified transit gateway route table. | [operations-18.md](operations-18.md#searchtransitgatewayroutes) |
+| `SendDiagnosticInterrupt` | Sends a diagnostic interrupt to the specified Amazon EC2 instance to trigger a kernel panic (on Linux instances), or a ... | [operations-18.md](operations-18.md#senddiagnosticinterrupt) |
+| `StartDeclarativePoliciesReport` | Generates an account status report. | [operations-18.md](operations-18.md#startdeclarativepoliciesreport) |
+| `StartInstances` | Starts an Amazon EBS-backed instance that you've previously stopped. | [operations-18.md](operations-18.md#startinstances) |
+| `StartNetworkInsightsAccessScopeAnalysis` | Starts analyzing the specified Network Access Scope. | [operations-18.md](operations-18.md#startnetworkinsightsaccessscopeanalysis) |
+| `StartNetworkInsightsAnalysis` | Starts analyzing the specified path. | [operations-18.md](operations-18.md#startnetworkinsightsanalysis) |
+| `StartVpcEndpointServicePrivateDnsVerification` | Initiates the verification process to prove that the service provider owns the private DNS name domain for the endpoint ... | [operations-18.md](operations-18.md#startvpcendpointserviceprivatednsverification) |
+| `StopInstances` | Stops an Amazon EBS-backed instance. | [operations-18.md](operations-18.md#stopinstances) |
+| `TerminateClientVpnConnections` | Terminates active Client VPN endpoint connections. | [operations-18.md](operations-18.md#terminateclientvpnconnections) |
+| `TerminateInstances` | Terminates (deletes) the specified instances. | [operations-18.md](operations-18.md#terminateinstances) |
+| `UnassignIpv6Addresses` | Unassigns the specified IPv6 addresses or Prefix Delegation prefixes from a network interface. | [operations-18.md](operations-18.md#unassignipv6addresses) |
+| `UnassignPrivateIpAddresses` | Unassigns the specified secondary private IP addresses or IPv4 Prefix Delegation prefixes from a network interface. | [operations-18.md](operations-18.md#unassignprivateipaddresses) |
+| `UnassignPrivateNatGatewayAddress` | Unassigns secondary private IPv4 addresses from a private NAT gateway. | [operations-18.md](operations-18.md#unassignprivatenatgatewayaddress) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `ec2`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `ec2`. | [shapes-2.md](shapes-2.md) |
 | Data types (shapes-3) | Structures, unions, enums and errors referenced by the operations of `ec2`. | [shapes-3.md](shapes-3.md) |

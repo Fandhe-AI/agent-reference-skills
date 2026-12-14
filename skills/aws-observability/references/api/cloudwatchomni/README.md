@@ -55,6 +55,43 @@
 | `GetView` | Returns the definition and metadata of the specified view. | [operations-2.md](operations-2.md#getview) |
 | `ListAccessGrants` | Returns AccessGrants, with optional filtering by domain, space, principal, or permission. | [operations-2.md](operations-2.md#listaccessgrants) |
 | `ListAccessProfiles` | Returns the access profiles in a space. | [operations-2.md](operations-2.md#listaccessprofiles) |
+| `ListAlerts` | Lists alerts within a space, optionally filtered by exact name(s), a single name prefix, or exact alertId(s), with ... | [operations-3.md](operations-3.md#listalerts) |
+| `ListAnomalies` | This operation is part of Observations, which is in preview release for Amazon CloudWatch Omni and is subject to change. | [operations-3.md](operations-3.md#listanomalies) |
+| `ListDomainAccessGrantsForOrganization` | Returns organization-level domain access grants, with optional filtering by domain, principal, or permission. | [operations-3.md](operations-3.md#listdomainaccessgrantsfororganization) |
+| `ListDomains` | Returns the caller's domains: the account-scoped domain and the organization-scoped domain, if either exists. | [operations-3.md](operations-3.md#listdomains) |
+| `ListExperimentRuns` | Lists the runs of an experiment. | [operations-3.md](operations-3.md#listexperimentruns) |
+| `ListExperiments` | Lists the experiments in the caller's account. | [operations-3.md](operations-3.md#listexperiments) |
+| `ListIntegrations` | Lists the integrations in the account, optionally filtered by type, status, or name. | [operations-3.md](operations-3.md#listintegrations) |
+| `ListLookups` | Lists the lookup tables in the caller's account and Region. | [operations-3.md](operations-3.md#listlookups) |
+| `ListObservations` | This operation is part of Observations, which is in preview release for Amazon CloudWatch Omni and is subject to change. | [operations-3.md](operations-3.md#listobservations) |
+| `ListOmniDashboards` | Returns the dashboards in a space, optionally filtered by name prefix. | [operations-3.md](operations-3.md#listomnidashboards) |
+| `ListOmniSlos` | Lists the SLOs in a space, with their current state, optionally filtered and sorted, with pagination. | [operations-3.md](operations-3.md#listomnislos) |
+| `ListSpaces` | Returns the spaces in the account, optionally filtered by domain. | [operations-3.md](operations-3.md#listspaces) |
+| `ListSpacesForOrganization` | Returns the spaces across all member accounts in the organization. | [operations-3.md](operations-3.md#listspacesfororganization) |
+| `ListTelemetryFields` | Lists fields available for telemetry queries. | [operations-3.md](operations-3.md#listtelemetryfields) |
+| `ListTelemetryQuerySessions` | Lists telemetry query sessions. | [operations-3.md](operations-3.md#listtelemetryquerysessions) |
+| `ListViews` | Lists the views in the caller's account and region. | [operations-3.md](operations-3.md#listviews) |
+| `PutExperimentRunResults` | Reports a batch of scored cases for a run. | [operations-3.md](operations-3.md#putexperimentrunresults) |
+| `PutIntelligenceConfiguration` | Creates or updates the intelligence configuration for the calling account in the current Region. | [operations-3.md](operations-3.md#putintelligenceconfiguration) |
+| `SearchPrincipals` | Searches Identity Center for users and groups in a domain. | [operations-3.md](operations-3.md#searchprincipals) |
+| `StartExperimentRun` | Starts a hosted run of an experiment. | [operations-3.md](operations-3.md#startexperimentrun) |
+| `StartTelemetryQuery` | Starts a telemetry query within a session. | [operations-3.md](operations-3.md#starttelemetryquery) |
+| `StartTelemetryQuerySession` | Starts a new telemetry query session. | [operations-3.md](operations-3.md#starttelemetryquerysession) |
+| `StopExperimentRun` | Stops a run. | [operations-3.md](operations-3.md#stopexperimentrun) |
+| `StopTelemetryQuery` | Stops a running telemetry query. | [operations-3.md](operations-3.md#stoptelemetryquery) |
+| `StopTelemetryQuerySession` | Stops a telemetry query session. | [operations-3.md](operations-3.md#stoptelemetryquerysession) |
+| `SubmitFeedback` | This operation is in preview release for Amazon CloudWatch Omni and is subject to change. | [operations-3.md](operations-3.md#submitfeedback) |
+| `UpdateAccessProfile` | Updates the name or description of an access profile. | [operations-3.md](operations-3.md#updateaccessprofile) |
+| `UpdateAlert` | Updates an existing alert. | [operations-3.md](operations-3.md#updatealert) |
+| `UpdateDomain` | Updates a domain's name or identity provider configuration. | [operations-3.md](operations-3.md#updatedomain) |
+| `UpdateDomainForOrganization` | Updates an organization domain's name or identity provider configuration. | [operations-4.md](operations-4.md#updatedomainfororganization) |
+| `UpdateExperiment` | Updates an experiment. | [operations-4.md](operations-4.md#updateexperiment) |
+| `UpdateIntegration` | Updates an existing integration, identified by its id, ARN, or name. | [operations-4.md](operations-4.md#updateintegration) |
+| `UpdateLookup` | Replaces a lookup table's content, its description, or both. | [operations-4.md](operations-4.md#updatelookup) |
+| `UpdateOmniDashboard` | Updates an existing dashboard within a space. | [operations-4.md](operations-4.md#updateomnidashboard) |
+| `UpdateOmniSlo` | Updates an existing SLO. | [operations-4.md](operations-4.md#updateomnislo) |
+| `UpdateSpace` | Updates a space. | [operations-4.md](operations-4.md#updatespace) |
+| `UpdateView` | Updates an existing view's definition and/or description. | [operations-4.md](operations-4.md#updateview) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `cloudwatchomni`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `cloudwatchomni`. | [shapes-2.md](shapes-2.md) |
 | Data types (shapes-3) | Structures, unions, enums and errors referenced by the operations of `cloudwatchomni`. | [shapes-3.md](shapes-3.md) |
