@@ -1,7 +1,7 @@
 ---
 name: aws-bedrock
 description: >
-  AWS (Amazon Web Services) の Bedrock API・operation・データ型・エラー型。bedrock(ListFoundationModels・GetGuardrail)・bedrock-runtime(Converse・InvokeModel)・agent-registry-control・agent-registry(SearchDiscoverableRegistryRecords)・agent-discovery・bedrock-agent-runtime(InvokeAgent・RetrieveAndGenerate)・bedrock-agent・bedrock-agentcore-control・bedrock-agentcore(InvokeAgentRuntime・Evaluate)・nova-act・IAM アクション・boto3・CLI
+  AWS (Amazon Web Services) の Bedrock operation・データ型・エラー型。bedrock(ListFoundationModels)・bedrock-runtime(Converse)・agent-registry-control・agent-registry(SearchDiscoverableRegistryRecords)・agent-discovery・bedrock-agent-runtime(InvokeAgent・RetrieveAndGenerate・SessionState)・bedrock-agent(CreateAgent)・bedrock-agentcore-control(CreateMemory)・bedrock-agentcore(InvokeAgentRuntime)・nova-act・IAM・boto3・CLI名
 user-invocable: false
 ---
 
