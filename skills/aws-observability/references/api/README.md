@@ -14,3 +14,5 @@
 | Amazon DevOps Guru (`devops-guru`) | Amazon DevOps Guru is a fully managed service that helps you identify anomalous behavior in business critical ... | [devops-guru/README.md](devops-guru/README.md) |
 | Amazon Managed Grafana (`grafana`) | Amazon Managed Grafana is a fully managed and secure data visualization service that you can use to instantly query, ... | [grafana/README.md](grafana/README.md) |
 | CloudWatch Observability Access Manager (`oam`) | Use Amazon CloudWatch Observability Access Manager to create and manage links between source accounts and monitoring ... | [oam/README.md](oam/README.md) |
+| CloudWatch Observability Admin Service (`observabilityadmin`) | You can use Amazon CloudWatch Observability Admin to discover and understand the state of telemetry configuration in ... | [observabilityadmin/README.md](observabilityadmin/README.md) |
+| CloudWatch RUM (`rum`) | With Amazon CloudWatch RUM, you can perform real-user monitoring to collect client-side data about your web application ... | [rum/README.md](rum/README.md) |
