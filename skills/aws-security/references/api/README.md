@@ -18,3 +18,4 @@
 | AWS Key Management Service (`kms`) | Key Management Service (KMS) is an encryption and key management web service. | [kms/README.md](kms/README.md) |
 | Amazon Macie 2 (`macie2`) | Amazon Macie | [macie2/README.md](macie2/README.md) |
 | AWS Network Security Manager Customer API (`network-security-manager`) | AWS Network Security Manager helps you centrally configure and deploy network security protections across your ... | [network-security-manager/README.md](network-security-manager/README.md) |
+| Payment Cryptography Data Plane (`payment-cryptography-data`) | You use the Amazon Web Services Payment Cryptography Data Plane to manage how encryption keys are used for ... | [payment-cryptography-data/README.md](payment-cryptography-data/README.md) |
