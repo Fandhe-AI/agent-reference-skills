@@ -9,7 +9,7 @@ user-invocable: false
 
 AWS (Amazon Web Services) のネットワーク系スキル。収録は下記ディレクトリ構成の 18 モデル。
 
-- 収録済み: 各モデルの全 API operation（`operations-N.md`）とデータ型・エラー型（`shapes-N.md`、Smithy モデル由来）。各 operation に要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある
+- 収録済み: 各モデルの全 API operation（`operations-N.md`）とデータ型・エラー型（`shapes-N.md`、Smithy モデル由来）。各 operation に HTTP の要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある
 - 未収録: 上記以外のネットワーク系モデル、IAM アクション（`references/iam-actions/`）、手書きガイド
 
 参照本文は英語（Smithy モデルからの生成物）。
@@ -62,22 +62,22 @@ skills/aws-networking/
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
 | 収録済みのモデルから目的のものを探したい | api | [references/api/README.md](references/api/README.md) |
-| リージョン切り替えの plan・plan execution・承認ステップの API を知りたい | api (arc-region-switch) | [references/api/arc-region-switch/README.md](references/api/arc-region-switch/README.md) |
-| zonal shift・autoshift・practice run の API を知りたい | api (arc-zonal-shift) | [references/api/arc-zonal-shift/README.md](references/api/arc-zonal-shift/README.md) |
+| リージョン切り替えの plan・plan execution・承認ステップ・Route 53 ヘルスチェックの API を知りたい | api (arc-region-switch) | [references/api/arc-region-switch/README.md](references/api/arc-region-switch/README.md) |
+| zonal shift・zonal autoshift・practice run・managed resource の API を知りたい | api (arc-zonal-shift) | [references/api/arc-zonal-shift/README.md](references/api/arc-zonal-shift/README.md) |
 | CloudFront KeyValueStore のキー取得・登録・一括更新の API を知りたい | api (cloudfront-keyvaluestore) | [references/api/cloudfront-keyvaluestore/README.md](references/api/cloudfront-keyvaluestore/README.md) |
-| CloudFront の distribution・invalidation・cache policy・function などの operation（CreateDistribution・CreateInvalidation 等）とデータ型 | api (cloudfront) | [references/api/cloudfront/README.md](references/api/cloudfront/README.md) |
-| Direct Connect の connection・LAG・virtual interface・gateway の operation（CreateConnection・CreateLag 等）とデータ型 | api (direct-connect) | [references/api/direct-connect/README.md](references/api/direct-connect/README.md) |
-| Global Accelerator の accelerator・listener・endpoint group・BYOIP の operation（CreateAccelerator・CreateListener・CreateEndpointGroup 等）とデータ型を知りたい | api (global-accelerator) | [references/api/global-accelerator/README.md](references/api/global-accelerator/README.md) |
-| パートナーネットワークとの managed connection・connection proposal の operation（AcceptConnectionProposal 等）とデータ型を知りたい（Direct Connect の interconnect とは別） | api (interconnect) | [references/api/interconnect/README.md](references/api/interconnect/README.md) |
-| CloudWatch Internet Monitor の monitor・health event・query の operation（CreateMonitor・GetHealthEvent・StartQuery 等）とデータ型を知りたい | api (internetmonitor) | [references/api/internetmonitor/README.md](references/api/internetmonitor/README.md) |
-| AWS Network Firewall の firewall・policy・rule group・TLS inspection の operation（CreateFirewall・CreateRuleGroup 等）とデータ型 | api (network-firewall) | [references/api/network-firewall/README.md](references/api/network-firewall/README.md) |
-| Network Flow Monitor の monitor・scope・performance monitorの operation（CreateMonitor・CreateScope 等）とデータ型を知りたい | api (networkflowmonitor) | [references/api/networkflowmonitor/README.md](references/api/networkflowmonitor/README.md) |
-| AWS Network Manager の Cloud WAN・Transit Gateway の operation（CreateGlobalNetwork・CreateCoreNetwork・CreateVpcAttachment・StartRouteAnalysis 等）とデータ型を知りたい | api (networkmanager) | [references/api/networkmanager/README.md](references/api/networkmanager/README.md) |
+| CloudFront の distribution・invalidation・cache policy・function・origin access control などの operation（CreateDistribution・CreateInvalidation・DescribeFunction・ListDistributionsByOwnedResource 等）とデータ型（構造体・enum・エラー型）を知りたい | api (cloudfront) | [references/api/cloudfront/README.md](references/api/cloudfront/README.md) |
+| Direct Connect の connection・LAG・virtual interface・Direct Connect gateway・interconnect などの operation（CreateConnection・CreateLag・CreatePrivateVirtualInterface・CreateDirectConnectGateway 等）とデータ型（構造体・enum・エラー型）を知りたい | api (direct-connect) | [references/api/direct-connect/README.md](references/api/direct-connect/README.md) |
+| Global Accelerator の accelerator・listener・endpoint group・custom routing・BYOIP・cross-account attachment の operation（CreateAccelerator・CreateListener・CreateEndpointGroup 等）とデータ型を知りたい | api (global-accelerator) | [references/api/global-accelerator/README.md](references/api/global-accelerator/README.md) |
+| パートナーネットワークとの managed connection・connection proposal・environment・attach point の operation（AcceptConnectionProposal 等）とデータ型を知りたい（Direct Connect の interconnect とは別のモデル `interconnect`） | api (interconnect) | [references/api/interconnect/README.md](references/api/interconnect/README.md) |
+| CloudWatch Internet Monitor の monitor・health event・internet event・query の operation（CreateMonitor・GetHealthEvent・StartQuery 等）とデータ型を知りたい | api (internetmonitor) | [references/api/internetmonitor/README.md](references/api/internetmonitor/README.md) |
+| AWS Network Firewall の firewall・firewall policy・rule group・TLS inspection configuration・analysis report・flow capture の operation（CreateFirewall・CreateFirewallPolicy・CreateRuleGroup・CreateTLSInspectionConfiguration・StartAnalysisReport 等）とデータ型（構造体・enum・エラー型）を知りたい | api (network-firewall) | [references/api/network-firewall/README.md](references/api/network-firewall/README.md) |
+| Network Flow Monitor の monitor・scope・performance monitor・top contributors / workload insights の query の operation（CreateMonitor・CreateScope・CreatePerformanceMonitor・StartQueryMonitorTopContributors 等）とデータ型を知りたい | api (networkflowmonitor) | [references/api/networkflowmonitor/README.md](references/api/networkflowmonitor/README.md) |
+| AWS Network Manager の Cloud WAN core network・Transit Gateway ネットワークの operation（CreateGlobalNetwork・CreateCoreNetwork・CreateVpcAttachment・StartRouteAnalysis 等）とデータ型を知りたい | api (networkmanager) | [references/api/networkmanager/README.md](references/api/networkmanager/README.md) |
 | CloudWatch Network Monitor の monitor・probe の operation（CreateMonitor・CreateProbe・UpdateProbe 等）とデータ型を知りたい | api (networkmonitor) | [references/api/networkmonitor/README.md](references/api/networkmonitor/README.md) |
-| Route 53 のドメイン登録・移管・ネームサーバー・DS レコードの operation（RegisterDomain・TransferDomain・CheckDomainAvailability・UpdateDomainNameservers 等）とデータ型を知りたい（`route-53` とは別のモデル） | api (route-53-domains) | [references/api/route-53-domains/README.md](references/api/route-53-domains/README.md) |
-| Route 53（DNS）の hosted zone・record set・health check・DNSSEC・traffic policy の operation（CreateHostedZone・ChangeResourceRecordSets・CreateHealthCheck 等）とデータ型を知りたい | api (route-53) | [references/api/route-53/README.md](references/api/route-53/README.md) |
-| Route 53 ARC のデータプレーン（GetRoutingControlState・UpdateRoutingControlState 等）の operation とデータ型を知りたい | api (route53-recovery-cluster) | [references/api/route53-recovery-cluster/README.md](references/api/route53-recovery-cluster/README.md) |
-| Route 53 ARC のコントロールプレーン（CreateCluster・CreateControlPanel・CreateSafetyRule 等）の operation とデータ型を知りたい | api (route53-recovery-control-config) | [references/api/route53-recovery-control-config/README.md](references/api/route53-recovery-control-config/README.md) |
+| Route 53 のドメイン登録・移管・更新・ネームサーバー・DS (delegation signer) レコードの operation（RegisterDomain・TransferDomain・CheckDomainAvailability・UpdateDomainNameservers 等）とデータ型を知りたい（`route-53` とは別のモデル） | api (route-53-domains) | [references/api/route-53-domains/README.md](references/api/route-53-domains/README.md) |
+| Route 53（DNS）の hosted zone・resource record set・health check・DNSSEC key-signing key・traffic policy の operation（CreateHostedZone・ChangeResourceRecordSets・CreateHealthCheck 等）とデータ型を知りたい | api (route-53) | [references/api/route-53/README.md](references/api/route-53/README.md) |
+| Route 53 Application Recovery Controller のデータプレーン（routing control の状態取得・更新、GetRoutingControlState・UpdateRoutingControlState 等）の operation とデータ型を知りたい | api (route53-recovery-cluster) | [references/api/route53-recovery-cluster/README.md](references/api/route53-recovery-cluster/README.md) |
+| Route 53 ARC のコントロールプレーン（cluster・control panel・routing control・safety rule、CreateCluster・CreateControlPanel・CreateSafetyRule 等）の operation とデータ型を知りたい | api (route53-recovery-control-config) | [references/api/route53-recovery-control-config/README.md](references/api/route53-recovery-control-config/README.md) |
 | Route 53 ARC readiness check の recovery group・cell・resource set・readiness check の operation（CreateRecoveryGroup・CreateReadinessCheck・GetReadinessCheckStatus 等）とデータ型を知りたい | api (route53-recovery-readiness) | [references/api/route53-recovery-readiness/README.md](references/api/route53-recovery-readiness/README.md) |
 | Route 53 Global Resolver の resolver・DNS view・firewall rule・access source / token の operation（CreateGlobalResolver・CreateDNSView・CreateFirewallRule 等）とデータ型を知りたい | api (route53globalresolver) | [references/api/route53globalresolver/README.md](references/api/route53globalresolver/README.md) |
 
