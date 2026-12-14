@@ -71,7 +71,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `City` | string | no | length 1..128; pattern `^[^\[;\]<>]+$` | The city you provide to create the certificate signing request. |
 | `Country` | string | no | length 2..2; pattern `^[A-Za-z]+$` | The country you provide to create the certificate signing request. |
 | `StateOrProvince` | string | no | length 1..128; pattern `^[^\[;\]<>]+$` | The state or province you provide to create the certificate signing request. |
-| `EmailAddress` | string | no | length 1..128; pattern `^[a-zA-Z0-9.!#$%&’*+/=?^_`{\|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)\*$` | The email address you provide to create the certificate signing request. |
+| `EmailAddress` | string | no | length 1..128; pattern `` ^[a-zA-Z0-9.!#$%&’*+/=?^_`{\|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)\*$ `` | The email address you provide to create the certificate signing request. |
 
 ### ConflictException
 
