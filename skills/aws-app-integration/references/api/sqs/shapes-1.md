@@ -470,6 +470,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sqs/service/2012-11-05/sqs-2012-11-05.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Deprecated: the data type `InvalidIdFormat` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "exception has been included in ReceiptHandleIsInvalid").
 
 ## Related
 
