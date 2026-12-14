@@ -12,3 +12,5 @@
 | Amazon CloudWatch Logs (`cloudwatch-logs`) | You can use Amazon CloudWatch Logs to monitor, store, and access your log files from EC2 instances, CloudTrail, and ... | [cloudwatch-logs/README.md](cloudwatch-logs/README.md) |
 | CloudWatch Omni (`cloudwatchomni`) | CloudWatch Omni is a unified observability experience built on Amazon CloudWatch. | [cloudwatchomni/README.md](cloudwatchomni/README.md) |
 | Amazon DevOps Guru (`devops-guru`) | Amazon DevOps Guru is a fully managed service that helps you identify anomalous behavior in business critical ... | [devops-guru/README.md](devops-guru/README.md) |
+| Amazon Managed Grafana (`grafana`) | Amazon Managed Grafana is a fully managed and secure data visualization service that you can use to instantly query, ... | [grafana/README.md](grafana/README.md) |
+| CloudWatch Observability Access Manager (`oam`) | Use Amazon CloudWatch Observability Access Manager to create and manage links between source accounts and monitoring ... | [oam/README.md](oam/README.md) |
