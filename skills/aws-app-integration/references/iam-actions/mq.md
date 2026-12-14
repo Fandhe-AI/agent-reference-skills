@@ -8,7 +8,9 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `mq:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `mq` from the Service Authorization Reference.
 
-Snippet taken from https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/security-api-authentication-authorization.html (lines 36-67 of its Markdown twin https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/security-api-authentication-authorization.md, retrieved 2026-12-01, verbatim: a policy example from the service's own documentation):
+Snippet taken from https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/security-api-authentication-authorization.html (lines 36-67 of its Markdown twin https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/security-api-authentication-authorization.md, retrieved 2026-12-01, verbatim except for the link syntax noted below: a policy example from the service's own documentation):
+
+Adapted (not in the official docs): the Markdown twin renders each EC2 action name and the `ec2:AuthorizedService` condition key as a Markdown link; the link syntax is removed so that the policy is valid JSON with plain identifiers.
 
 ```json
 {
@@ -16,29 +18,29 @@ Snippet taken from https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/
     "Statement": [{
         "Action": [
             "mq:*",
-            "[ec2:CreateNetworkInterface](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateNetworkInterface.html)",
-            "[ec2:DeleteNetworkInterface](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DeleteNetworkInterface.html)",
-            "[ec2:DetachNetworkInterface](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DetachNetworkInterface.html)",
-            "[ec2:DescribeInternetGateways](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeInternetGateways.html)",
-            "[ec2:DescribeNetworkInterfaces](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNetworkInterfaces.html)",
-            "[ec2:DescribeRouteTables](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeRouteTables.html)",
-            "[ec2:DescribeSecurityGroups](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeSecurityGroups.html)",
-            "[ec2:DescribeSubnets](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeSubnets.html)",
-            "[ec2:DescribeVpcs](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeVpcs.html)"
+            "ec2:CreateNetworkInterface",
+            "ec2:DeleteNetworkInterface",
+            "ec2:DetachNetworkInterface",
+            "ec2:DescribeInternetGateways",
+            "ec2:DescribeNetworkInterfaces",
+            "ec2:DescribeRouteTables",
+            "ec2:DescribeSecurityGroups",
+            "ec2:DescribeSubnets",
+            "ec2:DescribeVpcs"
         ],
         "Effect": "Allow",
         "Resource": "*"
     },{
         "Action": [
-            "[ec2:CreateNetworkInterfacePermission](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateNetworkInterfacePermission.html)",
-            "[ec2:DeleteNetworkInterfacePermission](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DeleteNetworkInterfacePermission.html)",
-            "[ec2:DescribeNetworkInterfacePermissions](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNetworkInterfacePermissions.html)"
+            "ec2:CreateNetworkInterfacePermission",
+            "ec2:DeleteNetworkInterfacePermission",
+            "ec2:DescribeNetworkInterfacePermissions"
         ],
         "Effect": "Allow",
         "Resource": "*",
         "Condition": {
             "StringEquals": {
-                "[ec2:AuthorizedService](https://docs.aws.amazon.com/IAM/latest/UserGuide/list_amazonec2.html#amazonec2-ec2_AuthorizedService)": "mq.amazonaws.com"
+                "ec2:AuthorizedService": "mq.amazonaws.com"
             }
         }
     }]
@@ -128,6 +130,7 @@ Snippet taken from https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/
 
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_mq.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - Source: https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/security-api-authentication-authorization.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/security-api-authentication-authorization.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
+- Adapted from the official docs: the Markdown twin shows the EC2 actions and the `ec2:AuthorizedService` condition key as Markdown links (for example `[ec2:CreateNetworkInterface](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateNetworkInterface.html)`); only the link syntax was removed, leaving the identifiers (the link text) unchanged.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related
