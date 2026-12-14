@@ -394,12 +394,12 @@ Snippet taken from https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitorin
 | `ListOmniDashboards` | `cloudwatchomni` | `cloudwatch:ListOmniDashboards` |
 | `ListSpaces` | `cloudwatchomni` | `cloudwatch:ListSpaces` |
 | `ListSpacesForOrganization` | `cloudwatchomni` | `cloudwatch:ListSpacesForOrganization` |
-| `ListTelemetryFields` | `cloudwatchomni` | `cloudwatch:GetRecords`, `cloudwatch:ListMetrics` |
+| `ListTelemetryFields` | `cloudwatchomni` | `cloudwatch:GetRecords`, `cloudwatch:ListMetrics`, `cloudwatch:ListTelemetryFields` |
 | `ListTelemetryQuerySessions` | `cloudwatchomni` | `cloudwatch:ListTelemetryQuerySessions` |
 | `ListViews` | `cloudwatchomni` | `cloudwatch:ListViews` |
 | `PutIntelligenceConfiguration` | `cloudwatchomni` | `cloudwatch:PutIntelligenceConfiguration` |
 | `SearchPrincipals` | `cloudwatchomni` | `cloudwatch:SearchPrincipals` |
-| `StartTelemetryQuery` | `cloudwatchomni` | `cloudwatch:GetMetricData`, `cloudwatch:GetRecords`, `cloudwatch:ListMetrics` |
+| `StartTelemetryQuery` | `cloudwatchomni` | `cloudwatch:GetMetricData`, `cloudwatch:GetRecords`, `cloudwatch:ListMetrics`, `cloudwatch:StartTelemetryQuery` |
 | `StartTelemetryQuerySession` | `cloudwatchomni` | `cloudwatch:StartTelemetryQuerySession` |
 | `StopTelemetryQuery` | `cloudwatchomni` | `cloudwatch:StopTelemetryQuery` |
 | `StopTelemetryQuerySession` | `cloudwatchomni` | `cloudwatch:StopTelemetryQuerySession` |
@@ -414,10 +414,11 @@ Snippet taken from https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitorin
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudwatch.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there, except the rows of "API operations and the actions they authorize" named under "Checked against the actions table" below. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudwatch.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there, except the rows of "API operations and the actions they authorize" named under "Checked against the actions table" and "Added from the actions table" below. "not listed" means the documentation has no value.
 - Source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/customer-managed-policies-cw.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/customer-managed-policies-cw.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 - Checked against the actions table: the "API operations defined by" entry of the reference lists same-named operations of several APIs under one item. For the rows of `ListTagsForResource` (SDK client `cloudwatch`), `TagResource` (SDK client `cloudwatch`), `UntagResource` (SDK client `cloudwatch`), the entry lists actions whose own entries in the actions table link to an operation of another API. Those actions are left out of these rows, the other actions of the entry are kept, and actions whose entries in the actions table link to this API's operation are added (the same mapping as the API reference pages generated from the service models). "not listed" in these rows means that no action remains.
+- Added from the actions table: the "API operations defined by" entry of the reference does not list the following actions for these rows, but their own entries in the actions table link to the operation's API Reference page, so they are added to the row (the same mapping as the API reference pages generated from the service models). `ListTelemetryFields` (SDK client `cloudwatchomni`): `cloudwatch:ListTelemetryFields` (linked to https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_ListTelemetryFields.html) | `StartTelemetryQuery` (SDK client `cloudwatchomni`): `cloudwatch:StartTelemetryQuery` (linked to https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_StartTelemetryQuery.html).
 
 ## Related
 

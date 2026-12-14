@@ -5,7 +5,7 @@ description: >
   Data：PutAuditEvents、cloudwatch-logs、CloudWatch
   investigations/AWS AI Ops (aiops)：CreateInvestigationGroup・PutInvestigationGroupPolicy、Managed
   Service for Prometheus (amp)：CreateWorkspace・CreateScraper・CreateRuleGroupsNamespace、Application
-  Insights：DescribeProblem、Application Signals：CreateServiceLevelObjective、xray
+  Insights：DescribeProblem、Application Signals：CreateServiceLevelObjective
 user-invocable: false
 ---
 
