@@ -448,7 +448,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `allowListIds` | list<string> | no |  | An array of unique identifiers, one for each allow list to include. |
 | `customDataIdentifierIds` | list<string> | no |  | An array of unique identifiers, one for each custom data identifier to include. |
-| `managedDataIdentifierIds` | list<string> | no |  | An array of unique identifiers, one for each managed data identifier to include.<br>Amazon Macie uses these managed data identifiers in addition to managed data identifiers that are subsequently released and recommended for automated sensitive data discovery. To retrieve a list of valid values for the managed data identifiers that are currently available, use the ListManagedDataIdentifiers operation.<br>\<para/> |
+| `managedDataIdentifierIds` | list<string> | no |  | An array of unique identifiers, one for each managed data identifier to include.<br>Amazon Macie uses these managed data identifiers in addition to managed data identifiers that are subsequently released and recommended for automated sensitive data discovery. To retrieve a list of valid values for the managed data identifiers that are currently available, use the ListManagedDataIdentifiers operation. |
 
 ### SensitivityInspectionTemplatesEntry
 
