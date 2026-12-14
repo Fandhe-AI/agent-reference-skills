@@ -1,7 +1,7 @@
 ---
 name: aws-networking
 description: >
-  AWS (Amazon Web Services) の Route 53 Resolver CreateResolverEndpoint・CreateResolverRule・CreateFirewallRuleGroup、Cloud Map (servicediscovery)、Route 53 Domains RegisterDomain、route-53 (DNS) HostedZone、CloudFront CreateDistribution・CreateInvalidation、Direct Connect CreateConnection・CreateLag、cloudfront-keyvaluestore GetKey、arc-region-switch CreatePlan、arc-zonal-shift StartZonalShift API・型。
+  AWS (Amazon Web Services) の Route 53 Resolver CreateResolverEndpoint、Cloud Map (servicediscovery)、Route 53 Domains RegisterDomain・TransferDomain、route-53 HostedZone、CloudFront CreateDistribution・UpdateVpcOrigin、Direct Connect CreateConnection・VirtualInterface・DirectConnectGateway、cloudfront-keyvaluestore PutKey、arc-region-switch StartPlanExecution、arc-zonal-shift StartZonalShift・StartPracticeRun。
 user-invocable: false
 ---
 
