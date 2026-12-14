@@ -1,7 +1,7 @@
 ---
 name: aws-app-integration
 description: >
-  AWS(Amazon Web Services)の AppFlow・AppIntegrations・B2B Data Interchange(b2bi)・CloudWatch Events・EventBridge・eventbridgev2・pipes・scheduler・schemas・MailManager・MQ・pinpoint-email・ses・sesv2・Step Functions(sfn)・SNS(sns)・sqs・swf の operation・型。StartExecution・Publish・Subscribe・CreateFlow・CreatePartnership・PutEvents・PutRule・CreatePipe・CreateSchedule・CreateSchema・CreateBroker・SendEmail・SendRawEmail・SendBounce。
+  AWS(Amazon Web Services)のAppFlow・AppIntegrations・B2B Data Interchange(b2bi)・CloudWatch Events・EventBridge・eventbridgev2・pipes・scheduler・schemas・MailManager・MQ・pinpoint-email・ses・sesv2・Step Functions(sfn)・SNS(sns)・sqs・swfの operation・型。StartExecution・Publish・Subscribe・CreateFlow・CreatePartnership・PutEvents・PutRule・CreatePipe・CreateSchedule・CreateSchema・CreateBroker・SendEmail・SendRawEmail・SendBounce。
 user-invocable: false
 ---
 
