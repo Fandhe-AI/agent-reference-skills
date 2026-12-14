@@ -368,6 +368,57 @@
 | `ModifyIdFormat` | Modifies the ID format for the specified resource on a per-Region basis. | [operations-15.md](operations-15.md#modifyidformat) |
 | `ModifyIdentityIdFormat` | Modifies the ID format of a resource for a specified IAM user, IAM role, or the root user for an account; or all IAM ... | [operations-15.md](operations-15.md#modifyidentityidformat) |
 | `ModifyImageAttribute` | Modifies the specified attribute of the specified AMI. | [operations-15.md](operations-15.md#modifyimageattribute) |
+| `ModifyInstanceAttribute` | Modifies the specified attribute of the specified instance. | [operations-16.md](operations-16.md#modifyinstanceattribute) |
+| `ModifyInstanceCapacityReservationAttributes` | Modifies the Capacity Reservation settings for a stopped instance. | [operations-16.md](operations-16.md#modifyinstancecapacityreservationattributes) |
+| `ModifyInstanceConnectEndpoint` | Modifies the specified EC2 Instance Connect Endpoint. | [operations-16.md](operations-16.md#modifyinstanceconnectendpoint) |
+| `ModifyInstanceCpuOptions` | By default, all vCPUs for the instance type are active when you launch an instance. | [operations-16.md](operations-16.md#modifyinstancecpuoptions) |
+| `ModifyInstanceCreditSpecification` | Modifies the credit option for CPU usage on a running or stopped burstable performance instance. | [operations-16.md](operations-16.md#modifyinstancecreditspecification) |
+| `ModifyInstanceEventStartTime` | Modifies the start time for a scheduled Amazon EC2 instance event. | [operations-16.md](operations-16.md#modifyinstanceeventstarttime) |
+| `ModifyInstanceEventWindow` | Modifies the specified event window. | [operations-16.md](operations-16.md#modifyinstanceeventwindow) |
+| `ModifyInstanceMaintenanceOptions` | Modifies the recovery behavior of your instance to disable simplified automatic recovery or set the recovery behavior ... | [operations-16.md](operations-16.md#modifyinstancemaintenanceoptions) |
+| `ModifyInstanceMetadataDefaults` | Modifies the default instance metadata service (IMDS) settings at the account level in the specified Amazon Web ... | [operations-16.md](operations-16.md#modifyinstancemetadatadefaults) |
+| `ModifyInstanceMetadataOptions` | Modify the instance metadata parameters on a running or stopped instance. | [operations-16.md](operations-16.md#modifyinstancemetadataoptions) |
+| `ModifyInstanceNetworkPerformanceOptions` | Change the configuration of the network performance options for an existing instance. | [operations-16.md](operations-16.md#modifyinstancenetworkperformanceoptions) |
+| `ModifyInstancePlacement` | Modifies the placement attributes for a specified instance. | [operations-16.md](operations-16.md#modifyinstanceplacement) |
+| `ModifyIpam` | Modify the configurations of an IPAM. | [operations-16.md](operations-16.md#modifyipam) |
+| `ModifyIpamPolicyAllocationRules` | Modifies the allocation rules in an IPAM policy. | [operations-16.md](operations-16.md#modifyipampolicyallocationrules) |
+| `ModifyIpamPool` | Modify the configurations of an IPAM pool. | [operations-16.md](operations-16.md#modifyipampool) |
+| `ModifyIpamPoolAllocation` | Modifies the description of an IPAM pool allocation. | [operations-16.md](operations-16.md#modifyipampoolallocation) |
+| `ModifyIpamPrefixListResolver` | Modifies an IPAM prefix list resolver. | [operations-16.md](operations-16.md#modifyipamprefixlistresolver) |
+| `ModifyIpamPrefixListResolverTarget` | Modifies an IPAM prefix list resolver target. | [operations-16.md](operations-16.md#modifyipamprefixlistresolvertarget) |
+| `ModifyIpamResourceCidr` | Modify a resource CIDR. | [operations-16.md](operations-16.md#modifyipamresourcecidr) |
+| `ModifyIpamResourceDiscovery` | Modifies a resource discovery. | [operations-16.md](operations-16.md#modifyipamresourcediscovery) |
+| `ModifyIpamRoutingPolicyRegistration` | Modifies an existing routing policy registration. | [operations-16.md](operations-16.md#modifyipamroutingpolicyregistration) |
+| `ModifyIpamScope` | Modify an IPAM scope. | [operations-16.md](operations-16.md#modifyipamscope) |
+| `ModifyLaunchTemplate` | Modifies a launch template. | [operations-16.md](operations-16.md#modifylaunchtemplate) |
+| `ModifyLocalGatewayRoute` | Modifies the specified local gateway route. | [operations-16.md](operations-16.md#modifylocalgatewayroute) |
+| `ModifyManagedPrefixList` | Modifies the specified managed prefix list. | [operations-16.md](operations-16.md#modifymanagedprefixlist) |
+| `ModifyManagedResourceVisibility` | Modifies the managed resource visibility configuration for the account. | [operations-16.md](operations-16.md#modifymanagedresourcevisibility) |
+| `ModifyMetricCategory` | Modifies the metrics in the specified metric category. | [operations-16.md](operations-16.md#modifymetriccategory) |
+| `ModifyNetworkInterfaceAttribute` | Modifies the specified network interface attribute. | [operations-16.md](operations-16.md#modifynetworkinterfaceattribute) |
+| `ModifyNetworkingFlexCostAllocationPolicy` | Modifies a flex cost allocation policy. | [operations-16.md](operations-16.md#modifynetworkingflexcostallocationpolicy) |
+| `ModifyPrivateDnsNameOptions` | Modifies the options for instance hostnames for the specified instance. | [operations-16.md](operations-16.md#modifyprivatednsnameoptions) |
+| `ModifyPublicIpDnsNameOptions` | Modify public hostname options for a network interface. | [operations-16.md](operations-16.md#modifypublicipdnsnameoptions) |
+| `ModifyReservedInstances` | Modifies the configuration of your Reserved Instances, such as the Availability Zone, instance count, or instance type. | [operations-16.md](operations-16.md#modifyreservedinstances) |
+| `ModifyRouteServer` | Modifies the configuration of an existing route server. | [operations-16.md](operations-16.md#modifyrouteserver) |
+| `ModifySecurityGroupRules` | Modifies the rules of a security group. | [operations-16.md](operations-16.md#modifysecuritygrouprules) |
+| `ModifySnapshotAttribute` | Adds or removes permission settings for the specified snapshot. | [operations-16.md](operations-16.md#modifysnapshotattribute) |
+| `ModifySnapshotTier` | Archives an Amazon EBS snapshot. | [operations-16.md](operations-16.md#modifysnapshottier) |
+| `ModifySpotFleetRequest` | Modifies the specified Spot Fleet request. | [operations-16.md](operations-16.md#modifyspotfleetrequest) |
+| `ModifySubnetAttribute` | Modifies a subnet attribute. | [operations-16.md](operations-16.md#modifysubnetattribute) |
+| `ModifyTrafficMirrorFilterNetworkServices` | Allows or restricts mirroring network services. | [operations-16.md](operations-16.md#modifytrafficmirrorfilternetworkservices) |
+| `ModifyTrafficMirrorFilterRule` | Modifies the specified Traffic Mirror rule. | [operations-16.md](operations-16.md#modifytrafficmirrorfilterrule) |
+| `ModifyTrafficMirrorSession` | Modifies a Traffic Mirror session. | [operations-16.md](operations-16.md#modifytrafficmirrorsession) |
+| `ModifyTransitGateway` | Modifies the specified transit gateway. | [operations-16.md](operations-16.md#modifytransitgateway) |
+| `ModifyTransitGatewayAttachmentNatConfiguration` | Modifies the NAT configuration for the specified transit gateway attachment. | [operations-16.md](operations-16.md#modifytransitgatewayattachmentnatconfiguration) |
+| `ModifyTransitGatewayMeteringPolicy` | Modifies a transit gateway metering policy. | [operations-16.md](operations-16.md#modifytransitgatewaymeteringpolicy) |
+| `ModifyTransitGatewayNetworkFunctionAttachment` | Adds Availability Zones to or removes Availability Zones from the specified network function attachment. | [operations-16.md](operations-16.md#modifytransitgatewaynetworkfunctionattachment) |
+| `ModifyTransitGatewayPeeringAttachment` | Modifies the options for a transit gateway peering attachment. | [operations-16.md](operations-16.md#modifytransitgatewaypeeringattachment) |
+| `ModifyTransitGatewayPolicyTableEntry` | Modifies the specified transit gateway policy table entry. | [operations-16.md](operations-16.md#modifytransitgatewaypolicytableentry) |
+| `ModifyTransitGatewayPrefixListReference` | Modifies a reference (route) to a prefix list in a specified transit gateway route table. | [operations-16.md](operations-16.md#modifytransitgatewayprefixlistreference) |
+| `ModifyTransitGatewayVpcAttachment` | Modifies the specified VPC attachment. | [operations-16.md](operations-16.md#modifytransitgatewayvpcattachment) |
+| `ModifyVerifiedAccessEndpoint` | Modifies the configuration of the specified Amazon Web Services Verified Access endpoint. | [operations-16.md](operations-16.md#modifyverifiedaccessendpoint) |
+| `ModifyVerifiedAccessEndpointPolicy` | Modifies the specified Amazon Web Services Verified Access endpoint policy. | [operations-16.md](operations-16.md#modifyverifiedaccessendpointpolicy) |
 | `ReplaceNetworkAclEntry` | Replaces an entry (rule) in a network ACL. | [operations-18.md](operations-18.md#replacenetworkaclentry) |
 | `ReplaceRoute` | Replaces an existing route within a route table in a VPC. | [operations-18.md](operations-18.md#replaceroute) |
 | `ReplaceRouteTableAssociation` | Changes the route table associated with a given subnet, internet gateway, or virtual private gateway in a VPC. | [operations-18.md](operations-18.md#replaceroutetableassociation) |
