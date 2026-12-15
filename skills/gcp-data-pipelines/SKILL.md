@@ -30,127 +30,34 @@ Google Cloud (GCP) のデータパイプライン（バッチ / ストリーミ�
 skills/gcp-data-pipelines/
   SKILL.md
   references/
-    gcloud/                       # 機械生成: gcloud 593.0.0、取得 2026-11-28
-      README.md
-      dataflow/                   # jobs・flex-template・snapshots・yaml・logs・metrics・config-store-settings
-        README.md
-        dataflow-<group>.md
-      dataproc/                   # clusters・jobs・batches・sessions・session-templates・workflow-templates・autoscaling-policies・node-groups・operations
-        README.md
-        dataproc-<group>.md
-      metastore/                  # services・federations・locations・operations
-        README.md
-        metastore-<group>.md
-      composer/                   # environments・operations
-        README.md
-        composer-<group>.md
-      datastream/                 # streams・connection-profiles・private-connections・routes・objects・locations・operations
-        README.md
-        datastream-<group>.md
-      datapipelines/              # Data Pipelines（pipeline、beta のみ）
-        README.md
-        datapipelines-<group>.md
-      data-fusion/                # Cloud Data Fusion（instances・operations・IAM policy。beta のみ）
-        README.md
-        data-fusion-<group>.md
-      orchestration-pipelines/    # Orchestration Pipelines（init・validate・deploy・list・trigger・runs 等。beta のみ）
-        README.md
-        orchestration-pipelines-<group>.md
-    iam/                          # 機械生成: IAM roles-permissions reference
-      README.md
-      <service>.md                # composer-1/2/3・dataflow-1/2/3・datafusion・datapipelines・dataproc・dataprocessing・dataprocrm・datastream・managedflink・metastore
-    rest/                         # 機械生成: Discovery 由来のメソッド表
-      README.md
-      <api>/
-        README.md                 # composer / dataflow / datafusion / datapipelines / dataproc / datastream / metastore
-        <api>.md
-    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ
-      README.md
-      <api>/
-        README.md                 # rest/ と同じ 7 API
-        <api>.md
-    dataflow-overview-beam-pipelines/        # Dataflow の概要・Beam プログラミング モデル・パイプラインの作成 / デプロイ / ライフサイクル・pipeline options・service options
-      README.md
-      <page>.md
-    dataflow-templates-data-pipelines/       # Flex / classic template・Google 提供 template・template の UDF・Data Pipelines
-      README.md
-      <page>.md
-    dataflow-io-streaming/                   # managed I/O・BigQuery / Pub/Sub / Kafka の読み書き・exactly-once・Streaming Engine
-      README.md
-      <page>.md
-    dataflow-updates-autoscaling-workers/    # 更新・停止・Horizontal Autoscaling・Dataflow Prime・worker VM・custom container・FlexRS
-      README.md
-      <page>.md
-    dataflow-security-monitoring/            # サービス アカウント・アクセス制御・ネットワーク・CMEK・モニタリング・job graph・lineage
-      README.md
-      <page>.md
-    spark-overview-clusters/                 # Spark のデプロイ モデル・クラスタの作成 / 管理・プロパティ・版・init action・コンポーネント・HA
-      README.md
-      <page>.md
-    spark-cluster-scaling-compute/           # autoscaling・手動スケーリング・secondary worker・EFM・マシンタイプ・ブート ディスク
-      README.md
-      <page>.md
-    spark-jobs-workflows/                    # ジョブの送信・ライフサイクル・再起動・workflow template・スケジュール・lineage
-      README.md
-      <page>.md
-    spark-serverless/                        # Serverless for Apache Spark の batch / session・tier・プロパティ・ネットワーク・サービス アカウント
-      README.md
-      <page>.md
-    spark-security-iam-networking/           # Spark の IAM・principal・サービス アカウント・ネットワーク・CMEK・個人認証
-      README.md
-      <page>.md
-    spark-connectors-bigquery/               # Cloud Storage / BigQuery コネクタ・Spark stored procedure・BigQuery の Spark 接続
-      README.md
-      <page>.md
-    airflow-overview-versions/               # Managed Airflow の概要・アーキテクチャ・版・クイックスタート・更新・アップグレード・スケーリング
-      README.md
-      <page>.md
-    airflow-create-environments/             # 環境の作成（スケール / 耐障害性 / ネットワーク / 設定）・削除
-      README.md
-      <page>.md
-    airflow-dags/                            # DAG の作成・管理・スケジュール・テスト・Python 依存関係・Airflow connection
-      README.md
-      <page>.md
-    airflow-operators-integrations/          # KubernetesPodOperator・Dataflow / Spark の起動・BigQuery からの DAG スケジュール
-      README.md
-      <page>.md
-    airflow-security-networking-troubleshooting/  # アクセス制御・セキュリティ・VPC Service Controls・lineage・モニタリング・トラブルシューティング
-      README.md
-      <page>.md
-    orchestration-pipelines/                 # Orchestration Pipelines の概要・ランナー環境・デプロイ・管理・DSL リファレンス
-      README.md
-      <page>.md
-    data-fusion-instances-security/          # Data Fusion の概要・インスタンス・版・ネットワーク・Private Service Connect・IAM・CMEK・アップグレード
-      README.md
-      <page>.md
-    data-fusion-pipelines-replication/       # Studio / Wrangler・プラグイン・パイプラインの実行・macro・クラスタ / compute profile・Pushdown・Replication
-      README.md
-      <page>.md
-    datastream/                              # Datastream の概要・ソース・接続プロファイル・stream・BigQuery 宛先
-      README.md
-      <page>.md
-    dataproc-metastore/                      # Dataproc Metastore の概要・サービス作成・クラスタ接続・メタデータの import / export / backup・federation
-      README.md
-      <page>.md
+    gcloud/          # 機械生成: gcloud 593.0.0、取得 2026-11-28（グループごとの README・ページ）
+    iam/             # 機械生成: IAM roles-permissions reference（14 ファイル）
+    rest/            # 機械生成: Discovery 由来のメソッド表（7 API）
+    rest-schemas/    # 機械生成: Discovery 由来のメッセージスキーマ（7 API）
+    airflow-create-environments/
+    airflow-dags/
+    airflow-operators-integrations/
+    airflow-overview-versions/
+    airflow-security-networking-troubleshooting/
+    data-fusion-instances-security/
+    data-fusion-pipelines-replication/
+    dataflow-io-streaming/
+    dataflow-overview-beam-pipelines/
+    dataflow-security-monitoring/
+    dataflow-templates-data-pipelines/
+    dataflow-updates-autoscaling-workers/
+    dataproc-metastore/
+    datastream/
+    orchestration-pipelines/
+    spark-cluster-scaling-compute/
+    spark-connectors-bigquery/
+    spark-jobs-workflows/
+    spark-overview-clusters/
+    spark-security-iam-networking/
+    spark-serverless/
 ```
 
-`references/gcloud/` が担当する gcloud グループ（8）: `dataflow` / `dataproc` / `metastore` / `composer` / `datastream` / `datapipelines` / `data-fusion` / `orchestration-pipelines`。GA コマンドのページは gcloud help の verbatim、alpha / beta は NAME と SYNOPSIS（GA の無いコマンドは 1 トラック分の `--help` の EXAMPLES、無ければ SYNOPSIS から作った最小の例も載せる。各ページ冒頭に明記）。
-
-- `data-fusion` と `orchestration-pipelines` は beta のみのグループ（`datapipelines` も beta のみ）。ページに載るのは NAME と SYNOPSIS、`gcloud beta <command> --help` の EXAMPLES（help に EXAMPLES が無いコマンドは SYNOPSIS から作った最小の例を Adapted で付ける）と、多くのページでは FLAGS から作った `## Options / Props` の表。フラグの詳細は `gcloud beta <command> --help` で確認する
-- `dataflow` に SQL 用のコマンド グループは無い（Dataflow SQL は終了済み）
-- `gcloud dataproc` は Managed Service for Apache Spark（旧 Dataproc）のグループで、cluster・job・batch・session・workflow-template 等をまとめて持つ。グループ名は改称後も変わらない
-- `gcloud composer` は Managed Airflow（旧 Cloud Composer）のグループ
-- `gcloud orchestration-pipelines` は `gcloud beta orchestration-pipelines`（init / validate / deploy 等）。ガイドは `orchestration-pipelines/README.md`
-
-`references/rest/` `references/rest-schemas/` の API（7）: `composer` / `dataflow` / `datafusion` / `datapipelines` / `dataproc` / `datastream` / `metastore`。各 `<api>.md` 冒頭の Versions 行で版を確認する。
-
-- `datafusion`（REST）と `data-fusion`（gcloud グループ）は表記が異なる
-- `managedflink`（BigQuery Engine for Apache Flink）・`dataprocrm`・`dataprocessing` は Discovery document が無く REST ページを持たない。IAM ページだけがある
-
-`references/iam/` のファイル（14）: `composer-1` / `composer-2` / `composer-3`（Managed Airflow）・`dataflow-1` / `dataflow-2` / `dataflow-3`・`datafusion`・`datapipelines`・`dataproc`（Managed Service for Apache Spark）・`dataprocessing`（Customer Usage Data Processing）・`dataprocrm`（Managed Service for Apache Spark Resource Manager）・`datastream`・`managedflink`（BigQuery Engine for Apache Flink）・`metastore`。
-
-- 権限の数が多いサービスは `-1` `-2` `-3` に分割されている（Managed Airflow・Dataflow）。末尾の番号は、ロール一覧と権限索引の続き
-- `managedflink` は IAM ページだけで、製品のガイド・gcloud・REST は収録していない
+各カテゴリの下位ディレクトリ・gcloud グループ・REST API・IAM ファイルの全一覧と、ページ名の型・注記は [layout.md](layout.md) を読む。カテゴリ配下のページ名を知りたいとき、gcloud グループや IAM ファイルの対応を確かめたいときに引く。
 
 ## 探索手順
 
@@ -168,6 +75,8 @@ skills/gcp-data-pipelines/
 
 ## タスク → カテゴリ マッピング
 
+手書きガイド（Dataflow・Managed Service for Apache Spark・Managed Airflow・Orchestration Pipelines・Data Fusion・Datastream・Dataproc Metastore）の概念・手順のタスク対応行は [task-map.md](task-map.md) にある。概念・手順を探すときは先にそちらを読む。gcloud・IAM・REST の行は下表。
+
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
 | gcloud のコマンド・フラグを調べたい（8 グループ） | gcloud | [references/gcloud/README.md](references/gcloud/README.md) |
@@ -184,27 +93,6 @@ skills/gcp-data-pipelines/
 | 各 API のメソッド | rest/composer、rest/dataflow、rest/datafusion、rest/datapipelines、rest/dataproc、rest/datastream、rest/metastore | [references/rest/composer/README.md](references/rest/composer/README.md)、[references/rest/dataflow/README.md](references/rest/dataflow/README.md)、[references/rest/datafusion/README.md](references/rest/datafusion/README.md)、[references/rest/datapipelines/README.md](references/rest/datapipelines/README.md)、[references/rest/dataproc/README.md](references/rest/dataproc/README.md)、[references/rest/datastream/README.md](references/rest/datastream/README.md)、[references/rest/metastore/README.md](references/rest/metastore/README.md) |
 | REST のリクエスト・レスポンスのメッセージ型を調べたい | rest-schemas | [references/rest-schemas/README.md](references/rest-schemas/README.md) |
 | 各 API のメッセージ型 | rest-schemas/`<api>`（rest/ と同じ 7 API） | [references/rest-schemas/composer/README.md](references/rest-schemas/composer/README.md)、[references/rest-schemas/dataflow/README.md](references/rest-schemas/dataflow/README.md)、[references/rest-schemas/datafusion/README.md](references/rest-schemas/datafusion/README.md)、[references/rest-schemas/datapipelines/README.md](references/rest-schemas/datapipelines/README.md)、[references/rest-schemas/dataproc/README.md](references/rest-schemas/dataproc/README.md)、[references/rest-schemas/datastream/README.md](references/rest-schemas/datastream/README.md)、[references/rest-schemas/metastore/README.md](references/rest-schemas/metastore/README.md) |
-| Dataflow の概要・Apache Beam のプログラミング モデル・Python パイプラインの作成・デプロイ・パイプラインのライフサイクル（fusion・並列処理）・pipeline options / service options・Beam SDK の版 | dataflow-overview-beam-pipelines | [references/dataflow-overview-beam-pipelines/README.md](references/dataflow-overview-beam-pipelines/README.md) |
-| Flex Template のビルドと実行・classic template の実行・Google 提供 template の一覧・template の UDF（JavaScript / Python）・Dataflow Data Pipelines（定期実行） | dataflow-templates-data-pipelines | [references/dataflow-templates-data-pipelines/README.md](references/dataflow-templates-data-pipelines/README.md) |
-| Dataflow の managed I/O・BigQuery の読み書き・Pub/Sub の読み取り・Kafka の読み取り・exactly-once 処理・Streaming Engine | dataflow-io-streaming | [references/dataflow-io-streaming/README.md](references/dataflow-io-streaming/README.md) |
-| 実行中ジョブの更新・停止（cancel / drain）・Horizontal Autoscaling・Dataflow Prime・worker VM の設定・custom container・FlexRS | dataflow-updates-autoscaling-workers | [references/dataflow-updates-autoscaling-workers/README.md](references/dataflow-updates-autoscaling-workers/README.md) |
-| Dataflow のサービス アカウント・IAM ロール・ネットワーク（Shared VPC）・CMEK・モニタリング画面・job graph・data lineage | dataflow-security-monitoring | [references/dataflow-security-monitoring/README.md](references/dataflow-security-monitoring/README.md) |
-| Spark のデプロイ モデル（Serverless / クラスタ / GKE）・クラスタの作成と更新・クラスタ プロパティ・イメージの版・init action・コンポーネント・Component Gateway・HA クラスタ・スケジュール削除 | spark-overview-clusters | [references/spark-overview-clusters/README.md](references/spark-overview-clusters/README.md) |
-| autoscaling policy・手動スケーリング・secondary worker（Spot / preemptible）・Enhanced Flexibility Mode・マシンタイプ・ブート ディスク | spark-cluster-scaling-compute | [references/spark-cluster-scaling-compute/README.md](references/spark-cluster-scaling-compute/README.md) |
-| Spark / PySpark ジョブの送信・ジョブの状態・再起動・workflow template（パラメータ化・スケジュール・Managed Airflow からの実行）・ジョブのトラブルシューティング・Spark lineage | spark-jobs-workflows | [references/spark-jobs-workflows/README.md](references/spark-jobs-workflows/README.md) |
-| Serverless for Apache Spark の batch ワークロード・interactive session・tier（Lightning Engine）・Spark プロパティ・autoscaling・VPC 要件・サービス アカウント・Spark Connect クライアント | spark-serverless | [references/spark-serverless/README.md](references/spark-serverless/README.md) |
-| Spark の IAM ロール・principal（Service Agent と VM サービス アカウント）・ネットワーク・CMEK・個人認証・セキュリティのベスト プラクティス | spark-security-iam-networking | [references/spark-security-iam-networking/README.md](references/spark-security-iam-networking/README.md) |
-| Cloud Storage コネクタ・BigQuery コネクタ（spark-bigquery-connector）・BigQuery の Spark stored procedure・Spark 接続・BigQuery notebook の PySpark | spark-connectors-bigquery | [references/spark-connectors-bigquery/README.md](references/spark-connectors-bigquery/README.md) |
-| Managed Airflow（Gen 3）の概要・環境アーキテクチャ・版の比較（Gen 3 / Gen 2 / Legacy Gen 1）・クイックスタート・環境の更新とアップグレード・スケーリング | airflow-overview-versions | [references/airflow-overview-versions/README.md](references/airflow-overview-versions/README.md) |
-| 環境の作成（サービス アカウント・環境サイズ・high resilience・ネットワーク・環境変数・メンテナンス ウィンドウ）・環境の削除 | airflow-create-environments | [references/airflow-create-environments/README.md](references/airflow-create-environments/README.md) |
-| DAG の作成・管理（バケットへの追加と削除）・スケジュールとトリガー・テスト・Python 依存関係のインストール・Airflow connection と Secret Manager | airflow-dags | [references/airflow-dags/README.md](references/airflow-dags/README.md) |
-| KubernetesPodOperator と Secret / ConfigMap・DAG から Dataflow を起動・DAG から Spark ワークロードを実行・BigQuery のスケジューリング画面からの DAG 操作 | airflow-operators-integrations | [references/airflow-operators-integrations/README.md](references/airflow-operators-integrations/README.md) |
-| Managed Airflow のアクセス制御・セキュリティ機能・VPC Service Controls・data lineage 連携・モニタリング・DAG のトラブルシューティング | airflow-security-networking-troubleshooting | [references/airflow-security-networking-troubleshooting/README.md](references/airflow-security-networking-troubleshooting/README.md) |
-| Orchestration Pipelines の概要・ランナー環境（Managed Airflow）・`gcloud beta orchestration-pipelines` によるデプロイと管理・YAML DSL（action・engine・framework） | orchestration-pipelines | [references/orchestration-pipelines/README.md](references/orchestration-pipelines/README.md) |
-| Data Fusion の概要・インスタンス作成（public / private / Private Service Connect）・版と サポート期間・IAM・サービス アカウント・CMEK・アップグレード・セキュリティ | data-fusion-instances-security | [references/data-fusion-instances-security/README.md](references/data-fusion-instances-security/README.md) |
-| Data Fusion のパイプライン作成・Studio / Wrangler・プラグイン・パイプラインの実行とスケジュール・macro・クラスタと compute profile・Transformation Pushdown・Replication（CDC）・トラブルシューティング | data-fusion-pipelines-replication | [references/data-fusion-pipelines-replication/README.md](references/data-fusion-pipelines-replication/README.md) |
-| Datastream の概要・CDC の動作・MySQL / PostgreSQL ソース・接続プロファイル・stream の作成と実行・BigQuery 宛先 | datastream | [references/datastream/README.md](references/datastream/README.md) |
-| Dataproc Metastore の概要・サービスの作成・エンドポイント プロトコル（Thrift / gRPC）・クラスタへの接続・メタデータの import / export / backup・federation・Hive の版・Lakehouse への移行 | dataproc-metastore | [references/dataproc-metastore/README.md](references/dataproc-metastore/README.md) |
 
 ## 他スキルとの使い分け
 
