@@ -7,7 +7,7 @@ user-invocable: false
 
 # aws-ec2-compute
 
-AWS (Amazon Web Services) の EC2・コンピュート系スキル（部分版）。現時点では Auto Scaling 系 3 モデル・AWS Batch・Amazon Data Lifecycle Manager・EBS direct APIs・EC2 Instance Connect を収録し、EC2 は operation とデータ型の一部を収録する。
+AWS (Amazon Web Services) の EC2・コンピュート系スキル（部分版）。現時点では Auto Scaling 系 3 モデル・AWS Batch・Amazon Data Lifecycle Manager・EBS direct APIs・EC2 Instance Connect を収録し、EC2 は operation・データ型とも全部、Elastic Beanstalk はデータ型のみを収録する。
 
 - 収録済み: `application-auto-scaling` の 14 operation とデータ型（全部）
 - 収録済み: `auto-scaling-plans` の 6 operation とデータ型（全部）
@@ -16,8 +16,9 @@ AWS (Amazon Web Services) の EC2・コンピュート系スキル（部分版�
 - 収録済み: `dlm` の 8 operation とデータ型（全部）
 - 収録済み: `ebs` の 6 operation とデータ型（全部）
 - 収録済み: `ec2-instance-connect` の 2 operation とデータ型（全部）
-- 一部収録: `ec2` の 817 operation（`operations-1.md`〜`operations-7.md`・`operations-9.md`〜`operations-19.md`、part 1〜7・9〜19）と、データ型（全部、`shapes-1.md`〜`shapes-15.md`）
-- 未収録のモデル: `elastic-beanstalk`・`elastic-load-balancing`・`elastic-load-balancing-v2`・`elb-proxy`・`evs`・`imagebuilder`・`lightsail`・`pcs`・`rbin`
+- 収録済み: `ec2` の 861 operation（`operations-1.md`〜`operations-19.md`）とデータ型（全部、`shapes-1.md`〜`shapes-15.md`）
+- 一部収録: `elastic-beanstalk` はデータ型のみ（`shapes-1.md`。operation は未収録）
+- 未収録のモデル: `elastic-load-balancing`・`elastic-load-balancing-v2`・`elb-proxy`・`evs`・`imagebuilder`・`lightsail`・`pcs`・`rbin`
 - 未収録: IAM アクションのページ（`references/iam-actions/`）、手書きガイド
 
 参照本文は英語（Smithy モデル由来）。
@@ -60,10 +61,13 @@ skills/aws-ec2-compute/
         README.md
         operations-1.md
         shapes-1.md
-      ec2/                       # README.md、operations-1〜7・9〜19、shapes-1〜15
+      ec2/                       # README.md、operations-1〜19、shapes-1〜15
       ec2-instance-connect/
         README.md
         operations-1.md
+        shapes-1.md
+      elastic-beanstalk/
+        README.md
         shapes-1.md
 ```
 
@@ -78,7 +82,8 @@ skills/aws-ec2-compute/
 補足:
 - operation の入出力・エラーは `operations-*.md`（`auto-scaling` は PutScalingPolicy が `operations-2.md`、StartInstanceRefresh が `operations-3.md` のように分割されるため README の表で operation 名から引く）、型は `shapes-*.md`
 - `batch` の operation は `operations-1.md`・`operations-2.md`（README の表で operation 名から引く）、データ型は `shapes-1.md`・`shapes-2.md`
-- `ec2` の operation は現時点で `operations-1.md`〜`operations-7.md`・`operations-9.md`〜`operations-19.md` のみ（README の表で operation 名から引く）、データ型は `shapes-1.md`〜`shapes-15.md`
+- `ec2` の operation は `operations-1.md`〜`operations-19.md`（README の表で operation 名から引く）、データ型は `shapes-1.md`〜`shapes-15.md`
+- `elastic-beanstalk` はデータ型のみ（`shapes-1.md`）
 - `IAM actions` / `boto3:` / `CLI:` の行は operation ごとに付く
 
 ## タスク → カテゴリ マッピング
@@ -93,14 +98,15 @@ skills/aws-ec2-compute/
 | CreateLifecyclePolicy・GetLifecyclePolicies・UpdateLifecyclePolicy の入出力・エラー、データ型 | api (dlm) | [dlm](references/api/dlm/README.md) |
 | StartSnapshot・PutSnapshotBlock・CompleteSnapshot・ListChangedBlocks の入出力・エラー、データ型 | api (ebs) | [ebs](references/api/ebs/README.md) |
 | SendSSHPublicKey・SendSerialConsoleSSHPublicKey の入出力・エラー、データ型 | api (ec2-instance-connect) | [ec2-instance-connect](references/api/ec2-instance-connect/README.md) |
-| AllocateAddress・AttachVolume・AssociateRouteTable・AuthorizeSecurityGroupEgress・AuthorizeSecurityGroupIngress・CopyImage・CopySnapshot・CreateFleet・CreateImage・CreateDefaultVpc・RunInstances・StartInstances・StopInstances・TerminateInstances・RevokeSecurityGroupIngress・ReplaceRoute・DescribeKeyPairs・DescribeLaunchTemplates・DescribeNetworkInterfaces・DescribeSecurityGroups・DescribeSubnets・DescribeRouteTables・DescribeSnapshots・DescribeTags・DescribeVpcs・DescribeVolumes・DetachVolume・DisassociateAddress・EnableEbsEncryptionByDefault・GetConsoleOutput・GetLaunchTemplateData・GetEbsEncryptionByDefault・GetPasswordData・ImportKeyPair・ImportImage・ModifyImageAttribute・ModifyInstanceAttribute・ModifyLaunchTemplate・ModifyNetworkInterfaceAttribute・ModifySecurityGroupRules・ModifySubnetAttribute・ModifyVolume・ModifyVpcAttribute・RebootInstances・RegisterImage・ReleaseAddress・CreateInternetGateway・CreateKeyPair・CreateLaunchTemplate・CreateLaunchTemplateVersion・CreateNatGateway・CreateNetworkAcl・CreateNetworkInterface・CreatePlacementGroup・CreateRoute・CreateRouteTable・CreateManagedPrefixList・CreateIpam・CreateSecurityGroup・CreateSnapshot・CreateSubnet・CreateVpc・CreateVpcEndpoint・DeleteNatGateway・DeleteSecurityGroup・DeleteSubnet・DeleteVpc・DeleteVolume・DeleteSnapshot・DeregisterImage・DescribeAddresses・DescribeAvailabilityZones の入出力・エラー（operation は part 1〜7・9〜19 のみ）、データ型（全部、part 1–15/15） | api (ec2) | [ec2](references/api/ec2/README.md) |
+| AllocateAddress・AttachVolume・AssociateRouteTable・AuthorizeSecurityGroupEgress・AuthorizeSecurityGroupIngress・CopyImage・CopySnapshot・CreateFleet・CreateImage・CreateDefaultVpc・RunInstances・StartInstances・StopInstances・TerminateInstances・RevokeSecurityGroupIngress・ReplaceRoute・DescribeKeyPairs・DescribeLaunchTemplates・DescribeNetworkInterfaces・DescribeSecurityGroups・DescribeSubnets・DescribeRouteTables・DescribeSnapshots・DescribeTags・DescribeVpcs・DescribeVolumes・DetachVolume・DisassociateAddress・EnableEbsEncryptionByDefault・GetConsoleOutput・GetLaunchTemplateData・GetEbsEncryptionByDefault・GetPasswordData・ImportKeyPair・ImportImage・ModifyImageAttribute・ModifyInstanceAttribute・ModifyLaunchTemplate・ModifyNetworkInterfaceAttribute・ModifySecurityGroupRules・ModifySubnetAttribute・ModifyVolume・ModifyVpcAttribute・RebootInstances・RegisterImage・ReleaseAddress・CreateInternetGateway・CreateKeyPair・CreateLaunchTemplate・CreateLaunchTemplateVersion・CreateNatGateway・CreateNetworkAcl・CreateNetworkInterface・CreatePlacementGroup・CreateRoute・CreateRouteTable・CreateManagedPrefixList・CreateIpam・CreateSecurityGroup・CreateSnapshot・CreateSubnet・CreateVpc・CreateVpcEndpoint・DeleteNatGateway・DeleteSecurityGroup・DeleteSubnet・DeleteVpc・DeleteVolume・DeleteSnapshot・DeregisterImage・DescribeAddresses・DescribeAvailabilityZones・DescribeInstances・DescribeImages・DescribeInstanceTypes・DescribeInstanceStatus の入出力・エラー、データ型（全部、part 1–15/15） | api (ec2) | [ec2](references/api/ec2/README.md) |
+| Elastic Beanstalk のデータ型（operation は未収録） | api (elastic-beanstalk) | [elastic-beanstalk](references/api/elastic-beanstalk/README.md) |
 
 ## 他スキルとの使い分け
 
 - IAM / STS は `aws-iam`、サービス名から担当スキルを引くには `aws-services-index`
 - サーバーレス関数は `aws-lambda`、CloudFormation は `aws-cloudformation`
 - SDK の一般的な使い方は `aws-sdk-js`・`aws-sdk-python`・`aws-sdk-rust`
-- CloudFront・Route 53・Direct Connect 等は `aws-networking`（VPC・サブネット・セキュリティグループの operation は本スキルの `ec2` モデル側で、現時点では `operations-1.md`〜`operations-7.md`・`operations-9.md`〜`operations-19.md` の分のみ収録。ELB は `elastic-load-balancing*` モデル側に収録予定で現時点では未収録）
+- CloudFront・Route 53・Direct Connect 等は `aws-networking`（VPC・サブネット・セキュリティグループの operation は本スキルの `ec2` モデル側。ELB は `elastic-load-balancing*` モデル側に収録予定で現時点では未収録）
 - App Mesh・App Runner 等のコンテナ系は `aws-containers`、EKS は `aws-eks`
 - Google Cloud の Compute Engine は `gcp-compute`
 
@@ -108,7 +114,7 @@ skills/aws-ec2-compute/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`application-auto-scaling` 2016-02-06・`auto-scaling` 2011-01-01・`auto-scaling-plans` 2018-01-06・`batch` 2016-08-10・`dlm` 2018-01-12・`ebs` 2019-11-02・`ec2` 2016-11-15・`ec2-instance-connect` 2018-04-02）
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`application-auto-scaling` 2016-02-06・`auto-scaling` 2011-01-01・`auto-scaling-plans` 2018-01-06・`batch` 2016-08-10・`dlm` 2018-01-12・`ebs` 2019-11-02・`ec2` 2016-11-15・`ec2-instance-connect` 2018-04-02・`elastic-beanstalk` 2010-12-01）
 - operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）から `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `application-autoscaling`・`autoscaling`・`autoscaling-plans`・`batch`・`dlm`・`ebs`・`ec2`・`ec2-instance-connect` ページに載るもの
