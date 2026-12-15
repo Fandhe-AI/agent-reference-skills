@@ -13,118 +13,15 @@ Google Cloud (GCP) のコンピュート系スキル。Compute Engine の VM イ
 
 機械生成の `gcloud compute` / `compute` REST / `roles/compute.*` のページは、Compute Engine API と `compute` gcloud グループに属する次のリソースも含む。VPC ネットワーク、ファイアウォール規則 / ポリシー、ルート、Cloud Router、VPN、Interconnect、Cloud NAT、ロードバランシングのリソース（バックエンドサービス、転送ルール、URL マップ、ヘルスチェック、SSL 証明書）、Cloud Armor セキュリティポリシー。これらのコマンド・メソッド・ロールは本スキルで引けるが、概念・手順のガイドは本スキルに無い（`gcp-networking`・`gcp-load-balancing`・`gcp-security` の担当）。
 
-## ディレクトリ構成
+## 補助ファイル（SKILL.md から分けた節）
 
-```text
-skills/gcp-compute/
-  SKILL.md
-  references/
-    gcloud/                       # 機械生成: gcloud 593.0.0、取得 2026-11-14
-      README.md
-      compute/
-        README.md                 # gcloud compute（Compute Engine 全般に加え、ネットワーク・LB・Cloud Armor 系、compute tpus、compute os-config を含む）
-        compute-<group>.md        # 例: compute-addresses.md / compute-ssl-certificates.md
-        compute-<group>-<cmd>.md  # GA は gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS（例: compute-instances-create-with-container.md）
-      batch/
-        README.md                 # gcloud batch
-      bms/
-        README.md                 # gcloud bms（Bare Metal Solution）
-        bms-<group>.md            # 例: bms-instances.md / bms-volumes.md / bms-networks.md
-      cluster-director/
-        README.md                 # gcloud cluster-director
-      oracle-database/
-        README.md                 # gcloud oracle-database
-        oracle-database-<group>.md  # 例: oracle-database-db-systems.md / oracle-database-odb-networks-1.md
-    iam/                          # 機械生成: IAM roles-permissions reference、取得 2026-11-14
-      README.md
-      <service>.md                # compute は compute-1.md〜compute-15.md の 15 分割。他に osconfig / batch / tpu / baremetalsolution / hypercomputecluster / oracledatabase-1・2 / confidentialcomputing / autoscaling / oci
-    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14
-      README.md
-      <api>/
-        README.md                 # compute / batch / baremetalsolution / hypercomputecluster / oracledatabase / osconfig / tpu
-    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14
-      README.md
-      <api>/
-        README.md                 # rest/ と同じ 7 API。compute は compute-1.md〜compute-14.md の 14 分割
-    compute-overview/             # 公式ガイド由来（手書き）: 概要・インスタンスの概念・停止 / 一時停止 / リセットの違い・リージョンとゾーン・割り当て・ライフサイクル・プロビジョニングモデル・作成と起動・廃止一覧
-      README.md
-      <page>.md                   # 例: deprecations.md / create-start-instance.md
-    compute-machine-types/        # マシンリソースの体系・コンピューティング最適化・メモリ最適化・Arm VM
-      README.md
-      <page>.md
-    compute-machine-families/     # 汎用マシンファミリー（C4 / N4 / C3 / N2 / E2 / N1 / Tau 等、カスタムマシンタイプ）・アクセラレータ最適化マシン（A4 / A3 / A2 / G4 / G2 等）
-      README.md
-      <page>.md
-    compute-instances/            # インスタンス作成の方法と構成オプション・インスタンステンプレートの作成
-      README.md
-      <page>.md                   # 例: instance-creation-overview.md / create-instance-templates.md
-    compute-instance-lifecycle/   # インスタンスの停止と再起動・削除
-      README.md
-      <page>.md
-    compute-metadata-scripts/     # メタデータサーバー・定義済みメタデータキー・起動 / シャットダウンスクリプト・ゲスト環境・ゲストエージェント
-      README.md
-      <page>.md
-    compute-access-ssh/           # アクセス方法の概要・標準 SSH・OS Login・IAP TCP 転送による SSH・シリアルポート出力・シリアルコンソール
-      README.md
-      <page>.md
-    compute-security/             # アクセス制御・IAM・サービスアカウント・組織ポリシー・Shielded VM・整合性モニタリング・CSEK の廃止告知
-      README.md
-      <page>.md                   # 例: csek-deprecation-in-compute-engine.md
-    compute-disks/                # ストレージの選択肢・Persistent Disk・Hyperdisk・ローカル SSD・ディスク暗号化
-      README.md
-      <page>.md
-    compute-snapshots-images/     # データ保護・スナップショット・インスタントスナップショット・スケジュール・リージョン PD・イメージ・イメージファミリー・マシンイメージ・OS イメージのライフサイクル
-      README.md
-      <page>.md
-    compute-instance-groups/      # インスタンスグループ・インスタンステンプレート・ゾーン / リージョン MIG・自動修復・更新・ステートフル MIG
-      README.md
-      <page>.md
-    compute-autoscaling/          # オートスケーラー・CPU / LB 処理能力 / 複数シグナル・予測自動スケーリング・判断の読み方
-      README.md
-      <page>.md
-    compute-capacity/             # Spot VM・Flex-start VM・予約・将来の予約・確約利用割引（CUD）
-      README.md
-      <page>.md                   # 例: spot.md
-    compute-host-tenancy/         # ライブマイグレーション・ホストメンテナンス・ホストオプション・sole-tenant ノード・VM テナンシー
-      README.md
-      <page>.md
-    compute-gpus/                 # GPU の概要・種類と機能・マシンシリーズ別 GPU・ドライバのインストール・GPU VM のホストメンテナンス
-      README.md
-      <page>.md
-    vm-manager/                   # VM Manager（OS Config）: 概要・セットアップ・OS パッチ管理・OS ポリシー・OS インベントリ
-      README.md
-      <page>.md
-    batch/                        # Batch: 概要・ジョブの作成と実行・サンプルジョブ・VM の OS 環境・ネットワーク・認証・再試行・タイムアウト・クォータ
-      README.md
-      <page>.md
-    cloud-tpu/                    # Cloud TPU: 概要・アーキテクチャ・Compute Engine の TPU・TPU マシンタイプ・TPU VM / MIG の作成・リージョン・TPU7x / v6e・計画
-      README.md
-      <page>.md                   # 例: tpus-in-compute-engine.md
-    bare-metal-solution/          # Bare Metal Solution: 概要・計画・セットアップ・IAM・セキュリティ・メンテナンス・SSH 鍵
-      README.md
-      <page>.md
-    cluster-director/             # Cluster Director: 概要・クラスタ作成・マシンタイプ・消費オプション・Slurm・接続・クォータ・ネットワーク・ストレージ・OS イメージ（Cluster Toolkit / AI Hypercomputer の概要各 1 件を含む）
-      README.md
-      <page>.md
-    confidential-computing/       # Confidential Computing: Confidential VM（対応構成・作成・構成証明・組織ポリシー）・Confidential Space
-      README.md
-      <page>.md
-    oracle-database/              # Oracle Database@Google Cloud: 概要・環境準備・リージョン・IAM・ODB Network・Exadata Infrastructure・Autonomous AI Database・クォータ
-      README.md
-      <page>.md
-```
+次のファイルは SKILL.md から分けた節で、原文のまま置いている。読む条件に当てはまるときだけ開く。
 
-`references/gcloud/` が担当する gcloud グループ（5）:
-
-- `compute`（Compute Engine。`instances` / `disks` / `instance-templates` / `instance-groups` / `images` / `snapshots` / `reservations` / `machine-types` 等に加え、`compute tpus`（legacy Cloud TPU API の CLI）と `compute os-config`（VM Manager）が同じグループ内にある。ネットワーク・LB・Cloud Armor 系の `networks` / `firewall-rules` / `routers` / `interconnects` / `forwarding-rules` / `url-maps` / `security-policies` 等もここに含まれる）
-- `batch`（Batch）
-- `bms`（Bare Metal Solution）
-- `cluster-director`（Cluster Director）
-- `oracle-database`（Oracle Database@Google Cloud）
-
-`references/rest/` `references/rest-schemas/` の API（7）: `compute`（Compute Engine API）/ `batch` / `baremetalsolution` / `hypercomputecluster`（Cluster Director）/ `oracledatabase` / `osconfig`（VM Manager）/ `tpu`（Cloud TPU API）。
-
-`references/iam/` のサービス: `compute`（15 分割）/ `osconfig` / `batch` / `tpu` / `baremetalsolution` / `hypercomputecluster` / `oracledatabase`（2 分割）/ `confidentialcomputing` / `autoscaling` / `oci`。
+| 読む条件 | ファイル |
+| --- | --- |
+| `references/` 配下の全カテゴリの配置、各カテゴリの担当範囲、gcloud グループ・REST API・IAM サービスの一覧を確認するとき | [layout.md](layout.md) |
+| 「収録していない」と答える前に、料金・対象外を確認するとき、料金ページの URL が要るとき | [coverage.md](coverage.md) |
+| 取得日・gcloud の版・ライセンス・非推奨 / サポート終了の日付・既知の制約を確認するとき | [freshness.md](freshness.md) |
 
 ## 探索手順
 
@@ -189,7 +86,7 @@ skills/gcp-compute/
 - `gcp-databases-relational` — Cloud SQL・AlloyDB・Spanner など。Oracle Database@Google Cloud は本スキル（`oracle-database`）
 - `gcp-services-index` — 製品名から担当スキルを引く索引。担当が不明なときの入口
 - `nvidia-cuda` — GPU 上の CUDA プログラミング（CUDA C++ / PTX / CUTLASS）。Compute Engine VM への GPU ドライバのインストールと GPU マシンシリーズの選択は本スキル（`compute-gpus`）
-- `docker` — コンテナーイメージ・Dockerfile・Docker Engine。Compute Engine のコンテナー起動エージェントは非推奨（下記）で、イメージの作り方はそちら
+- `docker` — コンテナーイメージ・Dockerfile・Docker Engine。Compute Engine のコンテナー起動エージェントは非推奨（`freshness.md`）で、イメージの作り方はそちら
 - `anthropic-models-sdks` / `openai-api-core` / `openai-agents` — LLM の batch API（Message Batches 等）は Google Cloud の Batch（ジョブスケジューラー）とは無関係
 - `apple-intelligence` — Apple のオンデバイス AI。Confidential Computing（Confidential VM / Confidential Space）とは無関係
 - `gcp-networking` — VPC・ファイアウォール・Cloud DNS・Cloud NAT・VPN / Interconnect の概念と手順。これらのコマンド・メソッド・ロールは本スキルの機械生成ページ（`compute` グループ）にある
@@ -199,51 +96,3 @@ skills/gcp-compute/
 - `gcp-iac` — Terraform
 - `gcp-hybrid-migration` — Migrate to Virtual Machines・Migration Center
 - `gcp-vmware-engine` — Google Cloud VMware Engine
-
-## 料金
-
-料金は転記していない。次のページで確認する（2026-11-17 に取得できることを確認した URL）。
-
-- Compute Engine（VM・GPU）: https://cloud.google.com/products/compute/pricing
-- ディスクとイメージ: https://cloud.google.com/compute/disks-image-pricing
-- VM Manager: https://cloud.google.com/compute/vm-manager/pricing
-- Batch: https://cloud.google.com/batch/pricing
-- Cloud TPU: https://cloud.google.com/tpu/pricing
-- Bare Metal Solution: https://cloud.google.com/bare-metal/pricing
-- Cluster Director: https://cloud.google.com/cluster-director/pricing
-- Confidential Computing: https://cloud.google.com/confidential-computing/pricing
-
-Oracle Database@Google Cloud の料金は、公式ドキュメント内に Oracle 側のリンク（https://www.oracle.com/cloud/google/oracle-database-at-google-cloud/pricing/）があるが、未確認。
-
-## 対象外
-
-次は収録していない。必要なときは公式ドキュメントを確認する（https://docs.cloud.google.com/ 配下）。
-
-- 単独で分量過大のページ — 監査ログ（`compute/docs/logging/audit-logging`）・OS イメージ別の詳細（`compute/docs/images/os-details`）・クライアントライブラリの使い方（`compute/docs/api/using-libraries`）・ゾーン / リージョン間の VM 移動（`instances/moving-instance-across-zones`）・Batch のストレージボリュームを使うジョブ（`batch/docs/create-run-job-storage`）・カスタムマシンタイプの作成（`instances/creating-instance-with-custom-machine-type`）・Bare Metal Solution の運用手順（`bare-metal/docs/bms-maintenance`）・確約に紐づく予約
-- Compute Engine の個別手順 — VM の一括作成・公開イメージやテンプレートからの VM 作成・一時停止 / 再開・リセット・マシンタイプの変更・削除保護・起動 / 停止のスケジュール・予約の作成と消費・スナップショットの作成と復元・ディスクの作成 / サイズ変更 / 複製・ストレージプール・カスタムイメージのインポート / エクスポート・ストレージ最適化 / ネットワーク最適化マシン・CPU プラットフォーム・静的外部 IP・gVNIC・NIC の更新（VM 側ネットワーク）・ゾーン DNS・トラブルシューティング・VM 拡張・HPC・仮想ワークステーション
-- Windows / SQL Server VM のガイド・OSS / ISV 固有のチュートリアル（`compute/docs/tutorials/**`）・Oracle on Compute Engine の構成。SAP on Compute Engine の構成（SAP 認定マシンタイプの一覧・SAP HANA / NetWeaver 向けの構成）は `gcp-sap` が担当し、マシンタイプ・M 系・Bare Metal Solution の一般的な説明は本スキル
-- AI Hypercomputer・Cluster Toolkit・Deep Learning VM — AI Hypercomputer と Cluster Toolkit は概要各 1 件のみ `cluster-director` に収録。マシン別の VM / MIG 作成手順（A3 / A4 等）・推論 / 学習のレシピ・NCCL・Cluster Toolkit のモジュールと CLI は対象外
-- legacy Cloud TPU API の作成手順・キュー型リソース（`queued-resources`）・マルチスライス・ML ツール（JAX / PyTorch / TensorFlow のチュートリアル）・ML Diagnostics
-- VM Manager のパッチデプロイの作成と管理・OS ポリシーの例・legacy guest policies・Shielded VM のセキュアブート変更 / vTPM の個別手順・Batch のジョブの種類別ガイド（GPU / TPU / コンテナ / MPI）と監視・Confidential Computing の個別設定とトラブルシューティング・Oracle Database@Google Cloud の VM クラスタ / バックアップ / GoldenGate / 監視
-- VPC・ファイアウォール・Cloud NAT・VPN / Interconnect・ロードバランシング・Cloud Armor の概念と手順（`gcp-networking` / `gcp-load-balancing` / `gcp-security`。コマンド・メソッド・ロールのみ本スキルに機械生成で収録）
-- VMware Engine（`gcp-vmware-engine`）・Migrate to Virtual Machines（`gcp-hybrid-migration`）
-- リリースノート・料金（上記 URL の導線のみ）・SLA
-
-## 鮮度・ライセンス・既知の制約
-
-- 取得日: 2026-11-17（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin）、2026-11-14（機械生成分）、gcloud 593.0.0
-- ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 の help / IAM reference / Discovery）。他の 22 カテゴリは公式ガイド由来の手書き
-- gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS のみ。公式の例の一部は訂正・補完してあり、該当箇所は `Adapted (not in the official docs)` の行と各ページの Notes に記している
-- 非推奨・サポート終了（日付は references の記載どおり。一覧は `compute-overview/deprecations.md`）:
-  - CSEK（顧客指定の暗号鍵）— 日付が 2 ページで異なる。一覧表（`compute-overview/deprecations.md`）は 2026-06-15 に非推奨、2027-06-16 にシャットダウン。告知ページ（`compute-security/csek-deprecation-in-compute-engine.md`）は 2026-07-20 以降は CSEK で暗号化できず、2027-07-20 に削除。新規リソースでは CSEK を使わない。移行先は CMEK
-  - NVIDIA T4 / P4 — 2026-08-01 に非推奨、2027-08-01 にシャットダウン（一覧表）。NVIDIA P100 は 2025-09-15 に非推奨、2026-09-15 にシャットダウン（取得日時点で終了済み）
-  - preemptible VM — Spot VM が後継（`compute-capacity/spot.md`）
-  - legacy Cloud TPU API（`gcloud compute tpus`・`Node` / `QueuedResource`）— 開発は活発ではなく、バグ修正とセキュリティ更新のみ。TPU7x（Ironwood）以降は Compute Engine または GKE 経由のみ。シャットダウン日は原文に無い（`cloud-tpu/tpus-in-compute-engine.md`）。新規は Compute Engine の TPU を使う
-  - コンテナー起動エージェント（`gcloud compute instances create-with-container` / `instance-templates create-with-container`）— 2025-07-21 に非推奨、2026-07-31 にシャットダウン（一覧表。取得日時点で終了済み）。手順ページは収録していない
-  - OS Login の POSIX グループ — 2024-09-26 に非推奨、2025-09-26 にシャットダウン。グローバルシリアルコンソールゲートウェイは 2025-04-30 に停止（一覧表）
-- Bare Metal Solution は終了告知なし（収録ページに終了の記述を確認していない）。通常の製品として収録
-- OS Login・IAP TCP 転送・CMEK（ディスク暗号化の比較）・MIG のオートスケーラーの LB 処理能力シグナルは、他スキルの領域に接するページを VM 側の手順として収録している
-- `general-purpose-machines` と `accelerator-optimized-machines` は分量が大きい（`compute-machine-families` の 2 ページ）。必要な節を grep で絞って読む
-- Compute Engine は機能・マシンシリーズ・リージョンごとに可用性が異なる。各ページの前提を確認してから当てはめる
-- Compute Engine は頻繁に更新される。新しいフラグ・マシンシリーズは `gcloud help` と公式 reference で確認する
