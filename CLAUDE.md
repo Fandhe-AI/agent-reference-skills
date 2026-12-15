@@ -27,7 +27,7 @@ npx skills add <owner>/<repo> --skill vitest -a claude-code -a codex -a opencode
 npx skills add <owner>/<repo> --skill react-router -g
 ```
 
-Layout (measured with `npx skills` + codex-cli 0.164.0 / opencode v2.2.7): `-a codex` / `-a opencode` place the skill in `.agents/skills/<name>/` (read by both tools; Codex reads only `.agents/skills/`, OpenCode also reads `.claude/skills/`). Combined with `-a claude-code`, `.claude/skills/<name>` becomes a symlink into `.agents/skills/<name>/`; `-a claude-code` alone places it in `.claude/skills/<name>/`. Use `--copy` for file copies. Codex truncates each skill's description by install count (≈270 chars at 10 skills, ≈200 at 20, ≈160 at 50), measured with Codex's 4 built-in skills listed; values vary with the model's context window and other installed skills — so install only the skills a project needs (see README). Hermes Agent / Gemini CLI / Muse Code are installed via `-a codex`: `-a codex` (`.agents/skills/`) is read by Gemini CLI and Hermes Agent (measured with Gemini CLI 0.41.2 / Hermes Agent v1.0.3) and, per its docs, by Muse Code. Gemini CLI needs the folder trusted, Hermes Agent needs `hermes skills trust` and must not be combined with `-a hermes-agent` in the same repo (the same name in both `.agents/skills` and `.hermes/skills` makes both disappear from the list, with no warning), and Muse Code needs the workspace trusted (docs only, not measured). See README.
+Layout (`-a codex` / `-a opencode` → `.agents/skills/<name>/`; with `-a claude-code`, `.claude/skills/<name>` is a symlink into it; Hermes Agent / Gemini CLI / Muse Code read `.agents/skills/` and need trust steps; never add `-a hermes-agent` in the same repo; Codex truncates descriptions by install count): the measured values (tool versions, trust steps, truncation figures) are in README.md (導入先エージェントの指定 / Hermes Agent・Gemini CLI・Muse Code に入れる / 必要なスキルだけを入れる).
 
 ## Repository Structure
 
@@ -65,6 +65,7 @@ Layout (measured with `npx skills` + codex-cli 0.164.0 / opencode v2.2.7): `-a c
     code-comment-style.md    ← Code comment / doc-comment conventions
     github-actions.md        ← GitHub Actions キャッシュ方針 (save on main push only; hash the root lockfile only)
     skill-update-pitfalls.md ← スキル更新で AI レビューが繰り返し指摘する型 (書式 / 内容 / 取得と委譲 / PR 運用)
+    context-budget.md        ← context 予算規約 (SKILL.md・補助ファイル・references・CLAUDE.md・rules・agents のサイズ上限。詳細は docs/context-budget.md)
   skills/                    ← Workflow skills for this repo's own development
     create-skill/            ← /create-skill — orchestrate new-skill creation
     update-skill/            ← /update-skill — refresh a skill against latest docs
