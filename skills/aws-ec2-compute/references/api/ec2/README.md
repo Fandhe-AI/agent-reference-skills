@@ -96,6 +96,51 @@
 | `CreateInstanceConnectEndpoint` | Creates an EC2 Instance Connect Endpoint. | [operations-2.md](operations-2.md#createinstanceconnectendpoint) |
 | `CreateInstanceEventWindow` | Creates an event window in which scheduled events for the associated Amazon EC2 instances can run. | [operations-2.md](operations-2.md#createinstanceeventwindow) |
 | `CreateInstanceExportTask` | Exports a running or stopped instance to an Amazon S3 bucket. | [operations-2.md](operations-2.md#createinstanceexporttask) |
+| `CreateInternetGateway` | Creates an internet gateway for use with a VPC. | [operations-3.md](operations-3.md#createinternetgateway) |
+| `CreateInterruptibleCapacityReservationAllocation` | Creates an interruptible Capacity Reservation by specifying the number of unused instances you want to allocate from ... | [operations-3.md](operations-3.md#createinterruptiblecapacityreservationallocation) |
+| `CreateIpam` | Create an IPAM. | [operations-3.md](operations-3.md#createipam) |
+| `CreateIpamExternalResourceVerificationToken` | Create a verification token. | [operations-3.md](operations-3.md#createipamexternalresourceverificationtoken) |
+| `CreateIpamInternetRegistryAssociation` | Creates an association between an IPAM and a Regional Internet Registry (RIR) for Resource Public Key Infrastructure ... | [operations-3.md](operations-3.md#createipaminternetregistryassociation) |
+| `CreateIpamPolicy` | Creates an IPAM policy. | [operations-3.md](operations-3.md#createipampolicy) |
+| `CreateIpamPool` | Create an IP address pool for Amazon VPC IP Address Manager (IPAM). | [operations-3.md](operations-3.md#createipampool) |
+| `CreateIpamPrefixListResolver` | Creates an IPAM prefix list resolver. | [operations-3.md](operations-3.md#createipamprefixlistresolver) |
+| `CreateIpamPrefixListResolverTarget` | Creates an IPAM prefix list resolver target. | [operations-3.md](operations-3.md#createipamprefixlistresolvertarget) |
+| `CreateIpamResourceDiscovery` | Creates an IPAM resource discovery. | [operations-3.md](operations-3.md#createipamresourcediscovery) |
+| `CreateIpamRoutingPolicyRegistration` | Creates a routing policy registration and publishes Route Origin Authorizations (ROAs) to the RPKI for the specified ... | [operations-3.md](operations-3.md#createipamroutingpolicyregistration) |
+| `CreateIpamScope` | Create an IPAM scope. | [operations-3.md](operations-3.md#createipamscope) |
+| `CreateKeyPair` | Creates an ED25519 or 2048-bit RSA key pair with the specified name and in the specified format. | [operations-3.md](operations-3.md#createkeypair) |
+| `CreateLaunchTemplate` | Creates a launch template. | [operations-3.md](operations-3.md#createlaunchtemplate) |
+| `CreateLaunchTemplateVersion` | Creates a new version of a launch template. | [operations-3.md](operations-3.md#createlaunchtemplateversion) |
+| `CreateLocalGatewayRoute` | Creates a static route for the specified local gateway route table. | [operations-3.md](operations-3.md#createlocalgatewayroute) |
+| `CreateLocalGatewayRouteTable` | Creates a local gateway route table. | [operations-3.md](operations-3.md#createlocalgatewayroutetable) |
+| `CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociation` | Creates a local gateway route table virtual interface group association. | [operations-3.md](operations-3.md#createlocalgatewayroutetablevirtualinterfacegroupassociation) |
+| `CreateLocalGatewayRouteTableVpcAssociation` | Associates the specified VPC with the specified local gateway route table. | [operations-3.md](operations-3.md#createlocalgatewayroutetablevpcassociation) |
+| `CreateLocalGatewayVirtualInterface` | Create a virtual interface for a local gateway. | [operations-3.md](operations-3.md#createlocalgatewayvirtualinterface) |
+| `CreateLocalGatewayVirtualInterfaceGroup` | Create a local gateway virtual interface group. | [operations-3.md](operations-3.md#createlocalgatewayvirtualinterfacegroup) |
+| `CreateMacSystemIntegrityProtectionModificationTask` | Creates a System Integrity Protection (SIP) modification task to configure the SIP settings for an x86 Mac instance or ... | [operations-3.md](operations-3.md#createmacsystemintegrityprotectionmodificationtask) |
+| `CreateManagedPrefixList` | Creates a managed prefix list. | [operations-3.md](operations-3.md#createmanagedprefixlist) |
+| `CreateMetricCategory` | Creates a metric category. | [operations-3.md](operations-3.md#createmetriccategory) |
+| `CreateNatGateway` | Creates a NAT gateway in the specified subnet. | [operations-3.md](operations-3.md#createnatgateway) |
+| `CreateNetworkAcl` | Creates a network ACL in a VPC. | [operations-3.md](operations-3.md#createnetworkacl) |
+| `CreateNetworkAclEntry` | Creates an entry (a rule) in a network ACL with the specified rule number. | [operations-3.md](operations-3.md#createnetworkaclentry) |
+| `CreateNetworkInsightsAccessScope` | Creates a Network Access Scope. | [operations-3.md](operations-3.md#createnetworkinsightsaccessscope) |
+| `CreateNetworkInsightsPath` | Creates a path to analyze for reachability. | [operations-3.md](operations-3.md#createnetworkinsightspath) |
+| `CreateNetworkInterface` | Creates a network interface in the specified subnet. | [operations-3.md](operations-3.md#createnetworkinterface) |
+| `CreateNetworkInterfacePermission` | Grants an Amazon Web Services-authorized account permission to attach the specified network interface to an instance in ... | [operations-3.md](operations-3.md#createnetworkinterfacepermission) |
+| `CreateNetworkingFlexCostAllocationPolicy` | Creates a flex cost allocation policy for Networking Flexible Cost Allocation (FCA), a feature of Amazon Virtual ... | [operations-3.md](operations-3.md#createnetworkingflexcostallocationpolicy) |
+| `CreatePlacementGroup` | Creates a placement group in which to launch instances. | [operations-3.md](operations-3.md#createplacementgroup) |
+| `CreatePublicIpv4Pool` | Creates a public IPv4 address pool. | [operations-3.md](operations-3.md#createpublicipv4pool) |
+| `CreateReplaceRootVolumeTask` | Replaces the EBS-backed root volume for a `running` instance with a new volume that is restored to the original root ... | [operations-3.md](operations-3.md#createreplacerootvolumetask) |
+| `CreateReservedInstancesListing` | Creates a listing for Amazon EC2 Standard Reserved Instances to be sold in the Reserved Instance Marketplace. | [operations-3.md](operations-3.md#createreservedinstanceslisting) |
+| `CreateRestoreImageTask` | Starts a task that restores an AMI from an Amazon S3 object that was previously created by using CreateStoreImageTask. | [operations-3.md](operations-3.md#createrestoreimagetask) |
+| `CreateRoute` | Creates a route in a route table within a VPC. | [operations-3.md](operations-3.md#createroute) |
+| `CreateRouteServer` | Creates a new route server to manage dynamic routing in a VPC. | [operations-3.md](operations-3.md#createrouteserver) |
+| `CreateRouteServerEndpoint` | Creates a new endpoint for a route server in a specified subnet. | [operations-3.md](operations-3.md#createrouteserverendpoint) |
+| `CreateRouteServerPeer` | Creates a new BGP peer for a specified route server endpoint. | [operations-3.md](operations-3.md#createrouteserverpeer) |
+| `CreateRouteTable` | Creates a route table for the specified VPC. | [operations-3.md](operations-3.md#createroutetable) |
+| `CreateSecondaryNetwork` | Creates a secondary network. | [operations-3.md](operations-3.md#createsecondarynetwork) |
+| `CreateSecondaryNetworkAcl` | Creates a secondary network ACL in a secondary network. | [operations-3.md](operations-3.md#createsecondarynetworkacl) |
+| `CreateSecondaryNetworkAclAssociation` | Associates a secondary network ACL with a secondary subnet. | [operations-3.md](operations-3.md#createsecondarynetworkaclassociation) |
 | `DescribeIpamPolicies` | Describes one or more IPAM policies. | [operations-9.md](operations-9.md#describeipampolicies) |
 | `DescribeIpamPoolAllocations` | Describes IPAM pool allocations. | [operations-9.md](operations-9.md#describeipampoolallocations) |
 | `DescribeIpamPools` | Get information about your IPAM pools. | [operations-9.md](operations-9.md#describeipampools) |
