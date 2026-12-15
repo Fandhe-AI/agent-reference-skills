@@ -15,3 +15,4 @@
 | Elastic Load Balancing (`elastic-load-balancing-v2`) | A load balancer distributes incoming traffic across targets, such as your EC2 instances. | [elastic-load-balancing-v2/README.md](elastic-load-balancing-v2/README.md) |
 | Elastic Load Balancing for Envoy (`elb-proxy`) | Elastic Load Balancing for Envoy is a fully managed service that runs the open-source Envoy proxy on your behalf. | [elb-proxy/README.md](elb-proxy/README.md) |
 | Amazon Elastic VMware Service (`evs`) | Amazon Elastic VMware Service (Amazon EVS) is a service that you can use to deploy a VMware Cloud Foundation (VCF) ... | [evs/README.md](evs/README.md) |
+| EC2 Image Builder (`imagebuilder`) | EC2 Image Builder automates the creation, management, and deployment of customized, secure, and up-to-date server ... | [imagebuilder/README.md](imagebuilder/README.md) |
