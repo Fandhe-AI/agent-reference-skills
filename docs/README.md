@@ -8,6 +8,7 @@
 | ファイル | 概要 |
 |---------|------|
 | [azure-skills.md](./azure-skills.md) | 保留中の Azure スキル群（`azure-*`）の引き継ぎ資料。状態・対象範囲・出典と pin・生成器と検査・unit 数・決定・訂正の規則・再開の手順（追跡 issue #2280） |
+| [skill-conventions/](./skill-conventions/README.md) | CLAUDE.md の Conventions から移したスキル・ファミリー個別の規約（収録範囲・版 pin・取得方法・棲み分け・生成器の規則・改名の経緯）。常時ロードされない |
 
 ## 外部参照
 
