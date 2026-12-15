@@ -241,6 +241,110 @@
 | `DeleteNetworkInterface` | Deletes the specified network interface. | [operations-5.md](operations-5.md#deletenetworkinterface) |
 | `DeleteNetworkInterfacePermission` | Deletes a permission for a network interface. | [operations-5.md](operations-5.md#deletenetworkinterfacepermission) |
 | `DeleteNetworkingFlexCostAllocationPolicies` | Deletes one or more flex cost allocation policies. | [operations-5.md](operations-5.md#deletenetworkingflexcostallocationpolicies) |
+| `DeletePlacementGroup` | Deletes the specified placement group. | [operations-6.md](operations-6.md#deleteplacementgroup) |
+| `DeletePublicIpv4Pool` | Delete a public IPv4 pool. | [operations-6.md](operations-6.md#deletepublicipv4pool) |
+| `DeleteQueuedReservedInstances` | Deletes the queued purchases for the specified Reserved Instances. | [operations-6.md](operations-6.md#deletequeuedreservedinstances) |
+| `DeleteRoute` | Deletes the specified route from the specified route table. | [operations-6.md](operations-6.md#deleteroute) |
+| `DeleteRouteServer` | Deletes the specified route server. | [operations-6.md](operations-6.md#deleterouteserver) |
+| `DeleteRouteServerEndpoint` | Deletes the specified route server endpoint. | [operations-6.md](operations-6.md#deleterouteserverendpoint) |
+| `DeleteRouteServerPeer` | Deletes the specified BGP peer from a route server. | [operations-6.md](operations-6.md#deleterouteserverpeer) |
+| `DeleteRouteTable` | Deletes the specified route table. | [operations-6.md](operations-6.md#deleteroutetable) |
+| `DeleteSecondaryNetwork` | Deletes a secondary network. | [operations-6.md](operations-6.md#deletesecondarynetwork) |
+| `DeleteSecondaryNetworkAcl` | Deletes a secondary network ACL. | [operations-6.md](operations-6.md#deletesecondarynetworkacl) |
+| `DeleteSecondaryNetworkAclAssociation` | Deletes an association between a secondary network ACL and a secondary subnet. | [operations-6.md](operations-6.md#deletesecondarynetworkaclassociation) |
+| `DeleteSecondaryNetworkAclEntries` | Deletes one or more entries from a secondary network ACL. | [operations-6.md](operations-6.md#deletesecondarynetworkaclentries) |
+| `DeleteSecondarySubnet` | Deletes a secondary subnet. | [operations-6.md](operations-6.md#deletesecondarysubnet) |
+| `DeleteSecurityGroup` | Deletes a security group. | [operations-6.md](operations-6.md#deletesecuritygroup) |
+| `DeleteSnapshot` | Deletes the specified snapshot. | [operations-6.md](operations-6.md#deletesnapshot) |
+| `DeleteSpotDatafeedSubscription` | Deletes the data feed for Spot Instances. | [operations-6.md](operations-6.md#deletespotdatafeedsubscription) |
+| `DeleteSubnet` | Deletes the specified subnet. | [operations-6.md](operations-6.md#deletesubnet) |
+| `DeleteSubnetCidrReservation` | Deletes a subnet CIDR reservation. | [operations-6.md](operations-6.md#deletesubnetcidrreservation) |
+| `DeleteTags` | Deletes the specified set of tags from the specified set of resources. | [operations-6.md](operations-6.md#deletetags) |
+| `DeleteTrafficMirrorFilter` | Deletes the specified Traffic Mirror filter. | [operations-6.md](operations-6.md#deletetrafficmirrorfilter) |
+| `DeleteTrafficMirrorFilterRule` | Deletes the specified Traffic Mirror rule. | [operations-6.md](operations-6.md#deletetrafficmirrorfilterrule) |
+| `DeleteTrafficMirrorSession` | Deletes the specified Traffic Mirror session. | [operations-6.md](operations-6.md#deletetrafficmirrorsession) |
+| `DeleteTrafficMirrorTarget` | Deletes the specified Traffic Mirror target. | [operations-6.md](operations-6.md#deletetrafficmirrortarget) |
+| `DeleteTransitGateway` | Deletes the specified transit gateway. | [operations-6.md](operations-6.md#deletetransitgateway) |
+| `DeleteTransitGatewayClientVpnAttachment` | Deletes a Transit Gateway attachment for a Client VPN endpoint. | [operations-6.md](operations-6.md#deletetransitgatewayclientvpnattachment) |
+| `DeleteTransitGatewayConnect` | Deletes the specified Connect attachment. | [operations-6.md](operations-6.md#deletetransitgatewayconnect) |
+| `DeleteTransitGatewayConnectPeer` | Deletes the specified Connect peer. | [operations-6.md](operations-6.md#deletetransitgatewayconnectpeer) |
+| `DeleteTransitGatewayMeteringPolicy` | Deletes a transit gateway metering policy. | [operations-6.md](operations-6.md#deletetransitgatewaymeteringpolicy) |
+| `DeleteTransitGatewayMeteringPolicyEntry` | Deletes an entry from a transit gateway metering policy. | [operations-6.md](operations-6.md#deletetransitgatewaymeteringpolicyentry) |
+| `DeleteTransitGatewayMulticastDomain` | Deletes the specified transit gateway multicast domain. | [operations-6.md](operations-6.md#deletetransitgatewaymulticastdomain) |
+| `DeleteTransitGatewayNetworkFunctionAttachment` | Deletes the specified network function attachment. | [operations-6.md](operations-6.md#deletetransitgatewaynetworkfunctionattachment) |
+| `DeleteTransitGatewayPeeringAttachment` | Deletes a transit gateway peering attachment. | [operations-6.md](operations-6.md#deletetransitgatewaypeeringattachment) |
+| `DeleteTransitGatewayPolicyTable` | Deletes the specified transit gateway policy table. | [operations-6.md](operations-6.md#deletetransitgatewaypolicytable) |
+| `DeleteTransitGatewayPolicyTableEntry` | Deletes the specified transit gateway policy table entry. | [operations-6.md](operations-6.md#deletetransitgatewaypolicytableentry) |
+| `DeleteTransitGatewayPrefixListReference` | Deletes a reference (route) to a prefix list in a specified transit gateway route table. | [operations-6.md](operations-6.md#deletetransitgatewayprefixlistreference) |
+| `DeleteTransitGatewayRoute` | Deletes the specified route from the specified transit gateway route table. | [operations-6.md](operations-6.md#deletetransitgatewayroute) |
+| `DeleteTransitGatewayRouteTable` | Deletes the specified transit gateway route table. | [operations-6.md](operations-6.md#deletetransitgatewayroutetable) |
+| `DeleteTransitGatewayRouteTableAnnouncement` | Advertises to the transit gateway that a transit gateway route table is deleted. | [operations-6.md](operations-6.md#deletetransitgatewayroutetableannouncement) |
+| `DeleteTransitGatewayVpcAttachment` | Deletes the specified VPC attachment. | [operations-6.md](operations-6.md#deletetransitgatewayvpcattachment) |
+| `DeleteVerifiedAccessEndpoint` | Delete an Amazon Web Services Verified Access endpoint. | [operations-6.md](operations-6.md#deleteverifiedaccessendpoint) |
+| `DeleteVerifiedAccessGroup` | Delete an Amazon Web Services Verified Access group. | [operations-6.md](operations-6.md#deleteverifiedaccessgroup) |
+| `DeleteVerifiedAccessInstance` | Delete an Amazon Web Services Verified Access instance. | [operations-6.md](operations-6.md#deleteverifiedaccessinstance) |
+| `DeleteVerifiedAccessTrustProvider` | Delete an Amazon Web Services Verified Access trust provider. | [operations-6.md](operations-6.md#deleteverifiedaccesstrustprovider) |
+| `DeleteVirtualEdgeNetworkGateway` | Deletes a virtual edge network gateway. | [operations-6.md](operations-6.md#deletevirtualedgenetworkgateway) |
+| `DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement` | Deletes an allowed advertisement from a virtual edge network gateway. | [operations-6.md](operations-6.md#deletevirtualedgenetworkgatewayallowedadvertisement) |
+| `DeleteVirtualEdgeNetworkGatewayRouteTable` | Deletes a virtual edge network gateway route table. | [operations-6.md](operations-6.md#deletevirtualedgenetworkgatewayroutetable) |
+| `DeleteVirtualEdgeNetworkGatewayRouteTableAssociation` | Deletes an association between a virtual edge network gateway route table and a secondary subnet. | [operations-6.md](operations-6.md#deletevirtualedgenetworkgatewayroutetableassociation) |
+| `DeleteVirtualEdgeNetworkGatewayRoutes` | Deletes one or more static routes from a virtual edge network gateway route table. | [operations-6.md](operations-6.md#deletevirtualedgenetworkgatewayroutes) |
+| `DeleteVirtualEdgeNetworkRouteServerPeer` | Deletes a virtual edge network route server peer. | [operations-6.md](operations-6.md#deletevirtualedgenetworkrouteserverpeer) |
+| `DeleteVolume` | Deletes the specified EBS volume. | [operations-6.md](operations-6.md#deletevolume) |
+| `DeleteVpc` | Deletes the specified VPC. | [operations-6.md](operations-6.md#deletevpc) |
+| `DeleteVpcBlockPublicAccessExclusion` | Delete a VPC Block Public Access (BPA) exclusion. | [operations-6.md](operations-6.md#deletevpcblockpublicaccessexclusion) |
+| `DeleteVpcEncryptionControl` | Deletes a VPC Encryption Control configuration. | [operations-6.md](operations-6.md#deletevpcencryptioncontrol) |
+| `DeleteVpcEndpointConnectionNotifications` | Deletes the specified VPC endpoint connection notifications. | [operations-6.md](operations-6.md#deletevpcendpointconnectionnotifications) |
+| `DeleteVpcEndpointServiceConfigurations` | Deletes the specified VPC endpoint service configurations. | [operations-6.md](operations-6.md#deletevpcendpointserviceconfigurations) |
+| `DeleteVpcEndpoints` | Deletes the specified VPC endpoints. | [operations-6.md](operations-6.md#deletevpcendpoints) |
+| `DeleteVpcPeeringConnection` | Deletes a VPC peering connection. | [operations-6.md](operations-6.md#deletevpcpeeringconnection) |
+| `DeleteVpnConcentrator` | Deletes the specified VPN concentrator. | [operations-6.md](operations-6.md#deletevpnconcentrator) |
+| `DeleteVpnConnection` | Deletes the specified VPN connection. | [operations-6.md](operations-6.md#deletevpnconnection) |
+| `DeleteVpnConnectionRoute` | Deletes the specified static route associated with a VPN connection between an existing virtual private gateway and a ... | [operations-7.md](operations-7.md#deletevpnconnectionroute) |
+| `DeleteVpnGateway` | Deletes the specified virtual private gateway. | [operations-7.md](operations-7.md#deletevpngateway) |
+| `DeprovisionByoipCidr` | Releases the specified address range that you provisioned for use with your Amazon Web Services resources through bring ... | [operations-7.md](operations-7.md#deprovisionbyoipcidr) |
+| `DeprovisionIpamByoasn` | Deprovisions your Autonomous System Number (ASN) from your Amazon Web Services account. | [operations-7.md](operations-7.md#deprovisionipambyoasn) |
+| `DeprovisionIpamPoolCidr` | Deprovision a CIDR provisioned from an IPAM pool. | [operations-7.md](operations-7.md#deprovisionipampoolcidr) |
+| `DeprovisionPublicIpv4PoolCidr` | Deprovision a CIDR from a public IPv4 pool. | [operations-7.md](operations-7.md#deprovisionpublicipv4poolcidr) |
+| `DeregisterImage` | Deregisters the specified AMI. | [operations-7.md](operations-7.md#deregisterimage) |
+| `DeregisterInstanceEventNotificationAttributes` | Deregisters tag keys to prevent tags that have the specified tag keys from being included in scheduled event ... | [operations-7.md](operations-7.md#deregisterinstanceeventnotificationattributes) |
+| `DeregisterTransitGatewayMulticastGroupMembers` | Deregisters the specified members (network interfaces) from the transit gateway multicast group. | [operations-7.md](operations-7.md#deregistertransitgatewaymulticastgroupmembers) |
+| `DeregisterTransitGatewayMulticastGroupSources` | Deregisters the specified sources (network interfaces) from the transit gateway multicast group. | [operations-7.md](operations-7.md#deregistertransitgatewaymulticastgroupsources) |
+| `DescribeAccountAttributes` | Describes attributes of your Amazon Web Services account. | [operations-7.md](operations-7.md#describeaccountattributes) |
+| `DescribeAccountVpcEncryptionControl` | Describes the account-level VPC Encryption Control configuration for your account. | [operations-7.md](operations-7.md#describeaccountvpcencryptioncontrol) |
+| `DescribeAddressTransfers` | Describes an Elastic IP address transfer. | [operations-7.md](operations-7.md#describeaddresstransfers) |
+| `DescribeAddresses` | Describes the specified Elastic IP addresses or all of your Elastic IP addresses. | [operations-7.md](operations-7.md#describeaddresses) |
+| `DescribeAddressesAttribute` | Describes the attributes of the specified Elastic IP addresses. | [operations-7.md](operations-7.md#describeaddressesattribute) |
+| `DescribeAggregateIdFormat` | Describes the longer ID format settings for all resource types in a specific Region. | [operations-7.md](operations-7.md#describeaggregateidformat) |
+| `DescribeApplicationStatus` | Describes the aggregated application health status for the specified instances. | [operations-7.md](operations-7.md#describeapplicationstatus) |
+| `DescribeApplicationStatusCheckAssociations` | Describes the associations for one or more application status checks. | [operations-7.md](operations-7.md#describeapplicationstatuscheckassociations) |
+| `DescribeApplicationStatusChecks` | Describes application status checks, including configuration details such as protocol, port, path, thresholds, and ... | [operations-7.md](operations-7.md#describeapplicationstatuschecks) |
+| `DescribeAvailabilityZones` | Describes the Availability Zones, Local Zones, and Wavelength Zones that are available to you. | [operations-7.md](operations-7.md#describeavailabilityzones) |
+| `DescribeAwsNetworkPerformanceMetricSubscriptions` | Describes the current Infrastructure Performance metric subscriptions. | [operations-7.md](operations-7.md#describeawsnetworkperformancemetricsubscriptions) |
+| `DescribeBundleTasks` | Describes the specified bundle tasks or all of your bundle tasks. | [operations-7.md](operations-7.md#describebundletasks) |
+| `DescribeByoipCidrs` | Describes the IP address ranges that were provisioned for use with Amazon Web Services resources through through bring ... | [operations-7.md](operations-7.md#describebyoipcidrs) |
+| `DescribeCapacityBlockExtensionHistory` | Describes the events for the specified Capacity Block extension during the specified time. | [operations-7.md](operations-7.md#describecapacityblockextensionhistory) |
+| `DescribeCapacityBlockExtensionOfferings` | Describes Capacity Block extension offerings available for purchase in the Amazon Web Services Region that you're ... | [operations-7.md](operations-7.md#describecapacityblockextensionofferings) |
+| `DescribeCapacityBlockOfferings` | Describes Capacity Block offerings available for purchase in the Amazon Web Services Region that you're currently using. | [operations-7.md](operations-7.md#describecapacityblockofferings) |
+| `DescribeCapacityBlockStatus` | Describes the availability of capacity for the specified Capacity blocks, or all of your Capacity Blocks. | [operations-7.md](operations-7.md#describecapacityblockstatus) |
+| `DescribeCapacityBlocks` | Describes details about Capacity Blocks in the Amazon Web Services Region that you're currently using. | [operations-7.md](operations-7.md#describecapacityblocks) |
+| `DescribeCapacityManagerDataExports` | Describes one or more Capacity Manager data export configurations. | [operations-7.md](operations-7.md#describecapacitymanagerdataexports) |
+| `DescribeCapacityReservationBillingRequests` | Describes a request to assign the billing of the unused capacity of a Capacity Reservation. | [operations-7.md](operations-7.md#describecapacityreservationbillingrequests) |
+| `DescribeCapacityReservationCancellationQuotes` | Describes one or more Capacity Reservation cancellation quotes. | [operations-7.md](operations-7.md#describecapacityreservationcancellationquotes) |
+| `DescribeCapacityReservationDateChangeQuotes` | Describes one or more Capacity Reservation date change quotes that you generated by using the ... | [operations-7.md](operations-7.md#describecapacityreservationdatechangequotes) |
+| `DescribeCapacityReservationFleets` | Describes one or more Capacity Reservation Fleets. | [operations-7.md](operations-7.md#describecapacityreservationfleets) |
+| `DescribeCapacityReservationTopology` | Describes a tree-based hierarchy that represents the physical host placement of your pending or active Capacity ... | [operations-7.md](operations-7.md#describecapacityreservationtopology) |
+| `DescribeCapacityReservations` | Describes one or more of your Capacity Reservations. | [operations-7.md](operations-7.md#describecapacityreservations) |
+| `DescribeCarrierGateways` | Describes one or more of your carrier gateways. | [operations-7.md](operations-7.md#describecarriergateways) |
+| `DescribeClassicLinkInstances` | Describes your linked EC2-Classic instances. | [operations-7.md](operations-7.md#describeclassiclinkinstances) |
+| `DescribeClientVpnAuthorizationRules` | Describes the authorization rules for a specified Client VPN endpoint. | [operations-7.md](operations-7.md#describeclientvpnauthorizationrules) |
+| `DescribeClientVpnConnections` | Describes active client connections and connections that have been terminated within the last 60 minutes for the ... | [operations-7.md](operations-7.md#describeclientvpnconnections) |
+| `DescribeClientVpnEndpoints` | Describes one or more Client VPN endpoints in the account. | [operations-7.md](operations-7.md#describeclientvpnendpoints) |
+| `DescribeClientVpnRoutes` | Describes the routes for the specified Client VPN endpoint. | [operations-7.md](operations-7.md#describeclientvpnroutes) |
+| `DescribeClientVpnTargetNetworks` | Describes the target networks associated with the specified Client VPN endpoint. | [operations-7.md](operations-7.md#describeclientvpntargetnetworks) |
+| `DescribeCoipPools` | Describes the specified customer-owned address pools or all of your customer-owned address pools. | [operations-7.md](operations-7.md#describecoippools) |
+| `DescribeConversionTasks` | Describes the specified conversion tasks or all your conversion tasks. | [operations-7.md](operations-7.md#describeconversiontasks) |
+| `DescribeCustomerGateways` | Describes one or more of your VPN customer gateways. | [operations-7.md](operations-7.md#describecustomergateways) |
 | `DescribeIpamPolicies` | Describes one or more IPAM policies. | [operations-9.md](operations-9.md#describeipampolicies) |
 | `DescribeIpamPoolAllocations` | Describes IPAM pool allocations. | [operations-9.md](operations-9.md#describeipampoolallocations) |
 | `DescribeIpamPools` | Get information about your IPAM pools. | [operations-9.md](operations-9.md#describeipampools) |
