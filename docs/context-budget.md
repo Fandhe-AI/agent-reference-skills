@@ -1,0 +1,87 @@
+# context 予算の根拠と現状
+
+`.claude/rules/context-budget.md`（常時ロードされる要点）の詳細。守る手段は規約と PR レビューで、CI チェックは足さない。KB は 1,000 バイト（`wc -c`）で数える。
+
+## なぜ予算が要るか
+
+スキルを起動すると SKILL.md が、セッションを始めると CLAUDE.md・`paths:` の無い rules が全文 context へ入る。委譲のたびに agent の本文も入る。読まれる量は書いた量に比例し、手順に不要な経緯・実測記録・判定表は毎回の token になる。
+
+## 予算の一覧
+
+| 対象 | 予算 | 2026-12-16 の実測 |
+|------|------|------------------|
+| SKILL.md（218 本） | 上限 30 KB・目標 20 KB・500 行以下 | 最大 29,949 B（`gcp-networking`）・30 KB 超 0 本・20 KB 超 28 本・500 行超 0 本 |
+| 補助ファイル（`layout.md`・`task-map.md`・`coverage.md`・`freshness.md`） | 1 ファイル 30 KB 以内 | 最大 17,135 B（`aws-iam/task-map.md`） |
+| CLAUDE.md | 20 KB 以下 | 導入前 20,394 B → 導入後 19,804 B |
+| `paths:` 無しの rules | 1 本 5 KB 以下・合計 30 KB 以下 | 点検前は 7 本・27,018 B で、5 KB 超は `security.md`（9,699 B）だけ。点検後は本規約を含む 8 本・25,403 B で、最大は `security.md` の 4,971 B |
+| `.claude/agents/**/*.md`（11 本） | 1 本 5 KB 以下 | 点検前は 6 本が 5 KB 超（最大 8,374 B）。点検後は 11 本とも 5 KB 以下（最大 4,997 B） |
+| references の 1 ページ | 目安 30 KB | 下の「references の現状」 |
+
+MEMORY.md はこのリポジトリに無いため対象外。`security.md` の詳細は `docs/rules/security/`（`owasp-table`・`secret-detection`・`command-injection-examples`・`ssrf-denylist`）へ原文のまま移した。
+
+## 何をどこへ書くか
+
+| 内容 | 置き場所 |
+|------|----------|
+| 探索手順・タスク→カテゴリ表・使い分け | SKILL.md（30 KB 超は補助ファイル。`.claude/rules/skill-anatomy.md`「補助ファイル」節） |
+| 原典から蒸留・転記したページ | `references/<category>/<page>.md`（原典の言語） |
+| 規約の詳細・長い例・実測記録 | `docs/`（rules の詳細は `docs/rules/<rule 名>/`、スキル個別の規約は `docs/skill-conventions/`） |
+| 経緯・Issue/PR 番号つきの理由 | コミット・PR 本文 |
+
+## references の現状（2026-12-16 測定）
+
+`git ls-files 'skills/*/references/**'` の 33,724 ファイル（`reference/` は無い）を `wc -c` で測った。30,000 B 超は **1,782 本**（75 スキル。全体の 5.3%）で、合計 128,883,917 B。
+
+| 区分 | 本数 |
+|------|------|
+| 30〜60 KB | 918 |
+| 60〜100 KB | 498 |
+| 100 KB 超 | 366 |
+| `aws-*` 内 | 642 |
+| `gcp-*` 内 | 1,098 |
+| その他 | 42（`hermes-agent` 5・`tailwindcss` 4・`anthropic-claude-code` 4・`fandhe-db` 3・`electron` 3 ほか） |
+
+上位 10（いずれも docs が機械生成と書くディレクトリ `references/api/`・`rest/`・`rest-schemas/`）:
+
+| B | パス |
+|---|------|
+| 287,142 | `skills/aws-s3/references/api/s3/operations-1.md` |
+| 271,434 | `skills/aws-security/references/api/kms/operations-1.md` |
+| 268,019 | `skills/aws-s3/references/api/s3/operations-3.md` |
+| 258,641 | `skills/gcp-compute/references/rest-schemas/compute/compute-3.md` |
+| 258,297 | `skills/gcp-compute/references/rest/compute/compute-3.md` |
+| 250,806 | `skills/gcp-compute/references/rest-schemas/compute/compute-2.md` |
+| 246,456 | `skills/gcp-compute/references/rest/compute/compute-6.md` |
+| 245,336 | `skills/gcp-agent-search/references/rest/discoveryengine/discoveryengine-3.md` |
+| 243,338 | `skills/aws-s3/references/api/s3/operations-2.md` |
+| 242,222 | `skills/gcp-compute/references/rest-schemas/compute/compute-5.md` |
+
+### 例外の候補（未決定）
+
+分割・改変すると原典の構造や生成器の出力が変わるため、次を予算の例外にするかを**ユーザーが判断する**。決まるまで既存ページは分割しない。
+
+| 候補 | 根拠 | 30 KB 超の本数 |
+|------|------|---------------|
+| 機械生成ページ（`aws-*` の `references/api/`・`iam-actions/`、`gcp-*` の `references/rest/`・`rest-schemas/`・`gcloud/`・`iam/`） | `docs/skill-conventions/aws.md`・`gcp.md`・`AGENTS.md` が生成器（`gen_ops.py`・`gen_iam.py`・`gen_machine.py`）による生成と書いている。手で分割すると再生成で戻る | 1,421（`gcp-*` の `gcloud` 472・`rest-schemas` 245・`rest` 157・`iam` 135、`aws-*` の `api` 392・`iam-actions` 20） |
+| 上の生成区分以外のページ（蒸留か逐語転記かは未確認） | 分割すると原典のページ構造との対応が崩れ得る | 361 |
+
+本数はスキルのファミリー（`aws-*`・`gcp-*`）と `references/` 直下のディレクトリ名の組で分けた。ディレクトリ単位の区分で、各ページが生成器の出力かどうかは 1 件ずつ突き合わせていない。例外を採るときは、対象を生成器の出力に限るか、逐語転記まで含めるかを決め、規約へ対象と根拠を書く。
+
+## 作業時の習慣
+
+- 巨大ファイルは全文 Read せず、`grep -n '^#' <file>` で見出しを出し、`offset`/`limit` で必要な節だけ読む。
+- 同じファイルを繰り返し読まない。必要な箇所は 1 回で読み切り、要点を計画に写す。
+- 調査は subagent に委譲し、要約だけ受け取る。報告にログ全文を貼らない。
+- 大きい出力（`gh`・`git log`・テストログ）は要約するか `| head` で絞る。
+- 移設先を作るときは節ごとにファイルを分ける。
+
+## 測り方
+
+```bash
+# SKILL.md・補助ファイル
+wc -c skills/*/SKILL.md skills/*/{layout,task-map,coverage,freshness}.md 2>/dev/null | sort -rn | head
+# references の 30 KB 超（本数）
+git ls-files 'skills/*/references/**' | tr '\n' '\0' | xargs -0 wc -c | grep -v ' total$' | awk '$1>30000' | wc -l
+# CLAUDE.md・rules・agents
+wc -c CLAUDE.md .claude/rules/*.md .claude/agents/*/*.md
+```
