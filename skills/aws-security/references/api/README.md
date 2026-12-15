@@ -23,3 +23,4 @@
 | PcaConnectorAd (`pca-connector-ad`) | Amazon Web Services Private CA Connector for Active Directory creates a connector between Amazon Web Services Private ... | [pca-connector-ad/README.md](pca-connector-ad/README.md) |
 | Private CA Connector for SCEP (`pca-connector-scep`) | Connector for SCEP creates a connector between Amazon Web Services Private CA and your SCEP-enabled clients and devices. | [pca-connector-scep/README.md](pca-connector-scep/README.md) |
 | AWS Secrets Manager (`secrets-manager`) | Amazon Web Services Secrets Manager provides a service to enable you to store, manage, and retrieve, secrets. | [secrets-manager/README.md](secrets-manager/README.md) |
+| Security Incident Response (`security-ir`) | This guide documents the action and response elements for use of the service. | [security-ir/README.md](security-ir/README.md) |
