@@ -19,151 +19,43 @@ Google Cloud (GCP) の CI/CD・成果物管理・ソース管理・アプリケ�
 
 ## ディレクトリ構成
 
+各ディレクトリの内容・機械生成ページのファイル名の規則・収録範囲を調べるときは [layout.md](layout.md)（ツリー全体）を読む。カテゴリ単位の短いツリー（各 `references/<カテゴリ>/README.md` が索引）を次に示す。
+
 ```text
 skills/gcp-devops/
   SKILL.md
+  task-map.md                     # タスク → カテゴリ マッピングの詳細表（SKILL.md から分離）
+  layout.md                       # このディレクトリツリー（SKILL.md から分離）
   references/
     gcloud/                       # 機械生成: gcloud 593.0.0、取得 2026-11-14（device-run は 2026-11-30）
-      README.md
-      artifacts/                  # Artifact Registry: repositories・packages・docker・files・tags・versions・attachments・sbom・vulnerabilities 等
-        README.md
-        artifacts-<group>.md
-      builds/                     # Cloud Build: submit・list・describe・cancel・triggers・connections・repositories・worker-pools 等
-        README.md
-        builds-<group>.md
-      deploy/                     # Cloud Deploy: apply・delivery-pipelines・targets・releases・rollouts・automations・deploy-policies 等
-        README.md
-        deploy-<group>.md
-      source-manager/             # Secure Source Manager: instances・branch-rules・hooks・issues 等
-        README.md
-        source-manager-<group>.md
-      source/                     # Cloud Source Repositories（新規顧客は利用不可）: repos・project-configs
-        README.md
-        source-<group>.md
-      developer-connect/          # Developer Connect: connections・git-repository-links・account-connectors・insights-configs
-        README.md
-        developer-connect-<group>.md
-      apphub/                     # App Hub: applications・services・workloads・discovered-*・boundary・service-projects
-        README.md
-        apphub-<group>.md
-      design-center/              # Application Design Center: spaces・application-templates・catalogs・applications
-        README.md
-        design-center-<group>.md
-      app-lifecycle-manager/      # App Lifecycle Manager: saas・units・releases・rollouts・tenants・flags
-        README.md
-        app-lifecycle-manager-<group>.md
-      app-optimize/               # App Optimize: reports（beta のみ）
-        README.md
-        app-optimize-<group>.md
-      device-run/                 # Developer Device Platform（Device Run）: devices・sessions・software-versions・operations・locations（alpha / beta のみ）
-        README.md
-        device-run-<group>.md
-      workload-manager/           # Workload Manager: evaluations・rules（alpha のみ）
-        README.md
-        workload-manager-<group>.md
-      software-delivery-trust/    # attestations・authorities・policies・policy-bindings・settings・operations（alpha のみ。ガイドなし）
-        README.md
-        software-delivery-trust-<group>.md
     iam/                          # 機械生成: IAM roles-permissions reference、取得 2026-11-14
-      README.md
-      <service>.md                # artifactregistry-1/2・cloudbuild・clouddeploy・containerregistry・securesourcemanager・source・developerconnect・apphub-1/2・designcenter・saasservicemgmt・workloadmanager・progressiverollout・remotebuildexecution
     rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14
-      README.md
-      <api>/
-        README.md                 # artifactregistry / cloudbuild / clouddeploy / securesourcemanager / developerconnect / apphub / saasservicemgmt / workloadmanager / devicerun
-        <api>.md
     rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14
-      README.md
-      <api>/
-        README.md                 # rest/ と同じ 9 API
-        <api>.md
-    artifact-registry-repositories/        # Artifact Registry の概要・リポジトリの概念・対応形式・作成・ロケーション・virtual の概要
-      README.md
-      <page>.md
-    artifact-registry-remote-virtual/      # remote リポジトリ（上流・認証）・virtual リポジトリ（上流ポリシー）
-      README.md
-      <page>.md
-    artifact-registry-docker-gcr-transition/  # Docker イメージの保存・認証・push / pull・名前・管理・コピー・Container Registry からの移行
-      README.md
-      <page>.md
-    artifact-registry-npm-python-generic/  # npm・Python・汎用形式のパッケージ保存・認証・管理
-      README.md
-      <page>.md
-    artifact-registry-access-cleanup/      # アクセス制御・CMEK・VPC Service Controls・成果物の保護・cleanup policy
-      README.md
-      <page>.md
-    cloud-build-config-schema/             # Cloud Build の概要・ビルド構成ファイルのスキーマ・Cloud Builders
-      README.md
-      <page>.md
-    cloud-build-config-steps/              # 基本構成・substitutions・secrets・ステップ間のデータ・実行順・成果物・CLI / API からの送信
-      README.md
-      <page>.md
-    cloud-build-triggers/                  # トリガーの概要・作成・Pub/Sub / webhook / 手動 / 承認 / スケジュール
-      README.md
-      <page>.md
-    cloud-build-repositories/              # リポジトリ接続（1st / 2nd gen）・GitHub / GitLab / Bitbucket Cloud の接続とビルド
-      README.md
-      <page>.md
-    cloud-build-security-private-pools/    # サービス アカウント・来歴・CMEK・private pool・VPC Service Controls
-      README.md
-      <page>.md
-    cloud-build-languages-deploy/          # Node.js / Python / コンテナのビルド・依存関係・Cloud Run / GKE へのデプロイ・ログ・高速化
-      README.md
-      <page>.md
-    cloud-deploy-concepts-pipelines/       # Cloud Deploy の概要・用語・アーキテクチャ・構成ファイル・pipeline と target の作成・昇格
-      README.md
-      <page>.md
-    cloud-deploy-skaffold-targets/         # Skaffold・マニフェスト・ツールの版・GKE / Cloud Run / GKE Enterprise / custom target・並列デプロイ
-      README.md
-      <page>.md
-    cloud-deploy-strategies-rollouts/      # デプロイ戦略・canary・rollout の管理・ロールバック・デプロイ パラメータ
-      README.md
-      <page>.md
-    cloud-deploy-automation-verification/  # automation・hooks・検証・分析・deploy policy・CI 統合・サービス アカウント・実行環境
-      README.md
-      <page>.md
-    secure-source-manager/                 # Secure Source Manager と Cloud Source Repositories の廃止告知・移行
-      README.md
-      <page>.md
-    developer-connect/                     # Developer Connect の概要・接続・アカウント コネクタ・insights
-      README.md
-      <page>.md
-    app-hub/                               # App Hub の概要・概念・設定・リソースの登録・application の管理
-      README.md
-      <page>.md
-    application-design-center/             # Application Design Center の概要・space・template・デプロイ・catalog・Terraform のインポート
-      README.md
-      <page>.md
-    app-lifecycle-manager/                 # App Lifecycle Manager（旧 SaaS Runtime）の概要・SaaS オファリング・テナント・rollout・feature flags
-      README.md
-      <page>.md
-    app-optimize-device-platform/          # App Optimize のレポート・Developer Device Platform（Device Run）
-      README.md
-      <page>.md
-    workload-manager/                      # Workload Manager の評価・ルール・カスタム ルール・デプロイ・SAP の監視
-      README.md
-      <page>.md
+    artifact-registry-repositories/
+    artifact-registry-remote-virtual/
+    artifact-registry-docker-gcr-transition/
+    artifact-registry-npm-python-generic/
+    artifact-registry-access-cleanup/
+    cloud-build-config-schema/
+    cloud-build-config-steps/
+    cloud-build-triggers/
+    cloud-build-repositories/
+    cloud-build-security-private-pools/
+    cloud-build-languages-deploy/
+    cloud-deploy-concepts-pipelines/
+    cloud-deploy-skaffold-targets/
+    cloud-deploy-strategies-rollouts/
+    cloud-deploy-automation-verification/
+    secure-source-manager/
+    developer-connect/
+    app-hub/
+    application-design-center/
+    app-lifecycle-manager/
+    app-optimize-device-platform/
+    workload-manager/
 ```
 
-`references/gcloud/` が担当する gcloud グループ（13）: `artifacts` / `builds` / `deploy` / `source-manager` / `source` / `developer-connect` / `apphub` / `design-center` / `app-lifecycle-manager` / `app-optimize` / `workload-manager` / `software-delivery-trust` / `device-run`。GA コマンドのページは gcloud help の verbatim、alpha / beta は NAME と SYNOPSIS のみ（`device-run` の GA の無いコマンドは EXAMPLES も載せる。各ページ冒頭に明記）。
-
-- alpha のみのグループは `workload-manager` と `software-delivery-trust`、beta のみのグループは `app-optimize`。`device-run` は alpha と beta のみ（devices・sessions・software-versions は alpha / beta、operations・locations は alpha のみ）。`design-center` は GA と alpha、`app-lifecycle-manager` は GA・alpha・beta のコマンドを持つ（gcloud 593.0.0 の生成ページで確認）
-- `source` グループは Cloud Source Repositories（新規顧客は利用不可）。Secure Source Manager は `source-manager` グループ
-- `deploy` グループの `releases create` の `--skaffold-file` 等は Skaffold に依存する。Skaffold の gcloud 同梱終了は上記の告知と `cloud-deploy-skaffold-targets/` を参照する
-- `gcloud container images`（Container Registry 向けの旧コマンド）は `container` グループで `gcp-gke` の担当
-- `gcloud artifacts docker images scan` 等のスキャン関連コマンドのページは本スキルにあるが、Artifact Analysis のガイドは `gcp-security`
-
-`references/rest/` `references/rest-schemas/` の API（9）: `artifactregistry` / `cloudbuild` / `clouddeploy` / `securesourcemanager` / `developerconnect` / `apphub` / `saasservicemgmt` / `workloadmanager` / `devicerun`。版は各 `<api>.md` 末尾の Notes に記載する。
-
-- `saasservicemgmt` は App Lifecycle Manager（旧 SaaS Runtime）の REST API
-- `devicerun` は Developer Device Platform（Device Run）の REST API。gcloud は `device-run` グループ（`references/gcloud/device-run/`）。ガイドは `app-optimize-device-platform/` に App Optimize と同居
-- Cloud Source Repositories・Design Center・App Optimize・Software Delivery Trust・Progressive Rollout・Remote Build Execution の REST ページは無い（Discovery document を取得できた API のみ）
-
-`references/iam/` のファイル（15）: `artifactregistry-1` / `artifactregistry-2` / `containerregistry`（停止済み）/ `cloudbuild` / `clouddeploy` / `securesourcemanager` / `source`（新規顧客は利用不可）/ `developerconnect` / `apphub-1` / `apphub-2` / `designcenter` / `saasservicemgmt` / `workloadmanager` / `progressiverollout` / `remotebuildexecution`。
-
-- 権限の数が多いサービスは `-1` `-2` に分割されている（Artifact Registry・App Hub）。`-2` は権限の続き
-- `progressiverollout` と `remotebuildexecution` は機械生成ページ（gcloud / REST / IAM のうち IAM のみ）だけで、製品のガイドは収録していない
-- `software-delivery-trust` は gcloud（alpha）の機械生成ページだけで、ガイド・REST・IAM は無い
+探索手順の「上記 9 API」「上記 9 つ」は `references/rest/` と `references/rest-schemas/` の API を指す: `apphub`・`artifactregistry`・`cloudbuild`・`clouddeploy`・`developerconnect`・`devicerun`・`saasservicemgmt`・`securesourcemanager`・`workloadmanager`。
 
 ## 探索手順
 
@@ -180,49 +72,20 @@ skills/gcp-devops/
 
 ## タスク → カテゴリ マッピング
 
+下表は主要タスクの抜粋。全タスクの完全版（タスク文ごとにカテゴリと README を引く詳細表）は [task-map.md](task-map.md) にある。探索手順の「下記マッピング表」は、まず下表を引き、下表に無いタスクは task-map.md を読む（ガイドのどのカテゴリに書かれているか探すとき。gcloud の各グループ・IAM・REST・Artifact Registry の各形式・Cloud Deploy の automation 等の行を含む）。
+
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
-| gcloud のコマンド・フラグを調べたい（13 グループ） | gcloud | [references/gcloud/README.md](references/gcloud/README.md) |
-| `gcloud artifacts`（repositories・packages・docker・files・tags・attachments・sbom・vulnerabilities 等）のフラグを調べたい | gcloud/artifacts | [references/gcloud/artifacts/README.md](references/gcloud/artifacts/README.md) |
 | `gcloud builds`（submit・triggers・connections・repositories・worker-pools 等）のフラグを調べたい | gcloud/builds | [references/gcloud/builds/README.md](references/gcloud/builds/README.md) |
-| `gcloud deploy`（apply・delivery-pipelines・targets・releases・rollouts・automations・deploy-policies 等）のフラグを調べたい | gcloud/deploy | [references/gcloud/deploy/README.md](references/gcloud/deploy/README.md) |
-| `gcloud source-manager`（Secure Source Manager の instances・branch-rules・hooks・issues 等）のフラグを調べたい | gcloud/source-manager | [references/gcloud/source-manager/README.md](references/gcloud/source-manager/README.md) |
-| `gcloud source`（Cloud Source Repositories。新規顧客は利用不可）のフラグを調べたい | gcloud/source | [references/gcloud/source/README.md](references/gcloud/source/README.md) |
-| `gcloud developer-connect`（connections・git-repository-links・account-connectors・insights-configs）のフラグを調べたい | gcloud/developer-connect | [references/gcloud/developer-connect/README.md](references/gcloud/developer-connect/README.md) |
-| `gcloud apphub`（applications・services・workloads・discovered-*）のフラグを調べたい | gcloud/apphub | [references/gcloud/apphub/README.md](references/gcloud/apphub/README.md) |
-| `gcloud design-center`（spaces・application-templates・catalogs・applications）のフラグを調べたい | gcloud/design-center | [references/gcloud/design-center/README.md](references/gcloud/design-center/README.md) |
-| `gcloud app-lifecycle-manager`（saas・units・releases・rollouts・tenants・flags）のフラグを調べたい | gcloud/app-lifecycle-manager | [references/gcloud/app-lifecycle-manager/README.md](references/gcloud/app-lifecycle-manager/README.md) |
-| `gcloud beta app-optimize`（reports）のフラグを調べたい | gcloud/app-optimize | [references/gcloud/app-optimize/README.md](references/gcloud/app-optimize/README.md) |
-| `gcloud alpha device-run` / `gcloud beta device-run`（Device Run の devices・sessions（submit instrumentation・android-executable・xctest）・software-versions・operations・locations）のフラグを調べたい | gcloud/device-run | [references/gcloud/device-run/README.md](references/gcloud/device-run/README.md) |
-| `gcloud alpha workload-manager`（evaluations・rules）のフラグを調べたい | gcloud/workload-manager | [references/gcloud/workload-manager/README.md](references/gcloud/workload-manager/README.md) |
-| `gcloud alpha software-delivery-trust`（attestations・authorities・policies・policy-bindings・settings）のコマンドを調べたい | gcloud/software-delivery-trust | [references/gcloud/software-delivery-trust/README.md](references/gcloud/software-delivery-trust/README.md) |
-| ロール ID の権限一覧・事前定義ロールを調べたい（`roles/artifactregistry.*` / `roles/cloudbuild.*` / `roles/clouddeploy.*` / `roles/securesourcemanager.*` / `roles/developerconnect.*` / `roles/apphub.*` / `roles/designcenter.*` / `roles/saasservicemgmt.*` / `roles/workloadmanager.*` 等） | iam | [references/iam/README.md](references/iam/README.md) |
-| REST のメソッド・パスを調べたい | rest | [references/rest/README.md](references/rest/README.md) |
-| 各 API のメソッド | rest/artifactregistry、rest/cloudbuild、rest/clouddeploy、rest/securesourcemanager、rest/developerconnect、rest/apphub、rest/saasservicemgmt、rest/workloadmanager、rest/devicerun | [references/rest/artifactregistry/README.md](references/rest/artifactregistry/README.md)、[references/rest/cloudbuild/README.md](references/rest/cloudbuild/README.md)、[references/rest/clouddeploy/README.md](references/rest/clouddeploy/README.md)、[references/rest/securesourcemanager/README.md](references/rest/securesourcemanager/README.md)、[references/rest/developerconnect/README.md](references/rest/developerconnect/README.md)、[references/rest/apphub/README.md](references/rest/apphub/README.md)、[references/rest/saasservicemgmt/README.md](references/rest/saasservicemgmt/README.md)、[references/rest/workloadmanager/README.md](references/rest/workloadmanager/README.md)、[references/rest/devicerun/README.md](references/rest/devicerun/README.md) |
-| REST のリクエスト・レスポンスのメッセージ型を調べたい | rest-schemas | [references/rest-schemas/README.md](references/rest-schemas/README.md) |
-| 各 API のメッセージ型 | rest-schemas/`<api>`（rest/ と同じ 9 API） | [references/rest-schemas/artifactregistry/README.md](references/rest-schemas/artifactregistry/README.md)、[references/rest-schemas/cloudbuild/README.md](references/rest-schemas/cloudbuild/README.md)、[references/rest-schemas/clouddeploy/README.md](references/rest-schemas/clouddeploy/README.md)、[references/rest-schemas/securesourcemanager/README.md](references/rest-schemas/securesourcemanager/README.md)、[references/rest-schemas/developerconnect/README.md](references/rest-schemas/developerconnect/README.md)、[references/rest-schemas/apphub/README.md](references/rest-schemas/apphub/README.md)、[references/rest-schemas/saasservicemgmt/README.md](references/rest-schemas/saasservicemgmt/README.md)、[references/rest-schemas/workloadmanager/README.md](references/rest-schemas/workloadmanager/README.md)、[references/rest-schemas/devicerun/README.md](references/rest-schemas/devicerun/README.md) |
 | Artifact Registry の概要・リポジトリのモード（standard / remote / virtual）・対応形式・リポジトリの作成・ロケーション | artifact-registry-repositories | [references/artifact-registry-repositories/README.md](references/artifact-registry-repositories/README.md) |
-| remote リポジトリ（Docker Hub 等の上流キャッシュ）の作成・上流の認証・virtual リポジトリの作成と上流ポリシーの優先度 | artifact-registry-remote-virtual | [references/artifact-registry-remote-virtual/README.md](references/artifact-registry-remote-virtual/README.md) |
 | Docker イメージの push / pull・認証（credential helper）・イメージ名・管理（タグ・削除）・コピー・Docker Hub キャッシュの pull・Container Registry からの移行・`gcr.io` リポジトリ | artifact-registry-docker-gcr-transition | [references/artifact-registry-docker-gcr-transition/README.md](references/artifact-registry-docker-gcr-transition/README.md) |
-| npm・Python（pip / twine）・汎用形式のパッケージの保存・認証・管理 | artifact-registry-npm-python-generic | [references/artifact-registry-npm-python-generic/README.md](references/artifact-registry-npm-python-generic/README.md) |
-| Artifact Registry の IAM ロール・リポジトリ単位のアクセス制御・CMEK・VPC Service Controls・成果物の保護・cleanup policy | artifact-registry-access-cleanup | [references/artifact-registry-access-cleanup/README.md](references/artifact-registry-access-cleanup/README.md) |
 | Cloud Build の概要・`cloudbuild.yaml` のスキーマ（steps・substitutions・availableSecrets・artifacts・images・options・timeout）・Cloud Builders | cloud-build-config-schema | [references/cloud-build-config-schema/README.md](references/cloud-build-config-schema/README.md) |
 | 基本構成の作成・substitutions・Secret Manager のシークレットの使用・ステップ間のデータ受け渡し・`waitFor`・Artifact Registry への成果物の保存・CLI / API からのビルド送信 | cloud-build-config-steps | [references/cloud-build-config-steps/README.md](references/cloud-build-config-steps/README.md) |
 | トリガーの作成と管理・Pub/Sub イベント・webhook イベント・手動ビルド・承認によるゲート・スケジュール実行 | cloud-build-triggers | [references/cloud-build-triggers/README.md](references/cloud-build-triggers/README.md) |
-| リポジトリ接続（1st gen / 2nd gen）・GitHub / GitLab / Bitbucket Cloud の接続とビルド・ビルドからの GitHub アクセス | cloud-build-repositories | [references/cloud-build-repositories/README.md](references/cloud-build-repositories/README.md) |
 | Cloud Build のサービス アカウント（既定・ユーザー指定）・ビルドの来歴（SLSA provenance）・CMEK・private pool（作成・実行・構成ファイル・プライベート ネットワーク・VPC Service Controls） | cloud-build-security-private-pools | [references/cloud-build-security-private-pools/README.md](references/cloud-build-security-private-pools/README.md) |
-| Node.js / Python / コンテナ イメージのビルド・依存関係の管理・Cloud Run / GKE へのデプロイ（Cloud Build 側の手順）・ビルド結果の表示・ビルドログの保存・ビルドの高速化 | cloud-build-languages-deploy | [references/cloud-build-languages-deploy/README.md](references/cloud-build-languages-deploy/README.md) |
 | Cloud Deploy の概要・用語（delivery pipeline・target・release・rollout・phase・job）・アーキテクチャ・`clouddeploy.yaml` のスキーマ・pipeline と target の作成・release の昇格 | cloud-deploy-concepts-pipelines | [references/cloud-deploy-concepts-pipelines/README.md](references/cloud-deploy-concepts-pipelines/README.md) |
-| Skaffold の使い方・マニフェストの管理・ツールの版の選択・GKE / Cloud Run / GKE Enterprise / custom target・並列デプロイ | cloud-deploy-skaffold-targets | [references/cloud-deploy-skaffold-targets/README.md](references/cloud-deploy-skaffold-targets/README.md) |
 | デプロイ戦略（standard / canary）・canary の構成（Cloud Run・GKE のサービス ネットワーキング・Gateway API）・rollout の管理・ロールバック・デプロイ パラメータ | cloud-deploy-strategies-rollouts | [references/cloud-deploy-strategies-rollouts/README.md](references/cloud-deploy-strategies-rollouts/README.md) |
-| automation と automation rules・deploy hooks・デプロイ後の検証・分析・deploy policy・CI との統合・サービス アカウント・実行環境 | cloud-deploy-automation-verification | [references/cloud-deploy-automation-verification/README.md](references/cloud-deploy-automation-verification/README.md) |
 | Secure Source Manager のインスタンス・リポジトリ・Git・IAM・ブランチ保護・トリガー ファイル、Cloud Source Repositories の廃止告知と Secure Source Manager への移行 | secure-source-manager | [references/secure-source-manager/README.md](references/secure-source-manager/README.md) |
-| Developer Connect の概要・Git リポジトリの接続（GitHub / GitLab / Secure Source Manager / HTTP）・アカウント コネクタ・insights | developer-connect | [references/developer-connect/README.md](references/developer-connect/README.md) |
-| App Hub の概要・概念（application・service・workload・host project）・設定・リソースの登録・application の管理・対応リソース | app-hub | [references/app-hub/README.md](references/app-hub/README.md) |
-| Application Design Center の概要・設定・space・application template の設計・デプロイ・catalog・Terraform のインポート・セキュリティ ポリシー | application-design-center | [references/application-design-center/README.md](references/application-design-center/README.md) |
-| App Lifecycle Manager（旧 SaaS Runtime）の SaaS オファリング・テナント・rollout 戦略・変数・サービス アカウント・リージョン化・feature flags | app-lifecycle-manager | [references/app-lifecycle-manager/README.md](references/app-lifecycle-manager/README.md) |
-| App Optimize のレポート（概要・作成・読み取り）、Developer Device Platform（Device Run・Android instrumentation・iOS・共有ストレージ） | app-optimize-device-platform | [references/app-optimize-device-platform/README.md](references/app-optimize-device-platform/README.md) |
-| Workload Manager の評価（evaluation）・ルールの検出結果・カスタム ルール（Rego）・デプロイ（SAP）・サービス アカウント・VPC Service Controls・SAP の監視 | workload-manager | [references/workload-manager/README.md](references/workload-manager/README.md) |
 
 ## 他スキルとの使い分け
 
