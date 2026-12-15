@@ -222,7 +222,7 @@ CLAIMS = [(re.compile(r'IAM アクション\s*(\d+)\s*件|(\d+) actions'), 'iam'
 
 
 def count_problems(d, name):
-    """README の説明と SKILL.md の件数を表の行数と照合する。(問題, 照合した数, 照合できなかった数)。"""
+    """README の説明と SKILL.md・補助ファイルの件数を表の行数と照合する。(問題, 照合した数, 照合できなかった数)。"""
     out, n_ok, n_skip = [], 0, 0
     iam, ops = table_counts(d)
     rd = os.path.join(d, 'references', 'iam-actions', 'README.md')
@@ -238,7 +238,11 @@ def count_problems(d, name):
     sp = os.path.join(d, 'SKILL.md')
     if not os.path.exists(sp):
         return out, n_ok, n_skip
-    for i, line in enumerate(open(sp, encoding='utf-8').read().splitlines(), 1):
+    # SKILL.md から分けた補助ファイル（COMPANION_MD）の件数も同じ基準で照合する。分けた節の件数が検査から漏れないようにする
+    claim_files = [sp] + [os.path.join(d, c) for c in COMPANION_MD if os.path.exists(os.path.join(d, c))]
+    claim_lines = [(os.path.basename(f), i, line) for f in claim_files
+                   for i, line in enumerate(open(f, encoding='utf-8').read().splitlines(), 1)]
+    for fname, i, line in claim_lines:
         for rx, kind, key in CLAIMS:
             for m in rx.finditer(line):
                 v = int(next(g for g in m.groups() if g))
@@ -251,7 +255,7 @@ def count_problems(d, name):
                 got = pool[cand[0]] if kind == 'ops' else pool[cand[0]][key]
                 n_ok += 1
                 if v != got:
-                    out.append(f'SKILL.md:{i} の {key or "operation"} {v} が `{cand[0]}` の表の {got} 行と不一致')
+                    out.append(f'{fname}:{i} の {key or "operation"} {v} が `{cand[0]}` の表の {got} 行と不一致')
     return out, n_ok, n_skip
 
 
