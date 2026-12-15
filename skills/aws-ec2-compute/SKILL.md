@@ -1,7 +1,7 @@
 ---
 name: aws-ec2-compute
 description: >
-  AWS (Amazon Web Services) の EC2 RunInstances・TerminateInstances・DescribeSubnets・DescribeTags・型、Auto Scaling CreateAutoScalingGroup・UpdateAutoScalingGroup・PutScalingPolicy・StartInstanceRefresh・PutLifecycleHook、Application Auto Scaling RegisterScalableTarget・PutScheduledAction、Plans CreateScalingPlan、Batch CancelJob・ListJobs、dlm・ebs StartSnapshot・ec2-instance-connect SendSSHPublicKey。boto3・CLI 名。
+  AWS (Amazon Web Services) の EC2 RunInstances・TerminateInstances・DescribeSubnets・型、ELB Classic CreateLoadBalancer・elb-proxy CreateProxy、Auto Scaling CreateAutoScalingGroup・PutScalingPolicy・StartInstanceRefresh・PutLifecycleHook、App Auto Scaling RegisterScalableTarget、Plans CreateScalingPlan、Batch CancelJob・ListJobs、dlm・ebs StartSnapshot・ec2-instance-connect SendSSHPublicKey。boto3・CLI 名。
 user-invocable: false
 ---
 
@@ -63,7 +63,9 @@ skills/aws-ec2-compute/
 - operation の入出力・エラーは `operations-*.md`（`auto-scaling` は PutScalingPolicy が `operations-2.md`、StartInstanceRefresh が `operations-3.md` のように分割されるため README の表で operation 名から引く）、型は `shapes-*.md`
 - 分割されたモデル（`batch`・`ec2` など）も README の表で operation 名から引く
 - `elastic-beanstalk` の operation は `operations-1.md`・`operations-2.md`（`ListPlatformVersions` 以降は `operations-2.md`。README の表で operation 名から引く）、データ型は `shapes-1.md`
-- `elastic-load-balancing-v2` は `DescribeTargetGroups` 以降、`elastic-load-balancing` は `SetLoadBalancerListenerSSLCertificate` 以降が `operations-2.md`。`evs` はデータ型（`shapes-1.md`）のみ
+- `elastic-load-balancing-v2`: `DescribeTargetGroups` 以降が `operations-2.md`
+- `elastic-load-balancing`: `SetLoadBalancerListenerSSLCertificate` 以降が `operations-2.md`
+- `evs`: データ型（`shapes-1.md`）のみ
 - `IAM actions` / `boto3:` / `CLI:` の行は operation ごとに付く
 
 ## タスク → カテゴリ マッピング
@@ -78,7 +80,7 @@ skills/aws-ec2-compute/
 | CreateLifecyclePolicy・GetLifecyclePolicies・UpdateLifecyclePolicy の入出力・エラー、データ型 | api (dlm) | [dlm](references/api/dlm/README.md) |
 | StartSnapshot・PutSnapshotBlock・CompleteSnapshot・ListChangedBlocks の入出力・エラー、データ型 | api (ebs) | [ebs](references/api/ebs/README.md) |
 | SendSSHPublicKey・SendSerialConsoleSSHPublicKey の入出力・エラー、データ型 | api (ec2-instance-connect) | [ec2-instance-connect](references/api/ec2-instance-connect/README.md) |
-| AllocateAddress・AttachVolume・AuthorizeSecurityGroupIngress・CopyImage・CreateFleet・CreateImage・RunInstances・StartInstances・StopInstances・TerminateInstances・RevokeSecurityGroupIngress・DescribeKeyPairs・DescribeLaunchTemplates・DescribeNetworkInterfaces・DescribeSecurityGroups・DescribeSubnets・DescribeRouteTables・DescribeSnapshots・DescribeTags・DescribeVpcs・DescribeVolumes・ModifyInstanceAttribute・CreateLaunchTemplate・CreateNatGateway・CreateSecurityGroup・CreateSnapshot・CreateSubnet・CreateVpc・DescribeInstances・DescribeImages・DescribeInstanceTypes・DescribeInstanceStatus の入出力・エラー、データ型（全部、part 1–15/15） | api (ec2) | [ec2](references/api/ec2/README.md) |
+| AllocateAddress・AttachVolume・AuthorizeSecurityGroupEgress・AuthorizeSecurityGroupIngress・CopyImage・CopySnapshot・CreateFleet・CreateImage・RunInstances・StartInstances・StopInstances・TerminateInstances・RevokeSecurityGroupIngress・ReplaceRoute・DescribeKeyPairs・DescribeLaunchTemplates・DescribeNetworkInterfaces・DescribeSecurityGroups・DescribeSubnets・DescribeRouteTables・DescribeSnapshots・DescribeTags・DescribeVpcs・DescribeVolumes・ModifyInstanceAttribute・ModifyVolume・CreateLaunchTemplate・CreateNatGateway・CreateSecurityGroup・CreateSnapshot・CreateSubnet・CreateVpc・DescribeInstances・DescribeImages・DescribeInstanceTypes・DescribeInstanceStatus の入出力・エラー、データ型（全部、part 1–15/15） | api (ec2) | [ec2](references/api/ec2/README.md) |
 | CreateApplication・CreateApplicationVersion・CreateEnvironment・UpdateEnvironment・DescribeEnvironments・DescribeEvents・SwapEnvironmentCNAMEs・TerminateEnvironment の入出力・エラー、データ型 | api (elastic-beanstalk) | [elastic-beanstalk](references/api/elastic-beanstalk/README.md) |
 | CreateLoadBalancer（Classic）・RegisterInstancesWithLoadBalancer・ConfigureHealthCheck・CreateLoadBalancerListeners・DescribeInstanceHealth の入出力・エラー、データ型 | api (elastic-load-balancing) | [elastic-load-balancing](references/api/elastic-load-balancing/README.md) |
 | CreateLoadBalancer・CreateTargetGroup・RegisterTargets・DeregisterTargets の入出力・エラー、データ型 | api (elastic-load-balancing-v2) | [elastic-load-balancing-v2](references/api/elastic-load-balancing-v2/README.md) |
@@ -98,7 +100,7 @@ skills/aws-ec2-compute/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`application-auto-scaling` 2016-02-06・`auto-scaling` 2011-01-01・`auto-scaling-plans` 2018-01-06・`batch` 2016-08-10・`dlm` 2018-01-12・`ebs` 2019-11-02・`ec2` 2016-11-15・`ec2-instance-connect` 2018-04-02・`elastic-beanstalk` 2010-12-01・`elastic-load-balancing-v2` 2015-12-01・`elb-proxy` 2026-11-20・`evs` 2023-07-27）
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`application-auto-scaling` 2016-02-06・`auto-scaling` 2011-01-01・`auto-scaling-plans` 2018-01-06・`batch` 2016-08-10・`dlm` 2018-01-12・`ebs` 2019-11-02・`ec2` 2016-11-15・`ec2-instance-connect` 2018-04-02・`elastic-beanstalk` 2010-12-01・`elastic-load-balancing` 2012-06-01・`elastic-load-balancing-v2` 2015-12-01・`elb-proxy` 2026-11-20・`evs` 2023-07-27）
 - operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）から `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `application-autoscaling`・`autoscaling`・`autoscaling-plans`・`batch`・`dlm`・`ebs`・`ec2`・`ec2-instance-connect`・`elasticbeanstalk`・`elb`・`elb-proxy`・`elbv2` ページに載るもの
