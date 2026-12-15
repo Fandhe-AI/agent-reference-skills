@@ -1,7 +1,7 @@
 ---
 name: aws-ec2-compute
 description: >
-  AWS (Amazon Web Services) の EC2 RunInstances・TerminateInstances・DescribeSubnets、Elastic Beanstalk、Auto Scaling CreateAutoScalingGroup・UpdateAutoScalingGroup・PutScalingPolicy・StartInstanceRefresh・PutLifecycleHook、Application Auto Scaling RegisterScalableTarget・PutScheduledAction、CreateScalingPlan、Batch CancelJob・ListJobs、dlm・ebs StartSnapshot・ec2-instance-connect SendSSHPublicKey。boto3・CLI。
+  AWS (Amazon Web Services) の EC2 RunInstances・DescribeInstances・TerminateInstances・DescribeSubnets・DescribeTags・型、Elastic Beanstalk、Auto Scaling CreateAutoScalingGroup・PutScalingPolicy・PutLifecycleHook、Application Auto Scaling RegisterScalableTarget・PutScheduledAction、Auto Scaling Plans CreateScalingPlan、Batch CancelJob・ListJobs、dlm・ebs StartSnapshot・ec2-instance-connect SendSSHPublicKey。boto3・CLI 名。
 user-invocable: false
 ---
 
@@ -91,10 +91,10 @@ skills/aws-ec2-compute/
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
 | 収録モデルの索引 | api | [api](references/api/README.md) |
-| RegisterScalableTarget・PutScalingPolicy・PutScheduledAction・DescribeScalingActivities・GetPredictiveScalingForecast の入出力・エラー、データ型 | api (application-auto-scaling) | [application-auto-scaling](references/api/application-auto-scaling/README.md) |
+| RegisterScalableTarget・PutScalingPolicy・DescribeScalingActivities・GetPredictiveScalingForecast の入出力・エラー、データ型 | api (application-auto-scaling) | [application-auto-scaling](references/api/application-auto-scaling/README.md) |
 | CreateScalingPlan・UpdateScalingPlan・DescribeScalingPlans・GetScalingPlanResourceForecastData の入出力・エラー、ScalingPlan・ScalingInstruction などのデータ型 | api (auto-scaling-plans) | [auto-scaling-plans](references/api/auto-scaling-plans/README.md) |
-| CreateAutoScalingGroup・UpdateAutoScalingGroup・StartInstanceRefresh・PutScalingPolicy・PutLifecycleHook・DescribeAutoScalingGroups の入出力・エラー、AutoScalingGroup・LaunchTemplateSpecification・MixedInstancesPolicy・WarmPoolConfiguration などのデータ型 | api (auto-scaling) | [auto-scaling](references/api/auto-scaling/README.md) |
-| CreateComputeEnvironment・CreateJobQueue・DescribeJobs・ListJobs・CancelJob・SubmitJob・TerminateJob・RegisterJobDefinition の入出力・エラー、JobSummary・JobDependency・RetryStrategy・EksProperties などのデータ型 | api (batch) | [batch](references/api/batch/README.md) |
+| CreateAutoScalingGroup・PutScalingPolicy・DescribeAutoScalingGroups の入出力・エラー、AutoScalingGroup・LaunchTemplateSpecification・MixedInstancesPolicy・WarmPoolConfiguration などのデータ型 | api (auto-scaling) | [auto-scaling](references/api/auto-scaling/README.md) |
+| CreateComputeEnvironment・CreateJobQueue・DescribeJobs・CancelJob・SubmitJob・TerminateJob・RegisterJobDefinition の入出力・エラー、JobSummary・JobDependency・RetryStrategy・EksProperties などのデータ型 | api (batch) | [batch](references/api/batch/README.md) |
 | CreateLifecyclePolicy・GetLifecyclePolicies・UpdateLifecyclePolicy の入出力・エラー、データ型 | api (dlm) | [dlm](references/api/dlm/README.md) |
 | StartSnapshot・PutSnapshotBlock・CompleteSnapshot・ListChangedBlocks の入出力・エラー、データ型 | api (ebs) | [ebs](references/api/ebs/README.md) |
 | SendSSHPublicKey・SendSerialConsoleSSHPublicKey の入出力・エラー、データ型 | api (ec2-instance-connect) | [ec2-instance-connect](references/api/ec2-instance-connect/README.md) |
