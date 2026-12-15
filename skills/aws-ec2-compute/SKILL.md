@@ -78,14 +78,14 @@ skills/aws-ec2-compute/
 | AllocateAddress・AttachVolume・AssociateRouteTable・AuthorizeSecurityGroupEgress・AuthorizeSecurityGroupIngress・CopyImage・CopySnapshot・CreateFleet・CreateImage・CreateDefaultVpc・RunInstances・StartInstances・StopInstances・TerminateInstances・RevokeSecurityGroupIngress・ReplaceRoute・DescribeKeyPairs・DescribeLaunchTemplates・DescribeNetworkInterfaces・DescribeSecurityGroups・DescribeSubnets・DescribeRouteTables・DescribeSnapshots・DescribeTags・DescribeVpcs・DescribeVolumes・DetachVolume・DisassociateAddress・EnableEbsEncryptionByDefault・GetConsoleOutput・GetLaunchTemplateData・GetEbsEncryptionByDefault・GetPasswordData・ImportKeyPair・ImportImage・ModifyImageAttribute・ModifyInstanceAttribute・ModifyLaunchTemplate・ModifyNetworkInterfaceAttribute・ModifySecurityGroupRules・ModifySubnetAttribute・ModifyVolume・ModifyVpcAttribute・RebootInstances・RegisterImage・ReleaseAddress・CreateInternetGateway・CreateKeyPair・CreateLaunchTemplate・CreateLaunchTemplateVersion・CreateNatGateway・CreateNetworkAcl・CreateNetworkInterface・CreatePlacementGroup・CreateRoute・CreateRouteTable・CreateManagedPrefixList・CreateIpam・CreateSecurityGroup・CreateSnapshot・CreateSubnet・CreateVpc・CreateVpcEndpoint・DeleteNatGateway・DeleteSecurityGroup・DeleteSubnet・DeleteVpc・DeleteVolume・DeleteSnapshot・DeregisterImage・DescribeAddresses・DescribeAvailabilityZones・DescribeInstances・DescribeImages・DescribeInstanceTypes・DescribeInstanceStatus の入出力・エラー、データ型（全部、part 1–15/15） | api (ec2) | [ec2](references/api/ec2/README.md) |
 | CreateApplication・CreateApplicationVersion・CreateEnvironment・UpdateEnvironment・DescribeEnvironments・DescribeEvents・SwapEnvironmentCNAMEs・TerminateEnvironment の入出力・エラー、データ型 | api (elastic-beanstalk) | [elastic-beanstalk](references/api/elastic-beanstalk/README.md) |
 | Elastic Load Balancing（`elastic-load-balancing`）のデータ型（operation は未収録） | api (elastic-load-balancing) | [elastic-load-balancing](references/api/elastic-load-balancing/README.md) |
-| CreateLoadBalancer・CreateListener・CreateRule・CreateTargetGroup・RegisterTargets・DeregisterTargets・DescribeTargetHealth・ModifyLoadBalancerAttributes・ModifyTargetGroupAttributes・SetSecurityGroups の入出力・エラー、データ型 | api (elastic-load-balancing-v2) | [elastic-load-balancing-v2](references/api/elastic-load-balancing-v2/README.md) |
+| CreateLoadBalancer・CreateTargetGroup・RegisterTargets・DeregisterTargets の入出力・エラー、データ型 | api (elastic-load-balancing-v2) | [elastic-load-balancing-v2](references/api/elastic-load-balancing-v2/README.md) |
 
 ## 他スキルとの使い分け
 
 - IAM / STS は `aws-iam`、サービス名から担当スキルを引くには `aws-services-index`
 - サーバーレス関数は `aws-lambda`、CloudFormation は `aws-cloudformation`
 - SDK の一般的な使い方は `aws-sdk-js`・`aws-sdk-python`・`aws-sdk-rust`
-- CloudFront・Route 53・Direct Connect 等は `aws-networking`（VPC・サブネット・セキュリティグループの operation は本スキルの `ec2` モデル側。ELB は `elastic-load-balancing*` モデル側。現時点で `elastic-load-balancing` は operation 未収録）
+- CloudFront・Route 53・Direct Connect 等は `aws-networking`（VPC・サブネット・セキュリティグループの operation は `ec2` モデル側、ELB は `elastic-load-balancing*` モデル側）
 - App Mesh・App Runner 等のコンテナ系は `aws-containers`、EKS は `aws-eks`
 - Google Cloud の Compute Engine は `gcp-compute`
 
