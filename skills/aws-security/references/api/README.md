@@ -26,3 +26,5 @@
 | Security Incident Response (`security-ir`) | This guide documents the action and response elements for use of the service. | [security-ir/README.md](security-ir/README.md) |
 | AWS Security Agent (`securityagent`) | AWS Security Agent is a frontier agent that proactively secures your applications throughout the development lifecycle. | [securityagent/README.md](securityagent/README.md) |
 | AWS SecurityHub (`securityhub`) | Security Hub CSPM provides you with a comprehensive view of your security state in Amazon Web Services and helps you ... | [securityhub/README.md](securityhub/README.md) |
+| Amazon Security Lake (`securitylake`) | Amazon Security Lake is a fully managed security data lake service. | [securitylake/README.md](securitylake/README.md) |
+| AWS Shield (`shield`) | This is the Shield Advanced API Reference. | [shield/README.md](shield/README.md) |

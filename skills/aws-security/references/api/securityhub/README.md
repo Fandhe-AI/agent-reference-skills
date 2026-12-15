@@ -69,6 +69,44 @@
 | `GetConnector` | Retrieves details for a CSPM connector based on the connector ID. | [operations-2.md](operations-2.md#getconnector) |
 | `GetConnectorV2` | Grants permission to retrieve details for a connectorV2 based on connector id. | [operations-2.md](operations-2.md#getconnectorv2) |
 | `GetEnabledStandards` | Returns a list of the standards that are currently enabled. | [operations-2.md](operations-2.md#getenabledstandards) |
+| `GetExportJobV2` | Returns the details of a single findings export job, including its current `Status`, the `Destination` it writes to, ... | [operations-3.md](operations-3.md#getexportjobv2) |
+| `GetFindingAggregator` | Returns the current configuration in the calling account for cross-Region aggregation. | [operations-3.md](operations-3.md#getfindingaggregator) |
+| `GetFindingHistory` | Returns the history of a Security Hub CSPM finding. | [operations-3.md](operations-3.md#getfindinghistory) |
+| `GetFindingStatisticsV2` | Returns aggregated statistical data about findings. | [operations-3.md](operations-3.md#getfindingstatisticsv2) |
+| `GetFindings` | Returns a list of findings that match the specified criteria. | [operations-3.md](operations-3.md#getfindings) |
+| `GetFindingsTrendsV2` | Returns findings trend data based on the specified criteria. | [operations-3.md](operations-3.md#getfindingstrendsv2) |
+| `GetFindingsV2` | Returns a list of findings that match the specified criteria. | [operations-3.md](operations-3.md#getfindingsv2) |
+| `GetInsightResults` | Lists the results of the Security Hub CSPM insight specified by the insight ARN. | [operations-3.md](operations-3.md#getinsightresults) |
+| `GetInsights` | Lists and describes insights for the specified insight ARNs. | [operations-3.md](operations-3.md#getinsights) |
+| `GetInvitationsCount` | Returns the count of all Security Hub CSPM membership invitations that were sent to the calling member account, not ... | [operations-3.md](operations-3.md#getinvitationscount) |
+| `GetMasterAccount` | This method is deprecated. | [operations-3.md](operations-3.md#getmasteraccount) |
+| `GetMembers` | Returns the details for the Security Hub CSPM member accounts for the specified account IDs. | [operations-3.md](operations-3.md#getmembers) |
+| `GetRecommendedPolicyV2` | Retrieves the recommended policy to remediate a Security Hub finding. | [operations-3.md](operations-3.md#getrecommendedpolicyv2) |
+| `GetRemediationsV2` | Retrieves remediation targets for the account, or for all member accounts if the caller is the delegated administrator. | [operations-3.md](operations-3.md#getremediationsv2) |
+| `GetResourcesStatisticsV2` | Retrieves statistical information about Amazon Web Services resources and their associated security findings. | [operations-3.md](operations-3.md#getresourcesstatisticsv2) |
+| `GetResourcesTrendsV2` | Returns resource trend data based on the specified criteria. | [operations-3.md](operations-3.md#getresourcestrendsv2) |
+| `GetResourcesV2` | Returns a list of resources. | [operations-3.md](operations-3.md#getresourcesv2) |
+| `GetSecurityControlDefinition` | Retrieves the definition of a security control. | [operations-3.md](operations-3.md#getsecuritycontroldefinition) |
+| `GetSoftwareResourcesV2` | Returns a list of resources that contain a specific software package. | [operations-3.md](operations-3.md#getsoftwareresourcesv2) |
+| `GetSoftwareStatisticsV2` | Retrieves aggregated counts of software packages installed on your resources, grouped by a field that you specify. | [operations-3.md](operations-3.md#getsoftwarestatisticsv2) |
+| `GetSoftwareV2` | Returns a list of software packages installed on your resources. | [operations-3.md](operations-3.md#getsoftwarev2) |
+| `InviteMembers` | Invites other Amazon Web Services accounts to become member accounts for the Security Hub CSPM administrator account ... | [operations-3.md](operations-3.md#invitemembers) |
+| `ListAggregatorsV2` | Retrieves a list of V2 aggregators. | [operations-3.md](operations-3.md#listaggregatorsv2) |
+| `ListAutomationRules` | A list of automation rules and their metadata for the calling account. | [operations-3.md](operations-3.md#listautomationrules) |
+| `ListAutomationRulesV2` | Returns a list of automation rules and metadata for the calling account. | [operations-3.md](operations-3.md#listautomationrulesv2) |
+| `ListConfigurationPolicies` | Lists the configuration policies that the Security Hub CSPM delegated administrator has created for your organization. | [operations-3.md](operations-3.md#listconfigurationpolicies) |
+| `ListConfigurationPolicyAssociations` | Provides information about the associations for your configuration policies and self-managed behavior. | [operations-3.md](operations-3.md#listconfigurationpolicyassociations) |
+| `ListConnectors` | Lists the CSPM connectors and their metadata for the calling account. | [operations-3.md](operations-3.md#listconnectors) |
+| `ListConnectorsV2` | Grants permission to retrieve a list of connectorsV2 and their metadata for the calling account. | [operations-3.md](operations-3.md#listconnectorsv2) |
+| `ListEnabledProductsForImport` | Lists all findings-generating solutions (products) that you are subscribed to receive findings from in Security Hub ... | [operations-3.md](operations-3.md#listenabledproductsforimport) |
+| `ListExportJobsV2` | Returns the findings export jobs in your account as a paginated list of `ExportSummary` objects. | [operations-3.md](operations-3.md#listexportjobsv2) |
+| `ListExposuresByRemediationV2` | Retrieves the exposure findings tied to a specific remediation target. | [operations-3.md](operations-3.md#listexposuresbyremediationv2) |
+| `ListFindingAggregators` | If cross-Region aggregation is enabled, then `ListFindingAggregators` returns the Amazon Resource Name (ARN) of the ... | [operations-3.md](operations-3.md#listfindingaggregators) |
+| `ListFreeTrialStatusesV2` | Lists the free trial status of Security Hub features. | [operations-3.md](operations-3.md#listfreetrialstatusesv2) |
+| `ListInvitations` | Lists all Security Hub CSPM membership invitations that were sent to the calling account. | [operations-3.md](operations-3.md#listinvitations) |
+| `ListMembers` | Lists details about all member accounts for the current Security Hub CSPM administrator account. | [operations-3.md](operations-3.md#listmembers) |
+| `ListOrganizationAdminAccounts` | Lists the Security Hub CSPM administrator accounts. | [operations-3.md](operations-3.md#listorganizationadminaccounts) |
+| `ListSecurityControlDefinitions` | Lists all of the security controls that apply to a specified standard. | [operations-3.md](operations-3.md#listsecuritycontroldefinitions) |
 | `ListStandardsControlAssociations` | Specifies whether a control is currently enabled or disabled in each enabled standard in the calling account. | [operations-4.md](operations-4.md#liststandardscontrolassociations) |
 | `ListTagsForResource` | Returns a list of tags associated with a resource. | [operations-4.md](operations-4.md#listtagsforresource) |
 | `RegisterConnectorV2` | Grants permission to complete the authorization based on input parameters. | [operations-4.md](operations-4.md#registerconnectorv2) |
