@@ -26,3 +26,6 @@
 | `route53resolver` | IAM actions of Amazon Route 53 Resolver (71 actions, 11 resource types, 3 condition keys) | [route53resolver.md](route53resolver.md) |
 | `servicediscovery` | IAM actions of AWS Cloud Map (33 actions, 2 resource types, 8 condition keys) | [servicediscovery.md](servicediscovery.md) |
 | `verified-access` | IAM actions of AWS Verified Access (1 actions, 0 resource types, 0 condition keys) | [verified-access.md](verified-access.md) |
+| `vpc-lattice` | IAM actions of Amazon VPC Lattice (75 actions, 13 resource types, 16 condition keys) | [vpc-lattice.md](vpc-lattice.md) |
+| `vpc-lattice-svcs` | IAM actions of Amazon VPC Lattice Services (2 actions, 2 resource types, 10 condition keys) | [vpc-lattice-svcs.md](vpc-lattice-svcs.md) |
+| `vpce` | IAM actions of AWS PrivateLink (1 actions, 2 resource types, 0 condition keys) | [vpce.md](vpce.md) |
