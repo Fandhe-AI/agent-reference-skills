@@ -58,7 +58,7 @@ scope 内の各ページを WebFetch し、名称・概要・シグネチャ・�
 
 ### Step 3: markdown の作成
 
-**書く前に `.claude/rules/reference-template.md` を Read し**、個別ページと README 索引の書式に従う（空セクションは作らない。コード例は最も基本的な 1 つ。概要は 1〜2 行）。ページと README.md は**そのページが属するカテゴリのディレクトリ**に書く。複数カテゴリでも同一フォルダーに混在させず `{output_dir}<category>/` に分ける。
+**書く前に `.claude/rules/reference-template.md` を Read し**、個別ページと README 索引の書式に従う（空セクションは作らない。コード例は最も基本的なユースケース 1 つで、長くなる場合は省略する。概要は 1〜2 行）。ページと README.md は**そのページが属するカテゴリのディレクトリ**に書く。複数カテゴリでも同一フォルダーに混在させず `{output_dir}<category>/` に分ける。
 
 ### Step 4: 漏れ確認
 
