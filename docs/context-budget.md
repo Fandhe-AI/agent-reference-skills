@@ -13,11 +13,11 @@
 | SKILL.md（218 本） | 上限 30 KB・目標 20 KB・500 行以下 | 最大 29,949 B（`gcp-networking`）・30 KB 超 0 本・20 KB 超 28 本・500 行超 0 本 |
 | 補助ファイル（`layout.md`・`task-map.md`・`coverage.md`・`freshness.md`） | 1 ファイル 30 KB 以内 | 最大 17,135 B（`aws-iam/task-map.md`） |
 | CLAUDE.md | 20 KB 以下 | 導入前 20,394 B → 導入後 19,804 B |
-| `paths:` 無しの rules | 1 本 5 KB 以下・合計 30 KB 以下 | 点検前は本規約を除く 7 本・27,018 B で、5 KB 超は `security.md`（9,699 B）だけ |
-| `.claude/agents/**/*.md`（11 本） | 1 本 5 KB 以下 | 点検前は 6 本が 5 KB 超（最大 8,374 B） |
+| `paths:` 無しの rules | 1 本 5 KB 以下・合計 30 KB 以下 | 点検前は 7 本・27,018 B で、5 KB 超は `security.md`（9,699 B）だけ。点検後は本規約を含む 8 本・25,403 B で、最大は `security.md` の 4,971 B |
+| `.claude/agents/**/*.md`（11 本） | 1 本 5 KB 以下 | 点検前は 6 本が 5 KB 超（最大 8,374 B）。点検後は 11 本とも 5 KB 以下（最大 4,997 B） |
 | references の 1 ページ | 目安 30 KB | 下の「references の現状」 |
 
-MEMORY.md はこのリポジトリに無いため対象外。
+MEMORY.md はこのリポジトリに無いため対象外。`security.md` の詳細は `docs/rules/security/`（`owasp-table`・`secret-detection`・`command-injection-examples`・`ssrf-denylist`）へ原文のまま移した。
 
 ## 何をどこへ書くか
 
