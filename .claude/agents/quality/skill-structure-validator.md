@@ -67,10 +67,11 @@ tools:
 1. SKILL.md の本文内の相対リンクを Grep で抽出する。`[...](./...)` 形式だけでなく、マッピング表の `[...](references/...)` `[...](samples/...)` `[...](scripts/...)` のように `./` を伴わない相対リンクも対象に含める（`http`/`https`/絶対パスは除外）
 2. 各リンク先を `skill_dir` 起点で解決し、実在するファイルかを Glob で確認する
 3. 到達不能なリンクを記録する（❌）
+4. SKILL.md が補助ファイル（`layout.md` `task-map.md` `coverage.md` `freshness.md`）を指すときは、そのファイルのリンクも同じ基準で確認し、SKILL.md から指されていない補助ファイルを記録する（⚠️ WARNING）
 
 ### Step 5: SKILL.md マッピング表の網羅性確認
 
-1. SKILL.md を Read してマッピング表（`| タスク | カテゴリ | 参照 README |`）を抽出する
+1. SKILL.md を Read してマッピング表（`| タスク | カテゴリ | 参照 README |`）を抽出する（`task-map.md` に分けられているときはそのファイルの表を対象にする）
 2. 表に含まれるカテゴリ一覧を取得する
 3. Step 2 で把握した実カテゴリ一覧（references の各カテゴリ、および存在する `samples/` `scripts/`）と比較する
 4. マッピング表に含まれていないカテゴリ（存在する `samples/` `scripts/` を含む）を記録する（⚠️ WARNING）

@@ -8,6 +8,15 @@ import os, re, sys
 
 src, skill_dir, out = sys.argv[1], sys.argv[2], sys.argv[3]
 text = open(src, encoding='utf-8').read()
+
+# SKILL.md が補助ファイル（skill-anatomy.md「補助ファイル」。スキル直下の layout.md・task-map.md・coverage.md・freshness.md）へ
+# 節を分けているとき、下のツリー・マッピング表の枝刈りは SKILL.md の本文にしか効かない（分けた節は `## ディレクトリ構成` 等の目印が
+# 本文に無く、何もせず素通りする）。補助ファイル側の未投入カテゴリへの導線は、このツールでは落とせないので手で直す
+_companions = [n for n in ('layout.md', 'task-map.md', 'coverage.md', 'freshness.md')
+               if re.search(rf'\]\((?:\./)?{re.escape(n)}(?:#[^)]*)?\)', text)]
+if _companions:
+    print('WARNING: SKILL.md が補助ファイル ' + ', '.join(_companions) + ' を指している。部分版にするのは SKILL.md の本文だけで、'
+          '補助ファイル内の未投入カテゴリへの導線は枝刈りされない。分割投入では補助ファイルを手で直すこと', file=sys.stderr)
 exists = lambda rel: os.path.exists(os.path.join(skill_dir, rel))
 
 # cx: 認可ビューの 2 ページは Insights の他ページより後の PR で投入する（#1235 の差分上限）。未投入の間は本文の導線から外す

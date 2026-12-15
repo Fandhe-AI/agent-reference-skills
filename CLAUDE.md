@@ -51,7 +51,7 @@ Layout (measured with `npx skills` + codex-cli 0.164.0 / opencode v2.2.7): `-a c
       plan-verifier.md            ← Plan completion verification (sonnet, read-only)
   rules/
     delegation.md            ← Main delegates to sub-agents; task→agent map
-    skill-anatomy.md         ← Skill layout, SKILL.md structure, content types
+    skill-anatomy.md         ← Skill layout, SKILL.md, companion files, content types
     reference-template.md    ← Per-page template & README index format
     description-style.md     ← Hit-rate/length rules, YAML `#` pitfall
     japanese-style.md        ← Japanese writing style
@@ -161,7 +161,7 @@ user-invocable: false
 ---
 ```
 
-The body contains: a directory tree, a lookup procedure ("探索手順"), and a task→category→README mapping table that covers `references/`, `samples/`, and `scripts/`. See `.claude/rules/skill-anatomy.md`.
+The body contains: a directory tree, a lookup procedure ("探索手順"), and a task→category→README mapping table that covers `references/`, `samples/`, and `scripts/`. Over 30KB, the guide sections move to companion files at the skill root (not `references/`). See `.claude/rules/skill-anatomy.md`.
 
 **Content types** — three complementary kinds of content (full definitions in `.claude/rules/skill-anatomy.md`):
 

@@ -3,6 +3,7 @@
 CLAUDE.md の `## Conventions` にあったスキル・ファミリー個別の規約を、逐語で移した置き場である。
 常時ロードされない。`skills/<name>/` を作成・更新・レビューする前に、該当スキルの行を引いて対応するファイルを読む。
 スキル横断の規約（ページテンプレート・fence 規則の例外・取得時の注意・命名・クロススキルリンク禁止）は CLAUDE.md に残している。
+SKILL.md が 30KB を超えるときの補助ファイル（スキル直下の `layout.md`・`task-map.md`・`coverage.md`・`freshness.md`）の規約は `.claude/rules/skill-anatomy.md` の「補助ファイル」節にある。
 
 ## 索引
 
