@@ -25,3 +25,4 @@
 | AWS Secrets Manager (`secrets-manager`) | Amazon Web Services Secrets Manager provides a service to enable you to store, manage, and retrieve, secrets. | [secrets-manager/README.md](secrets-manager/README.md) |
 | Security Incident Response (`security-ir`) | This guide documents the action and response elements for use of the service. | [security-ir/README.md](security-ir/README.md) |
 | AWS Security Agent (`securityagent`) | AWS Security Agent is a frontier agent that proactively secures your applications throughout the development lifecycle. | [securityagent/README.md](securityagent/README.md) |
+| AWS SecurityHub (`securityhub`) | Security Hub CSPM provides you with a comprehensive view of your security state in Amazon Web Services and helps you ... | [securityhub/README.md](securityhub/README.md) |
