@@ -1,0 +1,19 @@
+# gcp-observability: 鮮度・ライセンス・既知の制約
+
+SKILL.md から分けた節。原文のまま置いている。
+
+## 鮮度・ライセンス・既知の制約
+
+- 取得日: 2026-11-18（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14（機械生成分）、gcloud 593.0.0
+- ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
+- `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 の help / IAM roles-permissions reference / `google-api-python-client` 同梱の Discovery document（`main` 時点、commit SHA は未記録））。他の 22 カテゴリは公式ガイド由来の手書き
+- gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME と SYNOPSIS のみ。`trace` は alpha のみ、`error-reporting` は beta のみ
+- 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に理由を残す
+- 削除・保持期間の短縮・sink / 除外フィルタは、ログを削除する・保存しなくなる操作。該当ページの Notes に注意を記載しているため、使い捨てのプロジェクトで先に試す
+- 非推奨・停止（references で確認したもの）:
+  - Cloud Debugger は 2022-05-16 に非推奨、2023-05-31 に停止（`observability-overview/deprecations.md`）
+  - MQL は 2024-10-22 から非推奨で停止はしていない（`monitoring-promql-mql/mql-end-of-support.md`）
+  - レガシー Monitoring / Logging エージェントは 2026-09-28 にサポート終了、既存のインストールは動作し続ける（`ops-agent-install-configure/legacy-agents.md`。`observability-overview/deprecations.md` の表は日付を 2 つ記載）
+  - Trace の sink による span の export は 2026-02-18 に非推奨、2027-02-18 に停止（`cloud-trace/trace-export-overview.md`）
+- 旧名: Stackdriver の名称は公式 URL の `stackdriver/docs/`、`roles/stackdriver.*`、IAM の "Stackdriver Trace" の記述に残り、現在の製品群は Google Cloud Observability。ガイドは log bucket の分析機能を Observability Analytics と表記し、gcloud 593.0.0 help の `--enable-analytics` 等の説明は Log Analytics と表記する（両者の関係を明記した公式の記述は未確認）
+- 新しいフラグ・機能は `gcloud help` と公式 reference で確認する
