@@ -119,19 +119,7 @@ The main agent stays focused on **dialogue, planning, delegation, and reporting*
 
 **Model strategy:** `opus` = cross-skill analysis only (cost-gated, e.g. coverage analysis) / `sonnet` = research, authoring, verification / `haiku` = judgment-free mechanical checks & indexing.
 
-| Category | Agent | Model | Role |
-|----------|-------|-------|------|
-| research | `reference-researcher` | sonnet | Crawl official docs → write `references/` (parallel per scope) |
-| research | `reference-updater` | sonnet | Diff a skill against latest docs; `check` or `apply` |
-| research | `skill-coverage-analyzer` | opus | Read-only gap analysis; propose new/under-covered skills |
-| author | `skill-author` | sonnet | Author/update `SKILL.md` after references exist |
-| author | `description-optimizer` | sonnet | Optimize the `description` field only |
-| author | `readme-indexer` | haiku | Regenerate a category's README index table |
-| author | `sample-curator` | sonnet | Curate working examples into `samples/` |
-| author | `script-collector` | sonnet | Collect runnable commands into `scripts/` |
-| quality | `skill-structure-validator` | haiku | Read-only structural integrity check |
-| quality | `reference-linter` | haiku | Read-only per-file template & frontmatter lint |
-| quality | `plan-verifier` | sonnet | Read-only plan-completion verification |
+Agent の一覧・役割・model は `.claude/agents/<category>/*.md` の frontmatter と `.claude/rules/delegation.md` の「委譲先マッピング」を参照（上の Repository Structure にも一覧がある）。
 
 Read-only agents (`skill-coverage-analyzer`, `skill-structure-validator`, `reference-linter`, `plan-verifier`) have no Write/Edit/Bash — they report and hand back.
 
@@ -139,23 +127,7 @@ Read-only agents (`skill-coverage-analyzer`, `skill-structure-validator`, `refer
 
 `.claude/rules/` holds enforceable conventions, referenced from CLAUDE.md and each agent's `## 参照ルール`.
 
-| Rule | Scope | Purpose |
-|------|-------|---------|
-| `delegation.md` | all | Main delegates; do/don't lists; task→agent map; model strategy |
-| `skill-anatomy.md` | `skills/**` | Directory layout, SKILL.md structure, content types |
-| `reference-template.md` | `skills/**/*.md` | Per-page template & README index format |
-| `description-style.md` | authoring agents | Hit-rate/length rules; YAML `#` comment pitfall |
-| `japanese-style.md` | all agents | Japanese writing style |
-| `dotclaude-via-temp.md` | `.claude/**` | Stage in `_/dotclaude/`, then `mv` into `.claude/` |
-| `delegation-impl.md` | create/edit work | Delegation map for the create/edit phase, adjusted to this repo's agents |
-| `agent-authoring.md` | `.claude/agents/**` | Agent file format, model criteria, minimal tool permissions |
-| `conventional-commits.md` | commit/PR skills | Conventional Commits detailed conventions (`--no-verify` forbidden) |
-| `security.md` | commit/PR/review work | OWASP Top 10 checklist, hardcoded-secret detection |
-| `verification.md` | side-effecting skills/agents | Completion gate — no completion claims without evidence; 5-step verification |
-| `debugging.md` | implementation work | Root-cause-first debugging; escalate after 3 failed fixes |
-| `code-comment-style.md` | implementation work / author agents | Code comment & documentation comment conventions |
-| `github-actions.md` | `.github/workflows/**`, lockfiles under `skills/**` | GitHub Actions キャッシュ方針: 10GB limit & $0 budget, measure before adding, save on main push only, hash the root lockfile only, PR checklist, impact of distributed sample lockfiles on consumers' cache keys |
-| `skill-update-pitfalls.md` | `skills/**`, `.claude/skills/update-skill/**`（`paths:` で限定ロード）。`/update-skill` work, skill update PRs | スキル更新で Codex が繰り返し指摘した型の集約（書式 / 内容 / 取得と委譲 / PR 運用）。skills/ を読まない PR 運用だけの作業では自動ロードされないため、必要なら明示的に読む |
+各ルールの対象範囲・目的は `.claude/rules/*.md` の frontmatter と本文を参照（一覧は上の Repository Structure）。`skill-update-pitfalls.md` は `paths:`（`skills/**`、`.claude/skills/update-skill/**`）で限定ロードされるため、skills/ を読まない PR 運用だけの作業では自動ロードされない。必要なら明示的に読むこと。
 
 ## Current Skills (208)
 
@@ -163,13 +135,8 @@ amd-rocm, android-architecture, android-background-work, android-build-gradle, a
 
 ## Conventions
 
-The authoritative, enforceable versions of these live in `.claude/rules/` (`reference-template.md`, `description-style.md`, `japanese-style.md`); the summary below is for quick orientation.
+ページのテンプレート・README 索引の書式・`rules/` ディレクトリの扱い・`tsdoc`（`references/` を持たず SKILL.md に全内容を持つガイド型）などの規約は `.claude/rules/`（`reference-template.md`・`description-style.md`・`japanese-style.md`・`skill-anatomy.md`）を参照。
 
-- **Individual reference files** follow a consistent template: `# Name` → `## Signature / Usage` → `## Options / Props` (table) → `## Notes` → `## Related`
-- **README.md** files per category are simple index tables: `| Name | Description | Path |`
-- Empty sections are omitted; code examples are kept to one minimal snippet
-- Skills with `rules/` directories (like `feature-sliced-design`) separate "what it is" (references) from "how to enforce it" (rules)
-- The `tsdoc` skill is a guideline/template skill rather than an API reference — it has no `references/` subdirectory and embeds all content directly in `SKILL.md`
 - **スキル・ファミリー個別の規約は `docs/skill-conventions/` に移した**（常時ロードを減らすため。内容は逐語で、削っていない）。`skills/<name>/` を作成・更新・レビューする前に、`docs/skill-conventions/README.md` の索引で該当スキルのファイルを読むこと。収録範囲・版 pin・取得方法・同名 API の棲み分け（統合禁止）・生成器の規則・改名の経緯・原文言語の例外はそこにだけ書いてある。AGENTS.md が指す「CLAUDE.md Conventions」の個別規約もそこにある。
 - **取得の定石（要約）**: WebFetch の要約器は長いページを畳み、切断・パラフレーズ・幻覚を起こす。verbatim 転記の根拠にせず、`.md` twin や raw ソースを `curl -sL -o` で scratchpad に保存して Read の行範囲で読む。一括取得はせず、narrow verbatim で取る。実例と例外は `docs/skill-conventions/` の各ファイルと `.claude/rules/skill-update-pitfalls.md`。
 
