@@ -19,127 +19,35 @@ Google Cloud (GCP) のセキュリティ基盤スキル（鍵・秘密情報・�
 skills/gcp-security/
   SKILL.md
   references/
-    gcloud/                       # 機械生成: gcloud 593.0.0、取得 2026-11-14
-      README.md
-      access-context-manager/
-        README.md                 # gcloud access-context-manager（policies・levels・perimeters・authorized-orgs・cloud-bindings 等）
-        access-context-manager-<group>.md
-      beyondcorp/
-        README.md                 # gcloud beyondcorp（Chrome Enterprise Premium / 旧 BeyondCorp Enterprise）
-        beyondcorp-<group>.md
-      certificate-manager/
-        README.md                 # gcloud certificate-manager（certificates・maps・dns-authorizations・issuance-configs・trust-configs 等）
-        certificate-manager-<group>.md
-      fault-testing/
-        README.md                 # gcloud fault-testing（alpha のみ: experiments・experiment-templates・exclusion-windows・validations）
-        fault-testing-<group>.md
-      iap/
-        README.md                 # gcloud iap（oauth-brands / oauth-clients / settings / tcp / web 等）
-        iap-<group>.md
-      kms/
-        README.md                 # gcloud kms（keyrings・keys・import-jobs・ekm-connections・ekm-config・autokey-config・key-handles・inventory・kaj-config 等。Key Access Justifications のガイドは gcp-security-compliance）
-        kms-<group>.md
-      pam/
-        README.md                 # gcloud pam（entitlements・grants・settings・operations・check-onboarding-status）
-        pam-<group>.md
-      parametermanager/
-        README.md                 # gcloud parametermanager
-        parametermanager-<group>.md
-      privateca/
-        README.md                 # gcloud privateca（pools・roots・subordinates・certificates・templates 等）
-        privateca-<group>.md
-      publicca/
-        README.md                 # gcloud publicca（external-account-keys）
-        publicca-<group>.md
-      secrets/
-        README.md                 # gcloud secrets（create・versions・add-iam-policy-binding 等）
-        secrets-<group>.md
-    iam/                          # 機械生成: IAM roles-permissions reference、取得 2026-11-14
-      README.md
-      <service>.md                # accesscontextmanager / assuredoss / beyondcorp / binaryauthorization / certificatemanager / cloudkms / containeranalysis / containerscanning / iap / ondemandscanning / parametermanager / privateca / privilegedaccessmanager / publicca / secretmanager
-    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14
-      README.md
-      <api>/
-        README.md                 # accesscontextmanager / beyondcorp / binaryauthorization / certificatemanager / cloudkms / containeranalysis / iap / ondemandscanning / parametermanager / privateca / publicca / secretmanager / webrisk
-        <api>.md
-    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14
-      README.md
-      <api>/
-        README.md                 # rest/ と同じ 13 API
-        <api>.md
-    kms-concepts/                 # 公式ガイド由来（手書き）: Cloud KMS の概要・リソース階層・鍵の状態・保護レベル・エンベロープ暗号化・ローテーション・アルゴリズム・署名・MAC・KEM・割り当て
-      README.md
-      <page>.md                   # 例: key-management-service.md / protection-levels.md / algorithms.md
-    kms-key-operations/           # key ring の作成・暗号化と復号・鍵バージョンの破棄と復元・破棄の制御
-      README.md
-      <page>.md
-    kms-hsm-ekm-import/           # Single-tenant Cloud HSM・Bare Metal HSM・構成証明・Cloud EKM・鍵のインポート
-      README.md
-      <page>.md
-    kms-cmek-autokey/             # CMEK・推奨事項・CMEK 対応サービス・Autokey
-      README.md
-      <page>.md
-    secret-manager/               # Secret Manager: 概要・ベストプラクティス・レプリケーション・ローテーション・regional secrets
-      README.md
-      <page>.md
-    parameter-manager/            # Parameter Manager: 概要・環境準備・パラメータの作成・テンプレート
-      README.md
-      <page>.md
-    certificate-manager/          # Certificate Manager: コアコンポーネント・ドメイン認可・デプロイ・trust config・Public CA・2nd gen
-      README.md
-      <page>.md                   # 例: v2-overview.md
-    certificate-authority-service/  # CA Service: 概念・CA プール・ルート CA・gcloud による証明書リクエスト
-      README.md
-      <page>.md
-    iap-overview-setup/           # IAP の概要・Compute Engine / Cloud Run / GKE / App Engine での有効化・アクセス管理・OAuth 構成
-      README.md
-      <page>.md
-    iap-app-authentication/       # 署名付きヘッダーの検証・プログラムによる認証・セッション・クエリパラメータとヘッダー
-      README.md
-      <page>.md
-    iap-tcp-external-identities/  # TCP 転送・オンプレミスアプリ・外部 ID・Workforce Identity Federation・FAQ
-      README.md
-      <page>.md
-    chrome-enterprise-premium/    # Chrome Enterprise Premium・証明書ベースのアクセス（CBA）・Endpoint Verification
-      README.md
-      <page>.md
-    access-context-manager/       # アクセスレベル・アクセスポリシー・スコープ付きポリシー・アクセスバインディング
-      README.md
-      <page>.md
-    vpc-service-controls-concepts/  # VPC-SC の概要・サービス境界・上り / 下りルール・restricted VIP・割り当て
-      README.md
-      <page>.md
-    vpc-service-controls-perimeters/  # 境界の作成と管理・ドライラン・限定公開接続・トラブルシューティング・境界ブリッジ
-      README.md
-      <page>.md
-    cloud-armor-security-policies/  # Cloud Armor の概要・セキュリティポリシー・ルール言語・階層型ポリシー・ネットワークエッジポリシー
-      README.md
-      <page>.md
-    cloud-armor-waf-ddos-bots/    # WAF・レート制限・Adaptive Protection・bot 管理・高度なネットワーク DDoS・Armor Enterprise・脅威インテリジェンス
-      README.md
-      <page>.md
-    binary-authorization/         # Binary Authorization: 概念・構成証明・ポリシー YAML・継続的検証（CV）・legacy CV の廃止
-      README.md
-      <page>.md                   # 例: deprecation-cv-project-singleton-policy.md
-    artifact-analysis/            # Artifact Analysis: コンテナスキャン・On-Demand Scanning・メタデータ・SBOM・脆弱性・VEX
-      README.md
-      <page>.md
-    software-supply-chain/        # Assured Open Source Software・Software Supply Chain Security
-      README.md
-      <page>.md
-    identity-platform/            # Identity Platform: 認証の概念・ユーザー管理・マルチテナンシー・ブロッキング関数・OIDC・Admin SDK
-      README.md
-      <page>.md
-    web-risk/                     # Web Risk: Lookup / Update / Evaluate / Submission API・URL ハッシュ・ローカル DB・ブランドフィッシング対策
-      README.md
-      <page>.md
+    gcloud/          # 機械生成: gcloud 593.0.0、取得 2026-11-14（11 グループ。グループごとの README・ページ）
+    iam/             # 機械生成: IAM roles-permissions reference、取得 2026-11-14（15 サービス）
+    rest/            # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14（13 API）
+    rest-schemas/    # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14（13 API）
+    access-context-manager/
+    artifact-analysis/
+    binary-authorization/
+    certificate-authority-service/
+    certificate-manager/
+    chrome-enterprise-premium/
+    cloud-armor-security-policies/
+    cloud-armor-waf-ddos-bots/
+    iap-app-authentication/
+    iap-overview-setup/
+    iap-tcp-external-identities/
+    identity-platform/
+    kms-cmek-autokey/
+    kms-concepts/
+    kms-hsm-ekm-import/
+    kms-key-operations/
+    parameter-manager/
+    secret-manager/
+    software-supply-chain/
+    vpc-service-controls-concepts/
+    vpc-service-controls-perimeters/
+    web-risk/
 ```
 
-`references/gcloud/` が担当する gcloud グループ（11）: `access-context-manager` / `beyondcorp` / `certificate-manager` / `fault-testing` / `iap` / `kms` / `pam` / `parametermanager` / `privateca` / `publicca` / `secrets`。GA コマンドのページは gcloud help の verbatim、alpha / beta は NAME と SYNOPSIS のみ（各ページ冒頭に明記）。`fault-testing` は README 上 alpha コマンドのみ。
-
-`references/rest/` `references/rest-schemas/` の API（13）: `accesscontextmanager` / `beyondcorp` / `binaryauthorization` / `certificatemanager` / `cloudkms` / `containeranalysis` / `iap` / `ondemandscanning` / `parametermanager` / `privateca` / `publicca` / `secretmanager` / `webrisk`。
-
-`references/iam/` のサービス（15）: `accesscontextmanager` / `assuredoss` / `beyondcorp`（Chrome Enterprise Premium）/ `binaryauthorization` / `certificatemanager` / `cloudkms` / `containeranalysis`（Artifact Analysis）/ `containerscanning` / `iap` / `ondemandscanning` / `parametermanager` / `privateca` / `privilegedaccessmanager` / `publicca` / `secretmanager`。
+各カテゴリの下位ディレクトリ・gcloud グループ・REST API・IAM サービスの全一覧と、ページ名の型・注記は [layout.md](layout.md) を読む。カテゴリ配下のページ名を知りたいとき、gcloud グループや IAM サービスの対応を確かめたいときに引く。
 
 ## 探索手順
 
@@ -156,6 +64,8 @@ skills/gcp-security/
 `samples/` と `scripts/` は本スキルに無い。コマンドは `references/gcloud/` を引く。
 
 ## タスク → カテゴリ マッピング
+
+手書きガイド（Cloud KMS・Secret Manager・Parameter Manager・Certificate Manager・CA Service・IAP・Chrome Enterprise Premium・Access Context Manager・VPC Service Controls・Cloud Armor・Binary Authorization・Artifact Analysis・Software Supply Chain・Identity Platform・Web Risk）の概念・手順のタスク対応行は [task-map.md](task-map.md) にある。概念・手順を探すときは先にそちらを読む。gcloud・IAM・REST の行は下表。
 
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
@@ -176,28 +86,6 @@ skills/gcp-security/
 | 各 API のメソッド | rest/accesscontextmanager、rest/beyondcorp、rest/binaryauthorization、rest/certificatemanager、rest/cloudkms、rest/containeranalysis、rest/iap、rest/ondemandscanning、rest/parametermanager、rest/privateca、rest/publicca、rest/secretmanager、rest/webrisk | [references/rest/cloudkms/README.md](references/rest/cloudkms/README.md)、[references/rest/secretmanager/README.md](references/rest/secretmanager/README.md)、[references/rest/parametermanager/README.md](references/rest/parametermanager/README.md)、[references/rest/certificatemanager/README.md](references/rest/certificatemanager/README.md)、[references/rest/privateca/README.md](references/rest/privateca/README.md)、[references/rest/publicca/README.md](references/rest/publicca/README.md)、[references/rest/iap/README.md](references/rest/iap/README.md)、[references/rest/beyondcorp/README.md](references/rest/beyondcorp/README.md)、[references/rest/accesscontextmanager/README.md](references/rest/accesscontextmanager/README.md)、[references/rest/binaryauthorization/README.md](references/rest/binaryauthorization/README.md)、[references/rest/containeranalysis/README.md](references/rest/containeranalysis/README.md)、[references/rest/ondemandscanning/README.md](references/rest/ondemandscanning/README.md)、[references/rest/webrisk/README.md](references/rest/webrisk/README.md) |
 | REST のリクエスト・レスポンスのメッセージ型を調べたい | rest-schemas | [references/rest-schemas/README.md](references/rest-schemas/README.md) |
 | 各 API のメッセージ型 | rest-schemas/`<api>`（rest/ と同じ 13 API） | [references/rest-schemas/cloudkms/README.md](references/rest-schemas/cloudkms/README.md)、[references/rest-schemas/secretmanager/README.md](references/rest-schemas/secretmanager/README.md)、[references/rest-schemas/parametermanager/README.md](references/rest-schemas/parametermanager/README.md)、[references/rest-schemas/certificatemanager/README.md](references/rest-schemas/certificatemanager/README.md)、[references/rest-schemas/privateca/README.md](references/rest-schemas/privateca/README.md)、[references/rest-schemas/publicca/README.md](references/rest-schemas/publicca/README.md)、[references/rest-schemas/iap/README.md](references/rest-schemas/iap/README.md)、[references/rest-schemas/beyondcorp/README.md](references/rest-schemas/beyondcorp/README.md)、[references/rest-schemas/accesscontextmanager/README.md](references/rest-schemas/accesscontextmanager/README.md)、[references/rest-schemas/binaryauthorization/README.md](references/rest-schemas/binaryauthorization/README.md)、[references/rest-schemas/containeranalysis/README.md](references/rest-schemas/containeranalysis/README.md)、[references/rest-schemas/ondemandscanning/README.md](references/rest-schemas/ondemandscanning/README.md)、[references/rest-schemas/webrisk/README.md](references/rest-schemas/webrisk/README.md) |
-| Cloud KMS の概念（リソース階層・鍵の状態・保護レベル SOFTWARE / HSM / EXTERNAL・エンベロープ暗号化・ローテーション・アルゴリズム・署名・MAC・割り当て） | kms-concepts | [references/kms-concepts/README.md](references/kms-concepts/README.md) |
-| key ring の作成・対称鍵の暗号化と復号・鍵バージョンの破棄と復元・破棄の制御 | kms-key-operations | [references/kms-key-operations/README.md](references/kms-key-operations/README.md) |
-| Cloud HSM（Single-tenant / Bare Metal）・鍵の構成証明・Cloud EKM の接続とアーキテクチャ・鍵のインポート | kms-hsm-ekm-import | [references/kms-hsm-ekm-import/README.md](references/kms-hsm-ekm-import/README.md) |
-| CMEK の仕組みと推奨事項・CMEK 対応サービス・Autokey の有効化とリソース作成 | kms-cmek-autokey | [references/kms-cmek-autokey/README.md](references/kms-cmek-autokey/README.md) |
-| Secret Manager のシークレット作成とアクセス・レプリケーション・ローテーション・regional secrets・ロケーション | secret-manager | [references/secret-manager/README.md](references/secret-manager/README.md) |
-| Parameter Manager のパラメータ作成・テンプレート（シークレット参照の構文） | parameter-manager | [references/parameter-manager/README.md](references/parameter-manager/README.md) |
-| Certificate Manager の証明書・証明書マップ・DNS 認証・trust config（mTLS）・Public CA・2nd gen | certificate-manager | [references/certificate-manager/README.md](references/certificate-manager/README.md) |
-| Certificate Authority Service の CA プール・ルート CA・発行ポリシー・証明書のリクエスト | certificate-authority-service | [references/certificate-authority-service/README.md](references/certificate-authority-service/README.md) |
-| IAP の概要・Compute Engine / Cloud Run / GKE / App Engine での有効化・アクセス管理・カスタム OAuth・Google 管理の OAuth クライアント | iap-overview-setup | [references/iap-overview-setup/README.md](references/iap-overview-setup/README.md) |
-| IAP の署名付きヘッダー（`x-goog-iap-jwt-assertion`）検証・プログラムによる認証・セッション | iap-app-authentication | [references/iap-app-authentication/README.md](references/iap-app-authentication/README.md) |
-| IAP の TCP 転送・オンプレミスアプリ・外部 ID（Identity Platform 連携）・Workforce Identity Federation との併用 | iap-tcp-external-identities | [references/iap-tcp-external-identities/README.md](references/iap-tcp-external-identities/README.md) |
-| Chrome Enterprise Premium（旧 BeyondCorp Enterprise）・証明書ベースのアクセス（CBA）・Endpoint Verification・デバイスのアクセスレベル | chrome-enterprise-premium | [references/chrome-enterprise-premium/README.md](references/chrome-enterprise-premium/README.md) |
-| Access Context Manager のアクセスレベル（基本 / カスタム）・アクセスポリシー・スコープ付きポリシー・アクセスバインディング | access-context-manager | [references/access-context-manager/README.md](references/access-context-manager/README.md) |
-| VPC Service Controls のサービス境界・上り / 下りルール・restricted VIP・対応 ID・アクセスレベルの設計・割り当て | vpc-service-controls-concepts | [references/vpc-service-controls-concepts/README.md](references/vpc-service-controls-concepts/README.md) |
-| サービス境界の作成と管理・ドライランモード・限定公開接続・エラーのトラブルシューティング・境界ブリッジ | vpc-service-controls-perimeters | [references/vpc-service-controls-perimeters/README.md](references/vpc-service-controls-perimeters/README.md) |
-| Cloud Armor のセキュリティポリシー・ルール言語（CEL）・階層型ポリシー・ネットワークエッジポリシー・ベストプラクティス | cloud-armor-security-policies | [references/cloud-armor-security-policies/README.md](references/cloud-armor-security-policies/README.md) |
-| Cloud Armor の WAF ルール・レート制限・Adaptive Protection・bot 管理・高度なネットワーク DDoS 対策・Armor Enterprise・脅威インテリジェンス | cloud-armor-waf-ddos-bots | [references/cloud-armor-waf-ddos-bots/README.md](references/cloud-armor-waf-ddos-bots/README.md) |
-| Binary Authorization のポリシー YAML・構成証明（attestation）・継続的検証（CV）・legacy CV の廃止 | binary-authorization | [references/binary-authorization/README.md](references/binary-authorization/README.md) |
-| Artifact Analysis のコンテナスキャン・On-Demand Scanning・SBOM・脆弱性の調査・note / occurrence・VEX | artifact-analysis | [references/artifact-analysis/README.md](references/artifact-analysis/README.md) |
-| Assured Open Source Software・Software Supply Chain Security（攻撃ベクトル・ビルド / デプロイ / ソースの保護） | software-supply-chain | [references/software-supply-chain/README.md](references/software-supply-chain/README.md) |
-| Identity Platform の認証の概念・メールログイン・ブロッキング関数・OIDC・マルチテナンシー・Admin SDK | identity-platform | [references/identity-platform/README.md](references/identity-platform/README.md) |
-| Web Risk の Lookup / Update / Evaluate / Submission API・URL ハッシュ・ローカル DB・ブランドフィッシング対策 | web-risk | [references/web-risk/README.md](references/web-risk/README.md) |
 
 ## 他スキルとの使い分け
 
