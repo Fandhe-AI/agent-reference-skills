@@ -10,7 +10,7 @@ user-invocable: false
 AWS (Amazon Web Services) のセキュリティ系スキル（部分版）。現時点では下記モデルの API のみ収録する。参照本文は英語（Smithy モデルからの生成物）。`samples/` と `scripts/` は本スキルに無い。
 
 - 収録済み（全 operation とデータ型・エラー型）: `acm`・`acm-pca`・`cloudhsm-v2`・`cloudhsm`（Classic）・`continuum`・`detective`・`directory-service`・`directory-service-data`・`fms`・`guardduty`・`inspector`・`inspector-scan`・`inspector2`・`kms`・`macie2`・`network-security-manager`・`payment-cryptography`・`payment-cryptography-data`・`pca-connector-ad`・`pca-connector-scep`・`secrets-manager`・`security-ir`・`securityagent`（AWS Security Agent）
-- 一部のみ: `securityhub`（Security Hub CSPM）。収録済みは `operations-2.md`（`DeleteActionTarget`〜`GetEnabledStandards`）と `shapes-1〜8.md`
+- 一部のみ: `securityhub`（Security Hub CSPM）。収録済みは `operations-1.md`（`AcceptAdministratorInvitation`〜`DeclineInvitations`）・`operations-2.md`（`DeleteActionTarget`〜`GetEnabledStandards`）・`operations-4.md`（`ListStandardsControlAssociations`〜`UpdateStandardsControl`）と `shapes-1〜9.md`。`operations-3.md` は未収録
 - 未収録: 他のセキュリティ系モデル、IAM アクション（`references/iam-actions/`）、手書きガイド（範囲は未定）
 
 ## ディレクトリ構成
@@ -44,7 +44,7 @@ skills/aws-security/
     secrets-manager/  # README + operations-1.md / shapes-1.md
     security-ir/  # README + operations-1.md / shapes-1.md
     securityagent/  # README + operations-1〜2.md / shapes-1〜2.md
-    securityhub/  # README + operations-2.md / shapes-1〜8.md
+    securityhub/  # README + operations-1〜2・4.md / shapes-1〜9.md
 ```
 
 ## 探索手順
@@ -83,7 +83,7 @@ skills/aws-security/
 | AWS Secrets Manager（`secrets-manager`）の secret の作成・取得・更新（`CreateSecret`・`GetSecretValue`・`PutSecretValue`）、ローテーション（`RotateSecret`）、レプリケーション（`ReplicateSecretToRegions`）、リソースベースポリシー（`PutResourcePolicy`）の operation、データ型・エラー型を知りたい | api (secrets-manager) | [references/api/secrets-manager/README.md](references/api/secrets-manager/README.md) |
 | Security Incident Response（`security-ir`）の case の作成・更新・クローズ（`CreateCase`・`UpdateCaseStatus`・`CloseCase`）、case コメント（`CreateCaseComment`）、membership（`CreateMembership`）の operation、データ型を知りたい | api (security-ir) | [references/api/security-ir/README.md](references/api/security-ir/README.md) |
 | AWS Security Agent（`securityagent`）の agent space の作成（`CreateAgentSpace`）、pentest（`CreatePentest`）、code review（`CreateCodeReview`）、threat model（`CreateThreatModel`）、findings の取得（`BatchGetFindings`）の operation、データ型を知りたい | api (securityagent) | [references/api/securityagent/README.md](references/api/securityagent/README.md) |
-| Security Hub CSPM（`securityhub`）の `EnableSecurityHub`・`DescribeHub`・`DescribeStandards`・`GetEnabledStandards` とデータ型（`shapes-1〜8.md`）を知りたい | api (securityhub) | [references/api/securityhub/README.md](references/api/securityhub/README.md) |
+| Security Hub CSPM（`securityhub`）の `BatchImportFindings`・`BatchUpdateFindings`・`CreateInsight`・`EnableSecurityHub`・`DescribeHub`・`GetEnabledStandards`・`UpdateStandardsControl` とデータ型（`shapes-1〜9.md`）を知りたい | api (securityhub) | [references/api/securityhub/README.md](references/api/securityhub/README.md) |
 
 ## 他スキルとの使い分け
 
