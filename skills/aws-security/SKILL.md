@@ -10,7 +10,7 @@ user-invocable: false
 AWS (Amazon Web Services) のセキュリティ系スキル（部分版）。現時点では下記モデルの API のみ収録する。参照本文は英語（Smithy モデルからの生成物）。`samples/` と `scripts/` は本スキルに無い。
 
 - 収録済み（全 operation とデータ型・エラー型）: `acm`・`acm-pca`・`cloudhsm-v2`・`cloudhsm`（Classic）・`continuum`・`detective`・`directory-service`・`directory-service-data`・`fms`・`guardduty`・`inspector`・`inspector-scan`・`inspector2`・`kms`・`macie2`・`network-security-manager`・`payment-cryptography`・`payment-cryptography-data`・`pca-connector-ad`・`pca-connector-scep`・`secrets-manager`・`security-ir`・`securityagent`（AWS Security Agent）
-- データ型のみ（operation は未収録）: `securityhub`（Security Hub CSPM）。収録済みは `shapes-1〜7.md`
+- 一部のみ: `securityhub`（Security Hub CSPM）。収録済みは `operations-2.md`（`DeleteActionTarget`〜`GetEnabledStandards`）と `shapes-1〜8.md`
 - 未収録: 他のセキュリティ系モデル、IAM アクション（`references/iam-actions/`）、手書きガイド（範囲は未定）
 
 ## ディレクトリ構成
@@ -44,7 +44,7 @@ skills/aws-security/
     secrets-manager/  # README + operations-1.md / shapes-1.md
     security-ir/  # README + operations-1.md / shapes-1.md
     securityagent/  # README + operations-1〜2.md / shapes-1〜2.md
-    securityhub/  # README + shapes-1〜7.md
+    securityhub/  # README + operations-2.md / shapes-1〜8.md
 ```
 
 ## 探索手順
@@ -83,7 +83,7 @@ skills/aws-security/
 | AWS Secrets Manager（`secrets-manager`）の secret の作成・取得・更新（`CreateSecret`・`GetSecretValue`・`PutSecretValue`）、ローテーション（`RotateSecret`）、レプリケーション（`ReplicateSecretToRegions`）、リソースベースポリシー（`PutResourcePolicy`）の operation、データ型・エラー型を知りたい | api (secrets-manager) | [references/api/secrets-manager/README.md](references/api/secrets-manager/README.md) |
 | Security Incident Response（`security-ir`）の case の作成・更新・クローズ（`CreateCase`・`UpdateCaseStatus`・`CloseCase`）、case コメント（`CreateCaseComment`）、membership（`CreateMembership`）の operation、データ型を知りたい | api (security-ir) | [references/api/security-ir/README.md](references/api/security-ir/README.md) |
 | AWS Security Agent（`securityagent`）の agent space の作成（`CreateAgentSpace`）、pentest（`CreatePentest`）、code review（`CreateCodeReview`）、threat model（`CreateThreatModel`）、findings の取得（`BatchGetFindings`）の operation、データ型を知りたい | api (securityagent) | [references/api/securityagent/README.md](references/api/securityagent/README.md) |
-| Security Hub CSPM（`securityhub`）のデータ型（`shapes-1〜7.md` のみ。operation は未収録）を知りたい | api (securityhub) | [references/api/securityhub/README.md](references/api/securityhub/README.md) |
+| Security Hub CSPM（`securityhub`）の `EnableSecurityHub`・`DescribeHub`・`DescribeStandards`・`GetEnabledStandards` とデータ型（`shapes-1〜8.md`）を知りたい | api (securityhub) | [references/api/securityhub/README.md](references/api/securityhub/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -96,7 +96,7 @@ skills/aws-security/
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`。版は `acm-pca` 2017-08-22、`acm` 2015-12-08、`cloudhsm-v2` 2017-04-28、`cloudhsm` 2014-05-30、`continuum` 2022-07-26、`detective` 2018-10-26、`directory-service` 2015-04-16、`directory-service-data` 2023-05-31、`fms` 2018-01-01、`guardduty` 2017-11-28、`inspector-scan` 2023-08-08、`inspector` 2016-02-16、`inspector2` 2020-06-08、`kms` 2014-11-01、`macie2` 2020-01-01、`network-security-manager` 2025-10-30、`payment-cryptography` 2021-09-14、`payment-cryptography-data` 2022-02-03、`pca-connector-ad` 2018-05-10、`pca-connector-scep` 2018-05-10、`secrets-manager` 2017-10-17、`security-ir` 2018-05-10、`securityagent` 2025-09-06、`securityhub` 2018-10-26
 - operation ページの `IAM actions` 行: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）。`references/iam-actions/` はまだ無い
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）から `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `acm-pca`・`acm`・`cloudhsmv2`・`continuum`・`detective`・`ds`・`ds-data`・`fms`・`guardduty`・`inspector`・`inspector-scan`・`inspector2`・`kms`・`macie2`・`network-security-manager`・`payment-cryptography`・`payment-cryptography-data`・`pca-connector-ad`・`pca-connector-scep`・`secretsmanager`・`security-ir`・`securityagent` ページに載るコマンドのみ（`cloudhsm` Classic は載らない）
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `acm-pca`・`acm`・`cloudhsmv2`・`continuum`・`detective`・`ds`・`ds-data`・`fms`・`guardduty`・`inspector`・`inspector-scan`・`inspector2`・`kms`・`macie2`・`network-security-manager`・`payment-cryptography`・`payment-cryptography-data`・`pca-connector-ad`・`pca-connector-scep`・`secretsmanager`・`securityhub`・`security-ir`・`securityagent` ページに載るコマンドのみ（`cloudhsm` Classic は載らない）
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
