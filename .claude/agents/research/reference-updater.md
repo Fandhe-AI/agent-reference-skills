@@ -69,32 +69,19 @@ tools:
 
 ### Step 5: 影響範囲の報告
 
-変更のあった references カテゴリ、`samples/`・`scripts/`（全体実行のみ）と SKILL.md マッピング表の更新要否、差し戻し推奨 Agent を報告する。
+追加・変更・削除が発生した references カテゴリ名を明示列挙する（後続の readme-indexer 再生成対象を一意に決めるため）。`scope` 指定時は `samples/` `scripts/` の更新要否をスキップし、全体実行でのみ報告する。ほかの項目（更新要否・差し戻し推奨 Agent）は `report-format.md` の「Step 5 の報告項目」に従う。
 
 ## 出力形式
 
-```markdown
-## 更新レポート
-
-- library: {library} / mode: {check|apply} / 調査した公式 URL: {URL}
-
-| 項目 | 種別 | 対象ファイル | 対応 |
-| --- | --- | --- | --- |
-| {API/ページ名} | 新規/変更/削除 | {パス} | {適用済み|提案のみ|要確認} |
-
-### 変更カテゴリ一覧
-
-- {category}: {新規あり|変更あり|削除あり}（readme-indexer 対象）
-- samples / scripts: {更新要否}
-
-### 推奨アクション・注記
-
-- {差し戻し先（readme-indexer / skill-author / sample-curator / script-collector）・制限}
-```
+報告（Step 4・5）の前に `docs/agents/reference-updater/report-format.md` を Read し、`## 更新レポート` の書式（「変更カテゴリ一覧」「推奨アクション・注記」を含む）に従う。
 
 ## 完了条件
 
-3 種別で差分を整理し推奨アクションを報告した。check では無変更、apply では差分最小で適用した。
+- 公式ドキュメントの現行ナビゲーションを確認した
+- 新規・変更・削除の 3 種別で差分を整理した
+- mode=check 時にファイルが変更されていない
+- mode=apply 時に差分最小で更新が適用されている
+- 推奨アクションを報告した
 
 ## 参照ルール
 

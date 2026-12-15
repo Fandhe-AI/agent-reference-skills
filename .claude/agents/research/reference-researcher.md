@@ -43,14 +43,7 @@ tools:
 
 `base_url` を WebFetch し、ナビゲーション・サイドバーから `scope` に該当する全ページの URL を抽出して作業対象を確定する（survey ではサイト全体のカテゴリ構造）。
 
-**`mode=survey` はここで終了する。** ファイルは書かず、次の形式で報告する（scope 分割の判断材料）。
-
-```text
-## サイト構造調査レポート（survey）
-- base_url: {base_url}
-- カテゴリ候補:
-  - {カテゴリ名}: {ページ数}ページ（例ページ: {代表 URL}）
-```
+**`mode=survey` はここで終了する。** ファイルは書かず、カテゴリ候補を `docs/agents/reference-researcher/report-format.md` の「survey の報告」の書式で報告する（scope 分割の判断材料。書く前に Read）。
 
 ### Step 2: 各ページの調査
 
@@ -58,29 +51,17 @@ scope 内の各ページを WebFetch し、名称・概要・シグネチャ・�
 
 ### Step 3: markdown の作成
 
-**書く前に `.claude/rules/reference-template.md` を Read し**、個別ページと README 索引の書式に従う（空セクションは作らない。コード例は最も基本的な 1 つ。概要は 1〜2 行）。ページと README.md は**そのページが属するカテゴリのディレクトリ**に書く。複数カテゴリでも同一フォルダーに混在させず `{output_dir}<category>/` に分ける。
+**書く前に `.claude/rules/reference-template.md` を Read し**、個別ページと README 索引の書式に従う（空セクションは作らない。コード例は最も基本的なユースケース 1 つで、長い例は要点だけの最小の例に縮める。コード例そのものを省けるのは `reference-template.md` と `AGENTS.md` が認める対象だけで、それ以外は必ず載せ、借用・捏造はしない（対象の一覧は書く前に `docs/agents/reference-researcher/code-example-exceptions.md` を Read）。概要は 1〜2 行）。ページと README.md は**そのページが属するカテゴリのディレクトリ**に書く。複数カテゴリでも同一フォルダーに混在させず `{output_dir}<category>/` に分ける。
 
 ### Step 4: 漏れ確認
 
 1. Step 1 のページ一覧を、作成したファイルと既存ファイル（`output_dir` を Glob）の両方と突き合わせる
 2. どちらにも対応が無い項目だけを未カバーとして追加作成する（「新規ページのみ作成」の指示時は、既存ページを未カバー扱いにせず再作成・上書きしない）
-3. 次の形式で報告する
-
-```text
-## 調査結果レポート
-
-- scope: {担当スコープ}
-- 公式ドキュメントのページ数: {N}
-- 作成したファイル数: {M}
-- 未カバー: {列挙 or "なし"}
-- 作成したファイル一覧: {output_dir}/{ファイル名}.md ...
-```
+3. `docs/agents/reference-researcher/report-format.md` の「調査結果レポート」の書式で報告する（書く前に Read）
 
 ## エラーハンドリング
 
-- **404**: URL が変わった可能性がある。WebSearch で `{library} {ページ名} site:{ドメイン}` を探す
-- **内容が取得できない**: SPA の可能性がある。報告してスキップする
-- **scope に該当するページが無い**: 実際のナビゲーション構造を報告し、指示を仰ぐ
+WebFetch の 404・取得不能・scope に該当ページ無しのときは `docs/agents/reference-researcher/error-handling.md` を Read して従う。
 
 ## 注意事項
 

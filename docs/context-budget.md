@@ -14,7 +14,7 @@
 | 補助ファイル（`layout.md`・`task-map.md`・`coverage.md`・`freshness.md`） | 1 ファイル 30 KB 以内 | 最大 17,135 B（`aws-iam/task-map.md`） |
 | CLAUDE.md | 20 KB 以下 | 導入前 20,394 B → 導入後 19,804 B |
 | `paths:` 無しの rules | 1 本 5 KB 以下・合計 30 KB 以下 | 点検前は 7 本・27,018 B で、5 KB 超は `security.md`（9,699 B）だけ。点検後は本規約を含む 8 本・25,403 B で、最大は `security.md` の 4,971 B |
-| `.claude/agents/**/*.md`（11 本） | 1 本 5 KB 以下 | 点検前は 6 本が 5 KB 超（最大 8,374 B）。点検後は 11 本とも 5 KB 以下（最大 4,997 B） |
+| `.claude/agents/**/*.md`（11 本） | 1 本 5 KB 以下 | 点検前は 6 本が 5 KB 超（最大 8,374 B）。点検後は 11 本とも 5 KB 以下（最大 `reference-updater.md` の 4,996 B・次が `reference-researcher.md` の 4,949 B）。この 2 本は報告書式・コード例を省ける対象の一覧・エラーハンドリングを `docs/agents/` へ原文のまま移し、本文に Read する時機を書いた（禁止・責務・判定基準・完了条件は本文に残した） |
 | references の 1 ページ | 目安 30 KB | 下の「references の現状」 |
 
 MEMORY.md はこのリポジトリに無いため対象外。`security.md` の詳細は `docs/rules/security/`（`owasp-table`・`secret-detection`・`command-injection-examples`・`ssrf-denylist`）へ原文のまま移した。
@@ -72,7 +72,7 @@ MEMORY.md はこのリポジトリに無いため対象外。`security.md` の�
 - 巨大ファイルは全文 Read せず、`grep -n '^#' <file>` で見出しを出し、`offset`/`limit` で必要な節だけ読む。
 - 同じファイルを繰り返し読まない。必要な箇所は 1 回で読み切り、要点を計画に写す。
 - 調査は subagent に委譲し、要約だけ受け取る。報告にログ全文を貼らない。
-- 大きい出力（`gh`・`git log`・テストログ）は要約するか `| head` で絞る。
+- 検証では出力全体と終了コードを確認する（大きい出力・テストログ・`gh`・`git log` はファイルに受ける）。絞るのは呼び出し元への報告だけ。
 - 移設先を作るときは節ごとにファイルを分ける。
 
 ## 測り方
