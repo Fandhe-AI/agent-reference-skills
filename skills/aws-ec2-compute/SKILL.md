@@ -1,7 +1,7 @@
 ---
 name: aws-ec2-compute
 description: >
-  AWS の EC2 RunInstances・TerminateInstances・DescribeSubnets・DescribeTags、Elastic Beanstalk、ELB/ELBv2、Auto Scaling CreateAutoScalingGroup・UpdateAutoScalingGroup・PutScalingPolicy・StartInstanceRefresh・PutLifecycleHook、Application Auto Scaling RegisterScalableTarget・PutScheduledAction、Plans CreateScalingPlan、Batch CancelJob・ListJobs、dlm・ebs StartSnapshot・ec2-instance-connect SendSSHPublicKey。
+  AWS (Amazon Web Services) の EC2 RunInstances・TerminateInstances・DescribeSubnets・DescribeTags・型、Elastic Beanstalk、ELB/ELBv2、Auto Scaling Create/UpdateAutoScalingGroup・PutScalingPolicy・StartInstanceRefresh・PutLifecycleHook、App Auto Scaling RegisterScalableTarget・PutScheduledAction、Plans CreateScalingPlan、Batch CancelJob/ListJobs、dlm、ebs StartSnapshot、ec2-instance-connect SendSSHPublicKey、boto3・CLI 名
 user-invocable: false
 ---
 
