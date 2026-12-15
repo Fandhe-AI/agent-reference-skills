@@ -9,8 +9,8 @@ user-invocable: false
 
 AWS (Amazon Web Services) のセキュリティ系スキル（部分版）。現時点では下記モデルの API のみ収録する。参照本文は英語（Smithy モデルからの生成物）。`samples/` と `scripts/` は本スキルに無い。
 
-- 収録済み（全 operation とデータ型・エラー型）: `acm`・`acm-pca`・`cloudhsm-v2`・`cloudhsm`（Classic）・`continuum`・`detective`・`directory-service`・`directory-service-data`・`fms`・`guardduty`・`inspector`・`inspector-scan`・`inspector2`・`kms`・`macie2`・`network-security-manager`・`payment-cryptography`・`payment-cryptography-data`・`pca-connector-ad`・`pca-connector-scep`・`secrets-manager`・`security-ir`・`securityagent`（AWS Security Agent）・`securityhub`（Security Hub CSPM）・`securitylake`
-- データ型のみ（operation は未収録）: `shield`（`shapes-1.md`）
+- 収録済み（全 operation とデータ型・エラー型）: `acm`・`acm-pca`・`cloudhsm-v2`・`cloudhsm`（Classic）・`continuum`・`detective`・`directory-service`・`directory-service-data`・`fms`・`guardduty`・`inspector`・`inspector-scan`・`inspector2`・`kms`・`macie2`・`network-security-manager`・`payment-cryptography`・`payment-cryptography-data`・`pca-connector-ad`・`pca-connector-scep`・`secrets-manager`・`security-ir`・`securityagent`（AWS Security Agent）・`securityhub`（Security Hub CSPM）・`securitylake`・`shield`（AWS Shield）・`signer`（AWS Signer）・`signer-data`（AWS Signer Data Plane）
+- データ型のみ（operation は未収録）: `verifiedpermissions`（Amazon Verified Permissions、`shapes-1.md`）
 - 未収録: 他のセキュリティ系モデル、IAM アクション（`references/iam-actions/`）、手書きガイド（範囲は未定）
 
 ## ディレクトリ構成
@@ -46,7 +46,10 @@ skills/aws-security/
     securityagent/  # README + operations-1〜2.md / shapes-1〜2.md
     securityhub/  # README + operations-1〜4.md / shapes-1〜9.md
     securitylake/  # README + operations-1.md / shapes-1.md
-    shield/  # README + shapes-1.md
+    shield/  # README + operations-1.md / shapes-1.md
+    signer/  # README + operations-1.md / shapes-1.md
+    signer-data/  # README + operations-1.md / shapes-1.md
+    verifiedpermissions/  # README + shapes-1.md
 ```
 
 ## 探索手順
@@ -87,7 +90,10 @@ skills/aws-security/
 | AWS Security Agent（`securityagent`）の agent space の作成（`CreateAgentSpace`）、pentest（`CreatePentest`）、code review（`CreateCodeReview`）、threat model（`CreateThreatModel`）、findings の取得（`BatchGetFindings`）の operation、データ型を知りたい | api (securityagent) | [references/api/securityagent/README.md](references/api/securityagent/README.md) |
 | Security Hub CSPM（`securityhub`）の `BatchImportFindings`・`BatchUpdateFindings`・`CreateInsight`・`EnableSecurityHub`・`DescribeHub`・`GetEnabledStandards`・`GetFindings`・`GetInsights`・`InviteMembers`・`UpdateStandardsControl` とデータ型（`shapes-1〜9.md`）を知りたい | api (securityhub) | [references/api/securityhub/README.md](references/api/securityhub/README.md) |
 | Amazon Security Lake（`securitylake`）の data lake の作成（`CreateDataLake`）、subscriber（`CreateSubscriber`）、log source（`CreateAwsLogSource`）、委任管理者の operation、データ型を知りたい | api (securitylake) | [references/api/securitylake/README.md](references/api/securitylake/README.md) |
-| AWS Shield（`shield`）のデータ型・エラー型を知りたい（operation は未収録） | api (shield) | [references/api/shield/README.md](references/api/shield/README.md) |
+| AWS Shield（`shield`）の Shield Advanced の protection・protection group・subscription・DRT access・DDoS attack の operation（`CreateProtection`・`CreateSubscription`・`DescribeAttack`）、データ型・エラー型を知りたい | api (shield) | [references/api/shield/README.md](references/api/shield/README.md) |
+| AWS Signer（`signer`）の signing profile・signing job・署名の失効（`PutSigningProfile`・`StartSigningJob`・`SignPayload`・`RevokeSignature`）の operation、データ型を知りたい | api (signer) | [references/api/signer/README.md](references/api/signer/README.md) |
+| AWS Signer Data Plane（`signer-data`）の署名済みアーティファクトの失効状態の確認（`GetRevocationStatus`）の operation、データ型を知りたい | api (signer-data) | [references/api/signer-data/README.md](references/api/signer-data/README.md) |
+| Amazon Verified Permissions（`verifiedpermissions`）のデータ型・エラー型を知りたい（operation は未収録） | api (verifiedpermissions) | [references/api/verifiedpermissions/README.md](references/api/verifiedpermissions/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -97,10 +103,10 @@ skills/aws-security/
 
 出典（各ページの `source:` に pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`。版は `acm-pca` 2017-08-22、`acm` 2015-12-08、`cloudhsm-v2` 2017-04-28、`cloudhsm` 2014-05-30、`continuum` 2022-07-26、`detective` 2018-10-26、`directory-service` 2015-04-16、`directory-service-data` 2023-05-31、`fms` 2018-01-01、`guardduty` 2017-11-28、`inspector-scan` 2023-08-08、`inspector` 2016-02-16、`inspector2` 2020-06-08、`kms` 2014-11-01、`macie2` 2020-01-01、`network-security-manager` 2025-10-30、`payment-cryptography` 2021-09-14、`payment-cryptography-data` 2022-02-03、`pca-connector-ad` 2018-05-10、`pca-connector-scep` 2018-05-10、`secrets-manager` 2017-10-17、`security-ir` 2018-05-10、`securityagent` 2025-09-06、`securityhub` 2018-10-26、`securitylake` 2018-05-10、`shield` 2016-06-02
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`。版は `acm-pca` 2017-08-22、`acm` 2015-12-08、`cloudhsm-v2` 2017-04-28、`cloudhsm` 2014-05-30、`continuum` 2022-07-26、`detective` 2018-10-26、`directory-service` 2015-04-16、`directory-service-data` 2023-05-31、`fms` 2018-01-01、`guardduty` 2017-11-28、`inspector-scan` 2023-08-08、`inspector` 2016-02-16、`inspector2` 2020-06-08、`kms` 2014-11-01、`macie2` 2020-01-01、`network-security-manager` 2025-10-30、`payment-cryptography` 2021-09-14、`payment-cryptography-data` 2022-02-03、`pca-connector-ad` 2018-05-10、`pca-connector-scep` 2018-05-10、`secrets-manager` 2017-10-17、`security-ir` 2018-05-10、`securityagent` 2025-09-06、`securityhub` 2018-10-26、`securitylake` 2018-05-10、`shield` 2016-06-02、`signer` 2017-08-25、`signer-data` 2017-08-25、`verifiedpermissions` 2021-12-01
 - operation ページの `IAM actions` 行: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）。`references/iam-actions/` はまだ無い
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）から `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `acm-pca`・`acm`・`cloudhsmv2`・`continuum`・`detective`・`ds`・`ds-data`・`fms`・`guardduty`・`inspector`・`inspector-scan`・`inspector2`・`kms`・`macie2`・`network-security-manager`・`payment-cryptography`・`payment-cryptography-data`・`pca-connector-ad`・`pca-connector-scep`・`secretsmanager`・`securityhub`・`securitylake`・`security-ir`・`securityagent` ページに載るコマンドのみ（`cloudhsm` Classic は載らない）
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `acm-pca`・`acm`・`cloudhsmv2`・`continuum`・`detective`・`ds`・`ds-data`・`fms`・`guardduty`・`inspector`・`inspector-scan`・`inspector2`・`kms`・`macie2`・`network-security-manager`・`payment-cryptography`・`payment-cryptography-data`・`pca-connector-ad`・`pca-connector-scep`・`secretsmanager`・`securityhub`・`securitylake`・`security-ir`・`securityagent`・`shield`・`signer`・`signer-data` ページに載るコマンドのみ（`cloudhsm` Classic は載らない）
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 

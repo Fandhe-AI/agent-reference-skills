@@ -28,3 +28,6 @@
 | AWS SecurityHub (`securityhub`) | Security Hub CSPM provides you with a comprehensive view of your security state in Amazon Web Services and helps you ... | [securityhub/README.md](securityhub/README.md) |
 | Amazon Security Lake (`securitylake`) | Amazon Security Lake is a fully managed security data lake service. | [securitylake/README.md](securitylake/README.md) |
 | AWS Shield (`shield`) | This is the Shield Advanced API Reference. | [shield/README.md](shield/README.md) |
+| AWS Signer (`signer`) | AWS Signer is a fully managed code-signing service to help you ensure the trust and integrity of your code. | [signer/README.md](signer/README.md) |
+| AWS Signer Data Plane (`signer-data`) | AWS Signer Data Plane service provides APIs for checking revocation status of signed artifacts. | [signer-data/README.md](signer-data/README.md) |
+| Amazon Verified Permissions (`verifiedpermissions`) | Amazon Verified Permissions is a permissions management service from Amazon Web Services. | [verifiedpermissions/README.md](verifiedpermissions/README.md) |
