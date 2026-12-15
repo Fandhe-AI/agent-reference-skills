@@ -345,6 +345,50 @@
 | `DescribeCoipPools` | Describes the specified customer-owned address pools or all of your customer-owned address pools. | [operations-7.md](operations-7.md#describecoippools) |
 | `DescribeConversionTasks` | Describes the specified conversion tasks or all your conversion tasks. | [operations-7.md](operations-7.md#describeconversiontasks) |
 | `DescribeCustomerGateways` | Describes one or more of your VPN customer gateways. | [operations-7.md](operations-7.md#describecustomergateways) |
+| `DescribeDeclarativePoliciesReports` | Describes the metadata of an account status report, including the status of the report. | [operations-8.md](operations-8.md#describedeclarativepoliciesreports) |
+| `DescribeDhcpOptions` | Describes your DHCP option sets. | [operations-8.md](operations-8.md#describedhcpoptions) |
+| `DescribeEgressOnlyInternetGateways` | Describes your egress-only internet gateways. | [operations-8.md](operations-8.md#describeegressonlyinternetgateways) |
+| `DescribeElasticGpus` | Describes the Elastic Graphics accelerator associated with your instances. | [operations-8.md](operations-8.md#describeelasticgpus) |
+| `DescribeExportImageTasks` | Describes the specified export image tasks or all of your export image tasks. | [operations-8.md](operations-8.md#describeexportimagetasks) |
+| `DescribeExportTasks` | Describes the specified export instance tasks or all of your export instance tasks. | [operations-8.md](operations-8.md#describeexporttasks) |
+| `DescribeFastLaunchImages` | Describe details for Windows AMIs that are configured for Windows fast launch. | [operations-8.md](operations-8.md#describefastlaunchimages) |
+| `DescribeFastSnapshotRestores` | Describes the state of fast snapshot restores for your snapshots. | [operations-8.md](operations-8.md#describefastsnapshotrestores) |
+| `DescribeFleetHistory` | Describes the events for the specified EC2 Fleet during the specified time. | [operations-8.md](operations-8.md#describefleethistory) |
+| `DescribeFleetInstances` | Describes the running instances for the specified EC2 Fleet. | [operations-8.md](operations-8.md#describefleetinstances) |
+| `DescribeFleets` | Describes the specified EC2 Fleet or all of your EC2 Fleets. | [operations-8.md](operations-8.md#describefleets) |
+| `DescribeFlowLogs` | Describes one or more flow logs. | [operations-8.md](operations-8.md#describeflowlogs) |
+| `DescribeFpgaImageAttribute` | Describes the specified attribute of the specified Amazon FPGA Image (AFI). | [operations-8.md](operations-8.md#describefpgaimageattribute) |
+| `DescribeFpgaImages` | Describes the Amazon FPGA Images (AFIs) available to you. | [operations-8.md](operations-8.md#describefpgaimages) |
+| `DescribeHostReservationOfferings` | Describes the Dedicated Host reservations that are available to purchase. | [operations-8.md](operations-8.md#describehostreservationofferings) |
+| `DescribeHostReservations` | Describes reservations that are associated with Dedicated Hosts in your account. | [operations-8.md](operations-8.md#describehostreservations) |
+| `DescribeHosts` | Describes the specified Dedicated Hosts or all your Dedicated Hosts. | [operations-8.md](operations-8.md#describehosts) |
+| `DescribeIamInstanceProfileAssociations` | Describes your IAM instance profile associations. | [operations-8.md](operations-8.md#describeiaminstanceprofileassociations) |
+| `DescribeIdFormat` | Describes the ID format settings for your resources on a per-Region basis, for example, to view which resource types ... | [operations-8.md](operations-8.md#describeidformat) |
+| `DescribeIdentityIdFormat` | Describes the ID format settings for resources for the specified IAM user, IAM role, or root user. | [operations-8.md](operations-8.md#describeidentityidformat) |
+| `DescribeImageAttribute` | Describes the specified attribute of the specified AMI. | [operations-8.md](operations-8.md#describeimageattribute) |
+| `DescribeImageReferences` | Describes your Amazon Web Services resources that are referencing the specified images. | [operations-8.md](operations-8.md#describeimagereferences) |
+| `DescribeImageUsageReportEntries` | Describes the entries in image usage reports, showing how your images are used across other Amazon Web Services ... | [operations-8.md](operations-8.md#describeimageusagereportentries) |
+| `DescribeImageUsageReports` | Describes the configuration and status of image usage reports, filtered by report IDs or image IDs. | [operations-8.md](operations-8.md#describeimageusagereports) |
+| `DescribeImages` | Describes the specified images (AMIs, AKIs, and ARIs) available to you or all of the images available to you. | [operations-8.md](operations-8.md#describeimages) |
+| `DescribeImportImageTasks` | Displays details about an import virtual machine or import snapshot tasks that are already created. | [operations-8.md](operations-8.md#describeimportimagetasks) |
+| `DescribeImportSnapshotTasks` | Describes your import snapshot tasks. | [operations-8.md](operations-8.md#describeimportsnapshottasks) |
+| `DescribeInstanceAttribute` | Describes the specified attribute of the specified instance. | [operations-8.md](operations-8.md#describeinstanceattribute) |
+| `DescribeInstanceConnectEndpoints` | Describes the specified EC2 Instance Connect Endpoints or all EC2 Instance Connect Endpoints. | [operations-8.md](operations-8.md#describeinstanceconnectendpoints) |
+| `DescribeInstanceCreditSpecifications` | Describes the credit option for CPU usage of the specified burstable performance instances. | [operations-8.md](operations-8.md#describeinstancecreditspecifications) |
+| `DescribeInstanceEventNotificationAttributes` | Describes the tag keys that are registered to appear in scheduled event notifications for resources in the current ... | [operations-8.md](operations-8.md#describeinstanceeventnotificationattributes) |
+| `DescribeInstanceEventWindows` | Describes the specified event windows or all event windows. | [operations-8.md](operations-8.md#describeinstanceeventwindows) |
+| `DescribeInstanceImageMetadata` | Describes the AMI that was used to launch an instance, even if the AMI is deprecated, deregistered, made private (no ... | [operations-8.md](operations-8.md#describeinstanceimagemetadata) |
+| `DescribeInstanceSqlHaHistoryStates` | Describes the historical SQL Server High Availability states for Amazon EC2 instances that are enabled for Amazon EC2 ... | [operations-8.md](operations-8.md#describeinstancesqlhahistorystates) |
+| `DescribeInstanceSqlHaStates` | Describes the SQL Server High Availability states for Amazon EC2 instances that are enabled for Amazon EC2 High ... | [operations-8.md](operations-8.md#describeinstancesqlhastates) |
+| `DescribeInstanceStatus` | Describes the status of the specified instances or all of your instances. | [operations-8.md](operations-8.md#describeinstancestatus) |
+| `DescribeInstanceTopology` | Describes a tree-based hierarchy that represents the physical host placement of your EC2 instances within an ... | [operations-8.md](operations-8.md#describeinstancetopology) |
+| `DescribeInstanceTypeOfferings` | Lists the instance types that are offered for the specified location. | [operations-8.md](operations-8.md#describeinstancetypeofferings) |
+| `DescribeInstanceTypes` | Describes the specified instance types. | [operations-8.md](operations-8.md#describeinstancetypes) |
+| `DescribeInstances` | Describes the specified instances or all instances. | [operations-8.md](operations-8.md#describeinstances) |
+| `DescribeInternetGateways` | Describes your internet gateways. | [operations-8.md](operations-8.md#describeinternetgateways) |
+| `DescribeIpamByoasn` | Describes your Autonomous System Numbers (ASNs), their provisioning statuses, and the BYOIP CIDRs with which they are ... | [operations-8.md](operations-8.md#describeipambyoasn) |
+| `DescribeIpamExternalResourceVerificationTokens` | Describe verification tokens. | [operations-8.md](operations-8.md#describeipamexternalresourceverificationtokens) |
+| `DescribeIpamInternetRegistryAssociations` | Describes one or more IPAM internet registry associations. | [operations-8.md](operations-8.md#describeipaminternetregistryassociations) |
 | `DescribeIpamPolicies` | Describes one or more IPAM policies. | [operations-9.md](operations-9.md#describeipampolicies) |
 | `DescribeIpamPoolAllocations` | Describes IPAM pool allocations. | [operations-9.md](operations-9.md#describeipampoolallocations) |
 | `DescribeIpamPools` | Get information about your IPAM pools. | [operations-9.md](operations-9.md#describeipampools) |
