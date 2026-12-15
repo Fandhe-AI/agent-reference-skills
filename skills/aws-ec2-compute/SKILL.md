@@ -1,7 +1,7 @@
 ---
 name: aws-ec2-compute
 description: >
-  AWS (Amazon Web Services) の EC2 RunInstances・TerminateInstances・DescribeSubnets・DescribeTags・型、Auto Scaling CreateAutoScalingGroup・UpdateAutoScalingGroup・PutScalingPolicy・StartInstanceRefresh・PutLifecycleHook、Application Auto Scaling RegisterScalableTarget・PutScheduledAction、Plans CreateScalingPlan、Batch CancelJob・ListJobs、dlm・ebs StartSnapshot・ec2-instance-connect SendSSHPublicKey・evs。boto3・CLI 名
+  AWS (Amazon Web Services) の EC2 RunInstances・TerminateInstances・DescribeSubnets・型、Auto Scaling CreateAutoScalingGroup・PutScalingPolicy・StartInstanceRefresh・PutLifecycleHook、Application Auto Scaling RegisterScalableTarget・PutScheduledAction、Plans CreateScalingPlan、Batch CancelJob・ListJobs、dlm・ebs StartSnapshot・ec2-instance-connect SendSSHPublicKey・evs・imagebuilder CreateImage・GetImage。boto3・CLI 名
 user-invocable: false
 ---
 
@@ -22,7 +22,7 @@ AWS (Amazon Web Services) の EC2・コンピュート系スキル（部分版�
 - 収録済み: `elastic-load-balancing` の 29 operation（`operations-1.md`・`operations-2.md`）とデータ型（全部）
 - 収録済み: `elb-proxy` の 18 operation とデータ型（全部）
 - 収録済み: `evs` の 24 operation とデータ型（全部）
-- 一部収録: `imagebuilder`（EC2 Image Builder）はデータ型のみ（`shapes-1.md`・`shapes-2.md`。operation は未収録）
+- 一部収録: `imagebuilder`（EC2 Image Builder）のデータ型（全部）と 46 operation（`operations-1.md`・`operations-2.md`、part 1–2/4）。残りの operation は未収録
 - 未収録のモデル: `lightsail`・`pcs`・`rbin`
 - 未収録: IAM アクションのページ（`references/iam-actions/`）、手書きガイド
 
@@ -50,7 +50,7 @@ skills/aws-ec2-compute/
       elastic-load-balancing-v2/   # README.md、operations-1〜2、shapes-1〜2
       elb-proxy/                   # README.md、operations-1、shapes-1
       evs/                         # README.md、operations-1、shapes-1
-      imagebuilder/                # README.md、shapes-1〜2
+      imagebuilder/                # README.md、operations-1〜2、shapes-1〜2
 ```
 
 `samples/` と `scripts/` は無い。
@@ -68,7 +68,7 @@ skills/aws-ec2-compute/
 - `elastic-load-balancing-v2`: `DescribeTargetGroups` 以降が `operations-2.md`
 - `elastic-load-balancing`: `SetLoadBalancerListenerSSLCertificate` 以降が `operations-2.md`
 - `evs`: operation は `operations-1.md`、データ型は `shapes-1.md`
-- `imagebuilder`: データ型（`shapes-1.md`・`shapes-2.md`）のみ
+- `imagebuilder`: `GetComponent` 以降が `operations-2.md`（operation は一部）
 - `IAM actions` / `boto3:` / `CLI:` の行は operation ごとに付く
 
 ## タスク → カテゴリ マッピング
@@ -83,13 +83,13 @@ skills/aws-ec2-compute/
 | CreateLifecyclePolicy・GetLifecyclePolicies・UpdateLifecyclePolicy の入出力・エラー、データ型 | api (dlm) | [dlm](references/api/dlm/README.md) |
 | StartSnapshot・PutSnapshotBlock・CompleteSnapshot・ListChangedBlocks の入出力・エラー、データ型 | api (ebs) | [ebs](references/api/ebs/README.md) |
 | SendSSHPublicKey・SendSerialConsoleSSHPublicKey の入出力・エラー、データ型 | api (ec2-instance-connect) | [ec2-instance-connect](references/api/ec2-instance-connect/README.md) |
-| AllocateAddress・AttachVolume・AuthorizeSecurityGroupEgress・AuthorizeSecurityGroupIngress・CopyImage・CopySnapshot・CreateFleet・CreateImage・RunInstances・StartInstances・StopInstances・TerminateInstances・RevokeSecurityGroupIngress・ReplaceRoute・DescribeKeyPairs・DescribeLaunchTemplates・DescribeNetworkInterfaces・DescribeSecurityGroups・DescribeSubnets・DescribeRouteTables・DescribeSnapshots・DescribeTags・DescribeVpcs・DescribeVolumes・ModifyInstanceAttribute・ModifyVolume・CreateLaunchTemplate・CreateNatGateway・CreateSecurityGroup・CreateSnapshot・CreateSubnet・CreateVpc・DescribeInstances・DescribeImages・DescribeInstanceTypes・DescribeInstanceStatus の入出力・エラー、データ型（全部、part 1–15/15） | api (ec2) | [ec2](references/api/ec2/README.md) |
+| AllocateAddress・AttachVolume・AuthorizeSecurityGroupEgress・AuthorizeSecurityGroupIngress・CopyImage・CreateImage・RunInstances・StartInstances・StopInstances・TerminateInstances・DescribeSecurityGroups・DescribeSubnets・DescribeTags・DescribeVpcs・DescribeVolumes・ModifyInstanceAttribute・ModifyVolume・CreateLaunchTemplate・CreateSnapshot・CreateSubnet・CreateVpc・DescribeInstances・DescribeImages・DescribeInstanceTypes の入出力・エラー、データ型（全部、part 1–15/15） | api (ec2) | [ec2](references/api/ec2/README.md) |
 | CreateApplication・CreateApplicationVersion・CreateEnvironment・UpdateEnvironment・DescribeEnvironments・DescribeEvents・SwapEnvironmentCNAMEs・TerminateEnvironment の入出力・エラー、データ型 | api (elastic-beanstalk) | [elastic-beanstalk](references/api/elastic-beanstalk/README.md) |
 | CreateLoadBalancer（Classic）・RegisterInstancesWithLoadBalancer・ConfigureHealthCheck・CreateLoadBalancerListeners・DescribeInstanceHealth の入出力・エラー、データ型 | api (elastic-load-balancing) | [elastic-load-balancing](references/api/elastic-load-balancing/README.md) |
 | CreateLoadBalancer・CreateTargetGroup・RegisterTargets・DeregisterTargets の入出力・エラー、データ型 | api (elastic-load-balancing-v2) | [elastic-load-balancing-v2](references/api/elastic-load-balancing-v2/README.md) |
 | CreateProxy・UpdateProxyConfiguration・AssociateCertificate・ListProxies の入出力・エラー、データ型 | api (elb-proxy) | [elb-proxy](references/api/elb-proxy/README.md) |
 | CreateEnvironment・CreateEnvironmentHost・GetEnvironment・ListEnvironments の入出力・エラー、データ型 | api (evs) | [evs](references/api/evs/README.md) |
-| EC2 Image Builder（`imagebuilder`）のデータ型（operation は未収録） | api (imagebuilder) | [imagebuilder](references/api/imagebuilder/README.md) |
+| CreateImage・CreateImagePipeline・CreateImageRecipe・CreateComponent・GetImage・ListComponents の入出力・エラー（一部）、データ型 | api (imagebuilder) | [imagebuilder](references/api/imagebuilder/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -107,7 +107,7 @@ skills/aws-ec2-compute/
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`application-auto-scaling` 2016-02-06・`auto-scaling` 2011-01-01・`auto-scaling-plans` 2018-01-06・`batch` 2016-08-10・`dlm` 2018-01-12・`ebs` 2019-11-02・`ec2` 2016-11-15・`ec2-instance-connect` 2018-04-02・`elastic-beanstalk` 2010-12-01・`elastic-load-balancing` 2012-06-01・`elastic-load-balancing-v2` 2015-12-01・`elb-proxy` 2026-11-20・`evs` 2023-07-27・`imagebuilder` 2019-12-02）
 - operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）から `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `application-autoscaling`・`autoscaling`・`autoscaling-plans`・`batch`・`dlm`・`ebs`・`ec2`・`ec2-instance-connect`・`elasticbeanstalk`・`elb`・`elb-proxy`・`elbv2`・`evs` ページに載るもの
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `application-autoscaling`・`autoscaling`・`autoscaling-plans`・`batch`・`dlm`・`ebs`・`ec2`・`ec2-instance-connect`・`elasticbeanstalk`・`elb`・`elb-proxy`・`elbv2`・`evs`・`imagebuilder` ページに載るもの
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
