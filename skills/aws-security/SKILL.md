@@ -10,6 +10,7 @@ user-invocable: false
 AWS (Amazon Web Services) のセキュリティ系スキル（部分版）。現時点では下記モデルの API のみ収録する。参照本文は英語（Smithy モデルからの生成物）。`samples/` と `scripts/` は本スキルに無い。
 
 - 収録済み（全 operation とデータ型・エラー型）: `acm`・`acm-pca`・`cloudhsm-v2`・`cloudhsm`（Classic）・`continuum`・`detective`・`directory-service`・`directory-service-data`・`fms`・`guardduty`・`inspector`・`inspector-scan`・`inspector2`・`kms`・`macie2`・`network-security-manager`・`payment-cryptography`・`payment-cryptography-data`・`pca-connector-ad`・`pca-connector-scep`・`secrets-manager`・`security-ir`
+- 一部収録: `securityagent`（AWS Security Agent）。収録済みは `shapes-1〜2.md`（データ型）と `operations-1.md`（`AddArtifact` 〜 `ListCodeReviewJobsForCodeReview`）、`operations-2.md` は未収録
 - 未収録: 他のセキュリティ系モデル、IAM アクション（`references/iam-actions/`）、手書きガイド（範囲は未定）
 
 ## ディレクトリ構成
@@ -42,6 +43,7 @@ skills/aws-security/
     pca-connector-scep/  # README + operations-1.md / shapes-1.md
     secrets-manager/  # README + operations-1.md / shapes-1.md
     security-ir/  # README + operations-1.md / shapes-1.md
+    securityagent/  # README + operations-1.md / shapes-1〜2.md
 ```
 
 ## 探索手順
@@ -57,28 +59,29 @@ skills/aws-security/
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
 | 収録済みのモデルから目的のものを探したい | api | [references/api/README.md](references/api/README.md) |
-| プライベート CA の作成・証明書の発行・失効・取得・監査レポート・リソースベースポリシー・タグの operation、データ型、エラー型を知りたい | api (acm-pca) | [references/api/acm-pca/README.md](references/api/acm-pca/README.md) |
-| ACM の証明書の取得・インポート・エクスポート・削除・タグ・ACME endpoint・証明書 inventory・member account の operation、ステータス・種別・ドメイン検証などのデータ型、エラー型を知りたい | api (acm) | [references/api/acm/README.md](references/api/acm/README.md) |
-| CloudHSM のクラスター・HSM・バックアップ・リソースポリシー・タグの operation、データ型を知りたい | api (cloudhsm-v2) | [references/api/cloudhsm-v2/README.md](references/api/cloudhsm-v2/README.md) |
-| CloudHSM Classic の HAPG・HSM・Luna クライアント・タグの operation、データ型を知りたい | api (cloudhsm) | [references/api/cloudhsm/README.md](references/api/cloudhsm/README.md) |
+| プライベート CA・証明書の発行・失効の operation、データ型、エラー型を知りたい | api (acm-pca) | [references/api/acm-pca/README.md](references/api/acm-pca/README.md) |
+| ACM の証明書・ACME endpoint・証明書 inventory の operation、データ型、エラー型を知りたい | api (acm) | [references/api/acm/README.md](references/api/acm/README.md) |
+| CloudHSM のクラスター・HSM・バックアップの operation、データ型を知りたい | api (cloudhsm-v2) | [references/api/cloudhsm-v2/README.md](references/api/cloudhsm-v2/README.md) |
+| CloudHSM Classic の HAPG・HSM の operation、データ型を知りたい | api (cloudhsm) | [references/api/cloudhsm/README.md](references/api/cloudhsm/README.md) |
 | environment・collector・integration・code scan・finding・issue・resource policy の operation、データ型を知りたい | api (continuum) | [references/api/continuum/README.md](references/api/continuum/README.md) |
-| behavior graph・member・invitation・investigation・datasource package・organization 管理者・タグの operation、データ型を知りたい | api (detective) | [references/api/detective/README.md](references/api/detective/README.md) |
-| Microsoft AD・Simple AD・AD Connector の作成（`CreateMicrosoftAD`・`ConnectDirectory`）、trust（`CreateTrust`）、snapshot（`CreateSnapshot`）、共有（`ShareDirectory`）、LDAPS（`EnableLDAPS`）、スキーマ拡張（`StartSchemaExtension`）、ユーザーパスワードのリセット（`ResetUserPassword`）などの operation、データ型を知りたい | api (directory-service) | [references/api/directory-service/README.md](references/api/directory-service/README.md) |
+| behavior graph・member・investigation の operation、データ型を知りたい | api (detective) | [references/api/detective/README.md](references/api/detective/README.md) |
+| Microsoft AD・Simple AD・AD Connector の作成（`CreateMicrosoftAD`・`ConnectDirectory`）、trust・snapshot・共有（`ShareDirectory`）などの operation、データ型を知りたい | api (directory-service) | [references/api/directory-service/README.md](references/api/directory-service/README.md) |
 | user・group・group member の作成・更新・削除・検索（`CreateUser`・`AddGroupMember`・`SearchUsers`）の operation、データ型を知りたい | api (directory-service-data) | [references/api/directory-service-data/README.md](references/api/directory-service-data/README.md) |
 | Firewall Manager のポリシー・compliance・resource set・通知・管理者アカウントの operation（`PutPolicy`・`GetComplianceDetail`・`PutResourceSet`）、データ型を知りたい | api (fms) | [references/api/fms/README.md](references/api/fms/README.md) |
-| GuardDuty の detector の作成・更新（`CreateDetector`・`UpdateDetector`）、finding の取得・一覧（`GetFindings`・`ListFindings`）、member の招待（`InviteMembers`）、マルウェアスキャン（`StartMalwareScan`）などの operation、データ型を知りたい | api (guardduty) | [references/api/guardduty/README.md](references/api/guardduty/README.md) |
+| GuardDuty の detector の作成・更新（`CreateDetector`・`UpdateDetector`）、finding（`GetFindings`）、member（`InviteMembers`）などの operation、データ型を知りたい | api (guardduty) | [references/api/guardduty/README.md](references/api/guardduty/README.md) |
 | SBOM の脆弱性スキャン（`ScanSbom`）の operation、データ型を知りたい | api (inspector-scan) | [references/api/inspector-scan/README.md](references/api/inspector-scan/README.md) |
-| Amazon Inspector Classic（`inspector`。AWS General Reference の full shutdown 表で End of Support Date は May 20, 2026。現行の Amazon Inspector は別モデルの `inspector2`）の assessment target・template・run（`CreateAssessmentTemplate`・`StartAssessmentRun`）、finding（`ListFindings`）、exclusion、event subscription、レポート（`GetAssessmentReport`）の operation、データ型を知りたい | api (inspector) | [references/api/inspector/README.md](references/api/inspector/README.md) |
-| Amazon Inspector（`inspector2`）の有効化（`Enable`）、member（`AssociateMember`・`GetMember`）、filter（`CreateFilter`）、findings レポート（`CreateFindingsReport`）、SBOM エクスポート（`CreateSbomExport`）、CIS スキャン設定（`CreateCisScanConfiguration`）・findings の一覧（`ListFindings`）・coverage（`ListCoverage`）・オンデマンドスキャン（`StartOnDemandScan`）・CIS セッション（`StartCisSession`）・設定の更新（`UpdateConfiguration`・`UpdateOrganizationConfiguration`）の operation、データ型を知りたい | api (inspector2) | [references/api/inspector2/README.md](references/api/inspector2/README.md) |
-| AWS Key Management Service（`kms`）の KMS key の作成・説明（`CreateKey`・`DescribeKey`）、暗号化・復号（`Encrypt`・`Decrypt`）、データキー生成（`GenerateDataKey`）、grant（`CreateGrant`・`RevokeGrant`）、署名・検証（`Sign`・`Verify`）、再暗号化（`ReEncrypt`）、削除の予約（`ScheduleKeyDeletion`）の operation、データ型・エラー型を知りたい | api (kms) | [references/api/kms/README.md](references/api/kms/README.md) |
-| Amazon Macie（`macie2`）の有効化（`EnableMacie`）、分類ジョブ（`CreateClassificationJob`・`DescribeClassificationJob`）、カスタムデータ識別子（`CreateCustomDataIdentifier`）、許可リスト（`CreateAllowList`）、findings の filter（`CreateFindingsFilter`）・取得・一覧（`GetFindings`・`ListFindings`）、機密データの出現箇所（`GetSensitiveDataOccurrences`）、member・招待（`CreateMember`・`CreateInvitations`）の operation、データ型・エラー型を知りたい | api (macie2) | [references/api/macie2/README.md](references/api/macie2/README.md) |
-| AWS Network Security Manager（`network-security-manager`）の deployment・policy・rule・scope・template の作成（`CreateDeployment`・`CreatePolicy`・`CreateRule`）、rule 設定の生成（`GenerateRuleConfiguration`）、管理者アカウント（`PutAdminAccount`）の operation、データ型・エラー型を知りたい | api (network-security-manager) | [references/api/network-security-manager/README.md](references/api/network-security-manager/README.md) |
+| Amazon Inspector Classic（`inspector`。End of Support は May 20, 2026。現行は `inspector2`）の assessment template・run（`StartAssessmentRun`）、finding の operation、データ型を知りたい | api (inspector) | [references/api/inspector/README.md](references/api/inspector/README.md) |
+| Amazon Inspector（`inspector2`）の有効化（`Enable`）、member・filter・findings レポート・SBOM エクスポート・CIS スキャン・coverage（`ListCoverage`）の operation、データ型を知りたい | api (inspector2) | [references/api/inspector2/README.md](references/api/inspector2/README.md) |
+| AWS Key Management Service（`kms`）の KMS key の作成・説明（`CreateKey`・`DescribeKey`）、暗号化・復号（`Encrypt`・`Decrypt`）、`GenerateDataKey`、grant、署名・検証の operation、データ型・エラー型を知りたい | api (kms) | [references/api/kms/README.md](references/api/kms/README.md) |
+| Amazon Macie（`macie2`）の有効化（`EnableMacie`）、分類ジョブ（`CreateClassificationJob`）、カスタムデータ識別子、許可リスト、findings（`GetFindings`）、member の operation、データ型・エラー型を知りたい | api (macie2) | [references/api/macie2/README.md](references/api/macie2/README.md) |
+| AWS Network Security Manager（`network-security-manager`）の deployment・policy・rule・scope・template の作成（`CreateDeployment`・`CreatePolicy`・`CreateRule`）の operation、データ型・エラー型を知りたい | api (network-security-manager) | [references/api/network-security-manager/README.md](references/api/network-security-manager/README.md) |
 | Payment Cryptography Control Plane（`payment-cryptography`）の key の作成・インポート（`CreateKey`・`ImportKey`）、alias、key のレプリケーション、MPA team の operation、データ型・エラー型を知りたい | api (payment-cryptography) | [references/api/payment-cryptography/README.md](references/api/payment-cryptography/README.md) |
 | Payment Cryptography Data Plane（`payment-cryptography-data`）の暗号化・復号（`EncryptData`・`DecryptData`）、カード検証データ（`GenerateCardValidationData`）、PIN・MAC の operation、データ型・エラー型を知りたい | api (payment-cryptography-data) | [references/api/payment-cryptography-data/README.md](references/api/payment-cryptography-data/README.md) |
 | Active Directory 向け Private CA コネクター（`pca-connector-ad`）・directory registration・SPN・証明書テンプレート・group access control entry の operation（`CreateDirectoryRegistration`・`CreateTemplate`）、データ型を知りたい | api (pca-connector-ad) | [references/api/pca-connector-ad/README.md](references/api/pca-connector-ad/README.md) |
 | SCEP コネクター（`pca-connector-scep`）・challenge の operation（`CreateConnector`・`CreateChallenge`・`GetChallengePassword`）、データ型を知りたい | api (pca-connector-scep) | [references/api/pca-connector-scep/README.md](references/api/pca-connector-scep/README.md) |
 | AWS Secrets Manager（`secrets-manager`）の secret の作成・取得・更新（`CreateSecret`・`GetSecretValue`・`PutSecretValue`）、ローテーション（`RotateSecret`）、レプリケーション（`ReplicateSecretToRegions`）、リソースベースポリシー（`PutResourcePolicy`）の operation、データ型・エラー型を知りたい | api (secrets-manager) | [references/api/secrets-manager/README.md](references/api/secrets-manager/README.md) |
 | Security Incident Response（`security-ir`）の case の作成・更新・クローズ（`CreateCase`・`UpdateCaseStatus`・`CloseCase`）、case コメント（`CreateCaseComment`）、membership（`CreateMembership`）の operation、データ型を知りたい | api (security-ir) | [references/api/security-ir/README.md](references/api/security-ir/README.md) |
+| AWS Security Agent（`securityagent`）の agent space の作成（`CreateAgentSpace`）、pentest（`CreatePentest`）、code review（`CreateCodeReview`）、threat model（`CreateThreatModel`）、findings の取得（`BatchGetFindings`）の operation（一部）、データ型を知りたい | api (securityagent) | [references/api/securityagent/README.md](references/api/securityagent/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -88,10 +91,10 @@ skills/aws-security/
 
 出典（各ページの `source:` に pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`。版は `acm-pca` 2017-08-22、`acm` 2015-12-08、`cloudhsm-v2` 2017-04-28、`cloudhsm` 2014-05-30、`continuum` 2022-07-26、`detective` 2018-10-26、`directory-service` 2015-04-16、`directory-service-data` 2023-05-31、`fms` 2018-01-01、`guardduty` 2017-11-28、`inspector-scan` 2023-08-08、`inspector` 2016-02-16、`inspector2` 2020-06-08、`kms` 2014-11-01、`macie2` 2020-01-01、`network-security-manager` 2025-10-30、`payment-cryptography` 2021-09-14、`payment-cryptography-data` 2022-02-03、`pca-connector-ad` 2018-05-10、`pca-connector-scep` 2018-05-10、`secrets-manager` 2017-10-17、`security-ir` 2018-05-10
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`。版は `acm-pca` 2017-08-22、`acm` 2015-12-08、`cloudhsm-v2` 2017-04-28、`cloudhsm` 2014-05-30、`continuum` 2022-07-26、`detective` 2018-10-26、`directory-service` 2015-04-16、`directory-service-data` 2023-05-31、`fms` 2018-01-01、`guardduty` 2017-11-28、`inspector-scan` 2023-08-08、`inspector` 2016-02-16、`inspector2` 2020-06-08、`kms` 2014-11-01、`macie2` 2020-01-01、`network-security-manager` 2025-10-30、`payment-cryptography` 2021-09-14、`payment-cryptography-data` 2022-02-03、`pca-connector-ad` 2018-05-10、`pca-connector-scep` 2018-05-10、`secrets-manager` 2017-10-17、`security-ir` 2018-05-10、`securityagent` 2025-09-06
 - operation ページの `IAM actions` 行: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）。`references/iam-actions/` はまだ無い
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）から `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `acm-pca`・`acm`・`cloudhsmv2`・`continuum`・`detective`・`ds`・`ds-data`・`fms`・`guardduty`・`inspector`・`inspector-scan`・`inspector2`・`kms`・`macie2`・`network-security-manager`・`payment-cryptography`・`payment-cryptography-data`・`pca-connector-ad`・`pca-connector-scep`・`secretsmanager`・`security-ir` ページに載るコマンドのみ（`cloudhsm` Classic は載らない）
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `acm-pca`・`acm`・`cloudhsmv2`・`continuum`・`detective`・`ds`・`ds-data`・`fms`・`guardduty`・`inspector`・`inspector-scan`・`inspector2`・`kms`・`macie2`・`network-security-manager`・`payment-cryptography`・`payment-cryptography-data`・`pca-connector-ad`・`pca-connector-scep`・`secretsmanager`・`security-ir`・`securityagent` ページに載るコマンドのみ（`cloudhsm` Classic は載らない）
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
