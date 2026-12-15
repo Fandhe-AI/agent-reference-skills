@@ -11,3 +11,4 @@
 | Amazon Elastic Compute Cloud (`ec2`) | This is the Amazon EC2 API Reference. | [ec2/README.md](ec2/README.md) |
 | AWS EC2 Instance Connect (`ec2-instance-connect`) | This is the Amazon EC2 Instance Connect API Reference. | [ec2-instance-connect/README.md](ec2-instance-connect/README.md) |
 | AWS Elastic Beanstalk (`elastic-beanstalk`) | Elastic Beanstalk makes it easy for you to create, deploy, and manage scalable, fault-tolerant applications running on ... | [elastic-beanstalk/README.md](elastic-beanstalk/README.md) |
+| Elastic Load Balancing (`elastic-load-balancing-v2`) | A load balancer distributes incoming traffic across targets, such as your EC2 instances. | [elastic-load-balancing-v2/README.md](elastic-load-balancing-v2/README.md) |
