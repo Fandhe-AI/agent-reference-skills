@@ -46,7 +46,13 @@ Fandhe-AI/actions の reusable workflow を `@latest` で呼び出す wrapper）
 - **スキル構造規約（P1）**: `skills/<name>/` は SKILL.md（frontmatter: `name` =
   ディレクトリ名・`description`・`user-invocable`）+ `references/`（+ 任意の `samples/` /
   `scripts/` / `rules/`）の構成に従う（`.claude/rules/skill-anatomy.md`）。SKILL.md 本文は
-  ディレクトリツリー・探索手順・タスク → カテゴリ → README のマッピング表を含む。
+  ディレクトリツリー・探索手順・タスク → カテゴリ → README のマッピング表を含む。SKILL.md が 30KB を超える
+  スキルは、ツリー・マッピング表・収録範囲・鮮度などの探索ガイドの節（または表・一覧の一部の行）を、スキル直下の補助ファイル
+  （`layout.md` / `task-map.md` / `coverage.md` / `freshness.md`。`references/` には置かない）へ原文のまま
+  分けてよい。その場合も、探索手順と他スキルとの使い分けは SKILL.md に残し、SKILL.md が各補助ファイルを
+  読む条件つきで指す（概要・元の節の中の 1 行か、`## 補助ファイル` の索引表）。ツリー・マッピング表が SKILL.md にも
+  補助ファイルにも無い、補助ファイルへの導線・読む条件が無い（索引なし）、リンク先が存在しない、
+  補助ファイルが `references/` にある・30KB を超える・書き換えられている場合は引き続き P1 で指摘する。
   **適用範囲はリファレンス型スキル置き場の `skills/` のみ**。`.agents/skills/` は
   Fandhe-AI/agent-cli-skills から `npx skills add` で取り込む**運用スキルの配布版**であり、
   源泉リポジトリの規約（単一 SKILL.md + 任意の `sample/` / `script/`。`references/` なし）に
@@ -126,8 +132,8 @@ Fandhe-AI/actions の reusable workflow を `@latest` で呼び出す wrapper）
 - **鮮度と出典の追跡可能性（P1）**: 各ページは出典 URL を保持し、`/update-skill` による
   最新ドキュメントとの差分更新が機械的に行える状態を保つ。バージョン固有情報
   （deprecated・改名・廃止予定）は `## Notes` に明記し、古い情報を無言で残さない
-- **索引の同期（P2）**: ページ追加・削除時はカテゴリ README の索引表・SKILL.md の
-  ツリー / マッピング表・`CLAUDE.md` の Current Skills 一覧を同時に更新する
+- **索引の同期（P2）**: ページ追加・削除時はカテゴリ README の索引表・SKILL.md（補助ファイルに分けた
+  スキルは `layout.md` / `task-map.md`）のツリー / マッピング表・`CLAUDE.md` の Current Skills 一覧を同時に更新する
 - **skills-lock 互換（P2）**: 導入先の `skills-lock.json`（sync-skills-lock）に影響する
   変更（スキルの改名・削除）は破壊的変更として PR に明記する
 
