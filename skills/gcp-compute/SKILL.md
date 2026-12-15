@@ -23,6 +23,45 @@ Google Cloud (GCP) のコンピュート系スキル。Compute Engine の VM イ
 | 「収録していない」と答える前に、料金・対象外を確認するとき、料金ページの URL が要るとき | [coverage.md](coverage.md) |
 | 取得日・gcloud の版・ライセンス・非推奨 / サポート終了の日付・既知の制約を確認するとき | [freshness.md](freshness.md) |
 
+## ディレクトリ構成
+
+カテゴリ単位の短い一覧。各 `references/<カテゴリ>/README.md` が索引。下位ディレクトリ・ページ名・gcloud グループ・REST API・IAM サービスの全一覧は [layout.md](layout.md) を読む。
+
+```text
+skills/gcp-compute/
+  SKILL.md
+  layout.md                       # ディレクトリ構成の全一覧（SKILL.md から分離）
+  coverage.md                     # 収録範囲・対象外（SKILL.md から分離）
+  freshness.md                    # 取得日・版・ライセンス・非推奨・既知の制約（SKILL.md から分離）
+  references/
+    gcloud/                       # 機械生成: gcloud 593.0.0、取得 2026-11-14
+    iam/                          # 機械生成: IAM roles-permissions reference、取得 2026-11-14
+    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14
+    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14
+    compute-overview/
+    compute-machine-types/
+    compute-machine-families/
+    compute-instances/
+    compute-instance-lifecycle/
+    compute-metadata-scripts/
+    compute-access-ssh/
+    compute-security/
+    compute-disks/
+    compute-snapshots-images/
+    compute-instance-groups/
+    compute-autoscaling/
+    compute-capacity/
+    compute-host-tenancy/
+    compute-gpus/
+    vm-manager/
+    batch/
+    cloud-tpu/
+    bare-metal-solution/
+    cluster-director/
+    confidential-computing/
+    oracle-database/
+```
+
 ## 探索手順
 
 タスクからカテゴリを引き、カテゴリの README.md で目的のページを特定する。

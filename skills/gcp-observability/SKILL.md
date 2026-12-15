@@ -23,6 +23,45 @@ Google Cloud (GCP) のオブザーバビリティ系スキル（Google Cloud Obs
 | 「収録していない」と答える前に、対象外を確認するとき | [coverage.md](coverage.md) |
 | 取得日・gcloud の版・ライセンス・非推奨 / サポート終了の日付・既知の制約を確認するとき | [freshness.md](freshness.md) |
 
+## ディレクトリ構成
+
+カテゴリ単位の短い一覧。各 `references/<カテゴリ>/README.md` が索引。下位ディレクトリ・ページ名・gcloud グループ・REST API・IAM サービスの全一覧は [layout.md](layout.md) を読む。
+
+```text
+skills/gcp-observability/
+  SKILL.md
+  layout.md                       # ディレクトリ構成の全一覧（SKILL.md から分離）
+  coverage.md                     # 収録範囲・対象外（SKILL.md から分離）
+  freshness.md                    # 取得日・版・ライセンス・非推奨・既知の制約（SKILL.md から分離）
+  references/
+    gcloud/                       # 機械生成: gcloud 593.0.0、取得 2026-11-14
+    iam/                          # 機械生成: IAM roles-permissions reference、取得 2026-11-14
+    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14
+    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14
+    observability-overview/
+    logging-concepts/
+    logging-routing-sinks/
+    logging-buckets-views/
+    logging-query-explorer/
+    logging-metrics-alerts/
+    audit-logs/
+    observability-storage-analytics/
+    monitoring-concepts-metrics/
+    monitoring-alerting-policies/
+    monitoring-notifications-incidents/
+    monitoring-dashboards-charts/
+    monitoring-promql-mql/
+    monitoring-uptime-synthetic/
+    monitoring-slo/
+    managed-prometheus/
+    ops-agent-install-configure/
+    ops-agent-policies-troubleshooting/
+    opentelemetry-telemetry-api/
+    cloud-trace/
+    profiler-error-reporting/
+    service-health/
+```
+
 ## 探索手順
 
 タスクからカテゴリを引き、カテゴリの README.md で目的のページを特定する。

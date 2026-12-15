@@ -23,6 +23,46 @@ Google Cloud (GCP) のサーバーレス実行基盤・ジョブ基盤・開発�
 | 「収録していない」と答える前に、収録しなかった主なガイド群を確認するとき | [coverage.md](coverage.md) |
 | 取得日・gcloud の版・ライセンス・非推奨 / サポート終了の日付・既知の制約を確認するとき | [freshness.md](freshness.md) |
 
+## ディレクトリ構成
+
+カテゴリ単位の短い一覧。各 `references/<カテゴリ>/README.md` が索引。下位ディレクトリ・ページ名・gcloud グループ・REST API・IAM サービスの全一覧は [layout.md](layout.md) を読む。
+
+```text
+skills/gcp-run/
+  SKILL.md
+  layout.md                       # ディレクトリ構成の全一覧（SKILL.md から分離）
+  coverage.md                     # 収録範囲・対象外（SKILL.md から分離）
+  freshness.md                    # 取得日・版・ライセンス・非推奨・既知の制約（SKILL.md から分離）
+  references/
+    gcloud/                       # 機械生成: gcloud 593.0.0、取得 2026-11-14
+    iam/                          # 機械生成: IAM roles-permissions reference、取得 2026-11-14
+    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14
+    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14
+    cloud-run-overview/
+    cloud-run-deploy/
+    cloud-run-services/
+    cloud-run-configuration/
+    cloud-run-scaling/
+    cloud-run-security/
+    cloud-run-auth/
+    cloud-run-networking/
+    cloud-run-http-serving/
+    cloud-run-triggers/
+    cloud-run-jobs/
+    cloud-run-worker-pools/
+    cloud-run-functions/
+    cloud-run-functions-runtimes/
+    cloud-functions-1st-gen/
+    cloud-run-operations/
+    app-engine/
+    app-engine-migration/
+    scheduler/
+    tasks/
+    workstations/
+  samples/                        # 典型タスクのサンプル（README + 16 ページ）
+  scripts/                        # サービス別のコマンド集（README + 8 ページ）
+```
+
 ## 探索手順
 
 タスクからカテゴリを引き、カテゴリの README.md で目的のページを特定する。

@@ -1,12 +1,15 @@
 # gcp-run: ディレクトリ構成
 
-SKILL.md から分けた節。原文のまま置いている。下のツリーには、同じ階層の補助ファイル（layout.md・coverage.md・freshness.md）は載っていない。
+SKILL.md から分けた節。原文のまま置いている。同じ階層の補助ファイル（layout.md・coverage.md・freshness.md）は、ツリーの先頭に載せている。
 
 ## ディレクトリ構成
 
 ```text
 skills/gcp-run/
   SKILL.md
+  layout.md                       # ディレクトリ構成の全一覧（SKILL.md から分離）
+  coverage.md                     # 収録範囲・対象外（SKILL.md から分離）
+  freshness.md                    # 取得日・版・ライセンス・非推奨・既知の制約（SKILL.md から分離）
   references/
     gcloud/                       # 機械生成: gcloud 593.0.0、取得 2026-11-14
       README.md
