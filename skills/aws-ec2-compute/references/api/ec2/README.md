@@ -141,6 +141,106 @@
 | `CreateSecondaryNetwork` | Creates a secondary network. | [operations-3.md](operations-3.md#createsecondarynetwork) |
 | `CreateSecondaryNetworkAcl` | Creates a secondary network ACL in a secondary network. | [operations-3.md](operations-3.md#createsecondarynetworkacl) |
 | `CreateSecondaryNetworkAclAssociation` | Associates a secondary network ACL with a secondary subnet. | [operations-3.md](operations-3.md#createsecondarynetworkaclassociation) |
+| `CreateSecondaryNetworkAclEntries` | Creates one or more entries in a secondary network ACL. | [operations-4.md](operations-4.md#createsecondarynetworkaclentries) |
+| `CreateSecondarySubnet` | Creates a secondary subnet in a secondary network. | [operations-4.md](operations-4.md#createsecondarysubnet) |
+| `CreateSecurityGroup` | Creates a security group. | [operations-4.md](operations-4.md#createsecuritygroup) |
+| `CreateSnapshot` | Creates a snapshot of an EBS volume and stores it in Amazon S3. | [operations-4.md](operations-4.md#createsnapshot) |
+| `CreateSnapshots` | Creates crash-consistent snapshots of multiple EBS volumes attached to an Amazon EC2 instance. | [operations-4.md](operations-4.md#createsnapshots) |
+| `CreateSpotDatafeedSubscription` | Creates a data feed for Spot Instances, enabling you to view Spot Instance usage logs. | [operations-4.md](operations-4.md#createspotdatafeedsubscription) |
+| `CreateStoreImageTask` | Stores an AMI as a single object in an Amazon S3 bucket. | [operations-4.md](operations-4.md#createstoreimagetask) |
+| `CreateSubnet` | Creates a subnet in the specified VPC. | [operations-4.md](operations-4.md#createsubnet) |
+| `CreateSubnetCidrReservation` | Creates a subnet CIDR reservation. | [operations-4.md](operations-4.md#createsubnetcidrreservation) |
+| `CreateTags` | Adds or overwrites only the specified tags for the specified Amazon EC2 resource or resources. | [operations-4.md](operations-4.md#createtags) |
+| `CreateTrafficMirrorFilter` | Creates a Traffic Mirror filter. | [operations-4.md](operations-4.md#createtrafficmirrorfilter) |
+| `CreateTrafficMirrorFilterRule` | Creates a Traffic Mirror filter rule. | [operations-4.md](operations-4.md#createtrafficmirrorfilterrule) |
+| `CreateTrafficMirrorSession` | Creates a Traffic Mirror session. | [operations-4.md](operations-4.md#createtrafficmirrorsession) |
+| `CreateTrafficMirrorTarget` | Creates a target for your Traffic Mirror session. | [operations-4.md](operations-4.md#createtrafficmirrortarget) |
+| `CreateTransitGateway` | Creates a transit gateway. | [operations-4.md](operations-4.md#createtransitgateway) |
+| `CreateTransitGatewayConnect` | Creates a Connect attachment from a specified transit gateway attachment. | [operations-4.md](operations-4.md#createtransitgatewayconnect) |
+| `CreateTransitGatewayConnectPeer` | Creates a Connect peer for a specified transit gateway Connect attachment between a transit gateway and an appliance. | [operations-4.md](operations-4.md#createtransitgatewayconnectpeer) |
+| `CreateTransitGatewayMeteringPolicy` | Creates a metering policy for a transit gateway to track and measure network traffic. | [operations-4.md](operations-4.md#createtransitgatewaymeteringpolicy) |
+| `CreateTransitGatewayMeteringPolicyEntry` | Creates an entry in a transit gateway metering policy to define traffic measurement rules. | [operations-4.md](operations-4.md#createtransitgatewaymeteringpolicyentry) |
+| `CreateTransitGatewayMulticastDomain` | Creates a multicast domain using the specified transit gateway. | [operations-4.md](operations-4.md#createtransitgatewaymulticastdomain) |
+| `CreateTransitGatewayNetworkFunctionAttachment` | Creates a network function attachment that connects the specified transit gateway to a Gateway Load Balancer endpoint ... | [operations-4.md](operations-4.md#createtransitgatewaynetworkfunctionattachment) |
+| `CreateTransitGatewayPeeringAttachment` | Requests a transit gateway peering attachment between the specified transit gateway (requester) and a peer transit ... | [operations-4.md](operations-4.md#createtransitgatewaypeeringattachment) |
+| `CreateTransitGatewayPolicyTable` | Creates a transit gateway policy table. | [operations-4.md](operations-4.md#createtransitgatewaypolicytable) |
+| `CreateTransitGatewayPolicyTableEntry` | Creates an entry in a transit gateway policy table to route matching traffic to a specified route table. | [operations-4.md](operations-4.md#createtransitgatewaypolicytableentry) |
+| `CreateTransitGatewayPrefixListReference` | Creates a reference (route) to a prefix list in a specified transit gateway route table. | [operations-4.md](operations-4.md#createtransitgatewayprefixlistreference) |
+| `CreateTransitGatewayRoute` | Creates a static route for the specified transit gateway route table. | [operations-4.md](operations-4.md#createtransitgatewayroute) |
+| `CreateTransitGatewayRouteTable` | Creates a route table for the specified transit gateway. | [operations-4.md](operations-4.md#createtransitgatewayroutetable) |
+| `CreateTransitGatewayRouteTableAnnouncement` | Advertises a new transit gateway route table. | [operations-4.md](operations-4.md#createtransitgatewayroutetableannouncement) |
+| `CreateTransitGatewayVpcAttachment` | Attaches the specified VPC to the specified transit gateway. | [operations-4.md](operations-4.md#createtransitgatewayvpcattachment) |
+| `CreateVerifiedAccessEndpoint` | An Amazon Web Services Verified Access endpoint is where you define your application along with an optional ... | [operations-4.md](operations-4.md#createverifiedaccessendpoint) |
+| `CreateVerifiedAccessGroup` | An Amazon Web Services Verified Access group is a collection of Amazon Web Services Verified Access endpoints who's ... | [operations-4.md](operations-4.md#createverifiedaccessgroup) |
+| `CreateVerifiedAccessInstance` | An Amazon Web Services Verified Access instance is a regional entity that evaluates application requests and grants ... | [operations-4.md](operations-4.md#createverifiedaccessinstance) |
+| `CreateVerifiedAccessTrustProvider` | A trust provider is a third-party entity that creates, maintains, and manages identity information for users and ... | [operations-4.md](operations-4.md#createverifiedaccesstrustprovider) |
+| `CreateVirtualEdgeNetworkGateway` | Creates a virtual edge network gateway in a secondary network. | [operations-4.md](operations-4.md#createvirtualedgenetworkgateway) |
+| `CreateVirtualEdgeNetworkGatewayAllowedAdvertisement` | Creates an allowed advertisement for a virtual edge network gateway. | [operations-4.md](operations-4.md#createvirtualedgenetworkgatewayallowedadvertisement) |
+| `CreateVirtualEdgeNetworkGatewayRouteTable` | Creates a route table for a virtual edge network gateway. | [operations-4.md](operations-4.md#createvirtualedgenetworkgatewayroutetable) |
+| `CreateVirtualEdgeNetworkGatewayRouteTableAssociation` | Associates a virtual edge network gateway route table with a secondary subnet. | [operations-4.md](operations-4.md#createvirtualedgenetworkgatewayroutetableassociation) |
+| `CreateVirtualEdgeNetworkGatewayRoutes` | Creates one or more static routes in a virtual edge network gateway route table. | [operations-4.md](operations-4.md#createvirtualedgenetworkgatewayroutes) |
+| `CreateVirtualEdgeNetworkRouteServerPeer` | Creates a virtual edge network route server peer in a secondary subnet. | [operations-4.md](operations-4.md#createvirtualedgenetworkrouteserverpeer) |
+| `CreateVolume` | Creates an EBS volume that can be attached to an instance in the same Availability Zone. | [operations-4.md](operations-4.md#createvolume) |
+| `CreateVpc` | Creates a VPC with the specified CIDR blocks. | [operations-4.md](operations-4.md#createvpc) |
+| `CreateVpcBlockPublicAccessExclusion` | Create a VPC Block Public Access (BPA) exclusion. | [operations-5.md](operations-5.md#createvpcblockpublicaccessexclusion) |
+| `CreateVpcEncryptionControl` | Creates a VPC Encryption Control configuration for a specified VPC. | [operations-5.md](operations-5.md#createvpcencryptioncontrol) |
+| `CreateVpcEndpoint` | Creates a VPC endpoint. | [operations-5.md](operations-5.md#createvpcendpoint) |
+| `CreateVpcEndpointConnectionNotification` | Creates a connection notification for a specified VPC endpoint or VPC endpoint service. | [operations-5.md](operations-5.md#createvpcendpointconnectionnotification) |
+| `CreateVpcEndpointServiceConfiguration` | Creates a VPC endpoint service to which service consumers (Amazon Web Services accounts, users, and IAM roles) can ... | [operations-5.md](operations-5.md#createvpcendpointserviceconfiguration) |
+| `CreateVpcPeeringConnection` | Requests a VPC peering connection between two VPCs: a requester VPC that you own and an accepter VPC with which to ... | [operations-5.md](operations-5.md#createvpcpeeringconnection) |
+| `CreateVpnConcentrator` | Creates a VPN concentrator that aggregates multiple VPN connections to a transit gateway. | [operations-5.md](operations-5.md#createvpnconcentrator) |
+| `CreateVpnConnection` | Creates a VPN connection between an existing virtual private gateway or transit gateway and a customer gateway. | [operations-5.md](operations-5.md#createvpnconnection) |
+| `CreateVpnConnectionRoute` | Creates a static route associated with a VPN connection between an existing virtual private gateway and a VPN customer ... | [operations-5.md](operations-5.md#createvpnconnectionroute) |
+| `CreateVpnGateway` | Creates a virtual private gateway. | [operations-5.md](operations-5.md#createvpngateway) |
+| `DeleteApplicationStatusCheck` | Deletes an application status check. | [operations-5.md](operations-5.md#deleteapplicationstatuscheck) |
+| `DeleteCapacityManagerDataExport` | Deletes an existing Capacity Manager data export configuration. | [operations-5.md](operations-5.md#deletecapacitymanagerdataexport) |
+| `DeleteCarrierGateway` | Deletes a carrier gateway. | [operations-5.md](operations-5.md#deletecarriergateway) |
+| `DeleteClientVpnEndpoint` | Deletes the specified Client VPN endpoint. | [operations-5.md](operations-5.md#deleteclientvpnendpoint) |
+| `DeleteClientVpnEndpointAuthorizationPolicy` | Deletes the authorization policy for a Client VPN endpoint. | [operations-5.md](operations-5.md#deleteclientvpnendpointauthorizationpolicy) |
+| `DeleteClientVpnRoute` | Deletes a route from a Client VPN endpoint. | [operations-5.md](operations-5.md#deleteclientvpnroute) |
+| `DeleteCoipCidr` | Deletes a range of customer-owned IP addresses. | [operations-5.md](operations-5.md#deletecoipcidr) |
+| `DeleteCoipPool` | Deletes a pool of customer-owned IP (CoIP) addresses. | [operations-5.md](operations-5.md#deletecoippool) |
+| `DeleteCustomerGateway` | Deletes the specified customer gateway. | [operations-5.md](operations-5.md#deletecustomergateway) |
+| `DeleteDhcpOptions` | Deletes the specified set of DHCP options. | [operations-5.md](operations-5.md#deletedhcpoptions) |
+| `DeleteEgressOnlyInternetGateway` | Deletes an egress-only internet gateway. | [operations-5.md](operations-5.md#deleteegressonlyinternetgateway) |
+| `DeleteFleets` | Deletes the specified EC2 Fleet request. | [operations-5.md](operations-5.md#deletefleets) |
+| `DeleteFlowLogs` | Deletes one or more flow logs. | [operations-5.md](operations-5.md#deleteflowlogs) |
+| `DeleteFpgaImage` | Deletes the specified Amazon FPGA Image (AFI). | [operations-5.md](operations-5.md#deletefpgaimage) |
+| `DeleteImageUsageReport` | Deletes the specified image usage report. | [operations-5.md](operations-5.md#deleteimageusagereport) |
+| `DeleteInstanceConnectEndpoint` | Deletes the specified EC2 Instance Connect Endpoint. | [operations-5.md](operations-5.md#deleteinstanceconnectendpoint) |
+| `DeleteInstanceEventWindow` | Deletes the specified event window. | [operations-5.md](operations-5.md#deleteinstanceeventwindow) |
+| `DeleteInternetGateway` | Deletes the specified internet gateway. | [operations-5.md](operations-5.md#deleteinternetgateway) |
+| `DeleteIpam` | Delete an IPAM. | [operations-5.md](operations-5.md#deleteipam) |
+| `DeleteIpamExternalResourceVerificationToken` | Delete a verification token. | [operations-5.md](operations-5.md#deleteipamexternalresourceverificationtoken) |
+| `DeleteIpamInternetRegistryAssociation` | Deletes an IPAM internet registry association. | [operations-5.md](operations-5.md#deleteipaminternetregistryassociation) |
+| `DeleteIpamPolicy` | Deletes an IPAM policy. | [operations-5.md](operations-5.md#deleteipampolicy) |
+| `DeleteIpamPool` | Delete an IPAM pool. | [operations-5.md](operations-5.md#deleteipampool) |
+| `DeleteIpamPrefixListResolver` | Deletes an IPAM prefix list resolver. | [operations-5.md](operations-5.md#deleteipamprefixlistresolver) |
+| `DeleteIpamPrefixListResolverTarget` | Deletes an IPAM prefix list resolver target. | [operations-5.md](operations-5.md#deleteipamprefixlistresolvertarget) |
+| `DeleteIpamResourceDiscovery` | Deletes an IPAM resource discovery. | [operations-5.md](operations-5.md#deleteipamresourcediscovery) |
+| `DeleteIpamRoutingPolicyRegistration` | Deletes a routing policy registration for a specified CIDR prefix. | [operations-5.md](operations-5.md#deleteipamroutingpolicyregistration) |
+| `DeleteIpamScope` | Delete the scope for an IPAM. | [operations-5.md](operations-5.md#deleteipamscope) |
+| `DeleteKeyPair` | Deletes the specified key pair, by removing the public key from Amazon EC2. | [operations-5.md](operations-5.md#deletekeypair) |
+| `DeleteLaunchTemplate` | Deletes a launch template. | [operations-5.md](operations-5.md#deletelaunchtemplate) |
+| `DeleteLaunchTemplateVersions` | Deletes one or more versions of a launch template. | [operations-5.md](operations-5.md#deletelaunchtemplateversions) |
+| `DeleteLocalGatewayRoute` | Deletes the specified route from the specified local gateway route table. | [operations-5.md](operations-5.md#deletelocalgatewayroute) |
+| `DeleteLocalGatewayRouteTable` | Deletes a local gateway route table. | [operations-5.md](operations-5.md#deletelocalgatewayroutetable) |
+| `DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociation` | Deletes a local gateway route table virtual interface group association. | [operations-5.md](operations-5.md#deletelocalgatewayroutetablevirtualinterfacegroupassociation) |
+| `DeleteLocalGatewayRouteTableVpcAssociation` | Deletes the specified association between a VPC and local gateway route table. | [operations-5.md](operations-5.md#deletelocalgatewayroutetablevpcassociation) |
+| `DeleteLocalGatewayVirtualInterface` | Deletes the specified local gateway virtual interface. | [operations-5.md](operations-5.md#deletelocalgatewayvirtualinterface) |
+| `DeleteLocalGatewayVirtualInterfaceGroup` | Delete the specified local gateway interface group. | [operations-5.md](operations-5.md#deletelocalgatewayvirtualinterfacegroup) |
+| `DeleteManagedPrefixList` | Deletes the specified managed prefix list. | [operations-5.md](operations-5.md#deletemanagedprefixlist) |
+| `DeleteMetricCategory` | Deletes the specified metric category. | [operations-5.md](operations-5.md#deletemetriccategory) |
+| `DeleteNatGateway` | Deletes the specified NAT gateway. | [operations-5.md](operations-5.md#deletenatgateway) |
+| `DeleteNetworkAcl` | Deletes the specified network ACL. | [operations-5.md](operations-5.md#deletenetworkacl) |
+| `DeleteNetworkAclEntry` | Deletes the specified ingress or egress entry (rule) from the specified network ACL. | [operations-5.md](operations-5.md#deletenetworkaclentry) |
+| `DeleteNetworkInsightsAccessScope` | Deletes the specified Network Access Scope. | [operations-5.md](operations-5.md#deletenetworkinsightsaccessscope) |
+| `DeleteNetworkInsightsAccessScopeAnalysis` | Deletes the specified Network Access Scope analysis. | [operations-5.md](operations-5.md#deletenetworkinsightsaccessscopeanalysis) |
+| `DeleteNetworkInsightsAnalysis` | Deletes the specified network insights analysis. | [operations-5.md](operations-5.md#deletenetworkinsightsanalysis) |
+| `DeleteNetworkInsightsPath` | Deletes the specified path. | [operations-5.md](operations-5.md#deletenetworkinsightspath) |
+| `DeleteNetworkInterface` | Deletes the specified network interface. | [operations-5.md](operations-5.md#deletenetworkinterface) |
+| `DeleteNetworkInterfacePermission` | Deletes a permission for a network interface. | [operations-5.md](operations-5.md#deletenetworkinterfacepermission) |
+| `DeleteNetworkingFlexCostAllocationPolicies` | Deletes one or more flex cost allocation policies. | [operations-5.md](operations-5.md#deletenetworkingflexcostallocationpolicies) |
 | `DescribeIpamPolicies` | Describes one or more IPAM policies. | [operations-9.md](operations-9.md#describeipampolicies) |
 | `DescribeIpamPoolAllocations` | Describes IPAM pool allocations. | [operations-9.md](operations-9.md#describeipampoolallocations) |
 | `DescribeIpamPools` | Get information about your IPAM pools. | [operations-9.md](operations-9.md#describeipampools) |
