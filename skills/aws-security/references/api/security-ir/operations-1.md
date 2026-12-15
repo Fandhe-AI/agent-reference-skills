@@ -398,7 +398,7 @@ Example from the model (`smithy.api#examples` of `GetCase`, lines 1746-1795 of t
 
 ### `GetCaseAttachmentDownloadUrl`
 
-- Returns a Pre-Signed URL for uploading attachments into a case.
+- Returns a Pre-Signed URL for downloading attachments from a case.
 - HTTP: `GET /v1/cases/{caseId}/get-presigned-url/{attachmentId}` (success 201)
 - CLI: `aws security-ir get-case-attachment-download-url`
 - boto3: `get_case_attachment_download_url` (client `security-ir`)
@@ -1266,6 +1266,7 @@ Example from the model (`smithy.api#examples` of `UpdateResolverType`, lines 582
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - 1 official example(s) of the operations on this page are not shown: the secret-pattern gate matched a value that is neither one of the documented AWS example credentials on its allowlist nor a value containing the uppercase placeholder marker `EXAMPLE`.
 - Source: https://docs.aws.amazon.com/cli/latest/reference/security-ir/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Corrected from the official docs: the model documentation of `GetCaseAttachmentDownloadUrl` says "Returns a Pre-Signed URL for uploading attachments into a case."; the operation returns a URL for downloading an attachment, as its own request members ("identify the attachment ID for downloading an attachment") and response member `attachmentPresignedUrl` ("providing the Amazon S3 presigned URL to download an attachment") state, while uploading is `GetCaseAttachmentUploadUrl`. The Security Incident Response API Reference page (https://docs.aws.amazon.com/security-ir/latest/APIReference/API_GetCaseAttachmentDownloadUrl.html, retrieved 2026-12-15) repeats the model text. The operation summary (and the README index) shows the corrected text "Returns a Pre-Signed URL for downloading attachments from a case." instead of the model text.
 
 ## Related
 

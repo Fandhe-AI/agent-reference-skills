@@ -9,7 +9,7 @@
 | `CreateCaseComment` | Adds a comment to an existing case. | [operations-1.md](operations-1.md#createcasecomment) |
 | `CreateMembership` | Creates a new membership. | [operations-1.md](operations-1.md#createmembership) |
 | `GetCase` | Returns the attributes of a case. | [operations-1.md](operations-1.md#getcase) |
-| `GetCaseAttachmentDownloadUrl` | Returns a Pre-Signed URL for uploading attachments into a case. | [operations-1.md](operations-1.md#getcaseattachmentdownloadurl) |
+| `GetCaseAttachmentDownloadUrl` | Returns a Pre-Signed URL for downloading attachments from a case. | [operations-1.md](operations-1.md#getcaseattachmentdownloadurl) |
 | `GetCaseAttachmentUploadUrl` | Uploads an attachment to a case. | [operations-1.md](operations-1.md#getcaseattachmentuploadurl) |
 | `GetFindingMetrics` | Returns finding-lifecycle metrics for a membership over a date range. | [operations-1.md](operations-1.md#getfindingmetrics) |
 | `GetMembership` | Returns the attributes of a membership. | [operations-1.md](operations-1.md#getmembership) |
