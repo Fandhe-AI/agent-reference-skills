@@ -8,24 +8,17 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `route53:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `route53` from the Service Authorization Reference.
 
-Snippet taken from https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/access-control-managing-permissions.html (lines 331-350 of its Markdown twin https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/access-control-managing-permissions.md, retrieved 2026-12-01, verbatim: a policy example from the service's own documentation):
+Snippet taken from https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/access-control-managing-permissions.html (lines 467-477 of its Markdown twin https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/access-control-managing-permissions.md, retrieved 2026-12-15, verbatim: a policy example from the service's own documentation):
 
 ```json
 {
-    "Version":"2012-10-17",		 	 	 
-    "Statement":[
+    "Version": "2012-10-17",
+    "Statement": [
         {
-            "Effect":"Allow",
-            "Action":[
-                "route53:GetHostedZone", 
-                "route53:ListResourceRecordSets"
-            ],
-            "Resource":"*"
-        },
-        {
-            "Effect":"Allow",
-            "Action":["route53:ListHostedZones"],
-            "Resource":"*"
+            "Sid": "DenyRemovingRecordProtections",
+            "Effect": "Deny",
+            "Action": "route53:DeleteResourceRecordSetProtections",
+            "Resource": "arn:aws:route53:::hostedzone/Z1D633PJN98FT9"
         }
     ]
 }
@@ -243,7 +236,7 @@ Snippet taken from https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/acc
 ## Notes
 
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_route53.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- Source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/access-control-managing-permissions.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/access-control-managing-permissions.md, lines 331-350). The policy example in Signature / Usage is copied from this page of the Amazon Route 53 Developer Guide (code in the AWS documentation: MIT-0).
+- Source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/access-control-managing-permissions.html (retrieved 2026-12-15 as the Markdown twin https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/access-control-managing-permissions.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related

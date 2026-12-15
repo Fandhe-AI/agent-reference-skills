@@ -131,7 +131,7 @@ skills/aws-networking/
 
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`arc-region-switch` 2022-07-26・`arc-zonal-shift` 2022-10-30・`cloudfront-keyvaluestore` 2022-07-26・`cloudfront` 2020-05-31・`direct-connect` 2012-10-25・`global-accelerator` 2018-08-08・`interconnect` 2022-07-26・`internetmonitor` 2021-06-03・`network-firewall` 2020-11-12・`networkflowmonitor` 2023-04-19・`networkmanager` 2019-07-05・`networkmonitor` 2023-08-01・`route-53-domains` 2014-05-15・`route-53` 2013-04-01・`route53-recovery-cluster` 2019-12-02・`route53-recovery-control-config` 2020-11-02・`route53-recovery-readiness` 2019-12-02・`route53globalresolver` 2022-09-27・`route53profiles` 2018-05-10・`route53resolver` 2018-04-01・`servicediscovery` 2017-03-14・`vpc-lattice` 2022-11-30）
 - IAM アクション・リソース型・condition key（`references/iam-actions/`）と operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
-- IAM ポリシー例（`cloudfront.md`・`directconnect.md`・`interconnect.md`・`network-firewall.md`・`networkmanager.md`・`route53.md`・`servicediscovery.md`・`verified-access.md`）: 各ページの Notes の `Source:` 行にある AWS ガイドのページ、取得 2026-12-01（MIT-0）。cloudfront は Amazon CloudFront Developer Guide `https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/security_iam_id-based-policy-examples.html`
+- IAM ポリシー例（`cloudfront.md`・`directconnect.md`・`interconnect.md`・`network-firewall.md`・`networkmanager.md`・`route53.md`・`servicediscovery.md`・`verified-access.md`）: 各ページの Notes の `Source:` 行にある AWS ガイドのページ、取得 2026-12-01（`route53.md` の Amazon Route 53 Developer Guide のみ 2026-12-15）（MIT-0）。cloudfront は Amazon CloudFront Developer Guide `https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/security_iam_id-based-policy-examples.html`
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<model>/<version>/service-2.json` から `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）に載るコマンドのみ
 
@@ -142,6 +142,6 @@ skills/aws-networking/
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
-改変内容: 抜粋、トピック単位のページへの再構成、`Snippet taken from` による転記、Markdown 表への変換（Smithy JSON AST の変換、`smithy.api#documentation` の HTML の Markdown 化を含む）。
+改変内容: 抜粋、トピック単位のページへの再構成、`Snippet taken from` による転記（`network-firewall.md`・`networkmanager.md` は Markdown twin が置き換え用の値を囲む `{{` `}}` を除去。各ページの Adapted 行）、Markdown 表への変換（Smithy JSON AST の変換、`smithy.api#documentation` の HTML の Markdown 化を含む）。
 
 本スキルは Amazon Web Services, Inc. またはその関連会社による承認・推奨を受けていない（AWS does not endorse this skill）。
