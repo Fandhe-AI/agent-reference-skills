@@ -58,7 +58,7 @@ scope 内の各ページを WebFetch し、名称・概要・シグネチャ・�
 
 ### Step 3: markdown の作成
 
-**書く前に `.claude/rules/reference-template.md` を Read し**、個別ページと README 索引の書式に従う（空セクションは作らない。コード例は最も基本的なユースケース 1 つで、長くなる場合は省略する。概要は 1〜2 行）。ページと README.md は**そのページが属するカテゴリのディレクトリ**に書く。複数カテゴリでも同一フォルダーに混在させず `{output_dir}<category>/` に分ける。
+**書く前に `.claude/rules/reference-template.md` を Read し**、個別ページと README 索引の書式に従う（空セクションは作らない。コード例は最も基本的なユースケース 1 つで、長い例は要点だけの最小の例に縮める。コード例そのものを省けるのは `reference-template.md` と `AGENTS.md` が認める対象だけ（`gcp-architecture` と `azure-*` の Learn 転記ページは公式ページにコードがある場合だけ載せる。`aws-*` の `iam-actions` は公式にポリシー例が無い場合、`azure-*` の `references/rbac/` と `azure-services-index` は公式例が無い場合に省ける）。それ以外は必ず載せ、借用・捏造はしない。概要は 1〜2 行）。ページと README.md は**そのページが属するカテゴリのディレクトリ**に書く。複数カテゴリでも同一フォルダーに混在させず `{output_dir}<category>/` に分ける。
 
 ### Step 4: 漏れ確認
 
