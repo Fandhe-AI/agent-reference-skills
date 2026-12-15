@@ -1,5 +1,8 @@
 ---
 name: skill-update-pitfalls
+paths:
+  - "skills/**"
+  - ".claude/skills/update-skill/**"
 description: スキル更新（/update-skill apply）で AI レビュー（Codex）に繰り返し指摘された型と、取得・委譲・PR 運用の落とし穴。Adapted 表記・出典の置き場所・H2 構成・verbatim の例外・サブエージェントの Bash 制約・レビュースレッド解決を規定する。
 applies_to:
   - reference-updater
@@ -45,7 +48,7 @@ AI レビューが 1 PR あたり 2〜4 ラウンド指摘した型の集約。�
 - **SKILL.md の導線**: 存在しないページを mapping に載せない。新版の語を description に足すとき旧版のキーワードを
   消さない（上限 400 字の範囲で両方残す）。pin を更新したら skill 全体（references / samples / scripts / SKILL.md）で
   旧版文字列を grep し、残すなら SKILL.md と PR 本文に「未追従」と書く。
-- README の前置き文は、`anthropic-*` / `openai-*` のように CLAUDE.md が README レベル距離線を定めたファミリーでは意図的。
+- README の前置き文は、`anthropic-*` / `openai-*` のように `docs/skill-conventions/` が README レベル距離線を定めたファミリーでは意図的。
   構造検証の指摘でも消さない（それ以外のスキルでは H1 + 索引表のみ）。
 - **新規ページには fenced code block を最低 1 つ**: 公式にコードが無ければ、担当範囲内の関連ページから verbatim で借りて `Snippet taken from <URL>` と出典を明記する（無関係な借用は不可、その場合はページを統合する）。原文に無いコードの捏造は禁止で、Adapted は公式例の安全性・正しさの修正にのみ使う。例外は `gcp-architecture` のみ（2026-11-30 のユーザー判断。Architecture Center の設計ガイドはほぼ散文で、借りられる関連コードも無いため、公式ページ自身にコードがある場合だけ載せる。SKILL.md に明記）。`aws-*` の機械生成ページは、公式例の無い operation の要求行の生成と、ポリシー例の無い `iam-actions` ページの fence 省略だけが例外（2026-12-01 のユーザー判断。範囲は `AGENTS.md`）。`azure-*` は、Learn から転記するガイドページ（公式ページにコードがある場合だけ載せる）と、機械生成の REST ページの要求行・`rbac` / `azure-services-index` ページの fence 省略が例外（2026-12-02 のユーザー判断。範囲は `AGENTS.md`）。`gcp-*` は、`references/rest-schemas/**` の `### Shape of` / `### Example ... value` 節の生成 JSON、`references/rest/**` の `### Example request`（要求行のみ）、`references/iam/**` の生成例（`roles describe` と付与コマンドの 2 形）、公式 help に EXAMPLES が無い gcloud コマンドの SYNOPSIS から組んだ最小例（`references/gcloud/**`、`gcp-cli` は `references/commands/**`）が例外で、各生成例は `Generated ... (not in the official docs)` / `Adapted (not in the official docs)` 行をフェンス外・直前に置き、公式例があれば生成例は足さない（2026-12-11 のユーザー判断。範囲は `AGENTS.md`）。
 - **Adapted の書き方**: マーカーはフェンス外・直前の 1 行で、安全性・正しさに必要な修正（allowlist 検査の追加、download → inspect → run への分割など複数行になるものも含む）は例に反映する。経緯や理由が長いときは Notes に書く。Adapted が増えるほど Codex が毎ラウンド新しい指摘を出すので、直す箇所は最初に洗い出す。Notes の通常の追記は各スキル本文の言語に合わせ（日本語本文のスキルでは日本語）、`Adapted` / `Source:` 行など固定表記だけを英語にする。
@@ -77,7 +80,7 @@ AI レビューが 1 PR あたり 2〜4 ラウンド指摘した型の集約。�
   `resolveReviewThread` で解決してからマージする。誤検出は根拠を PR コメントに書いてから解決する。
 - push のたびに CI（ai-review ほか）が再実行され、新しい指摘が出る。`gh pr checks` の `pending` が無くなり、
   かつ一覧が出揃ってから判定する（開始前は空表示になる）。
-- 1 PR は差分 ~4〜5k 行以内。CLAUDE.md の当該スキル節（pin の行）は他 PR と衝突するため、全スキルの更新後に 1 本の PR でまとめて直す。
+- 1 PR は差分 ~4〜5k 行以内。`docs/skill-conventions/` の当該スキルの節（pin の行）は他 PR と衝突するため、全スキルの更新後に 1 本の PR でまとめて直す。
 - **有効な指摘は直さずに解決しない**: スレッド解決前に push 済みコミットへ修正が入ったことを `git diff` / API で確認する。未解決スレッドは日付で絞らず全件列挙し、指摘のファイルパスを見てから公式ページを取りに行く。
 - **5 ラウンドで収束しなければ止めて報告**する。具体的な修正案がある場合のみ 1 ラウンド追加を検討する。
 - **commitlint**: merge commit を含む全コミットが Conventional Commits、body は 1 行 100 字以内。`git add -N` は 0 バイト commit の原因になる。macOS の `sed -i` は suffix が必須なので Python で置換する。`gh pr create` の本文は `--body-file` で渡す。
