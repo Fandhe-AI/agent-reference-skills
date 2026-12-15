@@ -69,33 +69,11 @@ tools:
 
 ### Step 5: 影響範囲の報告
 
-追加・変更・削除が発生した references カテゴリ名を明示列挙する（後続の readme-indexer 再生成対象を一意に決めるため）。あわせて次を報告する。
-
-- `samples/` の更新要否（新規 API で典型パターンが変わった場合）。`scope` 指定時はスキップし、全体実行でのみ報告する
-- `scripts/` の更新要否（CLI コマンドの変更があった場合）。`scope` 指定時はスキップし、全体実行でのみ報告する
-- SKILL.md マッピング表の更新要否（カテゴリの追加・削除があった場合）
-- 差し戻し推奨 Agent（readme-indexer / skill-author / reference-linter）
+追加・変更・削除が発生した references カテゴリ名を明示列挙する（後続の readme-indexer 再生成対象を一意に決めるため）。`scope` 指定時は `samples/` `scripts/` の更新要否をスキップし、全体実行でのみ報告する。ほかの項目（更新要否・差し戻し推奨 Agent）は `report-format.md` の「Step 5 の報告項目」に従う。
 
 ## 出力形式
 
-```markdown
-## 更新レポート
-
-- library: {library} / mode: {check|apply} / 調査した公式 URL: {URL}
-
-| 項目 | 種別 | 対象ファイル | 対応 |
-| --- | --- | --- | --- |
-| {API/ページ名} | 新規/変更/削除 | {パス} | {適用済み|提案のみ|要確認} |
-
-### 変更カテゴリ一覧
-
-- {category}: {新規あり|変更あり|削除あり}（readme-indexer 対象）
-- samples / scripts: {更新要否}
-
-### 推奨アクション・注記
-
-- {差し戻し先（readme-indexer / skill-author / sample-curator / script-collector）・制限}
-```
+報告（Step 4・5）の前に `docs/agents/reference-updater/report-format.md` を Read し、`## 更新レポート` の書式（「変更カテゴリ一覧」「推奨アクション・注記」を含む）に従う。
 
 ## 完了条件
 

@@ -14,7 +14,7 @@
 | 補助ファイル（`layout.md`・`task-map.md`・`coverage.md`・`freshness.md`） | 1 ファイル 30 KB 以内 | 最大 17,135 B（`aws-iam/task-map.md`） |
 | CLAUDE.md | 20 KB 以下 | 導入前 20,394 B → 導入後 19,804 B |
 | `paths:` 無しの rules | 1 本 5 KB 以下・合計 30 KB 以下 | 点検前は 7 本・27,018 B で、5 KB 超は `security.md`（9,699 B）だけ。点検後は本規約を含む 8 本・25,403 B で、最大は `security.md` の 4,971 B |
-| `.claude/agents/**/*.md`（11 本） | 1 本 5 KB 以下 | 点検前は 6 本が 5 KB 超（最大 8,374 B）。点検後は 5 KB 超が 2 本（`reference-updater.md` 5,634 B・`reference-researcher.md` 5,539 B）。意味の保存を優先して 5 KB を超えた（判定基準・完了条件・省略の指示などは元のまま） |
+| `.claude/agents/**/*.md`（11 本） | 1 本 5 KB 以下 | 点検前は 6 本が 5 KB 超（最大 8,374 B）。点検後は 11 本とも 5 KB 以下（最大 `reference-updater.md` の 4,996 B・次が `reference-researcher.md` の 4,949 B）。この 2 本は報告書式・コード例を省ける対象の一覧・エラーハンドリングを `docs/agents/` へ原文のまま移し、本文に Read する時機を書いた（禁止・責務・判定基準・完了条件は本文に残した） |
 | references の 1 ページ | 目安 30 KB | 下の「references の現状」 |
 
 MEMORY.md はこのリポジトリに無いため対象外。`security.md` の詳細は `docs/rules/security/`（`owasp-table`・`secret-detection`・`command-injection-examples`・`ssrf-denylist`）へ原文のまま移した。
