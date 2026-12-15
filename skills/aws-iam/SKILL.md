@@ -71,7 +71,21 @@ skills/aws-iam/
 
 ## タスク → カテゴリ マッピング
 
-タスク文ごとにカテゴリと README を引く詳細表は [task-map.md](task-map.md) にある。探索手順の「下記マッピング表」はこの表を指す。STS・Access Analyzer・IAM などの operation をどのモデルで探すか、トピックがどのガイドのカテゴリにあるかを決められないときに読む。API モデルの README は `references/api/<model>/README.md`、IAM アクションの索引は `references/iam-actions/README.md`、ガイドの各カテゴリは上のディレクトリ構成にある `references/<カテゴリ>/README.md`。
+下表は主要タスクの抜粋。全タスクの完全版（タスク文ごとにカテゴリと README を引く詳細表）は [task-map.md](task-map.md) にある。探索手順の「下記マッピング表」は、まず下表を引き、下表に無いタスクは task-map.md を読む（STS・Access Analyzer・IAM などの operation をどのモデルで探すか、トピックがどのガイドのカテゴリにあるかを決められないとき）。API モデルの README は `references/api/<model>/README.md`、IAM アクションの索引は `references/iam-actions/README.md`、ガイドの各カテゴリは上のディレクトリ構成にある `references/<カテゴリ>/README.md`。
+
+| タスク | カテゴリ | 参照 README |
+|--------|---------|------------|
+| IAM の概要・Identities・Access management・account access manager・Access Analyzer の概要・Query API・トラブルシューティング | overview | [references/overview/README.md](references/overview/README.md) |
+| IAM の入門・identities・ABAC・account ID / alias・緊急用 / workload 用 IAM ユーザー・最小権限・ベストプラクティス・チュートリアル | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
+| root user の一元化・privileged task・root の MFA / パスワード / アクセスキー、IAM ユーザー・MFA・認証情報レポート・IAM グループ・ロール概要・ロール作成（trust policy）・PassRole・ロール切り替え・ロール削除・EC2 ロール / インスタンスプロファイル・ID プロバイダー（OIDC / SAML 2.0）・フェデレーション・thumbprint・SAML assertion・TIP（context key・CloudTrail・対応サービス）・outbound federation（cross-partition 含む）・一時的認証情報（AssumeRole / GetSessionToken / GetFederationToken・リージョンエンドポイント）・IAM タグ・セッションタグ・confused deputy・サインイン・パスワードポリシー・アクセスキー管理 | identities | [references/identities/README.md](references/identities/README.md) |
+| ポリシーの種類・managed / inline ポリシー・data perimeters・permissions boundaries・ポリシーとタグによるアクセス制御・cross-account resource access・forward access sessions (FAS)・identity-based ポリシー例（AWS 全般・Data Exchange・Data Pipeline・DynamoDB・EC2・IAM・Lambda・RDS・S3・agent / workload identity）・ポリシー管理（作成（console / CLI / API）・validation・policy simulator・attach / detach・versioning・編集・削除（console / CLI / API）・last accessed information（IAM・AWS Organizations・例・対象サービスとアクション）・ポリシー概要（policy / service / action summary・アクセスレベル・例）・IAM リソースの管理に必要な権限・IAM 管理用ポリシー例（admin access を含む）・IAM temporary delegation（概要・依頼の開始・確認・取り消し・通知・CloudTrail・Partner 向け integration・permissions・policy evaluation・policy templates）） | access-management | [references/access-management/README.md](references/access-management/README.md) |
+| access denied エラーの原因調査・authorization ID / Access Troubleshooter・root user / ポリシー / FIDO キー / ロール / EC2 / S3 / SAML のトラブルシューティング・CloudFormation・CloudShell・SDK | troubleshoot-iam | [references/troubleshoot-iam/README.md](references/troubleshoot-iam/README.md) |
+| STS の API 一覧から operation（AssumeRole・GetCallerIdentity 等）を探したい | api | [references/api/README.md](references/api/README.md) |
+| STS の AssumeRole / GetSessionToken / AssumeRoleWithWebIdentity / AssumeRoleWithSAML の入力・出力・エラー・boto3 / CLI 名・データ型 | api (sts) | [references/api/sts/README.md](references/api/sts/README.md) |
+| Access Analyzer の operation（CreateAnalyzer・ValidatePolicy・CheckNoPublicAccess 等） | api (accessanalyzer) | [references/api/accessanalyzer/README.md](references/api/accessanalyzer/README.md) |
+| IAM の CreateRole・AttachRolePolicy・CreatePolicy・GetRole・ListRoles・PutRolePolicy・UpdateAssumeRolePolicy・SimulatePrincipalPolicy・TagRole・UpdateUser 等 | api (iam) | [references/api/iam/README.md](references/api/iam/README.md) |
+| IAM Identity Center 管理 API の CreatePermissionSet・CreateAccountAssignment・ProvisionPermissionSet・PutInlinePolicyToPermissionSet 等 | api (sso-admin) | [references/api/sso-admin/README.md](references/api/sso-admin/README.md) |
+| `sts:` / `iam:` / `access-analyzer:` / `identitystore:` / `sso:` / `rolesanywhere:` / `signin:` 等のアクションのアクセスレベル・リソース型・ARN・condition key | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
 
 ## 他スキルとの使い分け
 

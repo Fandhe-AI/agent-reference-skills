@@ -19,7 +19,43 @@ Google Cloud (GCP) の CI/CD・成果物管理・ソース管理・アプリケ�
 
 ## ディレクトリ構成
 
-各ディレクトリの内容・機械生成ページのファイル名の規則・収録範囲を調べるときは [layout.md](layout.md)（ツリー全体）を読む。`references/` 直下のカテゴリ（各 `references/<カテゴリ>/README.md` が索引）: `app-hub`・`app-lifecycle-manager`・`app-optimize-device-platform`・`application-design-center`・`artifact-registry-access-cleanup`・`artifact-registry-docker-gcr-transition`・`artifact-registry-npm-python-generic`・`artifact-registry-remote-virtual`・`artifact-registry-repositories`・`cloud-build-config-schema`・`cloud-build-config-steps`・`cloud-build-languages-deploy`・`cloud-build-repositories`・`cloud-build-security-private-pools`・`cloud-build-triggers`・`cloud-deploy-automation-verification`・`cloud-deploy-concepts-pipelines`・`cloud-deploy-skaffold-targets`・`cloud-deploy-strategies-rollouts`・`developer-connect`・`gcloud`・`iam`・`rest`・`rest-schemas`・`secure-source-manager`・`workload-manager`。探索手順の「上記 9 API」「上記 9 つ」は `references/rest/` と `references/rest-schemas/` の API を指す: `apphub`・`artifactregistry`・`cloudbuild`・`clouddeploy`・`developerconnect`・`devicerun`・`saasservicemgmt`・`securesourcemanager`・`workloadmanager`。
+各ディレクトリの内容・機械生成ページのファイル名の規則・収録範囲を調べるときは [layout.md](layout.md)（ツリー全体）を読む。カテゴリ単位の短いツリー（各 `references/<カテゴリ>/README.md` が索引）を次に示す。
+
+```text
+skills/gcp-devops/
+  SKILL.md
+  task-map.md                     # タスク → カテゴリ マッピングの詳細表（SKILL.md から分離）
+  layout.md                       # このディレクトリツリー（SKILL.md から分離）
+  references/
+    gcloud/                       # 機械生成: gcloud 593.0.0、取得 2026-11-14（device-run は 2026-11-30）
+    iam/                          # 機械生成: IAM roles-permissions reference、取得 2026-11-14
+    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14
+    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14
+    artifact-registry-repositories/
+    artifact-registry-remote-virtual/
+    artifact-registry-docker-gcr-transition/
+    artifact-registry-npm-python-generic/
+    artifact-registry-access-cleanup/
+    cloud-build-config-schema/
+    cloud-build-config-steps/
+    cloud-build-triggers/
+    cloud-build-repositories/
+    cloud-build-security-private-pools/
+    cloud-build-languages-deploy/
+    cloud-deploy-concepts-pipelines/
+    cloud-deploy-skaffold-targets/
+    cloud-deploy-strategies-rollouts/
+    cloud-deploy-automation-verification/
+    secure-source-manager/
+    developer-connect/
+    app-hub/
+    application-design-center/
+    app-lifecycle-manager/
+    app-optimize-device-platform/
+    workload-manager/
+```
+
+探索手順の「上記 9 API」「上記 9 つ」は `references/rest/` と `references/rest-schemas/` の API を指す: `apphub`・`artifactregistry`・`cloudbuild`・`clouddeploy`・`developerconnect`・`devicerun`・`saasservicemgmt`・`securesourcemanager`・`workloadmanager`。
 
 ## 探索手順
 
@@ -36,7 +72,20 @@ Google Cloud (GCP) の CI/CD・成果物管理・ソース管理・アプリケ�
 
 ## タスク → カテゴリ マッピング
 
-タスク文ごとにカテゴリと README を引く詳細表は [task-map.md](task-map.md) にある。探索手順の「下記マッピング表」はこの表を指す。上のカテゴリ名からタスクの行き先を決められないとき（ガイドのどのカテゴリに書かれているか探すとき）に読む。
+下表は主要タスクの抜粋。全タスクの完全版（タスク文ごとにカテゴリと README を引く詳細表）は [task-map.md](task-map.md) にある。探索手順の「下記マッピング表」は、まず下表を引き、下表に無いタスクは task-map.md を読む（ガイドのどのカテゴリに書かれているか探すとき。gcloud の各グループ・IAM・REST・Artifact Registry の各形式・Cloud Deploy の automation 等の行を含む）。
+
+| タスク | カテゴリ | 参照 README |
+| --- | --- | --- |
+| `gcloud builds`（submit・triggers・connections・repositories・worker-pools 等）のフラグを調べたい | gcloud/builds | [references/gcloud/builds/README.md](references/gcloud/builds/README.md) |
+| Artifact Registry の概要・リポジトリのモード（standard / remote / virtual）・対応形式・リポジトリの作成・ロケーション | artifact-registry-repositories | [references/artifact-registry-repositories/README.md](references/artifact-registry-repositories/README.md) |
+| Docker イメージの push / pull・認証（credential helper）・イメージ名・管理（タグ・削除）・コピー・Docker Hub キャッシュの pull・Container Registry からの移行・`gcr.io` リポジトリ | artifact-registry-docker-gcr-transition | [references/artifact-registry-docker-gcr-transition/README.md](references/artifact-registry-docker-gcr-transition/README.md) |
+| Cloud Build の概要・`cloudbuild.yaml` のスキーマ（steps・substitutions・availableSecrets・artifacts・images・options・timeout）・Cloud Builders | cloud-build-config-schema | [references/cloud-build-config-schema/README.md](references/cloud-build-config-schema/README.md) |
+| 基本構成の作成・substitutions・Secret Manager のシークレットの使用・ステップ間のデータ受け渡し・`waitFor`・Artifact Registry への成果物の保存・CLI / API からのビルド送信 | cloud-build-config-steps | [references/cloud-build-config-steps/README.md](references/cloud-build-config-steps/README.md) |
+| トリガーの作成と管理・Pub/Sub イベント・webhook イベント・手動ビルド・承認によるゲート・スケジュール実行 | cloud-build-triggers | [references/cloud-build-triggers/README.md](references/cloud-build-triggers/README.md) |
+| Cloud Build のサービス アカウント（既定・ユーザー指定）・ビルドの来歴（SLSA provenance）・CMEK・private pool（作成・実行・構成ファイル・プライベート ネットワーク・VPC Service Controls） | cloud-build-security-private-pools | [references/cloud-build-security-private-pools/README.md](references/cloud-build-security-private-pools/README.md) |
+| Cloud Deploy の概要・用語（delivery pipeline・target・release・rollout・phase・job）・アーキテクチャ・`clouddeploy.yaml` のスキーマ・pipeline と target の作成・release の昇格 | cloud-deploy-concepts-pipelines | [references/cloud-deploy-concepts-pipelines/README.md](references/cloud-deploy-concepts-pipelines/README.md) |
+| デプロイ戦略（standard / canary）・canary の構成（Cloud Run・GKE のサービス ネットワーキング・Gateway API）・rollout の管理・ロールバック・デプロイ パラメータ | cloud-deploy-strategies-rollouts | [references/cloud-deploy-strategies-rollouts/README.md](references/cloud-deploy-strategies-rollouts/README.md) |
+| Secure Source Manager のインスタンス・リポジトリ・Git・IAM・ブランチ保護・トリガー ファイル、Cloud Source Repositories の廃止告知と Secure Source Manager への移行 | secure-source-manager | [references/secure-source-manager/README.md](references/secure-source-manager/README.md) |
 
 ## 他スキルとの使い分け
 

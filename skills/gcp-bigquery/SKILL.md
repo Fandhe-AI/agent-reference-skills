@@ -27,7 +27,51 @@ Google Cloud (GCP) のデータウェアハウス BigQuery のスキル。デー
 
 ## ディレクトリ構成
 
-各ディレクトリの内容・機械生成ページのファイル名の規則・収録範囲を調べるときは [layout.md](layout.md)（ツリー全体）を読む。`references/` 直下のカテゴリ（各 `references/<カテゴリ>/README.md` が索引）: `access-control-iam`・`batch-loading`・`bigquery-ml`・`bigqueryml-sql`・`bq-cli`・`data-transfer-scheduled-queries`・`dataform`・`dataform-cli`・`encryption-vpc-sc-audit-monitoring`・`export-continuous-queries`・`external-tables-federated-queries`・`gcloud`・`gemini-data-agents-notebooks`・`generative-ai-vector-search`・`googlesql-functions`・`googlesql-syntax`・`graph-gql`・`iam`・`information-schema`・`lakehouse-iceberg-omni`・`legacy-sql`・`migration-sql-translation`・`overview-datasets`・`partitioning-clustering`・`queries-results`・`query-performance-search-indexes`・`rest`・`rest-schemas`・`row-column-security-masking`・`scripting-sessions-transactions-routines`・`sharing-analytics-hub`・`storage-write-read-api-cdc`・`tables-schemas-views`・`workload-cost-management`。探索手順の「上記 9 API」「上記 9 つ」は `references/rest/` と `references/rest-schemas/` の API を指す: `analyticshub`・`biglake`・`bigquery`・`bigqueryconnection`・`bigquerydatapolicy`・`bigquerydatatransfer`・`bigqueryreservation`・`datacatalog`・`dataform`。
+各ディレクトリの内容・機械生成ページのファイル名の規則・収録範囲を調べるときは [layout.md](layout.md)（ツリー全体）を読む。カテゴリ単位の短いツリー（各 `references/<カテゴリ>/README.md` が索引）を次に示す。
+
+```text
+skills/gcp-bigquery/
+  SKILL.md
+  task-map.md                     # タスク → カテゴリ マッピングの詳細表（SKILL.md から分離）
+  layout.md                       # このディレクトリツリー（SKILL.md から分離）
+  references/
+    gcloud/                       # 機械生成: gcloud 593.0.0 の help（3 グループ）
+    rest/                         # 機械生成: Discovery 由来のメソッド表（9 API）
+    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ（rest/ と同じ 9 API）
+    iam/                          # 機械生成: IAM roles-permissions reference（16 ファイル）
+    googlesql-syntax/             # 機械変換: GoogleSQL 構文・データ型・演算子・DDL / DML / DCL・手続き型言語・システム変数ほか
+    googlesql-functions/          # 機械変換: GoogleSQL 関数（集計・文字列・日付時刻・JSON・地理・ウィンドウ等）
+    bigqueryml-sql/               # 機械変換: BigQuery ML の SQL 構文（CREATE MODEL・ML.* / AI.* 関数）
+    graph-gql/                    # 機械変換: GQL（BigQuery Graph）
+    information-schema/           # 機械変換: INFORMATION_SCHEMA の各ビュー
+    legacy-sql/                   # 機械変換: legacy SQL
+    bq-cli/                       # 機械変換: bq コマンドラインツールのリファレンス（3 分割）
+    dataform-cli/                 # 機械変換: Dataform CLI・Dataform core リファレンス
+    overview-datasets/
+    tables-schemas-views/
+    partitioning-clustering/
+    queries-results/
+    scripting-sessions-transactions-routines/
+    batch-loading/
+    storage-write-read-api-cdc/
+    data-transfer-scheduled-queries/
+    export-continuous-queries/
+    external-tables-federated-queries/
+    lakehouse-iceberg-omni/
+    query-performance-search-indexes/
+    sharing-analytics-hub/
+    access-control-iam/
+    row-column-security-masking/
+    encryption-vpc-sc-audit-monitoring/
+    workload-cost-management/
+    migration-sql-translation/
+    bigquery-ml/
+    generative-ai-vector-search/
+    gemini-data-agents-notebooks/
+    dataform/
+```
+
+探索手順の「上記 9 API」「上記 9 つ」は `references/rest/` と `references/rest-schemas/` の API を指す: `analyticshub`・`biglake`・`bigquery`・`bigqueryconnection`・`bigquerydatapolicy`・`bigquerydatatransfer`・`bigqueryreservation`・`datacatalog`・`dataform`。
 
 ## 探索手順
 
@@ -47,7 +91,20 @@ Google Cloud (GCP) のデータウェアハウス BigQuery のスキル。デー
 
 ## タスク → カテゴリ マッピング
 
-タスク文ごとにカテゴリと README を引く詳細表は [task-map.md](task-map.md) にある。探索手順の「下記マッピング表」はこの表を指す。上のカテゴリ名からタスクの行き先を決められないとき（ガイドのどのカテゴリに書かれているか探すとき）に読む。
+下表は主要タスクの抜粋。全タスクの完全版（タスク文ごとにカテゴリと README を引く詳細表）は [task-map.md](task-map.md) にある。探索手順の「下記マッピング表」は、まず下表を引き、下表に無いタスクは task-map.md を読む（ガイドのどのカテゴリに書かれているか探すとき。SQL・CLI の各リファレンス・Gemini・Dataform・gcloud・REST・IAM の行を含む）。
+
+| タスク | カテゴリ | 参照 README |
+| --- | --- | --- |
+| BigQuery の概要・ストレージとコンピュートの分離・リソース階層・データセットの作成（ロケーション・有効期限・照合順序） | overview-datasets | [references/overview-datasets/README.md](references/overview-datasets/README.md) |
+| テーブルの種類・スキーマの指定（型・モード・既定値）・STRUCT / ARRAY（ネスト / 繰り返し）・論理ビュー・マテリアライズドビュー | tables-schemas-views | [references/tables-schemas-views/README.md](references/tables-schemas-views/README.md) |
+| インタラクティブ / バッチのクエリ・dry run・クエリの実行（コンソール / `bq` / API）・キャッシュ結果 | queries-results | [references/queries-results/README.md](references/queries-results/README.md) |
+| 複数ステートメントのクエリ（スクリプト・変数・一時テーブル）・セッション・マルチステートメント トランザクション | scripting-sessions-transactions-routines | [references/scripting-sessions-transactions-routines/README.md](references/scripting-sessions-transactions-routines/README.md) |
+| データ読み込み方法の選び方（バッチ・ストリーミング・Storage Write API・DTS）・`bq load` / `LOAD DATA`・Cloud Storage からの Parquet 読み込み | batch-loading | [references/batch-loading/README.md](references/batch-loading/README.md) |
+| 外部テーブル（Cloud Storage・Drive・Bigtable）・BigLake テーブル・オブジェクトテーブルとの違い | external-tables-federated-queries | [references/external-tables-federated-queries/README.md](references/external-tables-federated-queries/README.md) |
+| BigQuery の IAM ロールと権限・データセットのアクセス制御（`GRANT` / `REVOKE`）・IAM Conditions | access-control-iam | [references/access-control-iam/README.md](references/access-control-iam/README.md) |
+| エディション（Standard / Enterprise / Enterprise Plus）・スロット・予約（commitment・reservation・assignment・autoscaling） | workload-cost-management | [references/workload-cost-management/README.md](references/workload-cost-management/README.md) |
+| SQL 構文（クエリ文・サブクエリ・演算子・データ型・字句構造）・DDL / DML / DCL・手続き型言語・EXPORT / LOAD 文 | googlesql-syntax | [references/googlesql-syntax/README.md](references/googlesql-syntax/README.md) |
+| SQL 関数（集計・ウィンドウ・文字列・日付時刻・JSON・配列・地理・ハッシュ・AEAD 暗号・時系列等）を名前から引きたい | googlesql-functions | [references/googlesql-functions/README.md](references/googlesql-functions/README.md) |
 
 ## 他スキルとの使い分け
 
