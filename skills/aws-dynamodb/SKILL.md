@@ -25,6 +25,8 @@ AWS (Amazon Web Services) の Amazon DynamoDB 系スキル。DynamoDB 本体（`
 skills/aws-dynamodb/
   SKILL.md
   LICENSE.md                      # ライセンス・帰属表示（CC BY-SA 4.0 / MIT-0 / Apache-2.0）
+  coverage.md                     # 収録範囲の詳細（手書きガイド第 1〜22 部。SKILL.md から分離）
+  task-map.md                     # タスク → カテゴリ マッピング（手書きガイド。SKILL.md から分離）
   references/
     overview/                     # 手書きガイド: 概要・移行・入門・容量・DAX・データモデリング・運用・クォータ（README + 12 ページ）
     getting-started-with-dynamodb/ # 手書きガイド: アクセス・setup・ExtendDB・DynamoDB local・Step 1〜6・Console-to-Code（README + 18 ページ）

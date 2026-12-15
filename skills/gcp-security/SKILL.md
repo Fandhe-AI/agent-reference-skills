@@ -18,6 +18,8 @@ Google Cloud (GCP) のセキュリティ基盤スキル（鍵・秘密情報・�
 ```text
 skills/gcp-security/
   SKILL.md
+  layout.md                       # ディレクトリ構成の全一覧（SKILL.md から分離）
+  task-map.md                     # タスク → カテゴリ マッピング（手書きガイド。SKILL.md から分離）
   references/
     gcloud/          # 機械生成: gcloud 593.0.0、取得 2026-11-14（11 グループ。グループごとの README・ページ）
     iam/             # 機械生成: IAM roles-permissions reference、取得 2026-11-14（15 サービス）

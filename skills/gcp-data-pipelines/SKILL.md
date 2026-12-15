@@ -29,6 +29,8 @@ Google Cloud (GCP) のデータパイプライン（バッチ / ストリーミ�
 ```text
 skills/gcp-data-pipelines/
   SKILL.md
+  layout.md                       # ディレクトリ構成の全一覧（SKILL.md から分離）
+  task-map.md                     # タスク → カテゴリ マッピング（手書きガイド。SKILL.md から分離）
   references/
     gcloud/          # 機械生成: gcloud 593.0.0、取得 2026-11-28（グループごとの README・ページ）
     iam/             # 機械生成: IAM roles-permissions reference（14 ファイル）
