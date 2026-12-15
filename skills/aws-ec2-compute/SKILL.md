@@ -23,7 +23,7 @@ AWS (Amazon Web Services) の EC2・コンピュート系スキル（部分版�
 - 収録済み: `elb-proxy` の 18 operation とデータ型（全部）
 - 収録済み: `evs` の 24 operation とデータ型（全部）
 - 収録済み: `imagebuilder`（EC2 Image Builder）の 77 operation（`operations-1.md`〜`operations-4.md`）とデータ型（全部）
-- 一部収録: `lightsail`（Amazon Lightsail）のデータ型の一部（`shapes-1.md` のみ。operation は未収録）
+- 一部収録: `lightsail`（Amazon Lightsail）のデータ型のみ（全部、`shapes-1.md`〜`shapes-3.md`。operation は未収録）
 - 未収録のモデル: `pcs`・`rbin`
 - 未収録: IAM アクションのページ、手書きガイド
 
@@ -52,7 +52,7 @@ skills/aws-ec2-compute/
       elb-proxy/                   # README.md、operations-1、shapes-1
       evs/                         # README.md、operations-1、shapes-1
       imagebuilder/                # README.md、operations-1〜4、shapes-1〜2
-      lightsail/                   # README.md、shapes-1
+      lightsail/                   # README.md、shapes-1〜3
 ```
 
 `samples/` と `scripts/` は無い。
@@ -69,7 +69,6 @@ skills/aws-ec2-compute/
 - `elastic-load-balancing-v2`: `DescribeTargetGroups` 以降が `operations-2.md`
 - `elastic-load-balancing`: `SetLoadBalancerListenerSSLCertificate` 以降が `operations-2.md`
 - `imagebuilder`: `GetComponent` 以降が `operations-2.md`、`ListImagePackages` 以降が `operations-3.md`、`StartResourceStateUpdate` 以降が `operations-4.md`
-- `lightsail`: データ型は `shapes-1.md` のみ収録、operation は未収録
 - `IAM actions` / `boto3:` / `CLI:` の行は operation ごとに付く
 
 ## タスク → カテゴリ マッピング
@@ -91,7 +90,7 @@ skills/aws-ec2-compute/
 | CreateProxy・UpdateProxyConfiguration・AssociateCertificate・ListProxies の入出力・エラー、データ型 | api (elb-proxy) | [elb-proxy](references/api/elb-proxy/README.md) |
 | CreateEnvironment・CreateEnvironmentHost・GetEnvironment・ListEnvironments の入出力・エラー、データ型 | api (evs) | [evs](references/api/evs/README.md) |
 | CreateImage・CreateImagePipeline・CreateComponent・GetImage・ListImages・StartImagePipelineExecution・UpdateImagePipeline の入出力・エラー、データ型 | api (imagebuilder) | [imagebuilder](references/api/imagebuilder/README.md) |
-| Amazon Lightsail のデータ型（一部、`shapes-1.md` のみ。operation は未収録） | api (lightsail) | [lightsail](references/api/lightsail/README.md) |
+| Amazon Lightsail のデータ型（全部、`shapes-1.md`〜`shapes-3.md`。operation は未収録） | api (lightsail) | [lightsail](references/api/lightsail/README.md) |
 
 ## 他スキルとの使い分け
 
