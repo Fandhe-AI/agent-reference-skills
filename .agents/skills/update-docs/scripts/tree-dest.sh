@@ -136,11 +136,12 @@ check_declared() {
   # $1 行番号 $2 ルート相対パス（文字の許可は済み）。リンクを辿らない通常ファイルで、指示ファイル・既出の宣言と別のもの
   local n="$1" p="$2" rest seg cur i name
   rest="${p}" cur="${ROOT}"
+  # .git・.agents・.codex は大文字小文字を問わない（区別しないファイルシステムでは同じ場所を指す）
   while :; do
     seg="${rest%%/*}"
     case "${seg}" in
       .|..) declare_fail "${n}" "パスに . / .. の成分がある" ;;
-      .git) declare_fail "${n}" ".git の中は書く先にできない" ;;
+      .[Gg][Ii][Tt]) declare_fail "${n}" ".git の中は書く先にできない（大文字小文字を問わない）" ;;
     esac
     cur="${cur}/${seg}"
     [[ ! -L "${cur}" ]] || declare_fail "${n}" "パスの途中か先がシンボリックリンク。リンクは辿らない"
@@ -148,7 +149,7 @@ check_declared() {
     rest="${rest#*/}"
   done
   case "${p%%/*}" in
-    .agents|.codex) declare_fail "${n}" ".agents・.codex の中は書く先にできない" ;;
+    .[Aa][Gg][Ee][Nn][Tt][Ss]|.[Cc][Oo][Dd][Ee][Xx]) declare_fail "${n}" ".agents・.codex の中は書く先にできない（大文字小文字を問わない）" ;;
   esac
   case "${p##*/}" in
     *.md) ;;
@@ -172,7 +173,10 @@ check_declared() {
 }
 read_declared() {
   local line lineno=0 fence="" m body rest tok p dirs
-  local re_fence='^ {0,3}(`{3,}|~{3,})'
+  # CommonMark: バッククォートのフェンスの情報文字列はバッククォートを含まない（含めば行頭のインラインコード）。チルダは問わない
+  # shellcheck disable=SC2016 # 展開しない正規表現の字面
+  local re_fence_bt='^ {0,3}(`{3,})[^`]*$'
+  local re_fence_tl='^ {0,3}(~{3,})'
   local re_close='^ {0,3}(`{3,}|~{3,})[[:space:]]*$'
   local re_decl='^<!-- update-docs:tree-details (.+) -->$'
   local re_path='^[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*$'
@@ -187,7 +191,7 @@ read_declared() {
       fi
       continue
     fi
-    if [[ "${line}" =~ ${re_fence} ]]; then
+    if [[ "${line}" =~ ${re_fence_bt} || "${line}" =~ ${re_fence_tl} ]]; then
       fence="${BASH_REMATCH[1]}"
       continue
     fi
