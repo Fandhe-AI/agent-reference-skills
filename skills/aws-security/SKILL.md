@@ -10,6 +10,7 @@ user-invocable: false
 AWS (Amazon Web Services) のセキュリティ系スキル（部分版）。現時点では下記モデルの API のみ収録する。参照本文は英語（Smithy モデルからの生成物）。`samples/` と `scripts/` は本スキルに無い。
 
 - 収録済み（全 operation とデータ型・エラー型）: `acm`・`acm-pca`・`cloudhsm-v2`・`cloudhsm`（Classic）・`continuum`・`detective`・`directory-service`・`directory-service-data`・`fms`・`guardduty`・`inspector`・`inspector-scan`・`inspector2`・`kms`・`macie2`・`network-security-manager`・`payment-cryptography`・`payment-cryptography-data`・`pca-connector-ad`・`pca-connector-scep`・`secrets-manager`・`security-ir`・`securityagent`（AWS Security Agent）・`securityhub`（Security Hub CSPM）・`securitylake`・`shield`（AWS Shield）・`signer`（AWS Signer）・`signer-data`（AWS Signer Data Plane）・`verifiedpermissions`（Amazon Verified Permissions）
+- 一部（全データ型と operation の前半）: `waf-regional`（AWS WAF Regional、WAF Classic の Regional 版。`shapes-1.md`・`operations-1.md`（`AssociateWebACL`〜`ListRateBasedRules`）。`operations-2.md` は未収録）
 - 未収録: 他のセキュリティ系モデル、IAM アクション（`references/iam-actions/`）、手書きガイド（範囲は未定）
 
 ## ディレクトリ構成
@@ -49,6 +50,7 @@ skills/aws-security/
     signer/  # README + operations-1.md / shapes-1.md
     signer-data/  # README + operations-1.md / shapes-1.md
     verifiedpermissions/  # README + operations-1〜2.md / shapes-1.md
+    waf-regional/  # README + operations-1.md / shapes-1.md
 ```
 
 ## 探索手順
@@ -93,6 +95,7 @@ skills/aws-security/
 | AWS Signer（`signer`）の signing profile・signing job・署名の失効（`PutSigningProfile`・`StartSigningJob`・`SignPayload`・`RevokeSignature`）の operation、データ型を知りたい | api (signer) | [references/api/signer/README.md](references/api/signer/README.md) |
 | AWS Signer Data Plane（`signer-data`）の署名済みアーティファクトの失効状態の確認（`GetRevocationStatus`）の operation、データ型を知りたい | api (signer-data) | [references/api/signer-data/README.md](references/api/signer-data/README.md) |
 | Amazon Verified Permissions（`verifiedpermissions`）の policy store・policy の作成（`CreatePolicyStore`・`CreatePolicy`）、スキーマ（`PutSchema`）、認可判定（`IsAuthorized`・`IsAuthorizedWithToken`）の operation、データ型・エラー型を知りたい | api (verifiedpermissions) | [references/api/verifiedpermissions/README.md](references/api/verifiedpermissions/README.md) |
+| AWS WAF Regional（`waf-regional`、WAF Classic）の web ACL・rule・IP set の作成（`CreateWebACL`・`CreateRule`・`CreateIPSet`）、ALB・API Gateway stage への web ACL の関連付け（`AssociateWebACL`）の operation（一部、`operations-1.md` のみ）、データ型・エラー型を知りたい | api (waf-regional) | [references/api/waf-regional/README.md](references/api/waf-regional/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -102,10 +105,10 @@ skills/aws-security/
 
 出典（各ページの `source:` に pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`。版は `acm-pca` 2017-08-22、`acm` 2015-12-08、`cloudhsm-v2` 2017-04-28、`cloudhsm` 2014-05-30、`continuum` 2022-07-26、`detective` 2018-10-26、`directory-service` 2015-04-16、`directory-service-data` 2023-05-31、`fms` 2018-01-01、`guardduty` 2017-11-28、`inspector-scan` 2023-08-08、`inspector` 2016-02-16、`inspector2` 2020-06-08、`kms` 2014-11-01、`macie2` 2020-01-01、`network-security-manager` 2025-10-30、`payment-cryptography` 2021-09-14、`payment-cryptography-data` 2022-02-03、`pca-connector-ad` 2018-05-10、`pca-connector-scep` 2018-05-10、`secrets-manager` 2017-10-17、`security-ir` 2018-05-10、`securityagent` 2025-09-06、`securityhub` 2018-10-26、`securitylake` 2018-05-10、`shield` 2016-06-02、`signer` 2017-08-25、`signer-data` 2017-08-25、`verifiedpermissions` 2021-12-01
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`。版は `acm-pca` 2017-08-22、`acm` 2015-12-08、`cloudhsm-v2` 2017-04-28、`cloudhsm` 2014-05-30、`continuum` 2022-07-26、`detective` 2018-10-26、`directory-service` 2015-04-16、`directory-service-data` 2023-05-31、`fms` 2018-01-01、`guardduty` 2017-11-28、`inspector-scan` 2023-08-08、`inspector` 2016-02-16、`inspector2` 2020-06-08、`kms` 2014-11-01、`macie2` 2020-01-01、`network-security-manager` 2025-10-30、`payment-cryptography` 2021-09-14、`payment-cryptography-data` 2022-02-03、`pca-connector-ad` 2018-05-10、`pca-connector-scep` 2018-05-10、`secrets-manager` 2017-10-17、`security-ir` 2018-05-10、`securityagent` 2025-09-06、`securityhub` 2018-10-26、`securitylake` 2018-05-10、`shield` 2016-06-02、`signer` 2017-08-25、`signer-data` 2017-08-25、`verifiedpermissions` 2021-12-01、`waf-regional` 2016-11-28
 - operation ページの `IAM actions` 行: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）。`references/iam-actions/` はまだ無い
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）から `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `acm-pca`・`acm`・`cloudhsmv2`・`continuum`・`detective`・`ds`・`ds-data`・`fms`・`guardduty`・`inspector`・`inspector-scan`・`inspector2`・`kms`・`macie2`・`network-security-manager`・`payment-cryptography`・`payment-cryptography-data`・`pca-connector-ad`・`pca-connector-scep`・`secretsmanager`・`securityhub`・`securitylake`・`security-ir`・`securityagent`・`shield`・`signer`・`signer-data`・`verifiedpermissions` ページに載るコマンドのみ（`cloudhsm` Classic は載らない）
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `acm-pca`・`acm`・`cloudhsmv2`・`continuum`・`detective`・`ds`・`ds-data`・`fms`・`guardduty`・`inspector`・`inspector-scan`・`inspector2`・`kms`・`macie2`・`network-security-manager`・`payment-cryptography`・`payment-cryptography-data`・`pca-connector-ad`・`pca-connector-scep`・`secretsmanager`・`securityhub`・`securitylake`・`security-ir`・`securityagent`・`shield`・`signer`・`signer-data`・`verifiedpermissions`・`waf-regional` ページに載るコマンドのみ（`cloudhsm` Classic は載らない）
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
