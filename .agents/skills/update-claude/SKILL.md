@@ -104,6 +104,7 @@ fi
 | conventional-commits.md | Conventional Commits 詳細規約があるか |
 | code-comment-style.md | コメント規約（役割・契約・理由を短く書く方針）があるか。ある場合は最新版か（「長さの目安」の節があり、「積極的に記載」「背景・経緯」を書く対象にしていないこと。満たさなければ旧版） |
 | out-of-scope-tracking.md | スコープ外事項の追跡規約（Issue 確認→ユーザー承認→起票フロー）があるか |
+| context-budget.md | 存在するか。有無だけを見る（中身は比べず差分も提案しない） |
 
 #### 2-3. Skills 診断
 
@@ -177,6 +178,7 @@ fi
 - [ ] delegation.md: 存在しない
 - [ ] coding-<lang>.md: 主要言語（<lang>）対応規約が存在しない
 - [ ] code-comment-style.md: 旧版（長さの目安が無い／経緯を書く対象にしている）。雛形との差分を提示し、承認後に更新
+- [ ] context-budget.md: 存在しない。同梱の雛形をそのまま追加
 - ...
 
 #### Skills（npx skills add で補完可能）
@@ -245,34 +247,20 @@ frontmatter のキーは Claude Code の subagent 定義仕様に従い `name` �
 対象リポのパス構成に合わせてカスタマイズする。
 
 `code-comment-style.md` と `out-of-scope-tracking.md` が不足している場合は、
-`init-claude` スキルの「3-3. rules/ を生成する」に記載の雛形骨子を参照して生成する。
+`init-claude` スキルの雛形骨子（前者は SKILL.md の 3-3、後者は `references/rule-templates.md`）を参照して生成する。
 生成時は対象リポの言語・構成（ドキュメンテーションコメント形式・ディレクトリ構成等）に合わせて調整する。
 
 既存の `code-comment-style.md` が旧版のときは、承認を得たうえで更新する（上書き確認の対象）。
-旧版の判定は、次のどちらかに当たること（「経緯」の語の有無では判定しない。新しい規約にも「書かないこと」側に出る）。
-
-```bash
-f=.claude/rules/code-comment-style.md
-rc=0; grep -q '長さの目安' "${f}" || rc=$?
-case "${rc}" in
-  0) ;;
-  1) echo "旧版: 長さの目安の節が無い" ;;
-  *) echo "判定不能: grep が失敗（exit ${rc}）。旧版でないとは扱わない" ;;
-esac
-rc=0; grep -nE '積極的に記載|背景・経緯' "${f}" || rc=$?
-case "${rc}" in
-  0) echo "旧版: 経緯を書く対象にしている（上の行）" ;;
-  1) ;;
-  *) echo "判定不能: grep が失敗（exit ${rc}）。旧版でないとは扱わない" ;;
-esac
-```
+旧版の判定は `references/rules-update.md` の「code-comment-style.md の旧版判定」節。
 
 手順:
 
 1. `init-claude` の雛形骨子を対象リポの言語・構成に合わせて調整したものを、一時ファイルに作る（対象リポに `dotclaude-via-temp` ルールがあれば `_/dotclaude/rules/` 経由。無ければ任意の一時ディレクトリ）
 2. `diff -u .claude/rules/code-comment-style.md <一時ファイル>` の差分をユーザーに提示し、承認を待つ。リポ固有の節（言語別の細則・独自の例）は保持する前提で、旧版の「書く対象」と「長さ」に当たる節だけを置き換える案にする
 3. 承認された場合だけ更新する。承認が無い、または対話できない環境では更新せず、差分と旧版である旨を報告して止める
-4. 更新後は上の判定を再実行し、旧版の表示が出ないことを確かめる
+4. 更新後は旧版の判定を再実行し、旧版の表示が出ないことを確かめる
+
+`context-budget.md` が無い場合は、承認後にこのスキルの `assets/rules/context-budget.md`（SKILL.md と同じディレクトリの下）をそのまま写す。手順は `references/rules-update.md` の「context-budget.md の追加」節。既にある `context-budget.md` は上書きせず、中身の差分も提案しない（リポごとに調整済みのため）。
 
 #### 4-3. 不足スキルを補完する
 

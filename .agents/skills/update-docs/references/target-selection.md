@@ -33,5 +33,5 @@ SKILL.md の `agents` 書き込みフェンスの `SKILL_DIR` も Step 0 と同�
 
 SKILL.md の「注意事項」で要約した 2 項目の原文。
 
-- 更新対象は Step 0 で選んだ指示ファイル 1 つだけ（`CLAUDE.md` があれば `CLAUDE.md`、無ければ `AGENTS.md`）。両方あるときの `AGENTS.md` は読み書きしない。ただし両者が同じファイルで一方が symlink のときは `AGENTS.md` として区間だけを更新し、`CLAUDE.md` を直接書き換えない（ハードリンクのときは書かずに止める）。どちらも無いときは作らずに報告して止める
+- 更新対象は Step 0 で選んだ指示ファイル 1 つだけ（`CLAUDE.md` があれば `CLAUDE.md`、無ければ `AGENTS.md`）。`CLAUDE.md` のときは、構造ツリーの詳細を移した docs のファイルも更新する（`references/tree-details.md`）。両方あるときの `AGENTS.md` は読み書きしない。ただし両者が同じファイルで一方が symlink のときは `AGENTS.md` として区間だけを更新し、`CLAUDE.md` を直接書き換えない（ハードリンクのときは書かずに止める）。どちらも無いときは作らずに報告して止める
 - `AGENTS.md` を更新するときの書き込みは `agents-section.sh` だけで行い、update-docs 専用のマーカー区間の外（init-codex 系の管理区間・レビュー観点集など）を変更しない

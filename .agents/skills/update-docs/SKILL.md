@@ -37,6 +37,7 @@ commit_date=<ISO 8601>
 | B2・B3 を更新するとき（分類・関数定義・件数整合式・判定の注意） | `references/skill-classification.md` |
 | 系統 B 更新後の検証 | `references/classification-verify.md` |
 | 上流リポジトリでの実測例 | `references/measurement-example.md` |
+| `CLAUDE.md` の構造ツリーの更新・サイズの確認（`claude` のとき。Step 3 の前に必ず読む） | `references/tree-details.md` |
 
 ## フロー
 
@@ -243,7 +244,6 @@ fi
 - スキル数のカウントを更新: `## Current Skills (N)`（N は系統 A のみ）
 - カンマ区切りのスキル名一覧を更新
 - 指示ファイル（`AGENTS.md` のときは update-docs の区間）に `## Current Skills` セクションが存在しない場合は新規作成する
-- `.claude/` が無く `.agents/skills/` だけにスキルがあるリポジトリでも、`skills/` が無ければ上のコマンドが `.agents/skills/` を列挙するため系統 A で数える。この構成の系統 B の `WARN:`（`.claude/skills/<name>` から実体へ到達できない）は想定内で、B2・B3 の節には載せない（詳細は `references/skill-classification.md` の「系統 A と `.agents/skills/` だけのリポジトリ」）。
 
 **系統 B: `.claude/skills/` / `.agents/skills/` 配下のスキル（列挙対象。N へ入れるかは内訳による）**
 
@@ -260,7 +260,6 @@ fi
 - B2・B3 を更新するときは、実行前に `references/skill-classification.md`（絶対パスで読む）の「抽出関数（B1・B2・B3）」にある、`resolve` から `extract_b3` までの関数定義ブロック（1 つ目の bash ブロック）を読み、同じシェルで定義してから `extract_b2`（リポジトリ管理スキル）・`extract_b3`（参照スキル）を実行する。標準出力が各節の掲載一覧になる。前提 CLI は `jq`（無いと判定不能として B4 に倒れる）。ブロックを読めない・定義できないときは更新せず、止めて報告する。
 - 判定できないケースは B1〜B3 へ入れず B4 に倒す（fail-closed）。分類の第一基準は実体の所在で、`skills-lock.json` は曖昧ケースのタイブレークにだけ使う。
 - 指示ファイルの「リポジトリ管理スキル（.claude/skills/ に配置）」「参照スキル（.claude/skills/ に配置）」の各セクションを B2・B3 で更新する。セクションが存在しない場合は新規作成する。
-- 件数整合式（`B1 + B2 + B3 + B4 = B（-L 付き全列挙）`。B4 は名前集合の差分で求める）が成立しないときは、抽出コマンドかカウント方法に誤りがある。B4 が 1 件以上出たときは `WARN:` の内容に従って手動で構成を確認する（update-docs 自身は構成を変更しない）。式の詳細と実測例は `references/skill-classification.md` と `references/measurement-example.md`。
 
 #### Repository Structure の更新
 
@@ -272,6 +271,17 @@ fi
 - `.agents/skills/` にスキルが追加・削除された
 - `.codex/agents/` に Codex のエージェント定義が追加・削除された
 - `.opencode/agents/` に OpenCode のエージェント定義が追加・削除された
+
+`CLAUDE.md` のときは更新の前に `references/tree-details.md` を必ず読み、そのフェンスの最終行で分ける。
+
+| 結果 | 詳細の行を書く先 | `CLAUDE.md` で更新するもの |
+|------|----------------|--------------------------|
+| `claude` | `CLAUDE.md`（従来どおり） | 構造ツリー全体 |
+| `details` | `docs/repo-structure-details.md` | 管理区間（`.claude/`・`.agents/skills/` 等）とトップレベルの 1 行要約だけ |
+| `split`（両方あればこちら） | `UPDATE_DOCS_TREE_MAP` の `docs/repo-structure/<dir>.md` だけ | 同上 |
+| `error-*`（非ゼロ終了） | なし | 書かずに報告して止める |
+
+`ask`（ファイルが無い新しいディレクトリ）はファイルを作らず `CLAUDE.md` にも書かず、人に判断を求める。`skip`（ファイルが無い既存のディレクトリ）は書かない。更新後に同じフェンスを再実行し、`CLAUDE.md` が 20,000 バイトを超えたら警告を報告する（止めない）。
 
 #### その他の更新対象
 
@@ -297,7 +307,7 @@ commit_date=2026-03-21T10:00:00+09:00
 
 ### Step 5: 更新内容を報告する
 
-更新したファイルの一覧と変更内容を表示する。`AGENTS.md` を更新したときは `agents-section.sh` の結果語彙（`appended` / `replaced` / `unchanged`）と、サイズ超過の警告があればそれも含める。`none` で止めたときは、どちらの指示ファイルも無かったので何も作っていないことを報告する。
+更新したファイルの一覧と変更内容を表示する。`AGENTS.md` を更新したときは `agents-section.sh` の結果語彙（`appended` / `replaced` / `unchanged`）と、サイズ超過の警告があればそれも含める。`CLAUDE.md` のときは `references/tree-details.md` の報告項目も含める。`none` で止めたときは、どちらの指示ファイルも無かったので何も作っていないことを報告する。
 
 ## 検証
 
@@ -319,22 +329,17 @@ fi
 - `## Current Skills (N)` の N がカウントと一致すること
 - スキル名一覧に追加・削除したスキルが反映されていること
 - `_/.last-update-docs` が最新コミットの hash で更新されていること
+- `CLAUDE.md` のとき、詳細の行が判定した書く先にだけあること
 
-系統 B（B2・B3）を更新した場合は、`references/classification-verify.md`（絶対パスで読む）を読み、その手順を**新規実行**して確認する（関数 `extract_b1`〜`extract_b3` は Step 3 と同じ `references/skill-classification.md` の「抽出関数（B1・B2・B3）」のブロックを先に同じシェルで定義する。前提 CLI は `jq`）。既存ログ・前回結果の流用は不可で、対象リポジトリに `.claude/rules/verification.md` が存在する場合はその 5 段階ゲートに従う。確認する項目は次のとおり。
-
-- B2・B3 の出力が指示ファイルの各節と一致すること
-- B1/B2/B3 が互いに排他であること（`comm -12` 3 本が空出力）
-- B1 + B2 + B3 + B4（名前集合差分の件数）が `-L` 付き全列挙の件数と一致すること
-- `b4` が空でない場合は `WARN:` の内容を確認し、指示ファイルのどの節にも含めないこと
+系統 B（B2・B3）を更新した場合は、`references/classification-verify.md`（絶対パスで読む）を読み、その手順を**新規実行**して確認する（関数 `extract_b1`〜`extract_b3` は Step 3 と同じ `references/skill-classification.md` の「抽出関数（B1・B2・B3）」のブロックを先に同じシェルで定義する。前提 CLI は `jq`）。既存ログ・前回結果の流用は不可で、対象リポジトリに `.claude/rules/verification.md` が存在する場合はその 5 段階ゲートに従う。確認する項目は同ファイルの「確認項目」の節。
 
 ## 注意事項
 
-- 更新対象は Step 0 で選んだ指示ファイル 1 つだけ。両方あるときの `AGENTS.md` は読み書きしない（同一ファイルで一方が symlink のときは `AGENTS.md` として区間だけを更新し、ハードリンクのとき・どちらも無いときは書かずに止める）。`AGENTS.md` への書き込みは `agents-section.sh` だけで行い、区間の外を変更しない（原文は `references/target-selection.md`）
+- 更新対象は Step 0 で選んだ指示ファイル 1 つだけ（`CLAUDE.md` のときは詳細を移した docs のファイルも）。両方あるときの `AGENTS.md` は読み書きしない（同一ファイルで一方が symlink のときは `AGENTS.md` として区間だけを更新し、ハードリンクのとき・どちらも無いときは書かずに止める）。`AGENTS.md` への書き込みは `agents-section.sh` だけで行い、区間の外を変更しない（原文は `references/target-selection.md`）
 - 個別スキルの `SKILL.md` や `references/` は更新対象外
 - 自動生成ファイルは更新対象外
 - `_/.last-update-docs` が `.gitignore` に追加されているか確認する
-- 系統 B の判定の注意（`-L` 無し find を使わない・`github-docs` 等の扱い・実ディレクトリ型リポジトリのタイブレーク・B3 の解決先検証・`.agents/skills/` だけにあるスキル）は `references/skill-classification.md` の「注意事項（系統 B の判定）」に従う
-- **空出力の扱い**: `2>/dev/null` はディレクトリ不在（例: `.agents/skills` が無いリポジトリ）を許容する目的に限る。空出力を即座に「0 件」と判断せず、対象ディレクトリ自体の存在を先に確認する
+- 系統 B の判定の注意（`-L` 無し find を使わない・`github-docs` 等の扱い・実ディレクトリ型リポジトリのタイブレーク・B3 の解決先検証・`.agents/skills/` だけにあるスキル・空出力の扱い）は `references/skill-classification.md` の「注意事項（系統 B の判定）」に従う
 
 ## コード内コメント
 
@@ -342,4 +347,4 @@ fi
 
 ## sandbox 環境での実行
 
-このスキルは sandbox 環境で実行できる。ネットワーク越しの操作は行わず、使うのは `git log` / `git diff` などローカルの git 読み取りとファイル入出力だけである。書き込み先は指示ファイル（`CLAUDE.md` または `AGENTS.md`・ワークスペース内）、`_/.last-update-docs`、`_/update-docs-section.md`（`AGENTS.md` を更新するときだけ・書き込み後に削除する）で、`.git`・`.agents`・`.codex` へは書かない（同梱スクリプトは `SKILL_DIR` から読むだけで、`-g` のユーザー領域などワークスペースの外にあってもよい）（`.agents/skills`・`.codex/agents` は変更の検知のために読むだけ）。`agents-section.sh` は作業用の一時ファイルを OS の一時ディレクトリ（`TMPDIR`）に作り、終了時に消す。Codex の既定 sandbox でも、これらの書き込み先はワークスペース内なので昇格は要らない。`_/` に書けない環境では、書けなかったことを報告して止める。
+このスキルは sandbox 環境で実行できる。ネットワーク越しの操作は行わず、使うのは `git log` / `git diff` などローカルの git 読み取りとファイル入出力だけである。書き込み先は指示ファイル（`CLAUDE.md` または `AGENTS.md`・ワークスペース内）、docs へ移した構造ツリーの詳細（`docs/repo-structure*`）、`_/.last-update-docs`、`_/update-docs-section.md`（`AGENTS.md` を更新するときだけ・書き込み後に削除する）で、`.git`・`.agents`・`.codex` へは書かない（同梱スクリプトは `SKILL_DIR` から読むだけで、`-g` のユーザー領域などワークスペースの外にあってもよい）（`.agents/skills`・`.codex/agents` は変更の検知のために読むだけ）。`agents-section.sh`・`tree-dest.sh` は作業用の一時ファイルを OS の一時ディレクトリ（`TMPDIR`）に作り、終了時に消す。Codex の既定 sandbox でも、これらの書き込み先はワークスペース内なので昇格は要らない。`_/` に書けない環境では、書けなかったことを報告して止める。

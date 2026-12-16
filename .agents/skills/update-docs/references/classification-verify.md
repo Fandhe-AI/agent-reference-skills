@@ -4,7 +4,7 @@ SKILL.md の「検証」節から参照する。系統 B（B2・B3）を更新�
 
 本ファイルは SKILL.md の「検証」節から移した節である。移動で宙に浮く参照だけ書き換えた（`extract_b1`〜`extract_b3` の定義元を Step 3 から `skill-classification.md` へ）。`classify_b` ほかの関数定義ブロックは `references/skill-classification.md` の「抽出関数（B1・B2・B3）」にある。**実行の前に、そのブロックを読み、同じシェルで定義する**（本ファイルには再掲しない）。
 
-## 手順と確認項目
+## 手順
 
 系統 B（B2・B3）を更新した場合は、以下も**新規実行**して確認する（既存ログ・前回結果の
 流用は不可。対象リポジトリに `.claude/rules/verification.md` が存在する場合はその 5 段階ゲートに従う）。`extract_b1`・`extract_b2`・
@@ -47,6 +47,10 @@ comm -12 <(printf '%s\n' "${b1}" | sed '/^$/d') <(printf '%s\n' "${b2}" | sed '/
 comm -12 <(printf '%s\n' "${b1}" | sed '/^$/d') <(printf '%s\n' "${b3}" | sed '/^$/d')
 comm -12 <(printf '%s\n' "${b2}" | sed '/^$/d') <(printf '%s\n' "${b3}" | sed '/^$/d')
 ```
+
+## 確認項目
+
+SKILL.md の「検証」節から参照する。確認する項目は次のとおり。
 
 - B2 の出力（stdout）が指示ファイルの「リポジトリ管理スキル（.claude/skills/ に配置）」節と一致すること
 - B3 の出力（stdout）が指示ファイルの「参照スキル（.claude/skills/ に配置）」節と一致すること
