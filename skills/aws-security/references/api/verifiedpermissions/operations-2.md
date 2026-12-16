@@ -421,14 +421,16 @@ Response (`ListTagsForResourceOutput`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-1.md#throttlingexception)
 
-Example from the model (`smithy.api#examples` of `ListTagsForResource`, lines 5089-5101 of the model file, verbatim): ListTagsForResource
+Example from the model (`smithy.api#examples` of `ListTagsForResource`, lines 5089-5101 of the model file): ListTagsForResource
+
+Adapted (not in the official docs): in the `ListTagsForResource` example, the `resourceArn` input is changed from the policy store ID `C7v5xMplfFH3i3e4Jrzb1a` to the policy store ARN `arn:aws:verifiedpermissions::123456789012:policy-store/C7v5xMplfFH3i3e4Jrzb1a` (see Notes).
 
 ```json
           {
             "title": "ListTagsForResource",
             "documentation": "The following example lists all the tags for the resource named in the API call.",
             "input": {
-              "resourceArn": "C7v5xMplfFH3i3e4Jrzb1a"
+              "resourceArn": "arn:aws:verifiedpermissions::123456789012:policy-store/C7v5xMplfFH3i3e4Jrzb1a"
             },
             "output": {
               "tags": {
@@ -466,7 +468,9 @@ Response (`PutSchemaOutput`):
 
 Errors: [`ConflictException`](shapes-1.md#conflictexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ServiceQuotaExceededException`](shapes-1.md#servicequotaexceededexception)
 
-Example from the model (`smithy.api#examples` of `PutSchema`, lines 6219-6236 of the model file, verbatim): PutSchema
+Example from the model (`smithy.api#examples` of `PutSchema`, lines 6219-6236 of the model file): PutSchema
+
+Adapted (not in the official docs): the output `namespaces` value `My::Sample::Namespace` is changed to `MySampleNamespace`, the one namespace the input schema defines (see Notes).
 
 ```json
           {
@@ -482,7 +486,7 @@ Example from the model (`smithy.api#examples` of `PutSchema`, lines 6219-6236 of
               "createdDate": "2023-06-13T19:28:06.003726Z",
               "lastUpdatedDate": "2023-06-13T19:28:06.003726Z",
               "namespaces": [
-                "My::Sample::Namespace"
+                "MySampleNamespace"
               ],
               "policyStoreId": "C7v5xMplfFH3i3e4Jrzb1a"
             }
@@ -510,14 +514,16 @@ Response (`TagResourceOutput`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-1.md#throttlingexception), [`TooManyTagsException`](shapes-1.md#toomanytagsexception)
 
-Example from the model (`smithy.api#examples` of `TagResource`, lines 6630-6641 of the model file, verbatim): TagResource
+Example from the model (`smithy.api#examples` of `TagResource`, lines 6630-6641 of the model file): TagResource
+
+Adapted (not in the official docs): in the `TagResource` example, the `resourceArn` input is changed from the policy store ID `C7v5xMplfFH3i3e4Jrzb1a` to the policy store ARN `arn:aws:verifiedpermissions::123456789012:policy-store/C7v5xMplfFH3i3e4Jrzb1a` (see Notes).
 
 ```json
           {
             "title": "TagResource",
             "documentation": "The following example tags the resource.",
             "input": {
-              "resourceArn": "C7v5xMplfFH3i3e4Jrzb1a",
+              "resourceArn": "arn:aws:verifiedpermissions::123456789012:policy-store/C7v5xMplfFH3i3e4Jrzb1a",
               "tags": {
                 "key1": "value1",
                 "key2": "value2"
@@ -548,14 +554,16 @@ Response (`UntagResourceOutput`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-1.md#throttlingexception)
 
-Example from the model (`smithy.api#examples` of `UntagResource`, lines 6865-6876 of the model file, verbatim): UntagResource
+Example from the model (`smithy.api#examples` of `UntagResource`, lines 6865-6876 of the model file): UntagResource
+
+Adapted (not in the official docs): in the `UntagResource` example, the `resourceArn` input is changed from the policy store ID `C7v5xMplfFH3i3e4Jrzb1a` to the policy store ARN `arn:aws:verifiedpermissions::123456789012:policy-store/C7v5xMplfFH3i3e4Jrzb1a` (see Notes).
 
 ```json
           {
             "title": "UntagResource",
             "documentation": "The following example removes the listed tags from the resource.",
             "input": {
-              "resourceArn": "C7v5xMplfFH3i3e4Jrzb1a",
+              "resourceArn": "arn:aws:verifiedpermissions::123456789012:policy-store/C7v5xMplfFH3i3e4Jrzb1a",
               "tagKeys": [
                 "key1",
                 "key2"
@@ -765,7 +773,9 @@ Response (`UpdatePolicyTemplateOutput`):
 
 Errors: [`ConflictException`](shapes-1.md#conflictexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `UpdatePolicyTemplate`, lines 7525-7541 of the model file, verbatim): UpdatePolicyTemplate
+Example from the model (`smithy.api#examples` of `UpdatePolicyTemplate`, lines 7525-7541 of the model file): UpdatePolicyTemplate
+
+Adapted (not in the official docs): the input `statement` starts with a stray quoted string (`"ResearchAccess"`) and has a stray quotation mark after `resource in ?resource`; neither is valid Cedar, and both are removed (see Notes).
 
 ```json
           {
@@ -775,7 +785,7 @@ Example from the model (`smithy.api#examples` of `UpdatePolicyTemplate`, lines 7
               "description": "My updated template description",
               "policyStoreId": "C7v5xMplfFH3i3e4Jrzb1a",
               "policyTemplateId": "PTEXAMPLEabcdefg111111",
-              "statement": "\"ResearchAccess\"\npermit(\nprincipal in ?principal,\naction == Action::\"view\",\nresource in ?resource\"\n)\nwhen {\nprincipal has department && principal.department == \"research\"\n};",
+              "statement": "permit(\nprincipal in ?principal,\naction == Action::\"view\",\nresource in ?resource\n)\nwhen {\nprincipal has department && principal.department == \"research\"\n};",
               "name": "name/example-policy-template-2"
             },
             "output": {
@@ -794,6 +804,11 @@ Example from the model (`smithy.api#examples` of `UpdatePolicyTemplate`, lines 7
 - Added from the actions table of the Service Authorization Reference: the "API operations defined by" entry does not list these actions, but their own entries in the actions table link to the operation's API Reference page. `ListPolicies`: `verifiedpermissions:ListPolicies` (linked to https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/API_ListPolicies.html) | `ListPolicyStoreAliases`: `verifiedpermissions:ListPolicyStoreAliases` (linked to https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/API_ListPolicyStoreAliases.html) | `ListPolicyStores`: `verifiedpermissions:ListPolicyStores` (linked to https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/API_ListPolicyStores.html) | `ListPolicyTemplates`: `verifiedpermissions:ListPolicyTemplates` (linked to https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/API_ListPolicyTemplates.html) | `ListTagsForResource`: `verifiedpermissions:ListTagsForResource` (linked to https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/API_ListTagsForResource.html) | `PutSchema`: `verifiedpermissions:PutSchema` (linked to https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/API_PutSchema.html) | `TagResource`: `verifiedpermissions:TagResource` (linked to https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/API_TagResource.html) | `UntagResource`: `verifiedpermissions:UntagResource` (linked to https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/API_UntagResource.html) | `UpdateIdentitySource`: `verifiedpermissions:UpdateIdentitySource` (linked to https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/API_UpdateIdentitySource.html) | `UpdatePolicy`: `verifiedpermissions:UpdatePolicy` (linked to https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/API_UpdatePolicy.html) | `UpdatePolicyStore`: `verifiedpermissions:UpdatePolicyStore` (linked to https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/API_UpdatePolicyStore.html) | `UpdatePolicyTemplate`: `verifiedpermissions:UpdatePolicyTemplate` (linked to https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/API_UpdatePolicyTemplate.html).
 - Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/verifiedpermissions/2021-12-01/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
+- Adapted from the official docs: in the `ListTagsForResource` example "ListTagsForResource", the `resourceArn` input is changed from the policy store ID `C7v5xMplfFH3i3e4Jrzb1a` to the policy store ARN `arn:aws:verifiedpermissions::123456789012:policy-store/C7v5xMplfFH3i3e4Jrzb1a`: the model documentation of `ListTagsForResourceInput.resourceArn` says it is "The ARN of the resource for which you want to view tags", the API Reference page (https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/API_ListTagsForResource.html, retrieved 2026-12-16) repeats it, and the model's own `GetPolicyStore` example gives this ARN for the same policy store (see the `Adapted` line before that example).
+- Adapted from the official docs: in the `PutSchema` example "PutSchema", the output `namespaces` value `My::Sample::Namespace` is changed to `MySampleNamespace`: the input `cedarJson` defines a single namespace, `MySampleNamespace`, and the model documentation of `PutSchemaOutput.namespaces` says it "Identifies the namespaces of the entities referenced by this schema", so the output cannot name a namespace that the input does not define (see the `Adapted` line before that example).
+- Adapted from the official docs: in the `TagResource` example "TagResource", the `resourceArn` input is changed from the policy store ID `C7v5xMplfFH3i3e4Jrzb1a` to the policy store ARN `arn:aws:verifiedpermissions::123456789012:policy-store/C7v5xMplfFH3i3e4Jrzb1a`: the model documentation of `TagResourceInput.resourceArn` says it is "The ARN of the resource that you're adding tags to", the API Reference page (https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/API_TagResource.html, retrieved 2026-12-16) repeats it, and the model's own `GetPolicyStore` example gives this ARN for the same policy store (see the `Adapted` line before that example).
+- Adapted from the official docs: in the `UntagResource` example "UntagResource", the `resourceArn` input is changed from the policy store ID `C7v5xMplfFH3i3e4Jrzb1a` to the policy store ARN `arn:aws:verifiedpermissions::123456789012:policy-store/C7v5xMplfFH3i3e4Jrzb1a`: the model documentation of `UntagResourceInput.resourceArn` says it is "The ARN of the resource from which you are removing tags", the API Reference page (https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/API_UntagResource.html, retrieved 2026-12-16) repeats it, and the model's own `GetPolicyStore` example gives this ARN for the same policy store (see the `Adapted` line before that example).
+- Adapted from the official docs: in the `UpdatePolicyTemplate` example "UpdatePolicyTemplate", the stray quoted string `"ResearchAccess"` before `permit(` and the stray quotation mark after `resource in ?resource` in the input `statement` are removed: a Cedar policy cannot start with a bare string, the quotation mark closes nothing, and the Amazon Verified Permissions User Guide (https://docs.aws.amazon.com/verifiedpermissions/latest/userguide/policy-templates.html, retrieved 2026-12-16) shows a policy template as just the `permit(...)` text; the template name travels in the separate `name` request member (see the `Adapted` line before that example).
 - Corrected from the official docs: the model documentation of `UpdatePolicyOutput.actions` says `{"entityID": "SharePhoto", "entityType": "PhotoFlash::Action"}`; the second element uses the keys `entityID` and `entityType`, but `actions` is a list of `ActionIdentifier`, whose members are `actionId` and `actionType` (both required); the first element of the same example already uses them. The API Reference pages for `CreatePolicy`, `GetPolicy` and `UpdatePolicy` repeat the model text in the `actions` response element. The AWS Verified Permissions API Reference (CreatePolicy, Example response) (https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/API_CreatePolicy.html, retrieved 2026-12-15) states "{ "actionId": "SharePhoto", "actionType": "PhotoFlash::Action" }". The table shows the corrected text "The action that a policy permits or forbids. For example, `{"actions": [{"actionId": "ViewPhoto", "actionType": "PhotoFlash::Action"}, {"actionId": "SharePhoto", "actionType": "PhotoFlash::Action"}]}`." instead of the model text.
 - Source: https://docs.aws.amazon.com/cli/latest/reference/verifiedpermissions/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
 
