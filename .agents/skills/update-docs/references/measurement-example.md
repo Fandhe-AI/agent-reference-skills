@@ -1,11 +1,11 @@
 # 系統 B 件数整合性の実測例（`Fandhe-AI/agent-cli-skills`）
 
-このファイルは `SKILL.md` の「系統 B（B2・B3）」検証手順を初めて適用する際の**具体例**として、
+このファイルは `references/classification-verify.md` の系統 B（B2・B3）検証手順を初めて適用する際の**具体例**として、
 本リポジトリ（`Fandhe-AI/agent-cli-skills`）で実測した値を記録したものである。
 
 **この値は本リポジトリ専用のスナップショットであり、他リポジトリでの期待値ではない。**
 消費側リポジトリでは `skills/` の構成・`.claude/skills/` のレイアウトが異なるため、
-`SKILL.md` の検証コマンドを実行して**そのリポジトリの実測値**を得ること。この例は
+`references/classification-verify.md` の検証コマンドを実行して**そのリポジトリの実測値**を得ること。この例は
 「整合式がどう成立するか」を読み解くための参考としてのみ使う。
 
 ## 実測値（2026-09-25・`Fandhe-AI/agent-cli-skills`・`classify_b`（物理解決先ベース）で実測）
@@ -28,14 +28,14 @@
 - `B1 + B2 + B3 + B4 = B（全列挙）` → `24 + 2 + 3 + 0 = 29`
 - `A − B1 = B1 に現れない配布スキル数` → `24 − 24 = 0`
 
-この 2 本の等式が、対象リポジトリの実測値でも成立することを確認するのが `SKILL.md` の
-検証手順の目的である。値そのものは各リポジトリの構成変更のたびに陳腐化するため、
+この 2 本の等式が、対象リポジトリの実測値でも成立することを確認するのが
+`references/classification-verify.md` の検証手順の目的である。値そのものは各リポジトリの構成変更のたびに陳腐化するため、
 `SKILL.md` 本文にはこの等式（プレースホルダー）のみを残し、実測値はここでのみ更新する。
 
 ## `.agents/skills/` だけにスキルがある構成の実測（2026-11-15・一時ディレクトリの fixture）
 
 `.claude/` が無く、`.agents/skills/foo/SKILL.md` と `.agents/skills/bar/SKILL.md` だけがあるリポジトリ
-（Codex / OpenCode だけを使う構成）で、`SKILL.md` の系統 A の列挙と `classify_b` を /bin/bash（3.2）と
+（Codex / OpenCode だけを使う構成）で、`SKILL.md` の Step 3 系統 A の列挙と、`references/skill-classification.md` の `classify_b` を /bin/bash（3.2）と
 bash 5 の両方で新規実行した。出力は両方で同じだった。更新対象の指示ファイルは `CLAUDE.md` が無ければ
 `AGENTS.md` になる（`SKILL.md` の Step 0）。
 
