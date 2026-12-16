@@ -116,7 +116,7 @@ description の書き方の詳細（トリガー語・略語・YAML 落とし穴
 
 ## .claude/ 配下の扱い
 
-`.claude/agents/` 配下のファイルを**作成・編集する Agent 自身**も `./dotclaude-via-temp.md` に従い、`_/dotclaude/agents/` を経由して最終配置する。直接 `.claude/agents/` へ書き込まない。
+`.claude/agents/` 配下のファイルを**作成・編集する Agent 自身**も `./dotclaude-via-temp.md` に従い、`_/dotclaude/agents/` で作成する。直接 `.claude/agents/` へ書き込まず、配置の `mv` は呼び出し元に任せる。
 
 ## subagent_type での呼び出し
 
