@@ -26,7 +26,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2023-04-20` |
 | CLI namespace | `aws bedrock` |
 | IAM prefix | `bedrock` |
-| Skill | Not yet covered (planned: `aws-bedrock`) |
+| Skill | Covered by `aws-bedrock` |
 | Guides | User Guide: https://docs.aws.amazon.com/bedrock/latest/userguide/ |
 
 ## Notes

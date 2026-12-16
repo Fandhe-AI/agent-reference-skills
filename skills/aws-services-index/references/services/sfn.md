@@ -30,7 +30,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2016-11-23` |
 | CLI namespace | `aws stepfunctions` |
 | IAM prefix | `states` |
-| Skill | Not yet covered (planned: `aws-app-integration`) |
+| Skill | Covered by `aws-app-integration` |
 | Guides | API Reference: https://docs.aws.amazon.com/step-functions/latest/apireference/<br>Developer Guide: https://docs.aws.amazon.com/step-functions/latest/dg/ |
 
 ## Notes

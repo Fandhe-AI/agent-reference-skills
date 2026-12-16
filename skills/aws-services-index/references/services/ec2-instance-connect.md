@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2018-04-02` |
 | CLI namespace | `aws ec2-instance-connect` |
 | IAM prefix | `ec2-instance-connect` |
-| Skill | Not yet covered (planned: `aws-ec2-compute`) |
+| Skill | Covered by `aws-ec2-compute` |
 | Guides | not matched (no `llms.txt` whose product equals the model title) |
 
 ## Notes

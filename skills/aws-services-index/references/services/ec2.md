@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2016-11-15` |
 | CLI namespace | `aws ec2` |
 | IAM prefix | `ec2` |
-| Skill | Not yet covered (planned: `aws-ec2-compute`) |
+| Skill | Covered by `aws-ec2-compute` |
 | Guides | API Reference: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/<br>User Guide: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/<br>Developer Guide: https://docs.aws.amazon.com/ec2/latest/devguide/ |
 
 ## Notes

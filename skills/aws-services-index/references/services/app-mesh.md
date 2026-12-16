@@ -28,7 +28,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2019-01-25` |
 | CLI namespace | `aws appmesh` |
 | IAM prefix | `appmesh` |
-| Skill | Not yet covered (planned: `aws-containers`) |
+| Skill | Covered by `aws-containers` |
 | Guides | API Reference: https://docs.aws.amazon.com/app-mesh/latest/APIReference/<br>User Guide: https://docs.aws.amazon.com/app-mesh/latest/userguide/ |
 
 ## Notes

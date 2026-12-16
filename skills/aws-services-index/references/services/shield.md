@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2016-06-02` |
 | CLI namespace | `aws shield` |
 | IAM prefix | `shield` |
-| Skill | Not yet covered (planned: `aws-security`) |
+| Skill | Covered by `aws-security` |
 | Guides | not matched (no `llms.txt` whose product equals the model title) |
 
 ## Notes

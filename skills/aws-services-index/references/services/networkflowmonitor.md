@@ -27,7 +27,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2023-04-19` |
 | CLI namespace | `aws networkflowmonitor` |
 | IAM prefix | `networkflowmonitor` |
-| Skill | Not yet covered (planned: `aws-networking`) |
+| Skill | Covered by `aws-networking` |
 | Guides | API Reference: https://docs.aws.amazon.com/networkflowmonitor/2.0/APIReference/ |
 
 ## Notes

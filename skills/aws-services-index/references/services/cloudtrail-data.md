@@ -26,7 +26,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2021-08-11` |
 | CLI namespace | `aws cloudtrail-data` |
 | IAM prefix | `cloudtrail-data` |
-| Skill | Not yet covered (planned: `aws-observability`) |
+| Skill | Covered by `aws-observability` |
 | Guides | not matched (no `llms.txt` whose product equals the model title) |
 
 ## Notes

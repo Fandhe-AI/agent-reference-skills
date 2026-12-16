@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2016-08-10` |
 | CLI namespace | `aws batch` |
 | IAM prefix | `batch` |
-| Skill | Not yet covered (planned: `aws-ec2-compute`) |
+| Skill | Covered by `aws-ec2-compute` |
 | Guides | API Reference: https://docs.aws.amazon.com/batch/latest/APIReference/<br>User Guide: https://docs.aws.amazon.com/batch/latest/userguide/ |
 
 ## Notes

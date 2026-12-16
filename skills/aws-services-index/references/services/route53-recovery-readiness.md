@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2019-12-02` |
 | CLI namespace | `aws route53-recovery-readiness` |
 | IAM prefix | `route53-recovery-readiness` |
-| Skill | Not yet covered (planned: `aws-networking`) |
+| Skill | Covered by `aws-networking` |
 | Guides | not matched (no `llms.txt` whose product equals the model title) |
 
 ## Notes

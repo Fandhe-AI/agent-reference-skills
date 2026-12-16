@@ -30,7 +30,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2014-05-15` |
 | CLI namespace | `aws route53domains` |
 | IAM prefix | `route53domains` |
-| Skill | Not yet covered (planned: `aws-networking`) |
+| Skill | Covered by `aws-networking` |
 | Guides | not matched (no `llms.txt` whose product equals the model title) |
 
 ## Notes

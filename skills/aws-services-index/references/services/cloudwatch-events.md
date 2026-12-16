@@ -30,7 +30,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2015-10-07` |
 | CLI namespace | not listed for this model in the AWS CLI v2 command reference (2.42.7); `aws events` is the namespace of model `eventbridge` (sdkId `EventBridge`), which has the same endpoint prefix `events` and API version `2015-10-07` |
 | IAM prefix | `events` |
-| Skill | Not yet covered (planned: `aws-app-integration`) |
+| Skill | Covered by `aws-app-integration` |
 | Guides | not matched (no `llms.txt` whose product equals the model title) |
 
 ## Notes

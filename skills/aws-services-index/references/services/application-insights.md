@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2018-11-25` |
 | CLI namespace | `aws application-insights` |
 | IAM prefix | `applicationinsights` |
-| Skill | Not yet covered (planned: `aws-observability`) |
+| Skill | Covered by `aws-observability` |
 | Guides | API Reference: https://docs.aws.amazon.com/cloudwatch/latest/APIReference/ |
 
 ## Notes

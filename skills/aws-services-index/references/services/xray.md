@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2016-04-12` |
 | CLI namespace | `aws xray` |
 | IAM prefix | `xray` |
-| Skill | Not yet covered (planned: `aws-observability`) |
+| Skill | Covered by `aws-observability` |
 | Guides | API Reference: https://docs.aws.amazon.com/xray/latest/api/<br>Developer Guide: https://docs.aws.amazon.com/xray/latest/devguide/ |
 
 ## Notes

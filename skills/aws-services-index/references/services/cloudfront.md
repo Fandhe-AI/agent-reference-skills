@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2020-05-31` |
 | CLI namespace | `aws cloudfront` |
 | IAM prefix | `cloudfront` |
-| Skill | Not yet covered (planned: `aws-networking`) |
+| Skill | Covered by `aws-networking` |
 | Guides | Developer Guide: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/<br>API Reference: https://docs.aws.amazon.com/cloudfront/latest/APIReference/ |
 
 ## Notes

@@ -27,7 +27,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2024-02-28` |
 | CLI namespace | `aws bedrock-agentcore` |
 | IAM prefix | `bedrock-agentcore` |
-| Skill | Not yet covered (planned: `aws-bedrock`) |
+| Skill | Covered by `aws-bedrock` |
 | Guides | Developer Guide: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/ |
 
 ## Notes

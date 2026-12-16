@@ -28,7 +28,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2024-06-13` |
 | CLI namespace | `aws bedrock-data-automation-runtime` |
 | IAM prefix | `bedrock` |
-| Skill | Not yet covered (planned: `aws-bedrock`) |
+| Skill | Covered by `aws-bedrock` |
 | Guides | not matched (no `llms.txt` whose product equals the model title) |
 
 ## Notes

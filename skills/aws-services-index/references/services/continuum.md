@@ -26,7 +26,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2022-07-26` |
 | CLI namespace | `aws continuum` |
 | IAM prefix | `continuum` |
-| Skill | Not yet covered (planned: `aws-security`) |
+| Skill | Covered by `aws-security` |
 | Guides | User Guide: https://docs.aws.amazon.com/continuum/latest/userguide/ |
 
 ## Notes

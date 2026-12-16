@@ -30,7 +30,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2010-12-01` |
 | CLI namespace | `aws elasticbeanstalk` |
 | IAM prefix | `elasticbeanstalk` |
-| Skill | Not yet covered (planned: `aws-ec2-compute`) |
+| Skill | Covered by `aws-ec2-compute` |
 | Guides | API Reference: https://docs.aws.amazon.com/elasticbeanstalk/latest/api/<br>Developer Guide: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/<br>Release Notes: https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/ |
 
 ## Notes

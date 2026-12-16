@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2020-05-15` |
 | CLI namespace | `aws apprunner` |
 | IAM prefix | `apprunner` |
-| Skill | Not yet covered (planned: `aws-containers`) |
+| Skill | Covered by `aws-containers` |
 | Guides | API Reference: https://docs.aws.amazon.com/apprunner/latest/api/<br>Developer Guide: https://docs.aws.amazon.com/apprunner/latest/dg/<br>Release Notes: https://docs.aws.amazon.com/apprunner/latest/relnotes/ |
 
 ## Notes

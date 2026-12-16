@@ -27,7 +27,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2023-11-26` |
 | CLI namespace | `aws eks-auth` |
 | IAM prefix | `eks-auth` |
-| Skill | Not yet covered (planned: `aws-eks`) |
+| Skill | Covered by `aws-eks` |
 | Guides | not matched (no `llms.txt` whose product equals the model title) |
 
 ## Notes

@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2020-12-01` |
 | CLI namespace | `aws devops-guru` |
 | IAM prefix | `devops-guru` |
-| Skill | Not yet covered (planned: `aws-observability`) |
+| Skill | Covered by `aws-observability` |
 | Guides | API Reference: https://docs.aws.amazon.com/devops-guru/latest/APIReference/<br>User Guide: https://docs.aws.amazon.com/devops-guru/latest/userguide/ |
 
 ## Notes

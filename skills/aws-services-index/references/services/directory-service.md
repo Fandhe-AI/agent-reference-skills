@@ -30,7 +30,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2015-04-16` |
 | CLI namespace | `aws ds` |
 | IAM prefix | `ds` |
-| Skill | Not yet covered (planned: `aws-security`) |
+| Skill | Covered by `aws-security` |
 | Guides | Administration Guide: https://docs.aws.amazon.com/directoryservice/latest/admin-guide/<br>API Reference: https://docs.aws.amazon.com/directoryservice/latest/devguide/ |
 
 ## Notes

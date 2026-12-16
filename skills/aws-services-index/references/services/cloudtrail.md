@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2013-11-01` |
 | CLI namespace | `aws cloudtrail` |
 | IAM prefix | `cloudtrail` |
-| Skill | Not yet covered (planned: `aws-observability`) |
+| Skill | Covered by `aws-observability` |
 | Guides | API Reference: https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/<br>User Guide: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/<br>API Reference: https://docs.aws.amazon.com/awscloudtraildata/latest/APIReference/ |
 
 ## Notes

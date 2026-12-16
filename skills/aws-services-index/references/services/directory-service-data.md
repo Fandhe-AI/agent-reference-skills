@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2023-05-31` |
 | CLI namespace | `aws ds-data` |
 | IAM prefix | `ds`, `ds-data` |
-| Skill | Not yet covered (planned: `aws-security`) |
+| Skill | Covered by `aws-security` |
 | Guides | API Reference: https://docs.aws.amazon.com/directoryservicedata/latest/DirectoryServiceDataAPIReference/ |
 
 ## Notes

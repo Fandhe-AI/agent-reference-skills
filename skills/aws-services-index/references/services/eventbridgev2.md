@@ -27,7 +27,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2025-05-15` |
 | CLI namespace | `aws eventsv2` |
 | IAM prefix | `events` |
-| Skill | Not yet covered (planned: `aws-app-integration`) |
+| Skill | Covered by `aws-app-integration` |
 | Guides | not matched (no `llms.txt` whose product equals the model title) |
 
 ## Notes

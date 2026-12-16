@@ -30,7 +30,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2017-09-08` |
 | CLI namespace | `aws serverlessrepo` |
 | IAM prefix | `serverlessrepo` |
-| Skill | Not yet covered (planned: `aws-sam`) |
+| Skill | Covered by `aws-sam` |
 | Guides | not matched (no `llms.txt` whose product equals the model title) |
 
 ## Notes

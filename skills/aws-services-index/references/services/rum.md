@@ -27,7 +27,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2018-05-10` |
 | CLI namespace | `aws rum` |
 | IAM prefix | `rum` |
-| Skill | Not yet covered (planned: `aws-observability`) |
+| Skill | Covered by `aws-observability` |
 | Guides | API Reference: https://docs.aws.amazon.com/cloudwatchrum/latest/APIReference/ |
 
 ## Notes

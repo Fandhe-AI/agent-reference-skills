@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2018-10-26` |
 | CLI namespace | `aws detective` |
 | IAM prefix | `detective` |
-| Skill | Not yet covered (planned: `aws-security`) |
+| Skill | Covered by `aws-security` |
 | Guides | API Reference: https://docs.aws.amazon.com/detective/latest/APIReference/<br>User Guide: https://docs.aws.amazon.com/detective/latest/userguide/ |
 
 ## Notes

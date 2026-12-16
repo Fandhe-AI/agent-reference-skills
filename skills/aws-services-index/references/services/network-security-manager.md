@@ -28,7 +28,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2025-10-30` |
 | CLI namespace | `aws network-security-manager` |
 | IAM prefix | `network-security-manager` |
-| Skill | Not yet covered (planned: `aws-security`) |
+| Skill | Covered by `aws-security` |
 | Guides | not matched (no `llms.txt` whose product equals the model title) |
 
 ## Notes
