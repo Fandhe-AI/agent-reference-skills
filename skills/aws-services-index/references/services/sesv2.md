@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2019-09-27` |
 | CLI namespace | `aws sesv2` |
 | IAM prefix | `ses` |
-| Skill | Not yet covered (planned: `aws-app-integration`) |
+| Skill | Covered by `aws-app-integration` |
 | Guides | API Reference: https://docs.aws.amazon.com/ses/latest/APIReference/<br>Developer Guide: https://docs.aws.amazon.com/ses/latest/dg/ |
 
 ## Notes

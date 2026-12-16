@@ -28,7 +28,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2022-11-30` |
 | CLI namespace | `aws vpc-lattice` |
 | IAM prefix | `vpc-lattice` |
-| Skill | Not yet covered (planned: `aws-networking`) |
+| Skill | Covered by `aws-networking` |
 | Guides | API Reference: https://docs.aws.amazon.com/vpc-lattice/latest/APIReference/<br>User Guide: https://docs.aws.amazon.com/vpc-lattice/latest/ug/ |
 
 ## Notes

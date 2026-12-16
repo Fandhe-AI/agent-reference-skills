@@ -27,7 +27,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2025-08-22` |
 | CLI namespace | `aws nova-act` |
 | IAM prefix | `nova-act` |
-| Skill | Not yet covered (planned: `aws-bedrock`) |
+| Skill | Covered by `aws-bedrock` |
 | Guides | not matched (no `llms.txt` whose product equals the model title) |
 
 ## Notes

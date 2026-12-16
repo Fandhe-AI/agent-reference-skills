@@ -27,7 +27,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2021-12-01` |
 | CLI namespace | `aws verifiedpermissions` |
 | IAM prefix | `verifiedpermissions` |
-| Skill | Not yet covered (planned: `aws-security`) |
+| Skill | Covered by `aws-security` |
 | Guides | API Reference: https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/<br>User Guide: https://docs.aws.amazon.com/verifiedpermissions/latest/userguide/ |
 
 ## Notes

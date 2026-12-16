@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2015-12-08` |
 | CLI namespace | `aws acm` |
 | IAM prefix | `acm` |
-| Skill | Not yet covered (planned: `aws-security`) |
+| Skill | Covered by `aws-security` |
 | Guides | API Reference: https://docs.aws.amazon.com/acm/latest/APIReference/<br>User Guide: https://docs.aws.amazon.com/acm/latest/userguide/ |
 
 ## Notes

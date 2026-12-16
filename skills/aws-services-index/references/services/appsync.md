@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2017-07-25` |
 | CLI namespace | `aws appsync` |
 | IAM prefix | `appsync` |
-| Skill | Not yet covered (planned: `aws-apis-graphql`) |
+| Skill | Covered by `aws-apis-graphql` |
 | Guides | API Reference: https://docs.aws.amazon.com/appsync/latest/APIReference/ |
 
 ## Notes

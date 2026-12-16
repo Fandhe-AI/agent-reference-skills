@@ -30,7 +30,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2013-04-01` |
 | CLI namespace | `aws route53` |
 | IAM prefix | `route53` |
-| Skill | Not yet covered (planned: `aws-networking`) |
+| Skill | Covered by `aws-networking` |
 | Guides | Developer Guide: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/ |
 
 ## Notes

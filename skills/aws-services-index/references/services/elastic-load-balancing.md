@@ -30,7 +30,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2012-06-01` |
 | CLI namespace | `aws elb` |
 | IAM prefix | `elasticloadbalancing` |
-| Skill | Not yet covered (planned: `aws-ec2-compute`) |
+| Skill | Covered by `aws-ec2-compute` |
 | Guides | API Reference: https://docs.aws.amazon.com/elasticloadbalancing/2012-06-01/APIReference/<br>API Reference: https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/<br>User Guide: https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/ |
 
 ## Notes

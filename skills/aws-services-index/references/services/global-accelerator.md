@@ -30,7 +30,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2018-08-08` |
 | CLI namespace | `aws globalaccelerator` |
 | IAM prefix | `globalaccelerator` |
-| Skill | Not yet covered (planned: `aws-networking`) |
+| Skill | Covered by `aws-networking` |
 | Guides | API Reference: https://docs.aws.amazon.com/global-accelerator/latest/api/<br>Developer Guide: https://docs.aws.amazon.com/global-accelerator/latest/dg/ |
 
 ## Notes

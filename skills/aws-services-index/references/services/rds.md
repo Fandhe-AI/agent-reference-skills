@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2014-10-31` |
 | CLI namespace | `aws rds` |
 | IAM prefix | `rds` |
-| Skill | Not yet covered (planned: `aws-rds-aurora`) |
+| Skill | Covered by `aws-rds-aurora` |
 | Guides | API Reference: https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/<br>User Guide: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/<br>Getting Started Guide: https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/ |
 
 ## Notes

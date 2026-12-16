@@ -30,7 +30,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2010-08-01` |
 | CLI namespace | `aws cloudwatch` |
 | IAM prefix | `cloudwatch` |
-| Skill | Not yet covered (planned: `aws-observability`) |
+| Skill | Covered by `aws-observability` |
 | Guides | API Reference: https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/<br>Command Line Reference: https://docs.aws.amazon.com/AmazonCloudWatch/latest/cli/<br>User Guide: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/ |
 
 ## Notes

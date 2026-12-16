@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2019-07-05` |
 | CLI namespace | `aws networkmanager` |
 | IAM prefix | `networkmanager` |
-| Skill | Not yet covered (planned: `aws-networking`) |
+| Skill | Covered by `aws-networking` |
 | Guides | API Reference: https://docs.aws.amazon.com/networkmanager/latest/APIReference/ |
 
 ## Notes

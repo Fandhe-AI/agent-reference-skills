@@ -28,7 +28,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2018-05-10` |
 | CLI namespace | `aws dsql` |
 | IAM prefix | `dsql` |
-| Skill | Not yet covered (planned: `aws-rds-aurora`) |
+| Skill | Covered by `aws-rds-aurora` |
 | Guides | API Reference: https://docs.aws.amazon.com/aurora-dsql/latest/APIReference/<br>User Guide: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/ |
 
 ## Notes

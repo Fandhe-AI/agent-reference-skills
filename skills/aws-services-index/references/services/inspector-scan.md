@@ -28,7 +28,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2023-08-08` |
 | CLI namespace | `aws inspector-scan` |
 | IAM prefix | `inspector-scan` |
-| Skill | Not yet covered (planned: `aws-security`) |
+| Skill | Covered by `aws-security` |
 | Guides | not matched (no `llms.txt` whose product equals the model title) |
 
 ## Notes

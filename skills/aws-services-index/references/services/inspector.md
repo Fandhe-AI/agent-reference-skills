@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2016-02-16` |
 | CLI namespace | `aws inspector` |
 | IAM prefix | `inspector` |
-| Skill | Not yet covered (planned: `aws-security`) |
+| Skill | Covered by `aws-security` |
 | Guides | User Guide: https://docs.aws.amazon.com/inspector/latest/user/ |
 
 ## Notes

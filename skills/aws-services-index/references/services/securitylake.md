@@ -27,7 +27,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2018-05-10` |
 | CLI namespace | `aws securitylake` |
 | IAM prefix | `securitylake` |
-| Skill | Not yet covered (planned: `aws-security`) |
+| Skill | Covered by `aws-security` |
 | Guides | API Reference: https://docs.aws.amazon.com/security-lake/latest/APIReference/<br>User Guide: https://docs.aws.amazon.com/security-lake/latest/userguide/ |
 
 ## Notes

@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2014-05-30` |
 | CLI namespace | `aws cloudhsm` |
 | IAM prefix | `cloudhsm` |
-| Skill | Not yet covered (planned: `aws-security`) |
+| Skill | Covered by `aws-security` |
 | Guides | not matched (no `llms.txt` whose product equals the model title) |
 
 ## Notes

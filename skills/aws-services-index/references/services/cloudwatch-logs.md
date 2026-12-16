@@ -30,7 +30,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2014-03-28` |
 | CLI namespace | `aws logs` |
 | IAM prefix | `logs` |
-| Skill | Not yet covered (planned: `aws-observability`) |
+| Skill | Covered by `aws-observability` |
 | Guides | User Guide: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/<br>API Reference: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/ |
 
 ## Notes

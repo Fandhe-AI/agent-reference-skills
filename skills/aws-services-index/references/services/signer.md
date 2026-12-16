@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2017-08-25` |
 | CLI namespace | `aws signer` |
 | IAM prefix | `signer` |
-| Skill | Not yet covered (planned: `aws-security`) |
+| Skill | Covered by `aws-security` |
 | Guides | API Reference: https://docs.aws.amazon.com/signer/latest/api/<br>Developer Guide: https://docs.aws.amazon.com/signer/latest/developerguide/ |
 
 ## Notes

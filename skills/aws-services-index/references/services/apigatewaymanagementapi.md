@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2018-11-29` |
 | CLI namespace | `aws apigatewaymanagementapi` |
 | IAM prefix | `apigateway`, `execute-api` |
-| Skill | Not yet covered (planned: `aws-apis-graphql`) |
+| Skill | Covered by `aws-apis-graphql` |
 | Guides | not matched (no `llms.txt` whose product equals the model title) |
 
 ## Notes

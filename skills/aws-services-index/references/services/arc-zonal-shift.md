@@ -27,7 +27,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2022-10-30` |
 | CLI namespace | `aws arc-zonal-shift` |
 | IAM prefix | `arc-zonal-shift` |
-| Skill | Not yet covered (planned: `aws-networking`) |
+| Skill | Covered by `aws-networking` |
 | Guides | not matched (no `llms.txt` whose product equals the model title) |
 
 ## Notes

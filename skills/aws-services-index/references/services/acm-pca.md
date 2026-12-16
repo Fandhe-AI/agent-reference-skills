@@ -30,7 +30,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2017-08-22` |
 | CLI namespace | `aws acm-pca` |
 | IAM prefix | `acm-pca` |
-| Skill | Not yet covered (planned: `aws-security`) |
+| Skill | Covered by `aws-security` |
 | Guides | not matched (no `llms.txt` whose product equals the model title) |
 
 ## Notes

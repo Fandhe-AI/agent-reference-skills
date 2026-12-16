@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2018-02-27` |
 | CLI namespace | `aws pi` |
 | IAM prefix | `pi` |
-| Skill | Not yet covered (planned: `aws-rds-aurora`) |
+| Skill | Covered by `aws-rds-aurora` |
 | Guides | not matched (no `llms.txt` whose product equals the model title) |
 
 ## Notes

@@ -30,7 +30,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2012-10-25` |
 | CLI namespace | `aws directconnect` |
 | IAM prefix | `directconnect` |
-| Skill | Not yet covered (planned: `aws-networking`) |
+| Skill | Covered by `aws-networking` |
 | Guides | User Guide: https://docs.aws.amazon.com/directconnect/latest/UserGuide/ |
 
 ## Notes

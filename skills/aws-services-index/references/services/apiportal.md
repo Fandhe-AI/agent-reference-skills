@@ -27,7 +27,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2026-04-30` |
 | CLI namespace | `aws apiportal` |
 | IAM prefix | `apiportal` |
-| Skill | Not yet covered (planned: `aws-apis-graphql`) |
+| Skill | Covered by `aws-apis-graphql` |
 | Guides | not matched (no `llms.txt` whose product equals the model title) |
 
 ## Notes

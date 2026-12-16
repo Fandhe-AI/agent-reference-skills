@@ -30,7 +30,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2015-07-09` |
 | CLI namespace | `aws apigateway` |
 | IAM prefix | `apigateway` |
-| Skill | Not yet covered (planned: `aws-apis-graphql`) |
+| Skill | Covered by `aws-apis-graphql` |
 | Guides | API Reference: https://docs.aws.amazon.com/apigateway/latest/api/<br>Developer Guide: https://docs.aws.amazon.com/apigateway/latest/developerguide/<br>API Reference: https://docs.aws.amazon.com/apigatewayv2/latest/api-reference/ |
 
 ## Notes

@@ -28,7 +28,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2022-07-26` |
 | CLI namespace | `aws arc-region-switch` |
 | IAM prefix | `arc-region-switch` |
-| Skill | Not yet covered (planned: `aws-networking`) |
+| Skill | Covered by `aws-networking` |
 | Guides | not matched (no `llms.txt` whose product equals the model title) |
 
 ## Notes
