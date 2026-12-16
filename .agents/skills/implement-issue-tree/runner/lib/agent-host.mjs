@@ -15,7 +15,7 @@
 //
 // 実行仕様（Phase P6）: プロンプトの 0 行目が `<!-- iit-exec v1 {json} -->` なら、モデルを介さずに
 // `bash <skillDir>/scripts/run-verified.sh <sha256> <script> ...argv` を shell なしで起動して結果を返す
-// （仕様の正本は references/script-trust-model.md の「機械的な段の実行仕様」）。label ごとの許可表
+// （仕様の正本は references/script-trust-exec-spec.md の「機械的な段の実行仕様」）。label ごとの許可表
 // （EXEC_RULES）に合わない仕様は実行せず失敗値を返す。封筒の照合（nonce・sha256・入力の束縛）は従来どおり
 // ホストが行い、ここは標準出力の最終行を解釈せずに返すだけである。
 //
@@ -125,7 +125,7 @@ const rule = (head, script, modes, ret, fail) => Object.freeze({ re: new RegExp(
 
 /**
  * label ごとの許可表（上から最初に label が一致した行だけで判定する。一致した行の script・mode・ret・fail の
- * どれかが仕様と合わなければ実行しない）。対象の段は script-trust-model.md の「対象の段」と P6 src の
+ * どれかが仕様と合わなければ実行しない）。対象の段は script-trust-exec-spec.md の「対象の段」と P6 src の
  * execSpecLine の呼び出し箇所から作った。表に無い label の仕様は実行しない（fail-closed）。
  */
 export const EXEC_RULES = Object.freeze([

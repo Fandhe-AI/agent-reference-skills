@@ -147,4 +147,4 @@ GraphQL の `errors`・`pullRequest` の欠落・最新コミットの oid が `
 - `dryRun: true` では測定しない（`apiRate.observed` は `false`）。
 - 各エージェント内の `gh` 呼び出しの個別のレート制限は、既存の再試行・分類（`pr-push` の `rate-limited` など）に任せる。このゲートは新規着手・再開の頭でだけ働く。
 - 封筒つきの測定値は転記ミスの検出であり、マージ・push・削除の可否には使わない（`script-trust-model.md`）。
-- ゲートの測定と待機後の再測定は agent 呼び出しを使う。最初の着手でも通過後に予算を再判定し、待機前の測定分は免除、待機後の再測定分は数える（Issue #1027。`agent-call-budget.md` の前進保証）。
+- ゲートの測定と待機後の再測定は agent 呼び出しを使う。最初の着手でも通過後に予算を再判定し、待機前の測定分は免除、待機後の再測定分は数える（Issue #1027。`agent-call-budget/counting-and-stop.md` の前進保証）。
