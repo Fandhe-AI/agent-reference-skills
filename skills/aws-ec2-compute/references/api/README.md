@@ -17,3 +17,5 @@
 | Amazon Elastic VMware Service (`evs`) | Amazon Elastic VMware Service (Amazon EVS) is a service that you can use to deploy a VMware Cloud Foundation (VCF) ... | [evs/README.md](evs/README.md) |
 | EC2 Image Builder (`imagebuilder`) | EC2 Image Builder automates the creation, management, and deployment of customized, secure, and up-to-date server ... | [imagebuilder/README.md](imagebuilder/README.md) |
 | Amazon Lightsail (`lightsail`) | Amazon Lightsail is the easiest way to get started with Amazon Web Services (Amazon Web Services) for developers who ... | [lightsail/README.md](lightsail/README.md) |
+| AWS Parallel Computing Service (`pcs`) | Parallel Computing Service (PCS) is a managed service that makes it easier for you to run and scale your high ... | [pcs/README.md](pcs/README.md) |
+| Amazon Recycle Bin (`rbin`) | This is the Recycle Bin API Reference. | [rbin/README.md](rbin/README.md) |
