@@ -4,11 +4,11 @@ description: context（トークン）を増やさない予算規約。SKILL.md�
 
 # context 予算規約
 
-**context の消費は常に最小にする。** 根拠・実測・例外の内訳は `../../docs/context-budget.md`。KB は 1,000 バイト（`wc -c`）で数える（`./skill-anatomy.md` と同じ）。
+**context の消費は常に最小にする。** 根拠・実測・例外の内訳・KB の数え方（`./skill-anatomy.md` と同じ）は `../../docs/context-budget.md`。
 
 ## 原則
 
-- **常時ロードを純増させない。** CLAUDE.md・`paths:` の無い rules・agents に書き足す前に、`paths:` 付きの rule、`docs/` の主題別ファイル、コミットや PR 本文で足りないかを考える。足すなら、同じ量を削るか移す。この規約のファイルを初めて置くときの一度きりの増分は対象外とする。
+- **常時ロードを純増させない。** CLAUDE.md・`paths:` の無い rules・agents に書き足す前に、`paths:` 付きの rule、`docs/` の主題別ファイル、コミットや PR 本文で足りないかを考える。足すなら、同じ量を削るか移す。この規約のファイル自身を初めて置くときの一度きりの増分は対象外とする（予算は守る）。
 - **`paths:` は特定のパスの作業でしか要らない rule にだけ付ける。** コミット・セキュリティ・委譲・検証など、パスに紐づかない行動規範には付けない。
 - **要約で縮めない。** 禁止事項・判定基準・停止条件・完了条件は削らない。減らすときは、原文のまま移動させる。
 - **常時ロードを増減させる PR では、本文に増減のバイト数を書く。**
@@ -19,7 +19,7 @@ description: context（トークン）を増やさない予算規約。SKILL.md�
 |------|------|
 | SKILL.md | 上限 30 KB・目標 20 KB・500 行以下。超えるときは `./skill-anatomy.md`「補助ファイル」節に従い探索ガイドを分ける |
 | 補助ファイル（`layout.md`・`task-map.md`・`coverage.md`・`freshness.md`） | 1 ファイル 30 KB 以内。超えるなら主題で分ける |
-| references の 1 ページ | 公式ドキュメントを写したものは対象外（下の「references の例外」）。新しく書く・全面的に書き直すものは 30 KB 以内を目標 |
+| references の 1 ページ | 30 KB 以内。対象外と手書きの扱いは下の「references の例外」 |
 | CLAUDE.md | 20 KB 以下 |
 | `paths:` 無しの rules | 1 本 5 KB 以下・合計 30 KB 以下。特定パスの作業でしか要らない rule には `paths:` を付ける |
 | `.claude/agents/**/*.md` | 1 本 5 KB 以下。frontmatter の `name`・`model`・`tools` は予算のために変えない |
@@ -32,7 +32,7 @@ description: context（トークン）を増やさない予算規約。SKILL.md�
 
 ## references の例外
 
-公式ドキュメントを写した references（reference-updater などで生成・更新するもの）は、1 ファイル 30 KB の上限の**対象外**とする。読むときは全文を読まず、`grep -n '^#'` と `offset`/`limit` で該当節だけ読む。新しく書く・全面的に書き直す references は 30 KB 以内を目標にする。機械生成の references（生成器の出力。どのディレクトリが当たるかは docs の「例外（決定）」の表）も対象外とする。手書きの references は、更新するときに 30 KB 以下へ分ける。機械生成か手書きか決まっていないページは、分ける前に確かめる。例外の対象でも手書きでも、原典との対応を壊す分割はしない。理由・対象の本数・内訳は `../../docs/context-budget.md`。
+公式ドキュメントを写した references（reference-updater などで生成・更新するもの）は、1 ファイル 30 KB の上限の**対象外**とする。読むときは全文を読まず、`grep -n '^#'` と `offset`/`limit` で該当節だけ読む。新しく書く・全面的に書き直す references は 30 KB 以内を目標にする。機械生成の references（生成器の出力。どのディレクトリが当たるかは docs の「例外（決定）」の表）も対象外とする。手書きの references は、更新するときに 30 KB 以下へ分ける。機械生成か手書きか決まっていないページは、分ける前に確かめる。例外の対象でも手書きでも、原典との対応を壊す分割はしない。
 
 ## 作業習慣
 
