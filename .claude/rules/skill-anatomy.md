@@ -36,7 +36,7 @@ skills/<library-name>/
 | --- | --- | --- |
 | `name` | ディレクトリ名と一致 | `^[a-z0-9]+(-[a-z0-9]+)*$`・64 字以内（Agent Skills 標準 / OpenCode 推奨。`_` 不可） |
 | `description` | 日本語・`>` ブロックスカラー | description-style.md 準拠 |
-| `user-invocable` | `false`（通常） | Claude が自動参照する場合は false |
+| `user-invocable` | 必須。`true` / `false` のみ（通常は `false`） | CI（`check-skill-structure.sh`）が検査する。Claude が自動参照する場合は false |
 
 配布スキルは Claude Code（`.claude/skills/`）に加え Codex・OpenCode（`.agents/skills/`）にも導入されるため、以下を守る。
 
