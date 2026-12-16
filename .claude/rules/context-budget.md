@@ -32,7 +32,7 @@ description: context（トークン）を増やさない予算規約。SKILL.md�
 
 ## references の例外
 
-公式ドキュメントを写した references（reference-updater などで生成・更新するもの）は、1 ファイル 30 KB の上限の**対象外**とする。索引（README・task-map 等）から引いて必要な節だけ読む前提のファイルで、分割しても次の更新で再生成されるため。読むときは全文を読まず、`grep -n '^#'` と `offset`/`limit` で該当節だけ読む。新しく書く・全面的に書き直す references は 30 KB 以内を目標にする。対象の本数・内訳は `../../docs/context-budget.md`。
+公式ドキュメントを写した references（reference-updater などで生成・更新するもの）は、1 ファイル 30 KB の上限の**対象外**とする。索引（README・task-map 等）から引いて必要な節だけ読む前提のファイルで、分割しても次の更新で再生成されるため。読むときは全文を読まず、`grep -n '^#'` と `offset`/`limit` で該当節だけ読む。新しく書く・全面的に書き直す references は 30 KB 以内を目標にする。例外の対象でも、原典との対応を壊す分割はしない。対象の本数・内訳は `../../docs/context-budget.md`。
 
 ## 作業習慣
 
