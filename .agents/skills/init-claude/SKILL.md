@@ -101,6 +101,7 @@ cat <target-repo>/.github/workflows/*.yml 2>/dev/null | head -60 || true
 | `conventional-commits.md` | Conventional Commits 詳細規約 |
 | `code-comment-style.md` | コメント規約（役割・契約・理由だけを短く・長さの目安・経緯は書かない）。規約（rule）は init-claude が生成し、規約に従ってコメントを追加・補強・整理する `comment-code`（skill）は npx skills add で導入される |
 | `out-of-scope-tracking.md` | 実装対象外の追跡規約（スコープ外事項を放置しない） |
+| `context-budget.md` | context 予算（常時ロードの予算・書き足す原則・読み方）。`paths:` 無し。同梱の雛形をそのまま置き、リポに合わせて変えない |
 
 #### Skills 設計方針
 
@@ -160,7 +161,7 @@ main の役割・パスベース切り替え表・model 配分表
 ## Rules
 （3-1 では見出しのみ。ルールファイル一覧の表は 3-3 完了後に 3-6 で確定する）
 （標準セット: delegation / delegation-impl / coding-<lang> / security / japanese-style /
-  conventional-commits / code-comment-style / out-of-scope-tracking）
+  conventional-commits / code-comment-style / out-of-scope-tracking / context-budget）
 
 ## Current Skills
 （3-1 では見出しのみ。導入済みスキル一覧は 3-5 完了後に 3-6 で確定する）
@@ -246,41 +247,11 @@ Step 2 で設計したルールを `.claude/rules/` に作成する。
 
 ##### out-of-scope-tracking.md の雛形骨子
 
-```markdown
-# 実装対象外の追跡規約
+`references/rule-templates.md` の「out-of-scope-tracking.md の雛形骨子」節にある。
 
-## 目的
+##### context-budget.md
 
-実装・レビュー中にスコープ外と判断した事項を放置しない。
-後で埋もれるのを防ぐため、発見したタイミングで Issue に記録して追跡可能にする。
-
-## フロー
-
-1. **検出**: 実装・レビュー中にスコープ外と判断した事項をメモする
-2. **既存 Issue の確認**:
-   ```bash
-   gh issue list --search "${KEYWORD}" --state open
-   ```
-   キーワードは `"${KEYWORD}"` でクォートして渡す。
-3. **ユーザーに承認を得る**: 既存 Issue への追記か新規起票かをユーザーと確認する
-4. **記録**:
-   - 既存 Issue がある場合:
-
-```bash
-gh issue comment "${ISSUE_NUMBER}" --body "$(cat <<'EOF'
-（本文をここに記述）
-EOF
-)"
-```
-
-   - 存在しない場合: `create-issue-tree` または `create-issue` で適切な親 Issue 配下に起票
-5. **元 PR・レビューに切り出し先を記録**: コメントまたは PR 本文に切り出し先の Issue 番号を記載する
-
-## 注意
-
-- ユーザーの承認なしに勝手に Issue を起票しない
-- スコープ外の修正を現在の PR に混入させない（別 Issue・別 PR で対処する）
-```
+調整せず、このスキルの `assets/rules/context-budget.md`（SKILL.md と同じディレクトリの下）をバイト単位でそのまま写す。手順と CLAUDE.md の Rules 表の行は `references/rule-templates.md` の「context-budget.md」節。
 
 #### 3-4. settings.json を生成する
 

@@ -24,7 +24,7 @@
 # HEAD sha を取得（push のたびに取り直す）
 HEAD_SHA=$(gh pr view <pr-number> --json headRefOid -q .headRefOid)
 
-# CI の完了待ち（monitor が run-verified.sh 経由で実行する。--attempt を 1 から最大 30 回まで増やして再実行 = およそ 40 分）
+# CI の完了待ち（monitor が run-verified.sh 経由で実行する。--attempt を 1 から最大 30 回まで増やして再実行 = およそ 40 分。上限はスクリプトが強制する）
 bash "<skillDir>/scripts/run-verified.sh" <sha256> observe-pr.sh --nonce <nonce> --mode checks --pr <pr-number> --until settled --wait --attempt 1
 # 封筒の payload: passed / pending / failed / total。pending が 0 件で met。failed が 0 件、pending が 0 件であること
 

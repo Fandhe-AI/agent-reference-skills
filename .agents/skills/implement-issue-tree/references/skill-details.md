@@ -24,3 +24,4 @@ SKILL.md が引く節見出し（`skill-details.md「…」` と書いた名前�
 | Step 6 マージ不能・fix・baseRedGate・上限・再走査・対象外 | `skill-details-merge-fix.md` | 「Step 6 全チェックが pass に見えるのにマージが進まない場合」、「Step 6 fix と base 取り込み専用ループ」、「Step 6 base 側の失敗のゲート（baseRedGate）」、「Step 6 修正上限到達の分類と StructuredOutput 未返却の fail-safe」、「Step 6 強制スレッド再走査の救済ラウンド」、「Step 6 対象外コメントの扱い」 |
 | Step 8・ビルド・失敗例・運用・モデル | `skill-details-report-ops.md` | 「Step 8 最終レポート（全文）」、「検証: 開発ファイルとビルド（全文）」、「よくある失敗（全文）」、「一斉同期・大量 PR 投入時の運用ガード（全文）」、「モデル / effort 割り当て（全文）」 |
 | 注意事項・Step 7・原文 | `skill-details-notes.md` | 「注意事項（全文）」、「Step 7 コマンド例（原文）」、「frontmatter の description（移動前の原文）」、「SKILL.md で言い換えた短い段落の原文」 |
+| 並列投入の概要・Codex・モデル表・よくある失敗の 1 行（SKILL.md から移動） | `skill-details-runtime-notes.md` | 「並列投入の概要（SKILL.md 冒頭から移動）」、「Codex で実行する」、「モデル / effort 割り当て（SKILL.md の表）」、「よくある失敗（SKILL.md から移した行）」 |
