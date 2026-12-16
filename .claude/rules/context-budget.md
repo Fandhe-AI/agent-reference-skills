@@ -4,7 +4,7 @@ description: context（トークン）を増やさない予算規約。SKILL.md�
 
 # context 予算規約
 
-**context の消費は常に最小にする。** 根拠・実測・例外の内訳・KB の数え方（`./skill-anatomy.md` と同じ）は `../../docs/context-budget.md`。
+**context の消費は常に最小にする。** KB は 1,000 バイト（`wc -c`）で数える。根拠・実測・例外の内訳は `../../docs/context-budget.md`。
 
 ## 原則
 
