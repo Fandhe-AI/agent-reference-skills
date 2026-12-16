@@ -7,11 +7,11 @@ user-invocable: false
 
 # aws-ec2-compute
 
-AWS (Amazon Web Services) の EC2・コンピュート系スキル（部分版）。現時点で収録したモデルは下記のとおり。
+AWS (Amazon Web Services) の EC2・コンピュート系スキル。
 
-収録済み: 下記ディレクトリ構成の 17 モデル全部（全 operation とデータ型。`pcs` は Parallel Computing Service、`rbin` は Recycle Bin。operation 数は各 README）。
-収録済み（IAM）: `references/iam-actions/` の `application-autoscaling`・`autoscaling`・`autoscaling-plans`・`batch`・`dlm`・`ebs`・`ec2`（`ec2-1.md`〜`ec2-7.md`）・`ec2-instance-connect`・`ec2messages`・`elasticbeanstalk`・`elasticloadbalancing`・`evs`・`imagebuilder` の各プレフィックス。
-未収録: `lightsail`・`pcs`・`rbin` の IAM アクションページと手書きガイド。
+収録済み: 下記ディレクトリ構成の 17 モデル全部の operation とデータ型（`pcs` は Parallel Computing Service、`rbin` は Recycle Bin。operation 数は各 README）。
+収録済み（IAM）: `references/iam-actions/` の全プレフィックス（`ec2` は `ec2-1.md`〜`ec2-7.md`）。
+未収録: 手書きガイド。
 
 参照本文は英語（Smithy モデル・Service Authorization Reference 由来）。
 
@@ -38,7 +38,7 @@ skills/aws-ec2-compute/
       lightsail/                   # README.md、operations-1〜3、shapes-1〜3
       pcs/  rbin/                  # README.md、operations-1、shapes-1
     iam-actions/             # 機械生成: Service Authorization Reference
-      README.md              # lightsail・pcs・rbin 以外の全プレフィックス（ec2 は ec2-1〜7）の 19 ページ
+      README.md              # 全プレフィックス（ec2 は ec2-1〜7）の 22 ページ
 ```
 
 `samples/` と `scripts/` は無い。
@@ -62,27 +62,29 @@ skills/aws-ec2-compute/
 
 ## タスク → カテゴリ マッピング
 
+api 行は各 operation の入出力・エラーとデータ型が対象。
+
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
 | 収録モデルの索引 | api | [api](references/api/README.md) |
-| RegisterScalableTarget・PutScalingPolicy・PutScheduledAction・DescribeScalingActivities・GetPredictiveScalingForecast の入出力・エラー、データ型 | api (application-auto-scaling) | [application-auto-scaling](references/api/application-auto-scaling/README.md) |
-| CreateScalingPlan・UpdateScalingPlan・DescribeScalingPlans・GetScalingPlanResourceForecastData の入出力・エラー、ScalingPlan・ScalingInstruction などのデータ型 | api (auto-scaling-plans) | [auto-scaling-plans](references/api/auto-scaling-plans/README.md) |
-| CreateAutoScalingGroup・UpdateAutoScalingGroup・StartInstanceRefresh・PutScalingPolicy・PutLifecycleHook の入出力・エラー、AutoScalingGroup・MixedInstancesPolicy などのデータ型 | api (auto-scaling) | [auto-scaling](references/api/auto-scaling/README.md) |
-| CreateComputeEnvironment・CreateJobQueue・ListJobs・CancelJob・SubmitJob・RegisterJobDefinition の入出力・エラー、JobSummary・RetryStrategy などのデータ型 | api (batch) | [batch](references/api/batch/README.md) |
-| CreateLifecyclePolicy・GetLifecyclePolicies・UpdateLifecyclePolicy の入出力・エラー、データ型 | api (dlm) | [dlm](references/api/dlm/README.md) |
-| StartSnapshot・PutSnapshotBlock・CompleteSnapshot・ListChangedBlocks の入出力・エラー、データ型 | api (ebs) | [ebs](references/api/ebs/README.md) |
-| SendSSHPublicKey・SendSerialConsoleSSHPublicKey の入出力・エラー、データ型 | api (ec2-instance-connect) | [ec2-instance-connect](references/api/ec2-instance-connect/README.md) |
-| AllocateAddress・AttachVolume・CreateFleet・RunInstances・TerminateInstances・DescribeSubnets・DescribeTags の入出力・エラー、データ型 | api (ec2) | [ec2](references/api/ec2/README.md) |
-| CreateApplication・CreateEnvironment・UpdateEnvironment・DescribeEnvironments・SwapEnvironmentCNAMEs の入出力・エラー、データ型 | api (elastic-beanstalk) | [elastic-beanstalk](references/api/elastic-beanstalk/README.md) |
-| CreateLoadBalancer（Classic）・RegisterInstancesWithLoadBalancer・ConfigureHealthCheck・CreateLoadBalancerListeners・DescribeInstanceHealth の入出力・エラー、データ型 | api (elastic-load-balancing) | [elastic-load-balancing](references/api/elastic-load-balancing/README.md) |
-| CreateLoadBalancer・CreateTargetGroup・RegisterTargets・DeregisterTargets の入出力・エラー、データ型 | api (elastic-load-balancing-v2) | [elastic-load-balancing-v2](references/api/elastic-load-balancing-v2/README.md) |
-| CreateProxy・UpdateProxyConfiguration・AssociateCertificate・ListProxies の入出力・エラー、データ型 | api (elb-proxy) | [elb-proxy](references/api/elb-proxy/README.md) |
-| CreateEnvironment・CreateEnvironmentHost・GetEnvironment・ListEnvironments の入出力・エラー、データ型 | api (evs) | [evs](references/api/evs/README.md) |
-| CreateImage・CreateImagePipeline・CreateComponent・StartImagePipelineExecution の入出力・エラー、データ型 | api (imagebuilder) | [imagebuilder](references/api/imagebuilder/README.md) |
-| AllocateStaticIp・AttachDisk・CreateInstances・CreateContainerService・GetInstances・PutAlarm の入出力・エラー、データ型 | api (lightsail) | [lightsail](references/api/lightsail/README.md) |
-| CreateCluster・CreateComputeNodeGroup・CreateQueue・UpdateComputeNodeGroup・ListClusters の入出力・エラー、データ型 | api (pcs) | [pcs](references/api/pcs/README.md) |
-| CreateRule・GetRule・ListRules・LockRule・UnlockRule・UpdateRule の入出力・エラー、データ型 | api (rbin) | [rbin](references/api/rbin/README.md) |
-| Auto Scaling・Batch・DLM・EBS・EC2・EC2 Instance Connect・ec2messages・Elastic Beanstalk・ELB・EVS・Image Builder の IAM アクション（Lightsail・PCS・Recycle Bin は未収録）のアクセスレベル・リソース型・ARN・condition key、operation との対応 | iam-actions | [iam-actions](references/iam-actions/README.md) |
+| RegisterScalableTarget・PutScalingPolicy・PutScheduledAction・DescribeScalingActivities・GetPredictiveScalingForecast | api (application-auto-scaling) | [application-auto-scaling](references/api/application-auto-scaling/README.md) |
+| CreateScalingPlan・UpdateScalingPlan・DescribeScalingPlans・GetScalingPlanResourceForecastData | api (auto-scaling-plans) | [auto-scaling-plans](references/api/auto-scaling-plans/README.md) |
+| CreateAutoScalingGroup・UpdateAutoScalingGroup・StartInstanceRefresh・PutScalingPolicy・PutLifecycleHook | api (auto-scaling) | [auto-scaling](references/api/auto-scaling/README.md) |
+| CreateComputeEnvironment・CreateJobQueue・ListJobs・CancelJob・SubmitJob・RegisterJobDefinition | api (batch) | [batch](references/api/batch/README.md) |
+| CreateLifecyclePolicy・GetLifecyclePolicies・UpdateLifecyclePolicy | api (dlm) | [dlm](references/api/dlm/README.md) |
+| StartSnapshot・PutSnapshotBlock・CompleteSnapshot・ListChangedBlocks | api (ebs) | [ebs](references/api/ebs/README.md) |
+| SendSSHPublicKey・SendSerialConsoleSSHPublicKey | api (ec2-instance-connect) | [ec2-instance-connect](references/api/ec2-instance-connect/README.md) |
+| AllocateAddress・AttachVolume・CreateFleet・RunInstances・TerminateInstances・DescribeSubnets・DescribeTags | api (ec2) | [ec2](references/api/ec2/README.md) |
+| CreateApplication・CreateEnvironment・UpdateEnvironment・DescribeEnvironments・SwapEnvironmentCNAMEs | api (elastic-beanstalk) | [elastic-beanstalk](references/api/elastic-beanstalk/README.md) |
+| CreateLoadBalancer（Classic）・RegisterInstancesWithLoadBalancer・ConfigureHealthCheck・CreateLoadBalancerListeners・DescribeInstanceHealth | api (elastic-load-balancing) | [elastic-load-balancing](references/api/elastic-load-balancing/README.md) |
+| CreateLoadBalancer・CreateTargetGroup・RegisterTargets・DeregisterTargets | api (elastic-load-balancing-v2) | [elastic-load-balancing-v2](references/api/elastic-load-balancing-v2/README.md) |
+| CreateProxy・UpdateProxyConfiguration・AssociateCertificate・ListProxies | api (elb-proxy) | [elb-proxy](references/api/elb-proxy/README.md) |
+| CreateEnvironment・CreateEnvironmentHost・GetEnvironment・ListEnvironments | api (evs) | [evs](references/api/evs/README.md) |
+| CreateImage・CreateImagePipeline・CreateComponent・StartImagePipelineExecution | api (imagebuilder) | [imagebuilder](references/api/imagebuilder/README.md) |
+| AllocateStaticIp・AttachDisk・CreateInstances・CreateContainerService・GetInstances・PutAlarm | api (lightsail) | [lightsail](references/api/lightsail/README.md) |
+| CreateCluster・CreateComputeNodeGroup・CreateQueue・UpdateComputeNodeGroup・ListClusters | api (pcs) | [pcs](references/api/pcs/README.md) |
+| CreateRule・GetRule・ListRules・LockRule・UnlockRule・UpdateRule | api (rbin) | [rbin](references/api/rbin/README.md) |
+| Auto Scaling・Batch・DLM・EBS・EC2・EC2 Instance Connect・ec2messages・Elastic Beanstalk・ELB・EVS・Image Builder・Lightsail・PCS・Recycle Bin の IAM アクションのアクセスレベル・リソース型・ARN・condition key、operation との対応 | iam-actions | [iam-actions](references/iam-actions/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -99,7 +101,7 @@ skills/aws-ec2-compute/
 
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`application-auto-scaling` 2016-02-06・`auto-scaling` 2011-01-01・`auto-scaling-plans` 2018-01-06・`batch` 2016-08-10・`dlm` 2018-01-12・`ebs` 2019-11-02・`ec2` 2016-11-15・`ec2-instance-connect` 2018-04-02・`elastic-beanstalk` 2010-12-01・`elastic-load-balancing` 2012-06-01・`elastic-load-balancing-v2` 2015-12-01・`elb-proxy` 2026-11-20・`evs` 2023-07-27・`imagebuilder` 2019-12-02・`lightsail` 2016-11-28・`pcs` 2023-02-10・`rbin` 2021-06-15）
 - IAM アクションページ（`references/iam-actions/`）と operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
-- ポリシー例: IAM User Guide の Markdown twin、取得 2026-12-01（MIT-0）。`ec2-1.md`〜`ec2-7.md` は `troubleshoot_policies`、`autoscaling.md`・`elasticloadbalancing.md` は `sts_example_sts_GetFederationToken_section`、`evs.md` は EVS User Guide の `security-iam-id-based-policy-examples`、`imagebuilder.md` は Image Builder User Guide の `security-iam`、`elasticbeanstalk.md` は Elastic Beanstalk Developer Guide の `AWSHowTo.iam.example.resource`（取得 2026-12-16）
+- ポリシー例: IAM User Guide の Markdown twin、取得 2026-12-01（MIT-0）。`ec2-1.md`〜`ec2-7.md` は `troubleshoot_policies`、`autoscaling.md`・`elasticloadbalancing.md` は `sts_example_sts_GetFederationToken_section`、`evs.md` は EVS User Guide の `security-iam-id-based-policy-examples`、`imagebuilder.md` は Image Builder User Guide の `security-iam`、`rbin.md` は EBS User Guide の `recycle-bin-perms`（取得 2026-12-01）、`elasticbeanstalk.md` は Elastic Beanstalk Developer Guide の `AWSHowTo.iam.example.resource`（取得 2026-12-16）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）から `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の各サービスページ（`elasticbeanstalk`・`elb`・`elbv2` など CLI 側の名前で引く）に載るもの
 
