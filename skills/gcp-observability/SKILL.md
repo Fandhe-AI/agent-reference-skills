@@ -13,133 +13,61 @@ Google Cloud (GCP) のオブザーバビリティ系スキル（Google Cloud Obs
 
 **Cloud Debugger は 2023-05-31 に停止済み**（`observability-overview/deprecations.md`。IAM の `clouddebugger` ロールは `references/iam/` に残る）。**MQL は 2024-10-22 から推奨されないクエリ言語**（停止ではなく既存の MQL のチャート・ダッシュボード・アラートは動作し、2025-07-22 から Console での新規作成は不可、Monitoring API では可。`monitoring-promql-mql/mql-end-of-support.md`）。**レガシー Monitoring / Logging エージェントは 2026-09-28 にサポート終了**（既存のインストールは停止せず動作し続けるが非推奨、2027-09-28 に Cloud Customer Care の移行支援が終了。`ops-agent-install-configure/legacy-agents.md`）。新規作業では PromQL と Ops Agent を使う。Trace の span を sink で export する機能は 2027-02-18 に停止予定（`cloud-trace/trace-export-overview.md`）。
 
+## 補助ファイル（SKILL.md から分けた節）
+
+次のファイルは SKILL.md から分けた節で、原文のまま置いている。読む条件に当てはまるときだけ開く。
+
+| 読む条件 | ファイル |
+| --- | --- |
+| `references/` 配下の全カテゴリの配置、各カテゴリの担当範囲、gcloud グループ・REST API・IAM サービスの一覧を確認するとき | [layout.md](layout.md) |
+| 「収録していない」と答える前に、対象外を確認するとき | [coverage.md](coverage.md) |
+| 取得日・gcloud の版・ライセンス・非推奨 / サポート終了の日付・既知の制約を確認するとき | [freshness.md](freshness.md) |
+
 ## ディレクトリ構成
+
+カテゴリ単位の短い一覧。各 `references/<カテゴリ>/README.md` が索引。下位ディレクトリ・ページ名・gcloud グループ・REST API・IAM サービスの全一覧は [layout.md](layout.md) を読む。
 
 ```text
 skills/gcp-observability/
   SKILL.md
+  layout.md                       # ディレクトリ構成の全一覧（SKILL.md から分離）
+  coverage.md                     # 収録範囲・対象外（SKILL.md から分離）
+  freshness.md                    # 取得日・版・ライセンス・非推奨・既知の制約（SKILL.md から分離）
   references/
     gcloud/                       # 機械生成: gcloud 593.0.0、取得 2026-11-14
-      README.md
-      app-topology/               # domains・locations・resources-graph
-        README.md
-        app-topology-<group>.md
-      error-reporting/            # beta のみ（gcloud beta error-reporting events）
-        README.md
-        error-reporting-events.md
-      logging/                    # buckets・links・logs・metrics・sinks・views・scopes・saved-queries・read・write・tail 等
-        README.md
-        logging-<group>.md
-      monitoring/                 # alerts・channels・dashboards・metrics-scopes・policies・snoozes・uptime 等
-        README.md
-        monitoring-<group>.md
-      observability/              # buckets・scopes・settings・trace-scopes
-        README.md
-        observability-<group>.md
-      service-health/             # events・impacts・organization-events・organization-impacts・artifacts
-        README.md
-        service-health-<group>.md
-      trace/                      # alpha のみ（gcloud alpha trace sinks）
-        README.md
-        trace-sinks.md
     iam/                          # 機械生成: IAM roles-permissions reference、取得 2026-11-14
-      README.md
-      <service>.md                # clouddebugger / cloudprofiler / cloudtrace / errorreporting / logging / monitoring-1 / monitoring-2 / observability / servicehealth / telemetry
     rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14
-      README.md
-      <api>/
-        README.md                 # clouderrorreporting / cloudprofiler / cloudtrace / logging / monitoring / observability
-        <api>.md
     rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14
-      README.md
-      <api>/
-        README.md                 # rest/ と同じ 6 API
-        <api>.md
-    observability-overview/       # Google Cloud Observability の概要・scopes・非推奨一覧・Application Monitoring・App Topology
-      README.md
-      <page>.md                   # 例: deprecations.md
-    logging-concepts/             # Cloud Logging の概要・LogEntry・構造化ログ・保存・リージョン・IAM・トレース相関
-      README.md
-      <page>.md
-    logging-routing-sinks/        # Log Router・sink の作成と認可・aggregated sink・集中ログ保管
-      README.md
-      <page>.md
-    logging-buckets-views/        # log bucket の作成・保持期間・削除と復元・Observability Analytics へのアップグレード・log view
-      README.md
-      <page>.md
-    logging-query-explorer/       # Logging query language・関数・Logs Explorer・サンプルクエリ
-      README.md
-      <page>.md
-    logging-metrics-alerts/       # log-based metrics・ラベル・bucket スコープ・log-based alerting policies
-      README.md
-      <page>.md
-    audit-logs/                   # Cloud Audit Logs の概要・構造・Data Access の有効化・ベストプラクティス
-      README.md
-      <page>.md
-    observability-storage-analytics/  # observability bucket・CMEK・Observability Analytics の SQL・analytics views
-      README.md
-      <page>.md
-    monitoring-concepts-metrics/  # Cloud Monitoring の概要・metric model・kind と type・metrics scope・IAM・user-defined metrics
-      README.md
-      <page>.md
-    monitoring-alerting-policies/ # alerting policies の概念・Console / API での作成・ドキュメントと変数
-      README.md
-      <page>.md
-    monitoring-notifications-incidents/  # notification channels・ペイロード・alerts の表示・調査・管理
-      README.md
-      <page>.md
-    monitoring-dashboards-charts/ # ダッシュボード・Metrics Explorer・Dashboards API・レイアウトとウィジェット・変数
-      README.md
-      <page>.md
-    monitoring-promql-mql/        # PromQL・PromQL アラート・Prometheus からの移行・Grafana・MQL（非推奨）
-      README.md
-      <page>.md
-    monitoring-uptime-synthetic/  # uptime check・synthetic monitors
-      README.md
-      <page>.md
-    monitoring-slo/               # SLI / SLO・エラーバジェット・burn rate アラート・SLO API
-      README.md
-      <page>.md
-    managed-prometheus/           # Managed Service for Prometheus: managed collection・PodMonitoring・managed rules・Alertmanager
-      README.md
-      <page>.md
-    ops-agent-install-configure/  # Ops Agent の概要・インストール・設定（receivers・processors）・レガシーエージェントのサポート終了
-      README.md
-      <page>.md
-    ops-agent-policies-troubleshooting/  # agent policies・認可・トラブルシューティング・ログローテーション・サードパーティ連携
-      README.md
-      <page>.md
-    opentelemetry-telemetry-api/  # 計装方式の選択・Google-Built OpenTelemetry Collector・Telemetry (OTLP) API・Node.js / Python / gRPC
-      README.md
-      <page>.md
-    cloud-trace/                  # Cloud Trace: trace / span・コンテキスト伝搬・サンプリング・フィルタ・ログ連携・trace export の廃止
-      README.md
-      <page>.md
-    profiler-error-reporting/     # Cloud Profiler（Go / Node.js / Python）と Error Reporting（グルーピング・収集・Node.js / Python）
-      README.md
-      <page>.md
-    service-health/               # Personalized Service Health: イベント・影響・組織ビュー・アラート・ログ・インシデントレポート
-      README.md
-      <page>.md
+    observability-overview/
+    logging-concepts/
+    logging-routing-sinks/
+    logging-buckets-views/
+    logging-query-explorer/
+    logging-metrics-alerts/
+    audit-logs/
+    observability-storage-analytics/
+    monitoring-concepts-metrics/
+    monitoring-alerting-policies/
+    monitoring-notifications-incidents/
+    monitoring-dashboards-charts/
+    monitoring-promql-mql/
+    monitoring-uptime-synthetic/
+    monitoring-slo/
+    managed-prometheus/
+    ops-agent-install-configure/
+    ops-agent-policies-troubleshooting/
+    opentelemetry-telemetry-api/
+    cloud-trace/
+    profiler-error-reporting/
+    service-health/
 ```
-
-`references/gcloud/` が担当する gcloud グループ（7）: `app-topology` / `error-reporting` / `logging` / `monitoring` / `observability` / `service-health` / `trace`。GA コマンドのページは gcloud help の verbatim、alpha / beta は NAME と SYNOPSIS のみ（各ページ冒頭に明記）。
-
-- `trace` は gcloud 593.0.0 では alpha 専用（`gcloud alpha trace sinks` の 5 コマンド）。Trace の GA の gcloud コマンドは無い
-- `error-reporting` は beta 専用（`gcloud beta error-reporting events` の `delete` / `report` の 2 コマンド）
-- `service-health` は `events` / `organization-events` / `organization-impacts` に GA がある。`artifacts` / `impacts` は alpha / beta のみ
-- `monitoring` の `channels` / `channel-descriptors` / `metrics-scopes` は alpha / beta のみ（GA なし）
-
-`references/rest/` `references/rest-schemas/` の API（6）: `logging`（v2）/ `monitoring`（v3・v1）/ `cloudtrace`（v2・v1・v2beta1）/ `cloudprofiler`（v2）/ `clouderrorreporting`（v1beta1）/ `observability`（v1）。各 `<api>.md` 冒頭の Versions 行で版を確認する。
-
-`references/iam/` のファイル（10）: `clouddebugger`（廃止済みの Cloud Debugger）/ `cloudprofiler` / `cloudtrace` / `errorreporting` / `logging` / `monitoring-1` / `monitoring-2`（`monitoring` を 2 分割）/ `observability` / `servicehealth`（Personalized Service Health）/ `telemetry`（Telemetry API）。
 
 ## 探索手順
 
 タスクからカテゴリを引き、カテゴリの README.md で目的のページを特定する。
 
 1. gcloud コマンド → 下記マッピング表で `gcloud` を選び、`references/gcloud/README.md` からグループの README（例: `references/gcloud/logging/README.md`）→ グループページ・コマンドページを引く。`trace`（alpha のみ）・`error-reporting`（beta のみ）は GA コマンドが無い。GKE の `--logging` / `--monitoring` は `gcp-gke`、`gcloud compute instances ops-agents policies` は `gcp-compute`
-2. REST（メソッド・パス・パラメータ）→ `references/rest/<api>/README.md`、メッセージ型 → `references/rest-schemas/<api>/README.md`。`<api>` は上記 6 API。Service Health の REST ページは無い（Discovery document なし）。Pub/Sub・BigQuery の REST は本スキル外
+2. REST（メソッド・パス・パラメータ）→ `references/rest/<api>/README.md`、メッセージ型 → `references/rest-schemas/<api>/README.md`。`<api>` は `layout.md` の 6 API。Service Health の REST ページは無い（Discovery document なし）。Pub/Sub・BigQuery の REST は本スキル外
 3. IAM ロール・権限 → `references/iam/README.md` の索引から `<service>.md` を引く。ロール ID（例: `roles/logging.viewer`・`roles/monitoring.editor`・`roles/cloudtrace.agent`）で `references/iam/` 配下を grep して該当ファイルを特定する。Monitoring のロールは `monitoring-1.md` と `monitoring-2.md` に分かれる
 4. 概念・手順 → 下記マッピング表でガイドのカテゴリを選び、その README.md から個別ページを特定して Read する（ガイド直下に README.md は無く、各カテゴリ（サブディレクトリ）に README.md がある）
 5. Logging は 6 カテゴリ（`logging-concepts` / `logging-routing-sinks` / `logging-buckets-views` / `logging-query-explorer` / `logging-metrics-alerts` / `audit-logs`）、Monitoring は 7 カテゴリに分かれる。概念か操作か、保管か検索か通知かで選ぶ
@@ -213,29 +141,3 @@ skills/gcp-observability/
 - `openai-agents` / `vercel-ai-sdk` — それぞれ Agents SDK のトレースと AI SDK のテレメトリ。本スキルは Google Cloud の OpenTelemetry（Cloud Trace・Telemetry (OTLP) API）
 - `playwright` — ブラウザ E2E テスト。本スキルの synthetic monitor は Mocha / Puppeteer のスクリプトを Cloud Run functions で実行する
 - `docker` — コンテナランタイム自体。本スキルはコンテナのログの Cloud Logging への取り込み側
-
-## 対象外
-
-次は収録していない。必要なときは公式ドキュメントを確認する（https://docs.cloud.google.com/ 配下）。
-
-- 料金（取得していない）。各プロダクトの公式の料金ページで確認する
-- Cloud Debugger（停止済み。停止通知のみ `observability-overview/deprecations.md`）、MQL の個別手順（非推奨。概要と非推奨通知のみ）
-- Java / C# / PHP / C++ / Ruby の SDK（Go は Cloud Profiler の `profiling-go.md` のみ収録）、Terraform、Console の操作手順（各ページの Notes に省略した形式を記載）
-- Pub/Sub 側の設定（`gcp-messaging-workflows`）・BigQuery 側の設定（`gcp-bigquery`）、Security Command Center・Access Transparency（`gcp-security-compliance`）
-- Personalized Service Health の REST（Discovery document なし）
-
-## 鮮度・ライセンス・既知の制約
-
-- 取得日: 2026-11-18（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14（機械生成分）、gcloud 593.0.0
-- ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 の help / IAM roles-permissions reference / `google-api-python-client` 同梱の Discovery document（`main` 時点、commit SHA は未記録））。他の 22 カテゴリは公式ガイド由来の手書き
-- gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME と SYNOPSIS のみ。`trace` は alpha のみ、`error-reporting` は beta のみ
-- 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に理由を残す
-- 削除・保持期間の短縮・sink / 除外フィルタは、ログを削除する・保存しなくなる操作。該当ページの Notes に注意を記載しているため、使い捨てのプロジェクトで先に試す
-- 非推奨・停止（references で確認したもの）:
-  - Cloud Debugger は 2022-05-16 に非推奨、2023-05-31 に停止（`observability-overview/deprecations.md`）
-  - MQL は 2024-10-22 から非推奨で停止はしていない（`monitoring-promql-mql/mql-end-of-support.md`）
-  - レガシー Monitoring / Logging エージェントは 2026-09-28 にサポート終了、既存のインストールは動作し続ける（`ops-agent-install-configure/legacy-agents.md`。`observability-overview/deprecations.md` の表は日付を 2 つ記載）
-  - Trace の sink による span の export は 2026-02-18 に非推奨、2027-02-18 に停止（`cloud-trace/trace-export-overview.md`）
-- 旧名: Stackdriver の名称は公式 URL の `stackdriver/docs/`、`roles/stackdriver.*`、IAM の "Stackdriver Trace" の記述に残り、現在の製品群は Google Cloud Observability。ガイドは log bucket の分析機能を Observability Analytics と表記し、gcloud 593.0.0 help の `--enable-analytics` 等の説明は Log Analytics と表記する（両者の関係を明記した公式の記述は未確認）
-- 新しいフラグ・機能は `gcloud help` と公式 reference で確認する

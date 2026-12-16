@@ -14,6 +14,8 @@ paths:
 ```
 skills/<library-name>/
   SKILL.md                          # エントリポイント（frontmatter + 探索ガイド）
+  layout.md / task-map.md / coverage.md / freshness.md
+                                    # 任意: SKILL.md が 30KB を超えるとき、探索ガイドの節だけを分けたもの（日本語可。「補助ファイル」節）
   references/
     <category>/
       README.md                     # カテゴリ索引表
@@ -34,7 +36,7 @@ skills/<library-name>/
 | --- | --- | --- |
 | `name` | ディレクトリ名と一致 | `^[a-z0-9]+(-[a-z0-9]+)*$`・64 字以内（Agent Skills 標準 / OpenCode 推奨。`_` 不可） |
 | `description` | 日本語・`>` ブロックスカラー | description-style.md 準拠 |
-| `user-invocable` | `false`（通常） | Claude が自動参照する場合は false |
+| `user-invocable` | 必須。`true` / `false` のみ（通常は `false`） | CI（`check-skill-structure.sh`）が検査する。Claude が自動参照する場合は false |
 
 配布スキルは Claude Code（`.claude/skills/`）に加え Codex・OpenCode（`.agents/skills/`）にも導入されるため、以下を守る。
 
@@ -55,6 +57,25 @@ skills/<library-name>/
 | 典型的な使い方を知りたい | samples | samples/README.md |
 | インストール・CLI コマンドを知りたい | scripts | scripts/README.md |
 ```
+
+SKILL.md が 30KB（30,000 バイト。`wc -c`）を超えるときは、下の「補助ファイル」節に従って 1〜3 を分けてよい。
+
+## 補助ファイル（SKILL.md が 30KB を超えるとき）
+
+context 予算のため SKILL.md を小さく保つ。30KB を超えるときだけ、探索ガイドの節をスキル直下の補助ファイルへ原文のまま移せる。`references/` は原典の言語に限る（`reference-template.md`）ので、補助ファイルは `references/` に置かない。
+
+| 項目 | 規則 |
+| --- | --- |
+| 対象 | SKILL.md が 30KB（30,000 バイト。`wc -c`）を超えるとき。移すのは探索ガイドの節（収録一覧・ディレクトリツリー・タスク → カテゴリ表・対象外・鮮度とライセンス等）、または節の中の長い表・一覧の一部の行だけ。frontmatter・探索手順・他スキルとの使い分けは SKILL.md に残す。検査ツールが SKILL.md 内を要求するもの（下の「移さないもの」）も残す |
+| 置き場所 | スキル直下（SKILL.md と同じ階層）。日本語可。`references/` `samples/` `scripts/` には置かない |
+| 命名 | 主題名。`layout.md`（ディレクトリツリー）・`task-map.md`（タスク → カテゴリ表）・`coverage.md`（収録範囲・対象外）・`freshness.md`（鮮度・既知の制約。ライセンス節は「移さないもの」に従う）。検査ツールはこの 4 つだけ許可する。足すときはツールの許可リストも直す |
+| 先頭 | H1（`# <スキル名>: <主題>`）と、SKILL.md から分けた旨の 1 行（移した範囲を書いてよい）。frontmatter は付けない。本文は原文のまま移す |
+| SKILL.md 側 | 分けた各ファイルを、「〇〇のときは `<file>.md` を読む」の読む条件つきで指す。形は 2 つ: (A) 概要または元の節（`## ディレクトリ構成` 等）の中の 1 行。(B) `## 補助ファイル` の索引表（`| 読む条件 | ファイル |`）に全ファイルを並べる。3 ファイル以上は (B)。節ごと移して元の見出しが無くなるときも、(A) か (B) で導線を残す |
+| 残すもの | 探索手順と他スキルとの使い分けは SKILL.md に残す。探索手順が「下記マッピング表」「上記カテゴリ」等で補助ファイルの内容を指すときは、どのファイルかが分かる書き方にする |
+| 移さないもの | 検査ツールが SKILL.md 内を要求するものは移さない。(1) 帰属表示・ライセンス節: `aws-*` は `## 出典・ライセンス・改変` 節（`license_problems()` が節と必須語を SKILL.md 内で検査する）、`azure-*` は `[LICENSE.md](LICENSE.md)` へのリンク。(2) 収録件数の総数・カテゴリ数などの行（`N operations`・IAM アクション `N 件` 等）。`freshness.md` に移してよいのは、検査が SKILL.md 内を要求しない鮮度・既知の制約とライセンスの補足説明だけ |
+| 件数の一致 | 補助ファイルに件数を書くときは、SKILL.md の件数と、スキルの表・README の行数に一致させる。`aws-*` の `check_skills.py` の `count_problems()` は SKILL.md と補助ファイル 4 つの件数を表の行数と照合する |
+| 大きさ | 補助ファイル 1 つ 30KB 以内（`wc -c`）。超えるなら主題で分ける |
+| 禁止 | SKILL.md から指されていない・読む条件の無い補助ファイル。存在しない補助ファイルへのリンク。他スキルの階層（`../`）へのリンク。移すときの内容の書き換え |
 
 ## コンテンツ種別
 

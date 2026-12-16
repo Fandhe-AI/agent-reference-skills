@@ -15,7 +15,8 @@ Usage:
   `<!-- tabs-end -->` `<!-- pivot:` `<!-- moniker:` `<!-- end -->`、H1 末尾の ` | Microsoft Learn`、`accept=text/markdown`（fence 内も含む）
 - ja-jp を含む en-us 以外の locale の learn.microsoft.com / docs.microsoft.com URL
 - スキルルートの外へ出る相対リンク・リンク切れ（fence とインラインコードの中は除く）
-- 参照本文の日本語: SKILL.md 以外の公開ファイルに仮名・漢字があれば NG（参照本文は en-us の原文言語）
+- 参照本文の日本語: SKILL.md 以外の公開ファイルに仮名・漢字があれば NG（参照本文は en-us の原文言語）。スキル直下の補助ファイル
+  （coverage.md・layout.md・task-map.md・freshness.md）は対象外
 - --require-license: LICENSE.md があり、CC BY 4.0 と MIT の節を含み、SKILL.md に LICENSE.md へのリンクがある（phase0-B.md 1.4 の提案）
 - --doc-tiers（doc_sources.tsv か part A の services.tsv）: decisions.md のライセンス決定を検査する（tier_problems()）。
   tier 2 / 不明の URL を source にするページは `- Not transcribed:` 行と長い段落なしが条件、tier 3 は CC BY 4.0 と MIT の表示、
@@ -47,6 +48,8 @@ DATE = re.compile(r"\b20\d{2}-\d{2}-\d{2}\b")
 # 識別子: Learn の git_commit_id・原本リポジトリの SHA（7〜40 桁の 16 進）・タグ（azure-cli-2.94.0 / v0.49.2 等）・api-version
 IDENT = re.compile(r"(\b[0-9a-f]{7,40}\b|git_commit_id|api-version|\bazure-cli-\d|\bv\d+\.\d+|@\d+\.\d+|_\d+\.\d+)")
 JA = re.compile(r"[぀-ヿ㐀-鿿！-｠]")
+# SKILL.md が 30KB を超えるとき探索ガイドの節を移すスキル直下の補助ファイル（skill-anatomy.md「補助ファイル」）。日本語の検査から外す。references/ 配下の同名ファイルは外さない
+COMPANION_MD = ("coverage.md", "layout.md", "task-map.md", "freshness.md")
 
 
 def fm(t):
@@ -393,7 +396,7 @@ def main():
             for mm in LOCALE.finditer(t):
                 if (f"{name}/{rel}", "locale") not in allow:
                     bad(f"{name}/{rel}: en-us 以外の locale の URL ({mm.group(1)})")
-            if rel != "SKILL.md" and JA.search(t) and (f"{name}/{rel}", "ja") not in allow:
+            if rel != "SKILL.md" and rel not in COMPANION_MD and JA.search(t) and (f"{name}/{rel}", "ja") not in allow:
                 ln = t[:JA.search(t).start()].count("\n") + 1
                 bad(f"{name}/{rel}: 参照本文に日本語 (line {ln})")
             if os.path.basename(p) not in ("README.md", "SKILL.md", "LICENSE.md") and top in ("references", "samples", "scripts"):
