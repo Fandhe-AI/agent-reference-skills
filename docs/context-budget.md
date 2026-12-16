@@ -19,7 +19,7 @@
 | CLAUDE.md | 20 KB 以下 | 導入前 20,394 B → 導入後 19,804 B |
 | `paths:` 無しの rules | 1 本 5 KB 以下・合計 30 KB 以下 | 点検前は 7 本・27,018 B で、5 KB 超は `security.md`（9,699 B）だけ。点検後は本規約を含む 8 本・25,403 B で、最大は `security.md` の 4,971 B |
 | `.claude/agents/**/*.md`（11 本） | 1 本 5 KB 以下 | 点検前は 6 本が 5 KB 超（最大 8,374 B）。点検後は 11 本とも 5 KB 以下（最大 `reference-updater.md` の 4,996 B・次が `reference-researcher.md` の 4,949 B）。この 2 本は報告書式・コード例を省ける対象の一覧・エラーハンドリングを `docs/agents/` へ原文のまま移し、本文に Read する時機を書いた（禁止・責務・判定基準・完了条件は本文に残した） |
-| references の 1 ページ | 公式ドキュメントを写したものは対象外。新しく書く・全面的に書き直すものは 30 KB 以内を目標 | 下の「references の現状」 |
+| references の 1 ページ | 公式ドキュメントを写したもの・機械生成は対象外。新しく書く・全面的に書き直すものは 30 KB 以内を目標。手書きは既存の超過ページも更新するときに 30 KB 以下へ分ける | 下の「references の現状」 |
 
 MEMORY.md はこのリポジトリに無いため対象外。`security.md` の詳細は `docs/rules/security/`（`owasp-table`・`secret-detection`・`command-injection-examples`・`ssrf-denylist`）へ原文のまま移した。
 
