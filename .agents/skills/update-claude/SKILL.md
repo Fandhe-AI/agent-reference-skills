@@ -104,7 +104,7 @@ fi
 | conventional-commits.md | Conventional Commits 詳細規約があるか |
 | code-comment-style.md | コメント規約（役割・契約・理由を短く書く方針）があるか。ある場合は最新版か（「長さの目安」の節があり、「積極的に記載」「背景・経緯」を書く対象にしていないこと。満たさなければ旧版） |
 | out-of-scope-tracking.md | スコープ外事項の追跡規約（Issue 確認→ユーザー承認→起票フロー）があるか |
-| context-budget.md | 存在するか。有無だけを見る（中身は比べず差分も提案しない） |
+| context-budget.md | 存在するか。ある場合は過去に配った雛形とバイト一致する（旧雛形のまま）か。それ以外の中身は比べず差分も提案しない（判定は `references/rules-update.md`） |
 
 #### 2-3. Skills 診断
 
@@ -133,6 +133,7 @@ fi
 | Sub-agents 一覧 | カテゴリ別 Agent の表があるか |
 | Rules 一覧 | ルールファイルの表があるか |
 | Current Skills | 導入済みスキル一覧があるか |
+| ツリーの詳細の置き場所 | 構造ツリーの詳細を `docs/repo-structure-details.md`・`docs/repo-structure/<dir>.md` 以外へ移していれば、update-docs の宣言（`<!-- update-docs:tree-details <パス> [<dir> ...] -->`）があるか |
 
 #### 2-6. implement-issue-tree 前提診断
 
@@ -179,6 +180,7 @@ fi
 - [ ] coding-<lang>.md: 主要言語（<lang>）対応規約が存在しない
 - [ ] code-comment-style.md: 旧版（長さの目安が無い／経緯を書く対象にしている）。雛形との差分を提示し、承認後に更新
 - [ ] context-budget.md: 存在しない。同梱の雛形をそのまま追加
+- [ ] context-budget.md: 旧雛形のまま。雛形との差分を提示し、承認後に差し替え
 - ...
 
 #### Skills（npx skills add で補完可能）
@@ -260,7 +262,7 @@ frontmatter のキーは Claude Code の subagent 定義仕様に従い `name` �
 3. 承認された場合だけ更新する。承認が無い、または対話できない環境では更新せず、差分と旧版である旨を報告して止める
 4. 更新後は旧版の判定を再実行し、旧版の表示が出ないことを確かめる
 
-`context-budget.md` が無い場合は、承認後にこのスキルの `assets/rules/context-budget.md`（SKILL.md と同じディレクトリの下）をそのまま写す。手順は `references/rules-update.md` の「context-budget.md の追加」節。既にある `context-budget.md` は上書きせず、中身の差分も提案しない（リポごとに調整済みのため）。
+`context-budget.md` が無い場合は、承認後にこのスキルの `assets/rules/context-budget.md`（SKILL.md と同じディレクトリの下）をそのまま写す。既にある `context-budget.md` が過去に配った雛形とバイト一致するときだけ、雛形との差分を提示し、承認後に差し替える。承認が無い、または対話できない環境では差し替えず、差分と旧雛形である旨を報告して止める。それ以外の既にある `context-budget.md` は上書きせず、中身の差分も提案しない（リポごとに調整済みのため）。手順は `references/rules-update.md` の「context-budget.md の追加と旧雛形の差し替え」節。
 
 #### 4-3. 不足スキルを補完する
 
@@ -414,7 +416,7 @@ sub_issues API が使用できない場合は GitHub Apps の有効化をユー�
 4. `chore(update-claude): skills CLI を X.Y.Z へ更新` でコミットする
 5. 同じ `skills` CLI を固定する `init-claude` / `sync-skills-lock` の同名節も同時更新することを推奨する（値の同期は必須ではないが、乖離した場合はどちらかの節にその旨を記録する）
 
-**既知の乖離（記録）**: 本節の `SKILLS_CLI_VERSION` の値（`1.5.23`）は、`sync-skills-lock/SKILL.md`・`sync-skills-lock/scripts/skills-lock-update.sh` が固定する `SKILLS_CLI_VERSION` の値（`1.5.22`）と異なる（`init-claude` は本節と同一の値で同期済み）。各スキルは独立した固定版として運用しており同期は必須ではないため、意図的な乖離として記録する。次回いずれかを更新する際は、この乖離が解消したか維持されたかを本行で更新する。
+**既知の乖離（記録）**: 本節の `SKILLS_CLI_VERSION` の値（`1.5.23`）は、`sync-skills-lock/scripts/skills-lock-update.sh` が固定する `SKILLS_CLI_VERSION` の値（`1.5.22`）と異なる（`init-claude` は本節と同一の値で同期済み）。各スキルは独立した固定版として運用しており同期は必須ではないため、意図的な乖離として記録する。次回いずれかを更新する際は、この乖離が解消したか維持されたかを本行で更新する。
 
 **fail-closed**: 固定版が解決できない場合（該当版の不存在・レジストリ障害等どの原因でも）は `npx` が非ゼロ終了し停止する。未固定 `npx skills add` へのフォールバック再試行は行わない。
 

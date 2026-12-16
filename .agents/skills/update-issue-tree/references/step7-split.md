@@ -1,6 +1,6 @@
 # Step 7: 粒度基準超の issue の分解
 
-SKILL.md の Step 7 の判定規則。分解のフェンスは SKILL.md にある。
+SKILL.md の Step 7 の判定規則。分解のフェンスは references/fence-step7-create-sub.md にある。
 
 棚卸し中に実装時間が `${GRANULARITY}`（Step 1 で確定。既定 2h）超と判断した issue は、create-issue-tree と同じ粒度基準で sub-issue に分解する。
 （この POST も `reassign-sub-issue.sh` を使わない。理由は Step 5〔references/step5-new-phase.md〕と同じ: 新規作成した

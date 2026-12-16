@@ -37,7 +37,7 @@ commit_date=<ISO 8601>
 | B2・B3 を更新するとき（分類・関数定義・件数整合式・判定の注意） | `references/skill-classification.md` |
 | 系統 B 更新後の検証 | `references/classification-verify.md` |
 | 上流リポジトリでの実測例 | `references/measurement-example.md` |
-| `CLAUDE.md` の構造ツリーの更新・サイズの確認（`claude` のとき。Step 3 の前に必ず読む） | `references/tree-details.md` |
+| `CLAUDE.md` の構造ツリーの更新・サイズの確認・詳細の置き場所の宣言（`claude` のとき。Step 3 の前に必ず読む） | `references/tree-details.md` |
 
 ## フロー
 
@@ -279,9 +279,10 @@ fi
 | `claude` | `CLAUDE.md`（従来どおり） | 構造ツリー全体 |
 | `details` | `docs/repo-structure-details.md` | 管理区間（`.claude/`・`.agents/skills/` 等）とトップレベルの 1 行要約だけ |
 | `split`（両方あればこちら） | `UPDATE_DOCS_TREE_MAP` の `docs/repo-structure/<dir>.md` だけ | 同上 |
+| `declared`（`CLAUDE.md` に置き場所の宣言があれば最優先） | `UPDATE_DOCS_TREE_MAP` の宣言のファイルだけ | 同上 |
 | `error-*`（非ゼロ終了） | なし | 書かずに報告して止める |
 
-`ask`（ファイルが無い新しいディレクトリ）はファイルを作らず `CLAUDE.md` にも書かず、人に判断を求める。`skip`（ファイルが無い既存のディレクトリ）は書かない。更新後に同じフェンスを再実行し、`CLAUDE.md` が 20,000 バイトを超えたら警告を報告する（止めない）。
+`CLAUDE.md` の宣言の行（`<!-- update-docs:tree-details ... -->`）は消さない・書き換えない。宣言のファイルが `.claude/` の下なら、対象リポジトリの `.claude/` の編集規約（一時ディレクトリ経由等）に従う。`ask`（ファイルが無い新しいディレクトリ）はファイルを作らず `CLAUDE.md` にも書かず、人に判断を求める。`skip`（ファイルが無い既存のディレクトリ）は書かない。更新後に同じフェンスを再実行し、`CLAUDE.md` が 20,000 バイトを超えたら警告を報告する（止めない）。
 
 #### その他の更新対象
 
@@ -347,4 +348,4 @@ fi
 
 ## sandbox 環境での実行
 
-このスキルは sandbox 環境で実行できる。ネットワーク越しの操作は行わず、使うのは `git log` / `git diff` などローカルの git 読み取りとファイル入出力だけである。書き込み先は指示ファイル（`CLAUDE.md` または `AGENTS.md`・ワークスペース内）、docs へ移した構造ツリーの詳細（`docs/repo-structure*`）、`_/.last-update-docs`、`_/update-docs-section.md`（`AGENTS.md` を更新するときだけ・書き込み後に削除する）で、`.git`・`.agents`・`.codex` へは書かない（同梱スクリプトは `SKILL_DIR` から読むだけで、`-g` のユーザー領域などワークスペースの外にあってもよい）（`.agents/skills`・`.codex/agents` は変更の検知のために読むだけ）。`agents-section.sh`・`tree-dest.sh` は作業用の一時ファイルを OS の一時ディレクトリ（`TMPDIR`）に作り、終了時に消す。Codex の既定 sandbox でも、これらの書き込み先はワークスペース内なので昇格は要らない。`_/` に書けない環境では、書けなかったことを報告して止める。
+このスキルは sandbox 環境で実行できる。ネットワーク越しの操作は行わず、使うのは `git log` / `git diff` などローカルの git 読み取りとファイル入出力だけである。書き込み先は指示ファイル（`CLAUDE.md` または `AGENTS.md`・ワークスペース内）、docs へ移した構造ツリーの詳細（`docs/repo-structure*` か、`CLAUDE.md` で宣言したリポジトリ内のファイル）、`_/.last-update-docs`、`_/update-docs-section.md`（`AGENTS.md` を更新するときだけ・書き込み後に削除する）で、`.git`・`.agents`・`.codex` へは書かない（同梱スクリプトは `SKILL_DIR` から読むだけで、`-g` のユーザー領域などワークスペースの外にあってもよい）（`.agents/skills`・`.codex/agents` は変更の検知のために読むだけ）。`agents-section.sh`・`tree-dest.sh` は作業用の一時ファイルを OS の一時ディレクトリ（`TMPDIR`）に作り、終了時に消す。Codex の既定 sandbox でも、これらの書き込み先はワークスペース内なので昇格は要らない。`_/` に書けない環境では、書けなかったことを報告して止める。

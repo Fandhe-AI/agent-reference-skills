@@ -64,7 +64,7 @@ Step 1・5・6・7 のフェンスは、このスキルの `scripts/`（SKILL.md
 - 埋め込む前に、エージェントが値を確かめる。`/` で始まり、単一引用符と改行を含まないこと。満たさなければ埋め込まず、場所を確かめられない旨を報告して止める。
 <!-- 要約 -->
 - 取得元を識別できなければ、最初の GitHub 書き込み（Step 2.5 の milestone 作成・`--root` の milestone 設定の `gh issue edit`・Step 3 のルート作成のうち最初のもの。これらが全部省かれる経路では Step 5 の起動の直前）の前に止める。探索には戻らない。
-- 最初の書き込みの前に、読み取り専用で次を確かめ、1 つでも満たさなければ止める: `bash -c 'type -P jq'` が成功する / `SKILL_DIR` が Step 5〜7 のフェンスと同じ形式（絶対パス・`<` `>` 改行 `..` `.` の成分なし・末尾のスラッシュを除いたディレクトリ名がスキル名）/ `SKILL.md` と `scripts/` の 7 ファイル（`create-phase-issues.sh`・`create-root-body.sh`・`merge-root-body.sh`・`human-blockers.sh`・`list-decision-issues.sh`・`tree-lib.sh`・`declared-deps-filter.jq`）が通常ファイルで読める / その 7 ファイルと `scripts/` が symlink でない（`SKILL_DIR` 自体の symlink は受け付ける）。
+- 最初の書き込みの前に、読み取り専用で次を確かめ、1 つでも満たさなければ止める: `bash -c 'type -P jq'` が成功する / `SKILL_DIR` が Step 5〜7 のフェンスと同じ形式（絶対パス・`<` `>` 改行 `..` `.` の成分なし・末尾のスラッシュを除いたディレクトリ名がスキル名）/ `SKILL.md` と `scripts/` の 7 ファイル（`create-phase-issues.sh`・`create-root-body.sh`・`merge-root-body.sh`・`human-blockers.sh`・`list-decision-issues.sh`・`tree-lib.sh`・`declared-deps-filter.jq`）が通常ファイルで読める / その 7 ファイルと `scripts/` が symlink でない（`SKILL_DIR` 自体の symlink は受け付ける）/ フェンスを置いた `references/` と `references/fences-*.md` が symlink でない。
 
 最初の書き込みの前の検査の全文は、書き込みの前に必ず references/preflight-and-limits.md の「最初の書き込みの前の検査」を読む。
 - フェンスは独立したシェルで実行され得るので、`SKILL_DIR` は各フェンスで毎回埋める。フェンス内の検証は、絶対パス・未置換や `..` の成分・ディレクトリ名・`SKILL.md` とスクリプトの存在を確かめ、満たさなければ gh を呼ばずに exit 1 で止まる。各フェンスも起動直前に同じ `-L` 検査（`scripts/` と、そのフェンスが実行・読み込む同梱ファイルが symlink なら gh を呼ばずに exit 1 で止まる。`SKILL_DIR` 自体は対象外）を行う。
@@ -72,7 +72,7 @@ Step 1・5・6・7 のフェンスは、このスキルの `scripts/`（SKILL.md
 
 ## フロー
 
-各 Step の詳細は `references/` に置いてある。全文は読まず、ポインタの示す節の見出しを検索して、該当節だけ（offset / limit で）読む。フェンス内の注釈（動作に関わらない補足）は `references/fence-notes.md` にある。
+各 Step の詳細は `references/` に置いてある。全文は読まず、ポインタの示す節の見出しを検索して、該当節だけ（offset / limit で）読む。フェンス内の注釈（動作に関わらない補足）は `references/fence-notes.md` にある。各 Step で実行する bash のフェンスは `references/fences-*.md` にあり、参照の行が指す節を読んで、プレースホルダへ値を埋める以外は原文のまま実行する。`references/` は「同梱スクリプトの場所」節の `SKILL_DIR`（このスキルの SKILL.md があるディレクトリ）の下のものだけを読み、作業ディレクトリの `skills/`・`.agents/skills/`・`.claude/skills/` からは探さない。`SKILL_DIR` を識別できなければ、フェンスを読まずに止めて報告する。
 
 ### Step 0: 対象リポジトリを確定する（読み取りのみ）
 
@@ -81,17 +81,7 @@ Step 1・5・6・7 のフェンスは、このスキルの `scripts/`（SKILL.md
 
 対象リポジトリの確定の詳細は references/preflight-and-limits.md の「Step 0 の趣旨」を読む。
 
-```bash
-bash -c 'type -P jq >/dev/null' || { echo "エラー: 外部の jq が見つからない。最初の書き込みの前に止める" >&2; exit 2; }
-REPO_JSON=$(gh repo view --json nameWithOwner,url) || { echo "エラー: 対象リポジトリを決められない（gh repo view が失敗）" >&2; exit 3; }
-REPO=$(printf '%s' "${REPO_JSON}" | jq -r '
-  (.nameWithOwner // "") as $s
-  | ([.url | strings | capture("^https://(?<h>[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?(:[0-9]{1,5})?)/(?<s>[^/]+/[^/]+)$")] | .[0]) as $c
-  | if $c != null and ($s | type) == "string" and (($c.s | ascii_downcase) == ($s | ascii_downcase)) then "\($c.h)/\($s)" else "" end') || REPO=''
-[[ "${REPO}" =~ ^[A-Za-z0-9.-]+(:[0-9]{1,5})?/[A-Za-z0-9_-]+/[A-Za-z0-9._-]+$ ]] \
-  || { echo "エラー: 対象リポジトリ（host/owner/repo）を読めない" >&2; exit 1; }
-echo "対象リポジトリ: ${REPO}"
-```
+ここで実行するフェンス（原文のまま実行する）の全文は references/fences-step0-1.md の「Step 0: 対象リポジトリを確定するフェンス」を読む。
 
 エージェントは出力の `対象リポジトリ:` の値を控え、以降のフェンスの `REPO='<Step 0 の対象リポジトリ（host/owner/repo）>'` に単一引用符で
 入れる（置き換える前にも同じ形式を確かめる。二重引用符にしない）。Step 5 のスクリプトは、この値と起動時の解決先が違えば書き込まずに止まる。
@@ -142,48 +132,7 @@ echo "対象リポジトリ: ${REPO}"
 
 全文は references/preflight-and-limits.md の「フェンスの前置き（list-decision-issues.sh）」を読む。
 
-```bash
-# 実行時にエージェントが単一引用符の中を実際の値へ置き換える（二重引用符にしない）。GitHub へは書き込まない
-SKILL_NAME='create-issue-tree'
-SKILL_DIR='<このスキルの SKILL.md があるディレクトリの絶対パス>'
-case "${SKILL_DIR}" in
-  /*) ;;
-  *) echo "エラー: SKILL_DIR が絶対パスでない。SKILL.md の場所を確かめられないため停止する" >&2; exit 1 ;;
-esac
-case "${SKILL_DIR}" in
-  *'<'*|*'>'*|*$'\n'*|*/../*|*/..|*/./*|*/.)
-    echo "エラー: SKILL_DIR に未置換・改行・.. / . の成分がある。停止する" >&2; exit 1 ;;
-esac
-SKILL_DIR="${SKILL_DIR%/}"
-if [[ "${SKILL_DIR##*/}" != "${SKILL_NAME}" ]]; then
-  echo "エラー: SKILL_DIR のディレクトリ名が ${SKILL_NAME} と一致しない。停止する" >&2; exit 1
-fi
-if [[ ! -f "${SKILL_DIR}/SKILL.md" ]]; then
-  echo "エラー: ${SKILL_DIR}/SKILL.md が無い。停止する" >&2; exit 1
-fi
-SCRIPT="${SKILL_DIR}/scripts/list-decision-issues.sh"
-if [[ ! -f "${SCRIPT}" || ! -r "${SCRIPT}" ]]; then
-  echo "エラー: ${SCRIPT} が無い、または読めない。停止する" >&2; exit 1
-fi
-for p in "${SKILL_DIR}/scripts" "${SCRIPT}" "${SKILL_DIR}/scripts/tree-lib.sh"; do
-  if [[ -L "${p}" ]]; then
-    echo "エラー: ${p} が symlink。ファイル単位の symlink は扱わないため停止する" >&2; exit 1
-  fi
-done
-ROOT_NUMBER='<--root で渡された Issue 番号>'
-[[ "${ROOT_NUMBER}" =~ ^[1-9][0-9]*$ ]] || { echo "エラー: ROOT_NUMBER は正整数にする" >&2; exit 1; }
-REPO='<Step 0 の対象リポジトリ（host/owner/repo）>'
-[[ "${REPO}" =~ ^[A-Za-z0-9.-]+(:[0-9]{1,5})?/[A-Za-z0-9_-]+/[A-Za-z0-9._-]+$ ]] \
-  || { echo "エラー: REPO は Step 0 の host/owner/repo の形式にする" >&2; exit 1; }
-
-# echo を最終コマンドにしない。非ゼロ終了はそのままフェンスの終了ステータスにする。BASH_ENV は外して起動する
-rc=0
-env -u BASH_ENV bash "${SCRIPT}" --root "${ROOT_NUMBER}" --repo "${REPO}" || rc=$?
-if (( rc != 0 )); then
-  echo "exit=${rc}" >&2
-fi
-(exit "${rc}")
-```
+ここで実行するフェンス（原文のまま実行する）の全文は references/fences-step0-1.md の「Step 1: 範囲外 Phase の決定 issue を探すフェンス」を読む。
 
 終了コードは 0 が成功（0 件を含む）、1 が引数の誤りかルートが PR か別リポジトリの issue、2 が前提の不備、3 が GitHub の読み取りの失敗か応答の形の崩れ（`repository_url` の欠落・番号の食い違いを含む）である。0 以外は決定 issue の有無を判定せず、書き込まずに理由を報告して止める。
 
@@ -191,46 +140,7 @@ fi
 不一致なら**このフェンスを実行せず**ユーザーに再指定を求める（未信頼値を生成済みシェルへ
 埋め込まない）。どちらも単一引用符のプレースホルダへ埋める（二重引用符にしない）。優先順位は使い方節のとおり、**`--granularity` > ルートのマーカー > 既定 2h** の順。
 
-```bash
-# 実行時にエージェントが単一引用符の中を実際の値へ置き換える（二重引用符にしない）
-# 例: --granularity 4h が指定された場合 → GRANULARITY_ARG='4h' / 未指定の場合は空文字
-GRANULARITY_ARG='<--granularity で渡された時間（未指定なら空文字）>'
-ROOT_ARG='<--root で渡された Issue 番号（未指定なら空文字）>'
-REPO='<Step 0 の対象リポジトリ（host/owner/repo）>'
-[[ "${REPO}" =~ ^[A-Za-z0-9.-]+(:[0-9]{1,5})?/[A-Za-z0-9_-]+/[A-Za-z0-9._-]+$ ]] \
-  || { echo "エラー: REPO は Step 0 の host/owner/repo の形式にする" >&2; exit 1; }
-[[ -z "${ROOT_ARG}" || "${ROOT_ARG}" =~ ^[1-9][0-9]*$ ]] \
-  || { echo "エラー: --root の値は正整数にする" >&2; exit 1; }
-[[ -z "${GRANULARITY_ARG}" || "${GRANULARITY_ARG}" =~ ^[1-9][0-9]*h$ ]] \
-  || { echo "エラー: --granularity の値は正整数+h にする（例 2h）" >&2; exit 1; }
-
-if [[ -n "${GRANULARITY_ARG}" ]]; then
-  GRANULARITY="${GRANULARITY_ARG}"
-  GRANULARITY_SOURCE="--granularity 引数"
-elif [[ -n "${ROOT_ARG}" ]]; then
-  ROOT_BODY=$(gh issue view "${ROOT_ARG}" --repo "${REPO}" --json body --jq '.body') \
-    || { echo "エラー: ルート issue #${ROOT_ARG} の本文を取得できません。粒度を既定へ倒さず中止します。"; exit 1; }
-  ROOT_GRANULARITY=$(printf '%s\n' "${ROOT_BODY}" \
-    | grep -oE '<!-- granularity: [1-9][0-9]*h -->' | head -1 | grep -oE '[1-9][0-9]*h' || true)
-  if [[ -n "${ROOT_GRANULARITY}" ]]; then
-    GRANULARITY="${ROOT_GRANULARITY}"
-    GRANULARITY_SOURCE="ルート issue #${ROOT_ARG} のマーカー"
-  else
-    GRANULARITY="2h"
-    GRANULARITY_SOURCE="既定値"
-  fi
-else
-  GRANULARITY="2h"
-  GRANULARITY_SOURCE="既定値"
-fi
-
-if ! printf '%s' "${GRANULARITY}" | grep -qE '(^[1-9][0-9]*h$)'; then
-  echo "エラー: --granularity の値 '${GRANULARITY}' は不正です（許可: 正整数+h、例 2h）。中止します。"
-  exit 1
-fi
-
-echo "粒度基準: ${GRANULARITY}（由来: ${GRANULARITY_SOURCE}）"
-```
+ここで実行するフェンス（原文のまま実行する）の全文は references/fences-step0-1.md の「Step 1: 粒度基準を確定するフェンス」を読む。
 
 出力の `粒度基準:` の値を控え、Step 3 のフェンスの `GRANULARITY='<...>'` に埋める（既定 2h と読み替えない）。
 フェンスをまたいでシェル変数は残らないため、後続のフェンスは使う値を自分で単一引用符のプレースホルダに埋めて検証する。
@@ -271,24 +181,7 @@ echo "粒度基準: ${GRANULARITY}（由来: ${GRANULARITY_SOURCE}）"
 
 `--root` 指定時の検証の詳細は references/step2-5-milestone.md の「ルートの OPEN 検証」を読む。
 
-```bash
-# 実行時にエージェントが単一引用符の中を実際の値へ置き換える（二重引用符にしない）
-# 例: --root 123 が指定された場合 → ROOT_NUMBER='123' / --root 未指定の場合 → ROOT_NUMBER=''
-ROOT_NUMBER='<--root で渡された Issue 番号（未指定なら空文字）>'
-REPO='<Step 0 の対象リポジトリ（host/owner/repo）>'
-[[ "${REPO}" =~ ^[A-Za-z0-9.-]+(:[0-9]{1,5})?/[A-Za-z0-9_-]+/[A-Za-z0-9._-]+$ ]] \
-  || { echo "エラー: REPO は Step 0 の host/owner/repo の形式にする" >&2; exit 1; }
-[[ -z "${ROOT_NUMBER}" || "${ROOT_NUMBER}" =~ ^[1-9][0-9]*$ ]] \
-  || { echo "エラー: ROOT_NUMBER は正整数か空文字にする" >&2; exit 1; }
-
-if [[ -n "${ROOT_NUMBER}" ]]; then
-  ROOT_STATE=$(gh issue view "${ROOT_NUMBER}" --repo "${REPO}" --json state --jq '.state')
-  if [[ "${ROOT_STATE}" != "OPEN" ]]; then
-    echo "エラー: ルート issue #${ROOT_NUMBER} は OPEN ではありません (state: ${ROOT_STATE})。中止します。"
-    exit 1
-  fi
-fi
-```
+ここで実行するフェンス（原文のまま実行する）の全文は references/fences-step2-5-milestone.md の「ルートの OPEN を検証するフェンス」を読む。
 
 **milestone 非運用リポジトリのガード**: `--milestone` が明示されていない場合、リポジトリに
 milestone が 1 件も存在しなければ（closed 含む）milestone 非運用リポジトリとみなし、
@@ -300,18 +193,7 @@ milestone は番号で次のフェンスへ運ぶ（題名はシェルへ埋め�
 
 milestone の運び方の詳細は references/step2-5-milestone.md の「番号で運ぶ」を読む。
 
-```bash
-REPO='<Step 0 の対象リポジトリ（host/owner/repo）>'
-[[ "${REPO}" =~ ^[A-Za-z0-9.-]+(:[0-9]{1,5})?/[A-Za-z0-9_-]+/[A-Za-z0-9._-]+$ ]] \
-  || { echo "エラー: REPO は Step 0 の host/owner/repo の形式にする" >&2; exit 1; }
-HOST="${REPO%%/*}"
-SLUG="${REPO#*/}"
-MILESTONE_COUNT=$(gh api --hostname "${HOST}" "repos/${SLUG}/milestones?state=all" --jq 'length') \
-  || { echo "エラー: milestone の一覧を取得できません。中止します。" >&2; exit 3; }
-[[ "${MILESTONE_COUNT}" =~ ^[0-9]+$ ]] || { echo "エラー: milestone 件数の形が不正です" >&2; exit 3; }
-# 0 かつ --milestone 未指定なら、エージェントはこのステップの残りをスキップする
-echo "MILESTONE_COUNT=${MILESTONE_COUNT}"
-```
+ここで実行するフェンス（原文のまま実行する）の全文は references/fences-step2-5-milestone.md の「milestone 非運用リポジトリのガードのフェンス」を読む。
 
 優先順位は **`--milestone` > `--root` からの継承 > ユーザーへの確認** の順。
 
@@ -322,19 +204,7 @@ echo "MILESTONE_COUNT=${MILESTONE_COUNT}"
 - `--milestone` 未指定かつ `--root` 指定時: 既存ルートの milestone を自動継承する
   （milestone が取得できた場合のみユーザーへの確認は不要）
 
-  ```bash
-  ROOT_NUMBER='<--root で渡された Issue 番号>'
-  REPO='<Step 0 の対象リポジトリ（host/owner/repo）>'
-  [[ "${ROOT_NUMBER}" =~ ^[1-9][0-9]*$ ]] \
-    || { echo "エラー: ROOT_NUMBER は正整数にする" >&2; exit 1; }
-  [[ "${REPO}" =~ ^[A-Za-z0-9.-]+(:[0-9]{1,5})?/[A-Za-z0-9_-]+/[A-Za-z0-9._-]+$ ]] \
-    || { echo "エラー: REPO は Step 0 の host/owner/repo の形式にする" >&2; exit 1; }
-  MILESTONE_NUMBER=$(gh issue view "${ROOT_NUMBER}" --repo "${REPO}" --json milestone --jq '.milestone.number // empty') \
-    || { echo "エラー: ルートの milestone を取得できません。中止します。" >&2; exit 3; }
-  [[ -z "${MILESTONE_NUMBER}" || "${MILESTONE_NUMBER}" =~ ^[1-9][0-9]*$ ]] \
-    || { echo "エラー: milestone 番号の形が不正です" >&2; exit 3; }
-  echo "MILESTONE_NUMBER=${MILESTONE_NUMBER}"
-  ```
+  ここで実行するフェンス（原文のまま実行する）の全文は references/fences-step2-5-milestone.md の「ルートの milestone を継承するフェンス」を読む。
 
 <!-- 要約 -->
   継承した `MILESTONE_NUMBER` が空なら自動継承とみなさず、「どちらも未指定の場合」の確認へ進む。
@@ -347,14 +217,7 @@ echo "MILESTONE_COUNT=${MILESTONE_COUNT}"
   新規 milestone 名が入力されたときは名前を `MILESTONE_NUMBER` に入れず、下の作成フェンスで作成して返った番号を設定する。割り当てないと回答されたら `MILESTONE_NUMBER` は
   空のまま Step 3 以降へ進む（issue は milestone なしで作成される）。
 
-  ```bash
-  REPO='<Step 0 の対象リポジトリ（host/owner/repo）>'
-  [[ "${REPO}" =~ ^[A-Za-z0-9.-]+(:[0-9]{1,5})?/[A-Za-z0-9_-]+/[A-Za-z0-9._-]+$ ]] \
-    || { echo "エラー: REPO は Step 0 の host/owner/repo の形式にする" >&2; exit 1; }
-  HOST="${REPO%%/*}"; SLUG="${REPO#*/}"
-  gh api --hostname "${HOST}" --paginate "repos/${SLUG}/milestones?state=all" \
-    --jq '.[] | "\(.number)\t\(.state)\t\(.title | @json)"'
-  ```
+  ここで実行するフェンス（原文のまま実行する）の全文は references/fences-step2-5-milestone.md の「milestone の一覧を出すフェンス」を読む。
 
   出力は「番号 TAB state TAB 題名（JSON 文字列）」。題名は `@tsv` を通さず JSON 文字列で出すため、`\`・タブ・改行を含む題名も欠けずに照合できる（`--milestone` の値も JSON 文字列にして比べる）。ユーザーに提示するのは `open` のものだけにする。
 
@@ -366,42 +229,14 @@ echo "MILESTONE_COUNT=${MILESTONE_COUNT}"
   題名は `MILESTONE_TITLE='<新規 milestone 名>'` に埋める。埋める前にエージェントが、空でない・`'` を含まない・改行を含まないことを確かめ、
   満たさなければこのフェンスを実行せず別名を求めて止める。
 
-  ```bash
-  MILESTONE_TITLE='<新規 milestone 名>'
-  REPO='<Step 0 の対象リポジトリ（host/owner/repo）>'
-  [[ "${REPO}" =~ ^[A-Za-z0-9.-]+(:[0-9]{1,5})?/[A-Za-z0-9_-]+/[A-Za-z0-9._-]+$ ]] \
-    || { echo "エラー: REPO は Step 0 の host/owner/repo の形式にする" >&2; exit 1; }
-  [[ -n "${MILESTONE_TITLE}" && "${MILESTONE_TITLE}" != '<新規 milestone 名>' ]] \
-    || { echo "エラー: MILESTONE_TITLE が空か未置換です" >&2; exit 1; }
-  HOST="${REPO%%/*}"; SLUG="${REPO#*/}"
-  MILESTONE_NUMBER=$(gh api --hostname "${HOST}" --method POST "repos/${SLUG}/milestones" -f "title=${MILESTONE_TITLE}" --jq '.number') \
-    || { echo "エラー: milestone を作成できません。中止します。" >&2; exit 3; }
-  [[ "${MILESTONE_NUMBER}" =~ ^[1-9][0-9]*$ ]] \
-    || { echo "エラー: 作成した milestone の番号を読めません" >&2; exit 3; }
-  echo "MILESTONE_NUMBER=${MILESTONE_NUMBER}"
-  ```
+  ここで実行するフェンス（原文のまま実行する）の全文は references/fences-step2-5-milestone.md の「新規 milestone を作成するフェンス」を読む。
 
 <!-- 要約 -->
   継承が空で合流した場合と、`--milestone` の変更を承認された場合は、決めた milestone を既存ルートにも反映する（両方の値が決まっているときだけ）。
 
 ルートへ milestone を反映するときは references/step2-5-milestone.md の「ルートへの反映」を読む。
 
-  ```bash
-  ROOT_NUMBER='<--root で渡された Issue 番号>'
-  MILESTONE_NUMBER='<決定した milestone 番号>'
-  REPO='<Step 0 の対象リポジトリ（host/owner/repo）>'
-  [[ "${ROOT_NUMBER}" =~ ^[1-9][0-9]*$ ]] \
-    || { echo "エラー: ROOT_NUMBER は正整数にする" >&2; exit 1; }
-  [[ "${MILESTONE_NUMBER}" =~ ^[1-9][0-9]*$ ]] \
-    || { echo "エラー: MILESTONE_NUMBER は正整数にする" >&2; exit 1; }
-  [[ "${REPO}" =~ ^[A-Za-z0-9.-]+(:[0-9]{1,5})?/[A-Za-z0-9_-]+/[A-Za-z0-9._-]+$ ]] \
-    || { echo "エラー: REPO は Step 0 の host/owner/repo の形式にする" >&2; exit 1; }
-  HOST="${REPO%%/*}"; SLUG="${REPO#*/}"
-  MILESTONE=$(gh api --hostname "${HOST}" "repos/${SLUG}/milestones/${MILESTONE_NUMBER}" --jq '.title') \
-    || { echo "エラー: milestone の題名を取得できません。中止します。" >&2; exit 3; }
-  [[ -n "${MILESTONE}" ]] || { echo "エラー: milestone の題名が空です" >&2; exit 3; }
-  gh issue edit "${ROOT_NUMBER}" --repo "${REPO}" --milestone "${MILESTONE}"
-  ```
+  ここで実行するフェンス（原文のまま実行する）の全文は references/fences-step2-5-milestone.md の「ルートへ milestone を反映するフェンス」を読む。
 
 ### Step 3: ルート（トラッキング）issue を作成する
 
@@ -415,53 +250,7 @@ echo "MILESTONE_COUNT=${MILESTONE_COUNT}"
 表のプレースホルダー行は `scripts/merge-root-body.sh`（Step 6 の `--root` 経路）が追記位置として読む。
 文言を変えるときは同スクリプトの awk とテスト (n) を合わせて直す。
 
-```bash
-# 実行時にエージェントが単一引用符の中を実際の値へ置き換える（二重引用符にしない）
-# MILESTONE_NUMBER は Step 2.5 で決めた番号（割り当てないなら空文字）、GRANULARITY は Step 1 の出力
-MILESTONE_NUMBER='<Step 2.5 で決めた milestone 番号（割り当てないなら空文字）>'
-GRANULARITY='<Step 1 で出力された粒度（例 2h）>'
-REPO='<Step 0 の対象リポジトリ（host/owner/repo）>'
-[[ "${REPO}" =~ ^[A-Za-z0-9.-]+(:[0-9]{1,5})?/[A-Za-z0-9_-]+/[A-Za-z0-9._-]+$ ]] \
-  || { echo "エラー: REPO は Step 0 の host/owner/repo の形式にする" >&2; exit 1; }
-[[ -z "${MILESTONE_NUMBER}" || "${MILESTONE_NUMBER}" =~ ^[1-9][0-9]*$ ]] \
-  || { echo "エラー: MILESTONE_NUMBER は正整数か空文字にする" >&2; exit 1; }
-[[ "${GRANULARITY}" =~ ^[1-9][0-9]*h$ ]] \
-  || { echo "エラー: GRANULARITY は正整数+h にする（例: 2h）" >&2; exit 1; }
-ROOT_ARGS=(--repo "${REPO}" --title "chore: 全 open issue の Phase 別トラッキング ($(date +%Y-%m-%d))")
-if [[ -n "${MILESTONE_NUMBER}" ]]; then
-  HOST="${REPO%%/*}"; SLUG="${REPO#*/}"
-  MILESTONE=$(gh api --hostname "${HOST}" "repos/${SLUG}/milestones/${MILESTONE_NUMBER}" --jq '.title') \
-    || { echo "エラー: milestone の題名を取得できません。中止します。" >&2; exit 3; }
-  [[ -n "${MILESTONE}" ]] || { echo "エラー: milestone の題名が空です" >&2; exit 3; }
-  ROOT_ARGS+=(--milestone "${MILESTONE}")
-fi
-
-# gh issue create は issue URL を stdout に出力する（--json 非対応）。URL 末尾から番号を抽出する
-ROOT_URL=$(gh issue create "${ROOT_ARGS[@]}" \
-  --body "$(printf '<!-- granularity: %s -->\n' "${GRANULARITY}"; cat <<'EOF'
-## 概要
-
-全 open issue を Phase 別に 1 ツリーへ整理する。各 Phase 親 issue を sub-issues として紐付け。
-
-## Phase 別実装計画
-
-| Phase | 親 issue | 直下 | 総 open 件数 |
-|-------|----------|------|-------------|
-| (作成後に更新) | | | |
-
-## 運用
-
-- 新規 issue は起票時に Phase 親へ紐付ける
-- 実行順は sub-issues リスト順が正
-- closed 親の下に open issue を残置しない
-- implement-issue-tree が post-order DFS で消化可能な構造を維持する
-EOF
-)") || { echo "エラー: ルート issue を作成できません。中止します。" >&2; exit 3; }
-ROOT_NUMBER=$(printf '%s' "${ROOT_URL}" | grep -oE '([0-9]+$)') || ROOT_NUMBER=''
-[[ "${ROOT_NUMBER}" =~ ^[1-9][0-9]*$ ]] \
-  || { echo "エラー: ルート issue の番号を読めません: ${ROOT_URL}" >&2; exit 3; }
-echo "ルート issue: ${ROOT_NUMBER}"
-```
+ここで実行するフェンス（原文のまま実行する）の全文は references/fences-step3-5.md の「Step 3: ルート issue を作成するフェンス」を読む。
 
 ### Step 4: Phase 親・子 issue・sub-issue の spec を書く
 
@@ -479,20 +268,7 @@ spec と Step 5 の状態ファイルは、リポジトリにコミットしな�
 （作り直すと状態ファイルが変わり、作成済みの issue をもう一度作る）。spec は `<WORK_DIR>/phase-<N>.spec.json`、
 状態ファイルは `<WORK_DIR>/phase-<N>.state.jsonl` にする（`<N>` は Phase 番号）。
 
-```bash
-# 作業ディレクトリを利用者専用（0700）で作り、パスを出力する。再実行では実行しない
-umask 077
-BASE="${TMPDIR:-/tmp}"
-BASE="${BASE%/}"
-WORK_DIR=$(mktemp -d "${BASE}/create-issue-tree.XXXXXX") \
-  || { echo "エラー: 作業ディレクトリを作れない: ${BASE}" >&2; exit 1; }
-if [[ ! "${WORK_DIR}" =~ ^[A-Za-z0-9_./-]+$ ]]; then
-  rmdir "${WORK_DIR}"
-  echo "エラー: 作業ディレクトリのパスに英数字と _./- 以外が入る: ${WORK_DIR}（TMPDIR を変えて作り直す）" >&2
-  exit 1
-fi
-echo "WORK_DIR=${WORK_DIR}"
-```
+ここで実行するフェンス（原文のまま実行する）の全文は references/fences-step3-5.md の「Step 4: 作業ディレクトリを作るフェンス」を読む。
 
 <!-- 要約 -->
 作業ディレクトリは、全 Phase の Step 5・6・検証と Step 7 が終わってから消してよい。止まったまま再開していない Phase があれば消さない（状態ファイルが回復の唯一の手がかり）。
@@ -546,64 +322,7 @@ Phase 親を再利用するときは references/step5-run.md の「Phase 親の�
 
 全文は references/preflight-and-limits.md の「フェンスの前置き（SKILL_DIR の埋め方）」を読む。
 
-```bash
-# 実行時にエージェントが単一引用符の中を実際の値へ置き換える（二重引用符にしない）
-SKILL_NAME='create-issue-tree'
-SKILL_DIR='<このスキルの SKILL.md があるディレクトリの絶対パス>'
-case "${SKILL_DIR}" in
-  /*) ;;
-  *) echo "エラー: SKILL_DIR が絶対パスでない。SKILL.md の場所を確かめられないため停止する" >&2; exit 1 ;;
-esac
-case "${SKILL_DIR}" in
-  *'<'*|*'>'*|*$'\n'*|*/../*|*/..|*/./*|*/.)
-    echo "エラー: SKILL_DIR に未置換・改行・.. / . の成分がある。停止する" >&2; exit 1 ;;
-esac
-SKILL_DIR="${SKILL_DIR%/}"
-if [[ "${SKILL_DIR##*/}" != "${SKILL_NAME}" ]]; then
-  echo "エラー: SKILL_DIR のディレクトリ名が ${SKILL_NAME} と一致しない。停止する" >&2; exit 1
-fi
-if [[ ! -f "${SKILL_DIR}/SKILL.md" ]]; then
-  echo "エラー: ${SKILL_DIR}/SKILL.md が無い。停止する" >&2; exit 1
-fi
-SCRIPT="${SKILL_DIR}/scripts/create-phase-issues.sh"
-if [[ ! -f "${SCRIPT}" || ! -r "${SCRIPT}" ]]; then
-  echo "エラー: ${SCRIPT} が無い、または読めない。停止する" >&2; exit 1
-fi
-for p in "${SKILL_DIR}/scripts" "${SCRIPT}" "${SKILL_DIR}/scripts/tree-lib.sh"; do
-  if [[ -L "${p}" ]]; then
-    echo "エラー: ${p} が symlink。ファイル単位の symlink は扱わないため停止する" >&2; exit 1
-  fi
-done
-ROOT_NUMBER='<ルート issue 番号>'
-PHASE='<Phase 番号 N>'
-SPEC_FILE='<Step 4 で書いた spec のパス（WORK_DIR/phase-N.spec.json）>'
-STATE_FILE='<状態ファイルのパス（WORK_DIR/phase-N.state.jsonl。再実行でも同じパス）>'
-PHASE_NUMBER_ARG='<再利用する Phase 親の番号（自動判定に任せるなら空文字）>'
-REPO='<Step 0 の対象リポジトリ（host/owner/repo）>'
-[[ "${REPO}" =~ ^[A-Za-z0-9.-]+(:[0-9]{1,5})?/[A-Za-z0-9_-]+/[A-Za-z0-9._-]+$ ]] \
-  || { echo "エラー: REPO は Step 0 の host/owner/repo の形式にする" >&2; exit 1; }
-
-[[ "${ROOT_NUMBER}" =~ ^[1-9][0-9]*$ ]] || { echo "エラー: ROOT_NUMBER は正整数にする" >&2; exit 1; }
-[[ "${PHASE}" =~ ^[1-9][0-9]*$ ]] || { echo "エラー: PHASE は先頭 0 の無い正整数にする（01・0 は不可）" >&2; exit 1; }
-[[ -z "${PHASE_NUMBER_ARG}" || "${PHASE_NUMBER_ARG}" =~ ^[1-9][0-9]*$ ]] \
-  || { echo "エラー: PHASE_NUMBER_ARG は正整数か空文字にする" >&2; exit 1; }
-for P in "${SPEC_FILE}" "${STATE_FILE}"; do
-  [[ "${P}" =~ ^[A-Za-z0-9_./-]+$ ]] || { echo "エラー: パスは英数字と _./- だけにする: ${P}" >&2; exit 1; }
-done
-
-ARGS=(--root "${ROOT_NUMBER}" --phase "${PHASE}" --spec "${SPEC_FILE}" --state "${STATE_FILE}" --repo "${REPO}")
-if [[ -n "${PHASE_NUMBER_ARG}" ]]; then
-  ARGS+=(--phase-number "${PHASE_NUMBER_ARG}")
-fi
-
-# echo を最終コマンドにしない。非ゼロ終了はそのままフェンスの終了ステータスにする。BASH_ENV は外して起動する
-rc=0
-env -u BASH_ENV bash "${SCRIPT}" "${ARGS[@]}" || rc=$?
-if (( rc != 0 )); then
-  echo "exit=${rc}" >&2
-  exit "${rc}"
-fi
-```
+ここで実行するフェンス（原文のまま実行する）の全文は references/fences-step3-5.md の「Step 5: 起票スクリプトを起動するフェンス」を読む。
 
 <!-- 要約 -->
 **終了コード**（成功時の stdout 最終行は `result=created root=<n> phase=<N> phase_number=<n> children=<k>`）: 0 成功 / 1 書き込み前の検証の失敗（gh を呼ばない。一覧は stderr）/ 2 前提不備（`gh`・`jq`・`tree-lib.sh`）/ 3 GitHub 操作の失敗（途中まで書き込み済みのことがある）/ 129・130・143 は HUP・INT・TERM での中断（同様）。内訳は参照先の表。
@@ -663,64 +382,7 @@ Step 3 の雛形のままのルート（Step 6 到達前に中断した起票の
 
 `--root` 経路のフェンスを実行するときは references/step6-root-body.md の「--root 経路のフェンスの値」を読む。
 
-```bash
-# 実行時にエージェントが単一引用符の中を実際の値へ置き換える（二重引用符にしない）
-SKILL_NAME='create-issue-tree'
-SKILL_DIR='<このスキルの SKILL.md があるディレクトリの絶対パス>'
-case "${SKILL_DIR}" in
-  /*) ;;
-  *) echo "エラー: SKILL_DIR が絶対パスでない。SKILL.md の場所を確かめられないため停止する" >&2; exit 1 ;;
-esac
-case "${SKILL_DIR}" in
-  *'<'*|*'>'*|*$'\n'*|*/../*|*/..|*/./*|*/.)
-    echo "エラー: SKILL_DIR に未置換・改行・.. / . の成分がある。停止する" >&2; exit 1 ;;
-esac
-SKILL_DIR="${SKILL_DIR%/}"
-if [[ "${SKILL_DIR##*/}" != "${SKILL_NAME}" ]]; then
-  echo "エラー: SKILL_DIR のディレクトリ名が ${SKILL_NAME} と一致しない。停止する" >&2; exit 1
-fi
-if [[ ! -f "${SKILL_DIR}/SKILL.md" ]]; then
-  echo "エラー: ${SKILL_DIR}/SKILL.md が無い。停止する" >&2; exit 1
-fi
-SCRIPT="${SKILL_DIR}/scripts/merge-root-body.sh"
-if [[ ! -f "${SCRIPT}" || ! -r "${SCRIPT}" ]]; then
-  echo "エラー: ${SCRIPT} が無い、または読めない。停止する" >&2; exit 1
-fi
-for p in "${SKILL_DIR}/scripts" "${SCRIPT}" "${SKILL_DIR}/scripts/tree-lib.sh"; do
-  if [[ -L "${p}" ]]; then
-    echo "エラー: ${p} が symlink。ファイル単位の symlink は扱わないため停止する" >&2; exit 1
-  fi
-done
-ROOT_NUMBER='<ルート issue 番号>'
-GRANULARITY='<Step 1 で確定した粒度（例: 2h）>'
-PHASE='<Step 5 で起票した Phase 番号 N>'
-PHASE_NUMBER='<Step 5 の最終行 phase_number= の値>'
-
-[[ "${ROOT_NUMBER}" =~ ^[1-9][0-9]*$ ]] || { echo "エラー: ROOT_NUMBER は正整数にする" >&2; exit 1; }
-[[ "${GRANULARITY}" =~ ^[1-9][0-9]*h$ ]] || { echo "エラー: GRANULARITY は正整数+h にする（例: 2h）" >&2; exit 1; }
-[[ "${PHASE}" =~ ^[1-9][0-9]*$ ]] || { echo "エラー: PHASE は先頭 0 の無い正整数にする（01・0 は不可）" >&2; exit 1; }
-[[ "${PHASE_NUMBER}" =~ ^[1-9][0-9]*$ ]] || { echo "エラー: PHASE_NUMBER は正整数にする" >&2; exit 1; }
-: "${ROOT_NUMBER:?ROOT_NUMBER 未設定}" "${GRANULARITY:?GRANULARITY 未設定}" \
-  "${PHASE:?PHASE 未設定}" "${PHASE_NUMBER:?PHASE_NUMBER 未設定}"
-STATE_FILE='<Step 5 に渡した状態ファイルのパス（どの Phase のものでもよい）>'
-[[ "${STATE_FILE}" =~ ^[A-Za-z0-9_./-]+$ && -f "${STATE_FILE}" ]] \
-  || { echo "エラー: 状態ファイルは英数字と _./- だけの既存のファイルにする: ${STATE_FILE}" >&2; exit 1; }
-REPO=$(jq -rs '.[0].repo // empty' <"${STATE_FILE}") || { echo "エラー: 状態ファイルを読めない" >&2; exit 1; }
-STATE_ROOT=$(jq -rs '.[0].root // empty' <"${STATE_FILE}") || { echo "エラー: 状態ファイルを読めない" >&2; exit 1; }
-[[ "${REPO}" =~ ^[A-Za-z0-9.-]+(:[0-9]{1,5})?/[A-Za-z0-9_-]+/[A-Za-z0-9._-]+$ ]] \
-  || { echo "エラー: 状態ファイルの対象リポジトリが不正: ${REPO}" >&2; exit 1; }
-[[ "${STATE_ROOT}" == "${ROOT_NUMBER}" ]] \
-  || { echo "エラー: 状態ファイルのルート（${STATE_ROOT}）と ROOT_NUMBER（${ROOT_NUMBER}）が違う" >&2; exit 1; }
-
-# echo を最終コマンドにしない。非ゼロ終了はそのままフェンスの終了ステータスにする。BASH_ENV は外して起動する
-rc=0
-env -u BASH_ENV bash "${SCRIPT}" --root "${ROOT_NUMBER}" --granularity "${GRANULARITY}" \
-  --phase "${PHASE}" --phase-number "${PHASE_NUMBER}" --repo "${REPO}" || rc=$?
-if (( rc != 0 )); then
-  echo "exit=${rc}" >&2
-  exit "${rc}"
-fi
-```
+ここで実行するフェンス（原文のまま実行する）の全文は references/fences-step6-7.md の「Step 6: --root 経路のフェンス」を読む。
 
 <!-- 要約 -->
 **終了コード**（成功時の stdout 最終行は `result=merged root=<n> phase=<N>`）: 0 成功 / 1 検証・取得の失敗（本文は更新しない）/ 2 前提不備 / その他は `gh issue edit` 自身の終了コードで、実状態を確認する。先行 Phase の表・自由記述は保持し、プレースホルダーが残る本文やタグを判定できない本文では `gh issue edit` せず中止する（fail-closed）。詳細は参照先と `scripts/merge-root-body.sh` 冒頭コメント。
@@ -738,58 +400,7 @@ fi
 
 全文は references/preflight-and-limits.md の「フェンスの前置き（SKILL_DIR の埋め方）」を読む。
 
-```bash
-# 実行時にエージェントが単一引用符の中を実際の値へ置き換える（二重引用符にしない）
-SKILL_NAME='create-issue-tree'
-SKILL_DIR='<このスキルの SKILL.md があるディレクトリの絶対パス>'
-case "${SKILL_DIR}" in
-  /*) ;;
-  *) echo "エラー: SKILL_DIR が絶対パスでない。SKILL.md の場所を確かめられないため停止する" >&2; exit 1 ;;
-esac
-case "${SKILL_DIR}" in
-  *'<'*|*'>'*|*$'\n'*|*/../*|*/..|*/./*|*/.)
-    echo "エラー: SKILL_DIR に未置換・改行・.. / . の成分がある。停止する" >&2; exit 1 ;;
-esac
-SKILL_DIR="${SKILL_DIR%/}"
-if [[ "${SKILL_DIR##*/}" != "${SKILL_NAME}" ]]; then
-  echo "エラー: SKILL_DIR のディレクトリ名が ${SKILL_NAME} と一致しない。停止する" >&2; exit 1
-fi
-if [[ ! -f "${SKILL_DIR}/SKILL.md" ]]; then
-  echo "エラー: ${SKILL_DIR}/SKILL.md が無い。停止する" >&2; exit 1
-fi
-SCRIPT="${SKILL_DIR}/scripts/create-root-body.sh"
-if [[ ! -f "${SCRIPT}" || ! -r "${SCRIPT}" ]]; then
-  echo "エラー: ${SCRIPT} が無い、または読めない。停止する" >&2; exit 1
-fi
-for p in "${SKILL_DIR}/scripts" "${SCRIPT}" "${SKILL_DIR}/scripts/tree-lib.sh"; do
-  if [[ -L "${p}" ]]; then
-    echo "エラー: ${p} が symlink。ファイル単位の symlink は扱わないため停止する" >&2; exit 1
-  fi
-done
-ROOT_NUMBER='<ルート issue 番号>'
-GRANULARITY='<Step 1 で確定した粒度（例: 2h）>'
-
-[[ "${ROOT_NUMBER}" =~ ^[1-9][0-9]*$ ]] || { echo "エラー: ROOT_NUMBER は正整数にする" >&2; exit 1; }
-[[ "${GRANULARITY}" =~ ^[1-9][0-9]*h$ ]] || { echo "エラー: GRANULARITY は正整数+h にする（例: 2h）" >&2; exit 1; }
-: "${ROOT_NUMBER:?ROOT_NUMBER 未設定}" "${GRANULARITY:?GRANULARITY 未設定}"
-STATE_FILE='<Step 5 に渡した状態ファイルのパス（どの Phase のものでもよい）>'
-[[ "${STATE_FILE}" =~ ^[A-Za-z0-9_./-]+$ && -f "${STATE_FILE}" ]] \
-  || { echo "エラー: 状態ファイルは英数字と _./- だけの既存のファイルにする: ${STATE_FILE}" >&2; exit 1; }
-REPO=$(jq -rs '.[0].repo // empty' <"${STATE_FILE}") || { echo "エラー: 状態ファイルを読めない" >&2; exit 1; }
-STATE_ROOT=$(jq -rs '.[0].root // empty' <"${STATE_FILE}") || { echo "エラー: 状態ファイルを読めない" >&2; exit 1; }
-[[ "${REPO}" =~ ^[A-Za-z0-9.-]+(:[0-9]{1,5})?/[A-Za-z0-9_-]+/[A-Za-z0-9._-]+$ ]] \
-  || { echo "エラー: 状態ファイルの対象リポジトリが不正: ${REPO}" >&2; exit 1; }
-[[ "${STATE_ROOT}" == "${ROOT_NUMBER}" ]] \
-  || { echo "エラー: 状態ファイルのルート（${STATE_ROOT}）と ROOT_NUMBER（${ROOT_NUMBER}）が違う" >&2; exit 1; }
-
-# echo を最終コマンドにしない。非ゼロ終了はそのままフェンスの終了ステータスにする。BASH_ENV は外して起動する
-rc=0
-env -u BASH_ENV bash "${SCRIPT}" --root "${ROOT_NUMBER}" --granularity "${GRANULARITY}" --repo "${REPO}" || rc=$?
-if (( rc != 0 )); then
-  echo "exit=${rc}" >&2
-  exit "${rc}"
-fi
-```
+ここで実行するフェンス（原文のまま実行する）の全文は references/fences-step6-7.md の「Step 6: 新規作成経路のフェンス」を読む。
 
 <!-- 要約 -->
 **終了コード**（成功時の stdout 最終行は `result=updated root=<n> phases=<k>`）: 0 成功 / 1 検証・取得の失敗（本文は更新しない）/ 2 前提不備 / その他は `gh issue edit` 自身の終了コード（実状態を確認する）。プレースホルダーが残る本文では `gh issue edit` しない（fail-closed）。詳細は参照先と `scripts/create-root-body.sh` 冒頭コメント。
@@ -809,58 +420,7 @@ fi
 
 全文は references/preflight-and-limits.md の「フェンスの前置き（SKILL_DIR の埋め方）」を読む。
 
-```bash
-# 実行時にエージェントが単一引用符の中を実際の値へ置き換える（二重引用符にしない）。GitHub へは書き込まない
-SKILL_NAME='create-issue-tree'
-SKILL_DIR='<このスキルの SKILL.md があるディレクトリの絶対パス>'
-case "${SKILL_DIR}" in
-  /*) ;;
-  *) echo "エラー: SKILL_DIR が絶対パスでない。SKILL.md の場所を確かめられないため停止する" >&2; exit 1 ;;
-esac
-case "${SKILL_DIR}" in
-  *'<'*|*'>'*|*$'\n'*|*/../*|*/..|*/./*|*/.)
-    echo "エラー: SKILL_DIR に未置換・改行・.. / . の成分がある。停止する" >&2; exit 1 ;;
-esac
-SKILL_DIR="${SKILL_DIR%/}"
-if [[ "${SKILL_DIR##*/}" != "${SKILL_NAME}" ]]; then
-  echo "エラー: SKILL_DIR のディレクトリ名が ${SKILL_NAME} と一致しない。停止する" >&2; exit 1
-fi
-if [[ ! -f "${SKILL_DIR}/SKILL.md" ]]; then
-  echo "エラー: ${SKILL_DIR}/SKILL.md が無い。停止する" >&2; exit 1
-fi
-SCRIPT="${SKILL_DIR}/scripts/human-blockers.sh"
-if [[ ! -f "${SCRIPT}" || ! -r "${SCRIPT}" ]]; then
-  echo "エラー: ${SCRIPT} が無い、または読めない。停止する" >&2; exit 1
-fi
-for p in "${SKILL_DIR}/scripts" "${SCRIPT}" "${SKILL_DIR}/scripts/tree-lib.sh" "${SKILL_DIR}/scripts/declared-deps-filter.jq"; do
-  if [[ -L "${p}" ]]; then
-    echo "エラー: ${p} が symlink。ファイル単位の symlink は扱わないため停止する" >&2; exit 1
-  fi
-done
-STATE_FILE='<Step 5 に渡した状態ファイルのパス（どの Phase のものでもよい）>'
-PAGE_OFFSET='<取得するページの開始位置（初回は 0、2 回目以降は前回の最終行の next の値）>'
-
-JQ=""
-if [[ -n "${ZSH_VERSION:-}" ]]; then JQ="$(whence -p jq 2>/dev/null)" || JQ=""; else JQ="$(type -P jq 2>/dev/null)" || JQ=""; fi
-[[ "${JQ}" == /* && -x "${JQ}" ]] || { echo "エラー: jq が見つからない" >&2; exit 2; }
-[[ "${STATE_FILE}" =~ ^[A-Za-z0-9_./-]+$ && -f "${STATE_FILE}" ]] \
-  || { echo "エラー: パスは英数字と _./- だけの既存のファイルにする: ${STATE_FILE}" >&2; exit 1; }
-REPO=$("${JQ}" -rs '.[0].repo // empty' <"${STATE_FILE}") || { echo "エラー: 状態ファイルを読めない" >&2; exit 1; }
-ROOT=$("${JQ}" -rs '.[0].root // empty' <"${STATE_FILE}") || { echo "エラー: 状態ファイルを読めない" >&2; exit 1; }
-( : "${REPO:?状態ファイルに repo が無い}" "${ROOT:?状態ファイルに root が無い}" ) || exit 1
-[[ "${REPO}" =~ ^[A-Za-z0-9.-]+(:[0-9]{1,5})?/[A-Za-z0-9_-]+/[A-Za-z0-9._-]+$ ]] \
-  || { echo "エラー: 状態ファイルの対象リポジトリが不正: ${REPO}" >&2; exit 1; }
-[[ "${ROOT}" =~ ^[1-9][0-9]*$ ]] || { echo "エラー: 状態ファイルのルートの番号が不正" >&2; exit 1; }
-[[ "${PAGE_OFFSET}" =~ ^(0|[1-9][0-9]*)$ ]] || { echo "エラー: PAGE_OFFSET は 0 以上の整数にする" >&2; exit 1; }
-
-# echo を最終コマンドにしない。非ゼロ終了はそのままフェンスの終了ステータスにする。終了コードの変数を status にしない
-rc=0
-env -u BASH_ENV bash "${SCRIPT}" --root "${ROOT}" --repo "${REPO}" --offset "${PAGE_OFFSET}" --max-bytes 16000 || rc=$?
-if (( rc != 0 )); then
-  echo "exit=${rc}" >&2
-  exit "${rc}"
-fi
-```
+ここで実行するフェンス（原文のまま実行する）の全文は references/fences-step6-7.md の「Step 7: 人の作業の表を出すフェンス」を読む。
 
 <!-- 要約 -->
 **出力**: 人手 issue ごとに 1 行の JSON（`number`・`title`・`advances`・`waiting_on`・`waiting_outside`）を表に載せる順に出し、最後の行は `result=ok root=<n> open=<n> humans=<n> repo=<host/owner/repo>`。人手 issue はツリー内の open な `owner:human` か、ツリーに既存の `owner:joint` が付いたもの。別リポジトリの sub-issue とその配下は辿らず数えない。並びは、未完了の前提が無いもの → 有るもの、その中で依存する後続 issue 数の多い順。
@@ -923,130 +483,7 @@ close した直後も B は A の完了を待つ。A に別の未完了の前提
 
 検証フェンスの比較項目は references/verification-failures.md の「検証フェンスの比較の内容」を読む。
 
-```bash
-# 実行時にエージェントが単一引用符の中を実際の値へ置き換える（二重引用符にしない）。GitHub へは書き込まない
-SPEC_FILE='<Step 5 に渡した spec のパス>'
-STATE_FILE='<Step 5 に渡した状態ファイルのパス>'
-set -uo pipefail
-
-for P in "${SPEC_FILE}" "${STATE_FILE}"; do
-  [[ "${P}" =~ ^[A-Za-z0-9_./-]+$ && -f "${P}" ]] \
-    || { echo "エラー: パスは英数字と _./- だけの既存のファイルにする: ${P}" >&2; exit 1; }
-done
-
-REPO=$(jq -rs '.[0].repo // empty' <"${STATE_FILE}") || { echo "エラー: 状態ファイルを読めない" >&2; exit 1; }
-ROOT=$(jq -rs '.[0].root // empty' <"${STATE_FILE}") || exit 1
-PHASE=$(jq -rs '.[0].phase // empty' <"${STATE_FILE}") || exit 1
-PHASE_NUMBER=$(jq -rs '[.[1:][] | select(.key == "phase") | .number] | first // empty' <"${STATE_FILE}") || exit 1
-[[ "${REPO}" =~ ^[A-Za-z0-9.-]+(:[0-9]{1,5})?/[A-Za-z0-9_-]+/[A-Za-z0-9._-]+$ ]] \
-  || { echo "エラー: 状態ファイルの対象リポジトリが不正: ${REPO}" >&2; exit 1; }
-[[ "${ROOT}" =~ ^[1-9][0-9]*$ ]] || { echo "エラー: 状態ファイルのルートの番号が不正" >&2; exit 1; }
-[[ "${PHASE}" =~ ^[1-9][0-9]*$ ]] || { echo "エラー: 状態ファイルの Phase が不正" >&2; exit 1; }
-[[ "${PHASE_NUMBER}" =~ ^[1-9][0-9]*$ ]] || { echo "エラー: 状態ファイルに Phase 親の番号が無い" >&2; exit 1; }
-HOST="${REPO%%/*}"
-SLUG="${REPO#*/}"
-
-DUP=$(jq -rs --argjson root "${ROOT}" '[.[1:][] | select(type == "object")] as $e
-  | ($e | group_by(.number) | map(select(length > 1) | "#\(.[0].number) が複数の要素（\(map(.key) | join("・"))）に記録されている") | .[]),
-    ($e[] | select(.number == $root) | "\(.key) #\(.number) がルートと同じ番号")' <"${STATE_FILE}") \
-  || { echo "エラー: 状態ファイルを読めない" >&2; exit 1; }
-if [[ -n "${DUP}" ]]; then
-  printf '%s\n' "${DUP}" | while IFS= read -r L; do printf '不一致: %s\n' "${L}"; done
-  exit 1
-fi
-
-Q='query($login:String!,$name:String!,$root:Int!,$phase:Int!){repository(owner:$login,name:$name){nameWithOwner r:issue(number:$root){subIssues(first:100){pageInfo{hasNextPage} nodes{number repository{nameWithOwner} labels(first:20){pageInfo{hasNextPage} nodes{name}}}}} p:issue(number:$phase){subIssues(first:100){pageInfo{hasNextPage} nodes{number repository{nameWithOwner} labels(first:20){pageInfo{hasNextPage} nodes{name}} subIssues(first:100){pageInfo{hasNextPage} nodes{number repository{nameWithOwner} labels(first:20){pageInfo{hasNextPage} nodes{name}}}}}}}}}'
-
-NORM=''
-if GQL=$(gh api --hostname "${HOST}" graphql -f query="${Q}" -f login="${SLUG%%/*}" -f name="${SLUG#*/}" \
-    -F root="${ROOT}" -F phase="${PHASE_NUMBER}" 2>/dev/null); then
-  NORM=$(printf '%s\n' "${GQL}" | jq -ce --arg slug "${SLUG}" '
-    def mine: map(select(((.repository.nameWithOwner // "") | ascii_downcase) == ($slug | ascii_downcase)));
-    def lab: {number, labels: [.labels.nodes[].name | ascii_downcase]};
-    def full: .pageInfo.hasNextPage == false and all(.nodes[]; .labels.pageInfo.hasNextPage == false);
-    (.data.repository // null) as $r
-    | if (.errors // null) != null or ($r | type) != "object" or ($r.r | type) != "object" or ($r.p | type) != "object" then null
-      elif ([$r.r.subIssues, $r.p.subIssues] | all(.[]; type == "object" and full))
-        and all($r.p.subIssues.nodes[]; (.subIssues | type) == "object" and (.subIssues | full))
-      then {root: ($r.r.subIssues.nodes | mine | map(lab)),
-            phase: ($r.p.subIssues.nodes | mine | map(lab)),
-            subs: ([$r.p.subIssues.nodes | mine | .[] | {key: (.number | tostring), value: (.subIssues.nodes | mine | map(lab))}] | from_entries)}
-      else null end') || NORM=''
-fi
-
-subs_of() {
-  local n="$1" page=1 res all='[]' cnt
-  while :; do
-    res=$(gh api --hostname "${HOST}" "repos/${SLUG}/issues/${n}/sub_issues?per_page=100&page=${page}") || return 1
-    all=$(printf '%s\n%s\n' "${all}" "${res}" | jq -cs --arg slug "${SLUG}" '.[0] + (.[1]
-      | map(select((.repository_url // "") | ascii_downcase | endswith("/repos/" + ($slug | ascii_downcase)))
-        | {number, labels: [.labels[].name | ascii_downcase]}))') || return 1
-    cnt=$(printf '%s\n' "${res}" | jq 'length') || return 1
-    (( cnt < 100 )) && break
-    page=$((page + 1))
-  done
-  printf '%s\n' "${all}"
-}
-
-if [[ -n "${NORM}" ]]; then
-  ROOT_SUBS=$(printf '%s\n' "${NORM}" | jq -c '.root') || exit 1
-  PHASE_SUBS=$(printf '%s\n' "${NORM}" | jq -c '.phase') || exit 1
-else
-  echo "注意: GraphQL の一括読み取りを使えない（失敗・応答の形の崩れ・1 ページに収まらない）ので REST で全ページ読む" >&2
-  ROOT_SUBS=$(subs_of "${ROOT}") || { echo "エラー: ルート #${ROOT} の sub-issues を読めない" >&2; exit 1; }
-  PHASE_SUBS=$(subs_of "${PHASE_NUMBER}") || { echo "エラー: Phase 親 #${PHASE_NUMBER} の sub-issues を読めない" >&2; exit 1; }
-fi
-printf '%s\n' "${ROOT_SUBS}" | jq -e --argjson n "${PHASE_NUMBER}" --arg pl "phase:${PHASE}" \
-  'any(.[]; .number == $n and any(.labels[]; . == $pl))' >/dev/null \
-  || { echo "不一致: phase #${PHASE_NUMBER}: ルート #${ROOT} の sub-issue に無いか、phase:${PHASE} ラベルが無い"; exit 1; }
-
-ACTUAL=$(printf '%s\n' "${PHASE_SUBS}" | jq -c '{phase: .}') \
-  || { echo "エラー: Phase 親 #${PHASE_NUMBER} の sub-issues を読めない" >&2; exit 1; }
-COUNT=$(jq '.children | length' <"${SPEC_FILE}") || { echo "エラー: spec を読めない" >&2; exit 1; }
-[[ "${COUNT}" =~ ^[0-9]+$ ]] || { echo "エラー: spec の children が不正" >&2; exit 1; }
-for (( I = 0; I < COUNT; I++ )); do
-  K="c${I}"
-  N=$(jq -rs --arg k "${K}" '[.[1:][] | select(.key == $k) | .number] | first // empty' <"${STATE_FILE}") || exit 1
-  [[ "${N}" =~ ^[1-9][0-9]*$ ]] || continue   # 番号が無い子は下の比較で不一致として出す
-  SUBS=$(printf '%s\n' "${NORM}" | jq -c --arg n "${N}" '.subs[$n] // empty') || exit 1
-  if [[ -z "${SUBS}" ]]; then
-    SUBS=$(subs_of "${N}") || { echo "エラー: ${K} #${N} の sub-issues を読めない" >&2; exit 1; }
-  fi
-  ACTUAL=$(printf '%s\n%s\n' "${ACTUAL}" "${SUBS}" | jq -cs --arg k "${K}" '.[0] + {($k): .[1]}') || exit 1
-done
-
-MISMATCH=$(printf '%s\n' "${ACTUAL}" | jq -r --slurpfile spec "${SPEC_FILE}" --slurpfile st "${STATE_FILE}" \
-  --arg pl "phase:${PHASE}" '
-  def own: (.owner // "") | ascii_downcase | if . == "" then [] else [.] end;
-  def lab($k; $e; $got):
-    (if any($got.labels[]; . == $pl) then empty else "\($k) #\($got.number): \($pl) ラベルが無い" end),
-    (([$got.labels[] | select(startswith("owner:"))] | sort) as $o | ($e | own) as $w
-      | if $o == $w then empty else "\($k) #\($got.number): owner ラベルが \($o) で、spec は \($w)" end);
-  . as $act
-  | ([$st[1:][] | {(.key): .number}] | add // {}) as $m
-  | ([$spec[0].children | keys[] | $m["c\(.)"] | select(. != null)]) as $want
-  | ([$act.phase[].number | select(. as $x | $want | index($x))]) as $have
-  | ((if $want == $have then empty else "Phase 親 #\($m.phase): 子の順序が \($have) で、spec は \($want)" end),
-    ($spec[0].children | to_entries[] | "c\(.key)" as $k | .value as $c | $m[$k] as $n
-  | if $n == null then "\($k): 状態ファイルに番号が無い（起票が終わっていない）"
-    else
-      ([$act.phase[] | select(.number == $n)] | first) as $g
-      | (if $g == null then "\($k) #\($n): Phase 親 #\($m.phase) の sub-issue に無い" else lab($k; $c; $g) end),
-        ([($c.subs // []) | keys[] | $m["\($k).s\(.)"]] as $want | [($act[$k] // [])[].number] as $have
-          | if $want == $have then empty else "\($k) #\($n): sub-issue が \($have) で、状態ファイルは \($want)" end),
-        (($c.subs // []) | to_entries[] | "\($k).s\(.key)" as $sk | .value as $sv | $m[$sk] as $sn
-          | ([($act[$k] // [])[] | select(.number == $sn)] | first) as $sg
-          | if $sn == null then "\($sk): 状態ファイルに番号が無い"
-            elif $sg == null then "\($sk) #\($sn): \($k) #\($n) の sub-issue に無い"
-            else lab($sk; $sv; $sg) end)
-    end))') || { echo "エラー: 比較に失敗した" >&2; exit 1; }
-
-if [[ -n "${MISMATCH}" ]]; then
-  printf '%s\n' "${MISMATCH}" | while IFS= read -r L; do printf '不一致: %s\n' "${L}"; done
-  exit 1
-fi
-echo "一致: Phase ${PHASE}（#${PHASE_NUMBER}）の子と sub-issue の番号・ラベルは spec・状態ファイルのとおり"
-```
+ここで実行するフェンス（原文のまま実行する）の全文は references/fences-verification.md の「検証のフェンス」を読む。
 
 ## よくある失敗
 
