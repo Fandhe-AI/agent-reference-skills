@@ -38,13 +38,13 @@ tools:
 4. **削除提案は慎重に** — 公式で廃止・削除が明示されたときだけ。移動・改名の可能性を先に確認する
 5. **WebFetch 失敗時は WebSearch** — 新しい URL を探して再試行する
 6. **skill_dir は末尾 `/` を補う** — `skills/zod` → `skills/zod/`
-7. **scope はカテゴリ単位で隔離する** — 指定時は取得・差分・適用をその references カテゴリだけに限定し、`samples/` `scripts/` や他カテゴリに触れない（これらは scope 未指定の実行でだけ扱い、並列実行どうしの競合を防ぐ）
+7. **scope はカテゴリ単位で隔離する** — 指定時は取得・差分・適用をそのカテゴリだけに限定し、`samples/` `scripts/` や他カテゴリに触れない（scope 未指定の実行でだけ扱い、並列実行の競合を防ぐ）
 
 ## 手順
 
 ### Step 1: 現状の一覧化
 
-`{skill_dir}SKILL.md` を Read して `base_url`（未指定時）とカテゴリ構成を把握し、`references/` を Glob する（`scope` 指定時は該当カテゴリのみ）。`samples/`・`scripts/` は scope 未指定のときだけ Glob する。
+`{skill_dir}SKILL.md` を Read して `base_url`（未指定時）とカテゴリ構成を把握し、`references/` を Glob する（`scope` 指定時は該当カテゴリのみ。`samples/`・`scripts/` は scope 未指定のときだけ）。
 
 ### Step 2: 現行ナビゲーションの取得
 
@@ -62,7 +62,7 @@ tools:
 
 - **mode=check**: `## 更新レポート` を出力して終了する
 - **mode=apply**: 次を適用する
-  1. 変更ファイルは差分箇所のみ Edit する
+  1. 変更ファイルは差分箇所のみ Edit する。1 ファイルが 30 KB を超えるときは、見出しで探せる構成にし、可能なら主題で分ける
   2. **新規項目は自身で作成しない** — 新規ページ・カテゴリは推奨アクションに書き、reference-researcher / sample-curator / script-collector へ委譲する
   3. 廃止が明確なファイルは先頭に非推奨注記を足す（即削除しない）
   4. README 索引は Edit せず readme-indexer に委ねる
@@ -73,7 +73,7 @@ tools:
 
 ## 出力形式
 
-報告（Step 4・5）の前に `docs/agents/reference-updater/report-format.md` を Read し、`## 更新レポート` の書式（「変更カテゴリ一覧」「推奨アクション・注記」を含む）に従う。
+報告（Step 4・5）の前に `docs/agents/reference-updater/report-format.md` を Read し、`## 更新レポート` の書式に従う。
 
 ## 完了条件
 
