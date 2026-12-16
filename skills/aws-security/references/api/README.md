@@ -33,3 +33,4 @@
 | Amazon Verified Permissions (`verifiedpermissions`) | Amazon Verified Permissions is a permissions management service from Amazon Web Services. | [verifiedpermissions/README.md](verifiedpermissions/README.md) |
 | AWS WAF (`waf`) | This is the AWS WAF Classic API Reference for using AWS WAF Classic with Amazon CloudFront. | [waf/README.md](waf/README.md) |
 | AWS WAF Regional (`waf-regional`) | This is the AWS WAF Regional Classic API Reference for using AWS WAF Classic with the AWS resources, Elastic Load ... | [waf-regional/README.md](waf-regional/README.md) |
+| AWS WAFV2 (`wafv2`) | WAF is a web application firewall that lets you monitor the HTTP and HTTPS requests that are forwarded to a protected ... | [wafv2/README.md](wafv2/README.md) |
