@@ -19,7 +19,7 @@ description: context（トークン）を増やさない予算規約。SKILL.md�
 |------|------|
 | SKILL.md | 上限 30 KB・目標 20 KB・500 行以下。超えるときは `./skill-anatomy.md`「補助ファイル」節に従い探索ガイドを分ける |
 | 補助ファイル（`layout.md`・`task-map.md`・`coverage.md`・`freshness.md`） | 1 ファイル 30 KB 以内。超えるなら主題で分ける |
-| references の 1 ページ | 30 KB 以内。対象外と手書きの扱いは下の「references の例外」 |
+| references の 1 ページ | 下の「references の例外」 |
 | CLAUDE.md | 20 KB 以下 |
 | `paths:` 無しの rules | 1 本 5 KB 以下・合計 30 KB 以下。特定パスの作業でしか要らない rule には `paths:` を付ける |
 | `.claude/agents/**/*.md` | 1 本 5 KB 以下。frontmatter の `name`・`model`・`tools` は予算のために変えない |
