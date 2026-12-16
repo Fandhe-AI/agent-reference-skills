@@ -1,7 +1,7 @@
 # Step 4 フェンスのコメント（2/3）: 固定版・状態署名・ignored の復元・リバート
 
-これは SKILL.md の「Step 4」のフェンスから外したコメントを、1 行も変えずに移したものである。フェンスのコード部分は変更していない。
-各節の見出しは「原文 N-M 行」（変更前のフェンス内の行番号）と「直後」（そのコメントの直後にあるコード行）を持つ。SKILL.md のフェンスで気になるコードの行を、見出しの「直後」で grep して該当節だけを読む。全文を最初から読まない。
+これは SKILL.md の「Step 4」の旧フェンスから外したコメントを、1 行も変えずに移したものである。旧フェンスのコードは同梱の `scripts/skills-lock-update.sh` へ統合し、SKILL.md の Step 4 はそのスクリプトを呼ぶだけになった。
+各節の見出しは「原文 N-M 行」（旧フェンス内の行番号）と「直後」（そのコメントの直後にあるコード行）を持つ。スクリプトで気になるコードの行を、見出しの「直後」で grep して該当節だけを読む。全文を最初から読まない。
 
 範囲: 原文 445-1135 行。`SKILLS_CLI_VERSION`、`path_state`、`REPO_SIG_OMITS`、`SKILL_DIR_SIG_SPEC`、`index_state_signature`、`filter_out_of_scope`、`remove_new_ignored_in_scope`、`restore_preexisting_ignored`、`contract_worktree_backup`、`revert_in_scope`、`verify_scope_path_after_run`、`verify_lock_file_after_run` を扱う。
 

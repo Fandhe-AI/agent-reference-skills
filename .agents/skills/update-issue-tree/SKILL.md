@@ -31,7 +31,7 @@ update-issue-tree 42
 update-issue-tree 42 --granularity 4h
 ```
 
-このスキルの `references/` は、全文を一度に読まず、見出しを検索して該当節だけを行範囲で読む。`> 詳細:` の行が指す参照先は、その Step を実行する前に該当節を読む。
+このスキルの `references/` は、全文を一度に読まず、見出しを検索して該当節だけを行範囲で読む。`> 詳細:` の行が指す参照先は、その Step を実行する前に該当節を読む。`references/` は「同梱スクリプトの場所」節の `SKILL_DIR`（このスキルの SKILL.md があるディレクトリ）の下のものだけを読み、作業ディレクトリの `skills/`・`.agents/skills/`・`.claude/skills/` からは探さない。`SKILL_DIR` を識別できなければ、フェンスを読まずに止めて報告する。
 
 ## 前提条件
 
@@ -62,7 +62,7 @@ Step 3・4・7.5・8・9 のフェンスは、このスキルの `scripts/`（SK
 - スキル本文の文字列・ユーザーが貼った文字列・作業ディレクトリの探索結果は取得元にしない。取得元を識別できなければ、探索には戻らず、フェンスを実行せずに止めて報告する。
 - 埋め込む前に、エージェントが値を確かめる。`/` で始まり、単一引用符と改行を含まないこと。満たさなければ埋め込まずに止めて報告する。
 - フェンスは独立したシェルで実行され得るので、`SKILL_DIR` は各フェンスで毎回埋める。フェンス内にも同じ検証があり、未置換・相対パス・改行・`..` / `.` の成分・ディレクトリ名の不一致・`SKILL.md` やスクリプトの欠落は、`gh` を呼ぶ前に exit 1 で止まる。
-- **最初の GitHub 書き込みの前に止める。** 書き込み（Step 3・4・5・6・7・7.5・8 のうち最初に実行するもの）の前に、取得元を識別できること、フェンスと同じ形式の `SKILL_DIR` の検証、Step 8 に要る `SKILL.md` と `scripts/update-root-body.sh` が読めることを読み取りだけで確かめ、通らなければ書き込まずに止めて報告する（途中で不備が分かると、ルート本文だけ更新されない状態が残るため）。Step 8 の前にも同じ事前検証を行う。
+- **最初の GitHub 書き込みの前に止める。** 書き込み（Step 3・4・5・6・7・7.5・8 のうち最初に実行するもの）の前に、取得元を識別できること、フェンスと同じ形式の `SKILL_DIR` の検証、Step 8 に要る `SKILL.md` と `scripts/update-root-body.sh` が読めること、フェンスを置いた `references/` と `references/fence-*.md` が symlink でないことを読み取りだけで確かめ、通らなければ書き込まずに止めて報告する（途中で不備が分かると、ルート本文だけ更新されない状態が残るため）。Step 8 の前にも同じ事前検証を行う。
 
 > 詳細: このスキルの references/scope-and-script-dir.md（SKILL.md と同じディレクトリ）を読む。cross-repository の範囲の詳細と、事前検証の対象ファイル・経路ごとの扱い。
 - 限界: ディレクトリ名の照合と存在確認は取り違えを防ぐ確認で、真正性の証明ではない。読み込んだ場所そのもの（その SKILL.md・`scripts/`・symlink の参照先）を未信頼の者が書き換えられる場合は保証しない。認証を使う Step を未信頼の checkout で動かすときは、スキルを checkout の外（`-g` のユーザー領域等）から読み込む。
@@ -73,150 +73,9 @@ Step 3・4・7.5・8・9 のフェンスは、このスキルの `scripts/`（SK
 
 ルート issue から子を持つ issue を段ごとにたどり、全階層のツリー構造を取得する。同じ段の親は GraphQL の `subIssues` で 1 回にまとめて読み（100 件・ラベル 20 件まで）、読み切れない親だけ REST の sub_issues を `per_page=100` で全ページ取得する。
 
-```bash
-ROOT_NUMBER="<ルート issue 番号>"
+`--granularity` の値は代入前にエージェント側でも同じ正規表現（`^[1-9][0-9]*h$`）で検証し、不一致なら**このフェンスを実行せず**ユーザーに再指定を求める（未信頼値を生成済みシェルへ埋め込まない）。
 
-# --granularity の値は代入前にエージェント側でも同じ正規表現（^[1-9][0-9]*h$）で検証し、
-# 不一致なら**このフェンスを実行せず**ユーザーに再指定を求める（未信頼値を生成済みシェルへ
-# 埋め込まない）。優先順位は --granularity > ルートのマーカー > 既定 2h の順。
-# --granularity で渡された時間を実際の値で代入する（実行時にエージェントが置き換える）
-# 例: --granularity 4h が指定された場合 → GRANULARITY_ARG="4h" / 未指定の場合は空文字
-GRANULARITY_ARG="<--granularity で渡された時間（未指定なら空文字）>"
-
-if [[ -n "${GRANULARITY_ARG}" ]]; then
-  GRANULARITY="${GRANULARITY_ARG}"
-  GRANULARITY_SOURCE="--granularity 引数"
-else
-  # ルート本文の取得失敗とマーカー不在は分離する。取得失敗は「粒度を既定へ倒さず中止」する
-  # （gh issue view 自体の失敗を || true で握り潰すと、権限エラー・issue 不在等を
-  # 「マーカーなし」と誤読して既定 2h へサイレントに倒れてしまうため）
-  ROOT_BODY=$(gh issue view "${ROOT_NUMBER}" --json body --jq '.body') \
-    || { echo "エラー: ルート issue #${ROOT_NUMBER} の本文を取得できません。粒度を既定へ倒さず中止します。"; exit 1; }
-  # 既存ルート本文の <!-- granularity: Nh --> マーカーから継承する。マーカーが無ければ既定 2h
-  # （|| true は grep のマーカー不在にのみ掛かる。gh issue view 自体の失敗は上で既に処理済み）
-  ROOT_GRANULARITY=$(printf '%s\n' "${ROOT_BODY}" \
-    | grep -oE '<!-- granularity: [1-9][0-9]*h -->' | head -1 | grep -oE '[1-9][0-9]*h' || true)
-  if [[ -n "${ROOT_GRANULARITY}" ]]; then
-    GRANULARITY="${ROOT_GRANULARITY}"
-    GRANULARITY_SOURCE="ルート issue #${ROOT_NUMBER} のマーカー"
-  else
-    GRANULARITY="2h"
-    GRANULARITY_SOURCE="既定値"
-  fi
-fi
-
-# 許可する構文は正整数 + h のみ（例: 1h / 2h / 4h）。引用符・空白・コマンド置換・0h・単位なしは
-# ここで拒否する（ROOT_GRANULARITY はマーカー抽出時点で同じ正規表現を通しているが、
-# GRANULARITY_ARG はユーザー入力の生値のため、代入元によらずこの検証を必ず通す）
-if ! printf '%s' "${GRANULARITY}" | grep -qE '(^[1-9][0-9]*h$)'; then
-  echo "エラー: --granularity の値 '${GRANULARITY}' は不正です（許可: 正整数+h、例 2h）。中止します。"
-  exit 1
-fi
-
-# 確定値と由来を必ず出力する（既定 2h と読み替えないことをここで可視化する）
-echo "粒度基準: ${GRANULARITY}（由来: ${GRANULARITY_SOURCE}）"
-
-# sub-issues を REST で全ページ取得する（ツリー取得の正本。GraphQL で読み切れない親の戻り先も兼ねる）
-# gh のエラーは stdout に出るため、終了コードと応答の型で判定する。取得できないページがあれば
-# 非ゼロで返す（取得済みのページだけで子の全件とみなすと、子のラベルを見る判定を誤るため）
-fetch_sub_issues() {
-  local PARENT="${1}"
-  local PAGE=1
-  while true; do
-    RESULT=$(gh api \
-      "repos/{owner}/{repo}/issues/${PARENT}/sub_issues?per_page=100&page=${PAGE}") \
-      || { echo "エラー: #${PARENT} の sub-issues（${PAGE} ページ目）を取得できない。中止する。" >&2; return 1; }
-    COUNT=$(printf '%s' "${RESULT}" | jq -e 'if type == "array" then length else error("not an array") end') \
-      || { echo "エラー: #${PARENT} の sub-issues（${PAGE} ページ目）の応答が配列でない。中止する。" >&2; return 1; }
-    printf '%s\n' "${RESULT}"
-    if [ "${COUNT}" -lt 100 ]; then break; fi
-    PAGE=$((PAGE + 1))
-  done
-}
-
-# ルートから子を持つ issue を 1 段ずつ辿り、親ごとに {"parent":N,"children":[REST 形]} を 1 行出す。
-# 同じ段の親は最大 25 件ずつ GraphQL の 1 回で読み、失敗・errors・形の崩れ・100 件（ラベルは 20 件）に
-# 収まらない親は fetch_sub_issues へ戻る。第 2 引数が rest のときは GraphQL を使わない（書き込みの後の取り直し用）。
-# 1 件でも取得できなければ何も出さず非ゼロ。下へ辿るのは対象リポジトリの子で sub_issues_summary.total が 0 でないものだけ。
-# 深さは 8 段まで・同じ番号を 2 度読まない。gh へ渡す番号は正整数だけで、題名・ラベルは jq の中だけで扱う（シェルへ展開しない）
-fetch_tree() {
-  local ROOT="${1}" MODE="${2:-}" FULL LEVEL NEXT SEEN OUT DEPTH=0 REM BATCH CNT N NUMS QB GQL GOT LINE KIDS DOWN D
-  [[ "${ROOT}" =~ ^[1-9][0-9]*$ ]] || { echo "エラー: ルートの番号が不正" >&2; return 1; }
-  FULL=$(gh api "repos/{owner}/{repo}" --jq '.full_name') \
-    || { echo "エラー: 対象リポジトリを取得できない。中止する。" >&2; return 1; }
-  [[ "${FULL}" =~ ^[A-Za-z0-9_-]+/[A-Za-z0-9._-]+$ ]] || { echo "エラー: 対象リポジトリの形が不正" >&2; return 1; }
-  LEVEL="${ROOT}"; SEEN=" ${ROOT} "; OUT=""
-  while [ -n "${LEVEL}" ]; do
-    DEPTH=$((DEPTH + 1))
-    [ "${DEPTH}" -le 8 ] || { echo "エラー: ツリーが 8 段を超える。中止する。" >&2; return 1; }
-    NEXT=""; REM="${LEVEL}"
-    while [ -n "${REM}" ]; do
-      BATCH=""; CNT=0; NUMS=""; QB=""
-      while [ -n "${REM}" ] && [ "${CNT}" -lt 25 ]; do
-        N="${REM%% *}"
-        case "${REM}" in *" "*) REM="${REM#* }" ;; *) REM="" ;; esac
-        BATCH="${BATCH}${BATCH:+ }${N}"; CNT=$((CNT + 1))
-        NUMS="${NUMS}${NUMS:+,}${N}"
-        QB="${QB} i${N}:issue(number:${N}){subIssues(first:100){pageInfo{hasNextPage} nodes{number state stateReason title databaseId repository{nameWithOwner url} labels(first:20){pageInfo{hasNextPage} nodes{name}} subIssuesSummary{total}}}}"
-      done
-      GOT=""
-      if [ "${MODE}" != "rest" ] \
-        && GQL=$(gh api graphql -F owner='{owner}' -F name='{repo}' \
-          -f query="query(\$owner:String!,\$name:String!){repository(owner:\$owner,name:\$name){${QB}}}" 2>/dev/null); then
-        GOT=$(printf '%s\n' "${GQL}" | jq -c --argjson nums "[${NUMS}]" '
-          def eok: type == "object" and (.number | type) == "number" and (.state == "OPEN" or .state == "CLOSED")
-            and ((.stateReason | type) == "string" or .stateReason == null) and (.title | type) == "string"
-            and (.databaseId | type) == "number"
-            and (.repository.nameWithOwner | type) == "string" and (.repository.nameWithOwner | test("^[A-Za-z0-9_-]+/[A-Za-z0-9._-]+$"))
-            and (.repository.url | type) == "string" and (.repository.url | test("^https?://[A-Za-z0-9.-]+(:[0-9]{1,5})?/"))
-            and .labels.pageInfo.hasNextPage == false and (.labels.nodes | type) == "array"
-            and all(.labels.nodes[]; type == "object" and (.name | type) == "string")
-            and (.subIssuesSummary.total | type) == "number";
-          def nrm: .repository.nameWithOwner as $x | (.repository.url | capture("^https?://(?<h>[^/]+)").h) as $h
-            | {number, title, state: (.state | ascii_downcase), state_reason: (if .stateReason == null then null else (.stateReason | ascii_downcase) end),
-               id: .databaseId, labels: [.labels.nodes[] | {name}], sub_issues_summary: {total: .subIssuesSummary.total},
-               repository_url: (if $h == "github.com" then "https://api.github.com/repos/" + $x else "https://" + $h + "/api/v3/repos/" + $x end)};
-          (.data.repository // null) as $r
-          | if (.errors // null) != null or ($r | type) != "object" then empty
-            else $nums[] as $n | $r["i\($n)"] as $i
-              | select(($i | type) == "object" and ($i.subIssues | type) == "object" and $i.subIssues.pageInfo.hasNextPage == false
-                  and ($i.subIssues.nodes | type) == "array" and all($i.subIssues.nodes[]; eok))
-              | {parent: $n, children: [$i.subIssues.nodes[] | nrm]} end') || GOT=""
-      fi
-      while [ -n "${BATCH}" ]; do
-        N="${BATCH%% *}"
-        case "${BATCH}" in *" "*) BATCH="${BATCH#* }" ;; *) BATCH="" ;; esac
-        LINE=$(printf '%s\n' "${GOT}" | jq -c --argjson n "${N}" 'select(.parent == $n)') || return 1
-        if [ -z "${LINE}" ]; then
-          [ "${MODE}" = "rest" ] || echo "注意: #${N} は GraphQL で読み切れないので REST で全ページ読む" >&2
-          KIDS=$(fetch_sub_issues "${N}") || return 1
-          LINE=$(printf '%s\n' "${KIDS}" | jq -cs --argjson n "${N}" '
-            {parent: $n, children: [.[][] | {number, title, state, state_reason, id, repository_url,
-              labels: [.labels[] | {name}], sub_issues_summary: {total: .sub_issues_summary.total}}]}') \
-            || { echo "エラー: #${N} の sub-issues の応答を読めない。中止する。" >&2; return 1; }
-        fi
-        OUT="${OUT}${LINE}"$'\n'
-        DOWN=$(printf '%s\n' "${LINE}" | jq -r --arg full "${FULL}" '.children[]
-          | select(((.repository_url | ascii_downcase) | endswith("/repos/" + ($full | ascii_downcase))) and .sub_issues_summary.total != 0) | .number') \
-          || return 1
-        while IFS= read -r D; do
-          [ -n "${D}" ] || continue
-          [[ "${D}" =~ ^[1-9][0-9]*$ ]] || { echo "エラー: 子の番号が不正。中止する。" >&2; return 1; }
-          case "${SEEN}" in *" ${D} "*) echo "エラー: #${D} を 2 度読む（循環）。中止する。" >&2; return 1 ;; esac
-          SEEN="${SEEN}${D} "; NEXT="${NEXT}${NEXT:+ }${D}"
-        done <<EOF2
-${DOWN}
-EOF2
-      done
-    done
-    LEVEL="${NEXT}"
-  done
-  printf '%s' "${OUT}"
-}
-
-# ルートから子を持つ issue までの全体を取得する（親ごとの行を stdout に出す。非ゼロなら棚卸しを止める）
-fetch_tree "${ROOT_NUMBER}" || exit 1
-```
+> 詳細: このスキルの references/fence-step1-fetch-tree.md（SKILL.md と同じディレクトリ）を読む。ツリー全体を取得するフェンス。プレースホルダへ値を埋める以外は原文のまま実行する。
 
 以降の Step は Step 1 で出力された `GRANULARITY` の値を使う（既定 2h と読み替えない）。
 
@@ -275,32 +134,7 @@ Step 3 / Step 4 の exit 6・7・11 の後に再実行する際も再確認す�
 <!-- owner-criteria:end -->
 
 > 詳細: このスキルの references/owner-relabel-judgement.md（SKILL.md と同じディレクトリ）を読む。対象の取り方・判定の 5 種類・子の件数照合の方針。
-```bash
-# 取得した sub-issues と total の照合用ヘルパー。呼び出し元は Step 2 の再判定（Step 7.5 の前のやり直しを含む）。
-# 入力は fetch_tree の出力のその親の .children（fetch_sub_issues の出力と同じ REST 形の配列）で、非信頼データのため jq だけで扱い、シェルへ展開しない。
-
-# 子のうち repository_url がルートと同じもの（大小無視）の number を 1 行 1 件で出す。
-# ROOT_REPO_URL が空・入力が配列でなければ非ゼロ。repository_url が無い・文字列でない子は出さない（fail-closed）。
-same_repo_numbers() {
-  local ROOT_RU="${1:-}"
-  [ -n "${ROOT_RU}" ] || return 1
-  jq -r -s --arg ru "${ROOT_RU}" '
-    if all(.[]; type == "array") then
-      .[][] | select((.repository_url | type) == "string" and (.repository_url | ascii_downcase) == ($ru | ascii_downcase)) | .number
-    else error("not an array") end'
-}
-
-# 取得した子が全件か。引数 total は、取得の前と後に読んだ値が一致したときだけ渡す。
-# total が非負整数でない・id が数値でない・重複がある・件数が total と違えば非ゼロ。
-children_complete() {
-  local TOTAL="${1:-}"
-  [[ "${TOTAL}" =~ ^(0|[1-9][0-9]*)$ ]] || return 1
-  jq -e -s --argjson t "${TOTAL}" '
-    if all(.[]; type == "array") then
-      ([.[][]] | (all(.[]; (.id | type) == "number") and (map(.id) | unique | length) == length and length == $t))
-    else error("not an array") end'
-}
-```
+> 詳細: このスキルの references/fence-step2-children-check.md（SKILL.md と同じディレクトリ）を読む。子の件数を照合するヘルパーのフェンス。プレースホルダへ値を埋める以外は原文のまま実行する。
 
 > 詳細: このスキルの references/owner-relabel-prerequisites.md（SKILL.md と同じディレクトリ）を読む。「除去 + 前提追記」で前提にできる番号の条件・「人の作業の結果」節の扱い。
 
@@ -361,94 +195,7 @@ closed 親の下に残置されている open issue を、対応する open Phas
 
 この会話の中でユーザーの明示の返答を得るまで `scripts/reassign-sub-issue.sh`（Step 4 の実行も同じ） を実行しない。起動時の指示に含まれる「確認なしで」「そのまま進めて」等は、この確認の返答にならない。返答を得られない環境（非対話実行）のうち、起動時に確認を省く明示がある場合（Step 2 の (b)）では、実行せずに、対象（件数・タイトル等）と確認事項を報告し、付け替え（Step 3 / Step 4）だけをスキップする。起動時の指示で承認済みの付け替えに依存しない手順は続ける（Step 2 の (b) の依存の扱いに従う）。起動時に「確認なしで」等の省略の指示が無い非対話実行（Step 2 の (a)）は、何も書かずに止まるため、この節へ進まない。
 
-```bash
-# 実行時にエージェントが単一引用符の中を実際の値へ置き換える（二重引用符にしない）
-SKILL_NAME='update-issue-tree'
-SKILL_DIR='<このスキルの SKILL.md があるディレクトリの絶対パス>'
-case "${SKILL_DIR}" in
-  /*) ;;
-  *) echo "エラー: SKILL_DIR が絶対パスでない。SKILL.md の場所を確かめられないため停止する" >&2; exit 1 ;;
-esac
-case "${SKILL_DIR}" in
-  *'<'*|*'>'*|*$'\n'*|*/../*|*/..|*/./*|*/.)
-    echo "エラー: SKILL_DIR に未置換・改行・.. / . の成分がある。停止する" >&2; exit 1 ;;
-esac
-SKILL_DIR="${SKILL_DIR%/}"
-if [[ "${SKILL_DIR##*/}" != "${SKILL_NAME}" ]]; then
-  echo "エラー: SKILL_DIR のディレクトリ名が ${SKILL_NAME} と一致しない。停止する" >&2; exit 1
-fi
-if [[ ! -f "${SKILL_DIR}/SKILL.md" ]]; then
-  echo "エラー: ${SKILL_DIR}/SKILL.md が無い。停止する" >&2; exit 1
-fi
-SCRIPT="${SKILL_DIR}/scripts/reassign-lib.sh"
-if [[ ! -f "${SCRIPT}" || ! -r "${SCRIPT}" ]]; then
-  echo "エラー: ${SCRIPT} が無い、または読めない。停止する" >&2; exit 1
-fi
-# zsh では BASH_SOURCE が空になるので、ライブラリは REASSIGN_LIB を自分のパスとして使う
-REASSIGN_LIB="${SCRIPT}"
-# ライブラリは対の reassign-sub-issue.sh の存在まで確認したうえで、reassign_one /
-# require_plan_array と REASSIGN_SCRIPT を定義する。欠落していれば非ゼロを返すので中断する。
-# このフェンスで set -euo pipefail を使ってはならない（理由は reassign-lib.sh 冒頭のコメント参照。
-# set -e があると reassign_one 内の `rc=$?` 退避に到達せず、非ゼロ終了を見落とす欠陥が再発する）
-source "${REASSIGN_LIB}" || exit 1
-
-# 計画配列の存在・型ガード（fail-closed）。詳細は reassign-lib.sh の require_plan_array を参照
-require_plan_array REASSIGN_PLAN || exit 1
-
-# 呼び出し側ループ。契約の主体はここにある——「(b) 恒久的な対象外は次の 1 件へ進み、
-# (a) 解消可能な前提不備は原因解消まで中断する」を実際に実現するのはこのループである。
-# ISSUE_NUMBER / OLD_PARENT / NEW_PARENT は Step 2 で構築した REASSIGN_PLAN から供給する。
-SKIPPED=()
-NEEDS_REVIEW=()
-for ENTRY in "${REASSIGN_PLAN[@]}"; do
-  # ENTRY は "<issue> <old-parent> <new-parent>" 形式。
-  # zsh は未クォートの展開を単語分割しないため、read で明示的に分割する
-  IFS=' ' read -r ISSUE_NUMBER OLD_PARENT NEW_PARENT <<< "${ENTRY}"
-  # `if reassign_one ...; then ... fi` の形にしてはならない。条件が偽で else が無い場合、
-  # `fi` の直後の $? は 0 になり（実測済み）、失敗が「成功」として読まれて
-  # (a)/(b)/(c) の判定も中断もすべて素通りする。`|| rc=$?` で明示的に退避する。
-  rc=0
-  reassign_one --issue "${ISSUE_NUMBER}" \
-               --old-parent "${OLD_PARENT}" \
-               --new-parent "${NEW_PARENT}" || rc=$?
-  if (( rc == 0 )); then
-    continue
-  fi
-  if (( rc == 9 )); then
-    # (b) cross-repository 親。棚卸し対象から除外して次へ（Step 9 の要確認事項へ記載）
-    SKIPPED+=("${ISSUE_NUMBER}")
-    continue
-  fi
-  if (( rc == 10 )); then
-    # (c) 補償復旧が成功し旧親へ復帰済み（本来の付け替えは未達）。fatal にせず要確認事項へ
-    # 記録して次の 1 件へ進む。exit 10 を中断扱いにすると残りの REASSIGN_PLAN が未処理のまま
-    # 中断し、Step 4 の孤児処理・Step 9 の報告経路自体がスキップされてしまう
-    NEEDS_REVIEW+=("#${ISSUE_NUMBER}: exit=10 restored — 旧親 #${OLD_PARENT} へ復帰済み。新親 #${NEW_PARENT} への付け替えは未達")
-    continue
-  fi
-  if (( rc == 11 )); then
-    # (c) DELETE 後、第三者が別親を設定済みのため補償せず見送り。同一コマンドでの再実行禁止を
-    # 記録に残したうえで、fatal にせず次の 1 件へ進む
-    NEEDS_REVIEW+=("#${ISSUE_NUMBER}: exit=11 third-party-parent — 旧親 #${OLD_PARENT} から DELETE 済み、第三者が別親を設定済み。同じコマンドで再実行禁止。stderr の実測親を確認しユーザー承認のうえ再実行すること")
-    continue
-  fi
-  if (( rc == 12 )); then
-    # Step 4 と同じ記録。Step 3 は常に --old-parent を渡すので通常は起こらない（ループ構造を非対称にしない）
-    NEEDS_REVIEW+=("#${ISSUE_NUMBER}: exit=12 creation-marker — create-issue-tree の起票途中の可能性。状態ファイルがあれば create-issue-tree の Step 5 を再実行して紐付ける")
-    continue
-  fi
-  # (a) それ以外（exit 1-8。9・10・11・12 を除く）は握り潰さず中断する。原因を解消してから再実行する
-  echo "エラー: #${ISSUE_NUMBER} の付け替えが exit ${rc} で失敗した。中断する" >&2
-  exit "${rc}"
-done
-if (( ${#SKIPPED[@]} > 0 )); then
-  echo "対象外（cross-repository 親）: ${SKIPPED[*]}" >&2
-fi
-if (( ${#NEEDS_REVIEW[@]} > 0 )); then
-  echo "要確認事項（Step 9 のレポートへ転記すること）:" >&2
-  printf '  %s\n' "${NEEDS_REVIEW[@]}" >&2
-fi
-```
+> 詳細: このスキルの references/fence-step3-reassign.md（SKILL.md と同じディレクトリ）を読む。closed 親下の付け替えのフェンス。プレースホルダへ値を埋める以外は原文のまま実行する。
 
 `reassign_one` は 1 件分の呼び出しで、非ゼロ終了は当該 1 件の失敗として返る。呼び出し側ループは、exit 9（cross-repository 親・対象外）・10（補償復旧済み）・11（第三者が別親を設定済み）・12（起票マーカー付きの孤児）を要確認事項へ記録して次の 1 件へ進み、それ以外の非ゼロは原因を解消するまで中断する。非ゼロ終了は 1 件も握り潰さず、Step 9 の要確認事項へ記載する。書き込み（DELETE・POST）の直前にスクリプトが `WRITE_INTERVAL_SEC` 秒待つ。
 
@@ -464,95 +211,7 @@ Phase が不明な issue はタイトル・本文を読んで判断し、判断�
 実行され得るため、Step 3 が定義した関数・変数を継承しない前提で書く。前置きは Step 3 と同一である。
 `SKILL_DIR` は、読み込んだこのスキルの SKILL.md があるディレクトリの絶対パスだけで埋める（取得元は、実際に読み込んだこのスキルに紐付くツールのメタ情報だけで、スキル本文やユーザーが貼ったパスは使わない。埋め込み前の確認とあわせて「同梱スクリプトの場所」節に従う）。取得元を識別できなければ、探索せずにこのフェンスを実行せず止めて報告する。
 
-```bash
-# 実行時にエージェントが単一引用符の中を実際の値へ置き換える（二重引用符にしない）
-SKILL_NAME='update-issue-tree'
-SKILL_DIR='<このスキルの SKILL.md があるディレクトリの絶対パス>'
-case "${SKILL_DIR}" in
-  /*) ;;
-  *) echo "エラー: SKILL_DIR が絶対パスでない。SKILL.md の場所を確かめられないため停止する" >&2; exit 1 ;;
-esac
-case "${SKILL_DIR}" in
-  *'<'*|*'>'*|*$'\n'*|*/../*|*/..|*/./*|*/.)
-    echo "エラー: SKILL_DIR に未置換・改行・.. / . の成分がある。停止する" >&2; exit 1 ;;
-esac
-SKILL_DIR="${SKILL_DIR%/}"
-if [[ "${SKILL_DIR##*/}" != "${SKILL_NAME}" ]]; then
-  echo "エラー: SKILL_DIR のディレクトリ名が ${SKILL_NAME} と一致しない。停止する" >&2; exit 1
-fi
-if [[ ! -f "${SKILL_DIR}/SKILL.md" ]]; then
-  echo "エラー: ${SKILL_DIR}/SKILL.md が無い。停止する" >&2; exit 1
-fi
-SCRIPT="${SKILL_DIR}/scripts/reassign-lib.sh"
-if [[ ! -f "${SCRIPT}" || ! -r "${SCRIPT}" ]]; then
-  echo "エラー: ${SCRIPT} が無い、または読めない。停止する" >&2; exit 1
-fi
-# zsh では BASH_SOURCE が空になるので、ライブラリは REASSIGN_LIB を自分のパスとして使う
-REASSIGN_LIB="${SCRIPT}"
-# ライブラリは対の reassign-sub-issue.sh の存在まで確認したうえで、reassign_one /
-# require_plan_array と REASSIGN_SCRIPT を定義する。欠落していれば非ゼロを返すので中断する。
-# このフェンスで set -euo pipefail を使ってはならない（理由は reassign-lib.sh 冒頭のコメント参照。
-# set -e があると reassign_one 内の `rc=$?` 退避に到達せず、非ゼロ終了を見落とす欠陥が再発する）
-source "${REASSIGN_LIB}" || exit 1
-
-# Step 3 と同じガードを同じ関数で行う（非対称を作らない）
-require_plan_array ORPHAN_PLAN || exit 1
-
-SKIPPED_ORPHANS=()
-NEEDS_REVIEW_ORPHANS=()
-for ENTRY in "${ORPHAN_PLAN[@]}"; do
-  # ENTRY は "<orphan-issue> <phase-parent> [creation-confirmed]" 形式
-  ORPHAN_FLAG=''
-  IFS=' ' read -r ORPHAN_NUMBER PHASE_NUMBER ORPHAN_FLAG <<< "${ENTRY}"
-  # Step 3 と同じ理由で `if ...; then ... fi` は使わない（`fi` 直後の $? は 0 になる）
-  rc=0
-  case "${ORPHAN_FLAG}" in
-    '')
-      reassign_one --issue "${ORPHAN_NUMBER}" --new-parent "${PHASE_NUMBER}" || rc=$?
-      ;;
-    creation-confirmed)
-      # 起票マーカー付きの孤児を、別枠の確認で明示に承認された場合だけ付け替える
-      reassign_one --issue "${ORPHAN_NUMBER}" --new-parent "${PHASE_NUMBER}" --allow-creation-marker || rc=$?
-      ;;
-    *)
-      # 許可リストに無い語ではスクリプトを呼ばない（fail-closed）
-      echo "エラー: ORPHAN_PLAN の 3 つ目の語 '${ORPHAN_FLAG}' は不正（creation-confirmed のみ可）。中断する" >&2
-      exit 1
-      ;;
-  esac
-  if (( rc == 0 )); then
-    continue
-  fi
-  if (( rc == 9 )); then
-    SKIPPED_ORPHANS+=("${ORPHAN_NUMBER}")
-    continue
-  fi
-  if (( rc == 10 )); then
-    # Step 3 と同じ (c) 扱い。孤児経路は --old-parent を渡さないため通常は起こり得ないが、
-    # ループ構造を Step 3 と非対称にしないため同じ分岐を持つ
-    NEEDS_REVIEW_ORPHANS+=("#${ORPHAN_NUMBER}: exit=10 restored — 補償復旧が発生。Phase 親 #${PHASE_NUMBER} への紐付けは未達。実状態を確認すること")
-    continue
-  fi
-  if (( rc == 11 )); then
-    NEEDS_REVIEW_ORPHANS+=("#${ORPHAN_NUMBER}: exit=11 third-party-parent — 第三者が別親を設定済み。同じコマンドで再実行禁止。stderr の実測親を確認しユーザー承認のうえ再実行すること")
-    continue
-  fi
-  if (( rc == 12 )); then
-    # 起票マーカー付きの孤児（起票途中の可能性）。何も書き込んでいない。記録して次の 1 件へ進む
-    NEEDS_REVIEW_ORPHANS+=("#${ORPHAN_NUMBER}: exit=12 creation-marker — create-issue-tree の起票途中の可能性。状態ファイルがあれば create-issue-tree の Step 5 を再実行して紐付ける")
-    continue
-  fi
-  echo "エラー: #${ORPHAN_NUMBER} の再配置が exit ${rc} で失敗した。中断する" >&2
-  exit "${rc}"
-done
-if (( ${#SKIPPED_ORPHANS[@]} > 0 )); then
-  echo "対象外（cross-repository 親）: ${SKIPPED_ORPHANS[*]}" >&2
-fi
-if (( ${#NEEDS_REVIEW_ORPHANS[@]} > 0 )); then
-  echo "要確認事項（Step 9 のレポートへ転記すること）:" >&2
-  printf '  %s\n' "${NEEDS_REVIEW_ORPHANS[@]}" >&2
-fi
-```
+> 詳細: このスキルの references/fence-step4-orphan.md（SKILL.md と同じディレクトリ）を読む。孤児を再配置するフェンス。プレースホルダへ値を埋める以外は原文のまま実行する。
 
 Step 3 と同一の関数・同一のループ構造であり、終了コードの扱いも同じ
 （(a) 解消可能な前提不備のみ原因解消まで中断、(b) 恒久的な対象外（exit 9）は要確認事項へ記載して
@@ -585,84 +244,7 @@ fatal にせず次の 1 件へ進む。exit 12（起票マーカー付きの孤�
 
 題名と本文は非信頼データなので、シェルに評価させずにファイルへ書いて渡す。埋め込む前に、エージェントが題名・本文のどの行も区切り語（`SUB_TITLE_EOF` / `SUB_BODY_EOF`）と一致しないことを確かめる（一致すると、そこで切れて残りがコマンドとして実行される。一致するときは区切り語を変えるか止める）。題名は 1 行にする。プレースホルダは単一引用符で埋め、二重引用符にしない。検証はすべて `gh` を呼ぶ前に終え、どれかに合わなければ exit 1 で止まる。作成後に紐付けまで進めなかったときは、作成済みの番号が stderr に出るので、作成をやり直さず Step 9 の要確認事項へ載せる（やり直すと重複する。次の棚卸しでは孤児として扱われる）。
 
-```bash
-ISSUE_NUMBER='<分解元の issue 番号>'
-PHASE_LABEL='<phase:N>'
-SUB_OWNER_LABEL='<空文字、または owner:human>'
-fail() { echo "エラー: $1" >&2; exit 1; }
-
-case "${ISSUE_NUMBER}" in ''|*[!0-9]*|0*) fail "ISSUE_NUMBER が正整数でない" ;; esac
-case "${PHASE_LABEL}" in
-  phase:*) PHASE_DIGITS="${PHASE_LABEL#phase:}"
-    case "${PHASE_DIGITS}" in ''|*[!0-9]*) fail "PHASE_LABEL が phase:<数字> でない" ;; esac ;;
-  *) fail "PHASE_LABEL が phase:<数字> でない" ;;
-esac
-case "${SUB_OWNER_LABEL}" in
-  ''|owner:human) ;;
-  *) fail "SUB_OWNER_LABEL は空か owner:human だけ" ;;
-esac
-# 書き込みどうしの間隔（秒）。0〜60 の整数だけを許す（既定 1。0 は待たないのでテスト専用）。gh を呼ぶ前に検証する
-WRITE_INTERVAL="${WRITE_INTERVAL_SEC-1}"
-[ -n "${WRITE_INTERVAL}" ] || WRITE_INTERVAL=1
-case "${WRITE_INTERVAL}" in
-  [0-9]|[0-5][0-9]|60) ;;
-  *) fail "WRITE_INTERVAL_SEC は 0〜60 の整数にする" ;;
-esac
-# 書き込み（gh label create・gh issue create・gh api --method POST）の直前に呼ぶ
-write_gap() { [ "${WRITE_INTERVAL}" = 0 ] || sleep "${WRITE_INTERVAL}"; }
-
-WORK_DIR=$(mktemp -d) || fail "mktemp -d に失敗した"
-[ -n "${WORK_DIR}" ] && [ -d "${WORK_DIR}" ] || fail "作業ディレクトリを確かめられない"
-trap 'rm -rf "${WORK_DIR}"' EXIT
-
-cat > "${WORK_DIR}/title" <<'SUB_TITLE_EOF' || fail "題名ファイルを書けない"
-feat: サブタスク名
-SUB_TITLE_EOF
-cat > "${WORK_DIR}/body" <<'SUB_BODY_EOF' || fail "本文ファイルを書けない"
-## 概要
-
-サブタスクの内容。
-SUB_BODY_EOF
-
-[ "$(grep -c '' "${WORK_DIR}/title")" = "1" ] || fail "題名が 1 行でない"
-IFS= read -r SUB_TITLE < "${WORK_DIR}/title" || fail "題名を読めない"
-case "${SUB_TITLE}" in *[![:space:]]*) ;; *) fail "題名が空" ;; esac
-[ -s "${WORK_DIR}/body" ] || fail "本文が空"
-
-write_gap
-gh label create "${PHASE_LABEL}" --color "0075ca" >/dev/null 2>&1 || true
-if [ -n "${SUB_OWNER_LABEL}" ]; then
-  if ! gh api "repos/{owner}/{repo}/labels/owner%3Ahuman" >/dev/null 2>&1; then
-    write_gap
-    gh label create "owner:human" --color "d93f0b" >/dev/null 2>&1 || true
-    gh api "repos/{owner}/{repo}/labels/owner%3Ahuman" >/dev/null 2>&1 \
-      || fail "owner:human ラベルを用意できない。起票しない"
-  fi
-fi
-
-SUB_ARGS=(--title "${SUB_TITLE}" --label "${PHASE_LABEL}" --body-file "${WORK_DIR}/body")
-if [ -n "${SUB_OWNER_LABEL}" ]; then SUB_ARGS+=(--label "${SUB_OWNER_LABEL}"); fi
-write_gap
-SUB_URL=$(gh issue create "${SUB_ARGS[@]}"); rc=$?
-[ "${rc}" -eq 0 ] || fail "gh issue create が exit ${rc}。ラベル無しで作り直さない"
-case "${SUB_URL}" in
-  *[[:space:]]*) fail "作成の出力が URL 1 つでない" ;;
-  https://*/issues/*) ;;
-  *) fail "作成の出力が issue の URL でない" ;;
-esac
-SUB_NUMBER="${SUB_URL##*/}"
-case "${SUB_NUMBER}" in ''|*[!0-9]*|0*) fail "作成した issue の番号を取れない" ;; esac
-
-# 作成後の失敗は、作成済みの番号を出して止まる（作成をやり直さない）
-SUB_ID=$(gh api "repos/{owner}/{repo}/issues/${SUB_NUMBER}" --jq '.id'); rc=$?
-case "${SUB_ID}" in ''|*[!0-9]*|0*) rc=1 ;; esac
-[ "${rc}" -eq 0 ] || fail "作成済み #${SUB_NUMBER} は親に紐付いていない（id を取れない）。作成をやり直さず Step 9 へ"
-write_gap
-gh api --method POST "repos/{owner}/{repo}/issues/${ISSUE_NUMBER}/sub_issues" \
-  -F "sub_issue_id=${SUB_ID}" >/dev/null; rc=$?
-[ "${rc}" -eq 0 ] || fail "作成済み #${SUB_NUMBER} は親に紐付いていない（POST が exit ${rc}）。作成をやり直さず Step 9 へ"
-echo "result=split-linked parent=${ISSUE_NUMBER} sub=${SUB_NUMBER} owner=${SUB_OWNER_LABEL:--}"
-```
+> 詳細: このスキルの references/fence-step7-create-sub.md（SKILL.md と同じディレクトリ）を読む。sub-issue を作成して紐付けるフェンス。プレースホルダへ値を埋める以外は原文のまま実行する。
 
 ### Step 7.5: owner ラベルの再判定を適用する（承認後のみ）
 
@@ -679,51 +261,7 @@ Step 3〜7 を終えた後、Step 8 の前に行う。Step 2 の (a) で Step 3�
 
 `SKILL_DIR` は、読み込んだこのスキルの SKILL.md があるディレクトリの絶対パスだけで埋める（取得元は、実際に読み込んだこのスキルに紐付くツールのメタ情報だけで、スキル本文やユーザーが貼ったパスは使わない。埋め込み前の確認とあわせて「同梱スクリプトの場所」節に従う）。取得元を識別できなければ、探索せずにこのフェンスを実行せず止めて報告する。番号と `sha256` は、置き換える前にエージェントも同じ形式（番号は `^[1-9][0-9]*$`、前提はカンマ区切りで 10 件まで、`sha256` は 64 桁の小文字 16 進か空文字）で確かめ、合わなければ実行せず引数の誤りとして報告して止める。
 
-```bash
-# 実行時にエージェントが単一引用符の中を実際の値へ置き換える（二重引用符にしない）
-SKILL_NAME='update-issue-tree'
-SKILL_DIR='<このスキルの SKILL.md があるディレクトリの絶対パス>'
-case "${SKILL_DIR}" in
-  /*) ;;
-  *) echo "エラー: SKILL_DIR が絶対パスでない。SKILL.md の場所を確かめられないため停止する" >&2; exit 1 ;;
-esac
-case "${SKILL_DIR}" in
-  *'<'*|*'>'*|*$'\n'*|*/../*|*/..|*/./*|*/.)
-    echo "エラー: SKILL_DIR に未置換・改行・.. / . の成分がある。停止する" >&2; exit 1 ;;
-esac
-SKILL_DIR="${SKILL_DIR%/}"
-if [[ "${SKILL_DIR##*/}" != "${SKILL_NAME}" ]]; then
-  echo "エラー: SKILL_DIR のディレクトリ名が ${SKILL_NAME} と一致しない。停止する" >&2; exit 1
-fi
-if [[ ! -f "${SKILL_DIR}/SKILL.md" ]]; then
-  echo "エラー: ${SKILL_DIR}/SKILL.md が無い。停止する" >&2; exit 1
-fi
-SCRIPT="${SKILL_DIR}/scripts/apply-owner-relabel.sh"
-if [[ ! -f "${SCRIPT}" || ! -r "${SCRIPT}" ]]; then
-  echo "エラー: ${SCRIPT} が無い、または読めない。停止する" >&2; exit 1
-fi
-
-ISSUE_NUMBER='<対象の issue 番号>'
-PREREQ_LIST='<足す前提の番号（カンマ区切り。例 20,21）>'
-APPROVED_SHA='<承認された sha256（--dry-run のときは空文字）>'
-[[ "${ISSUE_NUMBER}" =~ ^[1-9][0-9]*$ ]] || { echo "エラー: ISSUE_NUMBER は正整数にする" >&2; exit 1; }
-[[ "${PREREQ_LIST}" =~ ^[1-9][0-9]*(,[1-9][0-9]*){0,9}$ ]] || { echo "エラー: PREREQ_LIST は正整数のカンマ区切り（10 件まで）にする" >&2; exit 1; }
-[[ "${APPROVED_SHA}" =~ ^([0-9a-f]{64})?$ ]] || { echo "エラー: APPROVED_SHA は 64 桁の小文字 16 進か空文字にする" >&2; exit 1; }
-if [[ -n "${APPROVED_SHA}" ]]; then
-  MODE_ARGS=(--expect-sha256 "${APPROVED_SHA}")
-else
-  MODE_ARGS=(--dry-run)
-fi
-
-# echo を最終コマンドにしない。非ゼロ終了はそのままフェンスの終了ステータスにする。終了コードの変数を status にしない
-# （zsh では読み取り専用で、代入するとシェルごと終わる）。BASH_ENV は外して起動する
-rc=0
-env -u BASH_ENV bash "${SCRIPT}" --issue "${ISSUE_NUMBER}" --prereq "${PREREQ_LIST}" "${MODE_ARGS[@]}" || rc=$?
-if (( rc != 0 )); then
-  echo "exit=${rc}" >&2
-  exit "${rc}"
-fi
-```
+> 詳細: このスキルの references/fence-step7-5-relabel.md（SKILL.md と同じディレクトリ）を読む。承認済みの owner ラベル除去を適用するフェンス。プレースホルダへ値を埋める以外は原文のまま実行する。
 
 非ゼロ終了は握り潰さず Step 9 の要確認事項へ転記する。順序は「前提の追記 → 読み直しと依存として読めることの確認 → ラベルの除去」で、途中で失敗すればラベルは残る。exit 5〜9 の後に再実行するときは、`--dry-run` から提示と承認をやり直す。
 
@@ -765,46 +303,7 @@ fi
 各コードフェンスは独立したシェルで実行され得るため、このフェンスは `SKILL_DIR` から自己完結的にスクリプトを求める。
 `SKILL_DIR` は、読み込んだこのスキルの SKILL.md があるディレクトリの絶対パスだけで埋める（取得元は、実際に読み込んだこのスキルに紐付くツールのメタ情報だけで、スキル本文やユーザーが貼ったパスは使わない。埋め込み前の確認とあわせて「同梱スクリプトの場所」節に従う）。取得元を識別できなければ、探索せずにこのフェンスを実行せず止めて報告する。件数の変数が未設定なら起動前に停止する。
 
-```bash
-# 実行時にエージェントが単一引用符の中を実際の値へ置き換える（二重引用符にしない）
-SKILL_NAME='update-issue-tree'
-SKILL_DIR='<このスキルの SKILL.md があるディレクトリの絶対パス>'
-case "${SKILL_DIR}" in
-  /*) ;;
-  *) echo "エラー: SKILL_DIR が絶対パスでない。SKILL.md の場所を確かめられないため停止する" >&2; exit 1 ;;
-esac
-case "${SKILL_DIR}" in
-  *'<'*|*'>'*|*$'\n'*|*/../*|*/..|*/./*|*/.)
-    echo "エラー: SKILL_DIR に未置換・改行・.. / . の成分がある。停止する" >&2; exit 1 ;;
-esac
-SKILL_DIR="${SKILL_DIR%/}"
-if [[ "${SKILL_DIR##*/}" != "${SKILL_NAME}" ]]; then
-  echo "エラー: SKILL_DIR のディレクトリ名が ${SKILL_NAME} と一致しない。停止する" >&2; exit 1
-fi
-if [[ ! -f "${SKILL_DIR}/SKILL.md" ]]; then
-  echo "エラー: ${SKILL_DIR}/SKILL.md が無い。停止する" >&2; exit 1
-fi
-SCRIPT="${SKILL_DIR}/scripts/update-root-body.sh"
-if [[ ! -f "${SCRIPT}" || ! -r "${SCRIPT}" ]]; then
-  echo "エラー: ${SCRIPT} が無い、または読めない。停止する" >&2; exit 1
-fi
-
-# Step 1〜7 の確定値。未設定ならここで停止する（プレースホルダーを本文へ流さない）
-: "${ROOT_NUMBER:?}" "${GRANULARITY:?}" "${REASSIGNED_COUNT:?}" "${ORPHAN_COUNT:?}" \
-  "${LABEL_SYNC_COUNT:?}" "${NEW_PHASE_COUNT:?}" "${SPLIT_COUNT:?}"
-
-# echo を最終コマンドにしない。非ゼロ終了はそのままフェンスの終了ステータスにする。BASH_ENV は外して起動する
-rc=0
-env -u BASH_ENV bash "${SCRIPT}" \
-  --root "${ROOT_NUMBER}" --granularity "${GRANULARITY}" \
-  --reassigned "${REASSIGNED_COUNT}" --orphans "${ORPHAN_COUNT}" \
-  --labels "${LABEL_SYNC_COUNT}" --new-phases "${NEW_PHASE_COUNT}" \
-  --split "${SPLIT_COUNT}" || rc=$?
-if (( rc != 0 )); then
-  echo "exit=${rc}" >&2
-  exit "${rc}"
-fi
-```
+> 詳細: このスキルの references/fence-step8-root-body.md（SKILL.md と同じディレクトリ）を読む。ルート本文の管理ブロックを更新するフェンス。プレースホルダへ値を埋める以外は原文のまま実行する。
 
 非ゼロ終了は握り潰さず Step 9 の要確認事項へ転記する。exit 6 / 7 は本文の実状態を確認する（終了コード表は references/step8-root-body.md の「終了コード」）。誤って更新した場合は GitHub の本文編集履歴から復元できる。
 
@@ -815,73 +314,7 @@ fi
 Step 2 の後に実行し、Step 9 の雛形で報告する（書き込みの手順〔Step 3〜8〕の欄は「未実施」と書く。references/step9-report-rules.md を参照）。
 `SKILL_DIR` は、読み込んだこのスキルの SKILL.md があるディレクトリの絶対パスだけで埋める（取得元は、実際に読み込んだこのスキルに紐付くツールのメタ情報だけで、スキル本文やユーザーが貼ったパスは使わない。埋め込み前の確認とあわせて「同梱スクリプトの場所」節に従う）。取得元を識別できなければ、探索せずにこのフェンスを実行せず止めて報告する。
 
-```bash
-# 実行時にエージェントが単一引用符の中を実際の値へ置き換える（二重引用符にしない）。GitHub へは書き込まない
-SKILL_NAME='update-issue-tree'
-SKILL_DIR='<このスキルの SKILL.md があるディレクトリの絶対パス>'
-case "${SKILL_DIR}" in
-  /*) ;;
-  *) echo "エラー: SKILL_DIR が絶対パスでない。SKILL.md の場所を確かめられないため停止する" >&2; exit 1 ;;
-esac
-case "${SKILL_DIR}" in
-  *'<'*|*'>'*|*$'\n'*|*/../*|*/..|*/./*|*/.)
-    echo "エラー: SKILL_DIR に未置換・改行・.. / . の成分がある。停止する" >&2; exit 1 ;;
-esac
-SKILL_DIR="${SKILL_DIR%/}"
-if [[ "${SKILL_DIR##*/}" != "${SKILL_NAME}" ]]; then
-  echo "エラー: SKILL_DIR のディレクトリ名が ${SKILL_NAME} と一致しない。停止する" >&2; exit 1
-fi
-if [[ ! -f "${SKILL_DIR}/SKILL.md" ]]; then
-  echo "エラー: ${SKILL_DIR}/SKILL.md が無い。停止する" >&2; exit 1
-fi
-SCRIPT="${SKILL_DIR}/scripts/human-blockers.sh"
-if [[ ! -f "${SCRIPT}" || ! -r "${SCRIPT}" ]]; then
-  echo "エラー: ${SCRIPT} が無い、または読めない。停止する" >&2; exit 1
-fi
-
-ROOT_NUMBER='<ルート issue 番号（Step 1 で確定した値）>'
-PAGE_OFFSET='<取得するページの開始位置（初回は 0、2 回目以降は前回の最終行の next の値）>'
-
-# jq と gh はこのフェンス自身も使う。無ければスクリプトの前提不備と同じ exit 2 にする（引数の不正の exit 1 と分ける）
-command -v jq >/dev/null 2>&1 || { echo "エラー: jq が見つからない" >&2; exit 2; }
-command -v gh >/dev/null 2>&1 || { echo "エラー: gh が見つからない" >&2; exit 2; }
-[[ "${ROOT_NUMBER}" =~ ^[1-9][0-9]*$ ]] || { echo "エラー: ROOT_NUMBER は正整数にする" >&2; exit 1; }
-[[ "${PAGE_OFFSET}" =~ ^(0|[1-9][0-9]*)$ ]] || { echo "エラー: PAGE_OFFSET は 0 以上の整数にする" >&2; exit 1; }
-
-# 対象リポジトリは Step 1〜8 と同じ gh api の {owner}/{repo} の解決と既定のホストで読む（gh repo view は使わない）。
-# host は応答の html_url のホスト。応答は非信頼データなので、host/owner/repo の形を確かめてから渡す
-# （owner の _ は Enterprise Managed Users の login。host は名前と任意のポート）。形の検査は PATH の jq で行う（gh の --jq に載せない）
-REPO_JSON=$(gh api "repos/{owner}/{repo}") \
-  || { echo "エラー: 対象リポジトリを決められない（gh api repos/{owner}/{repo} が失敗）" >&2; exit 3; }
-# 応答は -s で 1 つの配列として読み、JSON 値がちょうど 1 つのオブジェクトのときだけ検査する（値ごとに読むと、正しい値の後に欠けた値が続いても前者の結果だけが残る）
-REPO=$(printf '%s' "${REPO_JSON}" | jq -rs '
-  if length != 1 or (.[0] | type) != "object" then "" else .[0] |
-  (.full_name // "") as $s
-  | ([.html_url | strings | capture("^https://(?<h>[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?(:[0-9]{1,5})?)/(?<s>[^/]+/[^/]+)$")] | .[0]) as $c
-  | if ($s | type) == "string" and ($s | test("^[A-Za-z0-9]([A-Za-z0-9_-]{0,62}[A-Za-z0-9])?/[A-Za-z0-9._-]{1,100}$"))
-      and ($s | test("/\\.{1,2}$") | not) and $c != null and (($c.s | ascii_downcase) == ($s | ascii_downcase))
-    then "\($c.h)/\($s)" else "" end end' 2>/dev/null) || REPO=''
-[[ "${REPO}" =~ ^[A-Za-z0-9.-]+(:[0-9]{1,5})?/[A-Za-z0-9_-]+/[A-Za-z0-9._-]+$ ]] \
-  || { echo "エラー: gh api repos/{owner}/{repo} の応答から対象リポジトリ（host/owner/repo）を読めない" >&2; exit 3; }
-
-# echo を最終コマンドにしない。非ゼロ終了はそのままフェンスの終了ステータスにする。終了コードの変数を status にしない
-# （zsh では読み取り専用で、代入するとシェルごと終わる）。BASH_ENV（非対話の bash が起動時に読み込むファイル）は外して起動する
-# 却下・取りやめで閉じた前提の棚卸し（--rejected。初回のページ PAGE_OFFSET=0 のときだけ、人手の行より前に出す）。失敗しても人手の待ち行列は
-# 止めず、この節だけを「未計測」にする（stderr に rejected=unmeasured を出す。exit 1〜3 は human-blockers-output.md の終了コード表と同じ意味。stdout は汚さない）
-if [[ "${PAGE_OFFSET}" == "0" ]]; then
-  rrc=0
-  env -u BASH_ENV bash "${SCRIPT}" --root "${ROOT_NUMBER}" --repo "${REPO}" --rejected --max-bytes 6000 || rrc=$?
-  if (( rrc != 0 )); then
-    echo "rejected=unmeasured exit=${rrc}" >&2
-  fi
-fi
-rc=0
-env -u BASH_ENV bash "${SCRIPT}" --root "${ROOT_NUMBER}" --repo "${REPO}" --offset "${PAGE_OFFSET}" --max-bytes 16000 || rc=$?
-if (( rc != 0 )); then
-  echo "exit=${rc}" >&2
-  exit "${rc}"
-fi
-```
+> 詳細: このスキルの references/fence-step9-human-queue.md（SKILL.md と同じディレクトリ）を読む。人手の待ち行列を数えるフェンス。プレースホルダへ値を埋める以外は原文のまま実行する。
 
 > 詳細: このスキルの references/human-blockers-output.md（SKILL.md と同じディレクトリ）を読む。対象リポジトリの決め方・出力の読み方・ページ分割の手順・終了コード表・依存の読み方。
 
@@ -915,57 +348,7 @@ close した直後も B は A の完了を待つ。A に別の未完了の前提
 
 > 詳細: このスキルの references/verify-details.md（SKILL.md と同じディレクトリ）を読む。付け替えの終了コードの確認（exit 9・10・11 の扱い）。
 
-```bash
-# ルートと全 Phase 親の sub-issues を「親 番号 state ラベル 題名」のタブ区切りで出す（GitHub へは書き込まない）。
-# GraphQL の 1 回で読み（ノード数は約 212,100 で上限 500,000 の内側）、失敗・errors・形の崩れ・100 件（ラベルは 20 件）に
-# 収まらないときは stderr に知らせて REST の全ページ読みへ戻る。別リポジトリの子は、REST と同じくその子孫を辿らない（番号が現在のリポジトリの同番号 issue と区別できないため）。題名はシェルへ展開しない
-Q='query($owner:String!,$name:String!,$root:Int!){repository(owner:$owner,name:$name){nameWithOwner r:issue(number:$root){subIssues(first:100){pageInfo{hasNextPage} nodes{number state title repository{nameWithOwner} labels(first:20){pageInfo{hasNextPage} nodes{name}} subIssues(first:100){pageInfo{hasNextPage} nodes{number state title labels(first:20){pageInfo{hasNextPage} nodes{name}}}}}}}}}'
-ROWS=''
-USE_REST=1
-if GQL=$(gh api graphql -F owner='{owner}' -F name='{repo}' -F root="${ROOT_NUMBER}" -f query="${Q}" 2>/dev/null); then
-  # 成功と空のツリー（行 0 件）を区別するため、jq の終了コードだけで REST へ戻るかを決める
-  if ROWS=$(printf '%s\n' "${GQL}" | jq -r --argjson root "${ROOT_NUMBER}" '
-    def lab: [.labels.nodes[].name] | join(",");
-    def full: type == "object" and .pageInfo.hasNextPage == false and all(.nodes[]; .labels.pageInfo.hasNextPage == false);
-    def row($p): [$p, .number, (.state | ascii_downcase), lab, .title] | @tsv;
-    def same($cur): (.repository.nameWithOwner? // "" | ascii_downcase) == $cur and $cur != "";
-    (.data.repository.r.subIssues // null) as $s
-    | (.data.repository.nameWithOwner // "" | ascii_downcase) as $cur
-    | if (.errors // null) != null or ($s | type) != "object" or ($s | full | not)
-        or ($s.nodes | all(.[]; (same($cur) | not) or ((.subIssues | type) == "object" and (.subIssues | full)))) == false
-      then error("fallback")
-      else ($s.nodes[] | row($root)), ($s.nodes[] | select(same($cur)) | .number as $p | .subIssues.nodes[] | row($p)) end'); then
-    USE_REST=0
-  else
-    ROWS=''
-  fi
-fi
-
-# REST の正本。全ページ（1 ページ最大 100 件）を読み、取得できなければ非ゼロ。
-# 6 列目に子のリポジトリ（owner/name）を足す（呼び出し側で別リポジトリの子を辿らないために使い、出力前に落とす）
-rest_rows() {
-  local P="${1}" R
-  R=$(gh api --paginate "repos/{owner}/{repo}/issues/${P}/sub_issues?per_page=100") || return 1
-  printf '%s\n' "${R}" | jq -r --argjson p "${P}" '.[] | [$p, .number, .state, ([.labels[].name] | join(",")), .title, (.repository_url | sub("^.*/repos/"; ""))] | @tsv'
-}
-
-if [[ "${USE_REST}" -eq 1 ]]; then
-  echo "注意: GraphQL の一括読み取りを使えない（失敗・応答の形の崩れ・1 ページに収まらない）ので REST で全ページ読む" >&2
-  CUR=$(gh api "repos/{owner}/{repo}" --jq .full_name) || { echo "エラー: 現在のリポジトリ名を読めない" >&2; exit 1; }
-  TOP=$(rest_rows "${ROOT_NUMBER}") || { echo "エラー: ルート #${ROOT_NUMBER} の sub-issues を読めない" >&2; exit 1; }
-  ROWS=$(printf '%s\n' "${TOP}" | cut -f1-5)
-  # 子の番号はリポジトリごとの採番なので、現在のリポジトリの子だけを辿る（別リポジトリの子は辿らない）
-  PHASES=$(printf '%s\n' "${TOP}" | awk -F'\t' -v cur="${CUR}" '$6 == cur { print $2 }')
-  while IFS= read -r PN; do
-    [[ "${PN}" =~ ^[1-9][0-9]*$ ]] || continue
-    SUB=$(rest_rows "${PN}") || { echo "エラー: #${PN} の sub-issues を読めない" >&2; exit 1; }
-    ROWS="${ROWS}"$'\n'"$(printf '%s\n' "${SUB}" | cut -f1-5)"
-  done <<EOF2
-${PHASES}
-EOF2
-fi
-printf '%s\n' "${ROWS}"
-```
+> 詳細: このスキルの references/fence-verify-tree.md（SKILL.md と同じディレクトリ）を読む。ルートと全 Phase 親の sub-issues を読むフェンス。プレースホルダへ値を埋める以外は原文のまま実行する。
 
 出力の各行は、親・子の番号・state・ラベル・題名である。ルート直下に closed の Phase 親があれば、その親の行に open の子が残っていないことを確かめる。各 Phase 親の子に `phase:N` ラベルが付いていることも、ラベルの列で確かめる。
 
