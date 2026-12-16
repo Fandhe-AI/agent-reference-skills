@@ -52,7 +52,7 @@ skills/aws-ec2-compute/
 補足:
 - operation の入出力・エラーは `operations-*.md`（分割モデルは README の表で operation 名から引く）、型は `shapes-*.md`
 - IAM の `ec2` は分割ページ。`CreateTransitGatewayMulticastDomain` 以降が `ec2-2.md`、`DescribeRouteServerEndpoints` 以降が `ec2-3.md`、`ImportImage` 以降が `ec2-4.md`、`StartInstances` 以降が `ec2-5.md`（Resource types、Condition keys の前半を含む）、Condition keys の続き（`Phase1IntegrityAlgorithms` 以降）と API operations 対応表の前半が `ec2-6.md`、対応表の `GetIpamInternetRegistryAssociationAsns` 以降が `ec2-7.md`
-- IAM のアクション・リソース型・condition key → `references/iam-actions/README.md` からプレフィックスごとのページへ（プレフィックスは `autoscaling` 等でモデル名 `auto-scaling` と表記が違う。`elasticloadbalancing` は `elastic-load-balancing`・`-v2`・`elb-proxy` の 3 モデルをまとめる）
+- IAM のアクション・リソース型・condition key → `references/iam-actions/README.md` からプレフィックスごとのページへ（プレフィックスは `autoscaling` 等でモデル名 `auto-scaling` と表記が違う。`elasticloadbalancing` は `elastic-load-balancing`・`-v2`・`elb-proxy` の 3 モデルをまとめる。表は Service Authorization Reference の節（`list_elb` = Classic・`list_elb-v2` = V2）ごとの `####` 小見出しに分け、同名 action も節ごとの行で引く）
 - `IAM actions` / `boto3:` / `CLI:` の行は operation ごとに付く
 
 ## タスク → カテゴリ マッピング
@@ -94,7 +94,7 @@ skills/aws-ec2-compute/
 
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`application-auto-scaling` 2016-02-06・`auto-scaling` 2011-01-01・`auto-scaling-plans` 2018-01-06・`batch` 2016-08-10・`dlm` 2018-01-12・`ebs` 2019-11-02・`ec2` 2016-11-15・`ec2-instance-connect` 2018-04-02・`elastic-beanstalk` 2010-12-01・`elastic-load-balancing` 2012-06-01・`elastic-load-balancing-v2` 2015-12-01・`elb-proxy` 2026-11-20・`evs` 2023-07-27・`imagebuilder` 2019-12-02・`lightsail` 2016-11-28・`pcs` 2023-02-10・`rbin` 2021-06-15）
 - IAM アクションページ（`references/iam-actions/`）と operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
-- ポリシー例: IAM User Guide の Markdown twin、取得 2026-12-01（MIT-0）。`ec2-1.md`〜`ec2-7.md` は `troubleshoot_policies`、`autoscaling.md`・`elasticloadbalancing.md` は `sts_example_sts_GetFederationToken_section`、`evs.md` は EVS User Guide の `security-iam-id-based-policy-examples`、`imagebuilder.md` は Image Builder User Guide の `security-iam`
+- ポリシー例: IAM User Guide の Markdown twin、取得 2026-12-01（MIT-0）。`ec2-1.md`〜`ec2-7.md` は `troubleshoot_policies`、`autoscaling.md`・`elasticloadbalancing.md` は `sts_example_sts_GetFederationToken_section`、`evs.md` は EVS User Guide の `security-iam-id-based-policy-examples`、`imagebuilder.md` は Image Builder User Guide の `security-iam`、`elasticbeanstalk.md` は Elastic Beanstalk Developer Guide の `AWSHowTo.iam.example.resource`（取得 2026-12-16）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）から `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の各サービスページ（`elasticbeanstalk`・`elb`・`elbv2` など CLI 側の名前で引く）に載るもの
 

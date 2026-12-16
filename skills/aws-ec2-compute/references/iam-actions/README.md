@@ -18,6 +18,6 @@
 | `ec2-instance-connect` | IAM actions of Amazon EC2 Instance Connect (3 actions, 2 resource types, 6 condition keys) | [ec2-instance-connect.md](ec2-instance-connect.md) |
 | `ec2messages` | IAM actions of Amazon Message Delivery Service (6 actions, 0 resource types, 2 condition keys) | [ec2messages.md](ec2messages.md) |
 | `elasticbeanstalk` | IAM actions of AWS Elastic Beanstalk (50 actions, 6 resource types, 10 condition keys) | [elasticbeanstalk.md](elasticbeanstalk.md) |
-| `elasticloadbalancing` | IAM actions of AWS Elastic Load Balancing / AWS Elastic Load Balancing V2 (101 actions, 12 resource types, 11 condition keys) | [elasticloadbalancing.md](elasticloadbalancing.md) |
+| `elasticloadbalancing` | IAM actions of AWS Elastic Load Balancing / AWS Elastic Load Balancing V2, one table row per documentation section (109 actions, 12 resource types, 21 condition keys) | [elasticloadbalancing.md](elasticloadbalancing.md) |
 | `evs` | IAM actions of Amazon Elastic VMware Service (24 actions, 1 resource types, 3 condition keys) | [evs.md](evs.md) |
 | `imagebuilder` | IAM actions of Amazon EC2 Image Builder (77 actions, 16 resource types, 8 condition keys) | [imagebuilder.md](imagebuilder.md) |
