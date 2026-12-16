@@ -38,7 +38,7 @@ skills/aws-security/
 - operation は各モデルの README の表から `operations-N.md` へ、データ型・エラー型は `shapes-N.md` へ
 - `cloudhsm`（Classic）は AWS CLI v2 に載らない
 - IAM のアクション・リソース型・condition key → `references/iam-actions/README.md` からプレフィックスごとのページへ。プレフィックスはモデル名と違う場合がある（`ds` = `directory-service`、`ds-data` = `directory-service-data`、`secretsmanager` = `secrets-manager`）
-- `cloudhsm` の IAM ページの対応表には `cloudhsm-v2` の operation、`payment-cryptography` には `payment-cryptography-data` の operation（`EncryptData` 等）、`signer` には `signer-data` の `GetRevocationStatus` も載る
+- `cloudhsm` の IAM ページの対応表には `cloudhsm-v2` の operation、`signer` には `signer-data` の `GetRevocationStatus` も載る。`payment-cryptography` の IAM ページは、対応表ではなく Actions 表に `payment-cryptography-data` のアクション（`EncryptData` 等）が載る
 
 ## タスク → カテゴリ マッピング
 
