@@ -123,7 +123,7 @@ skills/aws-security/
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - `docs.aws.amazon.com` の本文由来の内容（`references/iam-actions/` と `IAM actions` 行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコードは MIT-0（`iam-actions/` の `acm`・`cloudhsm`・`fms`・`inspector2`・`kms`・`network-security-manager` のポリシー例。各サービスのユーザーガイドと IAM User Guide の Markdown twin、取得 2026-12-01）。`references/api/` の fence は Smithy モデル由来で Apache-2.0
+- AWS ドキュメントのコードは MIT-0（`iam-actions/` の `acm`・`cloudhsm`・`detective`・`fms`・`guardduty`・`inspector2`・`kms`・`network-security-manager` のポリシー例。各サービスのユーザーガイドと IAM User Guide の Markdown twin、取得 2026-12-01。`detective`・`guardduty` は取得 2026-12-17）。`references/api/` の fence は Smithy モデル由来で Apache-2.0
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
