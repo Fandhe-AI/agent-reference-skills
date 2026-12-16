@@ -12,3 +12,12 @@
 | `ec2` (part 2/7) | IAM actions of Amazon EC2 (834 actions, 115 resource types, 150 condition keys) | [ec2-2.md](ec2-2.md) |
 | `ec2` (part 3/7) | IAM actions of Amazon EC2 (834 actions, 115 resource types, 150 condition keys) | [ec2-3.md](ec2-3.md) |
 | `ec2` (part 4/7) | IAM actions of Amazon EC2 (834 actions, 115 resource types, 150 condition keys) | [ec2-4.md](ec2-4.md) |
+| `ec2` (part 5/7) | IAM actions of Amazon EC2 (834 actions, 115 resource types, 150 condition keys) | [ec2-5.md](ec2-5.md) |
+| `ec2` (part 6/7) | IAM actions of Amazon EC2 (834 actions, 115 resource types, 150 condition keys) | [ec2-6.md](ec2-6.md) |
+| `ec2` (part 7/7) | IAM actions of Amazon EC2 (834 actions, 115 resource types, 150 condition keys) | [ec2-7.md](ec2-7.md) |
+| `ec2-instance-connect` | IAM actions of Amazon EC2 Instance Connect (3 actions, 2 resource types, 6 condition keys) | [ec2-instance-connect.md](ec2-instance-connect.md) |
+| `ec2messages` | IAM actions of Amazon Message Delivery Service (6 actions, 0 resource types, 2 condition keys) | [ec2messages.md](ec2messages.md) |
+| `elasticbeanstalk` | IAM actions of AWS Elastic Beanstalk (50 actions, 6 resource types, 10 condition keys) | [elasticbeanstalk.md](elasticbeanstalk.md) |
+| `elasticloadbalancing` | IAM actions of AWS Elastic Load Balancing / AWS Elastic Load Balancing V2 (101 actions, 12 resource types, 11 condition keys) | [elasticloadbalancing.md](elasticloadbalancing.md) |
+| `evs` | IAM actions of Amazon Elastic VMware Service (24 actions, 1 resource types, 3 condition keys) | [evs.md](evs.md) |
+| `imagebuilder` | IAM actions of Amazon EC2 Image Builder (77 actions, 16 resource types, 8 condition keys) | [imagebuilder.md](imagebuilder.md) |
