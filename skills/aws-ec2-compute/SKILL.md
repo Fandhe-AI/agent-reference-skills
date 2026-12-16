@@ -52,7 +52,7 @@ skills/aws-ec2-compute/
 補足:
 - operation の入出力・エラーは `operations-*.md`（分割モデルは README の表で operation 名から引く）、型は `shapes-*.md`
 - IAM の `ec2` は分割ページ。`CreateTransitGatewayMulticastDomain` 以降が `ec2-2.md`、`DescribeRouteServerEndpoints` 以降が `ec2-3.md`、`ImportImage` 以降が `ec2-4.md`、`StartInstances` 以降が `ec2-5.md`（Resource types、Condition keys の前半を含む）、Condition keys の続き（`Phase1IntegrityAlgorithms` 以降）と API operations 対応表の前半が `ec2-6.md`、対応表の `GetIpamInternetRegistryAssociationAsns` 以降が `ec2-7.md`
-- IAM のアクション・リソース型・condition key → `references/iam-actions/README.md` からプレフィックスごとのページへ（プレフィックスは `autoscaling` 等でモデル名 `auto-scaling` と表記が違う。`elasticloadbalancing` は `elastic-load-balancing` と `elastic-load-balancing-v2` の両モデルをまとめる）
+- IAM のアクション・リソース型・condition key → `references/iam-actions/README.md` からプレフィックスごとのページへ（プレフィックスは `autoscaling` 等でモデル名 `auto-scaling` と表記が違う。`elasticloadbalancing` は `elastic-load-balancing`・`-v2`・`elb-proxy` の 3 モデルをまとめる）
 - `IAM actions` / `boto3:` / `CLI:` の行は operation ごとに付く
 
 ## タスク → カテゴリ マッピング
