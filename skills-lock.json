@@ -11,7 +11,7 @@
       "source": "Fandhe-AI/agent-cli-skills",
       "sourceType": "github",
       "skillPath": "skills/contribute-skill/SKILL.md",
-      "computedHash": "53dfb4875fd65c6a651842f32be6ab480132863a68b285a6e53c6fe98b378dfa"
+      "computedHash": "34bf412759dc219a752e6c399eedc64739037be42e2346ed3736fb6ac7b5911f"
     },
     "create-commit": {
       "source": "Fandhe-AI/agent-cli-skills",
@@ -29,7 +29,7 @@
       "source": "Fandhe-AI/agent-cli-skills",
       "sourceType": "github",
       "skillPath": "skills/create-issue-tree/SKILL.md",
-      "computedHash": "81aea30e4554a2b920d4863ff92ed60ab152d045b93ae041305f2d9050bc3fd2"
+      "computedHash": "689cc1454bbfad40b83a44d53c6e53873fe9846b84f588eb37e7540dfd9cf547"
     },
     "create-plan": {
       "source": "Fandhe-AI/agent-cli-skills",
@@ -53,7 +53,7 @@
       "source": "Fandhe-AI/agent-cli-skills",
       "sourceType": "github",
       "skillPath": "skills/implement-issue-tree/SKILL.md",
-      "computedHash": "be56fe2cda6132e7b452efff8a634d0de9f06cbb7a8d61acbb3294d5238c0792"
+      "computedHash": "3087b9309102d871777d23cd631ba24d0f3534f50f9c1f01eb94f991e131c823"
     },
     "implement-review": {
       "source": "Fandhe-AI/agent-cli-skills",
@@ -119,7 +119,7 @@
       "source": "Fandhe-AI/agent-cli-skills",
       "sourceType": "github",
       "skillPath": "skills/sync-skills-lock/SKILL.md",
-      "computedHash": "c27364fea1e6f00a2a7e489f106daa3a8c80f97fe82b7cf628eb3945a1292837"
+      "computedHash": "a187be634e0ecbf4dd366b03ceabf922a517bc2bbd10fabcd7918ede17c50ec1"
     },
     "update-claude": {
       "source": "Fandhe-AI/agent-cli-skills",
@@ -131,13 +131,13 @@
       "source": "Fandhe-AI/agent-cli-skills",
       "sourceType": "github",
       "skillPath": "skills/update-docs/SKILL.md",
-      "computedHash": "1821cb007ab47fed25c6e55c39ccda7616dae6e99d9ed1675a05f1536e71ab39"
+      "computedHash": "da20f78e1bb0e17afe49339a04dabb9e3f93c6e09fa3502a3753c894ba81bd47"
     },
     "update-issue-tree": {
       "source": "Fandhe-AI/agent-cli-skills",
       "sourceType": "github",
       "skillPath": "skills/update-issue-tree/SKILL.md",
-      "computedHash": "f1ce94f4a20789bf25e9c769c5e1e486045cbcfb8dca8bfd6933053b6215fc97"
+      "computedHash": "4217817c6f5050d7277136e0c30165d14a4945a9106c65022847d8425ce93b85"
     }
   }
 }
