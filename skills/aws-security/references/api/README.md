@@ -31,4 +31,5 @@
 | AWS Signer (`signer`) | AWS Signer is a fully managed code-signing service to help you ensure the trust and integrity of your code. | [signer/README.md](signer/README.md) |
 | AWS Signer Data Plane (`signer-data`) | AWS Signer Data Plane service provides APIs for checking revocation status of signed artifacts. | [signer-data/README.md](signer-data/README.md) |
 | Amazon Verified Permissions (`verifiedpermissions`) | Amazon Verified Permissions is a permissions management service from Amazon Web Services. | [verifiedpermissions/README.md](verifiedpermissions/README.md) |
+| AWS WAF (`waf`) | This is the AWS WAF Classic API Reference for using AWS WAF Classic with Amazon CloudFront. | [waf/README.md](waf/README.md) |
 | AWS WAF Regional (`waf-regional`) | This is the AWS WAF Regional Classic API Reference for using AWS WAF Classic with the AWS resources, Elastic Load ... | [waf-regional/README.md](waf-regional/README.md) |

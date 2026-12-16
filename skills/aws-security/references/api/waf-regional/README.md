@@ -56,4 +56,31 @@
 | `ListIPSets` | Returns an array of IPSetSummary objects in the response. | [operations-1.md](operations-1.md#listipsets) |
 | `ListLoggingConfigurations` | Returns an array of LoggingConfiguration objects. | [operations-1.md](operations-1.md#listloggingconfigurations) |
 | `ListRateBasedRules` | Returns an array of RuleSummary objects. | [operations-1.md](operations-1.md#listratebasedrules) |
+| `ListRegexMatchSets` | Returns an array of RegexMatchSetSummary objects. | [operations-2.md](operations-2.md#listregexmatchsets) |
+| `ListRegexPatternSets` | Returns an array of RegexPatternSetSummary objects. | [operations-2.md](operations-2.md#listregexpatternsets) |
+| `ListResourcesForWebACL` | Returns an array of resources associated with the specified web ACL. | [operations-2.md](operations-2.md#listresourcesforwebacl) |
+| `ListRuleGroups` | Returns an array of RuleGroup objects. | [operations-2.md](operations-2.md#listrulegroups) |
+| `ListRules` | Returns an array of RuleSummary objects. | [operations-2.md](operations-2.md#listrules) |
+| `ListSizeConstraintSets` | Returns an array of SizeConstraintSetSummary objects. | [operations-2.md](operations-2.md#listsizeconstraintsets) |
+| `ListSqlInjectionMatchSets` | Returns an array of SqlInjectionMatchSet objects. | [operations-2.md](operations-2.md#listsqlinjectionmatchsets) |
+| `ListSubscribedRuleGroups` | Returns an array of RuleGroup objects that you are subscribed to. | [operations-2.md](operations-2.md#listsubscribedrulegroups) |
+| `ListTagsForResource` | Retrieves the tags associated with the specified AWS resource. | [operations-2.md](operations-2.md#listtagsforresource) |
+| `ListWebACLs` | Returns an array of WebACLSummary objects in the response. | [operations-2.md](operations-2.md#listwebacls) |
+| `ListXssMatchSets` | Returns an array of XssMatchSet objects. | [operations-2.md](operations-2.md#listxssmatchsets) |
+| `PutLoggingConfiguration` | Associates a LoggingConfiguration with a specified web ACL. | [operations-2.md](operations-2.md#putloggingconfiguration) |
+| `PutPermissionPolicy` | Attaches an IAM policy to the specified resource. | [operations-2.md](operations-2.md#putpermissionpolicy) |
+| `TagResource` | Associates tags with the specified AWS resource. | [operations-2.md](operations-2.md#tagresource) |
+| `UntagResource` | For the latest version of AWS WAF, use the AWS WAFV2 API and see the AWS WAF Developer Guide. | [operations-2.md](operations-2.md#untagresource) |
+| `UpdateByteMatchSet` | Inserts or deletes ByteMatchTuple objects (filters) in a ByteMatchSet. | [operations-2.md](operations-2.md#updatebytematchset) |
+| `UpdateGeoMatchSet` | Inserts or deletes GeoMatchConstraint objects in an `GeoMatchSet`. | [operations-2.md](operations-2.md#updategeomatchset) |
+| `UpdateIPSet` | Inserts or deletes IPSetDescriptor objects in an `IPSet`. | [operations-2.md](operations-2.md#updateipset) |
+| `UpdateRateBasedRule` | Inserts or deletes Predicate objects in a rule and updates the `RateLimit` in the rule. | [operations-2.md](operations-2.md#updateratebasedrule) |
+| `UpdateRegexMatchSet` | Inserts or deletes RegexMatchTuple objects (filters) in a RegexMatchSet. | [operations-2.md](operations-2.md#updateregexmatchset) |
+| `UpdateRegexPatternSet` | Inserts or deletes `RegexPatternString` objects in a RegexPatternSet. | [operations-2.md](operations-2.md#updateregexpatternset) |
+| `UpdateRule` | Inserts or deletes Predicate objects in a `Rule`. | [operations-2.md](operations-2.md#updaterule) |
+| `UpdateRuleGroup` | Inserts or deletes ActivatedRule objects in a `RuleGroup`. | [operations-2.md](operations-2.md#updaterulegroup) |
+| `UpdateSizeConstraintSet` | Inserts or deletes SizeConstraint objects (filters) in a SizeConstraintSet. | [operations-2.md](operations-2.md#updatesizeconstraintset) |
+| `UpdateSqlInjectionMatchSet` | Inserts or deletes SqlInjectionMatchTuple objects (filters) in a SqlInjectionMatchSet. | [operations-2.md](operations-2.md#updatesqlinjectionmatchset) |
+| `UpdateWebACL` | Inserts or deletes ActivatedRule objects in a `WebACL`. | [operations-2.md](operations-2.md#updatewebacl) |
+| `UpdateXssMatchSet` | Inserts or deletes XssMatchTuple objects (filters) in an XssMatchSet. | [operations-2.md](operations-2.md#updatexssmatchset) |
 | Data types | Structures, unions, enums and errors referenced by the operations of `waf-regional`. | [shapes-1.md](shapes-1.md) |
