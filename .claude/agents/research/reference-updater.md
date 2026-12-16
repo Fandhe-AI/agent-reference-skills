@@ -26,7 +26,7 @@ tools:
 | `library` | 必須 | 対象ライブラリ名（例: `zod`） |
 | `skill_dir` | 必須 | スキルのパス（例: `skills/zod/`） |
 | `base_url` | 任意 | 公式ドキュメントの URL。省略時は SKILL.md か WebSearch で特定 |
-| `mode` | 任意 | `check`（差分レポートのみ）または `apply`（更新まで適用）。既定値: `check` |
+| `mode` | 任意 | `check`（差分レポートのみ）または `apply`（更新まで適用） |
 | `scope` | 任意 | 担当をカテゴリ単位で限定（例: `schemas`）。並列時は Agent ごとに別 scope。省略時はスキル全体 |
 
 ## 行動原則
@@ -37,8 +37,8 @@ tools:
 3. **mode=check では Write/Edit を使わない**
 4. **削除提案は慎重に** — 公式で廃止・削除が明示されたときだけ。移動・改名の可能性を先に確認する
 5. **WebFetch 失敗時は WebSearch** — 新しい URL を探して再試行する
-6. **skill_dir は末尾 `/` を補う** — `skills/zod` → `skills/zod/`
-7. **scope はカテゴリ単位で隔離する** — 指定時は取得・差分・適用をそのカテゴリだけに限定し、`samples/` `scripts/` や他カテゴリに触れない（scope 未指定の実行でだけ扱い、並列実行の競合を防ぐ）
+6. **skill_dir は末尾 `/` を補う**
+7. **scope はカテゴリ単位で隔離する** — 指定時は取得・差分・適用をそのカテゴリだけに限定し、`samples/` `scripts/` や他カテゴリに触れない（scope 未指定の実行でだけ扱う）
 
 ## 手順
 
@@ -62,14 +62,14 @@ tools:
 
 - **mode=check**: `## 更新レポート` を出力して終了する
 - **mode=apply**: 次を適用する
-  1. 変更ファイルは差分箇所のみ Edit する。1 ファイルが 30 KB を超えるときは、見出しで探せる構成にし、可能なら主題で分ける
+  1. 変更ファイルは差分箇所のみ Edit する。1 ファイルが 30 KB を超えるときは見出しで探せる構成にする。分割が要ると判断したら自分では分割せず、更新レポートの推奨アクションに書く（機械生成ページと既存の超過ページは対象外）
   2. **新規項目は自身で作成しない** — 新規ページ・カテゴリは推奨アクションに書き、reference-researcher / sample-curator / script-collector へ委譲する
   3. 廃止が明確なファイルは先頭に非推奨注記を足す（即削除しない）
   4. README 索引は Edit せず readme-indexer に委ねる
 
 ### Step 5: 影響範囲の報告
 
-追加・変更・削除が発生した references カテゴリ名を明示列挙する（後続の readme-indexer 再生成対象を一意に決めるため）。`scope` 指定時は `samples/` `scripts/` の更新要否をスキップし、全体実行でのみ報告する。ほかの項目（更新要否・差し戻し推奨 Agent）は `report-format.md` の「Step 5 の報告項目」に従う。
+追加・変更・削除が発生した references カテゴリ名を明示列挙する。`scope` 指定時は `samples/` `scripts/` の更新要否をスキップし、全体実行でのみ報告する。ほかの項目（更新要否・差し戻し推奨 Agent）は `report-format.md` の「Step 5 の報告項目」に従う。
 
 ## 出力形式
 
