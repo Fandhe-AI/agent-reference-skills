@@ -1,20 +1,22 @@
 ---
 name: aws-ml-services
 description: >
-  AWS (Amazon Web Services) の機械学習・AI サービスの API operation・データ型・enum・エラー型。Amazon Comprehend・Amazon Forecast・Amazon Fraud Detector・Amazon Kendra Intelligent Ranking・forecastquery・frauddetector・kendra-ranking。DetectEntities・DetectSentiment・ClassifyDocument・CreateAutoPredictor・CreateForecast・GetEventPrediction・Rescore、Entity・PiiEntity、IAM actions 行、boto3・AWS CLI 名。他モデル未収録
+  AWS (Amazon Web Services) の機械学習・AI サービスの API operation・データ型・enum・エラー型。Amazon Comprehend・Amazon Forecast・Amazon Fraud Detector・Amazon Kendra Intelligent Ranking・forecastquery・frauddetector・kendra・kendra-ranking。DetectEntities・DetectSentiment・ClassifyDocument・CreateAutoPredictor・CreateForecast・GetEventPrediction・Rescore、Entity・PiiEntity・QueryResultItem、IAM actions 行、boto3・AWS CLI 名。他モデル未収録
 user-invocable: false
 ---
 
 # aws-ml-services
 
-AWS (Amazon Web Services) の機械学習・AI サービス向けスキル。**現時点で収録しているのは `comprehend`・`forecast`・`forecastquery`・`frauddetector`・`kendra-ranking` の 5 モデルのみ**。
+AWS (Amazon Web Services) の機械学習・AI サービス向けスキル。**現時点で収録しているのは `comprehend`・`forecast`・`forecastquery`・`frauddetector`・`kendra`・`kendra-ranking` の 6 モデル（`kendra` はデータ型のみ）**。
 
 - 収録済み: `comprehend`（85 operation）の operation（`operations-1.md` と `operations-2.md`）とデータ型・enum・エラー型（`shapes-1.md` と `shapes-2.md`）
 - 収録済み: `forecast`（Amazon Forecast Service、63 operation）の operation（`operations-1.md` と `operations-2.md`）とデータ型・enum・エラー型（`shapes-1.md`）
 - 収録済み: `forecastquery`（Amazon Forecast Query Service、2 operation）の operation（`operations-1.md`）とデータ型・enum・エラー型（`shapes-1.md`）
 - 収録済み: `frauddetector`（Amazon Fraud Detector、73 operation）の operation（`operations-1.md` と `operations-2.md`）とデータ型・enum・エラー型（`shapes-1.md`）
+- 収録済み（データ型のみ）: `kendra`（AWSKendraFrontendService）のデータ型・enum・エラー型（`shapes-1.md` と `shapes-2.md`）。operation は未収録
 - 収録済み: `kendra-ranking`（Amazon Kendra Intelligent Ranking、9 operation）の operation（`operations-1.md`）とデータ型・enum・エラー型（`shapes-1.md`）
-- 未収録: 収録済み 5 モデル以外の 30 モデル（`kendra`、`lex-model-building-service`、`lex-models-v2`、`lex-runtime-service`、`lex-runtime-v2`、`lookoutequipment`、`machine-learning`、`personalize`、`personalize-events`、`personalize-runtime`、`polly`、`qapps`、`qbusiness`、`rekognition`、`sagemaker`、`sagemaker-a2i-runtime`、`sagemaker-edge`、`sagemaker-featurestore-runtime`、`sagemaker-gateway-runtime`、`sagemaker-geospatial`、`sagemaker-inference-router-runtime`、`sagemaker-metrics`、`sagemaker-runtime`、`sagemaker-runtime-http2`、`sagemakerjobruntime`、`sagemakertrainingsessionruntime`、`textract`、`transcribe`、`transcribe-streaming`、`translate`）
+- 未収録: 収録済み 6 モデル以外の 29 モデル（`lex-model-building-service`、`lex-models-v2`、`lex-runtime-service`、`lex-runtime-v2`、`lookoutequipment`、`machine-learning`、`personalize`、`personalize-events`、`personalize-runtime`、`polly`、`qapps`、`qbusiness`、`rekognition`、`sagemaker`、`sagemaker-a2i-runtime`、`sagemaker-edge`、`sagemaker-featurestore-runtime`、`sagemaker-gateway-runtime`、`sagemaker-geospatial`、`sagemaker-inference-router-runtime`、`sagemaker-metrics`、`sagemaker-runtime`、`sagemaker-runtime-http2`、`sagemakerjobruntime`、`sagemakertrainingsessionruntime`、`textract`、`transcribe`、`transcribe-streaming`、`translate`）
+- 未収録: `kendra` の operation
 - 未収録: IAM アクションのページ（`references/iam-actions/`）
 - 手書きガイド: 未収録（範囲は未定）
 
@@ -49,6 +51,10 @@ skills/aws-ml-services/
         operations-1.md
         operations-2.md
         shapes-1.md
+      kendra/
+        README.md
+        shapes-1.md
+        shapes-2.md
       kendra-ranking/
         README.md
         operations-1.md
@@ -83,6 +89,7 @@ skills/aws-ml-services/
 | Amazon Forecast Query Service のデータ型（`DataPoint`・`Forecast` 等）を知りたい | api (forecastquery) | [references/api/forecastquery/README.md](references/api/forecastquery/README.md) |
 | Amazon Fraud Detector の operation（`GetEventPrediction`・`PutDetector`・`CreateModelVersion`・`SendEvent` 等）と IAM アクションを知りたい | api (frauddetector) | [references/api/frauddetector/README.md](references/api/frauddetector/README.md) |
 | Amazon Fraud Detector のデータ型、enum、エラー型（`Rule`・`Model`・`ModelScores`・`RuleResult` 等）を知りたい | api (frauddetector) | [references/api/frauddetector/README.md](references/api/frauddetector/README.md) |
+| Amazon Kendra（`kendra`）のデータ型、enum、エラー型（`QueryResultItem`・`DataSourceConfiguration`・`AttributeFilter` 等）を知りたい（operation は未収録） | api (kendra) | [references/api/kendra/README.md](references/api/kendra/README.md) |
 | Amazon Kendra Intelligent Ranking の operation（`Rescore`・`CreateRescoreExecutionPlan` 等）と IAM アクションを知りたい | api (kendra-ranking) | [references/api/kendra-ranking/README.md](references/api/kendra-ranking/README.md) |
 | Amazon Kendra Intelligent Ranking のデータ型、enum、エラー型（`Document`・`RescoreResultItem` 等）を知りたい | api (kendra-ranking) | [references/api/kendra-ranking/README.md](references/api/kendra-ranking/README.md) |
 
@@ -99,7 +106,7 @@ skills/aws-ml-services/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/comprehend/service/2017-11-27/comprehend-2017-11-27.json`、`models/forecast/service/2018-06-26/forecast-2018-06-26.json`、`models/forecastquery/service/2018-06-26/forecastquery-2018-06-26.json`、`models/frauddetector/service/2019-11-15/frauddetector-2019-11-15.json`、`models/kendra-ranking/service/2022-10-19/kendra-ranking-2022-10-19.json`
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/comprehend/service/2017-11-27/comprehend-2017-11-27.json`、`models/forecast/service/2018-06-26/forecast-2018-06-26.json`、`models/forecastquery/service/2018-06-26/forecastquery-2018-06-26.json`、`models/frauddetector/service/2019-11-15/frauddetector-2019-11-15.json`、`models/kendra/service/2019-02-03/kendra-2019-02-03.json`、`models/kendra-ranking/service/2022-10-19/kendra-ranking-2022-10-19.json`
 - operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_comprehend.html`、`list_forecast.html`、`list_frauddetector.html`、`list_kendra-ranking.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `comprehend/2017-11-27/service-2.json`、`forecast/2018-06-26/service-2.json`、`forecastquery/2018-06-26/service-2.json`、`frauddetector/2019-11-15/service-2.json`、`kendra-ranking/2022-10-19/service-2.json` から `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `comprehend`・`forecast`・`forecastquery`・`frauddetector`・`kendra-ranking` ページに載るコマンドのみ
