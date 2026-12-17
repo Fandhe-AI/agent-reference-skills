@@ -37,5 +37,36 @@
 | `GetTypedLinkFacetInformation` | Returns the identity attribute order for a specific TypedLinkFacet. | [operations-1.md](operations-1.md#gettypedlinkfacetinformation) |
 | `ListAppliedSchemaArns` | Lists schema major versions applied to a directory. | [operations-1.md](operations-1.md#listappliedschemaarns) |
 | `ListAttachedIndices` | Lists indices attached to the specified object. | [operations-1.md](operations-1.md#listattachedindices) |
+| `ListDevelopmentSchemaArns` | Retrieves each Amazon Resource Name (ARN) of schemas in the development state. | [operations-2.md](operations-2.md#listdevelopmentschemaarns) |
+| `ListDirectories` | Lists directories created within an account. | [operations-2.md](operations-2.md#listdirectories) |
+| `ListFacetAttributes` | Retrieves attributes attached to the facet. | [operations-2.md](operations-2.md#listfacetattributes) |
+| `ListFacetNames` | Retrieves the names of facets that exist in a schema. | [operations-2.md](operations-2.md#listfacetnames) |
+| `ListIncomingTypedLinks` | Returns a paginated list of all the incoming TypedLinkSpecifier information for an object. | [operations-2.md](operations-2.md#listincomingtypedlinks) |
+| `ListIndex` | Lists objects attached to the specified index. | [operations-2.md](operations-2.md#listindex) |
+| `ListManagedSchemaArns` | Lists the major version families of each managed schema. | [operations-2.md](operations-2.md#listmanagedschemaarns) |
+| `ListObjectAttributes` | Lists all attributes that are associated with an object. | [operations-2.md](operations-2.md#listobjectattributes) |
+| `ListObjectChildren` | Returns a paginated list of child objects that are associated with a given object. | [operations-2.md](operations-2.md#listobjectchildren) |
+| `ListObjectParentPaths` | Retrieves all available parent paths for any object type such as node, leaf node, policy node, and index node objects. | [operations-2.md](operations-2.md#listobjectparentpaths) |
+| `ListObjectParents` | Lists parent objects that are associated with a given object in pagination fashion. | [operations-2.md](operations-2.md#listobjectparents) |
+| `ListObjectPolicies` | Returns policies attached to an object in pagination fashion. | [operations-2.md](operations-2.md#listobjectpolicies) |
+| `ListOutgoingTypedLinks` | Returns a paginated list of all the outgoing TypedLinkSpecifier information for an object. | [operations-2.md](operations-2.md#listoutgoingtypedlinks) |
+| `ListPolicyAttachments` | Returns all of the `ObjectIdentifiers` to which a given policy is attached. | [operations-2.md](operations-2.md#listpolicyattachments) |
+| `ListPublishedSchemaArns` | Lists the major version families of each published schema. | [operations-2.md](operations-2.md#listpublishedschemaarns) |
+| `ListTagsForResource` | Returns tags for a resource. | [operations-2.md](operations-2.md#listtagsforresource) |
+| `ListTypedLinkFacetAttributes` | Returns a paginated list of all attribute definitions for a particular TypedLinkFacet. | [operations-2.md](operations-2.md#listtypedlinkfacetattributes) |
+| `ListTypedLinkFacetNames` | Returns a paginated list of `TypedLink` facet names for a particular schema. | [operations-2.md](operations-2.md#listtypedlinkfacetnames) |
+| `LookupPolicy` | Lists all policies from the root of the Directory to the object specified. | [operations-2.md](operations-2.md#lookuppolicy) |
+| `PublishSchema` | Publishes a development schema with a major version and a recommended minor version. | [operations-2.md](operations-2.md#publishschema) |
+| `PutSchemaFromJson` | Allows a schema to be updated using JSON upload. | [operations-2.md](operations-2.md#putschemafromjson) |
+| `RemoveFacetFromObject` | Removes the specified facet from the specified object. | [operations-2.md](operations-2.md#removefacetfromobject) |
+| `TagResource` | An API operation for adding tags to a resource. | [operations-2.md](operations-2.md#tagresource) |
+| `UntagResource` | An API operation for removing tags from a resource. | [operations-2.md](operations-2.md#untagresource) |
+| `UpdateFacet` | Does the following: | [operations-2.md](operations-2.md#updatefacet) |
+| `UpdateLinkAttributes` | Updates a given typed link’s attributes. | [operations-2.md](operations-2.md#updatelinkattributes) |
+| `UpdateObjectAttributes` | Updates a given object's attributes. | [operations-2.md](operations-2.md#updateobjectattributes) |
+| `UpdateSchema` | Updates the schema name with a new name. | [operations-2.md](operations-2.md#updateschema) |
+| `UpdateTypedLinkFacet` | Updates a TypedLinkFacet. | [operations-2.md](operations-2.md#updatetypedlinkfacet) |
+| `UpgradeAppliedSchema` | Upgrades a single directory in-place using the `PublishedSchemaArn` with schema updates found in `MinorVersion`. | [operations-2.md](operations-2.md#upgradeappliedschema) |
+| `UpgradePublishedSchema` | Upgrades a published schema under a new minor version revision using the current contents of `DevelopmentSchemaArn`. | [operations-2.md](operations-2.md#upgradepublishedschema) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `clouddirectory`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `clouddirectory`. | [shapes-2.md](shapes-2.md) |
