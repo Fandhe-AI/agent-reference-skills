@@ -1,7 +1,7 @@
 ---
 name: aws-databases-other
 description: >
-  AWS (Amazon Web Services) の Amazon CloudDirectory (clouddirectory) の operation・データ型・エラー型、database-migration-service のデータ型のみ。CreateDirectory・CreateSchema・ApplySchema・BatchWrite・ListObjectChildren・PublishSchema・UpgradeAppliedSchema、IAM actions 行、boto3・CLI 名。部分収録で、他のデータベース（docdb・elasticache・neptune・keyspaces・memorydb・timestream-* 等）は未収録。
+  AWS (Amazon Web Services) の Amazon CloudDirectory (clouddirectory) の operation・データ型・エラー型、AWS Database Migration Service (DMS / database-migration-service) のデータ型のみ。CreateDirectory・CreateSchema・ApplySchema・BatchWrite・ListObjectChildren・PublishSchema・UpgradeAppliedSchema、IAM actions 行、boto3・CLI 名。部分収録で、他のデータベース（docdb・elasticache・neptune・keyspaces・memorydb・timestream-* 等）は未収録。
 user-invocable: false
 ---
 
