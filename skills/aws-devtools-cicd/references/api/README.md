@@ -9,3 +9,6 @@
 | AWS CodeCommit (`codecommit`) | This is the CodeCommit API Reference. | [codecommit/README.md](codecommit/README.md) |
 | AWS CodeConnections (`codeconnections`) | This Amazon Web Services CodeConnections API Reference provides descriptions and usage examples of the operations and ... | [codeconnections/README.md](codeconnections/README.md) |
 | AWS CodeDeploy (`codedeploy`) | CodeDeploy is a deployment service that automates application deployments to Amazon EC2 instances, on-premises ... | [codedeploy/README.md](codedeploy/README.md) |
+| Amazon CodeGuru Reviewer (`codeguru-reviewer`) | This section provides documentation for the Amazon CodeGuru Reviewer API operations. | [codeguru-reviewer/README.md](codeguru-reviewer/README.md) |
+| Amazon CodeGuru Security (`codeguru-security`) | This section provides documentation for the Amazon CodeGuru Security API operations. | [codeguru-security/README.md](codeguru-security/README.md) |
+| Amazon CodeGuru Profiler (`codeguruprofiler`) | This section provides documentation for the Amazon CodeGuru Profiler API operations. | [codeguruprofiler/README.md](codeguruprofiler/README.md) |

@@ -17,7 +17,7 @@ AWS (Amazon Web Services) の分析系スキル（Athena・Glue・EMR・Kinesis�
 - 収録済み: `data-pipeline`（AWS Data Pipeline）。全 operation は `operations-1.md`、データ型・enum・エラー型は `shapes-1.md`
 - 収録済み: `databrew`（AWS Glue DataBrew）。全 operation は `operations-1.md`、データ型・enum・エラー型は `shapes-1.md`
 - 収録済み: `dataexchange`（AWS Data Exchange）。全 operation は `operations-1.md`、データ型・エラー型は `shapes-1.md`
-- 一部: `datazone`（Amazon DataZone）はデータ型 4 分割のうち `shapes-1.md`・`shapes-2.md` のみ（operation・shapes-3/4 は未収録）
+- 収録済み（データ型のみ）: `datazone`（Amazon DataZone）のデータ型・enum・エラー型は `shapes-1.md`〜`shapes-4.md`（operation は未収録）
 - 未収録: 上記以外の 23 モデル（`elasticsearch-service`・`emr`・`emr-containers`・`emr-serverless`・`entityresolution`・`firehose`・`glue`・`kafka`・`kafkaconnect`・`kinesis`・`kinesis-analytics`・`kinesis-analytics-v2`・`lakeformation`・`mwaa`・`mwaa-serverless`・`opensearch`・`opensearchmemory`・`opensearchserverless`・`osis`・`quicksight`・`redshift`・`redshift-data`・`redshift-serverless`）
 - 未収録: IAM アクションのページ（`references/iam-actions/`）
 - 未収録: 手書きガイド
@@ -75,6 +75,8 @@ skills/aws-analytics/
         README.md
         shapes-1.md
         shapes-2.md
+        shapes-3.md
+        shapes-4.md
 ```
 
 `samples/` と `scripts/` は無い。
@@ -86,14 +88,8 @@ skills/aws-analytics/
 3. 該当ページを Read する
 
 補足:
-- operation は `operations-1.md`・`operations-2.md` の `### <Operation>` 見出し（例: `StartQueryExecution`）、型は `shapes-1.md` の見出し（例: `QueryExecution`）で引ける
-- `cleanrooms` の operation は `operations-1.md`・`operations-2.md` の `### <Operation>` 見出し（例: `StartProtectedQuery`）、データ型は `shapes-1.md`〜`shapes-3.md` の `### <型名>` 見出し（例: `Collaboration`）で引ける
-- `cleanroomsml` の operation は `operations-1.md`・`operations-2.md` の `### <Operation>` 見出し（例: `CreateAudienceModel`）、型は `shapes-1.md`・`shapes-2.md` で引ける。IAM プレフィックスはページ上 `cleanrooms-ml:`
-- `cloudsearch` の operation は `operations-1.md` の `### <Operation>` 見出し（例: `CreateDomain`）、型は `shapes-1.md` で引ける
-- `cloudsearch-domain` の operation は `operations-1.md` の `### <Operation>` 見出し（例: `Search`）、型は `shapes-1.md` の `### <型名>` 見出し（例: `Bucket`）で引ける
-- `data-pipeline` の operation は `operations-1.md` の `### <Operation>` 見出し（例: `PutPipelineDefinition`）、型は `shapes-1.md` で引ける
-- `databrew` の operation は `operations-1.md` の `### <Operation>` 見出し（例: `StartJobRun`）、型は `shapes-1.md`（例: `Dataset`）で引ける
-- `dataexchange` の operation は `operations-1.md` の `### <Operation>` 見出し（例: `CreateDataSet`）、型は `shapes-1.md`（例: `DataSetEntry`）で引ける
+- operation は `operations-N.md` の `### <Operation>` 見出し（例: `StartQueryExecution`）、データ型・enum・エラー型は `shapes-N.md` の `### <型名>` 見出し（例: `QueryExecution`）で引ける。`datazone` はデータ型のみ
+- `cleanroomsml` の IAM プレフィックスはページ上 `cleanrooms-ml:`
 - 各 operation の `IAM actions` 行は Service Authorization Reference 由来（`cloudsearch-domain` は `not listed in the Service Authorization Reference`）
 - 範囲外のモデルは未収録のため、このスキルでは引けない
 
@@ -110,7 +106,7 @@ skills/aws-analytics/
 | Data Pipeline の operation（CreatePipeline・PutPipelineDefinition・ActivatePipeline 等）とデータ型 | api (data-pipeline) | [data-pipeline](references/api/data-pipeline/README.md) |
 | Glue DataBrew の operation（CreateDataset・StartJobRun・CreateRecipe 等）とデータ型 | api (databrew) | [databrew](references/api/databrew/README.md) |
 | Data Exchange の operation（CreateDataSet・CreateJob・CreateDataGrant 等）とデータ型 | api (dataexchange) | [dataexchange](references/api/dataexchange/README.md) |
-| DataZone のデータ型（`DomainSummary` 等）・enum・エラー型。shapes-1/2 のみ・operation は未収録 | api (datazone) | [datazone](references/api/datazone/README.md) |
+| DataZone のデータ型（`DomainSummary` 等）・enum・エラー型。operation は未収録 | api (datazone) | [datazone](references/api/datazone/README.md) |
 
 ## 他スキルとの使い分け
 
