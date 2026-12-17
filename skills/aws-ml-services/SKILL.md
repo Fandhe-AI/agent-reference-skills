@@ -1,7 +1,7 @@
 ---
 name: aws-ml-services
 description: >
-  AWS (Amazon Web Services) の機械学習・AI サービスの operation・データ型・enum・エラー型。Amazon Comprehend・Forecast・Fraud Detector・Kendra Intelligent Ranking・lex-model-building-service・lex-models-v2・lex-runtime-service。DetectEntities・CreateAutoPredictor・GetEventPrediction・Rescore・Query・Retrieve・PutBot・GetBot・CreateBot・CreateIntent・PostText・PostContent、Entity・PiiEntity・QueryResultItem、IAM actions・boto3・AWS CLI
+  AWS (Amazon Web Services) の機械学習・AI サービスの operation・データ型・enum・エラー型。Amazon Comprehend・Forecast・Fraud Detector・Kendra Intelligent Ranking・forecastquery・frauddetector・kendra・kendra-ranking・lex-model-building-service・lex-models-v2・lex-runtime-service。DetectEntities・CreateAutoPredictor・GetEventPrediction・Rescore・Query・Retrieve・GetBot・CreateIntent・PostText、PiiEntity、IAM actions・boto3・AWS CLI
 user-invocable: false
 ---
 
