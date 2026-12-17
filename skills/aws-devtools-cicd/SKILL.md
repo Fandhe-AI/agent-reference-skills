@@ -1,7 +1,7 @@
 ---
 name: aws-devtools-cicd
 description: >
-  AWS 開発者ツール・CI/CD の API リファレンス。Cloud9 (CreateEnvironmentEC2)、CodeArtifact (GetAuthorizationToken)、CodeBuild (StartBuild)、CodeCatalyst (CreateDevEnvironment)、CodeCommit (CreatePullRequest)、CodeConnections、CodeDeploy (CreateDeployment)、CodePipeline (CreatePipeline)、CodeGuru Reviewer / Security / Profiler (GetProfile) の operation・データ型・エラー型。IAM アクション・CLI・boto3 行
+  AWS 開発者ツール・CI/CD の API リファレンス。Cloud9 (CreateEnvironmentEC2)、CodeArtifact (GetAuthorizationToken)、CodeBuild (StartBuild)、CodeCatalyst (CreateDevEnvironment)、CodeCommit (CreatePullRequest・GetFile)、CodeConnections、CodeDeploy (CreateDeployment)、CodePipeline (CreatePipeline)、CodeGuru Reviewer (CreateCodeReview)、Security (CreateScan)、Profiler (GetProfile) の operation・データ型・エラー型。IAM アクション・CLI・boto3 行
 user-invocable: false
 ---
 
