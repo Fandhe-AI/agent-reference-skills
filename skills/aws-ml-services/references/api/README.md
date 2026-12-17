@@ -5,3 +5,5 @@
 | Amazon Comprehend (`comprehend`) | Amazon Comprehend is an Amazon Web Services service for gaining insight into the content of documents. | [comprehend/README.md](comprehend/README.md) |
 | Amazon Forecast Service (`forecast`) | Provides APIs for creating and managing Amazon Forecast resources. | [forecast/README.md](forecast/README.md) |
 | Amazon Forecast Query Service (`forecastquery`) | Provides APIs for creating and managing Amazon Forecast resources. | [forecastquery/README.md](forecastquery/README.md) |
+| Amazon Fraud Detector (`frauddetector`) | This is the Amazon Fraud Detector API Reference. | [frauddetector/README.md](frauddetector/README.md) |
+| Amazon Kendra Intelligent Ranking (`kendra-ranking`) | Amazon Kendra Intelligent Ranking uses Amazon Kendra semantic search capabilities to intelligently re-rank a search ... | [kendra-ranking/README.md](kendra-ranking/README.md) |
