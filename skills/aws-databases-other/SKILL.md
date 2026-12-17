@@ -14,7 +14,7 @@ AWS のその他のデータベース系スキル。8 モデルの全 operation�
 - 収録済み: `docdb-elastic` の 19 operation（README の `ApplyPendingMaintenanceAction` から `UpdateCluster` まで、`operations-1.md`）と、データ型・エラー型（`shapes-1.md`）
 - 収録済み: `docdb` の 56 operation（README の `AddSourceIdentifierToSubscription` から `SwitchoverGlobalCluster` まで、`operations-1.md`）と、データ型・エラー型（`shapes-1.md`）。`IAM actions` は `rds:` 接頭辞で、`DescribeServerlessV2PlatformVersions` だけ Service Authorization Reference に無い（not listed）
 - 収録済み: `elasticache` の 77 operation（README の `AddTagsToResource` から `TestMigration` まで、`operations-1.md`〜`operations-4.md`）と、データ型・エラー型（`shapes-1.md`・`shapes-2.md`）。`PrepareMigration`・`StopMigration` の `IAM actions` は not listed
-- 収録済み: `keyspaces` 19・`keyspacesstreams` 4・`memorydb` 45 operation と、データ型・エラー型。`IAM actions` は `cassandra:` 接頭辞、`ListTagsForResource` は not listed
+- 収録済み: `keyspaces` 19・`keyspacesstreams` 4・`memorydb` 45 operation と、データ型・エラー型。`IAM actions` は `keyspaces`・`keyspacesstreams` が `cassandra:` 接頭辞、`memorydb` が `memorydb:` 接頭辞で、`keyspaces` の `ListTagsForResource` だけ not listed
 - 収録済み（データ型のみ）: `neptune-graph` の `shapes-1.md`
 - 未収録: `neptune`・`neptunedata`・`odb`・`simpledbv2`・`timestream-*`
 - 未収録: IAM アクションのページ（`references/iam-actions/`）
