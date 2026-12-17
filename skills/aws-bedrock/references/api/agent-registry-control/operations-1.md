@@ -67,7 +67,7 @@ Response (`CreatePublisherResponse`):
 | Name | Type | In | Constraints | Description |
 |---|---|---|---|---|
 | `value` | [Identifier](shapes-1.md#identifier) | body |  |  |
-| `identifierType` | [IdentifierType](shapes-1.md#identifiertype) | body | default `"DOMAIN"` | The identifier type. `DOMAIN` is the only supported value. |
+| `identifierType` | [IdentifierType](shapes-1.md#identifiertype) | body | model default `"DOMAIN"` | The identifier type. `DOMAIN` is the only supported value. |
 | `status` | [VerificationStatus](shapes-1.md#verificationstatus) | body |  | The domain verification status of the publisher: - `ACTION_REQUIRED`: The registry is waiting to find the DNS TXT record described by `domainChallenge`. - `ACTIVE`: The domain is verified. You can associate registry records with the publisher. - `SUSPENDED`: The domain was verified, but a later check found the TXT record missing or changed. The publisher returns to `ACTIVE` when the record is found again, and becomes `FAILED` if the record stays missing. - `FAILED`: Verification didn't succeed, for example because the TXT record wasn't found in time or another account verified the domain first. Call `ValidatePublisher` to try again. - `DELETING`: A delete is in progress. |
 | `statusReason` | string | body | length 0..255 | The reason for the publisher's current status, such as why verification failed. Present only when a reason is available. |
 | `domainChallenge` | [DomainChallenge](shapes-1.md#domainchallenge) | body |  |  |
@@ -248,7 +248,7 @@ Response (`Publisher`):
 | Name | Type | In | Constraints | Description |
 |---|---|---|---|---|
 | `value` | [Identifier](shapes-1.md#identifier) | body |  |  |
-| `identifierType` | [IdentifierType](shapes-1.md#identifiertype) | body | default `"DOMAIN"` | The identifier type. `DOMAIN` is the only supported value. |
+| `identifierType` | [IdentifierType](shapes-1.md#identifiertype) | body | model default `"DOMAIN"` | The identifier type. `DOMAIN` is the only supported value. |
 | `status` | [VerificationStatus](shapes-1.md#verificationstatus) | body |  | The domain verification status of the publisher: - `ACTION_REQUIRED`: The registry is waiting to find the DNS TXT record described by `domainChallenge`. - `ACTIVE`: The domain is verified. You can associate registry records with the publisher. - `SUSPENDED`: The domain was verified, but a later check found the TXT record missing or changed. The publisher returns to `ACTIVE` when the record is found again, and becomes `FAILED` if the record stays missing. - `FAILED`: Verification didn't succeed, for example because the TXT record wasn't found in time or another account verified the domain first. Call `ValidatePublisher` to try again. - `DELETING`: A delete is in progress. |
 | `statusReason` | string | body | length 0..255 | The reason for the publisher's current status, such as why verification failed. Present only when a reason is available. |
 | `domainChallenge` | [DomainChallenge](shapes-1.md#domainchallenge) | body |  |  |
@@ -703,7 +703,7 @@ Response (`ValidatePublisherResponse`):
 | Name | Type | In | Constraints | Description |
 |---|---|---|---|---|
 | `value` | [Identifier](shapes-1.md#identifier) | body |  |  |
-| `identifierType` | [IdentifierType](shapes-1.md#identifiertype) | body | default `"DOMAIN"` | The identifier type. `DOMAIN` is the only supported value. |
+| `identifierType` | [IdentifierType](shapes-1.md#identifiertype) | body | model default `"DOMAIN"` | The identifier type. `DOMAIN` is the only supported value. |
 | `status` | [VerificationStatus](shapes-1.md#verificationstatus) | body |  | The domain verification status of the publisher: - `ACTION_REQUIRED`: The registry is waiting to find the DNS TXT record described by `domainChallenge`. - `ACTIVE`: The domain is verified. You can associate registry records with the publisher. - `SUSPENDED`: The domain was verified, but a later check found the TXT record missing or changed. The publisher returns to `ACTIVE` when the record is found again, and becomes `FAILED` if the record stays missing. - `FAILED`: Verification didn't succeed, for example because the TXT record wasn't found in time or another account verified the domain first. Call `ValidatePublisher` to try again. - `DELETING`: A delete is in progress. |
 | `statusReason` | string | body | length 0..255 | The reason for the publisher's current status, such as why verification failed. Present only when a reason is available. |
 | `domainChallenge` | [DomainChallenge](shapes-1.md#domainchallenge) | body |  |  |

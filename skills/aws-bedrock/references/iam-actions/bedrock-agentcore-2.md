@@ -14,6 +14,11 @@ Use `bedrock-agentcore:<Action>` in the `Action` element of an IAM policy. The t
 
 | Operation | SDK client | IAM actions |
 |---|---|---|
+| `CompleteResourceTokenAuth` | `bedrock-agentcore` | `bedrock-agentcore:CompleteResourceTokenAuth` |
+| `CreateABTest` | `bedrock-agentcore` | `bedrock-agentcore:CreateABTest`, `iam:PassRole` |
+| `CreateEvent` | `bedrock-agentcore` | `bedrock-agentcore:CreateEvent` |
+| `CreatePaymentInstrument` | `bedrock-agentcore` | `bedrock-agentcore:CreatePaymentInstrument` |
+| `CreatePaymentSession` | `bedrock-agentcore` | `bedrock-agentcore:CreatePaymentSession` |
 | `DeleteABTest` | `bedrock-agentcore` | `bedrock-agentcore:DeleteABTest` |
 | `DeleteBatchEvaluation` | `bedrock-agentcore` | `bedrock-agentcore:DeleteBatchEvaluation` |
 | `DeleteCapacityProviderSession` | `bedrock-agentcore` | `bedrock-agentcore:DeleteCapacityProviderSession` |
@@ -258,6 +263,7 @@ Use `bedrock-agentcore:<Action>` in the `Action` element of an IAM policy. The t
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock-agentcore.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - No policy example: the IAM page of the service's own guide linked from the Service Authorization Reference could not be retrieved as a Markdown twin, and none of the 655 pages of the IAM User Guide searched (Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `bedrock-agentcore:`.
 - Not published: the Service Authorization Reference JSON lists 8 actions, 6 action/resource-type pairs for this prefix that the documentation page does not list. They are not on this page: the JSON states no license, so it is used only for a local cross-check (counts only).
+- API operations without an entry: the "API operations defined by" section of the reference has 246 entries for this prefix (the rows of "API operations and the actions they authorize"). For 1 further operation of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
 - Other parts of this prefix: [bedrock-agentcore-1.md](bedrock-agentcore-1.md).
 
 ## Related

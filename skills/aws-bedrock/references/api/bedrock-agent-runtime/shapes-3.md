@@ -610,7 +610,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `numberOfResults` | integer | no | range 1..100; default `5` | The number of source chunks to retrieve. |
+| `numberOfResults` | integer | no | range 1..100; model default `5` | The number of source chunks to retrieve. |
 | `overrideSearchType` | [SearchType](shapes-3.md#searchtype) | no |  | By default, Amazon Bedrock decides a search strategy for you. If you're using an Amazon OpenSearch Serverless vector store that contains a filterable text field, you can specify whether to query the knowledge base with a `HYBRID` search using both vector embeddings and raw text, or `SEMANTIC` search using only vector embeddings. For other vector store configurations, only `SEMANTIC` search is available. For more information, see [Test a knowledge base](https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-test.html). |
 | `filter` | [RetrievalFilter](shapes-2.md#retrievalfilter) | no | sensitive | Specifies the filters to use on the metadata in the knowledge base data sources before returning results. For more information, see [Query configurations](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html). |
 | `rerankingConfiguration` | [VectorSearchRerankingConfiguration](shapes-3.md#vectorsearchrerankingconfiguration) | no |  | Contains configurations for reranking the retrieved results. For more information, see [Improve the relevance of query responses with a reranker model](https://docs.aws.amazon.com/bedrock/latest/userguide/rerank.html). |
@@ -834,7 +834,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `type` | [RetrievalResultContentType](shapes-2.md#retrievalresultcontenttype) | no |  | The type of content in the retrieval result. |
-| `text` | string | no | default `""` | The cited text from the data source. |
+| `text` | string | no | model default `""` | The cited text from the data source. |
 | `byteContent` | string | no |  | A data URI with base64-encoded content from the data source. The URI is in the following format: returned in the following format: `data:image/jpeg;base64,${base64-encoded string}`. |
 | `video` | [VideoSegment](shapes-3.md#videosegment) | no |  | Video segment information when the retrieval result contains video content. |
 | `audio` | [AudioSegment](shapes-1.md#audiosegment) | no |  | Audio segment information when the retrieval result contains audio content. |
@@ -1145,7 +1145,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `streamFinalResponse` | boolean | no | default `false` | Specifies whether to enable streaming for the final response. This is set to `false` by default. |
+| `streamFinalResponse` | boolean | no | model default `false` | Specifies whether to enable streaming for the final response. This is set to `false` by default. |
 | `applyGuardrailInterval` | integer | no | range 1.. | The guardrail interval to apply as response is generated. By default, the guardrail interval is set to 50 characters. If a larger interval is specified, the response will be generated in larger chunks with fewer `ApplyGuardrail` calls. The following examples show the response generated for Hello, I am an agent input string.<br>Example response in chunks: Interval set to 3 characters<br>`'Hel', 'lo, ','I am', ' an', ' Age', 'nt'`<br>Each chunk has at least 3 characters except for the last chunk<br>Example response in chunks: Interval set to 20 or more characters<br>`Hello, I am an Agent` |
 
 ### TextInferenceConfig

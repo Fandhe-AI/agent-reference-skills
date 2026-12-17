@@ -32,7 +32,7 @@ Request (`CreateClusterRequest`):
 | `ClusterName` | string | yes |  | The cluster identifier. This parameter is stored as a lowercase string.<br>Constraints:<br>- A name must contain from 1 to 20 alphanumeric characters or hyphens.<br>- The first character must be a letter.<br>- A name cannot end with a hyphen or contain two consecutive hyphens. |
 | `NodeType` | string | yes |  | The compute and memory capacity of the nodes in the cluster. |
 | `Description` | string | no |  | A description of the cluster. |
-| `ReplicationFactor` | integer | yes | default `0` | The number of nodes in the DAX cluster. A replication factor of 1 will create a single-node cluster, without any read replicas. For additional fault tolerance, you can create a multiple node cluster with one or more read replicas. To do this, set `ReplicationFactor` to a number between 3 (one primary and two read replicas) and 10 (one primary and nine read replicas). `If the AvailabilityZones` parameter is provided, its length must equal the `ReplicationFactor`.<br>Note:<br>Amazon Web Services recommends that you have at least two read replicas per cluster. |
+| `ReplicationFactor` | integer | yes | model default `0` | The number of nodes in the DAX cluster. A replication factor of 1 will create a single-node cluster, without any read replicas. For additional fault tolerance, you can create a multiple node cluster with one or more read replicas. To do this, set `ReplicationFactor` to a number between 3 (one primary and two read replicas) and 10 (one primary and nine read replicas). `If the AvailabilityZones` parameter is provided, its length must equal the `ReplicationFactor`.<br>Note:<br>Amazon Web Services recommends that you have at least two read replicas per cluster. |
 | `AvailabilityZones` | list<string> | no |  | The Availability Zones (AZs) in which the cluster nodes will reside after the cluster has been created or updated. If provided, the length of this list must equal the `ReplicationFactor` parameter. If you omit this parameter, DAX will spread the nodes across Availability Zones for the highest availability. |
 | `SubnetGroupName` | string | no |  | The name of the subnet group to be used for the replication group.<br>Important:<br>DAX clusters can only run in an Amazon VPC environment. All of the subnets that you specify in a subnet group must exist in the same VPC. |
 | `SecurityGroupIds` | list<string> | no |  | A list of security group IDs to be assigned to each node in the DAX cluster. (Each of the security group ID is system-generated.)<br>If this parameter is not specified, DAX assigns the default VPC security group to each node. |
@@ -113,7 +113,7 @@ Request (`DecreaseReplicationFactorRequest`):
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `ClusterName` | string | yes |  | The name of the DAX cluster from which you want to remove nodes. |
-| `NewReplicationFactor` | integer | yes | default `0` | The new number of nodes for the DAX cluster. |
+| `NewReplicationFactor` | integer | yes | model default `0` | The new number of nodes for the DAX cluster. |
 | `AvailabilityZones` | list<string> | no |  | The Availability Zone(s) from which to remove nodes. |
 | `NodeIdsToRemove` | list<string> | no |  | The unique identifiers of the nodes to be removed from the cluster. |
 
@@ -358,7 +358,7 @@ Request (`IncreaseReplicationFactorRequest`):
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `ClusterName` | string | yes |  | The name of the DAX cluster that will receive additional nodes. |
-| `NewReplicationFactor` | integer | yes | default `0` | The new number of nodes for the DAX cluster. |
+| `NewReplicationFactor` | integer | yes | model default `0` | The new number of nodes for the DAX cluster. |
 | `AvailabilityZones` | list<string> | no |  | The Availability Zones (AZs) in which the cluster nodes will be created. All nodes belonging to the cluster are placed in these Availability Zones. Use this parameter if you want to distribute the nodes across multiple AZs. |
 
 Response (`IncreaseReplicationFactorResponse`):

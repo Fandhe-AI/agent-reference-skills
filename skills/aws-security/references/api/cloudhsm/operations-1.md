@@ -537,6 +537,26 @@ Errors: [`CloudHsmInternalException`](shapes-1.md#cloudhsminternalexception), [`
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cloudhsm/service/2014-05-30/cloudhsm-2014-05-30.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Deprecated: the operation `AddTagsToResource` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This API is deprecated.").
+- Deprecated: the operation `CreateHapg` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This API is deprecated.").
+- Deprecated: the operation `CreateHsm` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This API is deprecated.").
+- Deprecated: the operation `CreateLunaClient` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This API is deprecated.").
+- Deprecated: the operation `DeleteHapg` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This API is deprecated.").
+- Deprecated: the operation `DeleteHsm` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This API is deprecated.").
+- Deprecated: the operation `DeleteLunaClient` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This API is deprecated.").
+- Deprecated: the operation `DescribeHapg` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This API is deprecated.").
+- Deprecated: the operation `DescribeHsm` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This API is deprecated.").
+- Deprecated: the operation `DescribeLunaClient` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This API is deprecated.").
+- Deprecated: the operation `GetConfig` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This API is deprecated.").
+- Deprecated: the operation `ListAvailableZones` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This API is deprecated.").
+- Deprecated: the operation `ListHapgs` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This API is deprecated.").
+- Deprecated: the operation `ListHsms` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This API is deprecated.").
+- Deprecated: the operation `ListLunaClients` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This API is deprecated.").
+- Deprecated: the operation `ListTagsForResource` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This API is deprecated.").
+- Deprecated: the operation `ModifyHapg` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This API is deprecated.").
+- Deprecated: the operation `ModifyHsm` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This API is deprecated.").
+- Deprecated: the operation `ModifyLunaClient` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This API is deprecated.").
+- Deprecated: the operation `RemoveTagsFromResource` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This API is deprecated.").
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudhsm.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
 - Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/cloudhsm/2014-05-30/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.

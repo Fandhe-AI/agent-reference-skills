@@ -905,10 +905,10 @@ Request (`SearchCertificatesRequest`):
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `FilterStatement` | [CertificateFilterStatement](shapes-2.md#certificatefilterstatement) | no |  | A filter statement that defines the search criteria. You can combine multiple filters using AND, OR, and NOT logical operators to create complex queries. |
-| `MaxResults` | integer | no | range 1..500; default `100` | The maximum number of results to return in the response. Default is 100. |
+| `MaxResults` | integer | no | range 1..500; model default `100` | The maximum number of results to return in the response. Default is 100. |
 | `NextToken` | string | no | length 1..10000; pattern `^[\u0009\u000A\u000D\u0020-\u00FF]*$` | Use this parameter only when paginating results and only in a subsequent request after you receive a response with truncated results. Set it to the value of `NextToken` from the response you just received. |
-| `SortBy` | [SearchCertificatesSortBy](shapes-2.md#searchcertificatessortby) | no | default `"CREATED_AT"` | Specifies the field to sort results by. Valid values are CREATED_AT, NOT_AFTER, STATUS, RENEWAL_STATUS, EXPORTED, IN_USE, NOT_BEFORE, KEY_ALGORITHM, TYPE, CERTIFICATE_ARN, COMMON_NAME, REVOKED_AT, RENEWAL_ELIGIBILITY, ISSUED_AT, MANAGED_BY, EXPORT_OPTION, VALIDATION_METHOD, and IMPORTED_AT. |
-| `SortOrder` | [SearchCertificatesSortOrder](shapes-2.md#searchcertificatessortorder) | no | default `"ASCENDING"` | Specifies the order of sorted results. Valid values are ASCENDING or DESCENDING. |
+| `SortBy` | [SearchCertificatesSortBy](shapes-2.md#searchcertificatessortby) | no | model default `"CREATED_AT"` | Specifies the field to sort results by. Valid values are CREATED_AT, NOT_AFTER, STATUS, RENEWAL_STATUS, EXPORTED, IN_USE, NOT_BEFORE, KEY_ALGORITHM, TYPE, CERTIFICATE_ARN, COMMON_NAME, REVOKED_AT, RENEWAL_ELIGIBILITY, ISSUED_AT, MANAGED_BY, EXPORT_OPTION, VALIDATION_METHOD, and IMPORTED_AT. |
+| `SortOrder` | [SearchCertificatesSortOrder](shapes-2.md#searchcertificatessortorder) | no | model default `"ASCENDING"` | Specifies the order of sorted results. Valid values are ASCENDING or DESCENDING. |
 
 Response (`SearchCertificatesResponse`):
 

@@ -578,7 +578,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `Item` | map<string, [AttributeValue](shapes-1.md#attributevalue)> | no |  | A map of attribute names to `AttributeValue` objects, representing the projected attributes of the item returned by the vector search. |
-| `Score` | double | no | default `0` | The similarity score for this item relative to the search vector. The interpretation depends on the distance function configured for the vector index. |
+| `Score` | double | no | model default `0` | The similarity score for this item relative to the search vector. The interpretation depends on the distance function configured for the vector index. |
 
 ### SearchSchemaElement
 

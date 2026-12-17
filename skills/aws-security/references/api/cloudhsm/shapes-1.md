@@ -46,7 +46,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `message` | string | no | pattern `^[\w :+=./\\-]*$` | Additional information about the error. |
-| `retryable` | boolean | no | default `false` | Indicates if the action can be retried. |
+| `retryable` | boolean | no | model default `false` | Indicates if the action can be retried. |
 
 ### CloudHsmObjectState
 
@@ -66,7 +66,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `message` | string | no | pattern `^[\w :+=./\\-]*$` | Additional information about the error. |
-| `retryable` | boolean | no | default `false` | Indicates if the action can be retried. |
+| `retryable` | boolean | no | model default `false` | Indicates if the action can be retried. |
 
 ### HsmStatus
 
@@ -90,7 +90,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `message` | string | no | pattern `^[\w :+=./\\-]*$` | Additional information about the error. |
-| `retryable` | boolean | no | default `false` | Indicates if the action can be retried. |
+| `retryable` | boolean | no | model default `false` | Indicates if the action can be retried. |
 
 ### SubscriptionType
 

@@ -70,7 +70,7 @@ Request (`CreateAcmeEndpointRequest`):
 |---|---|---|---|---|
 | `IdempotencyToken` | string | no |  | A unique, case-sensitive identifier to ensure idempotency of the request. |
 | `AuthorizationBehavior` | [AcmeAuthorizationBehavior](shapes-1.md#acmeauthorizationbehavior) | yes |  | The authorization behavior for the ACME endpoint. |
-| `Contact` | [AcmeContact](shapes-1.md#acmecontact) | no | default `"REQUIRED"` | Specifies whether ACME clients must provide contact information during account registration. |
+| `Contact` | [AcmeContact](shapes-1.md#acmecontact) | no | model default `"REQUIRED"` | Specifies whether ACME clients must provide contact information during account registration. |
 | `CertificateAuthority` | [CertificateAuthority](shapes-2.md#certificateauthority) | yes |  | The type of certificate authority to use for issuing certificates through this ACME endpoint. |
 | `Tags` | list<[Tag](shapes-2.md#tag)> | no | length 1..50 | One or more tags to associate with the ACME endpoint. |
 | `CertificateTags` | list<[Tag](shapes-2.md#tag)> | no | length 1..50 | Tags to apply to certificates issued through this ACME endpoint. |

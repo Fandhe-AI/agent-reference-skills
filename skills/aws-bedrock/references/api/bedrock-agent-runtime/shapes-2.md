@@ -49,11 +49,11 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `foundationModelType` | [FoundationModelType](shapes-1.md#foundationmodeltype) | no | default `"MANAGED"` | The type of foundation model to use. CUSTOM uses a specified model, MANAGED uses the service default. |
+| `foundationModelType` | [FoundationModelType](shapes-1.md#foundationmodeltype) | no | model default `"MANAGED"` | The type of foundation model to use. CUSTOM uses a specified model, MANAGED uses the service default. |
 | `foundationModelConfiguration` | [FoundationModelConfiguration](shapes-2.md#foundationmodelconfiguration) | no |  | The foundation model configuration. Required when foundationModelType is CUSTOM. |
 | `rerankingModelType` | [AgenticRetrieveRerankingModelType](shapes-1.md#agenticretrievererankingmodeltype) | no |  | The type of reranking model to use. CUSTOM uses a specified model, MANAGED uses the service default. If not specified, defaults to MANAGED for managed embedding knowledge bases and NONE for custom embedding knowledge bases. |
 | `rerankingConfiguration` | [AgenticRetrieveRerankingConfiguration](shapes-1.md#agenticretrievererankingconfiguration) | no |  | The reranking model configuration. Required when rerankingModelType is CUSTOM. |
-| `maxAgentIteration` | integer | no | range 0..; default `5` | The maximum number of agent iterations for retrieval. |
+| `maxAgentIteration` | integer | no | range 0..; model default `5` | The maximum number of agent iterations for retrieval. |
 
 ### AgenticRetrieveResultEvent
 
@@ -537,8 +537,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `type` | [KnowledgeBaseQueryType](shapes-2.md#knowledgebasequerytype) | no | default `"TEXT"` | The type of query being performed. |
-| `text` | string | no | length ..20000; default `""` | The text of the query made to the knowledge base. |
+| `type` | [KnowledgeBaseQueryType](shapes-2.md#knowledgebasequerytype) | no | model default `"TEXT"` | The type of query being performed. |
+| `text` | string | no | length ..20000; model default `""` | The text of the query made to the knowledge base. |
 | `image` | [InputImage](shapes-2.md#inputimage) | no |  | An image to include in the knowledge base query for multimodal retrieval. |
 
 ### KnowledgeBaseQueryType
@@ -955,7 +955,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `latency` | [PerformanceConfigLatency](shapes-2.md#performanceconfiglatency) | no | default `"standard"` | To use a latency-optimized version of the model, set to `optimized`. |
+| `latency` | [PerformanceConfigLatency](shapes-2.md#performanceconfiglatency) | no | model default `"standard"` | To use a latency-optimized version of the model, set to `optimized`. |
 
 ### PostProcessingParsedResponse
 
@@ -1000,7 +1000,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `previousConversationTurnsToInclude` | integer | no | range 0.. | The number of previous conversations from the ongoing agent session to include in the conversation history of the agent prompt, during the current invocation. This gives you more granular control over the context that the model is made aware of, and helps the model remove older context which is no longer useful during the ongoing agent session. |
-| `excludePreviousThinkingSteps` | boolean | no | default `false` | If `true`, the service removes any content between `<thinking>` tags from previous conversations in an agent session. The service will only remove content from already processed turns. This helps you remove content which might not be useful for current and subsequent invocations. This can reduce the input token count and potentially save costs. The default value is `false`. |
+| `excludePreviousThinkingSteps` | boolean | no | model default `false` | If `true`, the service removes any content between `<thinking>` tags from previous conversations in an agent session. The service will only remove content from already processed turns. This helps you remove content which might not be useful for current and subsequent invocations. This can reduce the input token count and potentially save costs. The default value is `false`. |
 
 ### PromptOverrideConfiguration
 

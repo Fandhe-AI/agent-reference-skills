@@ -293,7 +293,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `libraryArn` | string | yes | length ..128; pattern `^arn:aws(\|-cn\|-iso\|-iso-[a-z]\|-us-gov):bedrock:[a-zA-Z0-9-]*:[0-9]{12}:data-automation-library/[a-zA-Z0-9-]{12,36}$` |  |
 | `creationTime` | timestamp | yes |  |  |
 | `libraryName` | string | yes | length 1..128; pattern `^[a-zA-Z0-9-_]+$`; sensitive |  |
-| `libraryDescription` | string | no | length 0..300; pattern `^[a-zA-Z0-9\s!"\#\$%'&\(\)\*\+\,\-\./:;=\?@\[\\\]\^_`\{\\|\}~><À-ÖØ-Üßà-öø-üẞ¿¡Œ-œ°£¥₹€§©ª®™¹±-µ✓⑆-⑉฿₽₱₦₣₩₫₺]\*$`; sensitive |  |
+| `libraryDescription` | string | no | length 0..300; pattern `` ^[a-zA-Z0-9\s!"\#\$%'&\(\)\*\+\,\-\./:;=\?@\[\\\]\^_`\{\\|\}~><À-ÖØ-Üßà-öø-üẞ¿¡Œ-œ°£¥₹€§©ª®™¹±-µ✓⑆-⑉฿₽₱₦₣₩₫₺]*$ ``; sensitive |  |
 | `status` | [DataAutomationLibraryStatus](shapes-1.md#dataautomationlibrarystatus) | yes |  |  |
 | `entityTypes` | list<[EntityTypeInfo](shapes-1.md#entitytypeinfo)> | no |  |  |
 | `kmsKeyId` | string | no | length 1..2048; pattern `^[A-Za-z0-9][A-Za-z0-9:_/+=,@.-]+$` |  |
@@ -1198,7 +1198,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `entityId` | string | no | length 1..128; pattern `^[a-zA-Z0-9-_]+$` |  |
-| `description` | string | no | length 0..300; pattern `^[a-zA-Z0-9\s!"\#\$%'&\(\)\*\+\,\-\./:;=\?@\[\\\]\^_`\{\\|\}~><À-ÖØ-Üßà-öø-üẞ¿¡Œ-œ°£¥₹€§©ª®™¹±-µ✓⑆-⑉฿₽₱₦₣₩₫₺]\*$`; sensitive |  |
+| `description` | string | no | length 0..300; pattern `` ^[a-zA-Z0-9\s!"\#\$%'&\(\)\*\+\,\-\./:;=\?@\[\\\]\^_`\{\\|\}~><À-ÖØ-Üßà-öø-üẞ¿¡Œ-œ°£¥₹€§©ª®™¹±-µ✓⑆-⑉฿₽₱₦₣₩₫₺]*$ ``; sensitive |  |
 | `language` | [Language](shapes-1.md#language) | no |  |  |
 | `phrases` | list<[Phrase](shapes-1.md#phrase)> | no | length 1.. |  |
 | `lastModifiedTime` | timestamp | no |  |  |
@@ -1211,7 +1211,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `entityId` | string | no | length 1..128; pattern `^[a-zA-Z0-9-_]+$` |  |
-| `description` | string | no | length 0..300; pattern `^[a-zA-Z0-9\s!"\#\$%'&\(\)\*\+\,\-\./:;=\?@\[\\\]\^_`\{\\|\}~><À-ÖØ-Üßà-öø-üẞ¿¡Œ-œ°£¥₹€§©ª®™¹±-µ✓⑆-⑉฿₽₱₦₣₩₫₺]\*$`; sensitive |  |
+| `description` | string | no | length 0..300; pattern `` ^[a-zA-Z0-9\s!"\#\$%'&\(\)\*\+\,\-\./:;=\?@\[\\\]\^_`\{\\|\}~><À-ÖØ-Üßà-öø-üẞ¿¡Œ-œ°£¥₹€§©ª®™¹±-µ✓⑆-⑉฿₽₱₦₣₩₫₺]*$ ``; sensitive |  |
 | `language` | [Language](shapes-1.md#language) | yes |  |  |
 | `phrases` | list<[Phrase](shapes-1.md#phrase)> | yes | length 1.. |  |
 
@@ -1223,7 +1223,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `entityId` | string | no | length 1..128; pattern `^[a-zA-Z0-9-_]+$` |  |
-| `description` | string | no | length 0..300; pattern `^[a-zA-Z0-9\s!"\#\$%'&\(\)\*\+\,\-\./:;=\?@\[\\\]\^_`\{\\|\}~><À-ÖØ-Üßà-öø-üẞ¿¡Œ-œ°£¥₹€§©ª®™¹±-µ✓⑆-⑉฿₽₱₦₣₩₫₺]\*$`; sensitive |  |
+| `description` | string | no | length 0..300; pattern `` ^[a-zA-Z0-9\s!"\#\$%'&\(\)\*\+\,\-\./:;=\?@\[\\\]\^_`\{\\|\}~><À-ÖØ-Üßà-öø-üẞ¿¡Œ-œ°£¥₹€§©ª®™¹±-µ✓⑆-⑉฿₽₱₦₣₩₫₺]*$ ``; sensitive |  |
 | `language` | [Language](shapes-1.md#language) | no |  |  |
 | `numOfPhrases` | integer | no | range 1.. | num of phrases in the entity |
 | `lastModifiedTime` | timestamp | no |  |  |
