@@ -409,7 +409,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `message` | string | yes |  |  |
-| `reason` | [ValidationExceptionReason](shapes-1.md#validationexceptionreason) | yes | default `"FieldValidationFailed"` | The reason the request failed validation. |
+| `reason` | [ValidationExceptionReason](shapes-1.md#validationexceptionreason) | yes | model default `"FieldValidationFailed"` | The reason the request failed validation. |
 | `fieldList` | list<[ValidationExceptionField](shapes-1.md#validationexceptionfield)> | no |  | The list of input fields that failed validation. |
 
 ### ValidationExceptionField

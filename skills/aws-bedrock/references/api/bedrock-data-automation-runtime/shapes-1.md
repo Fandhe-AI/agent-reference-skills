@@ -136,7 +136,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `s3Uri` | string | yes | length 1..1024; pattern `^s3://[a-z0-9][\.\-a-z0-9]{1,61}[a-z0-9](/[^\x00-\x1F\x7F\{^}%`\]">\[~<#\|]\*)?$` | S3 uri. |
+| `s3Uri` | string | yes | length 1..1024; pattern `` ^s3://[a-z0-9][\.\-a-z0-9]{1,61}[a-z0-9](/[^\x00-\x1F\x7F\{^}%`\]">\[~<#\|]*)?$ `` | S3 uri. |
 | `assetProcessingConfiguration` | [AssetProcessingConfiguration](shapes-1.md#assetprocessingconfiguration) | no |  | Asset processing configuration |
 
 ### InternalServerException
@@ -164,7 +164,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `s3Uri` | string | yes | length 1..1024; pattern `^s3://[a-z0-9][\.\-a-z0-9]{1,61}[a-z0-9](/[^\x00-\x1F\x7F\{^}%`\]">\[~<#\|]\*)?$` | S3 uri. |
+| `s3Uri` | string | yes | length 1..1024; pattern `` ^s3://[a-z0-9][\.\-a-z0-9]{1,61}[a-z0-9](/[^\x00-\x1F\x7F\{^}%`\]">\[~<#\|]*)?$ `` | S3 uri. |
 
 ### OutputSegment
 
@@ -224,7 +224,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `bytes` | blob | no |  | Input data as bytes |
-| `s3Uri` | string | no | length 1..1024; pattern `^s3://[a-z0-9][\.\-a-z0-9]{1,61}[a-z0-9](/[^\x00-\x1F\x7F\{^}%`\]">\[~<#\|]\*)?$` | S3 URI of the input data |
+| `s3Uri` | string | no | length 1..1024; pattern `` ^s3://[a-z0-9][\.\-a-z0-9]{1,61}[a-z0-9](/[^\x00-\x1F\x7F\{^}%`\]">\[~<#\|]*)?$ `` | S3 URI of the input data |
 
 ### Tag
 

@@ -342,10 +342,6 @@ Use `bedrock:<Action>` in the `Action` element of an IAM policy. The tables belo
 | `inference-profile` | `arn:${Partition}:bedrock:${Region}:${Account}:inference-profile/${ResourceId}` | not listed |
 | `knowledge-base` | `arn:${Partition}:bedrock:${Region}:${Account}:knowledge-base/${KnowledgeBaseId}` | `aws:ResourceTag/${TagKey}` |
 | `model-copy-job` | `arn:${Partition}:bedrock:${Region}:${Account}:model-copy-job/${ResourceId}` | `aws:ResourceTag/${TagKey}` |
-| `model-customization-job` | `arn:${Partition}:bedrock:${Region}:${Account}:model-customization-job/${ResourceId}` | `aws:ResourceTag/${TagKey}` |
-| `model-evaluation-job` | `arn:${Partition}:bedrock:${Region}:${Account}:model-evaluation-job/${ResourceId}` | `aws:ResourceTag/${TagKey}` |
-| `model-import-job` | `arn:${Partition}:bedrock:${Region}:${Account}:model-import-job/${ResourceId}` | `aws:ResourceTag/${TagKey}` |
-| `model-invocation-job` | `arn:${Partition}:bedrock:${Region}:${Account}:model-invocation-job/${JobIdentifier}` | `aws:ResourceTag/${TagKey}` |
 
 ## Notes
 
@@ -353,6 +349,7 @@ Use `bedrock:<Action>` in the `Action` element of an IAM policy. The tables belo
 - No policy example: none of the searched AWS documentation pages (1 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `bedrock:`.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 - Checked against the actions table: the "API operations defined by" entry of the reference lists same-named operations of several APIs under one item. For the rows of `DeleteResourcePolicy` (SDK client `bedrock-agent`), `GetResourcePolicy` (SDK client `bedrock-agent`), `PutResourcePolicy` (SDK client `bedrock-agent`), the entry lists actions whose own entries in the actions table link to an operation of another API. Those actions are left out of these rows, the other actions of the entry are kept, and actions whose entries in the actions table link to this API's operation are added (the same mapping as the API reference pages generated from the service models). "not listed" in these rows means that no action remains.
+- API operations without an entry: the "API operations defined by" section of the reference has 293 entries for this prefix (the rows of "API operations and the actions they authorize"). For 1 further operation of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
 - Other parts of this prefix: [bedrock-2.md](bedrock-2.md).
 
 ## Related

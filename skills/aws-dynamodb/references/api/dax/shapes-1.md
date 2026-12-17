@@ -108,7 +108,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `Address` | string | no |  | The DNS hostname of the endpoint. |
-| `Port` | integer | no | default `0` | The port number that applications should use to connect to the endpoint. |
+| `Port` | integer | no | model default `0` | The port number that applications should use to connect to the endpoint. |
 | `URL` | string | no |  | The URL that applications should use to connect to the endpoint. The default ports are 8111 for the "dax" protocol and 9111 for the "daxs" protocol. |
 
 ### Event

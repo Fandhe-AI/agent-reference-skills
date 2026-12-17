@@ -650,7 +650,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `value` | [Identifier](shapes-1.md#identifier) | yes |  |  |
-| `identifierType` | [IdentifierType](shapes-1.md#identifiertype) | no | default `"DOMAIN"` | The identifier type. `DOMAIN` is the only supported value. |
+| `identifierType` | [IdentifierType](shapes-1.md#identifiertype) | no | model default `"DOMAIN"` | The identifier type. `DOMAIN` is the only supported value. |
 | `status` | [VerificationStatus](shapes-1.md#verificationstatus) | yes |  | The domain verification status of the publisher: `ACTION_REQUIRED`, `ACTIVE`, `SUSPENDED`, `FAILED`, or `DELETING`. Only an `ACTIVE` publisher accepts new registry record associations. |
 | `createdAt` | timestamp | yes |  | The date and time that the publisher was created. |
 | `publisherArn` | string | yes | length 1..2048; pattern `^arn:(aws\|aws-cn\|aws-us-gov):[a-z0-9-]+::[0-9]{12}:[a-zA-Z0-9._/-]+$` |  |
@@ -1401,7 +1401,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `message` | string | yes |  |  |
-| `reason` | [ValidationExceptionReason](shapes-1.md#validationexceptionreason) | yes | default `"FieldValidationFailed"` | The reason the request failed validation. |
+| `reason` | [ValidationExceptionReason](shapes-1.md#validationexceptionreason) | yes | model default `"FieldValidationFailed"` | The reason the request failed validation. |
 | `fieldList` | list<[ValidationExceptionField](shapes-1.md#validationexceptionfield)> | no |  | The list of input fields that failed validation. |
 
 ### ValidationExceptionField

@@ -40,7 +40,7 @@ Errors: [`InternalServerError`](shapes-1.md#internalservererror), [`RequestLimit
 - HTTP: `POST /` with `X-Amz-Target: DynamoDB_20120810.BatchGetItem`
 - CLI: `aws dynamodb batch-get-item`
 - boto3: `batch_get_item` (client `dynamodb`)
-- IAM actions: `dynamodb:BatchGetItem`, `dax:BatchGetItem`
+- IAM actions: `dynamodb:BatchGetItem`
 
 Request (`BatchGetItemInput`):
 
@@ -128,7 +128,7 @@ Example from the model (`smithy.api#examples` of `BatchGetItem`, lines 872-929 o
 - HTTP: `POST /` with `X-Amz-Target: DynamoDB_20120810.BatchWriteItem`
 - CLI: `aws dynamodb batch-write-item`
 - boto3: `batch_write_item` (client `dynamodb`)
-- IAM actions: `dynamodb:BatchWriteItem`, `dax:BatchWriteItem`
+- IAM actions: `dynamodb:BatchWriteItem`
 
 Request (`BatchWriteItemInput`):
 
@@ -345,7 +345,7 @@ Errors: [`BackupInUseException`](shapes-1.md#backupinuseexception), [`BackupNotF
 - HTTP: `POST /` with `X-Amz-Target: DynamoDB_20120810.DeleteItem`
 - CLI: `aws dynamodb delete-item`
 - boto3: `delete_item` (client `dynamodb`)
-- IAM actions: `dynamodb:DeleteItem`, `dynamodb:WriteDataForReplication`, `dax:DeleteItem`
+- IAM actions: `dynamodb:DeleteItem`, `dynamodb:WriteDataForReplication`
 
 Request (`DeleteItemInput`):
 
@@ -947,7 +947,7 @@ Errors: [`ExportConflictException`](shapes-1.md#exportconflictexception), [`Inte
 - HTTP: `POST /` with `X-Amz-Target: DynamoDB_20120810.GetItem`
 - CLI: `aws dynamodb get-item`
 - boto3: `get_item` (client `dynamodb`)
-- IAM actions: `dynamodb:GetItem`, `dynamodb:ReadDataForReplication`, `dax:GetItem`
+- IAM actions: `dynamodb:GetItem`, `dynamodb:ReadDataForReplication`
 
 Request (`GetItemInput`):
 
@@ -1121,7 +1121,7 @@ Request (`ListContributorInsightsInput`):
 |---|---|---|---|---|
 | `TableName` | string | no | length 1..1024 | The name of the table. You can also provide the Amazon Resource Name (ARN) of the table in this parameter. |
 | `NextToken` | string | no |  | A token to for the desired page, if there is one. |
-| `MaxResults` | integer | no | range ..100; default `0` | Maximum number of results to return per page. |
+| `MaxResults` | integer | no | range ..100; model default `0` | Maximum number of results to return per page. |
 
 Response (`ListContributorInsightsOutput`):
 
@@ -1281,7 +1281,7 @@ Errors: [`InternalServerError`](shapes-1.md#internalservererror), [`InvalidEndpo
 - HTTP: `POST /` with `X-Amz-Target: DynamoDB_20120810.PutItem`
 - CLI: `aws dynamodb put-item`
 - boto3: `put_item` (client `dynamodb`)
-- IAM actions: `dynamodb:PutItem`, `dynamodb:WriteDataForReplication`, `dax:PutItem`
+- IAM actions: `dynamodb:PutItem`, `dynamodb:WriteDataForReplication`
 
 Request (`PutItemInput`):
 
@@ -1354,7 +1354,7 @@ Request (`PutResourcePolicyInput`):
 | `ResourceArn` | string | yes | length 1..1283 | The Amazon Resource Name (ARN) of the DynamoDB resource to which the policy will be attached. The resources you can specify include tables and streams.<br>You can control index permissions using the base table's policy. To specify the same permission level for your table and its indexes, you can provide both the table and index Amazon Resource Name (ARN)s in the `Resource` field of a given `Statement` in your policy document. Alternatively, to specify different permissions for your table, indexes, or both, you can define multiple `Statement` fields in your policy document. |
 | `Policy` | string | yes |  | An Amazon Web Services resource-based policy document in JSON format.<br>- The maximum size supported for a resource-based policy document is 20 KB. DynamoDB counts whitespaces when calculating the size of a policy against this limit.<br>- Within a resource-based policy, if the action for a DynamoDB service-linked role (SLR) to replicate data for a global table is denied, adding or deleting a replica will fail with an error.<br>For a full list of all considerations that apply while attaching a resource-based policy, see [Resource-based policy considerations](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/rbac-considerations.html). |
 | `ExpectedRevisionId` | string | no | length 1..255 | A string value that you can use to conditionally update your policy. You can provide the revision ID of your existing policy to make mutating requests against that policy.<br>Note:<br>When you provide an expected revision ID, if the revision ID of the existing policy on the resource doesn't match or if there's no policy attached to the resource, your request will be rejected with a `PolicyNotFoundException`.<br>To conditionally attach a policy when no policy exists for the resource, specify `NO_POLICY` for the revision ID. |
-| `ConfirmRemoveSelfResourceAccess` | boolean | no | default `false` | Set this parameter to `true` to confirm that you want to remove your permissions to change the policy of this resource in the future. |
+| `ConfirmRemoveSelfResourceAccess` | boolean | no | model default `false` | Set this parameter to `true` to confirm that you want to remove your permissions to change the policy of this resource in the future. |
 
 Response (`PutResourcePolicyOutput`):
 
@@ -1370,7 +1370,7 @@ Errors: [`InternalServerError`](shapes-1.md#internalservererror), [`InvalidEndpo
 - HTTP: `POST /` with `X-Amz-Target: DynamoDB_20120810.Query`
 - CLI: `aws dynamodb query`
 - boto3: `query` (client `dynamodb`)
-- IAM actions: `dynamodb:Query`, `dax:Query`
+- IAM actions: `dynamodb:Query`
 - Paginated: inputToken `ExclusiveStartKey`, outputToken `LastEvaluatedKey`, items `Items`, pageSize `Limit`
 
 Request (`QueryInput`):
@@ -1400,8 +1400,8 @@ Response (`QueryOutput`):
 | Name | Type | Constraints | Description |
 |---|---|---|---|
 | `Items` | list<map<string, [AttributeValue](shapes-1.md#attributevalue)>> |  | An array of item attributes that match the query criteria. Each element in this array consists of an attribute name and the value for that attribute. |
-| `Count` | integer | default `0` | The number of items in the response.<br>If you used a `QueryFilter` in the request, then `Count` is the number of items returned after the filter was applied, and `ScannedCount` is the number of matching items before the filter was applied.<br>If you did not use a filter in the request, then `Count` and `ScannedCount` are the same. |
-| `ScannedCount` | integer | default `0` | The number of items evaluated, before any `QueryFilter` is applied. A high `ScannedCount` value with few, or no, `Count` results indicates an inefficient `Query` operation. For more information, see [Count and ScannedCount](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html#Scan.Count) in the Amazon DynamoDB Developer Guide.<br>If you did not use a filter in the request, then `ScannedCount` is the same as `Count`. |
+| `Count` | integer | model default `0` | The number of items in the response.<br>If you used a `QueryFilter` in the request, then `Count` is the number of items returned after the filter was applied, and `ScannedCount` is the number of matching items before the filter was applied.<br>If you did not use a filter in the request, then `Count` and `ScannedCount` are the same. |
+| `ScannedCount` | integer | model default `0` | The number of items evaluated, before any `QueryFilter` is applied. A high `ScannedCount` value with few, or no, `Count` results indicates an inefficient `Query` operation. For more information, see [Count and ScannedCount](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html#Scan.Count) in the Amazon DynamoDB Developer Guide.<br>If you did not use a filter in the request, then `ScannedCount` is the same as `Count`. |
 | `LastEvaluatedKey` | map<string, [AttributeValue](shapes-1.md#attributevalue)> |  | The primary key of the item where the operation stopped, inclusive of the previous result set. Use this value to start a new operation, excluding this value in the new request.<br>If `LastEvaluatedKey` is empty, then the "last page" of results has been processed and there is no more data to be retrieved.<br>If `LastEvaluatedKey` is not empty, it does not necessarily mean that there is more data in the result set. The only way to know when you have reached the end of the result set is when `LastEvaluatedKey` is empty. |
 | `ConsumedCapacity` | [ConsumedCapacity](shapes-1.md#consumedcapacity) |  | The capacity units consumed by the `Query` operation. The data returned includes the total provisioned throughput consumed, along with statistics for the table and any indexes involved in the operation. `ConsumedCapacity` is only returned if the `ReturnConsumedCapacity` parameter was specified. For more information, see [Capacity unit consumption for read operations](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html#read-operation-consumption) in the Amazon DynamoDB Developer Guide. |
 
@@ -1471,8 +1471,8 @@ Errors: [`BackupInUseException`](shapes-1.md#backupinuseexception), [`BackupNotF
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/dynamodb/service/2012-08-10/dynamodb-2012-08-10.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_dax.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_dynamodb.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Added from the actions table of the Service Authorization Reference: the "API operations defined by" entry does not list these actions, but their own entries in the actions table link to the operation's API Reference page. `BatchGetItem`: `dax:BatchGetItem` (linked to https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html) | `BatchWriteItem`: `dax:BatchWriteItem` (linked to https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchWriteItem.html) | `DeleteItem`: `dax:DeleteItem` (linked to https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_DeleteItem.html) | `GetItem`: `dax:GetItem` (linked to https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_GetItem.html) | `PutItem`: `dax:PutItem` (linked to https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html) | `Query`: `dax:Query` (linked to https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Query.html).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_dynamodb.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Not added from the actions table of the Service Authorization Reference: the actions table links these actions to the operation's API Reference page, but they are not permissions for this API. `BatchGetItem`: `dax:BatchGetItem` (linked to https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html) | `BatchWriteItem`: `dax:BatchWriteItem` (linked to https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchWriteItem.html) | `DeleteItem`: `dax:DeleteItem` (linked to https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_DeleteItem.html) | `GetItem`: `dax:GetItem` (linked to https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_GetItem.html) | `PutItem`: `dax:PutItem` (linked to https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html) | `Query`: `dax:Query` (linked to https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Query.html). The Amazon DynamoDB Developer Guide (DAX access control) (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.access-control.html, retrieved 2026-12-17) states "However, DAX and DynamoDB have separate access control mechanisms."; the `dax:` actions authorize requests to a DAX cluster made through the DAX client, not calls to the DynamoDB endpoint, and are listed with the DAX operations (`references/api/dax/` and `references/iam-actions/dax.md`).
 - Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/dynamodb/2012-08-10/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - Source inconsistency: the model documentation of `ImportTableInput.InputFormat` says "Valid values for ImportFormat are"; the Amazon DynamoDB API Reference (ImportTable, `InputFormat`) (https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_ImportTable.html, retrieved 2026-12-02) states "Valid Values: `DYNAMODB_JSON | ION | CSV`"; the member and its enum are `InputFormat`; the model has no `ImportFormat`. The table keeps the model text.

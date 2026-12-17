@@ -8,7 +8,9 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `rds-data:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `rds-data` from the Service Authorization Reference.
 
-Snippet taken from https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/data-api.access.html (lines 19-43 of its Markdown twin https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/data-api.access.md, retrieved 2026-12-14, verbatim: a policy example from the service's own documentation):
+Snippet taken from https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/data-api.access.html (lines 19-43 of its Markdown twin https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/data-api.access.md, retrieved 2026-12-14, verbatim except for the placeholder braces removed as noted below: a policy example from the service's own documentation):
+
+Adapted (not in the official docs): the Markdown twin wraps 2 placeholder values in this policy in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
 
 ```json
 {
@@ -20,7 +22,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/
             "Action": [
                 "secretsmanager:GetSecretValue"
             ],
-            "Resource": "{{arn:aws:secretsmanager:*:*:secret:rds-db-credentials/*}}"
+            "Resource": "arn:aws:secretsmanager:*:*:secret:rds-db-credentials/*"
         },
         {
             "Sid": "RDSDataServiceAccess",
@@ -32,7 +34,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/
                 "rds-data:ExecuteStatement",
                 "rds-data:RollbackTransaction"
             ],
-            "Resource": "{{arn:aws:rds:us-east-2:111122223333:cluster:prod}}"
+            "Resource": "arn:aws:rds:us-east-2:111122223333:cluster:prod"
         }
     ]
 }
@@ -78,7 +80,8 @@ Snippet taken from https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/
 ## Notes
 
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_rds-data.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- Source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/data-api.access.html (retrieved 2026-12-14 as the Markdown twin https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/data-api.access.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
+- Source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/data-api.access.html (retrieved 2026-12-14 as the Markdown twin https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/data-api.access.md). The policy example in Signature / Usage is copied from this page of the service's own documentation with the change described in the next line (code in the AWS documentation: MIT-0).
+- Adapted from the official docs: in lines 19-43 the Markdown twin wraps 2 placeholder values of the policy example in double curly braces (for example `{{arn:aws:secretsmanager:*:*:secret:rds-db-credentials/*}}`); only the braces were removed, leaving the values unchanged.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related

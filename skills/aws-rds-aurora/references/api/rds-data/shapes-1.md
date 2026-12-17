@@ -63,19 +63,19 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `name` | string | no |  | The name of the column. |
-| `type` | integer | no | default `0` | The type of the column. |
+| `type` | integer | no | model default `0` | The type of the column. |
 | `typeName` | string | no |  | The database-specific data type of the column. |
 | `label` | string | no |  | The label for the column. |
 | `schemaName` | string | no |  | The name of the schema that owns the table that includes the column. |
 | `tableName` | string | no |  | The name of the table that includes the column. |
-| `isAutoIncrement` | boolean | no | default `false` | A value that indicates whether the column increments automatically. |
-| `isSigned` | boolean | no | default `false` | A value that indicates whether an integer column is signed. |
-| `isCurrency` | boolean | no | default `false` | A value that indicates whether the column contains currency values. |
-| `isCaseSensitive` | boolean | no | default `false` | A value that indicates whether the column is case-sensitive. |
-| `nullable` | integer | no | default `0` | A value that indicates whether the column is nullable. |
-| `precision` | integer | no | default `0` | The precision value of a decimal number column. |
-| `scale` | integer | no | default `0` | The scale value of a decimal number column. |
-| `arrayBaseColumnType` | integer | no | default `0` | The type of the column. |
+| `isAutoIncrement` | boolean | no | model default `false` | A value that indicates whether the column increments automatically. |
+| `isSigned` | boolean | no | model default `false` | A value that indicates whether an integer column is signed. |
+| `isCurrency` | boolean | no | model default `false` | A value that indicates whether the column contains currency values. |
+| `isCaseSensitive` | boolean | no | model default `false` | A value that indicates whether the column is case-sensitive. |
+| `nullable` | integer | no | model default `0` | A value that indicates whether the column is nullable. |
+| `precision` | integer | no | model default `0` | The precision value of a decimal number column. |
+| `scale` | integer | no | model default `0` | The scale value of a decimal number column. |
+| `arrayBaseColumnType` | integer | no | model default `0` | The type of the column. |
 
 ### DatabaseErrorException
 
@@ -231,7 +231,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `columnCount` | long | no | default `0` | The number of columns in the result set. |
+| `columnCount` | long | no | model default `0` | The number of columns in the result set. |
 | `columnMetadata` | list<[ColumnMetadata](shapes-1.md#columnmetadata)> | no |  | The metadata of the columns in the result set. |
 
 ### ResultSetOptions
@@ -279,7 +279,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `resultFrame` | [ResultFrame](shapes-1.md#resultframe) | no |  | The result set of the SQL statement. |
-| `numberOfRecordsUpdated` | long | no | default `0` | The number of records updated by a SQL statement. |
+| `numberOfRecordsUpdated` | long | no | model default `0` | The number of records updated by a SQL statement. |
 
 ### StatementTimeoutException
 
@@ -289,7 +289,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `message` | string | no |  | The error message returned by this `StatementTimeoutException` error. |
-| `dbConnectionId` | long | no | default `0` | The database connection ID that executed the SQL statement. |
+| `dbConnectionId` | long | no | model default `0` | The database connection ID that executed the SQL statement. |
 
 ### StructValue
 

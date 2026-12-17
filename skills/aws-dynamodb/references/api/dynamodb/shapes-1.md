@@ -353,11 +353,11 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `OutputS3Configuration` | [OutputS3Configuration](shapes-2.md#outputs3configuration) | no |  | The Amazon S3 output configuration associated with the bulk operation. |
 | `StartTime` | timestamp | no |  | The time when DynamoDB accepted the start request. |
 | `EndTime` | timestamp | no |  | The time when the operation reached a terminal status. DynamoDB omits this value while the operation remains in progress. |
-| `ProcessedItemCount` | long | no | range 0..; default `0` | The number of input items that DynamoDB has processed. This count includes successful writes, parsing or validation failures, and condition-check failures. |
+| `ProcessedItemCount` | long | no | range 0..; model default `0` | The number of input items that DynamoDB has processed. This count includes successful writes, parsing or validation failures, and condition-check failures. |
 | `ProcessedInputBytes` | long | no | range 0.. | The number of bytes that DynamoDB has read from the Amazon S3 input objects. |
 | `TotalInputBytes` | long | no | range 0.. | The total size, in bytes, of the Amazon S3 input objects. DynamoDB omits this value until the initial input-size calculation completes. |
 | `BulkOperationUsage` | list<[BulkOperationUsage](shapes-1.md#bulkoperationusage)> | no |  | Usage information for the table and its indexes. |
-| `FailedItemCount` | long | no | range 0..; default `0` | The number of processed input items that failed because of parsing or validation errors. This count is included in `ProcessedItemCount`. Condition-check failures do not increase this count. |
+| `FailedItemCount` | long | no | range 0..; model default `0` | The number of processed input items that failed because of parsing or validation errors. This count is included in `ProcessedItemCount`. Condition-check failures do not increase this count. |
 | `FailureCode` | string | no |  | A code that identifies why the bulk operation failed or was cancelled. DynamoDB returns this value only when `BulkOperationStatus` is `FAILED` or `CANCELLED`. |
 | `FailureMessage` | string | no |  | A message that describes why the bulk operation failed or was cancelled. DynamoDB returns this value only when `BulkOperationStatus` is `FAILED` or `CANCELLED`. |
 | `MaxWriteRequestUnits` | long | no | range 1024.. | The maximum write request unit rate configured for the bulk operation. |
@@ -806,7 +806,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `Address` | string | yes |  | IP address of the endpoint. |
-| `CachePeriodInMinutes` | long | yes | default `0` | Endpoint cache time to live (TTL) value. |
+| `CachePeriodInMinutes` | long | yes | model default `0` | Endpoint cache time to live (TTL) value. |
 
 ### ExpectedAttributeValue
 
@@ -1190,7 +1190,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `TableId` | string | no | pattern `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$` | The table id corresponding to the table created by import table process. |
 | `ClientToken` | string | no | pattern `^[^\$]+$` | The client token that was provided for the import task. Reusing the client token on retry makes a call to `ImportTable` idempotent. |
 | `S3BucketSource` | [S3BucketSource](shapes-2.md#s3bucketsource) | no |  | Values for the S3 bucket the source file is imported from. Includes bucket name (required), key prefix (optional) and bucket account owner ID (optional). |
-| `ErrorCount` | long | no | range 0..; default `0` | The number of errors occurred on importing the source file into the target table. |
+| `ErrorCount` | long | no | range 0..; model default `0` | The number of errors occurred on importing the source file into the target table. |
 | `CloudWatchLogGroupArn` | string | no | length 1..1024 | The Amazon Resource Number (ARN) of the Cloudwatch Log Group associated with the target table. |
 | `InputFormat` | [InputFormat](shapes-1.md#inputformat) | no |  | The format of the source data going into the target table. |
 | `InputFormatOptions` | [InputFormatOptions](shapes-1.md#inputformatoptions) | no |  | The format options for the data that was imported into the target table. There is one value, CsvOption. |
@@ -1199,8 +1199,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `StartTime` | timestamp | no |  | The time when this import task started. |
 | `EndTime` | timestamp | no |  | The time at which the creation of the table associated with this import task completed. |
 | `ProcessedSizeBytes` | long | no |  | The total size of data processed from the source file, in Bytes. |
-| `ProcessedItemCount` | long | no | range 0..; default `0` | The total number of items processed from the source file. |
-| `ImportedItemCount` | long | no | range 0..; default `0` | The number of items successfully imported into the new table. |
+| `ProcessedItemCount` | long | no | range 0..; model default `0` | The total number of items processed from the source file. |
+| `ImportedItemCount` | long | no | range 0..; model default `0` | The number of items successfully imported into the new table. |
 | `FailureCode` | string | no |  | The error code corresponding to the failure that the import job ran into during execution. |
 | `FailureMessage` | string | no |  | The error message corresponding to the failure that the import job ran into during execution. |
 

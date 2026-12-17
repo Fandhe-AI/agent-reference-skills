@@ -107,7 +107,7 @@ Request (`CreateDataAutomationLibraryRequest`):
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
 | `libraryName` | string | body | yes | length 1..128; pattern `^[a-zA-Z0-9-_]+$`; sensitive |  |
-| `libraryDescription` | string | body | no | length 0..300; pattern `^[a-zA-Z0-9\s!"\#\$%'&\(\)\*\+\,\-\./:;=\?@\[\\\]\^_`\{\\|\}~><À-ÖØ-Üßà-öø-üẞ¿¡Œ-œ°£¥₹€§©ª®™¹±-µ✓⑆-⑉฿₽₱₦₣₩₫₺]\*$`; sensitive |  |
+| `libraryDescription` | string | body | no | length 0..300; pattern `` ^[a-zA-Z0-9\s!"\#\$%'&\(\)\*\+\,\-\./:;=\?@\[\\\]\^_`\{\\|\}~><À-ÖØ-Üßà-öø-üẞ¿¡Œ-œ°£¥₹€§©ª®™¹±-µ✓⑆-⑉฿₽₱₦₣₩₫₺]*$ ``; sensitive |  |
 | `clientToken` | string | body | no | length 33..256; pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$` |  |
 | `encryptionConfiguration` | [EncryptionConfiguration](shapes-1.md#encryptionconfiguration) | body | no |  |  |
 | `tags` | list<[Tag](shapes-1.md#tag)> | body | no | length 0..200 |  |
@@ -677,7 +677,7 @@ Request (`UpdateDataAutomationLibraryRequest`):
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
 | `libraryArn` | string | uri | yes | length ..128; pattern `^arn:aws(\|-cn\|-iso\|-iso-[a-z]\|-us-gov):bedrock:[a-zA-Z0-9-]*:[0-9]{12}:data-automation-library/[a-zA-Z0-9-]{12,36}$` | ARN generated at the server side when a DataAutomationLibrary is created |
-| `libraryDescription` | string | body | no | length 0..300; pattern `^[a-zA-Z0-9\s!"\#\$%'&\(\)\*\+\,\-\./:;=\?@\[\\\]\^_`\{\\|\}~><À-ÖØ-Üßà-öø-üẞ¿¡Œ-œ°£¥₹€§©ª®™¹±-µ✓⑆-⑉฿₽₱₦₣₩₫₺]\*$`; sensitive |  |
+| `libraryDescription` | string | body | no | length 0..300; pattern `` ^[a-zA-Z0-9\s!"\#\$%'&\(\)\*\+\,\-\./:;=\?@\[\\\]\^_`\{\\|\}~><À-ÖØ-Üßà-öø-üẞ¿¡Œ-œ°£¥₹€§©ª®™¹±-µ✓⑆-⑉฿₽₱₦₣₩₫₺]*$ ``; sensitive |  |
 | `clientToken` | string | body | no | length 33..256; pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$` |  |
 
 Response (`UpdateDataAutomationLibraryResponse`):

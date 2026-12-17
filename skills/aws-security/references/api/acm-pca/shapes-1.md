@@ -440,15 +440,15 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `DigitalSignature` | boolean | no | default `false` | Key can be used for digital signing. |
-| `NonRepudiation` | boolean | no | default `false` | Key can be used for non-repudiation. |
-| `KeyEncipherment` | boolean | no | default `false` | Key can be used to encipher data. |
-| `DataEncipherment` | boolean | no | default `false` | Key can be used to encipher data. |
-| `KeyAgreement` | boolean | no | default `false` | Key can be used in a key-agreement protocol. |
-| `KeyCertSign` | boolean | no | default `false` | Key can be used to sign certificates. |
-| `CRLSign` | boolean | no | default `false` | Key can be used to sign CRLs. |
-| `EncipherOnly` | boolean | no | default `false` | Key can be used only to encipher data. |
-| `DecipherOnly` | boolean | no | default `false` | Key can be used only to decipher data. |
+| `DigitalSignature` | boolean | no | model default `false` | Key can be used for digital signing. |
+| `NonRepudiation` | boolean | no | model default `false` | Key can be used for non-repudiation. |
+| `KeyEncipherment` | boolean | no | model default `false` | Key can be used to encipher data. |
+| `DataEncipherment` | boolean | no | model default `false` | Key can be used to encipher data. |
+| `KeyAgreement` | boolean | no | model default `false` | Key can be used in a key-agreement protocol. |
+| `KeyCertSign` | boolean | no | model default `false` | Key can be used to sign certificates. |
+| `CRLSign` | boolean | no | model default `false` | Key can be used to sign CRLs. |
+| `EncipherOnly` | boolean | no | model default `false` | Key can be used only to encipher data. |
+| `DecipherOnly` | boolean | no | model default `false` | Key can be used only to decipher data. |
 
 ### LimitExceededException
 

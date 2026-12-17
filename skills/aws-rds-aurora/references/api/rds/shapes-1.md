@@ -214,6 +214,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### BackupPolicyNotFoundFault
 
 - Kind: structure (error, client, HTTP 404)
+- Deprecated: Please avoid using this fault
 - 
 
 | Name | Type | Required | Constraints | Description |
@@ -1458,6 +1459,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Deprecated: the data type `BackupPolicyNotFoundFault` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Please avoid using this fault").
 
 ## Related
 

@@ -22,14 +22,14 @@ Request (`CreateClusterInput`):
 
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
-| `deletionProtectionEnabled` | boolean | body | no | default `true` | If enabled, you can't delete your cluster. You must first disable this property before you can delete your cluster. |
+| `deletionProtectionEnabled` | boolean | body | no | model default `true` | If enabled, you can't delete your cluster. You must first disable this property before you can delete your cluster. |
 | `kmsEncryptionKey` | string | body | no | length 1..2048; pattern `^[a-zA-Z0-9:/_-]+$` | The KMS key that encrypts and protects the data on your cluster. You can specify the ARN, ID, or alias of an existing key or have Amazon Web Services create a default key for you. |
 | `tags` | map<string, string> | body | no | length 0..200 | A map of key and value pairs to use to tag your cluster. |
 | `clientToken` | string | body | no | length 1..128; pattern `^[!-~]+$` | A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect.<br>If you don't specify a client token, the Amazon Web Services SDK automatically generates one. |
 | `multiRegionProperties` | [MultiRegionProperties](shapes-1.md#multiregionproperties) | body | no |  | The configuration settings when creating a multi-Region cluster, including the witness region and linked cluster properties. |
 | `policy` | string | body | no | length 1..20480 | An optional resource-based policy document in JSON format that defines access permissions for the cluster. |
 | `metricGroups` | list<[MetricGroupRequest](shapes-1.md#metricgrouprequest)> | body | no | length ..20 | The metric groups to enable for advanced monitoring on the cluster. Advanced monitoring collects detailed, query-level database metrics to help you analyze and resolve performance issues. If you omit this parameter, no metric groups are enabled. |
-| `bypassPolicyLockoutSafetyCheck` | boolean | body | no | default `false` | An optional field that controls whether to bypass the lockout prevention check. When set to true, this parameter allows you to apply a policy that might lock you out of the cluster. Use with caution. |
+| `bypassPolicyLockoutSafetyCheck` | boolean | body | no | model default `false` | An optional field that controls whether to bypass the lockout prevention check. When set to true, this parameter allows you to apply a policy that might lock you out of the cluster. Use with caution. |
 
 Response (`CreateClusterOutput`):
 
@@ -336,7 +336,7 @@ Request (`ListClustersInput`):
 
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
-| `maxResults` | integer | query `max-results` | no | range 1..100; default `20` | An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results. |
+| `maxResults` | integer | query `max-results` | no | range 1..100; model default `20` | An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results. |
 | `nextToken` | string | query `next-token` | no |  | If your initial ListClusters operation returns a nextToken, you can include the returned nextToken in following ListClusters operations, which returns results in the next page. |
 
 Response (`ListClustersOutput`):
@@ -374,7 +374,7 @@ Request (`ListStreamsInput`):
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
 | `clusterIdentifier` | string | uri | yes | pattern `^[a-z0-9]{26}$` | The ID of the cluster for which to list streams. |
-| `maxResults` | integer | query `max-results` | no | range 1..100; default `10` | An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results. Default: 10. |
+| `maxResults` | integer | query `max-results` | no | range 1..100; model default `10` | An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results. Default: 10. |
 | `nextToken` | string | query `next-token` | no |  | If your initial ListStreams operation returns a nextToken, you can include the returned nextToken in following ListStreams operations, which returns results in the next page. |
 
 Response (`ListStreamsOutput`):
@@ -435,7 +435,7 @@ Request (`PutClusterPolicyInput`):
 |---|---|---|---|---|---|
 | `identifier` | string | uri | yes | pattern `^[a-z0-9]{26}$` |  |
 | `policy` | string | body | yes | length 1..20480 | The resource-based policy document to attach to the cluster. This should be a valid JSON policy document that defines permissions and conditions. |
-| `bypassPolicyLockoutSafetyCheck` | boolean | body | no | default `false` | A flag that allows you to bypass the policy lockout safety check. When set to true, this parameter allows you to apply a policy that might lock you out of the cluster. Use with caution. |
+| `bypassPolicyLockoutSafetyCheck` | boolean | body | no | model default `false` | A flag that allows you to bypass the policy lockout safety check. When set to true, this parameter allows you to apply a policy that might lock you out of the cluster. Use with caution. |
 | `expectedPolicyVersion` | string | body | no |  | The expected version of the current policy. This parameter ensures that you're updating the correct version of the policy and helps prevent concurrent modification conflicts. |
 | `clientToken` | string | body | no | length 1..128; pattern `^[!-~]+$` |  |
 
