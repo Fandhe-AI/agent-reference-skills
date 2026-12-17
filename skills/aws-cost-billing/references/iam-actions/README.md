@@ -12,6 +12,3 @@
 | `billingconductor` | IAM actions of AWS Billing Conductor (34 actions, 4 resource types, 4 condition keys) | [billingconductor.md](billingconductor.md) |
 | `budgets` | IAM actions of AWS Budget Service (13 actions, 2 resource types, 3 condition keys) | [budgets.md](budgets.md) |
 | `ce` | IAM actions of AWS Cost Explorer Service (59 actions, 4 resource types, 3 condition keys) | [ce.md](ce.md) |
-| `compute-optimizer` | IAM actions of AWS Compute Optimizer (28 actions, 0 resource types, 1 condition keys) | [compute-optimizer.md](compute-optimizer.md) |
-| `consolidatedbilling` | IAM actions of AWS Consolidated Billing (2 actions, 0 resource types, 0 condition keys) | [consolidatedbilling.md](consolidatedbilling.md) |
-| `cost-optimization-hub` | IAM actions of AWS Cost Optimization Hub (8 actions, 0 resource types, 0 condition keys) | [cost-optimization-hub.md](cost-optimization-hub.md) |

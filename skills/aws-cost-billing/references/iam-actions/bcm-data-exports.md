@@ -72,7 +72,7 @@ Snippet taken from https://docs.aws.amazon.com/cur/latest/userguide/bcm-data-exp
 
 | Operation | SDK client | IAM actions |
 |---|---|---|
-| `CreateExport` | not listed | `bcm-data-exports:CreateExport`, `bcm-data-exports:TagResource`, `cost-optimization-hub:GetRecommendation`, `cost-optimization-hub:ListRecommendations`, `cur:PutReportDefinition`, `cur:PutReportDefinition`, `sustainability:GetCarbonFootprintSummary` |
+| `CreateExport` | not listed | `bcm-data-exports:CreateExport`, `bcm-data-exports:TagResource`, `cost-optimization-hub:GetRecommendation`, `cost-optimization-hub:ListRecommendations`, `cur:PutReportDefinition`, `sustainability:GetCarbonFootprintSummary` |
 | `DeleteExport` | not listed | `bcm-data-exports:DeleteExport` |
 | `GetExecution` | not listed | `bcm-data-exports:GetExecution` |
 | `GetExport` | not listed | `bcm-data-exports:GetExport` |
