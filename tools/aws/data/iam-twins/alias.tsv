@@ -67,3 +67,4 @@ https://docs.aws.amazon.com/transcribe/latest/dg/auth-and-access-control.md	http
 https://docs.aws.amazon.com/console/connect/security/access-control/index.md	https://docs.aws.amazon.com/connect/latest/adminguide/security-iam.md
 https://docs.aws.amazon.com/waf/latest/developerguide/classic-waf-auth-and-access-control.md	https://docs.aws.amazon.com/waf/latest/developerguide/classic-security-iam.md
 https://docs.aws.amazon.com/workmail/latest/adminguide/iam_users_groups.md	https://docs.aws.amazon.com/workmail/latest/adminguide/prereqs.md
+https://docs.aws.amazon.com/detective/latest/adminguide/security_iam_service-with-iam.md	https://docs.aws.amazon.com/detective/latest/userguide/security_iam_service-with-iam.md

@@ -11,5 +11,8 @@ https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_s3_
 https://docs.aws.amazon.com/IAM/latest/UserGuide/security-iam-awsmanpol.md	58
 https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_policies.md	231,309
 https://docs.aws.amazon.com/eks/latest/userguide/security-iam-id-based-policy-examples.md	122,155
+https://docs.aws.amazon.com/guardduty/latest/ug/security_iam_id-based-policy-examples.md	142,342
 https://docs.aws.amazon.com/organizations/latest/userguide/security_iam_resource-based-policy-examples.md	86
 https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_id-based-policy-examples.md	92,156
+https://docs.aws.amazon.com/securityhub/latest/userguide/security_iam_id-based-policy-examples.md	184
+https://docs.aws.amazon.com/securityhub/latest/userguide/sh_security_iam_id-based-policy-examples.md	113
