@@ -1,21 +1,22 @@
 ---
 name: aws-databases-other
 description: >
-  AWS (Amazon Web Services) の CloudDirectory (clouddirectory)・Database Migration Service (DMS)・DocumentDB (docdb)・DocumentDB Elastic Clusters (docdb-elastic)・ElastiCache (elasticache 一部) の operation・型。CreateDirectory・ApplySchema・BatchWrite、CreateReplicationTask、CreateDBCluster、CreateCluster、CreateReplicationGroup・CreateServerlessCache、IAM・boto3・CLI。neptune・keyspaces・memorydb・odb・timestream-* は未収録。
+  AWS (Amazon Web Services) の CloudDirectory (clouddirectory)・Database Migration Service (DMS)・DocumentDB (docdb)・DocumentDB Elastic Clusters (docdb-elastic)・ElastiCache (elasticache) の operation・型、keyspaces の型。CreateDirectory・ApplySchema・BatchWrite・CreateReplicationTask・CreateDBCluster・CreateCluster・CreateReplicationGroup・TestFailover・ModifyUser、IAM・boto3・CLI。neptune・memorydb・odb・timestream-* は未収録。
 user-invocable: false
 ---
 
 # aws-databases-other
 
-AWS (Amazon Web Services) のその他のデータベース系スキル。現在は API モデル `clouddirectory`・`database-migration-service`・`docdb`・`docdb-elastic` と、`elasticache` のデータ型（全 2 分割）と operation の一部を収録する。
+AWS (Amazon Web Services) のその他のデータベース系スキル。現在は API モデル `clouddirectory`・`database-migration-service`・`docdb`・`docdb-elastic` と、`elasticache`（全 operation とデータ型）と、`keyspaces` のデータ型を収録する。
 
 - 収録済み: `clouddirectory` の 66 operation（README の `AddFacetToObject` から `UpgradePublishedSchema` まで）と、データ型・エラー型
 - 各 operation（`clouddirectory`・`database-migration-service`・`docdb`・`docdb-elastic`・`elasticache`）に HTTP 要求行・CLI 名・boto3 メソッド名・`IAM actions` 行がある
 - 収録済み: `database-migration-service` の 119 operation（README の `AddTagsToResource` から `UpdateSubscriptionsToEventBridge` まで、`operations-1.md`〜`operations-4.md`）と、データ型・エラー型（`shapes-1.md`・`shapes-2.md`）
 - 収録済み: `docdb-elastic` の 19 operation（README の `ApplyPendingMaintenanceAction` から `UpdateCluster` まで、`operations-1.md`）と、データ型・エラー型（`shapes-1.md`）
 - 収録済み: `docdb` の 56 operation（README の `AddSourceIdentifierToSubscription` から `SwitchoverGlobalCluster` まで、`operations-1.md`）と、データ型・エラー型（`shapes-1.md`）。`IAM actions` は `rds:` 接頭辞で、`DescribeServerlessV2PlatformVersions` だけ Service Authorization Reference に無い（not listed）
-- 一部: `elasticache`（Amazon ElastiCache）はデータ型・エラー型が `shapes-1.md`・`shapes-2.md` で揃っている。operation は 4 分割のうち `operations-1.md`・`operations-2.md` の 37 件（README の `AddTagsToResource` から `DescribeCacheSubnetGroups` まで）。`operations-3.md`・`operations-4.md` は未収録
-- 未収録: 残り 11 モデル（`keyspaces`・`keyspacesstreams`・`memorydb`・`neptune`・`neptune-graph`・`neptunedata`・`odb`・`simpledbv2`・`timestream-influxdb`・`timestream-query`・`timestream-write`）
+- 収録済み: `elasticache` の 77 operation（README の `AddTagsToResource` から `TestMigration` まで、`operations-1.md`〜`operations-4.md`）と、データ型・エラー型（`shapes-1.md`・`shapes-2.md`）。`PrepareMigration`・`StopMigration` の `IAM actions` は not listed
+- 収録済み（データ型のみ。operation は未収録）: `keyspaces`（Amazon Keyspaces）の `shapes-1.md`
+- 未収録: 残り 10 モデル（`keyspacesstreams`・`memorydb`・`neptune`・`neptune-graph`・`neptunedata`・`odb`・`simpledbv2`・`timestream-influxdb`・`timestream-query`・`timestream-write`）
 - 未収録: IAM アクションのページ（`references/iam-actions/`）
 - 未収録: 手書きガイド（範囲は未定）
 
@@ -56,8 +57,13 @@ skills/aws-databases-other/
         README.md
         operations-1.md
         operations-2.md
+        operations-3.md
+        operations-4.md
         shapes-1.md
         shapes-2.md
+      keyspaces/
+        README.md
+        shapes-1.md
 ```
 
 `samples/` と `scripts/` は無い。
@@ -72,9 +78,9 @@ skills/aws-databases-other/
 - `clouddirectory` の operation は `operations-1.md`・`operations-2.md` の operation 名の見出しで引ける
 - 型は `shapes-1.md`・`shapes-2.md` の `### <型名>` 見出しで引ける
 - `database-migration-service` の operation は `operations-1.md`〜`operations-4.md` の operation 名の見出しで引ける。型は `shapes-1.md`・`shapes-2.md` の `### <型名>` で引ける
-- `docdb-elastic` の operation は `operations-1.md`、型は `shapes-1.md` の `### <型名>` で引ける
-- `docdb` の operation は `operations-1.md`、型は `shapes-1.md` の `### <型名>` で引ける
-- `elasticache` の operation は `operations-1.md`・`operations-2.md` の operation 名の見出しで引ける。型は `shapes-1.md`・`shapes-2.md` の `### <型名>` で引ける。`operations-3.md` 以降の operation はまだ引けない
+- `docdb-elastic`・`docdb` の operation は `operations-1.md`、型は `shapes-1.md` の `### <型名>` で引ける
+- `elasticache` の operation は `operations-1.md`〜`operations-4.md` の operation 名の見出しで引ける。型は `shapes-1.md`・`shapes-2.md` の `### <型名>` で引ける
+- `keyspaces` はデータ型のみ（`shapes-1.md`）。README に型名の表が無いため、`references/api/keyspaces/shapes-1.md` の `### <型名>` 見出しを grep で引く。operation はまだ引けない
 - `IAM actions` 行は Service Authorization Reference 由来
 - 範囲外のモデルはまだ引けない
 
@@ -87,7 +93,8 @@ skills/aws-databases-other/
 | DMS (Database Migration Service) の replication instance・replication task・endpoint・data provider・migration project・event subscription・Fleet Advisor collector・instance profile・replication config・subnet group・certificate の作成・削除、metadata model の変換、タグ付け（`CreateReplicationInstance`・`CreateReplicationTask`・`CreateEndpoint`・`CreateDataMigration`・`AddTagsToResource`・`BatchStartRecommendations` 等）、開始・停止・検査（`StartReplicationTask`・`StopReplicationTask`・`TestConnection`・`RefreshSchemas`・`ReloadTables`・`StartMetadataModelConversion`）、タグ削除（`RemoveTagsFromResource`）、一覧取得・詳細取得（`DescribeReplicationTasks`・`DescribeEndpoints`・`DescribeEvents`・`DescribeReplications`・`DescribeFleetAdvisorCollectors`・`DescribeMetadataModel`）、変更（`ModifyReplicationTask`・`ModifyEndpoint`）、証明書の import（`ImportCertificate`）、タグ一覧（`ListTagsForResource`）、replication task の移動（`MoveReplicationTask`）、metadata model assessment の export（`ExportMetadataModelAssessment`）、データ型・エラー型 | api (database-migration-service) | [database-migration-service](references/api/database-migration-service/README.md) |
 | DocumentDB elastic cluster と snapshot の作成・削除・取得・一覧・開始・停止・更新、pending maintenance action、タグ（`CreateCluster`・`GetCluster`・`ListClusters`・`UpdateCluster`・`CreateClusterSnapshot`・`RestoreClusterFromSnapshot`・`ApplyPendingMaintenanceAction`・`TagResource` 等）、データ型・エラー型 | api (docdb-elastic) | [docdb-elastic](references/api/docdb-elastic/README.md) |
 | DocumentDB (`docdb`) の cluster・instance・global cluster・parameter group・snapshot・subnet group・event subscription・pending maintenance・タグの操作（`CreateDBCluster`・`CreateDBInstance`・`ModifyDBCluster`・`RestoreDBClusterFromSnapshot`・`FailoverGlobalCluster`・`DescribeDBClusters` 等）、データ型・エラー型 | api (docdb) | [docdb](references/api/docdb/README.md) |
-| ElastiCache の cache cluster・replication group・serverless cache・snapshot・parameter group・security group・subnet group・user・user group の作成・削除・一覧取得、タグ付け（`CreateCacheCluster`・`CreateReplicationGroup`・`CreateServerlessCache`・`CreateSnapshot`・`DescribeCacheClusters`・`AddTagsToResource` 等。operation は前半のみ）、データ型・エラー型 | api (elasticache) | [elasticache](references/api/elasticache/README.md) |
+| ElastiCache の cache cluster・replication group・serverless cache・snapshot・parameter group・security group・subnet group・user・user group の作成・削除・一覧取得、タグ付け（`CreateCacheCluster`・`CreateReplicationGroup`・`CreateServerlessCache`・`CreateSnapshot`・`DescribeCacheClusters`・`AddTagsToResource` 等）、変更・フェイルオーバー・migration・reserved node・再起動（`ModifyReplicationGroup`・`DescribeReplicationGroups`・`FailoverGlobalReplicationGroup`・`TestFailover`・`StartMigration`・`PurchaseReservedCacheNodesOffering`・`RebootCacheCluster`）、データ型・エラー型 | api (elasticache) | [elasticache](references/api/elasticache/README.md) |
+| Amazon Keyspaces のデータ型（operation は未収録） | api (keyspaces) | [keyspaces](references/api/keyspaces/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -99,7 +106,7 @@ skills/aws-databases-other/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/clouddirectory/service/2017-01-11/clouddirectory-2017-01-11.json`、`models/database-migration-service/service/2016-01-01/database-migration-service-2016-01-01.json`、`models/docdb-elastic/service/2022-11-28/docdb-elastic-2022-11-28.json`、`models/docdb/service/2014-10-31/docdb-2014-10-31.json`、`models/elasticache/service/2015-02-02/elasticache-2015-02-02.json`
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/clouddirectory/service/2017-01-11/clouddirectory-2017-01-11.json`、`models/database-migration-service/service/2016-01-01/database-migration-service-2016-01-01.json`、`models/docdb-elastic/service/2022-11-28/docdb-elastic-2022-11-28.json`、`models/docdb/service/2014-10-31/docdb-2014-10-31.json`、`models/elasticache/service/2015-02-02/elasticache-2015-02-02.json`、`models/keyspaces/service/2022-02-10/keyspaces-2022-02-10.json`
 - `IAM actions` 行: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_clouddirectory.html`・`list_dms.html`・`list_rds.html`（docdb）・`list_docdb-elastic.html`・`list_elasticache.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - 手書きガイド: 未収録
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `clouddirectory/2017-01-11/service-2.json`・`dms/2016-01-01/service-2.json`・`docdb/2014-10-31/service-2.json`・`docdb-elastic/2022-11-28/service-2.json`・`elasticache/2015-02-02/service-2.json` から `xform_name` で導出
