@@ -9,8 +9,8 @@ user-invocable: false
 
 AWS (Amazon Web Services) のコスト管理・請求系スキル。現在は部分収録。
 
-- 収録済み（全 operation とデータ型）: `applicationcostprofiler`（AWS Application Cost Profiler）・`bcm-dashboards`（AWS Billing and Cost Management Dashboards）・`bcm-data-exports`（AWS Billing and Cost Management Data Exports）・`bcm-recommended-actions`（AWS Billing and Cost Management Recommended Actions）・`billing`（AWS Billing）・`billingconductor`（AWSBillingConductor）・`budgets`（AWS Budgets）・`compute-optimizer-automation`（Compute Optimizer Automation）・`compute-optimizer`（AWS Compute Optimizer）・`cost-and-usage-report-service`（AWS Cost and Usage Report Service）・`cost-explorer`（AWS Cost Explorer Service）・`cost-optimization-hub`（Cost Optimization Hub）・`freetier`（AWS Free Tier）。operation は各 `operations-1.md`、データ型は `shapes-1.md`（`compute-optimizer`・`cost-explorer` は `shapes-2.md` まで）
-- 未収録: `invoicing`・`payments`・`pricing`・`pricing-plan-manager`・`savingsplans`・`sustainability`・`taxsettings`
+- 収録済み（全 operation とデータ型）: `applicationcostprofiler`・`bcm-dashboards`・`bcm-data-exports`・`bcm-recommended-actions`・`billing`・`billingconductor`・`budgets`・`compute-optimizer-automation`・`compute-optimizer`・`cost-and-usage-report-service`・`cost-explorer`・`cost-optimization-hub`・`freetier`・`invoicing`・`payments`・`pricing-plan-manager`・`pricing`（製品名は `references/api/README.md`）。operation は各 `operations-1.md`、データ型は `shapes-1.md`（`compute-optimizer`・`cost-explorer` は `shapes-2.md` まで）
+- 未収録: `savingsplans`・`sustainability`・`taxsettings`
 - 未収録: IAM アクションのページ（`references/iam-actions/`）
 - 未収録: 手書きガイド
 
@@ -25,19 +25,24 @@ skills/aws-cost-billing/
   references/
     api/                     # 機械生成: Smithy モデル
       README.md
-      applicationcostprofiler/        # README.md / operations-1.md / shapes-1.md
-      bcm-dashboards/                 # README.md / operations-1.md / shapes-1.md
-      bcm-data-exports/               # README.md / operations-1.md / shapes-1.md
-      bcm-recommended-actions/        # README.md / operations-1.md / shapes-1.md
-      billing/                        # README.md / operations-1.md / shapes-1.md
-      billingconductor/               # README.md / operations-1.md / shapes-1.md
-      budgets/                        # README.md / operations-1.md / shapes-1.md
-      compute-optimizer/              # README.md / operations-1.md / shapes-1.md〜shapes-2.md
-      compute-optimizer-automation/   # README.md / operations-1.md / shapes-1.md
-      cost-and-usage-report-service/  # README.md / operations-1.md / shapes-1.md
-      cost-explorer/                  # README.md / operations-1.md / shapes-1.md〜shapes-2.md
-      cost-optimization-hub/          # README.md / operations-1.md / shapes-1.md
-      freetier/                       # README.md / operations-1.md / shapes-1.md
+      applicationcostprofiler/
+      bcm-dashboards/
+      bcm-data-exports/
+      bcm-recommended-actions/
+      billing/
+      billingconductor/
+      budgets/
+      compute-optimizer/
+      compute-optimizer-automation/
+      cost-and-usage-report-service/
+      cost-explorer/
+      cost-optimization-hub/
+      freetier/
+      invoicing/
+      payments/
+      pricing/
+      pricing-plan-manager/
+      # 各 <model>/: README.md・operations-1.md・shapes-1.md（compute-optimizer・cost-explorer は shapes-2.md まで）
 ```
 
 `samples/` と `scripts/` は無い。
@@ -57,26 +62,35 @@ skills/aws-cost-billing/
 - `ListRecommendedActions` は `bcm-recommended-actions` と `compute-optimizer-automation` の両方にある。各モデルの README で区別する
 - `UpdateEnrollmentStatus` は `compute-optimizer` と `cost-optimization-hub` の両方にある。各モデルの README で区別する
 - `cost-explorer` の boto3 client 名と CLI のサービス名は `ce`（IAM の prefix も `ce:`）
+- `pricing-plan-manager` の IAM prefix は `pricingplanmanager:`（boto3 client 名・CLI 名は `pricing-plan-manager`）
+- `payments` の `IAM actions` 行には `aws-portal:ViewBilling` も載る（`invoicing` の一部 operation も `aws-portal:`）
+- `pricing`（Price List の照会: `GetProducts`）と `pricing-plan-manager`（定額料金サブスクリプション: `CreateSubscription`）は別モデル
 - 範囲外の operation・モデルは未収録のため、このスキルでは引けない
 
 ## タスク → カテゴリ マッピング
 
+各行の README から operation の入出力・エラーとデータ型を引く。
+
 | タスク | カテゴリ | 参照 README |
 |---|---|---|
 | 収録モデルの索引 | api | [api](references/api/README.md) |
-| Data Exports の operation（CreateExport・GetExport・ListExports・GetExecution・ListTables 等）の入出力・エラー、データ型 | api (bcm-data-exports) | [bcm-data-exports](references/api/bcm-data-exports/README.md) |
-| Dashboards の operation（CreateDashboard・GetDashboard・ListDashboards・CreateScheduledReport・ExecuteScheduledReport 等）の入出力・エラー、データ型 | api (bcm-dashboards) | [bcm-dashboards](references/api/bcm-dashboards/README.md) |
-| Recommended Actions の operation（ListRecommendedActions）の入出力・エラー、データ型 | api (bcm-recommended-actions) | [bcm-recommended-actions](references/api/bcm-recommended-actions/README.md) |
-| Application Cost Profiler の operation（PutReportDefinition・GetReportDefinition・ListReportDefinitions・ImportApplicationUsage 等）の入出力・エラー、データ型 | api (applicationcostprofiler) | [applicationcostprofiler](references/api/applicationcostprofiler/README.md) |
-| Billing の operation（ListBillingViews・GetCredits・ListContracts 等）の入出力・エラー、データ型 | api (billing) | [billing](references/api/billing/README.md) |
-| Billing Conductor の operation（CreateBillingGroup・CreatePricingPlan・CreatePricingRule・CreateCustomLineItem・GetBillingGroupCostReport 等）の入出力・エラー、データ型 | api (billingconductor) | [billingconductor](references/api/billingconductor/README.md) |
-| Budgets の operation（CreateBudget・DescribeBudgets・UpdateBudget・CreateBudgetAction・ExecuteBudgetAction 等）の入出力・エラー、データ型 | api (budgets) | [budgets](references/api/budgets/README.md) |
-| Compute Optimizer Automation の operation（CreateAutomationRule・ListAutomationRules・StartAutomationEvent・RollbackAutomationEvent・ListRecommendedActions 等）の入出力・エラー、データ型 | api (compute-optimizer-automation) | [compute-optimizer-automation](references/api/compute-optimizer-automation/README.md) |
-| Compute Optimizer の operation（GetEC2InstanceRecommendations・GetAutoScalingGroupRecommendations・ExportEC2InstanceRecommendations・GetEnrollmentStatus・PutRecommendationPreferences 等）の入出力・エラー、データ型 | api (compute-optimizer) | [compute-optimizer](references/api/compute-optimizer/README.md) |
-| Cost and Usage Report の operation（PutReportDefinition・DescribeReportDefinitions・ModifyReportDefinition・DeleteReportDefinition 等）の入出力・エラー、データ型 | api (cost-and-usage-report-service) | [cost-and-usage-report-service](references/api/cost-and-usage-report-service/README.md) |
-| Cost Explorer の operation（GetCostAndUsage・GetCostForecast・GetDimensionValues・CreateAnomalyMonitor・GetSavingsPlansCoverage 等）の入出力・エラー、データ型 | api (cost-explorer) | [cost-explorer](references/api/cost-explorer/README.md) |
-| Cost Optimization Hub の operation（ListRecommendations・GetRecommendation・ListRecommendationSummaries・UpdateEnrollmentStatus 等）の入出力・エラー、データ型 | api (cost-optimization-hub) | [cost-optimization-hub](references/api/cost-optimization-hub/README.md) |
-| Free Tier の operation（GetFreeTierUsage・GetAccountPlanState・UpgradeAccountPlan・ListAccountActivities 等）の入出力・エラー、データ型 | api (freetier) | [freetier](references/api/freetier/README.md) |
+| Data Exports の operation（CreateExport・GetExport・ListExports 等） | api (bcm-data-exports) | [bcm-data-exports](references/api/bcm-data-exports/README.md) |
+| Dashboards の operation（CreateDashboard・GetDashboard・ListDashboards 等） | api (bcm-dashboards) | [bcm-dashboards](references/api/bcm-dashboards/README.md) |
+| Recommended Actions の operation（ListRecommendedActions 等） | api (bcm-recommended-actions) | [bcm-recommended-actions](references/api/bcm-recommended-actions/README.md) |
+| Application Cost Profiler の operation（PutReportDefinition・GetReportDefinition・ListReportDefinitions 等） | api (applicationcostprofiler) | [applicationcostprofiler](references/api/applicationcostprofiler/README.md) |
+| Billing の operation（ListBillingViews・GetCredits・ListContracts 等） | api (billing) | [billing](references/api/billing/README.md) |
+| Billing Conductor の operation（CreateBillingGroup・CreatePricingPlan・CreatePricingRule 等） | api (billingconductor) | [billingconductor](references/api/billingconductor/README.md) |
+| Budgets の operation（CreateBudget・DescribeBudgets・UpdateBudget 等） | api (budgets) | [budgets](references/api/budgets/README.md) |
+| Compute Optimizer Automation の operation（CreateAutomationRule・ListAutomationRules・StartAutomationEvent 等） | api (compute-optimizer-automation) | [compute-optimizer-automation](references/api/compute-optimizer-automation/README.md) |
+| Compute Optimizer の operation（GetEC2InstanceRecommendations・GetAutoScalingGroupRecommendations・ExportEC2InstanceRecommendations 等） | api (compute-optimizer) | [compute-optimizer](references/api/compute-optimizer/README.md) |
+| Cost and Usage Report の operation（PutReportDefinition・DescribeReportDefinitions・ModifyReportDefinition 等） | api (cost-and-usage-report-service) | [cost-and-usage-report-service](references/api/cost-and-usage-report-service/README.md) |
+| Cost Explorer の operation（GetCostAndUsage・GetCostForecast・GetDimensionValues 等） | api (cost-explorer) | [cost-explorer](references/api/cost-explorer/README.md) |
+| Cost Optimization Hub の operation（ListRecommendations・GetRecommendation・ListRecommendationSummaries 等） | api (cost-optimization-hub) | [cost-optimization-hub](references/api/cost-optimization-hub/README.md) |
+| Free Tier の operation（GetFreeTierUsage・GetAccountPlanState・UpgradeAccountPlan 等） | api (freetier) | [freetier](references/api/freetier/README.md) |
+| Invoicing の operation（CreateInvoiceUnit・ListInvoiceSummaries・GetInvoicePDF 等） | api (invoicing) | [invoicing](references/api/invoicing/README.md) |
+| Payments の operation（ListFinancialRecords・GetAccountBalance 等） | api (payments) | [payments](references/api/payments/README.md) |
+| Price List の operation（GetProducts・DescribeServices・GetAttributeValues 等） | api (pricing) | [pricing](references/api/pricing/README.md) |
+| Pricing Plan Manager の operation（CreateSubscription・ListSubscriptions・UpdateSubscription 等） | api (pricing-plan-manager) | [pricing-plan-manager](references/api/pricing-plan-manager/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -89,8 +103,8 @@ skills/aws-cost-billing/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`applicationcostprofiler` 2020-09-10、`bcm-dashboards` 2025-08-18、`bcm-data-exports` 2023-11-26、`bcm-recommended-actions` 2024-11-14、`billing` 2023-09-07、`billingconductor` 2021-07-30、`budgets` 2016-10-20、`compute-optimizer` 2019-11-01、`compute-optimizer-automation` 2025-09-22、`cost-and-usage-report-service` 2017-01-06、`cost-explorer` 2017-10-25、`cost-optimization-hub` 2022-07-26、`freetier` 2023-09-07）
-- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_billing.html`・`list_billingconductor.html`・`list_bcm-dashboards.html`・`list_bcm-data-exports.html`・`list_bcm-recommended-actions.html`・`list_budgets.html`・`list_compute-optimizer-automation.html`・`list_compute-optimizer.html`・`list_cur.html`・`list_ce.html`・`list_cost-optimization-hub.html`・`list_freetier.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（版は各ページの `source:` に記載）
+- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `service-2.json` から `xform_name` で導出（収録済みの全モデル）
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の各モデルのページに載るコマンドのみ（収録済みの全モデル）
 

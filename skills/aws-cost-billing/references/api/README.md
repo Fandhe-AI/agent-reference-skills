@@ -15,3 +15,7 @@
 | AWS Cost Explorer Service (`cost-explorer`) | You can use the Cost Explorer API to programmatically query your cost and usage data. | [cost-explorer/README.md](cost-explorer/README.md) |
 | Cost Optimization Hub (`cost-optimization-hub`) | You can use the Cost Optimization Hub API to programmatically identify, filter, aggregate, and quantify savings for ... | [cost-optimization-hub/README.md](cost-optimization-hub/README.md) |
 | AWS Free Tier (`freetier`) | You can use the Amazon Web Services Free Tier API to query programmatically your Free Tier usage data. | [freetier/README.md](freetier/README.md) |
+| AWS Invoicing (`invoicing`) | You can use Amazon Web Services Invoice Configuration APIs to programmatically create, update, delete, get, and list ... | [invoicing/README.md](invoicing/README.md) |
+| AWS Payments (`payments`) | Amazon Web Services Payments manages how money moves between you and Amazon Web Services. | [payments/README.md](payments/README.md) |
+| AWS Price List Service (`pricing`) | The Amazon Web Services Price List API is a centralized and convenient way to programmatically query Amazon Web ... | [pricing/README.md](pricing/README.md) |
+| PricingPlanManager (`pricing-plan-manager`) | Manages flat-rate pricing subscriptions for supported services. | [pricing-plan-manager/README.md](pricing-plan-manager/README.md) |
