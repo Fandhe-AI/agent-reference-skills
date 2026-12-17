@@ -102,7 +102,7 @@ Request (`ListEfficiencyMetricsRequest`):
 | `groupBy` | string | no |  | The dimension by which to group the cost efficiency metrics. Valid values include account ID, Amazon Web Services Region. When no grouping is specified, metrics are aggregated across all resources in the specified time period. |
 | `granularity` | [GranularityType](shapes-1.md#granularitytype) | yes |  | The time granularity for the cost efficiency metrics. Specify `Daily` for metrics aggregated by day, or `Monthly` for metrics aggregated by month. |
 | `timePeriod` | [TimePeriod](shapes-1.md#timeperiod) | yes |  | The time period for which to retrieve the cost efficiency metrics. The start date is inclusive and the end date is exclusive. Dates can be specified in either YYYY-MM-DD format or YYYY-MM format depending on the desired granularity. |
-| `maxResults` | integer | no | range 0..1000; range 0..100 | The maximum number of groups to return in the response. Valid values range from 0 to 1000. Use in conjunction with `nextToken` to paginate through results when the total number of groups exceeds this limit. |
+| `maxResults` | integer | no | range 0..1000 | The maximum number of groups to return in the response. Valid values range from 0 to 1000. Use in conjunction with `nextToken` to paginate through results when the total number of groups exceeds this limit. |
 | `orderBy` | [OrderBy](shapes-1.md#orderby) | no |  | The ordering specification for the results. Defines which dimension to sort by and whether to sort in ascending or descending order. |
 | `nextToken` | string | no |  | The token to retrieve the next page of results. This value is returned in the response when the number of groups exceeds the specified `maxResults` value. |
 
@@ -160,7 +160,7 @@ Request (`ListRecommendationSummariesRequest`):
 |---|---|---|---|---|
 | `filter` | [Filter](shapes-1.md#filter) | no |  |  |
 | `groupBy` | string | yes |  | The grouping of recommendations by a dimension. |
-| `maxResults` | integer | no | range 0..1000; range 0..100 | The maximum number of recommendations to be returned for the request. |
+| `maxResults` | integer | no | range 0..1000 | The maximum number of recommendations to be returned for the request. |
 | `metrics` | list<[SummaryMetrics](shapes-1.md#summarymetrics)> | no | length 1..100 | Additional metrics to be returned for the request. The only valid value is `savingsPercentage`. |
 | `nextToken` | string | no |  | The token to retrieve the next set of results. |
 
@@ -194,7 +194,7 @@ Request (`ListRecommendationsRequest`):
 | `filter` | [Filter](shapes-1.md#filter) | no |  | The constraints that you want all returned recommendations to match. |
 | `orderBy` | [OrderBy](shapes-1.md#orderby) | no |  | The ordering of recommendations by a dimension. |
 | `includeAllRecommendations` | primitiveboolean | no | model default `false` | List of all recommendations for a resource, or a single recommendation if de-duped by `resourceId`. |
-| `maxResults` | integer | no | range 0..1000; range 0..100 | The maximum number of recommendations that are returned for the request. |
+| `maxResults` | integer | no | range 0..1000 | The maximum number of recommendations that are returned for the request. |
 | `nextToken` | string | no |  | The token to retrieve the next set of results. |
 
 Response (`ListRecommendationsResponse`):
