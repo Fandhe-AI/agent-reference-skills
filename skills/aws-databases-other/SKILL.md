@@ -1,7 +1,7 @@
 ---
 name: aws-databases-other
 description: >
-  AWS の CloudDirectory (clouddirectory)・Database Migration Service (DMS・database-migration-service)・DocumentDB Elastic Clusters (docdb-elastic) の operation・データ型・エラー型、DocumentDB (docdb) の型。CreateDirectory・CreateSchema・ListObjectChildren、CreateReplicationTask・CreateEndpoint、CreateCluster・GetCluster、IAM・boto3・CLI。elasticache・neptune・keyspaces・memorydb・timestream-* は未収録。
+  AWS (Amazon Web Services) の CloudDirectory (clouddirectory)・Database Migration Service (DMS)・DocumentDB Elastic Clusters (docdb-elastic) の operation・型、DocumentDB (docdb) の型。CreateDirectory・ApplySchema・BatchWrite・PublishSchema、CreateReplicationTask・ModifyEndpoint、CreateCluster・GetCluster、IAM・boto3・CLI。docdb operation・elasticache・neptune・keyspaces・memorydb・odb・timestream-* は未収録。
 user-invocable: false
 ---
 
