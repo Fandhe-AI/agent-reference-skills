@@ -13,3 +13,6 @@
 | Amazon CodeGuru Security (`codeguru-security`) | This section provides documentation for the Amazon CodeGuru Security API operations. | [codeguru-security/README.md](codeguru-security/README.md) |
 | Amazon CodeGuru Profiler (`codeguruprofiler`) | This section provides documentation for the Amazon CodeGuru Profiler API operations. | [codeguruprofiler/README.md](codeguruprofiler/README.md) |
 | AWS CodePipeline (`codepipeline`) | This is the CodePipeline API Reference. | [codepipeline/README.md](codepipeline/README.md) |
+| AWS CodeStar connections (`codestar-connections`) | This Amazon Web Services CodeStar Connections API Reference provides descriptions and usage examples of the operations ... | [codestar-connections/README.md](codestar-connections/README.md) |
+| AWS CodeStar Notifications (`codestar-notifications`) | This CodeStar Notifications API Reference provides descriptions and usage examples of the operations and data types for ... | [codestar-notifications/README.md](codestar-notifications/README.md) |
+| AWS Device Farm (`device-farm`) | Device Farm makes it possible for you to test your web applications on desktop browsers using Selenium. | [device-farm/README.md](device-farm/README.md) |
