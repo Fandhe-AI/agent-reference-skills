@@ -6,7 +6,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 ## Signature / Usage
 
-Structures, unions, enums and errors referenced by the operations of `kendra`. This page covers data types only; the operations themselves are not included in this reference.
+Structures, unions, enums and errors referenced by the operations of `kendra`.
 
 Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/kendra/service/2019-02-03/kendra-2019-02-03.json#L1285-L1295 (shape `AdditionalResultAttributeValueType`, lines 1285-1295 of the model file, verbatim):
 
@@ -1469,7 +1469,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/kendra/service/2019-02-03/kendra-2019-02-03.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
-- Deprecated: `FsxConfiguration` (legacy connector): the source documentation states "Support for connectors configured using the older architecture is scheduled to end by June 2024." and that Amazon Kendra now supports an upgraded Amazon FSx Windows connector, so use `TemplateConfiguration` instead (see the `DataSourceConfiguration` member `FsxConfiguration`).
+- End of support: the model description of the data type `FsxConfiguration` says "We recommended migrating your connector workflow to the upgraded version. Support for connectors configured using the older architecture is scheduled to end by June 2024.".
 
 ## Related
 
