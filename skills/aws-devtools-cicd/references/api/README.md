@@ -16,3 +16,4 @@
 | AWS CodeStar connections (`codestar-connections`) | This Amazon Web Services CodeStar Connections API Reference provides descriptions and usage examples of the operations ... | [codestar-connections/README.md](codestar-connections/README.md) |
 | AWS CodeStar Notifications (`codestar-notifications`) | This CodeStar Notifications API Reference provides descriptions and usage examples of the operations and data types for ... | [codestar-notifications/README.md](codestar-notifications/README.md) |
 | AWS Device Farm (`device-farm`) | Device Farm makes it possible for you to test your web applications on desktop browsers using Selenium. | [device-farm/README.md](device-farm/README.md) |
+| AWS Proton (`proton`) | This is the Proton Service API Reference. | [proton/README.md](proton/README.md) |

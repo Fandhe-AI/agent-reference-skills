@@ -1,7 +1,7 @@
 ---
 name: aws-devtools-cicd
 description: >
-  AWS (Amazon Web Services) の開発者ツール・CI/CD の API リファレンス。Cloud9 (CreateEnvironmentEC2)、CodeArtifact (GetAuthorizationToken)、CodeBuild (StartBuild)、CodeCatalyst (CreateDevEnvironment)、CodeCommit (CreatePullRequest・GetFile)、CodeConnections、CodeDeploy (CreateDeployment)、CodeGuru Reviewer (CreateCodeReview)、CodeGuru Security (CreateScan) の operation・データ型・エラー型、CodeGuru Profiler のデータ型。IAM アクション・CLI・boto3 行
+  AWS (Amazon Web Services) の開発者ツール・CI/CD の API リファレンス。Cloud9 (CreateEnvironmentEC2)、CodeArtifact (GetAuthorizationToken)、CodeBuild (StartBuild)、CodeCatalyst (CreateDevEnvironment)、CodeCommit (GetFile)、CodeConnections、CodeDeploy (CreateDeployment)、CodeGuru Reviewer・CodeGuru Security・CodeGuru Profiler、Device Farm (CreateDevicePool・ScheduleRun) の operation・データ型・エラー型、Proton のデータ型。IAM アクション・CLI・boto3 行
 user-invocable: false
 ---
 
@@ -9,23 +9,24 @@ user-invocable: false
 
 AWS (Amazon Web Services) の開発者ツール・CI/CD 系スキル。Smithy モデルから機械生成した API リファレンスを収録する。
 
-- 収録済み: `cloud9`（AWS Cloud9）の全 13 operation とデータ型・エラー型
-- 収録済み: `codeartifact`（CodeArtifact）の全 48 operation とデータ型・エラー型
-- 収録済み: `codebuild`（AWS CodeBuild）の全 59 operation とデータ型・エラー型
-- 収録済み: `codecatalyst`（Amazon CodeCatalyst）の全 38 operation とデータ型・エラー型。`IAM actions` 行は全て `not listed`
-- 収録済み: `codecommit`（AWS CodeCommit）の全 80 operation とデータ型・エラー型
-- 収録済み: `codeconnections`（AWS CodeConnections）の全 27 operation とデータ型・エラー型
-- 収録済み: `codedeploy`（AWS CodeDeploy）の全 47 operation とデータ型・エラー型
-- 収録済み: `codeguru-reviewer`（Amazon CodeGuru Reviewer）の全 14 operation とデータ型・エラー型
-- 収録済み: `codeguru-security`（Amazon CodeGuru Security）の全 13 operation とデータ型・エラー型
-- 収録済み: `codeguruprofiler`（Amazon CodeGuru Profiler）の全 23 operation とデータ型・エラー型
-- 収録済み: `codepipeline`（AWS CodePipeline）の全 44 operation とデータ型・エラー型
-- 収録済み: `codestar-connections`（AWS CodeStar connections）の全 27 operation とデータ型・エラー型
-- 収録済み: `codestar-notifications`（AWS CodeStar Notifications）の全 13 operation とデータ型・エラー型
-- 収録済み: `device-farm`（AWS Device Farm）のデータ型のみ（operation 未収録）
+- 収録済み: `cloud9` 全 13 operation
+- 収録済み: `codeartifact` 全 48 operation
+- 収録済み: `codebuild` 全 59 operation
+- 収録済み: `codecatalyst` 全 38 operation。`IAM actions` 行は全て `not listed`
+- 収録済み: `codecommit` 全 80 operation
+- 収録済み: `codeconnections` 全 27 operation
+- 収録済み: `codedeploy` 全 47 operation
+- 収録済み: `codeguru-reviewer` 全 14 operation
+- 収録済み: `codeguru-security` 全 13 operation
+- 収録済み: `codeguruprofiler` 全 23 operation
+- 収録済み: `codepipeline` 全 44 operation
+- 収録済み: `codestar-connections` 全 27 operation
+- 収録済み: `codestar-notifications` 全 13 operation
+- 収録済み: `device-farm` 全 77 operation
+- 収録済みのモデルは全てデータ型・エラー型も収録
 - 各 operation に HTTP 要求行・CLI・boto3・IAM actions の行
 - Cloud9 は新規顧客には提供されていない（各ページの説明どおり）
-- 未収録: `proton` の API
+- `proton`: データ型・エラー型のみ（operation は未収録）
 - 未収録: IAM アクションのページ（`references/iam-actions/`）
 - 未収録: 手書きガイド（範囲は未定）
 
@@ -53,7 +54,8 @@ skills/aws-devtools-cicd/
       codepipeline/ # README.md / operations-1.md / shapes-1.md〜shapes-2.md
       codestar-connections/ # README.md / operations-1.md / shapes-1.md
       codestar-notifications/ # README.md / operations-1.md / shapes-1.md
-      device-farm/ # README.md / shapes-1.md
+      device-farm/ # README.md / operations-1.md〜operations-2.md / shapes-1.md
+      proton/ # README.md / shapes-1.md
 ```
 
 `samples/` と `scripts/` は無い。
@@ -67,30 +69,34 @@ skills/aws-devtools-cicd/
 補足:
 - operation の見出しは `` ### `CreateRepository` `` の形、データ型・エラー型の見出しは `### <型名>` の形
 - operation の入出力・エラーは `operations-N.md`、型は `shapes-N.md`
-- `Generated example (not in the official docs)` の要求行はモデル由来。`cloud9/operations-1.md` の例はモデルの `smithy.api#examples` の転記（`Example from the model` 行付き）。`codecatalyst`・`codeconnections`・`codestar-connections`・`codestar-notifications` は `Generated example` 1 件のみ
+- `Generated example (not in the official docs)` の要求行はモデル由来。`cloud9`・`device-farm` の例はモデルの `smithy.api#examples` の転記（`Example from the model` 行付き）。`codecatalyst`・`codeconnections`・`codestar-connections`・`codestar-notifications` は `Generated example` 1 件のみ
 - `codeguruprofiler` の `IAM actions` 行の接頭辞は `codeguru-profiler:`
 - `codeconnections`・`codestar-connections` の `IAM actions` 行には `codeconnections:` と `codestar-connections:` の両方の接頭辞が載る
+- `device-farm` の `IAM actions` 行の接頭辞は `devicefarm:`
 - `IAM actions` 行は Service Authorization Reference 由来（`not listed` は未記載）
 
 ## タスク → カテゴリ マッピング
 
+各行は入出力・エラー・型を含む。
+
 | タスク | カテゴリ | 参照 README |
 |---|---|---|
 | 収録モデルの索引 | api | [api](references/api/README.md) |
-| Cloud9 の開発環境（CreateEnvironmentEC2・DescribeEnvironments・メンバーシップ・タグ）の入出力・エラー・型 | api (cloud9) | [cloud9](references/api/cloud9/README.md) |
-| CodeArtifact のドメイン・リポジトリ・パッケージ（CreateRepository・GetAuthorizationToken・PublishPackageVersion・パッケージグループ）の入出力・エラー・型 | api (codeartifact) | [codeartifact](references/api/codeartifact/README.md) |
-| CodeBuild のビルドプロジェクト・ビルド・バッチビルド・レポート・フリート・Webhook・サンドボックス（CreateProject・StartBuild・StartBuildBatch・CreateFleet・CreateWebhook）の入出力・エラー・型 | api (codebuild) | [codebuild](references/api/codebuild/README.md) |
-| CodeCatalyst の開発環境・ワークフロー・ソースリポジトリ・アクセストークン（CreateDevEnvironment・StartWorkflowRun・CreateSourceRepository・CreateAccessToken）の入出力・エラー・型 | api (codecatalyst) | [codecatalyst](references/api/codecatalyst/README.md) |
-| CodeCommit のリポジトリ・ブランチ・コミット・ファイル・プルリクエスト・承認ルールテンプレート（CreateRepository・CreateCommit・CreatePullRequest・MergePullRequestBySquash）の入出力・エラー・型 | api (codecommit) | [codecommit](references/api/codecommit/README.md) |
-| CodeConnections の接続・ホスト・リポジトリリンク・同期設定・同期ブロッカー（CreateConnection・CreateHost・CreateRepositoryLink・CreateSyncConfiguration・UpdateSyncBlocker）の入出力・エラー・型 | api (codeconnections) | [codeconnections](references/api/codeconnections/README.md) |
-| CodeDeploy のアプリケーション・デプロイメントグループ・デプロイ（CreateApplication・CreateDeploymentGroup・CreateDeployment・StopDeployment）の入出力・エラー・型 | api (codedeploy) | [codedeploy](references/api/codedeploy/README.md) |
-| CodeGuru Reviewer のリポジトリ関連付け・コードレビュー・推奨事項（AssociateRepository・CreateCodeReview・ListRecommendations）の入出力・エラー・型 | api (codeguru-reviewer) | [codeguru-reviewer](references/api/codeguru-reviewer/README.md) |
-| CodeGuru Security のスキャン・検出結果（CreateScan・CreateUploadUrl・GetFindings）の入出力・エラー・型 | api (codeguru-security) | [codeguru-security](references/api/codeguru-security/README.md) |
-| CodeGuru Profiler のプロファイリンググループ・プロファイル・推奨事項（CreateProfilingGroup・PostAgentProfile・GetProfile・GetRecommendations）の入出力・エラー・型 | api (codeguruprofiler) | [codeguruprofiler](references/api/codeguruprofiler/README.md) |
-| CodePipeline のパイプライン・実行・ステージ遷移・ジョブワーカー・Webhook（CreatePipeline・StartPipelineExecution・GetPipelineState・PutApprovalResult・PollForJobs・PutWebhook）の入出力・エラー・型 | api (codepipeline) | [codepipeline](references/api/codepipeline/README.md) |
-| CodeStar connections の接続・ホスト・リポジトリリンク・同期設定（CreateConnection・CreateHost・CreateRepositoryLink・UpdateSyncBlocker）の入出力・エラー・型 | api (codestar-connections) | [codestar-connections](references/api/codestar-connections/README.md) |
-| CodeStar Notifications の通知ルール・ターゲット・購読（CreateNotificationRule・Subscribe・ListEventTypes）の入出力・エラー・型 | api (codestar-notifications) | [codestar-notifications](references/api/codestar-notifications/README.md) |
-| Device Farm のデータ型・エラー型（operation は未収録） | api (device-farm) | [device-farm](references/api/device-farm/README.md) |
+| Cloud9 の開発環境（CreateEnvironmentEC2・DescribeEnvironments・メンバーシップ・タグ） | api (cloud9) | [cloud9](references/api/cloud9/README.md) |
+| CodeArtifact のドメイン・リポジトリ・パッケージ（CreateRepository・GetAuthorizationToken・PublishPackageVersion・パッケージグループ） | api (codeartifact) | [codeartifact](references/api/codeartifact/README.md) |
+| CodeBuild のビルドプロジェクト・ビルド・バッチビルド・レポート・フリート・Webhook・サンドボックス（CreateProject・StartBuild・StartBuildBatch・CreateFleet・CreateWebhook） | api (codebuild) | [codebuild](references/api/codebuild/README.md) |
+| CodeCatalyst の開発環境・ワークフロー・ソースリポジトリ・アクセストークン（CreateDevEnvironment・StartWorkflowRun・CreateSourceRepository・CreateAccessToken） | api (codecatalyst) | [codecatalyst](references/api/codecatalyst/README.md) |
+| CodeCommit のリポジトリ・ブランチ・コミット・ファイル・プルリクエスト・承認ルールテンプレート（CreateRepository・CreateCommit・CreatePullRequest・MergePullRequestBySquash） | api (codecommit) | [codecommit](references/api/codecommit/README.md) |
+| CodeConnections の接続・ホスト・リポジトリリンク・同期設定・同期ブロッカー（CreateConnection・CreateHost・CreateRepositoryLink・CreateSyncConfiguration・UpdateSyncBlocker） | api (codeconnections) | [codeconnections](references/api/codeconnections/README.md) |
+| CodeDeploy のアプリケーション・デプロイメントグループ・デプロイ（CreateApplication・CreateDeploymentGroup・CreateDeployment・StopDeployment） | api (codedeploy) | [codedeploy](references/api/codedeploy/README.md) |
+| CodeGuru Reviewer のリポジトリ関連付け・コードレビュー・推奨事項（AssociateRepository・CreateCodeReview・ListRecommendations） | api (codeguru-reviewer) | [codeguru-reviewer](references/api/codeguru-reviewer/README.md) |
+| CodeGuru Security のスキャン・検出結果（CreateScan・CreateUploadUrl・GetFindings） | api (codeguru-security) | [codeguru-security](references/api/codeguru-security/README.md) |
+| CodeGuru Profiler のプロファイリンググループ・プロファイル・推奨事項（CreateProfilingGroup・PostAgentProfile・GetProfile・GetRecommendations） | api (codeguruprofiler) | [codeguruprofiler](references/api/codeguruprofiler/README.md) |
+| CodePipeline のパイプライン・実行・ステージ遷移・ジョブワーカー・Webhook（CreatePipeline・StartPipelineExecution・GetPipelineState・PutApprovalResult・PollForJobs・PutWebhook） | api (codepipeline) | [codepipeline](references/api/codepipeline/README.md) |
+| CodeStar connections の接続・ホスト・リポジトリリンク・同期設定（CreateConnection・CreateHost・CreateRepositoryLink・UpdateSyncBlocker） | api (codestar-connections) | [codestar-connections](references/api/codestar-connections/README.md) |
+| CodeStar Notifications の通知ルール・ターゲット・購読（CreateNotificationRule・Subscribe・ListEventTypes） | api (codestar-notifications) | [codestar-notifications](references/api/codestar-notifications/README.md) |
+| Device Farm のデバイスプール・プロジェクト・実行・アップロード・リモートアクセス・テストグリッド（CreateDevicePool・CreateProject・ScheduleRun・CreateUpload・CreateTestGridUrl） | api (device-farm) | [device-farm](references/api/device-farm/README.md) |
+| Proton のデータ型・エラー型のみ | api (proton) | [proton](references/api/proton/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -103,9 +109,9 @@ skills/aws-devtools-cicd/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。パスは `models/<model>/service/<version>/<model>-<version>.json`、版は `cloud9` 2017-09-23・`codeartifact` 2018-09-22・`codebuild` 2016-10-06・`codecatalyst` 2022-09-28・`codecommit` 2015-04-13・`codeconnections` 2023-12-01・`codedeploy` 2014-10-06・`codeguru-reviewer` 2019-09-19・`codeguru-security` 2018-05-10・`codeguruprofiler` 2019-07-18・`codepipeline` 2015-07-09・`codestar-connections` 2019-12-01・`codestar-notifications` 2019-10-15・`device-farm` 2015-06-23
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。パスは `models/<model>/service/<version>/<model>-<version>.json`、版は `cloud9` 2017-09-23・`codeartifact` 2018-09-22・`codebuild` 2016-10-06・`codecatalyst` 2022-09-28・`codecommit` 2015-04-13・`codeconnections` 2023-12-01・`codedeploy` 2014-10-06・`codeguru-reviewer` 2019-09-19・`codeguru-security` 2018-05-10・`codeguruprofiler` 2019-07-18・`codepipeline` 2015-07-09・`codestar-connections` 2019-12-01・`codestar-notifications` 2019-10-15・`device-farm` 2015-06-23・`proton` 2020-07-20
 - operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_<model>.html`。`codecatalyst` は節が無く `not listed`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
-- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<model>/<version>/service-2.json`（版は上記と同じ。`device-farm` は含まない）から `xform_name` で導出
+- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<model>/<version>/service-2.json`（版は上記と同じ。`device-farm` のディレクトリ名は `devicefarm`）から `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の各サービスのページ（CodeDeploy は `deploy`）に載るコマンドのみ
 - 手書きガイドは未収録
 
