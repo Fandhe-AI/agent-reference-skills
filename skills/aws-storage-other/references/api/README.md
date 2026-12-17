@@ -11,3 +11,5 @@
 | Amazon Elastic File System (`efs`) | Amazon Elastic File System (Amazon EFS) provides simple, scalable file storage for use with Amazon EC2 Linux and Mac ... | [efs/README.md](efs/README.md) |
 | Amazon FSx (`fsx`) | Amazon FSx is a fully managed service that makes it easy for storage and application administrators to launch and use ... | [fsx/README.md](fsx/README.md) |
 | Amazon Glacier (`glacier`) | Amazon Glacier (Glacier) is a storage solution for "cold data." | [glacier/README.md](glacier/README.md) |
+| AWS Snow Device Management (`snow-device-management`) | Amazon Web Services Snow Device Management documentation. | [snow-device-management/README.md](snow-device-management/README.md) |
+| Amazon Import/Export Snowball (`snowball`) | The Amazon Web Services Snow Family provides a petabyte-scale data transport solution that uses secure devices to ... | [snowball/README.md](snowball/README.md) |
