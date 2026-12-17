@@ -19,3 +19,6 @@
 | AWS Payments (`payments`) | Amazon Web Services Payments manages how money moves between you and Amazon Web Services. | [payments/README.md](payments/README.md) |
 | AWS Price List Service (`pricing`) | The Amazon Web Services Price List API is a centralized and convenient way to programmatically query Amazon Web ... | [pricing/README.md](pricing/README.md) |
 | PricingPlanManager (`pricing-plan-manager`) | Manages flat-rate pricing subscriptions for supported services. | [pricing-plan-manager/README.md](pricing-plan-manager/README.md) |
+| AWS Savings Plans (`savingsplans`) | Savings Plans are a pricing model that offer significant savings on Amazon Web Services usage (for example, on Amazon ... | [savingsplans/README.md](savingsplans/README.md) |
+| AWS Sustainability (`sustainability`) | The AWS Sustainability service provides programmatic access to estimated environmental impact data for your Amazon Web ... | [sustainability/README.md](sustainability/README.md) |
+| Tax Settings (`taxsettings`) | You can use the tax setting API to programmatically set, modify, and delete the tax registration number (TRN), ... | [taxsettings/README.md](taxsettings/README.md) |
