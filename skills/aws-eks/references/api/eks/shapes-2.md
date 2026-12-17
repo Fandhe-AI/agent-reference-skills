@@ -156,7 +156,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `clusterVersion` | string | no |  | The Kubernetes version for the cluster. |
 | `clusterType` | string | no |  | The type of cluster this version is for. |
 | `defaultPlatformVersion` | string | no |  | Default platform version for this Kubernetes version. |
-| `defaultVersion` | boolean | no | default `false` | Indicates if this is a default version. |
+| `defaultVersion` | boolean | no | model default `false` | Indicates if this is a default version. |
 | `releaseDate` | timestamp | no |  | The release date of this cluster version. |
 | `endOfStandardSupportDate` | timestamp | no |  | Date when standard support ends for this version. |
 | `endOfExtendedSupportDate` | timestamp | no |  | Date when extended support ends for this version. |
@@ -808,8 +808,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `minPort` | integer | no | default `0` | The minimum port number in the range. |
-| `maxPort` | integer | no | default `0` | The maximum port number in the range. |
+| `minPort` | integer | no | model default `0` | The minimum port number in the range. |
+| `maxPort` | integer | no | model default `0` | The maximum port number in the range. |
 
 ### ServiceUnavailableException
 
@@ -1172,8 +1172,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `securityGroupIds` | list<string> | no |  | The security groups associated with the cross-account elastic network interfaces that are used to allow communication between your nodes and the Kubernetes control plane. |
 | `clusterSecurityGroupId` | string | no |  | The cluster security group that was created by Amazon EKS for the cluster. Managed node groups use this security group for control-plane-to-data-plane communication. |
 | `vpcId` | string | no |  | The VPC associated with your cluster. |
-| `endpointPublicAccess` | boolean | no | default `false` | Whether the public API server endpoint is enabled. |
-| `endpointPrivateAccess` | boolean | no | default `false` | This parameter indicates whether the Amazon EKS private API server endpoint is enabled. If the Amazon EKS private API server endpoint is enabled, Kubernetes API requests that originate from within your cluster's VPC use the private VPC endpoint instead of traversing the internet. If this value is disabled and you have nodes or Fargate pods in the cluster, then ensure that `publicAccessCidrs` includes the necessary CIDR blocks for communication with the nodes or Fargate pods. For more information, see [Cluster API server endpoint](https://docs.aws.amazon.com/eks/latest/userguide/cluster-endpoint.html) in the Amazon EKS User Guide . |
+| `endpointPublicAccess` | boolean | no | model default `false` | Whether the public API server endpoint is enabled. |
+| `endpointPrivateAccess` | boolean | no | model default `false` | This parameter indicates whether the Amazon EKS private API server endpoint is enabled. If the Amazon EKS private API server endpoint is enabled, Kubernetes API requests that originate from within your cluster's VPC use the private VPC endpoint instead of traversing the internet. If this value is disabled and you have nodes or Fargate pods in the cluster, then ensure that `publicAccessCidrs` includes the necessary CIDR blocks for communication with the nodes or Fargate pods. For more information, see [Cluster API server endpoint](https://docs.aws.amazon.com/eks/latest/userguide/cluster-endpoint.html) in the Amazon EKS User Guide . |
 | `publicAccessCidrs` | list<string> | no |  | The CIDR blocks that are allowed access to your cluster's public Kubernetes API server endpoint. Communication to the endpoint from addresses outside of the CIDR blocks that you specify is denied. The default value is `0.0.0.0/0` and additionally `::/0` for dual-stack `IPv6` clusters. If you've disabled private endpoint access, make sure that you specify the necessary CIDR blocks for every node and Fargate `Pod` in the cluster. For more information, see [Cluster API server endpoint](https://docs.aws.amazon.com/eks/latest/userguide/cluster-endpoint.html) in the Amazon EKS User Guide .<br>Note that the public endpoints are dual-stack for only `IPv6` clusters that are made after October 2024. You can't add `IPv6` CIDR blocks to `IPv4` clusters or `IPv6` clusters that were made before October 2024. |
 | `controlPlaneEgressMode` | [ControlPlaneEgressModeType](shapes-1.md#controlplaneegressmodetype) | no |  | The current control plane egress routing mode for the cluster. If the cluster is set to `AWS_MANAGED`, Amazon EKS manages the egress path from the control plane. If the cluster is set to `CUSTOMER_ROUTED`, you manage the egress path from the control plane in your VPC subnets.<br>[Learn more about control plane egress routing in the Amazon EKS User Guide.](https://docs.aws.amazon.com/eks/latest/userguide/control-plane-egress.html) |
 

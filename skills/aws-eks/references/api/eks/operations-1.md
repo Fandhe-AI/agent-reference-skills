@@ -305,9 +305,9 @@ Request (`CreateEksAnywhereSubscriptionRequest`):
 |---|---|---|---|---|---|
 | `name` | string | body | yes | length 1..100; pattern `^[0-9A-Za-z][A-Za-z0-9\-_]*$` | The unique name for your subscription. It must be unique in your Amazon Web Services account in the Amazon Web Services Region you're creating the subscription in. The name can contain only alphanumeric characters (case-sensitive), hyphens, and underscores. It must start with an alphabetic character and can't be longer than 100 characters. |
 | `term` | [EksAnywhereSubscriptionTerm](shapes-1.md#eksanywheresubscriptionterm) | body | yes |  | An object representing the term duration and term unit type of your subscription. This determines the term length of your subscription. Valid values are MONTHS for term unit and 12 or 36 for term duration, indicating a 12 month or 36 month subscription. This value cannot be changed after creating the subscription. |
-| `licenseQuantity` | integer | body | no | default `0` | The number of licenses to purchase with the subscription. Valid values are between 1 and 100. This value can't be changed after creating the subscription. |
+| `licenseQuantity` | integer | body | no | model default `0` | The number of licenses to purchase with the subscription. Valid values are between 1 and 100. This value can't be changed after creating the subscription. |
 | `licenseType` | [EksAnywhereSubscriptionLicenseType](shapes-1.md#eksanywheresubscriptionlicensetype) | body | no |  | The license type for all licenses in the subscription. Valid value is CLUSTER. With the CLUSTER license type, each license covers support for a single EKS Anywhere cluster. |
-| `autoRenew` | boolean | body | no | default `false` | A boolean indicating whether the subscription auto renews at the end of the term. |
+| `autoRenew` | boolean | body | no | model default `false` | A boolean indicating whether the subscription auto renews at the end of the term. |
 | `clientRequestToken` | string | body | no |  | A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. |
 | `tags` | map<string, string> | body | no | length 1..50 | The metadata for a subscription to assist with categorization and organization. Each tag consists of a key and an optional value. Subscription tags don't propagate to any other resources associated with the subscription. |
 
@@ -453,7 +453,7 @@ Request (`DeleteAddonRequest`):
 |---|---|---|---|---|---|
 | `clusterName` | string | uri | yes | length 1..100; pattern `^[0-9A-Za-z][A-Za-z0-9\-_]*$` | The name of your cluster. |
 | `addonName` | string | uri | yes |  | The name of the add-on. The name must match one of the names returned by [`ListAddons`](https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons.html). |
-| `preserve` | boolean | query `preserve` | no | default `false` | Specifying this option preserves the add-on software on your cluster but Amazon EKS stops managing any settings for the add-on. If an IAM account is associated with the add-on, it isn't removed. |
+| `preserve` | boolean | query `preserve` | no | model default `false` | Specifying this option preserves the add-on software on your cluster but Amazon EKS stops managing any settings for the add-on. If an IAM account is associated with the add-on, it isn't removed. |
 
 Response (`DeleteAddonResponse`):
 
@@ -1464,6 +1464,7 @@ Errors: [`ClientException`](shapes-1.md#clientexception), [`InvalidParameterExce
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/eks/service/2017-11-01/eks-2017-11-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Deprecated: input members of the operation `DescribeClusterVersions`: `status` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "status has been replaced by versionStatus", since "2025-02-15").
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_eks.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
 - Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/eks/2017-11-01/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.

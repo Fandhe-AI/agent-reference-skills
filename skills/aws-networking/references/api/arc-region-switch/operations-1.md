@@ -187,7 +187,7 @@ Request (`GetPlanExecutionRequest`):
 |---|---|---|---|---|
 | `planArn` | string | yes | pattern `^arn:aws[a-zA-Z-]*:arc-region-switch::[0-9]{12}:plan/([a-zA-Z0-9](?:[a-zA-Z0-9-]{0,30}[a-zA-Z0-9])?):([a-z0-9]{6})$` | The Amazon Resource Name (ARN) of the plan with the execution to retrieve. |
 | `executionId` | string | yes |  | The execution identifier of a plan execution. |
-| `maxResults` | integer | no | range 1..100; default `100` | The number of objects that you want to return with this call. |
+| `maxResults` | integer | no | range 1..100; model default `100` | The number of objects that you want to return with this call. |
 | `nextToken` | string | no |  | Specifies that you want to receive the next page of results. Valid only if you received a `nextToken` response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's `nextToken` response to request the next page of results. |
 
 Response (`GetPlanExecutionResponse`):
@@ -253,7 +253,7 @@ Request (`ListPlanExecutionEventsRequest`):
 |---|---|---|---|---|
 | `planArn` | string | yes | pattern `^arn:aws[a-zA-Z-]*:arc-region-switch::[0-9]{12}:plan/([a-zA-Z0-9](?:[a-zA-Z0-9-]{0,30}[a-zA-Z0-9])?):([a-z0-9]{6})$` | The Amazon Resource Name (ARN) of the plan. |
 | `executionId` | string | yes |  | The execution identifier of a plan execution. |
-| `maxResults` | integer | no | range 1..100; default `100` | The number of objects that you want to return with this call. |
+| `maxResults` | integer | no | range 1..100; model default `100` | The number of objects that you want to return with this call. |
 | `nextToken` | string | no |  | Specifies that you want to receive the next page of results. Valid only if you received a `nextToken` response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's `nextToken` response to request the next page of results. |
 | `name` | string | no |  | The name of the plan execution event. |
 
@@ -281,7 +281,7 @@ Request (`ListPlanExecutionsRequest`):
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `planArn` | string | yes | pattern `^arn:aws[a-zA-Z-]*:arc-region-switch::[0-9]{12}:plan/([a-zA-Z0-9](?:[a-zA-Z0-9-]{0,30}[a-zA-Z0-9])?):([a-z0-9]{6})$` | The ARN for the plan. |
-| `maxResults` | integer | no | range 1..100; default `100` | The number of objects that you want to return with this call. |
+| `maxResults` | integer | no | range 1..100; model default `100` | The number of objects that you want to return with this call. |
 | `nextToken` | string | no |  | Specifies that you want to receive the next page of results. Valid only if you received a `nextToken` response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's `nextToken` response to request the next page of results. |
 | `state` | [ExecutionState](shapes-1.md#executionstate) | no |  | The state of the plan execution. For example, the plan execution might be In Progress. |
 
@@ -467,7 +467,7 @@ Request (`StartPlanExecutionRequest`):
 | `planArn` | string | yes | pattern `^arn:aws[a-zA-Z-]*:arc-region-switch::[0-9]{12}:plan/([a-zA-Z0-9](?:[a-zA-Z0-9-]{0,30}[a-zA-Z0-9])?):([a-z0-9]{6})$` | The Amazon Resource Name (ARN) of the plan to execute. |
 | `targetRegion` | string | yes |  | The Amazon Web Services Region to target with this execution. This is the Region that traffic will be shifted to or from, depending on the action. |
 | `action` | [ExecutionAction](shapes-1.md#executionaction) | yes |  | The action to perform. Valid values are `activate` (to shift traffic to the target Region) or `deactivate` (to shift traffic away from the target Region). |
-| `mode` | [ExecutionMode](shapes-1.md#executionmode) | no | default `"graceful"` | The plan execution mode. Valid values are `graceful`, for starting the execution in graceful mode, or `ungraceful`, for starting the execution in ungraceful mode. |
+| `mode` | [ExecutionMode](shapes-1.md#executionmode) | no | model default `"graceful"` | The plan execution mode. Valid values are `graceful`, for starting the execution in graceful mode, or `ungraceful`, for starting the execution in ungraceful mode. |
 | `comment` | string | no | length ..1024 | An optional comment explaining why the plan execution is being started. |
 | `latestVersion` | string | no |  | A boolean value indicating whether to use the latest version of the plan. If set to false, you must specify a specific version. |
 | `recoveryExecutionId` | string | no | pattern `^[a-z]{2}(-[a-z]+)+-[0-9]+/[0-9a-fA-F]{16}$` | The execution identifier of the recovery execution that ran in the opposite region post-recovery is ran in. Required when starting a post-recovery execution. |

@@ -301,8 +301,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `architecture` | list<string> | no |  | The architectures that the version supports. |
 | `computeTypes` | list<string> | no |  | Indicates the compute type of the add-on version. |
 | `compatibilities` | list<[Compatibility](shapes-1.md#compatibility)> | no |  | An object representing the compatibilities of a version. |
-| `requiresConfiguration` | boolean | no | default `false` | Whether the add-on requires configuration. |
-| `requiresIamPermissions` | boolean | no | default `false` | Indicates if the add-on requires IAM Permissions to operate, such as networking permissions. |
+| `requiresConfiguration` | boolean | no | model default `false` | Whether the add-on requires configuration. |
+| `requiresIamPermissions` | boolean | no | model default `false` | Indicates if the add-on requires IAM Permissions to operate, such as networking permissions. |
 
 ### AllowedValuesConstraint
 
@@ -650,7 +650,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `userAgent` | string | no |  | The user agent of the Kubernetes client using the deprecated resource. |
-| `numberOfRequestsLast30Days` | integer | no | default `0` | The number of requests from the Kubernetes client seen over the last 30 days. |
+| `numberOfRequestsLast30Days` | integer | no | model default `0` | The number of requests from the Kubernetes client seen over the last 30 days. |
 | `lastRequestTime` | timestamp | no |  | The timestamp of the last request seen from the Kubernetes client. |
 
 ### ClusterHealth
@@ -731,7 +731,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `clusterVersion` | string | no |  | The supported Kubernetes version of the cluster. |
 | `platformVersions` | list<string> | no |  | The supported compute platform. |
-| `defaultVersion` | boolean | no | default `false` | The supported default version. |
+| `defaultVersion` | boolean | no | model default `false` | The supported default version. |
 
 ### ComputeConfigRequest
 
@@ -868,11 +868,11 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `createdAt` | timestamp | no |  | The Unix timestamp in seconds for when the subscription was created. |
 | `effectiveDate` | timestamp | no |  | The Unix timestamp in seconds for when the subscription is effective. |
 | `expirationDate` | timestamp | no |  | The Unix timestamp in seconds for when the subscription will expire or auto renew, depending on the auto renew configuration of the subscription object. |
-| `licenseQuantity` | integer | no | default `0` | The number of licenses included in a subscription. Valid values are between 1 and 100. |
+| `licenseQuantity` | integer | no | model default `0` | The number of licenses included in a subscription. Valid values are between 1 and 100. |
 | `licenseType` | [EksAnywhereSubscriptionLicenseType](shapes-1.md#eksanywheresubscriptionlicensetype) | no |  | The type of licenses included in the subscription. Valid value is CLUSTER. With the CLUSTER license type, each license covers support for a single EKS Anywhere cluster. |
 | `term` | [EksAnywhereSubscriptionTerm](shapes-1.md#eksanywheresubscriptionterm) | no |  | An EksAnywhereSubscriptionTerm object. |
 | `status` | string | no |  | The status of a subscription. |
-| `autoRenew` | boolean | no | default `false` | A boolean indicating whether or not a subscription will auto renew when it expires. |
+| `autoRenew` | boolean | no | model default `false` | A boolean indicating whether or not a subscription will auto renew when it expires. |
 | `licenseArns` | list<string> | no |  | Amazon Web Services License Manager ARN associated with the subscription. |
 | `licenses` | list<[License](shapes-1.md#license)> | no |  | Includes all of the claims in the license token necessary to validate the license for extended support. |
 | `tags` | map<string, string> | no | length 1..50 | The metadata for a subscription to assist with categorization and organization. Each tag consists of a key and an optional value. Subscription tags do not propagate to any other resources associated with the subscription. |
@@ -905,7 +905,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `duration` | integer | no | default `0` | The duration of the subscription term. Valid values are 12 and 36, indicating a 12 month or 36 month subscription. |
+| `duration` | integer | no | model default `0` | The duration of the subscription term. Valid values are 12 and 36, indicating a 12 month or 36 month subscription. |
 | `unit` | [EksAnywhereSubscriptionTermUnit](shapes-1.md#eksanywheresubscriptiontermunit) | no |  | The term unit of the subscription. Valid value is `MONTHS`. |
 
 ### EksAnywhereSubscriptionTermUnit

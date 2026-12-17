@@ -110,7 +110,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `timeoutMinutes` | integer | no | range 1..; default `60` | The timeout value specified for the configuration. |
+| `timeoutMinutes` | integer | no | range 1..; model default `60` | The timeout value specified for the configuration. |
 | `crossAccountRole` | string | no | pattern `^arn:aws[a-zA-Z0-9-]*:iam::[0-9]{12}:role/.+$` | The cross account role for the configuration. |
 | `externalId` | string | no |  | The external ID (secret key) for the configuration. |
 | `regionAndRoutingControls` | map<string, list<[ArcRoutingControlState](shapes-1.md#arcroutingcontrolstate)>> | yes |  | The Region and ARC routing controls for the configuration. |
@@ -155,7 +155,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `timeoutMinutes` | integer | no | range 1..; default `60` | The timeout value specified for the configuration. |
+| `timeoutMinutes` | integer | no | range 1..; model default `60` | The timeout value specified for the configuration. |
 | `crossAccountRole` | string | no | pattern `^arn:aws[a-zA-Z0-9-]*:iam::[0-9]{12}:role/.+$` | The cross account role for the configuration. |
 | `externalId` | string | no |  | The external ID (secret key) for the configuration. |
 | `globalClusterIdentifier` | string | yes | length 1..255; pattern `^[A-Za-z][0-9A-Za-z-:._]*$` | The global cluster identifier for a global database. |
@@ -169,12 +169,12 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `timeoutMinutes` | integer | no | range 1..; default `60` | The timeout value specified for the configuration. |
+| `timeoutMinutes` | integer | no | range 1..; model default `60` | The timeout value specified for the configuration. |
 | `crossAccountRole` | string | no | pattern `^arn:aws[a-zA-Z0-9-]*:iam::[0-9]{12}:role/.+$` | The cross account role for the configuration. |
 | `externalId` | string | no |  | The external ID (secret key) for the configuration. |
 | `globalClusterIdentifier` | string | yes | length 1..255; pattern `^[A-Za-z][0-9A-Za-z-:._]*$` | The global cluster identifier for a global database. |
 | `regionDatabaseClusterArns` | map<string, string> | yes | length 2..2 | Per-Region configuration that maps each Region to the Aurora database cluster ARN for scaling. |
-| `targetPercent` | integer | no | default `100` | The target capacity percentage for Aurora Serverless scaling. |
+| `targetPercent` | integer | no | model default `100` | The target capacity percentage for Aurora Serverless scaling. |
 
 ### ConflictException
 
@@ -194,7 +194,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `timeoutMinutes` | integer | no | range 1..; default `60` | The timeout value specified for the configuration. |
+| `timeoutMinutes` | integer | no | range 1..; model default `60` | The timeout value specified for the configuration. |
 | `lambdas` | list<[Lambdas](shapes-1.md#lambdas)> | yes | length 1..2 | The Amazon Web Services Lambda functions for the execution block. |
 | `retryIntervalMinutes` | float | yes |  | The retry interval specified. |
 | `regionToRun` | [RegionToRunIn](shapes-1.md#regiontorunin) | yes |  | The Amazon Web Services Region for the function to run in. For recovery workflows use `activatingRegion` or `deactivatingRegion`. For post-recovery workflows, use `activeRegion` (the Region with customer traffic) or `inactiveRegion` (the Region with no customer traffic). |
@@ -207,10 +207,10 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `timeoutMinutes` | integer | no | range 1..; default `60` | The timeout value specified for the configuration. |
+| `timeoutMinutes` | integer | no | range 1..; model default `60` | The timeout value specified for the configuration. |
 | `crossAccountRole` | string | no | pattern `^arn:aws[a-zA-Z0-9-]*:iam::[0-9]{12}:role/.+$` | The cross account role for the configuration. |
 | `externalId` | string | no |  | The external ID (secret key) for the configuration. |
-| `behavior` | [DocumentDbDefaultBehavior](shapes-1.md#documentdbdefaultbehavior) | yes | default `"switchoverOnly"` | The behavior for a global cluster, that is, only allow switchover or also allow failover. |
+| `behavior` | [DocumentDbDefaultBehavior](shapes-1.md#documentdbdefaultbehavior) | yes | model default `"switchoverOnly"` | The behavior for a global cluster, that is, only allow switchover or also allow failover. |
 | `ungraceful` | [DocumentDbUngraceful](shapes-1.md#documentdbungraceful) | no |  | The settings for ungraceful execution. |
 | `globalClusterIdentifier` | string | yes | pattern `^[A-Za-z][0-9A-Za-z-:._]*$` | The global cluster identifier for a DocumentDB global cluster. |
 | `databaseClusterArns` | list<string> | yes |  | The database cluster Amazon Resource Names (ARNs) for a DocumentDB global cluster. |
@@ -248,11 +248,11 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `timeoutMinutes` | integer | no | range 1..; default `60` | The timeout value specified for the configuration. |
+| `timeoutMinutes` | integer | no | range 1..; model default `60` | The timeout value specified for the configuration. |
 | `asgs` | list<[Asg](shapes-1.md#asg)> | yes | length 2..2 | The EC2 Auto Scaling groups for the configuration. |
 | `ungraceful` | [Ec2Ungraceful](shapes-1.md#ec2ungraceful) | no |  | The settings for ungraceful execution. |
-| `targetPercent` | integer | no | default `100` | The target percentage that you specify for EC2 Auto Scaling groups. The default is 100. |
-| `capacityMonitoringApproach` | [Ec2AsgCapacityMonitoringApproach](shapes-1.md#ec2asgcapacitymonitoringapproach) | no | default `"sampledMaxInLast24Hours"` | The monitoring approach that you specify EC2 Auto Scaling groups for the configuration. |
+| `targetPercent` | integer | no | model default `100` | The target percentage that you specify for EC2 Auto Scaling groups. The default is 100. |
+| `capacityMonitoringApproach` | [Ec2AsgCapacityMonitoringApproach](shapes-1.md#ec2asgcapacitymonitoringapproach) | no | model default `"sampledMaxInLast24Hours"` | The monitoring approach that you specify EC2 Auto Scaling groups for the configuration. |
 | `waitELBTargetGroupHealthy` | [WaitELBTargetGroupHealthy](shapes-1.md#waitelbtargetgrouphealthy) | no |  | If enabled, the step completes only after each attached ELB target group reports a healthy target count that matches the group's new desired capacity calculated in the step. |
 
 ### Ec2AsgCapacityMonitoringApproach
@@ -280,11 +280,11 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `timeoutMinutes` | integer | no | range 1..; default `60` | The timeout value specified for the configuration. |
+| `timeoutMinutes` | integer | no | range 1..; model default `60` | The timeout value specified for the configuration. |
 | `services` | list<[Service](shapes-1.md#service)> | yes | length 2..2 | The services specified for the configuration. |
 | `ungraceful` | [EcsUngraceful](shapes-1.md#ecsungraceful) | no |  | The settings for ungraceful execution. |
-| `targetPercent` | integer | no | default `100` | The target percentage specified for the configuration. The default is 100. |
-| `capacityMonitoringApproach` | [EcsCapacityMonitoringApproach](shapes-1.md#ecscapacitymonitoringapproach) | no | default `"sampledMaxInLast24Hours"` | The monitoring approach specified for the configuration, for example, `Most_Recent`. |
+| `targetPercent` | integer | no | model default `100` | The target percentage specified for the configuration. The default is 100. |
+| `capacityMonitoringApproach` | [EcsCapacityMonitoringApproach](shapes-1.md#ecscapacitymonitoringapproach) | no | model default `"sampledMaxInLast24Hours"` | The monitoring approach specified for the configuration, for example, `Most_Recent`. |
 | `waitELBTargetGroupHealthy` | [WaitELBTargetGroupHealthy](shapes-1.md#waitelbtargetgrouphealthy) | no |  | If enabled, the step completes only after each attached ELB target group reports a healthy target count that matches the service's new desired task count calculated in the step. |
 
 ### EcsCapacityMonitoringApproach
@@ -331,13 +331,13 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `timeoutMinutes` | integer | no | range 1..; default `60` | The timeout value specified for the configuration. |
+| `timeoutMinutes` | integer | no | range 1..; model default `60` | The timeout value specified for the configuration. |
 | `kubernetesResourceType` | [KubernetesResourceType](shapes-1.md#kubernetesresourcetype) | yes |  | The Kubernetes resource type for the configuration. |
 | `scalingResources` | list<map<string, map<string, [KubernetesScalingResource](shapes-1.md#kubernetesscalingresource)>>> | no | length 1.. | The scaling resources for the configuration. |
 | `eksClusters` | list<[EksCluster](shapes-1.md#ekscluster)> | no | length 2.. | The clusters for the configuration. |
 | `ungraceful` | [EksResourceScalingUngraceful](shapes-1.md#eksresourcescalingungraceful) | no |  | The settings for ungraceful execution. |
-| `targetPercent` | integer | no | range 1..; default `100` | The target percentage for the configuration. The default is 100. |
-| `capacityMonitoringApproach` | [EksCapacityMonitoringApproach](shapes-1.md#ekscapacitymonitoringapproach) | no | default `"sampledMaxInLast24Hours"` | The monitoring approach for the configuration, that is, whether it was sampled in the last 24 hours or autoscaled in the last 24 hours. |
+| `targetPercent` | integer | no | range 1..; model default `100` | The target percentage for the configuration. The default is 100. |
+| `capacityMonitoringApproach` | [EksCapacityMonitoringApproach](shapes-1.md#ekscapacitymonitoringapproach) | no | model default `"sampledMaxInLast24Hours"` | The monitoring approach for the configuration, that is, whether it was sampled in the last 24 hours or autoscaled in the last 24 hours. |
 
 ### EksResourceScalingUngraceful
 
@@ -396,7 +396,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `timeoutMinutes` | integer | no | range 1..; default `60` | The timeout value specified for the configuration. |
+| `timeoutMinutes` | integer | no | range 1..; model default `60` | The timeout value specified for the configuration. |
 | `approvalRole` | string | yes |  | The IAM approval role for the configuration. |
 
 ### ExecutionBlockConfiguration
@@ -566,10 +566,10 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `timeoutMinutes` | integer | no | range 1..; default `60` | The timeout value specified for the configuration. |
+| `timeoutMinutes` | integer | no | range 1..; model default `60` | The timeout value specified for the configuration. |
 | `crossAccountRole` | string | no | pattern `^arn:aws[a-zA-Z0-9-]*:iam::[0-9]{12}:role/.+$` | The cross account role for the configuration. |
 | `externalId` | string | no |  | The external ID (secret key) for the configuration. |
-| `behavior` | [GlobalAuroraDefaultBehavior](shapes-1.md#globalauroradefaultbehavior) | yes | default `"switchoverOnly"` | The default behavior for the Aurora global database execution block. Valid values:<br>- `switchoverOnly` - Calls `SwitchoverGlobalCluster` for a zero-data-loss switchover during graceful execution.<br>- `failover` - Calls `FailoverGlobalCluster` with `AllowDataLoss` set to `true`. This operation might cause data loss, including during graceful execution. |
+| `behavior` | [GlobalAuroraDefaultBehavior](shapes-1.md#globalauroradefaultbehavior) | yes | model default `"switchoverOnly"` | The default behavior for the Aurora global database execution block. Valid values:<br>- `switchoverOnly` - Calls `SwitchoverGlobalCluster` for a zero-data-loss switchover during graceful execution.<br>- `failover` - Calls `FailoverGlobalCluster` with `AllowDataLoss` set to `true`. This operation might cause data loss, including during graceful execution. |
 | `ungraceful` | [GlobalAuroraUngraceful](shapes-1.md#globalauroraungraceful) | no |  | The behavior to use when the plan runs in ungraceful mode. If you omit this value, Region switch uses the value of `behavior`. |
 | `globalClusterIdentifier` | string | yes | length 1..255; pattern `^[A-Za-z][0-9A-Za-z-:._]*$` | The global cluster identifier for a global database. |
 | `databaseClusterArns` | list<string> | yes |  | The database cluster Amazon Resource Names (ARNs) for a global database. |
@@ -655,7 +655,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `timeoutMinutes` | integer | no | range 1..; default `60` | The timeout value specified for the configuration. |
+| `timeoutMinutes` | integer | no | range 1..; model default `60` | The timeout value specified for the configuration. |
 | `action` | [EventSourceMappingAction](shapes-1.md#eventsourcemappingaction) | yes |  | The action to take - whether to `enable` or `disable` an event source mapping. |
 | `regionEventSourceMappings` | map<string, [EventSourceMapping](shapes-1.md#eventsourcemapping)> | yes | length 1..2 | Per-region configuration for which Lambda event source mapping to enable or disable when activating or deactivating a region. |
 | `ungraceful` | [LambdaEventSourceMappingUngraceful](shapes-1.md#lambdaeventsourcemappingungraceful) | no |  | The settings for ungraceful execution. |
@@ -667,7 +667,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `behavior` | [LambdaEventSourceMappingUngracefulBehavior](shapes-1.md#lambdaeventsourcemappingungracefulbehavior) | no | default `"skip"` | Set to `skip` to skip executing this event source mapping step during an ungraceful execution. |
+| `behavior` | [LambdaEventSourceMappingUngracefulBehavior](shapes-1.md#lambdaeventsourcemappingungracefulbehavior) | no | model default `"skip"` | Set to `skip` to skip executing this event source mapping step during an ungraceful execution. |
 
 ### LambdaEventSourceMappingUngracefulBehavior
 
@@ -684,7 +684,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `behavior` | [LambdaUngracefulBehavior](shapes-1.md#lambdaungracefulbehavior) | no | default `"skip"` | The ungraceful behavior for a Lambda function, which must be set to `skip`. |
+| `behavior` | [LambdaUngracefulBehavior](shapes-1.md#lambdaungracefulbehavior) | no | model default `"skip"` | The ungraceful behavior for a Lambda function, which must be set to `skip`. |
 
 ### LambdaUngracefulBehavior
 
@@ -732,10 +732,10 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `timeoutMinutes` | integer | no | range 1..; default `60` | The timeout value specified for the configuration. |
+| `timeoutMinutes` | integer | no | range 1..; model default `60` | The timeout value specified for the configuration. |
 | `crossAccountRole` | string | no | pattern `^arn:aws[a-zA-Z0-9-]*:iam::[0-9]{12}:role/.+$` | The cross account role for the configuration. |
 | `externalId` | string | no |  | The external ID (secret key) for the configuration. |
-| `behavior` | [NeptuneDefaultBehavior](shapes-1.md#neptunedefaultbehavior) | yes | default `"switchoverOnly"` | The behavior for a global database, that is, only allow switchover or also allow failover. |
+| `behavior` | [NeptuneDefaultBehavior](shapes-1.md#neptunedefaultbehavior) | yes | model default `"switchoverOnly"` | The behavior for a global database, that is, only allow switchover or also allow failover. |
 | `ungraceful` | [NeptuneUngraceful](shapes-1.md#neptuneungraceful) | no |  | The settings for ungraceful execution. |
 | `globalClusterIdentifier` | string | yes | length 1..63; pattern `^[A-Za-z][0-9A-Za-z-]*$` | The global cluster identifier for a Neptune global database. |
 | `regionDatabaseClusterArns` | map<string, string> | yes | length 2..2 | The database cluster Amazon Resource Names (ARNs) for a Neptune global database. |
@@ -797,7 +797,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `timeoutMinutes` | integer | no | range 1..; default `60` | The timeout value specified for the configuration. |
+| `timeoutMinutes` | integer | no | range 1..; model default `60` | The timeout value specified for the configuration. |
 | `crossAccountRole` | string | no | pattern `^arn:aws[a-zA-Z0-9-]*:iam::[0-9]{12}:role/.+$` | The cross-account role for the configuration. |
 | `externalId` | string | no |  | The external ID (secret key) for the configuration. |
 | `dbInstanceArnMap` | map<string, string> | yes |  | A map of database instance ARNs for each Region in the plan. |
@@ -809,7 +809,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `timeoutMinutes` | integer | no | range 1..; default `60` | The timeout value specified for the configuration. |
+| `timeoutMinutes` | integer | no | range 1..; model default `60` | The timeout value specified for the configuration. |
 | `crossAccountRole` | string | no | pattern `^arn:aws[a-zA-Z0-9-]*:iam::[0-9]{12}:role/.+$` | The cross-account role for the configuration. |
 | `externalId` | string | no |  | The external ID (secret key) for the configuration. |
 | `dbInstanceArnMap` | map<string, string> | yes |  | A map of database instance ARNs for each Region in the plan. |
@@ -821,7 +821,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `timeoutMinutes` | integer | no | range 1..; default `60` | The timeout value specified for the configuration. |
+| `timeoutMinutes` | integer | no | range 1..; model default `60` | The timeout value specified for the configuration. |
 | `crossAccountRole` | string | no | pattern `^arn:aws[a-zA-Z0-9-]*:iam::[0-9]{12}:role/.+$` | The cross-account role for the configuration. |
 | `externalId` | string | no |  | The external ID (secret key) for the configuration. |
 | `dbInstanceArnMap` | map<string, string> | yes |  | A map of database instance ARNs for each Region in the plan. |
@@ -968,7 +968,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `timeoutMinutes` | integer | no | range 1..; default `60` | The Amazon Route 53 health check configuration time out (in minutes). |
+| `timeoutMinutes` | integer | no | range 1..; model default `60` | The Amazon Route 53 health check configuration time out (in minutes). |
 | `crossAccountRole` | string | no | pattern `^arn:aws[a-zA-Z0-9-]*:iam::[0-9]{12}:role/.+$` | The cross account role for the configuration. |
 | `externalId` | string | no |  | The external ID (secret key) for the configuration. |
 | `hostedZoneId` | string | yes | length 1..32 | The Amazon Route 53 health check configuration hosted zone ID. |
@@ -1089,7 +1089,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `timeoutMinutes` | integer | no | range 1..; default `60` | The timeout value specified for the configuration. |
+| `timeoutMinutes` | integer | no | range 1..; model default `60` | The timeout value specified for the configuration. |
 | `regionDocuments` | map<string, [SsmDocumentConfig](shapes-1.md#ssmdocumentconfig)> | yes | length 1..2 | The Systems Manager document and target configuration for each Amazon Web Services Region in the plan. Provide an entry for each Amazon Web Services Region that you want the command to run in. |
 | `retryIntervalMinutes` | float | yes |  | How often, in minutes, Region switch retries the command if it returns a failure. |
 | `ungraceful` | [SsmSendCommandUngraceful](shapes-1.md#ssmsendcommandungraceful) | no |  | Specifies the settings that determine how the execution block behaves when the plan runs ungracefully, such as whether to skip the command. |

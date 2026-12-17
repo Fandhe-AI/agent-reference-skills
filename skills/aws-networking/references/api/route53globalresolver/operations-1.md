@@ -325,7 +325,7 @@ Request (`CreateFirewallRuleInput`):
 |---|---|---|---|---|---|
 | `action` | [FirewallRuleAction](shapes-1.md#firewallruleaction) | body | yes |  | The action that DNS Firewall should take on a DNS query when it matches one of the domains in the rule's domain list:<br>- `ALLOW` - Permit the request to go through.<br>- `ALERT` - Permit the request and send metrics and logs to CloudWatch.<br>- `BLOCK` - Disallow the request. This option requires additional details in the rule's `BlockResponse`. |
 | `blockOverrideDnsType` | [BlockOverrideDnsQueryType](shapes-1.md#blockoverridednsquerytype) | body | no |  | The DNS record's type. This determines the format of the record value that you provided in `BlockOverrideDomain`. Used for the rule action `BLOCK` with a `BlockResponse` setting of `OVERRIDE`.<br>This setting is required if the `BlockResponse` setting is `OVERRIDE`. |
-| `blockOverrideDomain` | string | body | no | length 1..256; pattern `^\*?[a-zA-Z0-9!"#$%&'()*+,./:;<=>?@\[\\\]^_`{\|}~-]+$` | The custom DNS record to send back in response to the query. Used for the rule action `BLOCK` with a `BlockResponse` setting of `OVERRIDE`.<br>This setting is required if the `BlockResponse` setting is `OVERRIDE`. |
+| `blockOverrideDomain` | string | body | no | length 1..256; pattern `` ^\*?[a-zA-Z0-9!"#$%&'()*+,./:;<=>?@\[\\\]^_`{\|}~-]+$ `` | The custom DNS record to send back in response to the query. Used for the rule action `BLOCK` with a `BlockResponse` setting of `OVERRIDE`.<br>This setting is required if the `BlockResponse` setting is `OVERRIDE`. |
 | `blockOverrideTtl` | integer | body | no | range 0..604800 | The recommended amount of time, in seconds, for the DNS resolver or web browser to cache the provided override record. Used for the rule action `BLOCK` with a `BlockResponse` setting of `OVERRIDE`.<br>This setting is required if the `BlockResponse` setting is `OVERRIDE`. |
 | `blockResponse` | [FirewallBlockResponse](shapes-1.md#firewallblockresponse) | body | no |  | The response to return when the action is BLOCK. Valid values are NXDOMAIN (domain does not exist), NODATA (domain exists but no records), or OVERRIDE (return custom response). |
 | `clientToken` | string | body | no | length 1..256 | A unique, case-sensitive identifier to ensure idempotency. This means that making the same request multiple times with the same `clientToken` has the same result every time. |
@@ -344,7 +344,7 @@ Response (`CreateFirewallRuleOutput`):
 |---|---|---|---|---|
 | `action` | [FirewallRuleAction](shapes-1.md#firewallruleaction) | body |  | The action that DNS Firewall takes on DNS queries that match this rule. |
 | `blockOverrideDnsType` | [BlockOverrideDnsQueryType](shapes-1.md#blockoverridednsquerytype) | body |  | The DNS record type for the custom response when blockResponse is OVERRIDE. |
-| `blockOverrideDomain` | string | body | length 1..256; pattern `^\*?[a-zA-Z0-9!"#$%&'()*+,./:;<=>?@\[\\\]^_`{\|}~-]+$` | The custom domain to return when the action is BLOCK and blockResponse is OVERRIDE. |
+| `blockOverrideDomain` | string | body | length 1..256; pattern `` ^\*?[a-zA-Z0-9!"#$%&'()*+,./:;<=>?@\[\\\]^_`{\|}~-]+$ `` | The custom domain to return when the action is BLOCK and blockResponse is OVERRIDE. |
 | `blockOverrideTtl` | integer | body | range 0..604800 | The time-to-live (TTL) value for the custom response when blockResponse is OVERRIDE. |
 | `blockResponse` | [FirewallBlockResponse](shapes-1.md#firewallblockresponse) | body |  | The response to return when the action is BLOCK. |
 | `confidenceThreshold` | [ConfidenceThreshold](shapes-1.md#confidencethreshold) | body |  | The confidence threshold for advanced threat detection. |
@@ -578,7 +578,7 @@ Response (`DeleteFirewallRuleOutput`):
 |---|---|---|---|---|
 | `action` | [FirewallRuleAction](shapes-1.md#firewallruleaction) | body |  | The action that was configured for the deleted firewall rule. |
 | `blockOverrideDnsType` | [BlockOverrideDnsQueryType](shapes-1.md#blockoverridednsquerytype) | body |  | The DNS record type that was configured for the deleted firewall rule's custom response. |
-| `blockOverrideDomain` | string | body | length 1..256; pattern `^\*?[a-zA-Z0-9!"#$%&'()*+,./:;<=>?@\[\\\]^_`{\|}~-]+$` | The custom domain that was configured for the deleted firewall rule's BLOCK response. |
+| `blockOverrideDomain` | string | body | length 1..256; pattern `` ^\*?[a-zA-Z0-9!"#$%&'()*+,./:;<=>?@\[\\\]^_`{\|}~-]+$ `` | The custom domain that was configured for the deleted firewall rule's BLOCK response. |
 | `blockOverrideTtl` | integer | body | range 0..604800 | The TTL value that was configured for the deleted firewall rule's custom response. |
 | `blockResponse` | [FirewallBlockResponse](shapes-1.md#firewallblockresponse) | body |  | The block response type that was configured for the deleted firewall rule. |
 | `confidenceThreshold` | [ConfidenceThreshold](shapes-1.md#confidencethreshold) | body |  | The confidence threshold that was configured for the deleted firewall rule's advanced threat detection. |
@@ -918,7 +918,7 @@ Response (`GetFirewallRuleOutput`):
 |---|---|---|---|---|
 | `action` | [FirewallRuleAction](shapes-1.md#firewallruleaction) | body |  | The action that DNS Firewall should take on a DNS query when it matches one of the domains in the rule's domain list, or a threat in a DNS Firewall Advanced rule. |
 | `blockOverrideDnsType` | [BlockOverrideDnsQueryType](shapes-1.md#blockoverridednsquerytype) | body |  | The DNS record's type. This determines the format of the record value that you provided in `BlockOverrideDomain`. Used for the rule action `BLOCK` with a `BlockResponse` setting of `OVERRIDE`. |
-| `blockOverrideDomain` | string | body | length 1..256; pattern `^\*?[a-zA-Z0-9!"#$%&'()*+,./:;<=>?@\[\\\]^_`{\|}~-]+$` | The custom DNS record to send back in response to the query. Used for the rule action `BLOCK` with a `BlockResponse` setting of `OVERRIDE`. |
+| `blockOverrideDomain` | string | body | length 1..256; pattern `` ^\*?[a-zA-Z0-9!"#$%&'()*+,./:;<=>?@\[\\\]^_`{\|}~-]+$ `` | The custom DNS record to send back in response to the query. Used for the rule action `BLOCK` with a `BlockResponse` setting of `OVERRIDE`. |
 | `blockOverrideTtl` | integer | body | range 0..604800 | The recommended amount of time, in seconds, for the DNS resolver or web browser to cache the provided override record. Used for the rule action `BLOCK` with a `BlockResponse` setting of `OVERRIDE`. |
 | `blockResponse` | [FirewallBlockResponse](shapes-1.md#firewallblockresponse) | body |  | The way that you want DNS Firewall to block the request. Used for the rule action setting `BLOCK`. |
 | `confidenceThreshold` | [ConfidenceThreshold](shapes-1.md#confidencethreshold) | body |  | The confidence threshold for DNS Firewall Advanced. You must provide this value when you create a DNS Firewall Advanced rule. |

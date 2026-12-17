@@ -347,8 +347,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `query` | string | yes | length 1..8192 | The Prometheus query used to retrieve the time-series data for anomaly detection.<br>Important:<br>Random Cut Forest queries must be wrapped by a supported PromQL aggregation operator. For more information, see [Aggregation operators](https://prometheus.io/docs/prometheus/latest/querying/operators/#aggregation-operators) on the Prometheus docs website.<br>Supported PromQL aggregation operators: `avg`, `count`, `group`, `max`, `min`, `quantile`, `stddev`, `stdvar`, and `sum`. |
-| `shingleSize` | integer | no | range 2..1024; default `8` | The number of consecutive data points used to create a shingle for the Random Cut Forest algorithm. The default number is 8 consecutive data points. |
-| `sampleSize` | integer | no | range 256..1024; default `256` | The number of data points sampled from the input stream for the Random Cut Forest algorithm. The default number is 256 consecutive data points. |
+| `shingleSize` | integer | no | range 2..1024; model default `8` | The number of consecutive data points used to create a shingle for the Random Cut Forest algorithm. The default number is 8 consecutive data points. |
+| `sampleSize` | integer | no | range 256..1024; model default `256` | The number of data points sampled from the input stream for the Random Cut Forest algorithm. The default number is 256 consecutive data points. |
 | `ignoreNearExpectedFromAbove` | [IgnoreNearExpected](shapes-1.md#ignorenearexpected) | no |  | Configuration for ignoring values that are near expected values from above during anomaly detection. |
 | `ignoreNearExpectedFromBelow` | [IgnoreNearExpected](shapes-1.md#ignorenearexpected) | no |  | Configuration for ignoring values that are near expected values from below during anomaly detection. |
 
