@@ -8,3 +8,4 @@
 | Amazon CodeCatalyst (`codecatalyst`) | Welcome to the Amazon CodeCatalyst API reference. | [codecatalyst/README.md](codecatalyst/README.md) |
 | AWS CodeCommit (`codecommit`) | This is the CodeCommit API Reference. | [codecommit/README.md](codecommit/README.md) |
 | AWS CodeConnections (`codeconnections`) | This Amazon Web Services CodeConnections API Reference provides descriptions and usage examples of the operations and ... | [codeconnections/README.md](codeconnections/README.md) |
+| AWS CodeDeploy (`codedeploy`) | CodeDeploy is a deployment service that automates application deployments to Amazon EC2 instances, on-premises ... | [codedeploy/README.md](codedeploy/README.md) |

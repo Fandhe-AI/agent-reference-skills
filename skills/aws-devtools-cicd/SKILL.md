@@ -1,7 +1,7 @@
 ---
 name: aws-devtools-cicd
 description: >
-  AWS (Amazon Web Services) の開発者ツール・CI/CD の API リファレンス。Cloud9 (CreateEnvironmentEC2・DescribeEnvironments)、CodeArtifact (CreateRepository・GetAuthorizationToken・PublishPackageVersion)、CodeBuild (CreateProject・StartBuild・BatchGetBuilds・CreateFleet)、CodeCatalyst (CreateDevEnvironment)、CodeCommit (CreatePullRequest・CreateCommit・GetFile) の operation・データ型・エラー型、CodeConnections のデータ型。IAM アクション・CLI・boto3 行
+  AWS (Amazon Web Services) の開発者ツール・CI/CD の API リファレンス。Cloud9 (CreateEnvironmentEC2・DescribeEnvironments)、CodeArtifact (CreateRepository・GetAuthorizationToken)、CodeBuild (CreateProject・StartBuild・BatchGetBuilds)、CodeCatalyst (CreateDevEnvironment)、CodeCommit (CreatePullRequest・GetFile)、CodeConnections (CreateConnection・CreateHost) の operation・データ型・エラー型、CodeDeploy のデータ型。IAM アクション・CLI・boto3 行
 user-invocable: false
 ---
 
@@ -14,15 +14,17 @@ AWS (Amazon Web Services) の開発者ツール・CI/CD 系スキル。Smithy �
 - 収録済み: `codebuild`（AWS CodeBuild）の全 operation（`operations-1.md`・`operations-2.md`）とデータ型・エラー型（`shapes-1.md`・`shapes-2.md`）
 - 収録済み: `codecatalyst`（Amazon CodeCatalyst）の全 operation（`operations-1.md`）とデータ型・エラー型（`shapes-1.md`）。全 operation の `IAM actions` 行は `not listed`（Service Authorization Reference に節が無い）
 - 収録済み: `codecommit`（AWS CodeCommit）の全 operation（`operations-1.md`・`operations-2.md`）とデータ型・エラー型（`shapes-1.md`・`shapes-2.md`）
-- 収録済み: `codeconnections`（AWS CodeConnections）のデータ型のみ（`shapes-1.md`。operation は未収録）
+- 収録済み: `codeconnections`（AWS CodeConnections）の全 operation（`operations-1.md`）とデータ型・エラー型（`shapes-1.md`）
+- 収録済み: `codedeploy`（AWS CodeDeploy）のデータ型・エラー型のみ（`shapes-1.md`・`shapes-2.md`。operation は未収録）
 - 各 operation に HTTP 要求行・CLI・boto3・IAM actions の行がある
 - `cloud9` は 13 operation
 - `codeartifact` は 48 operation
 - `codebuild` は 59 operation
 - `codecatalyst` は 38 operation
 - `codecommit` は 80 operation
+- `codeconnections` は 27 operation
 - Cloud9 は新規顧客には提供されていない（各ページの説明どおり）
-- 未収録: `codedeploy`・`codeguru-reviewer`・`codeguru-security`・`codeguruprofiler`・`codepipeline`・`codestar-connections`・`codestar-notifications`・`device-farm`・`proton` の API
+- 未収録: `codeguru-reviewer`・codeguru-security`・`codeguruprofiler`・`codepipeline`・`codestar-connections`・`codestar-notifications`・`device-farm`・`proton` の API
 - 未収録: IAM アクションのページ（`references/iam-actions/`）
 - 未収録: 手書きガイド（範囲は未定）
 
@@ -63,7 +65,12 @@ skills/aws-devtools-cicd/
         shapes-2.md
       codeconnections/
         README.md
+        operations-1.md
         shapes-1.md
+      codedeploy/
+        README.md
+        shapes-1.md
+        shapes-2.md
 ```
 
 `samples/` と `scripts/` は無い。
@@ -78,7 +85,8 @@ skills/aws-devtools-cicd/
 - operation の見出しは `` ### `CreateRepository` `` の形、データ型・エラー型の見出しは `### <型名>` の形
 - operation の入出力・エラーは `operations-N.md`、型は `shapes-N.md`
 - `Generated example (not in the official docs)` の要求行はモデル由来。`cloud9/operations-1.md` の例はモデルの `smithy.api#examples` の転記（`Example from the model` の行付き）。`codecatalyst` の要求行は `Generated example` 1 件のみ
-- `codeconnections` はデータ型のみで、operation は引けない
+- `codedeploy` はデータ型のみで、operation は引けない
+- `codeconnections` の要求行は `Generated example` 1 件のみ。`IAM actions` 行には `codeconnections:` と `codestar-connections:` の両方の接頭辞が載る
 - `IAM actions` 行は Service Authorization Reference 由来（`not listed` は未記載）
 
 ## タスク → カテゴリ マッピング
@@ -91,7 +99,8 @@ skills/aws-devtools-cicd/
 | CodeBuild のビルドプロジェクト・ビルド・バッチビルド・レポート・フリート・Webhook・サンドボックス（CreateProject・StartBuild・StartBuildBatch・CreateFleet・CreateWebhook）の入出力・エラー・型 | api (codebuild) | [codebuild](references/api/codebuild/README.md) |
 | CodeCatalyst の開発環境・ワークフロー・ソースリポジトリ・アクセストークン（CreateDevEnvironment・StartWorkflowRun・CreateSourceRepository・CreateAccessToken）の入出力・エラー・型 | api (codecatalyst) | [codecatalyst](references/api/codecatalyst/README.md) |
 | CodeCommit のリポジトリ・ブランチ・コミット・ファイル・プルリクエスト・承認ルールテンプレート（CreateRepository・CreateCommit・CreatePullRequest・MergePullRequestBySquash）の入出力・エラー・型 | api (codecommit) | [codecommit](references/api/codecommit/README.md) |
-| CodeConnections のデータ型・エラー型（operation は未収録） | api (codeconnections) | [codeconnections](references/api/codeconnections/README.md) |
+| CodeConnections の接続・ホスト・リポジトリリンク・同期設定・同期ブロッカー（CreateConnection・CreateHost・CreateRepositoryLink・CreateSyncConfiguration・UpdateSyncBlocker）の入出力・エラー・型 | api (codeconnections) | [codeconnections](references/api/codeconnections/README.md) |
+| CodeDeploy のデータ型・エラー型（operation は未収録） | api (codedeploy) | [codedeploy](references/api/codedeploy/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -104,10 +113,10 @@ skills/aws-devtools-cicd/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/cloud9/service/2017-09-23/cloud9-2017-09-23.json`・`models/codeartifact/service/2018-09-22/codeartifact-2018-09-22.json`・`models/codebuild/service/2016-10-06/codebuild-2016-10-06.json`・`models/codecatalyst/service/2022-09-28/codecatalyst-2022-09-28.json`・`models/codecommit/service/2015-04-13/codecommit-2015-04-13.json`・`models/codeconnections/service/2023-12-01/codeconnections-2023-12-01.json`
-- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_cloud9.html`・`list_codeartifact.html`・`list_codebuild.html`・`list_codecommit.html`。`codecatalyst` は節が無く `not listed`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
-- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `cloud9/2017-09-23`・`codeartifact/2018-09-22`・`codebuild/2016-10-06`・`codecatalyst/2022-09-28`・`codecommit/2015-04-13` の `service-2.json` から `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `cloud9`・`codeartifact`・`codebuild`・`codecatalyst`・`codecommit` ページに載るコマンドのみ
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/cloud9/service/2017-09-23/cloud9-2017-09-23.json`・`models/codeartifact/service/2018-09-22/codeartifact-2018-09-22.json`・`models/codebuild/service/2016-10-06/codebuild-2016-10-06.json`・`models/codecatalyst/service/2022-09-28/codecatalyst-2022-09-28.json`・`models/codecommit/service/2015-04-13/codecommit-2015-04-13.json`・`models/codeconnections/service/2023-12-01/codeconnections-2023-12-01.json`・`models/codedeploy/service/2014-10-06/codedeploy-2014-10-06.json`
+- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_cloud9.html`・`list_codeartifact.html`・`list_codebuild.html`・`list_codecommit.html`・`list_codeconnections.html`。`codecatalyst` は節が無く `not listed`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
+- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `cloud9/2017-09-23`・`codeartifact/2018-09-22`・`codebuild/2016-10-06`・`codecatalyst/2022-09-28`・`codecommit/2015-04-13`・`codeconnections/2023-12-01` の `service-2.json` から `xform_name` で導出
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `cloud9`・`codeartifact`・`codebuild`・`codecatalyst`・`codecommit`・`codeconnections` ページに載るコマンドのみ
 - 手書きガイドは未収録
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
