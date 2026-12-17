@@ -1,0 +1,6 @@
+# API reference
+
+| Name | Description | Path |
+|---|---|---|
+| AWS Backup External (`backup-external`) | Provides operations to manage appliances, resource providers, and resource targets in AWS Backup External. | [backup-external/README.md](backup-external/README.md) |
+| AWS Backup Gateway (`backup-gateway`) | Backup gateway connects Backup to your hypervisor, so you can create, store, and restore backups of your virtual ... | [backup-gateway/README.md](backup-gateway/README.md) |
