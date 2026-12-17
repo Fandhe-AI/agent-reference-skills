@@ -1,7 +1,7 @@
 ---
 name: aws-devtools-cicd
 description: >
-  AWS (Amazon Web Services) の開発者ツール・CI/CD の API リファレンス。Cloud9 (cloud9: CreateEnvironmentEC2・DescribeEnvironments)、CodeArtifact (codeartifact: CreateRepository・GetAuthorizationToken・PublishPackageVersion)、CodeBuild (codebuild: CreateProject・StartBuild・BatchGetBuilds・CreateFleet)、codecatalyst (CreateDevEnvironment・StartWorkflowRun) の operation・データ型・エラー型、codecommit のデータ型。IAM アクション・CLI・boto3 行。
+  AWS の開発者ツール・CI/CD の API リファレンス。Cloud9 (cloud9: CreateEnvironmentEC2)、CodeArtifact (codeartifact: CreateRepository・GetAuthorizationToken)、CodeBuild (codebuild: CreateProject・StartBuild・BatchGetBuilds)、CodeCatalyst (codecatalyst: CreateDevEnvironment・StartWorkflowRun)、CodeCommit (codecommit) の operation・データ型・エラー型。IAM アクション・CLI・boto3 行。
 user-invocable: false
 ---
 
