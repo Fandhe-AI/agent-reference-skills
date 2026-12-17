@@ -97,5 +97,29 @@
 | `ModifyReplicationSubnetGroup` | Modifies the settings for the specified replication subnet group. | [operations-3.md](operations-3.md#modifyreplicationsubnetgroup) |
 | `ModifyReplicationTask` | Modifies the specified replication task. | [operations-3.md](operations-3.md#modifyreplicationtask) |
 | `MoveReplicationTask` | Moves a replication task from its current replication instance to a different target replication instance using the ... | [operations-3.md](operations-3.md#movereplicationtask) |
+| `RebootReplicationInstance` | Reboots a replication instance. | [operations-4.md](operations-4.md#rebootreplicationinstance) |
+| `RefreshSchemas` | Populates the schema for the specified endpoint. | [operations-4.md](operations-4.md#refreshschemas) |
+| `ReloadReplicationTables` | Reloads the target database table with the source data for a given DMS Serverless replication configuration. | [operations-4.md](operations-4.md#reloadreplicationtables) |
+| `ReloadTables` | Reloads the target database table with the source data. | [operations-4.md](operations-4.md#reloadtables) |
+| `RemoveTagsFromResource` | Removes metadata tags from an DMS resource, including replication instance, endpoint, subnet group, and migration task. | [operations-4.md](operations-4.md#removetagsfromresource) |
+| `RunFleetAdvisorLsaAnalysis` | Runs large-scale assessment (LSA) analysis on every Fleet Advisor collector in your account. | [operations-4.md](operations-4.md#runfleetadvisorlsaanalysis) |
+| `StartDataMigration` | Starts the specified data migration. | [operations-4.md](operations-4.md#startdatamigration) |
+| `StartExtensionPackAssociation` | Queues the installation of the extension pack on your target database. | [operations-4.md](operations-4.md#startextensionpackassociation) |
+| `StartMetadataModelAssessment` | Queues an assessment of the selected source metadata models (database objects such as tables, views, and procedures) to ... | [operations-4.md](operations-4.md#startmetadatamodelassessment) |
+| `StartMetadataModelConversion` | Queues a conversion of the selected source metadata models (database objects such as tables, views, and procedures) to ... | [operations-4.md](operations-4.md#startmetadatamodelconversion) |
+| `StartMetadataModelCreation` | Queues the creation of a metadata model in the source metadata tree. | [operations-4.md](operations-4.md#startmetadatamodelcreation) |
+| `StartMetadataModelExportAsScript` | Queues an export of metadata models (database objects such as tables, views, and procedures) as a data definition ... | [operations-4.md](operations-4.md#startmetadatamodelexportasscript) |
+| `StartMetadataModelExportToTarget` | Queues an export of the selected converted metadata models (database objects such as tables, views, and procedures) to ... | [operations-4.md](operations-4.md#startmetadatamodelexporttotarget) |
+| `StartMetadataModelImport` | Queues an import of metadata models (database objects such as tables, views, and procedures) from your data provider ... | [operations-4.md](operations-4.md#startmetadatamodelimport) |
+| `StartRecommendations` | Starts the analysis of your source database to provide recommendations of target engines. | [operations-4.md](operations-4.md#startrecommendations) |
+| `StartReplication` | For a given DMS Serverless replication configuration, DMS connects to the source endpoint and collects the metadata to ... | [operations-4.md](operations-4.md#startreplication) |
+| `StartReplicationTask` | Starts the replication task. | [operations-4.md](operations-4.md#startreplicationtask) |
+| `StartReplicationTaskAssessment` | Starts the replication task assessment for unsupported data types in the source database. | [operations-4.md](operations-4.md#startreplicationtaskassessment) |
+| `StartReplicationTaskAssessmentRun` | Starts a new premigration assessment run for one or more individual assessments of a migration task. | [operations-4.md](operations-4.md#startreplicationtaskassessmentrun) |
+| `StopDataMigration` | Stops the specified data migration. | [operations-4.md](operations-4.md#stopdatamigration) |
+| `StopReplication` | For a given DMS Serverless replication configuration, DMS stops any and all ongoing DMS Serverless replications. | [operations-4.md](operations-4.md#stopreplication) |
+| `StopReplicationTask` | Stops the replication task. | [operations-4.md](operations-4.md#stopreplicationtask) |
+| `TestConnection` | Tests the connection between the replication instance and the endpoint. | [operations-4.md](operations-4.md#testconnection) |
+| `UpdateSubscriptionsToEventBridge` | Migrates 10 active and enabled Amazon SNS subscriptions at a time and converts them to corresponding Amazon EventBridge ... | [operations-4.md](operations-4.md#updatesubscriptionstoeventbridge) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `database-migration-service`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `database-migration-service`. | [shapes-2.md](shapes-2.md) |
