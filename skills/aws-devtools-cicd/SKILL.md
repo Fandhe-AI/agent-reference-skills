@@ -24,7 +24,7 @@ AWS (Amazon Web Services) の開発者ツール・CI/CD 系スキル。Smithy �
 - `codecommit` は 80 operation
 - `codeconnections` は 27 operation
 - Cloud9 は新規顧客には提供されていない（各ページの説明どおり）
-- 未収録: `codeguru-reviewer`・codeguru-security`・`codeguruprofiler`・`codepipeline`・`codestar-connections`・`codestar-notifications`・`device-farm`・`proton` の API
+- 未収録: `codeguru-reviewer`・`codeguru-security`・`codeguruprofiler`・`codepipeline`・`codestar-connections`・`codestar-notifications`・`device-farm`・`proton` の API
 - 未収録: IAM アクションのページ（`references/iam-actions/`）
 - 未収録: 手書きガイド（範囲は未定）
 
