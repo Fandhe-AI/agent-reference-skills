@@ -10,3 +10,4 @@
 | Elastic Disaster Recovery Service (`drs`) | AWS Elastic Disaster Recovery Service. | [drs/README.md](drs/README.md) |
 | Amazon Elastic File System (`efs`) | Amazon Elastic File System (Amazon EFS) provides simple, scalable file storage for use with Amazon EC2 Linux and Mac ... | [efs/README.md](efs/README.md) |
 | Amazon FSx (`fsx`) | Amazon FSx is a fully managed service that makes it easy for storage and application administrators to launch and use ... | [fsx/README.md](fsx/README.md) |
+| Amazon Glacier (`glacier`) | Amazon Glacier (Glacier) is a storage solution for "cold data." | [glacier/README.md](glacier/README.md) |
