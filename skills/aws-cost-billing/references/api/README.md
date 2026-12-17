@@ -13,3 +13,5 @@
 | Compute Optimizer Automation (`compute-optimizer-automation`) | Automation is a feature within Amazon Web Services Compute Optimizer that enables you to apply optimization ... | [compute-optimizer-automation/README.md](compute-optimizer-automation/README.md) |
 | AWS Cost and Usage Report Service (`cost-and-usage-report-service`) | You can use the Amazon Web Services Cost and Usage Report API to programmatically create, query, and delete Amazon Web ... | [cost-and-usage-report-service/README.md](cost-and-usage-report-service/README.md) |
 | AWS Cost Explorer Service (`cost-explorer`) | You can use the Cost Explorer API to programmatically query your cost and usage data. | [cost-explorer/README.md](cost-explorer/README.md) |
+| Cost Optimization Hub (`cost-optimization-hub`) | You can use the Cost Optimization Hub API to programmatically identify, filter, aggregate, and quantify savings for ... | [cost-optimization-hub/README.md](cost-optimization-hub/README.md) |
+| AWS Free Tier (`freetier`) | You can use the Amazon Web Services Free Tier API to query programmatically your Free Tier usage data. | [freetier/README.md](freetier/README.md) |
