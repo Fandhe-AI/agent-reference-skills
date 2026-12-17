@@ -37,9 +37,9 @@ skills/aws-governance-ops/
       fis/               # README.md / operations-1.md / shapes-1.md
       health/            # README.md / operations-1.md / shapes-1.md
       license-manager/   # README.md / operations-1.md〜operations-2.md / shapes-1.md
+      license-manager-linux-subscriptions/ と license-manager-user-subscriptions/  # README.md / operations-1.md / shapes-1.md
       mpa/               # README.md / operations-1.md / shapes-1.md
       notifications/     # README.md / shapes-1.md
-      license-manager-linux-subscriptions/ と license-manager-user-subscriptions/  # README.md / operations-1.md / shapes-1.md
 ```
 
 `samples/` と `scripts/` は無い。
