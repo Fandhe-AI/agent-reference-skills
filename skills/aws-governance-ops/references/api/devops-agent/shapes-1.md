@@ -729,9 +729,11 @@ Adapted (not in the official docs): the second example host name in the `instanc
 - Kind: structure
 - Authorization discovery configuration for MCP server.
 
+Adapted (not in the official docs): the `pattern` constraint in the `returnToEndpoint` row keeps only the alternatives for subdomains of `console.aws.amazon.com` and of `aidevops.global.app.aws`; the alternatives for internal AWS environments are removed.
+
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `returnToEndpoint` | string | yes | pattern `^https://([a-zA-Z0-9.-]*\.(console\.(aws\|aws-dev)\|awsc-(integ\|preprod)\.aws)\.amazon\.com\|[a-zA-Z0-9-]+\.aidevops(-beta\|-gamma)?\.global\.app\.aws)(/.*)?$` | The endpoint to return to after OAuth flow completes (must be AWS console domain) |
+| `returnToEndpoint` | string | yes | pattern `^https://([a-zA-Z0-9.-]*\.console\.aws\.amazon\.com\|[a-zA-Z0-9-]+\.aidevops\.global\.app\.aws)(/.*)?$` | The endpoint to return to after OAuth flow completes (must be AWS console domain) |
 
 ### MCPServerAuthorizationMethod
 
@@ -793,12 +795,14 @@ Adapted (not in the official docs): the second example host name in the `instanc
 - Kind: structure
 - OAuth 3-legged authorization configuration for MCP server.
 
+Adapted (not in the official docs): the `pattern` constraint in the `returnToEndpoint` row keeps only the alternatives for subdomains of `console.aws.amazon.com` and of `aidevops.global.app.aws`; the alternatives for internal AWS environments are removed.
+
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `clientName` | string | no | length 1..100; pattern `^[\p{L}\p{N}\p{Z}._-]+$` | User friendly OAuth client name specified by end user. |
 | `clientId` | string | yes | length 1..255; pattern `^[\u0020-\u007E]+$`; sensitive | OAuth client ID for authenticating with the service. |
 | `exchangeParameters` | map<string, string> | no |  | OAuth token exchange parameters for authenticating with the service. |
-| `returnToEndpoint` | string | yes | pattern `^https://([a-zA-Z0-9.-]*\.(console\.(aws\|aws-dev)\|awsc-(integ\|preprod)\.aws)\.amazon\.com\|[a-zA-Z0-9-]+\.aidevops(-beta\|-gamma)?\.global\.app\.aws)(/.*)?$` | The endpoint to return to after OAuth flow completes (must be AWS console domain) |
+| `returnToEndpoint` | string | yes | pattern `^https://([a-zA-Z0-9.-]*\.console\.aws\.amazon\.com\|[a-zA-Z0-9-]+\.aidevops\.global\.app\.aws)(/.*)?$` | The endpoint to return to after OAuth flow completes (must be AWS console domain) |
 | `authorizationUrl` | string | yes | pattern `^https://[a-zA-Z0-9.-]+(?::[0-9]+)?(?:/.*)?$` | OAuth authorization URL for 3LO authentication. |
 | `exchangeUrl` | string | yes | pattern `^https://[a-zA-Z0-9.-]+(?::[0-9]+)?(?:/.*)?$` | OAuth token exchange URL. |
 | `clientSecret` | string | no | length 0..512; pattern `^[\S]*$`; sensitive | OAuth client secret for authenticating with the service. Required for confidential clients or when PKCE is not supported. Optional for public clients using PKCE. |
@@ -1465,6 +1469,8 @@ Adapted (not in the official docs): the second example host name in the `instanc
 - Deprecated: members of the data type `MCPServerSigV4AuthorizationConfig`: `roleArn` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Use mcpRoleArn instead.", since "2026-05-27").
 - Deprecated: members of the data type `RegisteredMCPServerSigV4Details`: `roleArn` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Use mcpRoleArn instead.", since "2026-05-27").
 - Adapted from the official docs: the model documentation of `GitLabConfiguration.instanceIdentifier` gives `gitlab.com` and a second example host name that names an internal AWS test environment rather than a GitLab instance customers use; the table shows the reserved example domain `gitlab.example.com` in its place so that the internal host name is not repeated
+- Adapted from the official docs: the `smithy.api#pattern` of `MCPServerAuthorizationDiscoveryConfig.returnToEndpoint` also accepts host names of internal AWS test environments, which are not endpoints customers use; the table shows the pattern with only the public alternatives (subdomains of `console.aws.amazon.com` and of `aidevops.global.app.aws`) so that the internal host names are not repeated
+- Adapted from the official docs: the `smithy.api#pattern` of `MCPServerOAuth3LOConfig.returnToEndpoint` also accepts host names of internal AWS test environments, which are not endpoints customers use; the table shows the pattern with only the public alternatives (subdomains of `console.aws.amazon.com` and of `aidevops.global.app.aws`) so that the internal host names are not repeated
 
 ## Related
 
