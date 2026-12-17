@@ -93,6 +93,51 @@
 | `GetEnvironmentCredentials` | Gets the credentials of an environment in Amazon DataZone. | [operations-2.md](operations-2.md#getenvironmentcredentials) |
 | `GetEnvironmentProfile` | Gets an evinronment profile in Amazon DataZone. | [operations-2.md](operations-2.md#getenvironmentprofile) |
 | `GetFormType` | Gets a metadata form type in Amazon DataZone. | [operations-2.md](operations-2.md#getformtype) |
+| `GetGlossary` | Gets a business glossary in Amazon DataZone. | [operations-3.md](operations-3.md#getglossary) |
+| `GetGlossaryTerm` | Gets a business glossary term in Amazon DataZone. | [operations-3.md](operations-3.md#getglossaryterm) |
+| `GetGroupProfile` | Gets a group profile in Amazon DataZone. | [operations-3.md](operations-3.md#getgroupprofile) |
+| `GetIamPortalLoginUrl` | Gets the data portal URL for the specified Amazon DataZone domain. | [operations-3.md](operations-3.md#getiamportalloginurl) |
+| `GetJobRun` | The details of the job run. | [operations-3.md](operations-3.md#getjobrun) |
+| `GetLineageEvent` | Describes the lineage event. | [operations-3.md](operations-3.md#getlineageevent) |
+| `GetLineageNode` | Gets the data lineage node. | [operations-3.md](operations-3.md#getlineagenode) |
+| `GetListing` | Gets a listing (a record of an asset at a given time). | [operations-3.md](operations-3.md#getlisting) |
+| `GetMetadataGenerationRun` | Gets a metadata generation run in Amazon DataZone. | [operations-3.md](operations-3.md#getmetadatagenerationrun) |
+| `GetNotebook` | Gets the details of a notebook in Amazon SageMaker Unified Studio. | [operations-3.md](operations-3.md#getnotebook) |
+| `GetNotebookExport` | Gets the details of a notebook export in Amazon SageMaker Unified Studio. | [operations-3.md](operations-3.md#getnotebookexport) |
+| `GetNotebookRun` | Gets the details of a notebook run in Amazon SageMaker Unified Studio. | [operations-3.md](operations-3.md#getnotebookrun) |
+| `GetProject` | Gets a project in Amazon DataZone. | [operations-3.md](operations-3.md#getproject) |
+| `GetProjectProfile` | The details of the project profile. | [operations-3.md](operations-3.md#getprojectprofile) |
+| `GetRule` | Gets the details of a rule in Amazon DataZone. | [operations-3.md](operations-3.md#getrule) |
+| `GetSubscription` | Gets a subscription in Amazon DataZone. | [operations-3.md](operations-3.md#getsubscription) |
+| `GetSubscriptionGrant` | Gets the subscription grant in Amazon DataZone. | [operations-3.md](operations-3.md#getsubscriptiongrant) |
+| `GetSubscriptionRequestDetails` | Gets the details of the specified subscription request. | [operations-3.md](operations-3.md#getsubscriptionrequestdetails) |
+| `GetSubscriptionTarget` | Gets the subscription target in Amazon DataZone. | [operations-3.md](operations-3.md#getsubscriptiontarget) |
+| `GetTimeSeriesDataPoint` | Gets the existing data point for the asset. | [operations-3.md](operations-3.md#gettimeseriesdatapoint) |
+| `GetUserProfile` | Gets a user profile in Amazon DataZone. | [operations-3.md](operations-3.md#getuserprofile) |
+| `ListAccountPools` | Lists existing account pools. | [operations-3.md](operations-3.md#listaccountpools) |
+| `ListAccountsInAccountPool` | Lists the accounts in the specified account pool. | [operations-3.md](operations-3.md#listaccountsinaccountpool) |
+| `ListAssetFilters` | Lists asset filters. | [operations-3.md](operations-3.md#listassetfilters) |
+| `ListAssetRevisions` | Lists the revisions for the asset. | [operations-3.md](operations-3.md#listassetrevisions) |
+| `ListConnections` | Lists connections. | [operations-3.md](operations-3.md#listconnections) |
+| `ListDataProductRevisions` | Lists data product revisions. | [operations-3.md](operations-3.md#listdataproductrevisions) |
+| `ListDataSourceRunActivities` | Lists data source run activities. | [operations-3.md](operations-3.md#listdatasourcerunactivities) |
+| `ListDataSourceRuns` | Lists data source runs in Amazon DataZone. | [operations-3.md](operations-3.md#listdatasourceruns) |
+| `ListDataSources` | Lists data sources in Amazon DataZone. | [operations-3.md](operations-3.md#listdatasources) |
+| `ListDesignations` | Lists the designations in a domain. | [operations-3.md](operations-3.md#listdesignations) |
+| `ListDomainUnitsForParent` | Lists child domain units for the specified parent domain unit. | [operations-3.md](operations-3.md#listdomainunitsforparent) |
+| `ListDomains` | Lists Amazon DataZone domains. | [operations-3.md](operations-3.md#listdomains) |
+| `ListEntityOwners` | Lists the entity (domain units) owners. | [operations-3.md](operations-3.md#listentityowners) |
+| `ListEnvironmentActions` | Lists existing environment actions. | [operations-3.md](operations-3.md#listenvironmentactions) |
+| `ListEnvironmentBlueprintConfigurations` | Lists blueprint configurations for a Amazon DataZone environment. | [operations-3.md](operations-3.md#listenvironmentblueprintconfigurations) |
+| `ListEnvironmentBlueprints` | Lists blueprints in an Amazon DataZone environment. | [operations-3.md](operations-3.md#listenvironmentblueprints) |
+| `ListEnvironmentProfiles` | Lists Amazon DataZone environment profiles. | [operations-3.md](operations-3.md#listenvironmentprofiles) |
+| `ListEnvironments` | Lists Amazon DataZone environments. | [operations-3.md](operations-3.md#listenvironments) |
+| `ListJobRuns` | Lists job runs. | [operations-3.md](operations-3.md#listjobruns) |
+| `ListLineageEvents` | Lists lineage events. | [operations-3.md](operations-3.md#listlineageevents) |
+| `ListLineageNodeHistory` | Lists the history of the specified data lineage node. | [operations-3.md](operations-3.md#listlineagenodehistory) |
+| `ListMetadataGenerationRuns` | Lists all metadata generation runs. | [operations-3.md](operations-3.md#listmetadatagenerationruns) |
+| `ListNotebookRuns` | Lists notebook runs in Amazon SageMaker Unified Studio. | [operations-3.md](operations-3.md#listnotebookruns) |
+| `ListNotebooks` | Lists notebooks in Amazon SageMaker Unified Studio. | [operations-3.md](operations-3.md#listnotebooks) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `datazone`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `datazone`. | [shapes-2.md](shapes-2.md) |
 | Data types (shapes-3) | Structures, unions, enums and errors referenced by the operations of `datazone`. | [shapes-3.md](shapes-3.md) |
