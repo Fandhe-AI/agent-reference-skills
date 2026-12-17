@@ -1,0 +1,83 @@
+---
+name: aws-databases-other
+description: >
+  AWS (Amazon Web Services) の Amazon CloudDirectory (clouddirectory) の operation・データ型・エラー型。CreateDirectory・CreateSchema・ApplySchema・BatchWrite、IAM actions 行、boto3・CLI 名。部分収録で、他のデータベース（docdb・elasticache・neptune・keyspaces・memorydb・timestream-* 等）は未収録。
+user-invocable: false
+---
+
+# aws-databases-other
+
+AWS (Amazon Web Services) のその他のデータベース系スキル。現在は API モデル `clouddirectory` の一部だけを収録する。
+
+- 収録済み（一部）: `clouddirectory` の 35 operation（README の `AddFacetToObject` から `ListAttachedIndices` まで）と、データ型・エラー型
+- 各 operation に HTTP 要求行・CLI 名・boto3 メソッド名・`IAM actions` 行がある
+- 未収録: `clouddirectory` の残りの operation
+- 未収録: 残り 15 モデル（`database-migration-service`・`docdb`・`docdb-elastic`・`elasticache`・`keyspaces`・`keyspacesstreams`・`memorydb`・`neptune`・`neptune-graph`・`neptunedata`・`odb`・`simpledbv2`・`timestream-influxdb`・`timestream-query`・`timestream-write`）
+- 未収録: IAM アクションのページ（`references/iam-actions/`）
+- 未収録: 手書きガイド（範囲は未定）
+
+参照本文は英語（Smithy モデル等からの生成物）。
+
+## ディレクトリ構成
+
+```text
+skills/aws-databases-other/
+  SKILL.md
+  LICENSE.md
+  references/
+    api/                     # 機械生成: Smithy モデル
+      README.md
+      clouddirectory/
+        README.md
+        operations-1.md
+        shapes-1.md
+        shapes-2.md
+```
+
+`samples/` と `scripts/` は無い。
+
+## 探索手順
+
+1. 下記マッピング表でカテゴリを探す
+2. そのカテゴリの README.md から目的のページを特定する
+3. 該当ページを Read する
+
+補足:
+- operation は `operations-1.md` の operation 名の見出しで引ける
+- 型は `shapes-1.md`・`shapes-2.md` の `### <型名>` 見出しで引ける
+- `IAM actions` 行は Service Authorization Reference 由来
+- 範囲外のモデルはまだ引けない
+
+## タスク → カテゴリ マッピング
+
+| タスク | カテゴリ | 参照 README |
+|---|---|---|
+| 収録モデルの索引 | api | [api](references/api/README.md) |
+| directory・schema・facet・object・index・typed link・policy の作成・付け外し・取得、batch 読み書き（`CreateDirectory`・`CreateSchema`・`ApplySchema`・`BatchRead`・`BatchWrite`・`AttachObject`・`ListAttachedIndices` 等）、データ型・エラー型 | api (clouddirectory) | [clouddirectory](references/api/clouddirectory/README.md) |
+
+## 他スキルとの使い分け
+
+- DynamoDB は `aws-dynamodb`、RDS・Aurora は `aws-rds-aurora`
+- IAM ポリシー本体は `aws-iam`、サービス名から担当スキルの逆引きは `aws-services-index`
+- Google Cloud のデータベースは `gcp-databases-nosql`・`gcp-databases-relational`
+
+## 出典・ライセンス・改変
+
+出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
+
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/clouddirectory/service/2017-01-11/clouddirectory-2017-01-11.json`
+- `IAM actions` 行: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_clouddirectory.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
+- 手書きガイド: 未収録
+- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `clouddirectory/2017-01-11/service-2.json` から `xform_name` で導出
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `clouddirectory` ページに載るコマンドのみ
+
+ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
+
+- AWS ドキュメントの本文由来の内容（`references/api/` ページの「IAM actions」行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
+- AWS ドキュメントのコード（MIT-0）は、現在のページに含まれない
+- Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
+- Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
+
+改変内容: 抜粋、再構成、`Snippet taken from` による転記（shapes に Smithy JSON の行範囲を引用）、Markdown 表への変換（Smithy JSON AST の変換と、`smithy.api#documentation` の HTML の Markdown 化を含む）。
+
+本スキルは Amazon Web Services, Inc. またはその関連会社による承認・推奨を受けていない（AWS does not endorse this skill）。
