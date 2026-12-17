@@ -1,17 +1,17 @@
 ---
 name: aws-cost-billing
 description: >
-  AWS (Amazon Web Services) のコスト管理・請求 API・データ型。bcm-data-exports・bcm-dashboards・bcm-recommended-actions・applicationcostprofiler・billing・billingconductor・budgets・compute-optimizer-automation・compute-optimizer・cost-explorer。CreateExport・CreateDashboard・ListRecommendedActions・PutReportDefinition・CreateBillingView・CreateBillingGroup・CreatePricingPlan・CreateBudget・ListAccounts、IAM actions・boto3・CLI 名。部分収録
+  AWS (Amazon Web Services) のコスト管理・請求 API・データ型。bcm-data-exports・bcm-dashboards・bcm-recommended-actions・applicationcostprofiler・billing・billingconductor・budgets・compute-optimizer-automation・compute-optimizer・cost-explorer・CUR。CreateExport・CreateDashboard・ListRecommendedActions・PutReportDefinition・CreateBillingView・CreateBillingGroup・CreatePricingPlan・CreateBudget・ListAccounts、IAM actions・boto3・CLI 名
 user-invocable: false
 ---
 
 # aws-cost-billing
 
-AWS (Amazon Web Services) のコスト管理・請求系スキル。現在は部分収録。
+AWS (Amazon Web Services) のコスト管理・請求系スキル。
 
 - 収録済み（全 operation とデータ型）: `references/api/` の全 20 モデル（モデル名と製品名は `references/api/README.md`）。operation は各 `operations-1.md`、データ型は `shapes-1.md`（`compute-optimizer`・`cost-explorer` は `shapes-2.md` まで）
-- 一部（IAM）: `references/iam-actions/` は 10 prefix のみ。未収録: `compute-optimizer`・`consolidatedbilling`・`cost-optimization-hub`・`cur`・`eventsbilltoaws`・`finops-agent`・`freetier`・`invoicing`・`mapcredits`・`payments`・`pricing`・`pricingplanmanager`・`purchase-orders`・`savingsplans`・`sustainability`・`tax`
-- 未収録: 手書きガイド
+- 収録済み（IAM）: `references/iam-actions/` の全 26 prefix（prefix と製品名は `references/iam-actions/README.md`）
+- 未収録: 手書きガイド（範囲は未定）
 
 参照本文は英語（Smithy モデル等からの生成物）。
 
@@ -46,6 +46,7 @@ skills/aws-cost-billing/
       taxsettings/
       # 各 <model>/: README.md・operations-1.md・shapes-1.md（compute-optimizer・cost-explorer は shapes-2.md まで）
     iam-actions/             # 機械生成: Service Authorization Reference
+      # README.md と prefix ごとの <prefix>.md（26 ページ。一覧は README.md）
 ```
 
 `samples/` と `scripts/` は無い。
@@ -68,7 +69,7 @@ skills/aws-cost-billing/
 - `pricing-plan-manager` の IAM prefix は `pricingplanmanager:`（boto3 client 名・CLI 名は `pricing-plan-manager`）
 - `payments` の `IAM actions` 行には `aws-portal:ViewBilling` も載る（`invoicing` の一部 operation も `aws-portal:`）
 - `pricing`（Price List の照会: `GetProducts`）と `pricing-plan-manager`（定額料金サブスクリプション: `CreateSubscription`）は別モデル
-- IAM のアクション・リソース型・condition key は `references/iam-actions/README.md` から prefix のページへ。prefix はモデル名と違う場合がある（`aco-automation` = `compute-optimizer-automation`、`tax` = `taxsettings`）。`aws-portal`・`bcm-data-hub` に対応する API モデルは本スキルに無い
+- IAM のアクション・リソース型・condition key は `references/iam-actions/README.md` から prefix のページへ。prefix はモデル名と違う場合がある（`aco-automation` = `compute-optimizer-automation`、`cur` = `cost-and-usage-report-service`、`tax` = `taxsettings`）。`aws-portal`・`bcm-data-hub`・`consolidatedbilling`・`eventsbilltoaws`・`finops-agent`・`mapcredits`・`purchase-orders` に対応する API モデルは本スキルに無い
 - 範囲外の operation・モデルは未収録のため、このスキルでは引けない
 
 ## タスク → カテゴリ マッピング
@@ -98,7 +99,7 @@ skills/aws-cost-billing/
 | Savings Plans の operation（CreateSavingsPlan・DescribeSavingsPlans・DescribeSavingsPlansOfferingRates 等） | api (savingsplans) | [savingsplans](references/api/savingsplans/README.md) |
 | Sustainability の operation（GetEstimatedCarbonEmissions・GetEstimatedWaterAllocation 等） | api (sustainability) | [sustainability](references/api/sustainability/README.md) |
 | Tax Settings の operation（PutTaxRegistration・ListTaxRegistrations・PutTaxExemption 等） | api (taxsettings) | [taxsettings](references/api/taxsettings/README.md) |
-| 収録済み 10 prefix の IAM アクション・リソース型・condition key、operation との対応 | iam-actions | [iam-actions](references/iam-actions/README.md) |
+| 全 26 prefix の IAM アクション・リソース型・condition key、operation との対応 | iam-actions | [iam-actions](references/iam-actions/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -113,14 +114,14 @@ skills/aws-cost-billing/
 
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（版は各ページの `source:` に記載）
 - IAM アクションのページ（`references/iam-actions/`）と operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
-- ポリシー例（`iam-actions/` の 7 ページ）: 各ページ Notes の `Source:` 行の AWS ガイド（Markdown twin）、取得 2026-12-01（`bcm-dashboards`・`billingconductor` は 2026-12-17）（MIT-0）
+- ポリシー例（`iam-actions/` の 10 ページ）: 各ページ Notes の `Source:` 行の AWS ガイド（Markdown twin）、取得 2026-12-01（`compute-optimizer` は Compute Optimizer User Guide の security-iam、`pricing`・`purchase-orders` は Billing User Guide の billing-example-policies。`bcm-dashboards`・`billingconductor` は 2026-12-17）（MIT-0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `service-2.json` から `xform_name` で導出（収録済みの全モデル）
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の各モデルのページに載るコマンドのみ（収録済みの全モデル）
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - AWS ドキュメントの本文由来の内容（`references/iam-actions/` と `references/api/` ページの「IAM actions」行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（ポリシー例）は MIT-0（`iam-actions/` の `aco-automation`・`bcm-dashboards`・`bcm-data-exports`・`bcm-data-hub`・`billing`・`billingconductor`・`budgets`）
+- AWS ドキュメントのコード（ポリシー例）は MIT-0（`iam-actions/` の `aco-automation`・`bcm-dashboards`・`bcm-data-exports`・`bcm-data-hub`・`billing`・`billingconductor`・`budgets`・`compute-optimizer`・`pricing`・`purchase-orders`）
 - Smithy モデル由来の `references/api/`（`smithy.api#examples` の例を含む）と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
