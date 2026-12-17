@@ -41,6 +41,8 @@ B_LINE = [re.compile(r'^(GET|POST|PUT|DELETE|PATCH|HEAD) /\S* HTTP/1\.1$'),
           re.compile(r'^$')]
 
 
+TWIN_WS = re.compile(r'(\b20(?:12|08)-10-17"?,?)[ \t\u00a0]*\t[ \t\u00a0]*')
+
 def kind(p):
     b = os.path.basename(p)
     if '/iam-actions/' in p:
@@ -53,6 +55,7 @@ def kind(p):
 
 
 _model_lines = {}
+CUR_PAGE = ''
 
 
 def model_lines(src_url):
@@ -121,11 +124,87 @@ def stated_range(prev):
     return (int(m.group(1)), int(m.group(2))) if m else None
 
 
+# 2026-12-14（gen68、PR #2980）: iam-actions ページの docs twin の snippet で、twin がポリシー例の値を Markdown リンク
+# [text](http(s)://...) で書くもの（Amazon MQ）は、gen_iam.py がリンク構文だけを除いて写し、前置きを
+# "verbatim except for the Markdown link syntax removed as noted below" にして、fence の直前に Adapted 行を置く。
+# 独立性のため正規表現と Adapted の文はここに別に書く（verify_twin_snippets.py にも別に書いてある）。A にするのは、
+# 前置き・空行・Adapted 行・空行・fence の並びで、twin の行範囲に空白列の除去とリンク構文の除去を当てた結果が本文と一致し、
+# 除いたリンクが 1 件以上で、Adapted 行が件数から計算し直した文と完全に一致するときだけ。それ以外の Adapted は C
+MDLINK = re.compile(r'\[([^\[\]\n]+)\]\(https?://[^\s)]+\)')
+LINK_PRE = ', verbatim except for the Markdown link syntax removed as noted below: '
+
+
+def link_adapted_line(n):
+    return (f'Adapted (not in the official docs): the Markdown twin writes {n} value{"s" if n != 1 else ""} in this policy '
+            'as Markdown links (`[text](url)`); the link syntax is removed and only the link text is kept, so that the '
+            'policy is valid JSON.')
+
+
+def classify_link_adapted(before, head, adl, body):
+    if '/references/iam-actions/' not in CUR_PAGE:
+        return 'C', 'link-removal adapted snippet outside an iam-actions page'
+    if LINK_PRE not in head:
+        return 'C', 'adapted docs-twin snippet whose preface does not state the link-syntax removal'
+    if len(before) < 4 or before[-1] != '' or before[-2] != adl or before[-3] != '' or before[-4] != head:
+        return 'C', 'link-removal adapted snippet: preface / Adapted line / fence not adjacent'
+    url = re.search(r'of its Markdown twin (https://\S+?),', head)
+    ml = model_lines(url.group(1)) if url else None
+    rg = stated_range(head)
+    if ml is None or not rg:
+        return 'C', 'link-removal adapted snippet: twin or line range not resolvable (fail-closed)'
+    seg = [TWIN_WS.sub(r'\1', x) for x in ml[rg[0] - 1:rg[1]]]
+    nl = sum(len(MDLINK.findall(x)) for x in seg)
+    if nl == 0:
+        return 'C', 'link-removal adapted snippet: the stated twin lines contain no Markdown link'
+    if adl != link_adapted_line(nl):
+        return 'C', 'link-removal adapted snippet: Adapted line differs from the one recomputed from the twin'
+    if [MDLINK.sub(r'\1', x) for x in seg] != body:
+        return 'C', 'link-removal adapted snippet: body differs from the twin lines with the link syntax removed'
+    return 'A', 'snippet, docs twin lines with the Markdown link syntax removed (Adapted, stated range checked)'
+
+
+# 2026-12-15（gen72、PR #3001）: twin が置き換え用の値を {{...}} で囲むものは、gen_iam.py が同じ行で閉じる組の括弧だけを
+# 外し、前置きを "verbatim except for the placeholder braces removed as noted below" にして Adapted 行を置く。正規表現と
+# 文はここに別に書く。A は並び・件数から計算し直した Adapted 行・外した結果と本文の一致・行をまたぐ {{ が無いときだけ
+BRACE = re.compile(r'\{\{([^{}\n]+)\}\}')
+BRACE_PRE = ', verbatim except for the placeholder braces removed as noted below: '
+
+
+def brace_adapted_line(n):
+    return (f'Adapted (not in the official docs): the Markdown twin wraps {n} placeholder value{"s" if n != 1 else ""} in this '
+            'policy in double curly braces (`{{...}}`); the braces are removed and only the values are kept.')
+
+
+def classify_brace_adapted(before, head, adl, body):
+    if '/references/iam-actions/' not in CUR_PAGE:
+        return 'C', 'brace-removal adapted snippet outside an iam-actions page'
+    if len(before) < 4 or before[-1] != '' or before[-2] != adl or before[-3] != '' or before[-4] != head:
+        return 'C', 'brace-removal adapted snippet: preface / Adapted line / fence not adjacent'
+    url = re.search(r'of its Markdown twin (https://\S+?),', head)
+    ml = model_lines(url.group(1)) if url else None
+    rg = stated_range(head)
+    if ml is None or not rg:
+        return 'C', 'brace-removal adapted snippet: twin or line range not resolvable (fail-closed)'
+    seg = [TWIN_WS.sub(r'\1', x) for x in ml[rg[0] - 1:rg[1]]]
+    nb = sum(len(BRACE.findall(x)) for x in seg)
+    if nb == 0 or any('{{' in BRACE.sub('', x) or MDLINK.search(x) for x in seg):
+        return 'C', 'brace-removal adapted snippet: no same-line {{ }} pair, an unclosed {{ or a Markdown link in the twin lines'
+    if adl != brace_adapted_line(nb):
+        return 'C', 'brace-removal adapted snippet: Adapted line differs from the one recomputed from the twin'
+    if [BRACE.sub(r'\1', x) for x in seg] != body:
+        return 'C', 'brace-removal adapted snippet: body differs from the twin lines with the placeholder braces removed'
+    return 'A', 'snippet, docs twin lines with the placeholder braces removed (Adapted, stated range checked)'
+
+
 def classify_adapted(before, adl, body, src):
     """公式例を直した fence（2026-12-03、data/example_fixes.tsv）: 直前の Adapted 行の前が「Example from the model」の見出しで、
     その行範囲のモデルの行に example_fixes.tsv の行（Adapted の文が一致するもの）の置き換えを当てた結果が本文と一致するときだけ A。"""
     ne = [x for x in before if x.strip()]
     head = ne[-2] if len(ne) >= 2 else ''
+    if head.startswith('Snippet taken from https://docs.aws.amazon.com/'):
+        if BRACE_PRE in head:
+            return classify_brace_adapted(before, head, adl, body)
+        return classify_link_adapted(before, head, adl, body)
     if not head.startswith('Example from the model (`smithy.api#examples`'):
         return 'C', 'adapted fence without an Example from the model heading'
     ml = model_lines(src)
@@ -137,8 +216,18 @@ def classify_adapted(before, adl, body, src):
     rows = [r for r in rows if adl == 'Adapted (not in the official docs): ' + r['adapted']]
     if len(rows) != 1:
         return 'C', 'adapted example: no single matching row in data/example_fixes.tsv'
-    orig = '\n'.join(ml[rg[0] - 1:rg[1]])
-    if orig.count(rows[0]['old']) != int(rows[0].get('count') or 1) or orig.replace(rows[0]['old'], rows[0]['new']).split('\n') != body:
+    r0 = rows[0]
+    cnt = int(r0.get('count') or 1)
+    seg = ml[rg[0] - 1:rg[1]]
+    # 列 scope（2026-12-13）: last は最後の行だけに置き換えを当てる（gen_ops.example_fix_apply と同じ規則）
+    if (r0.get('scope') or '') == 'last':
+        got = seg[:-1] + [seg[-1].replace(r0['old'], r0['new'])] if seg and seg[-1].count(r0['old']) == cnt else None
+    elif (r0.get('scope') or '') == '':
+        orig = '\n'.join(seg)
+        got = orig.replace(r0['old'], r0['new']).split('\n') if orig.count(r0['old']) == cnt else None
+    else:
+        got = None
+    if got != body:
         return 'C', 'adapted example: body differs from the model lines with the example_fixes.tsv replacement'
     if not inside_examples(ml, rg[0]):
         return 'C', 'adapted example: lines are not inside a smithy.api#examples trait'
@@ -185,8 +274,13 @@ def classify(prev, lang, body, src):
         rg = stated_range(prev)
         if not rg:
             return 'C', 'snippet: no stated line range (fail-closed)'
-        if ml[rg[0] - 1:rg[1]] != body:
-            return 'C', 'snippet: stated line range does not match the body'
+        seg = ml[rg[0] - 1:rg[1]]
+        if seg != body:
+            # 2026-12-11: docs twin の snippet は、twin だけに入る "Version":"2012-10-17", 直後の空白列（clean_twin.py の規則 3、
+            # HTML 版には無い）を除いて写したものも一致とみなす（gen_iam.py がそう写す）。除去以外の違いは従来どおり C
+            if [TWIN_WS.sub(r'\1', x) for x in seg] != body:
+                return 'C', 'snippet: stated line range does not match the body'
+            ml = [TWIN_WS.sub(r'\1', x) for x in ml]
         if not contiguous(body, ml):
             return 'C', 'snippet not contiguous in the source'
         kindsrc = 'docs twin' if (url.group(1) if url.re.groups else url.group(0)).startswith('https://docs.aws.amazon.com/') else 'model'
@@ -207,6 +301,7 @@ for p in sorted(glob.glob(os.path.join(root, '**', '*.md'), recursive=True)):
     if os.sep + 'references' + os.sep not in p:
         continue
     t = open(p, encoding='utf-8').read()
+    CUR_PAGE = p
     k = kind(p)
     pages[k] += 1
     src = (re.search(r'^source:\s*(\S+)', t, re.M) or [None, None])[1]

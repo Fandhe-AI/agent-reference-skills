@@ -84,7 +84,6 @@ datasync	none	1	655	0	0
 datazone	none	1	655	0	0		
 dax	unreachable	0	655	0	0		
 dbqms	unreachable	0	655	0	0		
-detective	unreachable	0	655	0	0		
 devicefarm	unreachable	0	655	0	0		
 dlm	none	1	655	0	0		
 dms	none	1	655	0	0		
@@ -100,7 +99,6 @@ ecr-public	unreachable	0	655	0	0
 eks-auth	none	2	655	0	0		
 eks-mcp	none	1	655	0	0		
 elasticache	none	2	655	0	0		
-elasticbeanstalk	unreachable	0	655	0	0		
 elasticfilesystem	none	1	655	0	0		
 elasticmapreduce	none	1	655	0	0		
 elastictranscoder	unreachable	0	655	0	0		
@@ -127,14 +125,13 @@ globalaccelerator	unreachable	0	655	0	0
 grafana	none	2	655	0	0		
 greengrass	none	2	655	0	0		
 groundstation	none	2	655	0	0		
-guardduty	unreachable	0	655	0	0		
 health	unreachable	0	655	0	0		
 healthlake	unreachable	0	655	0	0		
 honeycode	unreachable	0	655	0	0		
 identity-sync	none	3	655	0	0		
 identitystore-auth	none	3	655	0	0		
 importexport	unreachable	0	655	0	0		
-inspector	unreachable	0	655	0	0		
+inspector	unpublished	0	655	0	0		
 inspector-scan	none	2	655	0	0		
 inspector2-telemetry	none	2	655	0	0		
 internetmonitor	none	3	655	0	0		
@@ -199,7 +196,6 @@ notifications-contacts	none	2	655	0	0
 nova-act	none	2	655	0	0		
 oam	none	3	655	0	0		
 observabilityadmin	none	3	655	0	0		
-odb	gated	2	655	1	0		
 omics	none	2	655	0	0		
 one	unreachable	0	655	0	0		
 opensearch	none	1	655	0	0		
@@ -226,8 +222,6 @@ qdeveloper	none	2	655	0	0
 qldb	unreachable	0	655	0	0		
 quicksight	none	1	655	0	0		
 ram	none	1	655	0	0		
-rds-data	none	2	655	0	0		
-rds-db	none	2	655	0	0		
 redshift-data	none	1	655	0	0		
 redshift-serverless	none	1	655	0	0		
 refactor-spaces	none	2	655	0	0		
@@ -260,13 +254,11 @@ schemas	none	1	655	0	0
 scn	unreachable	0	655	0	0		
 security-ir	none	1	655	0	0		
 securityagent	none	1	655	0	0		
-securityhub	unreachable	0	655	0	0		
 serverlessrepo	none	1	655	0	0		
 servicecatalog	none	1	655	0	0		
 serviceextract	none	1	655	0	0		
 servicequotas	none	1	655	0	0		
 shield	none	2	655	0	0		
-signer	unreachable	0	655	0	0		
 signin	none	3	655	0	0		
 simspaceweaver	unreachable	0	655	0	0		
 sms	unreachable	0	655	0	0		

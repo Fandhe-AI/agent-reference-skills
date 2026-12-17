@@ -1,0 +1,2 @@
+model	prefix	guide	url	retrieved	quote	comment
+dynamodb	dax	Amazon DynamoDB Developer Guide (DAX access control)	https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.access-control.html	2026-12-17	However, DAX and DynamoDB have separate access control mechanisms.	the `dax:` actions authorize requests to a DAX cluster made through the DAX client, not calls to the DynamoDB endpoint, and are listed with the DAX operations (`references/api/dax/` and `references/iam-actions/dax.md`)

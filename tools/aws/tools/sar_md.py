@@ -165,6 +165,19 @@ def parse(text):
     return out
 
 
+def parse_sections(text):
+    """prefix -> [(節の題名, アンカー list_<x>, その節だけを parse した dict)]（節の出現順）。
+    parse() の併合結果は変えない（gen_ops.py / md_ops.refine / gen_index.py が使う）。gen_iam.py が、複数の節に分かれる
+    prefix（ELB と ELB V2 等、別サービスが同じ prefix を持つ）の表を節ごとに分けて出すために使う。"""
+    out = collections.defaultdict(list)
+    starts = list(SEC.finditer(text))
+    for i, m in enumerate(starts):
+        one = parse(text[m.start(): starts[i + 1].start() if i + 1 < len(starts) else len(text)])
+        for p, s in one.items():
+            out[p].append((s['titles'][0], s['anchors'][0], s))
+    return out
+
+
 def main():
     mode, path = sys.argv[1], sys.argv[2]
     md = parse(open(path, encoding='utf-8').read())
