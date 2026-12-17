@@ -6,6 +6,33 @@ does not put the script directory on sys.path). Never deletes files.
 Usage:
   python3 -I unit_tree.py build <unit> <worktree>
   python3 -I unit_tree.py check <unit> <worktree> [--base <rev>]      (default base: merge-base of origin/main and HEAD)
+  Options for both (2026-12-11, wave-2 pilot aws-cognito; wave-1 behaviour is unchanged without them):
+    --units <dir>      read the unit lists <dir>/<skill>-<n>.txt instead of $A/out/units-v11. If <dir>/_known_review.tsv
+                       exists (columns unit, path, line, rule; written only after the user approved the hits), its rows are
+                       added to KNOWN_REVIEW. A file named _known_review.PROPOSED.tsv is never read.
+    --max-bytes <n>    size cap of the staged diff in bytes (default 340,000; wave 2 uses 300,000)
+    --allow-claude-md  check only: CLAUDE.md may also change (the PR that first lands the skill adds it to Current Skills)
+  Options added 2026-12-12 (waves 2/3, gen49 / units-v12; behaviour without them is unchanged):
+    --gen <dir>        generated tree to copy / compare pages from instead of $A/out/gen38 (waves 2/3: $A/out/gen49).
+                       If <units dir>/_gen.txt exists (a path relative to $A, e.g. out/gen49) it is used when --gen is
+                       omitted, and a different --gen is an error.
+    forward links      if <units dir>/_forward_links.tsv exists (columns unit, page, target, target_unit; written by
+                       plan_units.py --allow-forward for the user-approved residual group only), a relative link that does
+                       not resolve is accepted ONLY when its (page, target) pair is listed there AND the target's unit number
+                       is greater than the unit being checked (same skill). The same pairs are the only `リンク切れ` findings of
+                       check_skills.py that are accepted. Any other broken link stays NG; once the target's unit is merged
+                       (target unit <= this unit) the link must resolve. While such an iam-actions group is incomplete,
+                       check_skills.py's count claim of that prefix in iam-actions/README.md (totals of all parts vs the
+                       partial tables) is also waived -- for that prefix only, and only until its last part is merged.
+    staged links       (2026-12-16, gen80; user decision 2026-12-16 for the ec2 iam-actions group only) if
+                       <units dir>/_staged_links.tsv exists (columns unit, page, target, restore_unit), the expected bytes of
+                       `page` in `unit` (build and the byte-identity check) are the generated page with the link
+                       `[<t>](<t>)` (t = basename of target) on its `- Other parts of this prefix:` line replaced by
+                       `` `<t>` (not included) `` -- the target does not exist yet, so the link would be broken. Each link
+                       must occur exactly once on that line (else error). `restore_unit` (later unit, same skill) must list
+                       both `page` and `target`; it then expects the normal generated page again, so after it every page is
+                       byte-identical to the generator output. While a staged iam-actions group is incomplete the README
+                       count waiver above applies to it as well.
 
 <unit> is either a unit list of units-v11 (`$A/out/units-v11/aws-iam-1.txt`, or just `aws-iam-1`) or a waiter unit id
 (`cli-waiters-3`, split of $A/out/cli-waiters-v12/units-v3/_units.tsv).
@@ -68,11 +95,45 @@ MODELS = os.path.join(A, "data", "models-pinned", "api-models-aws")
 # cli-waiters の unit 分割は units-v2（2026-12-02 コーディネーターが再分割。旧 _units.tsv は cli-waiters-1 が上限超過）
 WAIT_UNITS = os.path.join(WAIT, "units-v3", "_units.tsv")
 LIM_LINES, LIM_BYTES = 4500, 340000
+ALLOW_CLAUDE_MD = False
 # (unit, path, line in the new file, rule): gate hits approved by the coordinator. Measured 2026-12-02 by scanning every
 # unit's file set: only aws-lambda-2 has a hit, this one.
 # gen25 で同じ行が 842 -> 973 行目に移動（行の内容は gen23 の 842 行目と同一、2026-12-02 確認）。gen26 / units-v9 でも
 # aws-lambda-2 の 973 行目のまま（secret_gate で再計測、2026-12-02）。
 KNOWN_REVIEW = {("aws-lambda-2", "skills/aws-lambda/references/api/lambda/shapes-2.md", 973, "key")}
+# 2026-12-12: (page, target) -> target unit id, from <units>/_forward_links.tsv (see the docstring)
+FWD_LINKS = {}
+# 2026-12-16 (gen80): (unit, page) -> [(target, restore_unit)], from <units>/_staged_links.tsv (see the docstring)
+STAGED = {}
+OTHER_PARTS = "- Other parts of this prefix: "
+
+
+def _unit_no(uid):
+    m = re.fullmatch(r"(aws-[a-z0-9-]+?)-(\d+)", uid)
+    return (m.group(1), int(m.group(2))) if m else (uid, -1)
+
+
+def fwd_allowed(uid, page, target):
+    """True if page -> target is a listed forward link whose target unit comes after uid in the same skill."""
+    tu = FWD_LINKS.get((page, target))
+    if tu is None:
+        return False
+    (s1, n1), (s2, n2) = _unit_no(uid), _unit_no(tu)
+    return s1 == s2 and n1 >= 1 and n2 > n1
+
+
+def pending_iam_groups(uid):
+    """iam-actions page-name stems (ec2 for ec2-1.md ...) whose split group still has parts in a later unit than uid.
+    While a group is incomplete, check_skills.py's count claim for it (the README row states the totals of all parts)
+    cannot match the partial tables; only that finding is waived, and only for these stems."""
+    out = set()
+    rows = list(FWD_LINKS.items()) + [((page, t), ru) for (_, page), lst in STAGED.items() for t, ru in lst]
+    for (page, target), tu in rows:
+        if "/references/iam-actions/" in target:
+            (s1, n1), (s2, n2) = _unit_no(uid), _unit_no(tu)
+            if s1 == s2 and n2 > n1:
+                out.add(re.sub(r"-\d+\.md$", "", os.path.basename(target)))
+    return out
 
 
 def die(msg, rc=2):
@@ -126,6 +187,28 @@ def resolve(unit):
     if bad:
         die(f"unit lists files outside skills/{skill}/: {bad[:3]}")
     return base, skill, GEN, files, preds
+
+
+def expected_page(uid, gen, rel):
+    """Bytes the unit `uid` must carry for page `rel`: the generated page, with the staged links of _staged_links.tsv
+    (only for this unit and page) written as `` `<t>` (not included) `` on the "Other parts of this prefix" line."""
+    data = open(gen_path(gen, rel), "rb").read()
+    rows = STAGED.get((uid, rel))
+    if not rows:
+        return data
+    lines = data.decode("utf-8").split("\n")
+    idx = [i for i, l in enumerate(lines) if l.startswith(OTHER_PARTS)]
+    if len(idx) != 1:
+        die(f"staged page {rel}: {len(idx)} '{OTHER_PARTS.strip()}' lines in the generated page (need exactly 1)")
+    line = lines[idx[0]]
+    for target, _ru in rows:
+        t = os.path.basename(target)
+        link = f"[{t}]({t})"
+        if line.count(link) != 1 or data.decode("utf-8").count(link) != 1:
+            die(f"staged page {rel}: link {link} must occur exactly once, on the Other parts line")
+        line = line.replace(link, f"`{t}` (not included)")
+    lines[idx[0]] = line
+    return "\n".join(lines).encode("utf-8")
 
 
 def is_page(rel):
@@ -195,7 +278,7 @@ def build(unit, wt):
         src = gen_path(gen, rel)
         if not os.path.exists(src):
             die(f"generated page missing: {src}")
-        data = open(src, "rb").read()
+        data = expected_page(uid, gen, rel)
         dst = os.path.join(wt, rel)
         if os.path.exists(dst):
             if open(dst, "rb").read() == data:
@@ -258,8 +341,10 @@ def check(unit, wt, base):
     (bad if miss else ok)("predecessor units present" + (": " + "; ".join(miss) if miss else f" ({len(preds)})"))
     diffp = [rel for rel in files if is_page(rel)
              and (not os.path.exists(os.path.join(wt, rel))
-                  or open(os.path.join(wt, rel), "rb").read() != open(gen_path(gen, rel), "rb").read())]
+                  or open(os.path.join(wt, rel), "rb").read() != expected_page(uid, gen, rel))]
+    nst = sum(1 for rel in files if (uid, rel) in STAGED)
     (bad if diffp else ok)(f"listed pages byte-identical to the generated tree ({sum(map(is_page, files))})"
+                           + (f" [{nst} with staged links per _staged_links.tsv]" if nst else "")
                            + (f": differ/missing {diffp[:5]}" if diffp else ""))
     lic = os.path.join(wt, "skills", skill, "LICENSE.md")
     (ok if os.path.exists(lic) and open(lic, "rb").read() == license_text(gen, skill) else bad)("LICENSE.md == draft")
@@ -277,6 +362,7 @@ def check(unit, wt, base):
     # links
     root = os.path.join(wt, "skills", skill)
     broken = []
+    fwd_ok = set()   # (skill-relative page, link) accepted as forward links (also used for the check_skills findings)
     for d, _, fs in os.walk(root):
         for f in fs:
             if not f.endswith(".md"):
@@ -284,9 +370,15 @@ def check(unit, wt, base):
             p = os.path.join(d, f)
             for l in links(p):
                 t = os.path.normpath(os.path.join(d, l))
+                if t.startswith(root + os.sep) and not os.path.exists(t) and \
+                        fwd_allowed(uid, os.path.relpath(p, wt), os.path.relpath(t, wt)):
+                    fwd_ok.add((os.path.relpath(p, root), l))
+                    continue
                 if not t.startswith(root + os.sep) or not os.path.exists(t):
                     broken.append(f"{os.path.relpath(p, wt)} -> {l}")
-    (bad if broken else ok)(f"relative links resolve inside the skill" + (f": {len(broken)} broken, e.g. {broken[:3]}" if broken else ""))
+    (bad if broken else ok)(f"relative links resolve inside the skill" + (f": {len(broken)} broken, e.g. {broken[:3]}" if broken else "")
+                            + (f" (plus {len(fwd_ok)} listed forward links to later units of the same model, "
+                               f"_forward_links.tsv)" if fwd_ok else ""))
     # git state
     if base is None:
         base = git(wt, "merge-base", "origin/main", "HEAD").strip()
@@ -294,7 +386,7 @@ def check(unit, wt, base):
     unstaged = [l for l in st if l[1] != " " or l.startswith("??")]
     (bad if unstaged else ok)("everything staged (no unstaged / untracked changes)" + (f": {unstaged[:3]}" if unstaged else ""))
     names = [l for l in git(wt, "diff", "--cached", "--name-only", base).splitlines() if l]
-    outside = [n for n in names if not n.startswith(f"skills/{skill}/")]
+    outside = [n for n in names if not n.startswith(f"skills/{skill}/") and not (ALLOW_CLAUDE_MD and n == "CLAUDE.md")]
     (bad if outside else ok)(f"changed files only under skills/{skill}/ ({len(names)} files)" + (f": {outside[:3]}" if outside else ""))
     num = git(wt, "diff", "--cached", "--numstat", base)
     lines = sum(int(a) + int(b) for a, b, *_ in (l.split("\t") for l in num.splitlines() if l) if a != "-")
@@ -316,10 +408,26 @@ def check(unit, wt, base):
         note = "--models / --fence-audit SKIPPED (pinned model copy missing; byte identity with gen38 stands in)"
     cp = subprocess.run(cmd, capture_output=True, text=True)
     last = (cp.stdout.strip().splitlines() or [""])[-1]
+    ngs, waived = [], []
+    pend = pending_iam_groups(uid)
     for l in cp.stdout.splitlines():
         if l.startswith("NG"):
+            m = re.fullmatch(r"NG " + re.escape(skill) + r"/(\S+): リンク切れ (\S+)", l)
+            if m and (m.group(1), m.group(2)) in fwd_ok:
+                waived.append(l)
+                continue
+            m = re.fullmatch(r"NG " + re.escape(skill) + r": iam-actions/README\.md の `([^`]+)` の "
+                             r"(actions|resource types|condition keys) \d+ が表の \d+ 行と不一致", l)
+            if m and m.group(1) in pend:
+                waived.append(l)
+                continue
+            ngs.append(l)
             print("   " + l)
-    (ok if cp.returncode == 0 else bad)(f"check_skills.py rc={cp.returncode} [{note}] {last}")
+    rc_ok = cp.returncode == 0 or (cp.returncode == 1 and waived and not ngs)
+    (ok if rc_ok else bad)(f"check_skills.py rc={cp.returncode} [{note}] {last}"
+                           + (f" -- {len(waived)} finding(s) waived (listed forward links / count claim of an incomplete forward or staged "
+                              f"iam-actions group), other findings "
+                              f"{len(ngs)}" if waived else ""))
     # secret gate
     if not diff.strip():
         bad("secret_gate: staged diff is empty (nothing to scan)")
@@ -346,7 +454,75 @@ def check(unit, wt, base):
     sys.exit(0 if not ng else 1)
 
 
+def _opt(name):
+    if name in sys.argv:
+        i = sys.argv.index(name)
+        v = sys.argv[i + 1]
+        del sys.argv[i:i + 2]
+        return v
+    return None
+
+
 def main():
+    global UNITS, LIM_BYTES, ALLOW_CLAUDE_MD, GEN
+    g = _opt("--gen")
+    if g:
+        GEN = os.path.abspath(g)
+        if not os.path.isdir(GEN):
+            die(f"--gen {GEN} is not a directory")
+    if "--allow-claude-md" in sys.argv:
+        sys.argv.remove("--allow-claude-md")
+        ALLOW_CLAUDE_MD = True
+    u = _opt("--units")
+    if u:
+        UNITS = os.path.abspath(u)
+        kr = os.path.join(UNITS, "_known_review.tsv")
+        if os.path.exists(kr):
+            for l in open(kr, encoding="utf-8").read().split("\n")[1:]:
+                if l.strip():
+                    c = l.split("\t")
+                    KNOWN_REVIEW.add((c[0], c[1], int(c[2]), c[3]))
+        fl = os.path.join(UNITS, "_forward_links.tsv")
+        if os.path.exists(fl):
+            for l in open(fl, encoding="utf-8").read().split("\n")[1:]:
+                if l.strip():
+                    c = l.split("\t")
+                    # only links between parts of the same split page group (same directory, same name before -<n>.md)
+                    stem = lambda x: (os.path.dirname(x), re.sub(r"-\d+\.md$", "", os.path.basename(x)))
+                    if len(c) != 4 or stem(c[1]) != stem(c[2]) or not re.fullmatch(r".+-\d+\.md", os.path.basename(c[2])):
+                        die(f"_forward_links.tsv row is not a link between parts of one page group: {c}")
+                    FWD_LINKS[(c[1], c[2])] = c[3]
+        sl = os.path.join(UNITS, "_staged_links.tsv")
+        if os.path.exists(sl):
+            rows = open(sl, encoding="utf-8").read().split("\n")
+            if rows[0].split("\t") != ["unit", "page", "target", "restore_unit"]:
+                die(f"{sl}: unexpected header {rows[0]!r}")
+            for l in rows[1:]:
+                if not l.strip():
+                    continue
+                c = l.split("\t")
+                stem = lambda x: (os.path.dirname(x), re.sub(r"-\d+\.md$", "", os.path.basename(x)))
+                if len(c) != 4 or stem(c[1]) != stem(c[2]) or not re.fullmatch(r".+-\d+\.md", os.path.basename(c[2])):
+                    die(f"_staged_links.tsv row is not a link between parts of one page group: {c}")
+                (s1, n1), (s2, n2) = _unit_no(c[0]), _unit_no(c[3])
+                if s1 != s2 or n1 < 1 or n2 <= n1:
+                    die(f"_staged_links.tsv: restore_unit must be a later unit of the same skill: {c}")
+                for u, need in ((c[0], [c[1]]), (c[3], [c[1], c[2]])):
+                    lp = os.path.join(UNITS, u + ".txt")
+                    have = read_list(lp) if os.path.exists(lp) else []
+                    if any(x not in have for x in need):
+                        die(f"_staged_links.tsv: {lp} must list {need}: {c}")
+                STAGED.setdefault((c[0], c[1]), []).append((c[2], c[3]))
+        # <units>/_gen.txt pins the generated tree of these unit lists (units-v12 / v13 -> out/gen49); --gen must match
+        gp = os.path.join(UNITS, "_gen.txt")
+        if os.path.exists(gp):
+            pinned = os.path.abspath(os.path.join(A, open(gp, encoding="utf-8").read().strip()))
+            if g and os.path.abspath(g) != pinned:
+                die(f"--gen {os.path.abspath(g)} differs from {gp} ({pinned})")
+            GEN = pinned
+    mb = _opt("--max-bytes")
+    if mb:
+        LIM_BYTES = int(mb)
     if len(sys.argv) < 4 or sys.argv[1] not in ("build", "check"):
         print(__doc__)
         sys.exit(2)

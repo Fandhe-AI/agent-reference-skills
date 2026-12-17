@@ -31,8 +31,7 @@
   --self-test-request-lines を足すと、最初に照合できたページの fence を改変した 3 通り（ヘッダー追加・method 変更・
   本文追加）がすべて NG になることを確かめ、結果を出力する（どれかが通れば終了コード 1）。
 2026-12-02 追加（試行 PR #1486 / #1488 の指摘と Phase 0 で未実装だったライセンス検査）:
-- 日本語: SKILL.md 以外の公開ファイル（references / samples / scripts の全 .md と LICENSE.md）に仮名・漢字があれば NG。スキル直下の補助ファイル
-  （coverage.md・layout.md・task-map.md・freshness.md）は対象外
+- 日本語: SKILL.md 以外の公開ファイル（references / samples / scripts の全 .md と LICENSE.md）に仮名・漢字があれば NG
   （参照本文と README の説明は英語。#1488 の iam-actions/README.md「Amazon DynamoDB の IAM actions」）
 - 件数の一致（#1486 の「リソース型 18 件」と表の 17 行）: iam-actions/README.md の説明の
   "(N actions, N resource types, N condition keys)" と、その prefix のページ（分割ページの合計）の表の行数。SKILL.md
@@ -135,8 +134,6 @@ def rl_check(text):
 LIC_DRAFT = open(sys.argv[sys.argv.index('--license-draft') + 1], encoding='utf-8').read() \
     if '--license-draft' in sys.argv else None
 JA = re.compile(r'[\u3040-\u30ff\u3400-\u9fff\uff01-\uff60]')
-# SKILL.md が 30KB を超えるとき探索ガイドの節を移すスキル直下の補助ファイル（skill-anatomy.md「補助ファイル」）。日本語の検査から外す。references/ 配下の同名ファイルは外さない
-COMPANION_MD = ('coverage.md', 'layout.md', 'task-map.md', 'freshness.md')
 LIC_HEADS = ['## 1. AWS documentation text: CC BY-SA 4.0', '## 2. Code from the AWS documentation: MIT-0',
              '## 3. Content generated from aws/api-models-aws: Apache-2.0',
              '## 4. boto3 method names from boto/botocore 1.44.15: Apache-2.0',
@@ -222,7 +219,7 @@ CLAIMS = [(re.compile(r'IAM アクション\s*(\d+)\s*件|(\d+) actions'), 'iam'
 
 
 def count_problems(d, name):
-    """README の説明と SKILL.md・補助ファイルの件数を表の行数と照合する。(問題, 照合した数, 照合できなかった数)。"""
+    """README の説明と SKILL.md の件数を表の行数と照合する。(問題, 照合した数, 照合できなかった数)。"""
     out, n_ok, n_skip = [], 0, 0
     iam, ops = table_counts(d)
     rd = os.path.join(d, 'references', 'iam-actions', 'README.md')
@@ -238,11 +235,7 @@ def count_problems(d, name):
     sp = os.path.join(d, 'SKILL.md')
     if not os.path.exists(sp):
         return out, n_ok, n_skip
-    # SKILL.md から分けた補助ファイル（COMPANION_MD）の件数も同じ基準で照合する。分けた節の件数が検査から漏れないようにする
-    claim_files = [sp] + [os.path.join(d, c) for c in COMPANION_MD if os.path.exists(os.path.join(d, c))]
-    claim_lines = [(os.path.basename(f), i, line) for f in claim_files
-                   for i, line in enumerate(open(f, encoding='utf-8').read().splitlines(), 1)]
-    for fname, i, line in claim_lines:
+    for i, line in enumerate(open(sp, encoding='utf-8').read().splitlines(), 1):
         for rx, kind, key in CLAIMS:
             for m in rx.finditer(line):
                 v = int(next(g for g in m.groups() if g))
@@ -255,7 +248,7 @@ def count_problems(d, name):
                 got = pool[cand[0]] if kind == 'ops' else pool[cand[0]][key]
                 n_ok += 1
                 if v != got:
-                    out.append(f'{fname}:{i} の {key or "operation"} {v} が `{cand[0]}` の表の {got} 行と不一致')
+                    out.append(f'SKILL.md:{i} の {key or "operation"} {v} が `{cand[0]}` の表の {got} 行と不一致')
     return out, n_ok, n_skip
 
 
@@ -400,7 +393,7 @@ for d in dirs:
         cnt_ok += ok_; cnt_skip += sk_
         for f in glob.glob(os.path.join(d, '**', '*'), recursive=True):
             rel_ = os.path.relpath(f, d).replace(os.sep, '/')
-            if os.path.isfile(f) and f.endswith('.md') and rel_ != 'SKILL.md' and rel_ not in COMPANION_MD:
+            if os.path.isfile(f) and f.endswith('.md') and rel_ != 'SKILL.md':
                 for k_, l_ in enumerate(open(f, encoding='utf-8', errors='replace'), 1):
                     if JA.search(l_):
                         bad(f'{name}/{rel_}:{k_}: 日本語の文字（参照本文と README は英語）')
@@ -488,7 +481,9 @@ for d in dirs:
                 bad(f'{name}/{rel}: H2 がテンプレート外か順序違い {h2}')
         # fence とインラインコードの中は除く（機械生成ページの制約欄の正規表現 `[a-z](-*[a-z0-9])` 等をリンクと誤認した。
         # 2026-12-01、試行 PR の準備で 1,919 件の誤検出を確認して追加）
-        for link in re.findall(r'\]\(([^)#\s]+)', re.sub(r'`[^`\n]*`', '', re.sub(r'```.*?```', '', t, flags=re.S))):
+        # 2026-12-17（gen84）: インラインコードは CommonMark どおり同じ長さのバッククォートの並びで閉じる（gen71 の
+        # `` ... `` のコードスパン。中に ` を含む正規表現 [a-z0-9](/[^...`...]) をリンクと誤認した: bedrock-data-automation-runtime）
+        for link in re.findall(r'\]\(([^)#\s]+)', re.sub(r'(?<!`)(`+)(?!`)[^\n]*?(?<!`)\1(?!`)', '', re.sub(r'```.*?```', '', t, flags=re.S))):
             if link.startswith(('http://', 'https://', 'mailto:')):
                 continue
             tgt = os.path.normpath(os.path.join(os.path.dirname(p), link))

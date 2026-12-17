@@ -25,7 +25,12 @@ Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-fil
 the scratchpad as twins/md/docs.aws.amazon.com__cli__latest__userguide__cli-configure-files.md). Since 2026-12-01
 (coordinator decision, trial 1 follow-up) a matched value is also accepted when it contains the uppercase substring
 `EXAMPLE` -- AWS's documented placeholder convention (AKIAIOSFODNN7EXAMPLE, ...EXAMPLEKEY, AQoEXAMPLEH4aoAH0gNCAPy...).
-Any other value -- including the realistic-looking keys in some API Reference examples -- is reported."""
+Any other value -- including the realistic-looking keys in some API Reference examples -- is reported.
+Secrets Manager ARN exception (user decision 2026-12-14, PR #2930; nothing broader): a key-rule match whose key is the
+literal `secret` resource-type segment of an ARN of the exact form arn:aws:secretsmanager:<region>:<account>:secret:<name>
+(region a region code or `*`, account 12 digits or `*`, name of ARN secret-name characters and `*` / `?` wildcards) is
+not a key / value pair: the name of a secret is not its value. keys() skips only that match; the akid / secret40 rules
+and every other key match on the same line are still checked, in scan_line, matched_values and allowlisted_only."""
 import os, re, sys, glob
 
 ALLOWED = {
@@ -43,6 +48,9 @@ PH = re.compile(r'''^["'`]?(\$|<|\{\{|[A-Z][A-Z0-9_]{3,}(["'`\s,;)\]]|$)|YOUR|RE
 NOT_SECRET_TOKEN = {'clienttoken', 'clientrequesttoken', 'nexttoken', 'changetoken', 'updatetoken', 'paginationtoken',
                     'continuationtoken', 'idempotencytoken', 'nextpagetoken', 'nextcontinuationtoken'}
 PATTERN_LIKE = re.compile(r'\[|\$\{|\\|\(\?|\{\d+,|\*|\^')
+# The `secret:` segment of a Secrets Manager ARN, ending exactly where KEY's `secret` match starts (see sm_arn_secret).
+SM_ARN_PREFIX = re.compile(r'(?<![A-Za-z0-9:_-])arn:aws:secretsmanager:([a-z]{2}(-[a-z]+)+-\d|\*):(\d{12}|\*):$')
+SM_SECRET_NAME = re.compile(r'[A-Za-z0-9/_+=.@*?-]+')
 AKID = re.compile(r'(?<![A-Z0-9])(AKIA|ASIA)[A-Z0-9]{16}(?![A-Z0-9])')
 S40 = re.compile(r'(?<![A-Za-z0-9/+=])[A-Za-z0-9/+]{40}(?![A-Za-z0-9/+=])')
 
@@ -51,6 +59,17 @@ def ok_value(v):
     """A matched value that may be published: on ALLOWED, or containing the uppercase substring EXAMPLE (case-sensitive:
     a random key that happens to contain lowercase "example" is not accepted)."""
     return v in ALLOWED or 'EXAMPLE' in v
+
+
+def sm_arn_secret(text, k, cut):
+    """True when the KEY match k is the `secret` resource-type segment of an arn:aws:secretsmanager ARN: the key text is
+    exactly `secret` (lowercase), `:` follows it directly, the text before it is the ARN prefix (SM_ARN_PREFIX, anchored
+    at the match start), and the cut value is a secret name (SM_SECRET_NAME after stripping quotes / brackets)."""
+    if k.group(1) != 'secret' or text[k.end(1):k.end(1) + 1] != ':':
+        return False
+    if not SM_ARN_PREFIX.search(text[:k.start(1)]):
+        return False
+    return bool(SM_SECRET_NAME.fullmatch(strip(cut)))
 
 
 def keys(text):
@@ -71,6 +90,8 @@ def keys(text):
         else:
             cut = re.split(r'[,;)}\]]', v, maxsplit=1)[0]
         pos = k.start(2) + max(len(cut), 1)
+        if sm_arn_secret(text, k, cut):
+            continue                          # a Secrets Manager secret name, not a value (see module docstring)
         if len(cut.strip('"\'`')) >= 8:
             yield k.group(1), cut
 

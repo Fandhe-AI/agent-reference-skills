@@ -13,6 +13,7 @@
 - 既に main にあるページ（試行 PR 1 の aws-iam / sts。<repo skills dir> と内容が同じもの）は数えない。内容が違う README は
   最初の PR で差し替える（行数は新しい README の全行で数える）。
 - 1 つの強連結成分だけで上限を超えるものは単独の PR にして OVER と出す。
+- --allow-forward <tsv>（2026-12-12）: 列挙したページの強連結成分だけ、単独で上限を超えるときに分割を許す（上の ALLOW_FWD）。
 - --assume-done <name-only list> ...: 開いている試行 PR（#1486 / #1487 / #1488）のファイルは、その PR を gen14 で更新して
   マージする前提で、ここでは数えない（README は数える）。
 出力: <out>/<skill>-<n>.txt（その PR のファイル一覧。skills/ からのパス）と標準出力の表（スキル、part n/m、ファイル数、行、バイト、
@@ -22,7 +23,34 @@ import sys, os, re, collections, heapq
 REFRESH = '--refresh-assumed' in sys.argv
 sys.argv = [a for a in sys.argv if a != '--refresh-assumed']
 LIM_LINES, LIM_BYTES = 4500, 340000   # 340KB は GCP の pr_plan.py（MAXB = 340000）と同じ数え方
+# 2026-12-11（波 2 パイロット aws-cognito）: --max-bytes N で 1 PR のバイト上限を変える（既定 340,000。波 2 は 300,000）
+if '--max-bytes' in sys.argv:
+    _i = sys.argv.index('--max-bytes')
+    LIM_BYTES = int(sys.argv[_i + 1])
+    del sys.argv[_i:_i + 2]
 RESERVE_LINES, RESERVE_BYTES = 150, 12000
+# 2026-12-12（ユーザー決定、波 2・3 の残りの SCC）: --allow-forward <tsv> に列挙したページ（列 page = skills/... のパス、
+# reason）だけは、強連結成分が単独で上限を超えるとき、ページ番号順に複数の unit へ分けてよい。そのとき途中の unit から
+# 同じスキル・同じディレクトリ・同じページ名の接頭辞（ec2-1.md / ec2-2.md の "ec2"）の後続 unit のページへのリンク
+# （前方リンク）が残る。実際に残った前方リンクは <out>/_forward_links.tsv に 1 行 1 リンクで書き、unit_tree.py check は
+# その組だけを「後続 unit で解決するリンク」として許す。一覧に無い成分・別モデルにまたがる成分は従来どおり分けない（OVER）。
+ALLOW_FWD = set()
+if '--allow-forward' in sys.argv:
+    _i = sys.argv.index('--allow-forward')
+    _af = sys.argv[_i + 1]
+    del sys.argv[_i:_i + 2]
+    for _l in open(_af, encoding='utf-8').read().split('\n')[1:]:
+        if _l.strip() and not _l.startswith('#'):
+            ALLOW_FWD.add(_l.split('\t')[0].strip())
+
+
+def _natkey(p):
+    return [int(x) if x.isdigit() else x for x in re.split(r'(\d+)', p)]
+
+
+def _group(p):
+    """同じモデルの分割ページとみなす単位: ディレクトリと、末尾の -<数字>.md を除いたページ名。"""
+    return os.path.dirname(p), re.sub(r'-\d+\.md$', '', os.path.basename(p))
 README_NAMES = ('README.md',)
 
 
@@ -85,6 +113,8 @@ def main():
                 assumed.add(os.path.normpath(os.path.join(gen, l.strip()[len('skills/'):])))
     os.makedirs(out, exist_ok=True)
     tot = collections.Counter()
+    global FWD
+    FWD = []
     print('skill\tpart\tfiles\tlines\tbytes\tkind\tlist')
     for sk in skills:
         root = os.path.join(gen, sk)
@@ -131,6 +161,30 @@ def main():
                 if indeg[j] == 0:
                     heapq.heappush(heap, (comps[j][0], j))
         assert len(order) == len(comps), 'cycle in the condensation'
+        # --allow-forward: 単独で上限を超え、全ページが一覧にあり、同じ分割ページ群（_group）に属する成分だけを、
+        # ページ番号順の 1 ページずつの擬似成分に置き換える（並びの前後関係は成分の位置のまま）
+        cap_l0, cap_b0 = LIM_LINES - RESERVE_LINES, LIM_BYTES - RESERVE_BYTES
+        split_comp = set()
+        for i in order:
+            c = comps[i]
+            if len(c) < 2:
+                continue
+            rels = ['skills/' + os.path.relpath(p, gen) for p in c]
+            over_ = sum(size(p)[0] for p in c) > cap_l0 or sum(size(p)[1] for p in c) > cap_b0
+            if over_ and all(r in ALLOW_FWD for r in rels):
+                if len({_group(p) for p in c}) != 1:
+                    raise SystemExit(f'--allow-forward: component spans several page groups, not split: {rels}')
+                split_comp.add(i)
+        if split_comp:
+            ncomps, norder = [], []
+            for i in order:
+                if i in split_comp:
+                    for p in sorted(comps[i], key=_natkey):
+                        ncomps.append([p]); norder.append(len(ncomps) - 1)
+                else:
+                    ncomps.append(comps[i]); norder.append(len(ncomps) - 1)
+            comps, order = ncomps, norder
+            print(f'{sk}\tsplit by --allow-forward: {len(split_comp)} component(s)', file=sys.stderr)
 
         def readme_rows(files, seen_dirs):
             """この PR で README に足す行（その PR のページを指す行）と、初めて触る README の見出し行。"""
@@ -168,6 +222,18 @@ def main():
             cur += comp; cl += cl_; cb += cb_
         if cur:
             units.append(cur)
+        # 前方リンク（リンク先が後の unit にあるもの）を数える。--allow-forward で分けた成分の中だけに限られることを確かめる
+        uno = {p: n for n, u in enumerate(units, 1) for p in u}
+        for n, u in enumerate(units, 1):
+            for p in u:
+                if p == lic:
+                    continue
+                for q in sorted(edges.get(p, ())):
+                    if uno.get(q, 0) > n:
+                        rp, rq = ('skills/' + os.path.relpath(x, gen) for x in (p, q))
+                        if not (rp in ALLOW_FWD and rq in ALLOW_FWD and _group(p) == _group(q)):
+                            raise SystemExit(f'forward link outside --allow-forward: {rp} -> {rq}')
+                        FWD.append((f'{sk}-{n}', rp, rq, f'{sk}-{uno[q]}'))
         seen = set()
         for n, u in enumerate(units, 1):
             pg = [p for p in u if p != lic]
@@ -185,6 +251,13 @@ def main():
             tot['units'] += 1; tot['lines'] += L; tot['bytes'] += B; tot['files'] += len(u)
             print(f'{sk}\t{n}/{len(units)}\t{len(u)}\t{L}\t{B}\tmachine-generated{over}\t{fn}')
         print(f'{sk}\tskipped (identical on main, or in an open trial PR)\t{len(done)}\t-\t-\t-\t-')
+    if ALLOW_FWD or FWD:
+        with open(os.path.join(out, '_forward_links.tsv'), 'w', encoding='utf-8') as w:
+            w.write('unit\tpage\ttarget\ttarget_unit\n')
+            for r_ in FWD:
+                w.write('\t'.join(r_) + '\n')
+        print(f'forward links (allowed by --allow-forward) {len(FWD)} -> {os.path.join(out, "_forward_links.tsv")}',
+              file=sys.stderr)
     print('TOTAL', dict(tot), f'(limits per PR {LIM_LINES} lines / {LIM_BYTES} B, reserved for the partial SKILL.md '
           f'{RESERVE_LINES} lines / {RESERVE_BYTES} B)')
 
