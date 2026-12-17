@@ -183,7 +183,7 @@ Request (`PutApplicationAssignmentConfigurationRequest`):
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `ApplicationArn` | string | yes | length 10..1224; pattern `^arn:aws(-[a-z]{1,5}){0,3}:sso::\d{12}:application/(sso)?ins-[a-zA-Z0-9-.]{16}/apl-[a-zA-Z0-9]{16}$` | Specifies the ARN of the application. For more information about ARNs, see Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces in the Amazon Web Services General Reference. |
-| `AssignmentRequired` | boolean | yes | default `true` | If `AssignmentsRequired` is `true` (default value), users don’t have access to the application unless an assignment is created using the [CreateApplicationAssignment API](https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_CreateApplicationAssignment.html). If `false`, all users have access to the application. |
+| `AssignmentRequired` | boolean | yes | model default `true` | If `AssignmentsRequired` is `true` (default value), users don’t have access to the application unless an assignment is created using the [CreateApplicationAssignment API](https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_CreateApplicationAssignment.html). If `false`, all users have access to the application. |
 
 Response (`PutApplicationAssignmentConfigurationResponse`):
 

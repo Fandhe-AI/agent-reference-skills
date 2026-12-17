@@ -38,7 +38,7 @@ Response (`CreateTokenResponse`):
 |---|---|---|---|---|
 | `accessToken` | string | body | sensitive | A bearer token to access Amazon Web Services accounts and applications assigned to a user. |
 | `tokenType` | string | body |  | Used to notify the client that the returned token is an access token. The supported token type is `Bearer`. |
-| `expiresIn` | integer | body | default `0` | Indicates the time in seconds when an access token will expire. |
+| `expiresIn` | integer | body | model default `0` | Indicates the time in seconds when an access token will expire. |
 | `refreshToken` | string | body | sensitive | A token that, if present, can be used to refresh a previously issued access token that might have expired.<br>For more information about the features and limitations of the current IAM Identity Center OIDC implementation, see Considerations for Using this Guide in the [IAM Identity Center OIDC API Reference](https://docs.aws.amazon.com/singlesignon/latest/OIDCAPIReference/Welcome.html). |
 | `idToken` | string | body | sensitive | The `idToken` is not implemented or supported. For more information about the features and limitations of the current IAM Identity Center OIDC implementation, see Considerations for Using this Guide in the [IAM Identity Center OIDC API Reference](https://docs.aws.amazon.com/singlesignon/latest/OIDCAPIReference/Welcome.html).<br>A JSON Web Token (JWT) that identifies who is associated with the issued access token. |
 
@@ -74,7 +74,7 @@ Response (`CreateTokenWithIAMResponse`):
 |---|---|---|---|---|
 | `accessToken` | string | body | sensitive | A bearer token to access Amazon Web Services accounts and applications assigned to a user. |
 | `tokenType` | string | body |  | Used to notify the requester that the returned token is an access token. The supported token type is `Bearer`. |
-| `expiresIn` | integer | body | default `0` | Indicates the time in seconds when an access token will expire. |
+| `expiresIn` | integer | body | model default `0` | Indicates the time in seconds when an access token will expire. |
 | `refreshToken` | string | body | sensitive | A token that, if present, can be used to refresh a previously issued access token that might have expired.<br>For more information about the features and limitations of the current IAM Identity Center OIDC implementation, see Considerations for Using this Guide in the [IAM Identity Center OIDC API Reference](https://docs.aws.amazon.com/singlesignon/latest/OIDCAPIReference/Welcome.html). |
 | `idToken` | string | body | sensitive | A JSON Web Token (JWT) that identifies the user associated with the issued access token. |
 | `issuedTokenType` | string | body |  | Indicates the type of tokens that are issued by IAM Identity Center. The following values are supported:<br>\* Access Token - `urn:ietf:params:oauth:token-type:access_token`<br>\* Refresh Token - `urn:ietf:params:oauth:token-type:refresh_token` |
@@ -135,8 +135,8 @@ Response (`RegisterClientResponse`):
 |---|---|---|---|---|
 | `clientId` | string | body |  | The unique identifier string for each client. This client uses this identifier to get authenticated by the service in subsequent calls. |
 | `clientSecret` | string | body | sensitive | A secret string generated for the client. The client will use this string to get authenticated by the service in subsequent calls. |
-| `clientIdIssuedAt` | long | body | default `0` | Indicates the time at which the `clientId` and `clientSecret` were issued. |
-| `clientSecretExpiresAt` | long | body | default `0` | Indicates the time at which the `clientId` and `clientSecret` will become invalid. |
+| `clientIdIssuedAt` | long | body | model default `0` | Indicates the time at which the `clientId` and `clientSecret` were issued. |
+| `clientSecretExpiresAt` | long | body | model default `0` | Indicates the time at which the `clientId` and `clientSecret` will become invalid. |
 | `authorizationEndpoint` | string | body |  | An endpoint that the client can use to request authorization. |
 | `tokenEndpoint` | string | body |  | An endpoint that the client can use to create tokens. |
 
@@ -166,17 +166,17 @@ Response (`StartDeviceAuthorizationResponse`):
 | `userCode` | string | body |  | A one-time user verification code. This is needed to authorize an in-use device. |
 | `verificationUri` | string | body |  | The URI of the verification page that takes the `userCode` to authorize the device. |
 | `verificationUriComplete` | string | body |  | An alternate URL that the client can use to automatically launch a browser. This process skips the manual step in which the user visits the verification page and enters their code. |
-| `expiresIn` | integer | body | default `0` | Indicates the number of seconds in which the verification code will become invalid. |
-| `interval` | integer | body | default `0` | Indicates the number of seconds the client must wait between attempts when polling for a session. |
+| `expiresIn` | integer | body | model default `0` | Indicates the number of seconds in which the verification code will become invalid. |
+| `interval` | integer | body | model default `0` | Indicates the number of seconds the client must wait between attempts when polling for a session. |
 
 Errors: [`InternalServerException`](shapes-1.md#internalserverexception), [`InvalidClientException`](shapes-1.md#invalidclientexception), [`InvalidRequestException`](shapes-1.md#invalidrequestexception), [`SlowDownException`](shapes-1.md#slowdownexception), [`UnauthorizedClientException`](shapes-1.md#unauthorizedclientexception)
 
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sso-oidc/service/2019-06-10/sso-oidc-2019-06-10.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_sso-oidc.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_sso-oidc.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation (or that every action it maps is documented for another API; see the line below).
+- Checked against the actions table of the Service Authorization Reference: the "API operations defined by" entry of these operations lists actions whose own entries in the actions table link to an operation of another API (the reference lists same-named operations of several APIs under one entry); only those actions are left out. `CreateToken`: the entry lists `sso-oauth:CreateTokenWithIAM`; the actions table links `sso-oauth:CreateTokenWithIAM` to https://docs.aws.amazon.com/singlesignon/latest/OIDCAPIReference/API_CreateTokenWithIAM.html, so that action is not shown; shown as "not listed" because no other action is documented for this operation; the pages linked for these actions are the same API's own operations of those names, so they are permissions of those operations.
 - Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/sso-oidc/2019-06-10/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
-- Corrected from the source: the generated mapping attached `sso-oauth:CreateTokenWithIAM` to `CreateToken` (`POST /token`, client-secret authentication). That action belongs to `CreateTokenWithIAM` (`POST /token?aws_iam=t`, SigV4 authentication); `CreateToken` is therefore `not listed`, consistent with SKILL.md.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - 7 official example(s) of the operations on this page are not shown: the secret-pattern gate matched a value that is neither one of the documented AWS example credentials on its allowlist nor a value containing the uppercase placeholder marker `EXAMPLE`.
 - Source: https://docs.aws.amazon.com/cli/latest/reference/sso-oidc/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.

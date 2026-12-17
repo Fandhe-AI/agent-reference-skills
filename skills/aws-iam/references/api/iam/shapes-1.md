@@ -256,7 +256,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `RedirectUrl` | string | no | length 1..255; pattern `^http(s?)://[a-zA-Z0-9._/-]*(\?[a-zA-Z0-9._=&-]*)?(#[a-zA-Z0-9._/-]*)?$` | A URL to be redirected to once the delegation request is approved. Partners provide this URL when creating the delegation request. |
 | `Notes` | string | no | length 0..500; pattern `^[\u0009\u000A\u000D\u0020-\u007E\u00A1-\u00FF]*$` | Notes added to this delegation request, if this request was updated via the [UpdateDelegationRequest](https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateDelegationRequest.html) API. |
 | `RejectionReason` | string | no | length 0..500; pattern `^[\u0009\u000A\u000D\u0020-\u007E\u00A1-\u00FF]*$` | Reasons for rejecting this delegation request, if this request was rejected. See also [RejectDelegationRequest](https://docs.aws.amazon.com/IAM/latest/APIReference/API_RejectDelegationRequest.html) API documentation. |
-| `OnlySendByOwner` | boolean | no | default `false` | A flag indicating whether the [SendDelegationToken](https://docs.aws.amazon.com/IAM/latest/APIReference/API_SendDelegationToken.html) must be called by the owner of this delegation request. This is set by the requesting partner. |
+| `OnlySendByOwner` | boolean | no | model default `false` | A flag indicating whether the [SendDelegationToken](https://docs.aws.amazon.com/IAM/latest/APIReference/API_SendDelegationToken.html) must be called by the owner of this delegation request. This is set by the requesting partner. |
 | `UpdatedTime` | timestamp | no |  | Last updated timestamp of the request. |
 
 ### DeleteConflictException
@@ -560,7 +560,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `UserName` | string | yes | length 1..64; pattern `^[\w+=,.@-]+$` | The name of the user, which can be used for signing in to the Amazon Web Services Management Console. |
 | `CreateDate` | timestamp | yes |  | The date when the password for the user was created. |
-| `PasswordResetRequired` | boolean | no | default `false` | Specifies whether the user is required to set a new password on next sign-in. |
+| `PasswordResetRequired` | boolean | no | model default `false` | Specifies whether the user is required to set a new password on next sign-in. |
 | `MaxSigninSessionDuration` | integer | no | range 3600..7776000 | The maximum duration (in seconds) of an Amazon Web Services Sign-In session for the user.<br>This member is omitted when the setting is unset. In that case, no default value is returned and the existing sign-in session behavior applies. |
 
 ### MFADevice
@@ -606,7 +606,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `DefaultVersionId` | string | no | pattern `^v[1-9][0-9]*(\.[A-Za-z0-9-]*)?$` | The identifier for the version of the policy that is set as the default (operative) version.<br>For more information about policy versions, see [Versioning for managed policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-versions.html) in the IAM User Guide. |
 | `AttachmentCount` | integer | no |  | The number of principal entities (users, groups, and roles) that the policy is attached to. |
 | `PermissionsBoundaryUsageCount` | integer | no |  | The number of entities (users and roles) for which the policy is used as the permissions boundary.<br>For more information about permissions boundaries, see [Permissions boundaries for IAM identities](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html) in the IAM User Guide. |
-| `IsAttachable` | boolean | no | default `false` | Specifies whether the policy can be attached to an IAM user, group, or role. |
+| `IsAttachable` | boolean | no | model default `false` | Specifies whether the policy can be attached to an IAM user, group, or role. |
 | `Description` | string | no | length 0..1000 | A friendly description of the policy. |
 | `CreateDate` | timestamp | no |  | The date and time, in [ISO 8601 date-time format](http://www.iso.org/iso/iso8601), when the policy was created. |
 | `UpdateDate` | timestamp | no |  | The date and time, in [ISO 8601 date-time format](http://www.iso.org/iso/iso8601), when the policy was last updated.<br>When a policy has only one version, this field contains the date and time when the policy was created. When a policy has more than one version, this field contains the date and time when the most recent policy version was created. |
@@ -638,7 +638,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `Arn` | string | no | length 20..2048 |  |
-| `IsTrustedIdentityPropagationEnabled` | boolean | no | default `false` | Specifies whether trusted identity propagation is enabled for the OpenID Connect (OIDC) provider. This is `true` when an IAM Identity Center instance is associated with the provider. |
+| `IsTrustedIdentityPropagationEnabled` | boolean | no | model default `false` | Specifies whether trusted identity propagation is enabled for the OpenID Connect (OIDC) provider. This is `true` when an IAM Identity Center instance is associated with the provider. |
 
 ### OpenIdIdpCommunicationErrorException
 
@@ -683,7 +683,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `AllowedByOrganizations` | boolean | no | default `false` | Specifies whether the simulated operation is allowed by the Organizations service control policies that impact the simulated user's account. |
+| `AllowedByOrganizations` | boolean | no | model default `false` | Specifies whether the simulated operation is allowed by the Organizations service control policies that impact the simulated user's account. |
 
 ### ParameterDefinition
 
@@ -696,9 +696,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `Type` | [parameterTypeType](shapes-1.md#parametertypetype) | yes |  | The data type of the parameter. Valid values are `String`, `StringList`, `Number`, `NumberList`, `Arn`, and `ArnList`. |
 | `SubType` | string | no | length 0..256 | An optional subtype that further constrains the values that are allowed for the parameter. |
 | `Description` | string | no | length 0..1000 | A description of the parameter. |
-| `IsRequired` | boolean | no | default `false` | Specifies whether you must supply a value for the parameter when you create a role from the template. |
+| `IsRequired` | boolean | no | model default `false` | Specifies whether you must supply a value for the parameter when you create a role from the template. |
 | `DefaultValue` | string | no | length 0..1024 | The value that the service uses for the parameter when you do not supply one. |
-| `Immutable` | boolean | no | default `false` | Specifies whether you can change the parameter value after you create the role. |
+| `Immutable` | boolean | no | model default `false` | Specifies whether you can change the parameter value after you create the role. |
 
 ### PasswordPolicy
 
@@ -708,12 +708,12 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `MinimumPasswordLength` | integer | no | range 6..128 | Minimum length to require for IAM user passwords. |
-| `RequireSymbols` | boolean | no | default `false` | Specifies whether IAM user passwords must contain at least one of the following symbols:<br>! @ # $ % ^ & \* ( ) \_ + - = [ ] { } \| ' |
-| `RequireNumbers` | boolean | no | default `false` | Specifies whether IAM user passwords must contain at least one numeric character (0 to 9). |
-| `RequireUppercaseCharacters` | boolean | no | default `false` | Specifies whether IAM user passwords must contain at least one uppercase character (A to Z). |
-| `RequireLowercaseCharacters` | boolean | no | default `false` | Specifies whether IAM user passwords must contain at least one lowercase character (a to z). |
-| `AllowUsersToChangePassword` | boolean | no | default `false` | Specifies whether IAM users are allowed to change their own password. Gives IAM users permissions to `iam:ChangePassword` for only their user and to the `iam:GetAccountPasswordPolicy` action. This option does not attach a permissions policy to each user, rather the permissions are applied at the account-level for all users by IAM. |
-| `ExpirePasswords` | boolean | no | default `false` | Indicates whether passwords in the account expire. Returns true if `MaxPasswordAge` contains a value greater than 0. Returns false if MaxPasswordAge is 0 or not present. |
+| `RequireSymbols` | boolean | no | model default `false` | Specifies whether IAM user passwords must contain at least one of the following symbols:<br>! @ # $ % ^ & \* ( ) \_ + - = [ ] { } \| ' |
+| `RequireNumbers` | boolean | no | model default `false` | Specifies whether IAM user passwords must contain at least one numeric character (0 to 9). |
+| `RequireUppercaseCharacters` | boolean | no | model default `false` | Specifies whether IAM user passwords must contain at least one uppercase character (A to Z). |
+| `RequireLowercaseCharacters` | boolean | no | model default `false` | Specifies whether IAM user passwords must contain at least one lowercase character (a to z). |
+| `AllowUsersToChangePassword` | boolean | no | model default `false` | Specifies whether IAM users are allowed to change their own password. Gives IAM users permissions to `iam:ChangePassword` for only their user and to the `iam:GetAccountPasswordPolicy` action. This option does not attach a permissions policy to each user, rather the permissions are applied at the account-level for all users by IAM. |
+| `ExpirePasswords` | boolean | no | model default `false` | Indicates whether passwords in the account expire. Returns true if `MaxPasswordAge` contains a value greater than 0. Returns false if MaxPasswordAge is 0 or not present. |
 | `MaxPasswordAge` | integer | no | range 1..1095 | The number of days that an IAM user password is valid. |
 | `PasswordReusePrevention` | integer | no | range 1..24 | Specifies the number of previous passwords that IAM users are prevented from reusing. |
 | `HardExpiry` | boolean | no |  | Specifies whether IAM users are prevented from setting a new password via the Amazon Web Services Management Console after their password has expired. The IAM user cannot access the console until an administrator resets the password. IAM users with `iam:ChangePassword` permission and active access keys can reset their own expired console password using the CLI or API. |
@@ -742,7 +742,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `AllowedByPermissionsBoundary` | boolean | no | default `false` | Specifies whether an action is allowed by a permissions boundary that is applied to an IAM entity (user or role). A value of `true` means that the permissions boundary does not deny the action. This means that the policy includes an `Allow` statement that matches the request. In this case, if an identity-based policy also allows the action, the request is allowed. A value of `false` means that either the requested action is not allowed (implicitly denied) or that the action is explicitly denied by the permissions boundary. In both of these cases, the action is not allowed, regardless of the identity-based policy. |
+| `AllowedByPermissionsBoundary` | boolean | no | model default `false` | Specifies whether an action is allowed by a permissions boundary that is applied to an IAM entity (user or role). A value of `true` means that the permissions boundary does not deny the action. This means that the policy includes an `Allow` statement that matches the request. In this case, if an identity-based policy also allows the action, the request is allowed. A value of `false` means that either the requested action is not allowed (implicitly denied) or that the action is explicitly denied by the permissions boundary. In both of these cases, the action is not allowed, regardless of the identity-based policy. |
 
 ### Policy
 
@@ -758,7 +758,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `DefaultVersionId` | string | no | pattern `^v[1-9][0-9]*(\.[A-Za-z0-9-]*)?$` | The identifier for the version of the policy that is set as the default version. |
 | `AttachmentCount` | integer | no |  | The number of entities (users, groups, and roles) that the policy is attached to. |
 | `PermissionsBoundaryUsageCount` | integer | no |  | The number of entities (users and roles) for which the policy is used to set the permissions boundary.<br>For more information about permissions boundaries, see [Permissions boundaries for IAM identities](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html) in the IAM User Guide. |
-| `IsAttachable` | boolean | no | default `false` | Specifies whether the policy can be attached to an IAM user, group, or role. |
+| `IsAttachable` | boolean | no | model default `false` | Specifies whether the policy can be attached to an IAM user, group, or role. |
 | `Description` | string | no | length 0..1000 | A friendly description of the policy.<br>This element is included in the response to the [GetPolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetPolicy.html) operation. It is not included in the response to the [ListPolicies](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListPolicies.html) operation. |
 | `CreateDate` | timestamp | no |  | The date and time, in [ISO 8601 date-time format](http://www.iso.org/iso/iso8601), when the policy was created. |
 | `UpdateDate` | timestamp | no |  | The date and time, in [ISO 8601 date-time format](http://www.iso.org/iso/iso8601), when the policy was last updated.<br>When a policy has only one version, this field contains the date and time when the policy was created. When a policy has more than one version, this field contains the date and time when the most recent policy version was created. |
@@ -922,7 +922,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `Document` | string | no | length 1..131072; pattern `^[\u0009\u000A\u000D\u0020-\u00FF]+$` | The policy document.<br>The policy document is returned in the response to the [GetPolicyVersion](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetPolicyVersion.html) and [GetAccountAuthorizationDetails](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetAccountAuthorizationDetails.html) operations. It is not returned in the response to the [CreatePolicyVersion](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreatePolicyVersion.html) or [ListPolicyVersions](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListPolicyVersions.html) operations.<br>The policy document returned in this structure is URL-encoded compliant with [RFC 3986](https://tools.ietf.org/html/rfc3986). You can use a URL decoding method to convert the policy back to plain JSON text. For example, if you use Java, you can use the `decode` method of the `java.net.URLDecoder` utility class in the Java SDK. Other languages and SDKs provide similar functionality. |
 | `VersionId` | string | no | pattern `^v[1-9][0-9]*(\.[A-Za-z0-9-]*)?$` | The identifier for the policy version.<br>Policy version identifiers always begin with `v` (always lowercase). When a policy is created, the first policy version is `v1`. |
-| `IsDefaultVersion` | boolean | no | default `false` | Specifies whether the policy version is set as the policy's default version. |
+| `IsDefaultVersion` | boolean | no | model default `false` | Specifies whether the policy version is set as the policy's default version. |
 | `CreateDate` | timestamp | no |  | The date and time, in [ISO 8601 date-time format](http://www.iso.org/iso/iso8601), when the policy version was created. |
 
 ### Position
@@ -932,8 +932,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `Line` | integer | no | default `0` | The line containing the specified position in the document. |
-| `Column` | integer | no | default `0` | The column in the line containing the specified position in the document. |
+| `Line` | integer | no | model default `0` | The line containing the specified position in the document. |
+| `Column` | integer | no | model default `0` | The column in the line containing the specified position in the document. |
 
 ### ReplacementValueEntry
 
@@ -1069,7 +1069,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `DefaultMinorVersion` | integer | no |  | The minor version that the service uses by default when you create a role from this template without specifying a minor version. |
 | `ManagedByType` | [managedByTypeType](shapes-1.md#managedbytypetype) | no |  | Indicates that the role template is managed by an Amazon Web Services service. |
 | `ManagedByValue` | string | no | length 1..128 | The identifier of the Amazon Web Services service that manages the role template. |
-| `Enabled` | boolean | no | default `false` | Specifies whether the role template is enabled. When a template is disabled, you cannot create roles from it. |
+| `Enabled` | boolean | no | model default `false` | Specifies whether the role template is enabled. When a template is disabled, you cannot create roles from it. |
 | `MinorVersion` | integer | no |  | The minor version number of this role template version. |
 | `RoleNamePattern` | string | no | length 1..256 | The pattern that is used to generate the name of a role that is created from this template. The pattern can include `@{parameter}` placeholders that are replaced with the values you supply in the `ReplacementValues` parameter of [AcquireRole](https://docs.aws.amazon.com/IAM/latest/APIReference/API_AcquireRole.html). |
 | `RolePathPattern` | string | no | length 1..256; pattern `^/[\u0009\u000A\u000D\u0020-\u007E\u00A1-\u00FF]*/$` | The pattern that is used to generate the path of a role that is created from this template. |
@@ -1081,7 +1081,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `ParametersDefinition` | list<[ParameterDefinition](shapes-1.md#parameterdefinition)> | no |  | A list of the parameters that are defined for this role template version. You supply values for these parameters when you create a role with [AcquireRole](https://docs.aws.amazon.com/IAM/latest/APIReference/API_AcquireRole.html). |
 | `RoleTagsTemplate` | list<[TagTemplate](shapes-1.md#tagtemplate)> | no | length 0..50 | A list of tag templates that are applied to roles that are created from this template. |
 | `MaxSessionDuration` | integer | no | range 3600..43200 | The maximum session duration (in seconds) for roles that are created from this template. |
-| `VersionEnabled` | boolean | no | default `false` | Specifies whether this specific minor version of the role template is enabled. |
+| `VersionEnabled` | boolean | no | model default `false` | Specifies whether this specific minor version of the role template is enabled. |
 | `CreateTimestamp` | timestamp | no |  | The date and time, in [ISO 8601 date-time format](http://www.iso.org/iso/iso8601), when the role template version was created. |
 | `UpdateTimestamp` | timestamp | no |  | The date and time, in [ISO 8601 date-time format](http://www.iso.org/iso/iso8601), when the role template version was last updated. |
 
@@ -1125,7 +1125,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `Arn` | string | no | length 20..2048 | The Amazon Resource Name (ARN) of the SAML provider. |
 | `ValidUntil` | timestamp | no |  | The expiration date and time for the SAML provider. |
 | `CreateDate` | timestamp | no |  | The date and time when the SAML provider was created. |
-| `IsTrustedIdentityPropagationEnabled` | boolean | no | default `false` | Specifies whether trusted identity propagation is enabled for the SAML provider. This is `true` when an IAM Identity Center instance is associated with the provider. |
+| `IsTrustedIdentityPropagationEnabled` | boolean | no | model default `false` | Specifies whether trusted identity propagation is enabled for the SAML provider. This is `true` when an IAM Identity Center instance is associated with the provider. |
 
 ### SSHPublicKey
 
@@ -1231,8 +1231,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `CreateDate` | timestamp | yes |  | The date and time, in [ISO 8601 date-time format](http://www.iso.org/iso/iso8601), when the service-specific credential were created. |
 | `ExpirationDate` | timestamp | no |  | The date and time when the service specific credential expires. This field is only present for Bedrock API keys and CloudWatch Logs API keys that were created with an expiration period. |
 | `ServiceName` | string | yes |  | The name of the service associated with the service-specific credential. |
-| `ServiceUserName` | string | no | length 0..200; pattern `^[\w+=,.@-]*$`; default `""` | The generated user name for the service-specific credential. This value is generated by combining the IAM user's name combined with the ID number of the Amazon Web Services account, as in `jane-at-123456789012`, for example. This value cannot be configured by the user. |
-| `ServicePassword` | string | no | default `""`; sensitive | The generated password for the service-specific credential. |
+| `ServiceUserName` | string | no | length 0..200; pattern `^[\w+=,.@-]*$`; model default `""` | The generated user name for the service-specific credential. This value is generated by combining the IAM user's name combined with the ID number of the Amazon Web Services account, as in `jane-at-123456789012`, for example. This value cannot be configured by the user. |
+| `ServicePassword` | string | no | model default `""`; sensitive | The generated password for the service-specific credential. |
 | `ServiceCredentialAlias` | string | no | length 0..200; pattern `^[\w+=,.@-]+$` | For Bedrock API keys and CloudWatch Logs API keys, this is the public portion of the credential that includes the IAM user name and a suffix containing version and creation information. |
 | `ServiceCredentialSecret` | string | no | sensitive | For Bedrock API keys and CloudWatch Logs API keys, this is the secret portion of the credential that should be used to authenticate API calls. This value is returned only when the credential is created. |
 | `ServiceSpecificCredentialId` | string | yes | length 20..128; pattern `^[\w]+$` | The unique identifier for the service-specific credential. |
@@ -1248,7 +1248,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `UserName` | string | yes | length 1..64; pattern `^[\w+=,.@-]+$` | The name of the IAM user associated with the service-specific credential. |
 | `Status` | [statusType](shapes-2.md#statustype) | yes |  | The status of the service-specific credential. `Active` means that the key is valid for API calls, while `Inactive` means it is not. |
-| `ServiceUserName` | string | no | length 0..200; pattern `^[\w+=,.@-]*$`; default `""` | The generated user name for the service-specific credential. |
+| `ServiceUserName` | string | no | length 0..200; pattern `^[\w+=,.@-]*$`; model default `""` | The generated user name for the service-specific credential. |
 | `ServiceCredentialAlias` | string | no | length 0..200; pattern `^[\w+=,.@-]+$` | For Bedrock API keys and CloudWatch Logs API keys, this is the public portion of the credential that includes the IAM user name and a suffix containing version and creation information. |
 | `CreateDate` | timestamp | yes |  | The date and time, in [ISO 8601 date-time format](http://www.iso.org/iso/iso8601), when the service-specific credential were created. |
 | `ExpirationDate` | timestamp | no |  | The date and time when the service specific credential expires. This field is only present for Bedrock API keys and CloudWatch Logs API keys that were created with an expiration period. |

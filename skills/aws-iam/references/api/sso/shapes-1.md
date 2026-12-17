@@ -67,7 +67,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `accessKeyId` | string | no |  | The identifier used for the temporary security credentials. For more information, see [Using Temporary Security Credentials to Request Access to AWS Resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_use-resources.html) in the AWS IAM User Guide. |
 | `secretAccessKey` | string | no | sensitive | The key that is used to sign the request. For more information, see [Using Temporary Security Credentials to Request Access to AWS Resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_use-resources.html) in the AWS IAM User Guide. |
 | `sessionToken` | string | no | sensitive | The token used for temporary credentials. For more information, see [Using Temporary Security Credentials to Request Access to AWS Resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_use-resources.html) in the AWS IAM User Guide. |
-| `expiration` | long | no | default `0` | The date on which temporary security credentials expire. |
+| `expiration` | long | no | model default `0` | The date on which temporary security credentials expire. |
 
 ### RoleInfo
 

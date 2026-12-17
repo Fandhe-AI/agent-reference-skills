@@ -563,7 +563,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `SignInOptions` | [SignInOptions](shapes-1.md#signinoptions) | no |  | A structure that describes the sign-in options for the access portal. |
-| `Visibility` | [ApplicationVisibility](shapes-1.md#applicationvisibility) | no | default `"ENABLED"` | Indicates whether this application is visible in the access portal. |
+| `Visibility` | [ApplicationVisibility](shapes-1.md#applicationvisibility) | no | model default `"ENABLED"` | Indicates whether this application is visible in the access portal. |
 
 ### PrincipalType
 
@@ -609,7 +609,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `RegionName` | string | no | length 1..32; pattern `^([a-z]+-){2,3}\d$` | The Amazon Web Services Region name. |
 | `Status` | [RegionStatus](shapes-1.md#regionstatus) | no |  | The current status of the Region. Valid values are ACTIVE (Region is operational), ADDING (Region extension workflow is in progress), or REMOVING (Region removal workflow is in progress). |
 | `AddedDate` | timestamp | no |  | The timestamp when the Region was added to the IAM Identity Center instance. For the primary Region, this is the instance creation time. |
-| `IsPrimaryRegion` | boolean | no | default `false` | Indicates whether this is the primary Region where the IAM Identity Center instance was originally enabled. The primary Region cannot be removed. |
+| `IsPrimaryRegion` | boolean | no | model default `false` | Indicates whether this is the primary Region where the IAM Identity Center instance was originally enabled. The primary Region cannot be removed. |
 
 ### RegionScope
 
