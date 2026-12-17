@@ -6,3 +6,4 @@
 | AWS Backup External (`backup-external`) | Provides operations to manage appliances, resource providers, and resource targets in AWS Backup External. | [backup-external/README.md](backup-external/README.md) |
 | AWS Backup Gateway (`backup-gateway`) | Backup gateway connects Backup to your hypervisor, so you can create, store, and restore backups of your virtual ... | [backup-gateway/README.md](backup-gateway/README.md) |
 | AWS Backup Search (`backupsearch`) | Backup Search is the recovery point and item level search for Backup. | [backupsearch/README.md](backupsearch/README.md) |
+| AWS DataSync (`datasync`) | In addition to the Amazon Web Services Management Console and Amazon Web Services Command Line Interface, you can use ... | [datasync/README.md](datasync/README.md) |
