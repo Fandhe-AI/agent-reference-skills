@@ -1,20 +1,21 @@
 ---
 name: aws-well-architected
 description: >
-  AWS (Amazon Web Services) の AWS Well-Architected Tool API (wellarchitected)。ワークロードのレビュー、マイルストーン、レンズ、レビューテンプレート、プロファイルの operation (CreateWorkload・CreateMilestone・GetLensReview・ExportLens・GetConsolidatedReport) とデータ型・エラー型。IAM アクション・CLI・boto3 行を含む。一部のみ収録。
+  AWS (Amazon Web Services) の AWS Well-Architected Tool API (wellarchitected)。ワークロードのレビュー、マイルストーン、レンズ、レビューテンプレート、プロファイルの operation (CreateWorkload・CreateMilestone・GetLensReview・ExportLens・GetConsolidatedReport・ImportLens・ListWorkloads・UpdateAnswer・UpgradeLensReview) とデータ型・エラー型。IAM アクション・CLI・boto3 行を含む。wellarchitected の IAM アクション・リソース型・condition key。Well-Architected Framework のガイダンスは未収録。
 user-invocable: false
 ---
 
 # aws-well-architected
 
-AWS (Amazon Web Services) の AWS Well-Architected Tool 系スキル。**現時点で収録しているのは `wellarchitected` の一部の operation とデータ型・エラー型のみ**。
+AWS (Amazon Web Services) の AWS Well-Architected Tool 系スキル。機械生成分（`references/api/` の 1 モデルと `references/iam-actions/` の 1 prefix）はすべて収録済み。
 
 - 収録済み `wellarchitected`（AWS Well-Architected Tool）:
-  - データ型・エラー型は全部（`shapes-1.md`・`shapes-2.md`）
-  - operation は `operations-1.md` のみ（`AssociateLenses` から `GetReviewTemplateAnswer` まで 56 operation）。各 operation の AWS CLI・boto3・IAM アクションの行を含む
-- 未収録: 残りの operation（`operations-2.md` 以降）、IAM アクションのページ（`references/iam-actions/`）、手書きガイド、Well-Architected Framework のガイダンス（柱・レンズ・ベストプラクティス）。範囲は未定
+  - operation は `operations-1.md`〜`operations-3.md`（合計 112 operation）。各 operation の AWS CLI・boto3・IAM アクションの行を含む
+  - データ型・エラー型は `shapes-1.md`・`shapes-2.md`
+- 収録済み IAM アクション: `references/iam-actions/wellarchitected.md`（IAM アクション 113 件・リソース型 6 件・condition key 4 件）
+- 未収録: 手書きガイド、Well-Architected Framework のガイダンス（柱・レンズ・ベストプラクティス）。範囲は未定
 
-参照本文は英語（Smithy モデルからの生成物）。
+参照本文は英語（Smithy モデル・Service Authorization Reference からの生成物）。
 
 ## ディレクトリ構成
 
@@ -28,8 +29,13 @@ skills/aws-well-architected/
       wellarchitected/
         README.md
         operations-1.md           # AssociateLenses から GetReviewTemplateAnswer まで
+        operations-2.md           # GetReviewTemplateLensReview から UpdateWorkloadShare まで
+        operations-3.md           # UpgradeLensReview から UpgradeReviewTemplateLensReview まで
         shapes-1.md               # データ型・エラー型（part 1/2）
         shapes-2.md               # データ型・エラー型（part 2/2）
+    iam-actions/                  # 機械生成: Service Authorization Reference
+      README.md
+      wellarchitected.md
 ```
 
 `samples/` と `scripts/` は本スキルに無い。
@@ -45,7 +51,8 @@ skills/aws-well-architected/
 補足:
 
 - operation 見出しは `` ### `CreateWorkload` `` の形式、データ型は `### <型名>` 見出しで引ける
-- 残りの operation は未収録
+- `wellarchitected` の operation は README から `operations-1.md`〜`operations-3.md` へ辿る
+- IAM アクションは `references/iam-actions/README.md` から prefix のページへ辿る
 
 ## タスク → カテゴリ マッピング
 
@@ -53,6 +60,7 @@ skills/aws-well-architected/
 |--------|---------|------------|
 | 収録済みのモデルから目的のものを探したい | api | [references/api/README.md](references/api/README.md) |
 | ワークロード・マイルストーン・レンズレビュー・レビューテンプレートの operation（入出力・エラー・CLI・boto3・IAM アクション）とデータ型を知りたい | api (wellarchitected) | [references/api/wellarchitected/README.md](references/api/wellarchitected/README.md) |
+| `wellarchitected:` の IAM アクション・リソース型・condition key、operation と IAM アクションの対応を知りたい | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -65,14 +73,14 @@ skills/aws-well-architected/
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に pin を記載）:
 
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/wellarchitected/service/2020-03-31/wellarchitected-2020-03-31.json`
-- operation の IAM アクション行: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_wellarchitected.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
+- IAM アクション（`references/iam-actions/`）と operation の IAM アクション行: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_wellarchitected.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `wellarchitected/2020-03-31/service-2.json` から `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `wellarchitected` ページに載るコマンドのみ
 - 手書きガイドは未収録
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
-- AWS ドキュメントの本文由来の内容（`references/api/wellarchitected/operations-1.md` の「IAM actions」行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する（`docs.aws.amazon.com` の内容を追加収録する際も同様）
+- AWS ドキュメントの本文由来の内容（`references/iam-actions/` と、operation ページ `references/api/wellarchitected/operations-1.md`・`operations-2.md`・`operations-3.md` の「IAM actions」行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する（`docs.aws.amazon.com` の内容を追加収録する際も同様）
 - AWS ドキュメントのコードは MIT-0（現在の収録ページにポリシー例・コード例は無い）
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
