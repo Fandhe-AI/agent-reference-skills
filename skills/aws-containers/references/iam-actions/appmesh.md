@@ -99,50 +99,51 @@ Snippet taken from https://docs.aws.amazon.com/app-mesh/latest/userguide/securit
 
 | Operation | SDK client | IAM actions |
 |---|---|---|
-| `CreateGatewayRoute` | not listed | `appmesh:CreateGatewayRoute`, `appmesh:TagResource` |
-| `CreateMesh` | not listed | `appmesh:CreateMesh`, `appmesh:TagResource` |
-| `CreateRoute` | not listed | `appmesh:CreateRoute`, `appmesh:TagResource` |
-| `CreateVirtualGateway` | not listed | `appmesh:CreateVirtualGateway`, `appmesh:TagResource` |
-| `CreateVirtualNode` | not listed | `appmesh:CreateVirtualNode`, `appmesh:TagResource`, `iam:PassRole` |
-| `CreateVirtualRouter` | not listed | `appmesh:CreateVirtualRouter`, `appmesh:TagResource` |
-| `CreateVirtualService` | not listed | `appmesh:CreateVirtualService`, `appmesh:TagResource` |
-| `DeleteGatewayRoute` | not listed | `appmesh:DeleteGatewayRoute` |
-| `DeleteMesh` | not listed | `appmesh:DeleteMesh` |
-| `DeleteRoute` | not listed | `appmesh:DeleteRoute` |
-| `DeleteVirtualGateway` | not listed | `appmesh:DeleteVirtualGateway` |
-| `DeleteVirtualNode` | not listed | `appmesh:DeleteVirtualNode` |
-| `DeleteVirtualRouter` | not listed | `appmesh:DeleteVirtualRouter` |
-| `DeleteVirtualService` | not listed | `appmesh:DeleteVirtualService` |
-| `DescribeGatewayRoute` | not listed | `appmesh:DescribeGatewayRoute` |
-| `DescribeMesh` | not listed | `appmesh:DescribeMesh` |
-| `DescribeRoute` | not listed | `appmesh:DescribeRoute` |
-| `DescribeVirtualGateway` | not listed | `appmesh:DescribeVirtualGateway` |
-| `DescribeVirtualNode` | not listed | `appmesh:DescribeVirtualNode` |
-| `DescribeVirtualRouter` | not listed | `appmesh:DescribeVirtualRouter` |
-| `DescribeVirtualService` | not listed | `appmesh:DescribeVirtualService` |
-| `ListGatewayRoutes` | not listed | `appmesh:ListGatewayRoutes` |
-| `ListMeshes` | not listed | `appmesh:ListMeshes` |
-| `ListRoutes` | not listed | `appmesh:ListRoutes` |
+| `CreateGatewayRoute` | not listed | `appmesh:CreateGatewayRoute`, `appmesh:TagResource`, `appmesh-preview:CreateGatewayRoute` |
+| `CreateMesh` | not listed | `appmesh:CreateMesh`, `appmesh:TagResource`, `appmesh-preview:CreateMesh` |
+| `CreateRoute` | not listed | `appmesh:CreateRoute`, `appmesh:TagResource`, `appmesh-preview:CreateRoute` |
+| `CreateVirtualGateway` | not listed | `appmesh:CreateVirtualGateway`, `appmesh:TagResource`, `appmesh-preview:CreateVirtualGateway` |
+| `CreateVirtualNode` | not listed | `appmesh:CreateVirtualNode`, `appmesh:TagResource`, `iam:PassRole`, `appmesh-preview:CreateVirtualNode` |
+| `CreateVirtualRouter` | not listed | `appmesh:CreateVirtualRouter`, `appmesh:TagResource`, `appmesh-preview:CreateVirtualRouter` |
+| `CreateVirtualService` | not listed | `appmesh:CreateVirtualService`, `appmesh:TagResource`, `appmesh-preview:CreateVirtualService` |
+| `DeleteGatewayRoute` | not listed | `appmesh:DeleteGatewayRoute`, `appmesh-preview:DeleteGatewayRoute` |
+| `DeleteMesh` | not listed | `appmesh:DeleteMesh`, `appmesh-preview:DeleteMesh` |
+| `DeleteRoute` | not listed | `appmesh:DeleteRoute`, `appmesh-preview:DeleteRoute` |
+| `DeleteVirtualGateway` | not listed | `appmesh:DeleteVirtualGateway`, `appmesh-preview:DeleteVirtualGateway` |
+| `DeleteVirtualNode` | not listed | `appmesh:DeleteVirtualNode`, `appmesh-preview:DeleteVirtualNode` |
+| `DeleteVirtualRouter` | not listed | `appmesh:DeleteVirtualRouter`, `appmesh-preview:DeleteVirtualRouter` |
+| `DeleteVirtualService` | not listed | `appmesh:DeleteVirtualService`, `appmesh-preview:DeleteVirtualService` |
+| `DescribeGatewayRoute` | not listed | `appmesh:DescribeGatewayRoute`, `appmesh-preview:DescribeGatewayRoute` |
+| `DescribeMesh` | not listed | `appmesh:DescribeMesh`, `appmesh-preview:DescribeMesh` |
+| `DescribeRoute` | not listed | `appmesh:DescribeRoute`, `appmesh-preview:DescribeRoute` |
+| `DescribeVirtualGateway` | not listed | `appmesh:DescribeVirtualGateway`, `appmesh-preview:DescribeVirtualGateway` |
+| `DescribeVirtualNode` | not listed | `appmesh:DescribeVirtualNode`, `appmesh-preview:DescribeVirtualNode` |
+| `DescribeVirtualRouter` | not listed | `appmesh:DescribeVirtualRouter`, `appmesh-preview:DescribeVirtualRouter` |
+| `DescribeVirtualService` | not listed | `appmesh:DescribeVirtualService`, `appmesh-preview:DescribeVirtualService` |
+| `ListGatewayRoutes` | not listed | `appmesh:ListGatewayRoutes`, `appmesh-preview:ListGatewayRoutes` |
+| `ListMeshes` | not listed | `appmesh:ListMeshes`, `appmesh-preview:ListMeshes` |
+| `ListRoutes` | not listed | `appmesh:ListRoutes`, `appmesh-preview:ListRoutes` |
 | `ListTagsForResource` | not listed | `appmesh:ListTagsForResource` |
-| `ListVirtualGateways` | not listed | `appmesh:ListVirtualGateways` |
-| `ListVirtualNodes` | not listed | `appmesh:ListVirtualNodes` |
-| `ListVirtualRouters` | not listed | `appmesh:ListVirtualRouters` |
-| `ListVirtualServices` | not listed | `appmesh:ListVirtualServices` |
+| `ListVirtualGateways` | not listed | `appmesh:ListVirtualGateways`, `appmesh-preview:ListVirtualGateways` |
+| `ListVirtualNodes` | not listed | `appmesh:ListVirtualNodes`, `appmesh-preview:ListVirtualNodes` |
+| `ListVirtualRouters` | not listed | `appmesh:ListVirtualRouters`, `appmesh-preview:ListVirtualRouters` |
+| `ListVirtualServices` | not listed | `appmesh:ListVirtualServices`, `appmesh-preview:ListVirtualServices` |
 | `TagResource` | not listed | `appmesh:TagResource` |
 | `UntagResource` | not listed | `appmesh:UntagResource` |
-| `UpdateGatewayRoute` | not listed | `appmesh:UpdateGatewayRoute` |
-| `UpdateMesh` | not listed | `appmesh:UpdateMesh` |
-| `UpdateRoute` | not listed | `appmesh:UpdateRoute` |
-| `UpdateVirtualGateway` | not listed | `appmesh:UpdateVirtualGateway` |
-| `UpdateVirtualNode` | not listed | `appmesh:UpdateVirtualNode` |
-| `UpdateVirtualRouter` | not listed | `appmesh:UpdateVirtualRouter` |
-| `UpdateVirtualService` | not listed | `appmesh:UpdateVirtualService` |
+| `UpdateGatewayRoute` | not listed | `appmesh:UpdateGatewayRoute`, `appmesh-preview:UpdateGatewayRoute` |
+| `UpdateMesh` | not listed | `appmesh:UpdateMesh`, `appmesh-preview:UpdateMesh` |
+| `UpdateRoute` | not listed | `appmesh:UpdateRoute`, `appmesh-preview:UpdateRoute` |
+| `UpdateVirtualGateway` | not listed | `appmesh:UpdateVirtualGateway`, `appmesh-preview:UpdateVirtualGateway` |
+| `UpdateVirtualNode` | not listed | `appmesh:UpdateVirtualNode`, `appmesh-preview:UpdateVirtualNode` |
+| `UpdateVirtualRouter` | not listed | `appmesh:UpdateVirtualRouter`, `appmesh-preview:UpdateVirtualRouter` |
+| `UpdateVirtualService` | not listed | `appmesh:UpdateVirtualService`, `appmesh-preview:UpdateVirtualService` |
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_appmesh.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_appmesh.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_appmesh-preview.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there, except the rows of "API operations and the actions they authorize" named under "Added from the actions table" below. "not listed" means the documentation has no value.
 - Source: https://docs.aws.amazon.com/app-mesh/latest/userguide/security_iam_id-based-policy-examples.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/app-mesh/latest/userguide/security_iam_id-based-policy-examples.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
+- Added from the actions table: the "API operations defined by" entry of the reference does not list the following actions for these rows, but their own entries in the actions table link to the operation's API Reference page, so they are added to the row (the same mapping as the API reference pages generated from the service models). `CreateGatewayRoute` (SDK client not listed): `appmesh-preview:CreateGatewayRoute` (linked to https://docs.aws.amazon.com/app-mesh/latest/APIReference/API_CreateGatewayRoute.html) | `CreateMesh` (SDK client not listed): `appmesh-preview:CreateMesh` (linked to https://docs.aws.amazon.com/app-mesh/latest/APIReference/API_CreateMesh.html) | `CreateRoute` (SDK client not listed): `appmesh-preview:CreateRoute` (linked to https://docs.aws.amazon.com/app-mesh/latest/APIReference/API_CreateRoute.html) | `CreateVirtualGateway` (SDK client not listed): `appmesh-preview:CreateVirtualGateway` (linked to https://docs.aws.amazon.com/app-mesh/latest/APIReference/API_CreateVirtualGateway.html) | `CreateVirtualNode` (SDK client not listed): `appmesh-preview:CreateVirtualNode` (linked to https://docs.aws.amazon.com/app-mesh/latest/APIReference/API_CreateVirtualNode.html) | `CreateVirtualRouter` (SDK client not listed): `appmesh-preview:CreateVirtualRouter` (linked to https://docs.aws.amazon.com/app-mesh/latest/APIReference/API_CreateVirtualRouter.html) | `CreateVirtualService` (SDK client not listed): `appmesh-preview:CreateVirtualService` (linked to https://docs.aws.amazon.com/app-mesh/latest/APIReference/API_CreateVirtualService.html) | `DeleteGatewayRoute` (SDK client not listed): `appmesh-preview:DeleteGatewayRoute` (linked to https://docs.aws.amazon.com/app-mesh/latest/APIReference/API_DeleteGatewayRoute.html) | `DeleteMesh` (SDK client not listed): `appmesh-preview:DeleteMesh` (linked to https://docs.aws.amazon.com/app-mesh/latest/APIReference/API_DeleteMesh.html) | `DeleteRoute` (SDK client not listed): `appmesh-preview:DeleteRoute` (linked to https://docs.aws.amazon.com/app-mesh/latest/APIReference/API_DeleteRoute.html) | `DeleteVirtualGateway` (SDK client not listed): `appmesh-preview:DeleteVirtualGateway` (linked to https://docs.aws.amazon.com/app-mesh/latest/APIReference/API_DeleteVirtualGateway.html) | `DeleteVirtualNode` (SDK client not listed): `appmesh-preview:DeleteVirtualNode` (linked to https://docs.aws.amazon.com/app-mesh/latest/APIReference/API_DeleteVirtualNode.html) | `DeleteVirtualRouter` (SDK client not listed): `appmesh-preview:DeleteVirtualRouter` (linked to https://docs.aws.amazon.com/app-mesh/latest/APIReference/API_DeleteVirtualRouter.html) | `DeleteVirtualService` (SDK client not listed): `appmesh-preview:DeleteVirtualService` (linked to https://docs.aws.amazon.com/app-mesh/latest/APIReference/API_DeleteVirtualService.html) | `DescribeGatewayRoute` (SDK client not listed): `appmesh-preview:DescribeGatewayRoute` (linked to https://docs.aws.amazon.com/app-mesh/latest/APIReference/API_DescribeGatewayRoute.html) | `DescribeMesh` (SDK client not listed): `appmesh-preview:DescribeMesh` (linked to https://docs.aws.amazon.com/app-mesh/latest/APIReference/API_DescribeMesh.html) | `DescribeRoute` (SDK client not listed): `appmesh-preview:DescribeRoute` (linked to https://docs.aws.amazon.com/app-mesh/latest/APIReference/API_DescribeRoute.html) | `DescribeVirtualGateway` (SDK client not listed): `appmesh-preview:DescribeVirtualGateway` (linked to https://docs.aws.amazon.com/app-mesh/latest/APIReference/API_DescribeVirtualGateway.html) | `DescribeVirtualNode` (SDK client not listed): `appmesh-preview:DescribeVirtualNode` (linked to https://docs.aws.amazon.com/app-mesh/latest/APIReference/API_DescribeVirtualNode.html) | `DescribeVirtualRouter` (SDK client not listed): `appmesh-preview:DescribeVirtualRouter` (linked to https://docs.aws.amazon.com/app-mesh/latest/APIReference/API_DescribeVirtualRouter.html) | `DescribeVirtualService` (SDK client not listed): `appmesh-preview:DescribeVirtualService` (linked to https://docs.aws.amazon.com/app-mesh/latest/APIReference/API_DescribeVirtualService.html) | `ListGatewayRoutes` (SDK client not listed): `appmesh-preview:ListGatewayRoutes` (linked to https://docs.aws.amazon.com/app-mesh/latest/APIReference/API_ListGatewayRoutes.html) | `ListMeshes` (SDK client not listed): `appmesh-preview:ListMeshes` (linked to https://docs.aws.amazon.com/app-mesh/latest/APIReference/API_ListMeshes.html) | `ListRoutes` (SDK client not listed): `appmesh-preview:ListRoutes` (linked to https://docs.aws.amazon.com/app-mesh/latest/APIReference/API_ListRoutes.html) | `ListVirtualGateways` (SDK client not listed): `appmesh-preview:ListVirtualGateways` (linked to https://docs.aws.amazon.com/app-mesh/latest/APIReference/API_ListVirtualGateways.html) | `ListVirtualNodes` (SDK client not listed): `appmesh-preview:ListVirtualNodes` (linked to https://docs.aws.amazon.com/app-mesh/latest/APIReference/API_ListVirtualNodes.html) | `ListVirtualRouters` (SDK client not listed): `appmesh-preview:ListVirtualRouters` (linked to https://docs.aws.amazon.com/app-mesh/latest/APIReference/API_ListVirtualRouters.html) | `ListVirtualServices` (SDK client not listed): `appmesh-preview:ListVirtualServices` (linked to https://docs.aws.amazon.com/app-mesh/latest/APIReference/API_ListVirtualServices.html) | `UpdateGatewayRoute` (SDK client not listed): `appmesh-preview:UpdateGatewayRoute` (linked to https://docs.aws.amazon.com/app-mesh/latest/APIReference/API_UpdateGatewayRoute.html) | `UpdateMesh` (SDK client not listed): `appmesh-preview:UpdateMesh` (linked to https://docs.aws.amazon.com/app-mesh/latest/APIReference/API_UpdateMesh.html) | `UpdateRoute` (SDK client not listed): `appmesh-preview:UpdateRoute` (linked to https://docs.aws.amazon.com/app-mesh/latest/APIReference/API_UpdateRoute.html) | `UpdateVirtualGateway` (SDK client not listed): `appmesh-preview:UpdateVirtualGateway` (linked to https://docs.aws.amazon.com/app-mesh/latest/APIReference/API_UpdateVirtualGateway.html) | `UpdateVirtualNode` (SDK client not listed): `appmesh-preview:UpdateVirtualNode` (linked to https://docs.aws.amazon.com/app-mesh/latest/APIReference/API_UpdateVirtualNode.html) | `UpdateVirtualRouter` (SDK client not listed): `appmesh-preview:UpdateVirtualRouter` (linked to https://docs.aws.amazon.com/app-mesh/latest/APIReference/API_UpdateVirtualRouter.html) | `UpdateVirtualService` (SDK client not listed): `appmesh-preview:UpdateVirtualService` (linked to https://docs.aws.amazon.com/app-mesh/latest/APIReference/API_UpdateVirtualService.html).
 
 ## Related
 

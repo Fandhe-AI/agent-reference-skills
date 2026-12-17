@@ -38,24 +38,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `targetType` | [TargetType](shapes-3.md#targettype) | no |  | The type of the target to attach the attribute with. This parameter is required if you use the short form ID for a resource instead of the full ARN. |
 | `targetId` | string | no |  | The ID of the target. You can specify the short form ID for a resource or the full Amazon Resource Name (ARN). |
 
-### CapacityProvider
-
-- Kind: structure
-- The details for a capacity provider.
-
-| Name | Type | Required | Constraints | Description |
-|---|---|---|---|---|
-| `capacityProviderArn` | string | no |  | The Amazon Resource Name (ARN) that identifies the capacity provider. |
-| `name` | string | no |  | The name of the capacity provider. |
-| `cluster` | string | no |  | The cluster that this capacity provider is associated with. Managed instances capacity providers are cluster-scoped, meaning they can only be used within their associated cluster.<br>This is required for Managed instances. |
-| `status` | [CapacityProviderStatus](shapes-1.md#capacityproviderstatus) | no |  | The current status of the capacity provider. Only capacity providers in an `ACTIVE` state can be used in a cluster. When a capacity provider is successfully deleted, it has an `INACTIVE` status. |
-| `autoScalingGroupProvider` | [AutoScalingGroupProvider](shapes-2.md#autoscalinggroupprovider) | no |  | The Auto Scaling group settings for the capacity provider. |
-| `managedInstancesProvider` | [ManagedInstancesProvider](shapes-3.md#managedinstancesprovider) | no |  | The configuration for the Amazon ECS Managed Instances provider. This includes the infrastructure role, the launch template configuration, and tag propagation settings. |
-| `updateStatus` | [CapacityProviderUpdateStatus](shapes-1.md#capacityproviderupdatestatus) | no |  | The update status of the capacity provider. The following are the possible states that is returned.<br>DELETE_IN_PROGRESS<br>The capacity provider is in the process of being deleted.<br>DELETE_COMPLETE<br>The capacity provider was successfully deleted and has an `INACTIVE` status.<br>DELETE_FAILED<br>The capacity provider can't be deleted. The update status reason provides further details about why the delete failed. |
-| `updateStatusReason` | string | no |  | The update status reason. This provides further details about the update status for the capacity provider. |
-| `tags` | list<[Tag](shapes-3.md#tag)> | no | length 0..50 | The metadata that you apply to the capacity provider to help you categorize and organize it. Each tag consists of a key and an optional value. You define both.<br>The following basic restrictions apply to tags:<br>- Maximum number of tags per resource - 50<br>- For each resource, each tag key must be unique, and each tag key can have only one value.<br>- Maximum key length - 128 Unicode characters in UTF-8<br>- Maximum value length - 256 Unicode characters in UTF-8<br>- If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . \_ : / @.<br>- Tag keys and values are case-sensitive.<br>- Do not use `aws:`, `AWS:`, or any upper or lowercase combination of such as a prefix for either keys or values as it is reserved for Amazon Web Services use. You cannot edit or delete tag keys or values with this prefix. Tags with this prefix do not count against your tags per resource limit. |
-| `type` | [CapacityProviderType](shapes-1.md#capacityprovidertype) | no |  | The type of capacity provider. For Amazon ECS Managed Instances, this value is `MANAGED_INSTANCES`, indicating that Amazon ECS manages the underlying Amazon EC2 instances on your behalf. |
-
 ### Cluster
 
 - Kind: structure
@@ -293,6 +275,21 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `createdAt` | timestamp | no |  | The Unix timestamp for when the Express service was created. |
 | `updatedAt` | timestamp | no |  | The Unix timestamp for when the Express service was last updated. |
 
+### ExpressGatewayContainer
+
+- Kind: structure
+- Defines the configuration for the primary container in an Express service. This container receives traffic from the Application Load Balancer and runs your application code.<br>The container configuration includes the container image, port mapping, logging settings, environment variables, and secrets. The container image is the only required parameter, with sensible defaults provided for other settings.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `image` | string | yes |  | The image used to start a container. This string is passed directly to the Docker daemon. Images in the Docker Hub registry are available by default. Other repositories are specified with either `repository-url/image:tag` or `repository-url/image@digest`.<br>For Express services, the image typically contains a web application that listens on the specified container port. The image can be stored in Amazon ECR, Docker Hub, or any other container registry accessible to your execution role. |
+| `containerPort` | integer | no |  | The port number on the container that receives traffic from the load balancer. Default is 80. |
+| `awsLogsConfiguration` | [ExpressGatewayServiceAwsLogsConfiguration](shapes-1.md#expressgatewayserviceawslogsconfiguration) | no |  | The log configuration for the container. |
+| `repositoryCredentials` | [ExpressGatewayRepositoryCredentials](shapes-1.md#expressgatewayrepositorycredentials) | no |  | The configuration for repository credentials for private registry authentication. |
+| `command` | list<string> | no |  | The command that is passed to the container. |
+| `environment` | list<[KeyValuePair](shapes-2.md#keyvaluepair)> | no | sensitive | The environment variables to pass to the container. |
+| `secrets` | list<[Secret](shapes-2.md#secret)> | no |  | The secrets to pass to the container. |
+
 ### ExpressGatewayServiceConfiguration
 
 - Kind: structure
@@ -309,7 +306,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `cpuArchitecture` | [ExpressCpuArchitecture](shapes-1.md#expresscpuarchitecture) | no |  | The CPU architecture that the task runs on.<br>Valid values:<br>- `X86_64` - The x86 64-bit architecture.<br>- `ARM64` - The 64-bit ARM architecture.<br>Different service revisions can report different architectures. This value isn't returned when the service uses a customer-provided task definition that doesn't specify a CPU architecture. |
 | `networkConfiguration` | [ExpressGatewayServiceNetworkConfiguration](shapes-1.md#expressgatewayservicenetworkconfiguration) | no |  | The network configuration for tasks in this service revision. |
 | `healthCheckPath` | string | no |  | The health check path for this service revision. |
-| `primaryContainer` | [ExpressGatewayContainer](shapes-2.md#expressgatewaycontainer) | no |  | The primary container configuration for this service revision. |
+| `primaryContainer` | [ExpressGatewayContainer](shapes-3.md#expressgatewaycontainer) | no |  | The primary container configuration for this service revision. |
 | `scalingTarget` | [ExpressGatewayScalingTarget](shapes-1.md#expressgatewayscalingtarget) | no |  | The auto-scaling configuration for this service revision. |
 | `ingressPaths` | list<[IngressPathSummary](shapes-2.md#ingresspathsummary)> | no |  | The entry point into this service revision. |
 | `createdAt` | timestamp | no |  | The Unix timestamp for when this service revision was created. |

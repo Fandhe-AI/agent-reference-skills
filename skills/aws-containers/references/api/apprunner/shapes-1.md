@@ -74,7 +74,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `AutoScalingConfigurationArn` | string | no | length 1..1011; pattern `^arn:aws(-[\w]+)*:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[0-9]{12}:(\w\|\/\|-){1,1011}$` | The Amazon Resource Name (ARN) of this auto scaling configuration. |
 | `AutoScalingConfigurationName` | string | no | length 4..32; pattern `^[A-Za-z0-9][A-Za-z0-9\-_]{3,31}$` | The customer-provided auto scaling configuration name. It can be used in multiple revisions of a configuration. |
-| `AutoScalingConfigurationRevision` | integer | no | default `0` | The revision of this auto scaling configuration. It's unique among all the active configurations (`"Status": "ACTIVE"`) with the same `AutoScalingConfigurationName`. |
+| `AutoScalingConfigurationRevision` | integer | no | model default `0` | The revision of this auto scaling configuration. It's unique among all the active configurations (`"Status": "ACTIVE"`) with the same `AutoScalingConfigurationName`. |
 | `Status` | [AutoScalingConfigurationStatus](shapes-1.md#autoscalingconfigurationstatus) | no |  | The current state of the auto scaling configuration. If the status of a configuration revision is `INACTIVE`, it was deleted and can't be used. Inactive configuration revisions are permanently removed some time after they are deleted. |
 | `CreatedAt` | timestamp | no |  | The time when the auto scaling configuration was created. It's in Unix time stamp format. |
 | `HasAssociatedService` | boolean | no |  | Indicates if this auto scaling configuration has an App Runner service associated with it. A value of `true` indicates one or more services are associated. A value of `false` indicates no services are associated. |
@@ -300,7 +300,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `IsPubliclyAccessible` | boolean | no | default `false` | Specifies whether your App Runner service is publicly accessible. To make the service publicly accessible set it to `True`. To make the service privately accessible, from only within an Amazon VPC set it to `False`. |
+| `IsPubliclyAccessible` | boolean | no | model default `false` | Specifies whether your App Runner service is publicly accessible. To make the service publicly accessible set it to `True`. To make the service privately accessible, from only within an Amazon VPC set it to `False`. |
 
 ### IngressVpcConfiguration
 
@@ -390,8 +390,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `ObservabilityConfigurationArn` | string | no | length 1..1011; pattern `^arn:aws(-[\w]+)*:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[0-9]{12}:(\w\|\/\|-){1,1011}$` | The Amazon Resource Name (ARN) of this observability configuration. |
 | `ObservabilityConfigurationName` | string | no | length 4..32; pattern `^[A-Za-z0-9][A-Za-z0-9\-_]{3,31}$` | The customer-provided observability configuration name. It can be used in multiple revisions of a configuration. |
 | `TraceConfiguration` | [TraceConfiguration](shapes-1.md#traceconfiguration) | no |  | The configuration of the tracing feature within this observability configuration. If not specified, tracing isn't enabled. |
-| `ObservabilityConfigurationRevision` | integer | no | default `0` | The revision of this observability configuration. It's unique among all the active configurations (`"Status": "ACTIVE"`) that share the same `ObservabilityConfigurationName`. |
-| `Latest` | boolean | no | default `false` | It's set to `true` for the configuration with the highest `Revision` among all configurations that share the same `ObservabilityConfigurationName`. It's set to `false` otherwise. |
+| `ObservabilityConfigurationRevision` | integer | no | model default `0` | The revision of this observability configuration. It's unique among all the active configurations (`"Status": "ACTIVE"`) that share the same `ObservabilityConfigurationName`. |
+| `Latest` | boolean | no | model default `false` | It's set to `true` for the configuration with the highest `Revision` among all configurations that share the same `ObservabilityConfigurationName`. It's set to `false` otherwise. |
 | `Status` | [ObservabilityConfigurationStatus](shapes-1.md#observabilityconfigurationstatus) | no |  | The current state of the observability configuration. If the status of a configuration revision is `INACTIVE`, it was deleted and can't be used. Inactive configuration revisions are permanently removed some time after they are deleted. |
 | `CreatedAt` | timestamp | no |  | The time when the observability configuration was created. It's in Unix time stamp format. |
 | `DeletedAt` | timestamp | no |  | The time when the observability configuration was deleted. It's in Unix time stamp format. |
@@ -414,7 +414,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `ObservabilityConfigurationArn` | string | no | length 1..1011; pattern `^arn:aws(-[\w]+)*:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[0-9]{12}:(\w\|\/\|-){1,1011}$` | The Amazon Resource Name (ARN) of this observability configuration. |
 | `ObservabilityConfigurationName` | string | no | length 4..32; pattern `^[A-Za-z0-9][A-Za-z0-9\-_]{3,31}$` | The customer-provided observability configuration name. It can be used in multiple revisions of a configuration. |
-| `ObservabilityConfigurationRevision` | integer | no | default `0` | The revision of this observability configuration. It's unique among all the active configurations (`"Status": "ACTIVE"`) that share the same `ObservabilityConfigurationName`. |
+| `ObservabilityConfigurationRevision` | integer | no | model default `0` | The revision of this observability configuration. It's unique among all the active configurations (`"Status": "ACTIVE"`) that share the same `ObservabilityConfigurationName`. |
 
 ### OperationStatus
 
@@ -526,7 +526,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `ObservabilityEnabled` | boolean | yes | default `false` | When `true`, an observability configuration resource is associated with the service, and an `ObservabilityConfigurationArn` is specified. |
+| `ObservabilityEnabled` | boolean | yes | model default `false` | When `true`, an observability configuration resource is associated with the service, and an `ObservabilityConfigurationArn` is specified. |
 | `ObservabilityConfigurationArn` | string | no | length 1..1011; pattern `^arn:aws(-[\w]+)*:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[0-9]{12}:(\w\|\/\|-){1,1011}$` | The Amazon Resource Name (ARN) of the observability configuration that is associated with the service. Specified only when `ObservabilityEnabled` is `true`.<br>Specify an ARN with a name and a revision number to associate that revision. For example: `arn:aws:apprunner:us-east-1:123456789012:observabilityconfiguration/xray-tracing/3`<br>Specify just the name to associate the latest revision. For example: `arn:aws:apprunner:us-east-1:123456789012:observabilityconfiguration/xray-tracing` |
 
 ### ServiceQuotaExceededException
@@ -632,7 +632,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `VpcConnectorName` | string | no | length 4..40; pattern `^[A-Za-z0-9][A-Za-z0-9\-_]{3,39}$` | The customer-provided VPC connector name. |
 | `VpcConnectorArn` | string | no | length 1..1011; pattern `^arn:aws(-[\w]+)*:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[0-9]{12}:(\w\|\/\|-){1,1011}$` | The Amazon Resource Name (ARN) of this VPC connector. |
-| `VpcConnectorRevision` | integer | no | default `0` | The revision of this VPC connector. It's unique among all the active connectors (`"Status": "ACTIVE"`) that share the same `Name`.<br>Note:<br>At this time, App Runner supports only one revision per name. |
+| `VpcConnectorRevision` | integer | no | model default `0` | The revision of this VPC connector. It's unique among all the active connectors (`"Status": "ACTIVE"`) that share the same `Name`.<br>Note:<br>At this time, App Runner supports only one revision per name. |
 | `Subnets` | list<string> | no |  | A list of IDs of subnets that App Runner uses for your service. All IDs are of subnets of a single Amazon VPC. |
 | `SecurityGroups` | list<string> | no |  | A list of IDs of security groups that App Runner uses for access to Amazon Web Services resources under the specified subnets. If not specified, App Runner uses the default security group of the Amazon VPC. The default security group allows all outbound traffic. |
 | `Status` | [VpcConnectorStatus](shapes-1.md#vpcconnectorstatus) | no |  | The current state of the VPC connector. If the status of a connector revision is `INACTIVE`, it was deleted and can't be used. Inactive connector revisions are permanently removed some time after they are deleted. |

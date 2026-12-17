@@ -8,7 +8,9 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `cloudformation:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `cloudformation` from the Service Authorization Reference.
 
-Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/control-access-with-iam.html (lines 153-164 of its Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/control-access-with-iam.md, retrieved 2026-12-01, verbatim: a policy example from the service's own documentation):
+Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/control-access-with-iam.html (lines 153-164 of its Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/control-access-with-iam.md, retrieved 2026-12-01, verbatim except for the placeholder braces removed as noted below: a policy example from the service's own documentation):
+
+Adapted (not in the official docs): the Markdown twin wraps 1 placeholder value in this policy in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
 
 ```json
 {
@@ -19,7 +21,7 @@ Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuid
             "Action": [
                 "cloudformation:CreateChangeSet"
             ],
-            "Resource": "arn:aws:cloudformation:{{us-east-1}}:aws:transform/Serverless-2016-10-31"
+            "Resource": "arn:aws:cloudformation:us-east-1:aws:transform/Serverless-2016-10-31"
         }
     ]
 }
@@ -28,6 +30,10 @@ Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuid
 ## Options / Props
 
 ### Actions
+
+#### AWS Cloud Control API (`list_cloudcontrol`)
+
+Section of the Service Authorization Reference: https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudcontrol.html
 
 | Action | Description | Access level | Resource types (*required) | Condition keys |
 |---|---|---|---|---|
@@ -39,6 +45,13 @@ Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuid
 | `cloudformation:ListResourceRequests` | Grants permission to list resource requests in your account | Read | not listed | not listed |
 | `cloudformation:ListResources` | Grants permission to list resources in your account | Read | not listed | not listed |
 | `cloudformation:UpdateResource` | Grants permission to update resources in your account | Write | not listed | not listed |
+
+#### AWS CloudFormation (`list_cloudformation`)
+
+Section of the Service Authorization Reference: https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudformation.html
+
+| Action | Description | Access level | Resource types (*required) | Condition keys |
+|---|---|---|---|---|
 | `cloudformation:ActivateOrganizationsAccess` | Grants permission to activate trusted access between StackSets and Organizations. With trusted access between StackSets and Organizations activated, the management account has permissions to create and manage StackSets for your organization | Write | not listed | not listed |
 | `cloudformation:ActivateType` | Grants permission to activate a public third-party extension, making it available for use in stack templates | Write | not listed | not listed |
 | `cloudformation:BatchDescribeTypeConfigurations` | Grants permission to return configuration data for the specified CloudFormation extensions | Read | not listed | not listed |
@@ -138,6 +151,10 @@ Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuid
 
 ### Resource types
 
+#### AWS CloudFormation (`list_cloudformation`)
+
+Section of the Service Authorization Reference: https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudformation.html
+
 | Resource type | ARN | Condition keys |
 |---|---|---|
 | `changeset` | `arn:${Partition}:cloudformation:${Region}:${Account}:changeSet/${ChangeSetName}/${Id}` | `aws:ResourceTag/${TagKey}` |
@@ -150,6 +167,10 @@ Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuid
 | `typeHook` | `arn:${Partition}:cloudformation:${Region}:${Account}:type/hook/${Type}` | not listed |
 
 ### Condition keys
+
+#### AWS CloudFormation (`list_cloudformation`)
+
+Section of the Service Authorization Reference: https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudformation.html
 
 | Condition key | Description | Type |
 |---|---|---|
@@ -169,6 +190,10 @@ Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuid
 
 ### API operations and the actions they authorize
 
+#### AWS Cloud Control API (`list_cloudcontrol`)
+
+Section of the Service Authorization Reference: https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudcontrol.html
+
 | Operation | SDK client | IAM actions |
 |---|---|---|
 | `CancelResourceRequest` | not listed | `cloudformation:CancelResourceRequest` |
@@ -179,6 +204,13 @@ Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuid
 | `ListResourceRequests` | not listed | `cloudformation:ListResourceRequests` |
 | `ListResources` | not listed | `cloudformation:ListResources`, `iam:PassRole` |
 | `UpdateResource` | not listed | `cloudformation:UpdateResource`, `iam:PassRole` |
+
+#### AWS CloudFormation (`list_cloudformation`)
+
+Section of the Service Authorization Reference: https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudformation.html
+
+| Operation | SDK client | IAM actions |
+|---|---|---|
 | `ActivateOrganizationsAccess` | not listed | `cloudformation:ActivateOrganizationsAccess`, `iam:CreateServiceLinkedRole`, `iam:GetRole` |
 | `ActivateType` | not listed | `cloudformation:ActivateType`, `iam:PassRole` |
 | `BatchDescribeTypeConfigurations` | not listed | `cloudformation:BatchDescribeTypeConfigurations` |
@@ -275,8 +307,9 @@ Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuid
 ## Notes
 
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudcontrol.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudformation.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/control-access-with-iam.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/control-access-with-iam.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
-- The documentation lists this prefix in 2 sections; this page merges them (union of resource types and condition keys per action).
+- Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/control-access-with-iam.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/control-access-with-iam.md). The policy example in Signature / Usage is copied from this page of the service's own documentation with the change described in the next line (code in the AWS documentation: MIT-0).
+- Adapted from the official docs: in lines 153-164 the Markdown twin wraps 1 placeholder value of the policy example in double curly braces (for example `{{us-east-1}}`); only the braces were removed, leaving the values unchanged.
+- The documentation lists this prefix in 2 sections (separate pages of the Service Authorization Reference). This page does not merge them: each table has one sub-table per section, headed by the section title and followed by the URL of its page, so an action, resource type or condition key that appears in several sections has one row per section with that section's own description, access level, resource types and condition keys.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related

@@ -8,7 +8,9 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `ecs:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `ecs` from the Service Authorization Reference.
 
-Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition_examples-single-valued-context-keys.html (lines 79-107 of its Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition_examples-single-valued-context-keys.md, retrieved 2026-12-01, verbatim: a policy example from the IAM User Guide):
+Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition_examples-single-valued-context-keys.html (lines 79-107 of its Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition_examples-single-valued-context-keys.md, retrieved 2026-12-01, verbatim except for the placeholder braces removed as noted below: a policy example from the IAM User Guide):
+
+Adapted (not in the official docs): the Markdown twin wraps 2 placeholder values in this policy in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
 
 ```json
 {
@@ -32,8 +34,8 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_po
         },
         "ArnEquals": {
           "ecs:cluster": [
-            "arn:aws:ecs:us-east-1:{{111122223333}}:cluster/default1",
-            "arn:aws:ecs:us-east-1:{{111122223333}}:cluster/default2"
+            "arn:aws:ecs:us-east-1:111122223333:cluster/default1",
+            "arn:aws:ecs:us-east-1:111122223333:cluster/default2"
           ]
         }
       }
@@ -293,7 +295,8 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_po
 ## Notes
 
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ecs.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition_examples-single-valued-context-keys.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition_examples-single-valued-context-keys.md). The policy example in Signature / Usage is copied from this page of the IAM User Guide (code in the AWS documentation: MIT-0).
+- Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition_examples-single-valued-context-keys.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition_examples-single-valued-context-keys.md). The policy example in Signature / Usage is copied from this page of the IAM User Guide with the change described in the next line (code in the AWS documentation: MIT-0).
+- Adapted from the official docs: in lines 79-107 the Markdown twin wraps 2 placeholder values of the policy example in double curly braces (for example `{{111122223333}}`); only the braces were removed, leaving the values unchanged.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related

@@ -33,7 +33,7 @@ Response (`DescribeCapacityProvidersResponse`):
 
 | Name | Type | Constraints | Description |
 |---|---|---|---|
-| `capacityProviders` | list<[CapacityProvider](shapes-3.md#capacityprovider)> |  | The list of capacity providers. |
+| `capacityProviders` | list<[CapacityProvider](shapes-4.md#capacityprovider)> |  | The list of capacity providers. |
 | `failures` | list<[Failure](shapes-1.md#failure)> |  | Any failures associated with the call. |
 | `nextToken` | string |  | The `nextToken` value to include in a future `DescribeCapacityProviders` request. When the results of a `DescribeCapacityProviders` request exceed `maxResults`, this value can be used to retrieve the next page of results. This value is `null` when there are no more results to return. |
 

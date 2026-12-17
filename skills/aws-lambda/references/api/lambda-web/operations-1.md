@@ -404,7 +404,7 @@ Request (`ListWebFunctionEndpointsRequest`):
 |---|---|---|---|---|---|
 | `functionName` | string | uri | yes | length 1..256 | The web function.<br>You can specify either of the following:<br>- The function name, for example `my-function`.<br>- The function ARN.<br>The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length. |
 | `filters` | list<[Filter](shapes-1.md#filter)> | body | no | length 1..10 | A list of filters to apply to the results. Supported filter names: `authType`, `autoDeploymentMode`, `endpointType`, `state`, and `updateStatus`. If you don't specify a filter, the operation returns all endpoints for the web function. |
-| `maxResults` | integer | body | no | range 1..50; default `50` | The maximum number of results to return in a single call. Minimum value of 1, maximum value of 50. Default is 50. |
+| `maxResults` | integer | body | no | range 1..50; model default `50` | The maximum number of results to return in a single call. Minimum value of 1, maximum value of 50. Default is 50. |
 | `nextToken` | string | body | no | pattern `^[a-f0-9-]{36}$` | The pagination token that's returned by a previous request to retrieve the next page of results. |
 
 Response (`ListWebFunctionEndpointsResponse`):
@@ -432,7 +432,7 @@ Request (`ListWebFunctionRevisionsRequest`):
 |---|---|---|---|---|---|
 | `functionName` | string | uri | yes | length 1..256 | The web function.<br>You can specify either of the following:<br>- The function name, for example `my-function`.<br>- The function ARN.<br>The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length. |
 | `filters` | list<[Filter](shapes-1.md#filter)> | body | no | length 1..10 | A list of filters to apply to the results. The only supported filter name is `state`. If you don't specify a filter, the operation returns all revisions for the web function. |
-| `maxResults` | integer | body | no | range 1..50; default `50` | The maximum number of results to return in a single call. Minimum value of 1, maximum value of 50. Default is 50. |
+| `maxResults` | integer | body | no | range 1..50; model default `50` | The maximum number of results to return in a single call. Minimum value of 1, maximum value of 50. Default is 50. |
 | `nextToken` | string | body | no | pattern `^[a-f0-9-]{36}$` | The pagination token that's returned by a previous request to retrieve the next page of results. |
 
 Response (`ListWebFunctionRevisionsResponse`):
@@ -459,7 +459,7 @@ Request (`ListWebFunctionsRequest`):
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
 | `filters` | list<[Filter](shapes-1.md#filter)> | body | no | length 1..10 | A list of filters to apply to the results. The only supported filter name is `state`. If you don't specify a filter, the operation returns all web functions. |
-| `maxResults` | integer | body | no | range 1..50; default `50` | The maximum number of results to return in a single call. Minimum value of 1, maximum value of 50. Default is 50. |
+| `maxResults` | integer | body | no | range 1..50; model default `50` | The maximum number of results to return in a single call. Minimum value of 1, maximum value of 50. Default is 50. |
 | `nextToken` | string | body | no | pattern `^[a-f0-9-]{36}$` | The pagination token that's returned by a previous request to retrieve the next page of results. |
 
 Response (`ListWebFunctionsResponse`):

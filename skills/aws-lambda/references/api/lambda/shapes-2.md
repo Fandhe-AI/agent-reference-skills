@@ -247,7 +247,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `Arn` | string | no | length 1..2048; pattern `^((arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:layer:[a-zA-Z0-9-_]+:[0-9]+)\|(arn:[a-zA-Z0-9-]+:lambda:::awslayer:[a-zA-Z0-9-_]+))$` | The Amazon Resource Name (ARN) of the function layer. |
-| `CodeSize` | long | no | default `0` | The size of the layer archive in bytes. |
+| `CodeSize` | long | no | model default `0` | The size of the layer archive in bytes. |
 | `SigningProfileVersionArn` | string | no | length 0..10000; pattern `^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\-])+:((eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1})?:(\d{12})?:(.*)$` | The Amazon Resource Name (ARN) for a signing profile version. |
 | `SigningJobArn` | string | no | length 0..10000; pattern `^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\-])+:((eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1})?:(\d{12})?:(.*)$` | The Amazon Resource Name (ARN) of a signing job. |
 
@@ -273,7 +273,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `Location` | string | no | length 0..10000 | A link to the layer archive in Amazon S3 that is valid for 10 minutes. |
 | `CodeSha256` | string | no |  | The SHA-256 hash of the layer archive. |
-| `CodeSize` | long | no | default `0` | The size of the layer archive in bytes. |
+| `CodeSize` | long | no | model default `0` | The size of the layer archive in bytes. |
 | `SigningProfileVersionArn` | string | no | length 0..10000; pattern `^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\-])+:((eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1})?:(\d{12})?:(.*)$` | The Amazon Resource Name (ARN) for a signing profile version. |
 | `SigningJobArn` | string | no | length 0..10000; pattern `^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\-])+:((eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1})?:(\d{12})?:(.*)$` | The Amazon Resource Name (ARN) of a signing job. |
 | `ResolvedS3Object` | [ResolvedS3Object](shapes-2.md#resolveds3object) | no |  | The resolved Amazon S3 object that contains the layer archive. |
@@ -286,7 +286,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `LayerVersionArn` | string | no | length 1..2048; pattern `^((arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:layer:[a-zA-Z0-9-_]+:[0-9]+)\|(arn:[a-zA-Z0-9-]+:lambda:::awslayer:[a-zA-Z0-9-_]+))$` | The ARN of the layer version. |
-| `Version` | long | no | default `0` | The version number. |
+| `Version` | long | no | model default `0` | The version number. |
 | `Description` | string | no | length 0..256 | The description of the version. |
 | `CreatedDate` | string | no | length 0..100; pattern `^.*$` | The date that the version was created, in ISO 8601 format. For example, `2018-11-27T15:10:45.123+0000`. |
 | `CompatibleArchitectures` | list<[Architecture](shapes-1.md#architecture)> | no | length 0..2 | A list of compatible [instruction set architectures](https://docs.aws.amazon.com/lambda/latest/dg/foundation-arch.html). |
@@ -666,7 +666,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `CurrentAttempt` | integer | no | range 0..; default `0` | The current attempt number for this operation. |
+| `CurrentAttempt` | integer | no | range 0..; model default `0` | The current attempt number for this operation. |
 | `NextAttemptDelaySeconds` | integer | no | range 0.. | The delay before the next retry attempt, in seconds. |
 
 ### Runtime
@@ -1064,7 +1064,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `Attempt` | integer | no | range 0..; default `0` | The current attempt number for this step. |
+| `Attempt` | integer | no | range 0..; model default `0` | The current attempt number for this step. |
 | `NextAttemptTimestamp` | timestamp | no |  | The date and time when the next attempt is scheduled, in [ISO-8601 format](https://www.w3.org/TR/NOTE-datetime) (YYYY-MM-DDThh:mm:ss.sTZD). Only populated when the step is in a pending state. |
 | `Result` | string | no | length 0..6291456; sensitive | The JSON response payload from the step operation. |
 | `Error` | [ErrorObject](shapes-1.md#errorobject) | no |  | Details about the step failure. |

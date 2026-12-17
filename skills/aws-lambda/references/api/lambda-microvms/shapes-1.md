@@ -229,14 +229,14 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `run` | [HookState](shapes-1.md#hookstate) | no | default `"DISABLED"` | The path of the hook invoked when the MicroVM starts running. |
-| `runTimeoutInSeconds` | integer | no | range 1..60; default `1` | The maximum time in seconds for the run hook to complete. |
-| `resume` | [HookState](shapes-1.md#hookstate) | no | default `"DISABLED"` | The path of the hook invoked when the MicroVM resumes from a suspended state. |
-| `resumeTimeoutInSeconds` | integer | no | range 1..60; default `1` | The maximum time in seconds for the resume hook to complete. |
-| `suspend` | [HookState](shapes-1.md#hookstate) | no | default `"DISABLED"` | The path of the hook invoked when the MicroVM is suspended. |
-| `suspendTimeoutInSeconds` | integer | no | range 1..60; default `1` | The maximum time in seconds for the suspend hook to complete. |
-| `terminate` | [HookState](shapes-1.md#hookstate) | no | default `"DISABLED"` | The path of the hook invoked when the MicroVM is terminated. |
-| `terminateTimeoutInSeconds` | integer | no | range 1..60; default `1` | The maximum time in seconds for the terminate hook to complete. |
+| `run` | [HookState](shapes-1.md#hookstate) | no | model default `"DISABLED"` | The path of the hook invoked when the MicroVM starts running. |
+| `runTimeoutInSeconds` | integer | no | range 1..60; model default `1` | The maximum time in seconds for the run hook to complete. |
+| `resume` | [HookState](shapes-1.md#hookstate) | no | model default `"DISABLED"` | The path of the hook invoked when the MicroVM resumes from a suspended state. |
+| `resumeTimeoutInSeconds` | integer | no | range 1..60; model default `1` | The maximum time in seconds for the resume hook to complete. |
+| `suspend` | [HookState](shapes-1.md#hookstate) | no | model default `"DISABLED"` | The path of the hook invoked when the MicroVM is suspended. |
+| `suspendTimeoutInSeconds` | integer | no | range 1..60; model default `1` | The maximum time in seconds for the suspend hook to complete. |
+| `terminate` | [HookState](shapes-1.md#hookstate) | no | model default `"DISABLED"` | The path of the hook invoked when the MicroVM is terminated. |
+| `terminateTimeoutInSeconds` | integer | no | range 1..60; model default `1` | The maximum time in seconds for the terminate hook to complete. |
 
 ### MicrovmImageBuildSummary
 
@@ -262,10 +262,10 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `ready` | [HookState](shapes-1.md#hookstate) | no | default `"DISABLED"` | The path of the hook invoked when the MicroVM image build is ready. |
-| `readyTimeoutInSeconds` | integer | no | range 1..3600; default `30` | The maximum time in seconds for the ready hook to complete. |
-| `validate` | [HookState](shapes-1.md#hookstate) | no | default `"DISABLED"` | The path of the hook invoked to validate the MicroVM image build. |
-| `validateTimeoutInSeconds` | integer | no | range 1..3600; default `30` | The maximum time in seconds for the validate hook to complete. |
+| `ready` | [HookState](shapes-1.md#hookstate) | no | model default `"DISABLED"` | The path of the hook invoked when the MicroVM image build is ready. |
+| `readyTimeoutInSeconds` | integer | no | range 1..3600; model default `30` | The maximum time in seconds for the ready hook to complete. |
+| `validate` | [HookState](shapes-1.md#hookstate) | no | model default `"DISABLED"` | The path of the hook invoked to validate the MicroVM image build. |
+| `validateTimeoutInSeconds` | integer | no | range 1..3600; model default `30` | The maximum time in seconds for the validate hook to complete. |
 
 ### MicrovmImageState
 

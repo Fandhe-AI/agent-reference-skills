@@ -54,10 +54,10 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `TotalCodeSize` | long | no | default `0` | The amount of storage space that you can use for all deployment packages and layer archives. |
-| `CodeSizeUnzipped` | long | no | default `0` | The maximum size of a function's deployment package and layers when they're extracted. |
-| `CodeSizeZipped` | long | no | default `0` | The maximum size of a deployment package when it's uploaded directly to Lambda. Use Amazon S3 for larger files. |
-| `ConcurrentExecutions` | integer | no | default `0` | The maximum number of simultaneous function executions. |
+| `TotalCodeSize` | long | no | model default `0` | The amount of storage space that you can use for all deployment packages and layer archives. |
+| `CodeSizeUnzipped` | long | no | model default `0` | The maximum size of a function's deployment package and layers when they're extracted. |
+| `CodeSizeZipped` | long | no | model default `0` | The maximum size of a deployment package when it's uploaded directly to Lambda. Use Amazon S3 for larger files. |
+| `ConcurrentExecutions` | integer | no | model default `0` | The maximum number of simultaneous function executions. |
 | `UnreservedConcurrentExecutions` | integer | no | range 0.. | The maximum number of simultaneous function executions, minus the capacity that's reserved for individual functions with PutFunctionConcurrency. |
 
 ### AccountUsage
@@ -67,8 +67,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `TotalCodeSize` | long | no | default `0` | The amount of storage space, in bytes, that's being used by deployment packages and layer archives. |
-| `FunctionCount` | long | no | default `0` | The number of Lambda functions. |
+| `TotalCodeSize` | long | no | model default `0` | The amount of storage space, in bytes, that's being used by deployment packages and layer archives. |
+| `FunctionCount` | long | no | model default `0` | The number of Lambda functions. |
 
 ### AliasConfiguration
 
@@ -171,8 +171,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `TimeoutSeconds` | integer | no | range 0..99999999; range 0..; default `0` | The timeout for the callback operation in seconds. If not specified or set to 0, the callback has no timeout. |
-| `HeartbeatTimeoutSeconds` | integer | no | range 0..99999999; range 0..; default `0` | The heartbeat timeout for the callback operation, in seconds. If not specified or set to 0, heartbeat timeout is disabled. |
+| `TimeoutSeconds` | integer | no | range 0..99999999; range 0..; model default `0` | The timeout for the callback operation in seconds. If not specified or set to 0, the callback has no timeout. |
+| `HeartbeatTimeoutSeconds` | integer | no | range 0..99999999; range 0..; model default `0` | The heartbeat timeout for the callback operation, in seconds. If not specified or set to 0, heartbeat timeout is disabled. |
 
 ### CallbackStartedDetails
 
@@ -786,7 +786,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `EventType` | [EventType](shapes-1.md#eventtype) | no |  | The type of event that occurred. |
 | `SubType` | string | no | length 1..32; pattern `^[a-zA-Z0-9-_]+$` | The subtype of the event, providing additional categorization. |
-| `EventId` | integer | no | range 1..; default `1` | The unique identifier for this event. Event IDs increment sequentially. |
+| `EventId` | integer | no | range 1..; model default `1` | The unique identifier for this event. Event IDs increment sequentially. |
 | `Id` | string | no | length 1..64; pattern `^[a-zA-Z0-9-_]+$` | The unique identifier for this operation. |
 | `Name` | string | no | length 1..256; pattern `^[\x20-\x7E]+$` | The customer-provided name for this operation. |
 | `EventTimestamp` | timestamp | no |  | The date and time when this event occurred, in [ISO-8601 format](https://www.w3.org/TR/NOTE-datetime) (YYYY-MM-DDThh:mm:ss.sTZD). |
@@ -1196,7 +1196,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `Runtime` | [Runtime](shapes-2.md#runtime) | no |  | The identifier of the function's [runtime](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html). Runtime is required if the deployment package is a .zip file archive. Specifying a runtime results in an error if you're deploying a function using a container image.<br>The following list includes deprecated runtimes. Lambda blocks creating new functions and updating existing functions shortly after each runtime is deprecated. For more information, see [Runtime use after deprecation](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtime-deprecation-levels).<br>For a list of all currently supported runtimes, see [Supported runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtimes-supported). |
 | `Role` | string | no | length 0..10000; pattern `^arn:(aws[a-zA-Z-]*)?:iam::\d{12}:role/?[a-zA-Z_0-9+=,.@\-_/]+$` | The function's execution role. |
 | `Handler` | string | no | length 0..128; pattern `^[^\s]+$` | The function that Lambda calls to begin running your function. |
-| `CodeSize` | long | no | default `0` | The size of the function's deployment package, in bytes. |
+| `CodeSize` | long | no | model default `0` | The size of the function's deployment package, in bytes. |
 | `Description` | string | no | length 0..256 | The function's description. |
 | `Timeout` | integer | no | range 1..5400 | The amount of time in seconds that Lambda allows a function to run before stopping it. |
 | `MemorySize` | integer | no | range 128..32768 | The amount of memory available to the function at runtime. |
