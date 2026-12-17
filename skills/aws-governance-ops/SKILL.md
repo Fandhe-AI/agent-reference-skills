@@ -1,7 +1,7 @@
 ---
 name: aws-governance-ops
 description: >
-  AWS (Amazon Web Services) のガバナンス・運用系 API・データ型。abuse-signal・account・appconfig・appconfigdata・artifact・auditmanager・chatbot・config-service、controlcatalog の型。CreateAbuseReport・PutAlternateContact・EnableRegion・CreateApplication・CreateConfigurationProfile・StartDeployment・GetLatestConfiguration・GetReport・CreateAssessment・CreateCustomAction・PutConfigRule・SelectResourceConfig。IAM actions・boto3・CLI 名。部分収録
+  AWS (Amazon Web Services) のガバナンス・運用系 API・データ型。abuse-signal・account・appconfig・appconfigdata・artifact・auditmanager・chatbot・config-service・controlcatalog・controltower・devops-agent・fis、health の型。CreateAbuseReport・PutAlternateContact・EnableRegion・StartDeployment・GetReport・CreateAssessment・CreateCustomAction・PutConfigRule・SelectResourceConfig・CreateAgentSpace・StartExperiment。IAM actions・boto3・CLI 名。部分収録
 user-invocable: false
 ---
 
@@ -9,13 +9,9 @@ user-invocable: false
 
 AWS (Amazon Web Services) のガバナンス・運用系スキル。API モデルごとの operation・データ型・エラー型を収録する（機械生成）。
 
-- 収録済み: `abuse-signal`（AWS Abuse Signal API）・`account`（AWS Account）・`appconfigdata`（AWS AppConfig Data）・`artifact`（AWS Artifact）・`chatbot`（AWS Chatbot）の全 operation とデータ型・エラー型（各 `operations-1.md`・`shapes-1.md`）
-- 収録済み: `appconfig`（Amazon AppConfig）の全 operation とデータ型・エラー型（`operations-1.md`・`operations-2.md`・`shapes-1.md`）
-- 収録済み: `auditmanager`（AWS Audit Manager）の全 operation とデータ型・エラー型（`operations-1.md`・`operations-2.md`・`shapes-1.md`）
-- 収録済み: `config-service`（AWS Config）の全 operation とデータ型・エラー型（`operations-1.md`・`operations-2.md`・`shapes-1.md`〜`shapes-3.md`）
-- 収録済み: `controlcatalog`（AWS Control Catalog）・`controltower`（AWS Control Tower）の全 operation とデータ型（各 `operations-1.md`・`shapes-1.md`）
-- 収録済み（データ型のみ、operation は未収録）: `devops-agent`（AWS DevOps Agent Service）のデータ型（`shapes-1.md`・`shapes-2.md`）
-- 未収録: ほかのモデル（`fis` 〜 `uxc`）と `devops-agent` の operation
+- 収録済み（全 operation とデータ型・エラー型）: `abuse-signal`（AWS Abuse Signal API）・`account`（AWS Account）・`appconfig`（Amazon AppConfig）・`appconfigdata`（AWS AppConfig Data）・`artifact`（AWS Artifact）・`auditmanager`（AWS Audit Manager）・`chatbot`（AWS Chatbot）・`config-service`（AWS Config）・`controlcatalog`（AWS Control Catalog）・`controltower`（AWS Control Tower）・`devops-agent`（AWS DevOps Agent Service）・`fis`（AWS Fault Injection Simulator）。ページ構成は下のディレクトリ構成
+- 収録済み（データ型のみ、operation は未収録）: `health`（AWS Health APIs and Notifications）の `shapes-1.md`
+- 未収録: ほかのモデル（`license-manager` 〜 `uxc`）と `health` の operation
 - 未収録: IAM アクションのページ（`references/iam-actions/`）
 - 未収録: 手書きガイド
 
@@ -30,55 +26,19 @@ skills/aws-governance-ops/
   references/
     api/                     # 機械生成: Smithy モデル
       README.md
-      abuse-signal/
-        README.md
-        operations-1.md
-        shapes-1.md
-      account/
-        README.md
-        operations-1.md
-        shapes-1.md
-      appconfig/
-        README.md
-        operations-1.md
-        operations-2.md
-        shapes-1.md
-      appconfigdata/
-        README.md
-        operations-1.md
-        shapes-1.md
-      artifact/
-        README.md
-        operations-1.md
-        shapes-1.md
-      auditmanager/
-        README.md
-        operations-1.md
-        operations-2.md
-        shapes-1.md
-      chatbot/
-        README.md
-        operations-1.md
-        shapes-1.md
-      config-service/
-        README.md
-        operations-1.md
-        operations-2.md
-        shapes-1.md
-        shapes-2.md
-        shapes-3.md
-      controlcatalog/
-        README.md
-        operations-1.md
-        shapes-1.md
-      controltower/
-        README.md
-        operations-1.md
-        shapes-1.md
-      devops-agent/
-        README.md
-        shapes-1.md
-        shapes-2.md
+      abuse-signal/      # README.md / operations-1.md / shapes-1.md
+      account/           # README.md / operations-1.md / shapes-1.md
+      appconfig/         # README.md / operations-1.md〜operations-2.md / shapes-1.md
+      appconfigdata/     # README.md / operations-1.md / shapes-1.md
+      artifact/          # README.md / operations-1.md / shapes-1.md
+      auditmanager/      # README.md / operations-1.md〜operations-2.md / shapes-1.md
+      chatbot/           # README.md / operations-1.md / shapes-1.md
+      config-service/    # README.md / operations-1.md〜operations-2.md / shapes-1.md〜shapes-3.md
+      controlcatalog/    # README.md / operations-1.md / shapes-1.md
+      controltower/      # README.md / operations-1.md / shapes-1.md
+      devops-agent/      # README.md / operations-1.md〜operations-2.md / shapes-1.md〜shapes-2.md
+      fis/               # README.md / operations-1.md / shapes-1.md
+      health/            # README.md / shapes-1.md
 ```
 
 `samples/` と `scripts/` は無い。
@@ -91,11 +51,12 @@ skills/aws-governance-ops/
 
 補足:
 - operation は `### <Operation>` 見出しで引ける（例: `CreateAbuseReport`）
-- `IAM actions` 行は Service Authorization Reference 由来
+- `IAM actions` 行は Service Authorization Reference 由来。`devops-agent` の prefix は `aidevops:`
 - `config-service` の operation は `operations-1.md`（`AssociateResourceTypes`〜`GetDiscoveredResourceCounts`）と `operations-2.md`（`GetOrganizationConfigRuleDetailedStatus`〜`UntagResource`）
-- `devops-agent` は型のみで、`shapes-1.md`・`shapes-2.md` の `### <型名>` 見出しで引ける。並びはアルファベット順ではないので両方を grep する（operation は未収録）
+- `devops-agent` の operation は `operations-1.md`（`AssociateService`〜`UpdateAsset`）と `operations-2.md`（`UpdateAssetFile`〜`ValidateAwsAssociations`）。データ型は `shapes-1.md`・`shapes-2.md` の `### <型名>` 見出しで引ける。並びはアルファベット順ではないので両方を grep する
+- `health` は型のみ（operation は未収録）
 - 範囲外の operation とモデルは引けない
-- `Generated example (not in the official docs)` の要求行はモデル由来（`account`・`appconfigdata`・`controlcatalog`・`controltower` に各 1 件、`auditmanager` と `config-service` に各 2 件［`operations-1.md`・`operations-2.md` に各 1 件］）
+- `Generated example (not in the official docs)` の要求行はモデル由来（`account`・`appconfigdata`・`controlcatalog`・`controltower`・`fis` に各 1 件、`auditmanager`・`config-service`・`devops-agent` に各 2 件［`operations-1.md`・`operations-2.md` に各 1 件］）
 
 ## タスク → カテゴリ マッピング
 
@@ -112,7 +73,9 @@ skills/aws-governance-ops/
 | Config ルール・構成レコーダー・配信チャネル・アグリゲーター・コンフォーマンスパック・修復・高度なクエリとデータ型（`PutConfigRule`・`PutConfigurationRecorder`・`StartConfigurationRecorder`・`PutDeliveryChannel`・`PutConfigurationAggregator`・`PutConformancePack`・`PutRemediationConfigurations`・`SelectResourceConfig`・`GetComplianceDetailsByConfigRule`） | config-service | `references/api/config-service/README.md` |
 | コントロール・共通コントロール・コントロールのマッピング・ドメイン・目標の取得と一覧（`GetControl`・`ListControls`・`ListCommonControls`・`ListControlMappings`・`ListDomains`・`ListObjectives`） | controlcatalog | `references/api/controlcatalog/README.md` |
 | ランディングゾーン・ベースライン・コントロールの有効化／無効化と操作状況・タグ（`CreateLandingZone`・`EnableBaseline`・`EnableControl`・`GetControlOperation`・`ListEnabledControls`・`UpdateLandingZone`） | controltower | `references/api/controltower/README.md` |
-| AWS DevOps Agent のデータ型（operation は未収録） | devops-agent | `references/api/devops-agent/README.md` |
+| AgentSpace・サービスの関連付け・asset・backlog task・chat・trigger・recommendation・Private Connection とデータ型（`CreateAgentSpace`・`AssociateService`・`CreateAsset`・`CreateBacklogTask`・`SendMessage`・`CreateTrigger`・`ListRecommendations`・`CreatePrivateConnection`） | devops-agent | `references/api/devops-agent/README.md` |
+| 実験テンプレート・実験の開始／停止・アクション・ターゲットアカウント構成・safety lever（`CreateExperimentTemplate`・`StartExperiment`・`StopExperiment`・`ListActions`・`CreateTargetAccountConfiguration`・`UpdateSafetyLeverState`） | fis | `references/api/fis/README.md` |
+| AWS Health のデータ型（operation は未収録） | health | `references/api/health/README.md` |
 
 ## 他スキルとの使い分け
 
@@ -128,10 +91,10 @@ skills/aws-governance-ops/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`abuse-signal` 2026-01-12・`account` 2021-02-01・`appconfig` 2019-10-09・`appconfigdata` 2021-11-11・`artifact` 2018-05-10・`auditmanager` 2017-07-25・`chatbot` 2017-10-11・`config-service` 2014-11-12・`controlcatalog` 2018-05-10・`controltower` 2018-05-10・`devops-agent` 2026-01-01）
-- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_abuse-signal.html`・`list_account.html`・`list_appconfig.html`・`list_artifact.html`・`list_auditmanager.html`・`list_chatbot.html`・`list_config.html`・`list_controlcatalog.html`・`list_controltower.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`abuse-signal` 2026-01-12・`account` 2021-02-01・`appconfig` 2019-10-09・`appconfigdata` 2021-11-11・`artifact` 2018-05-10・`auditmanager` 2017-07-25・`chatbot` 2017-10-11・`config-service` 2014-11-12・`controlcatalog` 2018-05-10・`controltower` 2018-05-10・`devops-agent` 2026-01-01・`fis` 2020-12-01・`health` 2016-08-04）
+- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_abuse-signal.html`・`list_account.html`・`list_appconfig.html`・`list_artifact.html`・`list_auditmanager.html`・`list_chatbot.html`・`list_config.html`・`list_controlcatalog.html`・`list_controltower.html`・`list_devops-agent.html`・`list_fis.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<model>/<version>/service-2.json`（版は上記と同じ）から `xform_name` で導出（`config-service` のディレクトリ名は `config`、`config/2014-11-12/service-2.json`）
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `abuse-signal` / `account` / `appconfig` / `appconfigdata` / `artifact` / `auditmanager` / `chatbot` / `configservice` / `controlcatalog` / `controltower` ページに載るコマンドのみ
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `abuse-signal` / `account` / `appconfig` / `appconfigdata` / `artifact` / `auditmanager` / `chatbot` / `configservice` / `controlcatalog` / `controltower` / `devops-agent` / `fis` ページに載るコマンドのみ
 - 訂正（`Corrected from the official docs`）の根拠: AWS AppConfig API Reference（`https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/`、取得 2026-12-17、CC BY-SA 4.0）
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
