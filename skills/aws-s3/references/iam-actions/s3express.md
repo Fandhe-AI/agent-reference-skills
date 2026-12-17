@@ -8,7 +8,9 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `s3express:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `s3express` from the Service Authorization Reference.
 
-Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam-example-bucket-policies.html (lines 64-79 of its Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam-example-bucket-policies.md, retrieved 2026-12-01, verbatim: a policy example from the service's own documentation):
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam-example-bucket-policies.html (lines 64-79 of its Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam-example-bucket-policies.md, retrieved 2026-12-01, verbatim except for the placeholder braces removed as noted below: a policy example from the service's own documentation):
+
+Adapted (not in the official docs): the Markdown twin wraps 4 placeholder values in this policy in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
 
 ```json
 {
@@ -18,12 +20,12 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-expr
             "Sid": "CrossAccount",
             "Effect": "Allow",
             "Principal": {
-                "AWS": "arn:aws:iam::{{111122223333}}:root"
+                "AWS": "arn:aws:iam::111122223333:root"
             },
             "Action": [
                 "s3express:CreateSession"
             ],
-            "Resource": "arn:aws:s3express:{{us-west-2}}:{{444455556666}}:bucket/{{amzn-s3-demo-bucket--usw2-az1--x-s3}}"
+            "Resource": "arn:aws:s3express:us-west-2:444455556666:bucket/amzn-s3-demo-bucket--usw2-az1--x-s3"
         }
     ]
 }
@@ -100,8 +102,10 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-expr
 ## Notes
 
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3express.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam-example-bucket-policies.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam-example-bucket-policies.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
+- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam-example-bucket-policies.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam-example-bucket-policies.md). The policy example in Signature / Usage is copied from this page of the service's own documentation with the change described in the next line (code in the AWS documentation: MIT-0).
+- Adapted from the official docs: in lines 64-79 the Markdown twin wraps 4 placeholder values of the policy example in double curly braces (for example `{{111122223333}}`); only the braces were removed, leaving the values unchanged.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
+- API operations without an entry: the "API operations defined by" section of the reference has 0 entries for this prefix (the rows of "API operations and the actions they authorize"). For 5 further operations of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
 
 ## Related
 

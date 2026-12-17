@@ -222,7 +222,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `path` | string | no | length 1..100; pattern `^(\/\|(\/(?!\.)+[^$#<>;;`\|&?{}^\*/\n]+){1,4})$` | The path to use as the root directory for the access point. |
+| `path` | string | no | length 1..100; pattern `` ^(\/\|(\/(?!\.)+[^$#<>;;`\|&?{}^*/\n]+){1,4})$ `` | The path to use as the root directory for the access point. |
 | `creationPermissions` | [CreationPermissions](shapes-1.md#creationpermissions) | no |  | The permissions to set on newly created directories. |
 
 ### ServiceQuotaExceededException

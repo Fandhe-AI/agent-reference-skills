@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `DaysAfterInitiation` | integer | no | default `0` | Specifies the number of days after which Amazon S3 aborts an incomplete multipart upload to the Outposts bucket. |
+| `DaysAfterInitiation` | integer | no | model default `0` | Specifies the number of days after which Amazon S3 aborts an incomplete multipart upload to the Outposts bucket. |
 
 ### AccessControlTranslation
 
@@ -88,7 +88,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `IsEnabled` | boolean | no | default `false` | A container that indicates whether activity metrics are enabled. |
+| `IsEnabled` | boolean | no | model default `false` | A container that indicates whether activity metrics are enabled. |
 
 ### AdvancedCostOptimizationMetrics
 
@@ -97,7 +97,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `IsEnabled` | boolean | no | default `false` | A container that indicates whether advanced cost-optimization metrics are enabled. |
+| `IsEnabled` | boolean | no | model default `false` | A container that indicates whether advanced cost-optimization metrics are enabled. |
 
 ### AdvancedDataProtectionMetrics
 
@@ -106,7 +106,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `IsEnabled` | boolean | no | default `false` | A container that indicates whether advanced data-protection metrics are enabled. |
+| `IsEnabled` | boolean | no | model default `false` | A container that indicates whether advanced data-protection metrics are enabled. |
 
 ### AdvancedPerformanceMetrics
 
@@ -115,7 +115,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `IsEnabled` | boolean | no | default `false` | A container that indicates whether S3 Storage Lens advanced performance metrics are enabled. |
+| `IsEnabled` | boolean | no | model default `false` | A container that indicates whether S3 Storage Lens advanced performance metrics are enabled. |
 
 ### AsyncErrorDetails
 
@@ -266,7 +266,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `IsEnabled` | boolean | yes | default `false` | A container that indicates whether CloudWatch publishing for S3 Storage Lens metrics is enabled. A value of `true` indicates that CloudWatch publishing for S3 Storage Lens metrics is enabled. |
+| `IsEnabled` | boolean | yes | model default `false` | A container that indicates whether CloudWatch publishing for S3 Storage Lens metrics is enabled. A value of `true` indicates that CloudWatch publishing for S3 Storage Lens metrics is enabled. |
 
 ### ComputeObjectChecksumAlgorithm
 
@@ -384,7 +384,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `IsEnabled` | boolean | no | default `false` | A container that indicates whether detailed status code metrics are enabled. |
+| `IsEnabled` | boolean | no | model default `false` | A container that indicates whether detailed status code metrics are enabled. |
 
 ### EncryptionConfiguration
 
@@ -524,7 +524,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `IsEnabled` | boolean | no | default `false` | A container that indicates whether S3 Storage Lens Intelligent-Tiering access tier metrics are enabled. |
+| `IsEnabled` | boolean | no | model default `false` | A container that indicates whether S3 Storage Lens Intelligent-Tiering access tier metrics are enabled. |
 
 ### InternalServiceException
 
@@ -567,7 +567,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `Status` | [JobStatus](shapes-1.md#jobstatus) | no |  | The current status of the specified job. |
 | `Manifest` | [JobManifest](shapes-1.md#jobmanifest) | no |  | The configuration information for the specified job's manifest object. |
 | `Operation` | [JobOperation](shapes-1.md#joboperation) | no |  | The operation that the specified job is configured to run on the objects listed in the manifest. |
-| `Priority` | integer | no | range 0..2147483647; default `0` | The priority of the specified job. |
+| `Priority` | integer | no | range 0..2147483647; model default `0` | The priority of the specified job. |
 | `ProgressSummary` | [JobProgressSummary](shapes-1.md#jobprogresssummary) | no |  | Describes the total number of tasks that the specified job has run, the number of tasks that succeeded, and the number of tasks that failed. |
 | `StatusUpdateReason` | string | no | length 1..256 | The reason for updating the job. |
 | `FailureReasons` | list<[JobFailure](shapes-1.md#jobfailure)> | no |  | If the specified job failed, this field contains information describing the failure. |
@@ -600,7 +600,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `JobId` | string | no | length 5..36; pattern `^[a-zA-Z0-9\-\_]+$` | The ID for the specified job. |
 | `Description` | string | no | length 1..256 | The user-specified description that was included in the specified job's `Create Job` request. |
 | `Operation` | [OperationName](shapes-1.md#operationname) | no |  | The operation that the specified job is configured to run on every object listed in the manifest. |
-| `Priority` | integer | no | range 0..2147483647; default `0` | The current priority for the specified job. |
+| `Priority` | integer | no | range 0..2147483647; model default `0` | The current priority for the specified job. |
 | `Status` | [JobStatus](shapes-1.md#jobstatus) | no |  | The specified job's current status. |
 | `CreationTime` | timestamp | no |  | A timestamp indicating when the specified job was created. |
 | `TerminationDate` | timestamp | no |  | A timestamp indicating when the specified job terminated. A job's termination date is the date and time when it succeeded, failed, or was canceled. |
@@ -723,7 +723,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `Bucket` | string | no | length 1..128; pattern `^arn:[^:]+:s3:` | The Amazon Resource Name (ARN) for the bucket where specified job-completion report will be stored.<br>Note:<br>Directory buckets - Directory buckets aren't supported as a location for Batch Operations to store job completion reports. |
 | `Format` | [JobReportFormat](shapes-1.md#jobreportformat) | no |  | The format of the specified job-completion report. |
-| `Enabled` | boolean | yes | default `false` | Indicates whether the specified job will generate a job-completion report. |
+| `Enabled` | boolean | yes | model default `false` | Indicates whether the specified job will generate a job-completion report. |
 | `Prefix` | string | no | length 1..512 | An optional prefix to describe where in the specified bucket the job-completion report will be stored. Amazon S3 stores the job-completion report at `<prefix>/job-<job-id>/report.json`. |
 | `ReportScope` | [JobReportScope](shapes-1.md#jobreportscope) | no |  | Indicates whether the job-completion report will include details of all tasks or only failed tasks. |
 | `ExpectedBucketOwner` | string | no | length 0..64; pattern `^\d{12}$` | Lists the Amazon Web Services account ID that owns the target bucket, where the completion report is received. |
@@ -822,8 +822,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `Date` | timestamp | no |  | Indicates at what date the object is to be deleted. Should be in GMT ISO 8601 format. |
-| `Days` | integer | no | default `0` | Indicates the lifetime, in days, of the objects that are subject to the rule. The value must be a non-zero positive integer. |
-| `ExpiredObjectDeleteMarker` | boolean | no | default `false` | Indicates whether Amazon S3 will remove a delete marker with no noncurrent versions. If set to true, the delete marker will be expired. If set to false, the policy takes no action. This cannot be specified with Days or Date in a Lifecycle Expiration Policy. To learn more about delete markers, see [Working with delete markers](https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeleteMarker.html). |
+| `Days` | integer | no | model default `0` | Indicates the lifetime, in days, of the objects that are subject to the rule. The value must be a non-zero positive integer. |
+| `ExpiredObjectDeleteMarker` | boolean | no | model default `false` | Indicates whether Amazon S3 will remove a delete marker with no noncurrent versions. If set to true, the delete marker will be expired. If set to false, the policy takes no action. This cannot be specified with Days or Date in a Lifecycle Expiration Policy. To learn more about delete markers, see [Working with delete markers](https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeleteMarker.html). |
 
 ### LifecycleRule
 
@@ -932,7 +932,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `Id` | string | yes | length 1..64; pattern `^[a-zA-Z0-9\-\_]+$` | A container for the S3 Storage Lens configuration ID. |
 | `StorageLensArn` | string | yes | length 1..1024; pattern `^arn:[a-z\-]+:s3:[a-z0-9\-]+:\d{12}:storage\-lens\/` | The ARN of the S3 Storage Lens configuration. This property is read-only. |
 | `HomeRegion` | string | yes | length 5..30; pattern `^[a-z0-9\-]+$` | A container for the S3 Storage Lens home Region. Your metrics data is stored and retained in your designated S3 Storage Lens home Region. |
-| `IsEnabled` | boolean | no | default `false` | A container for whether the S3 Storage Lens configuration is enabled. This property is required. |
+| `IsEnabled` | boolean | no | model default `false` | A container for whether the S3 Storage Lens configuration is enabled. This property is required. |
 
 ### ListStorageLensGroupEntry
 
@@ -970,8 +970,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `DaysGreaterThan` | integer | no | default `0` | Specifies the maximum object age in days. Must be a positive whole number, greater than the minimum object age and less than or equal to 2,147,483,647. |
-| `DaysLessThan` | integer | no | default `0` | Specifies the minimum object age in days. The value must be a positive whole number, greater than 0 and less than or equal to 2,147,483,647. |
+| `DaysGreaterThan` | integer | no | model default `0` | Specifies the maximum object age in days. Must be a positive whole number, greater than the minimum object age and less than or equal to 2,147,483,647. |
+| `DaysLessThan` | integer | no | model default `0` | Specifies the minimum object age in days. The value must be a positive whole number, greater than 0 and less than or equal to 2,147,483,647. |
 
 ### MatchObjectSize
 
@@ -980,8 +980,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `BytesGreaterThan` | long | no | default `0` | Specifies the minimum object size in Bytes. The value must be a positive number, greater than 0 and less than 50 TB. |
-| `BytesLessThan` | long | no | default `0` | Specifies the maximum object size in Bytes. The value must be a positive number, greater than the minimum object size and less than 50 TB. |
+| `BytesGreaterThan` | long | no | model default `0` | Specifies the minimum object size in Bytes. The value must be a positive number, greater than 0 and less than 50 TB. |
+| `BytesLessThan` | long | no | model default `0` | Specifies the maximum object size in Bytes. The value must be a positive number, greater than the minimum object size and less than 50 TB. |
 
 ### Metrics
 
@@ -1094,7 +1094,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `NoncurrentDays` | integer | no | default `0` | Specifies the number of days an object is noncurrent before Amazon S3 can perform the associated action. For information about the noncurrent days calculations, see [How Amazon S3 Calculates When an Object Became Noncurrent](https://docs.aws.amazon.com/AmazonS3/latest/dev/intro-lifecycle-rules.html#non-current-days-calculations) in the Amazon S3 User Guide. |
+| `NoncurrentDays` | integer | no | model default `0` | Specifies the number of days an object is noncurrent before Amazon S3 can perform the associated action. For information about the noncurrent days calculations, see [How Amazon S3 Calculates When an Object Became Noncurrent](https://docs.aws.amazon.com/AmazonS3/latest/dev/intro-lifecycle-rules.html#non-current-days-calculations) in the Amazon S3 User Guide. |
 | `NewerNoncurrentVersions` | integer | no |  | Specifies how many noncurrent versions S3 on Outposts will retain. If there are this many more recent noncurrent versions, S3 on Outposts will take the associated action. For more information about noncurrent versions, see [Lifecycle configuration elements](https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-rules.html) in the Amazon S3 User Guide. |
 
 ### NoncurrentVersionTransition
@@ -1104,7 +1104,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `NoncurrentDays` | integer | no | default `0` | Specifies the number of days an object is noncurrent before Amazon S3 can perform the associated action. For information about the noncurrent days calculations, see [How Amazon S3 Calculates How Long an Object Has Been Noncurrent](https://docs.aws.amazon.com/AmazonS3/latest/dev/intro-lifecycle-rules.html#non-current-days-calculations) in the Amazon S3 User Guide. |
+| `NoncurrentDays` | integer | no | model default `0` | Specifies the number of days an object is noncurrent before Amazon S3 can perform the associated action. For information about the noncurrent days calculations, see [How Amazon S3 Calculates How Long an Object Has Been Noncurrent](https://docs.aws.amazon.com/AmazonS3/latest/dev/intro-lifecycle-rules.html#non-current-days-calculations) in the Amazon S3 User Guide. |
 | `StorageClass` | [TransitionStorageClass](shapes-2.md#transitionstorageclass) | no |  | The class of storage used to store the object. |
 
 ### NotFoundException
@@ -1194,7 +1194,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `SupportingAccessPoint` | string | yes | length 1..2048; pattern `^arn:[^:]+:s3:[^:]*:\d{12}:accesspoint/` | Standard access point associated with the Object Lambda Access Point. |
-| `CloudWatchMetricsEnabled` | boolean | no | default `false` | A container for whether the CloudWatch metrics configuration is enabled. |
+| `CloudWatchMetricsEnabled` | boolean | no | model default `false` | A container for whether the CloudWatch metrics configuration is enabled. |
 | `AllowedFeatures` | list<[ObjectLambdaAllowedFeature](shapes-1.md#objectlambdaallowedfeature)> | no |  | A container for allowed features. Valid inputs are `GetObject-Range`, `GetObject-PartNumber`, `HeadObject-Range`, and `HeadObject-PartNumber`. |
 | `TransformationConfigurations` | list<[ObjectLambdaTransformationConfiguration](shapes-1.md#objectlambdatransformationconfiguration)> | yes |  | A container for transformation configurations for an Object Lambda Access Point. |
 
@@ -1279,7 +1279,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `IsPublic` | boolean | no | default `false` |  |
+| `IsPublic` | boolean | no | model default `false` |  |
 
 ### PrefixLevel
 
@@ -1297,7 +1297,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `IsEnabled` | boolean | no | default `false` | A container for whether prefix-level storage metrics are enabled. |
+| `IsEnabled` | boolean | no | model default `false` | A container for whether prefix-level storage metrics are enabled. |
 | `SelectionCriteria` | [SelectionCriteria](shapes-2.md#selectioncriteria) | no |  |  |
 
 ### Privilege
@@ -1325,10 +1325,10 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `BlockPublicAcls` | boolean | no | default `false` | Specifies whether Amazon S3 should block public access control lists (ACLs) for buckets in this account. Setting this element to `TRUE` causes the following behavior:<br>- `PutBucketAcl` and `PutObjectAcl` calls fail if the specified ACL is public.<br>- PUT Object calls fail if the request includes a public ACL.<br>- PUT Bucket calls fail if the request includes a public ACL.<br>Enabling this setting doesn't affect existing policies or ACLs.<br>This property is not supported for Amazon S3 on Outposts. |
-| `IgnorePublicAcls` | boolean | no | default `false` | Specifies whether Amazon S3 should ignore public ACLs for buckets in this account. Setting this element to `TRUE` causes Amazon S3 to ignore all public ACLs on buckets in this account and any objects that they contain.<br>Enabling this setting doesn't affect the persistence of any existing ACLs and doesn't prevent new public ACLs from being set.<br>This property is not supported for Amazon S3 on Outposts. |
-| `BlockPublicPolicy` | boolean | no | default `false` | Specifies whether Amazon S3 should block public bucket policies for buckets in this account. Setting this element to `TRUE` causes Amazon S3 to reject calls to PUT Bucket policy if the specified bucket policy allows public access.<br>Enabling this setting doesn't affect existing bucket policies.<br>This property is not supported for Amazon S3 on Outposts. |
-| `RestrictPublicBuckets` | boolean | no | default `false` | Specifies whether Amazon S3 should restrict public bucket policies for buckets in this account. Setting this element to `TRUE` restricts access to buckets with public policies to only Amazon Web Services service principals and authorized users within this account.<br>Enabling this setting doesn't affect previously stored bucket policies, except that public and cross-account access within any public bucket policy, including non-public delegation to specific accounts, is blocked.<br>This property is not supported for Amazon S3 on Outposts. |
+| `BlockPublicAcls` | boolean | no | model default `false` | Specifies whether Amazon S3 should block public access control lists (ACLs) for buckets in this account. Setting this element to `TRUE` causes the following behavior:<br>- `PutBucketAcl` and `PutObjectAcl` calls fail if the specified ACL is public.<br>- PUT Object calls fail if the request includes a public ACL.<br>- PUT Bucket calls fail if the request includes a public ACL.<br>Enabling this setting doesn't affect existing policies or ACLs.<br>This property is not supported for Amazon S3 on Outposts. |
+| `IgnorePublicAcls` | boolean | no | model default `false` | Specifies whether Amazon S3 should ignore public ACLs for buckets in this account. Setting this element to `TRUE` causes Amazon S3 to ignore all public ACLs on buckets in this account and any objects that they contain.<br>Enabling this setting doesn't affect the persistence of any existing ACLs and doesn't prevent new public ACLs from being set.<br>This property is not supported for Amazon S3 on Outposts. |
+| `BlockPublicPolicy` | boolean | no | model default `false` | Specifies whether Amazon S3 should block public bucket policies for buckets in this account. Setting this element to `TRUE` causes Amazon S3 to reject calls to PUT Bucket policy if the specified bucket policy allows public access.<br>Enabling this setting doesn't affect existing bucket policies.<br>This property is not supported for Amazon S3 on Outposts. |
+| `RestrictPublicBuckets` | boolean | no | model default `false` | Specifies whether Amazon S3 should restrict public bucket policies for buckets in this account. Setting this element to `TRUE` restricts access to buckets with public policies to only Amazon Web Services service principals and authorized users within this account.<br>Enabling this setting doesn't affect previously stored bucket policies, except that public and cross-account access within any public bucket policy, including non-public delegation to specific accounts, is blocked.<br>This property is not supported for Amazon S3 on Outposts. |
 
 ### PutMultiRegionAccessPointPolicyInput
 
@@ -1370,7 +1370,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `Bucket` | string | yes | length 3..255 |  |
 | `BucketArn` | string | no | length 4..128 | The Amazon Resource Name (ARN) for the regional bucket. |
-| `PublicAccessBlockEnabled` | boolean | yes | default `false` |  |
+| `PublicAccessBlockEnabled` | boolean | yes | model default `false` |  |
 | `CreationDate` | timestamp | yes |  | The creation date of the regional bucket |
 | `OutpostId` | string | no | length 1..64 | The Outposts ID of the regional bucket. |
 

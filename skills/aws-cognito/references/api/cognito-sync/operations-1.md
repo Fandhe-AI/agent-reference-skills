@@ -225,7 +225,7 @@ Response (`ListDatasetsResponse`):
 | Name | Type | In | Constraints | Description |
 |---|---|---|---|---|
 | `Datasets` | list<[Dataset](shapes-1.md#dataset)> | body |  | A set of datasets. |
-| `Count` | integer | body | default `0` | Number of datasets returned. |
+| `Count` | integer | body | model default `0` | Number of datasets returned. |
 | `NextToken` | string | body |  | A pagination token for obtaining the next page of results. |
 
 Errors: [`InternalErrorException`](shapes-1.md#internalerrorexception), [`InvalidParameterException`](shapes-1.md#invalidparameterexception), [`NotAuthorizedException`](shapes-1.md#notauthorizedexception), [`TooManyRequestsException`](shapes-1.md#toomanyrequestsexception)
@@ -250,8 +250,8 @@ Response (`ListIdentityPoolUsageResponse`):
 | Name | Type | In | Constraints | Description |
 |---|---|---|---|---|
 | `IdentityPoolUsages` | list<[IdentityPoolUsage](shapes-1.md#identitypoolusage)> | body |  | Usage information for the identity pools. |
-| `MaxResults` | integer | body | default `0` | The maximum number of results to be returned. |
-| `Count` | integer | body | default `0` | Total number of identities for the identity pool. |
+| `MaxResults` | integer | body | model default `0` | The maximum number of results to be returned. |
+| `Count` | integer | body | model default `0` | Total number of identities for the identity pool. |
 | `NextToken` | string | body |  | A pagination token for obtaining the next page of results. |
 
 Errors: [`InternalErrorException`](shapes-1.md#internalerrorexception), [`InvalidParameterException`](shapes-1.md#invalidparameterexception), [`NotAuthorizedException`](shapes-1.md#notauthorizedexception), [`TooManyRequestsException`](shapes-1.md#toomanyrequestsexception)
@@ -282,12 +282,12 @@ Response (`ListRecordsResponse`):
 |---|---|---|---|---|
 | `Records` | list<[Record](shapes-1.md#record)> | body |  | A list of all records. |
 | `NextToken` | string | body |  | A pagination token for obtaining the next page of results. |
-| `Count` | integer | body | default `0` | Total number of records. |
+| `Count` | integer | body | model default `0` | Total number of records. |
 | `DatasetSyncCount` | long | body |  | Server sync count for this dataset. |
 | `LastModifiedBy` | string | body |  | The user/device that made the last change to this record. |
 | `MergedDatasetNames` | list<string> | body |  | Names of merged datasets. |
-| `DatasetExists` | boolean | body | default `false` | Indicates whether the dataset exists. |
-| `DatasetDeletedAfterRequestedSyncCount` | boolean | body | default `false` | A boolean value specifying whether to delete the dataset locally. |
+| `DatasetExists` | boolean | body | model default `false` | Indicates whether the dataset exists. |
+| `DatasetDeletedAfterRequestedSyncCount` | boolean | body | model default `false` | A boolean value specifying whether to delete the dataset locally. |
 | `SyncSessionToken` | string | body |  | A token containing a session ID, identity ID, and expiration. |
 
 Errors: [`InternalErrorException`](shapes-1.md#internalerrorexception), [`InvalidParameterException`](shapes-1.md#invalidparameterexception), [`NotAuthorizedException`](shapes-1.md#notauthorizedexception), [`TooManyRequestsException`](shapes-1.md#toomanyrequestsexception)

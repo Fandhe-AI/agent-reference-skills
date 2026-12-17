@@ -602,7 +602,7 @@ Response (`GetObjectOutput`):
 
 | Name | Type | In | Constraints | Description |
 |---|---|---|---|---|
-| `Body` | blob | payload | default `""` | Object data. |
+| `Body` | blob | payload | model default `""` | Object data. |
 | `DeleteMarker` | boolean | header `x-amz-delete-marker` |  | Indicates whether the object retrieved was (true) or was not (false) a Delete Marker. If false, this response header does not appear in the response.<br>Note:<br>- If the current version of the object is a delete marker, Amazon S3 behaves as if the object was deleted and includes `x-amz-delete-marker: true` in the response.<br>- If the specified version in the request is a delete marker, the response returns a `405 Method Not Allowed` error and the `Last-Modified: timestamp` response header. |
 | `AcceptRanges` | string | header `accept-ranges` |  | Indicates that a range of bytes was specified in the request. |
 | `Expiration` | string | header `x-amz-expiration` |  | If the object expiration is configured (see [`PutBucketLifecycleConfiguration`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycleConfiguration.html)), the response includes this header. It includes the `expiry-date` and `rule-id` key-value pairs providing object expiration information. The value of the `rule-id` is URL-encoded.<br>Note:<br>Object expiration information is not returned in directory buckets and this header returns the value "`NotImplemented`" in all responses for directory buckets. |
@@ -803,7 +803,7 @@ Response (`GetObjectAnnotationOutput`):
 
 | Name | Type | In | Constraints | Description |
 |---|---|---|---|---|
-| `AnnotationPayload` | blob | payload | default `""` | The annotation payload. |
+| `AnnotationPayload` | blob | payload | model default `""` | The annotation payload. |
 | `ObjectVersionId` | string | header `x-amz-object-version-id` |  | The version ID of the object that the annotation is attached to. |
 | `LastModified` | timestamp | header `Last-Modified` |  | The date and time the annotation was last modified. |
 | `ContentLength` | long | header `Content-Length` |  | The size of the annotation payload, in bytes. |
@@ -1030,7 +1030,7 @@ Response (`GetObjectTorrentOutput`):
 
 | Name | Type | In | Constraints | Description |
 |---|---|---|---|---|
-| `Body` | blob | payload | default `""` | A Bencoded dictionary as defined by the BitTorrent specification |
+| `Body` | blob | payload | model default `""` | A Bencoded dictionary as defined by the BitTorrent specification |
 | `RequestCharged` | [RequestCharged](shapes-2.md#requestcharged) | header `x-amz-request-charged` |  |  |
 
 Example from the model (`smithy.api#examples` of `GetObjectTorrent`, lines 36212-36220 of the model file, verbatim): To retrieve torrent files for an object
@@ -1073,7 +1073,7 @@ Response (`GetPartOutput`):
 
 | Name | Type | In | Constraints | Description |
 |---|---|---|---|---|
-| `Body` | blob | payload | default `""` | Part data. |
+| `Body` | blob | payload | model default `""` | Part data. |
 | `AcceptRanges` | string | header `accept-ranges` |  | Indicates that a range of bytes was specified in the request. |
 | `ContentLength` | long | header `Content-Length` |  | The size of the retrieved part in bytes. |
 | `ETag` | string | header `ETag` |  | The entity tag of the part. |

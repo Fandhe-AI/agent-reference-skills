@@ -51,7 +51,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `Notify` | boolean | yes | default `false` | Determines whether Amazon Cognito sends a user a notification message when your user pools assesses a user's session at the associated risk level. |
+| `Notify` | boolean | yes | model default `false` | Determines whether Amazon Cognito sends a user a notification message when your user pools assesses a user's session at the associated risk level. |
 | `EventAction` | [AccountTakeoverEventActionType](shapes-1.md#accounttakeovereventactiontype) | yes |  | The action to take for the attempted account takeover action for the associated risk level. Valid values are as follows:<br>- `BLOCK`: Block the request.<br>- `MFA_IF_CONFIGURED`: Present an MFA challenge if possible. MFA is possible if the user pool has active MFA methods that the user can set up. For example, if the user pool only supports SMS message MFA but the user doesn't have a phone number attribute, MFA setup isn't possible. If MFA setup isn't possible, allow the request.<br>- `MFA_REQUIRED`: Present an MFA challenge if possible. Block the request if a user hasn't set up MFA. To sign in with required MFA, users must have an email address or phone number attribute, or a registered TOTP factor.<br>- `NO_ACTION`: Take no action. Permit sign-in. |
 
 ### AccountTakeoverActionsType
@@ -102,8 +102,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `AllowAdminCreateUserOnly` | boolean | no | default `false` | The setting for allowing self-service sign-up. When `true`, only administrators can create new user profiles. When `false`, users can register themselves and create a new user profile with the `SignUp` operation. |
-| `UnusedAccountValidityDays` | integer | no | range 0..365; default `0` | This parameter is no longer in use.<br>The password expiration limit in days for administrator-created users. When this time expires, the user can't sign in with their temporary password. To reset the account after that time limit, you must call `AdminCreateUser` again, specifying `RESEND` for the `MessageAction` parameter.<br>The default value for this parameter is 7. |
+| `AllowAdminCreateUserOnly` | boolean | no | model default `false` | The setting for allowing self-service sign-up. When `true`, only administrators can create new user profiles. When `false`, users can register themselves and create a new user profile with the `SignUp` operation. |
+| `UnusedAccountValidityDays` | integer | no | range 0..365; model default `0` | This parameter is no longer in use.<br>The password expiration limit in days for administrator-created users. When this time expires, the user can't sign in with their temporary password. To reset the account after that time limit, you must call `AdminCreateUser` again, specifying `RESEND` for the `MessageAction` parameter.<br>The default value for this parameter is 7. |
 | `InviteMessageTemplate` | [MessageTemplateType](shapes-1.md#messagetemplatetype) | no |  | The template for the welcome message to new users. This template must include the `{####}` temporary password placeholder if you are creating users with passwords. If your users don't have passwords, you can omit the placeholder.<br>See also [Customizing User Invitation Messages](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-settings-message-customizations.html#cognito-user-pool-settings-user-invitation-message-customization). |
 
 ### AdvancedSecurityAdditionalFlowsType
@@ -164,7 +164,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `ApplicationArn` | string | no | length 20..2048; pattern `^arn:[\w+=/,.@-]+:[\w+=/,.@-]+:([\w+=/,.@-]*)?:[0-9]+:[\w+=/,.@-]+(:[\w+=/,.@-]+)?(:[\w+=/,.@-]+)?$` | The Amazon Resource Name (ARN) of an Amazon Pinpoint project that you want to connect to your user pool app client. Amazon Cognito publishes events to the Amazon Pinpoint project that `ApplicationArn` declares. You can also configure your application to pass an endpoint ID in the `AnalyticsMetadata` parameter of sign-in operations. The endpoint ID is information about the destination for push notifications |
 | `RoleArn` | string | no | length 20..2048; pattern `^arn:[\w+=/,.@-]+:[\w+=/,.@-]+:([\w+=/,.@-]*)?:[0-9]+:[\w+=/,.@-]+(:[\w+=/,.@-]+)?(:[\w+=/,.@-]+)?$` | The ARN of an Identity and Access Management role that has the permissions required for Amazon Cognito to publish events to Amazon Pinpoint analytics. |
 | `ExternalId` | string | no | length 0..131072 | The [external ID](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-user_externalid.html) of the role that Amazon Cognito assumes to send analytics data to Amazon Pinpoint. |
-| `UserDataShared` | boolean | no | default `false` | If `UserDataShared` is `true`, Amazon Cognito includes user data in the events that it publishes to Amazon Pinpoint analytics. |
+| `UserDataShared` | boolean | no | model default `false` | If `UserDataShared` is `true`, Amazon Cognito includes user data in the events that it publishes to Amazon Pinpoint analytics. |
 
 ### AnalyticsMetadataType
 
@@ -294,7 +294,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `AccessToken` | string | no | pattern `^[A-Za-z0-9-_=.]+$`; sensitive | Your user's access token. |
-| `ExpiresIn` | integer | no | default `0` | The expiration period of the authentication result in seconds. |
+| `ExpiresIn` | integer | no | model default `0` | The expiration period of the authentication result in seconds. |
 | `TokenType` | string | no | length 0..131072 | The intended use of the token, for example `Bearer`. |
 | `RefreshToken` | string | no | pattern `^[A-Za-z0-9-_=.]+$`; sensitive | Your user's refresh token. |
 | `IdToken` | string | no | pattern `^[A-Za-z0-9-_=.]+$`; sensitive | Your user's ID token. |
@@ -407,7 +407,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `AccessToken` | string | no | pattern `^[A-Za-z0-9-_=.]+$`; sensitive | The access token for the requested app client. Present this token to a resource server to authorize a request, using the scopes granted in the token. |
-| `ExpiresIn` | integer | no | default `0` | The number of seconds until the access token expires. |
+| `ExpiresIn` | integer | no | model default `0` | The number of seconds until the access token expires. |
 | `TokenType` | string | no | length 0..131072 | The type of the token. For example, `Bearer`. |
 
 ### ClientMetadataURLType
@@ -602,7 +602,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `EnableStatus` | [StatusType](shapes-2.md#statustype) | no |  | Specifies whether dynamic client registration is turned on for the user pool. If you provide a dynamic client registration configuration without this value, Amazon Cognito turns dynamic client registration on. |
-| `OpenDcrEnabled` | boolean | no | default `false` | Specifies whether open registration is turned on. When open registration is on, applications can register app clients without an initial access token. The default value is `false`. |
+| `OpenDcrEnabled` | boolean | no | model default `false` | Specifies whether open registration is turned on. When open registration is on, applications can register app clients without an initial access token. The default value is `false`. |
 | `AuthenticatedGrantTypes` | list<[OAuthFlowType](shapes-1.md#oauthflowtype)> | no | length 0..3 | The OAuth grant types that an app client created through authenticated registration can request. If you don't set this value, authenticated registration permits the `code` and `client_credentials` grant types. If you set an empty list, Amazon Cognito rejects authenticated registration requests. Dynamic client registration supports the following values. Amazon Cognito accepts `implicit` in this list but ignores it.<br>code<br>Use a code grant flow, which provides an authorization code as the response. This code can be exchanged for access tokens with the `/oauth2/token` endpoint.<br>client_credentials<br>Issue the access token from the `/oauth2/token` endpoint directly to a non-person user using a combination of the client ID and client secret. |
 | `OpenDcrGrantTypes` | list<[OAuthFlowType](shapes-1.md#oauthflowtype)> | no | length 0..3 | The OAuth grant types that an app client created through open registration can request. If you don't set this value, open registration permits only the `code` grant type. If you set an empty list, Amazon Cognito rejects open registration requests. If you add `client_credentials`, anyone can register an app client that requests machine-to-machine (M2M) access tokens, and you pay for the M2M token requests that those app clients make. Dynamic client registration supports the following values. Amazon Cognito accepts `implicit` in this list but ignores it.<br>code<br>Use a code grant flow, which provides an authorization code as the response. This code can be exchanged for access tokens with the `/oauth2/token` endpoint.<br>client_credentials<br>Issue the access token from the `/oauth2/token` endpoint directly to a non-person user using a combination of the client ID and client secret. |
 | `AllowedScopes` | list<string> | no | length 0..50 | The scopes that an app client created through dynamic client registration can request, in addition to the standard OpenID Connect (OIDC) scopes. You can include custom scopes from your resource servers and `aws.cognito.signin.user.admin`. Registered app clients can request the OIDC scopes `openid`, `email`, `phone`, and `profile` without listing them here. If you don't set this value, registered app clients can request only the OIDC scopes. A registered app client can't request the `aws.cognito/dcr/register` scope, even if you include it in this list. |
@@ -641,8 +641,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `ChallengeRequiredOnNewDevice` | boolean | no | default `false` | When true, a remembered device can sign in with device authentication instead of SMS and time-based one-time password (TOTP) factors for multi-factor authentication (MFA).<br>Note:<br>Whether or not `ChallengeRequiredOnNewDevice` is true, users who sign in with devices that have not been confirmed or remembered must still provide a second factor in a user pool that requires MFA. |
-| `DeviceOnlyRememberedOnUserPrompt` | boolean | no | default `false` | When true, Amazon Cognito doesn't automatically remember a user's device when your app sends a `ConfirmDevice` API request. In your app, create a prompt for your user to choose whether they want to remember their device. Return the user's choice in an `UpdateDeviceStatus` API request.<br>When `DeviceOnlyRememberedOnUserPrompt` is `false`, Amazon Cognito immediately remembers devices that you register in a `ConfirmDevice` API request. |
+| `ChallengeRequiredOnNewDevice` | boolean | no | model default `false` | When true, a remembered device can sign in with device authentication instead of SMS and time-based one-time password (TOTP) factors for multi-factor authentication (MFA).<br>Note:<br>Whether or not `ChallengeRequiredOnNewDevice` is true, users who sign in with devices that have not been confirmed or remembered must still provide a second factor in a user pool that requires MFA. |
+| `DeviceOnlyRememberedOnUserPrompt` | boolean | no | model default `false` | When true, Amazon Cognito doesn't automatically remember a user's device when your app sends a `ConfirmDevice` API request. In your app, create a prompt for your user to choose whether they want to remember their device. Return the user's choice in an `UpdateDeviceStatus` API request.<br>When `DeviceOnlyRememberedOnUserPrompt` is `false`, Amazon Cognito immediately remembers devices that you register in a `ConfirmDevice` API request. |
 
 ### DeviceKeyExistsException
 
@@ -754,8 +754,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `Enabled` | boolean | no | default `false` | Specifies whether email message MFA is active for a user. When the value of this parameter is `Enabled`, the user will be prompted for MFA during all sign-in attempts, unless device tracking is turned on and the device has been trusted. |
-| `PreferredMfa` | boolean | no | default `false` | Specifies whether email message MFA is the user's preferred method. |
+| `Enabled` | boolean | no | model default `false` | Specifies whether email message MFA is active for a user. When the value of this parameter is `Enabled`, the user will be prompted for MFA during all sign-in attempts, unless device tracking is turned on and the device has been trusted. |
+| `PreferredMfa` | boolean | no | model default `false` | Specifies whether email message MFA is the user's preferred method. |
 
 ### EmailSendingAccountType
 
@@ -1225,8 +1225,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `LimitDefinition` | [LimitDefinitionType](shapes-1.md#limitdefinitiontype) | yes |  | The definition that identifies this limit, including the class and attributes. |
-| `ProvisionedLimitValue` | integer | yes | default `0` | The provisioned limit value, in requests per second (RPS). This is the rate that Amazon Cognito currently enforces for your account. |
-| `FreeLimitValue` | integer | yes | default `0` | The default (free) limit value, in requests per second (RPS). This is the rate included at no additional cost. |
+| `ProvisionedLimitValue` | integer | yes | model default `0` | The provisioned limit value, in requests per second (RPS). This is the rate that Amazon Cognito currently enforces for your account. |
+| `FreeLimitValue` | integer | yes | model default `0` | The default (free) limit value, in requests per second (RPS). This is the rate included at no additional cost. |
 
 ### LogConfigurationType
 
@@ -1297,7 +1297,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `ManagedLoginBrandingId` | string | no | pattern `^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[4][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$` | The ID of the managed login branding style. |
 | `UserPoolId` | string | no | length 1..55; pattern `^[\w-]+_[0-9a-zA-Z]+$` | The user pool where the branding style is assigned. |
-| `UseCognitoProvidedValues` | boolean | no | default `false` | When true, applies the default branding style options. This option reverts to default style options that are managed by Amazon Cognito. You can modify them later in the branding editor.<br>When you specify `true` for this option, you must also omit values for `Settings` and `Assets` in the request. |
+| `UseCognitoProvidedValues` | boolean | no | model default `false` | When true, applies the default branding style options. This option reverts to default style options that are managed by Amazon Cognito. You can modify them later in the branding editor.<br>When you specify `true` for this option, you must also omit values for `Settings` and `Assets` in the request. |
 | `Settings` | document | no |  | A JSON file, encoded as a `Document` type, with the the settings that you want to apply to your style.<br>The following components are not currently implemented and reserved for future use:<br>- `signUp`<br>- `instructions`<br>- `sessionTimerDisplay`<br>- `languageSelector` (for localization, see [Managed login localization)](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-localization) |
 | `Assets` | list<[AssetType](shapes-1.md#assettype)> | no | length 0..40 | An array of image files that you want to apply to roles like backgrounds, logos, and icons. Each object must also indicate whether it is for dark mode, light mode, or browser-adaptive mode. |
 | `CreationDate` | timestamp | no |  | The date and time when the item was created. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a human-readable format like ISO 8601 or a Java `Date` object. |
@@ -1433,12 +1433,12 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `MinimumLength` | integer | no | range 6..99 | The minimum length of the password in the policy that you have set. This value can't be less than 6. |
-| `RequireUppercase` | boolean | no | default `false` | The requirement in a password policy that users must include at least one uppercase letter in their password. |
-| `RequireLowercase` | boolean | no | default `false` | The requirement in a password policy that users must include at least one lowercase letter in their password. |
-| `RequireNumbers` | boolean | no | default `false` | The requirement in a password policy that users must include at least one number in their password. |
-| `RequireSymbols` | boolean | no | default `false` | The requirement in a password policy that users must include at least one symbol in their password. |
+| `RequireUppercase` | boolean | no | model default `false` | The requirement in a password policy that users must include at least one uppercase letter in their password. |
+| `RequireLowercase` | boolean | no | model default `false` | The requirement in a password policy that users must include at least one lowercase letter in their password. |
+| `RequireNumbers` | boolean | no | model default `false` | The requirement in a password policy that users must include at least one number in their password. |
+| `RequireSymbols` | boolean | no | model default `false` | The requirement in a password policy that users must include at least one symbol in their password. |
 | `PasswordHistorySize` | integer | no | range 0..24 | The number of previous passwords that you want Amazon Cognito to restrict each user from reusing. Users can't set a password that matches any of `n` previous passwords, where `n` is the value of `PasswordHistorySize`. |
-| `TemporaryPasswordValidityDays` | integer | no | range 0..365; default `0` | The number of days a temporary password is valid in the password policy. If the user doesn't sign in during this time, an administrator must reset their password. Defaults to `7`. If you submit a value of `0`, Amazon Cognito treats it as a null value and sets `TemporaryPasswordValidityDays` to its default value.<br>Note:<br>When you set `TemporaryPasswordValidityDays` for a user pool, you can no longer set a value for the legacy `UnusedAccountValidityDays` parameter in that user pool. |
+| `TemporaryPasswordValidityDays` | integer | no | range 0..365; model default `0` | The number of days a temporary password is valid in the password policy. If the user doesn't sign in during this time, an administrator must reset their password. Defaults to `7`. If you submit a value of `0`, Amazon Cognito treats it as a null value and sets `TemporaryPasswordValidityDays` to its default value.<br>Note:<br>When you set `TemporaryPasswordValidityDays` for a user pool, you can no longer set a value for the legacy `UnusedAccountValidityDays` parameter in that user pool. |
 
 ### PasswordResetRequiredException
 
