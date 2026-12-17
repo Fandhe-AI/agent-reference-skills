@@ -70,3 +70,7 @@
 | `UpgradePublishedSchema` | Upgrades a published schema under a new minor version revision using the current contents of `DevelopmentSchemaArn`. | [operations-2.md](operations-2.md#upgradepublishedschema) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `clouddirectory`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `clouddirectory`. | [shapes-2.md](shapes-2.md) |
+
+## Notes
+
+- Availability: the model description of the service `AmazonCloudDirectory_20170111` says "Amazon Cloud Directory is no longer open to new customers and will reach end of support on July 24, 2027. For alternatives to Amazon Cloud Directory, explore [Amazon DynamoDB](https://aws.amazon.com/dynamodb/) and [Amazon Neptune](https://aws.amazon.com/neptune/). If you need help choosing the right alternative for your use case, or for any other questions, contact [AWS Support](https://aws.amazon.com/support/).".

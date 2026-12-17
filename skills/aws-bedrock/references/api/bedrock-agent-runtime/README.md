@@ -40,3 +40,7 @@
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `bedrock-agent-runtime`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `bedrock-agent-runtime`. | [shapes-2.md](shapes-2.md) |
 | Data types (shapes-3) | Structures, unions, enums and errors referenced by the operations of `bedrock-agent-runtime`. | [shapes-3.md](shapes-3.md) |
+
+## Notes
+
+- Availability: the model description of the service `AmazonBedrockAgentRunTimeService` says "Amazon Bedrock Agents (now Amazon Bedrock Agents Classic) is no longer open to new customers. For capabilities similar to Bedrock Agents Classic, explore Amazon Bedrock AgentCore. Existing customers can continue to use the service as normal. For more information, see [Amazon Bedrock Agents Classic availability change](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html).".
