@@ -1,7 +1,7 @@
 ---
 name: aws-analytics
 description: >
-  AWS (Amazon Web Services) の分析サービス。Amazon Athena (athena) と AWS Clean Rooms (cleanrooms) の operation・データ型・enum・エラー型（StartQueryExecution・GetQueryResults・CreateWorkGroup・CreateDataCatalog、CreateCollaboration・CreateMembership・StartProtectedQuery、Collaboration・Membership・ConfiguredTable・AnalysisTemplate・ProtectedQuery）、IAM actions 行（athena:StartQueryExecution 等）、boto3・CLI 名。部分収録: 分析系の他モデルは未収録。
+  AWS (Amazon Web Services) の分析サービス。Amazon Athena (athena)・AWS Clean Rooms (cleanrooms)・cleanroomsml の operation・データ型・enum・エラー型（StartQueryExecution・GetQueryResults・CreateWorkGroup・CreateDataCatalog、CreateCollaboration・CreateMembership・StartProtectedQuery、ConfiguredTable・AnalysisTemplate、CreateAudienceModel・CreateTrainedModel）、cloudsearch-domain の型、IAM actions（athena:StartQueryExecution）、boto3・CLI 名
 user-invocable: false
 ---
 
@@ -11,7 +11,9 @@ AWS (Amazon Web Services) の分析系スキル（Athena・Glue・EMR・Kinesis�
 
 - 収録済み: `athena`（Amazon Athena）。operation は `operations-1.md`・`operations-2.md`、データ型・エラー型は `shapes-1.md`
 - 収録済み: `cleanrooms`（AWS Clean Rooms Service）。全 operation は `operations-1.md`・`operations-2.md`、データ型・enum・エラー型は `shapes-1.md`〜`shapes-3.md`。各 operation に要求行・CLI・boto3・IAM actions の行
-- 未収録: `athena`・`cleanrooms` 以外の 30 モデル（`cleanroomsml`・`cloudsearch`・`cloudsearch-domain`・`data-pipeline`・`databrew`・`dataexchange`・`datazone`・`elasticsearch-service`・`emr`・`emr-containers`・`emr-serverless`・`entityresolution`・`firehose`・`glue`・`kafka`・`kafkaconnect`・`kinesis`・`kinesis-analytics`・`kinesis-analytics-v2`・`lakeformation`・`mwaa`・`mwaa-serverless`・`opensearch`・`opensearchmemory`・`opensearchserverless`・`osis`・`quicksight`・`redshift`・`redshift-data`・`redshift-serverless`）
+- 収録済み: `cleanroomsml`（AWS Clean Rooms ML）。全 operation は `operations-1.md`・`operations-2.md`、データ型・enum・エラー型は `shapes-1.md`・`shapes-2.md`。各 operation に要求行・CLI・boto3・IAM actions の行
+- 収録済み（データ型のみ、operation は未収録）: `cloudsearch-domain`（Amazon CloudSearch Domain）。`shapes-1.md`
+- 未収録: `athena`・`cleanrooms`・`cleanroomsml`・`cloudsearch-domain` 以外の 28 モデル（`cloudsearch`・`data-pipeline`・`databrew`・`dataexchange`・`datazone`・`elasticsearch-service`・`emr`・`emr-containers`・`emr-serverless`・`entityresolution`・`firehose`・`glue`・`kafka`・`kafkaconnect`・`kinesis`・`kinesis-analytics`・`kinesis-analytics-v2`・`lakeformation`・`mwaa`・`mwaa-serverless`・`opensearch`・`opensearchmemory`・`opensearchserverless`・`osis`・`quicksight`・`redshift`・`redshift-data`・`redshift-serverless`）
 - 未収録: IAM アクションのページ（`references/iam-actions/`）
 - 未収録: 手書きガイド
 
@@ -38,6 +40,15 @@ skills/aws-analytics/
         shapes-1.md
         shapes-2.md
         shapes-3.md
+      cleanroomsml/
+        README.md
+        operations-1.md
+        operations-2.md
+        shapes-1.md
+        shapes-2.md
+      cloudsearch-domain/
+        README.md
+        shapes-1.md
 ```
 
 `samples/` と `scripts/` は無い。
@@ -45,12 +56,14 @@ skills/aws-analytics/
 ## 探索手順
 
 1. 下記マッピング表で README を探す
-2. `references/api/<model>/README.md`（`athena` または `cleanrooms`）から operation またはデータ型のページを特定する
+2. `references/api/<model>/README.md`（`athena`・`cleanrooms`・`cleanroomsml`・`cloudsearch-domain`）から operation またはデータ型のページを特定する
 3. 該当ページを Read する
 
 補足:
 - operation は `operations-1.md`・`operations-2.md` の `### <Operation>` 見出し（例: `StartQueryExecution`）、型は `shapes-1.md` の見出し（例: `QueryExecution`）で引ける
 - `cleanrooms` の operation は `operations-1.md`・`operations-2.md` の `### <Operation>` 見出し（例: `StartProtectedQuery`）、データ型は `shapes-1.md`〜`shapes-3.md` の `### <型名>` 見出し（例: `Collaboration`）で引ける
+- `cleanroomsml` の operation は `operations-1.md`・`operations-2.md` の `### <Operation>` 見出し（例: `CreateAudienceModel`）、型は `shapes-1.md`・`shapes-2.md` で引ける。IAM プレフィックスはページ上 `cleanrooms-ml:`
+- `cloudsearch-domain` は型のみ。`shapes-1.md` の `### <型名>` 見出し（例: `Bucket`）で引ける。operation は未収録
 - 各 operation の `IAM actions` 行は Service Authorization Reference 由来
 - 範囲外のモデルは未収録のため、このスキルでは引けない
 
@@ -61,6 +74,8 @@ skills/aws-analytics/
 | 収録モデルの索引 | api | [api](references/api/README.md) |
 | Athena の operation（StartQueryExecution・GetQueryResults・CreateWorkGroup 等）の入出力・エラー、データ型 | api (athena) | [athena](references/api/athena/README.md) |
 | Clean Rooms の operation（CreateCollaboration・CreateMembership・StartProtectedQuery 等）の入出力・エラー、コラボレーション・メンバーシップ・設定済みテーブル・分析テンプレート・保護クエリなどのデータ型・enum・エラー型 | api (cleanrooms) | [cleanrooms](references/api/cleanrooms/README.md) |
+| Clean Rooms ML の operation（CreateAudienceModel・CreateTrainedModel・StartAudienceGenerationJob 等）とデータ型 | api (cleanroomsml) | [cleanroomsml](references/api/cleanroomsml/README.md) |
+| CloudSearch Domain の検索・サジェスト関連データ型（operation は未収録） | api (cloudsearch-domain) | [cloudsearch-domain](references/api/cloudsearch-domain/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -76,10 +91,10 @@ skills/aws-analytics/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/athena/service/2017-05-18/athena-2017-05-18.json`、`models/cleanrooms/service/2022-02-17/cleanrooms-2022-02-17.json`
-- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_athena.html`、`list_cleanrooms.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
-- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `athena/2017-05-18/service-2.json`・`cleanrooms/2022-02-17/service-2.json` から `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `athena`・`cleanrooms` ページに載るコマンドのみ
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/athena/service/2017-05-18/athena-2017-05-18.json`、`models/cleanrooms/service/2022-02-17/cleanrooms-2022-02-17.json`、`models/cleanroomsml/service/2023-09-06/cleanroomsml-2023-09-06.json`、`models/cloudsearch-domain/service/2013-01-01/cloudsearch-domain-2013-01-01.json`
+- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_athena.html`、`list_cleanrooms.html`、`list_cleanroomsml.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
+- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `athena/2017-05-18/service-2.json`・`cleanrooms/2022-02-17/service-2.json`・`cleanroomsml/2023-09-06/service-2.json` から `xform_name` で導出
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `athena`・`cleanrooms`・`cleanroomsml` ページに載るコマンドのみ
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
