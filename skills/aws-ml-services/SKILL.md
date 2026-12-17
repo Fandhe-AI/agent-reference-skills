@@ -15,7 +15,8 @@ AWS (Amazon Web Services) の機械学習・AI サービス向けスキル。**�
 - 収録済み: `frauddetector`（Amazon Fraud Detector、73 operation）の operation（`operations-1.md` と `operations-2.md`）とデータ型・enum・エラー型（`shapes-1.md`）
 - 収録済み（データ型のみ）: `kendra`（AWSKendraFrontendService）のデータ型・enum・エラー型（`shapes-1.md` と `shapes-2.md`）。operation は未収録
 - 収録済み: `kendra-ranking`（Amazon Kendra Intelligent Ranking、9 operation）の operation（`operations-1.md`）とデータ型・enum・エラー型（`shapes-1.md`）
-- 未収録: 収録済み 5 モデル以外の 29 モデル（`lex-model-building-service`、`lex-models-v2`、`lex-runtime-service`、`lex-runtime-v2`、`lookoutequipment`、`machine-learning`、`personalize`、`personalize-events`、`personalize-runtime`、`polly`、`qapps`、`qbusiness`、`rekognition`、`sagemaker`、`sagemaker-a2i-runtime`、`sagemaker-edge`、`sagemaker-featurestore-runtime`、`sagemaker-gateway-runtime`、`sagemaker-geospatial`、`sagemaker-inference-router-runtime`、`sagemaker-metrics`、`sagemaker-runtime`、`sagemaker-runtime-http2`、`sagemakerjobruntime`、`sagemakertrainingsessionruntime`、`textract`、`transcribe`、`transcribe-streaming`、`translate`）、`kendra` の operation
+- 未収録: 収録済み 6 モデル以外の 29 モデル（`lex-model-building-service`、`lex-models-v2`、`lex-runtime-service`、`lex-runtime-v2`、`lookoutequipment`、`machine-learning`、`personalize`、`personalize-events`、`personalize-runtime`、`polly`、`qapps`、`qbusiness`、`rekognition`、`sagemaker`、`sagemaker-a2i-runtime`、`sagemaker-edge`、`sagemaker-featurestore-runtime`、`sagemaker-gateway-runtime`、`sagemaker-geospatial`、`sagemaker-inference-router-runtime`、`sagemaker-metrics`、`sagemaker-runtime`、`sagemaker-runtime-http2`、`sagemakerjobruntime`、`sagemakertrainingsessionruntime`、`textract`、`transcribe`、`transcribe-streaming`、`translate`）
+- 未収録: `kendra` の operation
 - 未収録: IAM アクションのページ（`references/iam-actions/`）
 - 手書きガイド: 未収録（範囲は未定）
 
