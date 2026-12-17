@@ -1464,7 +1464,7 @@ Adapted (not in the official docs): the second example host name in the `instanc
 - Deprecated: members of the data type `GitLabConfiguration`: `runtimeRoleArn` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Superseded by the ReleaseManagement association. Configure the runtime role on the ReleaseManagement association and reference it via releaseManagementAssociationId.", since "2026-08-04").
 - Deprecated: members of the data type `MCPServerSigV4AuthorizationConfig`: `roleArn` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Use mcpRoleArn instead.", since "2026-05-27").
 - Deprecated: members of the data type `RegisteredMCPServerSigV4Details`: `roleArn` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Use mcpRoleArn instead.", since "2026-05-27").
-- Adapted from the official docs: the model documentation of `GitLabConfiguration.instanceIdentifier` gives `gitlab.com` and a second example host name that names an AWS test environment (its labels include `e2e`, `gamma` and `dev`) rather than a GitLab instance customers use; the table shows the reserved example domain `gitlab.example.com` in its place so that the internal host name is not repeated
+- Adapted from the official docs: the model documentation of `GitLabConfiguration.instanceIdentifier` gives `gitlab.com` and a second example host name that names an internal AWS test environment rather than a GitLab instance customers use; the table shows the reserved example domain `gitlab.example.com` in its place so that the internal host name is not repeated
 
 ## Related
 
