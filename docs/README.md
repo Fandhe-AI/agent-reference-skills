@@ -12,6 +12,7 @@
 | [rules/](./rules/security/) | `.claude/rules/` から移した規約の詳細（現在は `security/`: OWASP の表・秘密情報の検出コマンド・コマンドインジェクションの例・SSRF の禁止アドレス）。常時ロードされない |
 | [agents/](./agents/reference-updater/report-format.md) | `.claude/agents/` から移した Agent の詳細（`reference-updater` の報告書式、`reference-researcher` の報告書式・コード例を省ける対象・エラーハンドリング）。各 Agent 本文が Read する時機を指定する。常時ロードされない |
 | [context-budget.md](./context-budget.md) | context 予算規約（`.claude/rules/context-budget.md`）の根拠・予算ごとの実測・references の 30 KB 超の現状と例外の候補・測り方 |
+| [skills-list.md](./skills-list.md) | 配布スキル（`skills/`）の名前一覧。CLAUDE.md の `## Current Skills (N)` から移したもので、件数 N は CLAUDE.md の見出しに残る。常時ロードされない |
 
 ## 外部参照
 
