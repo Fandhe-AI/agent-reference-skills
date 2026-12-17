@@ -7,3 +7,5 @@
 | AWS Billing and Cost Management Data Exports (`bcm-data-exports`) | You can use the Data Exports API to create customized exports from multiple Amazon Web Services cost management and ... | [bcm-data-exports/README.md](bcm-data-exports/README.md) |
 | AWS Billing and Cost Management Recommended Actions (`bcm-recommended-actions`) | You can use the Billing and Cost Management Recommended Actions API to programmatically query your best practices and ... | [bcm-recommended-actions/README.md](bcm-recommended-actions/README.md) |
 | AWS Billing (`billing`) | You can use the Billing API to programatically list the billing views available to you for a given time period. | [billing/README.md](billing/README.md) |
+| AWSBillingConductor (`billingconductor`) | Billing Conductor is a fully managed service that you can use to customize a pro forma version of your billing data ... | [billingconductor/README.md](billingconductor/README.md) |
+| AWS Budgets (`budgets`) | Use the Amazon Web Services Budgets API to plan your service usage, service costs, and instance reservations. | [budgets/README.md](budgets/README.md) |
