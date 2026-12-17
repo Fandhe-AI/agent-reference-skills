@@ -1,7 +1,7 @@
 ---
 name: aws-databases-other
 description: >
-  AWS の CloudDirectory・DMS・DocumentDB (docdb・docdb-elastic)・ElastiCache・Keyspaces (keyspaces・keyspacesstreams)・MemoryDB の operation・型、neptune-graph の型。CreateDirectory・ApplySchema・BatchWrite・CreateReplicationTask・CreateDBCluster・CreateCluster・CreateReplicationGroup・TestFailover・ModifyUser・CreateKeyspace、IAM・boto3・CLI。neptune・odb・timestream-* は未収録。
+  AWS (Amazon Web Services) の CloudDirectory (clouddirectory)・Database Migration Service (DMS)・DocumentDB (docdb)・DocumentDB Elastic Clusters (docdb-elastic)・ElastiCache (elasticache) の operation・型、keyspaces の型。CreateDirectory・ApplySchema・BatchWrite・CreateReplicationTask・CreateDBCluster・CreateCluster・CreateReplicationGroup・TestFailover・ModifyUser、IAM・boto3・CLI。neptune・memorydb・odb・timestream-* は未収録。
 user-invocable: false
 ---
 
