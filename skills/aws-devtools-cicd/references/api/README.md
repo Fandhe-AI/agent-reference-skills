@@ -4,3 +4,4 @@
 |---|---|---|
 | AWS Cloud9 (`cloud9`) | Cloud9 is a collection of tools that you can use to code, build, run, test, debug, and release software in the cloud. | [cloud9/README.md](cloud9/README.md) |
 | CodeArtifact (`codeartifact`) | CodeArtifact is a fully managed artifact repository compatible with language-native package managers and build tools ... | [codeartifact/README.md](codeartifact/README.md) |
+| AWS CodeBuild (`codebuild`) | CodeBuild is a fully managed build service in the cloud. | [codebuild/README.md](codebuild/README.md) |
