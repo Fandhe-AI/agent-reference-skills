@@ -10,3 +10,4 @@
 | AWS Data Pipeline (`data-pipeline`) | AWS Data Pipeline configures and manages a data-driven workflow called a pipeline. | [data-pipeline/README.md](data-pipeline/README.md) |
 | AWS Glue DataBrew (`databrew`) | Glue DataBrew is a visual, cloud-scale data-preparation service. | [databrew/README.md](databrew/README.md) |
 | AWS Data Exchange (`dataexchange`) | AWS Data Exchange is a service that makes it easy for AWS customers to exchange data in the cloud. | [dataexchange/README.md](dataexchange/README.md) |
+| Amazon DataZone (`datazone`) | Amazon DataZone is a data management service that enables you to catalog, discover, govern, share, and analyze your ... | [datazone/README.md](datazone/README.md) |
