@@ -110,7 +110,7 @@ skills/aws-devtools-cicd/
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `cloud9`・`codeartifact`・`codebuild`・`codecatalyst`・`codecommit`・`codeconnections`・`deploy`・`codeguru-reviewer`・`codeguru-security`・`codeguruprofiler`・`codepipeline`・`codestar-connections`・`codestar-notifications` ページに載るコマンドのみ
 - 手書きガイドは未収録
 
-ライセンスの全 文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
+ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - AWS ドキュメントの本文由来の内容（`references/api/` ページの「IAM actions」行）は `docs.aws.amazon.com` 由来で CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
 - AWS ドキュメントのコード（ポリシー例、コード例）は MIT-0。現在の収録ページに AWS ドキュメント由来のポリシー例・コード例は無い
