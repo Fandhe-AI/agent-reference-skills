@@ -1,7 +1,7 @@
 ---
 name: aws-governance-ops
 description: >
-  AWS (Amazon Web Services) のガバナンス・運用系 API・データ型。abuse-signal・account・appconfig・appconfigdata・artifact・auditmanager・chatbot、config-service の型。CreateAbuseReport・PutAlternateContact・EnableRegion・CreateApplication・CreateConfigurationProfile・CreateDeploymentStrategy・StartDeployment・GetLatestConfiguration・StartConfigurationSession・GetReport・CreateAssessment・CreateCustomAction。IAM actions・boto3・CLI 名。部分収録
+  AWS (Amazon Web Services) のガバナンス・運用系 API・データ型。abuse-signal・account・appconfig・appconfigdata・artifact・auditmanager・chatbot・config-service、controlcatalog の型。CreateAbuseReport・PutAlternateContact・EnableRegion・CreateApplication・CreateConfigurationProfile・StartDeployment・GetLatestConfiguration・GetReport・CreateAssessment・CreateCustomAction・PutConfigRule・SelectResourceConfig。IAM actions・boto3・CLI 名。部分収録
 user-invocable: false
 ---
 
@@ -16,8 +16,9 @@ AWS (Amazon Web Services) のガバナンス・運用系スキル。API モデ�
 - 収録済み: `artifact`（AWS Artifact）の全 operation とデータ型・エラー型（`operations-1.md`・`shapes-1.md`）
 - 収録済み: `auditmanager`（AWS Audit Manager）の全 operation とデータ型・エラー型（`operations-1.md`・`operations-2.md`・`shapes-1.md`）
 - 収録済み: `chatbot`（AWS Chatbot）の全 operation とデータ型・エラー型（`operations-1.md`・`shapes-1.md`）
-- 収録済み（データ型のみ、operation は未収録）: `config-service`（AWS Config）のデータ型（`shapes-1.md`・`shapes-2.md`・`shapes-3.md`）
-- 未収録: ほかのモデル（`controlcatalog` 〜 `uxc`）
+- 収録済み: `config-service`（AWS Config）の全 operation とデータ型・エラー型（`operations-1.md`・`operations-2.md`・`shapes-1.md`〜`shapes-3.md`）
+- 収録済み（データ型のみ、operation は未収録）: `controlcatalog`（AWS Control Catalog）のデータ型（`shapes-1.md`）
+- 未収録: ほかのモデル（`controltower` 〜 `uxc`）
 - 未収録: IAM アクションのページ（`references/iam-actions/`）
 - 未収録: 手書きガイド
 
@@ -64,9 +65,14 @@ skills/aws-governance-ops/
         shapes-1.md
       config-service/
         README.md
+        operations-1.md
+        operations-2.md
         shapes-1.md
         shapes-2.md
         shapes-3.md
+      controlcatalog/
+        README.md
+        shapes-1.md
 ```
 
 `samples/` と `scripts/` は無い。
@@ -80,9 +86,10 @@ skills/aws-governance-ops/
 補足:
 - operation は `### <Operation>` 見出しで引ける（例: `CreateAbuseReport`）
 - `IAM actions` 行は Service Authorization Reference 由来
-- `config-service` は型のみで、`shapes-1.md`〜`shapes-3.md` の `### <型名>` 見出しで引ける（operation は未収録）
+- `config-service` の operation は `operations-1.md`（`AssociateResourceTypes`〜`GetDiscoveredResourceCounts`）と `operations-2.md`（`GetOrganizationConfigRuleDetailedStatus`〜`UntagResource`）
+- `controlcatalog` は型のみで、`shapes-1.md` の `### <型名>` 見出しで引ける（operation は未収録）
 - 範囲外の operation とモデルは引けない
-- `Generated example (not in the official docs)` の要求行はモデル由来（`account`・`appconfigdata` に各 1 件、`auditmanager` に 2 件［`operations-1.md`・`operations-2.md` に各 1 件］）
+- `Generated example (not in the official docs)` の要求行はモデル由来（`account`・`appconfigdata` に各 1 件、`auditmanager` と `config-service` に各 2 件［`operations-1.md`・`operations-2.md` に各 1 件］）
 
 ## タスク → カテゴリ マッピング
 
@@ -96,7 +103,8 @@ skills/aws-governance-ops/
 | コンプライアンスレポート・契約・compliance inquiry（`GetReport`・`ListReports`・`CreateComplianceInquiry`） | artifact | `references/api/artifact/README.md` |
 | 評価・フレームワーク・コントロール・証拠・委任・評価レポート（`CreateAssessment`・`CreateAssessmentFramework`・`CreateControl`・`GetEvidence`・`RegisterAccount`） | auditmanager | `references/api/auditmanager/README.md` |
 | Slack / Microsoft Teams / Amazon Chime のチャネル構成・custom action・アカウント設定（`CreateSlackChannelConfiguration`・`CreateMicrosoftTeamsChannelConfiguration`・`CreateCustomAction`・`UpdateAccountPreferences`） | chatbot | `references/api/chatbot/README.md` |
-| AWS Config の Config ルール・構成レコーダー・アグリゲーター・コンフォーマンスパック・修復設定などのデータ型（operation は未収録） | config-service | `references/api/config-service/README.md` |
+| Config ルール・構成レコーダー・配信チャネル・アグリゲーター・コンフォーマンスパック・修復・高度なクエリとデータ型（`PutConfigRule`・`PutConfigurationRecorder`・`StartConfigurationRecorder`・`PutDeliveryChannel`・`PutConfigurationAggregator`・`PutConformancePack`・`PutRemediationConfigurations`・`SelectResourceConfig`・`GetComplianceDetailsByConfigRule`） | config-service | `references/api/config-service/README.md` |
+| Control Catalog のコントロール・共通コントロール・ドメイン・目標・マッピングなどのデータ型（operation は未収録） | controlcatalog | `references/api/controlcatalog/README.md` |
 
 ## 他スキルとの使い分け
 
@@ -112,10 +120,10 @@ skills/aws-governance-ops/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`abuse-signal` 2026-01-12・`account` 2021-02-01・`appconfig` 2019-10-09・`appconfigdata` 2021-11-11・`artifact` 2018-05-10・`auditmanager` 2017-07-25・`chatbot` 2017-10-11・`config-service` 2014-11-12）
-- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_abuse-signal.html`・`list_account.html`・`list_appconfig.html`・`list_artifact.html`・`list_auditmanager.html`・`list_chatbot.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
-- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<model>/<version>/service-2.json`（版は上記と同じ）から `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `abuse-signal` / `account` / `appconfig` / `appconfigdata` / `artifact` / `auditmanager` / `chatbot` ページに載るコマンドのみ
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`abuse-signal` 2026-01-12・`account` 2021-02-01・`appconfig` 2019-10-09・`appconfigdata` 2021-11-11・`artifact` 2018-05-10・`auditmanager` 2017-07-25・`chatbot` 2017-10-11・`config-service` 2014-11-12・`controlcatalog` 2018-05-10）
+- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_abuse-signal.html`・`list_account.html`・`list_appconfig.html`・`list_artifact.html`・`list_auditmanager.html`・`list_chatbot.html`・`list_config.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
+- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<model>/<version>/service-2.json`（版は上記と同じ）から `xform_name` で導出（`config-service` のディレクトリ名は `config`、`config/2014-11-12/service-2.json`）
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `abuse-signal` / `account` / `appconfig` / `appconfigdata` / `artifact` / `auditmanager` / `chatbot` / `configservice` ページに載るコマンドのみ
 - 訂正（`Corrected from the official docs`）の根拠: AWS AppConfig API Reference（`https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/`、取得 2026-12-17、CC BY-SA 4.0）
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
