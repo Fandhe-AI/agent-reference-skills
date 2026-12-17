@@ -12,3 +12,4 @@
 | Amazon CodeGuru Reviewer (`codeguru-reviewer`) | This section provides documentation for the Amazon CodeGuru Reviewer API operations. | [codeguru-reviewer/README.md](codeguru-reviewer/README.md) |
 | Amazon CodeGuru Security (`codeguru-security`) | This section provides documentation for the Amazon CodeGuru Security API operations. | [codeguru-security/README.md](codeguru-security/README.md) |
 | Amazon CodeGuru Profiler (`codeguruprofiler`) | This section provides documentation for the Amazon CodeGuru Profiler API operations. | [codeguruprofiler/README.md](codeguruprofiler/README.md) |
+| AWS CodePipeline (`codepipeline`) | This is the CodePipeline API Reference. | [codepipeline/README.md](codepipeline/README.md) |
