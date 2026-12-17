@@ -1,18 +1,19 @@
 ---
 name: aws-databases-other
 description: >
-  AWS (Amazon Web Services) の Amazon CloudDirectory (clouddirectory) の operation・データ型・エラー型。CreateDirectory・CreateSchema・ApplySchema・BatchWrite、IAM actions 行、boto3・CLI 名。部分収録で、他のデータベース（docdb・elasticache・neptune・keyspaces・memorydb・timestream-* 等）は未収録。
+  AWS (Amazon Web Services) の Amazon CloudDirectory (clouddirectory) の operation・データ型・エラー型、AWS Database Migration Service (DMS / database-migration-service) のデータ型のみ。CreateDirectory・CreateSchema・ApplySchema・BatchWrite・ListObjectChildren・PublishSchema・UpgradeAppliedSchema、IAM actions 行、boto3・CLI 名。部分収録で、他のデータベース（docdb・elasticache・neptune・keyspaces・memorydb・timestream-* 等）は未収録。
 user-invocable: false
 ---
 
 # aws-databases-other
 
-AWS (Amazon Web Services) のその他のデータベース系スキル。現在は API モデル `clouddirectory` の一部だけを収録する。
+AWS (Amazon Web Services) のその他のデータベース系スキル。現在は API モデル `clouddirectory` と `database-migration-service`（データ型のみ）を収録する。
 
-- 収録済み（一部）: `clouddirectory` の 35 operation（README の `AddFacetToObject` から `ListAttachedIndices` まで）と、データ型・エラー型
-- 各 operation に HTTP 要求行・CLI 名・boto3 メソッド名・`IAM actions` 行がある
-- 未収録: `clouddirectory` の残りの operation
-- 未収録: 残り 15 モデル（`database-migration-service`・`docdb`・`docdb-elastic`・`elasticache`・`keyspaces`・`keyspacesstreams`・`memorydb`・`neptune`・`neptune-graph`・`neptunedata`・`odb`・`simpledbv2`・`timestream-influxdb`・`timestream-query`・`timestream-write`）
+- 収録済み: `clouddirectory` の 66 operation（README の `AddFacetToObject` から `UpgradePublishedSchema` まで）と、データ型・エラー型
+- 各 `clouddirectory` operation に HTTP 要求行・CLI 名・boto3 メソッド名・`IAM actions` 行がある
+- 収録済み（データ型のみ）: `database-migration-service`（`shapes-1.md` のみ。operation は未収録）
+- 未収録: `database-migration-service` の operation と `shapes-2.md`
+- 未収録: 残り 14 モデル（`docdb`・`docdb-elastic`・`elasticache`・`keyspaces`・`keyspacesstreams`・`memorydb`・`neptune`・`neptune-graph`・`neptunedata`・`odb`・`simpledbv2`・`timestream-influxdb`・`timestream-query`・`timestream-write`）
 - 未収録: IAM アクションのページ（`references/iam-actions/`）
 - 未収録: 手書きガイド（範囲は未定）
 
@@ -30,8 +31,12 @@ skills/aws-databases-other/
       clouddirectory/
         README.md
         operations-1.md
+        operations-2.md
         shapes-1.md
         shapes-2.md
+      database-migration-service/
+        README.md
+        shapes-1.md
 ```
 
 `samples/` と `scripts/` は無い。
@@ -43,8 +48,9 @@ skills/aws-databases-other/
 3. 該当ページを Read する
 
 補足:
-- operation は `operations-1.md` の operation 名の見出しで引ける
+- `clouddirectory` の operation は `operations-1.md`・`operations-2.md` の operation 名の見出しで引ける
 - 型は `shapes-1.md`・`shapes-2.md` の `### <型名>` 見出しで引ける
+- `database-migration-service` は `shapes-1.md` の `### <型名>` だけが引ける。operation は引けない
 - `IAM actions` 行は Service Authorization Reference 由来
 - 範囲外のモデルはまだ引けない
 
@@ -53,11 +59,12 @@ skills/aws-databases-other/
 | タスク | カテゴリ | 参照 README |
 |---|---|---|
 | 収録モデルの索引 | api | [api](references/api/README.md) |
-| directory・schema・facet・object・index・typed link・policy の作成・付け外し・取得、batch 読み書き（`CreateDirectory`・`CreateSchema`・`ApplySchema`・`BatchRead`・`BatchWrite`・`AttachObject`・`ListAttachedIndices` 等）、データ型・エラー型 | api (clouddirectory) | [clouddirectory](references/api/clouddirectory/README.md) |
+| directory・schema・facet・object・index・typed link・policy の作成・付け外し・取得、batch 読み書き（`CreateDirectory`・`CreateSchema`・`ApplySchema`・`BatchRead`・`BatchWrite`・`ListDirectories`・`PublishSchema`・`UpgradeAppliedSchema` 等）、データ型・エラー型 | api (clouddirectory) | [clouddirectory](references/api/clouddirectory/README.md) |
+| DMS (Database Migration Service) のデータ型（operation は未収録） | api (database-migration-service) | [database-migration-service](references/api/database-migration-service/README.md) |
 
 ## 他スキルとの使い分け
 
-- DynamoDB は `aws-dynamodb`、RDS・Aurora は `aws-rds-aurora`
+- DynamoDB は `aws-dynamodb`、RDS・Aurora は `aws-rds-aurora`、Redshift は `aws-analytics`
 - IAM ポリシー本体は `aws-iam`、サービス名から担当スキルの逆引きは `aws-services-index`
 - Google Cloud のデータベースは `gcp-databases-nosql`・`gcp-databases-relational`
 
@@ -65,7 +72,7 @@ skills/aws-databases-other/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/clouddirectory/service/2017-01-11/clouddirectory-2017-01-11.json`
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/clouddirectory/service/2017-01-11/clouddirectory-2017-01-11.json`、`models/database-migration-service/service/2016-01-01/database-migration-service-2016-01-01.json`
 - `IAM actions` 行: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_clouddirectory.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - 手書きガイド: 未収録
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `clouddirectory/2017-01-11/service-2.json` から `xform_name` で導出
