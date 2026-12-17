@@ -512,6 +512,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
+- Availability: the model description of the error `NoLongerSupportedException`, which all 33 operations of this model list, says "Returned if the request was made by a customer with no Amazon Glacier storage. The request is denied as the API is no longer supported for new customers. Please use Amazon S3 Glacier storage classes instead.".
+- Availability: the Amazon Glacier Developer Guide page "API Reference for Amazon Glacier" (https://docs.aws.amazon.com/amazonglacier/latest/dev/amazon-glacier-api.html, retrieved 2026-12-18) states "Amazon Glacier (original standalone vault-based service) is no longer accepting new customers." and "Your existing data will remain secure and accessible in Amazon Glacier indefinitely. No migration is required."
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/glacier/service/2012-06-01/glacier-2012-06-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
 
 ## Related

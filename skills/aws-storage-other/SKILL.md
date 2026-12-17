@@ -95,6 +95,7 @@ skills/aws-storage-other/
 - `fsx` の operation は `operations-1.md` と `operations-2.md` に分かれる。README の表から該当ページを引く
 - `fsx` と `glacier` のデータ型は README に型名の表が無いため、`references/api/fsx/shapes-*.md`・`references/api/glacier/shapes-1.md` の `### <型名>` 見出しを grep で引く
 - `glacier` はデータ型のみ（`shapes-1.md`）。operation はこのスキルでは引けない
+- `glacier`（ボールト型の Amazon Glacier API）は新規の顧客を受け付けていない。モデルの `NoLongerSupportedException` の説明と Developer Guide の記述を、README と `shapes-1.md` の Notes の `Availability` 行に引用している
 - `backup`・`backup-gateway`・`backupsearch`・`datasync`・`drs`・`efs`・`fsx` の `IAM actions` 行は Service Authorization Reference 由来（`backupsearch` の IAM プレフィックスは `backup-search:`、`datasync` は `datasync:`、`drs` は `drs:`、`efs` は `elasticfilesystem:`、`fsx` は `fsx:`）
 - 範囲外のモデルは未収録のため、このスキルでは引けない
 
