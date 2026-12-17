@@ -16,7 +16,7 @@ AWS (Amazon Web Services) のその他のストレージ系スキル（Backup �
 - 収録済み: `datasync`（AWS DataSync）の全 operation（`operations-1.md`・`operations-2.md`、後者は `UpdateTaskExecution` のみ）と全データ型（`shapes-1.md`）。各 operation の `IAM actions` 行は Service Authorization Reference 由来で、"not listed" の行は無い
 - 収録済み: `drs`（Elastic Disaster Recovery Service）の全 operation（`operations-1.md`・`operations-2.md`。`LaunchConfiguration`・`ReplicationConfiguration` などの応答型は各 operation の Response に展開済み）と、operation の入出力に展開されないデータ型・エラー型（`shapes-1.md`）。各 operation の `IAM actions` 行は Service Authorization Reference 由来（プレフィックス `drs:`）で、"not listed" の行は無い
 - 収録済み: `efs`（Amazon Elastic File System）の全 operation（`operations-1.md`）とデータ型（`shapes-1.md`）。各 operation の `IAM actions` 行は Service Authorization Reference 由来（プレフィックス `elasticfilesystem:`）で、`CreateMountSession` は "not listed" となる
-- 収録済み（一部のみ）: `fsx`（Amazon FSx）のデータ型の一部（`shapes-1.md`）。operation と残りのデータ型は未収録
+- 収録済み（データ型のみ。operation は未収録）: `fsx`（Amazon FSx）のデータ型（`shapes-1.md`〜`shapes-3.md`）
 - 未収録: `glacier`・`snow-device-management`・`snowball`・`storage-gateway`・`transfer`
 - 未収録: IAM アクションのページ（`references/iam-actions/`）
 - 未収録: 手書きガイド
@@ -68,6 +68,8 @@ skills/aws-storage-other/
       fsx/
         README.md
         shapes-1.md
+        shapes-2.md
+        shapes-3.md
 ```
 
 `samples/` と `scripts/` は無い。
@@ -79,12 +81,12 @@ skills/aws-storage-other/
 3. 該当ページを Read する
 
 補足:
-- operation は `operations-1.md` の `### <Operation>` 見出し（例: `CreateGateway`）で引ける。データ型・エラー型は `shapes-N.md` の `### <型名>` 見出しで引ける（`backup` は `shapes-1.md`・`shapes-2.md` に分割）
+- operation は `operations-1.md` の `### <Operation>` 見出し（例: `CreateGateway`）で引ける。データ型・エラー型は `shapes-N.md` の `### <型名>` 見出しで引ける（`backup` は `shapes-1.md`・`shapes-2.md`、`fsx` は `shapes-1.md`〜`shapes-3.md` に分割）
 - `backup` の operation は `operations-1.md`〜`operations-3.md` にアルファベット順で分かれる。README の表から該当ページを引く
 - `datasync` の operation は `operations-1.md` と `operations-2.md` に分かれる。README の表から該当ページを引く
 - `drs` の operation は `operations-1.md` と `operations-2.md` に分かれる。README の表から該当ページを引く
 - `efs` の operation は `operations-1.md` の `### <Operation>` 見出しで引ける。`CreateTags`・`DeleteTags`・`DescribeTags` は Notes に Deprecated とある
-- `fsx` はデータ型の一部だけ（`shapes-1.md`）。operation はこのスキルでは引けない
+- `fsx` はデータ型のみ（`shapes-1.md`〜`shapes-3.md`）。README には型名の表が無いため、`references/api/fsx/shapes-*.md` の `### <型名>` 見出しを grep で引く。operation はこのスキルでは引けない
 - `backup`・`backup-gateway`・`backupsearch`・`datasync`・`drs`・`efs` の `IAM actions` 行は Service Authorization Reference 由来（`backupsearch` の IAM プレフィックスは `backup-search:`、`datasync` は `datasync:`、`drs` は `drs:`、`efs` は `elasticfilesystem:`）
 - 範囲外のモデルは未収録のため、このスキルでは引けない
 
@@ -100,7 +102,7 @@ skills/aws-storage-other/
 | AWS DataSync の operation（CreateTask・StartTaskExecution・CreateLocationS3 等）の入出力・エラー、データ型 | api (datasync) | [datasync](references/api/datasync/README.md) |
 | AWS Elastic Disaster Recovery の operation（StartRecovery・StartReplication・CreateRecoveryPlan 等）の入出力・エラー、データ型 | api (drs) | [drs](references/api/drs/README.md) |
 | Amazon EFS の operation（CreateFileSystem・CreateMountTarget・CreateAccessPoint 等）の入出力・エラー、データ型 | api (efs) | [efs](references/api/efs/README.md) |
-| Amazon FSx のデータ型の一部（operation は未収録） | api (fsx) | [fsx](references/api/fsx/README.md) |
+| Amazon FSx のデータ型（operation は未収録） | api (fsx) | [fsx](references/api/fsx/README.md) |
 
 ## 他スキルとの使い分け
 
