@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Operations of `kendra-ranking` (sdkId `Kendra Ranking`, protocol `awsJson1_0`), from the Smithy model. Nested types link to `shapes-N.md`.
 
-Generated example (not in the official docs): the request line of `CreateRescoreExecutionPlan`, built from the awsJson1_0 protocol (`X-Amz-Target: <service>.<operation>`); no values or body.
+Generated example (not in the official docs): the request line of `CreateRescoreExecutionPlan`, built from the `awsJson1_0` protocol (`X-Amz-Target: <service>.<operation>`); no values or body.
 
 ```http
 POST / HTTP/1.1
