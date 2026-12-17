@@ -10,7 +10,7 @@ user-invocable: false
 AWS (Amazon Web Services) の機械学習・AI サービス向けスキル。**現時点で収録しているのは `comprehend`（Amazon Comprehend）の API リファレンス（85 operation、データ型・enum・エラー型）のみ**。
 
 - 収録済み: `comprehend` の operation（`operations-1.md` と `operations-2.md`）とデータ型・enum・エラー型（`shapes-1.md` と `shapes-2.md`）
-- 未収録: `comprehend` 以外の 34 モデル（`forecast`、`forecastquery`、`frauddetector`、`kendra`、`kendra-ranking`、`lex-model-building-service`、`lex-models-v2`、`lex-runtime-service`、`lex-runtime-v2`、`lookoutequipment`、`machine-learning`、`personalize`、`personalize-events`、`personalize-runtime`、`polly`、`qapps`、`qbusiness`、`README.md`、`rekognition`、`sagemaker`、`sagemaker-a2i-runtime`、`sagemaker-edge`、`sagemaker-featurestore-runtime`、`sagemaker-gateway-runtime`、`sagemaker-geospatial`、`sagemaker-inference-router-runtime`、`sagemaker-metrics`、`sagemaker-runtime`、`sagemaker-runtime-http2`、`sagemakerjobruntime`、`sagemakertrainingsessionruntime`、`textract`、`transcribe`、`transcribe-streaming`、`translate`）
+- 未収録: `comprehend` 以外の 34 モデル（`forecast`、`forecastquery`、`frauddetector`、`kendra`、`kendra-ranking`、`lex-model-building-service`、`lex-models-v2`、`lex-runtime-service`、`lex-runtime-v2`、`lookoutequipment`、`machine-learning`、`personalize`、`personalize-events`、`personalize-runtime`、`polly`、`qapps`、`qbusiness`、`rekognition`、`sagemaker`、`sagemaker-a2i-runtime`、`sagemaker-edge`、`sagemaker-featurestore-runtime`、`sagemaker-gateway-runtime`、`sagemaker-geospatial`、`sagemaker-inference-router-runtime`、`sagemaker-metrics`、`sagemaker-runtime`、`sagemaker-runtime-http2`、`sagemakerjobruntime`、`sagemakertrainingsessionruntime`、`textract`、`transcribe`、`transcribe-streaming`、`translate`）
 - 未収録: IAM アクションのページ（`references/iam-actions/`）
 - 手書きガイド: 未収録（範囲は未定）
 
