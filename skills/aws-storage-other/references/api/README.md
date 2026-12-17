@@ -7,3 +7,5 @@
 | AWS Backup Gateway (`backup-gateway`) | Backup gateway connects Backup to your hypervisor, so you can create, store, and restore backups of your virtual ... | [backup-gateway/README.md](backup-gateway/README.md) |
 | AWS Backup Search (`backupsearch`) | Backup Search is the recovery point and item level search for Backup. | [backupsearch/README.md](backupsearch/README.md) |
 | AWS DataSync (`datasync`) | In addition to the Amazon Web Services Management Console and Amazon Web Services Command Line Interface, you can use ... | [datasync/README.md](datasync/README.md) |
+| Elastic Disaster Recovery Service (`drs`) | AWS Elastic Disaster Recovery Service. | [drs/README.md](drs/README.md) |
+| Amazon Elastic File System (`efs`) | Amazon Elastic File System (Amazon EFS) provides simple, scalable file storage for use with Amazon EC2 Linux and Mac ... | [efs/README.md](efs/README.md) |

@@ -1,7 +1,7 @@
 ---
 name: aws-storage-other
 description: >
-  AWS (Amazon Web Services) の AWS Backup・Backup External・Backup Gateway・Backup Search・DataSync API（backup・backup-external・backup-gateway・backupsearch・datasync）の operation・データ型・エラー型。CreateBackupPlan・StartBackupJob・CreateLegalHold・StartSearchJob・CreateAppliance・CreateTask・StartTaskExecution、BackupPlan・BackupJob・BackupSelection・Lifecycle、IAM actions（backup-gateway:CreateGateway 等）、boto3・CLI 名。部分収録。
+  AWS (Amazon Web Services) の AWS Backup・DataSync・Elastic Disaster Recovery（backup・backup-external・backup-gateway・backupsearch・datasync・drs）の operation・データ型・エラー型、EFS (efs) のデータ型。CreateBackupPlan・StartBackupJob・CreateLegalHold・StartSearchJob・CreateAppliance・CreateTask・StartTaskExecution・StartRecovery・StartReplication、BackupPlan・BackupJob・BackupSelection・Lifecycle、IAM actions・boto3・CLI 名。部分収録
 user-invocable: false
 ---
 
@@ -14,7 +14,9 @@ AWS (Amazon Web Services) のその他のストレージ系スキル（Backup �
 - 収録済み: `backup`（AWS Backup）の全 operation（`operations-1.md`〜`operations-3.md`）と全データ型（`shapes-1.md`・`shapes-2.md`）
 - 収録済み: `backupsearch`（AWS Backup Search）の全 operation（`operations-1.md`）とデータ型（`shapes-1.md`）
 - 収録済み: `datasync`（AWS DataSync）の全 operation（`operations-1.md`・`operations-2.md`、後者は `UpdateTaskExecution` のみ）と全データ型（`shapes-1.md`）。各 operation の `IAM actions` 行は Service Authorization Reference 由来で、"not listed" の行は無い
-- 未収録: `drs`・`efs`・`fsx`・`glacier`・`snow-device-management`・`snowball`・`storage-gateway`・`transfer`
+- 収録済み: `drs`（Elastic Disaster Recovery Service）の全 operation（`operations-1.md`・`operations-2.md`）と全データ型（`shapes-1.md`）。各 operation の `IAM actions` 行は Service Authorization Reference 由来（プレフィックス `drs:`）で、"not listed" の行は無い
+- 収録済み（データ型のみ、operation は未収録）: `efs`（Amazon Elastic File System）のデータ型（`shapes-1.md`）
+- 未収録: `fsx`・`glacier`・`snow-device-management`・`snowball`・`storage-gateway`・`transfer`
 - 未収録: IAM アクションのページ（`references/iam-actions/`）
 - 未収録: 手書きガイド
 
@@ -53,6 +55,14 @@ skills/aws-storage-other/
         operations-1.md
         operations-2.md
         shapes-1.md
+      drs/
+        README.md
+        operations-1.md
+        operations-2.md
+        shapes-1.md
+      efs/
+        README.md
+        shapes-1.md
 ```
 
 `samples/` と `scripts/` は無い。
@@ -67,7 +77,9 @@ skills/aws-storage-other/
 - operation は `operations-1.md` の `### <Operation>` 見出し（例: `CreateGateway`）で引ける。データ型・エラー型は `shapes-N.md` の `### <型名>` 見出しで引ける（`backup` は `shapes-1.md`・`shapes-2.md` に分割）
 - `backup` の operation は `operations-1.md`〜`operations-3.md` にアルファベット順で分かれる。README の表から該当ページを引く
 - `datasync` の operation は `operations-1.md` と `operations-2.md` に分かれる。README の表から該当ページを引く
-- `backup`・`backup-gateway`・`backupsearch`・`datasync` の `IAM actions` 行は Service Authorization Reference 由来（`backupsearch` の IAM プレフィックスは `backup-search:`、`datasync` は `datasync:`）
+- `drs` の operation は `operations-1.md` と `operations-2.md` に分かれる。README の表から該当ページを引く
+- `efs` はデータ型だけ（`shapes-1.md`）。operation はこのスキルでは引けない
+- `backup`・`backup-gateway`・`backupsearch`・`datasync`・`drs` の `IAM actions` 行は Service Authorization Reference 由来（`backupsearch` の IAM プレフィックスは `backup-search:`、`datasync` は `datasync:`、`drs` は `drs:`）
 - 範囲外のモデルは未収録のため、このスキルでは引けない
 
 ## タスク → カテゴリ マッピング
@@ -80,6 +92,8 @@ skills/aws-storage-other/
 | AWS Backup External の operation（CreateAppliance・CreateResourceProvider 等）の入出力・エラー、データ型 | api (backup-external) | [backup-external](references/api/backup-external/README.md) |
 | AWS Backup Gateway の operation（CreateGateway・ImportHypervisorConfiguration 等）の入出力・エラー、データ型 | api (backup-gateway) | [backup-gateway](references/api/backup-gateway/README.md) |
 | AWS DataSync の operation（CreateTask・StartTaskExecution・CreateLocationS3 等）の入出力・エラー、データ型 | api (datasync) | [datasync](references/api/datasync/README.md) |
+| AWS Elastic Disaster Recovery の operation（StartRecovery・StartReplication・CreateRecoveryPlan 等）の入出力・エラー、データ型 | api (drs) | [drs](references/api/drs/README.md) |
+| Amazon EFS のデータ型（operation は未収録） | api (efs) | [efs](references/api/efs/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -93,10 +107,10 @@ skills/aws-storage-other/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/backup/service/2018-11-15/`、`models/backupsearch/service/2018-05-10/`、`models/backup-external/service/2026-01-01/` と `models/backup-gateway/service/2021-01-01/`、`models/datasync/service/2018-11-09/` 配下
-- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_backup.html`・`list_backup-gateway.html`・`list_backupsearch.html`・`list_datasync.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）。`backup-external` には対応する節が無い
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/backup/service/2018-11-15/`、`models/backupsearch/service/2018-05-10/`、`models/backup-external/service/2026-01-01/` と `models/backup-gateway/service/2021-01-01/`、`models/datasync/service/2018-11-09/`、`models/drs/service/2020-02-26/`、`models/efs/service/2015-02-01/` 配下
+- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_backup.html`・`list_backup-gateway.html`・`list_backupsearch.html`・`list_datasync.html`・`list_drs.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）。`backup-external` には対応する節が無い
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の各モデルの `service-2.json` から `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `backup`・`backup-external`・`backup-gateway`・`backupsearch`・`datasync` ページに載るコマンドのみ
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `backup`・`backup-external`・`backup-gateway`・`backupsearch`・`datasync`・`drs` ページに載るコマンドのみ
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
