@@ -488,7 +488,9 @@ for d in dirs:
                 bad(f'{name}/{rel}: H2 がテンプレート外か順序違い {h2}')
         # fence とインラインコードの中は除く（機械生成ページの制約欄の正規表現 `[a-z](-*[a-z0-9])` 等をリンクと誤認した。
         # 2026-12-01、試行 PR の準備で 1,919 件の誤検出を確認して追加）
-        for link in re.findall(r'\]\(([^)#\s]+)', re.sub(r'`[^`\n]*`', '', re.sub(r'```.*?```', '', t, flags=re.S))):
+        # 2026-12-17（gen84）: インラインコードは CommonMark どおり同じ長さのバッククォートの並びで閉じる（gen71 の
+        # `` ... `` のコードスパン。中に ` を含む正規表現 [a-z0-9](/[^...`...]) をリンクと誤認した: bedrock-data-automation-runtime）
+        for link in re.findall(r'\]\(([^)#\s]+)', re.sub(r'(?<!`)(`+)(?!`)[^\n]*?(?<!`)\1(?!`)', '', re.sub(r'```.*?```', '', t, flags=re.S))):
             if link.startswith(('http://', 'https://', 'mailto:')):
                 continue
             tgt = os.path.normpath(os.path.join(os.path.dirname(p), link))

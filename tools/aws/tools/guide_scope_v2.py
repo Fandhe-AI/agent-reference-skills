@@ -35,9 +35,11 @@ W1 = ["aws-iam", "aws-cli", "aws-sdk-js", "aws-sdk-python", "aws-sdk-rust", "aws
 RETRIEVED = "2026-12-02"
 DROP_TAB = re.compile(r"^(\.NET|SDK for \.NET.*|C\\?#|Java|SDK for Java.*|Java .*|Go|SDK for Go.*|Kotlin|SDK for Kotlin.*|PHP|"
                       r"SDK for PHP.*|Ruby|SDK for Ruby.*|Swift|SDK for Swift.*|C\\?\+\\?\+|SDK for C\\?\+\\?\+.*|SAP ABAP|"
-                      r"PowerShell|AWS Tools for PowerShell.*|Tools for PowerShell.*|Scala|Perl)$", re.I)
+                      r"PowerShell|AWS Tools for PowerShell.*|Tools for PowerShell.*|Scala|Perl|"
+                      # 2026-12-11（波 2 aws-cognito）: モバイル SDK のタブ（決定 4 の範囲外の言語）
+                      r"Android|iOS.*|Objective-C|Unity|Xamarin.*)$", re.I)
 DROP_FENCE = {"java", "javav2", "csharp", "cs", "c#", "go", "golang", "kotlin", "php", "ruby", "swift", "cpp", "c++",
-              "sap-abap", "scala", "perl", "vb", "vbnet"}
+              "sap-abap", "scala", "perl", "vb", "vbnet", "objectivec", "objective-c", "objc"}
 FENCE = re.compile(r"^\s*(```+|~~~+)\s*([A-Za-z0-9_+#.-]*)")
 TOC_MAX_LINES = 20
 COLS = ["skill", "status", "reason", "url", "html_url", "title", "desc", "guide", "guide_base", "category", "category_label",

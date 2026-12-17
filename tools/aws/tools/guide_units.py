@@ -173,7 +173,14 @@ def main():
     ap.add_argument("--skills", default=",".join(W1))
     ap.add_argument("--overhead", default="0,0", help="1 ページの固定分 lines,bytes（パイロットで較正）")
     ap.add_argument("--rows", default="", help="v2: guide_scope_v2.py の data/guides/v2/_rows.tsv を入力にする")
+    # 波 2 以降（2026-12-11）: 機械生成 unit の数と 1 unit の出力上限（部分版 SKILL.md の予約を引いた値）を与える
+    ap.add_argument("--machine-units", type=int, default=None, help="unit の番号をこの数の後から振る（既定: out/units-v7 を数える）")
+    ap.add_argument("--pr-lines", type=int, default=None)
+    ap.add_argument("--pr-bytes", type=int, default=None)
     a = ap.parse_args()
+    global PR_LINES, PR_BYTES
+    PR_LINES = a.pr_lines or PR_LINES
+    PR_BYTES = a.pr_bytes or PR_BYTES
     if a.rows:
         BLOCKED.clear()  # v2: aws-sdk-python は LICENSE.draft.aws-sdk-python.md（6 章 boto3）で解除
     global OVER_L, OVER_B
@@ -181,7 +188,7 @@ def main():
     A, OUT = a.A, a.out
     os.makedirs(OUT, exist_ok=True)
     G = os.path.join(A, "data", "guides")
-    idx = {r["url"]: r for r in tsv(os.path.join(G, "pages", "_index.tsv"))}
+    idx = {r["url"]: r for r in tsv(os.path.join(G, "pages", "_index.tsv"))} if not a.rows else {}
     units, skipped, codeless, summary = [], [], [], []
     v2 = collections.defaultdict(list)
     if a.rows:
@@ -316,7 +323,7 @@ def main():
                 cb += b1
         if cur:
             packs.append(cur)
-        m = machine_units(A, sk)
+        m = machine_units(A, sk) if a.machine_units is None else a.machine_units
         made_cats = set()
         for gi, p in enumerate(packs, 1):
             n = m + gi

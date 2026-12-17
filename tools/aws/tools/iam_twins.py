@@ -22,7 +22,27 @@ sha256 を書く）。取得した twin は信頼しないデータとして読�
 最も少ないもの、同じなら行末空白の無いもの、次に直前が "**Output:**"（実行結果）でないもの、次にサービス自身の docs、最後に候補の
 順・出現順。IAM User Guide の full.md（全体を 1 ファイルにした twin）は候補にしない。ただし secret_gate.allowlisted_only が通らない fence（ARN の
 ":secret:" 等で秘密情報ゲートが反応するもの。2026-12-01 に odb の例で 1 件）は飛ばして次の候補を使う。picks.tsv: prefix / URL（実効 URL）/ 開始行 / 終了行 /
-ファイル（twin dir からの相対）/ sha256 / origin（own | iam-ug）/ matched_in（Action | NotAction）。行番号は fence の本文（``` の行を除く）の 1 始まりの範囲。"""
+ファイル（twin dir からの相対）/ sha256 / origin（own | iam-ug）/ matched_in（Action | NotAction）/ retrieved（manifest.tsv の取得日。
+gen_iam.py が出典行の取得日に使う。2026-12-14 追加）。行番号は fence の本文（``` の行を除く）の 1 始まりの範囲。
+
+2026-12-14（PR #2930 の Codex P1 x2）: pick に --extra-links <tsv>（links.tsv と同じ列 prefix / parent / url）を足した。1 段目の
+twin からリンクされていないが、同じ doc set（SAR の "using IAM" リンク先と同じ docs.aws.amazon.com/<a>/latest/<b>/）にあり
+その prefix のポリシー例を載せるページを、サービス自身の docs の候補として明示する（data/iam-twins/links-extra.tsv。rds-data:
+Aurora User Guide data-api.access、rds-db: RDS User Guide UsingWithRDS.IAMDBAuth.IAMPolicy）。doc set が parent と違う行は止める。
+取得は fetch_twins.sh（RETRIEVED=<取得日>）で manifest.tsv と tw/ に追記する。
+
+2026-12-14（PR #2960 の Codex P0 x3）: pick に --exclude-fences <tsv>（列 prefix / url / start / sha256 / reason）を足した。
+公式の例そのものが動かない fence（appmesh: security_iam_id-based-policy-examples の "Create a mesh" の Resource が
+arn:aws:appmesh:*:{{123456789012}}:CreateMesh で、SAR の mesh の ARN の形 mesh/${MeshName} に合わず何も許可しない）を
+候補から外し、残りの候補から従来の順で選ぶ（差し替える例を手で選ばない）。url は実効 URL、start は fence の本文開始行、
+sha256 は本文（``` の行を除く行を \n で連結）の sha256。どの fence にも当たらない行・sha256 の違う行は止める。
+除いた fence は flagged.tsv には書かない（文脈の語で除いたものと区別する）。
+
+2026-12-14（gen69、PR #2983 の Codex P1）: --extra-links に行がある prefix に限り、比べる順の先頭に「own か」を置く（own の
+fence が 1 つでもあれば IAM User Guide の fence より先に選ぶ）。links-extra.tsv の行は「サービス自身の docs にその prefix の
+ポリシー例がある」ことを示すため（AGENTS.md: iam-actions の例はサービス自身のドキュメントから）。行の無い prefix の順は従来どおり
+（全 prefix に広げると cloudfront / ec2 / iam / logs / s3 の行も変わるため、今回は広げない）。sqs: SAR の "using IAM" リンク先
+sqs-authentication-and-access-control の twin が 404、alias の index.md は HTML で、own の候補が 0 だった。"""
 import sys, os, re, json, hashlib, csv
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from secret_gate import allowlisted_only  # noqa: E402
@@ -166,12 +186,46 @@ def broad(doc, p):
     return False
 
 
+EXTRA_LINKS = []
+if '--extra-links' in sys.argv:
+    i = sys.argv.index('--extra-links')
+    for r in csv.DictReader(open(sys.argv[i + 1], encoding='utf-8'), delimiter='\t'):
+        dp, du = DOCSET.match(r['parent']), DOCSET.match(r['url'])
+        if not dp or not du or dp.group(1) != du.group(1):
+            raise SystemExit(f"--extra-links: {r['url']} is not in the doc set of {r['parent']}")
+        EXTRA_LINKS.append(r)
+    del sys.argv[i:i + 2]
+# --extra-links の行がある prefix は、サービス自身の docs の候補（own）を IAM User Guide（iam-ug）より先に比べる（gen69）
+EXTRA_PREFIXES = {r['prefix'] for r in EXTRA_LINKS}
+EXCLUDE_FENCES = {}   # (prefix, url, start) -> sha256（--exclude-fences）
+EXCLUDE_USED = set()
+if '--exclude-fences' in sys.argv:
+    i = sys.argv.index('--exclude-fences')
+    for r in csv.DictReader(open(sys.argv[i + 1], encoding='utf-8'), delimiter='\t'):
+        if not r.get('reason', '').strip():
+            raise SystemExit(f"--exclude-fences: empty reason for {r['prefix']} {r['url']} {r['start']}")
+        EXCLUDE_FENCES[(r['prefix'], r['url'], int(r['start']))] = r['sha256']
+    del sys.argv[i:i + 2]
 ALIAS = {}
 if '--alias' in sys.argv:
     i = sys.argv.index('--alias')
     for r in csv.DictReader(open(sys.argv[i + 1], encoding='utf-8'), delimiter='\t'):
         ALIAS.setdefault(r['twin'], []).append(r['resolved'])
     del sys.argv[i:i + 2]
+# --unpublished <tsv>（gen83、PR #3053 の AI review P1）: 列 prefix / guide_url / checked / checked_urls。サービス自身の
+# ガイドが docs.aws.amazon.com で公開されなくなった prefix（SAR の "using IAM" リンク先・その twin・ガイドの索引と目次が
+# HTTP 404）。kind が unreachable になる prefix だけを unpublished に変える（他の kind になる行・使われない行は止める）。
+# 理由の行は gen_iam.py が同じファイル（picks.tsv と同じディレクトリの unpublished.tsv）から書く。
+UNPUB = {}
+if '--unpublished' in sys.argv:
+    i = sys.argv.index('--unpublished')
+    for r in csv.DictReader(open(sys.argv[i + 1], encoding='utf-8'), delimiter='\t'):
+        if not (r['guide_url'].startswith('https://docs.aws.amazon.com/') and re.fullmatch(r'\d{4}-\d{2}-\d{2}', r['checked'])
+                and r['checked_urls'].split()):
+            raise SystemExit(f"--unpublished: bad row for {r['prefix']}")
+        UNPUB[r['prefix']] = r
+    del sys.argv[i:i + 2]
+UNPUB_USED = set()
 if mode == 'plan':
     t = open(sys.argv[2], encoding='utf-8').read()
     sec = {}
@@ -228,7 +282,7 @@ elif mode == 'links':
     print('2nd-level links', len(out), 'new urls to fetch', len(seen))
 else:
     plan = list(csv.DictReader(open(sys.argv[2], encoding='utf-8'), delimiter='\t'))
-    links = list(csv.DictReader(open(sys.argv[3], encoding='utf-8'), delimiter='\t'))
+    links = list(csv.DictReader(open(sys.argv[3], encoding='utf-8'), delimiter='\t')) + EXTRA_LINKS
     d, man = sys.argv[4], manifest(sys.argv[5])
     # IAM User Guide の twin（llms.txt から fetch3.tsv で取得したもの。HTTP 200 の Markdown だけ）
     # full.md（ガイド全体を 1 ファイルにした twin）は個別ページと重複し、出典として行番号が大きくなるため除く
@@ -266,6 +320,13 @@ else:
                     doc = json.loads('\n'.join(body))
                 except ValueError:
                     continue
+                xk = (p, m['effective_url'], a)
+                if xk in EXCLUDE_FENCES:
+                    got_sha = hashlib.sha256('\n'.join(body).encode('utf-8')).hexdigest()
+                    if got_sha != EXCLUDE_FENCES[xk]:
+                        raise SystemExit(f'--exclude-fences: sha256 differs for {xk}: {got_sha}')
+                    EXCLUDE_USED.add(xk)
+                    continue
                 if has_prefix_action(doc, p, ('Action',)):
                     tier = 0
                 elif has_prefix_action(doc, p, ('NotAction',)):
@@ -282,19 +343,26 @@ else:
                     continue
                 # 直前の空でない行が "**Output:**" の fence は CLI / SDK の実行結果の表示なので、同じ行数ならポリシー例を優先する
                 prev = next((L[k].strip() for k in range(a - 3, -1, -1) if L[k].strip()), '')
-                key = (tier, WILDCARD_LAST and broad(doc, p), len(body), any(x != x.rstrip() for x in body),
+                key = (p in EXTRA_PREFIXES and origin != 'own', tier, WILDCARD_LAST and broad(doc, p), len(body), any(x != x.rstrip() for x in body),
                        prev == '**Output:**', origin != 'own', rank, a)
                 if best is None or key < best[0]:
-                    best = (key, (m['effective_url'], a, b, m['file'], m['sha256'], origin, 'Action' if tier == 0 else 'NotAction'))
+                    best = (key, (m['effective_url'], a, b, m['file'], m['sha256'], origin, 'Action' if tier == 0 else 'NotAction',
+                                  m['retrieved']))
         got = best[1] if best else None
         if got:
             picks.append((p,) + got)
         else:
             kind = ('gated' if gated else 'excluded' if excl else 'no-link' if not tws else
                     'unreachable' if not reachable else 'none')
+            if p in UNPUB:
+                if kind != 'unreachable':
+                    raise SystemExit(f'--unpublished: {p} has kind {kind}, not unreachable')
+                kind = 'unpublished'
+                UNPUB_USED.add(p)
             NOEXT.append((p, kind, reachable, len(IAMUG), gated, excl,
                           ' '.join(dict.fromkeys(u for u, _ in exd)), ' | '.join(dict.fromkeys(r for _, r in exd if r))))
             own_s = ('no "using IAM" link in the SAR Markdown section' if not tws else
+                     f"its own guide no longer published (HTTP 404, checked {UNPUB[p]['checked']})" if kind == 'unpublished' else
                      'its own docs unreachable (no HTTP 200 Markdown)' if not reachable else
                      f'{reachable} page(s) of its own docs')
             none.append((p, f'{gated} policy example(s) with "{p}:" withheld: the secret-pattern gate matched a value '
@@ -304,8 +372,12 @@ else:
                          'the example)' if excl else
                          f'no policy example with "{p}:" in Action / NotAction ({own_s}; {len(IAMUG)} page(s) of the '
                          'IAM User Guide)'))
+    if set(UNPUB) - UNPUB_USED:
+        raise SystemExit(f'--unpublished: rows matched no prefix without an example: {sorted(set(UNPUB) - UNPUB_USED)}')
+    if set(EXCLUDE_FENCES) - EXCLUDE_USED:
+        raise SystemExit(f'--exclude-fences: rows matched no fence: {sorted(set(EXCLUDE_FENCES) - EXCLUDE_USED)}')
     with open(sys.argv[6], 'w', encoding='utf-8') as f:
-        f.write('prefix\turl\tstart\tend\tfile\tsha256\torigin\tmatched_in\n')
+        f.write('prefix\turl\tstart\tend\tfile\tsha256\torigin\tmatched_in\tretrieved\n')
         for x in picks:
             f.write('\t'.join(map(str, x)) + '\n')
     with open(sys.argv[7], 'w', encoding='utf-8') as f:
@@ -317,7 +389,7 @@ else:
           'from the IAM User Guide', sum(1 for x in picks if x[6] == 'iam-ug'),
           '| matched in Action', sum(1 for x in picks if x[7] == 'Action'), 'NotAction only', sum(1 for x in picks if x[7] == 'NotAction'))
     # fence を置かない prefix の理由の構造化版（gen_iam.py が picks.tsv と同じディレクトリから読み、Notes の
-    # "No policy example:" 行を書く）。kind: none / unreachable / no-link / gated / excluded
+    # "No policy example:" 行を書く）。kind: none / unreachable / unpublished / no-link / gated / excluded
     with open(os.path.join(os.path.dirname(os.path.abspath(sys.argv[6])), 'noex.tsv'), 'w', encoding='utf-8') as f:
         f.write('prefix\tkind\town_pages\tiamug_pages\tgated\texcluded\texcluded_urls\texcluded_reasons\n')
         for x in NOEXT:

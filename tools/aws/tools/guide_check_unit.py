@@ -11,6 +11,9 @@ Azure の guide_check_unit.py（_/tools/azure/tools/、読み取り専用の先�
   - pin は取得日 + Document history の日付（ガイド単位、_doc_history.tsv）。`- Source:` 行に html_url・取得日が要る。
 
 Usage: python3 -I guide_check_unit.py <unit.tsv> <worktree_root> [--strict-prose] [--check-skills] [--twin-cache <dir>]
+       [--rows <_rows.tsv>]
+  --rows（波 2 以降、2026-12-11）: 行の索引（data/guides/w2/<skill>/_rows.tsv）を明示する。このときは編集者の
+  `- Caution:` 行も NG にする（現行規則: 新たに書かない）
 検査（違反は NG 行、終了コード 1）:
   - unit の各 target_path が存在する（分割は <name>-*.md でもよい。統合は unit 内の別ページの Notes にその URL があればよい）
   - frontmatter の `source:` が行の html_url（docs.aws.amazon.com の .html。boto3 は rst ではなく docs の html_url）
@@ -37,10 +40,12 @@ import subprocess
 import sys
 
 DROP_FENCE = {"java", "javav2", "csharp", "cs", "c#", "go", "golang", "kotlin", "php", "ruby", "swift", "cpp", "c++",
-              "sap-abap", "scala", "perl", "vb", "vbnet"}
+              "sap-abap", "scala", "perl", "vb", "vbnet", "objectivec", "objective-c", "objc"}
 DROP_TAB = re.compile(r"^(\.NET|SDK for \.NET.*|C\\?#|Java|SDK for Java.*|Java .*|Go|SDK for Go.*|Kotlin|SDK for Kotlin.*|PHP|"
                       r"SDK for PHP.*|Ruby|SDK for Ruby.*|Swift|SDK for Swift.*|C\\?\+\\?\+|SDK for C\\?\+\\?\+.*|SAP ABAP|"
-                      r"PowerShell|AWS Tools for PowerShell.*|Tools for PowerShell.*|Scala|Perl)$", re.I)
+                      r"PowerShell|AWS Tools for PowerShell.*|Tools for PowerShell.*|Scala|Perl|"
+                      # 2026-12-11（波 2 aws-cognito）: モバイル SDK のタブ（決定 4 の範囲外の言語）
+                      r"Android|iOS.*|Objective-C|Unity|Xamarin.*)$", re.I)
 FENCE_OPEN = re.compile(r"^(\s*)(```+|~~~+)\s*([A-Za-z0-9_+.#-]*)")
 PAGE_LINES, PAGE_BYTES = 1500, 100000
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -57,6 +62,13 @@ CLI_CODE_EXAMPLES = re.compile(r"^https://docs\.aws\.amazon\.com/cli/latest/user
 CLI_CODE_EXAMPLES_DIR = os.environ.get(
     "GCU_CLI_CODE_EXAMPLES_DIR",
     os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "cli-code-examples"))
+# 2026-12-11 ユーザー判断（leftovers-20261211 issue 2b）: aws-dynamodb の RedshiftforDynamoDB-copy-data がリンクする Amazon Redshift
+# Database Developer Guide のページも借用元にできる（同じ仕組み）。照合先は data/guides/pages/_borrow/redshift-dg/<page>.md
+# （clean_twin.py で整形した twin、_sources.tsv に取得日と sha256）で、fence が写しの fence と完全一致する場合だけ OK
+REDSHIFT_DG = re.compile(r"^https://docs\.aws\.amazon\.com/redshift/latest/dg/([A-Za-z0-9_.-]+)\.html$")
+REDSHIFT_DG_DIR = os.environ.get(
+    "GCU_REDSHIFT_DG_DIR",
+    os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "guides", "pages", "_borrow", "redshift-dg"))
 
 
 def fences(text):
@@ -122,6 +134,37 @@ def input_fences(path):
     return fs
 
 
+# 2026-12-11（leftovers-20261211 の issue 5・6a・6b）: 従来の照合（_norm）で見つからない行だけ、twin の変換で生じた表記の
+# 違いを同一視してもう一度照合する（_canon。従来どおり通る行・NG の行は変わらない追加の緩和）。同一視するのは 2 点だけ:
+# (1) `\_` `\*` `\+` のバックスラッシュ（twin はコードスパンの中にも入れる。HTML 版には無い）、
+# (2) リンク全体を囲むコードスパン `` `[name](url)` `` と ``[`name`](url)``（HTML 版は <code><a href="url">name</a></code>。
+#     スパン内の前後の空白も詰める）。出力・入力・Corrected の引用の 3 つに同じ変換をかける
+BS_ESC = re.compile(r"\\([_*+])")
+CODE_LINK = re.compile(r"`\s*\[([^\]`]*)\]\(([^)\s]+)\)\s*`")
+
+
+def _canon(n):
+    n = CODE_LINK.sub(lambda m: "[`" + m.group(1).strip() + "`](" + m.group(2) + ")", n)
+    return BS_ESC.sub(r"\1", n)
+
+
+_CANON_POOL = {}
+
+
+def _canon_pool(pool):
+    # 直前のページの pool と同じオブジェクトのときだけ使い回す（参照を保持するので id の再利用で取り違えない）
+    if _CANON_POOL.get("src") is not pool:
+        _CANON_POOL["src"] = pool
+        _CANON_POOL["canon"] = "\n".join(_canon(x) for x in pool.split("\n"))
+    return _CANON_POOL["canon"]
+
+
+def _canon_ok(n, pool, quotes):
+    p2 = _canon_pool(pool)
+    n2 = _canon(n)
+    return n2 in p2 or _corrected_ok(n2, p2, [_canon(q) for q in quotes])
+
+
 def _norm(s):
     s = s.replace("<br>", "").replace("\\`", "`").replace("\\|", "|")
     s = re.sub(r"^\s*(>\s*)*", "", s)
@@ -155,7 +198,8 @@ def prose_misses(text, pool):
         n = _norm(ln)
         if len(n) < 8:
             continue
-        if n not in pool and not _corrected_ok(n, pool, corrected) and not _table_row_ok(s, pool, corrected):
+        if n not in pool and not _corrected_ok(n, pool, corrected) and not _table_row_ok(s, pool, corrected) \
+                and not _canon_ok(n, pool, corrected) and not _table_row_ok(s, pool, corrected, canon=True):
             miss.append(n[:100])
     return miss
 
@@ -163,7 +207,7 @@ def prose_misses(text, pool):
 TABLE_CELL_SPLIT = re.compile(r"(?<!\\)\|")
 
 
-def _table_row_ok(s, pool, quotes):
+def _table_row_ok(s, pool, quotes, canon=False):
     """ユーザー決定 2026-12-06（PR #1915）: 原文の定義リストを Options / Props の表にした行を許容する（追加のみの緩和）。
 
     行全体が入力に無い表の行（`|` で始まる行）に限り、エスケープされていない `|` でセルに分け、各セルを `<br>` で
@@ -182,7 +226,7 @@ def _table_row_ok(s, pool, quotes):
         if len(n) < 8:
             continue
         checked += 1
-        if n not in pool and not _corrected_ok(n, pool, quotes):
+        if n not in pool and not _corrected_ok(n, pool, quotes) and not (canon and _canon_ok(n, pool, quotes)):
             return False
     return checked > 0
 
@@ -244,7 +288,8 @@ def named_guide_twins(notes, html_url, idx, cache):
 def main():
     strict = "--strict-prose" in sys.argv
     cache = sys.argv[sys.argv.index("--twin-cache") + 1] if "--twin-cache" in sys.argv else ""
-    unit, root = [x for x in sys.argv[1:] if not x.startswith("--") and x != cache][:2]
+    rows_opt = sys.argv[sys.argv.index("--rows") + 1] if "--rows" in sys.argv else ""
+    unit, root = [x for x in sys.argv[1:] if not x.startswith("--") and x not in (cache, rows_opt)][:2]
     named_used = 0
     rows = list(csv.DictReader(open(unit, encoding="utf-8"), delimiter="\t"))
     sk = rows[0]["target_path"].split("/")[1]
@@ -253,6 +298,11 @@ def main():
     mv = re.search(r"guides-units-v(\d+)", unit)
     vr = os.path.join(A, "data", "guides", f"v{mv.group(1)}", "_rows.tsv") if mv else ""
     src_idx = vr if vr and os.path.exists(vr) else os.path.join(A, "data", "guides", "pages", "_index.tsv")
+    if rows_opt:
+        if not os.path.exists(rows_opt):
+            print(f"NG --rows {rows_opt} does not exist")
+            return 2
+        src_idx = rows_opt
     idx = {r["html_url"]: r for r in csv.DictReader(open(src_idx, encoding="utf-8"), delimiter="\t")
            if r["skill"] == sk and r.get("input_path")}
     idx_url = {r["url"]: r for r in idx.values()}
@@ -300,6 +350,9 @@ def main():
                 ng.append(f"NG {rel}: no `- Source:` line with {r['html_url']}")
             elif not any(r["retrieved"] in ln for ln in srcl):
                 ng.append(f"NG {rel}: `- Source:` line lacks the retrieval date {r['retrieved']}")
+            if rows_opt and re.search(r"^- Caution:", notes, re.M):
+                ng.append(f"NG {rel}: `- Caution:` line in Notes (current rule: no new editor Caution lines; use Corrected / "
+                          "Omitted / Source inconsistency / Deprecated)")
             if re.search(r"^- No official example:", notes, re.M):
                 ng.append(f"NG {rel}: `- No official example:` is an Azure rule; AWS guide pages borrow a snippet instead")
             # 決定 guides v4: 表の行・CLI の項目で分けた部分（row-split）。Notes の "Part n of m of <URL>"、Related の
@@ -346,7 +399,9 @@ def main():
                 if lang in DROP_FENCE:
                     ng.append(f"NG {rel}:{ln}: {lang} code block (only JavaScript / TypeScript, Python, Rust and AWS CLI / shell are kept)")
             for hm in re.finditer(r"^#{2,6} (.+)$", t, re.M):
-                if DROP_TAB.match(hm.group(1).strip().strip("*")):
+                # 2026-12-11: `Use Login with Amazon: Android` のように ": <言語>" で終わる見出しも言語の節
+                hh = hm.group(1).strip().strip("*")
+                if DROP_TAB.match(hh) or DROP_TAB.match(hh.rsplit(": ", 1)[-1]):
                     ng.append(f"NG {rel}: section {hm.group(1)!r} is a dropped language tab")
             dl = [f for f in (r.get("flags") or "").split() if f.startswith("dropped-lang=")]
             has_dl = bool(re.search(r"^- Dropped languages: \S", notes, re.M))
@@ -365,11 +420,14 @@ def main():
                     du = mm.group(1)
                     mp = MANAGED_POLICY_REF.match(du)
                     mc = CLI_CODE_EXAMPLES.match(du)
-                    if mp or mc:
+                    mr = REDSHIFT_DG.match(du)
+                    if mp or mc or mr:
                         cp = (os.path.join(MANAGED_POLICY_DIR, mp.group(1) + ".md") if mp
-                              else os.path.join(CLI_CODE_EXAMPLES_DIR, mc.group(1) + ".md"))
+                              else os.path.join(CLI_CODE_EXAMPLES_DIR, mc.group(1) + ".md") if mc
+                              else os.path.join(REDSHIFT_DG_DIR, mr.group(1) + ".md"))
                         if not os.path.exists(cp):
-                            ng.append(f"NG {rel}:{ln}: no local copy {cp} of the {'managed policy' if mp else 'AWS CLI code examples'} page {du}")
+                            kind = 'managed policy' if mp else 'AWS CLI code examples' if mc else 'Amazon Redshift Database Developer Guide'
+                            ng.append(f"NG {rel}:{ln}: no local copy {cp} of the {kind} page {du}")
                         elif not any(b == x for x in input_fences(cp)):
                             ng.append(f"NG {rel}:{ln}: borrowed fence does not equal any fence in {cp}")
                         else:
