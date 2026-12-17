@@ -8,3 +8,4 @@
 | AWS AppConfig Data (`appconfigdata`) | AppConfig Data provides the data plane APIs your application uses to retrieve configuration data. | [appconfigdata/README.md](appconfigdata/README.md) |
 | AWS Artifact (`artifact`) | This reference provides descriptions of the low-level AWS Artifact Service API. | [artifact/README.md](artifact/README.md) |
 | AWS Audit Manager (`auditmanager`) | Welcome to the Audit Manager API reference. | [auditmanager/README.md](auditmanager/README.md) |
+| AWS Chatbot (`chatbot`) | The AWS Chatbot API Reference provides descriptions, API request parameters, and the XML response for each of the AWS ... | [chatbot/README.md](chatbot/README.md) |
