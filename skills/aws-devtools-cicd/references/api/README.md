@@ -7,3 +7,4 @@
 | AWS CodeBuild (`codebuild`) | CodeBuild is a fully managed build service in the cloud. | [codebuild/README.md](codebuild/README.md) |
 | Amazon CodeCatalyst (`codecatalyst`) | Welcome to the Amazon CodeCatalyst API reference. | [codecatalyst/README.md](codecatalyst/README.md) |
 | AWS CodeCommit (`codecommit`) | This is the CodeCommit API Reference. | [codecommit/README.md](codecommit/README.md) |
+| AWS CodeConnections (`codeconnections`) | This Amazon Web Services CodeConnections API Reference provides descriptions and usage examples of the operations and ... | [codeconnections/README.md](codeconnections/README.md) |
