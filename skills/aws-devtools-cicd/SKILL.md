@@ -51,7 +51,7 @@ skills/aws-devtools-cicd/
 補足:
 - operation の見出しは `` ### `CreateRepository` `` の形、データ型・エラー型の見出しは `### <型名>` の形
 - operation の入出力・エラーは `operations-N.md`、型は `shapes-N.md`
-- `Generated example (not in the official docs)` の要求行はモデル由来。`cloud9/operations-1.md` の例は Smithy の `examples`
+- `Generated example (not in the official docs)` の要求行はモデル由来。`cloud9/operations-1.md` の例はモデルの `smithy.api#examples` の転記（`Example from the model` の行付き）
 - `IAM actions` 行は Service Authorization Reference 由来（`not listed` は未記載）
 
 ## タスク → カテゴリ マッピング
