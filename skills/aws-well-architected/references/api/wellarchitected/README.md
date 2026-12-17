@@ -58,5 +58,61 @@
 | `GetProfileTemplate` | Get profile template. | [operations-1.md](operations-1.md#getprofiletemplate) |
 | `GetReviewTemplate` | Get review template. | [operations-1.md](operations-1.md#getreviewtemplate) |
 | `GetReviewTemplateAnswer` | Get review template answer. | [operations-1.md](operations-1.md#getreviewtemplateanswer) |
+| `GetReviewTemplateLensReview` | Get a lens review associated with a review template. | [operations-2.md](operations-2.md#getreviewtemplatelensreview) |
+| `GetWorkload` | Get an existing workload. | [operations-2.md](operations-2.md#getworkload) |
+| `ImportLens` | Import a new custom lens or update an existing custom lens. | [operations-2.md](operations-2.md#importlens) |
+| `ListAgentContexts` | Lists contexts associated with a profile. | [operations-2.md](operations-2.md#listagentcontexts) |
+| `ListAgentGoals` | Lists optimization goals associated with a specified profile. | [operations-2.md](operations-2.md#listagentgoals) |
+| `ListAgentOrganizationalReports` | Lists Organizational Reports owned by the caller's account within the caller's AWS Organization, ordered by most ... | [operations-2.md](operations-2.md#listagentorganizationalreports) |
+| `ListAgentProfiles` | Lists optimization profiles in your account. | [operations-2.md](operations-2.md#listagentprofiles) |
+| `ListAgentRecommendationGenerations` | Lists recommendation generation processes for a specified profile. | [operations-2.md](operations-2.md#listagentrecommendationgenerations) |
+| `ListAgentRecommendationItems` | Lists recommendation items for a specific recommendation. | [operations-2.md](operations-2.md#listagentrecommendationitems) |
+| `ListAgentRecommendations` | Lists active optimization recommendations for a specified profile with optional filtering by state. | [operations-2.md](operations-2.md#listagentrecommendations) |
+| `ListAnswers` | List of answers for a particular workload and lens. | [operations-2.md](operations-2.md#listanswers) |
+| `ListCheckDetails` | List of Trusted Advisor check details by account related to the workload. | [operations-2.md](operations-2.md#listcheckdetails) |
+| `ListCheckSummaries` | List of Trusted Advisor checks summarized for all accounts related to the workload. | [operations-2.md](operations-2.md#listchecksummaries) |
+| `ListLensReviewImprovements` | List the improvements of a particular lens review. | [operations-2.md](operations-2.md#listlensreviewimprovements) |
+| `ListLensReviews` | List lens reviews for a particular workload. | [operations-2.md](operations-2.md#listlensreviews) |
+| `ListLensShares` | List the lens shares associated with the lens. | [operations-2.md](operations-2.md#listlensshares) |
+| `ListLenses` | List the available lenses. | [operations-2.md](operations-2.md#listlenses) |
+| `ListMilestones` | List all milestones for an existing workload. | [operations-2.md](operations-2.md#listmilestones) |
+| `ListNotifications` | List lens notifications. | [operations-2.md](operations-2.md#listnotifications) |
+| `ListProfileNotifications` | List profile notifications. | [operations-2.md](operations-2.md#listprofilenotifications) |
+| `ListProfileShares` | List profile shares. | [operations-2.md](operations-2.md#listprofileshares) |
+| `ListProfiles` | List profiles. | [operations-2.md](operations-2.md#listprofiles) |
+| `ListReviewTemplateAnswers` | List the answers of a review template. | [operations-2.md](operations-2.md#listreviewtemplateanswers) |
+| `ListReviewTemplates` | List review templates. | [operations-2.md](operations-2.md#listreviewtemplates) |
+| `ListShareInvitations` | List the share invitations. | [operations-2.md](operations-2.md#listshareinvitations) |
+| `ListTagsForResource` | List the tags for a resource. | [operations-2.md](operations-2.md#listtagsforresource) |
+| `ListTemplateShares` | List review template shares. | [operations-2.md](operations-2.md#listtemplateshares) |
+| `ListWorkloadShares` | List the workload shares associated with the workload. | [operations-2.md](operations-2.md#listworkloadshares) |
+| `ListWorkloads` | Paginated list of workloads. | [operations-2.md](operations-2.md#listworkloads) |
+| `PutAgentPreferences` | Creates or replaces the caller's Well-Architected Agent preferences. | [operations-2.md](operations-2.md#putagentpreferences) |
+| `PutAgentProfilePolicy` | Attaches or replaces a resource-based policy on an Agent Profile. | [operations-2.md](operations-2.md#putagentprofilepolicy) |
+| `PutAgentRecommendationFeedback` | Submits user feedback on a recommendation to help improve future optimization suggestions and track implementation ... | [operations-2.md](operations-2.md#putagentrecommendationfeedback) |
+| `PutAgentRecommendationPolicy` | Attaches or replaces a resource-based policy on an individual Agent Recommendation. | [operations-2.md](operations-2.md#putagentrecommendationpolicy) |
+| `SendAgentOrganizationalReportDataToS3` | Writes the data artifact for a completed Organizational Report directly into a caller-owned S3 bucket. | [operations-2.md](operations-2.md#sendagentorganizationalreportdatatos3) |
+| `StartAgentRecommendationGeneration` | Starts a recommendation generation process for the specified agent profile. | [operations-2.md](operations-2.md#startagentrecommendationgeneration) |
+| `TagResource` | Adds one or more tags to the specified resource. | [operations-2.md](operations-2.md#tagresource) |
+| `UntagResource` | Deletes specified tags from a resource. | [operations-2.md](operations-2.md#untagresource) |
+| `UpdateAgentContext` | Updates an existing context associated with a profile. | [operations-2.md](operations-2.md#updateagentcontext) |
+| `UpdateAgentGoal` | Updates the pillars and title of an existing goal associated with a profile. | [operations-2.md](operations-2.md#updateagentgoal) |
+| `UpdateAgentOrganizationalProfile` | Updates an Organizational Profile. | [operations-2.md](operations-2.md#updateagentorganizationalprofile) |
+| `UpdateAgentProfile` | Updates an existing optimization profile's configuration, including its pillars, execution role, and aggregation ... | [operations-2.md](operations-2.md#updateagentprofile) |
+| `UpdateAgentRecommendationStatus` | Updates the status of a recommendation to track its progress through the implementation lifecycle. | [operations-2.md](operations-2.md#updateagentrecommendationstatus) |
+| `UpdateAnswer` | Update the answer to a specific question in a workload review. | [operations-2.md](operations-2.md#updateanswer) |
+| `UpdateGlobalSettings` | Update whether the Amazon Web Services account is opted into organization sharing and discovery integration features. | [operations-2.md](operations-2.md#updateglobalsettings) |
+| `UpdateIntegration` | Update integration features. | [operations-2.md](operations-2.md#updateintegration) |
+| `UpdateLensReview` | Update lens review for a particular workload. | [operations-2.md](operations-2.md#updatelensreview) |
+| `UpdateProfile` | Update a profile. | [operations-2.md](operations-2.md#updateprofile) |
+| `UpdateReviewTemplate` | Update a review template. | [operations-2.md](operations-2.md#updatereviewtemplate) |
+| `UpdateReviewTemplateAnswer` | Update a review template answer. | [operations-2.md](operations-2.md#updatereviewtemplateanswer) |
+| `UpdateReviewTemplateLensReview` | Update a lens review associated with a review template. | [operations-2.md](operations-2.md#updatereviewtemplatelensreview) |
+| `UpdateShareInvitation` | Update a workload or custom lens share invitation. | [operations-2.md](operations-2.md#updateshareinvitation) |
+| `UpdateWorkload` | Update an existing workload. | [operations-2.md](operations-2.md#updateworkload) |
+| `UpdateWorkloadShare` | Update a workload share. | [operations-2.md](operations-2.md#updateworkloadshare) |
+| `UpgradeLensReview` | Upgrade lens review for a particular workload. | [operations-3.md](operations-3.md#upgradelensreview) |
+| `UpgradeProfileVersion` | Upgrade a profile. | [operations-3.md](operations-3.md#upgradeprofileversion) |
+| `UpgradeReviewTemplateLensReview` | Upgrade the lens review of a review template. | [operations-3.md](operations-3.md#upgradereviewtemplatelensreview) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `wellarchitected`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `wellarchitected`. | [shapes-2.md](shapes-2.md) |
