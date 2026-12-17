@@ -731,7 +731,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- End of support: every operation of this model is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.", since "2025-09-08"). The Amazon Connect Administrator Guide (https://docs.aws.amazon.com/connect/latest/adminguide/amazon-lex.html, retrieved 2026-12-17) states "On September 15, 2025, AWS will discontinue support for Amazon Lex V1. After September 15, 2025, you will no longer be able to access the Amazon Lex V1 console or Amazon Lex V1 resources." Amazon Lex V2 is the separate models `lex-models-v2` (Amazon Lex Model Building V2) and `lex-runtime-v2` (Amazon Lex Runtime V2).
+- End of support: every operation of this model is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.", since "2025-09-08"). The Amazon Connect Customer Administrator Guide page "Add an Amazon Lex bot to Connect Customer" (https://docs.aws.amazon.com/connect/latest/adminguide/amazon-lex.html, retrieved 2026-12-17) states "On September 15, 2025, AWS will discontinue support for Amazon Lex V1. After September 15, 2025, you will no longer be able to access the Amazon Lex V1 console or Amazon Lex V1 resources." Amazon Lex V2 is the separate models `lex-models-v2` (Amazon Lex Model Building V2) and `lex-runtime-v2` (Amazon Lex Runtime V2).
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lex-model-building-service/service/2017-04-19/lex-model-building-service-2017-04-19.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
 
 ## Related
