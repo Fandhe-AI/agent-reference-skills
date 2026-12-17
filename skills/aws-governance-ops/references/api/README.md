@@ -5,3 +5,6 @@
 | AWS Abuse Signal API (`abuse-signal`) | Amazon Web Services Abuse Signal API provides programmatic means to report suspected abuse of Amazon Web Services ... | [abuse-signal/README.md](abuse-signal/README.md) |
 | AWS Account (`account`) | Operations for Amazon Web Services Account Management | [account/README.md](account/README.md) |
 | Amazon AppConfig (`appconfig`) | AppConfig helps you safely change application behavior in production without redeploying code. | [appconfig/README.md](appconfig/README.md) |
+| AWS AppConfig Data (`appconfigdata`) | AppConfig Data provides the data plane APIs your application uses to retrieve configuration data. | [appconfigdata/README.md](appconfigdata/README.md) |
+| AWS Artifact (`artifact`) | This reference provides descriptions of the low-level AWS Artifact Service API. | [artifact/README.md](artifact/README.md) |
+| AWS Audit Manager (`auditmanager`) | Welcome to the Audit Manager API reference. | [auditmanager/README.md](auditmanager/README.md) |

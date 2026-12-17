@@ -1,7 +1,7 @@
 ---
 name: aws-governance-ops
 description: >
-  AWS (Amazon Web Services) の ガバナンス・運用系 API の operation・データ型。abuse-signal / account / appconfig。CreateAbuseReport・PutAlternateContact・EnableRegion・CreateApplication・CreateConfigurationProfile・CreateDeploymentStrategy。IAM actions 行、boto3 名、CLI 名つき。部分収録（appconfig は operation part 1/2）。
+  AWS (Amazon Web Services) の ガバナンス・運用系 API の operation・データ型。abuse-signal / account / appconfig / appconfigdata / artifact / auditmanager。CreateAbuseReport・PutAlternateContact・EnableRegion・CreateApplication・CreateConfigurationProfile・CreateDeploymentStrategy・StartDeployment・GetLatestConfiguration・StartConfigurationSession・GetReport。IAM actions 行、boto3 名、CLI 名つき。部分収録（auditmanager はデータ型のみ）。
 user-invocable: false
 ---
 
@@ -11,9 +11,12 @@ AWS (Amazon Web Services) のガバナンス・運用系スキル。API モデ�
 
 - 収録済み: `abuse-signal`（AWS Abuse Signal API）の全 operation とデータ型・エラー型（`operations-1.md`・`shapes-1.md`）
 - 収録済み: `account`（AWS Account）の全 operation とデータ型・エラー型（`operations-1.md`・`shapes-1.md`）
-- 収録済み（一部）: `appconfig`（Amazon AppConfig）。operation は `operations-1.md`（`CreateApplication` 〜 `ListDeployments`、part 1/2）のみ、データ型・エラー型は `shapes-1.md`
-- 未収録: `appconfig` の残りの operation（part 2）
-- 未収録: ほかのモデル（`appconfigdata` 〜 `uxc`）
+- 収録済み: `appconfig`（Amazon AppConfig）の全 operation とデータ型・エラー型（`operations-1.md`・`operations-2.md`・`shapes-1.md`）
+- 収録済み: `appconfigdata`（AWS AppConfig Data）の全 operation とデータ型・エラー型（`operations-1.md`・`shapes-1.md`）
+- 収録済み: `artifact`（AWS Artifact）の全 operation とデータ型・エラー型（`operations-1.md`・`shapes-1.md`）
+- 収録済み（一部）: `auditmanager`（AWS Audit Manager）はデータ型のみ（`shapes-1.md`）。operation は未収録
+- 未収録: `auditmanager` の operation
+- 未収録: ほかのモデル（`chatbot` 〜 `uxc`）
 - 未収録: IAM アクションのページ（`references/iam-actions/`）
 - 未収録: 手書きガイド
 
@@ -39,6 +42,18 @@ skills/aws-governance-ops/
       appconfig/
         README.md
         operations-1.md
+        operations-2.md
+        shapes-1.md
+      appconfigdata/
+        README.md
+        operations-1.md
+        shapes-1.md
+      artifact/
+        README.md
+        operations-1.md
+        shapes-1.md
+      auditmanager/
+        README.md
         shapes-1.md
 ```
 
@@ -53,8 +68,8 @@ skills/aws-governance-ops/
 補足:
 - operation は `### <Operation>` 見出しで引ける（例: `CreateAbuseReport`）
 - `IAM actions` 行は Service Authorization Reference 由来
-- `appconfig` の part 2 は未収録。範囲外の operation とモデルは引けない
-- `Generated example (not in the official docs)` の要求行はモデル由来（`account` に 1 件）
+- `auditmanager` はデータ型のみで、operation は引けない。範囲外の operation とモデルも引けない
+- `Generated example (not in the official docs)` の要求行はモデル由来（`account`・`appconfigdata` に各 1 件）
 
 ## タスク → カテゴリ マッピング
 
@@ -63,13 +78,17 @@ skills/aws-governance-ops/
 | API 索引、収録モデルの一覧 | api | `references/api/README.md` |
 | 濫用報告の提出・状況確認（`CreateAbuseReport`・`GetAbuseReportStatus`・`ListAbuseReportStatuses`） | abuse-signal | `references/api/abuse-signal/README.md` |
 | 代替連絡先・主連絡先・主メールアドレス・Region の opt-in・アカウント名（`PutAlternateContact`・`EnableRegion`・`PutAccountName`） | account | `references/api/account/README.md` |
-| アプリケーション・環境・構成プロファイル・デプロイ戦略・extension・experiment（part 1 の範囲。`CreateApplication`・`CreateConfigurationProfile`・`CreateDeploymentStrategy`） | appconfig | `references/api/appconfig/README.md` |
+| アプリケーション・環境・構成プロファイル・デプロイ戦略・extension・experiment（`CreateApplication`・`CreateConfigurationProfile`・`CreateDeploymentStrategy`・`StartDeployment`・`ValidateConfiguration`） | appconfig | `references/api/appconfig/README.md` |
+| 構成データの取得（セッション開始と最新構成の取得。`StartConfigurationSession`・`GetLatestConfiguration`） | appconfigdata | `references/api/appconfigdata/README.md` |
+| コンプライアンスレポート・契約・compliance inquiry（`GetReport`・`ListReports`・`CreateComplianceInquiry`） | artifact | `references/api/artifact/README.md` |
+| Audit Manager のデータ型（operation は未収録） | auditmanager | `references/api/auditmanager/README.md` |
 
 ## 他スキルとの使い分け
 
 - IAM / IAM Identity Center / STS → `aws-iam`
 - セキュリティサービス → `aws-security`
 - CloudWatch / CloudTrail → `aws-observability`
+- コスト管理・請求 → `aws-cost-billing`
 - テンプレートによるプロビジョニング → `aws-cloudformation`
 - サービス名から担当スキルを逆引き → `aws-services-index`
 - Google Cloud の組織・アカウント基盤 → `gcp-foundation`、コンプライアンス → `gcp-security-compliance`
@@ -78,14 +97,15 @@ skills/aws-governance-ops/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`abuse-signal` 2026-01-12・`account` 2021-02-01・`appconfig` 2019-10-09）
-- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_abuse-signal.html`・`list_account.html`・`list_appconfig.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`abuse-signal` 2026-01-12・`account` 2021-02-01・`appconfig` 2019-10-09・`appconfigdata` 2021-11-11・`artifact` 2018-05-10・`auditmanager` 2017-07-25）
+- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_abuse-signal.html`・`list_account.html`・`list_appconfig.html`・`list_artifact.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<model>/<version>/service-2.json`（版は上記と同じ）から `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `abuse-signal` / `account` / `appconfig` ページに載るコマンドのみ
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `abuse-signal` / `account` / `appconfig` / `appconfigdata` / `artifact` ページに載るコマンドのみ
+- 訂正（`Corrected from the official docs`）の根拠: AWS AppConfig API Reference（`https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/`、取得 2026-12-17、CC BY-SA 4.0）
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
-- AWS ドキュメントの本文由来の内容（`references/api/` ページの「IAM actions」行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
+- AWS ドキュメントの本文由来の内容（`references/api/` ページの「IAM actions」行と、operation・データ型ページの `## Notes` の引用）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
 - AWS ドキュメントのコード（docs.aws.amazon.com のポリシー例・コード例）は MIT-0。現在のページには含まれない
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない

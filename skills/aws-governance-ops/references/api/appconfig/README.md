@@ -34,4 +34,28 @@
 | `ListConfigurationProfiles` | Lists the configuration profiles for an application. | [operations-1.md](operations-1.md#listconfigurationprofiles) |
 | `ListDeploymentStrategies` | Lists deployment strategies. | [operations-1.md](operations-1.md#listdeploymentstrategies) |
 | `ListDeployments` | Lists the deployments for an environment in descending deployment number order. | [operations-1.md](operations-1.md#listdeployments) |
+| `ListEnvironments` | Lists the environments for an application. | [operations-2.md](operations-2.md#listenvironments) |
+| `ListExperimentDefinitions` | Lists the experiment definitions for an account. | [operations-2.md](operations-2.md#listexperimentdefinitions) |
+| `ListExperimentRunEvents` | Lists the events for a specified experiment run. | [operations-2.md](operations-2.md#listexperimentrunevents) |
+| `ListExperimentRuns` | Lists the experiment runs for a specified experiment definition. | [operations-2.md](operations-2.md#listexperimentruns) |
+| `ListExtensionAssociations` | Lists all AppConfig extension associations in the account. | [operations-2.md](operations-2.md#listextensionassociations) |
+| `ListExtensions` | Lists all custom and Amazon Web Services authored AppConfig extensions in the account. | [operations-2.md](operations-2.md#listextensions) |
+| `ListHostedConfigurationVersions` | Lists configurations stored in the AppConfig hosted configuration store by version. | [operations-2.md](operations-2.md#listhostedconfigurationversions) |
+| `ListTagsForResource` | Retrieves the list of key-value tags assigned to the resource. | [operations-2.md](operations-2.md#listtagsforresource) |
+| `StartDeployment` | Starts a deployment. | [operations-2.md](operations-2.md#startdeployment) |
+| `StartExperimentRun` | Starts an experiment run for the specified experiment definition. | [operations-2.md](operations-2.md#startexperimentrun) |
+| `StopDeployment` | Stops a deployment. | [operations-2.md](operations-2.md#stopdeployment) |
+| `StopExperimentRun` | Stops a running experiment. | [operations-2.md](operations-2.md#stopexperimentrun) |
+| `TagResource` | Assigns metadata to an AppConfig resource. | [operations-2.md](operations-2.md#tagresource) |
+| `UntagResource` | Deletes a tag key and value from an AppConfig resource. | [operations-2.md](operations-2.md#untagresource) |
+| `UpdateAccountSettings` | Updates the value of the `DeletionProtection` parameter. | [operations-2.md](operations-2.md#updateaccountsettings) |
+| `UpdateApplication` | Updates an application. | [operations-2.md](operations-2.md#updateapplication) |
+| `UpdateConfigurationProfile` | Updates a configuration profile. | [operations-2.md](operations-2.md#updateconfigurationprofile) |
+| `UpdateDeploymentStrategy` | Updates a deployment strategy. | [operations-2.md](operations-2.md#updatedeploymentstrategy) |
+| `UpdateEnvironment` | Updates an environment. | [operations-2.md](operations-2.md#updateenvironment) |
+| `UpdateExperimentDefinition` | Updates an experiment definition. | [operations-2.md](operations-2.md#updateexperimentdefinition) |
+| `UpdateExperimentRun` | Updates a running experiment. | [operations-2.md](operations-2.md#updateexperimentrun) |
+| `UpdateExtension` | Updates an AppConfig extension. | [operations-2.md](operations-2.md#updateextension) |
+| `UpdateExtensionAssociation` | Updates an association. | [operations-2.md](operations-2.md#updateextensionassociation) |
+| `ValidateConfiguration` | Uses the validators in a configuration profile to validate a configuration. | [operations-2.md](operations-2.md#validateconfiguration) |
 | Data types | Structures, unions, enums and errors referenced by the operations of `appconfig`. | [shapes-1.md](shapes-1.md) |
