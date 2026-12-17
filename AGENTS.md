@@ -135,7 +135,7 @@ Fandhe-AI/actions の reusable workflow を `@latest` で呼び出す wrapper）
   最新ドキュメントとの差分更新が機械的に行える状態を保つ。バージョン固有情報
   （deprecated・改名・廃止予定）は `## Notes` に明記し、古い情報を無言で残さない
 - **索引の同期（P2）**: ページ追加・削除時はカテゴリ README の索引表・SKILL.md（補助ファイルに分けた
-  スキルは `layout.md` / `task-map.md`）のツリー / マッピング表・`CLAUDE.md` の Current Skills 一覧を同時に更新する
+  スキルは `layout.md` / `task-map.md`）のツリー / マッピング表・`CLAUDE.md` の Current Skills 件数と `docs/skills-list.md` の一覧を同時に更新する
 - **skills-lock 互換（P2）**: 導入先の `skills-lock.json`（sync-skills-lock）に影響する
   変更（スキルの改名・削除）は破壊的変更として PR に明記する
 
