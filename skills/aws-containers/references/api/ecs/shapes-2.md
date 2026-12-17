@@ -146,21 +146,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `logGroups` | list<[ManagedLogGroup](shapes-2.md#managedloggroup)> | no |  | The log groups managed by the Express service. |
 | `gatewayConnections` | list<[GatewayConnection](shapes-2.md#gatewayconnection)> | no | length ..5 | The gateway-managed connections for the service revision, including the gateway routes and infrastructure that a gateway created for the service's connector. |
 
-### ExpressGatewayContainer
-
-- Kind: structure
-- Defines the configuration for the primary container in an Express service. This container receives traffic from the Application Load Balancer and runs your application code.<br>The container configuration includes the container image, port mapping, logging settings, environment variables, and secrets. The container image is the only required parameter, with sensible defaults provided for other settings.
-
-| Name | Type | Required | Constraints | Description |
-|---|---|---|---|---|
-| `image` | string | yes |  | The image used to start a container. This string is passed directly to the Docker daemon. Images in the Docker Hub registry are available by default. Other repositories are specified with either `repository-url/image:tag` or `repository-url/image@digest`.<br>For Express services, the image typically contains a web application that listens on the specified container port. The image can be stored in Amazon ECR, Docker Hub, or any other container registry accessible to your execution role. |
-| `containerPort` | integer | no |  | The port number on the container that receives traffic from the load balancer. Default is 80. |
-| `awsLogsConfiguration` | [ExpressGatewayServiceAwsLogsConfiguration](shapes-1.md#expressgatewayserviceawslogsconfiguration) | no |  | The log configuration for the container. |
-| `repositoryCredentials` | [ExpressGatewayRepositoryCredentials](shapes-1.md#expressgatewayrepositorycredentials) | no |  | The configuration for repository credentials for private registry authentication. |
-| `command` | list<string> | no |  | The command that is passed to the container. |
-| `environment` | list<[KeyValuePair](shapes-2.md#keyvaluepair)> | no | sensitive | The environment variables to pass to the container. |
-| `secrets` | list<[Secret](shapes-2.md#secret)> | no |  | The secrets to pass to the container. |
-
 ### GatewayAlbTestTrafficRules
 
 - Kind: structure
@@ -513,6 +498,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### InferenceAccelerator
 
 - Kind: structure
+- Deprecated: This feature is no longer available.
 - Details on an Elastic Inference accelerator. For more information, see [Working with Amazon Elastic Inference on Amazon ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-inference.html) in the Amazon Elastic Container Service Developer Guide.
 
 | Name | Type | Required | Constraints | Description |
@@ -523,6 +509,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### InferenceAcceleratorOverride
 
 - Kind: structure
+- Deprecated: This feature is no longer available.
 - Details on an Elastic Inference accelerator task override. This parameter is used to override the Elastic Inference accelerator specified in the task definition. For more information, see [Working with Amazon Elastic Inference on Amazon ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-inference.html) in the Amazon Elastic Container Service Developer Guide.
 
 | Name | Type | Required | Constraints | Description |
@@ -1469,6 +1456,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ecs/service/2014-11-13/ecs-2014-11-13.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Deprecated: the data type `InferenceAccelerator` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This feature is no longer available.", since "2023-04-15").
+- Deprecated: the data type `InferenceAcceleratorOverride` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This feature is no longer available.", since "2023-04-15").
 - Corrected from the official docs: the model documentation of `DockerVolumeConfiguration.driver` says "... the `xxdriver` option to docker volume create."; `docker volume create` has no option `xxdriver`; the option is `--driver`; the Amazon ECS API Reference page of `DockerVolumeConfiguration` (https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_DockerVolumeConfiguration.html, retrieved 2026-12-14) repeats the model text. The Docker documentation (docker volume create, Options) (https://docs.docker.com/reference/cli/docker/volume/create/, retrieved 2026-12-14) states "| `-d`, `--driver` | `local` |  Specify volume driver name |". The table shows the corrected text "The Docker volume driver to use. The driver value must match the driver name provided by Docker because it is used for task placement. If the driver was installed using the Docker plugin CLI, use `docker plugin ls` to retrieve the driver name from your container instance. If the driver was installed using another method, use Docker plugin discovery to retrieve the driver name. This parameter maps to `Driver` in the docker container create command and the `--driver` option to docker volume create." instead of the model text.
 - Corrected from the official docs: the model documentation of `DockerVolumeConfiguration.driverOpts` says "... the `xxopt` option to docker volume create."; `docker volume create` has no option `xxopt`; the option is `--opt`; the Amazon ECS API Reference page of `DockerVolumeConfiguration` (https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_DockerVolumeConfiguration.html, retrieved 2026-12-14) repeats the model text. The Docker documentation (docker volume create, Options) (https://docs.docker.com/reference/cli/docker/volume/create/, retrieved 2026-12-14) states "| `-o`, `--opt` |  |  Set driver specific options |". The table shows the corrected text "A map of Docker driver-specific options passed through. This parameter maps to `DriverOpts` in the docker create-volume command and the `--opt` option to docker volume create." instead of the model text.
 - Corrected from the official docs: the model documentation of `DockerVolumeConfiguration.labels` says "... the `xxlabel` option to docker volume create."; `docker volume create` has no option `xxlabel`; the option is `--label`; the Amazon ECS API Reference page of `DockerVolumeConfiguration` (https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_DockerVolumeConfiguration.html, retrieved 2026-12-14) repeats the model text. The Docker documentation (docker volume create, Options) (https://docs.docker.com/reference/cli/docker/volume/create/, retrieved 2026-12-14) states "| `--label` |  |  Set metadata for a volume |". The table shows the corrected text "Custom metadata to add to your Docker volume. This parameter maps to `Labels` in the docker container create command and the `--label` option to docker volume create." instead of the model text.

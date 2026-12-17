@@ -26,7 +26,7 @@ Request (`PauseDurableExecutionRequest`):
 | `DurableExecutionArn` | string | uri | yes | length 1..1024; pattern `^arn:([a-zA-Z0-9-]+):lambda:([a-zA-Z0-9-]+):(\d{12}):function:([a-zA-Z0-9_-]+):(\$LATEST(?:\.PUBLISHED)?\|[0-9]+)/durable-execution/([a-zA-Z0-9_-]+)/([a-zA-Z0-9_-]+)$` | The Amazon Resource Name (ARN) of the durable execution. |
 | `ClientToken` | string | body | no | length 1..64; pattern `^[\x21-\x7E]+$` | A unique, case-sensitive identifier that you provide so that the request completes no more than one time. If you repeat a request with the same client token and parameters within 15 minutes, Lambda doesn't pause the execution again and returns a successful response instead of an error. |
 | `Reason` | string | body | no | length 0..1024; sensitive | A description of why you're pausing the execution. Lambda records the reason in the execution history. |
-| `ExecutionTimeoutPaused` | boolean | body | no | default `true` | Specifies whether to pause the execution timeout while the execution is paused. If `true`, Lambda extends the execution timeout by the time the execution spends paused. An execution with a paused timeout still times out 366 days after it started. The default value is `true`. |
+| `ExecutionTimeoutPaused` | boolean | body | no | model default `true` | Specifies whether to pause the execution timeout while the execution is paused. If `true`, Lambda extends the execution timeout by the time the execution spends paused. An execution with a paused timeout still times out 366 days after it started. The default value is `true`. |
 
 Response (`PauseDurableExecutionResponse`):
 
@@ -62,7 +62,7 @@ Response (`PublishLayerVersionResponse`):
 | `LayerVersionArn` | string | body | length 1..2048; pattern `^((arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:layer:[a-zA-Z0-9-_]+:[0-9]+)\|(arn:[a-zA-Z0-9-]+:lambda:::awslayer:[a-zA-Z0-9-_]+))$` | The ARN of the layer version. |
 | `Description` | string | body | length 0..256 | The description of the version. |
 | `CreatedDate` | string | body | length 0..100; pattern `^.*$` | The date that the layer version was created, in [ISO-8601 format](https://www.w3.org/TR/NOTE-datetime) (YYYY-MM-DDThh:mm:ss.sTZD). |
-| `Version` | long | body | default `0` | The version number. |
+| `Version` | long | body | model default `0` | The version number. |
 | `CompatibleArchitectures` | list<[Architecture](shapes-1.md#architecture)> | body | length 0..2 | A list of compatible [instruction set architectures](https://docs.aws.amazon.com/lambda/latest/dg/foundation-arch.html). |
 | `CompatibleRuntimes` | list<[Runtime](shapes-2.md#runtime)> | body | length 0..15 | The layer's compatible runtimes.<br>The following list includes deprecated runtimes. For more information, see [Runtime use after deprecation](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtime-deprecation-levels).<br>For a list of all currently supported runtimes, see [Supported runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtimes-supported). |
 | `LicenseInfo` | string | body | length 0..512; pattern `^.*$` | The layer's software license. |
@@ -135,7 +135,7 @@ Response (`FunctionConfiguration`):
 | `Runtime` | [Runtime](shapes-2.md#runtime) | body |  | The identifier of the function's [runtime](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html). Runtime is required if the deployment package is a .zip file archive. Specifying a runtime results in an error if you're deploying a function using a container image.<br>The following list includes deprecated runtimes. Lambda blocks creating new functions and updating existing functions shortly after each runtime is deprecated. For more information, see [Runtime use after deprecation](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtime-deprecation-levels).<br>For a list of all currently supported runtimes, see [Supported runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtimes-supported). |
 | `Role` | string | body | length 0..10000; pattern `^arn:(aws[a-zA-Z-]*)?:iam::\d{12}:role/?[a-zA-Z_0-9+=,.@\-_/]+$` | The function's execution role. |
 | `Handler` | string | body | length 0..128; pattern `^[^\s]+$` | The function that Lambda calls to begin running your function. |
-| `CodeSize` | long | body | default `0` | The size of the function's deployment package, in bytes. |
+| `CodeSize` | long | body | model default `0` | The size of the function's deployment package, in bytes. |
 | `Description` | string | body | length 0..256 | The function's description. |
 | `Timeout` | integer | body | range 1..5400 | The amount of time in seconds that Lambda allows a function to run before stopping it. |
 | `MemorySize` | integer | body | range 128..32768 | The amount of memory available to the function at runtime. |
@@ -962,9 +962,9 @@ Request (`UpdateFunctionCodeRequest`):
 | `S3ObjectStorageMode` | [S3ObjectStorageMode](shapes-2.md#s3objectstoragemode) | body | no |  | Specifies how the deployment package is stored. Valid values:<br>- `COPY` (default) – Uploads a copy of your deployment package to Lambda.<br>- `REFERENCE` – Lambda references the deployment package from the specified Amazon S3 bucket. |
 | `ImageUri` | string | body | no |  | URI of a container image in the Amazon ECR registry. Do not use for a function defined with a .zip file archive. |
 | `Architectures` | list<[Architecture](shapes-1.md#architecture)> | body | no | length 1..1 | The instruction set architecture that the function supports. Enter a string array with one of the valid values (arm64 or x86_64). The default value is `x86_64`. |
-| `Publish` | boolean | body | no | default `false` | Set to true to publish a new version of the function after updating the code. This has the same effect as calling PublishVersion separately. |
+| `Publish` | boolean | body | no | model default `false` | Set to true to publish a new version of the function after updating the code. This has the same effect as calling PublishVersion separately. |
 | `PublishTo` | [FunctionVersionLatestPublished](shapes-1.md#functionversionlatestpublished) | body | no |  | Specifies where to publish the function version or configuration. |
-| `DryRun` | boolean | body | no | default `false` | Set to true to validate the request parameters and access permissions without modifying the function code. |
+| `DryRun` | boolean | body | no | model default `false` | Set to true to validate the request parameters and access permissions without modifying the function code. |
 | `RevisionId` | string | body | no |  | Update the function only if the revision ID matches the ID that's specified. Use this option to avoid modifying a function that has changed since you last read it. |
 | `SourceKMSKeyArn` | string | body | no | length 0..10000; pattern `^(arn:(aws[a-zA-Z-]*)?:[a-z0-9-.]+:.*)\|()$` | The ARN of the Key Management Service (KMS) customer managed key that's used to encrypt your function's .zip deployment package. If you don't provide a customer managed key, Lambda uses an Amazon Web Services managed key. |
 
@@ -977,7 +977,7 @@ Response (`FunctionConfiguration`):
 | `Runtime` | [Runtime](shapes-2.md#runtime) | body |  | The identifier of the function's [runtime](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html). Runtime is required if the deployment package is a .zip file archive. Specifying a runtime results in an error if you're deploying a function using a container image.<br>The following list includes deprecated runtimes. Lambda blocks creating new functions and updating existing functions shortly after each runtime is deprecated. For more information, see [Runtime use after deprecation](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtime-deprecation-levels).<br>For a list of all currently supported runtimes, see [Supported runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtimes-supported). |
 | `Role` | string | body | length 0..10000; pattern `^arn:(aws[a-zA-Z-]*)?:iam::\d{12}:role/?[a-zA-Z_0-9+=,.@\-_/]+$` | The function's execution role. |
 | `Handler` | string | body | length 0..128; pattern `^[^\s]+$` | The function that Lambda calls to begin running your function. |
-| `CodeSize` | long | body | default `0` | The size of the function's deployment package, in bytes. |
+| `CodeSize` | long | body | model default `0` | The size of the function's deployment package, in bytes. |
 | `Description` | string | body | length 0..256 | The function's description. |
 | `Timeout` | integer | body | range 1..5400 | The amount of time in seconds that Lambda allows a function to run before stopping it. |
 | `MemorySize` | integer | body | range 128..32768 | The amount of memory available to the function at runtime. |
@@ -1094,7 +1094,7 @@ Response (`FunctionConfiguration`):
 | `Runtime` | [Runtime](shapes-2.md#runtime) | body |  | The identifier of the function's [runtime](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html). Runtime is required if the deployment package is a .zip file archive. Specifying a runtime results in an error if you're deploying a function using a container image.<br>The following list includes deprecated runtimes. Lambda blocks creating new functions and updating existing functions shortly after each runtime is deprecated. For more information, see [Runtime use after deprecation](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtime-deprecation-levels).<br>For a list of all currently supported runtimes, see [Supported runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtimes-supported). |
 | `Role` | string | body | length 0..10000; pattern `^arn:(aws[a-zA-Z-]*)?:iam::\d{12}:role/?[a-zA-Z_0-9+=,.@\-_/]+$` | The function's execution role. |
 | `Handler` | string | body | length 0..128; pattern `^[^\s]+$` | The function that Lambda calls to begin running your function. |
-| `CodeSize` | long | body | default `0` | The size of the function's deployment package, in bytes. |
+| `CodeSize` | long | body | model default `0` | The size of the function's deployment package, in bytes. |
 | `Description` | string | body | length 0..256 | The function's description. |
 | `Timeout` | integer | body | range 1..5400 | The amount of time in seconds that Lambda allows a function to run before stopping it. |
 | `MemorySize` | integer | body | range 128..32768 | The amount of memory available to the function at runtime. |

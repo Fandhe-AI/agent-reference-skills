@@ -32,6 +32,24 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Options / Props
 
+### CapacityProvider
+
+- Kind: structure
+- The details for a capacity provider.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `capacityProviderArn` | string | no |  | The Amazon Resource Name (ARN) that identifies the capacity provider. |
+| `name` | string | no |  | The name of the capacity provider. |
+| `cluster` | string | no |  | The cluster that this capacity provider is associated with. Managed instances capacity providers are cluster-scoped, meaning they can only be used within their associated cluster.<br>This is required for Managed instances. |
+| `status` | [CapacityProviderStatus](shapes-1.md#capacityproviderstatus) | no |  | The current status of the capacity provider. Only capacity providers in an `ACTIVE` state can be used in a cluster. When a capacity provider is successfully deleted, it has an `INACTIVE` status. |
+| `autoScalingGroupProvider` | [AutoScalingGroupProvider](shapes-2.md#autoscalinggroupprovider) | no |  | The Auto Scaling group settings for the capacity provider. |
+| `managedInstancesProvider` | [ManagedInstancesProvider](shapes-3.md#managedinstancesprovider) | no |  | The configuration for the Amazon ECS Managed Instances provider. This includes the infrastructure role, the launch template configuration, and tag propagation settings. |
+| `updateStatus` | [CapacityProviderUpdateStatus](shapes-1.md#capacityproviderupdatestatus) | no |  | The update status of the capacity provider. The following are the possible states that is returned.<br>DELETE_IN_PROGRESS<br>The capacity provider is in the process of being deleted.<br>DELETE_COMPLETE<br>The capacity provider was successfully deleted and has an `INACTIVE` status.<br>DELETE_FAILED<br>The capacity provider can't be deleted. The update status reason provides further details about why the delete failed. |
+| `updateStatusReason` | string | no |  | The update status reason. This provides further details about the update status for the capacity provider. |
+| `tags` | list<[Tag](shapes-3.md#tag)> | no | length 0..50 | The metadata that you apply to the capacity provider to help you categorize and organize it. Each tag consists of a key and an optional value. You define both.<br>The following basic restrictions apply to tags:<br>- Maximum number of tags per resource - 50<br>- For each resource, each tag key must be unique, and each tag key can have only one value.<br>- Maximum key length - 128 Unicode characters in UTF-8<br>- Maximum value length - 256 Unicode characters in UTF-8<br>- If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . \_ : / @.<br>- Tag keys and values are case-sensitive.<br>- Do not use `aws:`, `AWS:`, or any upper or lowercase combination of such as a prefix for either keys or values as it is reserved for Amazon Web Services use. You cannot edit or delete tag keys or values with this prefix. Tags with this prefix do not count against your tags per resource limit. |
+| `type` | [CapacityProviderType](shapes-1.md#capacityprovidertype) | no |  | The type of capacity provider. For Amazon ECS Managed Instances, this value is `MANAGED_INSTANCES`, indicating that Amazon ECS manages the underlying Amazon EC2 instances on your behalf. |
+
 ### ContainerDefinition
 
 - Kind: structure

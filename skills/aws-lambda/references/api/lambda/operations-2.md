@@ -35,7 +35,7 @@ Response (`FunctionConfiguration`):
 | `Runtime` | [Runtime](shapes-2.md#runtime) | body |  | The identifier of the function's [runtime](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html). Runtime is required if the deployment package is a .zip file archive. Specifying a runtime results in an error if you're deploying a function using a container image.<br>The following list includes deprecated runtimes. Lambda blocks creating new functions and updating existing functions shortly after each runtime is deprecated. For more information, see [Runtime use after deprecation](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtime-deprecation-levels).<br>For a list of all currently supported runtimes, see [Supported runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtimes-supported). |
 | `Role` | string | body | length 0..10000; pattern `^arn:(aws[a-zA-Z-]*)?:iam::\d{12}:role/?[a-zA-Z_0-9+=,.@\-_/]+$` | The function's execution role. |
 | `Handler` | string | body | length 0..128; pattern `^[^\s]+$` | The function that Lambda calls to begin running your function. |
-| `CodeSize` | long | body | default `0` | The size of the function's deployment package, in bytes. |
+| `CodeSize` | long | body | model default `0` | The size of the function's deployment package, in bytes. |
 | `Description` | string | body | length 0..256 | The function's description. |
 | `Timeout` | integer | body | range 1..5400 | The amount of time in seconds that Lambda allows a function to run before stopping it. |
 | `MemorySize` | integer | body | range 128..32768 | The amount of memory available to the function at runtime. |
@@ -276,7 +276,7 @@ Response (`GetLayerVersionResponse`):
 | `LayerVersionArn` | string | body | length 1..2048; pattern `^((arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:layer:[a-zA-Z0-9-_]+:[0-9]+)\|(arn:[a-zA-Z0-9-]+:lambda:::awslayer:[a-zA-Z0-9-_]+))$` | The ARN of the layer version. |
 | `Description` | string | body | length 0..256 | The description of the version. |
 | `CreatedDate` | string | body | length 0..100; pattern `^.*$` | The date that the layer version was created, in [ISO-8601 format](https://www.w3.org/TR/NOTE-datetime) (YYYY-MM-DDThh:mm:ss.sTZD). |
-| `Version` | long | body | default `0` | The version number. |
+| `Version` | long | body | model default `0` | The version number. |
 | `CompatibleArchitectures` | list<[Architecture](shapes-1.md#architecture)> | body | length 0..2 | A list of compatible [instruction set architectures](https://docs.aws.amazon.com/lambda/latest/dg/foundation-arch.html). |
 | `CompatibleRuntimes` | list<[Runtime](shapes-2.md#runtime)> | body | length 0..15 | The layer's compatible runtimes.<br>The following list includes deprecated runtimes. For more information, see [Runtime use after deprecation](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtime-deprecation-levels).<br>For a list of all currently supported runtimes, see [Supported runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtimes-supported). |
 | `LicenseInfo` | string | body | length 0..512; pattern `^.*$` | The layer's software license. |
@@ -337,7 +337,7 @@ Response (`GetLayerVersionResponse`):
 | `LayerVersionArn` | string | body | length 1..2048; pattern `^((arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:layer:[a-zA-Z0-9-_]+:[0-9]+)\|(arn:[a-zA-Z0-9-]+:lambda:::awslayer:[a-zA-Z0-9-_]+))$` | The ARN of the layer version. |
 | `Description` | string | body | length 0..256 | The description of the version. |
 | `CreatedDate` | string | body | length 0..100; pattern `^.*$` | The date that the layer version was created, in [ISO-8601 format](https://www.w3.org/TR/NOTE-datetime) (YYYY-MM-DDThh:mm:ss.sTZD). |
-| `Version` | long | body | default `0` | The version number. |
+| `Version` | long | body | model default `0` | The version number. |
 | `CompatibleArchitectures` | list<[Architecture](shapes-1.md#architecture)> | body | length 0..2 | A list of compatible [instruction set architectures](https://docs.aws.amazon.com/lambda/latest/dg/foundation-arch.html). |
 | `CompatibleRuntimes` | list<[Runtime](shapes-2.md#runtime)> | body | length 0..15 | The layer's compatible runtimes.<br>The following list includes deprecated runtimes. For more information, see [Runtime use after deprecation](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtime-deprecation-levels).<br>For a list of all currently supported runtimes, see [Supported runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtimes-supported). |
 | `LicenseInfo` | string | body | length 0..512; pattern `^.*$` | The layer's software license. |
@@ -582,7 +582,7 @@ Response (`InvocationResponse`):
 
 | Name | Type | In | Constraints | Description |
 |---|---|---|---|---|
-| `StatusCode` | integer | status code | default `0` | The HTTP status code is in the 200 range for a successful request. For the `RequestResponse` invocation type, this status code is 200. For the `Event` invocation type, this status code is 202. For the `DryRun` invocation type, the status code is 204. |
+| `StatusCode` | integer | status code | model default `0` | The HTTP status code is in the 200 range for a successful request. For the `RequestResponse` invocation type, this status code is 200. For the `Event` invocation type, this status code is 202. For the `DryRun` invocation type, the status code is 204. |
 | `FunctionError` | string | header `X-Amz-Function-Error` |  | If present, indicates that an error occurred during function execution. Details about the error are included in the response payload. |
 | `LogResult` | string | header `X-Amz-Log-Result` |  | The last 4 KB of the execution log, which is base64-encoded. |
 | `Payload` | blob | payload | sensitive | The response from the function, or an error object. |
@@ -650,7 +650,7 @@ Response (`InvokeAsyncResponse`):
 
 | Name | Type | In | Constraints | Description |
 |---|---|---|---|---|
-| `Status` | integer | status code | default `0` | The status code. |
+| `Status` | integer | status code | model default `0` | The status code. |
 
 Errors: [`EC2AccessDeniedException`](shapes-1.md#ec2accessdeniedexception), [`EC2ThrottledException`](shapes-1.md#ec2throttledexception), [`EC2UnexpectedException`](shapes-1.md#ec2unexpectedexception), [`EFSIOException`](shapes-1.md#efsioexception), [`EFSMountConnectivityException`](shapes-1.md#efsmountconnectivityexception), [`EFSMountFailureException`](shapes-1.md#efsmountfailureexception), [`EFSMountTimeoutException`](shapes-1.md#efsmounttimeoutexception), [`ENILimitReachedException`](shapes-1.md#enilimitreachedexception), [`InvalidRequestContentException`](shapes-1.md#invalidrequestcontentexception), [`InvalidRuntimeException`](shapes-1.md#invalidruntimeexception), [`InvalidSecurityGroupIDException`](shapes-1.md#invalidsecuritygroupidexception), [`InvalidSubnetIDException`](shapes-1.md#invalidsubnetidexception), [`KMSAccessDeniedException`](shapes-2.md#kmsaccessdeniedexception), [`KMSDisabledException`](shapes-2.md#kmsdisabledexception), [`KMSInvalidStateException`](shapes-2.md#kmsinvalidstateexception), [`KMSNotFoundException`](shapes-2.md#kmsnotfoundexception), [`ModeNotSupportedException`](shapes-2.md#modenotsupportedexception), [`ResourceConflictException`](shapes-2.md#resourceconflictexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`S3FilesMountConnectivityException`](shapes-2.md#s3filesmountconnectivityexception), [`S3FilesMountFailureException`](shapes-2.md#s3filesmountfailureexception), [`S3FilesMountTimeoutException`](shapes-2.md#s3filesmounttimeoutexception), [`ServiceException`](shapes-2.md#serviceexception), [`ServiceQuotaExceededException`](shapes-2.md#servicequotaexceededexception), [`SnapStartException`](shapes-2.md#snapstartexception), [`SnapStartNotReadyException`](shapes-2.md#snapstartnotreadyexception), [`SnapStartRegenerationFailureException`](shapes-2.md#snapstartregenerationfailureexception), [`SnapStartTimeoutException`](shapes-2.md#snapstarttimeoutexception), [`SubnetIPAddressLimitReachedException`](shapes-2.md#subnetipaddresslimitreachedexception)
 
@@ -694,7 +694,7 @@ Response (`InvokeWithResponseStreamResponse`):
 
 | Name | Type | In | Constraints | Description |
 |---|---|---|---|---|
-| `StatusCode` | integer | status code | default `0` | For a successful request, the HTTP status code is in the 200 range. For the `RequestResponse` invocation type, this status code is 200. For the `DryRun` invocation type, this status code is 204. |
+| `StatusCode` | integer | status code | model default `0` | For a successful request, the HTTP status code is in the 200 range. For the `RequestResponse` invocation type, this status code is 200. For the `DryRun` invocation type, this status code is 204. |
 | `ExecutedVersion` | string | header `X-Amz-Executed-Version` | length 1..1024; pattern `^(\$LATEST\|[0-9]+)$` | The version of the function that executed. When you invoke a function with an alias, this indicates which version the alias resolved to. |
 | `EventStream` | [InvokeWithResponseStreamResponseEvent](shapes-2.md#invokewithresponsestreamresponseevent) | payload |  | The stream of response payloads. |
 | `ResponseStreamContentType` | string | header `Content-Type` |  | The type of data the stream is returning. |
@@ -839,7 +839,7 @@ Request (`ListDurableExecutionsByFunctionRequest`):
 | `StartedBefore` | timestamp | query `StartedBefore` | no |  | Filter executions that started before this timestamp (ISO 8601 format). |
 | `ReverseOrder` | boolean | query `ReverseOrder` | no |  | Set to true to return results in chronological order (oldest first). Default is false. |
 | `Marker` | string | query `Marker` | no |  | Pagination token from a previous request to continue retrieving results. |
-| `MaxItems` | integer | query `MaxItems` | no | range 0..1000; default `0` | Maximum number of executions to return (1-1000). Default is 100. |
+| `MaxItems` | integer | query `MaxItems` | no | range 0..1000; model default `0` | Maximum number of executions to return (1-1000). Default is 100. |
 
 Response (`ListDurableExecutionsByFunctionResponse`):
 
@@ -1452,6 +1452,7 @@ Example from the model (`smithy.api#examples` of `ListVersionsByFunction`, lines
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lambda/service/2015-03-31/lambda-2015-03-31.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Deprecated: the operation `InvokeAsync` is marked deprecated in the Smithy model (`smithy.api#deprecated`, no message).
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_lambda.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
 - Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/lambda/2015-03-31/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.

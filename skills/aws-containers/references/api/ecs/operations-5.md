@@ -281,7 +281,7 @@ Request (`UpdateExpressGatewayServiceRequest`):
 | `serviceArn` | string | yes |  | The Amazon Resource Name (ARN) of the Express service to update. |
 | `executionRoleArn` | string | no |  | The Amazon Resource Name (ARN) of the task execution role for the Express service. |
 | `healthCheckPath` | string | no |  | The path on the container for Application Load Balancer health checks. |
-| `primaryContainer` | [ExpressGatewayContainer](shapes-2.md#expressgatewaycontainer) | no |  | The primary container configuration for the Express service. |
+| `primaryContainer` | [ExpressGatewayContainer](shapes-3.md#expressgatewaycontainer) | no |  | The primary container configuration for the Express service. |
 | `taskRoleArn` | string | no |  | The Amazon Resource Name (ARN) of the IAM role for containers in this task. |
 | `networkConfiguration` | [ExpressGatewayServiceNetworkConfiguration](shapes-1.md#expressgatewayservicenetworkconfiguration) | no |  | The network configuration for the Express service tasks. By default, the network configuration for an Express service uses the default VPC. |
 | `cpu` | string | no |  | The number of CPU units used by the task. |

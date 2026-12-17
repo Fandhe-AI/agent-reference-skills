@@ -392,7 +392,7 @@ Request (`CreateFunctionRequest`):
 | `Description` | string | body | no | length 0..256 | A description of the function. |
 | `Timeout` | integer | body | no | range 1..5400 | The amount of time (in seconds) that Lambda allows a function to run before stopping it. The default is 3 seconds, and the maximum allowed value is 1,800 seconds. For functions using Lambda Managed Instances, asynchronous invocations and event source mapping invocations (except Amazon MQ and Amazon DocumentDB) support a maximum allowed value of 5,400 seconds (90 minutes). For more information, see [Lambda execution environment](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-context.html). |
 | `MemorySize` | integer | body | no | range 128..32768 | The amount of [memory available to the function](https://docs.aws.amazon.com/lambda/latest/dg/configuration-function-common.html#configuration-memory-console) at runtime. Increasing the function memory also increases its CPU allocation. The default value is 128 MB. The value can be any multiple of 1 MB. |
-| `Publish` | boolean | body | no | default `false` | Set to true to publish the first version of the function during creation. |
+| `Publish` | boolean | body | no | model default `false` | Set to true to publish the first version of the function during creation. |
 | `PublishTo` | [FunctionVersionLatestPublished](shapes-1.md#functionversionlatestpublished) | body | no |  | Specifies where to publish the function version or configuration. |
 | `VpcConfig` | [VpcConfig](shapes-2.md#vpcconfig) | body | no |  | For network connectivity to Amazon Web Services resources in a VPC, specify a list of security groups and subnets in the VPC. When you connect a function to a VPC, it can access resources and the internet only through that VPC. For more information, see [Configuring a Lambda function to access resources in a VPC](https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html). |
 | `PackageType` | [PackageType](shapes-2.md#packagetype) | body | no |  | The type of deployment package. Set to `Image` for container image and set to `Zip` for .zip file archive. |
@@ -424,7 +424,7 @@ Response (`FunctionConfiguration`):
 | `Runtime` | [Runtime](shapes-2.md#runtime) | body |  | The identifier of the function's [runtime](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html). Runtime is required if the deployment package is a .zip file archive. Specifying a runtime results in an error if you're deploying a function using a container image.<br>The following list includes deprecated runtimes. Lambda blocks creating new functions and updating existing functions shortly after each runtime is deprecated. For more information, see [Runtime use after deprecation](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtime-deprecation-levels).<br>For a list of all currently supported runtimes, see [Supported runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtimes-supported). |
 | `Role` | string | body | length 0..10000; pattern `^arn:(aws[a-zA-Z-]*)?:iam::\d{12}:role/?[a-zA-Z_0-9+=,.@\-_/]+$` | The function's execution role. |
 | `Handler` | string | body | length 0..128; pattern `^[^\s]+$` | The function that Lambda calls to begin running your function. |
-| `CodeSize` | long | body | default `0` | The size of the function's deployment package, in bytes. |
+| `CodeSize` | long | body | model default `0` | The size of the function's deployment package, in bytes. |
 | `Description` | string | body | length 0..256 | The function's description. |
 | `Timeout` | integer | body | range 1..5400 | The amount of time in seconds that Lambda allows a function to run before stopping it. |
 | `MemorySize` | integer | body | range 128..32768 | The amount of memory available to the function at runtime. |
@@ -762,7 +762,7 @@ Response (`DeleteFunctionResponse`):
 
 | Name | Type | In | Constraints | Description |
 |---|---|---|---|---|
-| `StatusCode` | integer | status code | default `0` | The HTTP status code returned by the operation. |
+| `StatusCode` | integer | status code | model default `0` | The HTTP status code returned by the operation. |
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceConflictException`](shapes-2.md#resourceconflictexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
@@ -1117,7 +1117,7 @@ Request (`GetDurableExecutionRequest`):
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
 | `DurableExecutionArn` | string | uri | yes | length 1..1024; pattern `^arn:([a-zA-Z0-9-]+):lambda:([a-zA-Z0-9-]+):(\d{12}):function:([a-zA-Z0-9_-]+):(\$LATEST(?:\.PUBLISHED)?\|[0-9]+)/durable-execution/([a-zA-Z0-9_-]+)/([a-zA-Z0-9_-]+)$` | The Amazon Resource Name (ARN) of the durable execution. |
-| `IncludeExecutionData` | boolean | query `IncludeExecutionData` | no | default `true` | Specifies whether to include execution data such as input payload, result, and error information in the response. Set to `false` for a more compact response that includes only execution metadata. The default value is set to `true`. |
+| `IncludeExecutionData` | boolean | query `IncludeExecutionData` | no | model default `true` | Specifies whether to include execution data such as input payload, result, and error information in the response. Set to `false` for a more compact response that includes only execution metadata. The default value is set to `true`. |
 
 Response (`GetDurableExecutionResponse`):
 
@@ -1157,7 +1157,7 @@ Request (`GetDurableExecutionHistoryRequest`):
 |---|---|---|---|---|---|
 | `DurableExecutionArn` | string | uri | yes | length 1..1024; pattern `^arn:([a-zA-Z0-9-]+):lambda:([a-zA-Z0-9-]+):(\d{12}):function:([a-zA-Z0-9_-]+):(\$LATEST(?:\.PUBLISHED)?\|[0-9]+)/durable-execution/([a-zA-Z0-9_-]+)/([a-zA-Z0-9_-]+)$` | The Amazon Resource Name (ARN) of the durable execution. |
 | `IncludeExecutionData` | boolean | query `IncludeExecutionData` | no |  | Specifies whether to include execution data such as step results and callback payloads in the history events. Set to `true` to include data, or `false` to exclude it for a more compact response. The default is `true`. |
-| `MaxItems` | integer | query `MaxItems` | no | range 0..1000; default `0` | The maximum number of history events to return per call. You can use `Marker` to retrieve additional pages of results. The default is 100 and the maximum allowed is 1000. A value of 0 uses the default. |
+| `MaxItems` | integer | query `MaxItems` | no | range 0..1000; model default `0` | The maximum number of history events to return per call. You can use `Marker` to retrieve additional pages of results. The default is 100 and the maximum allowed is 1000. A value of 0 uses the default. |
 | `Marker` | string | query `Marker` | no |  | If `NextMarker` was returned from a previous request, use this value to retrieve the next page of results. Each pagination token expires after 24 hours. |
 | `ReverseOrder` | boolean | query `ReverseOrder` | no |  | When set to `true`, returns the history events in reverse chronological order (newest first). By default, events are returned in chronological order (oldest first). |
 
@@ -1187,7 +1187,7 @@ Request (`GetDurableExecutionStateRequest`):
 | `DurableExecutionArn` | string | uri | yes | length 1..1024; pattern `^arn:([a-zA-Z0-9-]+):lambda:([a-zA-Z0-9-]+):(\d{12}):function:([a-zA-Z0-9_-]+):(\$LATEST(?:\.PUBLISHED)?\|[0-9]+)/durable-execution/([a-zA-Z0-9_-]+)/([a-zA-Z0-9_-]+)$` | The Amazon Resource Name (ARN) of the durable execution. |
 | `CheckpointToken` | string | query `CheckpointToken` | yes | length 1..2048; pattern `^[A-Za-z0-9+/]+={0,2}$` | A checkpoint token that identifies the current state of the execution. This token is provided by the Lambda runtime and ensures that state retrieval is consistent with the current execution context. |
 | `Marker` | string | query `Marker` | no |  | If `NextMarker` was returned from a previous request, use this value to retrieve the next page of operations. Each pagination token expires after 24 hours. |
-| `MaxItems` | integer | query `MaxItems` | no | range 0..1000; default `0` | The maximum number of operations to return per call. You can use `Marker` to retrieve additional pages of results. The default is 100 and the maximum allowed is 1000. A value of 0 uses the default. |
+| `MaxItems` | integer | query `MaxItems` | no | range 0..1000; model default `0` | The maximum number of operations to return per call. You can use `Marker` to retrieve additional pages of results. The default is 100 and the maximum allowed is 1000. A value of 0 uses the default. |
 
 Response (`GetDurableExecutionStateResponse`):
 

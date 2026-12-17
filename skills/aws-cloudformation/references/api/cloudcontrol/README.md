@@ -1,4 +1,4 @@
-# AWS Cloud Control API API (cloudcontrol)
+# AWS Cloud Control API (cloudcontrol)
 
 | Name | Description | Path |
 |---|---|---|

@@ -179,7 +179,7 @@ Request (`CreateRuntimeVersionRequest`):
 | `ImageUri` | string | body | yes |  | The URI of the container image used to define the function execution environment for this runtime version. |
 | `Name` | string | body | yes | length 1..128; pattern `^[A-Za-z0-9_]([A-Za-z0-9_.-]{0,126}[A-Za-z0-9_])?$` | The name to assign to the new runtime version. |
 | `ReleaseNotes` | string | body | no |  | The release notes to associate with the runtime version. |
-| `DryRun` | boolean | body | no | default `false` | When set to true, the request is validated without creating a new runtime version. Use this to check that the request would succeed. No runtime version is created and no changes are made. |
+| `DryRun` | boolean | body | no | model default `false` | When set to true, the request is validated without creating a new runtime version. Use this to check that the request would succeed. No runtime version is created and no changes are made. |
 
 Response (`CreateRuntimeVersionResponse`):
 

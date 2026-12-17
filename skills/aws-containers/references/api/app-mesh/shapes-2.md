@@ -209,7 +209,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `virtualNode` | string | yes | length 1..255 | The virtual node to associate with the weighted target. |
-| `weight` | integer | yes | range 0..100; default `0` | The relative weight of the weighted target. |
+| `weight` | integer | yes | range 0..100; model default `0` | The relative weight of the weighted target. |
 | `port` | integer | no | range 1..65535 | The targeted port of the weighted object. |
 
 ## Notes
