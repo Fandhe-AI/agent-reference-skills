@@ -1,19 +1,21 @@
 ---
 name: aws-databases-other
 description: >
-  AWS (Amazon Web Services) の CloudDirectory (clouddirectory)・Database Migration Service (DMS・database-migration-service) の operation・データ型・エラー型。CreateDirectory・CreateSchema・ApplySchema・BatchWrite・ListObjectChildren・PublishSchema、CreateReplicationTask・CreateEndpoint・ModifyEndpoint、IAM・boto3・CLI。他データベース docdb・elasticache・neptune・keyspaces・memorydb・timestream-* は未収録。
+  AWS (Amazon Web Services) の CloudDirectory (clouddirectory)・Database Migration Service (DMS・database-migration-service)・docdb-elastic の operation・データ型・エラー型、docdb の型。CreateDirectory・CreateSchema・ApplySchema・BatchWrite・ListObjectChildren・PublishSchema、CreateReplicationTask・CreateEndpoint・ModifyEndpoint、CreateCluster・GetCluster、IAM・boto3・CLI。elasticache・neptune・keyspaces・memorydb・timestream-* は未収録。
 user-invocable: false
 ---
 
 # aws-databases-other
 
-AWS (Amazon Web Services) のその他のデータベース系スキル。現在は API モデル `clouddirectory` と `database-migration-service`（データ型と operation の一部）を収録する。
+AWS (Amazon Web Services) のその他のデータベース系スキル。現在は API モデル `clouddirectory`・`database-migration-service`・`docdb-elastic` と、`docdb` のデータ型を収録する。
 
 - 収録済み: `clouddirectory` の 66 operation（README の `AddFacetToObject` から `UpgradePublishedSchema` まで）と、データ型・エラー型
-- 各 operation（`clouddirectory`・`database-migration-service`）に HTTP 要求行・CLI 名・boto3 メソッド名・`IAM actions` 行がある
-- 収録済み（一部）: `database-migration-service` の 95 operation（README の `AddTagsToResource` から `MoveReplicationTask` まで、`operations-1.md`〜`operations-3.md`）と、データ型・エラー型（`shapes-1.md`・`shapes-2.md`）
-- 未収録: `database-migration-service` の残りの operation（`operations-4.md` 以降）
-- 未収録: 残り 14 モデル（`docdb`・`docdb-elastic`・`elasticache`・`keyspaces`・`keyspacesstreams`・`memorydb`・`neptune`・`neptune-graph`・`neptunedata`・`odb`・`simpledbv2`・`timestream-influxdb`・`timestream-query`・`timestream-write`）
+- 各 operation（`clouddirectory`・`database-migration-service`・`docdb-elastic`）に HTTP 要求行・CLI 名・boto3 メソッド名・`IAM actions` 行がある
+- 収録済み: `database-migration-service` の 119 operation（README の `AddTagsToResource` から `UpdateSubscriptionsToEventBridge` まで、`operations-1.md`〜`operations-4.md`）と、データ型・エラー型（`shapes-1.md`・`shapes-2.md`）
+- 収録済み: `docdb-elastic` の 19 operation（README の `ApplyPendingMaintenanceAction` から `UpdateCluster` まで、`operations-1.md`）と、データ型・エラー型（`shapes-1.md`）
+- 収録済み（データ型のみ。operation は未収録）: `docdb`（`shapes-1.md`）
+- 未収録: `docdb` の operation
+- 未収録: 残り 12 モデル（`elasticache`・`keyspaces`・`keyspacesstreams`・`memorydb`・`neptune`・`neptune-graph`・`neptunedata`・`odb`・`simpledbv2`・`timestream-influxdb`・`timestream-query`・`timestream-write`）
 - 未収録: IAM アクションのページ（`references/iam-actions/`）
 - 未収録: 手書きガイド（範囲は未定）
 
@@ -39,8 +41,16 @@ skills/aws-databases-other/
         operations-1.md
         operations-2.md
         operations-3.md
+        operations-4.md
         shapes-1.md
         shapes-2.md
+      docdb-elastic/
+        README.md
+        operations-1.md
+        shapes-1.md
+      docdb/
+        README.md
+        shapes-1.md
 ```
 
 `samples/` と `scripts/` は無い。
@@ -54,8 +64,9 @@ skills/aws-databases-other/
 補足:
 - `clouddirectory` の operation は `operations-1.md`・`operations-2.md` の operation 名の見出しで引ける
 - 型は `shapes-1.md`・`shapes-2.md` の `### <型名>` 見出しで引ける
-- `database-migration-service` の operation は `operations-1.md`〜`operations-3.md` の operation 名の見出しで引ける。型は `shapes-1.md`・`shapes-2.md` の `### <型名>` で引ける
-- `database-migration-service` の `operations-4.md` 以降の operation はまだ引けない
+- `database-migration-service` の operation は `operations-1.md`〜`operations-4.md` の operation 名の見出しで引ける。型は `shapes-1.md`・`shapes-2.md` の `### <型名>` で引ける
+- `docdb-elastic` の operation は `operations-1.md`、型は `shapes-1.md` の `### <型名>` で引ける
+- `docdb` は型だけが `shapes-1.md` の `### <型名>` で引け、operation はまだ引けない
 - `IAM actions` 行は Service Authorization Reference 由来
 - 範囲外のモデルはまだ引けない
 
@@ -65,7 +76,9 @@ skills/aws-databases-other/
 |---|---|---|
 | 収録モデルの索引 | api | [api](references/api/README.md) |
 | directory・schema・facet・object・index・typed link・policy の作成・付け外し・取得、batch 読み書き（`CreateDirectory`・`CreateSchema`・`ApplySchema`・`BatchRead`・`BatchWrite`・`ListDirectories`・`PublishSchema`・`UpgradeAppliedSchema` 等）、データ型・エラー型 | api (clouddirectory) | [clouddirectory](references/api/clouddirectory/README.md) |
-| DMS (Database Migration Service) の replication instance・replication task・endpoint・data provider・migration project・event subscription・Fleet Advisor collector・instance profile・replication config・subnet group・certificate の作成・削除、metadata model の変換、タグ付け（`CreateReplicationInstance`・`CreateReplicationTask`・`CreateEndpoint`・`CreateDataMigration`・`AddTagsToResource`・`BatchStartRecommendations` 等）、一覧取得・詳細取得（`DescribeReplicationTasks`・`DescribeEndpoints`・`DescribeEvents`・`DescribeReplications`・`DescribeFleetAdvisorCollectors`・`DescribeMetadataModel`）、変更（`ModifyReplicationTask`・`ModifyEndpoint`）、証明書の import（`ImportCertificate`）、タグ一覧（`ListTagsForResource`）、replication task の移動（`MoveReplicationTask`）、metadata model assessment の export（`ExportMetadataModelAssessment`）、データ型・エラー型 | api (database-migration-service) | [database-migration-service](references/api/database-migration-service/README.md) |
+| DMS (Database Migration Service) の replication instance・replication task・endpoint・data provider・migration project・event subscription・Fleet Advisor collector・instance profile・replication config・subnet group・certificate の作成・削除、metadata model の変換、タグ付け（`CreateReplicationInstance`・`CreateReplicationTask`・`CreateEndpoint`・`CreateDataMigration`・`AddTagsToResource`・`BatchStartRecommendations` 等）、開始・停止・検査（`StartReplicationTask`・`StopReplicationTask`・`TestConnection`・`RefreshSchemas`・`ReloadTables`・`StartMetadataModelConversion`）、タグ削除（`RemoveTagsFromResource`）、一覧取得・詳細取得（`DescribeReplicationTasks`・`DescribeEndpoints`・`DescribeEvents`・`DescribeReplications`・`DescribeFleetAdvisorCollectors`・`DescribeMetadataModel`）、変更（`ModifyReplicationTask`・`ModifyEndpoint`）、証明書の import（`ImportCertificate`）、タグ一覧（`ListTagsForResource`）、replication task の移動（`MoveReplicationTask`）、metadata model assessment の export（`ExportMetadataModelAssessment`）、データ型・エラー型 | api (database-migration-service) | [database-migration-service](references/api/database-migration-service/README.md) |
+| DocumentDB elastic cluster と snapshot の作成・削除・取得・一覧・開始・停止・更新、pending maintenance action、タグ（`CreateCluster`・`GetCluster`・`ListClusters`・`UpdateCluster`・`CreateClusterSnapshot`・`RestoreClusterFromSnapshot`・`ApplyPendingMaintenanceAction`・`TagResource` 等）、データ型・エラー型 | api (docdb-elastic) | [docdb-elastic](references/api/docdb-elastic/README.md) |
+| DocumentDB (`docdb`) のデータ型・エラー型（operation は未収録） | api (docdb) | [docdb](references/api/docdb/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -77,11 +90,11 @@ skills/aws-databases-other/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/clouddirectory/service/2017-01-11/clouddirectory-2017-01-11.json`、`models/database-migration-service/service/2016-01-01/database-migration-service-2016-01-01.json`
-- `IAM actions` 行: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_clouddirectory.html`・`list_dms.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/clouddirectory/service/2017-01-11/clouddirectory-2017-01-11.json`、`models/database-migration-service/service/2016-01-01/database-migration-service-2016-01-01.json`、`models/docdb-elastic/service/2022-11-28/docdb-elastic-2022-11-28.json`、`models/docdb/service/2014-10-31/docdb-2014-10-31.json`
+- `IAM actions` 行: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_clouddirectory.html`・`list_dms.html`・`list_docdb-elastic.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - 手書きガイド: 未収録
-- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `clouddirectory/2017-01-11/service-2.json`・`dms/2016-01-01/service-2.json` から `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `clouddirectory`・`dms` ページに載るコマンドのみ
+- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `clouddirectory/2017-01-11/service-2.json`・`dms/2016-01-01/service-2.json`・`docdb-elastic/2022-11-28/service-2.json` から `xform_name` で導出
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `clouddirectory`・`dms`・`docdb-elastic` ページに載るコマンドのみ
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
