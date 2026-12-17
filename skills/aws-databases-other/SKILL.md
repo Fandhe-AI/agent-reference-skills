@@ -1,7 +1,7 @@
 ---
 name: aws-databases-other
 description: >
-  AWS (Amazon Web Services) の Amazon CloudDirectory (clouddirectory)・AWS Database Migration Service (DMS・database-migration-service) の operation・データ型・エラー型。CreateDirectory・CreateSchema・ApplySchema・BatchWrite・ListObjectChildren・PublishSchema・UpgradeAppliedSchema、CreateReplicationTask・CreateEndpoint、IAM actions 行、boto3・CLI 名。部分収録、他のデータベース docdb・elasticache・neptune・keyspaces・memorydb・timestream-* 等は未収録。
+  AWS (Amazon Web Services) の CloudDirectory (clouddirectory)・Database Migration Service (DMS・database-migration-service) の operation・データ型・エラー型。CreateDirectory・CreateSchema・ApplySchema・BatchWrite・ListObjectChildren・PublishSchema、CreateReplicationTask・CreateEndpoint・ModifyEndpoint、IAM・boto3・CLI。他データベース docdb・elasticache・neptune・keyspaces・memorydb・timestream-* は未収録。
 user-invocable: false
 ---
 
@@ -11,8 +11,8 @@ AWS (Amazon Web Services) のその他のデータベース系スキル。現在
 
 - 収録済み: `clouddirectory` の 66 operation（README の `AddFacetToObject` から `UpgradePublishedSchema` まで）と、データ型・エラー型
 - 各 operation（`clouddirectory`・`database-migration-service`）に HTTP 要求行・CLI 名・boto3 メソッド名・`IAM actions` 行がある
-- 収録済み（一部）: `database-migration-service` の 31 operation（README の `AddTagsToResource` から `DeleteReplicationTask` まで、`operations-1.md`）と、データ型・エラー型（`shapes-1.md`・`shapes-2.md`）
-- 未収録: `database-migration-service` の残りの operation（`operations-2.md` 以降）
+- 収録済み（一部）: `database-migration-service` の 95 operation（README の `AddTagsToResource` から `MoveReplicationTask` まで、`operations-1.md`〜`operations-3.md`）と、データ型・エラー型（`shapes-1.md`・`shapes-2.md`）
+- 未収録: `database-migration-service` の残りの operation（`operations-4.md` 以降）
 - 未収録: 残り 14 モデル（`docdb`・`docdb-elastic`・`elasticache`・`keyspaces`・`keyspacesstreams`・`memorydb`・`neptune`・`neptune-graph`・`neptunedata`・`odb`・`simpledbv2`・`timestream-influxdb`・`timestream-query`・`timestream-write`）
 - 未収録: IAM アクションのページ（`references/iam-actions/`）
 - 未収録: 手書きガイド（範囲は未定）
@@ -37,6 +37,8 @@ skills/aws-databases-other/
       database-migration-service/
         README.md
         operations-1.md
+        operations-2.md
+        operations-3.md
         shapes-1.md
         shapes-2.md
 ```
@@ -52,8 +54,8 @@ skills/aws-databases-other/
 補足:
 - `clouddirectory` の operation は `operations-1.md`・`operations-2.md` の operation 名の見出しで引ける
 - 型は `shapes-1.md`・`shapes-2.md` の `### <型名>` 見出しで引ける
-- `database-migration-service` の operation は `operations-1.md` の operation 名の見出しで引ける。型は `shapes-1.md`・`shapes-2.md` の `### <型名>` で引ける
-- `database-migration-service` の `operations-2.md` 以降の operation はまだ引けない
+- `database-migration-service` の operation は `operations-1.md`〜`operations-3.md` の operation 名の見出しで引ける。型は `shapes-1.md`・`shapes-2.md` の `### <型名>` で引ける
+- `database-migration-service` の `operations-4.md` 以降の operation はまだ引けない
 - `IAM actions` 行は Service Authorization Reference 由来
 - 範囲外のモデルはまだ引けない
 
@@ -63,7 +65,7 @@ skills/aws-databases-other/
 |---|---|---|
 | 収録モデルの索引 | api | [api](references/api/README.md) |
 | directory・schema・facet・object・index・typed link・policy の作成・付け外し・取得、batch 読み書き（`CreateDirectory`・`CreateSchema`・`ApplySchema`・`BatchRead`・`BatchWrite`・`ListDirectories`・`PublishSchema`・`UpgradeAppliedSchema` 等）、データ型・エラー型 | api (clouddirectory) | [clouddirectory](references/api/clouddirectory/README.md) |
-| DMS (Database Migration Service) の replication instance・replication task・endpoint・data provider・migration project・event subscription・Fleet Advisor collector・instance profile・replication config・subnet group・certificate の作成・削除、metadata model の変換、タグ付け（`CreateReplicationInstance`・`CreateReplicationTask`・`CreateEndpoint`・`CreateDataMigration`・`AddTagsToResource`・`BatchStartRecommendations` 等。`operations-1.md` のみ）、データ型・エラー型 | api (database-migration-service) | [database-migration-service](references/api/database-migration-service/README.md) |
+| DMS (Database Migration Service) の replication instance・replication task・endpoint・data provider・migration project・event subscription・Fleet Advisor collector・instance profile・replication config・subnet group・certificate の作成・削除、metadata model の変換、タグ付け（`CreateReplicationInstance`・`CreateReplicationTask`・`CreateEndpoint`・`CreateDataMigration`・`AddTagsToResource`・`BatchStartRecommendations` 等）、一覧取得・詳細取得（`DescribeReplicationTasks`・`DescribeEndpoints`・`DescribeEvents`・`DescribeReplications`・`DescribeFleetAdvisorCollectors`・`DescribeMetadataModel`）、変更（`ModifyReplicationTask`・`ModifyEndpoint`）、証明書の import（`ImportCertificate`）、タグ一覧（`ListTagsForResource`）、replication task の移動（`MoveReplicationTask`）、metadata model assessment の export（`ExportMetadataModelAssessment`）、データ型・エラー型 | api (database-migration-service) | [database-migration-service](references/api/database-migration-service/README.md) |
 
 ## 他スキルとの使い分け
 
