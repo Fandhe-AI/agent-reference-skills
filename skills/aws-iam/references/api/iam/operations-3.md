@@ -32,7 +32,7 @@ Response (`ListAccessKeysResponse`):
 | Name | Type | Constraints | Description |
 |---|---|---|---|
 | `AccessKeyMetadata` | list<[AccessKeyMetadata](shapes-1.md#accesskeymetadata)> |  | A list of objects containing metadata about the access keys. |
-| `IsTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
+| `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
 | `Marker` | string |  | When `IsTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
 
 Errors: [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
@@ -86,7 +86,7 @@ Response (`ListAccountAliasesResponse`):
 | Name | Type | Constraints | Description |
 |---|---|---|---|
 | `AccountAliases` | list<string> |  | A list of aliases associated with the account. Amazon Web Services supports only one alias per account. |
-| `IsTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
+| `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
 | `Marker` | string |  | When `IsTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
 
 Errors: [`ServiceFailureException`](shapes-1.md#servicefailureexception)
@@ -128,7 +128,7 @@ Response (`ListAttachedGroupPoliciesResponse`):
 | Name | Type | Constraints | Description |
 |---|---|---|---|
 | `AttachedPolicies` | list<[AttachedPolicy](shapes-1.md#attachedpolicy)> |  | A list of the attached policies. |
-| `IsTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
+| `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
 | `Marker` | string |  | When `IsTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
 
 Errors: [`InvalidInputException`](shapes-1.md#invalidinputexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
@@ -156,7 +156,7 @@ Response (`ListAttachedRolePoliciesResponse`):
 | Name | Type | Constraints | Description |
 |---|---|---|---|
 | `AttachedPolicies` | list<[AttachedPolicy](shapes-1.md#attachedpolicy)> |  | A list of the attached policies. |
-| `IsTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
+| `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
 | `Marker` | string |  | When `IsTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
 
 Errors: [`InvalidInputException`](shapes-1.md#invalidinputexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
@@ -184,7 +184,7 @@ Response (`ListAttachedUserPoliciesResponse`):
 | Name | Type | Constraints | Description |
 |---|---|---|---|
 | `AttachedPolicies` | list<[AttachedPolicy](shapes-1.md#attachedpolicy)> |  | A list of the attached policies. |
-| `IsTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
+| `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
 | `Marker` | string |  | When `IsTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
 
 Errors: [`InvalidInputException`](shapes-1.md#invalidinputexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
@@ -211,7 +211,7 @@ Response (`ListDelegationRequestsResponse`):
 |---|---|---|---|
 | `DelegationRequests` | list<[DelegationRequest](shapes-1.md#delegationrequest)> |  | A list of delegation requests that match the specified criteria. |
 | `Marker` | string | length 1..320; pattern `^[\u0020-\u00FF]+$` | When `isTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
-| `isTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. |
+| `isTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. |
 
 Errors: [`InvalidInputException`](shapes-1.md#invalidinputexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
@@ -242,7 +242,7 @@ Response (`ListEntitiesForPolicyResponse`):
 | `PolicyGroups` | list<[PolicyGroup](shapes-1.md#policygroup)> |  | A list of IAM groups that the policy is attached to. |
 | `PolicyUsers` | list<[PolicyUser](shapes-1.md#policyuser)> |  | A list of IAM users that the policy is attached to. |
 | `PolicyRoles` | list<[PolicyRole](shapes-1.md#policyrole)> |  | A list of IAM roles that the policy is attached to. |
-| `IsTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
+| `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
 | `Marker` | string |  | When `IsTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
 
 Errors: [`InvalidInputException`](shapes-1.md#invalidinputexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
@@ -269,7 +269,7 @@ Response (`ListGroupPoliciesResponse`):
 | Name | Type | Constraints | Description |
 |---|---|---|---|
 | `PolicyNames` | list<string> |  | A list of policy names.<br>This parameter allows (through its [regex pattern](http://wikipedia.org/wiki/regex)) a string of characters consisting of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: \_+=,.@- |
-| `IsTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
+| `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
 | `Marker` | string |  | When `IsTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
 
 Errors: [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
@@ -314,7 +314,7 @@ Response (`ListGroupsResponse`):
 | Name | Type | Constraints | Description |
 |---|---|---|---|
 | `Groups` | list<[Group](shapes-1.md#group)> |  | A list of groups. |
-| `IsTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
+| `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
 | `Marker` | string |  | When `IsTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
 
 Errors: [`ServiceFailureException`](shapes-1.md#servicefailureexception)
@@ -375,7 +375,7 @@ Response (`ListGroupsForUserResponse`):
 | Name | Type | Constraints | Description |
 |---|---|---|---|
 | `Groups` | list<[Group](shapes-1.md#group)> |  | A list of groups. |
-| `IsTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
+| `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
 | `Marker` | string |  | When `IsTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
 
 Errors: [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
@@ -432,7 +432,7 @@ Response (`ListInstanceProfileTagsResponse`):
 | Name | Type | Constraints | Description |
 |---|---|---|---|
 | `Tags` | list<[Tag](shapes-1.md#tag)> | length 0..50 | The list of tags that are currently attached to the IAM instance profile. Each tag consists of a key name and an associated value. If no tags are attached to the specified resource, the response contains an empty list. |
-| `IsTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
+| `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
 | `Marker` | string |  | When `IsTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
 
 Errors: [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
@@ -459,7 +459,7 @@ Response (`ListInstanceProfilesResponse`):
 | Name | Type | Constraints | Description |
 |---|---|---|---|
 | `InstanceProfiles` | list<[InstanceProfile](shapes-1.md#instanceprofile)> |  | A list of instance profiles. |
-| `IsTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
+| `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
 | `Marker` | string |  | When `IsTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
 
 Errors: [`ServiceFailureException`](shapes-1.md#servicefailureexception)
@@ -486,7 +486,7 @@ Response (`ListInstanceProfilesForRoleResponse`):
 | Name | Type | Constraints | Description |
 |---|---|---|---|
 | `InstanceProfiles` | list<[InstanceProfile](shapes-1.md#instanceprofile)> |  | A list of instance profiles. |
-| `IsTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
+| `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
 | `Marker` | string |  | When `IsTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
 
 Errors: [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
@@ -513,7 +513,7 @@ Response (`ListMFADeviceTagsResponse`):
 | Name | Type | Constraints | Description |
 |---|---|---|---|
 | `Tags` | list<[Tag](shapes-1.md#tag)> | length 0..50 | The list of tags that are currently attached to the virtual MFA device. Each tag consists of a key name and an associated value. If no tags are attached to the specified resource, the response contains an empty list. |
-| `IsTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
+| `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
 | `Marker` | string |  | When `IsTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
 
 Errors: [`InvalidInputException`](shapes-1.md#invalidinputexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
@@ -540,7 +540,7 @@ Response (`ListMFADevicesResponse`):
 | Name | Type | Constraints | Description |
 |---|---|---|---|
 | `MFADevices` | list<[MFADevice](shapes-1.md#mfadevice)> |  | A list of MFA devices. |
-| `IsTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
+| `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
 | `Marker` | string |  | When `IsTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
 
 Errors: [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
@@ -567,7 +567,7 @@ Response (`ListOpenIDConnectProviderTagsResponse`):
 | Name | Type | Constraints | Description |
 |---|---|---|---|
 | `Tags` | list<[Tag](shapes-1.md#tag)> | length 0..50 | The list of tags that are currently attached to the OpenID Connect (OIDC) identity provider. Each tag consists of a key name and an associated value. If no tags are attached to the specified resource, the response contains an empty list. |
-| `IsTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
+| `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
 | `Marker` | string |  | When `IsTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
 
 Errors: [`InvalidInputException`](shapes-1.md#invalidinputexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
@@ -663,7 +663,7 @@ Request (`ListPoliciesRequest`):
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `Scope` | [policyScopeType](shapes-2.md#policyscopetype) | no |  | The scope to use for filtering the results.<br>To list only Amazon Web Services managed policies, set `Scope` to `AWS`. To list only the customer managed policies in your Amazon Web Services account, set `Scope` to `Local`.<br>This parameter is optional. If it is not included, or if it is set to `All`, all policies are returned. |
-| `OnlyAttached` | boolean | no | default `false` | A flag to filter the results to only the attached policies.<br>When `OnlyAttached` is `true`, the returned list contains only the policies that are attached to an IAM user, group, or role. When `OnlyAttached` is `false`, or when the parameter is not included, all policies are returned. |
+| `OnlyAttached` | boolean | no | model default `false` | A flag to filter the results to only the attached policies.<br>When `OnlyAttached` is `true`, the returned list contains only the policies that are attached to an IAM user, group, or role. When `OnlyAttached` is `false`, or when the parameter is not included, all policies are returned. |
 | `PathPrefix` | string | no | length 1..512; pattern `^((/[A-Za-z0-9\.,\+@=_-]+)*)/$` | The path prefix for filtering the results. This parameter is optional. If it is not included, it defaults to a slash (/), listing all policies. This parameter allows (through its [regex pattern](http://wikipedia.org/wiki/regex)) a string of characters consisting of either a forward slash (/) by itself or a string that must begin and end with forward slashes. In addition, it can contain any ASCII character from the ! (`\u0021`) through the DEL character (`\u007F`), including most punctuation characters, digits, and upper and lowercased letters. |
 | `PolicyUsageFilter` | [PolicyUsageType](shapes-1.md#policyusagetype) | no |  | The policy usage method to use for filtering the results.<br>To list only permissions policies, set `PolicyUsageFilter` to `PermissionsPolicy`. To list only the policies used to set permissions boundaries, set the value to `PermissionsBoundary`.<br>This parameter is optional. If it is not included, all policies are returned. |
 | `Marker` | string | no | length 1..320; pattern `^[\u0020-\u00FF]+$` | Use this parameter only when paginating results and only after you receive a response indicating that the results are truncated. Set it to the value of the `Marker` element in the response that you received to indicate where the next call should start. |
@@ -674,7 +674,7 @@ Response (`ListPoliciesResponse`):
 | Name | Type | Constraints | Description |
 |---|---|---|---|
 | `Policies` | list<[Policy](shapes-1.md#policy)> |  | A list of policies. |
-| `IsTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
+| `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
 | `Marker` | string |  | When `IsTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
 
 Errors: [`ServiceFailureException`](shapes-1.md#servicefailureexception)
@@ -700,7 +700,7 @@ Response (`ListPoliciesGrantingServiceAccessResponse`):
 | Name | Type | Constraints | Description |
 |---|---|---|---|
 | `PoliciesGrantingServiceAccess` | list<[ListPoliciesGrantingServiceAccessEntry](shapes-1.md#listpoliciesgrantingserviceaccessentry)> |  | A `ListPoliciesGrantingServiceAccess` object that contains details about the permissions policies attached to the specified identity (user, group, or role). |
-| `IsTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
+| `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
 | `Marker` | string |  | When `IsTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
 
 Errors: [`InvalidInputException`](shapes-1.md#invalidinputexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception)
@@ -774,7 +774,7 @@ Response (`ListPolicyTagsResponse`):
 | Name | Type | Constraints | Description |
 |---|---|---|---|
 | `Tags` | list<[Tag](shapes-1.md#tag)> | length 0..50 | The list of tags that are currently attached to the IAM customer managed policy. Each tag consists of a key name and an associated value. If no tags are attached to the specified resource, the response contains an empty list. |
-| `IsTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
+| `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
 | `Marker` | string |  | When `IsTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
 
 Errors: [`InvalidInputException`](shapes-1.md#invalidinputexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
@@ -801,7 +801,7 @@ Response (`ListPolicyVersionsResponse`):
 | Name | Type | Constraints | Description |
 |---|---|---|---|
 | `Versions` | list<[PolicyVersion](shapes-1.md#policyversion)> |  | A list of policy versions.<br>For more information about managed policy versions, see [Versioning for managed policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-versions.html) in the IAM User Guide. |
-| `IsTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
+| `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
 | `Marker` | string |  | When `IsTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
 
 Errors: [`InvalidInputException`](shapes-1.md#invalidinputexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
@@ -828,7 +828,7 @@ Response (`ListRolePoliciesResponse`):
 | Name | Type | Constraints | Description |
 |---|---|---|---|
 | `PolicyNames` | list<string> |  | A list of policy names. |
-| `IsTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
+| `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
 | `Marker` | string |  | When `IsTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
 
 Errors: [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
@@ -855,7 +855,7 @@ Response (`ListRoleTagsResponse`):
 | Name | Type | Constraints | Description |
 |---|---|---|---|
 | `Tags` | list<[Tag](shapes-1.md#tag)> | length 0..50 | The list of tags that are currently attached to the role. Each tag consists of a key name and an associated value. If no tags are attached to the specified resource, the response contains an empty list. |
-| `IsTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
+| `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
 | `Marker` | string |  | When `IsTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
 
 Errors: [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
@@ -907,7 +907,7 @@ Response (`ListRolesResponse`):
 | Name | Type | Constraints | Description |
 |---|---|---|---|
 | `Roles` | list<[Role](shapes-1.md#role)> |  | A list of roles. |
-| `IsTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
+| `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
 | `Marker` | string |  | When `IsTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
 
 Errors: [`ServiceFailureException`](shapes-1.md#servicefailureexception)
@@ -934,7 +934,7 @@ Response (`ListSAMLProviderTagsResponse`):
 | Name | Type | Constraints | Description |
 |---|---|---|---|
 | `Tags` | list<[Tag](shapes-1.md#tag)> | length 0..50 | The list of tags that are currently attached to the Security Assertion Markup Language (SAML) identity provider. Each tag consists of a key name and an associated value. If no tags are attached to the specified resource, the response contains an empty list. |
-| `IsTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
+| `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
 | `Marker` | string |  | When `IsTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
 
 Errors: [`InvalidInputException`](shapes-1.md#invalidinputexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
@@ -1006,7 +1006,7 @@ Response (`ListSSHPublicKeysResponse`):
 | Name | Type | Constraints | Description |
 |---|---|---|---|
 | `SSHPublicKeys` | list<[SSHPublicKeyMetadata](shapes-1.md#sshpublickeymetadata)> |  | A list of the SSH public keys assigned to IAM user. |
-| `IsTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
+| `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
 | `Marker` | string |  | When `IsTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
 
 Errors: [`NoSuchEntityException`](shapes-1.md#nosuchentityexception)
@@ -1033,7 +1033,7 @@ Response (`ListServerCertificateTagsResponse`):
 | Name | Type | Constraints | Description |
 |---|---|---|---|
 | `Tags` | list<[Tag](shapes-1.md#tag)> | length 0..50 | The list of tags that are currently attached to the IAM server certificate. Each tag consists of a key name and an associated value. If no tags are attached to the specified resource, the response contains an empty list. |
-| `IsTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
+| `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
 | `Marker` | string |  | When `IsTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
 
 Errors: [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
@@ -1060,7 +1060,7 @@ Response (`ListServerCertificatesResponse`):
 | Name | Type | Constraints | Description |
 |---|---|---|---|
 | `ServerCertificateMetadataList` | list<[ServerCertificateMetadata](shapes-1.md#servercertificatemetadata)> |  | A list of server certificates. |
-| `IsTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
+| `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
 | `Marker` | string |  | When `IsTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
 
 Errors: [`ServiceFailureException`](shapes-1.md#servicefailureexception)
@@ -1089,7 +1089,7 @@ Response (`ListServiceSpecificCredentialsResponse`):
 |---|---|---|---|
 | `ServiceSpecificCredentials` | list<[ServiceSpecificCredentialMetadata](shapes-1.md#servicespecificcredentialmetadata)> |  | A list of structures that each contain details about a service-specific credential. |
 | `Marker` | string |  | When IsTruncated is true, this element is present and contains the value to use for the Marker parameter in a subsequent pagination request. |
-| `IsTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the Marker request parameter to retrieve more items. |
+| `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the Marker request parameter to retrieve more items. |
 
 Errors: [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceNotSupportedException`](shapes-1.md#servicenotsupportedexception)
 
@@ -1115,7 +1115,7 @@ Response (`ListSigningCertificatesResponse`):
 | Name | Type | Constraints | Description |
 |---|---|---|---|
 | `Certificates` | list<[SigningCertificate](shapes-1.md#signingcertificate)> |  | A list of the user's signing certificate information. |
-| `IsTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
+| `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
 | `Marker` | string |  | When `IsTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
 
 Errors: [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
@@ -1165,7 +1165,7 @@ Response (`ListUserPoliciesResponse`):
 | Name | Type | Constraints | Description |
 |---|---|---|---|
 | `PolicyNames` | list<string> |  | A list of policy names. |
-| `IsTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
+| `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
 | `Marker` | string |  | When `IsTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
 
 Errors: [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
@@ -1192,7 +1192,7 @@ Response (`ListUserTagsResponse`):
 | Name | Type | Constraints | Description |
 |---|---|---|---|
 | `Tags` | list<[Tag](shapes-1.md#tag)> | length 0..50 | The list of tags that are currently attached to the user. Each tag consists of a key name and an associated value. If no tags are attached to the specified resource, the response contains an empty list. |
-| `IsTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
+| `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
 | `Marker` | string |  | When `IsTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
 
 Errors: [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
@@ -1244,7 +1244,7 @@ Response (`ListUsersResponse`):
 | Name | Type | Constraints | Description |
 |---|---|---|---|
 | `Users` | list<[User](shapes-1.md#user)> |  | A list of users. |
-| `IsTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
+| `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
 | `Marker` | string |  | When `IsTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
 
 Errors: [`ServiceFailureException`](shapes-1.md#servicefailureexception)
@@ -1300,7 +1300,7 @@ Response (`ListVirtualMFADevicesResponse`):
 | Name | Type | Constraints | Description |
 |---|---|---|---|
 | `VirtualMFADevices` | list<[VirtualMFADevice](shapes-1.md#virtualmfadevice)> |  | The list of virtual MFA devices in the current account that match the `AssignmentStatus` value that was passed in the request. |
-| `IsTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
+| `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
 | `Marker` | string |  | When `IsTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
 
 Example from the model (`smithy.api#examples` of `ListVirtualMFADevices`, lines 14744-14757 of the model file, verbatim): To list virtual MFA devices

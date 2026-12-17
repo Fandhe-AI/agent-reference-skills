@@ -406,7 +406,7 @@ Response (`GetAccountAuthorizationDetailsResponse`):
 | `GroupDetailList` | list<[GroupDetail](shapes-1.md#groupdetail)> |  | A list containing information about IAM groups. |
 | `RoleDetailList` | list<[RoleDetail](shapes-1.md#roledetail)> |  | A list containing information about IAM roles. |
 | `Policies` | list<[ManagedPolicyDetail](shapes-1.md#managedpolicydetail)> |  | A list containing information about managed policies. |
-| `IsTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
+| `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
 | `Marker` | string |  | When `IsTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
 
 Errors: [`ServiceFailureException`](shapes-1.md#servicefailureexception)
@@ -607,7 +607,7 @@ Request (`GetDelegationRequestRequest`):
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `DelegationRequestId` | string | yes | length 16..128; pattern `^[\w-]+$` | The unique identifier of the delegation request to retrieve. |
-| `DelegationPermissionCheck` | boolean | no | default `false` | Specifies whether to perform a permission check for the delegation request.<br>If set to true, the `GetDelegationRequest` API call will start a permission check process. This process calculates whether the caller has sufficient permissions to cover the asks from this delegation request.<br>Setting this parameter to true does not guarantee an answer in the response. See the `PermissionCheckStatus` and the `PermissionCheckResult` response attributes for further details. |
+| `DelegationPermissionCheck` | boolean | no | model default `false` | Specifies whether to perform a permission check for the delegation request.<br>If set to true, the `GetDelegationRequest` API call will start a permission check process. This process calculates whether the caller has sufficient permissions to cover the asks from this delegation request.<br>Setting this parameter to true does not guarantee an answer in the response. See the `PermissionCheckStatus` and the `PermissionCheckResult` response attributes for further details. |
 
 Response (`GetDelegationRequestResponse`):
 
@@ -642,7 +642,7 @@ Response (`GetGroupResponse`):
 |---|---|---|---|
 | `Group` | [Group](shapes-1.md#group) |  | A structure that contains details about the group. |
 | `Users` | list<[User](shapes-1.md#user)> |  | A list of users in the group. |
-| `IsTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
+| `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
 | `Marker` | string |  | When `IsTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
 
 Errors: [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
@@ -907,7 +907,7 @@ Response (`GetOrganizationsAccessReportResponse`):
 | `NumberOfServicesAccessible` | integer |  | The number of services that the applicable SCPs allow account principals to access. |
 | `NumberOfServicesNotAccessed` | integer |  | The number of services that account principals are allowed but did not attempt to access. |
 | `AccessDetails` | list<[AccessDetail](shapes-1.md#accessdetail)> |  | An object that contains details about the most recent attempt to access the service. |
-| `IsTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
+| `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
 | `Marker` | string | length 1..320; pattern `^[\u0020-\u00FF]+$` | When `IsTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
 | `ErrorDetails` | [ErrorDetails](shapes-1.md#errordetails) |  |  |
 
@@ -971,7 +971,7 @@ Response (`GetOutboundWebIdentityFederationInfoResponse`):
 | Name | Type | Constraints | Description |
 |---|---|---|---|
 | `IssuerIdentifier` | string |  | A unique issuer URL for your Amazon Web Services account that hosts the OpenID Connect (OIDC) discovery endpoints at `/.well-known/openid-configuration and /.well-known/jwks.json`. The OpenID Connect (OIDC) discovery endpoints contain verification keys and metadata necessary for token verification. |
-| `JwtVendingEnabled` | boolean | default `false` | Indicates whether outbound identity federation is currently enabled for your Amazon Web Services account. When true, IAM principals in the account can call the `GetWebIdentityToken` API to obtain JSON Web Tokens (JWTs) for authentication with external services. |
+| `JwtVendingEnabled` | boolean | model default `false` | Indicates whether outbound identity federation is currently enabled for your Amazon Web Services account. When true, IAM principals in the account can call the `GetWebIdentityToken` API to obtain JSON Web Tokens (JWTs) for authentication with external services. |
 
 Errors: [`FeatureDisabledException`](shapes-1.md#featuredisabledexception)
 
@@ -1259,7 +1259,7 @@ Response (`GetServiceLastAccessedDetailsResponse`):
 | `JobCreationDate` | timestamp |  | The date and time, in [ISO 8601 date-time format](http://www.iso.org/iso/iso8601), when the report job was created. |
 | `ServicesLastAccessed` | list<[ServiceLastAccessed](shapes-1.md#servicelastaccessed)> |  | A `ServiceLastAccessed` object that contains details about the most recent attempt to access the service. |
 | `JobCompletionDate` | timestamp |  | The date and time, in [ISO 8601 date-time format](http://www.iso.org/iso/iso8601), when the generated report job was completed or failed.<br>This field is null if the job is still in progress, as indicated by a job status value of `IN_PROGRESS`. |
-| `IsTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
+| `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
 | `Marker` | string |  | When `IsTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
 | `Error` | [ErrorDetails](shapes-1.md#errordetails) |  | An object that contains details about the reason the operation failed. |
 
@@ -1322,7 +1322,7 @@ Response (`GetServiceLastAccessedDetailsWithEntitiesResponse`):
 | `JobCreationDate` | timestamp |  | The date and time, in [ISO 8601 date-time format](http://www.iso.org/iso/iso8601), when the report job was created. |
 | `JobCompletionDate` | timestamp |  | The date and time, in [ISO 8601 date-time format](http://www.iso.org/iso/iso8601), when the generated report job was completed or failed.<br>This field is null if the job is still in progress, as indicated by a job status value of `IN_PROGRESS`. |
 | `EntityDetailsList` | list<[EntityDetails](shapes-1.md#entitydetails)> |  | An `EntityDetailsList` object that contains details about when an IAM entity (user or role) used group or policy permissions in an attempt to access the specified Amazon Web Services service. |
-| `IsTruncated` | boolean | default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
+| `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
 | `Marker` | string |  | When `IsTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
 | `Error` | [ErrorDetails](shapes-1.md#errordetails) |  | An object that contains details about the reason the operation failed. |
 

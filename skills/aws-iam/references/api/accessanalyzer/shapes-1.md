@@ -29,8 +29,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `actions` | list<string> | no | length ..100; default `[]` | A list of actions for the access permissions. Any strings that can be used as an action in an IAM policy can be used in the list of actions to check. |
-| `resources` | list<string> | no | length ..100; default `[]` | A list of resources for the access permissions. Any strings that can be used as an Amazon Resource Name (ARN) in an IAM policy can be used in the list of resources to check. You can only use a wildcard in the portion of the ARN that specifies the resource ID. |
+| `actions` | list<string> | no | length ..100; model default `[]` | A list of actions for the access permissions. Any strings that can be used as an action in an IAM policy can be used in the list of actions to check. |
+| `resources` | list<string> | no | length ..100; model default `[]` | A list of resources for the access permissions. Any strings that can be used as an Amazon Resource Name (ARN) in an IAM policy can be used in the list of resources to check. You can only use a wildcard in the portion of the ARN that specifies the resource ID. |
 
 ### AccessDeniedException
 
