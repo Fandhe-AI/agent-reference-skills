@@ -1,22 +1,22 @@
 ---
 name: aws-ml-services
 description: >
-  AWS (Amazon Web Services) の機械学習・AI サービスの operation・データ型・enum・エラー型。Amazon Comprehend・Amazon Forecast・Amazon Fraud Detector・Amazon Kendra Intelligent Ranking・forecastquery・frauddetector・kendra・kendra-ranking・lex-model-building-service・lex-models-v2。DetectEntities・CreateAutoPredictor・GetEventPrediction・Rescore・Query・Retrieve・PutBot・GetBot、Entity・PiiEntity・QueryResultItem、IAM actions・boto3・AWS CLI 名
+  AWS (Amazon Web Services) の機械学習・AI サービスの operation・データ型・enum・エラー型。Amazon Comprehend・Forecast・Fraud Detector・Kendra Intelligent Ranking・forecastquery・frauddetector・kendra・kendra-ranking・lex-model-building-service・lex-models-v2。DetectEntities・CreateAutoPredictor・GetEventPrediction・Rescore・Query・Retrieve・PutBot・GetBot・CreateBot・CreateIntent、Entity・PiiEntity・QueryResultItem、IAM actions・boto3・AWS CLI 名
 user-invocable: false
 ---
 
 # aws-ml-services
 
-AWS (Amazon Web Services) の機械学習・AI サービス向けスキル。**現時点で収録しているのは `comprehend`・`forecast`・`forecastquery`・`frauddetector`・`kendra`・`kendra-ranking`・`lex-model-building-service`・`lex-models-v2` の 8 モデル（`lex-models-v2` はデータ型のみ）**。
+AWS (Amazon Web Services) の機械学習・AI サービス向けスキル。**現時点で収録しているのは `comprehend`・`forecast`・`forecastquery`・`frauddetector`・`kendra`・`kendra-ranking`・`lex-model-building-service`・`lex-models-v2` の 8 モデル（`lex-models-v2` は一部）**。
 
-- 収録済み: `comprehend`（85 operation）の operation（`operations-1.md` と `operations-2.md`）とデータ型・enum・エラー型（`shapes-1.md` と `shapes-2.md`）
-- 収録済み: `forecast`（Amazon Forecast Service、63 operation）の operation（`operations-1.md` と `operations-2.md`）とデータ型・enum・エラー型（`shapes-1.md`）
-- 収録済み: `forecastquery`（Amazon Forecast Query Service、2 operation）の operation（`operations-1.md`）とデータ型・enum・エラー型（`shapes-1.md`）
-- 収録済み: `frauddetector`（Amazon Fraud Detector、73 operation）の operation（`operations-1.md` と `operations-2.md`）とデータ型・enum・エラー型（`shapes-1.md`）
-- 収録済み: `kendra`（AWSKendraFrontendService、66 operation）の operation（`operations-1.md` と `operations-2.md`）とデータ型・enum・エラー型（`shapes-1.md` と `shapes-2.md`）
-- 収録済み: `kendra-ranking`（Amazon Kendra Intelligent Ranking、9 operation）の operation（`operations-1.md`）とデータ型・enum・エラー型（`shapes-1.md`）
-- 収録済み: `lex-model-building-service`（Amazon Lex Model Building Service = Lex V1、42 operation）の operation（`operations-1.md` と `operations-2.md`）とデータ型・enum・エラー型（`shapes-1.md`）。全 operation がモデルで deprecated。Lex V1 のサポート終了は各ページの `## Notes`
-- データ型のみ（operation は未収録）: `lex-models-v2`（Amazon Lex Model Building V2）のデータ型・enum・エラー型（`shapes-1.md`・`shapes-2.md`・`shapes-3.md`）
+- 収録済み: `comprehend`（85 operation）の operation・データ型・enum・エラー型（全ページ）
+- 収録済み: `forecast`（Amazon Forecast Service、63 operation）の operation・データ型・enum・エラー型（全ページ）
+- 収録済み: `forecastquery`（Amazon Forecast Query Service、2 operation）の operation・データ型・enum・エラー型（全ページ）
+- 収録済み: `frauddetector`（Amazon Fraud Detector、73 operation）の operation・データ型・enum・エラー型（全ページ）
+- 収録済み: `kendra`（AWSKendraFrontendService、66 operation）の operation・データ型・enum・エラー型（全ページ）
+- 収録済み: `kendra-ranking`（Amazon Kendra Intelligent Ranking、9 operation）の operation・データ型・enum・エラー型（全ページ）
+- 収録済み: `lex-model-building-service`（Amazon Lex Model Building Service = Lex V1、42 operation）の operation・データ型・enum・エラー型（全ページ）。全 operation がモデルで deprecated。Lex V1 のサポート終了は各ページの `## Notes`
+- 一部: `lex-models-v2`（Amazon Lex Model Building V2）のデータ型・enum・エラー型（`shapes-1.md`・`shapes-2.md`・`shapes-3.md`）と operation のうち `operations-1.md` の 47 operation（`operations-2.md`・`operations-3.md` は未収録）
 - 未収録: 収録済み 8 モデル以外の 27 モデル（`lex-runtime-service`、`lex-runtime-v2`、`lookoutequipment`、`machine-learning`、`personalize`、`personalize-events`、`personalize-runtime`、`polly`、`qapps`、`qbusiness`、`rekognition`、`sagemaker`、`sagemaker-a2i-runtime`、`sagemaker-edge`、`sagemaker-featurestore-runtime`、`sagemaker-gateway-runtime`、`sagemaker-geospatial`、`sagemaker-inference-router-runtime`、`sagemaker-metrics`、`sagemaker-runtime`、`sagemaker-runtime-http2`、`sagemakerjobruntime`、`sagemakertrainingsessionruntime`、`textract`、`transcribe`、`transcribe-streaming`、`translate`）
 - 未収録: IAM アクションのページ（`references/iam-actions/`）
 - 手書きガイド: 未収録（範囲は未定）
@@ -69,6 +69,7 @@ skills/aws-ml-services/
         shapes-1.md
       lex-models-v2/
         README.md
+        operations-1.md
         shapes-1.md
         shapes-2.md
         shapes-3.md
@@ -94,14 +95,14 @@ skills/aws-ml-services/
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
 | 収録済みのモデルから目的のものを探したい | api | [references/api/README.md](references/api/README.md) |
-| Amazon Comprehend のエンティティ・PII・感情・構文・言語検出、文書分類、非同期ジョブ、flywheel などの operation（`DetectEntities`・`ClassifyDocument` 等）と IAM アクション、データ型、enum、エラー型（`Entity`・`PiiEntity` 等）を知りたい | api (comprehend) | [references/api/comprehend/README.md](references/api/comprehend/README.md) |
-| Amazon Forecast の予測子・データセット・インポート・forecast・export・what-if・monitor などの operation（`CreateAutoPredictor`・`CreateForecast`・`CreateDatasetImportJob` 等）と IAM アクション、データ型、enum、エラー型（`Schema`・`FeaturizationConfig`・`PredictorSummary` 等）を知りたい | api (forecast) | [references/api/forecast/README.md](references/api/forecast/README.md) |
-| Amazon Forecast Query Service の operation（`QueryForecast`・`QueryWhatIfForecast`）と IAM アクション、データ型（`DataPoint`・`Forecast` 等）を知りたい | api (forecastquery) | [references/api/forecastquery/README.md](references/api/forecastquery/README.md) |
-| Amazon Fraud Detector の operation（`GetEventPrediction`・`PutDetector`・`CreateModelVersion`・`SendEvent` 等）と IAM アクション、データ型、enum、エラー型（`Rule`・`Model`・`ModelScores`・`RuleResult` 等）を知りたい | api (frauddetector) | [references/api/frauddetector/README.md](references/api/frauddetector/README.md) |
-| Amazon Kendra（`kendra`）の index・data source・文書投入・検索などの operation（`Query`・`Retrieve`・`BatchPutDocument`・`CreateIndex` 等）と IAM アクション、データ型、enum、エラー型（`QueryResultItem`・`DataSourceConfiguration`・`AttributeFilter` 等）を知りたい | api (kendra) | [references/api/kendra/README.md](references/api/kendra/README.md) |
-| Amazon Kendra Intelligent Ranking の operation（`Rescore`・`CreateRescoreExecutionPlan` 等）と IAM アクション、データ型、enum、エラー型（`Document`・`RescoreResultItem` 等）を知りたい | api (kendra-ranking) | [references/api/kendra-ranking/README.md](references/api/kendra-ranking/README.md) |
+| Amazon Comprehend のエンティティ・PII・感情・構文・言語検出、文書分類、非同期ジョブ、flywheel などの operation（`DetectEntities`・`ClassifyDocument` 等）と IAM アクション、データ型、enum、エラー型（`Entity`・`PiiEntity` 等） | api (comprehend) | [references/api/comprehend/README.md](references/api/comprehend/README.md) |
+| Amazon Forecast の予測子・データセット・インポート・forecast・export・what-if・monitor などの operation（`CreateAutoPredictor`・`CreateForecast`・`CreateDatasetImportJob` 等）と IAM アクション、データ型、enum、エラー型（`Schema`・`FeaturizationConfig`・`PredictorSummary` 等） | api (forecast) | [references/api/forecast/README.md](references/api/forecast/README.md) |
+| Amazon Forecast Query Service の operation（`QueryForecast`・`QueryWhatIfForecast`）と IAM アクション、データ型（`DataPoint`・`Forecast` 等） | api (forecastquery) | [references/api/forecastquery/README.md](references/api/forecastquery/README.md) |
+| Amazon Fraud Detector の operation（`GetEventPrediction`・`PutDetector`・`CreateModelVersion`・`SendEvent` 等）と IAM アクション、データ型、enum、エラー型（`Rule`・`Model`・`ModelScores`・`RuleResult` 等） | api (frauddetector) | [references/api/frauddetector/README.md](references/api/frauddetector/README.md) |
+| Amazon Kendra（`kendra`）の index・data source・文書投入・検索などの operation（`Query`・`Retrieve`・`BatchPutDocument`・`CreateIndex` 等）と IAM アクション、データ型、enum、エラー型（`QueryResultItem`・`DataSourceConfiguration`・`AttributeFilter` 等） | api (kendra) | [references/api/kendra/README.md](references/api/kendra/README.md) |
+| Amazon Kendra Intelligent Ranking の operation（`Rescore`・`CreateRescoreExecutionPlan` 等）と IAM アクション、データ型、enum、エラー型（`Document`・`RescoreResultItem` 等） | api (kendra-ranking) | [references/api/kendra-ranking/README.md](references/api/kendra-ranking/README.md) |
 | Amazon Lex V1（`lex-model-building-service`）の bot・intent・slot type・alias・import / export・V2 移行の operation（`PutBot`・`GetBot`・`PutIntent`・`StartMigration` 等。全 operation がモデルで deprecated）と IAM アクション、データ型・enum・エラー型（`Intent`・`Slot`・`BotMetadata` 等） | api (lex-model-building-service) | [references/api/lex-model-building-service/README.md](references/api/lex-model-building-service/README.md) |
-| Amazon Lex Model Building V2（`lex-models-v2`）のデータ型・enum・エラー型（`BotSummary`・`DialogAction`・`ConditionalSpecification`・`IntentConfirmationSetting` 等。operation は未収録） | api (lex-models-v2) | [references/api/lex-models-v2/README.md](references/api/lex-models-v2/README.md) |
+| Amazon Lex Model Building V2（`lex-models-v2`）の bot・locale・alias・intent・slot・custom vocabulary・export の operation（`CreateBot`・`BuildBotLocale`・`CreateIntent`・`DescribeBot` 等。`operations-1.md` 分のみ）と IAM アクション、データ型・enum・エラー型（`BotSummary`・`DialogAction`・`ConditionalSpecification` 等） | api (lex-models-v2) | [references/api/lex-models-v2/README.md](references/api/lex-models-v2/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -119,8 +120,8 @@ skills/aws-ml-services/
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`comprehend` 2017-11-27・`forecast` 2018-06-26・`forecastquery` 2018-06-26・`frauddetector` 2019-11-15・`kendra` 2019-02-03・`kendra-ranking` 2022-10-19・`lex-model-building-service` 2017-04-19・`lex-models-v2` 2020-08-07）
 - operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_comprehend.html`、`list_forecast.html`、`list_frauddetector.html`、`list_kendra.html`、`list_kendra-ranking.html`、`list_lex.html`、`list_lex-v2.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - Lex V1 のサポート終了（`lex-model-building-service` の `## Notes`）: Amazon Connect Customer Administrator Guide の "Add an Amazon Lex bot to Connect Customer"（`https://docs.aws.amazon.com/connect/latest/adminguide/amazon-lex.html`）、取得 2026-12-17（CC BY-SA 4.0）
-- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<service>/<version>/service-2.json`（`comprehend`・`forecast`・`forecastquery`・`frauddetector`・`kendra`・`kendra-ranking`・`lex-models`、版は上記と同じ）から `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `comprehend`・`forecast`・`forecastquery`・`frauddetector`・`kendra`・`kendra-ranking`・`lex-models` ページに載るコマンドのみ（`lex-models` の operation は載っていない）
+- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<service>/<version>/service-2.json`（`comprehend`・`forecast`・`forecastquery`・`frauddetector`・`kendra`・`kendra-ranking`・`lex-models`・`lexv2-models`、版は上記と同じ）から `xform_name` で導出
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `comprehend`・`forecast`・`forecastquery`・`frauddetector`・`kendra`・`kendra-ranking`・`lex-models`・`lexv2-models` ページに載るコマンドのみ（`lex-models` の operation は載っていない）
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
