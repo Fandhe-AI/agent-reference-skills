@@ -8,10 +8,11 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Operations of `kendra-ranking` (sdkId `Kendra Ranking`, protocol `awsJson1_0`), from the Smithy model. Nested types link to `shapes-N.md`.
 
-Generated example (not in the official docs): the request line of `CreateRescoreExecutionPlan`, built from the `smithy.api#http` trait; no values or body.
+Generated example (not in the official docs): the request line of `CreateRescoreExecutionPlan`, built from the awsJson1_0 protocol (`X-Amz-Target: <service>.<operation>`); no values or body.
 
 ```http
-POST /rescore-execution-plans HTTP/1.1
+POST / HTTP/1.1
+X-Amz-Target: AWSKendraRerankingFrontendService.CreateRescoreExecutionPlan
 ```
 
 ## Options / Props
@@ -19,7 +20,7 @@ POST /rescore-execution-plans HTTP/1.1
 ### `CreateRescoreExecutionPlan`
 
 - Creates a rescore execution plan. A rescore execution plan is an Amazon Kendra Intelligent Ranking resource used for provisioning the `Rescore` API. You set the number of capacity units that you require for Amazon Kendra Intelligent Ranking to rescore or re-rank a search service's results.<br>For an example of using the `CreateRescoreExecutionPlan` API, including using the Python and Java SDKs, see [Semantically ranking a search service's results](https://docs.aws.amazon.com/kendra/latest/dg/search-service-rerank.html).
-- HTTP: `POST /rescore-execution-plans` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: AWSKendraRerankingFrontendService.CreateRescoreExecutionPlan`
 - CLI: `aws kendra-ranking create-rescore-execution-plan`
 - boto3: `create_rescore_execution_plan` (client `kendra-ranking`)
 - IAM actions: `kendra-ranking:CreateRescoreExecutionPlan`, `kendra-ranking:TagResource`
@@ -46,7 +47,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 ### `DeleteRescoreExecutionPlan`
 
 - Deletes a rescore execution plan. A rescore execution plan is an Amazon Kendra Intelligent Ranking resource used for provisioning the `Rescore` API.
-- HTTP: `DELETE /rescore-execution-plans/{Id}` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: AWSKendraRerankingFrontendService.DeleteRescoreExecutionPlan`
 - CLI: `aws kendra-ranking delete-rescore-execution-plan`
 - boto3: `delete_rescore_execution_plan` (client `kendra-ranking`)
 - IAM actions: `kendra-ranking:DeleteRescoreExecutionPlan`
@@ -64,7 +65,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 ### `DescribeRescoreExecutionPlan`
 
 - Gets information about a rescore execution plan. A rescore execution plan is an Amazon Kendra Intelligent Ranking resource used for provisioning the `Rescore` API.
-- HTTP: `GET /rescore-execution-plans/{Id}` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: AWSKendraRerankingFrontendService.DescribeRescoreExecutionPlan`
 - CLI: `aws kendra-ranking describe-rescore-execution-plan`
 - boto3: `describe_rescore_execution_plan` (client `kendra-ranking`)
 - IAM actions: `kendra-ranking:DescribeRescoreExecutionPlan`
@@ -94,7 +95,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 ### `ListRescoreExecutionPlans`
 
 - Lists your rescore execution plans. A rescore execution plan is an Amazon Kendra Intelligent Ranking resource used for provisioning the `Rescore` API.
-- HTTP: `GET /rescore-execution-plans` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: AWSKendraRerankingFrontendService.ListRescoreExecutionPlans`
 - CLI: `aws kendra-ranking list-rescore-execution-plans`
 - boto3: `list_rescore_execution_plans` (client `kendra-ranking`)
 - IAM actions: `kendra-ranking:ListRescoreExecutionPlans`
@@ -141,7 +142,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 ### `Rescore`
 
 - Rescores or re-ranks search results from a search service such as OpenSearch (self managed). You use the semantic search capabilities of Amazon Kendra Intelligent Ranking to improve the search service's results.
-- HTTP: `POST /rescore-execution-plans/{RescoreExecutionPlanId}/rescore` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: AWSKendraRerankingFrontendService.Rescore`
 - CLI: `aws kendra-ranking rescore`
 - boto3: `rescore` (client `kendra-ranking`)
 - IAM actions: `kendra-ranking:Rescore`
@@ -208,7 +209,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 ### `UpdateRescoreExecutionPlan`
 
 - Updates a rescore execution plan. A rescore execution plan is an Amazon Kendra Intelligent Ranking resource used for provisioning the `Rescore` API. You can update the number of capacity units you require for Amazon Kendra Intelligent Ranking to rescore or re-rank a search service's results.
-- HTTP: `PUT /rescore-execution-plans/{Id}` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: AWSKendraRerankingFrontendService.UpdateRescoreExecutionPlan`
 - CLI: `aws kendra-ranking update-rescore-execution-plan`
 - boto3: `update_rescore_execution_plan` (client `kendra-ranking`)
 - IAM actions: `kendra-ranking:UpdateRescoreExecutionPlan`
