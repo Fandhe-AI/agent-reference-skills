@@ -1,7 +1,7 @@
 ---
 name: aws-cost-billing
 description: >
-  AWS (Amazon Web Services) のコスト管理・請求系 API operation・データ型。bcm-data-exports・bcm-dashboards・bcm-recommended-actions・applicationcostprofiler・billing・billingconductor・budgets・compute-optimizer-automation・compute-optimizer。CreateExport・CreateDashboard・ListRecommendedActions・PutReportDefinition・CreateBillingView・CreateBillingGroup・CreatePricingPlan・CreateBudget・ListAccounts、IAM actions 行、boto3・CLI 名。部分収録
+  AWS (Amazon Web Services) のコスト管理・請求 API・データ型。bcm-data-exports・bcm-dashboards・bcm-recommended-actions・applicationcostprofiler・billing・billingconductor・budgets・compute-optimizer-automation・compute-optimizer・cost-explorer。CreateExport・CreateDashboard・ListRecommendedActions・PutReportDefinition・CreateBillingView・CreateBillingGroup・CreatePricingPlan・CreateBudget・ListAccounts、IAM actions・boto3・CLI 名。部分収録
 user-invocable: false
 ---
 
@@ -12,7 +12,8 @@ AWS (Amazon Web Services) のコスト管理・請求系スキル。現在は部
 - 収録済み: `applicationcostprofiler`（AWS Application Cost Profiler）・`bcm-dashboards`（AWS Billing and Cost Management Dashboards）・`bcm-data-exports`（AWS Billing and Cost Management Data Exports）・`bcm-recommended-actions`（AWS Billing and Cost Management Recommended Actions）の一部。operation は各 `operations-1.md`、データ型は `shapes-1.md`
 - 収録済み: `billing`（AWS Billing）・`billingconductor`（AWSBillingConductor）の全 operation とデータ型。operation は各 `operations-1.md`、データ型は `shapes-1.md`
 - 収録済み: `budgets`（AWS Budgets）・`compute-optimizer-automation`（AWS Compute Optimizer Automation）・`compute-optimizer`（AWS Compute Optimizer）・`cost-and-usage-report-service`（AWS Cost and Usage Report Service）の全 operation とデータ型。operation は各 `operations-1.md`、データ型は `shapes-1.md`（`compute-optimizer` は `shapes-2.md` まで）
-- 未収録: `cost-explorer`・`cost-optimization-hub`・`freetier`・`invoicing`・`payments`・`pricing`・`pricing-plan-manager`・`savingsplans`・`sustainability`・`taxsettings`
+- 収録済み（データ型のみ、operation は未収録）: `cost-explorer`（AWS Cost Explorer Service）のデータ型（`shapes-1.md`・`shapes-2.md`）
+- 未収録: `cost-optimization-hub`・`freetier`・`invoicing`・`payments`・`pricing`・`pricing-plan-manager`・`savingsplans`・`sustainability`・`taxsettings`
 - 未収録: IAM アクションのページ（`references/iam-actions/`）
 - 未収録: 手書きガイド
 
@@ -68,6 +69,10 @@ skills/aws-cost-billing/
         README.md
         operations-1.md
         shapes-1.md
+      cost-explorer/
+        README.md
+        shapes-1.md
+        shapes-2.md
 ```
 
 `samples/` と `scripts/` は無い。
@@ -85,6 +90,7 @@ skills/aws-cost-billing/
 - `Generated example (not in the official docs)` で始まる要求行は、`http` trait から組んだ生成例で、公式例ではない
 - `PutReportDefinition` は `applicationcostprofiler` と `cost-and-usage-report-service` の両方にある。各モデルの README で区別する
 - `ListRecommendedActions` は `bcm-recommended-actions` と `compute-optimizer-automation` の両方にある。各モデルの README で区別する
+- `cost-explorer` はデータ型のみで、operation は引けない
 - 範囲外の operation・モデルは未収録のため、このスキルでは引けない
 
 ## タスク → カテゴリ マッピング
@@ -102,6 +108,7 @@ skills/aws-cost-billing/
 | Compute Optimizer Automation の operation（CreateAutomationRule・ListAutomationRules・StartAutomationEvent・RollbackAutomationEvent・ListRecommendedActions 等）の入出力・エラー、データ型 | api (compute-optimizer-automation) | [compute-optimizer-automation](references/api/compute-optimizer-automation/README.md) |
 | Compute Optimizer の operation（GetEC2InstanceRecommendations・GetAutoScalingGroupRecommendations・ExportEC2InstanceRecommendations・GetEnrollmentStatus・PutRecommendationPreferences 等）の入出力・エラー、データ型 | api (compute-optimizer) | [compute-optimizer](references/api/compute-optimizer/README.md) |
 | Cost and Usage Report の operation（PutReportDefinition・DescribeReportDefinitions・ModifyReportDefinition・DeleteReportDefinition 等）の入出力・エラー、データ型 | api (cost-and-usage-report-service) | [cost-and-usage-report-service](references/api/cost-and-usage-report-service/README.md) |
+| Cost Explorer のデータ型・エラー型（operation は未収録） | api (cost-explorer) | [cost-explorer](references/api/cost-explorer/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -114,7 +121,7 @@ skills/aws-cost-billing/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`applicationcostprofiler` 2020-09-10、`bcm-dashboards` 2025-08-18、`bcm-data-exports` 2023-11-26、`bcm-recommended-actions` 2024-11-14、`billing` 2023-09-07、`billingconductor` 2021-07-30、`budgets` 2016-10-20、`compute-optimizer` 2019-11-01、`compute-optimizer-automation` 2025-09-22、`cost-and-usage-report-service` 2017-01-06）
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`applicationcostprofiler` 2020-09-10、`bcm-dashboards` 2025-08-18、`bcm-data-exports` 2023-11-26、`bcm-recommended-actions` 2024-11-14、`billing` 2023-09-07、`billingconductor` 2021-07-30、`budgets` 2016-10-20、`compute-optimizer` 2019-11-01、`compute-optimizer-automation` 2025-09-22、`cost-and-usage-report-service` 2017-01-06、`cost-explorer` 2017-10-25）
 - operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_billing.html`・`list_billingconductor.html`・`list_bcm-dashboards.html`・`list_bcm-data-exports.html`・`list_bcm-recommended-actions.html`・`list_budgets.html`・`list_compute-optimizer-automation.html`・`list_compute-optimizer.html`・`list_cur.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `service-2.json` から `xform_name` で導出（operations ページがある 10 モデル: `applicationcostprofiler`・`bcm-dashboards`・`bcm-data-exports`・`bcm-recommended-actions`・`billing`・`billingconductor`・`budgets`・`compute-optimizer-automation`・`compute-optimizer`・`cost-and-usage-report-service` のみ）
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の各モデルのページに載るコマンドのみ（operations ページがある 10 モデル: `applicationcostprofiler`・`bcm-dashboards`・`bcm-data-exports`・`bcm-recommended-actions`・`billing`・`billingconductor`・`budgets`・`compute-optimizer-automation`・`compute-optimizer`・`cost-and-usage-report-service` のみ）
