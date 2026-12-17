@@ -1,0 +1,4 @@
+model	operation	action
+ses	SendEmail	ses:SendRawEmail
+ses	SendEmail	ses:SendTemplatedEmail
+sso-oidc	CreateToken	sso-oauth:CreateTokenWithIAM
