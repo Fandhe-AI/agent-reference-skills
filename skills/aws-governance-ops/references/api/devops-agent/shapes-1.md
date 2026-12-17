@@ -392,7 +392,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `name` | string | yes | length 1..128; pattern `^[a-zA-Z0-9_-]+$` | MCP server name. |
 | `endpoint` | string | yes | length 1..2048; pattern `^https://[a-zA-Z0-9.-]+(?::[0-9]+)?(?:/.*)?$` | MCP server endpoint URL. |
-| `description` | string | no | length ..500; length 1..1000; pattern `^[\p{L}\p{N}\p{P}\p{S}\p{Z}]+$`; sensitive | Optional description for the MCP server. |
+| `description` | string | no | length ..500; pattern `^[\p{L}\p{N}\p{P}\p{S}\p{Z}]+$`; sensitive | Optional description for the MCP server. |
 | `authorizationConfig` | [DatadogAuthorizationConfig](shapes-1.md#datadogauthorizationconfig) | yes |  | Datadog MCP server authorization configuration (only authorization discovery is supported). |
 
 ### DayOfWeek
@@ -527,11 +527,13 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 - Kind: structure
 - Configuration for GitLab project integration.
 
+Adapted (not in the official docs): the second example host name in the `instanceIdentifier` row is replaced with the placeholder `gitlab.example.com`.
+
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `projectId` | string | yes |  | GitLab numeric project ID. |
 | `projectPath` | string | yes |  | Full GitLab project path (e.g., namespace/project-name). |
-| `instanceIdentifier` | string | no |  | GitLab instance identifier (e.g., gitlab.com or e2e.gamma.dev.us-east-1.gitlab.falco.ai.aws.dev) |
+| `instanceIdentifier` | string | no |  | GitLab instance identifier (e.g., gitlab.com or gitlab.example.com) |
 | `runtimeRoleArn` | string | no | length 1..255; pattern `^arn:(aws\|aws-cn\|aws-us-gov):iam::\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$`; deprecated: Superseded by the ReleaseManagement association. Configure the runtime role on the ReleaseManagement association and reference it via releaseManagementAssociationId. | Optional role ARN that AIDevOps assumes at runtime for automatic verification testing and VPC connectivity on this association. |
 | `releaseManagementAssociationId` | string | no | length 1..255; pattern `^[a-zA-Z0-9-]+$` | The identifier of the release management association that this project maps to for automatic verification testing. |
 
@@ -607,7 +609,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `name` | string | yes | length 1..128; pattern `^[a-zA-Z0-9_-]+$` | MCP server name. |
 | `endpoint` | string | yes | length 1..2048; pattern `^https://[a-zA-Z0-9.-]+(?::[0-9]+)?(?:/.*)?$` | MCP server endpoint URL. |
-| `description` | string | no | length ..500; length 1..1000; pattern `^[\p{L}\p{N}\p{P}\p{S}\p{Z}]+$`; sensitive | Optional description for the MCP server. |
+| `description` | string | no | length ..500; pattern `^[\p{L}\p{N}\p{P}\p{S}\p{Z}]+$`; sensitive | Optional description for the MCP server. |
 | `authorizationConfig` | [MCPServerAuthorizationConfig](shapes-1.md#mcpserverauthorizationconfig) | yes |  | Grafana MCP server authorization configuration (experimental). |
 
 ### IamAuthConfiguration
@@ -762,7 +764,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `headers` | map<string, string> | yes | length 1..3; length ..10 |  |
+| `headers` | map<string, string> | yes | length 1..3 |  |
 
 ### MCPServerDetails
 
@@ -773,7 +775,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `name` | string | yes | length 1..128; pattern `^[a-zA-Z0-9_-]+$` | MCP server name. |
 | `endpoint` | string | yes | length 1..2048; pattern `^https://[a-zA-Z0-9.-]+(?::[0-9]+)?(?:/.*)?$` | MCP server endpoint URL. |
-| `description` | string | no | length ..500; length 1..1000; pattern `^[\p{L}\p{N}\p{P}\p{S}\p{Z}]+$`; sensitive | Optional description for the MCP server. |
+| `description` | string | no | length ..500; pattern `^[\p{L}\p{N}\p{P}\p{S}\p{Z}]+$`; sensitive | Optional description for the MCP server. |
 | `authorizationConfig` | [MCPServerAuthorizationConfig](shapes-1.md#mcpserverauthorizationconfig) | yes |  | MCP server authorization configuration. |
 
 ### MCPServerNewRelicConfiguration
@@ -799,7 +801,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `returnToEndpoint` | string | yes | pattern `^https://([a-zA-Z0-9.-]*\.(console\.(aws\|aws-dev)\|awsc-(integ\|preprod)\.aws)\.amazon\.com\|[a-zA-Z0-9-]+\.aidevops(-beta\|-gamma)?\.global\.app\.aws)(/.*)?$` | The endpoint to return to after OAuth flow completes (must be AWS console domain) |
 | `authorizationUrl` | string | yes | pattern `^https://[a-zA-Z0-9.-]+(?::[0-9]+)?(?:/.*)?$` | OAuth authorization URL for 3LO authentication. |
 | `exchangeUrl` | string | yes | pattern `^https://[a-zA-Z0-9.-]+(?::[0-9]+)?(?:/.*)?$` | OAuth token exchange URL. |
-| `clientSecret` | string | no | length 0..512; pattern `^[\S]*$`; length 1..512; pattern `^[\S]+$`; sensitive | OAuth client secret for authenticating with the service. Required for confidential clients or when PKCE is not supported. Optional for public clients using PKCE. |
+| `clientSecret` | string | no | length 0..512; pattern `^[\S]*$`; sensitive | OAuth client secret for authenticating with the service. Required for confidential clients or when PKCE is not supported. Optional for public clients using PKCE. |
 | `supportCodeChallenge` | boolean | no | model default `false` | Whether the service supports PKCE (Proof Key for Code Exchange) for enhanced security during the OAuth flow. |
 | `scopes` | list<string> | no | length ..100 | OAuth scopes for 3LO authentication. The service will always request scope offline_access. |
 
@@ -839,7 +841,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `name` | string | yes | length 1..128; pattern `^[a-zA-Z0-9_-]+$` | MCP server name. |
 | `endpoint` | string | yes | length 1..2048; pattern `^https://[a-zA-Z0-9.-]+(?::[0-9]+)?(?:/.*)?$` | MCP server endpoint URL. |
-| `description` | string | no | length ..500; length 1..1000; pattern `^[\p{L}\p{N}\p{P}\p{S}\p{Z}]+$`; sensitive | Optional description for the MCP server. |
+| `description` | string | no | length ..500; pattern `^[\p{L}\p{N}\p{P}\p{S}\p{Z}]+$`; sensitive | Optional description for the MCP server. |
 | `authorizationConfig` | [MCPServerSigV4AuthorizationConfig](shapes-1.md#mcpserversigv4authorizationconfig) | yes |  | MCP Server SigV4 authorization configuration. |
 
 ### MCPServerSplunkConfiguration
@@ -1295,7 +1297,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `name` | string | yes | length 1..128; pattern `^[a-zA-Z0-9_-]+$` | MCP server name. |
 | `endpoint` | string | yes | length 1..2048; pattern `^https://[a-zA-Z0-9.-]+(?::[0-9]+)?(?:/.*)?$` | MCP server endpoint URL. |
-| `description` | string | no | length ..500; length 1..1000; pattern `^[\p{L}\p{N}\p{P}\p{S}\p{Z}]+$`; sensitive | Optional description for the MCP server. |
+| `description` | string | no | length ..500; pattern `^[\p{L}\p{N}\p{P}\p{S}\p{Z}]+$`; sensitive | Optional description for the MCP server. |
 | `region` | string | yes | length 1..50; pattern `^(\*\|[a-z]{2,4}(-[a-z]+)+-\d+)$` | AWS region for SigV4 signing. Use '\*' for SigV4a multi-region signing. |
 | `service` | string | yes | length 1..100 | AWS service name for SigV4 signing. |
 | `roleArn` | string | yes | length 0..255; model default `""`; deprecated: Use mcpRoleArn instead. | IAM role ARN to assume for SigV4 signing. |
@@ -1331,7 +1333,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `name` | string | yes | length 1..128; pattern `^[a-zA-Z0-9_-]+$` |  |
 | `endpoint` | string | yes | length 1..2048; pattern `^https://[a-zA-Z0-9.-]+(?::[0-9]+)?(?:/.*)?$` |  |
-| `description` | string | no | length ..500; length 1..1000; pattern `^[\p{L}\p{N}\p{P}\p{S}\p{Z}]+$`; sensitive |  |
+| `description` | string | no | length ..500; pattern `^[\p{L}\p{N}\p{P}\p{S}\p{Z}]+$`; sensitive |  |
 | `authorizationMethod` | [RemoteAgentAuthorizationMethod](shapes-1.md#remoteagentauthorizationmethod) | yes |  | The authorization method used by the remote agent. |
 | `apiKeyHeader` | string | no |  | If the remote agent uses API key authentication, the header name. |
 
@@ -1344,7 +1346,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `name` | string | yes | length 1..128; pattern `^[a-zA-Z0-9_-]+$` |  |
 | `endpoint` | string | yes | length 1..2048; pattern `^https://[a-zA-Z0-9.-]+(?::[0-9]+)?(?:/.*)?$` |  |
-| `description` | string | no | length ..500; length 1..1000; pattern `^[\p{L}\p{N}\p{P}\p{S}\p{Z}]+$`; sensitive |  |
+| `description` | string | no | length ..500; pattern `^[\p{L}\p{N}\p{P}\p{S}\p{Z}]+$`; sensitive |  |
 | `region` | string | yes | length 1..50; pattern `^(\*\|[a-z]{2,4}(-[a-z]+)+-\d+)$` |  |
 | `service` | string | yes | length 1..100 | The AWS service name for SigV4 signing. |
 | `roleArn` | string | no | length 1..255; pattern `^arn:(aws\|aws-cn\|aws-us-gov):iam::\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$` |  |
@@ -1452,7 +1454,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `name` | string | yes | length 1..128; pattern `^[a-zA-Z0-9_-]+$` |  |
 | `endpoint` | string | yes | length 1..2048; pattern `^https://[a-zA-Z0-9.-]+(?::[0-9]+)?(?:/.*)?$` |  |
-| `description` | string | no | length ..500; length 1..1000; pattern `^[\p{L}\p{N}\p{P}\p{S}\p{Z}]+$`; sensitive |  |
+| `description` | string | no | length ..500; pattern `^[\p{L}\p{N}\p{P}\p{S}\p{Z}]+$`; sensitive |  |
 | `authorizationConfig` | [RemoteAgentAuthorizationConfig](shapes-1.md#remoteagentauthorizationconfig) | yes |  | Remote agent authorization configuration. |
 
 ## Notes
@@ -1462,6 +1464,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 - Deprecated: members of the data type `GitLabConfiguration`: `runtimeRoleArn` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Superseded by the ReleaseManagement association. Configure the runtime role on the ReleaseManagement association and reference it via releaseManagementAssociationId.", since "2026-08-04").
 - Deprecated: members of the data type `MCPServerSigV4AuthorizationConfig`: `roleArn` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Use mcpRoleArn instead.", since "2026-05-27").
 - Deprecated: members of the data type `RegisteredMCPServerSigV4Details`: `roleArn` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Use mcpRoleArn instead.", since "2026-05-27").
+- Adapted from the official docs: the model documentation of `GitLabConfiguration.instanceIdentifier` gives `gitlab.com` and a second example host name that names an AWS test environment (its labels include `e2e`, `gamma` and `dev`) rather than a GitLab instance customers use; the table shows the reserved example domain `gitlab.example.com` in its place so that the internal host name is not repeated
 
 ## Related
 

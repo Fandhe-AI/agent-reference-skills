@@ -284,7 +284,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `name` | string | yes | length 1..128; pattern `^[a-zA-Z0-9_-]+$` |  |
 | `endpoint` | string | yes | length 1..2048; pattern `^https://[a-zA-Z0-9.-]+(?::[0-9]+)?(?:/.*)?$` |  |
-| `description` | string | no | length ..500; length 1..1000; pattern `^[\p{L}\p{N}\p{P}\p{S}\p{Z}]+$`; sensitive |  |
+| `description` | string | no | length ..500; pattern `^[\p{L}\p{N}\p{P}\p{S}\p{Z}]+$`; sensitive |  |
 | `authorizationConfig` | [RemoteAgentSigV4AuthorizationConfig](shapes-2.md#remoteagentsigv4authorizationconfig) | yes |  | Remote agent SigV4 authorization configuration. |
 
 ### ResourceConfigDnsResolution
