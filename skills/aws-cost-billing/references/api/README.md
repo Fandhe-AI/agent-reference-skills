@@ -9,3 +9,5 @@
 | AWS Billing (`billing`) | You can use the Billing API to programatically list the billing views available to you for a given time period. | [billing/README.md](billing/README.md) |
 | AWSBillingConductor (`billingconductor`) | Billing Conductor is a fully managed service that you can use to customize a pro forma version of your billing data ... | [billingconductor/README.md](billingconductor/README.md) |
 | AWS Budgets (`budgets`) | Use the Amazon Web Services Budgets API to plan your service usage, service costs, and instance reservations. | [budgets/README.md](budgets/README.md) |
+| AWS Compute Optimizer (`compute-optimizer`) | Compute Optimizer is a service that analyzes the configuration and utilization metrics of your Amazon Web Services ... | [compute-optimizer/README.md](compute-optimizer/README.md) |
+| Compute Optimizer Automation (`compute-optimizer-automation`) | Automation is a feature within Amazon Web Services Compute Optimizer that enables you to apply optimization ... | [compute-optimizer-automation/README.md](compute-optimizer-automation/README.md) |
