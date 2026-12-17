@@ -11,3 +11,4 @@
 | AWS Budgets (`budgets`) | Use the Amazon Web Services Budgets API to plan your service usage, service costs, and instance reservations. | [budgets/README.md](budgets/README.md) |
 | AWS Compute Optimizer (`compute-optimizer`) | Compute Optimizer is a service that analyzes the configuration and utilization metrics of your Amazon Web Services ... | [compute-optimizer/README.md](compute-optimizer/README.md) |
 | Compute Optimizer Automation (`compute-optimizer-automation`) | Automation is a feature within Amazon Web Services Compute Optimizer that enables you to apply optimization ... | [compute-optimizer-automation/README.md](compute-optimizer-automation/README.md) |
+| AWS Cost and Usage Report Service (`cost-and-usage-report-service`) | You can use the Amazon Web Services Cost and Usage Report API to programmatically create, query, and delete Amazon Web ... | [cost-and-usage-report-service/README.md](cost-and-usage-report-service/README.md) |
