@@ -9,3 +9,4 @@
 | AWSKendraFrontendService (`kendra`) | Amazon Kendra is a service for indexing large document sets. | [kendra/README.md](kendra/README.md) |
 | Amazon Kendra Intelligent Ranking (`kendra-ranking`) | Amazon Kendra Intelligent Ranking uses Amazon Kendra semantic search capabilities to intelligently re-rank a search ... | [kendra-ranking/README.md](kendra-ranking/README.md) |
 | Amazon Lex Model Building Service (`lex-model-building-service`) | Amazon Lex is an AWS service for building conversational voice and text interfaces. | [lex-model-building-service/README.md](lex-model-building-service/README.md) |
+| Amazon Lex Model Building V2 (`lex-models-v2`) | This document provides detailed information about the Amazon Lex V2 API actions and their parameters. | [lex-models-v2/README.md](lex-models-v2/README.md) |
