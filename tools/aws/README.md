@@ -114,7 +114,7 @@ PY
 | `cli_ref_commands.tsv`（684 KB） | CLI v2 リファレンスの索引から作る大きな派生表（`gen_ops.py` が読む） | `cli_ref_list.py <html dir> cli_ref_commands.tsv`（CLI v2 リファレンス 461 名前空間の索引ページを取り直してから） |
 | `LICENSE.draft.md`・`LICENSE.draft.aws-cdk.md`・`LICENSE.draft.aws-sdk-python.md`・`lic/` | `make_license_draft.py` の出力と、その入力のライセンス本文の取得物 | `lic/` に pin した各上流の LICENSE / NOTICE を取り直して `make_license_draft.py`（`--extra`）を実行する。`skills/aws-*/LICENSE.md` のスキル名を `{{SKILL}}` に戻しても作れる |
 | `out/`・`gen-measure/`・`evidence-A/` | 生成物（`gen14`〜`gen85`・`cli-waiters-v*`）・検査結果・unit の一覧・実行記録 | `gen_all.sh` → `run_checks.sh`、`plan_units.py` / `cli_waiter_units_v3.py` |
-| `trial-prep.md`・`trial-rounds.md` | 秘密情報ゲートが Secrets Manager の ARN の例（`secret` の後に `:` と ARN の残りが続く形）を鍵名の規則に当てる（誤検出）。保管の条件（ゲートのヒット 0 件）を満たさないため収録しない | 試行 PR（2026-12-01〜03）の準備と経過のメモ。内容は `phase0-B.md`・`decisions-guides.md`・各ツールの docstring に要点がある |
+| `trial-prep.md`・`trial-rounds.md` | 秘密情報ゲートが Secrets Manager の ARN の例（`secret` の後に `:` と ARN の残りが続く形）を鍵名の規則に当てる（誤検出）。保管の条件（ゲートのヒット 0 件）を満たさないため収録しない。gen85 の `secret_gate.py` で足した Secrets Manager の ARN の例外（2026-12-14）は形が厳密に合う ARN だけを除くため、2026-12-17 にこの版で検査しても 2 件とも要確認が 1 件ずつ残る | 試行 PR（2026-12-01〜03）の準備と経過のメモ。内容は `phase0-B.md`・`decisions-guides.md`・各ツールの docstring に要点がある |
 | `agent-ids.md`・`brief-noreply.txt` | 作業セッションのサブエージェント ID と、作業者のアカウントに関わるメモ | 不要 |
 | 計測・実行記録（`ratelimit-*.tsv`・`*-log.tsv`・`check_*_run.txt`・`estimate*.txt`・`fence-*.txt`・`lint-gen-all.txt`・`measure_*.tsv`・`iam_measure.tsv`・`doc_stats.txt`・`fullmd-head.tsv`・`guides-raw.tsv`・`note-parity.tsv`・`ai-*scan*.tsv`・`boundary-candidates.tsv`・`boundary-summary.txt`） | Phase 0 の取得記録・計測・走査の出力 | 各ツール（`estimate.py`・`a_*.py`・`fence_audit.py` ほか）を再実行する |
 | `__pycache__/`、`tools/bak/`、`*.bak*`（`*.bak-<日付>-gen<N>`・`*.<日付>.bak`・`bak_excluded.tsv.*` を含む） | キャッシュ・作業中の退避 | 不要 |
@@ -122,7 +122,7 @@ PY
 
 ## 既知の制約
 
-- `tools/unit_tree.py` と `tools/plan_units.py` は既定で `out/`（`units-v11/`・`gen38/`・`cli-waiters-v12/`）の生成物と unit 一覧を前提にする（`unit_tree.py` は `--units` / `--gen` で別の一覧・生成物を渡せる）。`out/` は保管していないため、再生成した生成物から unit 一覧を作り直してから使う
+- `tools/unit_tree.py` は既定で `out/`（`units-v11/`・`gen38/`・`cli-waiters-v12/`）の生成物と unit 一覧を前提にし（`--units` / `--gen` で別の一覧・生成物を渡せる）、`tools/plan_units.py` は `out/` の生成物を引数に取る。`out/` は保管していないため、再生成した生成物から unit 一覧を作り直してから使う
 - `tools/run_checks.sh` の `base` / `prev` 引数は比較の基準になる過去の生成物（`out/base13-reference` など）を前提にする。保管していないため、初回は main の `skills/aws-*` の写しなどを基準に渡す
 - `tools/secret_gate.py` をこのファイル自身に通すと、`NOT_SECRET_TOKEN = {...` の行（48 行目）が鍵名の規則に 1 件当たる（誤検出）。`tools/azure/` の同じ扱いで、利用者の判断で許容している
 - 試行 PR のメモ `trial-prep.md`・`trial-rounds.md` は上記のとおり収録していない。`tools/gen_ops.py`・`tools/unit_tree.py`・`tools/fence_audit.py`・`tools/cli_ref_list.py`・`tools/make_trial_tree.py` と指示書（`brief-*.md`）にはこれらへの参照が残る
