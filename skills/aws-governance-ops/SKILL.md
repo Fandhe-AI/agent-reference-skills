@@ -1,7 +1,7 @@
 ---
 name: aws-governance-ops
 description: >
-  AWS (Amazon Web Services) のガバナンス・運用系 API・データ型。abuse-signal・account・appconfig・appconfigdata・artifact・auditmanager・chatbot・config-service・controlcatalog・license-manager・mpa、notifications の型。CreateAbuseReport・PutAlternateContact・CreateApplication・GetLatestConfiguration・GetReport・CreateAssessment・PutConfigRule・SelectResourceConfig・CheckoutLicense・CreateApprovalTeam。IAM actions・boto3・CLI 名。部分収録
+  AWS (Amazon Web Services) のガバナンス・運用系 API・データ型。account・appconfig・appconfigdata・auditmanager・chatbot・config-service・license-manager・mpa、notifications の型ほか。EnableRegion・PutAlternateContact・CreateApplication・CreateConfigurationProfile・StartDeployment・GetLatestConfiguration・CreateAssessment・CreateCustomAction・PutConfigRule・CheckoutLicense・CreateApprovalTeam。IAM actions・boto3・CLI 名。部分収録
 user-invocable: false
 ---
 
@@ -26,13 +26,16 @@ skills/aws-governance-ops/
   references/
     api/                     # 機械生成: Smithy モデル
       README.md
-      abuse-signal/ と account/  # README.md / operations-1.md / shapes-1.md
+      abuse-signal/      # README.md / operations-1.md / shapes-1.md
+      account/           # README.md / operations-1.md / shapes-1.md
       appconfig/         # README.md / operations-1.md〜operations-2.md / shapes-1.md
       appconfigdata/     # README.md / operations-1.md / shapes-1.md
-      artifact/ と chatbot/      # README.md / operations-1.md / shapes-1.md
+      artifact/          # README.md / operations-1.md / shapes-1.md
       auditmanager/      # README.md / operations-1.md〜operations-2.md / shapes-1.md
+      chatbot/           # README.md / operations-1.md / shapes-1.md
       config-service/    # README.md / operations-1.md〜operations-2.md / shapes-1.md〜shapes-3.md
-      controlcatalog/ と controltower/  # README.md / operations-1.md / shapes-1.md
+      controlcatalog/    # README.md / operations-1.md / shapes-1.md
+      controltower/      # README.md / operations-1.md / shapes-1.md
       devops-agent/      # README.md / operations-1.md〜operations-2.md / shapes-1.md〜shapes-2.md
       fis/               # README.md / operations-1.md / shapes-1.md
       health/            # README.md / operations-1.md / shapes-1.md
