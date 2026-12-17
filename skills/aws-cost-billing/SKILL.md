@@ -1,7 +1,7 @@
 ---
 name: aws-cost-billing
 description: >
-  AWS (Amazon Web Services) のコスト管理・請求系 API operation・データ型。bcm-data-exports・bcm-dashboards・bcm-recommended-actions・applicationcostprofiler・billing・billingconductor・budgets・compute-optimizer-automation・compute-optimizer。CreateExport・CreateDashboard・ListRecommendedActions・PutReportDefinition・CreateBillingView・CreateBillingGroup・CreatePricingPlan・CreateBudget・ListAccounts、IAM actions 行、boto3・CLI 名。部分収録
+  AWS コスト管理・請求 API operation・データ型。bcm-data-exports・bcm-dashboards・bcm-recommended-actions・applicationcostprofiler・billing・billingconductor・budgets・compute-optimizer-automation・compute-optimizer・cost-and-usage-report-service (cur)。CreateExport・PutReportDefinition・DescribeReportDefinitions・CreateBillingGroup・CreateBudget・GetEC2InstanceRecommendations、boto3・CLI 名。部分収録
 user-invocable: false
 ---
 
@@ -96,7 +96,7 @@ skills/aws-cost-billing/
 | Dashboards の operation（CreateDashboard・GetDashboard・ListDashboards・CreateScheduledReport・ExecuteScheduledReport 等）の入出力・エラー、データ型 | api (bcm-dashboards) | [bcm-dashboards](references/api/bcm-dashboards/README.md) |
 | Recommended Actions の operation（ListRecommendedActions）の入出力・エラー、データ型 | api (bcm-recommended-actions) | [bcm-recommended-actions](references/api/bcm-recommended-actions/README.md) |
 | Application Cost Profiler の operation（PutReportDefinition・GetReportDefinition・ListReportDefinitions・ImportApplicationUsage 等）の入出力・エラー、データ型 | api (applicationcostprofiler) | [applicationcostprofiler](references/api/applicationcostprofiler/README.md) |
-| Billing の operation（CreateBillingView・ListBillingViews・GetCredits・ListContracts 等）の入出力・エラー、データ型 | api (billing) | [billing](references/api/billing/README.md) |
+| Billing の operation（ListBillingViews・GetCredits・ListContracts 等）の入出力・エラー、データ型 | api (billing) | [billing](references/api/billing/README.md) |
 | Billing Conductor の operation（CreateBillingGroup・CreatePricingPlan・CreatePricingRule・CreateCustomLineItem・GetBillingGroupCostReport 等）の入出力・エラー、データ型 | api (billingconductor) | [billingconductor](references/api/billingconductor/README.md) |
 | Budgets の operation（CreateBudget・DescribeBudgets・UpdateBudget・CreateBudgetAction・ExecuteBudgetAction 等）の入出力・エラー、データ型 | api (budgets) | [budgets](references/api/budgets/README.md) |
 | Compute Optimizer Automation の operation（CreateAutomationRule・ListAutomationRules・StartAutomationEvent・RollbackAutomationEvent・ListRecommendedActions 等）の入出力・エラー、データ型 | api (compute-optimizer-automation) | [compute-optimizer-automation](references/api/compute-optimizer-automation/README.md) |
