@@ -8,3 +8,4 @@
 | Amazon Fraud Detector (`frauddetector`) | This is the Amazon Fraud Detector API Reference. | [frauddetector/README.md](frauddetector/README.md) |
 | AWSKendraFrontendService (`kendra`) | Amazon Kendra is a service for indexing large document sets. | [kendra/README.md](kendra/README.md) |
 | Amazon Kendra Intelligent Ranking (`kendra-ranking`) | Amazon Kendra Intelligent Ranking uses Amazon Kendra semantic search capabilities to intelligently re-rank a search ... | [kendra-ranking/README.md](kendra-ranking/README.md) |
+| Amazon Lex Model Building Service (`lex-model-building-service`) | Amazon Lex is an AWS service for building conversational voice and text interfaces. | [lex-model-building-service/README.md](lex-model-building-service/README.md) |
