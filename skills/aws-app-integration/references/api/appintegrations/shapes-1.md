@@ -80,7 +80,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `CreatedTime` | timestamp | no |  | The time when the application was created. |
 | `LastModifiedTime` | timestamp | no |  | The time when the application was last modified. |
 | `LastModifiedRegion` | string | no | length 1..25; pattern `^[a-z]{2,4}(-[a-z0-9]+){1,3}$` | The Amazon Web Services Region where the application was last modified. |
-| `IsService` | boolean | no | default `false`; deprecated: IsService has been deprecated in favor of ApplicationType | Indicates whether the application is a service. |
+| `IsService` | boolean | no | model default `false`; deprecated: IsService has been deprecated in favor of ApplicationType | Indicates whether the application is a service. |
 | `ApplicationType` | [ApplicationType](shapes-1.md#applicationtype) | no |  | The type of application. |
 
 ### ApplicationType

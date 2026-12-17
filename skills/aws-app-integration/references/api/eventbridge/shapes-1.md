@@ -269,7 +269,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `Key` | string | no | length 0..512; pattern `^[!#$%&'*+-.^_`\|~0-9a-zA-Z]+$` | The key for the parameter. |
+| `Key` | string | no | length 0..512; pattern `` ^[!#$%&'*+-.^_`\|~0-9a-zA-Z]+$ `` | The key for the parameter. |
 | `Value` | string | no | length 0..512; pattern `^[ \t]*[\x20-\x7E]+([ \t]+[\x20-\x7E]+)*[ \t]*$`; sensitive | The value associated with the key. |
 | `IsValueSecret` | boolean | no | model default `false` | Specifies whether the value is a secret. |
 

@@ -72,7 +72,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `activityArn` | string | yes | length 1..256 | The Amazon Resource Name (ARN) that identifies the activity. |
-| `name` | string | yes | length 1..80 | The name of the activity.<br>A name must not contain:<br>- white space<br>- brackets `< > { } [ ]`<br>- wildcard characters `? *`<br>- special characters `" # % \ ^ \| ~` $ & , ; : /`<br>- control characters (`U+0000-001F`, `U+007F-009F`, `U+FFFE-FFFF`)<br>- surrogates (`U+D800-DFFF`)<br>- invalid characters (`U+10FFFF`)<br>To enable logging with CloudWatch Logs, the name should only contain 0-9, A-Z, a-z, - and _. |
+| `name` | string | yes | length 1..80 | The name of the activity.<br>A name must not contain:<br>- white space<br>- brackets `< > { } [ ]`<br>- wildcard characters `? *`<br>- special characters `` " # % \ ^ \| ~ ` $ & , ; : / ``<br>- control characters (`U+0000-001F`, `U+007F-009F`, `U+FFFE-FFFF`)<br>- surrogates (`U+D800-DFFF`)<br>- invalid characters (`U+10FFFF`)<br>To enable logging with CloudWatch Logs, the name should only contain 0-9, A-Z, a-z, - and \_. |
 | `creationDate` | timestamp | yes |  | The date the activity is created. |
 
 ### ActivityScheduleFailedEventDetails
@@ -270,7 +270,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `executionArn` | string | yes | length 1..256 | The Amazon Resource Name (ARN) that identifies the execution. |
 | `stateMachineArn` | string | yes | length 1..256 | The Amazon Resource Name (ARN) of the state machine that ran the execution. |
-| `name` | string | yes | length 1..80 | The name of the execution.<br>A name must not contain:<br>- white space<br>- brackets `< > { } [ ]`<br>- wildcard characters `? *`<br>- special characters `" # % \ ^ \| ~` $ & , ; : /`<br>- control characters (`U+0000-001F`, `U+007F-009F`, `U+FFFE-FFFF`)<br>- surrogates (`U+D800-DFFF`)<br>- invalid characters (`U+10FFFF`)<br>To enable logging with CloudWatch Logs, the name should only contain 0-9, A-Z, a-z, - and _. |
+| `name` | string | yes | length 1..80 | The name of the execution.<br>A name must not contain:<br>- white space<br>- brackets `< > { } [ ]`<br>- wildcard characters `? *`<br>- special characters `` " # % \ ^ \| ~ ` $ & , ; : / ``<br>- control characters (`U+0000-001F`, `U+007F-009F`, `U+FFFE-FFFF`)<br>- surrogates (`U+D800-DFFF`)<br>- invalid characters (`U+10FFFF`)<br>To enable logging with CloudWatch Logs, the name should only contain 0-9, A-Z, a-z, - and \_. |
 | `status` | [ExecutionStatus](shapes-1.md#executionstatus) | yes |  | The current status of the execution. |
 | `startDate` | timestamp | yes |  | The date the execution started. |
 | `stopDate` | timestamp | no |  | If the execution already ended, the date the execution stopped. |
@@ -983,7 +983,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `name` | string | yes | length 1..80 | The name of the state.<br>A name must not contain:<br>- white space<br>- brackets `< > { } [ ]`<br>- wildcard characters `? *`<br>- special characters `" # % \ ^ \| ~` $ & , ; : /`<br>- control characters (`U+0000-001F`, `U+007F-009F`, `U+FFFE-FFFF`)<br>- surrogates (`U+D800-DFFF`)<br>- invalid characters (`U+10FFFF`)<br>To enable logging with CloudWatch Logs, the name should only contain 0-9, A-Z, a-z, - and _. |
+| `name` | string | yes | length 1..80 | The name of the state.<br>A name must not contain:<br>- white space<br>- brackets `< > { } [ ]`<br>- wildcard characters `? *`<br>- special characters `` " # % \ ^ \| ~ ` $ & , ; : / ``<br>- control characters (`U+0000-001F`, `U+007F-009F`, `U+FFFE-FFFF`)<br>- surrogates (`U+D800-DFFF`)<br>- invalid characters (`U+10FFFF`)<br>To enable logging with CloudWatch Logs, the name should only contain 0-9, A-Z, a-z, - and \_. |
 | `output` | string | no | length 0..262144; sensitive | The JSON output data of the state. Length constraints apply to the payload size, and are expressed as bytes in UTF-8 encoding. |
 | `outputDetails` | [HistoryEventExecutionDataDetails](shapes-1.md#historyeventexecutiondatadetails) | no |  | Contains details about the output of an execution history event. |
 | `assignedVariables` | map<string, string> | no |  | Map of variable name and value as a serialized JSON representation. |
@@ -1043,7 +1043,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `stateMachineArn` | string | yes | length 1..256 | The Amazon Resource Name (ARN) that identifies the state machine. |
-| `name` | string | yes | length 1..80 | The name of the state machine.<br>A name must not contain:<br>- white space<br>- brackets `< > { } [ ]`<br>- wildcard characters `? *`<br>- special characters `" # % \ ^ \| ~` $ & , ; : /`<br>- control characters (`U+0000-001F`, `U+007F-009F`, `U+FFFE-FFFF`)<br>- surrogates (`U+D800-DFFF`)<br>- invalid characters (`U+10FFFF`)<br>To enable logging with CloudWatch Logs, the name should only contain 0-9, A-Z, a-z, - and _. |
+| `name` | string | yes | length 1..80 | The name of the state machine.<br>A name must not contain:<br>- white space<br>- brackets `< > { } [ ]`<br>- wildcard characters `? *`<br>- special characters `` " # % \ ^ \| ~ ` $ & , ; : / ``<br>- control characters (`U+0000-001F`, `U+007F-009F`, `U+FFFE-FFFF`)<br>- surrogates (`U+D800-DFFF`)<br>- invalid characters (`U+10FFFF`)<br>To enable logging with CloudWatch Logs, the name should only contain 0-9, A-Z, a-z, - and \_. |
 | `type` | [StateMachineType](shapes-1.md#statemachinetype) | yes |  |  |
 | `creationDate` | timestamp | yes |  | The date the state machine is created. |
 

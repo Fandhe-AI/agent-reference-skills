@@ -31,7 +31,7 @@ Request (`CreateApplicationRequest`):
 | `ClientToken` | string | body | no | length 1..2048; pattern `.*` | A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see [Making retries safe with idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/). |
 | `Tags` | map<string, string> | body | no | length 1..200 | The tags used to organize, track, or control access for this resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }. |
 | `Permissions` | list<string> | body | no | length 0..150 | The configuration of events or requests that the application has access to. |
-| `IsService` | boolean | body | no | default `false`; deprecated: IsService has been deprecated in favor of ApplicationType | Indicates whether the application is a service. |
+| `IsService` | boolean | body | no | model default `false`; deprecated: IsService has been deprecated in favor of ApplicationType | Indicates whether the application is a service. |
 | `InitializationTimeout` | integer | body | no | range 1..600000 | The maximum time in milliseconds allowed to establish a connection with the workspace. |
 | `ApplicationConfig` | [ApplicationConfig](shapes-1.md#applicationconfig) | body | no |  | The configuration settings for the application. |
 | `IframeConfig` | [IframeConfig](shapes-1.md#iframeconfig) | body | no |  | The iframe configuration for the application. |
@@ -179,7 +179,7 @@ Request (`DeleteApplicationRequest`):
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
 | `Arn` | string | uri | yes | length 1..2048; pattern `^(arn:aws:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.-]{0,1023}\|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})(:[\w\$]+)?$` | The Amazon Resource Name (ARN) of the Application. |
-| `Force` | boolean | query `force` | no | default `false` | Specifies whether to delete the application even if it still has application associations. If `true`, the operation removes the application and its associations. If `false` or absent, the delete fails when associations exist.<br>Important:<br>Setting this parameter to `true` permanently removes all of the application's associations. Doing so might impact other resources that rely on and reference the application. This action can't be undone. |
+| `Force` | boolean | query `force` | no | model default `false` | Specifies whether to delete the application even if it still has application associations. If `true`, the operation removes the application and its associations. If `false` or absent, the delete fails when associations exist.<br>Important:<br>Setting this parameter to `true` permanently removes all of the application's associations. Doing so might impact other resources that rely on and reference the application. This action can't be undone. |
 
 Response (`DeleteApplicationResponse`):
 
@@ -271,7 +271,7 @@ Response (`GetApplicationResponse`):
 | `LastModifiedRegion` | string | body | length 1..25; pattern `^[a-z]{2,4}(-[a-z0-9]+){1,3}$` | The Amazon Web Services Region where the application was last modified. |
 | `Tags` | map<string, string> | body | length 1..200 | The tags used to organize, track, or control access for this resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }. |
 | `Permissions` | list<string> | body | length 0..150 | The configuration of events or requests that the application has access to. |
-| `IsService` | boolean | body | default `false`; deprecated: IsService has been deprecated in favor of ApplicationType | Indicates whether the application is a service. |
+| `IsService` | boolean | body | model default `false`; deprecated: IsService has been deprecated in favor of ApplicationType | Indicates whether the application is a service. |
 | `InitializationTimeout` | integer | body | range 1..600000 | The maximum time in milliseconds allowed to establish a connection with the workspace. |
 | `ApplicationConfig` | [ApplicationConfig](shapes-1.md#applicationconfig) | body |  | The configuration settings for the application. |
 | `IframeConfig` | [IframeConfig](shapes-1.md#iframeconfig) | body |  | The iframe configuration for the application. |
@@ -737,6 +737,8 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/appintegrations/service/2020-07-29/appintegrations-2020-07-29.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Deprecated: input members of the operation `CreateApplication`: `Subscriptions` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Subscriptions has been replaced with Permissions"); `Publications` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Publications has been replaced with Permissions"); `IsService` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "IsService has been deprecated in favor of ApplicationType", since "2025-12-01").
+- Deprecated: input members of the operation `UpdateApplication`: `Subscriptions` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Subscriptions has been replaced with Permissions"); `Publications` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Publications has been replaced with Permissions"); `IsService` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "IsService has been deprecated in favor of ApplicationType", since "2025-12-01").
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_appintegrations.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
 - Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/appintegrations/2020-07-29/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.

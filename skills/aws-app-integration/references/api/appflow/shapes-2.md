@@ -29,12 +29,12 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `canUseAsSource` | boolean | no | default `false` | Specifies whether the connector can be used as a source. |
-| `canUseAsDestination` | boolean | no | default `false` | Specifies whether the connector can be used as a destination. |
+| `canUseAsSource` | boolean | no | model default `false` | Specifies whether the connector can be used as a source. |
+| `canUseAsDestination` | boolean | no | model default `false` | Specifies whether the connector can be used as a destination. |
 | `supportedDestinationConnectors` | list<[ConnectorType](shapes-1.md#connectortype)> | no | length 0..100 | Lists the connectors that are available for use as destinations. |
 | `supportedSchedulingFrequencies` | list<[ScheduleFrequencyType](shapes-2.md#schedulefrequencytype)> | no |  | Specifies the supported flow frequency for that connector. |
-| `isPrivateLinkEnabled` | boolean | no | default `false` | Specifies if PrivateLink is enabled for that connector. |
-| `isPrivateLinkEndpointUrlRequired` | boolean | no | default `false` | Specifies if a PrivateLink endpoint URL is required. |
+| `isPrivateLinkEnabled` | boolean | no | model default `false` | Specifies if PrivateLink is enabled for that connector. |
+| `isPrivateLinkEndpointUrlRequired` | boolean | no | model default `false` | Specifies if a PrivateLink endpoint URL is required. |
 | `supportedTriggerTypes` | list<[TriggerType](shapes-2.md#triggertype)> | no |  | Specifies the supported trigger types for the flow. |
 | `connectorMetadata` | [ConnectorMetadata](shapes-2.md#connectormetadata) | no |  | Specifies connector-specific metadata such as `oAuthScopes`, `supportedRegions`, `privateLinkServiceUrl`, and so on. |
 | `connectorType` | [ConnectorType](shapes-1.md#connectortype) | no |  | The connector type. |
@@ -88,9 +88,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `identifier` | string | yes | length 0..128; pattern `^\S+$` | The unique identifier of the connector field. |
 | `parentIdentifier` | string | no | length 0..128; pattern `^\S+$` | The parent identifier of the connector field. |
 | `label` | string | no | length 0..128; pattern `.*` | The label applied to a connector entity field. |
-| `isPrimaryKey` | boolean | no | default `false` | Booelan value that indicates whether this field can be used as a primary key. |
+| `isPrimaryKey` | boolean | no | model default `false` | Booelan value that indicates whether this field can be used as a primary key. |
 | `defaultValue` | string | no | length 0..2048; pattern `.*` | Default value that can be assigned to this field. |
-| `isDeprecated` | boolean | no | default `false` | Booelan value that indicates whether this field is deprecated or not. |
+| `isDeprecated` | boolean | no | model default `false` | Booelan value that indicates whether this field is deprecated or not. |
 | `supportedFieldTypeDetails` | [SupportedFieldTypeDetails](shapes-2.md#supportedfieldtypedetails) | no |  | Contains details regarding the supported `FieldType`, including the corresponding `filterOperators` and `supportedValues`. |
 | `description` | string | no | length 0..1024; pattern `^[\s\w/!@#+=.-]*$` | A description of the connector entity field. |
 | `sourceProperties` | [SourceFieldProperties](shapes-2.md#sourcefieldproperties) | no |  | The properties that can be applied to a field when the connector is being used as a source. |
@@ -275,11 +275,11 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `isCreatable` | boolean | no | default `false` | Specifies if the destination field can be created by the current user. |
-| `isNullable` | boolean | no | default `false` | Specifies if the destination field can have a null value. |
-| `isUpsertable` | boolean | no | default `false` | Specifies if the flow run can either insert new rows in the destination field if they do not already exist, or update them if they do. |
-| `isUpdatable` | boolean | no | default `false` | Specifies whether the field can be updated during an `UPDATE` or `UPSERT` write operation. |
-| `isDefaultedOnCreate` | boolean | no | default `false` | Specifies whether the field can use the default value during a Create operation. |
+| `isCreatable` | boolean | no | model default `false` | Specifies if the destination field can be created by the current user. |
+| `isNullable` | boolean | no | model default `false` | Specifies if the destination field can have a null value. |
+| `isUpsertable` | boolean | no | model default `false` | Specifies if the flow run can either insert new rows in the destination field if they do not already exist, or update them if they do. |
+| `isUpdatable` | boolean | no | model default `false` | Specifies whether the field can be updated during an `UPDATE` or `UPSERT` write operation. |
+| `isDefaultedOnCreate` | boolean | no | model default `false` | Specifies whether the field can use the default value during a Create operation. |
 | `supportedWriteOperations` | list<[WriteOperationType](shapes-2.md#writeoperationtype)> | no |  | A list of supported write operations. For each write operation listed, this field can be used in `idFieldNames` when that write operation is present as a destination option. |
 
 ### DestinationFlowConfig
@@ -391,8 +391,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `instanceUrl` | string | no | length 0..256; pattern `^\S+$` | The location of the Salesforce resource. |
-| `isSandboxEnvironment` | boolean | no | default `false` | Indicates whether the connector profile applies to a sandbox or production environment. |
-| `usePrivateLinkForMetadataAndAuthorization` | boolean | no | default `false` | If the connection mode for the connector profile is private, this parameter sets whether Amazon AppFlow uses the private network to send metadata and authorization calls to Salesforce. Amazon AppFlow sends private calls through Amazon Web Services PrivateLink. These calls travel through Amazon Web Services infrastructure without being exposed to the public internet.<br>Set either of the following values:<br>true<br>Amazon AppFlow sends all calls to Salesforce over the private network.<br>These private calls are:<br>- Calls to get metadata about your Salesforce records. This metadata describes your Salesforce objects and their fields.<br>- Calls to get or refresh access tokens that allow Amazon AppFlow to access your Salesforce records.<br>- Calls to transfer your Salesforce records as part of a flow run.<br>false<br>The default value. Amazon AppFlow sends some calls to Salesforce privately and other calls over the public internet.<br>The public calls are:<br>- Calls to get metadata about your Salesforce records.<br>- Calls to get or refresh access tokens.<br>The private calls are:<br>- Calls to transfer your Salesforce records as part of a flow run. |
+| `isSandboxEnvironment` | boolean | no | model default `false` | Indicates whether the connector profile applies to a sandbox or production environment. |
+| `usePrivateLinkForMetadataAndAuthorization` | boolean | no | model default `false` | If the connection mode for the connector profile is private, this parameter sets whether Amazon AppFlow uses the private network to send metadata and authorization calls to Salesforce. Amazon AppFlow sends private calls through Amazon Web Services PrivateLink. These calls travel through Amazon Web Services infrastructure without being exposed to the public internet.<br>Set either of the following values:<br>true<br>Amazon AppFlow sends all calls to Salesforce over the private network.<br>These private calls are:<br>- Calls to get metadata about your Salesforce records. This metadata describes your Salesforce objects and their fields.<br>- Calls to get or refresh access tokens that allow Amazon AppFlow to access your Salesforce records.<br>- Calls to transfer your Salesforce records as part of a flow run.<br>false<br>The default value. Amazon AppFlow sends some calls to Salesforce privately and other calls over the public internet.<br>The public calls are:<br>- Calls to get metadata about your Salesforce records.<br>- Calls to get or refresh access tokens.<br>The private calls are:<br>- Calls to transfer your Salesforce records as part of a flow run. |
 
 ### SalesforceDataTransferApi
 
@@ -436,8 +436,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `object` | string | yes | length 0..512; pattern `^\S+$` | The object specified in the Salesforce flow source. |
-| `enableDynamicFieldUpdate` | boolean | no | default `false` | The flag that enables dynamic fetching of new (recently added) fields in the Salesforce objects while running a flow. |
-| `includeDeletedRecords` | boolean | no | default `false` | Indicates whether Amazon AppFlow includes deleted files in the flow run. |
+| `enableDynamicFieldUpdate` | boolean | no | model default `false` | The flag that enables dynamic fetching of new (recently added) fields in the Salesforce objects while running a flow. |
+| `includeDeletedRecords` | boolean | no | model default `false` | Indicates whether Amazon AppFlow includes deleted files in the flow run. |
 | `dataTransferApi` | [SalesforceDataTransferApi](shapes-2.md#salesforcedatatransferapi) | no |  | Specifies which Salesforce API is used by Amazon AppFlow when your flow transfers data from Salesforce.<br>AUTOMATIC<br>The default. Amazon AppFlow selects which API to use based on the number of records that your flow transfers from Salesforce. If your flow transfers fewer than 1,000,000 records, Amazon AppFlow uses Salesforce REST API. If your flow transfers 1,000,000 records or more, Amazon AppFlow uses Salesforce Bulk API 2.0.<br>Each of these Salesforce APIs structures data differently. If Amazon AppFlow selects the API automatically, be aware that, for recurring flows, the data output might vary from one flow run to the next. For example, if a flow runs daily, it might use REST API on one day to transfer 900,000 records, and it might use Bulk API 2.0 on the next day to transfer 1,100,000 records. For each of these flow runs, the respective Salesforce API formats the data differently. Some of the differences include how dates are formatted and null values are represented. Also, Bulk API 2.0 doesn't transfer Salesforce compound fields.<br>By choosing this option, you optimize flow performance for both small and large data transfers, but the tradeoff is inconsistent formatting in the output.<br>BULKV2<br>Amazon AppFlow uses only Salesforce Bulk API 2.0. This API runs asynchronous data transfers, and it's optimal for large sets of data. By choosing this option, you ensure that your flow writes consistent output, but you optimize performance only for large data transfers.<br>Note that Bulk API 2.0 does not transfer Salesforce compound fields.<br>REST_SYNC<br>Amazon AppFlow uses only Salesforce REST API. By choosing this option, you ensure that your flow writes consistent output, but you decrease performance for large data transfers that are better suited for Bulk API 2.0. In some cases, if your flow attempts to transfer a vary large set of data, it might fail wituh a timed out error. |
 
 ### ScheduleFrequencyType
@@ -739,9 +739,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `isRetrievable` | boolean | no | default `false` | Indicates whether the field can be returned in a search result. |
-| `isQueryable` | boolean | no | default `false` | Indicates if the field can be queried. |
-| `isTimestampFieldForIncrementalQueries` | boolean | no | default `false` | Indicates if this timestamp field can be used for incremental queries. |
+| `isRetrievable` | boolean | no | model default `false` | Indicates whether the field can be returned in a search result. |
+| `isQueryable` | boolean | no | model default `false` | Indicates if the field can be queried. |
+| `isTimestampFieldForIncrementalQueries` | boolean | no | model default `false` | Indicates if this timestamp field can be used for incremental queries. |
 
 ### SourceFlowConfig
 
@@ -1015,9 +1015,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `object` | string | yes | length 0..512; pattern `^\S+$` | The object specified in the Veeva flow source. |
 | `documentType` | string | no | length 0..512; pattern `^[\s\w_-]+$` | The document type specified in the Veeva document extract flow. |
-| `includeSourceFiles` | boolean | no | default `false` | Boolean value to include source files in Veeva document extract flow. |
-| `includeRenditions` | boolean | no | default `false` | Boolean value to include file renditions in Veeva document extract flow. |
-| `includeAllVersions` | boolean | no | default `false` | Boolean value to include All Versions of files in Veeva document extract flow. |
+| `includeSourceFiles` | boolean | no | model default `false` | Boolean value to include source files in Veeva document extract flow. |
+| `includeRenditions` | boolean | no | model default `false` | Boolean value to include file renditions in Veeva document extract flow. |
+| `includeAllVersions` | boolean | no | model default `false` | Boolean value to include All Versions of files in Veeva document extract flow. |
 
 ### WriteOperationType
 
