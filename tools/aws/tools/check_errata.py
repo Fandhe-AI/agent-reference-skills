@@ -6,7 +6,6 @@
 - E2 出典: guide_quote が、手元に保存した公式ページ（data/errata-src/ の Markdown twin。URL の .html を .md にし、
   docs.aws.amazon.com/ の後の / を __ にしたファイル名。Service Authorization Reference の list_*.html は data/sar_full.md）に
   verbatim である（twin の {{...}} の書き方の違いは比べる前に外す）。
-- kind adapted の行は E2 を見ず、E3 は Notes の `- Adapted from the official docs: <comment>` の行で見る（2026-12-13）。
 - E3 ページ: そのモデルの生成ページのどれかの Notes に `<shape>.<member>` と url を含む正誤の行がある。
 --partial: 一部のページだけの木では、シェイプ（または operation）の見出しが木にある行だけ E3 を見る。
 --self-test: match を壊した行・guide_quote を壊した行・ページに無い行で E1・E2・E3 がそれぞれ NG になることを確かめる。"""
@@ -28,11 +27,6 @@ def norm(t):
 def local_source(url):
     if '/service-authorization/latest/reference/list_' in url:
         return os.path.join(A, 'data', 'sar_full.md')
-    # 2026-12-14: Docker のドキュメント（docs.docker.com の Markdown twin = URL の末尾の / を .md にしたもの）。ファイル名は
-    # ホストから始めて / を __ にしたもの（ECS の DockerVolumeConfiguration の docker volume create のオプション）
-    if url.startswith('https://docs.docker.com/'):
-        rel = url.split('https://', 1)[1].split('#')[0].rstrip('/') + '.md'
-        return os.path.join(A, 'data', 'errata-src', rel.replace('/', '__'))
     rel = url.split('https://docs.aws.amazon.com/', 1)[-1].split('#')[0]
     rel = re.sub(r'\.html$', '.md', rel)
     return os.path.join(A, 'data', 'errata-src', rel.replace('/', '__'))
@@ -52,21 +46,10 @@ def check(e, models, gen):
         doc = sh.get(key, {}).get('traits', {}).get('smithy.api#documentation', '') if key else ''
     else:
         doc = sh.get(key, {}).get('members', {}).get(e['member'], {}).get('traits', {}).get('smithy.api#documentation', '') if key else ''
-    if e['match'].startswith('pattern:'):   # 2026-12-14: メンバーに効く smithy.api#pattern（メンバー自身か target の trait）
-        m = sh.get(key, {}).get('members', {}).get(e['member'], {}) if key else {}
-        pat = m.get('traits', {}).get('smithy.api#pattern') or \
-            sh.get(m.get('target', ''), {}).get('traits', {}).get('smithy.api#pattern') or ''
-        if e['shape'] == '*' or e['member'] in ('-', '*') or e['match'][len('pattern:'):] not in pat:
-            probs.append(f'E1 `{e["shape"]}.{e["member"]}`: match not in the smithy.api#pattern of the member')
-    elif e['match'] not in plain(doc):
+    if e['match'] not in plain(doc):
         probs.append(f'E1 `{e["shape"]}.{e["member"]}`: match not in the model documentation')
-    # kind adapted（2026-12-13）: 安全性のために例を直した行で、出典の列は空。E2 は見ず、E3 は Notes の
-    # `- Adapted from the official docs: <comment>` の行で見る
-    adapted = e['kind'] == 'adapted'
-    src = local_source(e['url']) if not adapted else None
-    if adapted:
-        pass
-    elif not os.path.exists(src):
+    src = local_source(e['url'])
+    if not os.path.exists(src):
         probs.append(f'E2 no saved copy of {e["url"]} ({os.path.basename(src)})')
     elif norm(e['guide_quote']) not in norm(open(src, encoding='utf-8').read()):
         probs.append(f'E2 guide_quote not verbatim in {os.path.basename(src)}')
@@ -79,11 +62,6 @@ def check(e, models, gen):
         heads = {f'### {e["shape"]}', f'### `{e["shape"]}`', f'### `{base}`'}
         if not any(l.rstrip() in heads for p in pages for l in open(p, encoding='utf-8')):
             return probs
-    if adapted:
-        if not any(re.search(r'^' + re.escape('- Adapted from the official docs: ' + e['comment']) + r'$',
-                             open(p, encoding='utf-8').read(), re.M) for p in pages):
-            probs.append(f'E3 no Adapted Notes line for `{e["shape"]}.{e["member"]}` on the pages of {e["model"]}')
-        return probs
     tre = (r'[A-Za-z0-9]+\.' + re.escape(e['member'])) if e['shape'] == '*' else re.escape(tgt)
     if not any(re.search(r'^- (Source inconsistency|Corrected from the official docs): .*`' + tre
                          + r'`.*' + re.escape(e['url']), open(p, encoding='utf-8').read(), re.M) for p in pages):
