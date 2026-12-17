@@ -341,7 +341,7 @@ Request (`GetChannelRequest`):
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
 | `tableARN` | string | query `tableArn` | yes | length 1..2048; pattern `^(arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/[a-z0-9_-]{3,63}/table/[a-zA-Z0-9-_]{1,255})$` | The Amazon Resource Name (ARN) of the table that the channel belongs to. |
-| `channelId` | string | query `channelId` | no | length 1..64; pattern `^[a-z0-9-]+$`; default `"default"` | The identifier of the channel whose state you want to get. If you don't specify a channel, the operation uses `default`. Only `default` is supported. |
+| `channelId` | string | query `channelId` | no | length 1..64; pattern `^[a-z0-9-]+$`; model default `"default"` | The identifier of the channel whose state you want to get. If you don't specify a channel, the operation uses `default`. Only `default` is supported. |
 
 Response (`GetChannelResponse`):
 
@@ -1153,7 +1153,7 @@ Request (`PutRowsRequest`):
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
 | `tableARN` | string | query `tableArn` | yes | length 1..2048; pattern `^(arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/[a-z0-9_-]{3,63}/table/[a-zA-Z0-9-_]{1,255})$` | The Amazon Resource Name (ARN) of the table to write rows to. |
-| `channelId` | string | query `channelId` | no | length 1..64; pattern `^[a-z0-9-]+$`; default `"default"` | The identifier of the channel to write rows to. If you don't specify a channel, the operation uses `default`. Only `default` is supported. |
+| `channelId` | string | query `channelId` | no | length 1..64; pattern `^[a-z0-9-]+$`; model default `"default"` | The identifier of the channel to write rows to. If you don't specify a channel, the operation uses `default`. Only `default` is supported. |
 | `payload` | blob | payload | yes |  | The rows to write, encoded in the format that you specify in `payloadFormat`. The maximum payload size is 50 MiB (52,428,800 bytes), and the maximum number of rows is 500,000. |
 | `payloadFormat` | [PayloadFormat](shapes-1.md#payloadformat) | header `x-amz-payload-format` | yes |  | Specifies the format of the rows in `payload`. The following values are valid:<br>- `JSON` – Newline-delimited JSON: each row is one JSON object on its own line.<br>- `AVRO` – Apache Avro data in the Object Container File (OCF) format. Other Avro encodings, such as single-object encoding or Avro data without the container, aren't accepted. Each field of the writer schema must match a column of the table. |
 | `checksumAlgorithm` | [ChecksumAlgorithm](shapes-1.md#checksumalgorithm) | header `x-amz-sdk-checksum-algorithm` | no |  | (Optional) The algorithm to use to calculate the checksum of the payload. Each `PutRows` request must include a payload checksum. If you use an AWS SDK, the SDK calculates the checksum for you. If the checksum doesn't match the payload, the request fails with a `BadRequestException` error. |

@@ -30,7 +30,7 @@ Request (`CreateIdentityPoolInput`):
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `IdentityPoolName` | string | yes | length 1..128; pattern `^[\w\s+=,.@-]+$` | A string that you provide. |
-| `AllowUnauthenticatedIdentities` | boolean | yes | default `false` | TRUE if the identity pool supports unauthenticated logins. |
+| `AllowUnauthenticatedIdentities` | boolean | yes | model default `false` | TRUE if the identity pool supports unauthenticated logins. |
 | `AllowClassicFlow` | boolean | no |  | Enables or disables the Basic (Classic) authentication flow. For more information, see [Identity Pools (Federated Identities) Authentication Flow](https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flow.html) in the Amazon Cognito Developer Guide. |
 | `SupportedLoginProviders` | map<string, string> | no | length 0..10 | Optional key:value pairs mapping provider names to provider app IDs. |
 | `DeveloperProviderName` | string | no | length 1..128; pattern `^[\w._-]+$` | The "domain" by which Cognito will refer to your users. This name acts as a placeholder that allows your backend and the Cognito service to communicate about the developer provider. For the `DeveloperProviderName`, you can use letters as well as period (`.`), underscore (`_`), and dash (`-`).<br>Once you have set a developer provider name, you cannot change it. Please take care in setting this parameter. |
@@ -45,7 +45,7 @@ Response (`IdentityPool`):
 |---|---|---|---|
 | `IdentityPoolId` | string | length 1..55; pattern `^[\w-]+:[0-9a-f-]+$` | An identity pool ID in the format REGION:GUID. |
 | `IdentityPoolName` | string | length 1..128; pattern `^[\w\s+=,.@-]+$` | A string that you provide. |
-| `AllowUnauthenticatedIdentities` | boolean | default `false` | TRUE if the identity pool supports unauthenticated logins. |
+| `AllowUnauthenticatedIdentities` | boolean | model default `false` | TRUE if the identity pool supports unauthenticated logins. |
 | `AllowClassicFlow` | boolean |  | Enables or disables the Basic (Classic) authentication flow. For more information, see [Identity Pools (Federated Identities) Authentication Flow](https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flow.html) in the Amazon Cognito Developer Guide. |
 | `SupportedLoginProviders` | map<string, string> | length 0..10 | Optional key:value pairs mapping provider names to provider app IDs. |
 | `DeveloperProviderName` | string | length 1..128; pattern `^[\w._-]+$` | The "domain" by which Cognito will refer to your users. |
@@ -141,7 +141,7 @@ Response (`IdentityPool`):
 |---|---|---|---|
 | `IdentityPoolId` | string | length 1..55; pattern `^[\w-]+:[0-9a-f-]+$` | An identity pool ID in the format REGION:GUID. |
 | `IdentityPoolName` | string | length 1..128; pattern `^[\w\s+=,.@-]+$` | A string that you provide. |
-| `AllowUnauthenticatedIdentities` | boolean | default `false` | TRUE if the identity pool supports unauthenticated logins. |
+| `AllowUnauthenticatedIdentities` | boolean | model default `false` | TRUE if the identity pool supports unauthenticated logins. |
 | `AllowClassicFlow` | boolean |  | Enables or disables the Basic (Classic) authentication flow. For more information, see [Identity Pools (Federated Identities) Authentication Flow](https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flow.html) in the Amazon Cognito Developer Guide. |
 | `SupportedLoginProviders` | map<string, string> | length 0..10 | Optional key:value pairs mapping provider names to provider app IDs. |
 | `DeveloperProviderName` | string | length 1..128; pattern `^[\w._-]+$` | The "domain" by which Cognito will refer to your users. |
@@ -317,7 +317,7 @@ Request (`ListIdentitiesInput`):
 | `IdentityPoolId` | string | yes | length 1..55; pattern `^[\w-]+:[0-9a-f-]+$` | An identity pool ID in the format REGION:GUID. |
 | `MaxResults` | integer | yes | range 1..60 | The maximum number of identities to return. |
 | `NextToken` | string | no | length 1..65535; pattern `^[\S]+$` | A pagination token. |
-| `HideDisabled` | boolean | no | default `false` | An optional boolean parameter that allows you to hide disabled identities. If omitted, the ListIdentities API will include disabled identities in the response. |
+| `HideDisabled` | boolean | no | model default `false` | An optional boolean parameter that allows you to hide disabled identities. If omitted, the ListIdentities API will include disabled identities in the response. |
 
 Response (`ListIdentitiesResponse`):
 
@@ -574,7 +574,7 @@ Request (`IdentityPool`):
 |---|---|---|---|---|
 | `IdentityPoolId` | string | yes | length 1..55; pattern `^[\w-]+:[0-9a-f-]+$` | An identity pool ID in the format REGION:GUID. |
 | `IdentityPoolName` | string | yes | length 1..128; pattern `^[\w\s+=,.@-]+$` | A string that you provide. |
-| `AllowUnauthenticatedIdentities` | boolean | yes | default `false` | TRUE if the identity pool supports unauthenticated logins. |
+| `AllowUnauthenticatedIdentities` | boolean | yes | model default `false` | TRUE if the identity pool supports unauthenticated logins. |
 | `AllowClassicFlow` | boolean | no |  | Enables or disables the Basic (Classic) authentication flow. For more information, see [Identity Pools (Federated Identities) Authentication Flow](https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flow.html) in the Amazon Cognito Developer Guide. |
 | `SupportedLoginProviders` | map<string, string> | no | length 0..10 | Optional key:value pairs mapping provider names to provider app IDs. |
 | `DeveloperProviderName` | string | no | length 1..128; pattern `^[\w._-]+$` | The "domain" by which Cognito will refer to your users. |
@@ -589,7 +589,7 @@ Response (`IdentityPool`):
 |---|---|---|---|
 | `IdentityPoolId` | string | length 1..55; pattern `^[\w-]+:[0-9a-f-]+$` | An identity pool ID in the format REGION:GUID. |
 | `IdentityPoolName` | string | length 1..128; pattern `^[\w\s+=,.@-]+$` | A string that you provide. |
-| `AllowUnauthenticatedIdentities` | boolean | default `false` | TRUE if the identity pool supports unauthenticated logins. |
+| `AllowUnauthenticatedIdentities` | boolean | model default `false` | TRUE if the identity pool supports unauthenticated logins. |
 | `AllowClassicFlow` | boolean |  | Enables or disables the Basic (Classic) authentication flow. For more information, see [Identity Pools (Federated Identities) Authentication Flow](https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flow.html) in the Amazon Cognito Developer Guide. |
 | `SupportedLoginProviders` | map<string, string> | length 0..10 | Optional key:value pairs mapping provider names to provider app IDs. |
 | `DeveloperProviderName` | string | length 1..128; pattern `^[\w._-]+$` | The "domain" by which Cognito will refer to your users. |

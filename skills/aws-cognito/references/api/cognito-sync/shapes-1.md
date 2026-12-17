@@ -118,7 +118,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `IdentityId` | string | no | length 1..55; pattern `^[\w-]+:[0-9a-f-]+$` | A name-spaced GUID (for example, us-east-1:23EC4050-6AEA-7089-A2DD-08002EXAMPLE) created by Amazon Cognito. GUID generation is unique within a region. |
 | `IdentityPoolId` | string | no | length 1..55; pattern `^[\w-]+:[0-9a-f-]+$` | A name-spaced GUID (for example, us-east-1:23EC4050-6AEA-7089-A2DD-08002EXAMPLE) created by Amazon Cognito. GUID generation is unique within a region. |
 | `LastModifiedDate` | timestamp | no |  | Date on which the identity was last modified. |
-| `DatasetCount` | integer | no | default `0` | Number of datasets for the identity. |
+| `DatasetCount` | integer | no | model default `0` | Number of datasets for the identity. |
 | `DataStorage` | long | no |  | Total data storage for this identity. |
 
 ### InternalErrorException

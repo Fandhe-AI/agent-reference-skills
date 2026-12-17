@@ -81,7 +81,7 @@ Response (`CreateFileSystemResponse`):
 | `fileSystemArn` | string | body | pattern `^(arn:aws[-a-z]*:s3files:[0-9a-z-:]+:file-system/fs-[0-9a-f]{17,40})$` | The ARN for the S3 file system, in the format `arn:aws:s3files:region:account-id:file-system/file-system-id`. |
 | `fileSystemId` | string | body | length ..128; pattern `^(arn:aws[-a-z]*:s3files:[0-9a-z-:]+:file-system/fs-[0-9a-f]{17,40}\|fs-[0-9a-f]{17,40})$` | The ID of the file system, assigned by S3 Files. This ID is used to reference the file system in subsequent API calls. |
 | `bucket` | string | body | pattern `^(arn:aws[a-zA-Z0-9-]*:s3:::.+)$` | The Amazon Resource Name (ARN) of the S3 bucket associated with the file system. |
-| `prefix` | string | body | default `""` | The prefix within the S3 bucket that scopes the file system access. |
+| `prefix` | string | body | model default `""` | The prefix within the S3 bucket that scopes the file system access. |
 | `clientToken` | string | body | length 1..64; pattern `^(.+)$` | The client token used for idempotency. |
 | `kmsKeyId` | string | body | length ..2048; pattern `^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\|mrk-[0-9a-f]{32}\|alias/[a-zA-Z0-9/_-]+\|(arn:aws[-a-z]*:kms:[a-z0-9-]+:\d{12}:((key/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\|(key/mrk-[0-9a-f]{32})\|(alias/[a-zA-Z0-9/_-]+))))$` | The ARN or alias of the KMS key used for encryption. |
 | `status` | [LifeCycleState](shapes-1.md#lifecyclestate) | body |  | The lifecycle state of the file system. Valid values are: `AVAILABLE` (the file system is available for use), `CREATING` (the file system is being created), `DELETING` (the file system is being deleted), `DELETED` (the file system has been deleted), `ERROR` (the file system is in an error state), `MISCONFIGURED` (the file system has a misconfiguration), or `UPDATING` (the file system is being updated). |
@@ -290,7 +290,7 @@ Response (`GetFileSystemResponse`):
 | `fileSystemArn` | string | body | pattern `^(arn:aws[-a-z]*:s3files:[0-9a-z-:]+:file-system/fs-[0-9a-f]{17,40})$` | The Amazon Resource Name (ARN) of the file system. |
 | `fileSystemId` | string | body | length ..128; pattern `^(arn:aws[-a-z]*:s3files:[0-9a-z-:]+:file-system/fs-[0-9a-f]{17,40}\|fs-[0-9a-f]{17,40})$` | The ID of the file system. |
 | `bucket` | string | body | pattern `^(arn:aws[a-zA-Z0-9-]*:s3:::.+)$` | The Amazon Resource Name (ARN) of the S3 bucket. |
-| `prefix` | string | body | default `""` | The prefix in the S3 bucket that the file system provides access to. |
+| `prefix` | string | body | model default `""` | The prefix in the S3 bucket that the file system provides access to. |
 | `clientToken` | string | body | length 1..64; pattern `^(.+)$` | The client token used for idempotency when the file system was created. |
 | `kmsKeyId` | string | body | length ..2048; pattern `^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\|mrk-[0-9a-f]{32}\|alias/[a-zA-Z0-9/_-]+\|(arn:aws[-a-z]*:kms:[a-z0-9-]+:\d{12}:((key/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\|(key/mrk-[0-9a-f]{32})\|(alias/[a-zA-Z0-9/_-]+))))$` | The Amazon Resource Name (ARN) of the Amazon Web Services KMS key used for encryption. |
 | `status` | [LifeCycleState](shapes-1.md#lifecyclestate) | body |  | The current status of the file system. |
@@ -400,7 +400,7 @@ Request (`ListAccessPointsRequest`):
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
 | `fileSystemId` | string | query `fileSystemId` | yes | length ..128; pattern `^(arn:aws[-a-z]*:s3files:[0-9a-z-:]+:file-system/fs-[0-9a-f]{17,40}\|fs-[0-9a-f]{17,40})$` | The ID or Amazon Resource Name (ARN) of the S3 File System to list access points for. |
-| `maxResults` | integer | query `maxResults` | no | range 1..1000; default `100` | The maximum number of access points to return in a single response. |
+| `maxResults` | integer | query `maxResults` | no | range 1..1000; model default `100` | The maximum number of access points to return in a single response. |
 | `nextToken` | string | query `nextToken` | no |  | A pagination token returned from a previous call to continue listing access points. |
 
 Response (`ListAccessPointsResponse`):
@@ -427,7 +427,7 @@ Request (`ListFileSystemsRequest`):
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
 | `bucket` | string | query `bucket` | no | pattern `^(arn:aws[a-zA-Z0-9-]*:s3:::.+)$` | Optional filter to list only file systems associated with the specified S3 bucket Amazon Resource Name (ARN). If provided, only file systems that provide access to this bucket will be returned in the response. |
-| `maxResults` | integer | query `maxResults` | no | range 1..100; default `100` | The maximum number of file systems to return in a single response. If not specified, up to 100 file systems are returned. |
+| `maxResults` | integer | query `maxResults` | no | range 1..100; model default `100` | The maximum number of file systems to return in a single response. If not specified, up to 100 file systems are returned. |
 | `nextToken` | string | query `nextToken` | no |  | A pagination token returned from a previous call to continue listing file systems. |
 
 Response (`ListFileSystemsResponse`):
@@ -455,7 +455,7 @@ Request (`ListMountTargetsRequest`):
 |---|---|---|---|---|---|
 | `fileSystemId` | string | query `fileSystemId` | no | length ..128; pattern `^(arn:aws[-a-z]*:s3files:[0-9a-z-:]+:file-system/fs-[0-9a-f]{17,40}\|fs-[0-9a-f]{17,40})$` | Optional filter to list only mount targets associated with the specified S3 File System ID or Amazon Resource Name (ARN). If provided, only mount targets for this file system will be returned in the response. |
 | `accessPointId` | string | query `accessPointId` | no | length ..256; pattern `^(arn:aws[-a-z]*:s3files:[0-9a-z-:]+:file-system/fs-[0-9a-f]{17,40}/access-point/fsap-[0-9a-f]{17,40}\|fsap-[0-9a-f]{17,40})$` | Optional filter to list only mount targets associated with the specified access point ID or Amazon Resource Name (ARN). |
-| `maxResults` | integer | query `maxResults` | no | range 1..100; default `100` | The maximum number of mount targets to return in a single response. |
+| `maxResults` | integer | query `maxResults` | no | range 1..100; model default `100` | The maximum number of mount targets to return in a single response. |
 | `nextToken` | string | query `nextToken` | no |  | A pagination token returned from a previous call to continue listing mount targets. |
 
 Response (`ListMountTargetsResponse`):

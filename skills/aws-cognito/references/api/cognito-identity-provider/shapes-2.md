@@ -208,9 +208,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `Entity` | string | no | length 0..131072 | The type of user pool entity that the recovery changes. Can be one of the following values.<br>Users<br>User profiles, including their attributes.<br>Groups<br>User pool groups.<br>User MFAs<br>The MFA settings of users.<br>Passkeys<br>The passkeys that users registered. |
-| `CreateCount` | long | no | default `0` | The number of entities of this type that the recovery creates. These entities existed at the recovery point and were deleted after it. |
-| `UpdateCount` | long | no | default `0` | The number of entities of this type that the recovery reverts to their state at the recovery point. These entities were modified after the recovery point. |
-| `DeleteCount` | long | no | default `0` | The number of entities of this type that the recovery deletes. These entities were created after the recovery point. |
+| `CreateCount` | long | no | model default `0` | The number of entities of this type that the recovery creates. These entities existed at the recovery point and were deleted after it. |
+| `UpdateCount` | long | no | model default `0` | The number of entities of this type that the recovery reverts to their state at the recovery point. These entities were modified after the recovery point. |
+| `DeleteCount` | long | no | model default `0` | The number of entities of this type that the recovery deletes. These entities were created after the recovery point. |
 
 ### RestoreStatusType
 
@@ -307,8 +307,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `Enabled` | boolean | no | default `false` | Specifies whether SMS message MFA is activated. If an MFA type is activated for a user, the user will be prompted for MFA during all sign-in attempts, unless device tracking is turned on and the device has been trusted. |
-| `PreferredMfa` | boolean | no | default `false` | Specifies whether SMS is the preferred MFA method. If true, your user pool prompts the specified user for a code delivered by SMS message after username-password sign-in succeeds. |
+| `Enabled` | boolean | no | model default `false` | Specifies whether SMS message MFA is activated. If an MFA type is activated for a user, the user will be prompted for MFA during all sign-in attempts, unless device tracking is turned on and the device has been trusted. |
+| `PreferredMfa` | boolean | no | model default `false` | Specifies whether SMS is the preferred MFA method. If true, your user pool prompts the specified user for a code delivered by SMS message after username-password sign-in succeeds. |
 
 ### SchemaAttributeType
 
@@ -407,7 +407,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `SnsCallerArn` | string | no | length 0..2048; pattern `^(arn:[\w+=/,.@-]+:[\w+=/,.@-]+:([\w+=/,.@-]*)?:[0-9]+:[\w+=/,.@-]+(:[\w+=/,.@-]+)?(:[\w+=/,.@-]+)?)?$`; default `""` | The Amazon Resource Name (ARN) of the Amazon SNS caller. This is the ARN of the IAM role in your Amazon Web Services account that Amazon Cognito will use to send SMS messages. SMS messages are subject to a [spending limit](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-email-phone-verification.html). |
+| `SnsCallerArn` | string | no | length 0..2048; pattern `^(arn:[\w+=/,.@-]+:[\w+=/,.@-]+:([\w+=/,.@-]*)?:[0-9]+:[\w+=/,.@-]+(:[\w+=/,.@-]+)?(:[\w+=/,.@-]+)?)?$`; model default `""` | The Amazon Resource Name (ARN) of the Amazon SNS caller. This is the ARN of the IAM role in your Amazon Web Services account that Amazon Cognito will use to send SMS messages. SMS messages are subject to a [spending limit](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-email-phone-verification.html). |
 | `ExternalId` | string | no | length 0..131072 | The external ID provides additional security for your IAM role. You can use an `ExternalId` with the IAM role that you use with Amazon SNS to send SMS messages for your user pool. If you provide an `ExternalId`, your Amazon Cognito user pool includes it in the request to assume your IAM role. You can configure the role trust policy to require that Amazon Cognito, and any principal, provide the `ExternalID`. If you use the Amazon Cognito Management Console to create a role for SMS multi-factor authentication (MFA), Amazon Cognito creates a role with the required permissions and a trust policy that demonstrates use of the `ExternalId`.<br>For more information about the `ExternalId` of a role, see [How to use an external ID when granting access to your Amazon Web Services resources to a third party](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-user_externalid.html). |
 | `SnsRegion` | string | no | length 5..32 | The Amazon Web Services Region to use with Amazon SNS integration. You can choose the same Region as your user pool, or a supported Legacy Amazon SNS alternate Region.<br>Amazon Cognito resources in the Asia Pacific (Seoul) Amazon Web Services Region must use your Amazon SNS configuration in the Asia Pacific (Tokyo) Region. For more information, see [SMS message settings for Amazon Cognito user pools](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html). |
 | `EumsSms` | [EumsSmsConfigurationType](shapes-1.md#eumssmsconfigurationtype) | no |  | The configuration for sending SMS messages through Amazon Web Services End User Messaging SMS, as an alternative to Amazon SNS. In a user pool, provide either the Amazon SNS configuration (`SnsCallerArn`) or this configuration, but not both. In Amazon Web Services Regions where Amazon SNS is not available, this configuration is required. |
@@ -438,7 +438,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `Enabled` | boolean | no | default `false` | The activation state of TOTP MFA. |
+| `Enabled` | boolean | no | model default `false` | The activation state of TOTP MFA. |
 
 ### SoftwareTokenMfaSettingsType
 
@@ -447,8 +447,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `Enabled` | boolean | no | default `false` | Specifies whether software token MFA is activated. If an MFA type is activated for a user, the user will be prompted for MFA during all sign-in attempts, unless device tracking is turned on and the device has been trusted. |
-| `PreferredMfa` | boolean | no | default `false` | Specifies whether software token MFA is the preferred MFA method. |
+| `Enabled` | boolean | no | model default `false` | Specifies whether software token MFA is activated. If an MFA type is activated for a user, the user will be prompted for MFA during all sign-in attempts, unless device tracking is turned on and the device has been trusted. |
+| `PreferredMfa` | boolean | no | model default `false` | Specifies whether software token MFA is the preferred MFA method. |
 
 ### StatusType
 
@@ -720,9 +720,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `CompletionDate` | timestamp | no |  | The date when the user import job was completed. |
 | `Status` | [UserImportJobStatusType](shapes-2.md#userimportjobstatustype) | no |  | The status of the user import job. One of the following:<br>- `Created` - The job was created but not started.<br>- `Pending` - A transition state. You have started the job, but it has not begun importing users yet.<br>- `InProgress` - The job has started, and users are being imported.<br>- `Stopping` - You have stopped the job, but the job has not stopped importing users yet.<br>- `Stopped` - You have stopped the job, and the job has stopped importing users.<br>- `Succeeded` - The job has completed successfully.<br>- `Failed` - The job has stopped due to an error.<br>- `Expired` - You created a job, but did not start the job within 24-48 hours. All data associated with the job was deleted, and the job can't be started. |
 | `CloudWatchLogsRoleArn` | string | no | length 20..2048; pattern `^arn:[\w+=/,.@-]+:[\w+=/,.@-]+:([\w+=/,.@-]*)?:[0-9]+:[\w+=/,.@-]+(:[\w+=/,.@-]+)?(:[\w+=/,.@-]+)?$` | The role Amazon Resource Name (ARN) for the Amazon CloudWatch Logging role for the user import job. For more information, see "Creating the CloudWatch Logs IAM Role" in the Amazon Cognito Developer Guide. |
-| `ImportedUsers` | long | no | default `0` | The number of users that were successfully imported. |
-| `SkippedUsers` | long | no | default `0` | The number of users that were skipped. |
-| `FailedUsers` | long | no | default `0` | The number of users that couldn't be imported. |
+| `ImportedUsers` | long | no | model default `0` | The number of users that were successfully imported. |
+| `SkippedUsers` | long | no | model default `0` | The number of users that were skipped. |
+| `FailedUsers` | long | no | model default `0` | The number of users that couldn't be imported. |
 | `CompletionMessage` | string | no | length 1..128; pattern `^[\w]+$` | The message returned when the user import job is completed. |
 | `PasswordHashingAlgorithm` | [PasswordHashingAlgorithmType](shapes-1.md#passwordhashingalgorithmtype) | no |  | The password hashing algorithm used to generate the hashes in the CSV file for this import job.<br>Valid values: `BCRYPT` \| `SCRYPT` \| `ARGON2ID` \| `PBKDF2_SHA256` |
 
@@ -797,7 +797,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `ClientSecretArn` | string | no | length 20..2048; pattern `^arn\:(aws\|aws-us-gov\|aws-eusc)\:secretsmanager\:([\d\w\-]+):(\d{12})\:secret\/[\w+=\/,.@\-]+$` | The Amazon Resource Name (ARN) of the [Amazon Web Services Secrets Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html) secret that stores this app client's secret, when Amazon Cognito manages the secret in Secrets Manager. Retrieve the secret from Secrets Manager by this ARN. The `SecretString` value is a JSON object with `userPoolId`, `userPoolClientId`, and `clientSecretValue` fields. Use `clientSecretValue` as the app client secret. Amazon Cognito returns this ARN instead of `ClientSecret` for app clients whose secret it manages in Secrets Manager. |
 | `LastModifiedDate` | timestamp | no |  | The date and time when the item was modified. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a human-readable format like ISO 8601 or a Java `Date` object. |
 | `CreationDate` | timestamp | no |  | The date and time when the item was created. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a human-readable format like ISO 8601 or a Java `Date` object. |
-| `RefreshTokenValidity` | integer | no | range 0..315360000; default `0` | The refresh token time limit. After this limit expires, your user can't use their refresh token. To specify the time unit for `RefreshTokenValidity` as `seconds`, `minutes`, `hours`, or `days`, set a `TokenValidityUnits` value in your API request.<br>For example, when you set `RefreshTokenValidity` as `10` and `TokenValidityUnits` as `days`, your user can refresh their session and retrieve new access and ID tokens for 10 days.<br>The default time unit for `RefreshTokenValidity` in an API request is days. You can't set `RefreshTokenValidity` to 0. If you do, Amazon Cognito overrides the value with the default value of 30 days. Valid range is displayed below in seconds.<br>If you don't specify otherwise in the configuration of your app client, your refresh tokens are valid for 30 days. |
+| `RefreshTokenValidity` | integer | no | range 0..315360000; model default `0` | The refresh token time limit. After this limit expires, your user can't use their refresh token. To specify the time unit for `RefreshTokenValidity` as `seconds`, `minutes`, `hours`, or `days`, set a `TokenValidityUnits` value in your API request.<br>For example, when you set `RefreshTokenValidity` as `10` and `TokenValidityUnits` as `days`, your user can refresh their session and retrieve new access and ID tokens for 10 days.<br>The default time unit for `RefreshTokenValidity` in an API request is days. You can't set `RefreshTokenValidity` to 0. If you do, Amazon Cognito overrides the value with the default value of 30 days. Valid range is displayed below in seconds.<br>If you don't specify otherwise in the configuration of your app client, your refresh tokens are valid for 30 days. |
 | `AccessTokenValidity` | integer | no | range 1..86400 | The access token time limit. After this limit expires, your user can't use their access token. To specify the time unit for `AccessTokenValidity` as `seconds`, `minutes`, `hours`, or `days`, set a `TokenValidityUnits` value in your API request.<br>For example, when you set `AccessTokenValidity` to `10` and `TokenValidityUnits` to `hours`, your user can authorize access with their access token for 10 hours.<br>The default time unit for `AccessTokenValidity` in an API request is hours. Valid range is displayed below in seconds.<br>If you don't specify otherwise in the configuration of your app client, your access tokens are valid for one hour. |
 | `IdTokenValidity` | integer | no | range 1..86400 | The ID token time limit. After this limit expires, your user can't use their ID token. To specify the time unit for `IdTokenValidity` as `seconds`, `minutes`, `hours`, or `days`, set a `TokenValidityUnits` value in your API request.<br>For example, when you set `IdTokenValidity` as `10` and `TokenValidityUnits` as `hours`, your user can authenticate their session with their ID token for 10 hours.<br>The default time unit for `IdTokenValidity` in an API request is hours. Valid range is displayed below in seconds.<br>If you don't specify otherwise in the configuration of your app client, your ID tokens are valid for one hour. |
 | `TokenValidityUnits` | [TokenValidityUnitsType](shapes-2.md#tokenvalidityunitstype) | no |  | The time units that, with `IdTokenValidity`, `AccessTokenValidity`, and `RefreshTokenValidity`, set and display the duration of ID, access, and refresh tokens for an app client. You can assign a separate token validity unit to each type of token. |
@@ -921,7 +921,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `UserAttributeUpdateSettings` | [UserAttributeUpdateSettingsType](shapes-2.md#userattributeupdatesettingstype) | no |  | The settings for updates to user attributes. These settings include the property `AttributesRequireVerificationBeforeUpdate`, a user-pool setting that tells Amazon Cognito how to handle changes to the value of your users' email address and phone number attributes. For more information, see [Verifying updates to email addresses and phone numbers](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-email-phone-verification.html#user-pool-settings-verifications-verify-attribute-updates). |
 | `MfaConfiguration` | [UserPoolMfaType](shapes-2.md#userpoolmfatype) | no |  | Can be one of the following values:<br>- `OFF` - MFA tokens aren't required and can't be specified during user registration.<br>- `ON` - MFA tokens are required for all user registrations. You can only specify required when you're initially creating a user pool.<br>- `OPTIONAL` - Users have the option when registering to create an MFA token. |
 | `DeviceConfiguration` | [DeviceConfigurationType](shapes-1.md#deviceconfigurationtype) | no |  | The device-remembering configuration for a user pool. A null value indicates that you have deactivated device remembering in your user pool.<br>Note:<br>When you provide a value for any `DeviceConfiguration` field, you activate the Amazon Cognito device-remembering feature. |
-| `EstimatedNumberOfUsers` | integer | no | default `0` | A number estimating the size of the user pool. |
+| `EstimatedNumberOfUsers` | integer | no | model default `0` | A number estimating the size of the user pool. |
 | `EmailConfiguration` | [EmailConfigurationType](shapes-1.md#emailconfigurationtype) | no |  | The email configuration of your user pool. The email configuration type sets your preferred sending method, Amazon Web Services Region, and sender for messages from your user pool. |
 | `SmsConfiguration` | [SmsConfigurationType](shapes-2.md#smsconfigurationtype) | no |  | User pool configuration for delivery of SMS messages with Amazon Simple Notification Service. To send SMS messages with Amazon SNS in the Amazon Web Services Region that you want, the Amazon Cognito user pool uses an Identity and Access Management (IAM) role in your Amazon Web Services account. |
 | `UserPoolTags` | map<string, string> | no |  | The tags that are assigned to the user pool. A tag is a label that you can apply to user pools to categorize and manage them in different ways, such as by purpose, owner, environment, or other criteria. |
@@ -975,7 +975,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `Attributes` | list<[AttributeType](shapes-1.md#attributetype)> | no |  | Names and values of a user's attributes, for example `email`. |
 | `UserCreateDate` | timestamp | no |  | The date and time when the item was created. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a human-readable format like ISO 8601 or a Java `Date` object. |
 | `UserLastModifiedDate` | timestamp | no |  | The date and time when the item was modified. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a human-readable format like ISO 8601 or a Java `Date` object. |
-| `Enabled` | boolean | no | default `false` | Indicates whether the user's account is enabled or disabled. |
+| `Enabled` | boolean | no | model default `false` | Indicates whether the user's account is enabled or disabled. |
 | `UserStatus` | [UserStatusType](shapes-2.md#userstatustype) | no |  | The user status. This can be one of the following:<br>- `UNCONFIRMED`: User has been created but not confirmed.<br>- `CONFIRMED`: User has been confirmed.<br>- `EXTERNAL_PROVIDER`: User signed in with a third-party IdP.<br>- `RESET_REQUIRED`: User is confirmed, but the user must request a code and reset their password before they can sign in.<br>- `FORCE_CHANGE_PASSWORD`: The user is confirmed and the user can sign in using a temporary password, but on first sign-in, the user must change their password to a new value before doing anything else.<br>The statuses `ARCHIVED`, `UNKNOWN`, and `COMPROMISED` are no longer used. |
 | `MFAOptions` | list<[MFAOptionType](shapes-1.md#mfaoptiontype)> | no |  | The user's MFA configuration. |
 
@@ -1125,7 +1125,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `Enabled` | boolean | no | default `false` | Specifies whether passkey MFA is activated for a user. When activated, the user's passkey authentication requires user verification, and passkey sign-in is available when MFA is required. The user must also have at least one other MFA method such as SMS, TOTP, or email activated to prevent account lockout. |
+| `Enabled` | boolean | no | model default `false` | Specifies whether passkey MFA is activated for a user. When activated, the user's passkey authentication requires user verification, and passkey sign-in is available when MFA is required. The user must also have at least one other MFA method such as SMS, TOTP, or email activated to prevent account lockout. |
 
 ### WebAuthnNotEnabledException
 

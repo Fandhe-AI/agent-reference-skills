@@ -416,8 +416,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `targetFileSizeMB` | integer | no | range 64..512; default `512` | The target size, from 64 to 512 MB, of the data files that the migration writes, and of the files that compaction writes after you complete the migration. The default is 512. |
-| `strategy` | [IcebergCompactionStrategy](shapes-1.md#icebergcompactionstrategy) | no | default `"binpack"` | The compaction strategy. The only valid value is `binpack`, which is the default. The request fails if you specify `auto`, `sort`, or `z-order`. |
+| `targetFileSizeMB` | integer | no | range 64..512; model default `512` | The target size, from 64 to 512 MB, of the data files that the migration writes, and of the files that compaction writes after you complete the migration. The default is 512. |
+| `strategy` | [IcebergCompactionStrategy](shapes-1.md#icebergcompactionstrategy) | no | model default `"binpack"` | The compaction strategy. The only valid value is `binpack`, which is the default. The request fails if you specify `auto`, `sort`, or `z-order`. |
 
 ### MigrationFailureCode
 
@@ -476,8 +476,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `unmatchedSourceFieldsPolicy` | [UnmatchedSourceFieldsPolicy](shapes-1.md#unmatchedsourcefieldspolicy) | no | default `"fail"` | The migration policy for a source field that has no matching column in the destination schema. Valid values:<br>- `fail` - Fails the migration. Source objects under the table location that no Amazon Web Services Glue partition references, including objects in a subdirectory of an unpartitioned table, also fail the migration. This is the default.<br>- `drop` - Leaves source columns that the destination schema doesn't have out of the destination table, and doesn't migrate source objects outside the Amazon Web Services Glue table's partition locations.<br>A destination schema that leaves out a partition column or a field of a struct column fails the migration under either value. |
-| `incompatibleValuesPolicy` | [IncompatibleValuesPolicy](shapes-1.md#incompatiblevaluespolicy) | no | default `"fail"` | The migration policy for a source value that the destination column's type can't hold. Valid values:<br>- `fail` - Fails the migration. This is the default.<br>- `setNull` - Writes null for a value that the destination column's type can't hold. If a column's or nested field's type in a source object is incompatible with the destination type, that column or field is null for that whole object.<br>A value that would be written as null in a required column, or a type that migration doesn't support, fails the migration under either value. |
+| `unmatchedSourceFieldsPolicy` | [UnmatchedSourceFieldsPolicy](shapes-1.md#unmatchedsourcefieldspolicy) | no | model default `"fail"` | The migration policy for a source field that has no matching column in the destination schema. Valid values:<br>- `fail` - Fails the migration. Source objects under the table location that no Amazon Web Services Glue partition references, including objects in a subdirectory of an unpartitioned table, also fail the migration. This is the default.<br>- `drop` - Leaves source columns that the destination schema doesn't have out of the destination table, and doesn't migrate source objects outside the Amazon Web Services Glue table's partition locations.<br>A destination schema that leaves out a partition column or a field of a struct column fails the migration under either value. |
+| `incompatibleValuesPolicy` | [IncompatibleValuesPolicy](shapes-1.md#incompatiblevaluespolicy) | no | model default `"fail"` | The migration policy for a source value that the destination column's type can't hold. Valid values:<br>- `fail` - Fails the migration. This is the default.<br>- `setNull` - Writes null for a value that the destination column's type can't hold. If a column's or nested field's type in a source object is incompatible with the destination type, that column or field is null for that whole object.<br>A value that would be written as null in a required column, or a type that migration doesn't support, fails the migration under either value. |
 
 ### MigrationReportPrefixes
 
@@ -506,8 +506,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `minSnapshotsToKeep` | integer | no | range 3..; default `3` | The minimum number of snapshots to keep. The value must be 3 or more. The default is 3. |
-| `maxSnapshotAgeHours` | integer | no | range 1..2147483647; default `120` | The maximum age, in hours, of a snapshot before it can be expired. The default is 120. |
+| `minSnapshotsToKeep` | integer | no | range 3..; model default `3` | The minimum number of snapshots to keep. The value must be 3 or more. The default is 3. |
+| `maxSnapshotAgeHours` | integer | no | range 1..2147483647; model default `120` | The maximum age, in hours, of a snapshot before it can be expired. The default is 120. |
 
 ### MigrationSourceType
 
@@ -570,10 +570,10 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `writeFormat` | [DataFileFormat](shapes-1.md#datafileformat) | no | default `"parquet"` | The file format of the data files. The only supported format is `parquet`, the default. |
-| `icebergFormatVersion` | integer | no | default `2` | The Iceberg format version of the destination table. Valid values are `2` and `3`. The default is `2`. |
-| `compressionCodec` | [CompressionCodec](shapes-1.md#compressioncodec) | no | default `"zstd"` | The compression codec of the data files. The default is `zstd`. |
-| `dictionaryEncoding` | boolean | no | default `true` | Specifies whether the data files use dictionary encoding. The default is `true`. |
+| `writeFormat` | [DataFileFormat](shapes-1.md#datafileformat) | no | model default `"parquet"` | The file format of the data files. The only supported format is `parquet`, the default. |
+| `icebergFormatVersion` | integer | no | model default `2` | The Iceberg format version of the destination table. Valid values are `2` and `3`. The default is `2`. |
+| `compressionCodec` | [CompressionCodec](shapes-1.md#compressioncodec) | no | model default `"zstd"` | The compression codec of the data files. The default is `zstd`. |
+| `dictionaryEncoding` | boolean | no | model default `true` | Specifies whether the data files use dictionary encoding. The default is `true`. |
 
 ### MigrationType
 
@@ -740,7 +740,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `id` | integer | no |  | An optional unique identifier for the schema field. Field IDs are used by Apache Iceberg to track schema evolution and maintain compatibility across schema changes. If not specified, S3 Tables automatically assigns field IDs. |
 | `name` | string | yes |  | The name of the field. |
 | `type` | string | yes |  | The field type. S3 Tables supports all Apache Iceberg primitive types. For more information, see the [Apache Iceberg documentation](https://iceberg.apache.org/spec/#primitive-types). |
-| `required` | boolean | no | default `false` | A Boolean value that specifies whether values are required for each row in this field. By default, this is `false` and null values are allowed in the field. If this is `true` the field does not allow null values. |
+| `required` | boolean | no | model default `false` | A Boolean value that specifies whether values are required for each row in this field. By default, this is `false` and null values are allowed in the field. If this is `true` the field does not allow null values. |
 
 ### SchemaV2Field
 

@@ -88,7 +88,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `sseType` | [SseType](shapes-1.md#ssetype) | no | default `"AES256"` | The server-side encryption type to use for the encryption configuration of the vector bucket. By default, if you don't specify, all new vectors in Amazon S3 vector buckets use server-side encryption with Amazon S3 managed keys (SSE-S3), specifically `AES256`. |
+| `sseType` | [SseType](shapes-1.md#ssetype) | no | model default `"AES256"` | The server-side encryption type to use for the encryption configuration of the vector bucket. By default, if you don't specify, all new vectors in Amazon S3 vector buckets use server-side encryption with Amazon S3 managed keys (SSE-S3), specifically `AES256`. |
 | `kmsKeyArn` | string | no | length 1..2048; pattern `^(arn:aws[-a-z0-9]*:kms:[-a-z0-9]*:[0-9]{12}:key/.+)$` | Amazon Web Services Key Management Service (KMS) customer managed key ID to use for the encryption configuration. This parameter is allowed if and only if `sseType` is set to `aws:kms`.<br>To specify the KMS key, you must use the format of the KMS key Amazon Resource Name (ARN).<br>For example, specify Key ARN in the following format: `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab` |
 
 ### GetOutputVector
@@ -222,8 +222,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `nonFilterableMetadataKeys` | list<string> | no | length 0..10; default `[]` | Non-filterable metadata keys allow you to enrich vectors with additional context during storage and retrieval. You can't use these keys in metadata filters. You can still make a non-filterable key full-text searchable by configuring it separately in `textSearchConfigurations`. You can retrieve non-filterable metadata keys after finding the vectors. For more information about non-filterable metadata keys, see [Vectors](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-vectors.html) and [Limitations and restrictions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-limitations.html) in the Amazon S3 User Guide. |
-| `textSearchConfigurations` | list<[TextSearchConfiguration](shapes-1.md#textsearchconfiguration)> | no | length 0..10; default `[]` | Full-text search configurations for searchable metadata keys. |
+| `nonFilterableMetadataKeys` | list<string> | no | length 0..10; model default `[]` | Non-filterable metadata keys allow you to enrich vectors with additional context during storage and retrieval. You can't use these keys in metadata filters. You can still make a non-filterable key full-text searchable by configuring it separately in `textSearchConfigurations`. You can retrieve non-filterable metadata keys after finding the vectors. For more information about non-filterable metadata keys, see [Vectors](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-vectors.html) and [Limitations and restrictions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-limitations.html) in the Amazon S3 User Guide. |
+| `textSearchConfigurations` | list<[TextSearchConfiguration](shapes-1.md#textsearchconfiguration)> | no | length 0..10; model default `[]` | Full-text search configurations for searchable metadata keys. |
 
 ### MetadataConfigurationAdd
 
@@ -261,7 +261,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `key` | string | yes | length 1..1024 | The name of the vector. The key uniquely identifies the vector in a vector index. |
 | `data` | [VectorData](shapes-1.md#vectordata) | yes |  | The vector data of the vector.<br>Vector dimensions must match the dimension count that's configured for the vector index.<br>- For the `cosine` distance metric, zero vectors (vectors containing all zeros) aren't allowed.<br>- For both `cosine` and `euclidean` distance metrics, vector data must contain only valid floating-point values. Invalid values such as NaN (Not a Number) or Infinity aren't allowed. |
-| `metadata` | document | no | default `{}` | Metadata about the vector. All metadata entries undergo validation to ensure they meet the format requirements for size and data types. |
+| `metadata` | document | no | model default `{}` | Metadata about the vector. All metadata entries undergo validation to ensure they meet the format requirements for size and data types. |
 
 ### QueryOutputVector
 

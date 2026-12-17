@@ -31,7 +31,7 @@ Request (`ListAccessPointsForObjectLambdaRequest`):
 |---|---|---|---|---|---|
 | `AccountId` | string | header `x-amz-account-id` | yes | length 0..64; pattern `^\d{12}$` | The account ID for the account that owns the specified Object Lambda Access Point. |
 | `NextToken` | string | query `nextToken` | no | length 1..1024 | If the list has more access points than can be returned in one call to this API, this field contains a continuation token that you can provide in subsequent calls to this API to retrieve additional access points. |
-| `MaxResults` | integer | query `maxResults` | no | range 0..1000; default `0` | The maximum number of access points that you want to include in the list. The response may contain fewer access points but will never contain more. If there are more than this number of access points, then the response will include a continuation token in the `NextToken` field that you can use to retrieve the next page of access points. |
+| `MaxResults` | integer | query `maxResults` | no | range 0..1000; model default `0` | The maximum number of access points that you want to include in the list. The response may contain fewer access points but will never contain more. If there are more than this number of access points, then the response will include a continuation token in the `NextToken` field that you can use to retrieve the next page of access points. |
 
 Response (`ListAccessPointsForObjectLambdaResult`):
 
@@ -56,8 +56,8 @@ Request (`ListCallerAccessGrantsRequest`):
 | `AccountId` | string | header `x-amz-account-id` | yes | length 0..64; pattern `^\d{12}$` | The Amazon Web Services account ID of the S3 Access Grants instance. |
 | `GrantScope` | string | query `grantscope` | no | length 1..2000; pattern `^.+$` | The S3 path of the data that you would like to access. Must start with `s3://`. You can optionally pass only the beginning characters of a path, and S3 Access Grants will search for all applicable grants for the path fragment. |
 | `NextToken` | string | query `nextToken` | no |  | A pagination token to request the next page of results. Pass this value into a subsequent `List Caller Access Grants` request in order to retrieve the next page of results.<br>If the caller's identity changes between requests, the request fails with an `InvalidNextToken` error. For example, this happens when the user is renamed. Start a new request without `NextToken`. |
-| `MaxResults` | integer | query `maxResults` | no | range 0..1000; default `0` | The maximum number of access grants that you would like returned in the `List Caller Access Grants` response. If the results include the pagination token `NextToken`, make another call using the `NextToken` to determine if there are more results. |
-| `AllowedByApplication` | boolean | query `allowedByApplication` | no | default `false` | If this optional parameter is passed in the request, a filter is applied to the results. The results will include only the access grants for the caller's Identity Center application or for any other applications (`ALL`).<br>Some sessions come from IAM federation or from an IAM Identity Center instance that uses the simplified experience for trusted identity propagation. The results for these sessions never include grants with an application ARN, so this filter doesn't change them. |
+| `MaxResults` | integer | query `maxResults` | no | range 0..1000; model default `0` | The maximum number of access grants that you would like returned in the `List Caller Access Grants` response. If the results include the pagination token `NextToken`, make another call using the `NextToken` to determine if there are more results. |
+| `AllowedByApplication` | boolean | query `allowedByApplication` | no | model default `false` | If this optional parameter is passed in the request, a filter is applied to the results. The results will include only the access grants for the caller's Identity Center application or for any other applications (`ALL`).<br>Some sessions come from IAM federation or from an IAM Identity Center instance that uses the simplified experience for trusted identity propagation. The results for these sessions never include grants with an application ARN, so this filter doesn't change them. |
 | `InstanceScope` | [InstanceScope](shapes-1.md#instancescope) | query `instanceScope` | no |  | The scope of S3 Access Grants instances to list grants from.<br>- `SELF` – Lists grants from the instance of the Amazon Web Services account ID in the request.<br>- `ALL` – Lists grants from the instance of the Amazon Web Services account ID in the request and all instances shared with the caller's account through Amazon Web Services Resource Access Manager (RAM). |
 
 Response (`ListCallerAccessGrantsResult`):
@@ -109,7 +109,7 @@ Request (`ListMultiRegionAccessPointsRequest`):
 |---|---|---|---|---|---|
 | `AccountId` | string | header `x-amz-account-id` | yes | length 0..64; pattern `^\d{12}$` | The Amazon Web Services account ID for the owner of the Multi-Region Access Point. |
 | `NextToken` | string | query `nextToken` | no | length 1..1024 | Not currently used. Do not use this parameter. |
-| `MaxResults` | integer | query `maxResults` | no | range 0..1000; default `0` | Not currently used. Do not use this parameter. |
+| `MaxResults` | integer | query `maxResults` | no | range 0..1000; model default `0` | Not currently used. Do not use this parameter. |
 
 Response (`ListMultiRegionAccessPointsResult`):
 
@@ -133,7 +133,7 @@ Request (`ListRegionalBucketsRequest`):
 |---|---|---|---|---|---|
 | `AccountId` | string | header `x-amz-account-id` | yes | length 0..64; pattern `^\d{12}$` | The Amazon Web Services account ID of the Outposts bucket. |
 | `NextToken` | string | query `nextToken` | no | length 1..1024 |  |
-| `MaxResults` | integer | query `maxResults` | no | range 0..1000; default `0` |  |
+| `MaxResults` | integer | query `maxResults` | no | range 0..1000; model default `0` |  |
 | `OutpostId` | string | header `x-amz-outpost-id` | no | length 1..64 | The ID of the Outposts resource.<br>Note:<br>This ID is required by Amazon S3 on Outposts buckets. |
 
 Response (`ListRegionalBucketsResult`):
@@ -338,7 +338,7 @@ Request (`PutBucketPolicyRequest`):
 |---|---|---|---|---|---|
 | `AccountId` | string | header `x-amz-account-id` | yes | length 0..64; pattern `^\d{12}$` | The Amazon Web Services account ID of the Outposts bucket. |
 | `Bucket` | string | uri | yes | length 3..255 | Specifies the bucket.<br>For using this parameter with Amazon S3 on Outposts with the REST API, you must specify the name and the x-amz-outpost-id as well.<br>For using this parameter with S3 on Outposts with the Amazon Web Services SDK and CLI, you must specify the ARN of the bucket accessed in the format `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/bucket/<my-bucket-name>`. For example, to access the bucket `reports` through Outpost `my-outpost` owned by account `123456789012` in Region `us-west-2`, use the URL encoding of `arn:aws:s3-outposts:us-west-2:123456789012:outpost/my-outpost/bucket/reports`. The value must be URL encoded. |
-| `ConfirmRemoveSelfBucketAccess` | boolean | header `x-amz-confirm-remove-self-bucket-access` | no | default `false` | Set this parameter to true to confirm that you want to remove your permissions to change this bucket policy in the future.<br>Note:<br>This is not supported by Amazon S3 on Outposts buckets. |
+| `ConfirmRemoveSelfBucketAccess` | boolean | header `x-amz-confirm-remove-self-bucket-access` | no | model default `false` | Set this parameter to true to confirm that you want to remove your permissions to change this bucket policy in the future.<br>Note:<br>This is not supported by Amazon S3 on Outposts buckets. |
 | `Policy` | string | body | yes |  | The bucket policy as a JSON document. |
 
 Response: none
@@ -600,14 +600,14 @@ Request (`UpdateJobPriorityRequest`):
 |---|---|---|---|---|---|
 | `AccountId` | string | header `x-amz-account-id` | yes | length 0..64; pattern `^\d{12}$` | The Amazon Web Services account ID associated with the S3 Batch Operations job. |
 | `JobId` | string | uri | yes | length 5..36; pattern `^[a-zA-Z0-9\-\_]+$` | The ID for the job whose priority you want to update. |
-| `Priority` | integer | query `priority` | yes | range 0..2147483647; default `0` | The priority you want to assign to this job. |
+| `Priority` | integer | query `priority` | yes | range 0..2147483647; model default `0` | The priority you want to assign to this job. |
 
 Response (`UpdateJobPriorityResult`):
 
 | Name | Type | In | Constraints | Description |
 |---|---|---|---|---|
 | `JobId` | string | body | length 5..36; pattern `^[a-zA-Z0-9\-\_]+$` | The ID for the job whose priority Amazon S3 updated. |
-| `Priority` | integer | body | range 0..2147483647; default `0` | The new priority assigned to the specified job. |
+| `Priority` | integer | body | range 0..2147483647; model default `0` | The new priority assigned to the specified job. |
 
 Errors: [`BadRequestException`](shapes-1.md#badrequestexception), [`InternalServiceException`](shapes-1.md#internalserviceexception), [`NotFoundException`](shapes-1.md#notfoundexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
