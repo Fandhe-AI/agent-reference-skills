@@ -330,7 +330,7 @@ Request (`UpdateClusterVersionRequest`):
 | `name` | string | uri | yes |  | The name of the Amazon EKS cluster to update. |
 | `version` | string | body | yes |  | The desired Kubernetes version following a successful update. |
 | `clientRequestToken` | string | body | no |  | A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. |
-| `force` | boolean | body | no | default `false` | Set this value to `true` to override upgrade-blocking or rollback-blocking readiness checks when updating a cluster. |
+| `force` | boolean | body | no | model default `false` | Set this value to `true` to override upgrade-blocking or rollback-blocking readiness checks when updating a cluster. |
 | `rollbackConfig` | [RollbackConfig](shapes-2.md#rollbackconfig) | body | no |  | The rollback configuration for the cluster version rollback. |
 
 Response (`UpdateClusterVersionResponse`):
@@ -354,7 +354,7 @@ Request (`UpdateEksAnywhereSubscriptionRequest`):
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
 | `id` | string | uri | yes |  | The ID of the subscription. |
-| `autoRenew` | boolean | body | yes | default `false` | A boolean indicating whether or not to automatically renew the subscription. |
+| `autoRenew` | boolean | body | yes | model default `false` | A boolean indicating whether or not to automatically renew the subscription. |
 | `clientRequestToken` | string | body | no |  | Unique, case-sensitive identifier to ensure the idempotency of the request. |
 
 Response (`UpdateEksAnywhereSubscriptionResponse`):
@@ -412,7 +412,7 @@ Request (`UpdateNodegroupVersionRequest`):
 | `version` | string | body | no |  | The Kubernetes version to update to. If no version is specified, then the node group will be updated to match the cluster's current Kubernetes version, and the latest available AMI for that version will be used. You can also specify the Kubernetes version of the cluster to update the node group to the latest AMI version of the cluster's Kubernetes version. If you specify `launchTemplate`, and your launch template uses a custom AMI, then don't specify `version`, or the node group update will fail. For more information about using launch templates with Amazon EKS, see [Customizing managed nodes with launch templates](https://docs.aws.amazon.com/eks/latest/userguide/launch-templates.html) in the Amazon EKS User Guide. |
 | `releaseVersion` | string | body | no |  | The AMI version of the Amazon EKS optimized AMI to use for the update. By default, the latest available AMI version for the node group's Kubernetes version is used. For information about Linux versions, see [Amazon EKS optimized Amazon Linux AMI versions](https://docs.aws.amazon.com/eks/latest/userguide/eks-linux-ami-versions.html) in the Amazon EKS User Guide. Amazon EKS managed node groups support the November 2022 and later releases of the Windows AMIs. For information about Windows versions, see [Amazon EKS optimized Windows AMI versions](https://docs.aws.amazon.com/eks/latest/userguide/eks-ami-versions-windows.html) in the Amazon EKS User Guide.<br>If you specify `launchTemplate`, and your launch template uses a custom AMI, then don't specify `releaseVersion`, or the node group update will fail. For more information about using launch templates with Amazon EKS, see [Customizing managed nodes with launch templates](https://docs.aws.amazon.com/eks/latest/userguide/launch-templates.html) in the Amazon EKS User Guide. |
 | `launchTemplate` | [LaunchTemplateSpecification](shapes-1.md#launchtemplatespecification) | body | no |  | An object representing a node group's launch template specification. You can only update a node group using a launch template if the node group was originally deployed with a launch template. When updating, you must specify the same launch template ID or name that was used to create the node group. |
-| `force` | boolean | body | no | default `false` | Force the update if any `Pod` on the existing node group can't be drained due to a `Pod` disruption budget issue. If an update fails because all Pods can't be drained, you can force the update after it fails to terminate the old node whether or not any `Pod` is running on the node. |
+| `force` | boolean | body | no | model default `false` | Force the update if any `Pod` on the existing node group can't be drained due to a `Pod` disruption budget issue. If an update fails because all Pods can't be drained, you can force the update after it fails to terminate the old node whether or not any `Pod` is running on the node. |
 | `clientRequestToken` | string | body | no |  | A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. |
 
 Response (`UpdateNodegroupVersionResponse`):

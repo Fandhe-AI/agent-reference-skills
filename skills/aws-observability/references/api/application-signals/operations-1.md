@@ -152,7 +152,7 @@ Request (`CreateServiceLevelObjectiveInput`):
 | `Goal` | [Goal](shapes-1.md#goal) | body | no |  | This structure contains the attributes that determine the goal of the SLO. |
 | `Tags` | list<[Tag](shapes-1.md#tag)> | body | no | length 0..200 | A list of key-value pairs to associate with the SLO. You can associate as many as 50 tags with an SLO. To be able to associate tags with the SLO when you create the SLO, you must have the `cloudwatch:TagResource` permission.<br>Tags can help you organize and categorize your resources. You can also use them to scope user permissions by granting a user permission to access or change only resources with certain tag values. |
 | `BurnRateConfigurations` | list<[BurnRateConfiguration](shapes-1.md#burnrateconfiguration)> | body | no | length ..10 | Use this array to create burn rates for this SLO. Each burn rate is a metric that indicates how fast the service is consuming the error budget, relative to the attainment goal of the SLO. |
-| `CreateRecommendedSlo` | boolean | body | no | default `false` | Set this to `true` to create a recommended SLO out of the box. When set to `true`, you don't need to specify the `MetricThreshold` or `ComparisonOperator` in the `SliConfig` or `RequestBasedSliConfig`. The default value is `false`.<br>This is supported for SLOs on a service, service operation, or a dependency. |
+| `CreateRecommendedSlo` | boolean | body | no | model default `false` | Set this to `true` to create a recommended SLO out of the box. When set to `true`, you don't need to specify the `MetricThreshold` or `ComparisonOperator` in the `SliConfig` or `RequestBasedSliConfig`. The default value is `false`.<br>This is supported for SLOs on a service, service operation, or a dependency. |
 | `AutoInvestigationEnabled` | boolean | body | no |  | Indicates whether DevOps Agent will automatically investigate this SLO when it is breached |
 
 Response (`CreateServiceLevelObjectiveOutput`):
@@ -275,7 +275,7 @@ Request (`GetInstrumentationConfigurationStatusRequest`):
 | `Status` | [InstrumentationConfigurationStatus](shapes-1.md#instrumentationconfigurationstatus) | body | no |  | The single status to query for. If omitted, only `ACTIVE` status events are returned. |
 | `StartTime` | timestamp | body | no |  | The start of the time range to retrieve status events for. `StartTime` and `EndTime` must both be provided together or both be omitted. When both are omitted, the time range defaults to the last hour. |
 | `EndTime` | timestamp | body | no |  | The end of the time range to retrieve status events for. `StartTime` and `EndTime` must both be provided together or both be omitted. When both are omitted, the time range defaults to the last hour. |
-| `MaxResults` | integer | body | no | range 1..100; default `60` | The maximum number of status events to return in one call. The default is 60. |
+| `MaxResults` | integer | body | no | range 1..100; model default `60` | The maximum number of status events to return in one call. The default is 60. |
 | `NextToken` | string | body | no |  | Use the token returned by a previous call to retrieve the next page of status events. |
 
 Response (`GetInstrumentationConfigurationStatusResponse`):
@@ -392,7 +392,7 @@ Request (`ListEntityEventsInput`):
 | `Entity` | map<string, string> | body | yes | length 1..4 | The entity for which to retrieve change events. This specifies the service, resource, or other entity whose event history you want to examine.<br>This is a string-to-string map. It can include the following fields.<br>- `Type` designates the type of object this is.<br>- `ResourceType` specifies the type of the resource. This field is used only when the value of the `Type` field is `Resource` or `AWS::Resource`.<br>- `Name` specifies the name of the object. This is used only if the value of the `Type` field is `Service`, `RemoteService`, or `AWS::Service`.<br>- `Identifier` identifies the resource objects of this resource. This is used only if the value of the `Type` field is `Resource` or `AWS::Resource`.<br>- `Environment` specifies the location where this object is hosted, or what it belongs to.<br>- `AwsAccountId` specifies the account where this object is in.<br>Below is an example of a service.<br>`{ "Type": "Service", "Name": "visits-service", "Environment": "petclinic-test" }`<br>Below is an example of a resource.<br>`{ "Type": "AWS::Resource", "ResourceType": "AWS::DynamoDB::Table", "Identifier": "Customers" }` |
 | `StartTime` | timestamp | body | yes |  | The start of the time period to retrieve change events for. When used in a raw HTTP Query API, it is formatted as epoch time in seconds. For example: `1698778057` |
 | `EndTime` | timestamp | body | yes |  | The end of the time period to retrieve change events for. When used in a raw HTTP Query API, it is formatted as epoch time in seconds. For example: `1698778057` |
-| `MaxResults` | integer | query `MaxResults` | no | range 1..250; default `20` | The maximum number of change events to return in one operation. If you omit this parameter, the default of 50 is used. |
+| `MaxResults` | integer | query `MaxResults` | no | range 1..250; model default `20` | The maximum number of change events to return in one operation. If you omit this parameter, the default of 50 is used. |
 | `NextToken` | string | query `NextToken` | no |  | Include this value, if it was returned by the previous operation, to get the next set of change events. |
 
 Response (`ListEntityEventsOutput`):
@@ -421,7 +421,7 @@ Request (`ListGroupingAttributeDefinitionsInput`):
 |---|---|---|---|---|---|
 | `NextToken` | string | query `NextToken` | no |  | Include this value, if it was returned by the previous operation, to get the next set of grouping attribute definitions. |
 | `AwsAccountId` | string | query `AwsAccountId` | no | pattern `^[0-9]{12}$` | The Amazon Web Services account ID to retrieve grouping attribute definitions for. Use this when accessing grouping configurations from a different account in cross-account monitoring scenarios. |
-| `IncludeLinkedAccounts` | boolean | query `IncludeLinkedAccounts` | no | default `false` | If you are using this operation in a monitoring account, specify `true` to include grouping attributes from source accounts in the returned data. |
+| `IncludeLinkedAccounts` | boolean | query `IncludeLinkedAccounts` | no | model default `false` | If you are using this operation in a monitoring account, specify `true` to include grouping attributes from source accounts in the returned data. |
 
 Response (`ListGroupingAttributeDefinitionsOutput`):
 
@@ -450,7 +450,7 @@ Request (`ListInstrumentationConfigurationsRequest`):
 | `Environment` | string | body | yes | length 1..255; pattern `^[A-Za-z0-9:/+=,.@_-]+$` | The environment that the service is running in. |
 | `InstrumentationType` | [InstrumentationType](shapes-1.md#instrumentationtype) | body | yes |  | Type of instrumentation configuration (BREAKPOINT or PROBE). Required to determine which backing store to query. |
 | `SyncedAt` | timestamp | body | no |  | The timestamp from the last successful sync. When provided, the response returns `Changed` as `false` if nothing is new since this time, or returns the latest configurations when changes exist. |
-| `MaxResults` | integer | body | no | range 1..100; default `50` | The maximum number of configurations to return in one call. The default is 50 and the maximum is 100. |
+| `MaxResults` | integer | body | no | range 1..100; model default `50` | The maximum number of configurations to return in one call. The default is 50 and the maximum is 100. |
 | `NextToken` | string | body | no |  | Use the token returned by a previous call to retrieve the next page of configurations. |
 
 Response (`InstrumentationConfigurationsPage`):
@@ -484,7 +484,7 @@ Request (`ListServiceDependenciesInput`):
 | `StartTime` | timestamp | query `StartTime` | yes |  | The start of the time period to retrieve information about. When used in a raw HTTP Query API, it is formatted as be epoch time in seconds. For example: `1698778057`<br>Your requested start time will be rounded to the nearest hour. |
 | `EndTime` | timestamp | query `EndTime` | yes |  | The end of the time period to retrieve information about. When used in a raw HTTP Query API, it is formatted as be epoch time in seconds. For example: `1698778057`<br>Your requested end time will be rounded to the nearest hour. |
 | `KeyAttributes` | map<string, string> | body | yes | length 1..4 | Use this field to specify which service you want to retrieve information for. You must specify at least the `Type`, `Name`, and `Environment` attributes.<br>This is a string-to-string map. It can include the following fields.<br>- `Type` designates the type of object this is.<br>- `ResourceType` specifies the type of the resource. This field is used only when the value of the `Type` field is `Resource` or `AWS::Resource`.<br>- `Name` specifies the name of the object. This is used only if the value of the `Type` field is `Service`, `RemoteService`, or `AWS::Service`.<br>- `Identifier` identifies the resource objects of this resource. This is used only if the value of the `Type` field is `Resource` or `AWS::Resource`.<br>- `Environment` specifies the location where this object is hosted, or what it belongs to. |
-| `MaxResults` | integer | query `MaxResults` | no | range 1..100; default `20` | The maximum number of results to return in one operation. If you omit this parameter, the default of 50 is used. |
+| `MaxResults` | integer | query `MaxResults` | no | range 1..100; model default `20` | The maximum number of results to return in one operation. If you omit this parameter, the default of 50 is used. |
 | `NextToken` | string | query `NextToken` | no |  | Include this value, if it was returned by the previous operation, to get the next set of service dependencies. |
 
 Response (`ListServiceDependenciesOutput`):
@@ -515,7 +515,7 @@ Request (`ListServiceDependentsInput`):
 | `StartTime` | timestamp | query `StartTime` | yes |  | The start of the time period to retrieve information about. When used in a raw HTTP Query API, it is formatted as be epoch time in seconds. For example: `1698778057`<br>Your requested start time will be rounded to the nearest hour. |
 | `EndTime` | timestamp | query `EndTime` | yes |  | The end of the time period to retrieve information about. When used in a raw HTTP Query API, it is formatted as be epoch time in seconds. For example: `1698778057`<br>Your requested start time will be rounded to the nearest hour. |
 | `KeyAttributes` | map<string, string> | body | yes | length 1..4 | Use this field to specify which service you want to retrieve information for. You must specify at least the `Type`, `Name`, and `Environment` attributes.<br>This is a string-to-string map. It can include the following fields.<br>- `Type` designates the type of object this is.<br>- `ResourceType` specifies the type of the resource. This field is used only when the value of the `Type` field is `Resource` or `AWS::Resource`.<br>- `Name` specifies the name of the object. This is used only if the value of the `Type` field is `Service`, `RemoteService`, or `AWS::Service`.<br>- `Identifier` identifies the resource objects of this resource. This is used only if the value of the `Type` field is `Resource` or `AWS::Resource`.<br>- `Environment` specifies the location where this object is hosted, or what it belongs to. |
-| `MaxResults` | integer | query `MaxResults` | no | range 1..100; default `20` | The maximum number of results to return in one operation. If you omit this parameter, the default of 50 is used. |
+| `MaxResults` | integer | query `MaxResults` | no | range 1..100; model default `20` | The maximum number of results to return in one operation. If you omit this parameter, the default of 50 is used. |
 | `NextToken` | string | query `NextToken` | no |  | Include this value, if it was returned by the previous operation, to get the next set of service dependents. |
 
 Response (`ListServiceDependentsOutput`):
@@ -576,7 +576,7 @@ Request (`ListServiceLevelObjectivesInput`):
 | `MaxResults` | integer | query `MaxResults` | no | range 1..50 | The maximum number of results to return in one operation. If you omit this parameter, the default of 50 is used. |
 | `NextToken` | string | query `NextToken` | no |  | Include this value, if it was returned by the previous operation, to get the next set of service level objectives. |
 | `MetricSourceTypes` | list<[MetricSourceType](shapes-1.md#metricsourcetype)> | body | no | length 1..3 | Use this optional field to only include SLOs with the specified metric source types in the output. Supported types are:<br>- Service operation<br>- Service dependency<br>- Service<br>- CloudWatch metric<br>- AppMonitor<br>- Canary |
-| `IncludeLinkedAccounts` | boolean | query `IncludeLinkedAccounts` | no | default `false` | If you are using this operation in a monitoring account, specify `true` to include SLO from source accounts in the returned data.<br>When you are monitoring an account, you can use Amazon Web Services account ID in `KeyAttribute` filter for service source account and `SloOwnerawsaccountID` for SLO source account with `IncludeLinkedAccounts` to filter the returned data to only a single source account. |
+| `IncludeLinkedAccounts` | boolean | query `IncludeLinkedAccounts` | no | model default `false` | If you are using this operation in a monitoring account, specify `true` to include SLO from source accounts in the returned data.<br>When you are monitoring an account, you can use Amazon Web Services account ID in `KeyAttribute` filter for service source account and `SloOwnerawsaccountID` for SLO source account with `IncludeLinkedAccounts` to filter the returned data to only a single source account. |
 | `SloOwnerAwsAccountId` | string | query `SloOwnerAwsAccountId` | no | pattern `^[0-9]{12}$` | SLO's Amazon Web Services account ID. |
 | `MetricSource` | [MetricSource](shapes-1.md#metricsource) | body | no |  | Identifies the metric source to filter SLOs by. |
 
@@ -606,7 +606,7 @@ Request (`ListServiceOperationsInput`):
 | `StartTime` | timestamp | query `StartTime` | yes |  | The start of the time period to retrieve information about. When used in a raw HTTP Query API, it is formatted as be epoch time in seconds. For example: `1698778057`<br>Your requested start time will be rounded to the nearest hour. |
 | `EndTime` | timestamp | query `EndTime` | yes |  | The end of the time period to retrieve information about. When used in a raw HTTP Query API, it is formatted as be epoch time in seconds. For example: `1698778057`<br>Your requested end time will be rounded to the nearest hour. |
 | `KeyAttributes` | map<string, string> | body | yes | length 1..4 | Use this field to specify which service you want to retrieve information for. You must specify at least the `Type`, `Name`, and `Environment` attributes.<br>This is a string-to-string map. It can include the following fields.<br>- `Type` designates the type of object this is.<br>- `ResourceType` specifies the type of the resource. This field is used only when the value of the `Type` field is `Resource` or `AWS::Resource`.<br>- `Name` specifies the name of the object. This is used only if the value of the `Type` field is `Service`, `RemoteService`, or `AWS::Service`.<br>- `Identifier` identifies the resource objects of this resource. This is used only if the value of the `Type` field is `Resource` or `AWS::Resource`.<br>- `Environment` specifies the location where this object is hosted, or what it belongs to. |
-| `MaxResults` | integer | query `MaxResults` | no | range 1..100; default `20` | The maximum number of results to return in one operation. If you omit this parameter, the default of 50 is used. |
+| `MaxResults` | integer | query `MaxResults` | no | range 1..100; model default `20` | The maximum number of results to return in one operation. If you omit this parameter, the default of 50 is used. |
 | `NextToken` | string | query `NextToken` | no |  | Include this value, if it was returned by the previous operation, to get the next set of service operations. |
 
 Response (`ListServiceOperationsOutput`):
@@ -635,9 +635,9 @@ Request (`ListServiceStatesInput`):
 |---|---|---|---|---|---|
 | `StartTime` | timestamp | body | yes |  | The start of the time period to retrieve service state information for. When used in a raw HTTP Query API, it is formatted as epoch time in seconds. For example, `1698778057`. |
 | `EndTime` | timestamp | body | yes |  | The end of the time period to retrieve service state information for. When used in a raw HTTP Query API, it is formatted as epoch time in seconds. For example, `1698778057`. |
-| `MaxResults` | integer | body | no | range ..250; default `20` | The maximum number of service states to return in one operation. If you omit this parameter, the default of 20 is used. |
+| `MaxResults` | integer | body | no | range ..250; model default `20` | The maximum number of service states to return in one operation. If you omit this parameter, the default of 20 is used. |
 | `NextToken` | string | body | no |  | Include this value, if it was returned by the previous operation, to get the next set of service states. |
-| `IncludeLinkedAccounts` | boolean | body | no | default `false` | If you are using this operation in a monitoring account, specify `true` to include service states from source accounts in the returned data. |
+| `IncludeLinkedAccounts` | boolean | body | no | model default `false` | If you are using this operation in a monitoring account, specify `true` to include service states from source accounts in the returned data. |
 | `AwsAccountId` | string | body | no | pattern `^[0-9]{12}$` | The Amazon Web Services account ID to filter service states by. Use this to limit results to services from a specific account. |
 | `AttributeFilters` | list<[AttributeFilter](shapes-1.md#attributefilter)> | body | no | length ..20 | A list of attribute filters to narrow down the services. You can filter by platform, environment, or other service attributes. |
 
@@ -668,9 +668,9 @@ Request (`ListServicesInput`):
 |---|---|---|---|---|---|
 | `StartTime` | timestamp | query `StartTime` | yes |  | The start of the time period to retrieve information about. When used in a raw HTTP Query API, it is formatted as be epoch time in seconds. For example: `1698778057`<br>Your requested start time will be rounded to the nearest hour. |
 | `EndTime` | timestamp | query `EndTime` | yes |  | The end of the time period to retrieve information about. When used in a raw HTTP Query API, it is formatted as be epoch time in seconds. For example: `1698778057`<br>Your requested start time will be rounded to the nearest hour. |
-| `MaxResults` | integer | query `MaxResults` | no | range 1..100; default `50` | The maximum number of results to return in one operation. If you omit this parameter, the default of 50 is used. |
+| `MaxResults` | integer | query `MaxResults` | no | range 1..100; model default `50` | The maximum number of results to return in one operation. If you omit this parameter, the default of 50 is used. |
 | `NextToken` | string | query `NextToken` | no |  | Include this value, if it was returned by the previous operation, to get the next set of services. |
-| `IncludeLinkedAccounts` | boolean | query `IncludeLinkedAccounts` | no | default `false` | If you are using this operation in a monitoring account, specify `true` to include services from source accounts in the returned data. |
+| `IncludeLinkedAccounts` | boolean | query `IncludeLinkedAccounts` | no | model default `false` | If you are using this operation in a monitoring account, specify `true` to include services from source accounts in the returned data. |
 | `AwsAccountId` | string | query `AwsAccountId` | no | pattern `^[0-9]{12}$` | Amazon Web Services Account ID. |
 
 Response (`ListServicesOutput`):

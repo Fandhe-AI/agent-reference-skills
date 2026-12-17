@@ -1166,7 +1166,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `Key` | string | yes | length 1..512; pattern `^[^<>%&\\?/${}'"`\u0000-\u001F\u007F]+$` | The tag key. Up to 512 characters. The characters \< > % & \ ? / $ { } ' " ` and control characters aren't allowed. |
+| `Key` | string | yes | length 1..512; pattern `` ^[^<>%&\\?/${}'"`\u0000-\u001F\u007F]+$ `` | The tag key. Up to 512 characters. The characters \< > % & \ ? / $ { } ' " ` and control characters aren't allowed. |
 | `Values` | list<string> | yes | length 1..50 | The tag values to match. A resource matches if it has any of these values for the tag key. |
 
 ### TagPropagationConfiguration

@@ -50,7 +50,7 @@ Request (`CreateAnomalyDetectorRequest`):
 |---|---|---|---|---|---|
 | `workspaceId` | string | uri | yes | length 1..64; pattern `[0-9A-Za-z][-.0-9A-Z_a-z]*` | The identifier of the workspace where the anomaly detector will be created. |
 | `alias` | string | body | yes | length 1..64; pattern `^[0-9A-Za-z][-.0-9A-Z_a-z]*$` | A user-friendly name for the anomaly detector. |
-| `evaluationIntervalInSeconds` | integer | body | no | range 30..86400; default `60` | The frequency, in seconds, at which the anomaly detector evaluates metrics. The default value is 60 seconds. |
+| `evaluationIntervalInSeconds` | integer | body | no | range 30..86400; model default `60` | The frequency, in seconds, at which the anomaly detector evaluates metrics. The default value is 60 seconds. |
 | `missingDataAction` | [AnomalyDetectorMissingDataAction](shapes-1.md#anomalydetectormissingdataaction) | body | no |  | Specifies the action to take when data is missing during evaluation. |
 | `configuration` | [AnomalyDetectorConfiguration](shapes-1.md#anomalydetectorconfiguration) | body | yes |  | The algorithm configuration for the anomaly detector. |
 | `labels` | map<string, string> | body | no | length ..140 | The Amazon Managed Service for Prometheus metric labels to associate with the anomaly detector. |
@@ -1049,7 +1049,7 @@ Request (`PutAnomalyDetectorRequest`):
 |---|---|---|---|---|---|
 | `workspaceId` | string | uri | yes | length 1..64; pattern `[0-9A-Za-z][-.0-9A-Z_a-z]*` | The identifier of the workspace containing the anomaly detector to update. |
 | `anomalyDetectorId` | string | uri | yes | length 1..64; pattern `^ad-[0-9A-Za-z][-.0-9A-Z_a-z]*$` | The identifier of the anomaly detector to update. |
-| `evaluationIntervalInSeconds` | integer | body | no | range 30..86400; default `60` | The frequency, in seconds, at which the anomaly detector evaluates metrics. |
+| `evaluationIntervalInSeconds` | integer | body | no | range 30..86400; model default `60` | The frequency, in seconds, at which the anomaly detector evaluates metrics. |
 | `missingDataAction` | [AnomalyDetectorMissingDataAction](shapes-1.md#anomalydetectormissingdataaction) | body | no |  | Specifies the action to take when data is missing during evaluation. |
 | `configuration` | [AnomalyDetectorConfiguration](shapes-1.md#anomalydetectorconfiguration) | body | yes |  | The algorithm configuration for the anomaly detector. |
 | `labels` | map<string, string> | body | no |  | The Amazon Managed Service for Prometheus metric labels to associate with the anomaly detector. |

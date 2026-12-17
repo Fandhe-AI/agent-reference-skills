@@ -8,7 +8,9 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `cloudtrail:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `cloudtrail` from the Service Authorization Reference.
 
-Snippet taken from https://docs.aws.amazon.com/awscloudtrail/latest/userguide/security_iam_id-based-policy-examples.html (lines 75-88 of its Markdown twin https://docs.aws.amazon.com/awscloudtrail/latest/userguide/security_iam_id-based-policy-examples.md, retrieved 2026-12-01, verbatim: a policy example from the service's own documentation):
+Snippet taken from https://docs.aws.amazon.com/awscloudtrail/latest/userguide/security_iam_id-based-policy-examples.html (lines 75-88 of its Markdown twin https://docs.aws.amazon.com/awscloudtrail/latest/userguide/security_iam_id-based-policy-examples.md, retrieved 2026-12-01, verbatim except for the placeholder braces removed as noted below: a policy example from the service's own documentation):
+
+Adapted (not in the official docs): the Markdown twin wraps 1 placeholder value in this policy in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
 
 ```json
 {
@@ -20,7 +22,7 @@ Snippet taken from https://docs.aws.amazon.com/awscloudtrail/latest/userguide/se
               "cloudtrail:*"
           ],
           "NotResource": [
-              "arn:aws:cloudtrail:us-east-2:123456789012:trail/{{My-First-Trail}}"
+              "arn:aws:cloudtrail:us-east-2:123456789012:trail/My-First-Trail"
           ]
       }
   ]
@@ -185,7 +187,8 @@ Snippet taken from https://docs.aws.amazon.com/awscloudtrail/latest/userguide/se
 ## Notes
 
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudtrail.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- Source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/security_iam_id-based-policy-examples.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/awscloudtrail/latest/userguide/security_iam_id-based-policy-examples.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
+- Source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/security_iam_id-based-policy-examples.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/awscloudtrail/latest/userguide/security_iam_id-based-policy-examples.md). The policy example in Signature / Usage is copied from this page of the service's own documentation with the change described in the next line (code in the AWS documentation: MIT-0).
+- Adapted from the official docs: in lines 75-88 the Markdown twin wraps 1 placeholder value of the policy example in double curly braces (for example `{{My-First-Trail}}`); only the braces were removed, leaving the values unchanged.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related

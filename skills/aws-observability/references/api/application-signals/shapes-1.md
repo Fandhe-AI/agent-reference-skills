@@ -892,8 +892,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `SliMetricConfig` | [ServiceLevelIndicatorMetricConfig](shapes-1.md#servicelevelindicatormetricconfig) | yes |  | Use this structure to specify the metric to be used for the SLO. |
-| `MetricThreshold` | double | no | default `0` | This parameter is used only when a request-based SLO tracks the `Latency` metric. Specify the threshold value that the observed `Latency` metric values are to be compared to.<br>This is not required if `CreateRecommendedSlo` is set to `true`. |
-| `ComparisonOperator` | [ServiceLevelIndicatorComparisonOperator](shapes-1.md#servicelevelindicatorcomparisonoperator) | no | default `"LessThan"` | The arithmetic operation to use when comparing the specified metric to the threshold.<br>This is not required if `CreateRecommendedSlo` is set to `true`. |
+| `MetricThreshold` | double | no | model default `0` | This parameter is used only when a request-based SLO tracks the `Latency` metric. Specify the threshold value that the observed `Latency` metric values are to be compared to.<br>This is not required if `CreateRecommendedSlo` is set to `true`. |
+| `ComparisonOperator` | [ServiceLevelIndicatorComparisonOperator](shapes-1.md#servicelevelindicatorcomparisonoperator) | no | model default `"LessThan"` | The arithmetic operation to use when comparing the specified metric to the threshold.<br>This is not required if `CreateRecommendedSlo` is set to `true`. |
 
 ### ServiceLevelIndicatorMetric
 

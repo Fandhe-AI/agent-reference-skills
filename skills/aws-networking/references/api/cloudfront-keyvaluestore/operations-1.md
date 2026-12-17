@@ -187,7 +187,7 @@ Request (`ListKeysRequest`):
 |---|---|---|---|---|---|
 | `KvsARN` | string | uri | yes | length 1..2048 | The Amazon Resource Name (ARN) of the key value store. |
 | `NextToken` | string | query `NextToken` | no |  | If `nextToken` is returned in the response, there are more results available. Make the next call using the returned token to retrieve the next page. |
-| `MaxResults` | integer | query `MaxResults` | no | range 1..50; default `10` | Maximum number of results that are returned per call. The default is 10 and maximum allowed page is 50. |
+| `MaxResults` | integer | query `MaxResults` | no | range 1..50; model default `10` | Maximum number of results that are returned per call. The default is 10 and maximum allowed page is 50. |
 
 Response (`ListKeysResponse`):
 

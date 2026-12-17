@@ -81,7 +81,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `action` | [FirewallRuleAction](shapes-1.md#firewallruleaction) | yes |  | The action to take when a DNS query matches the firewall rule. |
 | `blockOverrideDnsType` | [BlockOverrideDnsQueryType](shapes-1.md#blockoverridednsquerytype) | no |  | The DNS record type for the custom response when the action is BLOCK. |
-| `blockOverrideDomain` | string | no | length 1..256; pattern `^\*?[a-zA-Z0-9!"#$%&'()*+,./:;<=>?@\[\\\]^_`{\|}~-]+$` | The custom domain name for the BLOCK response. |
+| `blockOverrideDomain` | string | no | length 1..256; pattern `` ^\*?[a-zA-Z0-9!"#$%&'()*+,./:;<=>?@\[\\\]^_`{\|}~-]+$ `` | The custom domain name for the BLOCK response. |
 | `blockOverrideTtl` | integer | no | range 0..604800 | The TTL value for the custom response when the action is BLOCK. |
 | `blockResponse` | [FirewallBlockResponse](shapes-1.md#firewallblockresponse) | no |  | The type of block response to return when the action is BLOCK. |
 | `clientToken` | string | yes | length 1..256 | A unique string that identifies the request and ensures idempotency. |
@@ -114,7 +114,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `action` | [FirewallRuleAction](shapes-1.md#firewallruleaction) | yes |  | The action configured for the created firewall rule. |
 | `blockOverrideDnsType` | [BlockOverrideDnsQueryType](shapes-1.md#blockoverridednsquerytype) | no |  | The DNS record type configured for the created firewall rule's custom response. |
-| `blockOverrideDomain` | string | no | length 1..256; pattern `^\*?[a-zA-Z0-9!"#$%&'()*+,./:;<=>?@\[\\\]^_`{\|}~-]+$` | The custom domain name configured for the created firewall rule's BLOCK response. |
+| `blockOverrideDomain` | string | no | length 1..256; pattern `` ^\*?[a-zA-Z0-9!"#$%&'()*+,./:;<=>?@\[\\\]^_`{\|}~-]+$ `` | The custom domain name configured for the created firewall rule's BLOCK response. |
 | `blockOverrideTtl` | integer | no | range 0..604800 | The TTL value configured for the created firewall rule's custom response. |
 | `blockResponse` | [FirewallBlockResponse](shapes-1.md#firewallblockresponse) | no |  | The type of block response configured for the created firewall rule. |
 | `clientToken` | string | yes | length 1..256 | The unique string that identified the request and ensured idempotency. |
@@ -173,7 +173,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `action` | [FirewallRuleAction](shapes-1.md#firewallruleaction) | no |  | The action to take when a DNS query matches the firewall rule. |
 | `blockOverrideDnsType` | [BlockOverrideDnsQueryType](shapes-1.md#blockoverridednsquerytype) | no |  | The DNS record type for the custom response when the action is BLOCK. |
-| `blockOverrideDomain` | string | no | length 1..256; pattern `^\*?[a-zA-Z0-9!"#$%&'()*+,./:;<=>?@\[\\\]^_`{\|}~-]+$` | The custom domain name for the BLOCK response. |
+| `blockOverrideDomain` | string | no | length 1..256; pattern `` ^\*?[a-zA-Z0-9!"#$%&'()*+,./:;<=>?@\[\\\]^_`{\|}~-]+$ `` | The custom domain name for the BLOCK response. |
 | `blockOverrideTtl` | integer | no | range 0..604800 | The TTL value for the custom response when the action is BLOCK. |
 | `blockResponse` | [FirewallBlockResponse](shapes-1.md#firewallblockresponse) | no |  | The type of block response to return when the action is BLOCK. |
 | `confidenceThreshold` | [ConfidenceThreshold](shapes-1.md#confidencethreshold) | no |  | The confidence threshold for advanced threat detection. |
@@ -203,7 +203,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `action` | [FirewallRuleAction](shapes-1.md#firewallruleaction) | no |  | The action configured for the updated firewall rule. |
 | `blockOverrideDnsType` | [BlockOverrideDnsQueryType](shapes-1.md#blockoverridednsquerytype) | no |  | The DNS record type configured for the updated firewall rule's custom response. |
-| `blockOverrideDomain` | string | no | length 1..256; pattern `^\*?[a-zA-Z0-9!"#$%&'()*+,./:;<=>?@\[\\\]^_`{\|}~-]+$` | The custom domain name configured for the updated firewall rule's BLOCK response. |
+| `blockOverrideDomain` | string | no | length 1..256; pattern `` ^\*?[a-zA-Z0-9!"#$%&'()*+,./:;<=>?@\[\\\]^_`{\|}~-]+$ `` | The custom domain name configured for the updated firewall rule's BLOCK response. |
 | `blockOverrideTtl` | integer | no | range 0..604800 | The TTL value configured for the updated firewall rule's custom response. |
 | `blockResponse` | [FirewallBlockResponse](shapes-1.md#firewallblockresponse) | no |  | The type of block response configured for the updated firewall rule. |
 | `clientToken` | string | no | length 1..256 | The unique string that identified the request and ensured idempotency. |
@@ -417,7 +417,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `action` | [FirewallRuleAction](shapes-1.md#firewallruleaction) | yes |  | The action configured for the firewall rule. |
 | `blockOverrideDnsType` | [BlockOverrideDnsQueryType](shapes-1.md#blockoverridednsquerytype) | no |  | The DNS record type configured for the firewall rule's custom response. |
-| `blockOverrideDomain` | string | no | length 1..256; pattern `^\*?[a-zA-Z0-9!"#$%&'()*+,./:;<=>?@\[\\\]^_`{\|}~-]+$` | The custom domain name configured for the firewall rule's BLOCK response. |
+| `blockOverrideDomain` | string | no | length 1..256; pattern `` ^\*?[a-zA-Z0-9!"#$%&'()*+,./:;<=>?@\[\\\]^_`{\|}~-]+$ `` | The custom domain name configured for the firewall rule's BLOCK response. |
 | `blockOverrideTtl` | integer | no | range 0..604800 | The TTL value configured for the firewall rule's custom response. |
 | `blockResponse` | [FirewallBlockResponse](shapes-1.md#firewallblockresponse) | no |  | The type of block response configured for the firewall rule. |
 | `confidenceThreshold` | [ConfidenceThreshold](shapes-1.md#confidencethreshold) | no |  | The confidence threshold configured for the firewall rule's advanced threat detection. |
