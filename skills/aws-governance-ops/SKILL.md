@@ -1,7 +1,7 @@
 ---
 name: aws-governance-ops
 description: >
-  AWS (Amazon Web Services) のガバナンス・運用系 API・データ型。account・appconfig・appconfigdata・auditmanager・chatbot・config-service・license-manager・mpa、notifications の型ほか。EnableRegion・PutAlternateContact・CreateApplication・CreateConfigurationProfile・StartDeployment・GetLatestConfiguration・CreateAssessment・CreateCustomAction・PutConfigRule・CheckoutLicense・CreateApprovalTeam。IAM actions・boto3・CLI 名。部分収録
+  AWS ガバナンス・運用系 API・データ型。account・appconfig・auditmanager・chatbot・config-service・license-manager・mpa・notifications・abuse-signal・artifact・controlcatalog ほか。EnableRegion・CreateApplication・StartDeployment・CreateAssessment・PutConfigRule・SelectResourceConfig・CheckoutLicense・CreateApprovalTeam・CreateAbuseReport・GetReport。IAM actions・boto3・CLI 名。部分収録
 user-invocable: false
 ---
 
