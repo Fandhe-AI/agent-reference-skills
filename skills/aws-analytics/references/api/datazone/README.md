@@ -138,6 +138,66 @@
 | `ListMetadataGenerationRuns` | Lists all metadata generation runs. | [operations-3.md](operations-3.md#listmetadatagenerationruns) |
 | `ListNotebookRuns` | Lists notebook runs in Amazon SageMaker Unified Studio. | [operations-3.md](operations-3.md#listnotebookruns) |
 | `ListNotebooks` | Lists notebooks in Amazon SageMaker Unified Studio. | [operations-3.md](operations-3.md#listnotebooks) |
+| `ListNotifications` | Lists all Amazon DataZone notifications. | [operations-4.md](operations-4.md#listnotifications) |
+| `ListPolicyGrants` | Lists policy grants. | [operations-4.md](operations-4.md#listpolicygrants) |
+| `ListProjectMemberships` | Lists all members of the specified project. | [operations-4.md](operations-4.md#listprojectmemberships) |
+| `ListProjectProfiles` | Lists project profiles. | [operations-4.md](operations-4.md#listprojectprofiles) |
+| `ListProjects` | Lists Amazon DataZone projects. | [operations-4.md](operations-4.md#listprojects) |
+| `ListRules` | Lists existing rules. | [operations-4.md](operations-4.md#listrules) |
+| `ListSubscriptionGrants` | Lists subscription grants. | [operations-4.md](operations-4.md#listsubscriptiongrants) |
+| `ListSubscriptionRequests` | Lists Amazon DataZone subscription requests. | [operations-4.md](operations-4.md#listsubscriptionrequests) |
+| `ListSubscriptionTargets` | Lists subscription targets in Amazon DataZone. | [operations-4.md](operations-4.md#listsubscriptiontargets) |
+| `ListSubscriptions` | Lists subscriptions in Amazon DataZone. | [operations-4.md](operations-4.md#listsubscriptions) |
+| `ListTagsForResource` | Lists tags for the specified resource in Amazon DataZone. | [operations-4.md](operations-4.md#listtagsforresource) |
+| `ListTimeSeriesDataPoints` | Lists time series data points. | [operations-4.md](operations-4.md#listtimeseriesdatapoints) |
+| `PostLineageEvent` | Posts a data lineage event. | [operations-4.md](operations-4.md#postlineageevent) |
+| `PostTimeSeriesDataPoints` | Posts time series data points to Amazon DataZone for the specified asset. | [operations-4.md](operations-4.md#posttimeseriesdatapoints) |
+| `PutDataExportConfiguration` | Creates data export configuration details. | [operations-4.md](operations-4.md#putdataexportconfiguration) |
+| `PutEnvironmentBlueprintConfiguration` | Writes the configuration for the specified environment blueprint in Amazon DataZone. | [operations-4.md](operations-4.md#putenvironmentblueprintconfiguration) |
+| `QueryGraph` | Queries entities in the graph store. | [operations-4.md](operations-4.md#querygraph) |
+| `RejectPredictions` | Rejects automatically generated business-friendly metadata for your Amazon DataZone assets. | [operations-4.md](operations-4.md#rejectpredictions) |
+| `RejectSubscriptionRequest` | Rejects the specified subscription request. | [operations-4.md](operations-4.md#rejectsubscriptionrequest) |
+| `RemoveEntityOwner` | Removes an owner from an entity. | [operations-4.md](operations-4.md#removeentityowner) |
+| `RemovePolicyGrant` | Removes a policy grant. | [operations-4.md](operations-4.md#removepolicygrant) |
+| `RevokeSubscription` | Revokes a specified subscription in Amazon DataZone. | [operations-4.md](operations-4.md#revokesubscription) |
+| `Search` | Searches for assets in Amazon DataZone. | [operations-4.md](operations-4.md#search) |
+| `SearchGroupProfiles` | Searches group profiles in Amazon DataZone. | [operations-4.md](operations-4.md#searchgroupprofiles) |
+| `SearchListings` | Searches listings in Amazon DataZone. | [operations-4.md](operations-4.md#searchlistings) |
+| `SearchTypes` | Searches for types in Amazon DataZone. | [operations-4.md](operations-4.md#searchtypes) |
+| `SearchUserProfiles` | Searches user profiles in Amazon DataZone. | [operations-4.md](operations-4.md#searchuserprofiles) |
+| `StartDataSourceRun` | Start the run of the specified data source in Amazon DataZone. | [operations-4.md](operations-4.md#startdatasourcerun) |
+| `StartMetadataGenerationRun` | Starts the metadata generation run. | [operations-4.md](operations-4.md#startmetadatagenerationrun) |
+| `StartNotebookExport` | Starts a notebook export in Amazon SageMaker Unified Studio. | [operations-4.md](operations-4.md#startnotebookexport) |
+| `StartNotebookImport` | Starts a notebook import in Amazon SageMaker Unified Studio. | [operations-4.md](operations-4.md#startnotebookimport) |
+| `StartNotebookRun` | Starts a notebook run in Amazon SageMaker Unified Studio. | [operations-4.md](operations-4.md#startnotebookrun) |
+| `StartNotebookSync` | Starts a notebook sync in Amazon SageMaker Unified Studio. | [operations-4.md](operations-4.md#startnotebooksync) |
+| `StopNotebookRun` | Stops a running notebook run in Amazon SageMaker Unified Studio. | [operations-4.md](operations-4.md#stopnotebookrun) |
+| `TagResource` | Tags a resource in Amazon DataZone. | [operations-4.md](operations-4.md#tagresource) |
+| `UntagResource` | Untags a resource in Amazon DataZone. | [operations-4.md](operations-4.md#untagresource) |
+| `UpdateAccountPool` | Updates the account pool. | [operations-4.md](operations-4.md#updateaccountpool) |
+| `UpdateAssetFilter` | Updates an asset filter. | [operations-4.md](operations-4.md#updateassetfilter) |
+| `UpdateAssetOwner` | Transfers the ownership of an asset to another project in the same Amazon DataZone domain. | [operations-4.md](operations-4.md#updateassetowner) |
+| `UpdateConnection` | Updates a connection. | [operations-4.md](operations-4.md#updateconnection) |
+| `UpdateDataSource` | Updates the specified data source in Amazon DataZone. | [operations-4.md](operations-4.md#updatedatasource) |
+| `UpdateDesignation` | Updates an existing user-created designation. | [operations-4.md](operations-4.md#updatedesignation) |
+| `UpdateDomain` | Updates a Amazon DataZone domain. | [operations-4.md](operations-4.md#updatedomain) |
+| `UpdateDomainUnit` | Updates the domain unit. | [operations-5.md](operations-5.md#updatedomainunit) |
+| `UpdateEnvironment` | Updates the specified environment in Amazon DataZone. | [operations-5.md](operations-5.md#updateenvironment) |
+| `UpdateEnvironmentAction` | Updates an environment action. | [operations-5.md](operations-5.md#updateenvironmentaction) |
+| `UpdateEnvironmentBlueprint` | Updates an environment blueprint in Amazon DataZone. | [operations-5.md](operations-5.md#updateenvironmentblueprint) |
+| `UpdateEnvironmentProfile` | Updates the specified environment profile in Amazon DataZone. | [operations-5.md](operations-5.md#updateenvironmentprofile) |
+| `UpdateGlossary` | Updates the business glossary in Amazon DataZone. | [operations-5.md](operations-5.md#updateglossary) |
+| `UpdateGlossaryTerm` | Updates a business glossary term in Amazon DataZone. | [operations-5.md](operations-5.md#updateglossaryterm) |
+| `UpdateGroupProfile` | Updates the specified group profile in Amazon DataZone. | [operations-5.md](operations-5.md#updategroupprofile) |
+| `UpdateNotebook` | Updates a notebook in Amazon SageMaker Unified Studio. | [operations-5.md](operations-5.md#updatenotebook) |
+| `UpdateProject` | Updates the specified project in Amazon DataZone. | [operations-5.md](operations-5.md#updateproject) |
+| `UpdateProjectProfile` | Updates a project profile. | [operations-5.md](operations-5.md#updateprojectprofile) |
+| `UpdateRootDomainUnitOwner` | Updates the owner of the root domain unit. | [operations-5.md](operations-5.md#updaterootdomainunitowner) |
+| `UpdateRule` | Updates a rule. | [operations-5.md](operations-5.md#updaterule) |
+| `UpdateSubscriptionGrantStatus` | Updates the status of the specified subscription grant status in Amazon DataZone. | [operations-5.md](operations-5.md#updatesubscriptiongrantstatus) |
+| `UpdateSubscriptionRequest` | Updates a specified subscription request in Amazon DataZone. | [operations-5.md](operations-5.md#updatesubscriptionrequest) |
+| `UpdateSubscriptionTarget` | Updates the specified subscription target in Amazon DataZone. | [operations-5.md](operations-5.md#updatesubscriptiontarget) |
+| `UpdateUserProfile` | Updates the specified user profile in Amazon DataZone. | [operations-5.md](operations-5.md#updateuserprofile) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `datazone`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `datazone`. | [shapes-2.md](shapes-2.md) |
 | Data types (shapes-3) | Structures, unions, enums and errors referenced by the operations of `datazone`. | [shapes-3.md](shapes-3.md) |
