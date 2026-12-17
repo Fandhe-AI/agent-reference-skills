@@ -11,3 +11,5 @@
 | AWS Chatbot (`chatbot`) | The AWS Chatbot API Reference provides descriptions, API request parameters, and the XML response for each of the AWS ... | [chatbot/README.md](chatbot/README.md) |
 | AWS Config (`config-service`) | Config provides a way to keep track of the configurations of all the Amazon Web Services resources associated with your ... | [config-service/README.md](config-service/README.md) |
 | AWS Control Catalog (`controlcatalog`) | Welcome to the Control Catalog API reference. | [controlcatalog/README.md](controlcatalog/README.md) |
+| AWS Control Tower (`controltower`) | For more information about these types of resources, see the Amazon Web Services Control Tower User Guide. | [controltower/README.md](controltower/README.md) |
+| AWS DevOps Agent Service (`devops-agent`) | AWS DevOps Agent is your always-available operations teammate. | [devops-agent/README.md](devops-agent/README.md) |
