@@ -1,7 +1,7 @@
 ---
 name: aws-storage-other
 description: >
-  AWS Backup・DataSync・Elastic DR・EFS・FSx・Glacier・Snow（backup・backup-external・backup-gateway・backupsearch・datasync・drs・efs・fsx・glacier・snow-device-management・snowball）の operation・型。CreateBackupPlan・StartBackupJob・StartSearchJob・CreateAppliance・CreateTask・StartRecovery・StartReplication・CreateFileSystem・CreateMountTarget・InitiateJob、BackupPlan・BackupJob・BackupSelection・Lifecycle、IAM actions・boto3。部分収録
+  AWS (Amazon Web Services) の Backup・DataSync・Elastic Disaster Recovery・EFS・FSx・Glacier・Snow Device Management・Snowball（backupsearch・drs 等）の operation・型・エラー型。CreateBackupPlan・StartBackupJob・StartSearchJob・CreateAppliance・CreateTask・StartRecovery・StartReplication・CreateFileSystem・CreateMountTarget・InitiateJob、BackupPlan・BackupJob・BackupSelection・Lifecycle、IAM actions・boto3・CLI 名。部分収録
 user-invocable: false
 ---
 
