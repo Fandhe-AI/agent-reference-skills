@@ -1,0 +1,91 @@
+---
+name: aws-devtools-cicd
+description: >
+  AWS (Amazon Web Services) の開発者ツール・CI/CD の API リファレンス。AWS Cloud9 (cloud9: CreateEnvironmentEC2・DescribeEnvironments) と CodeArtifact (codeartifact: CreateRepository・GetAuthorizationToken・PublishPackageVersion) の operation・データ型・エラー型。IAM アクション・CLI・boto3 行を含む。一部のモデルのみ収録。
+user-invocable: false
+---
+
+# aws-devtools-cicd
+
+AWS (Amazon Web Services) の開発者ツール・CI/CD 系スキル。Smithy モデルから機械生成した API リファレンスを収録する。
+
+- 収録済み: `cloud9`（AWS Cloud9）の全 operation（`operations-1.md`）とデータ型・エラー型（`shapes-1.md`）
+- 収録済み: `codeartifact`（CodeArtifact）の全 operation（`operations-1.md`）とデータ型・エラー型（`shapes-1.md`）
+- 各 operation に HTTP 要求行・CLI・boto3・IAM actions の行がある
+- `cloud9` は 13 operation
+- `codeartifact` は 48 operation
+- Cloud9 は新規顧客には提供されていない（各ページの説明どおり）
+- 未収録: `codebuild`・`codecatalyst`・`codecommit`・`codeconnections`・`codedeploy`・`codeguru-reviewer`・`codeguru-security`・`codeguruprofiler`・`codepipeline`・`codestar-connections`・`codestar-notifications`・`device-farm`・`proton` の API
+- 未収録: IAM アクションのページ（`references/iam-actions/`）
+- 未収録: 手書きガイド（範囲は未定）
+
+参照本文は英語（Smithy モデルからの生成物）。
+
+## ディレクトリ構成
+
+```text
+skills/aws-devtools-cicd/
+  SKILL.md
+  LICENSE.md
+  references/
+    api/                     # 機械生成: Smithy モデル
+      README.md
+      cloud9/
+        README.md
+        operations-1.md
+        shapes-1.md
+      codeartifact/
+        README.md
+        operations-1.md
+        shapes-1.md
+```
+
+`samples/` と `scripts/` は無い。
+
+## 探索手順
+
+1. 下記マッピング表でモデルを探す
+2. そのモデルの README.md から目的の operation またはデータ型を特定する
+3. 該当ページを Read する
+
+補足:
+- operation の見出しは `` ### `CreateRepository` `` の形、データ型・エラー型の見出しは `### <型名>` の形
+- operation の入出力・エラーは `operations-N.md`、型は `shapes-N.md`
+- `Generated example (not in the official docs)` の要求行はモデル由来。`cloud9/operations-1.md` の例は Smithy の `examples`
+- `IAM actions` 行は Service Authorization Reference 由来（`not listed` は未記載）
+
+## タスク → カテゴリ マッピング
+
+| タスク | カテゴリ | 参照 README |
+|---|---|---|
+| 収録モデルの索引 | api | [api](references/api/README.md) |
+| Cloud9 の開発環境（CreateEnvironmentEC2・DescribeEnvironments・メンバーシップ・タグ）の入出力・エラー・型 | api (cloud9) | [cloud9](references/api/cloud9/README.md) |
+| CodeArtifact のドメイン・リポジトリ・パッケージ（CreateRepository・GetAuthorizationToken・PublishPackageVersion・パッケージグループ）の入出力・エラー・型 | api (codeartifact) | [codeartifact](references/api/codeartifact/README.md) |
+
+## 他スキルとの使い分け
+
+- IaC は `aws-cloudformation`・`aws-sam`、AWS CLI 全般は `aws-cli`、IAM 本体は `aws-iam`
+- サービス名からの逆引きは `aws-services-index`
+- SDK は `aws-sdk-js`・`aws-sdk-python`・`aws-sdk-rust`
+- GitHub Actions・GitHub Packages は `github-docs`、Google Cloud の CI/CD・Artifact Registry は `gcp-devops`
+
+## 出典・ライセンス・改変
+
+出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
+
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/cloud9/service/2017-09-23/cloud9-2017-09-23.json`・`models/codeartifact/service/2018-09-22/codeartifact-2018-09-22.json`
+- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_cloud9.html`・`list_codeartifact.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
+- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `cloud9/2017-09-23`・`codeartifact/2018-09-22` の `service-2.json` から `xform_name` で導出
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `cloud9`・`codeartifact` ページに載るコマンドのみ
+- 手書きガイドは未収録
+
+ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
+
+- AWS ドキュメントの本文由来の内容（`references/api/` ページの「IAM actions」行）は `docs.aws.amazon.com` 由来で CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
+- AWS ドキュメントのコード（ポリシー例、コード例）は MIT-0。現在の収録ページに AWS ドキュメント由来のポリシー例・コード例は無い
+- Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
+- Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
+
+改変内容: Markdown 表への変換（Smithy モデルの変換を含む）、トピック単位のページへの再構成、抜粋。
+
+本スキルは Amazon Web Services, Inc. またはその関連会社による承認・推奨を受けていない（AWS does not endorse this skill）。
