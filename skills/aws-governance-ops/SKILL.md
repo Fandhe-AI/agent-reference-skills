@@ -1,7 +1,7 @@
 ---
 name: aws-governance-ops
 description: >
-  AWS (Amazon Web Services) のガバナンス・運用系 API・データ型。abuse-signal・account・appconfig・appconfigdata・artifact・auditmanager・chatbot・config-service、controlcatalog の型。CreateAbuseReport・PutAlternateContact・EnableRegion・CreateApplication・CreateConfigurationProfile・StartDeployment・GetLatestConfiguration・GetReport・CreateAssessment・CreateCustomAction・PutConfigRule・SelectResourceConfig。IAM actions・boto3・CLI 名。部分収録
+  AWS (Amazon Web Services) のガバナンス・運用系 API・データ型。abuse-signal・account・appconfig・appconfigdata・artifact・auditmanager・chatbot・config-service・controlcatalog・license-manager・mpa、notifications の型。CreateAbuseReport・PutAlternateContact・CreateApplication・GetLatestConfiguration・GetReport・CreateAssessment・PutConfigRule・SelectResourceConfig・CheckoutLicense・CreateApprovalTeam。IAM actions・boto3・CLI 名。部分収録
 user-invocable: false
 ---
 
@@ -56,7 +56,7 @@ skills/aws-governance-ops/
 - 複数ページに分かれるモデル（`appconfig`・`auditmanager`・`config-service`・`devops-agent`・`license-manager`）は `operations-1.md`・`operations-2.md`（型は `shapes-N.md`）の両方を grep する。並びはアルファベット順ではない
 - `notifications` は型のみ（operation は未収録）
 - 範囲外の operation とモデルは引けない
-- `Generated example (not in the official docs)` の要求行はモデル由来（公式例の無い operation のページにある）
+- `Generated example (not in the official docs)` の要求行はモデル由来（`account`・`appconfigdata`・`controlcatalog`・`controltower`・`fis`・`health`・`license-manager-linux-subscriptions`・`license-manager-user-subscriptions`・`mpa` に各 1 件、`auditmanager`・`config-service`・`devops-agent`・`license-manager` に各 2 件［`operations-1.md`・`operations-2.md` に各 1 件］）
 
 ## タスク → カテゴリ マッピング
 
@@ -64,18 +64,18 @@ skills/aws-governance-ops/
 | --- | --- | --- |
 | API 索引、収録モデルの一覧 | api | `references/api/README.md` |
 | 濫用報告の提出・状況確認（`CreateAbuseReport`・`GetAbuseReportStatus`） | abuse-signal | `references/api/abuse-signal/README.md` |
-| 代替連絡先・主連絡先・Region の opt-in（`PutAlternateContact`・`EnableRegion`） | account | `references/api/account/README.md` |
-| アプリケーション・環境・構成プロファイル・デプロイ戦略・extension（`CreateApplication`・`StartDeployment`） | appconfig | `references/api/appconfig/README.md` |
+| 代替連絡先・主連絡先・主メールアドレス・Region の opt-in・アカウント名（`PutAlternateContact`・`EnableRegion`） | account | `references/api/account/README.md` |
+| アプリケーション・環境・構成プロファイル・デプロイ戦略・extension・experiment（`CreateApplication`・`StartDeployment`） | appconfig | `references/api/appconfig/README.md` |
 | 構成データの取得（`GetLatestConfiguration`） | appconfigdata | `references/api/appconfigdata/README.md` |
 | コンプライアンスレポート・契約・compliance inquiry（`GetReport`・`ListReports`） | artifact | `references/api/artifact/README.md` |
-| 評価・フレームワーク・コントロール・証拠・委任（`CreateAssessment`・`GetEvidence`） | auditmanager | `references/api/auditmanager/README.md` |
-| Slack / Teams / Chime のチャネル構成・custom action（`CreateSlackChannelConfiguration`） | chatbot | `references/api/chatbot/README.md` |
-| Config ルール・構成レコーダー・アグリゲーター・コンフォーマンスパック・修復・高度なクエリ（`PutConfigRule`・`SelectResourceConfig`） | config-service | `references/api/config-service/README.md` |
-| コントロール・共通コントロール・ドメイン・目標の取得と一覧（`GetControl`・`ListControls`） | controlcatalog | `references/api/controlcatalog/README.md` |
+| 評価・フレームワーク・コントロール・証拠・委任・評価レポート（`CreateAssessment`・`GetEvidence`） | auditmanager | `references/api/auditmanager/README.md` |
+| Slack / Microsoft Teams / Amazon Chime のチャネル構成・custom action・アカウント設定（`CreateSlackChannelConfiguration`） | chatbot | `references/api/chatbot/README.md` |
+| Config ルール・構成レコーダー・配信チャネル・アグリゲーター・コンフォーマンスパック・修復・高度なクエリとデータ型（`PutConfigRule`・`SelectResourceConfig`） | config-service | `references/api/config-service/README.md` |
+| コントロール・共通コントロール・コントロールのマッピング・ドメイン・目標の取得と一覧（`GetControl`・`ListControls`） | controlcatalog | `references/api/controlcatalog/README.md` |
 | ランディングゾーン・ベースライン・コントロールの有効化／無効化と操作状況・タグ（`CreateLandingZone`・`EnableControl`） | controltower | `references/api/controltower/README.md` |
-| AgentSpace・サービスの関連付け・backlog task・chat・recommendation・Private Connection（`CreateAgentSpace`・`AssociateService`） | devops-agent | `references/api/devops-agent/README.md` |
-| 実験テンプレート・実験の開始／停止・アクション・safety lever（`CreateExperimentTemplate`・`StartExperiment`） | fis | `references/api/fis/README.md` |
-| イベント・影響エンティティ・組織ビュー（`DescribeEvents`・`DescribeAffectedEntities`・`EnableHealthServiceAccessForOrganization`） | health | `references/api/health/README.md` |
+| AgentSpace・サービスの関連付け・asset・backlog task・chat・trigger・recommendation・Private Connection とデータ型（`CreateAgentSpace`・`AssociateService`） | devops-agent | `references/api/devops-agent/README.md` |
+| 実験テンプレート・実験の開始／停止・アクション・ターゲットアカウント構成・safety lever（`CreateExperimentTemplate`・`StartExperiment`） | fis | `references/api/fis/README.md` |
+| イベント・影響エンティティ・組織ビュー・タグ追跡（`DescribeEvents`・`DescribeAffectedEntities`・`EnableHealthServiceAccessForOrganization`） | health | `references/api/health/README.md` |
 | ライセンス構成・grant・ライセンスのチェックアウト／チェックイン・トークン・レポートジェネレーター（`CreateLicenseConfiguration`・`CheckoutLicense`・`CreateGrant`） | license-manager | `references/api/license-manager/README.md` |
 | Linux サブスクリプションの検出・BYOL サブスクリプションプロバイダー・サービス設定（`ListLinuxSubscriptions`・`RegisterSubscriptionProvider`） | license-manager-linux-subscriptions | `references/api/license-manager-linux-subscriptions/README.md` |
 | ユーザーベースのサブスクリプション・ID プロバイダー・RDS ライセンスサーバーエンドポイント（`RegisterIdentityProvider`・`AssociateUser`・`CreateLicenseServerEndpoint`） | license-manager-user-subscriptions | `references/api/license-manager-user-subscriptions/README.md` |
