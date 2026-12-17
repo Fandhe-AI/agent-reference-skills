@@ -10,3 +10,4 @@
 | AWS Audit Manager (`auditmanager`) | Welcome to the Audit Manager API reference. | [auditmanager/README.md](auditmanager/README.md) |
 | AWS Chatbot (`chatbot`) | The AWS Chatbot API Reference provides descriptions, API request parameters, and the XML response for each of the AWS ... | [chatbot/README.md](chatbot/README.md) |
 | AWS Config (`config-service`) | Config provides a way to keep track of the configurations of all the Amazon Web Services resources associated with your ... | [config-service/README.md](config-service/README.md) |
+| AWS Control Catalog (`controlcatalog`) | Welcome to the Control Catalog API reference. | [controlcatalog/README.md](controlcatalog/README.md) |
