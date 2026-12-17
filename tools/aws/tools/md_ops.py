@@ -19,11 +19,17 @@ operation → IAM action（SAR Markdown の「API operations defined by <service
 boto3 名: botocore 1.44.15 の data/<client>/<version>/service-2.json(.gz) の operations にその operation があれば
 xform_name(op, '_')（gen_ops.xform。botocore の正規表現と _xform_cache の写し）。client のディレクトリはモデルの boto3 名で、
 metadata.serviceId がモデルの sdkId と一致することを確かめる（models.py が cli 列を作ったときと同じ突合）。"""
-import os, re, json, gzip, collections, sys
+import os, re, csv, json, gzip, collections, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from sar_md import parse  # noqa: E402
 
+# 2026-12-17（gen85、PR #3063 の Codex P0）: data/added_drop.tsv の (モデル, prefix)。衝突なしの同名 action の追加のうち、
+# その prefix の action は足さない（dynamodb の GetItem 等に dax:GetItem 等。SAR の action 表は DAX の action を DynamoDB の
+# operation ページへリンクするが、DAX のアクセス制御は DynamoDB と別）。外した action は ADD_DROPPED に残し、Notes に書く
+ADD_DROP = {}       # (モデル, prefix) -> data/added_drop.tsv の行
+ADD_DROPPED = {}    # (モデル, operation) -> [(外した action, リンク)]
+DROPPED = set()   # data/refine_drop.tsv の (モデル, operation)。gen_ops.refined_note が別 operation の権限だと書き添える
 BOTOCORE_VER = '1.44.15'
 BOTOCORE_TAG_OBJ = '5fcd9d76a0711fdd02f93b0a402971921fdc2d9d'   # refs/tags/1.44.15 の tag object
 BOTOCORE_COMMIT = 'ba3471b9469e977642d72aea8df476b4dd26b2d1'    # その tag object が指す commit（git/tags API で確認）
@@ -91,11 +97,51 @@ def refine(md, rows, mops, boto_of, auth):
     keys = {r['id']: model_keys(r, boto_of[r['id']]) for r in rows}
     group = collections.defaultdict(set)
     items = []
+    # 2026-12-13（#2889 の Codex P0 = bedrock-agent-runtime の ListTagsForResource / TagResource / UntagResource）:
+    # data/refine_explicit.tsv の (モデル, operation, action) は衝突にしない。SAR の節がその operation を SDK client = そのモデル
+    # だけの項目（畳まれていない項目）で示し、action 表のリンクだけが別 API（Bedrock の API_TagResource.html 等）を指す
+    # 共有の action。以前は bedrock:CallWithBearerToken だけが残っていた。規則として一般化すると #1487 の s3-control の
+    # 対応（PutPublicAccessBlock 等、SAR の節が別 API の action を並べている）まで戻るため（2026-12-13 の計測で 78 operation
+    # が変わり、うち s3-control 18 件）、行で個別に許す。行は明示の項目にその action があることを確かめ、無ければ止める
+    explicit = collections.defaultdict(set)   # (m, o) -> 明示の項目（SDK client がそのモデルだけ）にある action
     for p, svc in md.items():
         for op, sdk, acts in svc['opitems']:
             t = [mid for mid in mops if (set(boto_of[mid]) & set(sdk) if sdk else p in keys[mid]) and op in mops[mid]]
             items.append((p, op, acts, t))
             group[(p, op)] |= set(t)
+            if sdk and len(t) == 1 and set(sdk) <= set(boto_of[t[0]]):
+                explicit[(t[0], op)] |= set(acts)
+    allow = set()
+    ap = os.path.join(os.path.dirname(HERE), 'data', 'refine_explicit.tsv')
+    if os.path.exists(ap):
+        for i, r in enumerate(csv.DictReader(open(ap, encoding='utf-8'), delimiter='\t'), 2):
+            if r['action'] not in explicit[(r['model'], r['operation'])]:
+                raise SystemExit(f'refine_explicit.tsv:{i}: {r["action"]} is not in an explicit SDK-client item of '
+                                 f'{r["model"]} {r["operation"]}')
+            allow.add((r['model'], r['operation'], r['action']))
+
+    # 2026-12-14（#2937 の Codex P0）: data/refine_drop.tsv の (モデル, operation, action) は、節の項目に並んでいても
+    # この operation の権限ではないので外す（同じ API の別 operation の権限が SAR の項目に畳まれて並ぶもの。ses の SendEmail に
+    # ses:SendRawEmail / ses:SendTemplatedEmail。action 名が同じモデルの別 operation の名前で、その operation のページへ
+    # action 表がリンクし、その operation 自身のページにも載っている）。一般規則にすると TagResource や iam:PassRole のような
+    # 依存する権限（1700 operation）まで外れるため行で個別に許す。行は節の項目にその action があることを確かめる
+    ap2 = os.path.join(os.path.dirname(HERE), 'data', 'added_drop.tsv')
+    if os.path.exists(ap2):
+        for i, r in enumerate(csv.DictReader(open(ap2, encoding='utf-8'), delimiter='\t'), 2):
+            src = os.path.join(os.path.dirname(HERE), 'data', 'errata-src',
+                               r['url'].split('https://docs.aws.amazon.com/', 1)[-1].replace('.html', '.md').replace('/', '__'))
+            if not (os.path.exists(src) and r['quote'] in open(src, encoding='utf-8').read()):
+                raise SystemExit(f'added_drop.tsv:{i}: quote not found in the saved page {src}')
+            ADD_DROP[(r['model'], r['prefix'])] = r
+    drop = set()
+    dp = os.path.join(os.path.dirname(HERE), 'data', 'refine_drop.tsv')
+    if os.path.exists(dp):
+        for i, r in enumerate(csv.DictReader(open(dp, encoding='utf-8'), delimiter='\t'), 2):
+            if r['action'] not in auth.get((r['model'], r['operation']), []):
+                raise SystemExit(f'refine_drop.tsv:{i}: {r["action"]} is not in the entry of {r["model"]} {r["operation"]}')
+            if r['action'].partition(':')[2] not in mops[r['model']] or r['action'].partition(':')[2] == r['operation']:
+                raise SystemExit(f'refine_drop.tsv:{i}: {r["action"]} is not the name of another operation of {r["model"]}')
+            drop.add((r['model'], r['operation'], r['action']))
 
     def lks(a):
         """action の全リンクのうち operation ページのもの（同名 action が複数の節にある prefix は節ごとに 1 つ）。"""
@@ -147,7 +193,8 @@ def refine(md, rows, mops, boto_of, auth):
         「API operations available for this service」がリンク先と同じ API Reference のディレクトリを指すとき True。
         2026-12-02（advisor 点検）: リンクだけを根拠に足すと、opsworks:RegisterInstance が Cloud Map のページを指す、
         panorama:* が CodeArtifact のページを指す等の SAR のリンクの誤りを載せてしまうため。s3express / s3-outposts（AmazonS3/latest/API/）、
-        cloudformation（cloudcontrolapi）、dax（amazondynamodb/latest/APIReference/）は通る"""
+        cloudformation（cloudcontrolapi）、dax（amazondynamodb/latest/APIReference/）は通る。
+        ただし gen85 から dynamodb / dax は data/added_drop.tsv で足さない（DAX のアクセス制御は DynamoDB と別）"""
         p = a.partition(':')[0]
         if p in own_pfx[mid]:
             return True
@@ -162,6 +209,11 @@ def refine(md, rows, mops, boto_of, auth):
             C = []
             if NS[mid]:
                 for a in acts:
+                    if (mid, op, a) in allow:
+                        continue
+                    if (mid, op, a) in drop:
+                        C.append(a)
+                        continue
                     ks = lks(a)
                     # どれか 1 つのリンクが m 自身の名前空間なら、m の operation の権限として SAR が示している（衝突しない）。
                     # リンクが API の operation ページでない action（iam:PassRole、s3express:* の一部等）も衝突にしない
@@ -172,6 +224,10 @@ def refine(md, rows, mops, boto_of, auth):
                     # S3 の DeleteBucketTagging の対応がそのまま写っている）
                     if any((k[1] == op and k[0] in other_ns) or k[0] in coll_ns for k in ks):
                         C.append(a)
+            else:
+                # 2026-12-17（gen84）: 名前空間の票が無いモデル（sso-oidc）でも refine_drop.tsv の行は外す（wave 1 の #1784 /
+                # #1786 で main を手で直した sso-oidc CreateToken -> sso-oauth:CreateTokenWithIAM を生成器へ移した）
+                C = [a for a in acts if (mid, op, a) in drop]
             E = list(dict.fromkeys(au for ns in sorted(NS[mid] - other_ns) for au in by_link.get((ns, op), [])))
             if C:
                 # 2026-12-02（#1487 の再レビュー P0-1）: 衝突した action だけを外し、節のほかの action（iam:PassRole 等、
@@ -187,10 +243,17 @@ def refine(md, rows, mops, boto_of, auth):
             # 名前の違うものは足さない（cloudformation:ListStackInstances が ListStackSets のページを指す等、SAR のリンクの
             # 誤りが混じるため。2026-12-02 の計測で 681 件が同名、71 件が別名）
             add = [(a, u) for a, u in E if a.partition(':')[2] == op and a not in acts and same_ref(mid, a, u)]
+            if any((mid, a.partition(':')[0]) in ADD_DROP for a, _u in add):
+                ADD_DROPPED[(mid, op)] = [(a, u) for a, u in add if (mid, a.partition(':')[0]) in ADD_DROP]
+                add = [(a, u) for a, u in add if (mid, a.partition(':')[0]) not in ADD_DROP]
             if add:
                 added[(mid, op)] = add
             if acts or add:
                 out[(mid, op)] = list(acts) + [a for a, _ in add]
+    DROPPED.update((m, o) for m, o, _a in drop)
+    unused = [k for k in ADD_DROP if not any(m == k[0] for m, _o in ADD_DROPPED)]
+    if unused:
+        raise SystemExit(f'added_drop.tsv rows not used: {unused}')
     return out, changes, NS, added
 
 

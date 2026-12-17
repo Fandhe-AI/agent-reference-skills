@@ -32,6 +32,17 @@ s3:PutBucketTagging）をメモリ上で戻し、V3 と固定の確認が NG に
 import sys, os, re, csv, json, glob, collections
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+ALLOW = set()   # data/refine_explicit.tsv（2026-12-13、#2889）: (model, operation, action)
+_ap = os.path.join(os.path.dirname(HERE), 'data', 'refine_explicit.tsv')
+if os.path.exists(_ap):
+    ALLOW = {(r['model'], r['operation'], r['action']) for r in csv.DictReader(open(_ap, encoding='utf-8'), delimiter='\t')}
+# data/refine_drop.tsv（2026-12-14、#2937 の Codex P0 = ses の SendEmail に ses:SendRawEmail / ses:SendTemplatedEmail）:
+# (model, operation, action)。V4 は、action 名がそのモデルの別 operation の名前で、action 表のリンクがモデル自身の名前空間の
+# その operation のページを指すことを full.md で確かめたときだけ外す（行だけでは外さない。dropped() の same_api_other_op）
+DROP = set()
+_dp = os.path.join(os.path.dirname(HERE), 'data', 'refine_drop.tsv')
+if os.path.exists(_dp):
+    DROP = {(r['model'], r['operation'], r['action']) for r in csv.DictReader(open(_dp, encoding='utf-8'), delimiter='\t')}
 SEC = re.compile(r'^### Actions, resources, and condition keys for (.+)$', re.M)
 PFX = re.compile(r'\(service prefix: `([^`]+)`\)')
 ACT_ITEM = re.compile(r'^- \*\*\s+\[([^\]]+)\]\(([^)]*)\)\s+\*\*\s*$', re.M)
@@ -171,10 +182,22 @@ def main():
         pn = set().union(*[NS.get(x, set()) for x in partners[(mid, op)]]) if partners[(mid, op)] else set()
         return any((x[1] == op and x[0] in others) or x[0] in pn for x in pgs)
 
+    def same_api_other_op(mid, op, a):
+        """refine_drop.tsv の行で、action 名がこのモデルの別 operation の名前で、action 表のリンクがモデル自身の名前空間の
+        その operation のページを指すか（= SAR 自身がその別 operation の権限として示している）。"""
+        p, _, n = a.partition(':')
+        if (mid, op, a) not in DROP or n == op or mid not in owners.get(n, ()) or p not in sar or n not in sar[p]['links']:
+            return False
+        own = NS.get(mid, set())
+        # 2026-12-17（gen84）: 名前空間の無いモデル（sso-oidc）では、リンク先が同じ名前の operation のページ（API_<n>.html）で
+        # あることだけを確かめる（md_ops.refine も名前空間の無いモデルで行の action を外す。sso-oidc CreateToken の行）
+        return any(x and (x[0] in own if own else True) and x[1] == n for x in (page_of(u) for u in sar[p]['links'][n]))
+
     def dropped(mid, op, acts):
         """V4: 節がこのモデルの operation に列挙し、矛盾するリンクも無いのに表示されていない action。"""
         return [f'V4 `{a}` is listed by the entry of `{op}` and not contradicted, but it is not shown'
-                for a in entry_acts.get((mid, op), []) if a not in (acts or []) and not contradicted(mid, op, a)]
+                for a in entry_acts.get((mid, op), []) if a not in (acts or []) and not contradicted(mid, op, a)
+                and not same_api_other_op(mid, op, a)]
 
     def check(mid, op, acts):
         probs = []
@@ -194,6 +217,12 @@ def main():
             if not entry and not link:
                 probs.append(f'V2 `{a}`: no entry of `{op}` for this client lists it and its link is not this operation')
             others = set().union(*[NS.get(x, set()) for x in owners[op] - {mid}]) if owners[op] - {mid} else set()
+            # 2026-12-13（#2889）: data/refine_explicit.tsv の行は、full.md に SDK client がこのモデルの名前だけの項目
+            # （畳まれていない項目）があり、その項目がこの action を列挙するときだけ V3 を外す（行だけでは外さない）
+            explicit = (mid, op, a) in ALLOW and any(
+                o == op and a in al and sdk and set(sdk) <= set(boto[mid]) for _pp, s in sar.items() for o, sdk, al in s['ops'])
+            if explicit:
+                continue
             if own and pgs and not any(x[0] in own for x in pgs) and any(x[0] in others for x in pgs):
                 probs.append(f'V3 `{a}`: the actions table links it to {", ".join(sorted({x[1] for x in pgs}))} of another API')
         return probs
@@ -266,6 +295,13 @@ def main():
             v4 = dropped('s3-control', 'PutBucketReplication', [a for a in got[k][0] if a != 'iam:PassRole'])
             print('self-test dropped uncontradicted iam:PassRole: V4', 'NG as expected' if v4 else 'PASSED (bad)')
             rc |= 0 if v4 else 1
+            # refine_drop.tsv の行があっても、action 名がこのモデルの別 operation でなければ V4 を外さない（行だけでは外さない）
+            DROP.add(('s3-control', 'PutBucketReplication', 'iam:PassRole'))
+            v4d = dropped('s3-control', 'PutBucketReplication', [a for a in got[k][0] if a != 'iam:PassRole'])
+            DROP.discard(('s3-control', 'PutBucketReplication', 'iam:PassRole'))
+            print('self-test refine_drop row for iam:PassRole (not an s3-control operation): V4',
+                  'NG as expected' if v4d else 'PASSED (bad)')
+            rc |= 0 if v4d else 1
         else:
             print('self-test V4: s3-control PutBucketReplication does not show iam:PassRole in this tree (bad)')
             rc |= 1
