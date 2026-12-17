@@ -1,7 +1,7 @@
 ---
 name: aws-storage-other
 description: >
-  AWS (Amazon Web Services) の AWS Backup・Backup External・Backup Gateway API（backup・backup-external・backup-gateway・backupsearch）の operation・データ型・エラー型。CreateBackupPlan・StartBackupJob・CreateLegalHold・StartSearchJob・CreateAppliance・CreateResourceProvider・ImportHypervisorConfiguration、BackupPlan・BackupJob・BackupSelection・Lifecycle、IAM actions（backup-gateway:CreateGateway 等）、boto3・CLI 名。部分収録、他ストレージ系は未収録。
+  AWS (Amazon Web Services) の AWS Backup・Backup External・Backup Gateway・Backup Search API（backup・backup-external・backup-gateway・backupsearch）の operation・データ型・エラー型。CreateBackupPlan・StartBackupJob・CreateLegalHold・StartSearchJob・CreateAppliance・CreateResourceProvider・ImportHypervisorConfiguration、BackupPlan・BackupJob・BackupSelection・Lifecycle、IAM actions（backup-gateway:CreateGateway 等）、boto3・CLI 名。部分収録、他ストレージ系は未収録。
 user-invocable: false
 ---
 
