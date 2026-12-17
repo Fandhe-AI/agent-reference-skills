@@ -15,3 +15,6 @@
 | AWS DevOps Agent Service (`devops-agent`) | AWS DevOps Agent is your always-available operations teammate. | [devops-agent/README.md](devops-agent/README.md) |
 | AWS Fault Injection Simulator (`fis`) | Amazon Web Services Fault Injection Service is a managed service that enables you to perform fault injection ... | [fis/README.md](fis/README.md) |
 | AWS Health APIs and Notifications (`health`) | The Health API provides access to the Health information that appears in the Health Dashboard. | [health/README.md](health/README.md) |
+| AWS License Manager (`license-manager`) | License Manager makes it easier to manage licenses from software vendors across multiple Amazon Web Services accounts ... | [license-manager/README.md](license-manager/README.md) |
+| AWS License Manager Linux Subscriptions (`license-manager-linux-subscriptions`) | With License Manager, you can discover and track your commercial Linux subscriptions on running Amazon EC2 instances. | [license-manager-linux-subscriptions/README.md](license-manager-linux-subscriptions/README.md) |
+| AWS License Manager User Subscriptions (`license-manager-user-subscriptions`) | With License Manager, you can create user-based subscriptions to utilize licensed software with a per user subscription ... | [license-manager-user-subscriptions/README.md](license-manager-user-subscriptions/README.md) |
