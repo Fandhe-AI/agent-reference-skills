@@ -152,14 +152,14 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction
 | Operation | SDK client | IAM actions |
 |---|---|---|
 | `BatchExecuteStatement` | `dynamodb` | `dynamodb:PartiQLDelete`, `dynamodb:PartiQLInsert`, `dynamodb:PartiQLSelect`, `dynamodb:PartiQLUpdate` |
-| `BatchGetItem` | `dynamodb` | `dynamodb:BatchGetItem`, `dax:BatchGetItem` |
-| `BatchWriteItem` | `dynamodb` | `dynamodb:BatchWriteItem`, `dax:BatchWriteItem` |
+| `BatchGetItem` | `dynamodb` | `dynamodb:BatchGetItem` |
+| `BatchWriteItem` | `dynamodb` | `dynamodb:BatchWriteItem` |
 | `CancelBulkOperation` | `dynamodb` | `dynamodb:CancelBulkOperation` |
 | `CreateBackup` | `dynamodb` | `dynamodb:CreateBackup` |
 | `CreateGlobalTable` | `dynamodb` | `dynamodb:CreateGlobalTable` |
 | `CreateTable` | `dynamodb` | `dynamodb:AssociateTableReplica`, `dynamodb:BatchWriteItem`, `dynamodb:CreateTable`, `dynamodb:CreateTableReplica`, `dynamodb:DeleteItem`, `dynamodb:GetItem`, `dynamodb:PutItem`, `dynamodb:PutResourcePolicy`, `dynamodb:Query`, `dynamodb:Scan`, `dynamodb:TagResource`, `dynamodb:UpdateItem` |
 | `DeleteBackup` | `dynamodb` | `dynamodb:DeleteBackup` |
-| `DeleteItem` | `dynamodb` | `dynamodb:DeleteItem`, `dynamodb:WriteDataForReplication`, `dax:DeleteItem` |
+| `DeleteItem` | `dynamodb` | `dynamodb:DeleteItem`, `dynamodb:WriteDataForReplication` |
 | `DeleteResourcePolicy` | `dynamodb` | `dynamodb:DeleteResourcePolicy` |
 | `DeleteTable` | `dynamodb` | `dynamodb:DeleteTable` |
 | `DescribeBackup` | `dynamodb` | `dynamodb:DescribeBackup` |
@@ -181,7 +181,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction
 | `ExecuteStatement` | `dynamodb` | `dynamodb:PartiQLDelete`, `dynamodb:PartiQLInsert`, `dynamodb:PartiQLSelect`, `dynamodb:PartiQLUpdate` |
 | `ExecuteTransaction` | `dynamodb` | `dynamodb:PartiQLDelete`, `dynamodb:PartiQLInsert`, `dynamodb:PartiQLSelect`, `dynamodb:PartiQLUpdate` |
 | `ExportTableToPointInTime` | `dynamodb` | `dynamodb:ExportTableToPointInTime` |
-| `GetItem` | `dynamodb` | `dynamodb:GetItem`, `dynamodb:ReadDataForReplication`, `dax:GetItem` |
+| `GetItem` | `dynamodb` | `dynamodb:GetItem`, `dynamodb:ReadDataForReplication` |
 | `GetResourcePolicy` | `dynamodb` | `dynamodb:GetResourcePolicy` |
 | `ImportTable` | `dynamodb` | `dynamodb:ImportTable` |
 | `ListBackups` | `dynamodb` | `dynamodb:ListBackups` |
@@ -192,12 +192,12 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction
 | `ListImports` | `dynamodb` | `dynamodb:ListImports` |
 | `ListTables` | `dynamodb` | `dynamodb:ListTables` |
 | `ListTagsOfResource` | `dynamodb` | `dynamodb:ListTagsOfResource` |
-| `PutItem` | `dynamodb` | `dynamodb:PutItem`, `dynamodb:WriteDataForReplication`, `dax:PutItem` |
+| `PutItem` | `dynamodb` | `dynamodb:PutItem`, `dynamodb:WriteDataForReplication` |
 | `PutResourcePolicy` | `dynamodb` | `dynamodb:PutResourcePolicy` |
-| `Query` | `dynamodb` | `dynamodb:Query`, `dax:Query` |
+| `Query` | `dynamodb` | `dynamodb:Query` |
 | `RestoreTableFromBackup` | `dynamodb` | `dynamodb:BatchWriteItem`, `dynamodb:DeleteItem`, `dynamodb:GetItem`, `dynamodb:PutItem`, `dynamodb:Query`, `dynamodb:RestoreTableFromBackup`, `dynamodb:Scan`, `dynamodb:UpdateItem` |
 | `RestoreTableToPointInTime` | `dynamodb` | `dynamodb:AssociateTableReplica`, `dynamodb:BatchWriteItem`, `dynamodb:CreateTableReplica`, `dynamodb:DeleteItem`, `dynamodb:GetItem`, `dynamodb:PutItem`, `dynamodb:Query`, `dynamodb:Scan`, `dynamodb:UpdateItem`, `dynamodb:RestoreTableToPointInTime` |
-| `Scan` | `dynamodb` | `dynamodb:ReadDataForReplication`, `dynamodb:Scan`, `dax:Scan` |
+| `Scan` | `dynamodb` | `dynamodb:ReadDataForReplication`, `dynamodb:Scan` |
 | `StartBulkPutItems` | `dynamodb` | `dynamodb:BulkPutItems`, `dynamodb:StartBulkOperation` |
 | `TagResource` | `dynamodb` | `dynamodb:TagResource` |
 | `TransactGetItems` | `dynamodb` | `dynamodb:GetItem` |
@@ -207,7 +207,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction
 | `UpdateContributorInsights` | `dynamodb` | `dynamodb:UpdateContributorInsights` |
 | `UpdateGlobalTable` | `dynamodb` | `dynamodb:UpdateGlobalTable` |
 | `UpdateGlobalTableSettings` | `dynamodb` | `dynamodb:UpdateGlobalTableSettings` |
-| `UpdateItem` | `dynamodb` | `dynamodb:UpdateItem`, `dax:UpdateItem` |
+| `UpdateItem` | `dynamodb` | `dynamodb:UpdateItem` |
 | `UpdateKinesisStreamingDestination` | `dynamodb` | `dynamodb:UpdateKinesisStreamingDestination` |
 | `UpdateTable` | `dynamodb` | `dynamodb:BatchWriteItem`, `dynamodb:CreateGlobalTableWitness`, `dynamodb:CreateTable`, `dynamodb:CreateTableReplica`, `dynamodb:DeleteGlobalTableWitness`, `dynamodb:DeleteItem`, `dynamodb:GetItem`, `dynamodb:PutItem`, `dynamodb:Query`, `dynamodb:ReplicateSettings`, `dynamodb:Scan`, `dynamodb:TagResource`, `dynamodb:UpdateItem`, `dynamodb:UpdateTable`, `dynamodb:WriteDataForReplication` |
 | `UpdateTableReplicaAutoScaling` | `dynamodb` | `dynamodb:UpdateTableReplicaAutoScaling` |
@@ -219,10 +219,11 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_dynamodb.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_dax.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there, except the rows of "API operations and the actions they authorize" named under "Added from the actions table" below. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_dynamodb.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there, except the rows of "API operations and the actions they authorize" named under "Added from the actions table" below. "not listed" means the documentation has no value.
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_access-management.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_access-management.md). The policy example in Signature / Usage is copied from this page of the IAM User Guide (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
-- Added from the actions table: the "API operations defined by" entry of the reference does not list the following actions for these rows, but their own entries in the actions table link to the operation's API Reference page, so they are added to the row (the same mapping as the API reference pages generated from the service models). `BatchGetItem` (SDK client `dynamodb`): `dax:BatchGetItem` (linked to https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html) | `BatchWriteItem` (SDK client `dynamodb`): `dax:BatchWriteItem` (linked to https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchWriteItem.html) | `DeleteItem` (SDK client `dynamodb`): `dax:DeleteItem` (linked to https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_DeleteItem.html) | `GetItem` (SDK client `dynamodb`): `dax:GetItem` (linked to https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_GetItem.html) | `PutItem` (SDK client `dynamodb`): `dax:PutItem` (linked to https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html) | `Query` (SDK client `dynamodb`): `dax:Query` (linked to https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Query.html) | `RestoreTableToPointInTime` (SDK client `dynamodb`): `dynamodb:RestoreTableToPointInTime` (linked to https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_RestoreTableToPointInTime.html) | `Scan` (SDK client `dynamodb`): `dax:Scan` (linked to https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Scan.html) | `UpdateItem` (SDK client `dynamodb`): `dax:UpdateItem` (linked to https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateItem.html).
+- Added from the actions table: the "API operations defined by" entry of the reference does not list the following actions for these rows, but their own entries in the actions table link to the operation's API Reference page, so they are added to the row (the same mapping as the API reference pages generated from the service models). `RestoreTableToPointInTime` (SDK client `dynamodb`): `dynamodb:RestoreTableToPointInTime` (linked to https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_RestoreTableToPointInTime.html).
+- Not added from the actions table: the actions table links the following actions to the operation's API Reference page, but they are not permissions for this API, so the rows do not show them (the same mapping as the API reference pages generated from the service models). `BatchGetItem` (SDK client `dynamodb`): `dax:BatchGetItem` (linked to https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html) | `BatchWriteItem` (SDK client `dynamodb`): `dax:BatchWriteItem` (linked to https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchWriteItem.html) | `DeleteItem` (SDK client `dynamodb`): `dax:DeleteItem` (linked to https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_DeleteItem.html) | `GetItem` (SDK client `dynamodb`): `dax:GetItem` (linked to https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_GetItem.html) | `PutItem` (SDK client `dynamodb`): `dax:PutItem` (linked to https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html) | `Query` (SDK client `dynamodb`): `dax:Query` (linked to https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Query.html) | `Scan` (SDK client `dynamodb`): `dax:Scan` (linked to https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Scan.html) | `UpdateItem` (SDK client `dynamodb`): `dax:UpdateItem` (linked to https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateItem.html). The Amazon DynamoDB Developer Guide (DAX access control) (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.access-control.html, retrieved 2026-12-17) states "However, DAX and DynamoDB have separate access control mechanisms."; the `dax:` actions authorize requests to a DAX cluster made through the DAX client, not calls to the DynamoDB endpoint, and are listed with the DAX operations (`references/api/dax/` and `references/iam-actions/dax.md`).
 - API operations without an entry: the "API operations defined by" section of the reference has 65 entries for this prefix (the rows of "API operations and the actions they authorize"). For 1 further operation of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
 
 ## Related
