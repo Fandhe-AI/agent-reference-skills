@@ -109,10 +109,10 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `key` | string | no | length 0..512; pattern `^\S+$` | The authentication key required to authenticate with the connector. |
-| `isRequired` | boolean | no | default `false` | Indicates whether this authentication parameter is required. |
+| `isRequired` | boolean | no | model default `false` | Indicates whether this authentication parameter is required. |
 | `label` | string | no | length 0..128; pattern `.*` | Label used for authentication parameter. |
 | `description` | string | no | length 0..1024; pattern `^[\s\w/!@#+=.-]*$` | A description about the authentication parameter. |
-| `isSensitiveField` | boolean | no | default `false` | Indicates whether this authentication parameter is a sensitive field. |
+| `isSensitiveField` | boolean | no | model default `false` | Indicates whether this authentication parameter is a sensitive field. |
 | `connectorSuppliedValues` | list<string> | no |  | Contains default values for this authentication parameter that are supplied by the connector. |
 
 ### AuthenticationConfig
@@ -122,10 +122,10 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `isBasicAuthSupported` | boolean | no | default `false` | Indicates whether basic authentication is supported by the connector. |
-| `isApiKeyAuthSupported` | boolean | no | default `false` | Indicates whether API key authentication is supported by the connector |
-| `isOAuth2Supported` | boolean | no | default `false` | Indicates whether OAuth 2.0 authentication is supported by the connector. |
-| `isCustomAuthSupported` | boolean | no | default `false` | Indicates whether custom authentication is supported by the connector |
+| `isBasicAuthSupported` | boolean | no | model default `false` | Indicates whether basic authentication is supported by the connector. |
+| `isApiKeyAuthSupported` | boolean | no | model default `false` | Indicates whether API key authentication is supported by the connector |
+| `isOAuth2Supported` | boolean | no | model default `false` | Indicates whether OAuth 2.0 authentication is supported by the connector. |
+| `isCustomAuthSupported` | boolean | no | model default `false` | Indicates whether custom authentication is supported by the connector |
 | `oAuth2Defaults` | [OAuth2Defaults](shapes-1.md#oauth2defaults) | no |  | Contains the default values required for OAuth 2.0 authentication. |
 | `customAuthConfigs` | list<[CustomAuthConfig](shapes-1.md#customauthconfig)> | no |  | Contains information required for custom authentication. |
 
@@ -194,7 +194,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `name` | string | yes | length 0..128; pattern `^\S+$` | The name of the connector entity. |
 | `label` | string | no | length 0..128; pattern `.*` | The label applied to the connector entity. |
-| `hasNestedEntities` | boolean | no | default `false` | Specifies whether the connector entity is a parent or a category and has more entities nested underneath it. If another call is made with `entitiesPath = "the_current_entity_name_with_hasNestedEntities_true"`, then it returns the nested entities underneath it. This provides a way to retrieve all supported entities in a recursive fashion. |
+| `hasNestedEntities` | boolean | no | model default `false` | Specifies whether the connector entity is a parent or a category and has more entities nested underneath it. If another call is made with `entitiesPath = "the_current_entity_name_with_hasNestedEntities_true"`, then it returns the nested entities underneath it. This provides a way to retrieve all supported entities in a recursive fashion. |
 
 ### ConnectorOAuthRequest
 
@@ -234,7 +234,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `key` | string | no | length 0..512; pattern `^\S+$` | Contains value information about the connector runtime setting. |
 | `dataType` | string | no | length 0..256; pattern `^\S+$` | Data type of the connector runtime setting. |
-| `isRequired` | boolean | no | default `false` | Indicates whether this connector runtime setting is required. |
+| `isRequired` | boolean | no | model default `false` | Indicates whether this connector runtime setting is required. |
 | `label` | string | no | length 0..128; pattern `.*` | A label used for connector runtime setting. |
 | `description` | string | no | length 0..1024; pattern `^[\s\w/!@#+=.-]*$` | A description about the connector runtime setting. |
 | `scope` | string | no | length 0..256; pattern `^\S+$` | Indicates the scope of the connector runtime setting. |
@@ -500,7 +500,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `failOnFirstDestinationError` | boolean | no | default `false` | Specifies if the flow should fail after the first instance of a failure when attempting to place data in the destination. |
+| `failOnFirstDestinationError` | boolean | no | model default `false` | Specifies if the flow should fail after the first instance of a failure when attempting to place data in the destination. |
 | `bucketPrefix` | string | no | length 0..512; pattern `.*` | Specifies the Amazon S3 bucket prefix. |
 | `bucketName` | string | no | length 3..63; pattern `^\S+$` | Specifies the name of the Amazon S3 bucket. |
 
@@ -922,10 +922,10 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `key` | string | no | length 0..512; pattern `^\S+$` | The key of the custom parameter required for OAuth 2.0 authentication. |
-| `isRequired` | boolean | no | default `false` | Indicates whether the custom parameter for OAuth 2.0 authentication is required. |
+| `isRequired` | boolean | no | model default `false` | Indicates whether the custom parameter for OAuth 2.0 authentication is required. |
 | `label` | string | no | length 0..128; pattern `.*` | The label of the custom parameter used for OAuth 2.0 authentication. |
 | `description` | string | no | length 0..1024; pattern `^[\s\w/!@#+=.-]*$` | A description about the custom parameter used for OAuth 2.0 authentication. |
-| `isSensitiveField` | boolean | no | default `false` | Indicates whether this authentication custom parameter is a sensitive field. |
+| `isSensitiveField` | boolean | no | model default `false` | Indicates whether this authentication custom parameter is a sensitive field. |
 | `connectorSuppliedValues` | list<string> | no |  | Contains default values for this authentication parameter that are supplied by the connector. |
 | `type` | [OAuth2CustomPropType](shapes-1.md#oauth2customproptype) | no |  | Indicates whether custom parameter is used with TokenUrl or AuthUrl. |
 
@@ -1117,7 +1117,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `instanceUrl` | string | no | length 0..256; pattern `^\S+$` | The location of the Salesforce Pardot resource. |
-| `isSandboxEnvironment` | boolean | no | default `false` | Indicates whether the connector profile applies to a sandbox or production environment. |
+| `isSandboxEnvironment` | boolean | no | model default `false` | Indicates whether the connector profile applies to a sandbox or production environment. |
 | `businessUnitId` | string | no | length 0..18; pattern `^\S+$` | The business unit id of Salesforce Pardot instance. |
 
 ### PardotMetadata
@@ -1218,8 +1218,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `maximum` | double | no | default `0` | Maximum value supported by the field. |
-| `minimum` | double | no | default `0` | Minimum value supported by the field. |
+| `maximum` | double | no | model default `0` | Maximum value supported by the field. |
+| `minimum` | double | no | model default `0` | Minimum value supported by the field. |
 
 ### RedshiftConnectorProfileCredentials
 
@@ -1243,7 +1243,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `bucketPrefix` | string | no | length 0..512; pattern `.*` | The object key for the destination bucket in which Amazon AppFlow places the files. |
 | `roleArn` | string | yes | length 0..512; pattern `^arn:aws:iam:.*:[0-9]+:` | The Amazon Resource Name (ARN) of IAM role that grants Amazon Redshift read-only access to Amazon S3. For more information, and for the polices that you attach to this role, see [Allow Amazon Redshift to access your Amazon AppFlow data in Amazon S3](https://docs.aws.amazon.com/appflow/latest/userguide/security_iam_service-role-policies.html#redshift-access-s3). |
 | `dataApiRoleArn` | string | no | length 0..512; pattern `^arn:aws:iam:.*:[0-9]+:` | The Amazon Resource Name (ARN) of an IAM role that permits Amazon AppFlow to access your Amazon Redshift database through the Data API. For more information, and for the polices that you attach to this role, see [Allow Amazon AppFlow to access Amazon Redshift databases with the Data API](https://docs.aws.amazon.com/appflow/latest/userguide/security_iam_service-role-policies.html#access-redshift). |
-| `isRedshiftServerless` | boolean | no | default `false` | Indicates whether the connector profile defines a connection to an Amazon Redshift Serverless data warehouse. |
+| `isRedshiftServerless` | boolean | no | model default `false` | Indicates whether the connector profile defines a connection to an Amazon Redshift Serverless data warehouse. |
 | `clusterIdentifier` | string | no | length 0..512; pattern `^\S+$` | The unique ID that's assigned to an Amazon Redshift cluster. |
 | `workgroupName` | string | no | length 0..512; pattern `^\S+$` | The name of an Amazon Redshift workgroup. |
 | `databaseName` | string | no | length 0..512; pattern `^\S+$` | The name of an Amazon Redshift database. |
@@ -1425,7 +1425,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `logonLanguage` | string | no | length 0..2; pattern `^[a-zA-Z0-9_]*$` | The logon language of SAPOData instance. |
 | `privateLinkServiceName` | string | no | length 0..512; pattern `^$\|com.amazonaws.vpce.[\w/!:@#.\-]+$` | The SAPOData Private Link service name to be used for private data transfers. |
 | `oAuthProperties` | [OAuthProperties](shapes-1.md#oauthproperties) | no |  | The SAPOData OAuth properties required for OAuth type authentication. |
-| `disableSSO` | boolean | no | default `false` | If you set this parameter to `true`, Amazon AppFlow bypasses the single sign-on (SSO) settings in your SAP account when it accesses your SAP OData instance.<br>Whether you need this option depends on the types of credentials that you applied to your SAP OData connection profile. If your profile uses basic authentication credentials, SAP SSO can prevent Amazon AppFlow from connecting to your account with your username and password. In this case, bypassing SSO makes it possible for Amazon AppFlow to connect successfully. However, if your profile uses OAuth credentials, this parameter has no affect. |
+| `disableSSO` | boolean | no | model default `false` | If you set this parameter to `true`, Amazon AppFlow bypasses the single sign-on (SSO) settings in your SAP account when it accesses your SAP OData instance.<br>Whether you need this option depends on the types of credentials that you applied to your SAP OData connection profile. If your profile uses basic authentication credentials, SAP SSO can prevent Amazon AppFlow from connecting to your account with your username and password. In this case, bypassing SSO makes it possible for Amazon AppFlow to connect successfully. However, if your profile uses OAuth credentials, this parameter has no affect. |
 
 ### SAPODataMetadata
 

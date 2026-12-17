@@ -8,7 +8,9 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `scheduler:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `scheduler` from the Service Authorization Reference.
 
-Snippet taken from https://docs.aws.amazon.com/scheduler/latest/UserGuide/security_iam_id-based-policy-examples.html (lines 192-208 of its Markdown twin https://docs.aws.amazon.com/scheduler/latest/UserGuide/security_iam_id-based-policy-examples.md, retrieved 2026-12-01, verbatim: a policy example from the service's own documentation):
+Snippet taken from https://docs.aws.amazon.com/scheduler/latest/UserGuide/security_iam_id-based-policy-examples.html (lines 192-208 of its Markdown twin https://docs.aws.amazon.com/scheduler/latest/UserGuide/security_iam_id-based-policy-examples.md, retrieved 2026-12-01, verbatim except for the placeholder braces removed as noted below: a policy example from the service's own documentation):
+
+Adapted (not in the official docs): the Markdown twin wraps 2 placeholder values in this policy in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
 
 ```json
 {
@@ -23,7 +25,7 @@ Snippet taken from https://docs.aws.amazon.com/scheduler/latest/UserGuide/securi
             "Effect": "Allow",
             "Resource":
             [
-                "arn:aws:scheduler:us-west-2:123456789012:schedule/{{my-group}}/{{my-schedule-name}}"
+                "arn:aws:scheduler:us-west-2:123456789012:schedule/my-group/my-schedule-name"
             ]
         }
     ]
@@ -85,7 +87,8 @@ Snippet taken from https://docs.aws.amazon.com/scheduler/latest/UserGuide/securi
 ## Notes
 
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_scheduler.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- Source: https://docs.aws.amazon.com/scheduler/latest/UserGuide/security_iam_id-based-policy-examples.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/scheduler/latest/UserGuide/security_iam_id-based-policy-examples.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
+- Source: https://docs.aws.amazon.com/scheduler/latest/UserGuide/security_iam_id-based-policy-examples.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/scheduler/latest/UserGuide/security_iam_id-based-policy-examples.md). The policy example in Signature / Usage is copied from this page of the service's own documentation with the change described in the next line (code in the AWS documentation: MIT-0).
+- Adapted from the official docs: in lines 192-208 the Markdown twin wraps 2 placeholder values of the policy example in double curly braces (for example `{{my-group}}`); only the braces were removed, leaving the values unchanged.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related

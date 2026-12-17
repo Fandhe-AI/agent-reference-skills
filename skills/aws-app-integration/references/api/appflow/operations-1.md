@@ -112,7 +112,7 @@ Request (`DeleteConnectorProfileRequest`):
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
 | `connectorProfileName` | string | body | yes | length 0..256; pattern `^[\w/!@#+=.-]+$` | The name of the connector profile. The name is unique for each `ConnectorProfile` in your account. |
-| `forceDelete` | boolean | body | no | default `false` | Indicates whether Amazon AppFlow should delete the profile, even if it is currently in use in one or more flows. |
+| `forceDelete` | boolean | body | no | model default `false` | Indicates whether Amazon AppFlow should delete the profile, even if it is currently in use in one or more flows. |
 
 Response (`DeleteConnectorProfileResponse`):
 
@@ -133,7 +133,7 @@ Request (`DeleteFlowRequest`):
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
 | `flowName` | string | body | yes | length 0..256; pattern `^[a-zA-Z0-9][\w!@#.-]+$` | The specified name of the flow. Spaces are not allowed. Use underscores (\_) or hyphens (-) only. |
-| `forceDelete` | boolean | body | no | default `false` | Indicates whether Amazon AppFlow should delete the flow, even if it is currently in use. |
+| `forceDelete` | boolean | body | no | model default `false` | Indicates whether Amazon AppFlow should delete the flow, even if it is currently in use. |
 
 Response (`DeleteFlowResponse`):
 
@@ -542,7 +542,7 @@ Request (`UnregisterConnectorRequest`):
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
 | `connectorLabel` | string | body | yes | length 0..256; pattern `^[a-zA-Z0-9][\w!@#.-]+$` | The label of the connector. The label is unique for each `ConnectorRegistration` in your Amazon Web Services account. |
-| `forceDelete` | boolean | body | no | default `false` | Indicates whether Amazon AppFlow should unregister the connector, even if it is currently in use in one or more connector profiles. The default value is false. |
+| `forceDelete` | boolean | body | no | model default `false` | Indicates whether Amazon AppFlow should unregister the connector, even if it is currently in use in one or more connector profiles. The default value is false. |
 
 Response (`UnregisterConnectorResponse`):
 

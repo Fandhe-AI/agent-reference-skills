@@ -474,8 +474,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `status` | [TransformerStatus](shapes-1.md#transformerstatus) | yes |  | Returns the state of the newly created transformer. The transformer can be either `active` or `inactive`. For the transformer to be used in a capability, its status must `active`. |
 | `createdAt` | timestamp | yes |  | Returns a timestamp indicating when the transformer was created. For example, `2023-07-20T19:58:44.624Z`. |
 | `modifiedAt` | timestamp | no |  | Returns a timestamp representing the date and time for the most recent change for the transformer object. |
-| `fileFormat` | [FileFormat](shapes-1.md#fileformat) | no | default `"NOT_USED"`; deprecated: This is a legacy trait. Please use input-conversion or output-conversion. | Returns that the currently supported file formats for EDI transformations are `JSON` and `XML`. |
-| `mappingTemplate` | string | no | length 0..350000; default `"NOT_USED"`; deprecated: This is a legacy trait. Please use input-conversion or output-conversion. | Returns the mapping template for the transformer. This template is used to map the parsed EDI file using JSONata or XSLT. |
+| `fileFormat` | [FileFormat](shapes-1.md#fileformat) | no | model default `"NOT_USED"`; deprecated: This is a legacy trait. Please use input-conversion or output-conversion. | Returns that the currently supported file formats for EDI transformations are `JSON` and `XML`. |
+| `mappingTemplate` | string | no | length 0..350000; model default `"NOT_USED"`; deprecated: This is a legacy trait. Please use input-conversion or output-conversion. | Returns the mapping template for the transformer. This template is used to map the parsed EDI file using JSONata or XSLT. |
 | `ediType` | [EdiType](shapes-1.md#editype) | no | deprecated: This is a legacy trait. Please use input-conversion or output-conversion. | Returns the details for the EDI standard that is being used for the transformer. Currently, only X12 is supported. X12 is a set of standards and corresponding messages that define specific business documents. |
 | `sampleDocument` | string | no | length 0..1024; deprecated: This is a legacy trait. Please use input-conversion or output-conversion. | Returns a sample EDI document that is used by a transformer as a guide for processing the EDI data. |
 | `inputConversion` | [InputConversion](shapes-1.md#inputconversion) | no |  | Returns a structure that contains the format options for the transformation. |
@@ -562,9 +562,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `componentSeparator` | string | no | length 1..1; pattern `^[!&'()*+,\-./:;?=%@\[\]_{}\|<>~^`"]$` | The component, or sub-element, separator. The default value is `:` (colon). |
-| `dataElementSeparator` | string | no | length 1..1; pattern `^[!&'()*+,\-./:;?=%@\[\]_{}\|<>~^`"]$` | The data element separator. The default value is `*` (asterisk). |
-| `segmentTerminator` | string | no | length 1..1; pattern `^[!&'()*+,\-./:;?=%@\[\]_{}\|<>~^`"]$` | The segment terminator. The default value is `~` (tilde). |
+| `componentSeparator` | string | no | length 1..1; pattern `` ^[!&'()*+,\-./:;?=%@\[\]_{}\|<>~^`"]$ `` | The component, or sub-element, separator. The default value is `:` (colon). |
+| `dataElementSeparator` | string | no | length 1..1; pattern `` ^[!&'()*+,\-./:;?=%@\[\]_{}\|<>~^`"]$ `` | The data element separator. The default value is `*` (asterisk). |
+| `segmentTerminator` | string | no | length 1..1; pattern `` ^[!&'()*+,\-./:;?=%@\[\]_{}\|<>~^`"]$ `` | The segment terminator. The default value is `~` (tilde). |
 
 ### X12Details
 
