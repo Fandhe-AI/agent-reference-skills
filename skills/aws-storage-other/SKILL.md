@@ -14,7 +14,7 @@ AWS (Amazon Web Services) のその他のストレージ系スキル（Backup �
 - 収録済み: `backup`（AWS Backup）の全 operation（`operations-1.md`〜`operations-3.md`）と全データ型（`shapes-1.md`・`shapes-2.md`）
 - 収録済み: `backupsearch`（AWS Backup Search）の全 operation（`operations-1.md`）とデータ型（`shapes-1.md`）
 - 収録済み: `datasync`（AWS DataSync）の全 operation（`operations-1.md`・`operations-2.md`、後者は `UpdateTaskExecution` のみ）と全データ型（`shapes-1.md`）。各 operation の `IAM actions` 行は Service Authorization Reference 由来で、"not listed" の行は無い
-- 収録済み: `drs`（Elastic Disaster Recovery Service）の全 operation（`operations-1.md`・`operations-2.md`）と全データ型（`shapes-1.md`）。各 operation の `IAM actions` 行は Service Authorization Reference 由来（プレフィックス `drs:`）で、"not listed" の行は無い
+- 収録済み: `drs`（Elastic Disaster Recovery Service）の全 operation（`operations-1.md`・`operations-2.md`。`LaunchConfiguration`・`ReplicationConfiguration` などの応答型は各 operation の Response に展開済み）と、operation の入出力に展開されないデータ型・エラー型（`shapes-1.md`）。各 operation の `IAM actions` 行は Service Authorization Reference 由来（プレフィックス `drs:`）で、"not listed" の行は無い
 - 収録済み（データ型のみ、operation は未収録）: `efs`（Amazon Elastic File System）のデータ型（`shapes-1.md`）
 - 未収録: `fsx`・`glacier`・`snow-device-management`・`snowball`・`storage-gateway`・`transfer`
 - 未収録: IAM アクションのページ（`references/iam-actions/`）
