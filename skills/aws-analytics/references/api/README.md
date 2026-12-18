@@ -11,3 +11,5 @@
 | AWS Glue DataBrew (`databrew`) | Glue DataBrew is a visual, cloud-scale data-preparation service. | [databrew/README.md](databrew/README.md) |
 | AWS Data Exchange (`dataexchange`) | AWS Data Exchange is a service that makes it easy for AWS customers to exchange data in the cloud. | [dataexchange/README.md](dataexchange/README.md) |
 | Amazon DataZone (`datazone`) | Amazon DataZone is a data management service that enables you to catalog, discover, govern, share, and analyze your ... | [datazone/README.md](datazone/README.md) |
+| Amazon Elasticsearch Service (`elasticsearch-service`) | Use the Amazon Elasticsearch Configuration API to create, configure, and manage Elasticsearch domains. | [elasticsearch-service/README.md](elasticsearch-service/README.md) |
+| Amazon EMR Containers (`emr-containers`) | Amazon EMR on EKS provides a deployment option for Amazon EMR that allows you to run open-source big data frameworks on ... | [emr-containers/README.md](emr-containers/README.md) |
