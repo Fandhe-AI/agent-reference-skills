@@ -1,13 +1,13 @@
 ---
 name: aws-databases-other
 description: >
-  AWS (Amazon Web Services) の CloudDirectory・Database Migration Service (DMS)・DocumentDB (docdb / docdb-elastic)・ElastiCache・Keyspaces (keyspaces / keyspacesstreams)・MemoryDB の operation・型、neptune-graph の型。CreateDirectory・ApplySchema・BatchWrite・CreateReplicationTask・CreateDBCluster・CreateCluster・CreateReplicationGroup・TestFailover・ModifyUser・CreateKeyspace・GetRecords・FailoverShard、IAM・boto3・CLI。
+  AWS (Amazon Web Services) の CloudDirectory・Database Migration Service (DMS)・DocumentDB・docdb-elastic・ElastiCache・Keyspaces・keyspacesstreams・MemoryDB・neptune-graph の operation・型、neptune の型。CreateDirectory・ApplySchema・BatchWrite・CreateReplicationTask・CreateDBCluster・CreateCluster・CreateReplicationGroup・TestFailover・ModifyUser・CreateKeyspace・GetRecords・FailoverShard・CreateGraph・GetQuery、IAM・boto3・CLI
 user-invocable: false
 ---
 
 # aws-databases-other
 
-AWS のその他のデータベース系スキル。8 モデルの全 operation・型と `neptune-graph` の型を収録。
+AWS のその他のデータベース系スキル。9 モデルの全 operation・型と `neptune` の型を収録。
 
 - 収録済み: `clouddirectory` の 66 operation（README の `AddFacetToObject` から `UpgradePublishedSchema` まで）と、データ型・エラー型
 - 収録済み: `database-migration-service` の 119 operation（README の `AddTagsToResource` から `UpdateSubscriptionsToEventBridge` まで、`operations-1.md`〜`operations-4.md`）と、データ型・エラー型（`shapes-1.md`・`shapes-2.md`）
@@ -15,8 +15,9 @@ AWS のその他のデータベース系スキル。8 モデルの全 operation�
 - 収録済み: `docdb` の 56 operation（README の `AddSourceIdentifierToSubscription` から `SwitchoverGlobalCluster` まで、`operations-1.md`）と、データ型・エラー型（`shapes-1.md`）。`IAM actions` は `rds:` 接頭辞で、`DescribeServerlessV2PlatformVersions` だけ Service Authorization Reference に無い（not listed）
 - 収録済み: `elasticache` の 77 operation（README の `AddTagsToResource` から `TestMigration` まで、`operations-1.md`〜`operations-4.md`）と、データ型・エラー型（`shapes-1.md`・`shapes-2.md`）。`PrepareMigration`・`StopMigration` の `IAM actions` は not listed
 - 収録済み: `keyspaces` 19・`keyspacesstreams` 4・`memorydb` 45 operation と、データ型・エラー型。`IAM actions` は `keyspaces`・`keyspacesstreams` が `cassandra:` 接頭辞、`memorydb` が `memorydb:` 接頭辞で、`keyspaces` の `ListTagsForResource` だけ not listed
-- 収録済み（データ型のみ）: `neptune-graph` の `shapes-1.md`
-- 未収録: `neptune`・`neptunedata`・`odb`・`simpledbv2`・`timestream-*`
+- 収録済み: `neptune-graph` の 34 operation（`operations-1.md`）と、データ型・エラー型（`shapes-1.md`）。`IAM actions` は `neptune-graph:` 接頭辞で、`ExecuteQuery`・`GetQuery` は not listed
+- 収録済み（データ型のみ。operation は未収録）: `neptune` の `shapes-1.md`
+- 未収録: `neptunedata`・`odb`・`simpledbv2`・`timestream-*`
 - 未収録: IAM アクションのページ（`references/iam-actions/`）
 - 未収録: 手書きガイド（範囲は未定）
 
@@ -75,6 +76,10 @@ skills/aws-databases-other/
         shapes-1.md
       neptune-graph/
         README.md
+        operations-1.md
+        shapes-1.md
+      neptune/
+        README.md
         shapes-1.md
 ```
 
@@ -104,7 +109,8 @@ skills/aws-databases-other/
 | Amazon Keyspaces の keyspace・table・UDT・PITR・auto scaling（`CreateKeyspace`・`RestoreTable` 等）、型 | api (keyspaces) | [keyspaces](references/api/keyspaces/README.md) |
 | Amazon Keyspaces Streams（CDC）の stream・shard iterator・record（`GetRecords` 等）、型 | api (keyspacesstreams) | [keyspacesstreams](references/api/keyspacesstreams/README.md) |
 | MemoryDB の cluster・ACL・user・snapshot・shard フェイルオーバー（`CreateACL`・`FailoverShard` 等）、型 | api (memorydb) | [memorydb](references/api/memorydb/README.md) |
-| Neptune Graph のデータ型（README に型表なし。`shapes-1.md` を grep。operation 未収録） | api (neptune-graph) | [neptune-graph](references/api/neptune-graph/README.md) |
+| Neptune Analytics（`neptune-graph`）の graph・graph snapshot・import / export task・private graph endpoint・query・タグ（`CreateGraph`・`ExecuteQuery`・`StartImportTask`・`CreateGraphSnapshot` 等）、型 | api (neptune-graph) | [neptune-graph](references/api/neptune-graph/README.md) |
+| Neptune（`neptune`）のデータ型（README は Data types 行のみ。`shapes-1.md` を grep。operation 未収録） | api (neptune) | [neptune](references/api/neptune/README.md) |
 
 ## 他スキルとの使い分け
 
