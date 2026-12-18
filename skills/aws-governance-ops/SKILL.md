@@ -10,8 +10,8 @@ user-invocable: false
 AWS (Amazon Web Services) のガバナンス・運用系スキル。API モデルごとの operation・データ型・エラー型を収録する（機械生成）。
 
 - 収録済み（全 operation とデータ型・エラー型）: `abuse-signal`・`account`・`appconfig`・`appconfigdata`・`artifact`・`auditmanager`・`chatbot`・`config-service`・`controlcatalog`・`controltower`・`devops-agent`・`fis`・`health`・`license-manager`・`license-manager-linux-subscriptions`・`license-manager-user-subscriptions`・`mpa`・`notifications`・`notificationscontacts`。正式名は `references/api/README.md`
-- 収録済み（データ型のみ、operation は未収録）: `organizations`（AWS Organizations）の `shapes-1.md`
-- 未収録: ほかのモデル（`ram` 〜 `uxc`）と `organizations` の operation
+- 収録済み（一部）: `organizations`（AWS Organizations）の `shapes-1.md` と `operations-1.md`（`AcceptHandshake`〜`ListChildren`）
+- 未収録: ほかのモデル（`ram` 〜 `uxc`）と `organizations` の `operations-2.md`（`ListCreateAccountStatus` 以降）
 - 未収録: IAM アクションのページ（`references/iam-actions/`）
 - 未収録: 手書きガイド
 
@@ -32,7 +32,7 @@ skills/aws-governance-ops/
       config-service/    # README.md / operations-1.md〜operations-2.md / shapes-1.md〜shapes-3.md
       devops-agent/      # README.md / operations-1.md〜operations-2.md / shapes-1.md〜shapes-2.md
       license-manager/   # README.md / operations-1.md〜operations-2.md / shapes-1.md
-      organizations/     # README.md / shapes-1.md
+      organizations/     # README.md / operations-1.md / shapes-1.md
 ```
 
 `samples/` と `scripts/` は無い。
@@ -47,7 +47,7 @@ skills/aws-governance-ops/
 - operation は `### <Operation>` 見出しで引ける（例: `CreateAbuseReport`）
 - `IAM actions` 行は Service Authorization Reference 由来。`devops-agent` の prefix は `aidevops:`
 - 複数ページに分かれるモデル（`appconfig`・`auditmanager`・`config-service`・`devops-agent`・`license-manager`）は `operations-1.md`・`operations-2.md`（型は `shapes-N.md`）の両方を grep する。並びはアルファベット順ではない
-- `organizations` は型のみ（operation は未収録）。IAM prefix は `notificationscontacts` が `notifications-contacts:`
+- `organizations` の operation は `operations-1.md` 収録分のみ。IAM prefix は `notificationscontacts` が `notifications-contacts:`
 - 範囲外の operation とモデルは引けない
 - `Generated example (not in the official docs)` の要求行はモデル由来（`account`・`appconfigdata`・`controlcatalog`・`controltower`・`fis`・`health`・`license-manager-linux-subscriptions`・`license-manager-user-subscriptions`・`mpa`・`notifications`・`notificationscontacts` に各 1 件、`auditmanager`・`config-service`・`devops-agent`・`license-manager` に各 2 件［`operations-1.md`・`operations-2.md` に各 1 件］）
 
@@ -75,7 +75,7 @@ skills/aws-governance-ops/
 | 承認チーム・ID ソース・承認セッション・ポリシー（`CreateApprovalTeam`・`CreateIdentitySource`・`GetSession`） | mpa | `references/api/mpa/README.md` |
 | 通知構成・イベントルール・通知ハブ・チャネル関連付け（`CreateNotificationConfiguration`・`CreateEventRule`） | notifications | `references/api/notifications/README.md` |
 | メール連絡先の作成・有効化・アクティベーションコード送信（`CreateEmailContact`・`ActivateEmailContact`） | notificationscontacts | `references/api/notificationscontacts/README.md` |
-| AWS Organizations のデータ型（operation は未収録） | organizations | `references/api/organizations/README.md` |
+| 組織・アカウント・OU・ポリシー・ハンドシェイク（`CreateAccount`・`AttachPolicy`・`InviteAccountToOrganization`。`ListChildren` まで）とデータ型 | organizations | `references/api/organizations/README.md` |
 
 ## 他スキルとの使い分け
 
@@ -92,7 +92,7 @@ skills/aws-governance-ops/
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`abuse-signal` 2026-01-12・`account` 2021-02-01・`appconfig` 2019-10-09・`appconfigdata` 2021-11-11・`artifact` 2018-05-10・`auditmanager` 2017-07-25・`chatbot` 2017-10-11・`config-service` 2014-11-12・`controlcatalog` 2018-05-10・`controltower` 2018-05-10・`devops-agent` 2026-01-01・`fis` 2020-12-01・`health` 2016-08-04・`license-manager` 2018-08-01・`license-manager-linux-subscriptions` 2018-05-10・`license-manager-user-subscriptions` 2018-05-10・`mpa` 2022-07-26・`notifications` 2018-05-10・`notificationscontacts` 2018-05-10・`organizations` 2016-11-28）
-- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_abuse-signal.html`・`list_account.html`・`list_appconfig.html`・`list_artifact.html`・`list_auditmanager.html`・`list_chatbot.html`・`list_config.html`・`list_controlcatalog.html`・`list_controltower.html`・`list_devops-agent.html`・`list_fis.html`・`list_health.html`・`list_license-manager.html`・`list_license-manager-linux-subscriptions.html`・`list_license-manager-user-subscriptions.html`・`list_mpa.html`・`list_notifications.html`・`list_notificationscontacts.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
+- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_abuse-signal.html`・`list_account.html`・`list_appconfig.html`・`list_artifact.html`・`list_auditmanager.html`・`list_chatbot.html`・`list_config.html`・`list_controlcatalog.html`・`list_controltower.html`・`list_devops-agent.html`・`list_fis.html`・`list_health.html`・`list_license-manager.html`・`list_license-manager-linux-subscriptions.html`・`list_license-manager-user-subscriptions.html`・`list_mpa.html`・`list_notifications.html`・`list_notificationscontacts.html`・`list_organizations.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<model>/<version>/service-2.json`（版は上記と同じ）から `xform_name` で導出（`config-service` のディレクトリ名は `config`、`config/2014-11-12/service-2.json`）
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の各モデルのページ（`config-service` は `configservice`）に載るコマンドのみ
 - 訂正（`Corrected from the official docs`）の根拠: AWS AppConfig API Reference（`https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/`、取得 2026-12-17、CC BY-SA 4.0）
