@@ -19,4 +19,4 @@
 
 ## Notes
 
-- Availability: the model description of the service `AWSCloud9WorkspaceManagementService` says "Cloud9 is no longer available to new customers. Existing customers of Cloud9 can continue to use the service as normal. [Learn more"](http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/)".
+- Availability: the model description of the service `AWSCloud9WorkspaceManagementService` says "Cloud9 is no longer available to new customers. Existing customers of Cloud9 can continue to use the service as normal. [Learn more"](http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/)" (Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cloud9/service/2017-09-23/cloud9-2017-09-23.json).
