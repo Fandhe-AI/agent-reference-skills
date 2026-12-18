@@ -1,7 +1,7 @@
 ---
 name: aws-analytics
 description: >
-  AWS (Amazon Web Services) の分析サービス。Athena (athena)・Clean Rooms (cleanrooms)・cleanroomsml・CloudSearch (cloudsearch・cloudsearch-domain)・data-pipeline・databrew・dataexchange・datazone・elasticsearch-service の operation・データ型・enum・エラー型（StartProtectedQuery、CreateAudienceModel、CreateElasticsearchDomain・UpgradeElasticsearchDomain）、emr-containers の型、IAM actions（athena:StartQueryExecution）、boto3・CLI 名
+  AWS 分析サービス。Athena・Clean Rooms (cleanrooms・cleanroomsml)・CloudSearch (cloudsearch-domain)・Data Pipeline (data-pipeline)・databrew・dataexchange・datazone・elasticsearch-service・emr-containers の operation・型・エラー（StartProtectedQuery・CreateAudienceModel・CreateDomain・PutPipelineDefinition・CreateDataSet・GetAsset・CreateElasticsearchDomain）、IAM actions、boto3・CLI 名
 user-invocable: false
 ---
 
