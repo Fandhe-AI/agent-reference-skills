@@ -1,7 +1,7 @@
 ---
 name: aws-storage-other
 description: >
-  AWS (Amazon Web Services) の Backup・DataSync・DRS・EFS・FSx・Snowball・Storage Gateway・Transfer Family（backup-external・backup-gateway・backupsearch・drs・efs・fsx・snowball・storage-gateway・transfer）の operation・型。CreateBackupPlan・StartBackupJob・StartSearchJob・CreateTask・StartRecovery・StartReplication・CreateFileSystem・CreateJob・ActivateGateway・TestIdentityProvider、BackupPlan・BackupJob・Lifecycle、IAM・boto3・CLI名
+  AWS (Amazon Web Services) の Backup・DataSync・Elastic Disaster Recovery・EFS・FSx・Snowball・Storage Gateway・Transfer Family（backup-external・backup-gateway・backupsearch・drs・efs・fsx・snowball・storage-gateway・transfer）の operation・型。CreateBackupPlan・StartBackupJob・StartSearchJob・CreateAppliance・CreateTask・StartRecovery・StartReplication・CreateFileSystem・CreateJob・ActivateGateway、BackupPlan、IAM・boto3・CLI名
 user-invocable: false
 ---
 
