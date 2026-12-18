@@ -180,7 +180,16 @@ Snippet taken from https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitorin
 | `cloudwatch:ListSpaceAccess` | Grants permission to list access to a space | List | not listed | `cloudwatch:HasAccessGrant` |
 | `cloudwatch:ListSpaces` | Grants permission to list spaces | List | not listed | `cloudwatch:HasAccessGrant` |
 | `cloudwatch:ListSpacesForOrganization` | Grants permission to list spaces for an organization | List | not listed | `cloudwatch:HasAccessGrant` |
-| `cloudwatch:ListTagsForResource` | Grants permission to list tags for an Amazon CloudWatch resource \*\*SCENARIO: \*\*CloudWatch-Alarm \*\*SCENARIO: \*\*CloudWatch-AlarmMuteRule \*\*SCENARIO: \*\*CloudWatch-InsightRule \*\*SCENARIO: \*\*CloudWatch-ServiceLevelObjective \*\*SCENARIO: \*\*CloudWatch-Dashboard \*\*SCENARIO: \*\*CloudWatch-Dataset \*\*SCENARIO: \*\*CloudWatch-MetricStream \*\*SCENARIO: \*\*CloudWatch-Service \*\*SCENARIO: \*\*CloudWatch-MetricQueryDefinition | List | alarm, alarm-mute-rule, dashboard, dataset, experiment, insight-rule, lookup, metric-query-definition, metric-stream, omni-slo, service, slo, alarm\*, alarm-mute-rule\*, insight-rule\*, slo\*, dashboard\*, dataset\*, metric-stream\*, service\*, metric-query-definition\* | `aws:ResourceTag/${TagKey}`, `cloudwatch:HasAccessGrant` |
+| `cloudwatch:ListTagsForResource` | Grants permission to list tags for an Amazon CloudWatch resource | List | alarm, alarm-mute-rule, dashboard, dataset, experiment, insight-rule, lookup, metric-query-definition, metric-stream, omni-slo, service, slo | `aws:ResourceTag/${TagKey}`, `cloudwatch:HasAccessGrant` |
+|  | \*\*SCENARIO: \*\*CloudWatch-Alarm |  | alarm\* | not listed |
+|  | \*\*SCENARIO: \*\*CloudWatch-AlarmMuteRule |  | alarm-mute-rule\* | not listed |
+|  | \*\*SCENARIO: \*\*CloudWatch-InsightRule |  | insight-rule\* | not listed |
+|  | \*\*SCENARIO: \*\*CloudWatch-ServiceLevelObjective |  | slo\* | not listed |
+|  | \*\*SCENARIO: \*\*CloudWatch-Dashboard |  | dashboard\* | not listed |
+|  | \*\*SCENARIO: \*\*CloudWatch-Dataset |  | dataset\* | not listed |
+|  | \*\*SCENARIO: \*\*CloudWatch-MetricStream |  | metric-stream\* | not listed |
+|  | \*\*SCENARIO: \*\*CloudWatch-Service |  | service\* | not listed |
+|  | \*\*SCENARIO: \*\*CloudWatch-MetricQueryDefinition |  | metric-query-definition\* | not listed |
 | `cloudwatch:ListTelemetryFields` | Grants permission to list telemetry fields | List | not listed | `cloudwatch:HasAccessGrant` |
 | `cloudwatch:ListTelemetryQuerySessions` | Grants permission to list telemetry query sessions | List | not listed | `cloudwatch:HasAccessGrant` |
 | `cloudwatch:ListViews` | Grants permission to list views | List | not listed | `cloudwatch:HasAccessGrant` |
@@ -213,8 +222,26 @@ Snippet taken from https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitorin
 | `cloudwatch:StopTelemetryQuery` | Grants permission to stop a telemetry query | Write | not listed | `cloudwatch:HasAccessGrant` |
 | `cloudwatch:StopTelemetryQuerySession` | Grants permission to stop a telemetry query session | Write | not listed | `cloudwatch:HasAccessGrant` |
 | `cloudwatch:SubmitFeedback` | Grants permission to submit feedback | Write | not listed | `cloudwatch:HasAccessGrant` |
-| `cloudwatch:TagResource` | Grants permission to add tags to an Amazon CloudWatch resource \*\*SCENARIO: \*\*CloudWatch-Alarm \*\*SCENARIO: \*\*CloudWatch-AlarmMuteRule \*\*SCENARIO: \*\*CloudWatch-InsightRule \*\*SCENARIO: \*\*CloudWatch-ServiceLevelObjective \*\*SCENARIO: \*\*CloudWatch-Dashboard \*\*SCENARIO: \*\*CloudWatch-Dataset \*\*SCENARIO: \*\*CloudWatch-MetricStream \*\*SCENARIO: \*\*CloudWatch-Service \*\*SCENARIO: \*\*CloudWatch-MetricQueryDefinition | Tagging, Write | alarm, alarm-mute-rule, dashboard, dataset, experiment, insight-rule, lookup, metric-query-definition, metric-stream, omni-slo, service, slo, alarm\*, alarm-mute-rule\*, insight-rule\*, slo\*, dashboard\*, dataset\*, metric-stream\*, service\*, metric-query-definition\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `cloudwatch:HasAccessGrant` |
-| `cloudwatch:UntagResource` | Grants permission to remove a tag from an Amazon CloudWatch resource \*\*SCENARIO: \*\*CloudWatch-Alarm \*\*SCENARIO: \*\*CloudWatch-AlarmMuteRule \*\*SCENARIO: \*\*CloudWatch-InsightRule \*\*SCENARIO: \*\*CloudWatch-ServiceLevelObjective \*\*SCENARIO: \*\*CloudWatch-Dashboard \*\*SCENARIO: \*\*CloudWatch-Dataset \*\*SCENARIO: \*\*CloudWatch-MetricStream \*\*SCENARIO: \*\*CloudWatch-Service \*\*SCENARIO: \*\*CloudWatch-MetricQueryDefinition | Tagging, Write | alarm, alarm-mute-rule, dashboard, dataset, experiment, insight-rule, lookup, metric-query-definition, metric-stream, omni-slo, service, slo, alarm\*, alarm-mute-rule\*, insight-rule\*, slo\*, dashboard\*, dataset\*, metric-stream\*, service\*, metric-query-definition\* | `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `cloudwatch:HasAccessGrant` |
+| `cloudwatch:TagResource` | Grants permission to add tags to an Amazon CloudWatch resource | Tagging, Write | alarm, alarm-mute-rule, dashboard, dataset, experiment, insight-rule, lookup, metric-query-definition, metric-stream, omni-slo, service, slo | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `cloudwatch:HasAccessGrant` |
+|  | \*\*SCENARIO: \*\*CloudWatch-Alarm |  | alarm\* | not listed |
+|  | \*\*SCENARIO: \*\*CloudWatch-AlarmMuteRule |  | alarm-mute-rule\* | not listed |
+|  | \*\*SCENARIO: \*\*CloudWatch-InsightRule |  | insight-rule\* | not listed |
+|  | \*\*SCENARIO: \*\*CloudWatch-ServiceLevelObjective |  | slo\* | not listed |
+|  | \*\*SCENARIO: \*\*CloudWatch-Dashboard |  | dashboard\* | not listed |
+|  | \*\*SCENARIO: \*\*CloudWatch-Dataset |  | dataset\* | not listed |
+|  | \*\*SCENARIO: \*\*CloudWatch-MetricStream |  | metric-stream\* | not listed |
+|  | \*\*SCENARIO: \*\*CloudWatch-Service |  | service\* | not listed |
+|  | \*\*SCENARIO: \*\*CloudWatch-MetricQueryDefinition |  | metric-query-definition\* | not listed |
+| `cloudwatch:UntagResource` | Grants permission to remove a tag from an Amazon CloudWatch resource | Tagging, Write | alarm, alarm-mute-rule, dashboard, dataset, experiment, insight-rule, lookup, metric-query-definition, metric-stream, omni-slo, service, slo | `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `cloudwatch:HasAccessGrant` |
+|  | \*\*SCENARIO: \*\*CloudWatch-Alarm |  | alarm\* | not listed |
+|  | \*\*SCENARIO: \*\*CloudWatch-AlarmMuteRule |  | alarm-mute-rule\* | not listed |
+|  | \*\*SCENARIO: \*\*CloudWatch-InsightRule |  | insight-rule\* | not listed |
+|  | \*\*SCENARIO: \*\*CloudWatch-ServiceLevelObjective |  | slo\* | not listed |
+|  | \*\*SCENARIO: \*\*CloudWatch-Dashboard |  | dashboard\* | not listed |
+|  | \*\*SCENARIO: \*\*CloudWatch-Dataset |  | dataset\* | not listed |
+|  | \*\*SCENARIO: \*\*CloudWatch-MetricStream |  | metric-stream\* | not listed |
+|  | \*\*SCENARIO: \*\*CloudWatch-Service |  | service\* | not listed |
+|  | \*\*SCENARIO: \*\*CloudWatch-MetricQueryDefinition |  | metric-query-definition\* | not listed |
 | `cloudwatch:UpdateAccessProfile` | Grants permission to update an access profile | Permissions management, Write | access-profile\* | `aws:ResourceTag/${TagKey}`, `cloudwatch:HasAccessGrant` |
 | `cloudwatch:UpdateAlert` | Grants permission to update an alert | Write | alert\* | `aws:ResourceTag/${TagKey}`, `cloudwatch:HasAccessGrant` |
 | `cloudwatch:UpdateDomain` | Grants permission to update a domain | Write | domain\* | `aws:ResourceTag/${TagKey}` |
@@ -415,6 +442,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitorin
 ## Notes
 
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudwatch.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there, except the rows of "API operations and the actions they authorize" named under "Checked against the actions table" and "Added from the actions table" below. "not listed" means the documentation has no value.
+- A row with an empty Action cell continues the action above it: SCENARIO rows of the Service Authorization Reference (no Access level of their own).
 - Source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/customer-managed-policies-cw.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/customer-managed-policies-cw.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 - Checked against the actions table: the "API operations defined by" entry of the reference lists same-named operations of several APIs under one item. For the rows of `ListTagsForResource` (SDK client `cloudwatch`), `TagResource` (SDK client `cloudwatch`), `UntagResource` (SDK client `cloudwatch`), the entry lists actions whose own entries in the actions table link to an operation of another API. Those actions are left out of these rows, the other actions of the entry are kept, and actions whose entries in the actions table link to this API's operation are added (the same mapping as the API reference pages generated from the service models). "not listed" in these rows means that no action remains.
