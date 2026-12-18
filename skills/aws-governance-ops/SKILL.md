@@ -1,7 +1,7 @@
 ---
 name: aws-governance-ops
 description: >
-  AWS (Amazon Web Services) のガバナンス・運用系 API・データ型。abuse-signal・account・appconfig・appconfigdata・artifact・auditmanager・chatbot・config-service・controlcatalog・ram・resiliencehub・resiliencehubv2。CreateAbuseReport・CreateApplication・PutConfigRule・CreateApp・StartAppAssessment・GetLatestConfiguration・CreateConfigurationProfile・GetReport・CreateCustomAction。IAM actions・CLI 名。部分収録
+  AWS (Amazon Web Services) のガバナンス・運用系 API・データ型。abuse-signal・account・appconfig・appconfigdata・artifact・auditmanager・chatbot・config-service・controlcatalog・ram・resiliencehub・resiliencehubv2・resource-explorer-2。CreateAbuseReport・CreateApplication・PutConfigRule・CreateApp・StartAppAssessment・GetLatestConfiguration・CreateConfigurationProfile・GetReport・CreateCustomAction・StartTestRun。IAM actions・CLI 名。部分収録
 user-invocable: false
 ---
 
@@ -9,12 +9,11 @@ user-invocable: false
 
 AWS (Amazon Web Services) のガバナンス・運用系スキル。API モデルごとの operation・データ型・エラー型を収録する（機械生成）。
 
-- 収録済み（全 operation とデータ型・エラー型）: `abuse-signal`・`account`・`appconfig`・`appconfigdata`・`artifact`・`auditmanager`・`chatbot`・`config-service`・`controlcatalog`・`controltower`・`devops-agent`・`fis`・`health`・`license-manager`・`license-manager-linux-subscriptions`・`license-manager-user-subscriptions`・`mpa`・`notifications`・`notificationscontacts`・`ram`（AWS Resource Access Manager）・`resiliencehub`（AWS Resilience Hub）。正式名は `references/api/README.md`
-- 収録済み（データ型のみ・operation は未収録）: `resiliencehubv2`（AWS Resilience Hub V2）の `shapes-1.md` のみ（部分収録。`shapes-2.md` は未収録）
+- 収録済み（全 operation とデータ型・エラー型）: `abuse-signal`・`account`・`appconfig`・`appconfigdata`・`artifact`・`auditmanager`・`chatbot`・`config-service`・`controlcatalog`・`controltower`・`devops-agent`・`fis`・`health`・`license-manager`・`license-manager-linux-subscriptions`・`license-manager-user-subscriptions`・`mpa`・`notifications`・`notificationscontacts`・`ram`（AWS Resource Access Manager）・`resiliencehub`（AWS Resilience Hub）・`resiliencehubv2`（AWS Resilience Hub V2）。正式名は `references/api/README.md`
+- 収録済み（データ型のみ・operation は未収録）: `resource-explorer-2`（AWS Resource Explorer）の `shapes-1.md`
 - 収録済み（一部）: `organizations`（AWS Organizations）の `shapes-1.md` と `operations-1.md`（`AcceptHandshake`〜`ListChildren`）
-- 未収録: ほかのモデル（`resource-explorer-2` 〜 `uxc`）、`resiliencehubv2` の `shapes-2.md` と operation、`organizations` の `operations-2.md`（`ListCreateAccountStatus` 以降）
-- 未収録: IAM アクションのページ（`references/iam-actions/`）
-- 未収録: 手書きガイド
+- 未収録: ほかのモデル（`resource-groups` 〜 `uxc`）、`resource-explorer-2` の operation、`organizations` の `operations-2.md`（`ListCreateAccountStatus` 以降）
+- 未収録: IAM アクションのページ（`references/iam-actions/`）・手書きガイド
 
 参照本文は英語（Smithy モデル等からの生成物）。
 
@@ -25,7 +24,7 @@ skills/aws-governance-ops/
   SKILL.md
   LICENSE.md
   references/
-    api/                     # 機械生成: Smithy モデル
+    api/                    
       README.md
       abuse-signal/ account/ appconfigdata/ artifact/ chatbot/ controlcatalog/ controltower/ fis/ health/ mpa/ notifications/ notificationscontacts/ license-manager-linux-subscriptions/ license-manager-user-subscriptions/  # 各 README.md / operations-1.md / shapes-1.md
       appconfig/         # README.md / operations-1.md〜operations-2.md / shapes-1.md
@@ -36,10 +35,9 @@ skills/aws-governance-ops/
       organizations/     # README.md / operations-1.md / shapes-1.md
       ram/               # README.md / operations-1.md / shapes-1.md
       resiliencehub/     # README.md / operations-1.md〜operations-2.md / shapes-1.md
-      resiliencehubv2/   # README.md / shapes-1.md のみ（shapes-2.md・operation ページは未収録）
+      resiliencehubv2/   # README.md / operations-1.md〜operations-2.md / shapes-1.md〜shapes-2.md
+      resource-explorer-2/  # README.md / shapes-1.md のみ（operation は未収録）
 ```
-
-`samples/` と `scripts/` は無い。
 
 ## 探索手順
 
@@ -50,40 +48,40 @@ skills/aws-governance-ops/
 補足:
 - operation は `### <Operation>` 見出しで引ける（例: `CreateAbuseReport`）
 - `IAM actions` 行は Service Authorization Reference 由来。`devops-agent` の prefix は `aidevops:`
-- 複数ページに分かれるモデル（`appconfig`・`auditmanager`・`config-service`・`devops-agent`・`license-manager`・`resiliencehub`）は `operations-1.md`・`operations-2.md`（型は `shapes-N.md`）の両方を grep する。並びはアルファベット順ではない
-- `resiliencehubv2` は `shapes-1.md`（part 1/2）の型のみで、型は `### <Name>` 見出しで引ける
+- 複数ページに分かれるモデル（`appconfig`・`auditmanager`・`config-service`・`devops-agent`・`license-manager`・`resiliencehub`・`resiliencehubv2`）は `operations-1.md`・`operations-2.md`（型は `shapes-N.md`）の両方を grep する。並びはアルファベット順ではない
+- `resource-explorer-2` は型のみ（`shapes-1.md`）で、型は `### <Name>` 見出しで引ける。operation は引けない
 - `organizations` の operation は `operations-1.md` 収録分のみ。IAM prefix は `notificationscontacts` が `notifications-contacts:`
 - 範囲外の operation とモデルは引けない
-- `Generated example (not in the official docs)` の要求行はモデル由来（ページ内の件数は `grep -c` で数える）
 
 ## タスク → カテゴリ マッピング
 
 | タスク | カテゴリ | README |
 | --- | --- | --- |
 | API 索引、収録モデルの一覧 | api | `references/api/README.md` |
-| 濫用報告の提出・状況確認（`CreateAbuseReport`・`GetAbuseReportStatus`） | abuse-signal | `references/api/abuse-signal/README.md` |
-| 代替連絡先・主連絡先・主メールアドレス・Region の opt-in・アカウント名（`PutAlternateContact`・`EnableRegion`） | account | `references/api/account/README.md` |
-| アプリケーション・環境・構成プロファイル・デプロイ戦略・extension・experiment（`CreateApplication`・`StartDeployment`） | appconfig | `references/api/appconfig/README.md` |
+| 濫用報告の提出・状況確認（`CreateAbuseReport`） | abuse-signal | `references/api/abuse-signal/README.md` |
+| 代替連絡先・主連絡先・主メールアドレス・Region の opt-in・アカウント名（`EnableRegion`） | account | `references/api/account/README.md` |
+| アプリケーション・環境・構成プロファイル・デプロイ戦略・extension（`StartDeployment`） | appconfig | `references/api/appconfig/README.md` |
 | 構成データの取得（`GetLatestConfiguration`） | appconfigdata | `references/api/appconfigdata/README.md` |
-| コンプライアンスレポート・契約・compliance inquiry（`GetReport`・`ListReports`） | artifact | `references/api/artifact/README.md` |
-| 評価・フレームワーク・コントロール・証拠・委任・評価レポート（`CreateAssessment`・`GetEvidence`） | auditmanager | `references/api/auditmanager/README.md` |
-| Slack / Microsoft Teams / Amazon Chime のチャネル構成・custom action・アカウント設定（`CreateSlackChannelConfiguration`） | chatbot | `references/api/chatbot/README.md` |
-| Config ルール・構成レコーダー・配信チャネル・アグリゲーター・コンフォーマンスパック・修復・高度なクエリとデータ型（`PutConfigRule`・`SelectResourceConfig`） | config-service | `references/api/config-service/README.md` |
-| コントロール・共通コントロール・コントロールのマッピング・ドメイン・目標の取得と一覧（`GetControl`・`ListControls`） | controlcatalog | `references/api/controlcatalog/README.md` |
-| ランディングゾーン・ベースライン・コントロールの有効化／無効化と操作状況・タグ（`CreateLandingZone`・`EnableControl`） | controltower | `references/api/controltower/README.md` |
-| AgentSpace・サービスの関連付け・asset・backlog task・chat・trigger・recommendation・Private Connection とデータ型（`CreateAgentSpace`・`AssociateService`） | devops-agent | `references/api/devops-agent/README.md` |
-| 実験テンプレート・実験の開始／停止・アクション・ターゲットアカウント構成・safety lever（`CreateExperimentTemplate`・`StartExperiment`） | fis | `references/api/fis/README.md` |
-| イベント・影響エンティティ・組織ビュー・タグ追跡（`DescribeEvents`・`DescribeAffectedEntities`・`EnableHealthServiceAccessForOrganization`） | health | `references/api/health/README.md` |
-| ライセンス構成・grant・ライセンスのチェックアウト／チェックイン・トークン・レポートジェネレーター（`CreateLicenseConfiguration`・`CheckoutLicense`・`CreateGrant`） | license-manager | `references/api/license-manager/README.md` |
-| Linux サブスクリプションの検出・BYOL サブスクリプションプロバイダー・サービス設定（`ListLinuxSubscriptions`・`RegisterSubscriptionProvider`） | license-manager-linux-subscriptions | `references/api/license-manager-linux-subscriptions/README.md` |
-| ユーザーベースのサブスクリプション・ID プロバイダー・RDS ライセンスサーバーエンドポイント（`RegisterIdentityProvider`・`AssociateUser`・`CreateLicenseServerEndpoint`） | license-manager-user-subscriptions | `references/api/license-manager-user-subscriptions/README.md` |
-| 承認チーム・ID ソース・承認セッション・ポリシー（`CreateApprovalTeam`・`CreateIdentitySource`・`GetSession`） | mpa | `references/api/mpa/README.md` |
-| 通知構成・イベントルール・通知ハブ・チャネル関連付け（`CreateNotificationConfiguration`・`CreateEventRule`） | notifications | `references/api/notifications/README.md` |
-| メール連絡先の作成・有効化・アクティベーションコード送信（`CreateEmailContact`・`ActivateEmailContact`） | notificationscontacts | `references/api/notificationscontacts/README.md` |
-| 組織・アカウント・OU・ポリシー・ハンドシェイク（`CreateAccount`・`AttachPolicy`・`InviteAccountToOrganization`。`ListChildren` まで）とデータ型 | organizations | `references/api/organizations/README.md` |
-| リソース共有・プリンシパル・リソース関連付け・managed permission とそのバージョン・招待・組織内共有の有効化（`CreateResourceShare`・`AssociateResourceShare`・`CreatePermission`） | ram | `references/api/ram/README.md` |
-| アプリケーション・アプリバージョン・評価・レジリエンスポリシー・推奨テンプレート・メトリクスのエクスポート・リソースのインポート（`CreateApp`・`StartAppAssessment`・`PublishAppVersion`・`ImportResourcesToDraftAppVersion`） | resiliencehub | `references/api/resiliencehub/README.md` |
-| Resilience Hub V2 のデータ型（`shapes-1.md` のみの部分収録。`shapes-2.md`・operation は未収録） | resiliencehubv2 | `references/api/resiliencehubv2/README.md` |
+| コンプライアンスレポート・契約・compliance inquiry（`GetReport`） | artifact | `references/api/artifact/README.md` |
+| 評価・フレームワーク・コントロール・証拠・委任・評価レポート（`GetEvidence`） | auditmanager | `references/api/auditmanager/README.md` |
+| Slack / Microsoft Teams / Amazon Chime のチャネル構成・custom action（`CreateSlackChannelConfiguration`） | chatbot | `references/api/chatbot/README.md` |
+| Config ルール・構成レコーダー・配信チャネル・アグリゲーター・コンフォーマンスパック・修復・高度なクエリ（`PutConfigRule`・`SelectResourceConfig`） | config-service | `references/api/config-service/README.md` |
+| コントロール・共通コントロール・マッピング・ドメイン・目標（`GetControl`） | controlcatalog | `references/api/controlcatalog/README.md` |
+| ランディングゾーン・ベースライン・コントロールの有効化／無効化と操作状況・タグ（`EnableControl`） | controltower | `references/api/controltower/README.md` |
+| AgentSpace・サービスの関連付け・asset・backlog task・chat・trigger・recommendation・Private Connection（`CreateAgentSpace`） | devops-agent | `references/api/devops-agent/README.md` |
+| 実験テンプレート・実験の開始／停止・アクション・ターゲットアカウント構成・safety lever（`StartExperiment`） | fis | `references/api/fis/README.md` |
+| イベント・影響エンティティ・組織ビュー・タグ追跡（`DescribeEvents`） | health | `references/api/health/README.md` |
+| ライセンス構成・grant・ライセンスのチェックアウト／チェックイン・トークン（`CheckoutLicense`） | license-manager | `references/api/license-manager/README.md` |
+| Linux サブスクリプションの検出・BYOL サブスクリプションプロバイダー・サービス設定（`ListLinuxSubscriptions`） | license-manager-linux-subscriptions | `references/api/license-manager-linux-subscriptions/README.md` |
+| ユーザーベースのサブスクリプション・ID プロバイダー・RDS ライセンスサーバーエンドポイント（`AssociateUser`） | license-manager-user-subscriptions | `references/api/license-manager-user-subscriptions/README.md` |
+| 承認チーム・ID ソース・承認セッション・ポリシー（`GetSession`） | mpa | `references/api/mpa/README.md` |
+| 通知構成・イベントルール・通知ハブ・チャネル関連付け（`CreateEventRule`） | notifications | `references/api/notifications/README.md` |
+| メール連絡先の作成・有効化・アクティベーションコード送信（`CreateEmailContact`） | notificationscontacts | `references/api/notificationscontacts/README.md` |
+| 組織・アカウント・OU・ポリシー・ハンドシェイク（`CreateAccount`。`ListChildren` まで）とデータ型 | organizations | `references/api/organizations/README.md` |
+| リソース共有・プリンシパル・リソース関連付け・managed permission とそのバージョン・招待（`CreateResourceShare`） | ram | `references/api/ram/README.md` |
+| アプリケーション・アプリバージョン・評価・レジリエンスポリシー・推奨テンプレート（`StartAppAssessment`） | resiliencehub | `references/api/resiliencehub/README.md` |
+| サービス・システム・ユーザージャーニー・アサーション・ポリシー・テスト・テストラン・依存関係インサイト・障害モード評価・V1 からのインポートとデータ型（`CreateService`・`StartTestRun`） | resiliencehubv2 | `references/api/resiliencehubv2/README.md` |
+| Resource Explorer のデータ型（`shapes-1.md` のみ。operation は未収録） | resource-explorer-2 | `references/api/resource-explorer-2/README.md` |
 
 ## 他スキルとの使い分け
 
@@ -99,9 +97,9 @@ skills/aws-governance-ops/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（版は各ページの `source:` 行）
-- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_*.html`。対象は各ページの `## Notes` の `- Source:` 行）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
-- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<model>/<version>/service-2.json`（版は各ページの `source:` 行と同じ）から `xform_name` で導出（`config-service` のディレクトリ名は `config`、`config/2014-11-12/service-2.json`）
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`
+- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_*.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
+- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<model>/<version>/service-2.json` から `xform_name` で導出（`config-service` のディレクトリ名は `config`）
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の各モデルのページ（`config-service` は `configservice`）に載るコマンドのみ
 - 訂正（`Corrected from the official docs`）の根拠: AWS AppConfig API Reference（`https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/`、取得 2026-12-17、CC BY-SA 4.0）
 
