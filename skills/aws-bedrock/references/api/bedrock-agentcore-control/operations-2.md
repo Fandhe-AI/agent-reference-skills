@@ -106,7 +106,7 @@ Request (`DeleteMemoryInput`):
 
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
-| `clientToken` | string | query `clientToken` | no | length ..500; length 1.. | A client token is used for keeping track of idempotent requests. It can contain a session id which can be around 250 chars, combined with a unique Amazon Web Services identifier. |
+| `clientToken` | string | query `clientToken` | no | length ..500 | A client token is used for keeping track of idempotent requests. It can contain a session id which can be around 250 chars, combined with a unique Amazon Web Services identifier. |
 | `memoryId` | string | uri | yes | length 12..; pattern `^[a-zA-Z][a-zA-Z0-9-_]{0,99}-[a-zA-Z0-9]{10}$` | The unique identifier of the memory to delete. |
 
 Response (`DeleteMemoryOutput`):

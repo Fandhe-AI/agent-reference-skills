@@ -434,7 +434,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `format` | [InputImageFormat](shapes-2.md#inputimageformat) | yes |  | The format of the input image. Supported formats include png, gif, jpeg, and webp. |
-| `inlineContent` | blob | yes | length 1..5242880; length 1..10485760; sensitive | The base64-encoded image data for inline image content. Maximum size is 5MB. |
+| `inlineContent` | blob | yes | length 1..5242880; sensitive | The base64-encoded image data for inline image content. Maximum size is 5MB. |
 
 ### InputImageFormat
 

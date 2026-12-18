@@ -1078,6 +1078,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/bedrock/service/2023-04-20/bedrock-2023-04-20.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Deprecated: members of the data type `AccountEnforcedGuardrailOutputConfiguration`: `inputTags` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This field is being deprecated and will be removed once customers transition their existing policies to the new schema.", since "2026-04-03").
 
 ## Related
 

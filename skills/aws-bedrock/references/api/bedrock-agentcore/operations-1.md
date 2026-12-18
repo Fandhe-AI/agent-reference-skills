@@ -1445,7 +1445,7 @@ Request (`InvokeHarnessRequest`):
 |---|---|---|---|---|---|
 | `harnessArn` | string | query `harnessArn` | yes | pattern `^arn:([^:]+)?:bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:harness/[a-zA-Z][a-zA-Z0-9_]{0,39}-[a-zA-Z0-9]{10}$` | The ARN of the harness to invoke. |
 | `qualifier` | string | query `qualifier` | no | pattern `^[a-zA-Z][a-zA-Z0-9_]{0,47}$` | The endpoint name to invoke. If omitted, the DEFAULT endpoint is used. |
-| `runtimeSessionId` | string | header `X-Amzn-Bedrock-AgentCore-Runtime-Session-Id` | yes | length 33..100; length 1..100; pattern `^[a-zA-Z0-9][a-zA-Z0-9-_]*$` | The session ID for the invocation. Use the same session ID across requests to continue a conversation. |
+| `runtimeSessionId` | string | header `X-Amzn-Bedrock-AgentCore-Runtime-Session-Id` | yes | length 33..100; pattern `^[a-zA-Z0-9][a-zA-Z0-9-_]*$` | The session ID for the invocation. Use the same session ID across requests to continue a conversation. |
 | `runtimeUserId` | string | header `X-Amzn-Bedrock-AgentCore-Runtime-User-Id` | no |  | An identifier for the end user making the request. This value is passed through to the runtime container. |
 | `traceParent` | string | header `traceparent` | no | length 0..1024 | W3C trace context parent header containing version, trace ID, parent span ID, and trace flags. |
 | `traceState` | string | header `tracestate` | no | length 0..512 | W3C trace context state header for vendor-specific trace information. |

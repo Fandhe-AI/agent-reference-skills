@@ -601,7 +601,7 @@ Request (`UpdateMemoryInput`):
 
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
-| `clientToken` | string | body | no | length ..500; length 1.. | A client token is used for keeping track of idempotent requests. It can contain a session id which can be around 250 chars, combined with a unique Amazon Web Services identifier. |
+| `clientToken` | string | body | no | length ..500 | A client token is used for keeping track of idempotent requests. It can contain a session id which can be around 250 chars, combined with a unique Amazon Web Services identifier. |
 | `memoryId` | string | uri | yes | length 12..; pattern `^[a-zA-Z][a-zA-Z0-9-_]{0,99}-[a-zA-Z0-9]{10}$` | The unique identifier of the memory to update. |
 | `description` | string | body | no | length 1..4096; sensitive | The updated description of the AgentCore Memory resource. |
 | `eventExpiryDuration` | integer | body | no | range 3..3650 | The number of days after which memory events expire, between 7 and 3650 days. |

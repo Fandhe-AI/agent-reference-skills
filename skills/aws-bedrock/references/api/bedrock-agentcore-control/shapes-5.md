@@ -823,6 +823,17 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Deprecated: members of the data type `CustomMemoryStrategyInput`: `namespaces` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Use namespaceTemplates instead", since "2026-03-02").
+- Deprecated: members of the data type `EpisodicMemoryStrategyInput`: `namespaces` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Use namespaceTemplates instead", since "2026-03-02").
+- Deprecated: members of the data type `EpisodicOverrideReflectionConfigurationInput`: `namespaces` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Use namespaceTemplates instead", since "2026-03-02").
+- Deprecated: members of the data type `EpisodicReflectionConfiguration`: `namespaces` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Use namespaceTemplates instead", since "2026-03-02").
+- Deprecated: members of the data type `EpisodicReflectionConfigurationInput`: `namespaces` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Use namespaceTemplates instead", since "2026-03-02").
+- Deprecated: members of the data type `EpisodicReflectionOverride`: `namespaces` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Use namespaceTemplates instead", since "2026-03-02").
+- Deprecated: members of the data type `MemoryStrategy`: `namespaces` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Use namespaceTemplates instead", since "2026-03-02").
+- Deprecated: members of the data type `ModifyMemoryStrategyInput`: `namespaces` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Use namespaceTemplates instead", since "2026-03-02").
+- Deprecated: members of the data type `SemanticMemoryStrategyInput`: `namespaces` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Use namespaceTemplates instead", since "2026-03-02").
+- Deprecated: members of the data type `SummaryMemoryStrategyInput`: `namespaces` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Use namespaceTemplates instead", since "2026-03-02").
+- Deprecated: members of the data type `UserPreferenceMemoryStrategyInput`: `namespaces` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Use namespaceTemplates instead", since "2026-03-02").
 
 ## Related
 

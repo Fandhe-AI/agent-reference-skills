@@ -728,7 +728,7 @@ Request (`CreateMemoryInput`):
 
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
-| `clientToken` | string | body | no | length ..500; length 1.. | A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request but does not return an error. |
+| `clientToken` | string | body | no | length ..500 | A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request but does not return an error. |
 | `name` | string | body | yes | pattern `^[a-zA-Z][a-zA-Z0-9_]{0,47}$` | The name of the memory. The name must be unique within your account. |
 | `description` | string | body | no | length 1..4096; sensitive | The description of the memory. |
 | `encryptionKeyArn` | string | body | no | pattern `^arn:[a-z0-9-\.]{1,63}:[a-z0-9-\.]{0,63}:[a-z0-9-\.]{0,63}:[a-z0-9-\.]{0,63}:[^/].{0,1023}$` | The Amazon Resource Name (ARN) of the KMS key used to encrypt the memory data. |
