@@ -802,6 +802,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/emr/service/2009-03-31/emr-2009-03-31.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source inconsistency: the model documentation of `Cluster.VisibleToAllUsers` says "When false, only the IAM principal that created the cluster"; the Amazon EMR API Reference (RunJobFlow) (https://docs.aws.amazon.com/emr/latest/APIReference/API_RunJobFlow.html, retrieved 2026-12-19) states "The VisibleToAllUsers parameter is no longer supported. By default, the value is set to `true`. Setting it to `false` now has no effect."; the `Cluster` data type page has no such notice, and the `SetVisibleToAllUsers` page of the same API Reference says to restrict cluster access using an IAM policy. The table keeps the model text.
+- Source inconsistency: the model documentation of `JobFlowDetail.VisibleToAllUsers` says "When false, only the IAM principal that created the cluster"; the Amazon EMR API Reference (RunJobFlow) (https://docs.aws.amazon.com/emr/latest/APIReference/API_RunJobFlow.html, retrieved 2026-12-19) states "The VisibleToAllUsers parameter is no longer supported. By default, the value is set to `true`. Setting it to `false` now has no effect."; the `JobFlowDetail` data type page has no such notice, and the `SetVisibleToAllUsers` page of the same API Reference says to restrict cluster access using an IAM policy. The table keeps the model text.
 
 ## Related
 
