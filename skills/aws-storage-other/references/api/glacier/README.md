@@ -39,4 +39,4 @@
 
 ## Notes
 
-- Availability: the model description of the error `NoLongerSupportedException`, which all 33 operations of this model list, says "Returned if the request was made by a customer with no Amazon Glacier storage. The request is denied as the API is no longer supported for new customers. Please use Amazon S3 Glacier storage classes instead.".
+- Availability: the model description of the error `NoLongerSupportedException`, which all 33 operations of this model list, says "Returned if the request was made by a customer with no Amazon Glacier storage. The request is denied as the API is no longer supported for new customers. Please use Amazon S3 Glacier storage classes instead." (Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/glacier/service/2012-06-01/glacier-2012-06-01.json).
