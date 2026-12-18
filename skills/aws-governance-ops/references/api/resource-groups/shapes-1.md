@@ -431,6 +431,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/resource-groups/service/2017-11-27/resource-groups-2017-11-27.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source inconsistency: the model documentation of `AccountSettings.GroupLifecycleEventsDesiredStatus` says "The desired target status of the group lifecycle events feature. If"; the AWS Resource Groups API Reference (AccountSettings) (https://docs.aws.amazon.com/ARG/latest/APIReference/API_AccountSettings.html, retrieved 2026-12-19) states "The desired target status of the group lifecycle events feature. If"; the model sentence is cut off after "If" and the API Reference page repeats the cut-off text, so no complete description of this member is published; the descriptions of the other two members of `AccountSettings` (`GroupLifecycleEventsStatus`, `GroupLifecycleEventsStatusMessage`) are complete. The table keeps the model text.
 
 ## Related
 
