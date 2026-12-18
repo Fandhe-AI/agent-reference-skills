@@ -62,12 +62,5 @@
 | `SetTerminationProtection` | SetTerminationProtection locks a cluster (job flow) so the Amazon EC2 instances in the cluster cannot be terminated by ... | [operations-1.md](operations-1.md#setterminationprotection) |
 | `SetUnhealthyNodeReplacement` | Specify whether to enable unhealthy node replacement, which lets Amazon EMR gracefully replace core nodes on a cluster ... | [operations-1.md](operations-1.md#setunhealthynodereplacement) |
 | `SetVisibleToAllUsers` | Sets the Cluster$VisibleToAllUsers value for an Amazon EMR cluster. | [operations-1.md](operations-1.md#setvisibletoallusers) |
-| `StartNotebookExecution` | Starts a notebook execution. | [operations-2.md](operations-2.md#startnotebookexecution) |
-| `StartSession` | Creates and starts a new Spark Connect session on the specified cluster. | [operations-2.md](operations-2.md#startsession) |
-| `StopNotebookExecution` | Stops a notebook execution. | [operations-2.md](operations-2.md#stopnotebookexecution) |
-| `TerminateJobFlows` | TerminateJobFlows shuts a list of clusters (job flows) down. | [operations-2.md](operations-2.md#terminatejobflows) |
-| `TerminateSession` | Terminates an active session. | [operations-2.md](operations-2.md#terminatesession) |
-| `UpdateStudio` | Updates an Amazon EMR Studio configuration, including attributes such as name, description, and subnets. | [operations-2.md](operations-2.md#updatestudio) |
-| `UpdateStudioSessionMapping` | Updates the session policy attached to the user or group for the specified Amazon EMR Studio. | [operations-2.md](operations-2.md#updatestudiosessionmapping) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `emr`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `emr`. | [shapes-2.md](shapes-2.md) |
