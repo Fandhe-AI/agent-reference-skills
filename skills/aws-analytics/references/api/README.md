@@ -17,3 +17,4 @@
 | EMR Serverless (`emr-serverless`) | Amazon EMR Serverless is a new deployment option for Amazon EMR. | [emr-serverless/README.md](emr-serverless/README.md) |
 | AWS EntityResolution (`entityresolution`) | Welcome to the Entity Resolution API Reference. | [entityresolution/README.md](entityresolution/README.md) |
 | Amazon Kinesis Firehose (`firehose`) | Amazon Data Firehose is a fully managed service that delivers real-time streaming data to destinations such as Amazon ... | [firehose/README.md](firehose/README.md) |
+| AWS Glue (`glue`) | Defines the public endpoint for the Glue service. | [glue/README.md](glue/README.md) |
