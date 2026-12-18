@@ -1160,6 +1160,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/organizations/service/2016-11-28/organizations-2016-11-28.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Deprecated: members of the data type `Account`: the model description of `Status` says "The Status parameter in the Account object will be retired on September 9, 2026. Although both the account State and account Status parameters are currently available in the Organizations APIs (DescribeAccount, ListAccounts, ListAccountsForParent), we recommend that you update your scripts or other code to use the State parameter instead of Status before September 9, 2026.".
+- Deprecated: members of the data type `Organization`: the model description of `AvailablePolicyTypes` says "Do not use. This field is deprecated and doesn't provide complete information about the policies in your organization.".
 
 ## Related
 
