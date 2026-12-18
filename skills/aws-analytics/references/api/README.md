@@ -15,3 +15,4 @@
 | Amazon EMR (`emr`) | Amazon EMR is a web service that makes it easier to process large amounts of data efficiently. | [emr/README.md](emr/README.md) |
 | Amazon EMR Containers (`emr-containers`) | Amazon EMR on EKS provides a deployment option for Amazon EMR that allows you to run open-source big data frameworks on ... | [emr-containers/README.md](emr-containers/README.md) |
 | EMR Serverless (`emr-serverless`) | Amazon EMR Serverless is a new deployment option for Amazon EMR. | [emr-serverless/README.md](emr-serverless/README.md) |
+| AWS EntityResolution (`entityresolution`) | Welcome to the Entity Resolution API Reference. | [entityresolution/README.md](entityresolution/README.md) |
