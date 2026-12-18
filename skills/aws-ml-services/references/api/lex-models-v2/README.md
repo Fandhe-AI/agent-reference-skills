@@ -49,6 +49,66 @@
 | `DescribeIntent` | Returns metadata about an intent. | [operations-1.md](operations-1.md#describeintent) |
 | `DescribeResourcePolicy` | Gets the resource policy and policy revision for a bot or bot alias. | [operations-1.md](operations-1.md#describeresourcepolicy) |
 | `DescribeSlot` | Gets metadata information about a slot. | [operations-1.md](operations-1.md#describeslot) |
+| `DescribeSlotType` | Gets metadata information about a slot type. | [operations-2.md](operations-2.md#describeslottype) |
+| `DescribeTestExecution` | Gets metadata information about the test execution. | [operations-2.md](operations-2.md#describetestexecution) |
+| `DescribeTestSet` | Gets metadata information about the test set. | [operations-2.md](operations-2.md#describetestset) |
+| `DescribeTestSetDiscrepancyReport` | Gets metadata information about the test set discrepancy report. | [operations-2.md](operations-2.md#describetestsetdiscrepancyreport) |
+| `DescribeTestSetGeneration` | Gets metadata information about the test set generation. | [operations-2.md](operations-2.md#describetestsetgeneration) |
+| `GenerateBotElement` | Generates sample utterances for an intent. | [operations-2.md](operations-2.md#generatebotelement) |
+| `GetTestExecutionArtifactsUrl` | The pre-signed Amazon S3 URL to download the test execution result artifacts. | [operations-2.md](operations-2.md#gettestexecutionartifactsurl) |
+| `ListAggregatedUtterances` | Provides a list of utterances that users have sent to the bot. | [operations-2.md](operations-2.md#listaggregatedutterances) |
+| `ListBotAliasReplicas` | The action to list the replicated bots created from the source bot alias. | [operations-2.md](operations-2.md#listbotaliasreplicas) |
+| `ListBotAliases` | Gets a list of aliases for the specified bot. | [operations-2.md](operations-2.md#listbotaliases) |
+| `ListBotAnalyzerHistory` | Retrieves a list of historical bot analysis executions for a specific bot. | [operations-2.md](operations-2.md#listbotanalyzerhistory) |
+| `ListBotLocales` | Gets a list of locales for the specified bot. | [operations-2.md](operations-2.md#listbotlocales) |
+| `ListBotRecommendations` | Get a list of bot recommendations that meet the specified criteria. | [operations-2.md](operations-2.md#listbotrecommendations) |
+| `ListBotReplicas` | The action to list the replicated bots. | [operations-2.md](operations-2.md#listbotreplicas) |
+| `ListBotResourceGenerations` | Lists the generation requests made for a bot locale. | [operations-2.md](operations-2.md#listbotresourcegenerations) |
+| `ListBotVersionReplicas` | Contains information about all the versions replication statuses applicable for Global Resiliency. | [operations-2.md](operations-2.md#listbotversionreplicas) |
+| `ListBotVersions` | Gets information about all of the versions of a bot. | [operations-2.md](operations-2.md#listbotversions) |
+| `ListBots` | Gets a list of available bots. | [operations-2.md](operations-2.md#listbots) |
+| `ListBuiltInIntents` | Gets a list of built-in intents provided by Amazon Lex that you can use in your bot. | [operations-2.md](operations-2.md#listbuiltinintents) |
+| `ListBuiltInSlotTypes` | Gets a list of built-in slot types that meet the specified criteria. | [operations-2.md](operations-2.md#listbuiltinslottypes) |
+| `ListCustomVocabularyItems` | Paginated list of custom vocabulary items for a given bot locale's custom vocabulary. | [operations-2.md](operations-2.md#listcustomvocabularyitems) |
+| `ListExports` | Lists the exports for a bot, bot locale, or custom vocabulary. | [operations-2.md](operations-2.md#listexports) |
+| `ListImports` | Lists the imports for a bot, bot locale, or custom vocabulary. | [operations-2.md](operations-2.md#listimports) |
+| `ListIntentMetrics` | Retrieves summary metrics for the intents in your bot. | [operations-2.md](operations-2.md#listintentmetrics) |
+| `ListIntentPaths` | Retrieves summary statistics for a path of intents that users take over sessions with your bot. | [operations-2.md](operations-2.md#listintentpaths) |
+| `ListIntentStageMetrics` | Retrieves summary metrics for the stages within intents in your bot. | [operations-2.md](operations-2.md#listintentstagemetrics) |
+| `ListIntents` | Get a list of intents that meet the specified criteria. | [operations-2.md](operations-2.md#listintents) |
+| `ListRecommendedIntents` | Gets a list of recommended intents provided by the bot recommendation that you can use in your bot. | [operations-2.md](operations-2.md#listrecommendedintents) |
+| `ListSessionAnalyticsData` | Retrieves a list of metadata for individual user sessions with your bot. | [operations-2.md](operations-2.md#listsessionanalyticsdata) |
+| `ListSessionMetrics` | Retrieves summary metrics for the user sessions with your bot. | [operations-2.md](operations-2.md#listsessionmetrics) |
+| `ListSlotTypes` | Gets a list of slot types that match the specified criteria. | [operations-2.md](operations-2.md#listslottypes) |
+| `ListSlots` | Gets a list of slots that match the specified criteria. | [operations-2.md](operations-2.md#listslots) |
+| `ListTagsForResource` | Gets a list of tags associated with a resource. | [operations-2.md](operations-2.md#listtagsforresource) |
+| `ListTestExecutionResultItems` | Gets a list of test execution result items. | [operations-2.md](operations-2.md#listtestexecutionresultitems) |
+| `ListTestExecutions` | The list of test set executions. | [operations-2.md](operations-2.md#listtestexecutions) |
+| `ListTestSetRecords` | The list of test set records. | [operations-2.md](operations-2.md#listtestsetrecords) |
+| `ListTestSets` | The list of the test sets | [operations-2.md](operations-2.md#listtestsets) |
+| `ListUtteranceAnalyticsData` | Retrieves a list of metadata for individual user utterances to your bot. | [operations-2.md](operations-2.md#listutteranceanalyticsdata) |
+| `ListUtteranceMetrics` | Retrieves summary metrics for the utterances in your bot. | [operations-2.md](operations-2.md#listutterancemetrics) |
+| `SearchAssociatedTranscripts` | Search for associated transcripts that meet the specified criteria. | [operations-2.md](operations-2.md#searchassociatedtranscripts) |
+| `StartBotAnalyzer` | Initiates an asynchronous analysis of your bot configuration using AI-powered analysis to identify potential issues and ... | [operations-2.md](operations-2.md#startbotanalyzer) |
+| `StartBotRecommendation` | Use this to provide your transcript data, and to start the bot recommendation process. | [operations-2.md](operations-2.md#startbotrecommendation) |
+| `StartBotResourceGeneration` | Starts a request for the descriptive bot builder to generate a bot locale configuration based on the prompt you provide ... | [operations-2.md](operations-2.md#startbotresourcegeneration) |
+| `StartImport` | Starts importing a bot, bot locale, or custom vocabulary from a zip archive that you uploaded to an S3 bucket. | [operations-2.md](operations-2.md#startimport) |
+| `StartTestExecution` | The action to start test set execution. | [operations-2.md](operations-2.md#starttestexecution) |
+| `StartTestSetGeneration` | The action to start the generation of test set. | [operations-2.md](operations-2.md#starttestsetgeneration) |
+| `StopBotAnalyzer` | Cancels an ongoing bot analysis execution. | [operations-2.md](operations-2.md#stopbotanalyzer) |
+| `StopBotRecommendation` | Stop an already running Bot Recommendation request. | [operations-3.md](operations-3.md#stopbotrecommendation) |
+| `TagResource` | Adds the specified tags to the specified resource. | [operations-3.md](operations-3.md#tagresource) |
+| `UntagResource` | Removes tags from a bot, bot alias, or bot channel. | [operations-3.md](operations-3.md#untagresource) |
+| `UpdateBot` | Updates the configuration of an existing bot. | [operations-3.md](operations-3.md#updatebot) |
+| `UpdateBotAlias` | Updates the configuration of an existing bot alias. | [operations-3.md](operations-3.md#updatebotalias) |
+| `UpdateBotLocale` | Updates the settings that a bot has for a specific locale. | [operations-3.md](operations-3.md#updatebotlocale) |
+| `UpdateBotRecommendation` | Updates an existing bot recommendation request. | [operations-3.md](operations-3.md#updatebotrecommendation) |
+| `UpdateExport` | Updates the password used to protect an export zip archive. | [operations-3.md](operations-3.md#updateexport) |
+| `UpdateIntent` | Updates the settings for an intent. | [operations-3.md](operations-3.md#updateintent) |
+| `UpdateResourcePolicy` | Replaces the existing resource policy for a bot or bot alias with a new one. | [operations-3.md](operations-3.md#updateresourcepolicy) |
+| `UpdateSlot` | Updates the settings for a slot. | [operations-3.md](operations-3.md#updateslot) |
+| `UpdateSlotType` | Updates the configuration of an existing slot type. | [operations-3.md](operations-3.md#updateslottype) |
+| `UpdateTestSet` | The action to update the test set. | [operations-3.md](operations-3.md#updatetestset) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `lex-models-v2`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `lex-models-v2`. | [shapes-2.md](shapes-2.md) |
 | Data types (shapes-3) | Structures, unions, enums and errors referenced by the operations of `lex-models-v2`. | [shapes-3.md](shapes-3.md) |
