@@ -604,7 +604,7 @@ Request (`StartBatchEvaluationRequest`):
 |---|---|---|---|---|---|
 | `batchEvaluationName` | string | body | yes | pattern `^[a-zA-Z][a-zA-Z0-9_]{0,47}$` | The name of the batch evaluation. Must be unique within your account. |
 | `evaluators` | list<[Evaluator](shapes-1.md#evaluator)> | body | no | length ..10 | The list of evaluators to apply during the batch evaluation. Can include both built-in evaluators and custom evaluators. Maximum of 10 evaluators. |
-| `insights` | list<[Insight](shapes-2.md#insight)> | body | no | length ..10; length 0..10 | The list of insight analyses to run against sessions during the batch evaluation. Maximum of 10 insights. |
+| `insights` | list<[Insight](shapes-2.md#insight)> | body | no | length ..10 | The list of insight analyses to run against sessions during the batch evaluation. Maximum of 10 insights. |
 | `dataSourceConfig` | [DataSourceConfig](shapes-3.md#datasourceconfig) | body | yes |  | The data source configuration that specifies where to pull agent session traces from for evaluation. |
 | `clientToken` | string | body | no | length 33..256; pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$` | A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error. |
 | `evaluationMetadata` | [EvaluationMetadata](shapes-3.md#evaluationmetadata) | body | no |  | Optional metadata for the evaluation, including session-specific ground truth data and test scenario identifiers. |

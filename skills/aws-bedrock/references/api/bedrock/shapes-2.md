@@ -1466,6 +1466,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/bedrock/service/2023-04-20/bedrock-2023-04-20.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Deprecated: members of the data type `EvaluationSummary`: `modelIdentifiers` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Inference identifiers should be retrieved from the inferenceConfigSummary", since "2025-03-07"); `ragIdentifiers` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Inference identifiers should be retrieved from the inferenceConfigSummary", since "2025-03-07").
 
 ## Related
 

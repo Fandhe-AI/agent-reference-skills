@@ -436,7 +436,7 @@ Request (`ListVpcConfigurationsRequest`):
 |---|---|---|---|---|---|
 | `knowledgeBaseId` | string | uri | yes | pattern `^[0-9a-zA-Z]{10}$` | The unique identifier of the knowledge base whose VPC configurations you want to list. |
 | `statusFilter` | [VpcConfigurationStatus](shapes-3.md#vpcconfigurationstatus) | query `status` | no |  | The status to filter the results by. Only VPC configurations with the specified status are returned. |
-| `maxResults` | integer | query `maxResults` | no | range 1..100; range 1..1000 | The maximum number of results to return in the response. If more results are available, the response returns a `nextToken`. |
+| `maxResults` | integer | query `maxResults` | no | range 1..100 | The maximum number of results to return in the response. If more results are available, the response returns a `nextToken`. |
 | `nextToken` | string | query `nextToken` | no | length 1..2048; pattern `^\S*$` | A pagination token to retrieve the next page of results, returned in a previous response when more results are available. |
 
 Response (`ListVpcConfigurationsResponse`):
