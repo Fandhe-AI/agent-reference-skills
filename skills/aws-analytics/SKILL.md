@@ -1,7 +1,7 @@
 ---
 name: aws-analytics
 description: >
-  AWS 分析サービス。Athena・Clean Rooms (cleanrooms・cleanroomsml)・CloudSearch (cloudsearch-domain)・Data Pipeline (data-pipeline)・databrew・dataexchange・datazone・elasticsearch-service・emr-containers の operation・型・エラー（StartProtectedQuery・CreateAudienceModel・CreateDomain・PutPipelineDefinition・CreateDataSet・GetAsset・CreateElasticsearchDomain）、IAM actions、boto3・CLI 名
+  AWS 分析サービス。Athena (athena)・Clean Rooms (cleanrooms・cleanroomsml)・CloudSearch (cloudsearch・cloudsearch-domain)・Data Pipeline (data-pipeline)・databrew・dataexchange・datazone・elasticsearch-service・emr-containers の operation・データ型・enum・エラー型（CreateCollaboration・StartProtectedQuery・CreateAudienceModel・CreateDomain・Search・PutPipelineDefinition・CreateDataSet・GetAsset）、IAM actions（athena:StartQueryExecution）、boto3・CLI 名
 user-invocable: false
 ---
 
@@ -16,6 +16,7 @@ AWS (Amazon Web Services) の分析系スキル（Athena・Glue・EMR・Kinesis�
 - 収録済み: `cloudsearch-domain`（Amazon CloudSearch Domain）。全 operation は `operations-1.md`、データ型は `shapes-1.md`。この operation の IAM actions は Service Authorization Reference に対応が無く `not listed` と表記
 - 収録済み: `dataexchange`（AWS Data Exchange）。全 operation は `operations-1.md`、データ型・エラー型は `shapes-1.md`
 - 収録済み: `datazone`（Amazon DataZone）。全 operation は `operations-1.md`〜`operations-5.md`、データ型・enum・エラー型は `shapes-1.md`〜`shapes-4.md`
+- 補足: `elasticsearch-service` はモデル ID のまま（CLI / boto3 は `es`）。公式サービス名は Amazon OpenSearch Service に改称済みで、`opensearch` モデルは未収録
 - 一部: `emr-containers`（Amazon EMR Containers）はデータ型のみ（operation は未収録）。`shapes-1.md`
 - 未収録: 上記以外の 21 モデル（`emr`・`emr-serverless`・`entityresolution`・`firehose`・`glue`・`kafka`・`kafkaconnect`・`kinesis`・`kinesis-analytics`・`kinesis-analytics-v2`・`lakeformation`・`mwaa`・`mwaa-serverless`・`opensearch`・`opensearchmemory`・`opensearchserverless`・`osis`・`quicksight`・`redshift`・`redshift-data`・`redshift-serverless`）と `emr-containers` の operation
 - 未収録: IAM アクションのページ（`references/iam-actions/`）
