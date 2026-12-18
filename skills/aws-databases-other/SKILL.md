@@ -1,25 +1,27 @@
 ---
 name: aws-databases-other
 description: >
-  AWS (Amazon Web Services) の CloudDirectory・Database Migration Service (DMS)・DocumentDB・docdb-elastic・ElastiCache・Keyspaces・keyspacesstreams・MemoryDB・neptune・neptune-graph・neptunedata・odb の operation・型。CreateDirectory・BatchWrite・CreateReplicationTask・CreateDBCluster・CreateCloudVmCluster・StartDBCluster・CreateCluster・TestFailover・CreateKeyspace・GetRecords・CreateGraph・StartLoaderJob、IAM・boto3・CLI
+  AWS (Amazon Web Services) の CloudDirectory・Database Migration Service (DMS)・DocumentDB・docdb-elastic・ElastiCache・Keyspaces・keyspacesstreams・MemoryDB・neptune・neptune-graph・neptunedata・odb・simpledbv2・timestream-influxdb の operation・型。CreateDirectory・CreateReplicationTask・CreateDBCluster・CreateCloudVmCluster・GetRecords・CreateGraph・StartLoaderJob・StartDomainExport・CreateDbInstance、IAM・boto3・CLI
 user-invocable: false
 ---
 
 # aws-databases-other
 
-AWS のその他のデータベース系スキル。11 モデルの全 operation・型と `odb` の一部 operation・型を収録。参照本文は英語（Smithy モデル等からの生成物）。
+AWS のその他のデータベース系スキル。14 モデルの全 operation・型を収録。参照本文は英語（Smithy モデル等からの生成物）。
 
 - 収録済み: `clouddirectory` の 66 operation と、データ型・エラー型
-- 収録済み: `database-migration-service` の 119 operation と、データ型・エラー型（`shapes-1.md`・`shapes-2.md`）
-- 収録済み: `docdb-elastic` の 19 operation と、データ型・エラー型（`shapes-1.md`）
-- 収録済み: `docdb` の 56 operation と、データ型・エラー型（`shapes-1.md`）。`IAM actions` は `rds:` 接頭辞で、`DescribeServerlessV2PlatformVersions` だけ not listed
-- 収録済み: `elasticache` の 77 operation と、データ型・エラー型（`shapes-1.md`・`shapes-2.md`）。`PrepareMigration`・`StopMigration` の `IAM actions` は not listed
+- 収録済み: `database-migration-service` の 119 operation と、データ型・エラー型
+- 収録済み: `docdb-elastic` の 19 operation と、データ型・エラー型
+- 収録済み: `docdb` の 56 operation と、データ型・エラー型。`IAM actions` は `rds:` 接頭辞で、`DescribeServerlessV2PlatformVersions` だけ not listed
+- 収録済み: `elasticache` の 77 operation と、データ型・エラー型。`PrepareMigration`・`StopMigration` の `IAM actions` は not listed
 - 収録済み: `keyspaces` 19・`keyspacesstreams` 4・`memorydb` 45 operation と、データ型・エラー型。`IAM actions` は `keyspaces`・`keyspacesstreams` が `cassandra:` 接頭辞、`memorydb` が `memorydb:` 接頭辞で、`keyspaces` の `ListTagsForResource` だけ not listed
-- 収録済み: `neptune-graph` の 34 operation（`operations-1.md`）と、データ型・エラー型（`shapes-1.md`）。`IAM actions` は `neptune-graph:` 接頭辞で、`ExecuteQuery`・`GetQuery` は not listed
-- 収録済み: `neptune` の 71 operation（README の `AddRoleToDBCluster` から `SwitchoverGlobalCluster` まで、`operations-1.md`・`operations-2.md`）と、データ型・エラー型（`shapes-1.md`）。`IAM actions` は `rds:` 接頭辞で、`DescribeServerlessV2PlatformVersions` だけ not listed
-- 収録済み: `neptunedata` の 48 operation（README の `CancelGremlinQuery` から `StartMLModelTransformJob` まで、`operations-1.md`）と、データ型・エラー型（`shapes-1.md`）。`IAM actions` は全 operation が not listed（一部は `Also named in the description` 行に `neptune-db:` の権限名）
-- 収録済み（一部）: `odb` の 53 operation（README の `AcceptMarketplaceRegistration` から `ListCloudVmClusters` まで、`operations-1.md`）と、データ型・エラー型（`shapes-1.md`・`shapes-2.md`）。`IAM actions` は `odb:` 接頭辞で、`ListAutonomousDatabaseRefreshableClones` だけ not listed。残りの operation は未収録
-- 未収録: `simpledbv2`・`timestream-*`、IAM アクションのページ（`references/iam-actions/`）、手書きガイド（範囲は未定）
+- 収録済み: `neptune-graph` の 34 operationと、データ型・エラー型。`IAM actions` は `neptune-graph:` 接頭辞で、`ExecuteQuery`・`GetQuery` は not listed
+- 収録済み: `neptune` の 71 operationと、データ型・エラー型。`IAM actions` は `rds:` 接頭辞で、`DescribeServerlessV2PlatformVersions` だけ not listed
+- 収録済み: `neptunedata` の 48 operationと、データ型・エラー型。`IAM actions` は全 operation が not listed（一部は `Also named in the description` 行に `neptune-db:` の権限名）
+- 収録済み: `odb` の 88 operationと、データ型・エラー型。`IAM actions` は `odb:` 接頭辞で、`ListAutonomousDatabaseRefreshableClones`・`StartAutonomousDatabaseRefresh` だけ not listed
+- 収録済み: `simpledbv2` の 3 operation（`GetExport`・`ListExports`・`StartDomainExport`）と、データ型・エラー型。`IAM actions` は `sdb:` 接頭辞
+- 収録済み: `timestream-influxdb` の 24 operation と、データ型・エラー型。`IAM actions` は `timestream-influxdb:` 接頭辞
+- 未収録: `timestream-query`・`timestream-write`、IAM アクションのページ（`references/iam-actions/`）、手書きガイド（範囲は未定）
 
 ## ディレクトリ構成
 
@@ -30,66 +32,20 @@ skills/aws-databases-other/
   references/
     api/                     # 機械生成: Smithy モデル
       README.md
-      clouddirectory/
-        README.md
-        operations-1.md
-        operations-2.md
-        shapes-1.md
-        shapes-2.md
-      database-migration-service/
-        README.md
-        operations-1.md
-        operations-2.md
-        operations-3.md
-        operations-4.md
-        shapes-1.md
-        shapes-2.md
-      docdb-elastic/
-        README.md
-        operations-1.md
-        shapes-1.md
-      docdb/
-        README.md
-        operations-1.md
-        shapes-1.md
-      elasticache/
-        README.md
-        operations-1.md
-        operations-2.md
-        operations-3.md
-        operations-4.md
-        shapes-1.md
-        shapes-2.md
-      keyspaces/
-        README.md
-        operations-1.md
-        shapes-1.md
-      keyspacesstreams/
-        README.md
-        operations-1.md
-        shapes-1.md
-      memorydb/
-        README.md
-        operations-1.md
-        shapes-1.md
-      neptune-graph/
-        README.md
-        operations-1.md
-        shapes-1.md
-      neptune/
-        README.md
-        operations-1.md
-        operations-2.md
-        shapes-1.md
-      neptunedata/
-        README.md
-        operations-1.md
-        shapes-1.md
-      odb/
-        README.md
-        operations-1.md
-        shapes-1.md
-        shapes-2.md
+      clouddirectory/  # README.md・operations-1.md・operations-2.md・shapes-1.md・shapes-2.md
+      database-migration-service/  # README.md・operations-1.md・operations-2.md・operations-3.md・operations-4.md・shapes-1.md・shapes-2.md
+      docdb-elastic/  # README.md・operations-1.md・shapes-1.md
+      docdb/  # README.md・operations-1.md・shapes-1.md
+      elasticache/  # README.md・operations-1.md・operations-2.md・operations-3.md・operations-4.md・shapes-1.md・shapes-2.md
+      keyspaces/  # README.md・operations-1.md・shapes-1.md
+      keyspacesstreams/  # README.md・operations-1.md・shapes-1.md
+      memorydb/  # README.md・operations-1.md・shapes-1.md
+      neptune-graph/  # README.md・operations-1.md・shapes-1.md
+      neptune/  # README.md・operations-1.md・operations-2.md・shapes-1.md
+      neptunedata/  # README.md・operations-1.md・shapes-1.md
+      odb/  # README.md・operations-1.md・operations-2.md・shapes-1.md・shapes-2.md
+      simpledbv2/  # README.md・operations-1.md・shapes-1.md
+      timestream-influxdb/  # README.md・operations-1.md・shapes-1.md
 ```
 
 `samples/` と `scripts/` は無い。
@@ -110,17 +66,19 @@ skills/aws-databases-other/
 |---|---|---|
 | 収録モデルの索引 | api | [api](references/api/README.md) |
 | directory・schema・facet・object・index・typed link・policy の作成・付け外し・取得、batch 読み書き（`CreateDirectory`・`CreateSchema`・`ApplySchema`・`BatchRead`・`BatchWrite`・`PublishSchema` 等）、データ型・エラー型 | api (clouddirectory) | [clouddirectory](references/api/clouddirectory/README.md) |
-| DMS (Database Migration Service) の replication instance・replication task・endpoint・data provider・migration project・event subscription・Fleet Advisor・タグ・証明書・metadata model の作成・削除・変更・取得（`CreateReplicationInstance`・`CreateReplicationTask`・`CreateEndpoint`・`DescribeReplicationTasks`・`ModifyEndpoint`・`ImportCertificate` 等）、開始・停止・検査（`StartReplicationTask`・`StopReplicationTask`・`TestConnection`・`RefreshSchemas`・`ReloadTables`）、データ型・エラー型 | api (database-migration-service) | [database-migration-service](references/api/database-migration-service/README.md) |
+| DMS (Database Migration Service) の replication instance・replication task・endpoint・data provider・migration project・event subscription・Fleet Advisor・タグ・証明書 の作成・削除・変更・取得（`CreateReplicationInstance`・`CreateReplicationTask`・`CreateEndpoint`・`DescribeReplicationTasks`・`ModifyEndpoint`・`ImportCertificate` 等）、データ型・エラー型 | api (database-migration-service) | [database-migration-service](references/api/database-migration-service/README.md) |
 | DocumentDB elastic cluster と snapshot の作成・削除・取得・一覧・開始・停止・更新、pending maintenance action、タグ（`CreateCluster`・`GetCluster`・`ListClusters`・`UpdateCluster`・`CreateClusterSnapshot`・`RestoreClusterFromSnapshot`・`ApplyPendingMaintenanceAction`・`TagResource` 等）、データ型・エラー型 | api (docdb-elastic) | [docdb-elastic](references/api/docdb-elastic/README.md) |
 | DocumentDB (`docdb`) の cluster・instance・global cluster・parameter group・snapshot・subnet group・event subscription・pending maintenance・タグの操作（`CreateDBCluster`・`CreateDBInstance`・`ModifyDBCluster`・`RestoreDBClusterFromSnapshot`・`FailoverGlobalCluster`・`DescribeDBClusters` 等）、データ型・エラー型 | api (docdb) | [docdb](references/api/docdb/README.md) |
-| ElastiCache の cache cluster・replication group・serverless cache・snapshot・parameter group・user・user group の作成・削除・取得・変更・タグ付け（`CreateCacheCluster`・`CreateReplicationGroup`・`CreateServerlessCache`・`DescribeCacheClusters`・`ModifyReplicationGroup`・`AddTagsToResource` 等）、フェイルオーバー・migration・reserved node・再起動（`FailoverGlobalReplicationGroup`・`TestFailover`・`StartMigration`・`RebootCacheCluster` 等）、データ型・エラー型 | api (elasticache) | [elasticache](references/api/elasticache/README.md) |
+| ElastiCache の cache cluster・replication group・serverless cache・snapshot・parameter group・user・user group の作成・削除・取得・変更・タグ付け（`CreateCacheCluster`・`CreateReplicationGroup`・`CreateServerlessCache`・`DescribeCacheClusters`・`ModifyReplicationGroup`・`AddTagsToResource` 等）、データ型・エラー型 | api (elasticache) | [elasticache](references/api/elasticache/README.md) |
 | Amazon Keyspaces の keyspace・table・UDT・PITR・auto scaling（`CreateKeyspace`・`RestoreTable` 等）、型 | api (keyspaces) | [keyspaces](references/api/keyspaces/README.md) |
 | Amazon Keyspaces Streams（CDC）の stream・shard iterator・record（`GetRecords` 等）、型 | api (keyspacesstreams) | [keyspacesstreams](references/api/keyspacesstreams/README.md) |
 | MemoryDB の cluster・ACL・user・snapshot・shard フェイルオーバー（`CreateACL`・`FailoverShard` 等）、型 | api (memorydb) | [memorydb](references/api/memorydb/README.md) |
 | Neptune Analytics（`neptune-graph`）の graph・graph snapshot・import / export task・private graph endpoint・query・タグ（`CreateGraph`・`ExecuteQuery`・`StartImportTask`・`CreateGraphSnapshot` 等）、型 | api (neptune-graph) | [neptune-graph](references/api/neptune-graph/README.md) |
 | Neptune（`neptune`）の DB cluster・instance・global cluster・endpoint・snapshot・parameter group・event subscription・タグ（`AddRoleToDBCluster`・`CreateDBCluster`・`ModifyDBClusterEndpoint`・`StartDBCluster`・`FailoverGlobalCluster` 等）、型 | api (neptune) | [neptune](references/api/neptune/README.md) |
 | Neptune Data API（`neptunedata`）の Gremlin・openCypher・SPARQL query の実行・取消・状況取得、bulk loader job、Neptune ML job・endpoint、statistics、stream（`ExecuteGremlinQuery`・`ExecuteOpenCypherQuery`・`StartLoaderJob`・`GetEngineStatus`・`StartMLModelTrainingJob` 等）、データ型・エラー型 | api (neptunedata) | [neptunedata](references/api/neptunedata/README.md) |
-| `odb`（Oracle Database@AWS）の ODB network・Cloud VM cluster・Autonomous Database 等の一部 operation（`CreateOdbNetwork`・`CreateCloudVmCluster`・`CreateAutonomousDatabase`・`ListCloudVmClusters` 等。README の 53 行分、`operations-1.md`）、データ型・エラー型（残りの operation は未収録） | api (odb) | [odb](references/api/odb/README.md) |
+| `odb`（Oracle Database@AWS）の ODB network・Cloud VM cluster・Autonomous Database 等の operation（`CreateOdbNetwork`・`CreateCloudVmCluster`・`CreateAutonomousDatabase`・`ListCloudVmClusters`・`UpdateOdbPeeringConnection` 等、`operations-1.md`・`operations-2.md`）、データ型・エラー型 | api (odb) | [odb](references/api/odb/README.md) |
+| SimpleDB（`simpledbv2`）の domain export（`GetExport`・`ListExports`・`StartDomainExport`）、型 | api (simpledbv2) | [simpledbv2](references/api/simpledbv2/README.md) |
+| Timestream for InfluxDB（`timestream-influxdb`）の DB instance・DB cluster・DB parameter group・DB backup・タグ・reboot・restore（`CreateDbInstance`・`CreateDbCluster`・`RestoreFromDbBackup`・`RebootDbInstance`・`ListDbInstancesForCluster` 等）、型 | api (timestream-influxdb) | [timestream-influxdb](references/api/timestream-influxdb/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -133,7 +91,7 @@ skills/aws-databases-other/
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`
-- `IAM actions` 行: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/` の `list_<service>.html`。docdb・neptune は `rds`、DMS は `dms`、keyspacesstreams は `keyspaces`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
+- `IAM actions` 行: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/` の `list_<service>.html`。docdb・neptune は `rds`、DMS は `dms`、keyspacesstreams は `keyspaces`、simpledbv2 は `simpledb`、timestream-influxdb は `timestream-influxdb`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<model>/<version>/service-2.json`から `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の各モデルのコマンド（`dms` 等）のみ
 

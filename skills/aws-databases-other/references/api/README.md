@@ -14,3 +14,5 @@
 | Amazon Neptune Graph (`neptune-graph`) | Neptune Analytics is a new analytics database engine for Amazon Neptune that helps customers get to insights faster by ... | [neptune-graph/README.md](neptune-graph/README.md) |
 | Amazon NeptuneData (`neptunedata`) | The Amazon Neptune data API provides SDK support for more than 40 of Neptune's data operations, including data loading, ... | [neptunedata/README.md](neptunedata/README.md) |
 | odb (`odb`) | Oracle Database@Amazon Web Services is an offering that enables you to access Oracle Exadata infrastructure managed by ... | [odb/README.md](odb/README.md) |
+| Amazon SimpleDB v2 (`simpledbv2`) | Amazon SimpleDB is a web service providing the core database functions of data indexing and querying in the cloud. | [simpledbv2/README.md](simpledbv2/README.md) |
+| Timestream InfluxDB (`timestream-influxdb`) | Amazon Timestream for InfluxDB is a managed time-series database engine that makes it easy for application developers ... | [timestream-influxdb/README.md](timestream-influxdb/README.md) |
