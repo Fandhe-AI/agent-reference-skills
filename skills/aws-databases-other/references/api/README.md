@@ -13,3 +13,4 @@
 | Amazon Neptune (`neptune`) | Amazon Neptune is a fast, reliable, fully-managed graph database service that makes it easy to build and run ... | [neptune/README.md](neptune/README.md) |
 | Amazon Neptune Graph (`neptune-graph`) | Neptune Analytics is a new analytics database engine for Amazon Neptune that helps customers get to insights faster by ... | [neptune-graph/README.md](neptune-graph/README.md) |
 | Amazon NeptuneData (`neptunedata`) | The Amazon Neptune data API provides SDK support for more than 40 of Neptune's data operations, including data loading, ... | [neptunedata/README.md](neptunedata/README.md) |
+| odb (`odb`) | Oracle Database@Amazon Web Services is an offering that enables you to access Oracle Exadata infrastructure managed by ... | [odb/README.md](odb/README.md) |
