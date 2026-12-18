@@ -65,14 +65,14 @@ skills/aws-governance-ops/
 | Slack / Microsoft Teams / Amazon Chime のチャネル構成・custom action・アカウント設定（`CreateSlackChannelConfiguration`） | chatbot | `references/api/chatbot/README.md` |
 | Config ルール・構成レコーダー・配信チャネル・アグリゲーター・コンフォーマンスパック・修復・高度なクエリとデータ型（`PutConfigRule`・`SelectResourceConfig`） | config-service | `references/api/config-service/README.md` |
 | コントロール・共通コントロール・コントロールのマッピング・ドメイン・目標の取得と一覧（`GetControl`・`ListControls`） | controlcatalog | `references/api/controlcatalog/README.md` |
-| ランディングゾーン・ベースライン・コントロールの有効化／無効化（`CreateLandingZone`・`EnableControl`） | controltower | `references/api/controltower/README.md` |
-| AgentSpace・サービスの関連付け・backlog task・trigger（`CreateAgentSpace`・`AssociateService`） | devops-agent | `references/api/devops-agent/README.md` |
-| 実験テンプレート・実験の開始／停止・safety lever（`CreateExperimentTemplate`・`StartExperiment`） | fis | `references/api/fis/README.md` |
-| イベント・影響エンティティ・組織ビュー（`DescribeEvents`・`DescribeAffectedEntities`） | health | `references/api/health/README.md` |
-| ライセンス構成・grant・ライセンスのチェックアウト／チェックイン・トークン（`CreateLicenseConfiguration`・`CheckoutLicense`） | license-manager | `references/api/license-manager/README.md` |
+| ランディングゾーン・ベースライン・コントロールの有効化／無効化と操作状況・タグ（`CreateLandingZone`・`EnableControl`） | controltower | `references/api/controltower/README.md` |
+| AgentSpace・サービスの関連付け・asset・backlog task・chat・trigger・recommendation・Private Connection とデータ型（`CreateAgentSpace`・`AssociateService`） | devops-agent | `references/api/devops-agent/README.md` |
+| 実験テンプレート・実験の開始／停止・アクション・ターゲットアカウント構成・safety lever（`CreateExperimentTemplate`・`StartExperiment`） | fis | `references/api/fis/README.md` |
+| イベント・影響エンティティ・組織ビュー・タグ追跡（`DescribeEvents`・`DescribeAffectedEntities`・`EnableHealthServiceAccessForOrganization`） | health | `references/api/health/README.md` |
+| ライセンス構成・grant・ライセンスのチェックアウト／チェックイン・トークン・レポートジェネレーター（`CreateLicenseConfiguration`・`CheckoutLicense`・`CreateGrant`） | license-manager | `references/api/license-manager/README.md` |
 | Linux サブスクリプションの検出・BYOL サブスクリプションプロバイダー・サービス設定（`ListLinuxSubscriptions`・`RegisterSubscriptionProvider`） | license-manager-linux-subscriptions | `references/api/license-manager-linux-subscriptions/README.md` |
-| ユーザーベースのサブスクリプション・ID プロバイダー（`RegisterIdentityProvider`・`AssociateUser`） | license-manager-user-subscriptions | `references/api/license-manager-user-subscriptions/README.md` |
-| 承認チーム・ID ソース・承認セッション・ポリシー（`CreateApprovalTeam`） | mpa | `references/api/mpa/README.md` |
+| ユーザーベースのサブスクリプション・ID プロバイダー・RDS ライセンスサーバーエンドポイント（`RegisterIdentityProvider`・`AssociateUser`・`CreateLicenseServerEndpoint`） | license-manager-user-subscriptions | `references/api/license-manager-user-subscriptions/README.md` |
+| 承認チーム・ID ソース・承認セッション・ポリシー（`CreateApprovalTeam`・`CreateIdentitySource`・`GetSession`） | mpa | `references/api/mpa/README.md` |
 | 通知構成・イベントルール・通知ハブ・チャネル関連付け（`CreateNotificationConfiguration`・`CreateEventRule`） | notifications | `references/api/notifications/README.md` |
 | メール連絡先の作成・有効化・アクティベーションコード送信（`CreateEmailContact`・`ActivateEmailContact`） | notificationscontacts | `references/api/notificationscontacts/README.md` |
 | AWS Organizations のデータ型（operation は未収録） | organizations | `references/api/organizations/README.md` |
