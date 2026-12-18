@@ -138,6 +138,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `BlockPublicSecurityGroupRules` | boolean | yes |  | Indicates whether Amazon EMR block public access is enabled (`true`) or disabled (`false`). By default, the value is `false` for accounts that have created Amazon EMR clusters before July 2019. For accounts created after this, the default is `true`. |
 | `PermittedPublicSecurityGroupRuleRanges` | list<[PortRange](shapes-1.md#portrange)> | no |  | Specifies ports and port ranges that are permitted to have security group rules that allow inbound traffic from all public sources. For example, if Port 23 (Telnet) is specified for `PermittedPublicSecurityGroupRuleRanges`, Amazon EMR allows cluster creation if a security group associated with the cluster has a rule that allows inbound traffic on Port 23 from IPv4 0.0.0.0/0 or IPv6 port ::/0 as the source.<br>By default, Port 22, which is used for SSH access to the cluster Amazon EC2 instances, is in the list of `PermittedPublicSecurityGroupRuleRanges`. |
+| `Classification` | string | no |  | The classification within a configuration. |
+| `Configurations` | list<[Configuration](shapes-1.md#configuration)> | no |  | A list of additional configurations to apply within a configuration object. |
+| `Properties` | map<string, string> | no |  | A set of properties specified within a configuration classification. |
 
 ### BlockPublicAccessConfigurationMetadata
 
