@@ -1,7 +1,7 @@
 ---
 name: aws-governance-ops
 description: >
-  AWS (Amazon Web Services) のガバナンス・運用系 API・データ型。abuse-signal・account・appconfig・appconfigdata・artifact・auditmanager・chatbot・config-service・controlcatalog・ram・resiliencehub・resiliencehubv2。CreateAbuseReport・PutAlternateContact・EnableRegion・CreateApplication・StartDeployment・CreateAssessment・PutConfigRule・SelectResourceConfig・CreateApp・StartAppAssessment。IAM actions・CLI 名。部分収録
+  AWS (Amazon Web Services) のガバナンス・運用系 API・データ型。abuse-signal・account・appconfig・appconfigdata・artifact・auditmanager・chatbot・config-service・controlcatalog・ram・resiliencehub・resiliencehubv2。CreateAbuseReport・PutAlternateContact・EnableRegion・CreateApplication・StartDeployment・CreateAssessment・PutConfigRule・SelectResourceConfig・CreateApp・StartAppAssessment・GetLatestConfiguration・CreateConfigurationProfile・GetReport・CreateCustomAction。IAM actions・CLI 名。部分収録
 user-invocable: false
 ---
 
@@ -10,9 +10,9 @@ user-invocable: false
 AWS (Amazon Web Services) のガバナンス・運用系スキル。API モデルごとの operation・データ型・エラー型を収録する（機械生成）。
 
 - 収録済み（全 operation とデータ型・エラー型）: `abuse-signal`・`account`・`appconfig`・`appconfigdata`・`artifact`・`auditmanager`・`chatbot`・`config-service`・`controlcatalog`・`controltower`・`devops-agent`・`fis`・`health`・`license-manager`・`license-manager-linux-subscriptions`・`license-manager-user-subscriptions`・`mpa`・`notifications`・`notificationscontacts`・`ram`（AWS Resource Access Manager）・`resiliencehub`（AWS Resilience Hub）。正式名は `references/api/README.md`
-- 収録済み（データ型のみ・operation は未収録）: `resiliencehubv2`（AWS Resilience Hub V2）の `shapes-1.md`
+- 収録済み（データ型のみ・operation は未収録）: `resiliencehubv2`（AWS Resilience Hub V2）の `shapes-1.md` のみ（部分収録。`shapes-2.md` は未収録）
 - 収録済み（一部）: `organizations`（AWS Organizations）の `shapes-1.md` と `operations-1.md`（`AcceptHandshake`〜`ListChildren`）
-- 未収録: ほかのモデル（`resource-explorer-2` 〜 `uxc`）、`resiliencehubv2` の operation、`organizations` の `operations-2.md`（`ListCreateAccountStatus` 以降）
+- 未収録: ほかのモデル（`resource-explorer-2` 〜 `uxc`）、`resiliencehubv2` の `shapes-2.md` と operation、`organizations` の `operations-2.md`（`ListCreateAccountStatus` 以降）
 - 未収録: IAM アクションのページ（`references/iam-actions/`）
 - 未収録: 手書きガイド
 
@@ -36,7 +36,7 @@ skills/aws-governance-ops/
       organizations/     # README.md / operations-1.md / shapes-1.md
       ram/               # README.md / operations-1.md / shapes-1.md
       resiliencehub/     # README.md / operations-1.md〜operations-2.md / shapes-1.md
-      resiliencehubv2/   # README.md / shapes-1.md（operation ページは未収録）
+      resiliencehubv2/   # README.md / shapes-1.md のみ（shapes-2.md・operation ページは未収録）
 ```
 
 `samples/` と `scripts/` は無い。
@@ -51,7 +51,7 @@ skills/aws-governance-ops/
 - operation は `### <Operation>` 見出しで引ける（例: `CreateAbuseReport`）
 - `IAM actions` 行は Service Authorization Reference 由来。`devops-agent` の prefix は `aidevops:`
 - 複数ページに分かれるモデル（`appconfig`・`auditmanager`・`config-service`・`devops-agent`・`license-manager`・`resiliencehub`）は `operations-1.md`・`operations-2.md`（型は `shapes-N.md`）の両方を grep する。並びはアルファベット順ではない
-- `resiliencehubv2` は型のみで、型は `### <Name>` 見出しで引ける
+- `resiliencehubv2` は `shapes-1.md`（part 1/2）の型のみで、型は `### <Name>` 見出しで引ける
 - `organizations` の operation は `operations-1.md` 収録分のみ。IAM prefix は `notificationscontacts` が `notifications-contacts:`
 - 範囲外の operation とモデルは引けない
 - `Generated example (not in the official docs)` の要求行はモデル由来（ページ内の件数は `grep -c` で数える）
@@ -83,7 +83,7 @@ skills/aws-governance-ops/
 | 組織・アカウント・OU・ポリシー・ハンドシェイク（`CreateAccount`・`AttachPolicy`・`InviteAccountToOrganization`。`ListChildren` まで）とデータ型 | organizations | `references/api/organizations/README.md` |
 | リソース共有・プリンシパル・リソース関連付け・managed permission とそのバージョン・招待・組織内共有の有効化（`CreateResourceShare`・`AssociateResourceShare`・`CreatePermission`） | ram | `references/api/ram/README.md` |
 | アプリケーション・アプリバージョン・評価・レジリエンスポリシー・推奨テンプレート・メトリクスのエクスポート・リソースのインポート（`CreateApp`・`StartAppAssessment`・`PublishAppVersion`・`ImportResourcesToDraftAppVersion`） | resiliencehub | `references/api/resiliencehub/README.md` |
-| Resilience Hub V2 のデータ型のみ（operation は未収録） | resiliencehubv2 | `references/api/resiliencehubv2/README.md` |
+| Resilience Hub V2 のデータ型（`shapes-1.md` のみの部分収録。`shapes-2.md`・operation は未収録） | resiliencehubv2 | `references/api/resiliencehubv2/README.md` |
 
 ## 他スキルとの使い分け
 
