@@ -24,3 +24,4 @@
 | AWS Organizations (`organizations`) | Organizations is a web service that enables you to consolidate your multiple Amazon Web Services accounts into an ... | [organizations/README.md](organizations/README.md) |
 | AWS Resource Access Manager (`ram`) | This is the Resource Access Manager API Reference. | [ram/README.md](ram/README.md) |
 | AWS Resilience Hub (`resiliencehub`) | Resilience Hub helps you proactively prepare and protect your Amazon Web Services applications from disruptions. | [resiliencehub/README.md](resiliencehub/README.md) |
+| AWS Resilience Hub V2 (`resiliencehubv2`) | The next generation of AWS Resilience Hub is the single location in AWS where you assess and improve the resilience of ... | [resiliencehubv2/README.md](resiliencehubv2/README.md) |
