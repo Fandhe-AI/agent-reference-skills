@@ -22,3 +22,5 @@
 | AWS User Notifications (`notifications`) | The User Notifications API Reference provides descriptions, API request parameters, and the JSON response for each of ... | [notifications/README.md](notifications/README.md) |
 | AWS User Notifications Contacts (`notificationscontacts`) | AWS User Notifications Contacts is a service that allows you to create and manage email contacts for AWS User ... | [notificationscontacts/README.md](notificationscontacts/README.md) |
 | AWS Organizations (`organizations`) | Organizations is a web service that enables you to consolidate your multiple Amazon Web Services accounts into an ... | [organizations/README.md](organizations/README.md) |
+| AWS Resource Access Manager (`ram`) | This is the Resource Access Manager API Reference. | [ram/README.md](ram/README.md) |
+| AWS Resilience Hub (`resiliencehub`) | Resilience Hub helps you proactively prepare and protect your Amazon Web Services applications from disruptions. | [resiliencehub/README.md](resiliencehub/README.md) |
