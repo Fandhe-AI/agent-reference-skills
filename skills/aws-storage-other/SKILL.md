@@ -1,7 +1,7 @@
 ---
 name: aws-storage-other
 description: >
-  AWS の Backup・DataSync・EFS・FSx・Glacier・Snowball・Snow Device Management・Storage Gateway・Elastic Disaster Recovery (DRS) の operation・型・エラー（backup・backup-external・backup-gateway・backupsearch・datasync・drs・efs・fsx・snowball・storage-gateway）。StartBackupJob・StartSearchJob・CreateAppliance・StartReplication・CreateFileSystem・CreateTask・CreateJob・ActivateGateway、BackupPlan・BackupJob、IAM actions・boto3・CLI。部分収録
+  AWS (Amazon Web Services) の AWS Backup・DataSync・Elastic Disaster Recovery・EFS・FSx・Storage Gateway（backup-external・backup-gateway・backupsearch・drs）の operation・データ型・エラー型。CreateBackupPlan・StartBackupJob・StartSearchJob・CreateAppliance・CreateTask・StartRecovery・StartReplication・CreateFileSystem・CreateMountTarget・ActivateGateway、BackupPlan・BackupJob・BackupSelection・Lifecycle、IAM actions・boto3・CLI 名。部分収録
 user-invocable: false
 ---
 
@@ -11,12 +11,13 @@ AWS (Amazon Web Services) のその他のストレージ系スキル（Backup �
 
 - 収録済み（全 operation・データ型・エラー型。各 operation の入出力は `operations-N.md`、型は `shapes-N.md`）:
   - `backup`（AWS Backup。`operations-1.md`〜`operations-3.md`・`shapes-1.md`・`shapes-2.md`）
-  - `backup-external`（AWS Backup External）・`backup-gateway`（AWS Backup Gateway）・`backupsearch`（AWS Backup Search）・`efs`（Amazon EFS）・`glacier`（Amazon Glacier）・`snow-device-management`（AWS Snow Device Management）・`snowball`（Amazon Import/Export Snowball）: 各 `operations-1.md`・`shapes-1.md`
+  - `backup-external`（AWS Backup External）・`backup-gateway`（AWS Backup Gateway）・`backupsearch`（AWS Backup Search）・`efs`（Amazon EFS）・`glacier`（Amazon Glacier）・`snow-device-management`（AWS Snow Device Management）: 各 `operations-1.md`・`shapes-1.md`
   - `datasync`（AWS DataSync）・`drs`（Elastic Disaster Recovery Service）: `operations-1.md`・`operations-2.md`・`shapes-1.md`。`drs` の `LaunchConfiguration`・`ReplicationConfiguration` などの応答型は各 operation の Response に展開済み
   - `fsx`（Amazon FSx）: `operations-1.md`・`operations-2.md`・`shapes-1.md`〜`shapes-3.md`
-- 収録済み（一部）: `storage-gateway`（AWS Storage Gateway）。`operations-1.md` と `shapes-1.md` のみで、`operations-2.md`・`operations-3.md` の operation は未収録。Notes の `Availability` 行に FSx File Gateway の新規受付終了を引用している（出典はモデルの service の説明文）
+- 収録済み（データ型のみ。operation は未収録）: `snowball`（Amazon Import/Export Snowball。`shapes-1.md`）
+- 収録済み（一部）: `storage-gateway`（AWS Storage Gateway）の `shapes-1.md` と `operations-1.md`（`ActivateGateway`〜`DescribeFileSystemAssociations`）
 - `IAM actions` 行は Service Authorization Reference 由来。`backup-external` は対応する節が無く全行 "not listed"、`efs` の `CreateMountSession` も "not listed"。プレフィックスは `glacier:`・`snow-device-management:`・`backup-search:`（`backupsearch`）・`elasticfilesystem:`（`efs`）など
-- 未収録: `storage-gateway` の `operations-2.md`・`operations-3.md`・`transfer`・IAM アクションのページ（`references/iam-actions/`）・手書きガイド
+- 未収録: `snowball` の operation・`storage-gateway` の `operations-2.md`・`operations-3.md`・`transfer`・IAM アクションのページ（`references/iam-actions/`）・手書きガイド
 
 参照本文は英語（Smithy モデル等からの生成物）。
 
@@ -79,7 +80,6 @@ skills/aws-storage-other/
         shapes-1.md
       snowball/
         README.md
-        operations-1.md
         shapes-1.md
       storage-gateway/
         README.md
@@ -96,10 +96,12 @@ skills/aws-storage-other/
 3. 該当ページを Read する
 
 補足:
-- operation は `operations-N.md` の `### <Operation>` 見出し（例: `CreateGateway`）で引ける。データ型・エラー型は `shapes-N.md` の `### <型名>` 見出しで引ける（`backup` は `shapes-1.md`・`shapes-2.md`、`fsx` は `shapes-1.md`〜`shapes-3.md` に分割）。`backup`・`datasync`・`drs`・`fsx` の operation は複数の `operations-N.md` に分かれるため README の表から該当ページを引く
-- Notes の Deprecated: `efs` の `CreateTags`・`DeleteTags`・`DescribeTags`、`storage-gateway` の `AddWorkingStorage`、`CreateNFSFileShare`・`CreateSMBFileShare` の入力 `KMSEncrypted`
+- operation は `operations-N.md` の `### <Operation>` 見出し（例: `CreateGateway`）で引ける。データ型・エラー型は `shapes-N.md` の `### <型名>` 見出しで引ける（`backup` は `shapes-1.md`・`shapes-2.md`、`fsx` は `shapes-1.md`〜`shapes-3.md` に分割）
+- `backup`・`datasync`・`drs`・`fsx` の operation は複数の `operations-N.md` に分かれる。README の表から該当ページを引く
+- `efs` の `CreateTags`・`DeleteTags`・`DescribeTags` は Notes に Deprecated とある
 - `fsx`・`glacier`・`snow-device-management`・`snowball`・`storage-gateway` のデータ型は README に型名の表が無いため、各 `shapes-*.md` の `### <型名>` 見出しを grep で引く
 - `glacier`（ボールト型の Amazon Glacier API）は新規の顧客を受け付けていない。モデルの `NoLongerSupportedException` の説明を README・`shapes-1.md`・`operations-1.md` の Notes の `Availability` 行に、Developer Guide の記述を `shapes-1.md`・`operations-1.md` の Notes に引用している
+- `storage-gateway` の README・`shapes-1.md`・`operations-1.md` の Notes の `Availability` 行は、モデルの service の説明文（FSx File Gateway の新規受付終了）の引用
 - 範囲外のモデルは未収録のため、このスキルでは引けない
 
 ## タスク → カテゴリ マッピング
@@ -117,7 +119,7 @@ skills/aws-storage-other/
 | Amazon FSx の operation（CreateFileSystem・CreateVolume・CreateDataRepositoryTask 等）の入出力・エラー、データ型 | api (fsx) | [fsx](references/api/fsx/README.md) |
 | Amazon Glacier の operation（CreateVault・InitiateJob・UploadArchive 等）の入出力・エラー、データ型 | api (glacier) | [glacier](references/api/glacier/README.md) |
 | AWS Snow Device Management の operation（CreateTask・DescribeDevice・ListDevices 等）の入出力・エラー、データ型 | api (snow-device-management) | [snow-device-management](references/api/snow-device-management/README.md) |
-| Amazon Import/Export Snowball の operation（CreateJob・CreateCluster・DescribeJob 等）の入出力・エラー、データ型 | api (snowball) | [snowball](references/api/snowball/README.md) |
+| Amazon Import/Export Snowball のデータ型（operation は未収録） | api (snowball) | [snowball](references/api/snowball/README.md) |
 | AWS Storage Gateway の operation（ActivateGateway・CreateNFSFileShare・CreateSMBFileShare 等。`operations-1.md` 収録分のみ）の入出力・エラー、データ型 | api (storage-gateway) | [storage-gateway](references/api/storage-gateway/README.md) |
 
 ## 他スキルとの使い分け
@@ -133,14 +135,14 @@ skills/aws-storage-other/
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/backup/service/2018-11-15/`、`models/backupsearch/service/2018-05-10/`、`models/backup-external/service/2026-01-01/` と `models/backup-gateway/service/2021-01-01/`、`models/datasync/service/2018-11-09/`、`models/drs/service/2020-02-26/`、`models/efs/service/2015-02-01/`、`models/fsx/service/2018-03-01/`、`models/glacier/service/2012-06-01/`、`models/snow-device-management/service/2021-08-04/`、`models/snowball/service/2016-06-30/`、`models/storage-gateway/service/2013-06-30/` 配下
-- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_backup.html`・`list_backup-gateway.html`・`list_backupsearch.html`・`list_datasync.html`・`list_drs.html`・`list_efs.html`・`list_fsx.html`・`list_glacier.html`・`list_snow-device-management.html`・`list_snowball.html`・`list_storagegateway.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）。`backup-external` には対応する節が無い
+- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_backup.html`・`list_backup-gateway.html`・`list_backupsearch.html`・`list_datasync.html`・`list_drs.html`・`list_efs.html`・`list_fsx.html`・`list_glacier.html`・`list_snow-device-management.html`・`list_storagegateway.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）。`backup-external` には対応する節が無い
 - glacier の `Availability` 行（提供状況）: Amazon Glacier Developer Guide の "API Reference for Amazon Glacier"（`amazon-glacier-api.html`）、取得 2026-12-18（CC BY-SA 4.0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の各モデルの `service-2.json` から `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `backup`・`backup-external`・`backup-gateway`・`backupsearch`・`datasync`・`drs`・`efs`・`fsx`・`glacier`・`snow-device-management`・`snowball`・`storagegateway` ページに載るコマンドのみ
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `backup`・`backup-external`・`backup-gateway`・`backupsearch`・`datasync`・`drs`・`efs`・`fsx`・`glacier`・`snow-device-management`・`storagegateway` ページに載るコマンドのみ
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
-- AWS ドキュメントの本文由来の内容（`references/api/` ページの「IAM actions」行と glacier の `Availability` 行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
+- AWS ドキュメントの本文由来の内容（`references/api/` ページの「IAM actions」行と、glacier の Developer Guide を引用した `Availability` 行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
 - AWS ドキュメントのコード（MIT-0）は現在のページに含まれない（ポリシー例・コード例なし）
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
