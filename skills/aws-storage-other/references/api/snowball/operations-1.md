@@ -947,6 +947,7 @@ Errors: [`InvalidResourceException`](shapes-1.md#invalidresourceexception)
 - Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/snowball/2016-06-30/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - Source: https://docs.aws.amazon.com/cli/latest/reference/snowball/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Credential expiry in `GetJobManifest` / `GetJobUnlockCode`: the 360 days stated in the operation descriptions above is the current value, per the model's `smithy.api#documentation` for these operations (and the `UnlockCode` member text, "up to 360 days after the job has been created"). The `smithy.api#examples` blocks for these two operations are transcribed verbatim from the model and still say 90 days; that is outdated wording in the examples, not a second limit.
 
 ## Related
 
