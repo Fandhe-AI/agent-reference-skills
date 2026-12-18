@@ -10,4 +10,5 @@
 | Amazon Keyspaces (`keyspaces`) | Amazon Keyspaces (for Apache Cassandra) is a scalable, highly available, and managed Apache Cassandra-compatible ... | [keyspaces/README.md](keyspaces/README.md) |
 | Amazon Keyspaces Streams (`keyspacesstreams`) | Amazon Keyspaces (for Apache Cassandra) change data capture (CDC) records change events for Amazon Keyspaces tables. | [keyspacesstreams/README.md](keyspacesstreams/README.md) |
 | Amazon MemoryDB (`memorydb`) | MemoryDB is a fully managed, Redis OSS-compatible, in-memory database that delivers ultra-fast performance and Multi-AZ ... | [memorydb/README.md](memorydb/README.md) |
+| Amazon Neptune (`neptune`) | Amazon Neptune is a fast, reliable, fully-managed graph database service that makes it easy to build and run ... | [neptune/README.md](neptune/README.md) |
 | Amazon Neptune Graph (`neptune-graph`) | Neptune Analytics is a new analytics database engine for Amazon Neptune that helps customers get to insights faster by ... | [neptune-graph/README.md](neptune-graph/README.md) |
