@@ -46,4 +46,3 @@
 ## Notes
 
 - Availability: the model description of the service `StorageGateway_20130630` says "Amazon FSx File Gateway is no longer available to new customers. Existing customers of FSx File Gateway can continue to use the service normally. For capabilities similar to FSx File Gateway, visit [this blog post](https://aws.amazon.com/blogs/storage/switch-your-file-share-access-from-amazon-fsx-file-gateway-to-amazon-fsx-for-windows-file-server/).".
-- Source: the pages in this directory are generated from `https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/storage-gateway/service/2013-06-30/storage-gateway-2013-06-30` (commit `5f67801665323ce243c208079783ed895324e99a`).
