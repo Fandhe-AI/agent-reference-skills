@@ -48,7 +48,7 @@ skills/aws-devtools-cicd/
 - `proton` の CLI 行は全て `not listed`、例は operations ページごとに `Generated example` 1 件
 - `IAM actions` 行は Service Authorization Reference 由来（`not listed` は未記載）
 - IAM のアクション・リソース型・ARN・condition key、operation との対応 → `references/iam-actions/README.md` からプレフィックスごとのページへ。ポリシー例は一部のページのみ（無いページは `## Notes` に記載）
-- `codewhisperer`・`q`・`qdeveloper`・`transform`・`transform-custom`・`application-transformation` は `references/api/` にモデルが無い（IAM ページのみ）
+- `codewhisperer`・`q`・`qdeveloper`・`transform`・`transform-custom`・`application-transformation`・`codeguru`・`codedeploy-commands-secure` は `references/api/` にモデルが無い（IAM ページのみ）
 
 ## タスク → カテゴリ マッピング
 
