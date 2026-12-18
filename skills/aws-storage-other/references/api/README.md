@@ -14,3 +14,4 @@
 | AWS Snow Device Management (`snow-device-management`) | Amazon Web Services Snow Device Management documentation. | [snow-device-management/README.md](snow-device-management/README.md) |
 | Amazon Import/Export Snowball (`snowball`) | The Amazon Web Services Snow Family provides a petabyte-scale data transport solution that uses secure devices to ... | [snowball/README.md](snowball/README.md) |
 | AWS Storage Gateway (`storage-gateway`) | Storage Gateway is the service that connects an on-premises software appliance with cloud-based storage to provide ... | [storage-gateway/README.md](storage-gateway/README.md) |
+| AWS Transfer Family (`transfer`) | Transfer Family offers fully managed support for the transfer of files over SFTP, AS2, FTPS, FTP, and web browser-based ... | [transfer/README.md](transfer/README.md) |
