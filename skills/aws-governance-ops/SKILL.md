@@ -1,7 +1,7 @@
 ---
 name: aws-governance-ops
 description: >
-  AWS (Amazon Web Services) のガバナンス・運用系 API。abuse-signal・account・appconfig・appconfigdata・artifact・auditmanager・chatbot・config-service・controlcatalog・organizations・ram・resiliencehub・resiliencehubv2・resource-explorer-2・resource-groups・resource-groups-tagging-api・service-catalog-appregistry。CreateAbuseReport・CreateApplication・PutConfigRule・GetReport・CreateGroup・GetResources。IAM actions・CLI 名。部分収録
+  AWS (Amazon Web Services) のガバナンス・運用系 API・データ型。abuse-signal・account・appconfig・appconfigdata・artifact・auditmanager・chatbot・config-service・controlcatalog・ram・resiliencehub・resiliencehubv2・resource-explorer-2。CreateAbuseReport・CreateApplication・PutConfigRule・CreateApp・StartAppAssessment・GetLatestConfiguration・CreateConfigurationProfile・GetReport・CreateCustomAction・StartTestRun。IAM actions・CLI 名。部分収録
 user-invocable: false
 ---
 
@@ -12,7 +12,7 @@ AWS (Amazon Web Services) のガバナンス・運用系スキル。API モデ�
 - 収録済み（全 operation とデータ型・エラー型）: `abuse-signal`・`account`・`appconfig`・`appconfigdata`・`artifact`・`auditmanager`・`chatbot`・`config-service`・`controlcatalog`・`controltower`・`devops-agent`・`fis`・`health`・`license-manager`・`license-manager-linux-subscriptions`・`license-manager-user-subscriptions`・`mpa`・`notifications`・`notificationscontacts`・`ram`（AWS Resource Access Manager）・`resiliencehub`（AWS Resilience Hub）・`resiliencehubv2`（AWS Resilience Hub V2）・`resource-explorer-2`（AWS Resource Explorer）・`resource-groups`（AWS Resource Groups）・`resource-groups-tagging-api`（AWS Resource Groups Tagging API）。正式名は `references/api/README.md`
 - 収録済み（データ型のみ・operation は未収録）: `service-catalog-appregistry`（AWS Service Catalog App Registry）の `shapes-1.md`
 - 収録済み（一部）: `organizations`（AWS Organizations）の `shapes-1.md` と `operations-1.md`（`AcceptHandshake`〜`ListChildren`）
-- 未収録: ほかのモデル（`service-catalog` 〜 `uxc`）、`service-catalog-appregistry` の operation、`organizations` の `operations-2.md`（`ListCreateAccountStatus` 以降）
+- 未収録: ほかのモデル（`service-catalog` 〜 `uxc`。収録済みの `service-catalog-appregistry` を除く）、`service-catalog-appregistry` の operation、`organizations` の `operations-2.md`（`ListCreateAccountStatus` 以降）
 - 未収録: IAM アクションのページ（`references/iam-actions/`）
 - 未収録: 手書きガイド
 
