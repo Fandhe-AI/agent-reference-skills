@@ -9,10 +9,10 @@ user-invocable: false
 
 AWS (Amazon Web Services) のガバナンス・運用系スキル。API モデルごとの operation・データ型・エラー型を収録する（機械生成）。
 
-- 収録済み（全 operation とデータ型・エラー型）: `abuse-signal`・`account`・`appconfig`・`appconfigdata`・`artifact`・`auditmanager`・`chatbot`・`config-service`・`controlcatalog`・`controltower`・`devops-agent`・`fis`・`health`・`license-manager`・`license-manager-linux-subscriptions`・`license-manager-user-subscriptions`・`mpa`・`notifications`・`notificationscontacts`・`ram`（AWS Resource Access Manager）・`resiliencehub`（AWS Resilience Hub）・`resiliencehubv2`（AWS Resilience Hub V2）。正式名は `references/api/README.md`
-- 収録済み（データ型のみ・operation は未収録）: `resource-explorer-2`（AWS Resource Explorer）の `shapes-1.md`
+- 収録済み（全 operation とデータ型・エラー型）: `abuse-signal`・`account`・`appconfig`・`appconfigdata`・`artifact`・`auditmanager`・`chatbot`・`config-service`・`controlcatalog`・`controltower`・`devops-agent`・`fis`・`health`・`license-manager`・`license-manager-linux-subscriptions`・`license-manager-user-subscriptions`・`mpa`・`notifications`・`notificationscontacts`・`ram`（AWS Resource Access Manager）・`resiliencehub`（AWS Resilience Hub）・`resiliencehubv2`（AWS Resilience Hub V2）・`resource-explorer-2`（AWS Resource Explorer）・`resource-groups`（AWS Resource Groups）・`resource-groups-tagging-api`（AWS Resource Groups Tagging API）。正式名は `references/api/README.md`
+- 収録済み（データ型のみ・operation は未収録）: `service-catalog-appregistry`（AWS Service Catalog App Registry）の `shapes-1.md`
 - 収録済み（一部）: `organizations`（AWS Organizations）の `shapes-1.md` と `operations-1.md`（`AcceptHandshake`〜`ListChildren`）
-- 未収録: ほかのモデル（`resource-groups` 〜 `uxc`）、`resource-explorer-2` の operation、`organizations` の `operations-2.md`（`ListCreateAccountStatus` 以降）
+- 未収録: ほかのモデル（`service-catalog` 〜 `uxc`。収録済みの `service-catalog-appregistry` を除く）、`service-catalog-appregistry` の operation、`organizations` の `operations-2.md`（`ListCreateAccountStatus` 以降）
 - 未収録: IAM アクションのページ（`references/iam-actions/`）
 - 未収録: 手書きガイド
 
@@ -37,7 +37,8 @@ skills/aws-governance-ops/
       ram/               # README.md / operations-1.md / shapes-1.md
       resiliencehub/     # README.md / operations-1.md〜operations-2.md / shapes-1.md
       resiliencehubv2/   # README.md / operations-1.md〜operations-2.md / shapes-1.md〜shapes-2.md
-      resource-explorer-2/  # README.md / shapes-1.md のみ（operation は未収録）
+      resource-explorer-2/ resource-groups/ resource-groups-tagging-api/  # 各 README.md / operations-1.md / shapes-1.md
+      service-catalog-appregistry/  # README.md / shapes-1.md のみ（operation は未収録）
 ```
 
 `samples/` と `scripts/` は無い。
@@ -52,7 +53,7 @@ skills/aws-governance-ops/
 - operation は `### <Operation>` 見出しで引ける（例: `CreateAbuseReport`）
 - `IAM actions` 行は Service Authorization Reference 由来。`devops-agent` の prefix は `aidevops:`
 - 複数ページに分かれるモデル（`appconfig`・`auditmanager`・`config-service`・`devops-agent`・`license-manager`・`resiliencehub`・`resiliencehubv2`）は `operations-1.md`・`operations-2.md`（型は `shapes-N.md`）の両方を grep する。並びはアルファベット順ではない
-- `resource-explorer-2` は型のみ（`shapes-1.md`）で、型は `### <Name>` 見出しで引ける。operation は引けない
+- `service-catalog-appregistry` は型のみ（`shapes-1.md`）で、型は `### <Name>` 見出しで引ける。operation は引けない
 - `organizations` の operation は `operations-1.md` 収録分のみ。IAM prefix は `notificationscontacts` が `notifications-contacts:`
 - 範囲外の operation とモデルは引けない
 - `Generated example (not in the official docs)` の要求行はモデル由来（ページ内の件数は `grep -c` で数える）
@@ -85,7 +86,10 @@ skills/aws-governance-ops/
 | リソース共有・プリンシパル・リソース関連付け・managed permission とそのバージョン・招待・組織内共有の有効化（`CreateResourceShare`・`AssociateResourceShare`・`CreatePermission`） | ram | `references/api/ram/README.md` |
 | アプリケーション・アプリバージョン・評価・レジリエンスポリシー・推奨テンプレート・メトリクスのエクスポート・リソースのインポート（`CreateApp`・`StartAppAssessment`・`PublishAppVersion`・`ImportResourcesToDraftAppVersion`） | resiliencehub | `references/api/resiliencehub/README.md` |
 | サービス・システム・ユーザージャーニー・アサーション・ポリシー・テスト・テストラン・依存関係インサイト・障害モード評価・V1 からのインポートとデータ型（`CreateService`・`StartTestRun`） | resiliencehubv2 | `references/api/resiliencehubv2/README.md` |
-| Resource Explorer のデータ型（`shapes-1.md` のみ。operation は未収録） | resource-explorer-2 | `references/api/resource-explorer-2/README.md` |
+| ビュー・インデックス・デフォルトビュー・検索・セットアップとデータ型（`CreateView`・`CreateIndex`・`Search`） | resource-explorer-2 | `references/api/resource-explorer-2/README.md` |
+| リソースグループ・グループ設定・クエリ・tag-sync タスク・アカウント設定とデータ型（`CreateGroup`・`SearchResources`・`StartTagSyncTask`） | resource-groups | `references/api/resource-groups/README.md` |
+| タグ付きリソースの取得・タグ付け／解除・コンプライアンスサマリー・レポート作成とデータ型（`GetResources`・`TagResources`・`StartReportCreation`） | resource-groups-tagging-api | `references/api/resource-groups-tagging-api/README.md` |
+| アプリケーション・属性グループのデータ型（`shapes-1.md` のみ。operation は未収録） | service-catalog-appregistry | `references/api/service-catalog-appregistry/README.md` |
 
 ## 他スキルとの使い分け
 
