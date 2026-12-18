@@ -1,7 +1,7 @@
 ---
 name: aws-storage-other
 description: >
-  AWS (Amazon Web Services) の AWS Backup・DataSync・Elastic Disaster Recovery・EFS・FSx・Storage Gateway（backup・backup-external・backup-gateway・backupsearch・datasync・drs・efs・fsx・storage-gateway）の operation・データ型・エラー型。CreateBackupPlan・StartBackupJob・StartSearchJob・CreateAppliance・CreateTask・StartRecovery・StartReplication・CreateFileSystem・CreateMountTarget、BackupPlan・BackupJob、IAM actions・boto3・CLI 名。部分収録
+  AWS (Amazon Web Services) の AWS Backup・DataSync・Elastic Disaster Recovery・EFS・FSx・Storage Gateway（backup-external・backup-gateway・backupsearch・drs・efs・fsx・storage-gateway）の operation・データ型・エラー型。CreateBackupPlan・StartBackupJob・StartSearchJob・CreateAppliance・CreateTask・StartRecovery・StartReplication・CreateFileSystem・CreateMountTarget、BackupPlan・BackupJob・BackupSelection・Lifecycle、IAM・boto3・CLI 名。部分収録
 user-invocable: false
 ---
 
@@ -97,7 +97,7 @@ skills/aws-storage-other/
 
 補足:
 - operation は `operations-N.md` の `### <Operation>` 見出し（例: `CreateGateway`）で引ける。データ型・エラー型は `shapes-N.md` の `### <型名>` 見出しで引ける（`backup` は `shapes-1.md`・`shapes-2.md`、`fsx` は `shapes-1.md`〜`shapes-3.md` に分割）
-- `backup`・`datasync`・`drs`・`fsx` の operation は複数の `operations-N.md` に分かれる。README の表から該当ページを引く
+- `backup`・`datasync`・`drs`・`fsx` の operation は複数の `operations-N.md` に分かれる。`storage-gateway` も `operations-1.md`〜`operations-3.md` に分かれる予定で、現在は `operations-1.md` のみ。README の表から該当ページを引く
 - `efs` の `CreateTags`・`DeleteTags`・`DescribeTags` は Notes に Deprecated とある
 - `fsx`・`glacier`・`snow-device-management`・`snowball`・`storage-gateway` のデータ型は README に型名の表が無いため、各 `shapes-*.md` の `### <型名>` 見出しを grep で引く
 - `glacier`（ボールト型の Amazon Glacier API）は新規の顧客を受け付けていない。モデルの `NoLongerSupportedException` の説明を README・`shapes-1.md`・`operations-1.md` の Notes の `Availability` 行に、Developer Guide の記述を `shapes-1.md`・`operations-1.md` の Notes に引用している
