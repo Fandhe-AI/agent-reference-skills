@@ -20,3 +20,5 @@
 | AWS License Manager User Subscriptions (`license-manager-user-subscriptions`) | With License Manager, you can create user-based subscriptions to utilize licensed software with a per user subscription ... | [license-manager-user-subscriptions/README.md](license-manager-user-subscriptions/README.md) |
 | AWS Multi-party Approval (`mpa`) | Multi-party approval is a capability of Organizations that allows you to protect a predefined list of operations ... | [mpa/README.md](mpa/README.md) |
 | AWS User Notifications (`notifications`) | The User Notifications API Reference provides descriptions, API request parameters, and the JSON response for each of ... | [notifications/README.md](notifications/README.md) |
+| AWS User Notifications Contacts (`notificationscontacts`) | AWS User Notifications Contacts is a service that allows you to create and manage email contacts for AWS User ... | [notificationscontacts/README.md](notificationscontacts/README.md) |
+| AWS Organizations (`organizations`) | Organizations is a web service that enables you to consolidate your multiple Amazon Web Services accounts into an ... | [organizations/README.md](organizations/README.md) |
