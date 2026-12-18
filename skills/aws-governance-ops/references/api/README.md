@@ -25,3 +25,4 @@
 | AWS Resource Access Manager (`ram`) | This is the Resource Access Manager API Reference. | [ram/README.md](ram/README.md) |
 | AWS Resilience Hub (`resiliencehub`) | Resilience Hub helps you proactively prepare and protect your Amazon Web Services applications from disruptions. | [resiliencehub/README.md](resiliencehub/README.md) |
 | AWS Resilience Hub V2 (`resiliencehubv2`) | The next generation of AWS Resilience Hub is the single location in AWS where you assess and improve the resilience of ... | [resiliencehubv2/README.md](resiliencehubv2/README.md) |
+| AWS Resource Explorer (`resource-explorer-2`) | Amazon Web Services Resource Explorer is a resource search and discovery service. | [resource-explorer-2/README.md](resource-explorer-2/README.md) |
