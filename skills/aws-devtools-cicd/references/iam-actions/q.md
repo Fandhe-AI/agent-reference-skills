@@ -8,6 +8,22 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `q:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `q` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/id-based-policy-examples-users.html (lines 235-245 of its Markdown twin https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/id-based-policy-examples-users.md, retrieved 2026-12-17, verbatim: a policy example from the service's own documentation):
+
+```json
+{
+   "Version":"2012-10-17",
+   "Statement": [
+       {
+         "Sid": "AllowAmazonQConsoleToCode",
+         "Effect": "Allow",
+         "Action": "q:GenerateCodeFromCommands",
+         "Resource": "*"
+       }
+   ]
+}
+```
+
 ## Options / Props
 
 ### Actions
@@ -89,7 +105,7 @@ Use `q:<Action>` in the `Action` element of an IAM policy. The tables below list
 ## Notes
 
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_q.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (2 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `q:`.
+- Source: https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/id-based-policy-examples-users.html (retrieved 2026-12-17 as the Markdown twin https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/id-based-policy-examples-users.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related

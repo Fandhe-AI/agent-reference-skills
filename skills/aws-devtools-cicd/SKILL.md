@@ -1,7 +1,7 @@
 ---
 name: aws-devtools-cicd
 description: >
-  AWS (Amazon Web Services) の開発者ツール・CI/CD。Cloud9 (CreateEnvironmentEC2)、CodeArtifact (GetAuthorizationToken)、CodeBuild (StartBuild)、CodeCommit (CreatePullRequest)、CodeCatalyst (CreateDevEnvironment)、CodeConnections、CodeDeploy (CreateDeployment)、CodeGuru Reviewer (CreateCodeReview)・Security (CreateScan)・Profiler、CodePipeline、Proton、CodeWhisperer、Q Developer、Transform の operation・型・IAM アクション・CLI・boto3
+  AWS (Amazon Web Services) の開発者ツール・CI/CD の API リファレンス。Cloud9 (CreateEnvironmentEC2)、CodeArtifact (GetAuthorizationToken)、CodeBuild (StartBuild)、CodeCatalyst (CreateDevEnvironment)、CodeCommit (CreatePullRequest・GetFile)、CodeConnections、CodeDeploy (CreateDeployment)、CodeGuru Reviewer (CreateCodeReview)、CodeGuru Security (CreateScan)、CodeGuru Profiler、Proton の operation・データ型・エラー型。IAM アクション・CLI・boto3 行
 user-invocable: false
 ---
 
@@ -12,7 +12,7 @@ AWS (Amazon Web Services) の開発者ツール・CI/CD 系スキル。Smithy �
 - 収録済み（全 operation・データ型・エラー型）: `cloud9`・`codeartifact`・`codebuild`・`codecatalyst`・`codecommit`・`codeconnections`・`codedeploy`・`codeguru-reviewer`・`codeguru-security`・`codeguruprofiler`・`codepipeline`・`codestar-connections`・`codestar-notifications`・`device-farm`・`proton`
 - 各 operation に HTTP 要求行・CLI・boto3・IAM actions の行
 - Cloud9 と Proton は新規顧客には提供されていない（Cloud9 は各ページの説明、Proton は各 operation の `Deprecated:` 行どおり）
-- 収録済み（IAM）: `references/iam-actions/` の全 23 プレフィックス。上の 15 モデルに対応する 15 件と、`references/api/` にモデルが無い `application-transformation`・`codedeploy-commands-secure`・`codeguru`・`codewhisperer`・`q`・`qdeveloper`・`transform`・`transform-custom`
+- 収録済み（IAM）: `references/iam-actions/` の全 23 プレフィックス（上の 15 モデルに対応する 15 件と、`references/api/` にモデルが無い 8 件。8 件は下のマッピング表）
 - 未収録: 手書きガイド（範囲は未定）
 
 参照本文は英語（Smithy モデルからの生成物）。
@@ -48,7 +48,6 @@ skills/aws-devtools-cicd/
 - `proton` の CLI 行は全て `not listed`、例は operations ページごとに `Generated example` 1 件
 - `IAM actions` 行は Service Authorization Reference 由来（`not listed` は未記載）
 - IAM のアクション・リソース型・ARN・condition key、operation との対応 → `references/iam-actions/README.md` からプレフィックスごとのページへ。ポリシー例は一部のページのみ（無いページは `## Notes` に記載）
-- `codewhisperer`・`q`・`qdeveloper`・`transform`・`transform-custom`・`application-transformation`・`codeguru`・`codedeploy-commands-secure` は `references/api/` にモデルが無い（IAM ページのみ）
 
 ## タスク → カテゴリ マッピング
 
@@ -86,9 +85,9 @@ skills/aws-devtools-cicd/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。パスは `models/<model>/service/<version>/<model>-<version>.json`、版は各ページの `source:` に記載
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。パスは `models/<model>/service/<version>/<model>-<version>.json`、版は `cloud9` 2017-09-23・`codeartifact` 2018-09-22・`codebuild` 2016-10-06・`codecatalyst` 2022-09-28・`codecommit` 2015-04-13・`codeconnections` 2023-12-01・`codedeploy` 2014-10-06・`codeguru-reviewer` 2019-09-19・`codeguru-security` 2018-05-10・`codeguruprofiler` 2019-07-18・`codepipeline` 2015-07-09・`codestar-connections` 2019-12-01・`codestar-notifications` 2019-10-15・`device-farm` 2015-06-23・`proton` 2020-07-20
 - operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_<prefix>.html`。`codecatalyst` は節が無く `not listed`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）。`references/iam-actions/` の全ページも同じ方法で生成
-- `iam-actions/` のポリシー例（12 ページ、コードは MIT-0）: `codebuild`・`codedeploy` は IAM User Guide `access_policies_policy-summary-examples`、`cloud9`・`codecatalyst`・`codecommit`・`codepipeline`・`transform` は各ユーザーガイド、`codeconnections`・`codestar-connections` は Developer Tools Console ガイド（いずれも取得 2026-12-01）、`codeartifact`・`devicefarm`・`codewhisperer`（Amazon Q Developer User Guide）は取得 2026-12-17。例の無いページは `## Notes` に記載
+- `iam-actions/` のポリシー例（13 ページ、コードは MIT-0）: `codebuild`・`codedeploy` は IAM User Guide `access_policies_policy-summary-examples`、`cloud9`・`codecatalyst`・`codecommit`・`codepipeline`・`transform` は各ユーザーガイド、`codeconnections`・`codestar-connections` は Developer Tools Console ガイド（いずれも取得 2026-12-01）、`codeartifact`・`devicefarm`・`codewhisperer`・`q`（`codewhisperer`・`q` は Amazon Q Developer User Guide）は取得 2026-12-17。例の無いページは `## Notes` に記載
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<model>/<version>/service-2.json`（版は上記と同じ。`device-farm` のディレクトリ名は `devicefarm`）から `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の各サービスのページ（CodeDeploy は `deploy`）に載るコマンドのみ
 - 手書きガイドは未収録
@@ -96,7 +95,7 @@ skills/aws-devtools-cicd/
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - AWS ドキュメントの本文由来の内容（`references/iam-actions/` と `references/api/` ページの「IAM actions」行）は `docs.aws.amazon.com` 由来で CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコードは MIT-0（`references/iam-actions/` の上記 12 ページのポリシー例が該当。`codeartifact`・`codecommit`・`transform` はプレースホルダーの波括弧を除去）
+- AWS ドキュメントのコードは MIT-0（`references/iam-actions/` の上記 13 ページのポリシー例が該当。`codeartifact`・`codecommit`・`transform` はプレースホルダーの波括弧を除去）
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 

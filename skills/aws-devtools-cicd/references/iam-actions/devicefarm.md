@@ -109,7 +109,9 @@ Snippet taken from https://docs.aws.amazon.com/devicefarm/latest/developerguide/
 | `devicefarm:ListVPCEConfigurations` | Grants permission to list the information of Amazon Virtual Private Cloud (VPC) endpoint configurations | List | not listed | not listed |
 | `devicefarm:PurchaseOffering` | Grants permission to purchase offerings for an AWS account | Write | not listed | not listed |
 | `devicefarm:RenewOffering` | Grants permission to set the quantity of devices to renew for an offering | Write | not listed | not listed |
-| `devicefarm:ScheduleRun` | Grants permission to schedule a run \*\*SCENARIO: \*\*Device Pool as filter \*\*SCENARIO: \*\*Device Selection Configuration as filter | Write | devicepool, project\*, upload, devicepool\* | `aws:ResourceTag/${TagKey}` |
+| `devicefarm:ScheduleRun` | Grants permission to schedule a run | Write | devicepool, project\*, upload | `aws:ResourceTag/${TagKey}` |
+|  | \*\*SCENARIO: \*\*Device Pool as filter |  | project\*, devicepool\*, upload | not listed |
+|  | \*\*SCENARIO: \*\*Device Selection Configuration as filter |  | project\*, upload | not listed |
 | `devicefarm:StopJob` | Grants permission to terminate a running job | Write | job\* | not listed |
 | `devicefarm:StopRemoteAccessSession` | Grants permission to terminate a running remote access session | Write | session\* | `aws:ResourceTag/${TagKey}` |
 | `devicefarm:StopRun` | Grants permission to terminate a running test run | Write | run\* | `aws:ResourceTag/${TagKey}` |
@@ -239,6 +241,7 @@ Snippet taken from https://docs.aws.amazon.com/devicefarm/latest/developerguide/
 ## Notes
 
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_devicefarm.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- A row with an empty Action cell continues the action above it: SCENARIO rows of the Service Authorization Reference (no Access level of their own).
 - Source: https://docs.aws.amazon.com/devicefarm/latest/developerguide/vpc-eni-access-control.html (retrieved 2026-12-17 as the Markdown twin https://docs.aws.amazon.com/devicefarm/latest/developerguide/vpc-eni-access-control.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
