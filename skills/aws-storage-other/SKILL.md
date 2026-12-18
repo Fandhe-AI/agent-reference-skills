@@ -136,13 +136,13 @@ skills/aws-storage-other/
 
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/backup/service/2018-11-15/`、`models/backupsearch/service/2018-05-10/`、`models/backup-external/service/2026-01-01/` と `models/backup-gateway/service/2021-01-01/`、`models/datasync/service/2018-11-09/`、`models/drs/service/2020-02-26/`、`models/efs/service/2015-02-01/`、`models/fsx/service/2018-03-01/`、`models/glacier/service/2012-06-01/`、`models/snow-device-management/service/2021-08-04/`、`models/snowball/service/2016-06-30/`、`models/storage-gateway/service/2013-06-30/` 配下
 - operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_backup.html`・`list_backup-gateway.html`・`list_backupsearch.html`・`list_datasync.html`・`list_drs.html`・`list_efs.html`・`list_fsx.html`・`list_glacier.html`・`list_snow-device-management.html`・`list_storagegateway.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）。`backup-external` には対応する節が無い
-- glacier の `Availability` 行（提供状況）: Amazon Glacier Developer Guide の "API Reference for Amazon Glacier"（`amazon-glacier-api.html`）、取得 2026-12-18（CC BY-SA 4.0）
+- glacier の `Availability` 行（提供状況）: README・`shapes-1.md`・`operations-1.md` の `NoLongerSupportedException` の説明はモデル（上の commit、Apache-2.0）。`shapes-1.md`・`operations-1.md` の Developer Guide を引用した行だけ、Amazon Glacier Developer Guide の "API Reference for Amazon Glacier"（`amazon-glacier-api.html`）、取得 2026-12-18（CC BY-SA 4.0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の各モデルの `service-2.json` から `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `backup`・`backup-external`・`backup-gateway`・`backupsearch`・`datasync`・`drs`・`efs`・`fsx`・`glacier`・`snow-device-management`・`storagegateway` ページに載るコマンドのみ
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
-- AWS ドキュメントの本文由来の内容（`references/api/` ページの「IAM actions」行と、glacier の Developer Guide を引用した `Availability` 行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
+- AWS ドキュメントの本文由来の内容（`references/api/` ページの「IAM actions」行と、glacier の `shapes-1.md`・`operations-1.md` にある Developer Guide を引用した `Availability` 行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
 - AWS ドキュメントのコード（MIT-0）は現在のページに含まれない（ポリシー例・コード例なし）
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
