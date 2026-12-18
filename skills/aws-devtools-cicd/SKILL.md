@@ -88,7 +88,7 @@ skills/aws-devtools-cicd/
 
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。パスは `models/<model>/service/<version>/<model>-<version>.json`、版は各ページの `source:` に記載
 - operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_<prefix>.html`。`codecatalyst` は節が無く `not listed`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）。`references/iam-actions/` の全ページも同じ方法で生成
-- `iam-actions/` のポリシー例（12 ページ、コードは MIT-0）: `codebuild`・`codedeploy` は IAM User Guide `access_policies_policy-summary-examples`、`cloud9`・`codecatalyst`・`codecommit`・`codepipeline`・`transform` は各サービスのユーザーガイド、`codeconnections`・`codestar-connections` は Developer Tools Console ガイド（dtconsole）（いずれも取得 2026-12-01）、`codeartifact`・`devicefarm`・`codewhisperer`（Amazon Q Developer User Guide）は取得 2026-12-17。例の無いページは `## Notes` に記載
+- `iam-actions/` のポリシー例（12 ページ、コードは MIT-0）: `codebuild`・`codedeploy` は IAM User Guide `access_policies_policy-summary-examples`、`cloud9`・`codecatalyst`・`codecommit`・`codepipeline`・`transform` は各ユーザーガイド、`codeconnections`・`codestar-connections` は Developer Tools Console ガイド（いずれも取得 2026-12-01）、`codeartifact`・`devicefarm`・`codewhisperer`（Amazon Q Developer User Guide）は取得 2026-12-17。例の無いページは `## Notes` に記載
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<model>/<version>/service-2.json`（版は上記と同じ。`device-farm` のディレクトリ名は `devicefarm`）から `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の各サービスのページ（CodeDeploy は `deploy`）に載るコマンドのみ
 - 手書きガイドは未収録
