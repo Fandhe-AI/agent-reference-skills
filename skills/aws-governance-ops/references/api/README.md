@@ -28,4 +28,5 @@
 | AWS Resource Explorer (`resource-explorer-2`) | Amazon Web Services Resource Explorer is a resource search and discovery service. | [resource-explorer-2/README.md](resource-explorer-2/README.md) |
 | AWS Resource Groups (`resource-groups`) | Resource Groups lets you organize Amazon Web Services resources such as Amazon Elastic Compute Cloud instances, Amazon ... | [resource-groups/README.md](resource-groups/README.md) |
 | AWS Resource Groups Tagging API (`resource-groups-tagging-api`) | Resource Groups Tagging API | [resource-groups-tagging-api/README.md](resource-groups-tagging-api/README.md) |
+| AWS Service Catalog (`service-catalog`) | Service Catalog enables organizations to create and manage catalogs of IT services that are approved for Amazon Web ... | [service-catalog/README.md](service-catalog/README.md) |
 | AWS Service Catalog App Registry (`service-catalog-appregistry`) | Amazon Web Services Service Catalog AppRegistry enables organizations to understand the application context of their ... | [service-catalog-appregistry/README.md](service-catalog-appregistry/README.md) |
