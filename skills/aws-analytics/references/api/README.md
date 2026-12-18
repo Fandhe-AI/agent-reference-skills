@@ -12,4 +12,6 @@
 | AWS Data Exchange (`dataexchange`) | AWS Data Exchange is a service that makes it easy for AWS customers to exchange data in the cloud. | [dataexchange/README.md](dataexchange/README.md) |
 | Amazon DataZone (`datazone`) | Amazon DataZone is a data management service that enables you to catalog, discover, govern, share, and analyze your ... | [datazone/README.md](datazone/README.md) |
 | Amazon Elasticsearch Service (`elasticsearch-service`) | Use the Amazon Elasticsearch Configuration API to create, configure, and manage Elasticsearch domains. | [elasticsearch-service/README.md](elasticsearch-service/README.md) |
+| Amazon EMR (`emr`) | Amazon EMR is a web service that makes it easier to process large amounts of data efficiently. | [emr/README.md](emr/README.md) |
 | Amazon EMR Containers (`emr-containers`) | Amazon EMR on EKS provides a deployment option for Amazon EMR that allows you to run open-source big data frameworks on ... | [emr-containers/README.md](emr-containers/README.md) |
+| EMR Serverless (`emr-serverless`) | Amazon EMR Serverless is a new deployment option for Amazon EMR. | [emr-serverless/README.md](emr-serverless/README.md) |
