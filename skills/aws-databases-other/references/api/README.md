@@ -16,3 +16,5 @@
 | odb (`odb`) | Oracle Database@Amazon Web Services is an offering that enables you to access Oracle Exadata infrastructure managed by ... | [odb/README.md](odb/README.md) |
 | Amazon SimpleDB v2 (`simpledbv2`) | Amazon SimpleDB is a web service providing the core database functions of data indexing and querying in the cloud. | [simpledbv2/README.md](simpledbv2/README.md) |
 | Timestream InfluxDB (`timestream-influxdb`) | Amazon Timestream for InfluxDB is a managed time-series database engine that makes it easy for application developers ... | [timestream-influxdb/README.md](timestream-influxdb/README.md) |
+| Amazon Timestream Query (`timestream-query`) | Amazon Timestream Query | [timestream-query/README.md](timestream-query/README.md) |
+| Amazon Timestream Write (`timestream-write`) | Amazon Timestream is a fast, scalable, fully managed time-series database service that makes it easy to store and ... | [timestream-write/README.md](timestream-write/README.md) |
