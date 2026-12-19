@@ -1,20 +1,16 @@
 ---
 name: aws-analytics
 description: >
-  AWS (Amazon Web Services) の分析。Athena・Clean Rooms(cleanrooms・cleanroomsml)・CloudSearch(cloudsearch-domain)・Data Pipeline・databrew・dataexchange・datazone・elasticsearch-service・emr・emr-containers・emr-serverless・entityresolution・firehose・glue・kafka・kafkaconnect(MSK)・kinesis・kinesis-analytics・lakeformation・mwaa・opensearch の operation・型（CreateJob・RunJobFlow・PutRecord・GetRecords）、IAM actions、boto3・CLI
+  AWS (Amazon Web Services) の分析。Athena・cleanrooms・cleanroomsml・cloudsearch-domain・Data Pipeline・databrew・dataexchange・datazone・elasticsearch-service・emr・emr-containers・emr-serverless・entityresolution・firehose・glue・kafka・kafkaconnect・kinesis・kinesis-analytics・lakeformation・mwaa・opensearch・redshift の operation・型（CreateJob・RunJobFlow・PutRecord・DescribeClusters・ModifyCluster）、IAM actions、boto3・CLI
 user-invocable: false
 ---
 
 # aws-analytics
 
-AWS (Amazon Web Services) の分析系スキル（Athena・Glue・EMR・Kinesis・Redshift・OpenSearch・QuickSight・Lake Formation など 32 モデルを対象）。現在は部分収録（`redshift` は operation の一部）。
+AWS (Amazon Web Services) の分析系スキル（Athena・Glue・EMR・Kinesis・Redshift・OpenSearch・QuickSight・Lake Formation など 32 モデルを対象）。
 
-- 収録済み（operation 全部とデータ型）: `athena`・`cleanrooms`・`cleanroomsml`・`cloudsearch`・`cloudsearch-domain`・`data-pipeline`・`databrew`・`dataexchange`・`datazone`・`elasticsearch-service`・`emr`・`emr-containers`・`emr-serverless`・`entityresolution`・`firehose`・`glue`・`kafka`・`kafkaconnect`・`kinesis`・`kinesis-analytics`・`kinesis-analytics-v2`・`lakeformation`・`mwaa`・`mwaa-serverless`・`opensearch`・`opensearchmemory`・`opensearchserverless`・`osis`・`quicksight`・`redshift-data`・`redshift-serverless`。operation は `operations-N.md`、データ型・enum・エラー型は `shapes-N.md`
-- 補足: `elasticsearch-service` はモデル ID のまま（CLI / boto3 は `es`）
-- 一部収録: `redshift` は `operations-1.md`（57 operation。`AcceptReservedNodeExchange`〜`DescribeClusterParameterGroups`）と `shapes-1.md`〜`shapes-3.md`（データ型）。残りの operation は未収録
+- 収録済み（operation 全部とデータ型）: 下記マッピング表の 32 モデル全部
 - 未収録: IAM アクションのページ（`references/iam-actions/`）・手書きガイド
-
-参照本文は英語（Smithy モデル等の生成物）。
 
 ## ディレクトリ構成
 
@@ -25,22 +21,17 @@ skills/aws-analytics/
   references/
     api/                     # 機械生成: Smithy モデル
       README.md
-      <model>/               # README.md / operations-N.md / shapes-N.md（operation 付き 32 モデル（`redshift` は一部））
-      quicksight/            # README.md / shapes-1.md〜shapes-13.md / operations-1.md〜operations-7.md
+      <model>/               # README.md / operations-N.md / shapes-N.md（operation 付き 32 モデル）
 ```
-
-`samples/`・`scripts/` は無い。
 
 ## 探索手順
 
 1. 下記マッピング表で README を探す
-2. `references/api/<model>/README.md`（収録済みの 32 モデル。`redshift` は operations-1 の範囲）から operation またはデータ型のページを特定する
+2. `references/api/<model>/README.md`（収録済みの 32 モデル）から operation またはデータ型のページを特定する
 3. 該当ページを Read する
 
 補足:
-- operation は `operations-N.md` の `### <Operation>` 見出し（例: `StartQueryExecution`）、データ型・enum・エラー型は `shapes-N.md` の `### <型名>` 見出し（例: `QueryExecution`）で引ける
-- `cleanroomsml` の IAM プレフィックスはページ上 `cleanrooms-ml:`
-- 各 operation の `IAM actions` 行は Service Authorization Reference 由来（`cloudsearch-domain` は `not listed in the Service Authorization Reference`）
+- `cleanroomsml` の IAM は `cleanrooms-ml:`
 - `kinesis-analytics-v2` の IAM プレフィックスは `kinesisanalytics:`、CLI と boto3 のクライアント名は `kinesisanalyticsv2`
 - `mwaa` の IAM プレフィックスは `airflow:`、`mwaa-serverless` は `airflow-serverless:`
 - `elasticsearch-service` の IAM は `es:`。`emr` は `elasticmapreduce:`。`emr-containers` / `emr-serverless` / `entityresolution` / `firehose` / `kafkaconnect` / `kinesis` は各モデル名と同じ。`kafka` は通常 `kafka:`、トピック操作（`CreateTopic` 等）は `kafka-cluster:`
@@ -79,7 +70,7 @@ skills/aws-analytics/
 | OpenSearch Serverless の operation（`CreateCollection`・`CreateAccessPolicy`・`BatchGetCollection` 等）とデータ型（`CollectionDetail` 等） | api (opensearchserverless) | [opensearchserverless](references/api/opensearchserverless/README.md) |
 | OpenSearch Ingestion の operation（`CreatePipeline`・`StartPipeline`・`UpdatePipeline`・`ValidatePipeline` 等）とデータ型（`Pipeline`・`PipelineBlueprint`・`BufferOptions` 等） | api (osis) | [osis](references/api/osis/README.md) |
 | QuickSight の operation（`CreateDashboard`・`UpdateDataSet` 等）とデータ型（`Agent`・`AdHocFilteringOption` 等） | api (quicksight) | [quicksight](references/api/quicksight/README.md) |
-| Redshift の operation（`CreateCluster`・`CreateClusterSnapshot`・`AuthorizeDataShare` 等。`DescribeClusterParameterGroups` まで）とデータ型 | api (redshift) | [redshift](references/api/redshift/README.md) |
+| Redshift の operation（`CreateCluster`・`DescribeClusters`・`ModifyCluster`・`RestoreFromClusterSnapshot`・`AuthorizeDataShare` 等）とデータ型 | api (redshift) | [redshift](references/api/redshift/README.md) |
 | Redshift Data API の operation（`ExecuteStatement`・`GetStatementResult` 等）とデータ型 | api (redshift-data) | [redshift-data](references/api/redshift-data/README.md) |
 | Redshift Serverless の operation（`CreateWorkgroup`・`CreateNamespace`・`GetCredentials` 等）とデータ型 | api (redshift-serverless) | [redshift-serverless](references/api/redshift-serverless/README.md) |
 
