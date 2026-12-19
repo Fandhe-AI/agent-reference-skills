@@ -53,18 +53,18 @@ skills/aws-analytics/
 |---|---|---|
 | 収録モデルの索引 | api | [api](references/api/README.md) |
 | IAM アクション（アクセスレベル・リソース型・ARN・condition key） | iam-actions | [iam-actions](references/iam-actions/README.md) |
-| Athena （StartQueryExecution・GetQueryResults 等） | api (athena) | [athena](references/api/athena/README.md) |
-| Clean Rooms （CreateCollaboration・CreateMembership 等） | api (cleanrooms) | [cleanrooms](references/api/cleanrooms/README.md) |
-| Clean Rooms ML （CreateAudienceModel・CreateTrainedModel 等） | api (cleanroomsml) | [cleanroomsml](references/api/cleanroomsml/README.md) |
-| CloudSearch （CreateDomain・DefineIndexField 等） | api (cloudsearch) | [cloudsearch](references/api/cloudsearch/README.md) |
-| CloudSearch Domain （Search・Suggest 等） | api (cloudsearch-domain) | [cloudsearch-domain](references/api/cloudsearch-domain/README.md) |
-| Data Pipeline （CreatePipeline・PutPipelineDefinition 等） | api (data-pipeline) | [data-pipeline](references/api/data-pipeline/README.md) |
+| Athena の operation（StartQueryExecution・GetQueryResults・CreateWorkGroup 等）の入出力・エラー、データ型 | api (athena) | [athena](references/api/athena/README.md) |
+| Clean Rooms の operation（CreateCollaboration・CreateMembership・StartProtectedQuery 等）の入出力・エラー、データ型・enum・エラー型 | api (cleanrooms) | [cleanrooms](references/api/cleanrooms/README.md) |
+| Clean Rooms ML の operation（CreateAudienceModel・CreateTrainedModel・StartAudienceGenerationJob 等）とデータ型 | api (cleanroomsml) | [cleanroomsml](references/api/cleanroomsml/README.md) |
+| CloudSearch の operation（CreateDomain・DefineIndexField・IndexDocuments 等）とデータ型 | api (cloudsearch) | [cloudsearch](references/api/cloudsearch/README.md) |
+| CloudSearch Domain の operation（Search・Suggest・UploadDocuments）とデータ型 | api (cloudsearch-domain) | [cloudsearch-domain](references/api/cloudsearch-domain/README.md) |
+| Data Pipeline の operation（CreatePipeline・PutPipelineDefinition・ActivatePipeline 等）とデータ型 | api (data-pipeline) | [data-pipeline](references/api/data-pipeline/README.md) |
 | Glue DataBrew の operation（CreateDataset・StartJobRun・CreateRecipe 等）とデータ型 | api (databrew) | [databrew](references/api/databrew/README.md) |
-| Data Exchange （CreateDataSet・CreateJob 等） | api (dataexchange) | [dataexchange](references/api/dataexchange/README.md) |
-| DataZone （CreateDomain・CreateProject 等） | api (datazone) | [datazone](references/api/datazone/README.md) |
-| Elasticsearch Service （CreateElasticsearchDomain・UpgradeElasticsearchDomain 等） | api (elasticsearch-service) | [elasticsearch-service](references/api/elasticsearch-service/README.md) |
-| EMR Containers （StartJobRun・CreateVirtualCluster 等） | api (emr-containers) | [emr-containers](references/api/emr-containers/README.md) |
-| EMR Serverless （CreateApplication・StartApplication 等） | api (emr-serverless) | [emr-serverless](references/api/emr-serverless/README.md) |
+| Data Exchange の operation（CreateDataSet・CreateJob・CreateDataGrant 等）とデータ型 | api (dataexchange) | [dataexchange](references/api/dataexchange/README.md) |
+| DataZone の operation（`CreateDomain`・`CreateProject`・`GetAsset`・`SearchListings` 等）とデータ型・enum・エラー型 | api (datazone) | [datazone](references/api/datazone/README.md) |
+| Elasticsearch Service の operation（`CreateElasticsearchDomain`・`UpgradeElasticsearchDomain` 等）とデータ型 | api (elasticsearch-service) | [elasticsearch-service](references/api/elasticsearch-service/README.md) |
+| EMR Containers の operation（`StartJobRun`・`CreateVirtualCluster`・`CreateManagedEndpoint` 等）とデータ型 | api (emr-containers) | [emr-containers](references/api/emr-containers/README.md) |
+| EMR Serverless の operation（`CreateApplication`・`StartApplication`・`StartJobRun`・`GetDashboardForJobRun` 等）とデータ型 | api (emr-serverless) | [emr-serverless](references/api/emr-serverless/README.md) |
 | EMR の operation（`RunJobFlow`・`AddJobFlowSteps`・`DescribeCluster`・`TerminateJobFlows` 等）とデータ型・enum・エラー型 | api (emr) | [emr](references/api/emr/README.md) |
 | Entity Resolution の operation（`CreateMatchingWorkflow`・`StartMatchingJob`・`CreateIdMappingWorkflow` 等）とデータ型 | api (entityresolution) | [entityresolution](references/api/entityresolution/README.md) |
 | Firehose の operation（`CreateDeliveryStream`・`PutRecord`・`PutRecordBatch`・`UpdateDestination` 等）の入出力・エラー、データ型 | api (firehose) | [firehose](references/api/firehose/README.md) |
