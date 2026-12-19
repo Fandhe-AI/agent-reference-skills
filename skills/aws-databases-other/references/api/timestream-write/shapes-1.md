@@ -145,6 +145,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### DataModelConfiguration
 
 - Kind: structure
+- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -154,6 +155,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### DataModelS3Configuration
 
 - Kind: structure
+- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -174,6 +176,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### DataSourceS3Configuration
 
 - Kind: structure
+- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -208,6 +211,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### DimensionMapping
 
 - Kind: structure
+- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -296,6 +300,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### MixedMeasureMapping
 
 - Kind: structure
+- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -308,6 +313,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### MultiMeasureAttributeMapping
 
 - Kind: structure
+- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -318,6 +324,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### MultiMeasureMappings
 
 - Kind: structure
+- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -413,6 +420,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### ReportS3Configuration
 
 - Kind: structure
+- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|

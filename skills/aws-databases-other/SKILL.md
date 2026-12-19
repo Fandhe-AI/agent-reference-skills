@@ -1,18 +1,30 @@
 ---
 name: aws-databases-other
 description: >
-  AWS (Amazon Web Services) その他 DB の API。CloudDirectory・DMS (Database Migration Service)・DocumentDB・docdb-elastic・ElastiCache・Keyspaces・keyspacesstreams・MemoryDB・neptune・neptune-graph・neptunedata・odb・simpledbv2・timestream-influxdb/query/write。CreateDirectory・CreateReplicationTask・CreateDBCluster・CreateCloudVmCluster・CreateGraph・CreateKeyspace・WriteRecords・CreateScheduledQuery、IAM・boto3・CLI
+  AWS (Amazon Web Services) の CloudDirectory・Database Migration Service (DMS)・DocumentDB・docdb-elastic・ElastiCache・Keyspaces・keyspacesstreams・MemoryDB・neptune・neptune-graph・neptunedata・odb・simpledbv2・timestream-influxdb の API。CreateDirectory・CreateReplicationTask・CreateDBCluster・CreateCloudVmCluster・StartDBCluster・CreateGraph・GetRecords・CreateKeyspace・StartDomainExport・CreateDbInstance、IAM・boto3・CLI
 user-invocable: false
 ---
 
 # aws-databases-other
 
-AWS のその他のデータベース系スキル。16 モデルの全 operation・型と、一部の IAM アクションを収録。参照本文は英語（生成物）。
+AWS のその他のデータベース系スキル。16 モデルの全 operation・型を収録。参照本文は英語（Smithy モデル等からの生成物）。
 
-- 収録済み（各モデルの operation と、データ型・エラー型）: `clouddirectory` 66・`database-migration-service` 119・`docdb-elastic` 19・`docdb` 56・`elasticache` 77・`keyspaces` 19・`keyspacesstreams` 4・`memorydb` 45・`neptune-graph` 34・`neptune` 71・`neptunedata` 48・`odb` 88・`simpledbv2` 3・`timestream-influxdb` 24・`timestream-query` 15・`timestream-write` 19
-- `IAM actions` 行の接頭辞は各ページに記載（`neptunedata` は全 operation が not listed）
-- 一部収録: IAM アクションのページ（`cassandra`・`clouddirectory`・`dms`・`docdb-elastic` の 4 ページ）
-- 未収録: `iam-actions/` の残りの接頭辞（`elasticache`・`memorydb`・`neptune-db`・`neptune-graph`・`odb`・`sdb`・`timestream`・`timestream-influxdb`）、手書きガイド（範囲は未定）
+- 収録済み: `clouddirectory` の 66 operation と、データ型・エラー型
+- 収録済み: `database-migration-service` の 119 operation と、データ型・エラー型
+- 収録済み: `docdb-elastic` の 19 operation と、データ型・エラー型
+- 収録済み: `docdb` の 56 operation と、データ型・エラー型。`IAM actions` は `rds:` 接頭辞で、`DescribeServerlessV2PlatformVersions` だけ not listed
+- 収録済み: `elasticache` の 77 operation と、データ型・エラー型。`PrepareMigration`・`StopMigration` の `IAM actions` は not listed
+- 収録済み: `keyspaces` 19・`keyspacesstreams` 4・`memorydb` 45 operation と、データ型・エラー型。`IAM actions` は `keyspaces`・`keyspacesstreams` が `cassandra:` 接頭辞、`memorydb` が `memorydb:` 接頭辞で、`keyspaces` の `ListTagsForResource` だけ not listed
+- 収録済み: `neptune-graph` の 34 operation と、データ型・エラー型。`IAM actions` は `neptune-graph:` 接頭辞で、`ExecuteQuery`・`GetQuery` は not listed
+- 収録済み: `neptune` の 71 operation（README の `AddRoleToDBCluster` から `SwitchoverGlobalCluster` まで）と、データ型・エラー型。`IAM actions` は `rds:` 接頭辞で、`DescribeServerlessV2PlatformVersions` だけ not listed
+- 収録済み: `neptunedata` の 48 operation（README の `CancelGremlinQuery` から `StartMLModelTransformJob` まで）と、データ型・エラー型。`IAM actions` は全 operation が not listed（一部は `Also named in the description` 行に `neptune-db:` の権限名）
+- 収録済み: `odb` の 88 operation と、データ型・エラー型。`IAM actions` は `odb:` 接頭辞で、`ListAutonomousDatabaseRefreshableClones`・`StartAutonomousDatabaseRefresh` だけ not listed
+- 収録済み: `simpledbv2` の 3 operation（`GetExport`・`ListExports`・`StartDomainExport`）と、データ型・エラー型。`IAM actions` は `sdb:` 接頭辞
+- 収録済み: `timestream-influxdb` の 24 operation と、データ型・エラー型。`IAM actions` は `timestream-influxdb:` 接頭辞
+- 収録済み: `timestream-query` の 15 operation と、データ型・エラー型。`IAM actions` は `timestream:` 接頭辞
+- 収録済み: `timestream-write` の 19 operation と、データ型・エラー型。`IAM actions` は `timestream:` 接頭辞
+- 一部収録: IAM アクションのページ（`references/iam-actions/` の `cassandra`・`clouddirectory`・`dms`・`docdb-elastic` の 4 ページ）
+- 未収録: `iam-actions/` の残りの接頭辞のページ、手書きガイド（範囲は未定）
 
 ## ディレクトリ構成
 
@@ -25,20 +37,20 @@ skills/aws-databases-other/
       README.md
       clouddirectory/  # operations-1〜2・shapes-1〜2
       database-migration-service/  # operations-1〜4・shapes-1〜2
-      docdb-elastic/
-      docdb/
+      docdb-elastic/  # operations-1・shapes-1
+      docdb/  # operations-1・shapes-1
       elasticache/  # operations-1〜4・shapes-1〜2
-      keyspaces/
-      keyspacesstreams/
-      memorydb/
-      neptune-graph/
+      keyspaces/  # operations-1・shapes-1
+      keyspacesstreams/  # operations-1・shapes-1
+      memorydb/  # operations-1・shapes-1
+      neptune-graph/  # operations-1・shapes-1
       neptune/  # operations-1〜2・shapes-1
-      neptunedata/
+      neptunedata/  # operations-1・shapes-1
       odb/  # operations-1〜2・shapes-1〜2
-      simpledbv2/
-      timestream-influxdb/
-      timestream-query/
-      timestream-write/
+      simpledbv2/  # operations-1・shapes-1
+      timestream-influxdb/  # operations-1・shapes-1
+      timestream-query/  # operations-1・shapes-1
+      timestream-write/  # operations-1・shapes-1
     iam-actions/             # 機械生成: Service Authorization Reference
       README.md
       cassandra.md
@@ -47,7 +59,7 @@ skills/aws-databases-other/
       docdb-elastic.md
 ```
 
-コメントの無い api モデルは `operations-1.md`・`shapes-1.md` の 2 ページ。`samples/` と `scripts/` は無い。
+`samples/` と `scripts/` は無い。
 
 ## 探索手順
 
