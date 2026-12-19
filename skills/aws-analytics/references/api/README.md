@@ -19,4 +19,5 @@
 | Amazon Kinesis Firehose (`firehose`) | Amazon Data Firehose is a fully managed service that delivers real-time streaming data to destinations such as Amazon ... | [firehose/README.md](firehose/README.md) |
 | AWS Glue (`glue`) | Defines the public endpoint for the Glue service. | [glue/README.md](glue/README.md) |
 | Managed Streaming for Kafka (`kafka`) | The operations for managing an Amazon MSK cluster. | [kafka/README.md](kafka/README.md) |
+| Managed Streaming for Kafka Connect (`kafkaconnect`) | (no description in the model) | [kafkaconnect/README.md](kafkaconnect/README.md) |
 | Amazon Kinesis Analytics (`kinesis-analytics`) | This is the Amazon Kinesis Analytics v1 API Reference. | [kinesis-analytics/README.md](kinesis-analytics/README.md) |
