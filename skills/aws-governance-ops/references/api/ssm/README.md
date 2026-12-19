@@ -58,6 +58,57 @@
 | `DescribeMaintenanceWindowSchedule` | Retrieves information about upcoming executions of a maintenance window. | [operations-1.md](operations-1.md#describemaintenancewindowschedule) |
 | `DescribeMaintenanceWindowTargets` | Lists the targets registered with the maintenance window. | [operations-1.md](operations-1.md#describemaintenancewindowtargets) |
 | `DescribeMaintenanceWindowTasks` | Lists the tasks in a maintenance window. | [operations-1.md](operations-1.md#describemaintenancewindowtasks) |
+| `DescribeMaintenanceWindows` | Retrieves the maintenance windows in an Amazon Web Services account. | [operations-2.md](operations-2.md#describemaintenancewindows) |
+| `DescribeMaintenanceWindowsForTarget` | Retrieves information about the maintenance window targets or tasks that a managed node is associated with. | [operations-2.md](operations-2.md#describemaintenancewindowsfortarget) |
+| `DescribeOpsItems` | Query a set of OpsItems. | [operations-2.md](operations-2.md#describeopsitems) |
+| `DescribeParameters` | Lists the parameters in your Amazon Web Services account or the parameters shared with you when you enable the Shared ... | [operations-2.md](operations-2.md#describeparameters) |
+| `DescribePatchBaselines` | Lists the patch baselines in your Amazon Web Services account. | [operations-2.md](operations-2.md#describepatchbaselines) |
+| `DescribePatchGroupState` | Returns high-level aggregated patch compliance state information for a patch group. | [operations-2.md](operations-2.md#describepatchgroupstate) |
+| `DescribePatchGroups` | Lists all patch groups that have been registered with patch baselines. | [operations-2.md](operations-2.md#describepatchgroups) |
+| `DescribePatchProperties` | Lists the properties of available patches organized by product, product family, classification, severity, and other ... | [operations-2.md](operations-2.md#describepatchproperties) |
+| `DescribeSessions` | Retrieves a list of all active sessions (both connected and disconnected) or terminated sessions from the past 30 days. | [operations-2.md](operations-2.md#describesessions) |
+| `DisassociateOpsItemRelatedItem` | Deletes the association between an OpsItem and a related item. | [operations-2.md](operations-2.md#disassociateopsitemrelateditem) |
+| `GetAccessToken` | Returns a credentials set to be used with just-in-time node access. | [operations-2.md](operations-2.md#getaccesstoken) |
+| `GetAutomationExecution` | Get detailed information about a particular Automation execution. | [operations-2.md](operations-2.md#getautomationexecution) |
+| `GetCalendarState` | Gets the state of a Amazon Web Services Systems Manager change calendar at the current time or a specified time. | [operations-2.md](operations-2.md#getcalendarstate) |
+| `GetCloudConnector` | Returns detailed information about a cloud connector. | [operations-2.md](operations-2.md#getcloudconnector) |
+| `GetCommandInvocation` | Returns detailed information about command execution for an invocation or plugin. | [operations-2.md](operations-2.md#getcommandinvocation) |
+| `GetConnectionStatus` | Retrieves the Session Manager connection status for a managed node to determine whether it is running and ready to ... | [operations-2.md](operations-2.md#getconnectionstatus) |
+| `GetDefaultPatchBaseline` | Retrieves the default patch baseline. | [operations-2.md](operations-2.md#getdefaultpatchbaseline) |
+| `GetDeployablePatchSnapshotForInstance` | Retrieves the current snapshot for the patch baseline the managed node uses. | [operations-2.md](operations-2.md#getdeployablepatchsnapshotforinstance) |
+| `GetDocument` | Gets the contents of the specified Amazon Web Services Systems Manager document (SSM document). | [operations-2.md](operations-2.md#getdocument) |
+| `GetExecutionPreview` | Initiates the process of retrieving an existing preview that shows the effects that running a specified Automation ... | [operations-2.md](operations-2.md#getexecutionpreview) |
+| `GetInventory` | Query inventory information. | [operations-2.md](operations-2.md#getinventory) |
+| `GetInventorySchema` | Return a list of inventory type names for the account, or return a list of attribute names for a specific Inventory ... | [operations-2.md](operations-2.md#getinventoryschema) |
+| `GetMaintenanceWindow` | Retrieves a maintenance window. | [operations-2.md](operations-2.md#getmaintenancewindow) |
+| `GetMaintenanceWindowExecution` | Retrieves details about a specific a maintenance window execution. | [operations-2.md](operations-2.md#getmaintenancewindowexecution) |
+| `GetMaintenanceWindowExecutionTask` | Retrieves the details about a specific task run as part of a maintenance window execution. | [operations-2.md](operations-2.md#getmaintenancewindowexecutiontask) |
+| `GetMaintenanceWindowExecutionTaskInvocation` | Retrieves information about a specific task running on a specific target. | [operations-2.md](operations-2.md#getmaintenancewindowexecutiontaskinvocation) |
+| `GetMaintenanceWindowTask` | Retrieves the details of a maintenance window task. | [operations-2.md](operations-2.md#getmaintenancewindowtask) |
+| `GetOpsItem` | Get information about an OpsItem by using the ID. | [operations-2.md](operations-2.md#getopsitem) |
+| `GetOpsMetadata` | View operational metadata related to an application in Application Manager. | [operations-2.md](operations-2.md#getopsmetadata) |
+| `GetOpsSummary` | View a summary of operations metadata (OpsData) based on specified filters and aggregators. | [operations-2.md](operations-2.md#getopssummary) |
+| `GetParameter` | Get information about a single parameter by specifying the parameter name. | [operations-2.md](operations-2.md#getparameter) |
+| `GetParameterHistory` | Retrieves the history of all changes to a parameter. | [operations-2.md](operations-2.md#getparameterhistory) |
+| `GetParameters` | Get information about one or more parameters by specifying multiple parameter names. | [operations-2.md](operations-2.md#getparameters) |
+| `GetParametersByPath` | Retrieve information about one or more parameters under a specified level in a hierarchy. | [operations-2.md](operations-2.md#getparametersbypath) |
+| `GetPatchBaseline` | Retrieves information about a patch baseline. | [operations-2.md](operations-2.md#getpatchbaseline) |
+| `GetPatchBaselineForPatchGroup` | Retrieves the patch baseline that should be used for the specified patch group. | [operations-2.md](operations-2.md#getpatchbaselineforpatchgroup) |
+| `GetResourcePolicies` | Returns an array of the `Policy` object. | [operations-2.md](operations-2.md#getresourcepolicies) |
+| `GetServiceSetting` | `ServiceSetting` is an account-level setting for an Amazon Web Services service. | [operations-2.md](operations-2.md#getservicesetting) |
+| `LabelParameterVersion` | A parameter label is a user-defined alias to help you manage different versions of a parameter. | [operations-2.md](operations-2.md#labelparameterversion) |
+| `ListAssociationVersions` | Retrieves all versions of an association for a specific association ID. | [operations-2.md](operations-2.md#listassociationversions) |
+| `ListAssociations` | Returns all State Manager associations in the current Amazon Web Services account and Amazon Web Services Region. | [operations-2.md](operations-2.md#listassociations) |
+| `ListCloudConnectors` | Returns a list of cloud connectors in the current Amazon Web Services account and Amazon Web Services Region. | [operations-2.md](operations-2.md#listcloudconnectors) |
+| `ListCommandInvocations` | An invocation is copy of a command sent to a specific managed node. | [operations-2.md](operations-2.md#listcommandinvocations) |
+| `ListCommands` | Lists the commands requested by users of the Amazon Web Services account. | [operations-2.md](operations-2.md#listcommands) |
+| `ListComplianceItems` | For a specified resource ID, this API operation returns a list of compliance statuses for different resource types. | [operations-2.md](operations-2.md#listcomplianceitems) |
+| `ListComplianceSummaries` | Returns a summary count of compliant and non-compliant resources for a compliance type. | [operations-2.md](operations-2.md#listcompliancesummaries) |
+| `ListDocumentMetadataHistory` | Information about approval reviews for a version of a change template in Change Manager. | [operations-2.md](operations-2.md#listdocumentmetadatahistory) |
+| `ListDocumentVersions` | List all versions for a document. | [operations-2.md](operations-2.md#listdocumentversions) |
+| `ListDocuments` | Returns all Systems Manager (SSM) documents in the current Amazon Web Services account and Amazon Web Services Region. | [operations-2.md](operations-2.md#listdocuments) |
+| `ListInventoryEntries` | A list of inventory items returned by the request. | [operations-2.md](operations-2.md#listinventoryentries) |
+| `ListNodes` | Takes in filters and returns a list of managed nodes matching the filter criteria. | [operations-2.md](operations-2.md#listnodes) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `ssm`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `ssm`. | [shapes-2.md](shapes-2.md) |
 | Data types (shapes-3) | Structures, unions, enums and errors referenced by the operations of `ssm`. | [shapes-3.md](shapes-3.md) |
