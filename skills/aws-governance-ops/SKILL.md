@@ -11,8 +11,8 @@ AWS (Amazon Web Services) のガバナンス・運用系スキル。API モデ�
 
 - 収録済み（全 operation とデータ型・エラー型）: `abuse-signal`・`account`・`appconfig`・`appconfigdata`・`artifact`・`auditmanager`・`chatbot`・`config-service`・`controlcatalog`・`controltower`・`devops-agent`・`fis`・`health`・`license-manager`・`license-manager-linux-subscriptions`・`license-manager-user-subscriptions`・`mpa`・`notifications`・`notificationscontacts`・`ram`（AWS Resource Access Manager）・`resiliencehub`（AWS Resilience Hub）・`resiliencehubv2`（AWS Resilience Hub V2）・`resource-explorer-2`（AWS Resource Explorer）・`resource-groups`（AWS Resource Groups）・`resource-groups-tagging-api`（AWS Resource Groups Tagging API）・`service-catalog`（AWS Service Catalog）・`service-catalog-appregistry`（AWS Service Catalog App Registry）・`service-quotas`（AWS Service Quotas）・`ssm-contacts`・`ssm-guiconnect`（AWS SSM-GUIConnect）・`ssm-quicksetup`（AWS Systems Manager QuickSetup）。正式名は `references/api/README.md`
 - 収録済み（一部）: `organizations`（AWS Organizations）の `shapes-1.md` と `operations-1.md`（`AcceptHandshake`〜`ListChildren`）
-- 収録済み（データ型のみ・operation は未収録）: `ssm-incidents`（AWS Systems Manager Incident Manager）の `shapes-1.md`、`ssm`（Amazon Simple Systems Manager (SSM)）の `shapes-1.md`（`AccessDeniedException`〜`InvalidCommandId`）
-- 未収録: ほかのモデル（`support` 〜 `uxc`）、`ssm` の `shapes-2.md`〜`shapes-4.md` と operation、`ssm-incidents` の operation、`organizations` の `operations-2.md`（`ListCreateAccountStatus` 以降）
+- 収録済み（データ型のみ・operation は未収録）: `ssm-incidents`（AWS Systems Manager Incident Manager）の `shapes-1.md`、`ssm`（Amazon Simple Systems Manager (SSM)）の `shapes-1.md`〜`shapes-4.md`（全データ型・エラー型。ページ間はアルファベット順でない）
+- 未収録: ほかのモデル（`support` 〜 `uxc`）、`ssm` の operation、`ssm-incidents` の operation、`organizations` の `operations-2.md`（`ListCreateAccountStatus` 以降）
 - 未収録: IAM アクションのページ（`references/iam-actions/`）
 - 未収録: 手書きガイド
 
@@ -40,7 +40,8 @@ skills/aws-governance-ops/
       resource-explorer-2/ resource-groups/ resource-groups-tagging-api/ service-catalog-appregistry/  # 各 README.md / operations-1.md / shapes-1.md
       service-catalog/   # README.md / operations-1.md〜operations-2.md / shapes-1.md
       ssm-contacts/      # README.md / operations-1.md / shapes-1.md
-      ssm-incidents/ ssm/  # 各 README.md / shapes-1.md のみ（operation は未収録）
+      ssm-incidents/     # README.md / shapes-1.md のみ（operation は未収録）
+      ssm/               # README.md / shapes-1.md〜shapes-4.md のみ（operation は未収録）
 ```
 
 `samples/` と `scripts/` は無い。
@@ -55,7 +56,7 @@ skills/aws-governance-ops/
 - operation は `### <Operation>` 見出しで引ける（例: `CreateAbuseReport`）
 - `IAM actions` 行は Service Authorization Reference 由来。`devops-agent` の prefix は `aidevops:`
 - 複数ページに分かれるモデル（`appconfig`・`auditmanager`・`config-service`・`devops-agent`・`license-manager`・`service-catalog`・`resiliencehub`・`resiliencehubv2`）は `operations-1.md`・`operations-2.md`（型は `shapes-N.md`）の両方を grep する。並びはアルファベット順ではない
-- `organizations` の operation は `operations-1.md` 収録分のみ。`ssm-incidents`・`ssm` は型のみ（`### <Name>` 見出しで引ける。operation は引けない）。IAM prefix は `notificationscontacts` が `notifications-contacts:`、`service-quotas` が `servicequotas:`
+- `organizations` の operation は `operations-1.md` 収録分のみ。`ssm-incidents`・`ssm` は型のみ（`### <Name>` 見出しで引ける。operation は引けない）。`ssm` の型は `shapes-1.md`〜`shapes-4.md` に並びが不順で分かれるため 4 ページとも grep する。IAM prefix は `notificationscontacts` が `notifications-contacts:`、`service-quotas` が `servicequotas:`
 - 範囲外の operation とモデルは引けない
 - `Generated example (not in the official docs)` の要求行はモデル由来（ページ内の件数は `grep -c` で数える）
 
@@ -93,7 +94,7 @@ skills/aws-governance-ops/
 | ポートフォリオ・プロダクト・制約・プロビジョニングアーティファクト・TagOption・self-service action・共有・Organizations アクセス（`CreatePortfolio`・`ProvisionProduct`・`SearchProducts`・`UpdatePortfolio`）とデータ型 | service-catalog | `references/api/service-catalog/README.md` |
 | アプリケーション・属性グループ・リソース関連付け・タグ・TagKey 構成（`CreateApplication`・`AssociateAttributeGroup`・`PutConfiguration`）とデータ型 | service-catalog-appregistry | `references/api/service-catalog-appregistry/README.md` |
 | クォータ値・引き上げリクエスト・リクエストテンプレート・使用率レポート・Automatic Management・タグ（`ListServiceQuotas`・`RequestServiceQuotaIncrease`・`GetServiceQuota`）とデータ型 | service-quotas | `references/api/service-quotas/README.md` |
-| データ型のみ（`AccessDeniedException`・`Alarm`・`InvalidCommandId`）。operation は未収録 | ssm | `references/api/ssm/README.md` |
+| データ型のみ（`AccessDeniedException`・`Alarm`・`CommandInvocation`・`Activation`）。operation は未収録 | ssm | `references/api/ssm/README.md` |
 | 連絡先・連絡チャネル・エスカレーション・エンゲージメント・ローテーション・オーバーライド・リソースポリシー・タグ（`CreateContact`・`StartEngagement`・`CreateRotation`）とデータ型 | ssm-contacts | `references/api/ssm-contacts/README.md` |
 | RDP 接続録画設定（`GetConnectionRecordingPreferences`・`UpdateConnectionRecordingPreferences`）とデータ型 | ssm-guiconnect | `references/api/ssm-guiconnect/README.md` |
 | データ型のみ（`Action`・`AddRegionAction`）。operation は未収録 | ssm-incidents | `references/api/ssm-incidents/README.md` |
