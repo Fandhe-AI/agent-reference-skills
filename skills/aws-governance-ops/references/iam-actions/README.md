@@ -5,6 +5,7 @@
 | `abuse` | IAM actions of AWS Abuse Signal API (3 actions, 0 resource types, 0 condition keys) | [abuse.md](abuse.md) |
 | `account` | IAM actions of AWS Account Management (20 actions, 2 resource types, 5 condition keys) | [account.md](account.md) |
 | `action-recommendations` | IAM actions of AWS Action Recommendations (1 actions, 0 resource types, 0 condition keys) | [action-recommendations.md](action-recommendations.md) |
+| `aidevops` | IAM actions of AWS DevOps Agent Service (106 actions, 7 resource types, 7 condition keys) | [aidevops.md](aidevops.md) |
 | `appconfig` | IAM actions of AWS AppConfig (58 actions, 11 resource types, 3 condition keys) | [appconfig.md](appconfig.md) |
 | `artifact` | IAM actions of AWS Artifact (24 actions, 4 resource types, 5 condition keys) | [artifact.md](artifact.md) |
 | `auditmanager` | IAM actions of AWS Audit Manager (62 actions, 4 resource types, 3 condition keys) | [auditmanager.md](auditmanager.md) |
@@ -24,6 +25,24 @@
 | `notifications-contacts` | IAM actions of AWS User Notifications Contacts (9 actions, 1 resource types, 3 condition keys) | [notifications-contacts.md](notifications-contacts.md) |
 | `organizations` | IAM actions of AWS Organizations (63 actions, 9 resource types, 7 condition keys) | [organizations.md](organizations.md) |
 | `ram` | IAM actions of AWS Resource Access Manager (RAM) (39 actions, 4 resource types, 20 condition keys) | [ram.md](ram.md) |
+| `resiliencehub` | IAM actions of AWS Resilience Hub (133 actions, 8 resource types, 3 condition keys) | [resiliencehub.md](resiliencehub.md) |
 | `resource-explorer` | IAM actions of Tag Editor (3 actions, 0 resource types, 0 condition keys) | [resource-explorer.md](resource-explorer.md) |
 | `resource-explorer-2` | IAM actions of AWS Resource Explorer (37 actions, 3 resource types, 4 condition keys) | [resource-explorer-2.md](resource-explorer-2.md) |
 | `resource-groups` | IAM actions of AWS Resource Groups (29 actions, 2 resource types, 3 condition keys) | [resource-groups.md](resource-groups.md) |
+| `servicecatalog` | IAM actions of AWS Service Catalog (117 actions, 4 resource types, 8 condition keys) | [servicecatalog.md](servicecatalog.md) |
+| `servicequotas` | IAM actions of Service Quotas (26 actions, 1 resource types, 4 condition keys) | [servicequotas.md](servicequotas.md) |
+| `ssm` | IAM actions of AWS Systems Manager (166 actions, 22 resource types, 22 condition keys) | [ssm.md](ssm.md) |
+| `ssm-contacts` | IAM actions of AWS Systems Manager Incident Manager Contacts (40 actions, 5 resource types, 3 condition keys) | [ssm-contacts.md](ssm-contacts.md) |
+| `ssm-guiconnect` | IAM actions of AWS Systems Manager GUI Connect (7 actions, 0 resource types, 0 condition keys) | [ssm-guiconnect.md](ssm-guiconnect.md) |
+| `ssm-incidents` | IAM actions of AWS Systems Manager Incident Manager (31 actions, 3 resource types, 3 condition keys) | [ssm-incidents.md](ssm-incidents.md) |
+| `ssm-quicksetup` | IAM actions of AWS Systems Manager Quick Setup (14 actions, 1 resource types, 3 condition keys) | [ssm-quicksetup.md](ssm-quicksetup.md) |
+| `ssmmessages` | IAM actions of Amazon Message Gateway Service (4 actions, 1 resource types, 4 condition keys) | [ssmmessages.md](ssmmessages.md) |
+| `support` | IAM actions of AWS Support (40 actions, 0 resource types, 0 condition keys) | [support.md](support.md) |
+| `support-console` | IAM actions of AWS Support Console (13 actions, 0 resource types, 0 condition keys) | [support-console.md](support-console.md) |
+| `supportapp` | IAM actions of AWS Support App in Slack (13 actions, 0 resource types, 0 condition keys) | [supportapp.md](supportapp.md) |
+| `supportauthz` | IAM actions of AWS Support Authorization (12 actions, 2 resource types, 3 condition keys) | [supportauthz.md](supportauthz.md) |
+| `supportplans` | IAM actions of AWS Support Plans (13 actions, 0 resource types, 0 condition keys) | [supportplans.md](supportplans.md) |
+| `tag` | IAM actions of Amazon Resource Group Tagging API (9 actions, 0 resource types, 0 condition keys) | [tag.md](tag.md) |
+| `trustedadvisor` | IAM actions of AWS Trusted Advisor (42 actions, 1 resource types, 0 condition keys) | [trustedadvisor.md](trustedadvisor.md) |
+| `ts` | IAM actions of AWS Diagnostic tools (9 actions, 2 resource types, 3 condition keys) | [ts.md](ts.md) |
+| `uxc` | IAM actions of AWS User Experience Customization (6 actions, 0 resource types, 0 condition keys) | [uxc.md](uxc.md) |
