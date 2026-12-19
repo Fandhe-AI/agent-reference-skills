@@ -2,6 +2,107 @@
 
 | Name | Description | Path |
 |---|---|---|
+| `DescribeTheme` | Describes a theme. | [operations-4.md](operations-4.md#describetheme) |
+| `DescribeThemeAlias` | Describes the alias for a theme. | [operations-4.md](operations-4.md#describethemealias) |
+| `DescribeThemePermissions` | Describes the read and write permissions for a theme. | [operations-4.md](operations-4.md#describethemepermissions) |
+| `DescribeTopic` | Describes a topic. | [operations-4.md](operations-4.md#describetopic) |
+| `DescribeTopicPermissions` | Describes the permissions of a topic. | [operations-4.md](operations-4.md#describetopicpermissions) |
+| `DescribeTopicPermissionsV2` | Describes the permissions of a topic. | [operations-4.md](operations-4.md#describetopicpermissionsv2) |
+| `DescribeTopicRefresh` | Describes the status of a topic refresh. | [operations-4.md](operations-4.md#describetopicrefresh) |
+| `DescribeTopicRefreshSchedule` | Deletes a topic refresh schedule. | [operations-4.md](operations-4.md#describetopicrefreshschedule) |
+| `DescribeTopicV2` | Describes a Q topic. | [operations-4.md](operations-4.md#describetopicv2) |
+| `DescribeUser` | Returns information about a user, given the user name. | [operations-4.md](operations-4.md#describeuser) |
+| `DescribeVPCConnection` | Describes a VPC connection. | [operations-4.md](operations-4.md#describevpcconnection) |
+| `GenerateEmbedUrlForAnonymousUser` | Generates an embed URL that you can use to embed an Quick dashboard or visual in your website, without having to ... | [operations-4.md](operations-4.md#generateembedurlforanonymoususer) |
+| `GenerateEmbedUrlForRegisteredUser` | Generates an embed URL that you can use to embed an Quick experience in your website. | [operations-4.md](operations-4.md#generateembedurlforregistereduser) |
+| `GenerateEmbedUrlForRegisteredUserWithIdentity` | Generates an embed URL that you can use to embed an Amazon Quick Sight experience in your website. | [operations-4.md](operations-4.md#generateembedurlforregistereduserwithidentity) |
+| `GetDashboardEmbedUrl` | Generates a temporary session URL and authorization code(bearer token) that you can use to embed an Amazon Quick Sight ... | [operations-4.md](operations-4.md#getdashboardembedurl) |
+| `GetFlowMetadata` | Retrieves the metadata of a flow, not including its definition specifying the steps. | [operations-4.md](operations-4.md#getflowmetadata) |
+| `GetFlowPermissions` | Get permissions for a flow. | [operations-4.md](operations-4.md#getflowpermissions) |
+| `GetIdentityContext` | Retrieves the identity context for a Quick Sight user in a specified namespace, allowing you to obtain identity tokens ... | [operations-4.md](operations-4.md#getidentitycontext) |
+| `GetPolicyAssignment` | Describes the policy of the specified type that an Amazon Quick Sight principal has. | [operations-4.md](operations-4.md#getpolicyassignment) |
+| `GetSessionEmbedUrl` | Generates a session URL and authorization code that you can use to embed the Amazon Amazon Quick Sight console in your ... | [operations-4.md](operations-4.md#getsessionembedurl) |
+| `ListAccessControlApplications` | Lists the access control applications in a Quick Sight account in the current Amazon Web Services Region. | [operations-4.md](operations-4.md#listaccesscontrolapplications) |
+| `ListActionConnectors` | Lists all action connectors in the specified Amazon Web Services account. | [operations-4.md](operations-4.md#listactionconnectors) |
+| `ListAgents` | Lists all agents in an Amazon QuickSight account. | [operations-4.md](operations-4.md#listagents) |
+| `ListAnalyses` | Lists Amazon Quick Sight analyses that exist in the specified Amazon Web Services account. | [operations-4.md](operations-4.md#listanalyses) |
+| `ListApprovalPolicies` | Lists all approval policies in the specified Quick Sight account. | [operations-4.md](operations-4.md#listapprovalpolicies) |
+| `ListApps` | Lists the apps in an Amazon Web Services account. | [operations-4.md](operations-4.md#listapps) |
+| `ListAssetBundleExportJobs` | Lists all asset bundle export jobs that have been taken place in the last 14 days. | [operations-4.md](operations-4.md#listassetbundleexportjobs) |
+| `ListAssetBundleImportJobs` | Lists all asset bundle import jobs that have taken place in the last 14 days. | [operations-4.md](operations-4.md#listassetbundleimportjobs) |
+| `ListBrands` | Lists all brands in an Quick Sight account. | [operations-4.md](operations-4.md#listbrands) |
+| `ListCustomPermissions` | Returns a list of all the custom permissions profiles. | [operations-4.md](operations-4.md#listcustompermissions) |
+| `ListDashboardVersions` | Lists all the versions of the dashboards in the Amazon Quick Sight subscription. | [operations-4.md](operations-4.md#listdashboardversions) |
+| `ListDashboards` | Lists dashboards in an Amazon Web Services account. | [operations-4.md](operations-4.md#listdashboards) |
+| `ListDataSets` | Lists all of the datasets belonging to the current Amazon Web Services account in an Amazon Web Services Region. | [operations-4.md](operations-4.md#listdatasets) |
+| `ListDataSources` | Lists data sources in current Amazon Web Services Region that belong to this Amazon Web Services account. | [operations-4.md](operations-4.md#listdatasources) |
+| `ListDlpSettings` | Lists all DLP settings in an Amazon Web Services account. | [operations-4.md](operations-4.md#listdlpsettings) |
+| `ListFlows` | Lists flows in an Amazon Web Services account. | [operations-4.md](operations-4.md#listflows) |
+| `ListFolderMembers` | List all assets (`DASHBOARD`, `ANALYSIS`, and `DATASET`) in a folder. | [operations-4.md](operations-4.md#listfoldermembers) |
+| `ListFolders` | Lists all folders in an account. | [operations-4.md](operations-4.md#listfolders) |
+| `ListFoldersForResource` | List all folders that a resource is a member of. | [operations-4.md](operations-4.md#listfoldersforresource) |
+| `ListGroupMemberships` | Lists member users in a group. | [operations-4.md](operations-4.md#listgroupmemberships) |
+| `ListGroups` | Lists all user groups in Amazon Quick Sight. | [operations-4.md](operations-4.md#listgroups) |
+| `ListIAMPolicyAssignments` | Lists the IAM policy assignments in the current Amazon Quick Sight account. | [operations-4.md](operations-4.md#listiampolicyassignments) |
+| `ListIAMPolicyAssignmentsForUser` | Lists all of the IAM policy assignments, including the Amazon Resource Names (ARNs), for the IAM policies assigned to ... | [operations-4.md](operations-4.md#listiampolicyassignmentsforuser) |
+| `ListIdentityPropagationConfigs` | Lists all services and authorized targets that the Quick Sight IAM Identity Center application can access. | [operations-4.md](operations-4.md#listidentitypropagationconfigs) |
+| `ListInboundConnectorApplicationAssociations` | Lists the access control applications that are associated with an inbound connector. | [operations-4.md](operations-4.md#listinboundconnectorapplicationassociations) |
+| `ListInboundConnectors` | Lists the inbound connectors in a Quick Sight account. | [operations-4.md](operations-4.md#listinboundconnectors) |
+| `ListIngestions` | Lists the history of SPICE ingestions for a dataset. | [operations-4.md](operations-4.md#listingestions) |
+| `ListKnowledgeBaseRefreshSchedules` | Lists the refresh schedules for an Amazon Quick Sight knowledge base. | [operations-4.md](operations-4.md#listknowledgebaserefreshschedules) |
+| `ListKnowledgeBases` | Lists all knowledge bases in an Amazon QuickSight account. | [operations-4.md](operations-4.md#listknowledgebases) |
+| `ListLimitsProfiles` | Lists all limits profiles in an Amazon Quick Sight account. | [operations-4.md](operations-4.md#listlimitsprofiles) |
+| `ListNamespaces` | Lists the namespaces for the specified Amazon Web Services account. | [operations-4.md](operations-4.md#listnamespaces) |
+| `ListOAuthClientApplications` | Lists all OAuthClientApplications in the current Amazon Web Services Region that belong to this Amazon Web Services ... | [operations-5.md](operations-5.md#listoauthclientapplications) |
+| `ListPrincipalsForPolicy` | Lists the Amazon Quick Sight principals that have a governance policy. | [operations-5.md](operations-5.md#listprincipalsforpolicy) |
+| `ListRefreshSchedules` | Lists the refresh schedules of a dataset. | [operations-5.md](operations-5.md#listrefreshschedules) |
+| `ListRoleMemberships` | Lists all groups that are associated with a role. | [operations-5.md](operations-5.md#listrolememberships) |
+| `ListSelfUpgrades` | Lists all self-upgrade requests for a Quick account. | [operations-5.md](operations-5.md#listselfupgrades) |
+| `ListSpaceResources` | Lists the resources in an Amazon QuickSight space. | [operations-5.md](operations-5.md#listspaceresources) |
+| `ListSpaces` | Lists all Amazon QuickSight spaces in an Amazon Web Services account. | [operations-5.md](operations-5.md#listspaces) |
+| `ListTagsForResource` | Lists the tags assigned to a resource. | [operations-5.md](operations-5.md#listtagsforresource) |
+| `ListTemplateAliases` | Lists all the aliases of a template. | [operations-5.md](operations-5.md#listtemplatealiases) |
+| `ListTemplateVersions` | Lists all the versions of the templates in the current Amazon Quick Sight account. | [operations-5.md](operations-5.md#listtemplateversions) |
+| `ListTemplates` | Lists all the templates in the current Amazon Quick Sight account. | [operations-5.md](operations-5.md#listtemplates) |
+| `ListThemeAliases` | Lists all the aliases of a theme. | [operations-5.md](operations-5.md#listthemealiases) |
+| `ListThemeVersions` | Lists all the versions of the themes in the current Amazon Web Services account. | [operations-5.md](operations-5.md#listthemeversions) |
+| `ListThemes` | Lists all the themes in the current Amazon Web Services account. | [operations-5.md](operations-5.md#listthemes) |
+| `ListTopicRefreshSchedules` | Lists all of the refresh schedules for a topic. | [operations-5.md](operations-5.md#listtopicrefreshschedules) |
+| `ListTopicReviewedAnswers` | Lists all reviewed answers for a Q Topic. | [operations-5.md](operations-5.md#listtopicreviewedanswers) |
+| `ListTopics` | Lists all of the topics within an account. | [operations-5.md](operations-5.md#listtopics) |
+| `ListTopicsV2` | Lists all of the Q topics in the specified Amazon Web Services account in an Amazon Web Services Region. | [operations-5.md](operations-5.md#listtopicsv2) |
+| `ListUserGroups` | Lists the Amazon Quick Sight groups that an Amazon Quick Sight user is a member of. | [operations-5.md](operations-5.md#listusergroups) |
+| `ListUsers` | Returns a list of all of the Amazon Quick Sight users belonging to this account. | [operations-5.md](operations-5.md#listusers) |
+| `ListUsersIndexCapacity` | Lists per-user index capacity consumption for an account. | [operations-5.md](operations-5.md#listusersindexcapacity) |
+| `ListVPCConnections` | Lists all of the VPC connections in the current set Amazon Web Services Region of an Amazon Web Services account. | [operations-5.md](operations-5.md#listvpcconnections) |
+| `PredictQAResults` | Predicts existing visuals or generates new visuals to answer a given query. | [operations-5.md](operations-5.md#predictqaresults) |
+| `PutDataSetRefreshProperties` | Creates or updates the dataset refresh properties for the dataset. | [operations-5.md](operations-5.md#putdatasetrefreshproperties) |
+| `PutPolicyAssignment` | Assigns a governance policy to an Amazon Quick Sight principal. | [operations-5.md](operations-5.md#putpolicyassignment) |
+| `RegisterUser` | Creates an Amazon Quick Sight user whose identity is associated with the Identity and Access Management (IAM) identity ... | [operations-5.md](operations-5.md#registeruser) |
+| `RestoreAnalysis` | Restores an analysis. | [operations-5.md](operations-5.md#restoreanalysis) |
+| `SearchActionConnectors` | Searches for action connectors in the specified Amazon Web Services account using filters. | [operations-5.md](operations-5.md#searchactionconnectors) |
+| `SearchAgents` | Searches for agents based on specified filters. | [operations-5.md](operations-5.md#searchagents) |
+| `SearchAnalyses` | Searches for analyses that belong to the user specified in the filter. | [operations-5.md](operations-5.md#searchanalyses) |
+| `SearchApps` | Searches for apps in an Amazon Web Services account using the specified filters. | [operations-5.md](operations-5.md#searchapps) |
+| `SearchDashboards` | Searches for dashboards that belong to a user. | [operations-5.md](operations-5.md#searchdashboards) |
+| `SearchDataSets` | Use the `SearchDataSets` operation to search for datasets that belong to an account. | [operations-5.md](operations-5.md#searchdatasets) |
+| `SearchDataSources` | Use the `SearchDataSources` operation to search for data sources that belong to an account. | [operations-5.md](operations-5.md#searchdatasources) |
+| `SearchFlows` | Search for the flows in an Amazon Web Services account. | [operations-5.md](operations-5.md#searchflows) |
+| `SearchFolders` | Searches the subfolders in a folder. | [operations-5.md](operations-5.md#searchfolders) |
+| `SearchGroups` | Use the `SearchGroups` operation to search groups in a specified Quick Sight namespace using the supplied filters. | [operations-5.md](operations-5.md#searchgroups) |
+| `SearchKnowledgeBases` | Searches for a subset of knowledge bases based on specified filters. | [operations-5.md](operations-5.md#searchknowledgebases) |
+| `SearchSpaces` | Searches for Amazon QuickSight spaces that match the specified filters. | [operations-5.md](operations-5.md#searchspaces) |
+| `SearchTopics` | Searches for any Q topic that exists in an Quick account. | [operations-5.md](operations-5.md#searchtopics) |
+| `SearchTopicsV2` | Searches for any Q topic that exists in an Amazon Web Services account. | [operations-5.md](operations-5.md#searchtopicsv2) |
+| `StartAssetBundleExportJob` | Starts an Asset Bundle export job. | [operations-5.md](operations-5.md#startassetbundleexportjob) |
+| `StartAssetBundleImportJob` | Starts an Asset Bundle import job. | [operations-5.md](operations-5.md#startassetbundleimportjob) |
+| `StartAutomationJob` | Starts a new job for a specified automation. | [operations-5.md](operations-5.md#startautomationjob) |
+| `StartDashboardSnapshotJob` | Starts an asynchronous job that generates a snapshot of a dashboard's output. | [operations-5.md](operations-5.md#startdashboardsnapshotjob) |
+| `StartDashboardSnapshotJobSchedule` | Starts an asynchronous job that runs an existing dashboard schedule and sends the dashboard snapshot through email. | [operations-5.md](operations-5.md#startdashboardsnapshotjobschedule) |
+| `TagResource` | Assigns one or more tags (key-value pairs) to the specified Amazon Quick Sight resource. | [operations-5.md](operations-5.md#tagresource) |
+| `UntagResource` | Removes a tag or tags from a resource. | [operations-5.md](operations-5.md#untagresource) |
+| `UpdateAccessControlApplication` | Updates an access control application. | [operations-5.md](operations-5.md#updateaccesscontrolapplication) |
+| `UpdateAccessControlApplicationSecret` | Updates the Amazon Web Services Secrets Manager secret ARNs of an IdP-provided client secret. | [operations-5.md](operations-5.md#updateaccesscontrolapplicationsecret) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `quicksight`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `quicksight`. | [shapes-2.md](shapes-2.md) |
 | Data types (shapes-3) | Structures, unions, enums and errors referenced by the operations of `quicksight`. | [shapes-3.md](shapes-3.md) |
