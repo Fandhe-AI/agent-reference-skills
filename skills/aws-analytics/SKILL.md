@@ -9,7 +9,7 @@ user-invocable: false
 
 AWS (Amazon Web Services) の分析系スキル（Athena・Glue・EMR・Kinesis・Redshift・OpenSearch・QuickSight・Lake Formation など 32 モデルを対象）。
 
-- 収録済み（operation 全部とデータ型）: 32 モデル（一覧は [api](references/api/README.md)）。operation は `operations-N.md`、データ型・enum・エラー型は `shapes-N.md`
+- 収録済み（operation 全部とデータ型）: `athena`・`cleanrooms`・`cleanroomsml`・`cloudsearch`・`cloudsearch-domain`・`data-pipeline`・`databrew`・`dataexchange`・`datazone`・`elasticsearch-service`・`emr`・`emr-containers`・`emr-serverless`・`entityresolution`・`firehose`・`glue`・`kafka`・`kafkaconnect`・`kinesis`・`kinesis-analytics`・`kinesis-analytics-v2`・`lakeformation`・`mwaa`・`mwaa-serverless`・`opensearch`・`opensearchmemory`・`opensearchserverless`・`osis`・`quicksight`・`redshift`・`redshift-data`・`redshift-serverless`。operation は `operations-N.md`、データ型・enum・エラー型は `shapes-N.md`
 - 補足: `elasticsearch-service` はモデル ID のまま（CLI / boto3 は `es`）
 - 収録済み（IAM アクション、一部のみ）: `references/iam-actions/` の 16 プレフィックス（[iam-actions](references/iam-actions/README.md)。`dbqms` は Athena・Redshift のクエリエディタ用 Database Query Metadata Service）
 - 未収録: 上記以外の IAM アクション・手書きガイド
