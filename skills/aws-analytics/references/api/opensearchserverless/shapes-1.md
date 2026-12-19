@@ -893,7 +893,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/opensearchserverless/service/2021-11-01/opensearchserverless-2021-11-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
-- Corrected from the official docs: the model documentation of `SamlConfigOptions.sessionTimeout` says "Default is 60 minutes (12 hours)", which contradicts itself, because 12 hours is 720 minutes (the maximum of the range 5..720) and 60 minutes is 1 hour. The API Reference page of `SamlConfigOptions` (https://docs.aws.amazon.com/opensearch-service/latest/ServerlessAPIReference/API_SamlConfigOptions.html, retrieved 2026-12-19) repeats the model text. The default is not resolved by the documentation: the 60 minutes figure is the one stated first and the value stated in minutes, but the parenthesized "12 hours" is unverified; set `sessionTimeout` explicitly when the value matters.
+- Source inconsistency: the model documentation of `SamlConfigOptions.sessionTimeout` says "The session timeout, in minutes. Default is 60 minutes (12 hours).", which contradicts itself: 60 minutes is 1 hour, and 12 hours is 720 minutes, the maximum of the member's own `smithy.api#range` (5..720). The OpenSearch Serverless API Reference page for `SamlConfigOptions` (https://docs.aws.amazon.com/opensearch-service/latest/ServerlessAPIReference/API_SamlConfigOptions.html, retrieved 2026-12-19) repeats the same text and gives "Valid Range: Minimum value of 5. Maximum value of 720.". The sources do not say which default applies. The table keeps the model text.
 
 ## Related
 
