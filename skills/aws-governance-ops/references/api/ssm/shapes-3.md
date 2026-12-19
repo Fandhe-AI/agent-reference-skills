@@ -1465,6 +1465,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ssm/service/2014-11-06/ssm-2014-11-06.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Deprecated: members of the data type `InstanceInformation`: the model description of `PingStatus` says "The status Inactive has been deprecated and is no longer in use.".
+- Deprecated: the model description of the data type `ParametersFilter` says "This data type is deprecated. Instead, use ParameterStringFilter.".
 
 ## Related
 
