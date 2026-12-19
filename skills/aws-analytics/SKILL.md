@@ -1,19 +1,19 @@
 ---
 name: aws-analytics
 description: >
-  AWS (Amazon Web Services) の分析。Athena・Clean Rooms(cleanrooms・cleanroomsml)・CloudSearch(cloudsearch-domain)・Data Pipeline・databrew・dataexchange・datazone・elasticsearch-service・emr・emr-containers・emr-serverless・entityresolution・firehose・glue・kafka・kafkaconnect(MSK)・kinesis・kinesis-analytics・lakeformation・mwaa・opensearch の operation・型（CreateJob・RunJobFlow・PutRecord・GetRecords）、IAM actions、boto3・CLI
+  AWS (Amazon Web Services) の分析。Athena・CleanRooms(cleanrooms・cleanroomsml)・CloudSearch(cloudsearch-domain)・Data Pipeline・databrew・dataexchange・datazone・elasticsearch-service・emr・emr-containers・emr-serverless・entityresolution・firehose・glue・kafka・kafkaconnect(MSK)・kinesis・kinesis-analytics・lakeformation・mwaa・opensearch・opensearchmemory operation・型（CreateDomain・UpdateDomainConfig）、IAM actions・boto3・CLI
 user-invocable: false
 ---
 
 # aws-analytics
 
-AWS (Amazon Web Services) の分析系スキル（Athena・Glue・EMR・Kinesis・Redshift・OpenSearch・QuickSight・Lake Formation など 32 モデルを対象）。現在は部分収録（`opensearch` はデータ型のみ）。
+AWS (Amazon Web Services) の分析系スキル（Athena・Glue・EMR・Kinesis・Redshift・OpenSearch・QuickSight・Lake Formation など 32 モデルを対象）。現在は部分収録。
 
-- 収録済み（operation 全部とデータ型）: `athena`・`cleanrooms`・`cleanroomsml`・`cloudsearch`・`cloudsearch-domain`・`data-pipeline`・`databrew`・`dataexchange`・`datazone`・`elasticsearch-service`・`emr`・`emr-containers`・`emr-serverless`・`entityresolution`・`firehose`・`glue`・`kafka`・`kafkaconnect`・`kinesis`（Kinesis Data Streams）・`kinesis-analytics`（Kinesis Data Analytics v1）・`kinesis-analytics-v2`（Managed Service for Apache Flink）・`lakeformation`（Lake Formation）・`mwaa`（Amazon MWAA）・`mwaa-serverless`（Amazon MWAA Serverless）。operation は `operations-N.md`、データ型・enum・エラー型は `shapes-N.md`（ページ数は各 README を参照）
-- データ型のみ: `opensearch`（Amazon OpenSearch Service）は `shapes-1.md`〜`shapes-3.md` でデータ型を収録、operation は未収録
+- 収録済み（operation とデータ型）: `athena`・`cleanrooms`・`cleanroomsml`・`cloudsearch`・`cloudsearch-domain`・`data-pipeline`・`databrew`・`dataexchange`・`datazone`・`elasticsearch-service`・`emr`・`emr-containers`・`emr-serverless`・`entityresolution`・`firehose`・`glue`・`kafka`・`kafkaconnect`・`kinesis`（Kinesis Data Streams）・`kinesis-analytics`（Kinesis Data Analytics v1）・`kinesis-analytics-v2`（Managed Service for Apache Flink）・`lakeformation`（Lake Formation）・`mwaa`（Amazon MWAA）・`mwaa-serverless`（Amazon MWAA Serverless）・`opensearch`（Amazon OpenSearch Service）。operation は `operations-N.md`、データ型・enum・エラー型は `shapes-N.md`
+- データ型のみ: `opensearchmemory`（Amazon OpenSearch Memory）は `shapes-1.md` でデータ型を収録、operation は未収録
 - 補足: `elasticsearch-service` はモデル ID のまま（CLI / boto3 は `es`）
-- 未収録: 上記以外の 7 モデル（`opensearchmemory`・`opensearchserverless`・`osis`・`quicksight`・`redshift`・`redshift-data`・`redshift-serverless`）
-- 未収録: IAM アクションのページ（`references/iam-actions/`）・手書きガイド
+- 未収録: 上記以外の 6 モデル（`opensearchserverless`・`osis`・`quicksight`・`redshift`・`redshift-data`・`redshift-serverless`）
+- 未収録: IAM アクションのページ・手書きガイド
 
 参照本文は英語（Smithy モデル等の生成物）。
 
@@ -26,8 +26,8 @@ skills/aws-analytics/
   references/
     api/                     # 機械生成: Smithy モデル
       README.md
-      <model>/               # README.md / operations-N.md / shapes-N.md（operation 付き 24 モデル）
-      opensearch/            # README.md / shapes-1.md〜shapes-3.md（データ型のみ）
+      <model>/               # README.md / operations-N.md / shapes-N.md（operation 付き 25 モデル）
+      opensearchmemory/      # README.md / shapes-1.md（データ型のみ）
 ```
 
 `samples/`・`scripts/` は無い。
@@ -35,16 +35,16 @@ skills/aws-analytics/
 ## 探索手順
 
 1. 下記マッピング表で README を探す
-2. `references/api/<model>/README.md`（収録済みの 25 モデル。`opensearch` はデータ型のみ）から operation またはデータ型のページを特定する
+2. `references/api/<model>/README.md`（収録済みの 26 モデル。`opensearchmemory` はデータ型のみ）から operation またはデータ型のページを特定する
 3. 該当ページを Read する
 
 補足:
-- operation は `operations-N.md` の `### <Operation>` 見出し（例: `StartQueryExecution`）、データ型・enum・エラー型は `shapes-N.md` の `### <型名>` 見出し（例: `QueryExecution`）で引ける
-- `cleanroomsml` の IAM プレフィックスはページ上 `cleanrooms-ml:`
-- 各 operation の `IAM actions` 行は Service Authorization Reference 由来（`cloudsearch-domain` は `not listed in the Service Authorization Reference`）
-- `kinesis-analytics-v2` の IAM プレフィックスは `kinesisanalytics:`、CLI と boto3 のクライアント名は `kinesisanalyticsv2`
-- `mwaa` の IAM プレフィックスは `airflow:`、`mwaa-serverless` は `airflow-serverless:`
-- `elasticsearch-service` の IAM は `es:`。`emr` は `elasticmapreduce:`。`emr-containers` / `emr-serverless` / `entityresolution` / `firehose` / `kafkaconnect` / `kinesis` は各モデル名と同じ。`kafka` は通常 `kafka:`、トピック操作（`CreateTopic` 等）は `kafka-cluster:`
+- operation は `operations-N.md` の `### <Operation>`（例: `StartQueryExecution`）、型は `shapes-N.md` の `### <型名>`（例: `QueryExecution`）で引く
+- `cleanroomsml` の IAM は `cleanrooms-ml:`
+- `IAM actions` 行は Service Authorization Reference 由来（`cloudsearch-domain` は `not listed in the Service Authorization Reference`）
+- `kinesis-analytics-v2` の IAM は `kinesisanalytics:`、CLI・boto3 のクライアント名は `kinesisanalyticsv2`
+- `mwaa` の IAM は `airflow:`、`mwaa-serverless` は `airflow-serverless:`
+- `elasticsearch-service` の IAM は `es:`、`emr` は `elasticmapreduce:`。`emr-containers`・`emr-serverless`・`entityresolution`・`firehose`・`kafkaconnect`・`kinesis` はモデル名と同じ。`kafka` は通常 `kafka:`、トピック操作（`CreateTopic` 等）は `kafka-cluster:`
 
 ## タスク → カテゴリ マッピング
 
@@ -75,7 +75,8 @@ skills/aws-analytics/
 | Lake Formation の operation（`GrantPermissions`・`CreateLFTag`・`GetDataCellsFilter` 等）とデータ型 | api (lakeformation) | [lakeformation](references/api/lakeformation/README.md) |
 | MWAA Serverless の operation（`CreateWorkflow`・`StartWorkflowRun`・`GetWorkflowRun` 等）とデータ型 | api (mwaa-serverless) | [mwaa-serverless](references/api/mwaa-serverless/README.md) |
 | MWAA の operation（`CreateEnvironment`・`GetEnvironment`・`UpdateEnvironment`・`InvokeRestApi`・`CreateCliToken` 等）とデータ型 | api (mwaa) | [mwaa](references/api/mwaa/README.md) |
-| OpenSearch Service のデータ型（`DomainStatus`・`ClusterConfig`・`DomainEndpointOptions`・`VPCDerivedInfo` 等。operation は未収録） | api (opensearch) | [opensearch](references/api/opensearch/README.md) |
+| OpenSearch Service の operation（`CreateDomain`・`DescribeDomain`・`UpdateDomainConfig`・`UpgradeDomain` 等）とデータ型（`DomainStatus`・`ClusterConfig`・`DomainEndpointOptions`・`VPCDerivedInfo` 等） | api (opensearch) | [opensearch](references/api/opensearch/README.md) |
+| OpenSearch Memory のデータ型（`Memory`・`Event`・`MemoryStrategy`・`SpaceSummary` 等。operation は未収録） | api (opensearchmemory) | [opensearchmemory](references/api/opensearchmemory/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -92,7 +93,7 @@ skills/aws-analytics/
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。各ページの `source:` が `models/<model>/service/<版>/<model>-<版>.json` を指す
-- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、各サービスの `list_*.html`。cloudsearch-domain は対応節が無い）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
+- IAM アクション対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、各サービスの `list_*.html`。cloudsearch-domain は対応節が無い）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の各モデルの `service-2.json` から `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の各サービスのページに載るコマンドのみ
 
