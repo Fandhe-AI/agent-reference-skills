@@ -38,3 +38,6 @@
 | AWS Systems Manager QuickSetup (`ssm-quicksetup`) | Quick Setup helps you quickly configure frequently used services and features with recommended best practices. | [ssm-quicksetup/README.md](ssm-quicksetup/README.md) |
 | AWS Support (`support`) | The Amazon Web Services Support API Reference is intended for programmers who need detailed information about the ... | [support/README.md](support/README.md) |
 | AWS Support App (`support-app`) | You can use the Amazon Web Services Support App in Slack API to manage your support cases in Slack for your Amazon Web ... | [support-app/README.md](support-app/README.md) |
+| SupportAuthZ (`supportauthz`) | AWS SupportAuthZ enables you to control and authorize the actions that AWS support operators can perform on your ... | [supportauthz/README.md](supportauthz/README.md) |
+| TrustedAdvisor Public API (`trustedadvisor`) | TrustedAdvisor Public API | [trustedadvisor/README.md](trustedadvisor/README.md) |
+| AWS User Experience Customization (`uxc`) | This is the Amazon Web Services User Experience Customization (UXC) API Reference. | [uxc/README.md](uxc/README.md) |

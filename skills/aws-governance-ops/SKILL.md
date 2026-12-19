@@ -1,7 +1,7 @@
 ---
 name: aws-governance-ops
 description: >
-  AWS (Amazon Web Services) のガバナンス・運用系 API・データ型。abuse-signal・account・appconfig・appconfigdata・artifact・auditmanager・chatbot・config-service・controlcatalog・ram・resiliencehub・resiliencehubv2・resource-explorer-2・service-catalog・service-catalog-appregistry。CreateAbuseReport・CreateApplication・PutConfigRule・CreateApp・StartAppAssessment・StartTestRun・CreatePortfolio・CreateAttributeGroup。IAM actions・CLI 名。部分収録
+  AWS (Amazon Web Services) のガバナンス・運用 API。abuse-signal・account・appconfig・appconfigdata・artifact・auditmanager・chatbot・config-service・controlcatalog・ram・resiliencehub・resiliencehubv2・resource-explorer-2・service-catalog・service-catalog-appregistry・support・supportauthz・trustedadvisor・uxc。PutConfigRule・StartAppAssessment・CreatePortfolio・CreateSupportPermit・ListRecommendations。IAM actions・CLI 名。部分収録
 user-invocable: false
 ---
 
@@ -9,10 +9,9 @@ user-invocable: false
 
 AWS (Amazon Web Services) のガバナンス・運用系スキル。API モデルごとの operation・データ型・エラー型を収録する（機械生成）。
 
-- 収録済み（全 operation とデータ型・エラー型）: `abuse-signal`・`account`・`appconfig`・`appconfigdata`・`artifact`・`auditmanager`・`chatbot`・`config-service`・`controlcatalog`・`controltower`・`devops-agent`・`fis`・`health`・`license-manager`・`license-manager-linux-subscriptions`・`license-manager-user-subscriptions`・`mpa`・`notifications`・`notificationscontacts`・`organizations`（AWS Organizations）・`ram`（AWS Resource Access Manager）・`resiliencehub`（AWS Resilience Hub）・`resiliencehubv2`（AWS Resilience Hub V2）・`resource-explorer-2`（AWS Resource Explorer）・`resource-groups`（AWS Resource Groups）・`resource-groups-tagging-api`（AWS Resource Groups Tagging API）・`service-catalog`（AWS Service Catalog）・`service-catalog-appregistry`（AWS Service Catalog App Registry）・`service-quotas`（AWS Service Quotas）・`ssm`（Amazon Simple Systems Manager (SSM)）・`ssm-contacts`・`ssm-guiconnect`（AWS SSM-GUIConnect）・`ssm-incidents`（AWS Systems Manager Incident Manager）・`ssm-quicksetup`（AWS Systems Manager QuickSetup）・`support-app`（AWS Support App）。正式名は `references/api/README.md`
-- 収録済み（データ型のみ・operation は未収録）: `support`（AWS Support API）の `shapes-1.md`
-- 未収録: ほかのモデル（`supportauthz` 〜 `uxc`）、`support` の operation
-- 未収録: IAM アクションのページ（`references/iam-actions/`）
+- 収録済み（全 operation とデータ型・エラー型）: `abuse-signal`・`account`・`appconfig`・`appconfigdata`・`artifact`・`auditmanager`・`chatbot`・`config-service`・`controlcatalog`・`controltower`・`devops-agent`・`fis`・`health`・`license-manager`・`license-manager-linux-subscriptions`・`license-manager-user-subscriptions`・`mpa`・`notifications`・`notificationscontacts`・`organizations`（AWS Organizations）・`ram`（AWS Resource Access Manager）・`resiliencehub`（AWS Resilience Hub）・`resiliencehubv2`（AWS Resilience Hub V2）・`resource-explorer-2`（AWS Resource Explorer）・`resource-groups`（AWS Resource Groups）・`resource-groups-tagging-api`（AWS Resource Groups Tagging API）・`service-catalog`（AWS Service Catalog）・`service-catalog-appregistry`（AWS Service Catalog App Registry）・`service-quotas`（AWS Service Quotas）・`ssm`（Amazon Simple Systems Manager (SSM)）・`ssm-contacts`・`ssm-guiconnect`（AWS SSM-GUIConnect）・`ssm-incidents`（AWS Systems Manager Incident Manager）・`ssm-quicksetup`（AWS Systems Manager QuickSetup）・`support`（AWS Support API）・`support-app`（AWS Support App）・`supportauthz`（SupportAuthZ）・`trustedadvisor`（TrustedAdvisor Public API）・`uxc`（AWS User Experience Customization）。正式名は `references/api/README.md`
+- 収録済み（一部）: IAM アクション（`references/iam-actions/`）の `abuse`・`account`・`action-recommendations`・`appconfig`・`artifact`・`auditmanager`。ほかの prefix は未収録
+- 未収録: 上記以外の IAM アクションのページ
 - 未収録: 手書きガイド
 
 参照本文は英語（Smithy モデル等からの生成物）。
@@ -26,7 +25,7 @@ skills/aws-governance-ops/
   references/
     api/                     # 機械生成: Smithy モデル
       README.md
-      abuse-signal/ account/ appconfigdata/ artifact/ chatbot/ controlcatalog/ controltower/ fis/ health/ mpa/ notifications/ notificationscontacts/ license-manager-linux-subscriptions/ license-manager-user-subscriptions/ service-quotas/ ssm-guiconnect/ ssm-incidents/ ssm-quicksetup/ support-app/  # 各 README.md / operations-1.md / shapes-1.md
+      abuse-signal/ account/ appconfigdata/ artifact/ chatbot/ controlcatalog/ controltower/ fis/ health/ mpa/ notifications/ notificationscontacts/ license-manager-linux-subscriptions/ license-manager-user-subscriptions/ service-quotas/ ssm-guiconnect/ ssm-incidents/ ssm-quicksetup/ support/ support-app/ supportauthz/ trustedadvisor/ uxc/  # 各 README.md / operations-1.md / shapes-1.md
       appconfig/         # README.md / operations-1.md〜operations-2.md / shapes-1.md
       auditmanager/      # README.md / operations-1.md〜operations-2.md / shapes-1.md
       config-service/    # README.md / operations-1.md〜operations-2.md / shapes-1.md〜shapes-3.md
@@ -40,7 +39,8 @@ skills/aws-governance-ops/
       service-catalog/   # README.md / operations-1.md〜operations-2.md / shapes-1.md
       ssm-contacts/      # README.md / operations-1.md / shapes-1.md
       ssm/               # README.md / operations-1.md〜operations-3.md / shapes-1.md〜shapes-4.md
-      support/           # README.md / shapes-1.md のみ（operation は未収録）
+    iam-actions/             # 機械生成: Service Authorization Reference
+      README.md / abuse.md / account.md / action-recommendations.md / appconfig.md / artifact.md / auditmanager.md
 ```
 
 `samples/` と `scripts/` は無い。
@@ -55,7 +55,8 @@ skills/aws-governance-ops/
 - operation は `### <Operation>` 見出しで引ける（例: `CreateAbuseReport`）
 - `IAM actions` 行は Service Authorization Reference 由来。`devops-agent` の prefix は `aidevops:`
 - 複数ページに分かれるモデル（`appconfig`・`auditmanager`・`config-service`・`devops-agent`・`license-manager`・`organizations`・`service-catalog`・`resiliencehub`・`resiliencehubv2`・`ssm`）は `operations-1.md`・`operations-2.md`（型は `shapes-N.md`）の両方を grep する（`ssm` は `operations-1.md`〜`operations-3.md` の 3 ページ）。並びはアルファベット順ではない
-- `ssm` は全 operation を収録済み。`ssm` の型は `shapes-1.md`〜`shapes-4.md` に並びが不順で分かれるため 4 ページとも grep する。`support` は型のみで operation は引けない。IAM prefix は `notificationscontacts` が `notifications-contacts:`、`service-quotas` が `servicequotas:`、`support-app` が `supportapp:`
+- `ssm` は全 operation を収録済み。`ssm` の型は `shapes-1.md`〜`shapes-4.md` に並びが不順で分かれるため 4 ページとも grep する。IAM prefix は `notificationscontacts` が `notifications-contacts:`、`service-quotas` が `servicequotas:`、`support-app` が `supportapp:`
+- IAM のアクション・resource type・condition key は `references/iam-actions/<prefix>.md`（収録 prefix は `references/iam-actions/README.md`）で引く。ページ名と README の `Name` 列を信頼する
 - 範囲外の operation とモデルは引けない
 - `Generated example (not in the official docs)` の要求行はモデル由来（ページ内の件数は `grep -c` で数える）
 
@@ -99,7 +100,11 @@ skills/aws-governance-ops/
 | レスポンスプラン・レプリケーションセット・インシデントレコード・タイムラインイベント・関連アイテム・finding・リソースポリシー・タグ（`StartIncident`・`CreateResponsePlan`・`CreateReplicationSet`）とデータ型 | ssm-incidents | `references/api/ssm-incidents/README.md` |
 | configuration manager・設定定義・サービス設定・Quick Setup タイプ・タグ（`CreateConfigurationManager`・`ListQuickSetupTypes`・`GetConfiguration`）とデータ型 | ssm-quicksetup | `references/api/ssm-quicksetup/README.md` |
 | AWS Support App の Slack チャネル構成・Slack ワークスペース登録・アカウントエイリアス（`CreateSlackChannelConfiguration`・`PutAccountAlias`・`RegisterSlackWorkspaceForOrganization`）とデータ型 | support-app | `references/api/support-app/README.md` |
-| データ型のみ（`CaseDetails`・`TrustedAdvisorCheckResult`）。operation は未収録 | support | `references/api/support/README.md` |
+| ケース・添付・コミュニケーション・サービス・重大度・Trusted Advisor チェック（`CreateCase`・`DescribeCases`・`AddCommunicationToCase`・`DescribeTrustedAdvisorChecks`）とデータ型 | support | `references/api/support/README.md` |
+| サポートパーミット・パーミット要求・アクション一覧・タグ（`CreateSupportPermit`・`ListSupportPermits`・`RejectSupportPermitRequest`）とデータ型 | supportauthz | `references/api/supportauthz/README.md` |
+| チェック・推奨事項・組織推奨事項・リソース除外・ライフサイクル更新（`ListChecks`・`ListRecommendations`・`UpdateRecommendationLifecycle`）とデータ型 | trustedadvisor | `references/api/trustedadvisor/README.md` |
+| アカウントのカスタマイズ設定（`GetAccountCustomizations`・`UpdateAccountCustomizations`・`ListServices`）とデータ型 | uxc | `references/api/uxc/README.md` |
+| 収録済み prefix（`abuse`・`account`・`action-recommendations`・`appconfig`・`artifact`・`auditmanager`）の IAM アクション・リソース型・condition key | iam-actions | `references/iam-actions/README.md` |
 
 ## 他スキルとの使い分け
 
@@ -116,15 +121,15 @@ skills/aws-governance-ops/
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（版は各ページの `source:` 行）
-- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_*.html`。対象は各ページの `## Notes` の `- Source:` 行）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
+- operation と IAM アクションの対応（`IAM actions` 行）と `references/iam-actions/` のページ（アクション・リソース型・condition key）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_*.html`。対象は各ページの `## Notes` の `- Source:` 行）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）。ポリシー例の出典は各ページの `Snippet taken from` 行と `## Notes` の `- Source:` 行
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<model>/<version>/service-2.json`（版は各ページの `source:` 行と同じ）から `xform_name` で導出（`config-service` のディレクトリ名は `config`、`config/2014-11-12/service-2.json`）
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の各モデルのページ（`config-service` は `configservice`）に載るコマンドのみ
 - 訂正（`Corrected from the official docs`）の根拠: AWS AppConfig API Reference（`https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/`、取得 2026-12-17、CC BY-SA 4.0）
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
-- AWS ドキュメントの本文由来の内容（`references/api/` ページの「IAM actions」行と、operation・データ型ページの `## Notes` の引用）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（docs.aws.amazon.com のポリシー例・コード例）は MIT-0。現在のページには含まれない
+- AWS ドキュメントの本文由来の内容（`references/api/` ページの「IAM actions」行、`references/iam-actions/` のページと、operation・データ型ページの `## Notes` の引用）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
+- AWS ドキュメントのコード（docs.aws.amazon.com のポリシー例・コード例）は MIT-0（`iam-actions/` の `abuse.md`・`account.md`・`auditmanager.md` のポリシー例）
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
