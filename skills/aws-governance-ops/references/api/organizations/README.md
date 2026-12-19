@@ -40,4 +40,29 @@
 | `ListAccountsForParent` | Lists the accounts in an organization that are contained by the specified target root or organizational unit (OU). | [operations-1.md](operations-1.md#listaccountsforparent) |
 | `ListAccountsWithInvalidEffectivePolicy` | Lists all the accounts in an organization that have invalid effective policies. | [operations-1.md](operations-1.md#listaccountswithinvalideffectivepolicy) |
 | `ListChildren` | Lists all of the organizational units (OUs) or accounts that are contained in the specified parent OU or root. | [operations-1.md](operations-1.md#listchildren) |
+| `ListCreateAccountStatus` | Lists the account creation requests that match the specified status that is currently being tracked for the ... | [operations-2.md](operations-2.md#listcreateaccountstatus) |
+| `ListDelegatedAdministrators` | Lists the Amazon Web Services accounts that are designated as delegated administrators in this organization. | [operations-2.md](operations-2.md#listdelegatedadministrators) |
+| `ListDelegatedServicesForAccount` | List the Amazon Web Services services for which the specified account is a delegated administrator. | [operations-2.md](operations-2.md#listdelegatedservicesforaccount) |
+| `ListEffectivePolicyValidationErrors` | Lists all the validation errors on an effective policy for a specified account and policy type. | [operations-2.md](operations-2.md#listeffectivepolicyvalidationerrors) |
+| `ListHandshakesForAccount` | Lists the recent handshakes that you have received. | [operations-2.md](operations-2.md#listhandshakesforaccount) |
+| `ListHandshakesForOrganization` | Lists the recent handshakes that you have sent. | [operations-2.md](operations-2.md#listhandshakesfororganization) |
+| `ListInboundResponsibilityTransfers` | Lists transfers that allow you to manage the specified responsibilities for another organization. | [operations-2.md](operations-2.md#listinboundresponsibilitytransfers) |
+| `ListOrganizationalUnitsForParent` | Lists the organizational units (OUs) in a parent organizational unit or root. | [operations-2.md](operations-2.md#listorganizationalunitsforparent) |
+| `ListOutboundResponsibilityTransfers` | Lists transfers that allow an account outside your organization to manage the specified responsibilities for your ... | [operations-2.md](operations-2.md#listoutboundresponsibilitytransfers) |
+| `ListParents` | Lists the root or organizational units (OUs) that serve as the immediate parent of the specified child OU or account. | [operations-2.md](operations-2.md#listparents) |
+| `ListPolicies` | Retrieves the list of all policies in an organization of a specified type. | [operations-2.md](operations-2.md#listpolicies) |
+| `ListPoliciesForTarget` | Lists the policies that are directly attached to the specified target root, organizational unit (OU), or account. | [operations-2.md](operations-2.md#listpoliciesfortarget) |
+| `ListRoots` | Lists the roots that are defined in the current organization. | [operations-2.md](operations-2.md#listroots) |
+| `ListTagsForResource` | Lists tags that are attached to the specified resource. | [operations-2.md](operations-2.md#listtagsforresource) |
+| `ListTargetsForPolicy` | Lists all the roots, organizational units (OUs), and accounts that the specified policy is attached to. | [operations-2.md](operations-2.md#listtargetsforpolicy) |
+| `MoveAccount` | Moves an account from its current source parent root or organizational unit (OU) to the specified destination parent ... | [operations-2.md](operations-2.md#moveaccount) |
+| `PutResourcePolicy` | Creates or updates a resource policy. | [operations-2.md](operations-2.md#putresourcepolicy) |
+| `RegisterDelegatedAdministrator` | Enables the specified member account to administer the Organizations features of the specified Amazon Web Services ... | [operations-2.md](operations-2.md#registerdelegatedadministrator) |
+| `RemoveAccountFromOrganization` | Removes the specified account from the organization. | [operations-2.md](operations-2.md#removeaccountfromorganization) |
+| `TagResource` | Adds one or more tags to the specified resource. | [operations-2.md](operations-2.md#tagresource) |
+| `TerminateResponsibilityTransfer` | Ends a transfer. | [operations-2.md](operations-2.md#terminateresponsibilitytransfer) |
+| `UntagResource` | Removes any tags with the specified keys from the specified resource. | [operations-2.md](operations-2.md#untagresource) |
+| `UpdateOrganizationalUnit` | Renames the specified organizational unit (OU). | [operations-2.md](operations-2.md#updateorganizationalunit) |
+| `UpdatePolicy` | Updates an existing policy with a new name, description, or content. | [operations-2.md](operations-2.md#updatepolicy) |
+| `UpdateResponsibilityTransfer` | Updates a transfer. | [operations-2.md](operations-2.md#updateresponsibilitytransfer) |
 | Data types | Structures, unions, enums and errors referenced by the operations of `organizations`. | [shapes-1.md](shapes-1.md) |
