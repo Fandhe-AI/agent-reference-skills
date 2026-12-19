@@ -1,7 +1,7 @@
 ---
 name: aws-analytics
 description: >
-  AWS の分析。Athena・Clean Rooms(cleanrooms・cleanroomsml)・CloudSearch(cloudsearch-domain)・Data Pipeline・databrew・dataexchange・datazone・elasticsearch-service・emr・emr-containers・emr-serverless・entityresolution・firehose・glue・kafka・kafkaconnect(MSK)・kinesis・kinesis-analytics・lakeformation・mwaa・opensearch・opensearchmemory の operation・型（CreateJob・RunJobFlow・PutRecord・GetRecords）、IAM actions、boto3・CLI
+  AWS (Amazon Web Services) の分析。Athena・Clean Rooms(cleanrooms・cleanroomsml)・CloudSearch・Data Pipeline・DataBrew・Data Exchange・DataZone・elasticsearch-service・EMR(emr-containers・emr-serverless)・entityresolution・Firehose・Glue・MSK(kafka・kafkaconnect)・Kinesis・Lake Formation・MWAA・OpenSearch(opensearchmemory) の operation・型（CreateJob・RunJobFlow・PutRecord・GetRecords）、IAM actions、boto3・CLI
 user-invocable: false
 ---
 
@@ -100,7 +100,7 @@ skills/aws-analytics/
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - AWS ドキュメントの本文由来の内容（`references/api/` ページの「IAM actions」行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（MIT-0）は現在のページに含まれない（ポリシー例・コード例なし）
+- AWS ドキュメント由来のコード（MIT-0。ポリシー例等）は含まれない。fence はモデルの trait・フィールド型から組んだ生成例（`operations-N.md` の要求行）とモデル由来の断片（`opensearchmemory/shapes-1.md`）のみ
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
