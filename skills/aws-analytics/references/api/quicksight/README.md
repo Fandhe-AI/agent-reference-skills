@@ -2,6 +2,53 @@
 
 | Name | Description | Path |
 |---|---|---|
+| `BatchCreateTopicReviewedAnswer` | Creates new reviewed answers for a Q Topic. | [operations-1.md](operations-1.md#batchcreatetopicreviewedanswer) |
+| `BatchDeleteKnowledgeBase` | Deletes one or more knowledge bases. | [operations-1.md](operations-1.md#batchdeleteknowledgebase) |
+| `BatchDeletePolicyAssignmentByPolicy` | Removes a governance policy from multiple Amazon Quick Sight principals in a single request. | [operations-1.md](operations-1.md#batchdeletepolicyassignmentbypolicy) |
+| `BatchDeleteTopicReviewedAnswer` | Deletes reviewed answers for Q Topic. | [operations-1.md](operations-1.md#batchdeletetopicreviewedanswer) |
+| `BatchDescribeUserLimits` | Describes the effective resource limits for one or more Amazon Quick Sight users, including the limits that apply to ... | [operations-1.md](operations-1.md#batchdescribeuserlimits) |
+| `BatchPutPolicyAssignmentByPolicy` | Assigns a governance policy to multiple Amazon Quick Sight principals in a single request. | [operations-1.md](operations-1.md#batchputpolicyassignmentbypolicy) |
+| `CancelIngestion` | Cancels an ongoing ingestion of data into SPICE. | [operations-1.md](operations-1.md#cancelingestion) |
+| `CreateAccessControlApplication` | Creates an access control application in an Amazon Quick Sight account. | [operations-1.md](operations-1.md#createaccesscontrolapplication) |
+| `CreateAccessControlApplicationSecret` | Creates a client secret for an access control application. | [operations-1.md](operations-1.md#createaccesscontrolapplicationsecret) |
+| `CreateAccountCustomization` | Creates Amazon Quick Sight customizations. | [operations-1.md](operations-1.md#createaccountcustomization) |
+| `CreateAccountSubscription` | Creates an Amazon Quick Sight account, or subscribes to Amazon Quick Sight Q. | [operations-1.md](operations-1.md#createaccountsubscription) |
+| `CreateActionConnector` | Creates an action connector that enables Amazon Quick Sight to connect to external services and perform actions. | [operations-1.md](operations-1.md#createactionconnector) |
+| `CreateAgent` | Creates an agent in Amazon QuickSight. | [operations-1.md](operations-1.md#createagent) |
+| `CreateAnalysis` | Creates an analysis in Amazon Quick Sight. | [operations-1.md](operations-1.md#createanalysis) |
+| `CreateApprovalPolicy` | Creates an approval policy in Quick Sight. | [operations-1.md](operations-1.md#createapprovalpolicy) |
+| `CreateBrand` | Creates an Quick Sight brand. | [operations-1.md](operations-1.md#createbrand) |
+| `CreateCustomPermissions` | Creates a custom permissions profile. | [operations-1.md](operations-1.md#createcustompermissions) |
+| `CreateDashboard` | Creates a dashboard from either a template or directly with a `DashboardDefinition`. | [operations-1.md](operations-1.md#createdashboard) |
+| `CreateDataSet` | Creates a dataset. | [operations-1.md](operations-1.md#createdataset) |
+| `CreateDataSource` | Creates a data source. | [operations-1.md](operations-1.md#createdatasource) |
+| `CreateDlpSetting` | Creates a data loss prevention (DLP) setting configuration for an Amazon Web Services account. | [operations-1.md](operations-1.md#createdlpsetting) |
+| `CreateFlow` | Creates a new flow in the specified Amazon Web Services account. | [operations-1.md](operations-1.md#createflow) |
+| `CreateFolder` | Creates an empty shared folder. | [operations-1.md](operations-1.md#createfolder) |
+| `CreateFolderMembership` | Adds an asset, such as a dashboard, analysis, or dataset into a folder. | [operations-1.md](operations-1.md#createfoldermembership) |
+| `CreateGroup` | Use the `CreateGroup` operation to create a group in Quick Sight. | [operations-1.md](operations-1.md#creategroup) |
+| `CreateGroupMembership` | Adds an Amazon Quick Sight user to an Amazon Quick Sight group. | [operations-1.md](operations-1.md#creategroupmembership) |
+| `CreateIAMPolicyAssignment` | Creates an assignment with one specified IAM policy, identified by its Amazon Resource Name (ARN). | [operations-1.md](operations-1.md#createiampolicyassignment) |
+| `CreateInboundConnector` | Creates an inbound connector in a Quick Sight account. | [operations-1.md](operations-1.md#createinboundconnector) |
+| `CreateIngestion` | Creates and starts a new SPICE ingestion for a dataset. | [operations-1.md](operations-1.md#createingestion) |
+| `CreateKnowledgeBase` | Creates a knowledge base from a specified data source. | [operations-1.md](operations-1.md#createknowledgebase) |
+| `CreateKnowledgeBaseRefreshSchedule` | Creates a schedule that periodically refreshes an Amazon Quick Sight knowledge base at the frequency that you specify. | [operations-1.md](operations-1.md#createknowledgebaserefreshschedule) |
+| `CreateLimitsProfile` | Creates a limits profile that defines resource usage limits for Amazon Quick Sight users. | [operations-1.md](operations-1.md#createlimitsprofile) |
+| `CreateNamespace` | (Enterprise edition only) Creates a new namespace for you to use with Amazon Quick Sight. | [operations-1.md](operations-1.md#createnamespace) |
+| `CreateOAuthClientApplication` | Creates an OAuthClientApplication. | [operations-1.md](operations-1.md#createoauthclientapplication) |
+| `CreateRefreshSchedule` | Creates a refresh schedule for a dataset. | [operations-1.md](operations-1.md#createrefreshschedule) |
+| `CreateRoleMembership` | Use `CreateRoleMembership` to add an existing Quick Sight group to an existing role. | [operations-1.md](operations-1.md#createrolemembership) |
+| `CreateSpace` | Creates a new Amazon QuickSight space. | [operations-1.md](operations-1.md#createspace) |
+| `CreateTemplate` | Creates a template either from a `TemplateDefinition` or from an existing Quick Sight analysis or template. | [operations-1.md](operations-1.md#createtemplate) |
+| `CreateTemplateAlias` | Creates a template alias for a template. | [operations-1.md](operations-1.md#createtemplatealias) |
+| `CreateTheme` | Creates a theme. | [operations-1.md](operations-1.md#createtheme) |
+| `CreateThemeAlias` | Creates a theme alias for a theme. | [operations-1.md](operations-1.md#createthemealias) |
+| `CreateTopic` | Creates a new Q topic. | [operations-1.md](operations-1.md#createtopic) |
+| `CreateTopicRefreshSchedule` | Creates a topic refresh schedule. | [operations-1.md](operations-1.md#createtopicrefreshschedule) |
+| `CreateTopicV2` | Creates a new Q topic. | [operations-1.md](operations-1.md#createtopicv2) |
+| `CreateVPCConnection` | Creates a new VPC connection. | [operations-1.md](operations-1.md#createvpcconnection) |
+| `DeleteAccessControlApplication` | Deletes an access control application. | [operations-1.md](operations-1.md#deleteaccesscontrolapplication) |
+| `DeleteAccessControlApplicationSecret` | Deletes a client secret from an access control application. | [operations-1.md](operations-1.md#deleteaccesscontrolapplicationsecret) |
 | `DescribeTheme` | Describes a theme. | [operations-4.md](operations-4.md#describetheme) |
 | `DescribeThemeAlias` | Describes the alias for a theme. | [operations-4.md](operations-4.md#describethemealias) |
 | `DescribeThemePermissions` | Describes the read and write permissions for a theme. | [operations-4.md](operations-4.md#describethemepermissions) |
@@ -115,3 +162,4 @@
 | Data types (shapes-10) | Structures, unions, enums and errors referenced by the operations of `quicksight`. | [shapes-10.md](shapes-10.md) |
 | Data types (shapes-11) | Structures, unions, enums and errors referenced by the operations of `quicksight`. | [shapes-11.md](shapes-11.md) |
 | Data types (shapes-12) | Structures, unions, enums and errors referenced by the operations of `quicksight`. | [shapes-12.md](shapes-12.md) |
+| Data types (shapes-13) | Structures, unions, enums and errors referenced by the operations of `quicksight`. | [shapes-13.md](shapes-13.md) |
