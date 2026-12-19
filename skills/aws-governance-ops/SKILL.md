@@ -91,10 +91,10 @@ skills/aws-governance-ops/
 | リソースグループ・グループ設定・クエリ・tag-sync タスク・アカウント設定とデータ型（`CreateGroup`・`SearchResources`・`StartTagSyncTask`） | resource-groups | `references/api/resource-groups/README.md` |
 | タグ付きリソースの取得・タグ付け／解除・コンプライアンスサマリー・レポート作成とデータ型（`GetResources`・`TagResources`・`StartReportCreation`） | resource-groups-tagging-api | `references/api/resource-groups-tagging-api/README.md` |
 | ポートフォリオ・プロダクト・制約・プロビジョニングアーティファクト・TagOption・self-service action・共有・Organizations アクセス（`CreatePortfolio`・`ProvisionProduct`・`SearchProducts`・`UpdatePortfolio`）とデータ型 | service-catalog | `references/api/service-catalog/README.md` |
+| アプリケーション・属性グループ・リソース関連付け・タグ・TagKey 構成（`CreateApplication`・`AssociateAttributeGroup`・`PutConfiguration`）とデータ型 | service-catalog-appregistry | `references/api/service-catalog-appregistry/README.md` |
 | クォータ・引き上げリクエスト・テンプレート・自動管理・使用率レポート・タグ（`ListServiceQuotas`・`RequestServiceQuotaIncrease`・`StartAutoManagement`）とデータ型 | service-quotas | `references/api/service-quotas/README.md` |
 | 連絡先・連絡チャネル・エスカレーション・エンゲージメント・ローテーション・オーバーライド・リソースポリシー・タグ（`CreateContact`・`StartEngagement`・`CreateRotation`）とデータ型 | ssm-contacts | `references/api/ssm-contacts/README.md` |
 | データ型のみ（`ConnectionRecordingPreferences`・`RecordingDestinations`・`S3Bucket`）。operation は未収録 | ssm-guiconnect | `references/api/ssm-guiconnect/README.md` |
-| アプリケーション・属性グループ・リソース関連付け・タグ・TagKey 構成（`CreateApplication`・`AssociateAttributeGroup`・`PutConfiguration`）とデータ型 | service-catalog-appregistry | `references/api/service-catalog-appregistry/README.md` |
 
 ## 他スキルとの使い分け
 
