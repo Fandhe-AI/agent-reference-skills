@@ -1,7 +1,7 @@
 ---
 name: aws-analytics
 description: >
-  AWS 分析。Athena・Glue・Redshift(redshift-data・redshift-serverless)・QuickSight・sqlworkbench・EMR(emr-containers・emr-serverless)・Kinesis(kinesis-analytics)・firehose・OpenSearch・MSK(kafka・kafkaconnect)・lakeformation・datazone・cleanrooms(cleanroomsml)・cloudsearch(cloudsearch-domain)・mwaa・databrew・dataexchange の operation・型（CreateJob・RunJobFlow・PutRecord・GetRecords・ExecuteStatement）、IAM、boto3・CLI
+  AWS (Amazon Web Services) の分析。Athena・Redshift(redshift-data・redshift-serverless)・QuickSight・sqlworkbench・Glue・EMR(emr-containers・emr-serverless)・Kinesis(kinesis-analytics)・firehose・OpenSearch・MSK(kafka・kafkaconnect)・CleanRooms(cleanrooms・cleanroomsml)・CloudSearch(cloudsearch-domain)・Data Pipeline・elasticsearch-service・entityresolution・lakeformation・datazone・mwaa・databrew・dataexchange operation・IAM
 user-invocable: false
 ---
 
