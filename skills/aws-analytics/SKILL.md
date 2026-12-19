@@ -7,10 +7,10 @@ user-invocable: false
 
 # aws-analytics
 
-AWS (Amazon Web Services) の分析系スキル（32 モデル対象）。現在は部分収録（`quicksight` は operation とデータ型の一部のみ）。
+AWS (Amazon Web Services) の分析系スキル（32 モデル対象）。現在は部分収録（`quicksight` はデータ型は全収録済み、operation のみ一部収録）。
 
 - 収録済み（operation 全部とデータ型）: `athena`・`cleanrooms`・`cleanroomsml`・`cloudsearch`・`cloudsearch-domain`・`data-pipeline`・`databrew`・`dataexchange`・`datazone`・`elasticsearch-service`・`emr`・`emr-containers`・`emr-serverless`・`entityresolution`・`firehose`・`glue`・`kafka`・`kafkaconnect`・`kinesis`・`kinesis-analytics`（v1）・`kinesis-analytics-v2`（Managed Service for Apache Flink）・`lakeformation`・`mwaa`・`mwaa-serverless`・`opensearch`・`opensearchmemory`・`opensearchserverless`・`osis`（OpenSearch Ingestion）。operation は `operations-N.md`、データ型・enum・エラー型は `shapes-N.md`（ページ数は各 README を参照）
-- 一部のみ: `quicksight` は `operations-1.md`・`operations-4.md`・`operations-5.md`（operation の一部）と `shapes-1.md`〜`shapes-13.md`（データ型の一部）を収録
+- 一部のみ: `quicksight` は `operations-1.md`・`operations-4.md`・`operations-5.md`（operation の一部）と `shapes-1.md`〜`shapes-13.md`（データ型は全収録済み）を収録
 - 補足: `elasticsearch-service` はモデル ID のまま（CLI / boto3 は `es`）
 - 未収録: 上記以外の 3 モデル（`redshift`・`redshift-data`・`redshift-serverless`）
 - 未収録: IAM アクションのページ（`references/iam-actions/`）・手書きガイド
@@ -27,7 +27,7 @@ skills/aws-analytics/
     api/                     # 機械生成: Smithy モデル
       README.md
       <model>/               # README.md / operations-N.md / shapes-N.md（operation 付き 28 モデル）
-      quicksight/            # README.md / shapes-1.md〜shapes-13.md / operations-1・4・5.md（一部のみ）
+      quicksight/            # README.md / shapes-1.md〜shapes-13.md / operations-1・4・5.md（operation のみ一部）
 ```
 
 `samples/`・`scripts/` は無い。
@@ -35,14 +35,14 @@ skills/aws-analytics/
 ## 探索手順
 
 1. 下記マッピング表で README を探す
-2. `references/api/<model>/README.md`（収録済み 29 モデル。`quicksight` は一部のみ）から operation またはデータ型のページを特定する
+2. `references/api/<model>/README.md`（収録済み 29 モデル。`quicksight` は operation のみ一部）から operation またはデータ型のページを特定する
 3. 該当ページを Read する
 
 補足:
 - operation は `operations-N.md` の `### <Operation>` 見出し（例: `StartQueryExecution`）、データ型・enum・エラー型は `shapes-N.md` の `### <型名>` 見出し（例: `QueryExecution`）で引ける
 - `cleanroomsml` の IAM プレフィックスはページ上 `cleanrooms-ml:`
 - 各 operation の `IAM actions` 行は Service Authorization Reference 由来（`cloudsearch-domain` は `not listed in the Service Authorization Reference`）
-- IAM プレフィックス: `kinesis-analytics-v2` は `kinesisanalytics:`（CLI・boto3 は `kinesisanalyticsv2`）、`mwaa` は `airflow:`、`mwaa-serverless` は `airflow-serverless:`、`elasticsearch-service` は `es:`、`emr` は `elasticmapreduce:`、`kafka` は `kafka:`（トピック操作は `kafka-cluster:`）。他は各モデル名と同じ
+- IAM プレフィックス: モデル名と異なるもの（各モデルの `IAM actions` 行で確認済み）は `data-pipeline` が `datapipeline:`、`kinesis-analytics` と `kinesis-analytics-v2` が `kinesisanalytics:`（v2 の CLI・boto3 は `kinesisanalyticsv2`）、`mwaa` が `airflow:`、`mwaa-serverless` が `airflow-serverless:`、`elasticsearch-service` と `opensearch` が `es:`、`opensearchmemory` が `osm:`、`opensearchserverless` が `aoss:`、`emr` が `elasticmapreduce:`。`kafka` は `kafka:`（トピック操作は `kafka-cluster:`）。一般化はせず、上記以外は各モデルの `IAM actions` 行を参照
 
 ## タスク → カテゴリ マッピング
 
@@ -77,7 +77,7 @@ skills/aws-analytics/
 | OpenSearch Memory の operation（`CreateSpace`・`CreateEvent`・`SearchMemories` 等）とデータ型（`Memory`・`Event` 等） | api (opensearchmemory) | [opensearchmemory](references/api/opensearchmemory/README.md) |
 | OpenSearch Serverless の operation（`CreateCollection`・`CreateAccessPolicy` 等）とデータ型 | api (opensearchserverless) | [opensearchserverless](references/api/opensearchserverless/README.md) |
 | OpenSearch Ingestion の operation（`CreatePipeline`・`StartPipeline`・`UpdatePipeline`・`ValidatePipeline` 等）とデータ型（`Pipeline`・`BufferOptions` 等） | api (osis) | [osis](references/api/osis/README.md) |
-| QuickSight の operation（operations-1: `BatchCreateTopicReviewedAnswer`〜`DeleteAccessControlApplicationSecret`、operations-4: `DescribeTheme`〜`ListNamespaces`、operations-5: `ListOAuthClientApplications`〜`UpdateAccessControlApplicationSecret` のみ）とデータ型（`AccessDeniedException`・`AccountCustomization`・`Agent`・`AdHocFilteringOption` 等。shapes-1〜shapes-13 のみ） | api (quicksight) | [quicksight](references/api/quicksight/README.md) |
+| QuickSight の operation（operations-1: `BatchCreateTopicReviewedAnswer`〜`DeleteAccessControlApplicationSecret`、operations-4: `DescribeTheme`〜`ListNamespaces`、operations-5: `ListOAuthClientApplications`〜`UpdateAccessControlApplicationSecret` のみ）とデータ型（`AccessDeniedException`・`AccountCustomization`・`Agent`・`AdHocFilteringOption` 等。shapes-1〜shapes-13 で全収録済み） | api (quicksight) | [quicksight](references/api/quicksight/README.md) |
 
 ## 他スキルとの使い分け
 
