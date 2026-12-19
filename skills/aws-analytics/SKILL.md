@@ -1,7 +1,7 @@
 ---
 name: aws-analytics
 description: >
-  AWS の分析サービス。Athena・Clean Rooms (cleanrooms・cleanroomsml)・CloudSearch (cloudsearch-domain)・Data Pipeline・databrew・dataexchange・datazone・elasticsearch-service・emr・emr-containers・emr-serverless・entityresolution・firehose・glue operation/データ型（CreateJob・GetTable・GetJobRun・CreateCrawler・CreateDeliveryStream・CreateCollaboration・RunJobFlow）、IAM action（athena:StartQueryExecution）、boto3・CLI
+  AWS (Amazon Web Services) の分析サービス。Athena・Clean Rooms (cleanrooms・cleanroomsml)・CloudSearch (cloudsearch-domain)・Data Pipeline・databrew・dataexchange・datazone・elasticsearch-service・emr・emr-containers・emr-serverless・entityresolution・firehose・glue の operation・データ型（CreateJob・GetTable・GetJobRun・CreateCrawler・CreateDeliveryStream・RunJobFlow）、IAM actions（athena:StartQueryExecution）、boto3・CLI
 user-invocable: false
 ---
 
