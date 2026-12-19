@@ -109,6 +109,53 @@
 | `ListDocuments` | Returns all Systems Manager (SSM) documents in the current Amazon Web Services account and Amazon Web Services Region. | [operations-2.md](operations-2.md#listdocuments) |
 | `ListInventoryEntries` | A list of inventory items returned by the request. | [operations-2.md](operations-2.md#listinventoryentries) |
 | `ListNodes` | Takes in filters and returns a list of managed nodes matching the filter criteria. | [operations-2.md](operations-2.md#listnodes) |
+| `ListNodesSummary` | Generates a summary of managed instance/node metadata based on the filters and aggregators you specify. | [operations-3.md](operations-3.md#listnodessummary) |
+| `ListOpsItemEvents` | Returns a list of all OpsItem events in the current Amazon Web Services Region and Amazon Web Services account. | [operations-3.md](operations-3.md#listopsitemevents) |
+| `ListOpsItemRelatedItems` | Lists all related-item resources associated with a Systems Manager OpsCenter OpsItem. | [operations-3.md](operations-3.md#listopsitemrelateditems) |
+| `ListOpsMetadata` | Amazon Web Services Systems Manager calls this API operation when displaying all Application Manager OpsMetadata ... | [operations-3.md](operations-3.md#listopsmetadata) |
+| `ListResourceComplianceSummaries` | Returns a resource-level summary count. | [operations-3.md](operations-3.md#listresourcecompliancesummaries) |
+| `ListResourceDataSync` | Lists your resource data sync configurations. | [operations-3.md](operations-3.md#listresourcedatasync) |
+| `ListTagsForResource` | Returns a list of the tags assigned to the specified resource. | [operations-3.md](operations-3.md#listtagsforresource) |
+| `ModifyDocumentPermission` | Shares a Amazon Web Services Systems Manager document (SSM document)publicly or privately. | [operations-3.md](operations-3.md#modifydocumentpermission) |
+| `PutComplianceItems` | Registers a compliance type and other compliance details on a designated resource. | [operations-3.md](operations-3.md#putcomplianceitems) |
+| `PutInventory` | Bulk update custom inventory items on one or more managed nodes. | [operations-3.md](operations-3.md#putinventory) |
+| `PutParameter` | Create or update a parameter in Parameter Store. | [operations-3.md](operations-3.md#putparameter) |
+| `PutResourcePolicy` | Creates or updates a Systems Manager resource policy. | [operations-3.md](operations-3.md#putresourcepolicy) |
+| `RegisterDefaultHostManagementConfiguration` | Enables Default Host Management Configuration (DHMC) for the current Amazon Web Services account and Amazon Web ... | [operations-3.md](operations-3.md#registerdefaulthostmanagementconfiguration) |
+| `RegisterDefaultPatchBaseline` | Defines the default patch baseline for the relevant operating system. | [operations-3.md](operations-3.md#registerdefaultpatchbaseline) |
+| `RegisterPatchBaselineForPatchGroup` | Registers a patch baseline for a patch group. | [operations-3.md](operations-3.md#registerpatchbaselineforpatchgroup) |
+| `RegisterTargetWithMaintenanceWindow` | Registers a target with a maintenance window. | [operations-3.md](operations-3.md#registertargetwithmaintenancewindow) |
+| `RegisterTaskWithMaintenanceWindow` | Adds a new task to a maintenance window. | [operations-3.md](operations-3.md#registertaskwithmaintenancewindow) |
+| `RemoveTagsFromResource` | Removes tag keys from the specified resource. | [operations-3.md](operations-3.md#removetagsfromresource) |
+| `ResetServiceSetting` | `ServiceSetting` is an account-level setting for an Amazon Web Services service. | [operations-3.md](operations-3.md#resetservicesetting) |
+| `ResumeSession` | Reconnects a session to a managed node after it has been disconnected. | [operations-3.md](operations-3.md#resumesession) |
+| `SendAutomationSignal` | Sends a signal to an Automation execution to change the current behavior or status of the execution. | [operations-3.md](operations-3.md#sendautomationsignal) |
+| `SendCommand` | Runs commands on one or more managed nodes. | [operations-3.md](operations-3.md#sendcommand) |
+| `StartAccessRequest` | Starts the workflow for just-in-time node access sessions. | [operations-3.md](operations-3.md#startaccessrequest) |
+| `StartAssociationsOnce` | Runs an association immediately and only one time. | [operations-3.md](operations-3.md#startassociationsonce) |
+| `StartAutomationExecution` | Initiates execution of an Automation runbook. | [operations-3.md](operations-3.md#startautomationexecution) |
+| `StartChangeRequestExecution` | Creates a change request for Change Manager. | [operations-3.md](operations-3.md#startchangerequestexecution) |
+| `StartExecutionPreview` | Initiates the process of creating a preview showing the effects that running a specified Automation runbook would have ... | [operations-3.md](operations-3.md#startexecutionpreview) |
+| `StartSession` | Initiates a connection to a target (for example, a managed node) for a Session Manager session. | [operations-3.md](operations-3.md#startsession) |
+| `StopAutomationExecution` | Stop an Automation that is currently running. | [operations-3.md](operations-3.md#stopautomationexecution) |
+| `TerminateSession` | Permanently ends a session and closes the data connection between the Session Manager client and SSM Agent on the ... | [operations-3.md](operations-3.md#terminatesession) |
+| `UnlabelParameterVersion` | Remove a label or labels from a parameter. | [operations-3.md](operations-3.md#unlabelparameterversion) |
+| `UpdateAssociation` | Updates an association. | [operations-3.md](operations-3.md#updateassociation) |
+| `UpdateAssociationStatus` | Updates the status of the Amazon Web Services Systems Manager document (SSM document) associated with the specified ... | [operations-3.md](operations-3.md#updateassociationstatus) |
+| `UpdateCloudConnector` | Updates an existing cloud connector with new configuration details. | [operations-3.md](operations-3.md#updatecloudconnector) |
+| `UpdateDocument` | Updates one or more values for an SSM document. | [operations-3.md](operations-3.md#updatedocument) |
+| `UpdateDocumentDefaultVersion` | Set the default version of a document. | [operations-3.md](operations-3.md#updatedocumentdefaultversion) |
+| `UpdateDocumentMetadata` | Updates information related to approval reviews for a specific version of a change template in Change Manager. | [operations-3.md](operations-3.md#updatedocumentmetadata) |
+| `UpdateMaintenanceWindow` | Updates an existing maintenance window. | [operations-3.md](operations-3.md#updatemaintenancewindow) |
+| `UpdateMaintenanceWindowTarget` | Modifies the target of an existing maintenance window. | [operations-3.md](operations-3.md#updatemaintenancewindowtarget) |
+| `UpdateMaintenanceWindowTask` | Modifies a task assigned to a maintenance window. | [operations-3.md](operations-3.md#updatemaintenancewindowtask) |
+| `UpdateManagedInstanceRole` | Changes the Identity and Access Management (IAM) role that is assigned to the on-premises server, edge device, or ... | [operations-3.md](operations-3.md#updatemanagedinstancerole) |
+| `UpdateOpsItem` | Edit or change an OpsItem. | [operations-3.md](operations-3.md#updateopsitem) |
+| `UpdateOpsMetadata` | Amazon Web Services Systems Manager calls this API operation when you edit OpsMetadata in Application Manager. | [operations-3.md](operations-3.md#updateopsmetadata) |
+| `UpdatePatchBaseline` | Modifies an existing patch baseline. | [operations-3.md](operations-3.md#updatepatchbaseline) |
+| `UpdateResourceDataSync` | Update a resource data sync. | [operations-3.md](operations-3.md#updateresourcedatasync) |
+| `UpdateServiceSetting` | `ServiceSetting` is an account-level setting for an Amazon Web Services service. | [operations-3.md](operations-3.md#updateservicesetting) |
+| `ValidateCloudConnector` | Validates the configuration and connectivity of a cloud connector. | [operations-3.md](operations-3.md#validatecloudconnector) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `ssm`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `ssm`. | [shapes-2.md](shapes-2.md) |
 | Data types (shapes-3) | Structures, unions, enums and errors referenced by the operations of `ssm`. | [shapes-3.md](shapes-3.md) |
