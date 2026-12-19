@@ -7,12 +7,12 @@ user-invocable: false
 
 # aws-analytics
 
-AWS (Amazon Web Services) の分析系スキル（Athena・Glue・EMR・Kinesis・Redshift・OpenSearch・QuickSight・Lake Formation など 32 モデルを対象）。
+AWS (Amazon Web Services) の分析系スキル（Athena・Glue・EMR・Kinesis・Redshift・OpenSearch・QuickSight・Lake Formation など 32 モデルと IAM アクション）。
 
 - 収録済み（operation 全部とデータ型）: `athena`・`cleanrooms`・`cleanroomsml`・`cloudsearch`・`cloudsearch-domain`・`data-pipeline`・`databrew`・`dataexchange`・`datazone`・`elasticsearch-service`・`emr`・`emr-containers`・`emr-serverless`・`entityresolution`・`firehose`・`glue`・`kafka`・`kafkaconnect`・`kinesis`・`kinesis-analytics`・`kinesis-analytics-v2`・`lakeformation`・`mwaa`・`mwaa-serverless`・`opensearch`・`opensearchmemory`・`opensearchserverless`・`osis`・`quicksight`・`redshift`・`redshift-data`・`redshift-serverless`。operation は `operations-N.md`、データ型・enum・エラー型は `shapes-N.md`
 - 補足: `elasticsearch-service` はモデル ID のまま（CLI / boto3 は `es`）
-- 収録済み（IAM アクション、一部のみ）: `references/iam-actions/` の 28 プレフィックス・29 ページ（`glue` は `glue-1.md` / `glue-2.md` の 2 分割。[iam-actions](references/iam-actions/README.md)。`dbqms` は Athena・Redshift のクエリエディタ用 Database Query Metadata Service）
-- 未収録: 上記以外の IAM アクション・手書きガイド
+- 収録済み（IAM アクション）: `references/iam-actions/` の 33 プレフィックス・35 ページ（`glue` は `glue-1.md` / `glue-2.md`、`quicksight` は `quicksight-1.md` / `quicksight-2.md` の 2 分割。[iam-actions](references/iam-actions/README.md)。`dbqms` は Athena・Redshift のクエリエディタ用 Database Query Metadata Service）
+- 未収録: 上記 33 プレフィックス以外の IAM アクション、手書きガイド（範囲は後日決定）
 
 参照本文は英語（Smithy モデル等の生成物）。
 
@@ -27,7 +27,7 @@ skills/aws-analytics/
       README.md
       <model>/               # README.md / operations-N.md / shapes-N.md（operation 付き 32 モデル）
       quicksight/            # README.md / shapes-1.md〜shapes-13.md / operations-1.md〜operations-7.md
-    iam-actions/             # 機械生成: Service Authorization Reference（<prefix>.md、28 プレフィックス）
+    iam-actions/             # 機械生成: Service Authorization Reference（<prefix>.md、33 プレフィックス）
 ```
 
 `samples/`・`scripts/` は無い。
@@ -46,6 +46,7 @@ skills/aws-analytics/
 - `kinesis-analytics` / `kinesis-analytics-v2` の IAM プレフィックスは共に `kinesisanalytics:`（1 ページを共有）。v2 の CLI と boto3 のクライアント名は `kinesisanalyticsv2`
 - `mwaa` の IAM プレフィックスは `airflow:`、`mwaa-serverless` は `airflow-serverless:`、`opensearchserverless` は `aoss:`、`data-pipeline` は `datapipeline:`
 - `elasticsearch-service` と `opensearch` モデルの IAM は `es:`、`opensearchmemory` は `osm:`、`emr` は `elasticmapreduce:`。`kafka` は通常 `kafka:`、トピック操作（`CreateTopic` 等）は `kafka-cluster:`。`opensearch:` プレフィックスは独立ページ（`opensearch.md`、API モデルの operation には対応しない）
+- `redshift-data:`（Redshift Data API）・`redshift-serverless:`・`quicksight:` は各 API モデルの operation に対応。`sqlworkbench:`（AWS SQL Workbench。`dbqms` とは別ページ）は API モデルに operation が無く、IAM ページのみ
 
 ## タスク → カテゴリ マッピング
 
@@ -53,6 +54,8 @@ skills/aws-analytics/
 |---|---|---|
 | 収録モデルの索引 | api | [api](references/api/README.md) |
 | IAM アクション（アクセスレベル・リソース型・ARN・condition key） | iam-actions | [iam-actions](references/iam-actions/README.md) |
+| QuickSight の IAM アクション（`quicksight:`、2 分割） | iam-actions (quicksight) | [quicksight-1](references/iam-actions/quicksight-1.md)・[quicksight-2](references/iam-actions/quicksight-2.md) |
+| Redshift・Redshift Data API・Redshift Serverless・SQL Workbench の IAM アクション | iam-actions (redshift) | [redshift](references/iam-actions/redshift.md)・[redshift-data](references/iam-actions/redshift-data.md)・[redshift-serverless](references/iam-actions/redshift-serverless.md)・[sqlworkbench](references/iam-actions/sqlworkbench.md) |
 | Athena の operation（StartQueryExecution・GetQueryResults・CreateWorkGroup 等）の入出力・エラー、データ型 | api (athena) | [athena](references/api/athena/README.md) |
 | Clean Rooms の operation（CreateCollaboration・CreateMembership・StartProtectedQuery 等）の入出力・エラー、データ型・enum・エラー型 | api (cleanrooms) | [cleanrooms](references/api/cleanrooms/README.md) |
 | Clean Rooms ML の operation（CreateAudienceModel・CreateTrainedModel・StartAudienceGenerationJob 等）とデータ型 | api (cleanroomsml) | [cleanroomsml](references/api/cleanroomsml/README.md) |
@@ -108,7 +111,7 @@ skills/aws-analytics/
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - AWS ドキュメントの本文由来の内容（`references/api/` の「IAM actions」行と `references/iam-actions/`）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（MIT-0）は IAM アクションの `athena`・`aoss`・`cloudsearch`・`databrew`・`datapipeline`・`emr-serverless`・`es`・`firehose`・`glue`・`kinesis`・`osis`・`osm` の 12 プレフィックス（13 ページ）のポリシー例（`Snippet taken from`）のみ。他 16 ページはポリシー例なし
+- AWS ドキュメントのコード（MIT-0）は IAM アクションの `athena`・`aoss`・`cloudsearch`・`databrew`・`datapipeline`・`emr-serverless`・`es`・`firehose`・`glue`・`kinesis`・`osis`・`osm`・`redshift` の 13 プレフィックス（14 ページ）のポリシー例（`Snippet taken from`）のみ。他 21 ページはポリシー例なし
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 

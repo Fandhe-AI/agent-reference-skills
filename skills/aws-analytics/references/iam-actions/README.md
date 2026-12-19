@@ -31,3 +31,9 @@
 | `opensearch` | IAM actions of Amazon OpenSearch (11 actions, 2 resource types, 0 condition keys) | [opensearch.md](opensearch.md) |
 | `osis` | IAM actions of Amazon OpenSearch Ingestion (23 actions, 3 resource types, 3 condition keys) | [osis.md](osis.md) |
 | `osm` | IAM actions of Amazon OpenSearch Memory (20 actions, 1 resource types, 6 condition keys) | [osm.md](osm.md) |
+| `quicksight` (part 1/2) | IAM actions of Amazon QuickSight (371 actions, 40 resource types, 11 condition keys) | [quicksight-1.md](quicksight-1.md) |
+| `quicksight` (part 2/2) | IAM actions of Amazon QuickSight (371 actions, 40 resource types, 11 condition keys) | [quicksight-2.md](quicksight-2.md) |
+| `redshift` | IAM actions of Amazon Redshift (168 actions, 21 resource types, 12 condition keys) | [redshift.md](redshift.md) |
+| `redshift-data` | IAM actions of Amazon Redshift Data API (12 actions, 3 resource types, 4 condition keys) | [redshift-data.md](redshift-data.md) |
+| `redshift-serverless` | IAM actions of Amazon Redshift Serverless (69 actions, 6 resource types, 10 condition keys) | [redshift-serverless.md](redshift-serverless.md) |
+| `sqlworkbench` | IAM actions of AWS SQL Workbench (79 actions, 4 resource types, 3 condition keys) | [sqlworkbench.md](sqlworkbench.md) |
