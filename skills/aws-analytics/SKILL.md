@@ -46,7 +46,7 @@ skills/aws-analytics/
 - operation は `operations-N.md` の `### <Operation>` 見出し（例: `StartQueryExecution`）、データ型・enum・エラー型は `shapes-N.md` の `### <型名>` 見出し（例: `QueryExecution`）で引ける
 - `cleanroomsml` の IAM プレフィックスはページ上 `cleanrooms-ml:`
 - 各 operation の `IAM actions` 行は Service Authorization Reference 由来（`cloudsearch-domain` は `not listed in the Service Authorization Reference`）
-- `elasticsearch-service` の IAM は `es:`。`emr` は `elasticmapreduce:`。`emr-containers` / `emr-serverless` / `entityresolution` / `firehose` / `kafka` / `kafkaconnect` は各モデル名と同じ
+- `elasticsearch-service` の IAM は `es:`。`emr` は `elasticmapreduce:`。`emr-containers` / `emr-serverless` / `entityresolution` / `firehose` / `kafkaconnect` は各モデル名と同じ。`kafka` は通常 `kafka:`、トピック操作（`CreateTopic` 等）は `kafka-cluster:`
 
 ## タスク → カテゴリ マッピング
 
