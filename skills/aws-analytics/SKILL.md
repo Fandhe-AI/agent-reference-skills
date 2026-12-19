@@ -10,7 +10,7 @@ user-invocable: false
 AWS (Amazon Web Services) の分析系スキル（Athena・Glue・EMR・Kinesis・Redshift・OpenSearch・QuickSight・Lake Formation など 32 モデルを対象）。現在は部分収録（`quicksight` はデータ型の一部のみ）。
 
 - 収録済み（operation 全部とデータ型）: `athena`・`cleanrooms`・`cleanroomsml`・`cloudsearch`・`cloudsearch-domain`・`data-pipeline`・`databrew`・`dataexchange`・`datazone`・`elasticsearch-service`・`emr`・`emr-containers`・`emr-serverless`・`entityresolution`・`firehose`・`glue`・`kafka`・`kafkaconnect`・`kinesis`（Kinesis Data Streams）・`kinesis-analytics`（Kinesis Data Analytics v1）・`kinesis-analytics-v2`（Managed Service for Apache Flink）・`lakeformation`（Lake Formation）・`mwaa`（Amazon MWAA）・`mwaa-serverless`（Amazon MWAA Serverless）・`opensearch`（Amazon OpenSearch Service）・`opensearchmemory`（Amazon OpenSearch Memory）・`opensearchserverless`（Amazon OpenSearch Serverless）・`osis`（Amazon OpenSearch Ingestion）。operation は `operations-N.md`、データ型・enum・エラー型は `shapes-N.md`（ページ数は各 README を参照）
-- データ型の一部のみ: `quicksight` は `shapes-1.md`・`shapes-2.md` のみ収録、operation は未収録
+- データ型の一部のみ: `quicksight` は `shapes-1.md`〜`shapes-4.md` のみ収録、operation は未収録
 - 補足: `elasticsearch-service` はモデル ID のまま（CLI / boto3 は `es`）
 - 未収録: 上記以外の 3 モデル（`redshift`・`redshift-data`・`redshift-serverless`）
 - 未収録: IAM アクションのページ（`references/iam-actions/`）・手書きガイド
@@ -27,7 +27,7 @@ skills/aws-analytics/
     api/                     # 機械生成: Smithy モデル
       README.md
       <model>/               # README.md / operations-N.md / shapes-N.md（operation 付き 28 モデル）
-      quicksight/            # README.md / shapes-1.md・shapes-2.md（データ型の一部のみ）
+      quicksight/            # README.md / shapes-1.md〜shapes-4.md（データ型の一部のみ）
 ```
 
 `samples/`・`scripts/` は無い。
@@ -79,7 +79,7 @@ skills/aws-analytics/
 | OpenSearch Memory の operation（`CreateSpace`・`CreateEvent`・`SearchMemories` 等）とデータ型（`Memory`・`Event`・`MemoryStrategy`・`SpaceSummary` 等） | api (opensearchmemory) | [opensearchmemory](references/api/opensearchmemory/README.md) |
 | OpenSearch Serverless の operation（`CreateCollection`・`CreateAccessPolicy`・`BatchGetCollection` 等）とデータ型（`CollectionDetail` 等） | api (opensearchserverless) | [opensearchserverless](references/api/opensearchserverless/README.md) |
 | OpenSearch Ingestion の operation（`CreatePipeline`・`StartPipeline`・`UpdatePipeline`・`ValidatePipeline` 等）とデータ型（`Pipeline`・`PipelineBlueprint`・`BufferOptions` 等） | api (osis) | [osis](references/api/osis/README.md) |
-| QuickSight のデータ型（`AccessDeniedException`・`AccountCustomization`・`Agent`・`AdHocFilteringOption` 等。shapes-1・shapes-2 のみ、operation は未収録） | api (quicksight) | [quicksight](references/api/quicksight/README.md) |
+| QuickSight のデータ型（`AccessDeniedException`・`AccountCustomization`・`Agent`・`AdHocFilteringOption` 等。shapes-1〜shapes-4 のみ、operation は未収録） | api (quicksight) | [quicksight](references/api/quicksight/README.md) |
 
 ## 他スキルとの使い分け
 
