@@ -18,3 +18,5 @@
 | AWS EntityResolution (`entityresolution`) | Welcome to the Entity Resolution API Reference. | [entityresolution/README.md](entityresolution/README.md) |
 | Amazon Kinesis Firehose (`firehose`) | Amazon Data Firehose is a fully managed service that delivers real-time streaming data to destinations such as Amazon ... | [firehose/README.md](firehose/README.md) |
 | AWS Glue (`glue`) | Defines the public endpoint for the Glue service. | [glue/README.md](glue/README.md) |
+| Managed Streaming for Kafka (`kafka`) | The operations for managing an Amazon MSK cluster. | [kafka/README.md](kafka/README.md) |
+| Amazon Kinesis Analytics (`kinesis-analytics`) | This is the Amazon Kinesis Analytics v1 API Reference. | [kinesis-analytics/README.md](kinesis-analytics/README.md) |

@@ -7,12 +7,13 @@ user-invocable: false
 
 # aws-analytics
 
-AWS (Amazon Web Services) の分析系スキル（Athena・Glue・EMR・Kinesis・Redshift・OpenSearch・QuickSight・Lake Formation など 32 モデルを対象）。現在は部分収録。
+AWS (Amazon Web Services) の分析系スキル（Athena・Glue・EMR・Kinesis・Redshift・OpenSearch・QuickSight・Lake Formation など 32 モデルを対象）。現在は部分収録（`kafka`・`kinesis-analytics` はデータ型のみ）。
 
 - 収録済み（operation 全部とデータ型）: `athena`・`cleanrooms`・`cleanroomsml`・`cloudsearch`・`cloudsearch-domain`・`data-pipeline`・`databrew`・`dataexchange`・`datazone`・`elasticsearch-service`・`emr`・`emr-containers`・`emr-serverless`・`entityresolution`・`firehose`。operation は `operations-N.md`、データ型・enum・エラー型は `shapes-N.md`（ページ数は各 README を参照）
-- 一部: `glue`（AWS Glue）は `operations-1.md`〜`operations-4.md`（`AssociateGlossaryTerms` から `ListJobs` までの 224 operation）と `shapes-1.md`〜`shapes-7.md`。`operations-5.md` 以降の operation は未収録
+- 一部: `glue`（AWS Glue）は `operations-1.md`〜`operations-5.md`（`AssociateGlossaryTerms` から `StopSession` までの 280 operation）と `shapes-1.md`〜`shapes-7.md`。`operations-6.md` の operation は未収録
+- データ型のみ: `kafka`（Managed Streaming for Kafka）は `shapes-1.md`（part 1/2）のみで、`shapes-2.md` と operation は未収録。`kinesis-analytics`（Kinesis Data Analytics v1）は `shapes-1.md` で全データ型を収録、operation は未収録
 - 補足: `elasticsearch-service` はモデル ID のまま（CLI / boto3 は `es`）。`opensearch` は未収録
-- 未収録: 上記以外の 16 モデル（`kafka`・`kafkaconnect`・`kinesis`・`kinesis-analytics`・`kinesis-analytics-v2`・`lakeformation`・`mwaa`・`mwaa-serverless`・`opensearch`・`opensearchmemory`・`opensearchserverless`・`osis`・`quicksight`・`redshift`・`redshift-data`・`redshift-serverless`）
+- 未収録: 上記以外の 14 モデル（`kafkaconnect`・`kinesis`・`kinesis-analytics-v2`・`lakeformation`・`mwaa`・`mwaa-serverless`・`opensearch`・`opensearchmemory`・`opensearchserverless`・`osis`・`quicksight`・`redshift`・`redshift-data`・`redshift-serverless`）
 - 未収録: IAM アクションのページ（`references/iam-actions/`）・手書きガイド
 
 参照本文は英語（Smithy モデル等の生成物）。
@@ -27,7 +28,8 @@ skills/aws-analytics/
     api/                     # 機械生成: Smithy モデル
       README.md
       <model>/               # README.md / operations-N.md / shapes-N.md（収録済み 15 モデル）
-      glue/                  # README.md / operations-1.md〜operations-4.md / shapes-1.md〜shapes-7.md
+      glue/                  # README.md / operations-1.md〜operations-5.md / shapes-1.md〜shapes-7.md
+      kafka/  kinesis-analytics/  # kafka: shapes-1.md（part 1/2 のみ）/ kinesis-analytics: shapes-1.md（全データ型）。いずれも operation なし
 ```
 
 `samples/`・`scripts/` は無い。
@@ -35,7 +37,7 @@ skills/aws-analytics/
 ## 探索手順
 
 1. 下記マッピング表で README を探す
-2. `references/api/<model>/README.md`（収録済みの 16 モデル。`glue` の operation は一部）から operation またはデータ型のページを特定する
+2. `references/api/<model>/README.md`（収録済みの 18 モデル。`glue` の operation は一部。`kafka` はデータ型の part 1/2 のみ、`kinesis-analytics` はデータ型のみ）から operation またはデータ型のページを特定する
 3. 該当ページを Read する
 
 補足:
@@ -64,7 +66,9 @@ skills/aws-analytics/
 | EMR の operation（`RunJobFlow`・`AddJobFlowSteps`・`DescribeCluster`・`TerminateJobFlows` 等）とデータ型・enum・エラー型 | api (emr) | [emr](references/api/emr/README.md) |
 | Entity Resolution の operation（`CreateMatchingWorkflow`・`StartMatchingJob`・`CreateIdMappingWorkflow` 等）とデータ型 | api (entityresolution) | [entityresolution](references/api/entityresolution/README.md) |
 | Firehose の operation（`CreateDeliveryStream`・`PutRecord`・`PutRecordBatch`・`UpdateDestination` 等）の入出力・エラー、データ型 | api (firehose) | [firehose](references/api/firehose/README.md) |
-| Glue の operation（`CreateJob`・`CreateCrawler`・`CreateTable`・`GetTable`・`GetJobRun`・`GetPartitions`・`ListJobs` 等。operations-1〜4 の範囲）とデータ型・enum・エラー型（`AccessDeniedException`・`AthenaConnectorSource`・`ApplyMapping`・`Blueprint`・`Action`・`AmazonRedshiftNodeData`・`Crawler`・`Table`・`Trigger`・`Job`・`Classifier`・`BatchTableOptimizer`・`WorkerType` 等。operations-5 以降は未収録） | api (glue) | [glue](references/api/glue/README.md) |
+| Glue の operation（`CreateJob`・`CreateCrawler`・`CreateTable`・`GetTable`・`GetJobRun`・`GetPartitions`・`ListJobs` 等。operations-1〜5 の範囲）とデータ型・enum・エラー型（`AccessDeniedException`・`AthenaConnectorSource`・`ApplyMapping`・`Blueprint`・`Action`・`AmazonRedshiftNodeData`・`Crawler`・`Table`・`Trigger`・`Job`・`Classifier`・`BatchTableOptimizer`・`WorkerType` 等。operations-6 は未収録） | api (glue) | [glue](references/api/glue/README.md) |
+| Kafka（MSK）のデータ型の part 1/2（`AmazonMskCluster`・`ApacheKafkaCluster` 等。shapes-2.md と operation は未収録） | api (kafka) | [kafka](references/api/kafka/README.md) |
+| Kinesis Data Analytics（v1）のデータ型（`ApplicationDetail`・`InputConfiguration` 等。operation は未収録） | api (kinesis-analytics) | [kinesis-analytics](references/api/kinesis-analytics/README.md) |
 
 ## 他スキルとの使い分け
 
