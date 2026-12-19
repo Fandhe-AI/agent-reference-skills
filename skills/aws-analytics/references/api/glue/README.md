@@ -282,6 +282,44 @@
 | `StopJobUpgradeAnalysis` | Stops an in-progress upgrade analysis. | [operations-5.md](operations-5.md#stopjobupgradeanalysis) |
 | `StopMaterializedViewRefreshTaskRun` | Stops a materialized view refresh task run for a specified materialized view. | [operations-5.md](operations-5.md#stopmaterializedviewrefreshtaskrun) |
 | `StopSession` | Stops the session. | [operations-5.md](operations-5.md#stopsession) |
+| `StopTrigger` | Stops a specified trigger. | [operations-6.md](operations-6.md#stoptrigger) |
+| `StopWorkflowRun` | Stops the execution of the specified workflow run. | [operations-6.md](operations-6.md#stopworkflowrun) |
+| `TagResource` | Adds tags to a resource. | [operations-6.md](operations-6.md#tagresource) |
+| `TestConnection` | Tests a connection to a service to validate the service credentials that you provide. | [operations-6.md](operations-6.md#testconnection) |
+| `UntagResource` | Removes tags from a resource. | [operations-6.md](operations-6.md#untagresource) |
+| `UpdateAsset` | Updates the name and description of an existing asset in Glue Data Catalog. | [operations-6.md](operations-6.md#updateasset) |
+| `UpdateBlueprint` | Updates a registered blueprint. | [operations-6.md](operations-6.md#updateblueprint) |
+| `UpdateCatalog` | Updates an existing catalog's properties in the Glue Data Catalog. | [operations-6.md](operations-6.md#updatecatalog) |
+| `UpdateClassifier` | Modifies an existing classifier (a `GrokClassifier`, an `XMLClassifier`, a `JsonClassifier`, or a `CsvClassifier`, ... | [operations-6.md](operations-6.md#updateclassifier) |
+| `UpdateColumnStatisticsForPartition` | Creates or updates partition statistics of columns. | [operations-6.md](operations-6.md#updatecolumnstatisticsforpartition) |
+| `UpdateColumnStatisticsForTable` | Creates or updates table statistics of columns. | [operations-6.md](operations-6.md#updatecolumnstatisticsfortable) |
+| `UpdateColumnStatisticsTaskSettings` | Updates settings for a column statistics task. | [operations-6.md](operations-6.md#updatecolumnstatisticstasksettings) |
+| `UpdateConnection` | Updates a connection definition in the Data Catalog. | [operations-6.md](operations-6.md#updateconnection) |
+| `UpdateCrawler` | Updates a crawler. | [operations-6.md](operations-6.md#updatecrawler) |
+| `UpdateCrawlerSchedule` | Updates the schedule of a crawler using a `cron` expression. | [operations-6.md](operations-6.md#updatecrawlerschedule) |
+| `UpdateDataQualityEvaluationConfig` | Updates a data quality evaluation configuration. | [operations-6.md](operations-6.md#updatedataqualityevaluationconfig) |
+| `UpdateDataQualityRuleset` | Updates the specified data quality ruleset. | [operations-6.md](operations-6.md#updatedataqualityruleset) |
+| `UpdateDatabase` | Updates an existing database definition in a Data Catalog. | [operations-6.md](operations-6.md#updatedatabase) |
+| `UpdateDevEndpoint` | Updates a specified development endpoint. | [operations-6.md](operations-6.md#updatedevendpoint) |
+| `UpdateGlossary` | Updates a business glossary in Glue Data Catalog. | [operations-6.md](operations-6.md#updateglossary) |
+| `UpdateGlossaryTerm` | Updates a glossary term in Glue Data Catalog. | [operations-6.md](operations-6.md#updateglossaryterm) |
+| `UpdateGlueIdentityCenterConfiguration` | Updates the existing Glue Identity Center configuration, allowing modification of scopes and permissions for the ... | [operations-6.md](operations-6.md#updateglueidentitycenterconfiguration) |
+| `UpdateIntegrationResourceProperty` | This API can be used for updating the `ResourceProperty` of the Glue connection (for the source) or Glue database ARN ... | [operations-6.md](operations-6.md#updateintegrationresourceproperty) |
+| `UpdateIntegrationTableProperties` | This API is used to provide optional override properties for the tables that need to be replicated. | [operations-6.md](operations-6.md#updateintegrationtableproperties) |
+| `UpdateJob` | Updates an existing job definition. | [operations-6.md](operations-6.md#updatejob) |
+| `UpdateJobFromSourceControl` | Synchronizes a job from the source control repository. | [operations-6.md](operations-6.md#updatejobfromsourcecontrol) |
+| `UpdateMLTransform` | Updates an existing machine learning transform. | [operations-6.md](operations-6.md#updatemltransform) |
+| `UpdatePartition` | Updates a partition. | [operations-6.md](operations-6.md#updatepartition) |
+| `UpdateRegistry` | Updates an existing registry which is used to hold a collection of schemas. | [operations-6.md](operations-6.md#updateregistry) |
+| `UpdateSchema` | Updates the description, compatibility setting, or version checkpoint for a schema set. | [operations-6.md](operations-6.md#updateschema) |
+| `UpdateSourceControlFromJob` | Synchronizes a job to the source control repository. | [operations-6.md](operations-6.md#updatesourcecontrolfromjob) |
+| `UpdateSystemTable` | Updates the status of a single Glue system table for the account in the current Region. | [operations-6.md](operations-6.md#updatesystemtable) |
+| `UpdateTable` | Updates a metadata table in the Data Catalog. | [operations-6.md](operations-6.md#updatetable) |
+| `UpdateTableOptimizer` | Updates the configuration for an existing table optimizer. | [operations-6.md](operations-6.md#updatetableoptimizer) |
+| `UpdateTrigger` | Updates a trigger definition. | [operations-6.md](operations-6.md#updatetrigger) |
+| `UpdateUsageProfile` | Update an Glue usage profile. | [operations-6.md](operations-6.md#updateusageprofile) |
+| `UpdateUserDefinedFunction` | Updates an existing function definition in the Data Catalog. | [operations-6.md](operations-6.md#updateuserdefinedfunction) |
+| `UpdateWorkflow` | Updates an existing workflow. | [operations-6.md](operations-6.md#updateworkflow) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `glue`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `glue`. | [shapes-2.md](shapes-2.md) |
 | Data types (shapes-3) | Structures, unions, enums and errors referenced by the operations of `glue`. | [shapes-3.md](shapes-3.md) |
