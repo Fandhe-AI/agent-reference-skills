@@ -18,3 +18,16 @@
 | `emr-containers` | IAM actions of Amazon EMR on EKS (EMR Containers) (25 actions, 5 resource types, 5 condition keys) | [emr-containers.md](emr-containers.md) |
 | `emr-serverless` | IAM actions of Amazon EMR Serverless (25 actions, 3 resource types, 3 condition keys) | [emr-serverless.md](emr-serverless.md) |
 | `entityresolution` | IAM actions of AWS Entity Resolution (40 actions, 5 resource types, 3 condition keys) | [entityresolution.md](entityresolution.md) |
+| `es` | IAM actions of Amazon OpenSearch Service (138 actions, 5 resource types, 5 condition keys) | [es.md](es.md) |
+| `firehose` | IAM actions of Amazon Kinesis Firehose (12 actions, 1 resource types, 3 condition keys) | [firehose.md](firehose.md) |
+| `glue` (part 1/2) | IAM actions of AWS Glue (312 actions, 25 resource types, 14 condition keys) | [glue-1.md](glue-1.md) |
+| `glue` (part 2/2) | IAM actions of AWS Glue (312 actions, 25 resource types, 14 condition keys) | [glue-2.md](glue-2.md) |
+| `kafka` | IAM actions of Amazon Managed Streaming for Apache Kafka (73 actions, 10 resource types, 4 condition keys) | [kafka.md](kafka.md) |
+| `kafka-cluster` | IAM actions of Apache Kafka APIs for Amazon MSK clusters (19 actions, 4 resource types, 1 condition keys) | [kafka-cluster.md](kafka-cluster.md) |
+| `kafkaconnect` | IAM actions of Amazon Managed Streaming for Kafka Connect (21 actions, 4 resource types, 3 condition keys) | [kafkaconnect.md](kafkaconnect.md) |
+| `kinesis` | IAM actions of Amazon Kinesis Data Streams (60 actions, 5 resource types, 6 condition keys) | [kinesis.md](kinesis.md) |
+| `kinesisanalytics` | IAM actions of Amazon Kinesis Analytics / Amazon Kinesis Analytics V2, one table row per documentation section (60 actions, 3 resource types, 6 condition keys) | [kinesisanalytics.md](kinesisanalytics.md) |
+| `lakeformation` | IAM actions of AWS Lake Formation (69 actions, 0 resource types, 1 condition keys) | [lakeformation.md](lakeformation.md) |
+| `opensearch` | IAM actions of Amazon OpenSearch (11 actions, 2 resource types, 0 condition keys) | [opensearch.md](opensearch.md) |
+| `osis` | IAM actions of Amazon OpenSearch Ingestion (23 actions, 3 resource types, 3 condition keys) | [osis.md](osis.md) |
+| `osm` | IAM actions of Amazon OpenSearch Memory (20 actions, 1 resource types, 6 condition keys) | [osm.md](osm.md) |
