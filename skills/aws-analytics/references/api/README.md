@@ -30,3 +30,4 @@
 | Amazon OpenSearch Memory (`opensearchmemory`) | Amazon OpenSearch Memory lets your AI agents and applications recall facts and summaries across sessions. | [opensearchmemory/README.md](opensearchmemory/README.md) |
 | OpenSearch Service Serverless (`opensearchserverless`) | Use the Amazon OpenSearch Serverless API to create, configure, and manage OpenSearch Serverless collections and ... | [opensearchserverless/README.md](opensearchserverless/README.md) |
 | Amazon OpenSearch Ingestion (`osis`) | Use the Amazon OpenSearch Ingestion API to create and manage ingestion pipelines. | [osis/README.md](osis/README.md) |
+| Amazon QuickSight (`quicksight`) | Amazon Quick Sight is a fully managed, serverless business intelligence service for the Amazon Web Services Cloud that ... | [quicksight/README.md](quicksight/README.md) |
