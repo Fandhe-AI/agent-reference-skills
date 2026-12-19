@@ -1,7 +1,7 @@
 ---
 name: aws-governance-ops
 description: >
-  AWS (Amazon Web Services) のガバナンス・運用系 API・データ型。abuse-signal・account・appconfig・appconfigdata・artifact・auditmanager・chatbot・config-service・controlcatalog・ram・resiliencehub・resiliencehubv2・resource-explorer-2・service-catalog・service-catalog-appregistry。CreateAbuseReport・CreateApplication・PutConfigRule・CreateApp・StartAppAssessment・StartTestRun・CreatePortfolio・CreateAttributeGroup。IAM actions・CLI 名。部分収録
+  AWS (Amazon Web Services) のガバナンス・運用系 API・データ型。abuse-signal・account・appconfig・appconfigdata・artifact・auditmanager・chatbot・config-service・controlcatalog・ram・resiliencehub・resiliencehubv2・resource-explorer-2・service-catalog・service-catalog-appregistry・service-quotas・ssm-contacts・ssm-guiconnect。PutConfigRule・CreatePortfolio・RequestServiceQuotaIncrease・StartEngagement。IAM actions・CLI 名。部分収録
 user-invocable: false
 ---
 
@@ -9,10 +9,10 @@ user-invocable: false
 
 AWS (Amazon Web Services) のガバナンス・運用系スキル。API モデルごとの operation・データ型・エラー型を収録する（機械生成）。
 
-- 収録済み（全 operation とデータ型・エラー型）: `abuse-signal`・`account`・`appconfig`・`appconfigdata`・`artifact`・`auditmanager`・`chatbot`・`config-service`・`controlcatalog`・`controltower`・`devops-agent`・`fis`・`health`・`license-manager`・`license-manager-linux-subscriptions`・`license-manager-user-subscriptions`・`mpa`・`notifications`・`notificationscontacts`・`ram`（AWS Resource Access Manager）・`resiliencehub`（AWS Resilience Hub）・`resiliencehubv2`（AWS Resilience Hub V2）・`resource-explorer-2`（AWS Resource Explorer）・`resource-groups`（AWS Resource Groups）・`resource-groups-tagging-api`（AWS Resource Groups Tagging API）・`service-catalog-appregistry`（AWS Service Catalog App Registry）。正式名は `references/api/README.md`
+- 収録済み（全 operation とデータ型・エラー型）: `abuse-signal`・`account`・`appconfig`・`appconfigdata`・`artifact`・`auditmanager`・`chatbot`・`config-service`・`controlcatalog`・`controltower`・`devops-agent`・`fis`・`health`・`license-manager`・`license-manager-linux-subscriptions`・`license-manager-user-subscriptions`・`mpa`・`notifications`・`notificationscontacts`・`ram`（AWS Resource Access Manager）・`resiliencehub`（AWS Resilience Hub）・`resiliencehubv2`（AWS Resilience Hub V2）・`resource-explorer-2`（AWS Resource Explorer）・`resource-groups`（AWS Resource Groups）・`resource-groups-tagging-api`（AWS Resource Groups Tagging API）・`service-catalog`（AWS Service Catalog）・`service-catalog-appregistry`（AWS Service Catalog App Registry）・`service-quotas`・`ssm-contacts`。正式名は `references/api/README.md`
 - 収録済み（一部）: `organizations`（AWS Organizations）の `shapes-1.md` と `operations-1.md`（`AcceptHandshake`〜`ListChildren`）
-- 収録済み（一部）: `service-catalog`（AWS Service Catalog）の `shapes-1.md` と `operations-1.md`（`AcceptPortfolioShare`〜`ListOrganizationPortfolioAccess`）
-- 未収録: ほかのモデル（`service-quotas` 〜 `uxc`）、`organizations` の `operations-2.md`（`ListCreateAccountStatus` 以降）、`service-catalog` の `operations-2.md`（`ListPortfolioAccess` 以降）
+- 収録済み（データ型のみ・operation は未収録）: `ssm-guiconnect`（AWS SSM-GUIConnect）の `shapes-1.md`
+- 未収録: ほかのモデル（`ssm`、`ssm-incidents` 〜 `uxc`）、`organizations` の `operations-2.md`（`ListCreateAccountStatus` 以降）、`ssm-guiconnect` の operation
 - 未収録: IAM アクションのページ（`references/iam-actions/`）
 - 未収録: 手書きガイド
 
@@ -38,7 +38,9 @@ skills/aws-governance-ops/
       resiliencehub/     # README.md / operations-1.md〜operations-2.md / shapes-1.md
       resiliencehubv2/   # README.md / operations-1.md〜operations-2.md / shapes-1.md〜shapes-2.md
       resource-explorer-2/ resource-groups/ resource-groups-tagging-api/ service-catalog-appregistry/  # 各 README.md / operations-1.md / shapes-1.md
-      service-catalog/   # README.md / operations-1.md / shapes-1.md（operations-2.md は未収録）
+      service-catalog/   # README.md / operations-1.md〜operations-2.md / shapes-1.md
+      service-quotas/ ssm-contacts/  # 各 README.md / operations-1.md / shapes-1.md
+      ssm-guiconnect/    # README.md / shapes-1.md のみ（operation は未収録）
 ```
 
 `samples/` と `scripts/` は無い。
@@ -52,8 +54,8 @@ skills/aws-governance-ops/
 補足:
 - operation は `### <Operation>` 見出しで引ける（例: `CreateAbuseReport`）
 - `IAM actions` 行は Service Authorization Reference 由来。`devops-agent` の prefix は `aidevops:`
-- 複数ページに分かれるモデル（`appconfig`・`auditmanager`・`config-service`・`devops-agent`・`license-manager`・`resiliencehub`・`resiliencehubv2`）は `operations-1.md`・`operations-2.md`（型は `shapes-N.md`）の両方を grep する。並びはアルファベット順ではない
-- `organizations` の operation は `operations-1.md` 収録分のみ。`service-catalog` も `operations-1.md` 収録分のみ（`ListOrganizationPortfolioAccess` まで）。IAM prefix は `notificationscontacts` が `notifications-contacts:`
+- 複数ページに分かれるモデル（`appconfig`・`auditmanager`・`config-service`・`devops-agent`・`license-manager`・`service-catalog`・`resiliencehub`・`resiliencehubv2`）は `operations-1.md`・`operations-2.md`（型は `shapes-N.md`）の両方を grep する。並びはアルファベット順ではない
+- `organizations` の operation は `operations-1.md` 収録分のみ。`ssm-guiconnect` は型のみ（`### <Name>` 見出しで引ける。operation は引けない）。IAM prefix は `notificationscontacts` が `notifications-contacts:`
 - 範囲外の operation とモデルは引けない
 - `Generated example (not in the official docs)` の要求行はモデル由来（ページ内の件数は `grep -c` で数える）
 
@@ -88,7 +90,10 @@ skills/aws-governance-ops/
 | ビュー・インデックス・デフォルトビュー・検索・セットアップとデータ型（`CreateView`・`CreateIndex`・`Search`） | resource-explorer-2 | `references/api/resource-explorer-2/README.md` |
 | リソースグループ・グループ設定・クエリ・tag-sync タスク・アカウント設定とデータ型（`CreateGroup`・`SearchResources`・`StartTagSyncTask`） | resource-groups | `references/api/resource-groups/README.md` |
 | タグ付きリソースの取得・タグ付け／解除・コンプライアンスサマリー・レポート作成とデータ型（`GetResources`・`TagResources`・`StartReportCreation`） | resource-groups-tagging-api | `references/api/resource-groups-tagging-api/README.md` |
-| ポートフォリオ・プロダクト・制約・プロビジョニングアーティファクト・TagOption・self-service action・共有・Organizations アクセス（`CreatePortfolio`・`CreateProduct`・`AssociatePrincipalWithPortfolio`。`ListOrganizationPortfolioAccess` まで）とデータ型 | service-catalog | `references/api/service-catalog/README.md` |
+| ポートフォリオ・プロダクト・制約・プロビジョニングアーティファクト・TagOption・self-service action・共有・Organizations アクセス（`CreatePortfolio`・`ProvisionProduct`・`SearchProducts`・`UpdatePortfolio`）とデータ型 | service-catalog | `references/api/service-catalog/README.md` |
+| クォータ・引き上げリクエスト・テンプレート・自動管理・使用率レポート・タグ（`ListServiceQuotas`・`RequestServiceQuotaIncrease`・`StartAutoManagement`）とデータ型 | service-quotas | `references/api/service-quotas/README.md` |
+| 連絡先・連絡チャネル・エスカレーション・エンゲージメント・ローテーション・オーバーライド・リソースポリシー・タグ（`CreateContact`・`StartEngagement`・`CreateRotation`）とデータ型 | ssm-contacts | `references/api/ssm-contacts/README.md` |
+| データ型のみ（`ConnectionRecordingPreferences`・`RecordingDestinations`・`S3Bucket`）。operation は未収録 | ssm-guiconnect | `references/api/ssm-guiconnect/README.md` |
 | アプリケーション・属性グループ・リソース関連付け・タグ・TagKey 構成（`CreateApplication`・`AssociateAttributeGroup`・`PutConfiguration`）とデータ型 | service-catalog-appregistry | `references/api/service-catalog-appregistry/README.md` |
 
 ## 他スキルとの使い分け
