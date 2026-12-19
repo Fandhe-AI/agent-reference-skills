@@ -8,18 +8,21 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `resource-explorer-2:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `resource-explorer-2` from the Service Authorization Reference.
 
-Snippet taken from https://docs.aws.amazon.com/resource-explorer/latest/userguide/security_iam_id-based-policy-examples.html (lines 98-110 of its Markdown twin https://docs.aws.amazon.com/resource-explorer/latest/userguide/security_iam_id-based-policy-examples.md, retrieved 2026-12-01, verbatim: a policy example from the service's own documentation):
+Snippet taken from https://docs.aws.amazon.com/resource-explorer/latest/userguide/security_iam_id-based-policy-examples.html (lines 59-74 of its Markdown twin https://docs.aws.amazon.com/resource-explorer/latest/userguide/security_iam_id-based-policy-examples.md, retrieved 2026-12-01, verbatim: a policy example from the service's own documentation):
 
 ```json
 {
     "Version":"2012-10-17",
     "Statement": [
         {
-            "Effect": "Deny",
-            "Action": "resource-explorer-2:CreateView",
-            "Resource": "*",
+            "Effect": "Allow",
+            "Action": [
+                "resource-explorer-2:GetView",
+                "resource-explorer-2:Search"
+            ],
+            "Resource": "arn:aws:resource-explorer-2:*:*:view/*",
             "Condition": {
-                "StringNotEquals": {"aws:ResourceTag/Allow-Create-View": "${aws:PrincipalTag/Allow-Create-View}"}
+                "StringEquals": {"aws:ResourceTag/Search-Group": "${aws:PrincipalTag/Search-Group}"}
             }
         }
     ]
