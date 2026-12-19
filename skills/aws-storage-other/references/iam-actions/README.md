@@ -9,3 +9,9 @@
 | `datasync` | IAM actions of AWS DataSync (66 actions, 6 resource types, 3 condition keys) | [datasync.md](datasync.md) |
 | `drs` | IAM actions of AWS Elastic Disaster Recovery (110 actions, 8 resource types, 5 condition keys) | [drs.md](drs.md) |
 | `elasticfilesystem` | IAM actions of Amazon Elastic File System (38 actions, 2 resource types, 7 condition keys) | [elasticfilesystem.md](elasticfilesystem.md) |
+| `fsx` | IAM actions of Amazon FSx (76 actions, 13 resource types, 10 condition keys) | [fsx.md](fsx.md) |
+| `glacier` | IAM actions of Amazon S3 Glacier (33 actions, 1 resource types, 2 condition keys) | [glacier.md](glacier.md) |
+| `snow-device-management` | IAM actions of AWS Snow Device Management (13 actions, 2 resource types, 3 condition keys) | [snow-device-management.md](snow-device-management.md) |
+| `snowball` | IAM actions of AWS Snowball (27 actions, 0 resource types, 0 condition keys) | [snowball.md](snowball.md) |
+| `storagegateway` | IAM actions of AWS Storage Gateway (97 actions, 9 resource types, 3 condition keys) | [storagegateway.md](storagegateway.md) |
+| `transfer` | IAM actions of AWS Transfer Family (72 actions, 9 resource types, 8 condition keys) | [transfer.md](transfer.md) |
