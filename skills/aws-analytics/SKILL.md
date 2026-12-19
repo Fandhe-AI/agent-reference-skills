@@ -9,9 +9,10 @@ user-invocable: false
 
 AWS (Amazon Web Services) の分析系スキル（Athena・Glue・EMR・Kinesis・Redshift・OpenSearch・QuickSight・Lake Formation など 32 モデルを対象）。
 
-- 収録済み（operation 全部とデータ型）: `athena`・`cleanrooms`・`cleanroomsml`・`cloudsearch`・`cloudsearch-domain`・`data-pipeline`・`databrew`・`dataexchange`・`datazone`・`elasticsearch-service`・`emr`・`emr-containers`・`emr-serverless`・`entityresolution`・`firehose`・`glue`・`kafka`・`kafkaconnect`・`kinesis`・`kinesis-analytics`・`kinesis-analytics-v2`・`lakeformation`・`mwaa`・`mwaa-serverless`・`opensearch`・`opensearchmemory`・`opensearchserverless`・`osis`・`quicksight`・`redshift`・`redshift-data`・`redshift-serverless`。operation は `operations-N.md`、データ型・enum・エラー型は `shapes-N.md`
+- 収録済み（operation 全部とデータ型）: 32 モデル（一覧は [api](references/api/README.md)）。operation は `operations-N.md`、データ型・enum・エラー型は `shapes-N.md`
 - 補足: `elasticsearch-service` はモデル ID のまま（CLI / boto3 は `es`）
-- 未収録: IAM アクションのページ（`references/iam-actions/`）・手書きガイド
+- 収録済み（IAM アクション、一部のみ）: `references/iam-actions/` の 16 プレフィックス（[iam-actions](references/iam-actions/README.md)。`dbqms` は Athena・Redshift のクエリエディタ用 Database Query Metadata Service）
+- 未収録: 上記以外の IAM アクション・手書きガイド
 
 参照本文は英語（Smithy モデル等の生成物）。
 
@@ -26,6 +27,7 @@ skills/aws-analytics/
       README.md
       <model>/               # README.md / operations-N.md / shapes-N.md（operation 付き 32 モデル）
       quicksight/            # README.md / shapes-1.md〜shapes-13.md / operations-1.md〜operations-7.md
+    iam-actions/             # 機械生成: Service Authorization Reference（<prefix>.md、16 プレフィックス）
 ```
 
 `samples/`・`scripts/` は無い。
@@ -34,14 +36,15 @@ skills/aws-analytics/
 
 1. 下記マッピング表で README を探す
 2. `references/api/<model>/README.md`（収録済みの 32 モデル）から operation またはデータ型のページを特定する
-3. 該当ページを Read する
+3. IAM アクションは `references/iam-actions/README.md` から `<prefix>.md` を探す
+4. 該当ページを Read する
 
 補足:
 - operation は `operations-N.md` の `### <Operation>` 見出し（例: `StartQueryExecution`）、データ型・enum・エラー型は `shapes-N.md` の `### <型名>` 見出し（例: `QueryExecution`）で引ける
 - `cleanroomsml` の IAM プレフィックスはページ上 `cleanrooms-ml:`
 - 各 operation の `IAM actions` 行は Service Authorization Reference 由来（`cloudsearch-domain` は `not listed in the Service Authorization Reference`）
 - `kinesis-analytics-v2` の IAM プレフィックスは `kinesisanalytics:`、CLI と boto3 のクライアント名は `kinesisanalyticsv2`
-- `mwaa` の IAM プレフィックスは `airflow:`、`mwaa-serverless` は `airflow-serverless:`
+- `mwaa` の IAM プレフィックスは `airflow:`、`mwaa-serverless` は `airflow-serverless:`、`opensearchserverless` は `aoss:`、`data-pipeline` は `datapipeline:`
 - `elasticsearch-service` の IAM は `es:`。`emr` は `elasticmapreduce:`。`emr-containers` / `emr-serverless` / `entityresolution` / `firehose` / `kafkaconnect` / `kinesis` は各モデル名と同じ。`kafka` は通常 `kafka:`、トピック操作（`CreateTopic` 等）は `kafka-cluster:`
 
 ## タスク → カテゴリ マッピング
@@ -49,18 +52,19 @@ skills/aws-analytics/
 | タスク | カテゴリ | 参照 README |
 |---|---|---|
 | 収録モデルの索引 | api | [api](references/api/README.md) |
-| Athena の operation（StartQueryExecution・GetQueryResults・CreateWorkGroup 等）の入出力・エラー、データ型 | api (athena) | [athena](references/api/athena/README.md) |
-| Clean Rooms の operation（CreateCollaboration・CreateMembership・StartProtectedQuery 等）の入出力・エラー、データ型・enum・エラー型 | api (cleanrooms) | [cleanrooms](references/api/cleanrooms/README.md) |
-| Clean Rooms ML の operation（CreateAudienceModel・CreateTrainedModel・StartAudienceGenerationJob 等）とデータ型 | api (cleanroomsml) | [cleanroomsml](references/api/cleanroomsml/README.md) |
-| CloudSearch の operation（CreateDomain・DefineIndexField・IndexDocuments 等）とデータ型 | api (cloudsearch) | [cloudsearch](references/api/cloudsearch/README.md) |
-| CloudSearch Domain の operation（Search・Suggest・UploadDocuments）とデータ型 | api (cloudsearch-domain) | [cloudsearch-domain](references/api/cloudsearch-domain/README.md) |
-| Data Pipeline の operation（CreatePipeline・PutPipelineDefinition・ActivatePipeline 等）とデータ型 | api (data-pipeline) | [data-pipeline](references/api/data-pipeline/README.md) |
+| IAM アクション（アクセスレベル・リソース型・ARN・condition key） | iam-actions | [iam-actions](references/iam-actions/README.md) |
+| Athena （StartQueryExecution・GetQueryResults 等） | api (athena) | [athena](references/api/athena/README.md) |
+| Clean Rooms （CreateCollaboration・CreateMembership 等） | api (cleanrooms) | [cleanrooms](references/api/cleanrooms/README.md) |
+| Clean Rooms ML （CreateAudienceModel・CreateTrainedModel 等） | api (cleanroomsml) | [cleanroomsml](references/api/cleanroomsml/README.md) |
+| CloudSearch （CreateDomain・DefineIndexField 等） | api (cloudsearch) | [cloudsearch](references/api/cloudsearch/README.md) |
+| CloudSearch Domain （Search・Suggest 等） | api (cloudsearch-domain) | [cloudsearch-domain](references/api/cloudsearch-domain/README.md) |
+| Data Pipeline （CreatePipeline・PutPipelineDefinition 等） | api (data-pipeline) | [data-pipeline](references/api/data-pipeline/README.md) |
 | Glue DataBrew の operation（CreateDataset・StartJobRun・CreateRecipe 等）とデータ型 | api (databrew) | [databrew](references/api/databrew/README.md) |
-| Data Exchange の operation（CreateDataSet・CreateJob・CreateDataGrant 等）とデータ型 | api (dataexchange) | [dataexchange](references/api/dataexchange/README.md) |
-| DataZone の operation（`CreateDomain`・`CreateProject`・`GetAsset`・`SearchListings` 等）とデータ型・enum・エラー型 | api (datazone) | [datazone](references/api/datazone/README.md) |
-| Elasticsearch Service の operation（`CreateElasticsearchDomain`・`UpgradeElasticsearchDomain` 等）とデータ型 | api (elasticsearch-service) | [elasticsearch-service](references/api/elasticsearch-service/README.md) |
-| EMR Containers の operation（`StartJobRun`・`CreateVirtualCluster`・`CreateManagedEndpoint` 等）とデータ型 | api (emr-containers) | [emr-containers](references/api/emr-containers/README.md) |
-| EMR Serverless の operation（`CreateApplication`・`StartApplication`・`StartJobRun`・`GetDashboardForJobRun` 等）とデータ型 | api (emr-serverless) | [emr-serverless](references/api/emr-serverless/README.md) |
+| Data Exchange （CreateDataSet・CreateJob 等） | api (dataexchange) | [dataexchange](references/api/dataexchange/README.md) |
+| DataZone （CreateDomain・CreateProject 等） | api (datazone) | [datazone](references/api/datazone/README.md) |
+| Elasticsearch Service （CreateElasticsearchDomain・UpgradeElasticsearchDomain 等） | api (elasticsearch-service) | [elasticsearch-service](references/api/elasticsearch-service/README.md) |
+| EMR Containers （StartJobRun・CreateVirtualCluster 等） | api (emr-containers) | [emr-containers](references/api/emr-containers/README.md) |
+| EMR Serverless （CreateApplication・StartApplication 等） | api (emr-serverless) | [emr-serverless](references/api/emr-serverless/README.md) |
 | EMR の operation（`RunJobFlow`・`AddJobFlowSteps`・`DescribeCluster`・`TerminateJobFlows` 等）とデータ型・enum・エラー型 | api (emr) | [emr](references/api/emr/README.md) |
 | Entity Resolution の operation（`CreateMatchingWorkflow`・`StartMatchingJob`・`CreateIdMappingWorkflow` 等）とデータ型 | api (entityresolution) | [entityresolution](references/api/entityresolution/README.md) |
 | Firehose の operation（`CreateDeliveryStream`・`PutRecord`・`PutRecordBatch`・`UpdateDestination` 等）の入出力・エラー、データ型 | api (firehose) | [firehose](references/api/firehose/README.md) |
@@ -97,14 +101,14 @@ skills/aws-analytics/
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。各ページの `source:` が `models/<model>/service/<版>/<model>-<版>.json` を指す
-- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、各サービスの `list_*.html`。cloudsearch-domain は対応節が無い）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
+- IAM アクションのページと operation の対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、各サービスの `list_*.html`。cloudsearch-domain は対応節が無い）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の各モデルの `service-2.json` から `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の各サービスのページに載るコマンドのみ
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
-- AWS ドキュメントの本文由来の内容（`references/api/` ページの「IAM actions」行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（MIT-0）は現在のページに含まれない（ポリシー例・コード例なし）
+- AWS ドキュメントの本文由来の内容（`references/api/` の「IAM actions」行と `references/iam-actions/`）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
+- AWS ドキュメントのコード（MIT-0）は IAM アクションの `athena`・`aoss`・`cloudsearch`・`databrew`・`datapipeline`・`emr-serverless` ページのポリシー例（`Snippet taken from`）のみ。他 10 ページはポリシー例なし
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
