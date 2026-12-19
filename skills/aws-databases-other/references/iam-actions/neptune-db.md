@@ -1,0 +1,71 @@
+---
+source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_neptunedata.html
+---
+
+# Amazon Neptune IAM actions, resources and condition keys (`neptune-db`)
+
+## Signature / Usage
+
+Use `neptune-db:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `neptune-db` from the Service Authorization Reference.
+
+## Options / Props
+
+### Actions
+
+| Action | Description | Access level | Resource types (*required) | Condition keys |
+|---|---|---|---|---|
+| `neptune-db:CancelLoaderJob` | Grants permission to cancel a loader job | Write | database\* | not listed |
+| `neptune-db:CancelMLDataProcessingJob` | Grants permission to cancel an ML data processing job | Write | database\* | not listed |
+| `neptune-db:CancelMLModelTrainingJob` | Grants permission to cancel an ML model training job | Write | database\* | not listed |
+| `neptune-db:CancelMLModelTransformJob` | Grants permission to cancel an ML model transform job | Write | database\* | not listed |
+| `neptune-db:CancelQuery` | Grants permission to cancel a query | Write | database\* | not listed |
+| `neptune-db:CreateMLEndpoint` | Grants permission to create an ML endpoint | Write | database\* | not listed |
+| `neptune-db:DeleteDataViaQuery` | Grants permission to run delete data via query APIs on database | Write | database\* | `neptune-db:QueryLanguage` |
+| `neptune-db:DeleteMLEndpoint` | Grants permission to delete an ML endpoint | Write | database\* | not listed |
+| `neptune-db:DeleteStatistics` | Grants permission to delete all the statistics in the database | Write | database\* | not listed |
+| `neptune-db:GetEngineStatus` | Grants permission to check the status of the Neptune engine | Read | database\* | not listed |
+| `neptune-db:GetGraphSummary` | Grants permission to get the graph summary from the database | Read | database\* | not listed |
+| `neptune-db:GetLoaderJobStatus` | Grants permission to check the status of a loader job | Read | database\* | not listed |
+| `neptune-db:GetMLDataProcessingJobStatus` | Grants permission to check the status of an ML data processing job | Read | database\* | not listed |
+| `neptune-db:GetMLEndpointStatus` | Grants permission to check the status of an ML endpoint | Read | database\* | not listed |
+| `neptune-db:GetMLModelTrainingJobStatus` | Grants permission to check the status of an ML model training job | Read | database\* | not listed |
+| `neptune-db:GetMLModelTransformJobStatus` | Grants permission to check the status of an ML model transform job | Read | database\* | not listed |
+| `neptune-db:GetQueryStatus` | Grants permission to check the status of all active queries | Read | database\* | `neptune-db:QueryLanguage` |
+| `neptune-db:GetStatisticsStatus` | Grants permission to check the status of statistics of the database | Read | database\* | not listed |
+| `neptune-db:GetStreamRecords` | Grants permission to fetch stream records from Neptune | Read | database\* | `neptune-db:QueryLanguage` |
+| `neptune-db:ListLoaderJobs` | Grants permission to list all the loader jobs | List | database\* | not listed |
+| `neptune-db:ListMLDataProcessingJobs` | Grants permission to list all the ML data processing jobs | List | database\* | not listed |
+| `neptune-db:ListMLEndpoints` | Grants permission to list all the ML endpoints | List | database\* | not listed |
+| `neptune-db:ListMLModelTrainingJobs` | Grants permission to list all the ML model training jobs | List | database\* | not listed |
+| `neptune-db:ListMLModelTransformJobs` | Grants permission to list all the ML model transform jobs | List | database\* | not listed |
+| `neptune-db:ManageStatistics` | Grants permission to manage statistics in the database | Write | database\* | not listed |
+| `neptune-db:ReadDataViaQuery` | Grants permission to run read data via query APIs on database | Read | database\* | `neptune-db:QueryLanguage` |
+| `neptune-db:ResetDatabase` | Grants permission to get the token needed for reset and resets the Neptune database | Write | database\* | not listed |
+| `neptune-db:StartLoaderJob` | Grants permission to start a loader job | Write | database\* | not listed |
+| `neptune-db:StartMLDataProcessingJob` | Grants permission to start an ML data processing job | Write | database\* | not listed |
+| `neptune-db:StartMLModelTrainingJob` | Grants permission to start an ML model training job | Write | database\* | not listed |
+| `neptune-db:StartMLModelTransformJob` | Grants permission to start an ML model transform job | Write | database\* | not listed |
+| `neptune-db:WriteDataViaQuery` | Grants permission to run write data via query APIs on database | Write | database\* | `neptune-db:QueryLanguage` |
+| `neptune-db:connect` | Grants permission to all data-access actions in engine versions prior to 1.2.0.0 | Write | database\* | not listed |
+
+### Resource types
+
+| Resource type | ARN | Condition keys |
+|---|---|---|
+| `database` | `arn:${Partition}:neptune-db:${Region}:${Account}:${ClusterResourceId}/*` | not listed |
+
+### Condition keys
+
+| Condition key | Description | Type |
+|---|---|---|
+| `neptune-db:QueryLanguage` | Filters access by graph model | String |
+
+## Notes
+
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_neptunedata.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- No policy example: none of the searched AWS documentation pages (1 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `neptune-db:`.
+- Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
+
+## Related
+
+- [README](README.md)
