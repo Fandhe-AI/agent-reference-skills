@@ -7,12 +7,12 @@ user-invocable: false
 
 # aws-analytics
 
-AWS (Amazon Web Services) の分析系スキル（Athena・Glue・EMR・Kinesis・Redshift・OpenSearch・QuickSight・Lake Formation など 32 モデルを対象）。現在は部分収録（`opensearchmemory` はデータ型のみ）。
+AWS (Amazon Web Services) の分析系スキル（Athena・Glue・EMR・Kinesis・Redshift・OpenSearch・QuickSight・Lake Formation など 32 モデルを対象）。現在は部分収録（`osis` はデータ型のみ）。
 
-- 収録済み（operation 全部とデータ型）: `athena`・`cleanrooms`・`cleanroomsml`・`cloudsearch`・`cloudsearch-domain`・`data-pipeline`・`databrew`・`dataexchange`・`datazone`・`elasticsearch-service`・`emr`・`emr-containers`・`emr-serverless`・`entityresolution`・`firehose`・`glue`・`kafka`・`kafkaconnect`・`kinesis`（Kinesis Data Streams）・`kinesis-analytics`（Kinesis Data Analytics v1）・`kinesis-analytics-v2`（Managed Service for Apache Flink）・`lakeformation`（Lake Formation）・`mwaa`（Amazon MWAA）・`mwaa-serverless`（Amazon MWAA Serverless）・`opensearch`（Amazon OpenSearch Service）。operation は `operations-N.md`、データ型・enum・エラー型は `shapes-N.md`（ページ数は各 README を参照）
-- データ型のみ: `opensearchmemory`（Amazon OpenSearch Memory）は `shapes-1.md` でデータ型を収録、operation は未収録
+- 収録済み（operation 全部とデータ型）: `athena`・`cleanrooms`・`cleanroomsml`・`cloudsearch`・`cloudsearch-domain`・`data-pipeline`・`databrew`・`dataexchange`・`datazone`・`elasticsearch-service`・`emr`・`emr-containers`・`emr-serverless`・`entityresolution`・`firehose`・`glue`・`kafka`・`kafkaconnect`・`kinesis`（Kinesis Data Streams）・`kinesis-analytics`（Kinesis Data Analytics v1）・`kinesis-analytics-v2`（Managed Service for Apache Flink）・`lakeformation`（Lake Formation）・`mwaa`（Amazon MWAA）・`mwaa-serverless`（Amazon MWAA Serverless）・`opensearch`（Amazon OpenSearch Service）・`opensearchmemory`（Amazon OpenSearch Memory）・`opensearchserverless`（Amazon OpenSearch Serverless）。operation は `operations-N.md`、データ型・enum・エラー型は `shapes-N.md`（ページ数は各 README を参照）
+- データ型のみ: `osis`（Amazon OpenSearch Ingestion）は `shapes-1.md` でデータ型を収録、operation は未収録
 - 補足: `elasticsearch-service` はモデル ID のまま（CLI / boto3 は `es`）
-- 未収録: 上記以外の 6 モデル（`opensearchserverless`・`osis`・`quicksight`・`redshift`・`redshift-data`・`redshift-serverless`）
+- 未収録: 上記以外の 4 モデル（`quicksight`・`redshift`・`redshift-data`・`redshift-serverless`）
 - 未収録: IAM アクションのページ（`references/iam-actions/`）・手書きガイド
 
 参照本文は英語（Smithy モデル等の生成物）。
@@ -26,8 +26,8 @@ skills/aws-analytics/
   references/
     api/                     # 機械生成: Smithy モデル
       README.md
-      <model>/               # README.md / operations-N.md / shapes-N.md（operation 付き 25 モデル）
-      opensearchmemory/      # README.md / shapes-1.md（データ型のみ）
+      <model>/               # README.md / operations-N.md / shapes-N.md（operation 付き 27 モデル）
+      osis/                  # README.md / shapes-1.md（データ型のみ）
 ```
 
 `samples/`・`scripts/` は無い。
@@ -35,7 +35,7 @@ skills/aws-analytics/
 ## 探索手順
 
 1. 下記マッピング表で README を探す
-2. `references/api/<model>/README.md`（収録済みの 26 モデル。`opensearchmemory` はデータ型のみ）から operation またはデータ型のページを特定する
+2. `references/api/<model>/README.md`（収録済みの 28 モデル。`osis` はデータ型のみ）から operation またはデータ型のページを特定する
 3. 該当ページを Read する
 
 補足:
@@ -76,7 +76,9 @@ skills/aws-analytics/
 | MWAA Serverless の operation（`CreateWorkflow`・`StartWorkflowRun`・`GetWorkflowRun` 等）とデータ型 | api (mwaa-serverless) | [mwaa-serverless](references/api/mwaa-serverless/README.md) |
 | MWAA の operation（`CreateEnvironment`・`GetEnvironment`・`UpdateEnvironment`・`InvokeRestApi`・`CreateCliToken` 等）とデータ型 | api (mwaa) | [mwaa](references/api/mwaa/README.md) |
 | OpenSearch Service の operation（`CreateDomain`・`DescribeDomain`・`UpdateDomainConfig`・`UpgradeDomain` 等）とデータ型（`DomainStatus`・`ClusterConfig`・`DomainEndpointOptions`・`VPCDerivedInfo` 等） | api (opensearch) | [opensearch](references/api/opensearch/README.md) |
-| OpenSearch Memory のデータ型（`Memory`・`Event`・`MemoryStrategy`・`SpaceSummary` 等。operation は未収録） | api (opensearchmemory) | [opensearchmemory](references/api/opensearchmemory/README.md) |
+| OpenSearch Memory の operation（`CreateSpace`・`CreateEvent`・`SearchMemories` 等）とデータ型（`Memory`・`Event`・`MemoryStrategy`・`SpaceSummary` 等） | api (opensearchmemory) | [opensearchmemory](references/api/opensearchmemory/README.md) |
+| OpenSearch Serverless の operation（`CreateCollection`・`CreateAccessPolicy`・`BatchGetCollection` 等）とデータ型（`CollectionDetail` 等） | api (opensearchserverless) | [opensearchserverless](references/api/opensearchserverless/README.md) |
+| OpenSearch Ingestion のデータ型（`Pipeline`・`PipelineBlueprint`・`BufferOptions` 等。operation は未収録） | api (osis) | [osis](references/api/osis/README.md) |
 
 ## 他スキルとの使い分け
 

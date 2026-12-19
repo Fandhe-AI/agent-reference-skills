@@ -28,3 +28,5 @@
 | AmazonMWAAServerless (`mwaa-serverless`) | Amazon Managed Workflows for Apache Airflow Serverless provides a managed workflow orchestration platform for running ... | [mwaa-serverless/README.md](mwaa-serverless/README.md) |
 | Amazon OpenSearch Service (`opensearch`) | Use the Amazon OpenSearch Service configuration API to create, configure, and manage OpenSearch Service domains. | [opensearch/README.md](opensearch/README.md) |
 | Amazon OpenSearch Memory (`opensearchmemory`) | Amazon OpenSearch Memory lets your AI agents and applications recall facts and summaries across sessions. | [opensearchmemory/README.md](opensearchmemory/README.md) |
+| OpenSearch Service Serverless (`opensearchserverless`) | Use the Amazon OpenSearch Serverless API to create, configure, and manage OpenSearch Serverless collections and ... | [opensearchserverless/README.md](opensearchserverless/README.md) |
+| Amazon OpenSearch Ingestion (`osis`) | Use the Amazon OpenSearch Ingestion API to create and manage ingestion pipelines. | [osis/README.md](osis/README.md) |
