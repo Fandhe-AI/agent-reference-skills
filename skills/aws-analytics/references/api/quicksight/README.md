@@ -49,6 +49,116 @@
 | `CreateVPCConnection` | Creates a new VPC connection. | [operations-1.md](operations-1.md#createvpcconnection) |
 | `DeleteAccessControlApplication` | Deletes an access control application. | [operations-1.md](operations-1.md#deleteaccesscontrolapplication) |
 | `DeleteAccessControlApplicationSecret` | Deletes a client secret from an access control application. | [operations-1.md](operations-1.md#deleteaccesscontrolapplicationsecret) |
+| `DeleteAccountCustomPermission` | Unapplies a custom permissions profile from an account. | [operations-2.md](operations-2.md#deleteaccountcustompermission) |
+| `DeleteAccountCustomization` | Deletes all Amazon Quick Sight customizations for the specified Amazon Web Services account and Quick Sight namespace. | [operations-2.md](operations-2.md#deleteaccountcustomization) |
+| `DeleteAccountSubscription` | Use the `DeleteAccountSubscription` operation to delete an Quick Sight account. | [operations-2.md](operations-2.md#deleteaccountsubscription) |
+| `DeleteActionConnector` | Hard deletes an action connector, making it unrecoverable. | [operations-2.md](operations-2.md#deleteactionconnector) |
+| `DeleteAgent` | Deletes an agent. | [operations-2.md](operations-2.md#deleteagent) |
+| `DeleteAnalysis` | Deletes an analysis from Amazon Quick Sight. | [operations-2.md](operations-2.md#deleteanalysis) |
+| `DeleteApp` | Deletes an app. | [operations-2.md](operations-2.md#deleteapp) |
+| `DeleteApprovalPolicy` | Deletes an approval policy in Quick Sight. | [operations-2.md](operations-2.md#deleteapprovalpolicy) |
+| `DeleteBrand` | Deletes an Quick Sight brand. | [operations-2.md](operations-2.md#deletebrand) |
+| `DeleteBrandAssignment` | Deletes a brand assignment. | [operations-2.md](operations-2.md#deletebrandassignment) |
+| `DeleteCustomPermissions` | Deletes a custom permissions profile. | [operations-2.md](operations-2.md#deletecustompermissions) |
+| `DeleteDashboard` | Deletes a dashboard. | [operations-2.md](operations-2.md#deletedashboard) |
+| `DeleteDataSet` | Deletes a dataset. | [operations-2.md](operations-2.md#deletedataset) |
+| `DeleteDataSetRefreshProperties` | Deletes the dataset refresh properties of the dataset. | [operations-2.md](operations-2.md#deletedatasetrefreshproperties) |
+| `DeleteDataSource` | Deletes the data source permanently. | [operations-2.md](operations-2.md#deletedatasource) |
+| `DeleteDefaultQBusinessApplication` | Deletes a linked Amazon Q Business application from an Quick Sight account | [operations-2.md](operations-2.md#deletedefaultqbusinessapplication) |
+| `DeleteDlpSetting` | Deletes a DLP setting configuration from an Amazon Web Services account. | [operations-2.md](operations-2.md#deletedlpsetting) |
+| `DeleteFlow` | Permanently deletes a flow from the specified Amazon Web Services account. | [operations-2.md](operations-2.md#deleteflow) |
+| `DeleteFolder` | Deletes an empty folder. | [operations-2.md](operations-2.md#deletefolder) |
+| `DeleteFolderMembership` | Removes an asset, such as a dashboard, analysis, or dataset, from a folder. | [operations-2.md](operations-2.md#deletefoldermembership) |
+| `DeleteGroup` | Removes a user group from Amazon Quick Sight. | [operations-2.md](operations-2.md#deletegroup) |
+| `DeleteGroupMembership` | Removes a user from a group so that the user is no longer a member of the group. | [operations-2.md](operations-2.md#deletegroupmembership) |
+| `DeleteIAMPolicyAssignment` | Deletes an existing IAM policy assignment. | [operations-2.md](operations-2.md#deleteiampolicyassignment) |
+| `DeleteIdentityPropagationConfig` | Deletes all access scopes and authorized targets that are associated with a service from the Quick Sight IAM Identity ... | [operations-2.md](operations-2.md#deleteidentitypropagationconfig) |
+| `DeleteInboundConnector` | Deletes an inbound connector. | [operations-2.md](operations-2.md#deleteinboundconnector) |
+| `DeleteKnowledgeBase` | Deletes a knowledge base. | [operations-2.md](operations-2.md#deleteknowledgebase) |
+| `DeleteKnowledgeBaseRefreshSchedule` | Deletes the refresh schedule for an Amazon Quick Sight knowledge base. | [operations-2.md](operations-2.md#deleteknowledgebaserefreshschedule) |
+| `DeleteLimitsProfile` | Deletes a limits profile. | [operations-2.md](operations-2.md#deletelimitsprofile) |
+| `DeleteNamespace` | Deletes a namespace and the users and groups that are associated with the namespace. | [operations-2.md](operations-2.md#deletenamespace) |
+| `DeleteOAuthClientApplication` | Deletes an OAuthClientApplication. | [operations-2.md](operations-2.md#deleteoauthclientapplication) |
+| `DeletePolicyAssignment` | Removes a governance policy from an Amazon Quick Sight principal. | [operations-2.md](operations-2.md#deletepolicyassignment) |
+| `DeleteRefreshSchedule` | Deletes a refresh schedule from a dataset. | [operations-2.md](operations-2.md#deleterefreshschedule) |
+| `DeleteRoleCustomPermission` | Removes custom permissions from the role. | [operations-2.md](operations-2.md#deleterolecustompermission) |
+| `DeleteRoleMembership` | Removes a group from a role. | [operations-2.md](operations-2.md#deleterolemembership) |
+| `DeleteSpace` | Deletes an Amazon QuickSight space. | [operations-2.md](operations-2.md#deletespace) |
+| `DeleteTemplate` | Deletes a template. | [operations-2.md](operations-2.md#deletetemplate) |
+| `DeleteTemplateAlias` | Deletes the item that the specified template alias points to. | [operations-2.md](operations-2.md#deletetemplatealias) |
+| `DeleteTheme` | Deletes a theme. | [operations-2.md](operations-2.md#deletetheme) |
+| `DeleteThemeAlias` | Deletes the version of the theme that the specified theme alias points to. | [operations-2.md](operations-2.md#deletethemealias) |
+| `DeleteTopic` | Deletes a topic. | [operations-2.md](operations-2.md#deletetopic) |
+| `DeleteTopicRefreshSchedule` | Deletes a topic refresh schedule. | [operations-2.md](operations-2.md#deletetopicrefreshschedule) |
+| `DeleteTopicV2` | Deletes a Q topic. | [operations-2.md](operations-2.md#deletetopicv2) |
+| `DeleteUser` | Deletes the Amazon Quick Sight user that is associated with the identity of the IAM user or role that's making the call. | [operations-2.md](operations-2.md#deleteuser) |
+| `DeleteUserByPrincipalId` | Deletes a user identified by its principal ID. | [operations-2.md](operations-2.md#deleteuserbyprincipalid) |
+| `DeleteUserCustomPermission` | Deletes a custom permissions profile from a user. | [operations-2.md](operations-2.md#deleteusercustompermission) |
+| `DeleteVPCConnection` | Deletes a VPC connection. | [operations-2.md](operations-2.md#deletevpcconnection) |
+| `DescribeAccessControlApplication` | Describes an access control application. | [operations-2.md](operations-2.md#describeaccesscontrolapplication) |
+| `DescribeAccountCustomPermission` | Describes the custom permissions profile that is applied to an account. | [operations-2.md](operations-2.md#describeaccountcustompermission) |
+| `DescribeAccountCustomization` | Describes the customizations associated with the provided Amazon Web Services account and Amazon Quick Sight namespace. | [operations-2.md](operations-2.md#describeaccountcustomization) |
+| `DescribeAccountSettings` | Describes the settings that were used when your Quick Sight subscription was first created in this Amazon Web Services ... | [operations-2.md](operations-2.md#describeaccountsettings) |
+| `DescribeAccountSubscription` | Use the DescribeAccountSubscription operation to receive a description of an Quick Sight account's subscription. | [operations-2.md](operations-2.md#describeaccountsubscription) |
+| `DescribeActionConnector` | Retrieves detailed information about an action connector, including its configuration, authentication settings, enabled ... | [operations-2.md](operations-2.md#describeactionconnector) |
+| `DescribeActionConnectorPermissions` | Retrieves the permissions configuration for an action connector, showing which users, groups, and namespaces have ... | [operations-2.md](operations-2.md#describeactionconnectorpermissions) |
+| `DescribeAgent` | Describes an agent. | [operations-2.md](operations-2.md#describeagent) |
+| `DescribeAgentPermissions` | Describes the resource permissions for an agent. | [operations-2.md](operations-2.md#describeagentpermissions) |
+| `DescribeAnalysis` | Provides a summary of the metadata for an analysis. | [operations-2.md](operations-2.md#describeanalysis) |
+| `DescribeAnalysisDefinition` | Provides a detailed description of the definition of an analysis. | [operations-2.md](operations-2.md#describeanalysisdefinition) |
+| `DescribeAnalysisPermissions` | Provides the read and write permissions for an analysis. | [operations-3.md](operations-3.md#describeanalysispermissions) |
+| `DescribeApp` | Describes an app. | [operations-3.md](operations-3.md#describeapp) |
+| `DescribeAppPermissions` | Describes the resource permissions for an app. | [operations-3.md](operations-3.md#describeapppermissions) |
+| `DescribeApprovalPolicy` | Describes an approval policy in Quick Sight. | [operations-3.md](operations-3.md#describeapprovalpolicy) |
+| `DescribeAssetBundleExportJob` | Describes an existing export job. | [operations-3.md](operations-3.md#describeassetbundleexportjob) |
+| `DescribeAssetBundleImportJob` | Describes an existing import job. | [operations-3.md](operations-3.md#describeassetbundleimportjob) |
+| `DescribeAutomationJob` | Retrieves the status and details of a specified automation job, including its status and outputs. | [operations-3.md](operations-3.md#describeautomationjob) |
+| `DescribeBrand` | Describes a brand. | [operations-3.md](operations-3.md#describebrand) |
+| `DescribeBrandAssignment` | Describes a brand assignment. | [operations-3.md](operations-3.md#describebrandassignment) |
+| `DescribeBrandPublishedVersion` | Describes the published version of the brand. | [operations-3.md](operations-3.md#describebrandpublishedversion) |
+| `DescribeCustomPermissions` | Describes a custom permissions profile. | [operations-3.md](operations-3.md#describecustompermissions) |
+| `DescribeDashboard` | Provides a summary for a dashboard. | [operations-3.md](operations-3.md#describedashboard) |
+| `DescribeDashboardDefinition` | Provides a detailed description of the definition of a dashboard. | [operations-3.md](operations-3.md#describedashboarddefinition) |
+| `DescribeDashboardPermissions` | Describes read and write permissions for a dashboard. | [operations-3.md](operations-3.md#describedashboardpermissions) |
+| `DescribeDashboardSnapshotJob` | Describes an existing snapshot job. | [operations-3.md](operations-3.md#describedashboardsnapshotjob) |
+| `DescribeDashboardSnapshotJobResult` | Describes the result of an existing snapshot job that has finished running. | [operations-3.md](operations-3.md#describedashboardsnapshotjobresult) |
+| `DescribeDashboardsQAConfiguration` | Describes an existing dashboard QA configuration. | [operations-3.md](operations-3.md#describedashboardsqaconfiguration) |
+| `DescribeDataSet` | Describes a dataset. | [operations-3.md](operations-3.md#describedataset) |
+| `DescribeDataSetPermissions` | Describes the permissions on a dataset. | [operations-3.md](operations-3.md#describedatasetpermissions) |
+| `DescribeDataSetRefreshProperties` | Describes the refresh properties of a dataset. | [operations-3.md](operations-3.md#describedatasetrefreshproperties) |
+| `DescribeDataSource` | Describes a data source. | [operations-3.md](operations-3.md#describedatasource) |
+| `DescribeDataSourcePermissions` | Describes the resource permissions for a data source. | [operations-3.md](operations-3.md#describedatasourcepermissions) |
+| `DescribeDefaultQBusinessApplication` | Describes a Amazon Q Business application that is linked to an Quick Sight account. | [operations-3.md](operations-3.md#describedefaultqbusinessapplication) |
+| `DescribeDlpSetting` | Describes the full configuration of a DLP setting in an Amazon Web Services account. | [operations-3.md](operations-3.md#describedlpsetting) |
+| `DescribeFlow` | Returns the full details of a flow for the latest version of the requested publish state. | [operations-3.md](operations-3.md#describeflow) |
+| `DescribeFolder` | Describes a folder. | [operations-3.md](operations-3.md#describefolder) |
+| `DescribeFolderPermissions` | Describes permissions for a folder. | [operations-3.md](operations-3.md#describefolderpermissions) |
+| `DescribeFolderResolvedPermissions` | Describes the folder resolved permissions. | [operations-3.md](operations-3.md#describefolderresolvedpermissions) |
+| `DescribeGroup` | Returns an Amazon Quick Sight group's description and Amazon Resource Name (ARN). | [operations-3.md](operations-3.md#describegroup) |
+| `DescribeGroupMembership` | Use the `DescribeGroupMembership` operation to determine if a user is a member of the specified group. | [operations-3.md](operations-3.md#describegroupmembership) |
+| `DescribeIAMPolicyAssignment` | Describes an existing IAM policy assignment, as specified by the assignment name. | [operations-3.md](operations-3.md#describeiampolicyassignment) |
+| `DescribeInboundConnector` | Describes an inbound connector. | [operations-3.md](operations-3.md#describeinboundconnector) |
+| `DescribeIngestion` | Describes a SPICE ingestion. | [operations-3.md](operations-3.md#describeingestion) |
+| `DescribeIpRestriction` | Provides a summary and status of IP rules. | [operations-3.md](operations-3.md#describeiprestriction) |
+| `DescribeKeyRegistration` | Describes all customer managed key registrations in a Quick Sight account. | [operations-3.md](operations-3.md#describekeyregistration) |
+| `DescribeKnowledgeBase` | Describes a knowledge base. | [operations-3.md](operations-3.md#describeknowledgebase) |
+| `DescribeKnowledgeBasePermissions` | Describes the resource permissions for a knowledge base. | [operations-3.md](operations-3.md#describeknowledgebasepermissions) |
+| `DescribeKnowledgeBaseRefreshSchedule` | Describes the refresh schedule for an Amazon Quick Sight knowledge base, including the schedule's frequency, start ... | [operations-3.md](operations-3.md#describeknowledgebaserefreshschedule) |
+| `DescribeLimitsProfile` | Describes the properties of an existing limits profile. | [operations-3.md](operations-3.md#describelimitsprofile) |
+| `DescribeNamespace` | Describes the current namespace. | [operations-3.md](operations-3.md#describenamespace) |
+| `DescribeOAuthClientApplication` | Describes an OAuthClientApplication. | [operations-3.md](operations-3.md#describeoauthclientapplication) |
+| `DescribeQPersonalizationConfiguration` | Describes a personalization configuration. | [operations-3.md](operations-3.md#describeqpersonalizationconfiguration) |
+| `DescribeQuickSightQSearchConfiguration` | Describes the state of a Quick Sight Q Search configuration. | [operations-3.md](operations-3.md#describequicksightqsearchconfiguration) |
+| `DescribeRefreshSchedule` | Provides a summary of a refresh schedule. | [operations-3.md](operations-3.md#describerefreshschedule) |
+| `DescribeResourcePermissions` | Describes the service role configuration for your Amazon Quick Sight account. | [operations-3.md](operations-3.md#describeresourcepermissions) |
+| `DescribeRoleCustomPermission` | Describes all custom permissions that are mapped to a role. | [operations-3.md](operations-3.md#describerolecustompermission) |
+| `DescribeSelfUpgradeConfiguration` | Describes the self-upgrade configuration for a Quick account. | [operations-3.md](operations-3.md#describeselfupgradeconfiguration) |
+| `DescribeSpace` | Describes an Amazon QuickSight space. | [operations-3.md](operations-3.md#describespace) |
+| `DescribeSpacePermissions` | Describes the permissions for an Amazon QuickSight space. | [operations-3.md](operations-3.md#describespacepermissions) |
+| `DescribeTemplate` | Describes a template's metadata. | [operations-3.md](operations-3.md#describetemplate) |
+| `DescribeTemplateAlias` | Describes the template alias for a template. | [operations-3.md](operations-3.md#describetemplatealias) |
+| `DescribeTemplateDefinition` | Provides a detailed description of the definition of a template. | [operations-3.md](operations-3.md#describetemplatedefinition) |
+| `DescribeTemplatePermissions` | Describes read and write permissions on a template. | [operations-3.md](operations-3.md#describetemplatepermissions) |
 | `DescribeTheme` | Describes a theme. | [operations-4.md](operations-4.md#describetheme) |
 | `DescribeThemeAlias` | Describes the alias for a theme. | [operations-4.md](operations-4.md#describethemealias) |
 | `DescribeThemePermissions` | Describes the read and write permissions for a theme. | [operations-4.md](operations-4.md#describethemepermissions) |
