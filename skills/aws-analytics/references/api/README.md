@@ -26,3 +26,4 @@
 | AWS Lake Formation (`lakeformation`) | Defines the public endpoint for the Lake Formation service. | [lakeformation/README.md](lakeformation/README.md) |
 | AmazonMWAA (`mwaa`) | This section contains the Amazon Managed Workflows for Apache Airflow (MWAA) API reference documentation. | [mwaa/README.md](mwaa/README.md) |
 | AmazonMWAAServerless (`mwaa-serverless`) | Amazon Managed Workflows for Apache Airflow Serverless provides a managed workflow orchestration platform for running ... | [mwaa-serverless/README.md](mwaa-serverless/README.md) |
+| Amazon OpenSearch Service (`opensearch`) | Use the Amazon OpenSearch Service configuration API to create, configure, and manage OpenSearch Service domains. | [opensearch/README.md](opensearch/README.md) |

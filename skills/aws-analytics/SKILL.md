@@ -1,18 +1,18 @@
 ---
 name: aws-analytics
 description: >
-  AWS (Amazon Web Services) の分析サービス。Athena・Clean Rooms (cleanrooms・cleanroomsml)・CloudSearch (cloudsearch-domain)・Data Pipeline・databrew・dataexchange・datazone・elasticsearch-service・emr・emr-containers・emr-serverless・entityresolution・firehose・glue・kafka・kafkaconnect (MSK)・kinesis・kinesis-analytics・lakeformation の operation・型（CreateJob・RunJobFlow・PutRecord・GetRecords）、IAM actions、boto3・CLI
+  AWS (Amazon Web Services) の分析。Athena・Clean Rooms(cleanrooms・cleanroomsml)・CloudSearch(cloudsearch-domain)・Data Pipeline・databrew・dataexchange・datazone・elasticsearch-service・emr・emr-containers・emr-serverless・entityresolution・firehose・glue・kafka・kafkaconnect(MSK)・kinesis・kinesis-analytics・lakeformation・mwaa・opensearch の operation・型（CreateJob・RunJobFlow・PutRecord・GetRecords）、IAM actions、boto3・CLI
 user-invocable: false
 ---
 
 # aws-analytics
 
-AWS (Amazon Web Services) の分析系スキル（Athena・Glue・EMR・Kinesis・Redshift・OpenSearch・QuickSight・Lake Formation など 32 モデルを対象）。現在は部分収録（`mwaa` はデータ型のみ）。
+AWS (Amazon Web Services) の分析系スキル（Athena・Glue・EMR・Kinesis・Redshift・OpenSearch・QuickSight・Lake Formation など 32 モデルを対象）。現在は部分収録（`opensearch` はデータ型のみ）。
 
-- 収録済み（operation 全部とデータ型）: `athena`・`cleanrooms`・`cleanroomsml`・`cloudsearch`・`cloudsearch-domain`・`data-pipeline`・`databrew`・`dataexchange`・`datazone`・`elasticsearch-service`・`emr`・`emr-containers`・`emr-serverless`・`entityresolution`・`firehose`・`glue`・`kafka`・`kafkaconnect`・`kinesis`（Kinesis Data Streams）・`kinesis-analytics`（Kinesis Data Analytics v1）・`kinesis-analytics-v2`（Managed Service for Apache Flink）・`lakeformation`（Lake Formation）・`mwaa-serverless`（Amazon MWAA Serverless）。operation は `operations-N.md`、データ型・enum・エラー型は `shapes-N.md`（ページ数は各 README を参照）
-- データ型のみ: `mwaa`（Amazon MWAA）は `shapes-1.md` でデータ型を収録、operation は未収録
-- 補足: `elasticsearch-service` はモデル ID のまま（CLI / boto3 は `es`）。`opensearch` は未収録
-- 未収録: 上記以外の 8 モデル（`opensearch`・`opensearchmemory`・`opensearchserverless`・`osis`・`quicksight`・`redshift`・`redshift-data`・`redshift-serverless`）
+- 収録済み（operation 全部とデータ型）: `athena`・`cleanrooms`・`cleanroomsml`・`cloudsearch`・`cloudsearch-domain`・`data-pipeline`・`databrew`・`dataexchange`・`datazone`・`elasticsearch-service`・`emr`・`emr-containers`・`emr-serverless`・`entityresolution`・`firehose`・`glue`・`kafka`・`kafkaconnect`・`kinesis`（Kinesis Data Streams）・`kinesis-analytics`（Kinesis Data Analytics v1）・`kinesis-analytics-v2`（Managed Service for Apache Flink）・`lakeformation`（Lake Formation）・`mwaa`（Amazon MWAA）・`mwaa-serverless`（Amazon MWAA Serverless）。operation は `operations-N.md`、データ型・enum・エラー型は `shapes-N.md`（ページ数は各 README を参照）
+- データ型のみ: `opensearch`（Amazon OpenSearch Service）は `shapes-1.md`〜`shapes-3.md` でデータ型を収録、operation は未収録
+- 補足: `elasticsearch-service` はモデル ID のまま（CLI / boto3 は `es`）
+- 未収録: 上記以外の 7 モデル（`opensearchmemory`・`opensearchserverless`・`osis`・`quicksight`・`redshift`・`redshift-data`・`redshift-serverless`）
 - 未収録: IAM アクションのページ（`references/iam-actions/`）・手書きガイド
 
 参照本文は英語（Smithy モデル等の生成物）。
@@ -26,8 +26,8 @@ skills/aws-analytics/
   references/
     api/                     # 機械生成: Smithy モデル
       README.md
-      <model>/               # README.md / operations-N.md / shapes-N.md（operation 付き 23 モデル）
-      mwaa/                  # README.md / shapes-1.md（データ型のみ）
+      <model>/               # README.md / operations-N.md / shapes-N.md（operation 付き 24 モデル）
+      opensearch/            # README.md / shapes-1.md〜shapes-3.md（データ型のみ）
 ```
 
 `samples/`・`scripts/` は無い。
@@ -35,7 +35,7 @@ skills/aws-analytics/
 ## 探索手順
 
 1. 下記マッピング表で README を探す
-2. `references/api/<model>/README.md`（収録済みの 24 モデル。`mwaa` はデータ型のみ）から operation またはデータ型のページを特定する
+2. `references/api/<model>/README.md`（収録済みの 25 モデル。`opensearch` はデータ型のみ）から operation またはデータ型のページを特定する
 3. 該当ページを Read する
 
 補足:
@@ -43,7 +43,7 @@ skills/aws-analytics/
 - `cleanroomsml` の IAM プレフィックスはページ上 `cleanrooms-ml:`
 - 各 operation の `IAM actions` 行は Service Authorization Reference 由来（`cloudsearch-domain` は `not listed in the Service Authorization Reference`）
 - `kinesis-analytics-v2` の IAM プレフィックスは `kinesisanalytics:`、CLI と boto3 のクライアント名は `kinesisanalyticsv2`
-- `mwaa-serverless` の IAM プレフィックスは `airflow-serverless:`
+- `mwaa` の IAM プレフィックスは `airflow:`、`mwaa-serverless` は `airflow-serverless:`
 - `elasticsearch-service` の IAM は `es:`。`emr` は `elasticmapreduce:`。`emr-containers` / `emr-serverless` / `entityresolution` / `firehose` / `kafkaconnect` / `kinesis` は各モデル名と同じ。`kafka` は通常 `kafka:`、トピック操作（`CreateTopic` 等）は `kafka-cluster:`
 
 ## タスク → カテゴリ マッピング
@@ -66,7 +66,7 @@ skills/aws-analytics/
 | EMR の operation（`RunJobFlow`・`AddJobFlowSteps`・`DescribeCluster`・`TerminateJobFlows` 等）とデータ型・enum・エラー型 | api (emr) | [emr](references/api/emr/README.md) |
 | Entity Resolution の operation（`CreateMatchingWorkflow`・`StartMatchingJob`・`CreateIdMappingWorkflow` 等）とデータ型 | api (entityresolution) | [entityresolution](references/api/entityresolution/README.md) |
 | Firehose の operation（`CreateDeliveryStream`・`PutRecord`・`PutRecordBatch`・`UpdateDestination` 等）の入出力・エラー、データ型 | api (firehose) | [firehose](references/api/firehose/README.md) |
-| Glue の operation（`CreateJob`・`CreateCrawler`・`CreateTable`・`GetTable`・`GetJobRun`・`GetPartitions`・`ListJobs` 等）とデータ型・enum・エラー型（`AccessDeniedException`・`AthenaConnectorSource`・`ApplyMapping`・`Blueprint`・`Crawler`・`Table`・`Trigger`・`Job`・`WorkerType` 等） | api (glue) | [glue](references/api/glue/README.md) |
+| Glue の operation（`CreateJob`・`CreateCrawler`・`CreateTable`・`GetTable`・`GetJobRun`・`GetPartitions`・`ListJobs` 等）とデータ型・enum・エラー型（`AccessDeniedException`・`Crawler`・`Table`・`Job`・`WorkerType` 等） | api (glue) | [glue](references/api/glue/README.md) |
 | Kafka（MSK）の operation（`CreateCluster`・`CreateTopic`・`RebootBroker`・`UpdateTopic` 等）とデータ型（`AmazonMskCluster`・`ApacheKafkaCluster` 等） | api (kafka) | [kafka](references/api/kafka/README.md) |
 | MSK Connect の operation（`CreateConnector`・`ListConnectors`・`PauseConnector`・`UpdateConnector` 等）とデータ型 | api (kafkaconnect) | [kafkaconnect](references/api/kafkaconnect/README.md) |
 | Kinesis Data Analytics（v1）の operation（`CreateApplication`・`DiscoverInputSchema`・`AddApplicationInput` 等）とデータ型（`ApplicationDetail`・`InputConfiguration` 等） | api (kinesis-analytics) | [kinesis-analytics](references/api/kinesis-analytics/README.md) |
@@ -74,7 +74,8 @@ skills/aws-analytics/
 | Managed Service for Apache Flink（Kinesis Data Analytics v2）の operation（`CreateApplication`・`StartApplication`・`UpdateApplication`・`CreateApplicationSnapshot`・`RollbackApplication` 等）とデータ型・enum・エラー型 | api (kinesis-analytics-v2) | [kinesis-analytics-v2](references/api/kinesis-analytics-v2/README.md) |
 | Lake Formation の operation（`GrantPermissions`・`CreateLFTag`・`GetDataCellsFilter` 等）とデータ型 | api (lakeformation) | [lakeformation](references/api/lakeformation/README.md) |
 | MWAA Serverless の operation（`CreateWorkflow`・`StartWorkflowRun`・`GetWorkflowRun` 等）とデータ型 | api (mwaa-serverless) | [mwaa-serverless](references/api/mwaa-serverless/README.md) |
-| MWAA のデータ型（`Environment`・`NetworkConfiguration` 等。operation は未収録） | api (mwaa) | [mwaa](references/api/mwaa/README.md) |
+| MWAA の operation（`CreateEnvironment`・`GetEnvironment`・`UpdateEnvironment`・`InvokeRestApi`・`CreateCliToken` 等）とデータ型 | api (mwaa) | [mwaa](references/api/mwaa/README.md) |
+| OpenSearch Service のデータ型（`DomainStatus`・`ClusterConfig`・`DomainEndpointOptions`・`VPCDerivedInfo` 等。operation は未収録） | api (opensearch) | [opensearch](references/api/opensearch/README.md) |
 
 ## 他スキルとの使い分け
 
