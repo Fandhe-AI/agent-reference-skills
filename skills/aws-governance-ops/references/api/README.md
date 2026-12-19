@@ -30,3 +30,6 @@
 | AWS Resource Groups Tagging API (`resource-groups-tagging-api`) | Resource Groups Tagging API | [resource-groups-tagging-api/README.md](resource-groups-tagging-api/README.md) |
 | AWS Service Catalog (`service-catalog`) | Service Catalog enables organizations to create and manage catalogs of IT services that are approved for Amazon Web ... | [service-catalog/README.md](service-catalog/README.md) |
 | AWS Service Catalog App Registry (`service-catalog-appregistry`) | Amazon Web Services Service Catalog AppRegistry enables organizations to understand the application context of their ... | [service-catalog-appregistry/README.md](service-catalog-appregistry/README.md) |
+| Service Quotas (`service-quotas`) | With Service Quotas, you can view and manage your quotas easily as your Amazon Web Services workloads grow. | [service-quotas/README.md](service-quotas/README.md) |
+| AWS Systems Manager Incident Manager Contacts (`ssm-contacts`) | Systems Manager Incident Manager is an incident management console designed to help users mitigate and recover from ... | [ssm-contacts/README.md](ssm-contacts/README.md) |
+| AWS SSM-GUIConnect (`ssm-guiconnect`) | Systems Manager GUI Connect, a component of Fleet Manager, lets you connect to your Window Server-type Amazon Elastic ... | [ssm-guiconnect/README.md](ssm-guiconnect/README.md) |

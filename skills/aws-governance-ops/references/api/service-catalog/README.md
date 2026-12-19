@@ -60,4 +60,36 @@
 | `ListConstraintsForPortfolio` | Lists the constraints for the specified portfolio and product. | [operations-1.md](operations-1.md#listconstraintsforportfolio) |
 | `ListLaunchPaths` | Lists the paths to the specified product. | [operations-1.md](operations-1.md#listlaunchpaths) |
 | `ListOrganizationPortfolioAccess` | Lists the organization nodes that have access to the specified portfolio. | [operations-1.md](operations-1.md#listorganizationportfolioaccess) |
+| `ListPortfolioAccess` | Lists the account IDs that have access to the specified portfolio. | [operations-2.md](operations-2.md#listportfolioaccess) |
+| `ListPortfolios` | Lists all portfolios in the catalog. | [operations-2.md](operations-2.md#listportfolios) |
+| `ListPortfoliosForProduct` | Lists all portfolios that the specified product is associated with. | [operations-2.md](operations-2.md#listportfoliosforproduct) |
+| `ListPrincipalsForPortfolio` | Lists all `PrincipalARN`s and corresponding `PrincipalType`s associated with the specified portfolio. | [operations-2.md](operations-2.md#listprincipalsforportfolio) |
+| `ListProvisionedProductPlans` | Lists the plans for the specified provisioned product or all plans to which the user has access. | [operations-2.md](operations-2.md#listprovisionedproductplans) |
+| `ListProvisioningArtifacts` | Lists all provisioning artifacts (also known as versions) for the specified product. | [operations-2.md](operations-2.md#listprovisioningartifacts) |
+| `ListProvisioningArtifactsForServiceAction` | Lists all provisioning artifacts (also known as versions) for the specified self-service action. | [operations-2.md](operations-2.md#listprovisioningartifactsforserviceaction) |
+| `ListRecordHistory` | Lists the specified requests or all performed requests. | [operations-2.md](operations-2.md#listrecordhistory) |
+| `ListResourcesForTagOption` | Lists the resources associated with the specified TagOption. | [operations-2.md](operations-2.md#listresourcesfortagoption) |
+| `ListServiceActions` | Lists all self-service actions. | [operations-2.md](operations-2.md#listserviceactions) |
+| `ListServiceActionsForProvisioningArtifact` | Returns a paginated list of self-service actions associated with the specified Product ID and Provisioning Artifact ID. | [operations-2.md](operations-2.md#listserviceactionsforprovisioningartifact) |
+| `ListStackInstancesForProvisionedProduct` | Returns summary information about stack instances that are associated with the specified `CFN_STACKSET` type ... | [operations-2.md](operations-2.md#liststackinstancesforprovisionedproduct) |
+| `ListTagOptions` | Lists the specified TagOptions or all TagOptions. | [operations-2.md](operations-2.md#listtagoptions) |
+| `NotifyProvisionProductEngineWorkflowResult` | Notifies the result of the provisioning engine execution. | [operations-2.md](operations-2.md#notifyprovisionproductengineworkflowresult) |
+| `NotifyTerminateProvisionedProductEngineWorkflowResult` | Notifies the result of the terminate engine execution. | [operations-2.md](operations-2.md#notifyterminateprovisionedproductengineworkflowresult) |
+| `NotifyUpdateProvisionedProductEngineWorkflowResult` | Notifies the result of the update engine execution. | [operations-2.md](operations-2.md#notifyupdateprovisionedproductengineworkflowresult) |
+| `ProvisionProduct` | Provisions the specified product. | [operations-2.md](operations-2.md#provisionproduct) |
+| `RejectPortfolioShare` | Rejects an offer to share the specified portfolio. | [operations-2.md](operations-2.md#rejectportfolioshare) |
+| `ScanProvisionedProducts` | Lists the provisioned products that are available (not terminated). | [operations-2.md](operations-2.md#scanprovisionedproducts) |
+| `SearchProducts` | Gets information about the products to which the caller has access. | [operations-2.md](operations-2.md#searchproducts) |
+| `SearchProductsAsAdmin` | Gets information about the products for the specified portfolio or all products. | [operations-2.md](operations-2.md#searchproductsasadmin) |
+| `SearchProvisionedProducts` | Gets information about the provisioned products that meet the specified criteria. | [operations-2.md](operations-2.md#searchprovisionedproducts) |
+| `TerminateProvisionedProduct` | Terminates the specified provisioned product. | [operations-2.md](operations-2.md#terminateprovisionedproduct) |
+| `UpdateConstraint` | Updates the specified constraint. | [operations-2.md](operations-2.md#updateconstraint) |
+| `UpdatePortfolio` | Updates the specified portfolio. | [operations-2.md](operations-2.md#updateportfolio) |
+| `UpdatePortfolioShare` | Updates the specified portfolio share. | [operations-2.md](operations-2.md#updateportfolioshare) |
+| `UpdateProduct` | Updates the specified product. | [operations-2.md](operations-2.md#updateproduct) |
+| `UpdateProvisionedProduct` | Requests updates to the configuration of the specified provisioned product. | [operations-2.md](operations-2.md#updateprovisionedproduct) |
+| `UpdateProvisionedProductProperties` | Requests updates to the properties of the specified provisioned product. | [operations-2.md](operations-2.md#updateprovisionedproductproperties) |
+| `UpdateProvisioningArtifact` | Updates the specified provisioning artifact (also known as a version) for the specified product. | [operations-2.md](operations-2.md#updateprovisioningartifact) |
+| `UpdateServiceAction` | Updates a self-service action. | [operations-2.md](operations-2.md#updateserviceaction) |
+| `UpdateTagOption` | Updates the specified TagOption. | [operations-2.md](operations-2.md#updatetagoption) |
 | Data types | Structures, unions, enums and errors referenced by the operations of `service-catalog`. | [shapes-1.md](shapes-1.md) |
