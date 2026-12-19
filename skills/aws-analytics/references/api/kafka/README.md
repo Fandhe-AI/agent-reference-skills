@@ -56,5 +56,24 @@
 | `ListVpcConnections` | Returns a list of all the VPC connections in this Region. | [operations-1.md](operations-1.md#listvpcconnections) |
 | `PutClusterPolicy` | Creates or updates the MSK cluster policy specified by the cluster Amazon Resource Name (ARN) in the request. | [operations-1.md](operations-1.md#putclusterpolicy) |
 | `RebootBroker` | Reboots brokers. | [operations-1.md](operations-1.md#rebootbroker) |
+| `RejectClientVpcConnection` | Returns empty response. | [operations-2.md](operations-2.md#rejectclientvpcconnection) |
+| `StartTopicReassignment` | Initiates topic partition reassignment between broker types in a mixed-mode cluster. | [operations-2.md](operations-2.md#starttopicreassignment) |
+| `StopTopicReassignment` | Stops an active topic reassignment operation. | [operations-2.md](operations-2.md#stoptopicreassignment) |
+| `TagResource` | Adds tags to the specified MSK resource. | [operations-2.md](operations-2.md#tagresource) |
+| `UntagResource` | Removes the tags associated with the keys that are provided in the query. | [operations-2.md](operations-2.md#untagresource) |
+| `UpdateBrokerCount` | Updates the number of broker nodes in the cluster. | [operations-2.md](operations-2.md#updatebrokercount) |
+| `UpdateBrokerStorage` | Updates the EBS storage associated with MSK brokers. | [operations-2.md](operations-2.md#updatebrokerstorage) |
+| `UpdateBrokerType` | Updates EC2 instance type. | [operations-2.md](operations-2.md#updatebrokertype) |
+| `UpdateChannel` | Updates the destination configuration of an existing channel. | [operations-2.md](operations-2.md#updatechannel) |
+| `UpdateClusterConfiguration` | Updates the cluster with the configuration that is specified in the request body. | [operations-2.md](operations-2.md#updateclusterconfiguration) |
+| `UpdateClusterKafkaVersion` | Updates the Apache Kafka version for the cluster. | [operations-2.md](operations-2.md#updateclusterkafkaversion) |
+| `UpdateConfiguration` | Updates an MSK configuration. | [operations-2.md](operations-2.md#updateconfiguration) |
+| `UpdateConnectivity` | Updates the cluster's connectivity configuration. | [operations-2.md](operations-2.md#updateconnectivity) |
+| `UpdateMonitoring` | Updates the monitoring settings for the cluster. | [operations-2.md](operations-2.md#updatemonitoring) |
+| `UpdateRebalancing` | Use this resource to update the intelligent rebalancing status of an Amazon MSK Provisioned cluster with Express ... | [operations-2.md](operations-2.md#updaterebalancing) |
+| `UpdateReplicationInfo` | Updates replication info of a replicator. | [operations-2.md](operations-2.md#updatereplicationinfo) |
+| `UpdateSecurity` | Updates the security settings for the cluster. | [operations-2.md](operations-2.md#updatesecurity) |
+| `UpdateStorage` | Updates cluster broker volume size (or) sets cluster storage mode to TIERED. | [operations-2.md](operations-2.md#updatestorage) |
+| `UpdateTopic` | Updates the configuration of the specified topic. | [operations-2.md](operations-2.md#updatetopic) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `kafka`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `kafka`. | [shapes-2.md](shapes-2.md) |

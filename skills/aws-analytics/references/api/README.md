@@ -20,5 +20,6 @@
 | AWS Glue (`glue`) | Defines the public endpoint for the Glue service. | [glue/README.md](glue/README.md) |
 | Managed Streaming for Kafka (`kafka`) | The operations for managing an Amazon MSK cluster. | [kafka/README.md](kafka/README.md) |
 | Managed Streaming for Kafka Connect (`kafkaconnect`) | (no description in the model) | [kafkaconnect/README.md](kafkaconnect/README.md) |
+| Amazon Kinesis (`kinesis`) | Amazon Kinesis Data Streams is a serverless data streaming service that ingests data once and fans it out to multiple ... | [kinesis/README.md](kinesis/README.md) |
 | Amazon Kinesis Analytics (`kinesis-analytics`) | This is the Amazon Kinesis Analytics v1 API Reference. | [kinesis-analytics/README.md](kinesis-analytics/README.md) |
 | Amazon Kinesis Analytics (`kinesis-analytics-v2`) | Amazon Managed Service for Apache Flink is a fully managed service that you can use to process and analyze streaming ... | [kinesis-analytics-v2/README.md](kinesis-analytics-v2/README.md) |
