@@ -36,3 +36,5 @@
 | AWS SSM-GUIConnect (`ssm-guiconnect`) | Systems Manager GUI Connect, a component of Fleet Manager, lets you connect to your Window Server-type Amazon Elastic ... | [ssm-guiconnect/README.md](ssm-guiconnect/README.md) |
 | AWS Systems Manager Incident Manager (`ssm-incidents`) | Systems Manager Incident Manager is an incident management console designed to help users mitigate and recover from ... | [ssm-incidents/README.md](ssm-incidents/README.md) |
 | AWS Systems Manager QuickSetup (`ssm-quicksetup`) | Quick Setup helps you quickly configure frequently used services and features with recommended best practices. | [ssm-quicksetup/README.md](ssm-quicksetup/README.md) |
+| AWS Support (`support`) | The Amazon Web Services Support API Reference is intended for programmers who need detailed information about the ... | [support/README.md](support/README.md) |
+| AWS Support App (`support-app`) | You can use the Amazon Web Services Support App in Slack API to manage your support cases in Slack for your Amazon Web ... | [support-app/README.md](support-app/README.md) |
