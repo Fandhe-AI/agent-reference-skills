@@ -24,3 +24,5 @@
 | Amazon Kinesis Analytics (`kinesis-analytics`) | This is the Amazon Kinesis Analytics v1 API Reference. | [kinesis-analytics/README.md](kinesis-analytics/README.md) |
 | Amazon Kinesis Analytics (`kinesis-analytics-v2`) | Amazon Managed Service for Apache Flink is a fully managed service that you can use to process and analyze streaming ... | [kinesis-analytics-v2/README.md](kinesis-analytics-v2/README.md) |
 | AWS Lake Formation (`lakeformation`) | Defines the public endpoint for the Lake Formation service. | [lakeformation/README.md](lakeformation/README.md) |
+| AmazonMWAA (`mwaa`) | This section contains the Amazon Managed Workflows for Apache Airflow (MWAA) API reference documentation. | [mwaa/README.md](mwaa/README.md) |
+| AmazonMWAAServerless (`mwaa-serverless`) | Amazon Managed Workflows for Apache Airflow Serverless provides a managed workflow orchestration platform for running ... | [mwaa-serverless/README.md](mwaa-serverless/README.md) |
