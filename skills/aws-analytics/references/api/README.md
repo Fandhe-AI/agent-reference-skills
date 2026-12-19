@@ -31,4 +31,6 @@
 | OpenSearch Service Serverless (`opensearchserverless`) | Use the Amazon OpenSearch Serverless API to create, configure, and manage OpenSearch Serverless collections and ... | [opensearchserverless/README.md](opensearchserverless/README.md) |
 | Amazon OpenSearch Ingestion (`osis`) | Use the Amazon OpenSearch Ingestion API to create and manage ingestion pipelines. | [osis/README.md](osis/README.md) |
 | Amazon QuickSight (`quicksight`) | Amazon Quick Sight is a fully managed, serverless business intelligence service for the Amazon Web Services Cloud that ... | [quicksight/README.md](quicksight/README.md) |
+| Amazon Redshift (`redshift`) | This is an interface reference for Amazon Redshift. | [redshift/README.md](redshift/README.md) |
 | Redshift Data API Service (`redshift-data`) | You can use the Amazon Redshift Data API to run queries on Amazon Redshift tables. | [redshift-data/README.md](redshift-data/README.md) |
+| Redshift Serverless (`redshift-serverless`) | This is an interface reference for Amazon Redshift Serverless. | [redshift-serverless/README.md](redshift-serverless/README.md) |
