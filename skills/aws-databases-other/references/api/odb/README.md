@@ -55,5 +55,40 @@
 | `ListCloudAutonomousVmClusters` | Lists all Autonomous VM clusters in a specified Cloud Exadata infrastructure. | [operations-1.md](operations-1.md#listcloudautonomousvmclusters) |
 | `ListCloudExadataInfrastructures` | Returns information about the Exadata infrastructures owned by your Amazon Web Services account. | [operations-1.md](operations-1.md#listcloudexadatainfrastructures) |
 | `ListCloudVmClusters` | Returns information about the VM clusters owned by your Amazon Web Services account or only the ones on the specified ... | [operations-1.md](operations-1.md#listcloudvmclusters) |
+| `ListDbNodes` | Returns information about the DB nodes for the specified VM cluster. | [operations-2.md](operations-2.md#listdbnodes) |
+| `ListDbServers` | Returns information about the database servers that belong to the specified Exadata infrastructure. | [operations-2.md](operations-2.md#listdbservers) |
+| `ListDbSystemShapes` | Returns information about the shapes that are available for an Exadata infrastructure. | [operations-2.md](operations-2.md#listdbsystemshapes) |
+| `ListExadbVmClusters` | Returns information about the Exascale VM clusters owned by your Amazon Web Services account. | [operations-2.md](operations-2.md#listexadbvmclusters) |
+| `ListExascaleDbStorageVaults` | Returns information about the Exascale storage vaults owned by your Amazon Web Services account. | [operations-2.md](operations-2.md#listexascaledbstoragevaults) |
+| `ListFlexComponents` | Returns information about the flex components that are available for an Exadata infrastructure. | [operations-2.md](operations-2.md#listflexcomponents) |
+| `ListGiMinorVersions` | Returns a list of the Oracle Grid Infrastructure (GI) minor versions for the specified major version. | [operations-2.md](operations-2.md#listgiminorversions) |
+| `ListGiVersions` | Returns information about Oracle Grid Infrastructure (GI) software versions that are available for a VM cluster for the ... | [operations-2.md](operations-2.md#listgiversions) |
+| `ListOdbNetworks` | Returns information about the ODB networks owned by your Amazon Web Services account. | [operations-2.md](operations-2.md#listodbnetworks) |
+| `ListOdbPeeringConnections` | Lists all ODB peering connections or those associated with a specific ODB network. | [operations-2.md](operations-2.md#listodbpeeringconnections) |
+| `ListSystemVersions` | Returns information about the system versions that are available for a VM cluster for the specified `giVersion` and ... | [operations-2.md](operations-2.md#listsystemversions) |
+| `ListTagsForResource` | Returns information about the tags applied to this resource. | [operations-2.md](operations-2.md#listtagsforresource) |
+| `RebootAutonomousDatabase` | Reboots the specified Autonomous Database. | [operations-2.md](operations-2.md#rebootautonomousdatabase) |
+| `RebootDbNode` | Reboots the specified DB node in a VM cluster. | [operations-2.md](operations-2.md#rebootdbnode) |
+| `RestoreAutonomousDatabase` | Restores the specified Autonomous Database to a point in time. | [operations-2.md](operations-2.md#restoreautonomousdatabase) |
+| `ShrinkAutonomousDatabase` | Shrinks the storage of the specified Autonomous Database to reclaim unused space. | [operations-2.md](operations-2.md#shrinkautonomousdatabase) |
+| `StartAutonomousDatabase` | Starts the specified Autonomous Database. | [operations-2.md](operations-2.md#startautonomousdatabase) |
+| `StartAutonomousDatabaseRefresh` | Starts a refresh of the specified refreshable clone Autonomous Database with data from its source database. | [operations-2.md](operations-2.md#startautonomousdatabaserefresh) |
+| `StartDbNode` | Starts the specified DB node in a VM cluster. | [operations-2.md](operations-2.md#startdbnode) |
+| `StopAutonomousDatabase` | Stops the specified Autonomous Database. | [operations-2.md](operations-2.md#stopautonomousdatabase) |
+| `StopDbNode` | Stops the specified DB node in a VM cluster. | [operations-2.md](operations-2.md#stopdbnode) |
+| `SwitchoverAutonomousDatabase` | Performs a switchover of the specified Autonomous Database to a standby peer database. | [operations-2.md](operations-2.md#switchoverautonomousdatabase) |
+| `TagResource` | Applies tags to the specified resource. | [operations-2.md](operations-2.md#tagresource) |
+| `UntagResource` | Removes tags from the specified resource. | [operations-2.md](operations-2.md#untagresource) |
+| `UpdateAutonomousDatabase` | Updates the properties of an Autonomous Database. | [operations-2.md](operations-2.md#updateautonomousdatabase) |
+| `UpdateAutonomousDatabaseBackup` | Updates the properties of an Autonomous Database backup. | [operations-2.md](operations-2.md#updateautonomousdatabasebackup) |
+| `UpdateCloudAutonomousVmCluster` | Updates the properties of the specified Autonomous VM cluster. | [operations-2.md](operations-2.md#updatecloudautonomousvmcluster) |
+| `UpdateCloudExadataInfrastructure` | Updates the properties of an Exadata infrastructure resource. | [operations-2.md](operations-2.md#updatecloudexadatainfrastructure) |
+| `UpdateCloudExadataInfrastructureStorageCapacity` | Adds storage capacity to the specified Exadata infrastructure. | [operations-2.md](operations-2.md#updatecloudexadatainfrastructurestoragecapacity) |
+| `UpdateCloudVmCluster` | Updates the properties of the specified VM cluster. | [operations-2.md](operations-2.md#updatecloudvmcluster) |
+| `UpdateExadbVmCluster` | Updates the specified Exascale VM cluster. | [operations-2.md](operations-2.md#updateexadbvmcluster) |
+| `UpdateExascaleCloudExadataInfrastructure` | Configures or updates the Exascale storage on an Exadata infrastructure. | [operations-2.md](operations-2.md#updateexascalecloudexadatainfrastructure) |
+| `UpdateExascaleDbStorageVault` | Updates the specified Exascale storage vault. | [operations-2.md](operations-2.md#updateexascaledbstoragevault) |
+| `UpdateOdbNetwork` | Updates properties of a specified ODB network. | [operations-2.md](operations-2.md#updateodbnetwork) |
+| `UpdateOdbPeeringConnection` | Modifies the settings of an Oracle Database@Amazon Web Services peering connection. | [operations-2.md](operations-2.md#updateodbpeeringconnection) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `odb`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `odb`. | [shapes-2.md](shapes-2.md) |
