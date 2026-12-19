@@ -1,7 +1,7 @@
 ---
 name: aws-analytics
 description: >
-  AWS (Amazon Web Services) の分析。Athena・Glue・Redshift(redshift-data・redshift-serverless)・QuickSight・EMR(emr-containers・emr-serverless)・Kinesis・firehose・OpenSearch・MSK(kafka・kafkaconnect)・lakeformation・datazone・cleanrooms・mwaa・databrew・dataexchange・datapipeline・cloudsearch・entityresolution・sqlworkbench・elasticsearch-service の operation・型（CreateDashboard・ExecuteStatement・RunJobFlow）、IAM、boto3・CLI
+  AWS 分析。Athena・Glue・Redshift(redshift-data・redshift-serverless)・QuickSight・sqlworkbench・EMR(emr-containers・emr-serverless)・Kinesis(kinesis-analytics)・firehose・OpenSearch・MSK(kafka・kafkaconnect)・lakeformation・datazone・cleanrooms(cleanroomsml)・cloudsearch(cloudsearch-domain)・mwaa・databrew・dataexchange の operation・型（CreateJob・RunJobFlow・PutRecord・GetRecords・ExecuteStatement）、IAM、boto3・CLI
 user-invocable: false
 ---
 
@@ -12,7 +12,7 @@ AWS (Amazon Web Services) の分析系スキル（Athena・Glue・EMR・Kinesis�
 - 収録済み（operation 全部とデータ型）: 32 モデルすべて（一覧は [api](references/api/README.md)）。operation は `operations-N.md`、データ型・enum・エラー型は `shapes-N.md`
 - 補足: `elasticsearch-service` はモデル ID のまま（CLI / boto3 は `es`）
 - 収録済み（IAM アクション）: `references/iam-actions/` の 33 プレフィックス・35 ページ（`glue` は `glue-1.md` / `glue-2.md`、`quicksight` は `quicksight-1.md` / `quicksight-2.md` の 2 分割。[iam-actions](references/iam-actions/README.md)。`dbqms` は Athena・Redshift のクエリエディタ用 Database Query Metadata Service）
-- 未収録: 手書きガイド（範囲は後日決定）
+- 未収録: 上記 33 プレフィックス以外の IAM アクション、手書きガイド（範囲は後日決定）
 
 ## ディレクトリ構成
 
