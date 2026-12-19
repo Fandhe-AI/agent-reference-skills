@@ -226,6 +226,62 @@
 | `ListIntegrationTableProperties` | Lists the integration table properties in your account. | [operations-4.md](operations-4.md#listintegrationtableproperties) |
 | `ListIterableForms` | Lists the items in an iterable form on an asset in Glue Data Catalog. | [operations-4.md](operations-4.md#listiterableforms) |
 | `ListJobs` | Retrieves the names of all job resources in this Amazon Web Services account, or the resources with the specified tag. | [operations-4.md](operations-4.md#listjobs) |
+| `ListMLTransforms` | Retrieves a sortable, filterable list of existing Glue machine learning transforms in this Amazon Web Services account, ... | [operations-5.md](operations-5.md#listmltransforms) |
+| `ListMaterializedViewRefreshTaskRuns` | List all task runs for a particular account. | [operations-5.md](operations-5.md#listmaterializedviewrefreshtaskruns) |
+| `ListRegistries` | Returns a list of registries that you have created, with minimal registry information. | [operations-5.md](operations-5.md#listregistries) |
+| `ListSchemaVersions` | Returns a list of schema versions that you have created, with minimal information. | [operations-5.md](operations-5.md#listschemaversions) |
+| `ListSchemas` | Returns a list of schemas with minimal details. | [operations-5.md](operations-5.md#listschemas) |
+| `ListSessions` | Retrieve a list of sessions. | [operations-5.md](operations-5.md#listsessions) |
+| `ListStatements` | Lists statements for the session. | [operations-5.md](operations-5.md#liststatements) |
+| `ListTableOptimizerRuns` | Lists the history of previous optimizer runs for a specific table. | [operations-5.md](operations-5.md#listtableoptimizerruns) |
+| `ListTriggers` | Retrieves the names of all trigger resources in this Amazon Web Services account, or the resources with the specified ... | [operations-5.md](operations-5.md#listtriggers) |
+| `ListUsageProfiles` | List all the Glue usage profiles. | [operations-5.md](operations-5.md#listusageprofiles) |
+| `ListWorkflows` | Lists names of workflows created in the account. | [operations-5.md](operations-5.md#listworkflows) |
+| `ModifyIntegration` | Modifies a Zero-ETL integration in the caller's account. | [operations-5.md](operations-5.md#modifyintegration) |
+| `PostLineageEvent` | Publishes a lineage event to the Glue Data Catalog. | [operations-5.md](operations-5.md#postlineageevent) |
+| `PublishDataQualityResultV2` | AWS Glue Data Quality uses this operation to publish a data quality result. | [operations-5.md](operations-5.md#publishdataqualityresultv2) |
+| `PutAsset` | Creates or updates an asset in Glue Data Catalog. | [operations-5.md](operations-5.md#putasset) |
+| `PutAttachment` | Attaches a form to an asset or an iterable form item in Glue Data Catalog. | [operations-5.md](operations-5.md#putattachment) |
+| `PutCatalogDiscovery` | Turns business context and search on or off for the Glue Data Catalog in your account. | [operations-5.md](operations-5.md#putcatalogdiscovery) |
+| `PutDataCatalogEncryptionSettings` | Sets the security configuration for a specified catalog. | [operations-5.md](operations-5.md#putdatacatalogencryptionsettings) |
+| `PutDataCatalogExportConfiguration` | Creates or updates the export configuration for the Glue Data Catalog. | [operations-5.md](operations-5.md#putdatacatalogexportconfiguration) |
+| `PutDataQualityProfileAnnotation` | Annotate all datapoints for a Profile. | [operations-5.md](operations-5.md#putdataqualityprofileannotation) |
+| `PutFormType` | Creates or updates a form type in Glue Data Catalog. | [operations-5.md](operations-5.md#putformtype) |
+| `PutResourcePolicy` | Sets the Data Catalog resource policy for access control. | [operations-5.md](operations-5.md#putresourcepolicy) |
+| `PutSchemaVersionMetadata` | Puts the metadata key value pair for a specified schema version ID. | [operations-5.md](operations-5.md#putschemaversionmetadata) |
+| `PutWorkflowRunProperties` | Puts the specified workflow run properties for the given workflow run. | [operations-5.md](operations-5.md#putworkflowrunproperties) |
+| `QuerySchemaVersionMetadata` | Queries for the schema version metadata information. | [operations-5.md](operations-5.md#queryschemaversionmetadata) |
+| `RegisterConnectionType` | Registers a custom connection type in Glue based on the configuration provided. | [operations-5.md](operations-5.md#registerconnectiontype) |
+| `RegisterSchemaVersion` | Adds a new version to the existing schema. | [operations-5.md](operations-5.md#registerschemaversion) |
+| `RemoveSchemaVersionMetadata` | Removes a key value pair from the schema version metadata for the specified schema version ID. | [operations-5.md](operations-5.md#removeschemaversionmetadata) |
+| `ResetJobBookmark` | Resets a bookmark entry. | [operations-5.md](operations-5.md#resetjobbookmark) |
+| `ResumeWorkflowRun` | Restarts selected nodes of a previous partially completed workflow run and resumes the workflow run. | [operations-5.md](operations-5.md#resumeworkflowrun) |
+| `RunStatement` | Executes the statement. | [operations-5.md](operations-5.md#runstatement) |
+| `SearchAssets` | Searches for assets in Glue Data Catalog using full-text search, filters, and sorting. | [operations-5.md](operations-5.md#searchassets) |
+| `SearchTables` | Searches a set of tables based on properties in the table metadata as well as on the parent database. | [operations-5.md](operations-5.md#searchtables) |
+| `StartBlueprintRun` | Starts a new run of the specified blueprint. | [operations-5.md](operations-5.md#startblueprintrun) |
+| `StartColumnStatisticsTaskRun` | Starts a column statistics task run, for a specified table and columns. | [operations-5.md](operations-5.md#startcolumnstatisticstaskrun) |
+| `StartColumnStatisticsTaskRunSchedule` | Starts a column statistics task run schedule. | [operations-5.md](operations-5.md#startcolumnstatisticstaskrunschedule) |
+| `StartCrawler` | Starts a crawl using the specified crawler, regardless of what is scheduled. | [operations-5.md](operations-5.md#startcrawler) |
+| `StartCrawlerSchedule` | Changes the schedule state of the specified crawler to `SCHEDULED`, unless the crawler is already running or the ... | [operations-5.md](operations-5.md#startcrawlerschedule) |
+| `StartDataQualityRuleRecommendationRun` | Starts a recommendation run that is used to generate rules when you don't know what rules to write. | [operations-5.md](operations-5.md#startdataqualityrulerecommendationrun) |
+| `StartDataQualityRulesetEvaluationRun` | Once you have a ruleset definition (either recommended or your own), you call this operation to evaluate the ruleset ... | [operations-5.md](operations-5.md#startdataqualityrulesetevaluationrun) |
+| `StartExportLabelsTaskRun` | Begins an asynchronous task to export all labeled data for a particular transform. | [operations-5.md](operations-5.md#startexportlabelstaskrun) |
+| `StartImportLabelsTaskRun` | Enables you to provide additional labels (examples of truth) to be used to teach the machine learning transform and ... | [operations-5.md](operations-5.md#startimportlabelstaskrun) |
+| `StartJobRun` | Starts a job run using a job definition. | [operations-5.md](operations-5.md#startjobrun) |
+| `StartJobUpgradeAnalysis` | Resumes an analysis that is waiting for upgrade consent. | [operations-5.md](operations-5.md#startjobupgradeanalysis) |
+| `StartMLEvaluationTaskRun` | Starts a task to estimate the quality of the transform. | [operations-5.md](operations-5.md#startmlevaluationtaskrun) |
+| `StartMLLabelingSetGenerationTaskRun` | Starts the active learning workflow for your machine learning transform to improve the transform's quality by ... | [operations-5.md](operations-5.md#startmllabelingsetgenerationtaskrun) |
+| `StartMaterializedViewRefreshTaskRun` | Starts a materialized view refresh task run for a specified materialized view. | [operations-5.md](operations-5.md#startmaterializedviewrefreshtaskrun) |
+| `StartTrigger` | Starts an existing trigger. | [operations-5.md](operations-5.md#starttrigger) |
+| `StartWorkflowRun` | Starts a new run of the specified workflow. | [operations-5.md](operations-5.md#startworkflowrun) |
+| `StopColumnStatisticsTaskRun` | Stops a task run for the specified table. | [operations-5.md](operations-5.md#stopcolumnstatisticstaskrun) |
+| `StopColumnStatisticsTaskRunSchedule` | Stops a column statistics task run schedule. | [operations-5.md](operations-5.md#stopcolumnstatisticstaskrunschedule) |
+| `StopCrawler` | If the specified crawler is running, stops the crawl. | [operations-5.md](operations-5.md#stopcrawler) |
+| `StopCrawlerSchedule` | Sets the schedule state of the specified crawler to `NOT_SCHEDULED`, but does not stop the crawler if it is already ... | [operations-5.md](operations-5.md#stopcrawlerschedule) |
+| `StopJobUpgradeAnalysis` | Stops an in-progress upgrade analysis. | [operations-5.md](operations-5.md#stopjobupgradeanalysis) |
+| `StopMaterializedViewRefreshTaskRun` | Stops a materialized view refresh task run for a specified materialized view. | [operations-5.md](operations-5.md#stopmaterializedviewrefreshtaskrun) |
+| `StopSession` | Stops the session. | [operations-5.md](operations-5.md#stopsession) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `glue`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `glue`. | [shapes-2.md](shapes-2.md) |
 | Data types (shapes-3) | Structures, unions, enums and errors referenced by the operations of `glue`. | [shapes-3.md](shapes-3.md) |
