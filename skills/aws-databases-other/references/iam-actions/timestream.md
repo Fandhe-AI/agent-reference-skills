@@ -8,11 +8,9 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `timestream:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `timestream` from the Service Authorization Reference.
 
-Snippet taken from https://docs.aws.amazon.com/timestream/latest/developerguide/security_iam_id-based-policy-examples.html (lines 418-429 of its Markdown twin https://docs.aws.amazon.com/timestream/latest/developerguide/security_iam_id-based-policy-examples.md, retrieved 2026-12-01, verbatim except for the placeholder braces removed and the trailing slash of the database ARN removed, as noted below: a policy example from the service's own documentation):
+Snippet taken from https://docs.aws.amazon.com/timestream/latest/developerguide/security_iam_id-based-policy-examples.html (lines 418-429 of its Markdown twin https://docs.aws.amazon.com/timestream/latest/developerguide/security_iam_id-based-policy-examples.md, retrieved 2026-12-01, verbatim except for the placeholder braces removed as noted below: a policy example from the service's own documentation):
 
 Adapted (not in the official docs): the Markdown twin wraps 1 placeholder value in this policy in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
-
-Corrected from the source: the example's `Resource` ends with a trailing slash (`database/sampleDB/`), which does not match the `database` resource type ARN `arn:${Partition}:timestream:${Region}:${Account}:database/${DatabaseName}` in the Resource types table below; the slash is removed so the policy grants `timestream:ListTables`.
 
 ```json
 {
@@ -23,7 +21,7 @@ Corrected from the source: the example's `Resource` ends with a trailing slash (
             "Action": [
                 "timestream:ListTables"
             ],
-            "Resource": "arn:aws:timestream:us-east-1:111122223333:database/sampleDB"
+            "Resource": "arn:aws:timestream:us-east-1:111122223333:database/sampleDB/"
         }
     ]
 }
@@ -132,7 +130,6 @@ Corrected from the source: the example's `Resource` ends with a trailing slash (
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_timestream.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - Source: https://docs.aws.amazon.com/timestream/latest/developerguide/security_iam_id-based-policy-examples.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/timestream/latest/developerguide/security_iam_id-based-policy-examples.md). The policy example in Signature / Usage is copied from this page of the service's own documentation with the change described in the next line (code in the AWS documentation: MIT-0).
 - Adapted from the official docs: in lines 418-429 the Markdown twin wraps 1 placeholder value of the policy example in double curly braces (for example `{{111122223333}}`); only the braces were removed, leaving the values unchanged.
-- Corrected from the official docs: the policy example's `Resource` had a trailing slash after the database name (`database/sampleDB/`); it is removed to match the `database` ARN format of the Service Authorization Reference (`.../database/${DatabaseName}`) in the Resource types table of this page.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 - API operations without an entry: the "API operations defined by" section of the reference has 33 entries for this prefix (the rows of "API operations and the actions they authorize"). For 1 further operation of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
 
