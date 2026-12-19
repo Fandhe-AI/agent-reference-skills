@@ -39,11 +39,10 @@ skills/aws-analytics/
 3. 該当ページを Read する
 
 補足:
-- operation は `operations-N.md` の `### <Operation>` 見出し（例: `StartQueryExecution`）、データ型・enum・エラー型は `shapes-N.md` の `### <型名>` 見出し（例: `QueryExecution`）で引ける
-- `cleanroomsml` の IAM プレフィックスはページ上 `cleanrooms-ml:`
+- operation は `operations-N.md` の `### <Operation>` 見出し、データ型・enum・エラー型は `shapes-N.md` の `### <型名>` 見出しで引ける
 - 各 operation の `IAM actions` 行は Service Authorization Reference 由来（`cloudsearch-domain` は `not listed in the Service Authorization Reference`）
-- `kinesis-analytics-v2` は IAM `kinesisanalytics:`、CLI・boto3 クライアント名 `kinesisanalyticsv2`。`mwaa` は `airflow:`、`mwaa-serverless` は `airflow-serverless:`
-- IAM プレフィックス: `elasticsearch-service` は `es:`、`emr` は `elasticmapreduce:`、`kafka` は通常 `kafka:`（トピック操作は `kafka-cluster:`）、他は各モデル名と同じ
+- IAM プレフィックスが異なるモデル: `cleanroomsml` は `cleanrooms-ml:`、`data-pipeline` は `datapipeline:`、`kinesis-analytics` と `kinesis-analytics-v2` は `kinesisanalytics:`、`mwaa` は `airflow:`、`mwaa-serverless` は `airflow-serverless:`、`elasticsearch-service` と `opensearch` は `es:`、`opensearchserverless` は `aoss:`、`opensearchmemory` は `osm:`、`emr` は `elasticmapreduce:`、`kafka` は`kafka:`（トピック操作は `kafka-cluster:`）
+- `kinesis-analytics-v2` の boto3 名は `kinesisanalyticsv2`
 
 ## タスク → カテゴリ マッピング
 
