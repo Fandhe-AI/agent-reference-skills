@@ -260,6 +260,75 @@
 | `UntagResource` | Removes a tag or tags from a resource. | [operations-5.md](operations-5.md#untagresource) |
 | `UpdateAccessControlApplication` | Updates an access control application. | [operations-5.md](operations-5.md#updateaccesscontrolapplication) |
 | `UpdateAccessControlApplicationSecret` | Updates the Amazon Web Services Secrets Manager secret ARNs of an IdP-provided client secret. | [operations-5.md](operations-5.md#updateaccesscontrolapplicationsecret) |
+| `UpdateAccountCustomPermission` | Applies a custom permissions profile to an account. | [operations-6.md](operations-6.md#updateaccountcustompermission) |
+| `UpdateAccountCustomization` | Updates Amazon Quick Sight customizations. | [operations-6.md](operations-6.md#updateaccountcustomization) |
+| `UpdateAccountSettings` | Updates the Amazon Quick Sight settings in your Amazon Web Services account. | [operations-6.md](operations-6.md#updateaccountsettings) |
+| `UpdateActionConnector` | Updates an existing action connector with new configuration details, authentication settings, or enabled actions. | [operations-6.md](operations-6.md#updateactionconnector) |
+| `UpdateActionConnectorPermissions` | Updates the permissions for an action connector by granting or revoking access for specific users and groups. | [operations-6.md](operations-6.md#updateactionconnectorpermissions) |
+| `UpdateAgent` | Updates an existing agent. | [operations-6.md](operations-6.md#updateagent) |
+| `UpdateAgentPermissions` | Updates the resource permissions for an agent. | [operations-6.md](operations-6.md#updateagentpermissions) |
+| `UpdateAnalysis` | Updates an analysis in Amazon Quick Sight | [operations-6.md](operations-6.md#updateanalysis) |
+| `UpdateAnalysisPermissions` | Updates the read and write permissions for an analysis. | [operations-6.md](operations-6.md#updateanalysispermissions) |
+| `UpdateAppPermissions` | Updates the resource permissions for an app. | [operations-6.md](operations-6.md#updateapppermissions) |
+| `UpdateApplicationWithTokenExchangeGrant` | Updates an Quick application with a token exchange grant. | [operations-6.md](operations-6.md#updateapplicationwithtokenexchangegrant) |
+| `UpdateApprovalPolicy` | Updates an approval policy in Quick Sight. | [operations-6.md](operations-6.md#updateapprovalpolicy) |
+| `UpdateBrand` | Updates a brand. | [operations-6.md](operations-6.md#updatebrand) |
+| `UpdateBrandAssignment` | Updates a brand assignment. | [operations-6.md](operations-6.md#updatebrandassignment) |
+| `UpdateBrandPublishedVersion` | Updates the published version of a brand. | [operations-6.md](operations-6.md#updatebrandpublishedversion) |
+| `UpdateCustomPermissions` | Updates a custom permissions profile. | [operations-6.md](operations-6.md#updatecustompermissions) |
+| `UpdateDashboard` | Updates a dashboard in an Amazon Web Services account. | [operations-6.md](operations-6.md#updatedashboard) |
+| `UpdateDashboardLinks` | Updates the linked analyses on a dashboard. | [operations-6.md](operations-6.md#updatedashboardlinks) |
+| `UpdateDashboardPermissions` | Updates read and write permissions on a dashboard. | [operations-6.md](operations-6.md#updatedashboardpermissions) |
+| `UpdateDashboardPublishedVersion` | Updates the published version of a dashboard. | [operations-6.md](operations-6.md#updatedashboardpublishedversion) |
+| `UpdateDashboardsQAConfiguration` | Updates a Dashboard QA configuration. | [operations-6.md](operations-6.md#updatedashboardsqaconfiguration) |
+| `UpdateDataSet` | Updates a dataset. | [operations-6.md](operations-6.md#updatedataset) |
+| `UpdateDataSetPermissions` | Updates the permissions on a dataset. | [operations-6.md](operations-6.md#updatedatasetpermissions) |
+| `UpdateDataSource` | Updates a data source. | [operations-6.md](operations-6.md#updatedatasource) |
+| `UpdateDataSourcePermissions` | Updates the permissions to a data source. | [operations-6.md](operations-6.md#updatedatasourcepermissions) |
+| `UpdateDefaultQBusinessApplication` | Updates a Amazon Q Business application that is linked to a Quick Sight account. | [operations-6.md](operations-6.md#updatedefaultqbusinessapplication) |
+| `UpdateDlpSetting` | Updates an existing DLP setting configuration in an Amazon Web Services account. | [operations-6.md](operations-6.md#updatedlpsetting) |
+| `UpdateFlow` | Updates an existing flow. | [operations-6.md](operations-6.md#updateflow) |
+| `UpdateFlowPermissions` | Updates permissions against principals on a flow. | [operations-6.md](operations-6.md#updateflowpermissions) |
+| `UpdateFolder` | Updates the name of a folder. | [operations-6.md](operations-6.md#updatefolder) |
+| `UpdateFolderPermissions` | Updates permissions of a folder. | [operations-6.md](operations-6.md#updatefolderpermissions) |
+| `UpdateGroup` | Changes a group description. | [operations-6.md](operations-6.md#updategroup) |
+| `UpdateIAMPolicyAssignment` | Updates an existing IAM policy assignment. | [operations-6.md](operations-6.md#updateiampolicyassignment) |
+| `UpdateIdentityPropagationConfig` | Adds or updates services and authorized targets to configure what the Quick Sight IAM Identity Center application can ... | [operations-6.md](operations-6.md#updateidentitypropagationconfig) |
+| `UpdateInboundConnector` | Updates an inbound connector. | [operations-6.md](operations-6.md#updateinboundconnector) |
+| `UpdateInboundConnectorApplicationAssociations` | Associates access control applications with an inbound connector, disassociates them from it, or both. | [operations-6.md](operations-6.md#updateinboundconnectorapplicationassociations) |
+| `UpdateIpRestriction` | Updates the content and status of IP rules. | [operations-6.md](operations-6.md#updateiprestriction) |
+| `UpdateKeyRegistration` | Updates a customer managed key in a Quick Sight account. | [operations-6.md](operations-6.md#updatekeyregistration) |
+| `UpdateKnowledgeBase` | Updates the properties of an existing knowledge base. | [operations-6.md](operations-6.md#updateknowledgebase) |
+| `UpdateKnowledgeBasePermissions` | Updates the resource permissions for a knowledge base. | [operations-6.md](operations-6.md#updateknowledgebasepermissions) |
+| `UpdateKnowledgeBaseRefreshSchedule` | Updates the refresh schedule for an Amazon Quick Sight knowledge base. | [operations-6.md](operations-6.md#updateknowledgebaserefreshschedule) |
+| `UpdateLimitsProfile` | Updates the properties of an existing limits profile. | [operations-6.md](operations-6.md#updatelimitsprofile) |
+| `UpdateOAuthClientApplication` | Updates an OAuthClientApplication. | [operations-6.md](operations-6.md#updateoauthclientapplication) |
+| `UpdatePublicSharingSettings` | Use the `UpdatePublicSharingSettings` operation to turn on or turn off the public sharing settings of an Amazon Quick ... | [operations-6.md](operations-6.md#updatepublicsharingsettings) |
+| `UpdateQPersonalizationConfiguration` | Updates a personalization configuration. | [operations-6.md](operations-6.md#updateqpersonalizationconfiguration) |
+| `UpdateQuickSightQSearchConfiguration` | Updates the state of a Quick Sight Q Search configuration. | [operations-6.md](operations-6.md#updatequicksightqsearchconfiguration) |
+| `UpdateRefreshSchedule` | Updates a refresh schedule for a dataset. | [operations-6.md](operations-6.md#updaterefreshschedule) |
+| `UpdateResourcePermissions` | Updates the service role configuration that Amazon Quick Sight uses to access resources in your Amazon Web Services ... | [operations-6.md](operations-6.md#updateresourcepermissions) |
+| `UpdateRoleCustomPermission` | Updates the custom permissions that are associated with a role. | [operations-6.md](operations-6.md#updaterolecustompermission) |
+| `UpdateSPICECapacityConfiguration` | Updates the SPICE capacity configuration for a Quick Sight account. | [operations-6.md](operations-6.md#updatespicecapacityconfiguration) |
+| `UpdateSelfUpgrade` | Updates a self-upgrade request for a Quick user by approving, denying, or verifying the request. | [operations-7.md](operations-7.md#updateselfupgrade) |
+| `UpdateSelfUpgradeConfiguration` | Updates the self-upgrade configuration for a Quick account. | [operations-7.md](operations-7.md#updateselfupgradeconfiguration) |
+| `UpdateSpace` | Updates the metadata of an Amazon QuickSight space. | [operations-7.md](operations-7.md#updatespace) |
+| `UpdateSpacePermissions` | Updates the permissions for an Amazon QuickSight space. | [operations-7.md](operations-7.md#updatespacepermissions) |
+| `UpdateSpaceResources` | Adds or removes resources from an Amazon QuickSight space. | [operations-7.md](operations-7.md#updatespaceresources) |
+| `UpdateTemplate` | Updates a template from an existing Amazon Quick Sight analysis or another template. | [operations-7.md](operations-7.md#updatetemplate) |
+| `UpdateTemplateAlias` | Updates the template alias of a template. | [operations-7.md](operations-7.md#updatetemplatealias) |
+| `UpdateTemplatePermissions` | Updates the resource permissions for a template. | [operations-7.md](operations-7.md#updatetemplatepermissions) |
+| `UpdateTheme` | Updates a theme. | [operations-7.md](operations-7.md#updatetheme) |
+| `UpdateThemeAlias` | Updates an alias of a theme. | [operations-7.md](operations-7.md#updatethemealias) |
+| `UpdateThemePermissions` | Updates the resource permissions for a theme. | [operations-7.md](operations-7.md#updatethemepermissions) |
+| `UpdateTopic` | Updates a topic. | [operations-7.md](operations-7.md#updatetopic) |
+| `UpdateTopicPermissions` | Updates the permissions of a topic. | [operations-7.md](operations-7.md#updatetopicpermissions) |
+| `UpdateTopicPermissionsV2` | Updates the permissions of a topic. | [operations-7.md](operations-7.md#updatetopicpermissionsv2) |
+| `UpdateTopicRefreshSchedule` | Updates a topic refresh schedule. | [operations-7.md](operations-7.md#updatetopicrefreshschedule) |
+| `UpdateTopicV2` | Updates the definition of a Q topic. | [operations-7.md](operations-7.md#updatetopicv2) |
+| `UpdateUser` | Updates an Amazon Quick Sight user. | [operations-7.md](operations-7.md#updateuser) |
+| `UpdateUserCustomPermission` | Updates a custom permissions profile for a user. | [operations-7.md](operations-7.md#updateusercustompermission) |
+| `UpdateVPCConnection` | Updates a VPC connection. | [operations-7.md](operations-7.md#updatevpcconnection) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `quicksight`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `quicksight`. | [shapes-2.md](shapes-2.md) |
 | Data types (shapes-3) | Structures, unions, enums and errors referenced by the operations of `quicksight`. | [shapes-3.md](shapes-3.md) |
