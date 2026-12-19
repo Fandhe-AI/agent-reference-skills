@@ -118,6 +118,114 @@
 | `GetClassifier` | Retrieve a classifier by name. | [operations-2.md](operations-2.md#getclassifier) |
 | `GetClassifiers` | Lists all classifier objects in the Data Catalog. | [operations-2.md](operations-2.md#getclassifiers) |
 | `GetColumnStatisticsForPartition` | Retrieves partition statistics of columns. | [operations-2.md](operations-2.md#getcolumnstatisticsforpartition) |
+| `GetColumnStatisticsForTable` | Retrieves table statistics of columns. | [operations-3.md](operations-3.md#getcolumnstatisticsfortable) |
+| `GetColumnStatisticsTaskRun` | Get the associated metadata/information for a task run, given a task run ID. | [operations-3.md](operations-3.md#getcolumnstatisticstaskrun) |
+| `GetColumnStatisticsTaskRuns` | Retrieves information about all runs associated with the specified table. | [operations-3.md](operations-3.md#getcolumnstatisticstaskruns) |
+| `GetColumnStatisticsTaskSettings` | Gets settings for a column statistics task. | [operations-3.md](operations-3.md#getcolumnstatisticstasksettings) |
+| `GetConnection` | Retrieves a connection definition from the Data Catalog. | [operations-3.md](operations-3.md#getconnection) |
+| `GetConnections` | Retrieves a list of connection definitions from the Data Catalog. | [operations-3.md](operations-3.md#getconnections) |
+| `GetCrawler` | Retrieves metadata for a specified crawler. | [operations-3.md](operations-3.md#getcrawler) |
+| `GetCrawlerMetrics` | Retrieves metrics about specified crawlers. | [operations-3.md](operations-3.md#getcrawlermetrics) |
+| `GetCrawlers` | Retrieves metadata for all crawlers defined in the customer account. | [operations-3.md](operations-3.md#getcrawlers) |
+| `GetCustomEntityType` | Retrieves the details of a custom pattern by specifying its name. | [operations-3.md](operations-3.md#getcustomentitytype) |
+| `GetDashboardUrl` | Retrieves the URL for the Spark monitoring dashboard for a Glue resource. | [operations-3.md](operations-3.md#getdashboardurl) |
+| `GetDataCatalogEncryptionSettings` | Retrieves the security configuration for a specified catalog. | [operations-3.md](operations-3.md#getdatacatalogencryptionsettings) |
+| `GetDataCatalogExportConfiguration` | Retrieves the current export configuration for the Glue Data Catalog. | [operations-3.md](operations-3.md#getdatacatalogexportconfiguration) |
+| `GetDataQualityEvaluationConfig` | Retrieves a data quality evaluation configuration. | [operations-3.md](operations-3.md#getdataqualityevaluationconfig) |
+| `GetDataQualityModel` | Retrieve the training status of the model along with more information (CompletedOn, StartedOn, FailureReason). | [operations-3.md](operations-3.md#getdataqualitymodel) |
+| `GetDataQualityModelResult` | Retrieve a statistic's predictions for a given Profile ID. | [operations-3.md](operations-3.md#getdataqualitymodelresult) |
+| `GetDataQualityResult` | Retrieves the result of a data quality rule evaluation. | [operations-3.md](operations-3.md#getdataqualityresult) |
+| `GetDataQualityResultV2` | Retrieves the result of a data quality rule evaluation published from any supported data platform. | [operations-3.md](operations-3.md#getdataqualityresultv2) |
+| `GetDataQualityRuleRecommendationRun` | Gets the specified recommendation run that was used to generate rules. | [operations-3.md](operations-3.md#getdataqualityrulerecommendationrun) |
+| `GetDataQualityRuleset` | Returns an existing ruleset by identifier or name. | [operations-3.md](operations-3.md#getdataqualityruleset) |
+| `GetDataQualityRulesetEvaluationRun` | Retrieves a specific run where a ruleset is evaluated against a data source. | [operations-3.md](operations-3.md#getdataqualityrulesetevaluationrun) |
+| `GetDatabase` | Retrieves the definition of a specified database. | [operations-3.md](operations-3.md#getdatabase) |
+| `GetDatabases` | Retrieves all databases defined in a given Data Catalog. | [operations-3.md](operations-3.md#getdatabases) |
+| `GetDataflowGraph` | Transforms a Python script into a directed acyclic graph (DAG). | [operations-3.md](operations-3.md#getdataflowgraph) |
+| `GetDevEndpoint` | Retrieves information about a specified development endpoint. | [operations-3.md](operations-3.md#getdevendpoint) |
+| `GetDevEndpoints` | Retrieves all the development endpoints in this Amazon Web Services account. | [operations-3.md](operations-3.md#getdevendpoints) |
+| `GetEntityRecords` | This API is used to query preview data from a given connection type or from a native Amazon S3 based Glue Data Catalog. | [operations-3.md](operations-3.md#getentityrecords) |
+| `GetFormType` | Retrieves a form type in Glue Data Catalog by its identifier. | [operations-3.md](operations-3.md#getformtype) |
+| `GetGlossary` | Retrieves a business glossary in Glue Data Catalog by its identifier. | [operations-3.md](operations-3.md#getglossary) |
+| `GetGlossaryTerm` | Retrieves a glossary term in Glue Data Catalog by its identifier. | [operations-3.md](operations-3.md#getglossaryterm) |
+| `GetGlueIdentityCenterConfiguration` | Retrieves the current Glue Identity Center configuration details, including the associated Identity Center instance and ... | [operations-3.md](operations-3.md#getglueidentitycenterconfiguration) |
+| `GetIntegrationResourceProperty` | This API is used for fetching the `ResourceProperty` of the Glue connection (for the source) or Glue database ARN (for ... | [operations-3.md](operations-3.md#getintegrationresourceproperty) |
+| `GetIntegrationTableProperties` | This API is used to retrieve optional override properties for the tables that need to be replicated. | [operations-3.md](operations-3.md#getintegrationtableproperties) |
+| `GetJob` | Retrieves an existing job definition. | [operations-3.md](operations-3.md#getjob) |
+| `GetJobBookmark` | Returns information on a job bookmark entry. | [operations-3.md](operations-3.md#getjobbookmark) |
+| `GetJobRun` | Retrieves the metadata for a given job run. | [operations-3.md](operations-3.md#getjobrun) |
+| `GetJobRuns` | Retrieves metadata for all runs of a given job definition. | [operations-3.md](operations-3.md#getjobruns) |
+| `GetJobUpgradeAnalysis` | Retrieves the current status and results of an upgrade analysis. | [operations-3.md](operations-3.md#getjobupgradeanalysis) |
+| `GetJobs` | Retrieves all current job definitions. | [operations-3.md](operations-3.md#getjobs) |
+| `GetLineageNode` | Retrieves a lineage node from the Glue Data Catalog, with the nodes immediately upstream and downstream of it. | [operations-3.md](operations-3.md#getlineagenode) |
+| `GetMLTaskRun` | Gets details for a specific task run on a machine learning transform. | [operations-3.md](operations-3.md#getmltaskrun) |
+| `GetMLTaskRuns` | Gets a list of runs for a machine learning transform. | [operations-3.md](operations-3.md#getmltaskruns) |
+| `GetMLTransform` | Gets an Glue machine learning transform artifact and all its corresponding metadata. | [operations-3.md](operations-3.md#getmltransform) |
+| `GetMLTransforms` | Gets a sortable, filterable list of existing Glue machine learning transforms. | [operations-3.md](operations-3.md#getmltransforms) |
+| `GetMapping` | Creates mappings. | [operations-3.md](operations-3.md#getmapping) |
+| `GetMaterializedViewRefreshTaskRun` | Get the associated metadata/information for a task run, given a task run ID. | [operations-3.md](operations-3.md#getmaterializedviewrefreshtaskrun) |
+| `GetPartition` | Retrieves information about a specified partition. | [operations-3.md](operations-3.md#getpartition) |
+| `GetPartitionIndexes` | Retrieves the partition indexes associated with a table. | [operations-3.md](operations-3.md#getpartitionindexes) |
+| `GetPartitions` | Retrieves information about the partitions in a table. | [operations-3.md](operations-3.md#getpartitions) |
+| `GetPlan` | Gets code to perform a specified mapping. | [operations-3.md](operations-3.md#getplan) |
+| `GetRegistry` | Describes the specified registry in detail. | [operations-3.md](operations-3.md#getregistry) |
+| `GetResourcePolicies` | Retrieves the resource policies set on individual resources by Resource Access Manager during cross-account permission ... | [operations-3.md](operations-3.md#getresourcepolicies) |
+| `GetResourcePolicy` | Retrieves a specified resource policy. | [operations-3.md](operations-3.md#getresourcepolicy) |
+| `GetSchema` | Describes the specified schema in detail. | [operations-4.md](operations-4.md#getschema) |
+| `GetSchemaByDefinition` | Retrieves a schema by the `SchemaDefinition`. | [operations-4.md](operations-4.md#getschemabydefinition) |
+| `GetSchemaVersion` | Get the specified schema by its unique ID assigned when a version of the schema is created or registered. | [operations-4.md](operations-4.md#getschemaversion) |
+| `GetSchemaVersionsDiff` | Fetches the schema version difference in the specified difference type between two stored schema versions in the Schema ... | [operations-4.md](operations-4.md#getschemaversionsdiff) |
+| `GetSecurityConfiguration` | Retrieves a specified security configuration. | [operations-4.md](operations-4.md#getsecurityconfiguration) |
+| `GetSecurityConfigurations` | Retrieves a list of all security configurations. | [operations-4.md](operations-4.md#getsecurityconfigurations) |
+| `GetSession` | Retrieves the session. | [operations-4.md](operations-4.md#getsession) |
+| `GetSessionEndpoint` | Returns the Spark Connect endpoint URL and authentication token for an interactive session. | [operations-4.md](operations-4.md#getsessionendpoint) |
+| `GetStatement` | Retrieves the statement. | [operations-4.md](operations-4.md#getstatement) |
+| `GetSystemLogsForJobRun` | Retrieves the system logs for a job run. | [operations-4.md](operations-4.md#getsystemlogsforjobrun) |
+| `GetSystemLogsForSession` | Retrieves the system logs for an interactive session. | [operations-4.md](operations-4.md#getsystemlogsforsession) |
+| `GetSystemTable` | Retrieves the status and configuration of a single Glue system table for the account in the current Region. | [operations-4.md](operations-4.md#getsystemtable) |
+| `GetTable` | Retrieves the `Table` definition in a Data Catalog for a specified table. | [operations-4.md](operations-4.md#gettable) |
+| `GetTableOptimizer` | Returns the configuration of all optimizers associated with a specified table. | [operations-4.md](operations-4.md#gettableoptimizer) |
+| `GetTableVersion` | Retrieves a specified version of a table. | [operations-4.md](operations-4.md#gettableversion) |
+| `GetTableVersions` | Retrieves a list of strings that identify available versions of a specified table. | [operations-4.md](operations-4.md#gettableversions) |
+| `GetTables` | Retrieves the definitions of some or all of the tables in a given `Database`. | [operations-4.md](operations-4.md#gettables) |
+| `GetTags` | Retrieves a list of tags associated with a resource. | [operations-4.md](operations-4.md#gettags) |
+| `GetTrigger` | Retrieves the definition of a trigger. | [operations-4.md](operations-4.md#gettrigger) |
+| `GetTriggers` | Gets all the triggers associated with a job. | [operations-4.md](operations-4.md#gettriggers) |
+| `GetUnfilteredPartitionMetadata` | Retrieves partition metadata from the Data Catalog that contains unfiltered metadata. | [operations-4.md](operations-4.md#getunfilteredpartitionmetadata) |
+| `GetUnfilteredPartitionsMetadata` | Retrieves partition metadata from the Data Catalog that contains unfiltered metadata. | [operations-4.md](operations-4.md#getunfilteredpartitionsmetadata) |
+| `GetUnfilteredTableMetadata` | Allows a third-party analytical engine to retrieve unfiltered table metadata from the Data Catalog. | [operations-4.md](operations-4.md#getunfilteredtablemetadata) |
+| `GetUsageProfile` | Retrieves information about the specified Glue usage profile. | [operations-4.md](operations-4.md#getusageprofile) |
+| `GetUserDefinedFunction` | Retrieves a specified function definition from the Data Catalog. | [operations-4.md](operations-4.md#getuserdefinedfunction) |
+| `GetUserDefinedFunctions` | Retrieves multiple function definitions from the Data Catalog. | [operations-4.md](operations-4.md#getuserdefinedfunctions) |
+| `GetWorkflow` | Retrieves resource metadata for a workflow. | [operations-4.md](operations-4.md#getworkflow) |
+| `GetWorkflowRun` | Retrieves the metadata for a given workflow run. | [operations-4.md](operations-4.md#getworkflowrun) |
+| `GetWorkflowRunProperties` | Retrieves the workflow run properties which were set during the run. | [operations-4.md](operations-4.md#getworkflowrunproperties) |
+| `GetWorkflowRuns` | Retrieves metadata for all runs of a given workflow. | [operations-4.md](operations-4.md#getworkflowruns) |
+| `ImportCatalogToGlue` | Imports an existing Amazon Athena Data Catalog to Glue. | [operations-4.md](operations-4.md#importcatalogtoglue) |
+| `ListAssetTypes` | Lists the asset types defined in Glue Data Catalog. | [operations-4.md](operations-4.md#listassettypes) |
+| `ListBlueprints` | Lists all the blueprint names in an account. | [operations-4.md](operations-4.md#listblueprints) |
+| `ListColumnStatisticsTaskRuns` | List all task runs for a particular account. | [operations-4.md](operations-4.md#listcolumnstatisticstaskruns) |
+| `ListConnectionTypes` | The `ListConnectionTypes` API provides a discovery mechanism to learn available connection types in Glue. | [operations-4.md](operations-4.md#listconnectiontypes) |
+| `ListCrawlers` | Retrieves the names of all crawler resources in this Amazon Web Services account, or the resources with the specified ... | [operations-4.md](operations-4.md#listcrawlers) |
+| `ListCrawls` | Returns all the crawls of a specified crawler. | [operations-4.md](operations-4.md#listcrawls) |
+| `ListCustomEntityTypes` | Lists all the custom patterns that have been created. | [operations-4.md](operations-4.md#listcustomentitytypes) |
+| `ListDataQualityEvaluationConfigs` | Lists the data quality evaluation configurations in your account, optionally filtered by level. | [operations-4.md](operations-4.md#listdataqualityevaluationconfigs) |
+| `ListDataQualityResults` | Returns all data quality execution results for your account. | [operations-4.md](operations-4.md#listdataqualityresults) |
+| `ListDataQualityResultsV2` | Returns a paginated list of data quality execution results for your account, filtered by the specified criteria. | [operations-4.md](operations-4.md#listdataqualityresultsv2) |
+| `ListDataQualityRuleRecommendationRuns` | Lists the recommendation runs meeting the filter criteria. | [operations-4.md](operations-4.md#listdataqualityrulerecommendationruns) |
+| `ListDataQualityRulesetEvaluationRuns` | Lists all the runs meeting the filter criteria, where a ruleset is evaluated against a data source. | [operations-4.md](operations-4.md#listdataqualityrulesetevaluationruns) |
+| `ListDataQualityRulesets` | Returns a paginated list of rulesets for the specified list of Glue tables. | [operations-4.md](operations-4.md#listdataqualityrulesets) |
+| `ListDataQualityStatisticAnnotations` | Retrieve annotations for a data quality statistic. | [operations-4.md](operations-4.md#listdataqualitystatisticannotations) |
+| `ListDataQualityStatistics` | Retrieves a list of data quality statistics. | [operations-4.md](operations-4.md#listdataqualitystatistics) |
+| `ListDevEndpoints` | Retrieves the names of all `DevEndpoint` resources in this Amazon Web Services account, or the resources with the ... | [operations-4.md](operations-4.md#listdevendpoints) |
+| `ListEntities` | Returns the available entities supported by the connection type. | [operations-4.md](operations-4.md#listentities) |
+| `ListFormTypes` | Lists the form types defined in Glue Data Catalog. | [operations-4.md](operations-4.md#listformtypes) |
+| `ListGlossaries` | Lists business glossaries in Glue Data Catalog. | [operations-4.md](operations-4.md#listglossaries) |
+| `ListGlossaryTerms` | Lists glossary terms within a business glossary in Glue Data Catalog. | [operations-4.md](operations-4.md#listglossaryterms) |
+| `ListIntegrationResourceProperties` | List integration resource properties for a single customer. | [operations-4.md](operations-4.md#listintegrationresourceproperties) |
+| `ListIntegrationTableProperties` | Lists the integration table properties in your account. | [operations-4.md](operations-4.md#listintegrationtableproperties) |
+| `ListIterableForms` | Lists the items in an iterable form on an asset in Glue Data Catalog. | [operations-4.md](operations-4.md#listiterableforms) |
+| `ListJobs` | Retrieves the names of all job resources in this Amazon Web Services account, or the resources with the specified tag. | [operations-4.md](operations-4.md#listjobs) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `glue`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `glue`. | [shapes-2.md](shapes-2.md) |
 | Data types (shapes-3) | Structures, unions, enums and errors referenced by the operations of `glue`. | [shapes-3.md](shapes-3.md) |
