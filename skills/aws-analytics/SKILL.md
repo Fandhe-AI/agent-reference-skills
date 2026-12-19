@@ -11,7 +11,7 @@ AWS (Amazon Web Services) の分析系スキル（Athena・Glue・EMR・Kinesis�
 
 - 収録済み（operation 全部とデータ型）: `athena`・`cleanrooms`・`cleanroomsml`・`cloudsearch`・`cloudsearch-domain`・`data-pipeline`・`databrew`・`dataexchange`・`datazone`・`elasticsearch-service`・`emr`・`emr-containers`・`emr-serverless`・`entityresolution`・`firehose`・`glue`・`kafka`・`kafkaconnect`・`kinesis`・`kinesis-analytics`・`kinesis-analytics-v2`・`lakeformation`・`mwaa`・`mwaa-serverless`・`opensearch`・`opensearchmemory`・`opensearchserverless`・`osis`・`quicksight`・`redshift`・`redshift-data`・`redshift-serverless`。operation は `operations-N.md`、データ型・enum・エラー型は `shapes-N.md`
 - 補足: `elasticsearch-service` はモデル ID のまま（CLI / boto3 は `es`）
-- 収録済み（IAM アクション、一部のみ）: `references/iam-actions/` の 16 プレフィックス（[iam-actions](references/iam-actions/README.md)。`dbqms` は Athena・Redshift のクエリエディタ用 Database Query Metadata Service）
+- 収録済み（IAM アクション、一部のみ）: `references/iam-actions/` の 28 プレフィックス・29 ページ（`glue` は `glue-1.md` / `glue-2.md` の 2 分割。[iam-actions](references/iam-actions/README.md)。`dbqms` は Athena・Redshift のクエリエディタ用 Database Query Metadata Service）
 - 未収録: 上記以外の IAM アクション・手書きガイド
 
 参照本文は英語（Smithy モデル等の生成物）。
@@ -27,7 +27,7 @@ skills/aws-analytics/
       README.md
       <model>/               # README.md / operations-N.md / shapes-N.md（operation 付き 32 モデル）
       quicksight/            # README.md / shapes-1.md〜shapes-13.md / operations-1.md〜operations-7.md
-    iam-actions/             # 機械生成: Service Authorization Reference（<prefix>.md、16 プレフィックス）
+    iam-actions/             # 機械生成: Service Authorization Reference（<prefix>.md、28 プレフィックス）
 ```
 
 `samples/`・`scripts/` は無い。
@@ -43,9 +43,9 @@ skills/aws-analytics/
 - operation は `operations-N.md` の `### <Operation>` 見出し（例: `StartQueryExecution`）、データ型・enum・エラー型は `shapes-N.md` の `### <型名>` 見出し（例: `QueryExecution`）で引ける
 - `cleanroomsml` の IAM プレフィックスはページ上 `cleanrooms-ml:`
 - 各 operation の `IAM actions` 行は Service Authorization Reference 由来（`cloudsearch-domain` は `not listed in the Service Authorization Reference`）
-- `kinesis-analytics-v2` の IAM プレフィックスは `kinesisanalytics:`、CLI と boto3 のクライアント名は `kinesisanalyticsv2`
+- `kinesis-analytics` / `kinesis-analytics-v2` の IAM プレフィックスは共に `kinesisanalytics:`（1 ページを共有）。v2 の CLI と boto3 のクライアント名は `kinesisanalyticsv2`
 - `mwaa` の IAM プレフィックスは `airflow:`、`mwaa-serverless` は `airflow-serverless:`、`opensearchserverless` は `aoss:`、`data-pipeline` は `datapipeline:`
-- `elasticsearch-service` の IAM は `es:`。`emr` は `elasticmapreduce:`。`emr-containers` / `emr-serverless` / `entityresolution` / `firehose` / `kafkaconnect` / `kinesis` は各モデル名と同じ。`kafka` は通常 `kafka:`、トピック操作（`CreateTopic` 等）は `kafka-cluster:`
+- `elasticsearch-service` と `opensearch` モデルの IAM は `es:`、`opensearchmemory` は `osm:`、`emr` は `elasticmapreduce:`。`kafka` は通常 `kafka:`、トピック操作（`CreateTopic` 等）は `kafka-cluster:`。`opensearch:` プレフィックスは独立ページ（`opensearch.md`、API モデルの operation には対応しない）
 
 ## タスク → カテゴリ マッピング
 
@@ -53,38 +53,38 @@ skills/aws-analytics/
 |---|---|---|
 | 収録モデルの索引 | api | [api](references/api/README.md) |
 | IAM アクション（アクセスレベル・リソース型・ARN・condition key） | iam-actions | [iam-actions](references/iam-actions/README.md) |
-| Athena の operation（StartQueryExecution・GetQueryResults・CreateWorkGroup 等）の入出力・エラー、データ型 | api (athena) | [athena](references/api/athena/README.md) |
-| Clean Rooms の operation（CreateCollaboration・CreateMembership・StartProtectedQuery 等）の入出力・エラー、データ型・enum・エラー型 | api (cleanrooms) | [cleanrooms](references/api/cleanrooms/README.md) |
-| Clean Rooms ML の operation（CreateAudienceModel・CreateTrainedModel・StartAudienceGenerationJob 等）とデータ型 | api (cleanroomsml) | [cleanroomsml](references/api/cleanroomsml/README.md) |
-| CloudSearch の operation（CreateDomain・DefineIndexField・IndexDocuments 等）とデータ型 | api (cloudsearch) | [cloudsearch](references/api/cloudsearch/README.md) |
+| Athena の operation（StartQueryExecution・GetQueryResults 等）とデータ型 | api (athena) | [athena](references/api/athena/README.md) |
+| Clean Rooms の operation（CreateCollaboration・CreateMembership 等）とデータ型 | api (cleanrooms) | [cleanrooms](references/api/cleanrooms/README.md) |
+| Clean Rooms ML の operation（CreateAudienceModel・CreateTrainedModel 等）とデータ型 | api (cleanroomsml) | [cleanroomsml](references/api/cleanroomsml/README.md) |
+| CloudSearch の operation（CreateDomain・DefineIndexField 等）とデータ型 | api (cloudsearch) | [cloudsearch](references/api/cloudsearch/README.md) |
 | CloudSearch Domain の operation（Search・Suggest・UploadDocuments）とデータ型 | api (cloudsearch-domain) | [cloudsearch-domain](references/api/cloudsearch-domain/README.md) |
-| Data Pipeline の operation（CreatePipeline・PutPipelineDefinition・ActivatePipeline 等）とデータ型 | api (data-pipeline) | [data-pipeline](references/api/data-pipeline/README.md) |
-| Glue DataBrew の operation（CreateDataset・StartJobRun・CreateRecipe 等）とデータ型 | api (databrew) | [databrew](references/api/databrew/README.md) |
-| Data Exchange の operation（CreateDataSet・CreateJob・CreateDataGrant 等）とデータ型 | api (dataexchange) | [dataexchange](references/api/dataexchange/README.md) |
-| DataZone の operation（`CreateDomain`・`CreateProject`・`GetAsset`・`SearchListings` 等）とデータ型・enum・エラー型 | api (datazone) | [datazone](references/api/datazone/README.md) |
+| Data Pipeline の operation（CreatePipeline・PutPipelineDefinition 等）とデータ型 | api (data-pipeline) | [data-pipeline](references/api/data-pipeline/README.md) |
+| Glue DataBrew の operation（CreateDataset・StartJobRun 等）とデータ型 | api (databrew) | [databrew](references/api/databrew/README.md) |
+| Data Exchange の operation（CreateDataSet・CreateJob 等）とデータ型 | api (dataexchange) | [dataexchange](references/api/dataexchange/README.md) |
+| DataZone の operation（`CreateDomain`・`CreateProject` 等）とデータ型 | api (datazone) | [datazone](references/api/datazone/README.md) |
 | Elasticsearch Service の operation（`CreateElasticsearchDomain`・`UpgradeElasticsearchDomain` 等）とデータ型 | api (elasticsearch-service) | [elasticsearch-service](references/api/elasticsearch-service/README.md) |
-| EMR Containers の operation（`StartJobRun`・`CreateVirtualCluster`・`CreateManagedEndpoint` 等）とデータ型 | api (emr-containers) | [emr-containers](references/api/emr-containers/README.md) |
-| EMR Serverless の operation（`CreateApplication`・`StartApplication`・`StartJobRun`・`GetDashboardForJobRun` 等）とデータ型 | api (emr-serverless) | [emr-serverless](references/api/emr-serverless/README.md) |
-| EMR の operation（`RunJobFlow`・`AddJobFlowSteps`・`DescribeCluster`・`TerminateJobFlows` 等）とデータ型・enum・エラー型 | api (emr) | [emr](references/api/emr/README.md) |
-| Entity Resolution の operation（`CreateMatchingWorkflow`・`StartMatchingJob`・`CreateIdMappingWorkflow` 等）とデータ型 | api (entityresolution) | [entityresolution](references/api/entityresolution/README.md) |
-| Firehose の operation（`CreateDeliveryStream`・`PutRecord`・`PutRecordBatch`・`UpdateDestination` 等）の入出力・エラー、データ型 | api (firehose) | [firehose](references/api/firehose/README.md) |
-| Glue の operation（`CreateJob`・`CreateCrawler`・`CreateTable`・`GetTable`・`GetJobRun`・`GetPartitions`・`ListJobs` 等）とデータ型・enum・エラー型（`AccessDeniedException`・`Crawler`・`Table`・`Job`・`WorkerType` 等） | api (glue) | [glue](references/api/glue/README.md) |
-| Kafka（MSK）の operation（`CreateCluster`・`CreateTopic`・`RebootBroker`・`UpdateTopic` 等）とデータ型（`AmazonMskCluster`・`ApacheKafkaCluster` 等） | api (kafka) | [kafka](references/api/kafka/README.md) |
-| MSK Connect の operation（`CreateConnector`・`ListConnectors`・`PauseConnector`・`UpdateConnector` 等）とデータ型 | api (kafkaconnect) | [kafkaconnect](references/api/kafkaconnect/README.md) |
-| Kinesis Data Analytics（v1）の operation（`CreateApplication`・`DiscoverInputSchema`・`AddApplicationInput` 等）とデータ型（`ApplicationDetail`・`InputConfiguration` 等） | api (kinesis-analytics) | [kinesis-analytics](references/api/kinesis-analytics/README.md) |
-| Kinesis Data Streams の operation（`PutRecord`・`GetRecords`・`CreateStream`・`SubscribeToShard` 等）とデータ型・enum・エラー型 | api (kinesis) | [kinesis](references/api/kinesis/README.md) |
-| Managed Service for Apache Flink（Kinesis Data Analytics v2）の operation（`CreateApplication`・`StartApplication`・`UpdateApplication`・`CreateApplicationSnapshot`・`RollbackApplication` 等）とデータ型・enum・エラー型 | api (kinesis-analytics-v2) | [kinesis-analytics-v2](references/api/kinesis-analytics-v2/README.md) |
-| Lake Formation の operation（`GrantPermissions`・`CreateLFTag`・`GetDataCellsFilter` 等）とデータ型 | api (lakeformation) | [lakeformation](references/api/lakeformation/README.md) |
-| MWAA Serverless の operation（`CreateWorkflow`・`StartWorkflowRun`・`GetWorkflowRun` 等）とデータ型 | api (mwaa-serverless) | [mwaa-serverless](references/api/mwaa-serverless/README.md) |
-| MWAA の operation（`CreateEnvironment`・`GetEnvironment`・`UpdateEnvironment`・`InvokeRestApi`・`CreateCliToken` 等）とデータ型 | api (mwaa) | [mwaa](references/api/mwaa/README.md) |
-| OpenSearch Service の operation（`CreateDomain`・`DescribeDomain`・`UpdateDomainConfig`・`UpgradeDomain` 等）とデータ型（`DomainStatus`・`ClusterConfig`・`DomainEndpointOptions`・`VPCDerivedInfo` 等） | api (opensearch) | [opensearch](references/api/opensearch/README.md) |
-| OpenSearch Memory の operation（`CreateSpace`・`CreateEvent`・`SearchMemories` 等）とデータ型（`Memory`・`Event`・`MemoryStrategy`・`SpaceSummary` 等） | api (opensearchmemory) | [opensearchmemory](references/api/opensearchmemory/README.md) |
-| OpenSearch Serverless の operation（`CreateCollection`・`CreateAccessPolicy`・`BatchGetCollection` 等）とデータ型（`CollectionDetail` 等） | api (opensearchserverless) | [opensearchserverless](references/api/opensearchserverless/README.md) |
-| OpenSearch Ingestion の operation（`CreatePipeline`・`StartPipeline`・`UpdatePipeline`・`ValidatePipeline` 等）とデータ型（`Pipeline`・`PipelineBlueprint`・`BufferOptions` 等） | api (osis) | [osis](references/api/osis/README.md) |
-| QuickSight の operation（`CreateDashboard`・`UpdateDataSet` 等）とデータ型（`Agent`・`AdHocFilteringOption` 等） | api (quicksight) | [quicksight](references/api/quicksight/README.md) |
-| Redshift の operation（`CreateCluster`・`CreateClusterSnapshot`・`AuthorizeDataShare` 等）とデータ型 | api (redshift) | [redshift](references/api/redshift/README.md) |
+| EMR Containers の operation（`StartJobRun`・`CreateVirtualCluster` 等）とデータ型 | api (emr-containers) | [emr-containers](references/api/emr-containers/README.md) |
+| EMR Serverless の operation（`CreateApplication`・`StartApplication` 等）とデータ型 | api (emr-serverless) | [emr-serverless](references/api/emr-serverless/README.md) |
+| EMR の operation（`RunJobFlow`・`AddJobFlowSteps` 等）とデータ型 | api (emr) | [emr](references/api/emr/README.md) |
+| Entity Resolution の operation（`CreateMatchingWorkflow`・`StartMatchingJob` 等）とデータ型 | api (entityresolution) | [entityresolution](references/api/entityresolution/README.md) |
+| Firehose の operation（`CreateDeliveryStream`・`PutRecord` 等）とデータ型 | api (firehose) | [firehose](references/api/firehose/README.md) |
+| Glue の operation（`CreateJob`・`CreateCrawler` 等）とデータ型 | api (glue) | [glue](references/api/glue/README.md) |
+| Kafka（MSK）の operation（`CreateCluster`・`CreateTopic` 等）とデータ型 | api (kafka) | [kafka](references/api/kafka/README.md) |
+| MSK Connect の operation（`CreateConnector`・`ListConnectors` 等）とデータ型 | api (kafkaconnect) | [kafkaconnect](references/api/kafkaconnect/README.md) |
+| Kinesis Data Analytics（v1）の operation（`CreateApplication`・`DiscoverInputSchema` 等）とデータ型 | api (kinesis-analytics) | [kinesis-analytics](references/api/kinesis-analytics/README.md) |
+| Kinesis Data Streams の operation（`PutRecord`・`GetRecords` 等）とデータ型 | api (kinesis) | [kinesis](references/api/kinesis/README.md) |
+| Managed Service for Apache Flink（Kinesis Data Analytics v2）の operation（`CreateApplication`・`StartApplication` 等）とデータ型 | api (kinesis-analytics-v2) | [kinesis-analytics-v2](references/api/kinesis-analytics-v2/README.md) |
+| Lake Formation の operation（`GrantPermissions`・`CreateLFTag` 等）とデータ型 | api (lakeformation) | [lakeformation](references/api/lakeformation/README.md) |
+| MWAA Serverless の operation（`CreateWorkflow`・`StartWorkflowRun` 等）とデータ型 | api (mwaa-serverless) | [mwaa-serverless](references/api/mwaa-serverless/README.md) |
+| MWAA の operation（`CreateEnvironment`・`GetEnvironment` 等）とデータ型 | api (mwaa) | [mwaa](references/api/mwaa/README.md) |
+| OpenSearch Service の operation（`CreateDomain`・`DescribeDomain` 等）とデータ型 | api (opensearch) | [opensearch](references/api/opensearch/README.md) |
+| OpenSearch Memory の operation（`CreateSpace`・`CreateEvent` 等）とデータ型 | api (opensearchmemory) | [opensearchmemory](references/api/opensearchmemory/README.md) |
+| OpenSearch Serverless の operation（`CreateCollection`・`CreateAccessPolicy` 等）とデータ型 | api (opensearchserverless) | [opensearchserverless](references/api/opensearchserverless/README.md) |
+| OpenSearch Ingestion の operation（`CreatePipeline`・`StartPipeline` 等）とデータ型 | api (osis) | [osis](references/api/osis/README.md) |
+| QuickSight の operation（`CreateDashboard`・`UpdateDataSet` 等）とデータ型 | api (quicksight) | [quicksight](references/api/quicksight/README.md) |
+| Redshift の operation（`CreateCluster`・`CreateClusterSnapshot` 等）とデータ型 | api (redshift) | [redshift](references/api/redshift/README.md) |
 | Redshift Data API の operation（`ExecuteStatement`・`GetStatementResult` 等）とデータ型 | api (redshift-data) | [redshift-data](references/api/redshift-data/README.md) |
-| Redshift Serverless の operation（`CreateWorkgroup`・`CreateNamespace`・`GetCredentials` 等）とデータ型 | api (redshift-serverless) | [redshift-serverless](references/api/redshift-serverless/README.md) |
+| Redshift Serverless の operation（`CreateWorkgroup`・`CreateNamespace` 等）とデータ型 | api (redshift-serverless) | [redshift-serverless](references/api/redshift-serverless/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -108,7 +108,7 @@ skills/aws-analytics/
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - AWS ドキュメントの本文由来の内容（`references/api/` の「IAM actions」行と `references/iam-actions/`）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（MIT-0）は IAM アクションの `athena`・`aoss`・`cloudsearch`・`databrew`・`datapipeline`・`emr-serverless` ページのポリシー例（`Snippet taken from`）のみ。他 10 ページはポリシー例なし
+- AWS ドキュメントのコード（MIT-0）は IAM アクションの `athena`・`aoss`・`cloudsearch`・`databrew`・`datapipeline`・`emr-serverless`・`es`・`firehose`・`glue`・`kinesis`・`osis`・`osm` の 12 プレフィックス（13 ページ）のポリシー例（`Snippet taken from`）のみ。他 16 ページはポリシー例なし
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
