@@ -359,7 +359,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - HTTP: `GET /v1/tags/{resourceARN}`
 - CLI: `aws qbusiness list-tags-for-resource`
 - boto3: `list_tags_for_resource` (client `qbusiness`)
-- IAM actions: `qbusiness:ListTagsForResource`, `qapps:ListTagsForResource`
+- IAM actions: `qbusiness:ListTagsForResource`
 - Read-only
 
 Request (`ListTagsForResourceRequest`):
@@ -534,7 +534,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - HTTP: `POST /v1/tags/{resourceARN}`
 - CLI: `aws qbusiness tag-resource`
 - boto3: `tag_resource` (client `qbusiness`)
-- IAM actions: `qbusiness:TagResource`, `qapps:TagResource`
+- IAM actions: `qbusiness:TagResource`
 - Idempotent
 
 Request (`TagResourceRequest`):
@@ -556,7 +556,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - HTTP: `DELETE /v1/tags/{resourceARN}`
 - CLI: `aws qbusiness untag-resource`
 - boto3: `untag_resource` (client `qbusiness`)
-- IAM actions: `qbusiness:UntagResource`, `qapps:UntagResource`
+- IAM actions: `qbusiness:UntagResource`
 - Idempotent
 
 Request (`UntagResourceRequest`):
@@ -880,8 +880,8 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/qbusiness/service/2023-11-27/qbusiness-2023-11-27.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Deprecated: input members of the operation `UpdateWebExperience`: `authenticationConfiguration` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Property associated with legacy SAML IdP flow. Deprecated in favor of using AWS IAM Identity Center for user management.").
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_qapps.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_qbusiness.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Added from the actions table of the Service Authorization Reference: the "API operations defined by" entry does not list these actions, but their own entries in the actions table link to the operation's API Reference page. `ListTagsForResource`: `qapps:ListTagsForResource` (linked to https://docs.aws.amazon.com/amazonq/latest/api-reference/API_ListTagsForResource.html) | `TagResource`: `qapps:TagResource` (linked to https://docs.aws.amazon.com/amazonq/latest/api-reference/API_TagResource.html) | `UntagResource`: `qapps:UntagResource` (linked to https://docs.aws.amazon.com/amazonq/latest/api-reference/API_UntagResource.html).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_qbusiness.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Not added from the actions table of the Service Authorization Reference: the actions table links these actions to the operation's API Reference page, but they are not permissions for this API. `ListTagsForResource`: `qapps:ListTagsForResource` (linked to https://docs.aws.amazon.com/amazonq/latest/api-reference/API_ListTagsForResource.html) | `TagResource`: `qapps:TagResource` (linked to https://docs.aws.amazon.com/amazonq/latest/api-reference/API_TagResource.html) | `UntagResource`: `qapps:UntagResource` (linked to https://docs.aws.amazon.com/amazonq/latest/api-reference/API_UntagResource.html). The Amazon Q Business API Reference (Amazon Q Apps TagResource) (https://docs.aws.amazon.com/amazonq/latest/api-reference/API_qapps_TagResource.html, retrieved 2026-12-20) states "Associates tags with an Amazon Q Apps resource."; the `qapps:` actions authorize the Amazon Q Apps API (`API_qapps_*.html`), not the Q Business operations of the same names, so they are listed with the Q Apps operations (`references/api/qapps/` and `references/iam-actions/qapps.md`) even though the actions table links `qapps:TagResource`, `qapps:UntagResource` and `qapps:ListTagsForResource` to the Q Business pages.
 - Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/qbusiness/2023-11-27/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - Source: https://docs.aws.amazon.com/cli/latest/reference/qbusiness/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
