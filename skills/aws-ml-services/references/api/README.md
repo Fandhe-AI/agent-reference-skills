@@ -34,3 +34,4 @@
 | Sagemaker Job Runtime Service (`sagemakerjobruntime`) | Agentic RFT Runtime Service - manages trajectory and transition data for reinforcement fine-tuning jobs. | [sagemakerjobruntime/README.md](sagemakerjobruntime/README.md) |
 | SageMaker Training Session Runtime (`sagemakertrainingsessionruntime`) | Amazon SageMaker Training Session Runtime provides APIs for executing training operations and sampling operations ... | [sagemakertrainingsessionruntime/README.md](sagemakertrainingsessionruntime/README.md) |
 | Amazon Textract (`textract`) | Amazon Textract detects and analyzes text in documents and converts it into machine-readable text. | [textract/README.md](textract/README.md) |
+| Amazon Transcribe Streaming Service (`transcribe-streaming`) | Amazon Transcribe streaming offers four main types of real-time transcription: Standard, Medical, Call Analytics, and ... | [transcribe-streaming/README.md](transcribe-streaming/README.md) |
