@@ -54,6 +54,126 @@
 | `CreateInferenceExperiment` | Creates an inference experiment using the configurations specified in the request. | [operations-1.md](operations-1.md#createinferenceexperiment) |
 | `CreateInferenceRecommendationsJob` | Starts a recommendation job. | [operations-1.md](operations-1.md#createinferencerecommendationsjob) |
 | `CreateInferenceRouter` | Creates an inference router. | [operations-1.md](operations-1.md#createinferencerouter) |
+| `CreateJob` | Creates a model customization job in Amazon SageMaker. | [operations-2.md](operations-2.md#createjob) |
+| `CreateLabelingJob` | Creates a job that uses workers to label the data objects in your input dataset. | [operations-2.md](operations-2.md#createlabelingjob) |
+| `CreateLeaderboard` | Creates a leaderboard. | [operations-2.md](operations-2.md#createleaderboard) |
+| `CreateMlflowApp` | Creates an MLflow Tracking Server using a general purpose Amazon S3 bucket as the artifact store. | [operations-2.md](operations-2.md#createmlflowapp) |
+| `CreateMlflowTrackingServer` | Creates an MLflow Tracking Server using a general purpose Amazon S3 bucket as the artifact store. | [operations-2.md](operations-2.md#createmlflowtrackingserver) |
+| `CreateModel` | Creates a model in SageMaker. | [operations-2.md](operations-2.md#createmodel) |
+| `CreateModelBiasJobDefinition` | Creates the definition for a model bias job. | [operations-2.md](operations-2.md#createmodelbiasjobdefinition) |
+| `CreateModelCard` | Creates an Amazon SageMaker Model Card. | [operations-2.md](operations-2.md#createmodelcard) |
+| `CreateModelCardExportJob` | Creates an Amazon SageMaker Model Card export job. | [operations-2.md](operations-2.md#createmodelcardexportjob) |
+| `CreateModelExplainabilityJobDefinition` | Creates the definition for a model explainability job. | [operations-2.md](operations-2.md#createmodelexplainabilityjobdefinition) |
+| `CreateModelMonitorConfig` | Creates a model monitor configuration. | [operations-2.md](operations-2.md#createmodelmonitorconfig) |
+| `CreateModelPackage` | Creates a model package that you can use to create SageMaker models or list on Amazon Web Services Marketplace, or a ... | [operations-2.md](operations-2.md#createmodelpackage) |
+| `CreateModelPackageGroup` | Creates a model group. | [operations-2.md](operations-2.md#createmodelpackagegroup) |
+| `CreateModelQualityJobDefinition` | Creates a definition for a job that monitors model quality and drift. | [operations-2.md](operations-2.md#createmodelqualityjobdefinition) |
+| `CreateMonitoringSchedule` | Creates a schedule that regularly starts Amazon SageMaker AI Processing Jobs to monitor the data captured for an Amazon ... | [operations-2.md](operations-2.md#createmonitoringschedule) |
+| `CreateNotebookInstance` | Creates an SageMaker AI notebook instance. | [operations-2.md](operations-2.md#createnotebookinstance) |
+| `CreateNotebookInstanceLifecycleConfig` | Creates a lifecycle configuration that you can associate with a notebook instance. | [operations-2.md](operations-2.md#createnotebookinstancelifecycleconfig) |
+| `CreateOptimizationJob` | Creates a job that optimizes a model for inference performance. | [operations-2.md](operations-2.md#createoptimizationjob) |
+| `CreatePartnerApp` | Creates an Amazon SageMaker Partner AI App. | [operations-2.md](operations-2.md#createpartnerapp) |
+| `CreatePartnerAppPresignedUrl` | Creates a presigned URL to access an Amazon SageMaker Partner AI App. | [operations-2.md](operations-2.md#createpartnerapppresignedurl) |
+| `CreatePipeline` | Creates a pipeline using a JSON pipeline definition. | [operations-2.md](operations-2.md#createpipeline) |
+| `CreatePresignedDomainUrl` | Creates a URL for a specified UserProfile in a Domain. | [operations-2.md](operations-2.md#createpresigneddomainurl) |
+| `CreatePresignedMlflowAppUrl` | Returns a presigned URL that you can use to connect to the MLflow UI attached to your MLflow App. | [operations-2.md](operations-2.md#createpresignedmlflowappurl) |
+| `CreatePresignedMlflowTrackingServerUrl` | Returns a presigned URL that you can use to connect to the MLflow UI attached to your tracking server. | [operations-2.md](operations-2.md#createpresignedmlflowtrackingserverurl) |
+| `CreatePresignedNotebookInstanceUrl` | Returns a URL that you can use to connect to the Jupyter server from a notebook instance. | [operations-2.md](operations-2.md#createpresignednotebookinstanceurl) |
+| `CreateProcessingJob` | Creates a processing job. | [operations-2.md](operations-2.md#createprocessingjob) |
+| `CreateProject` | Creates a machine learning (ML) project. | [operations-2.md](operations-2.md#createproject) |
+| `CreateSpace` | Creates a private space or a space used for real time collaboration in a domain. | [operations-2.md](operations-2.md#createspace) |
+| `CreateStudioLifecycleConfig` | Creates a new Amazon SageMaker AI Studio Lifecycle Configuration. | [operations-2.md](operations-2.md#createstudiolifecycleconfig) |
+| `CreateTrainingJob` | Starts a model training job. | [operations-2.md](operations-2.md#createtrainingjob) |
+| `CreateTrainingPlan` | Creates a new training plan in SageMaker to reserve compute capacity. | [operations-2.md](operations-2.md#createtrainingplan) |
+| `CreateTrainingSession` | Creates a training session in Amazon SageMaker. | [operations-2.md](operations-2.md#createtrainingsession) |
+| `CreateTransformJob` | Starts a transform job. | [operations-2.md](operations-2.md#createtransformjob) |
+| `CreateTrial` | Creates an SageMaker trial. | [operations-2.md](operations-2.md#createtrial) |
+| `CreateTrialComponent` | Creates a trial component, which is a stage of a machine learning trial. | [operations-2.md](operations-2.md#createtrialcomponent) |
+| `CreateUserProfile` | Creates a user profile. | [operations-2.md](operations-2.md#createuserprofile) |
+| `CreateWorkforce` | Use this operation to create a workforce. | [operations-2.md](operations-2.md#createworkforce) |
+| `CreateWorkteam` | Creates a new work team for labeling your data. | [operations-2.md](operations-2.md#createworkteam) |
+| `DeleteAIBenchmarkJob` | Deletes the specified AI benchmark job. | [operations-2.md](operations-2.md#deleteaibenchmarkjob) |
+| `DeleteAIRecommendationJob` | Deletes the specified AI recommendation job. | [operations-2.md](operations-2.md#deleteairecommendationjob) |
+| `DeleteAIWorkloadConfig` | Deletes the specified AI workload configuration. | [operations-2.md](operations-2.md#deleteaiworkloadconfig) |
+| `DeleteAction` | Deletes an action. | [operations-2.md](operations-2.md#deleteaction) |
+| `DeleteAlgorithm` | Removes the specified algorithm from your account. | [operations-2.md](operations-2.md#deletealgorithm) |
+| `DeleteApp` | Used to stop and delete an app. | [operations-2.md](operations-2.md#deleteapp) |
+| `DeleteAppImageConfig` | Deletes an AppImageConfig. | [operations-2.md](operations-2.md#deleteappimageconfig) |
+| `DeleteArtifact` | Deletes an artifact. | [operations-2.md](operations-2.md#deleteartifact) |
+| `DeleteAssociation` | Deletes an association. | [operations-2.md](operations-2.md#deleteassociation) |
+| `DeleteCandidate` | Deletes a candidate and all of its evaluation metrics from a leaderboard. | [operations-2.md](operations-2.md#deletecandidate) |
+| `DeleteCluster` | Delete a SageMaker HyperPod cluster. | [operations-2.md](operations-2.md#deletecluster) |
+| `DeleteClusterExtension` | Deletes an extension from a SageMaker HyperPod cluster. | [operations-2.md](operations-2.md#deleteclusterextension) |
+| `DeleteClusterSchedulerConfig` | Deletes the cluster policy of the cluster. | [operations-2.md](operations-2.md#deleteclusterschedulerconfig) |
+| `DeleteCodeRepository` | Deletes the specified Git repository from your account. | [operations-2.md](operations-2.md#deletecoderepository) |
+| `DeleteCompilationJob` | Deletes the specified compilation job. | [operations-2.md](operations-2.md#deletecompilationjob) |
+| `DeleteComputeQuota` | Deletes the compute allocation from the cluster. | [operations-2.md](operations-2.md#deletecomputequota) |
+| `DeleteContext` | Deletes an context. | [operations-3.md](operations-3.md#deletecontext) |
+| `DeleteDataQualityJobDefinition` | Deletes a data quality monitoring job definition. | [operations-3.md](operations-3.md#deletedataqualityjobdefinition) |
+| `DeleteDeviceFleet` | Deletes a fleet. | [operations-3.md](operations-3.md#deletedevicefleet) |
+| `DeleteDomain` | Used to delete a domain. | [operations-3.md](operations-3.md#deletedomain) |
+| `DeleteEdgeDeploymentPlan` | Deletes an edge deployment plan if (and only if) all the stages in the plan are inactive or there are no stages in the ... | [operations-3.md](operations-3.md#deleteedgedeploymentplan) |
+| `DeleteEdgeDeploymentStage` | Delete a stage in an edge deployment plan if (and only if) the stage is inactive. | [operations-3.md](operations-3.md#deleteedgedeploymentstage) |
+| `DeleteEndpoint` | Deletes an endpoint. | [operations-3.md](operations-3.md#deleteendpoint) |
+| `DeleteEndpointConfig` | Deletes an endpoint configuration. | [operations-3.md](operations-3.md#deleteendpointconfig) |
+| `DeleteEndpointPolicy` | Deletes the resource-based policy that is attached to an endpoint. | [operations-3.md](operations-3.md#deleteendpointpolicy) |
+| `DeleteExperiment` | Deletes an SageMaker experiment. | [operations-3.md](operations-3.md#deleteexperiment) |
+| `DeleteFeatureGroup` | Delete the `FeatureGroup` and any data that was written to the `OnlineStore` of the `FeatureGroup`. | [operations-3.md](operations-3.md#deletefeaturegroup) |
+| `DeleteFlowDefinition` | Deletes the specified flow definition. | [operations-3.md](operations-3.md#deleteflowdefinition) |
+| `DeleteGlobalInferenceGateway` | Delete a global inference gateway and its member inference gateways, which are then free to join another global ... | [operations-3.md](operations-3.md#deleteglobalinferencegateway) |
+| `DeleteHub` | Delete a hub. | [operations-3.md](operations-3.md#deletehub) |
+| `DeleteHubContent` | Delete the contents of a hub. | [operations-3.md](operations-3.md#deletehubcontent) |
+| `DeleteHubContentReference` | Delete a hub content reference in order to remove a model from a private hub. | [operations-3.md](operations-3.md#deletehubcontentreference) |
+| `DeleteHumanTaskUi` | Use this operation to delete a human task user interface (worker task template). | [operations-3.md](operations-3.md#deletehumantaskui) |
+| `DeleteHyperParameterTuningJob` | Deletes a hyperparameter tuning job. | [operations-3.md](operations-3.md#deletehyperparametertuningjob) |
+| `DeleteImage` | Deletes a SageMaker AI image and all versions of the image. | [operations-3.md](operations-3.md#deleteimage) |
+| `DeleteImageVersion` | Deletes a version of a SageMaker AI image. | [operations-3.md](operations-3.md#deleteimageversion) |
+| `DeleteInferenceComponent` | Deletes an inference component. | [operations-3.md](operations-3.md#deleteinferencecomponent) |
+| `DeleteInferenceExperiment` | Deletes an inference experiment. | [operations-3.md](operations-3.md#deleteinferenceexperiment) |
+| `DeleteInferenceRouter` | Deletes an inference router. | [operations-3.md](operations-3.md#deleteinferencerouter) |
+| `DeleteJob` | Deletes a job. | [operations-3.md](operations-3.md#deletejob) |
+| `DeleteLeaderboard` | Deletes a leaderboard and its tags. | [operations-3.md](operations-3.md#deleteleaderboard) |
+| `DeleteMlflowApp` | Deletes an MLflow App. | [operations-3.md](operations-3.md#deletemlflowapp) |
+| `DeleteMlflowTrackingServer` | Deletes an MLflow Tracking Server. | [operations-3.md](operations-3.md#deletemlflowtrackingserver) |
+| `DeleteModel` | Deletes a model. | [operations-3.md](operations-3.md#deletemodel) |
+| `DeleteModelBiasJobDefinition` | Deletes an Amazon SageMaker AI model bias job definition. | [operations-3.md](operations-3.md#deletemodelbiasjobdefinition) |
+| `DeleteModelCard` | Deletes an Amazon SageMaker Model Card. | [operations-3.md](operations-3.md#deletemodelcard) |
+| `DeleteModelExplainabilityJobDefinition` | Deletes an Amazon SageMaker AI model explainability job definition. | [operations-3.md](operations-3.md#deletemodelexplainabilityjobdefinition) |
+| `DeleteModelMonitorConfig` | Deletes a model monitor configuration. | [operations-3.md](operations-3.md#deletemodelmonitorconfig) |
+| `DeleteModelPackage` | Deletes a model package. | [operations-3.md](operations-3.md#deletemodelpackage) |
+| `DeleteModelPackageGroup` | Deletes the specified model group. | [operations-3.md](operations-3.md#deletemodelpackagegroup) |
+| `DeleteModelPackageGroupPolicy` | Deletes a model group resource policy. | [operations-3.md](operations-3.md#deletemodelpackagegrouppolicy) |
+| `DeleteModelQualityJobDefinition` | Deletes the secified model quality monitoring job definition. | [operations-3.md](operations-3.md#deletemodelqualityjobdefinition) |
+| `DeleteMonitoringSchedule` | Deletes a monitoring schedule. | [operations-3.md](operations-3.md#deletemonitoringschedule) |
+| `DeleteNotebookInstance` | Deletes an SageMaker AI notebook instance. | [operations-3.md](operations-3.md#deletenotebookinstance) |
+| `DeleteNotebookInstanceLifecycleConfig` | Deletes a notebook instance lifecycle configuration. | [operations-3.md](operations-3.md#deletenotebookinstancelifecycleconfig) |
+| `DeleteOptimizationJob` | Deletes an optimization job. | [operations-3.md](operations-3.md#deleteoptimizationjob) |
+| `DeletePartnerApp` | Deletes a SageMaker Partner AI App. | [operations-3.md](operations-3.md#deletepartnerapp) |
+| `DeletePipeline` | Deletes a pipeline if there are no running instances of the pipeline. | [operations-3.md](operations-3.md#deletepipeline) |
+| `DeleteProcessingJob` | Deletes a processing job. | [operations-3.md](operations-3.md#deleteprocessingjob) |
+| `DeleteProject` | Delete the specified project. | [operations-3.md](operations-3.md#deleteproject) |
+| `DeleteSpace` | Used to delete a space. | [operations-3.md](operations-3.md#deletespace) |
+| `DeleteStudioLifecycleConfig` | Deletes the Amazon SageMaker AI Studio Lifecycle Configuration. | [operations-3.md](operations-3.md#deletestudiolifecycleconfig) |
+| `DeleteTags` | Deletes the specified tags from an SageMaker resource. | [operations-3.md](operations-3.md#deletetags) |
+| `DeleteTrainingJob` | Deletes a training job. | [operations-3.md](operations-3.md#deletetrainingjob) |
+| `DeleteTrainingSession` | Deletes a training session. | [operations-3.md](operations-3.md#deletetrainingsession) |
+| `DeleteTrial` | Deletes the specified trial. | [operations-3.md](operations-3.md#deletetrial) |
+| `DeleteTrialComponent` | Deletes the specified trial component. | [operations-3.md](operations-3.md#deletetrialcomponent) |
+| `DeleteUserProfile` | Deletes a user profile. | [operations-3.md](operations-3.md#deleteuserprofile) |
+| `DeleteWorkforce` | Use this operation to delete a workforce. | [operations-3.md](operations-3.md#deleteworkforce) |
+| `DeleteWorkteam` | Deletes an existing work team. | [operations-3.md](operations-3.md#deleteworkteam) |
+| `DeregisterDevices` | Deregisters the specified devices. | [operations-3.md](operations-3.md#deregisterdevices) |
+| `DescribeAIBenchmarkJob` | Returns details of an AI benchmark job, including its status, configuration, target endpoint, and timing information. | [operations-3.md](operations-3.md#describeaibenchmarkjob) |
+| `DescribeAIRecommendationJob` | Returns details of an AI recommendation job, including its status, model source, performance targets, optimization ... | [operations-3.md](operations-3.md#describeairecommendationjob) |
+| `DescribeAIWorkloadConfig` | Returns details of an AI workload configuration, including the dataset configuration, benchmark tool settings, tags, ... | [operations-3.md](operations-3.md#describeaiworkloadconfig) |
+| `DescribeAction` | Describes an action. | [operations-3.md](operations-3.md#describeaction) |
+| `DescribeAlgorithm` | Returns a description of the specified algorithm that is in your account. | [operations-3.md](operations-3.md#describealgorithm) |
+| `DescribeApp` | Describes the app. | [operations-3.md](operations-3.md#describeapp) |
+| `DescribeAppImageConfig` | Describes an AppImageConfig. | [operations-3.md](operations-3.md#describeappimageconfig) |
+| `DescribeArtifact` | Describes an artifact. | [operations-3.md](operations-3.md#describeartifact) |
+| `DescribeAutoMLJob` | Returns information about an AutoML job created by calling CreateAutoMLJob. | [operations-3.md](operations-3.md#describeautomljob) |
+| `DescribeAutoMLJobV2` | Returns information about an AutoML job created by calling CreateAutoMLJobV2 or CreateAutoMLJob. | [operations-3.md](operations-3.md#describeautomljobv2) |
+| `DescribeCapacityReservation` | Returns details about a SageMaker Capacity Reservation, such as its instance type, instance count, Availability Zone, ... | [operations-3.md](operations-3.md#describecapacityreservation) |
 | `ListAIBenchmarkJobs` | Returns a list of AI benchmark jobs in your account. | [operations-6.md](operations-6.md#listaibenchmarkjobs) |
 | `ListAIRecommendationJobs` | Returns a list of AI recommendation jobs in your account. | [operations-6.md](operations-6.md#listairecommendationjobs) |
 | `ListAIWorkloadConfigs` | Returns a list of AI workload configurations in your account. | [operations-6.md](operations-6.md#listaiworkloadconfigs) |
