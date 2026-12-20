@@ -9,3 +9,5 @@
 | Data types (shapes-5) | Structures, unions, enums and errors referenced by the operations of `sagemaker`. | [shapes-5.md](shapes-5.md) |
 | Data types (shapes-6) | Structures, unions, enums and errors referenced by the operations of `sagemaker`. | [shapes-6.md](shapes-6.md) |
 | Data types (shapes-7) | Structures, unions, enums and errors referenced by the operations of `sagemaker`. | [shapes-7.md](shapes-7.md) |
+| Data types (shapes-8) | Structures, unions, enums and errors referenced by the operations of `sagemaker`. | [shapes-8.md](shapes-8.md) |
+| Data types (shapes-9) | Structures, unions, enums and errors referenced by the operations of `sagemaker`. | [shapes-9.md](shapes-9.md) |
