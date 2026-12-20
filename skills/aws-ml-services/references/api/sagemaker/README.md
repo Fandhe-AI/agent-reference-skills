@@ -217,6 +217,53 @@
 | `DescribeModelBiasJobDefinition` | Returns a description of a model bias job definition. | [operations-4.md](operations-4.md#describemodelbiasjobdefinition) |
 | `DescribeModelCard` | Describes the content, creation time, and security configuration of an Amazon SageMaker Model Card. | [operations-4.md](operations-4.md#describemodelcard) |
 | `DescribeModelCardExportJob` | Describes an Amazon SageMaker Model Card export job. | [operations-4.md](operations-4.md#describemodelcardexportjob) |
+| `DescribeModelExplainabilityJobDefinition` | Returns a description of a model explainability job definition. | [operations-5.md](operations-5.md#describemodelexplainabilityjobdefinition) |
+| `DescribeModelPackage` | Returns a description of the specified model package, which is used to create SageMaker models or list them on Amazon ... | [operations-5.md](operations-5.md#describemodelpackage) |
+| `DescribeModelPackageGroup` | Gets a description for the specified model group. | [operations-5.md](operations-5.md#describemodelpackagegroup) |
+| `DescribeModelQualityJobDefinition` | Returns a description of a model quality job definition. | [operations-5.md](operations-5.md#describemodelqualityjobdefinition) |
+| `DescribeMonitoringSchedule` | Describes the schedule for a monitoring job. | [operations-5.md](operations-5.md#describemonitoringschedule) |
+| `DescribeNotebookInstance` | Returns information about a notebook instance. | [operations-5.md](operations-5.md#describenotebookinstance) |
+| `DescribeNotebookInstanceLifecycleConfig` | Returns a description of a notebook instance lifecycle configuration. | [operations-5.md](operations-5.md#describenotebookinstancelifecycleconfig) |
+| `DescribeOptimizationJob` | Provides the properties of the specified optimization job. | [operations-5.md](operations-5.md#describeoptimizationjob) |
+| `DescribePartnerApp` | Gets information about a SageMaker Partner AI App. | [operations-5.md](operations-5.md#describepartnerapp) |
+| `DescribePipeline` | Describes the details of a pipeline. | [operations-5.md](operations-5.md#describepipeline) |
+| `DescribePipelineDefinitionForExecution` | Describes the details of an execution's pipeline definition. | [operations-5.md](operations-5.md#describepipelinedefinitionforexecution) |
+| `DescribePipelineExecution` | Describes the details of a pipeline execution. | [operations-5.md](operations-5.md#describepipelineexecution) |
+| `DescribeProcessingJob` | Returns a description of a processing job. | [operations-5.md](operations-5.md#describeprocessingjob) |
+| `DescribeProject` | Describes the details of a project. | [operations-5.md](operations-5.md#describeproject) |
+| `DescribeReservedCapacity` | Retrieves details about a reserved capacity. | [operations-5.md](operations-5.md#describereservedcapacity) |
+| `DescribeResourceAssociations` | Returns the resources in your account that are associated with a SageMaker Capacity Reservation and the status of each ... | [operations-5.md](operations-5.md#describeresourceassociations) |
+| `DescribeSpace` | Describes the space. | [operations-5.md](operations-5.md#describespace) |
+| `DescribeStudioLifecycleConfig` | Describes the Amazon SageMaker AI Studio Lifecycle Configuration. | [operations-5.md](operations-5.md#describestudiolifecycleconfig) |
+| `DescribeSubscribedWorkteam` | Gets information about a work team provided by a vendor. | [operations-5.md](operations-5.md#describesubscribedworkteam) |
+| `DescribeTrainingJob` | Returns information about a training job. | [operations-5.md](operations-5.md#describetrainingjob) |
+| `DescribeTrainingPlan` | Retrieves detailed information about a specific training plan. | [operations-5.md](operations-5.md#describetrainingplan) |
+| `DescribeTrainingPlanExtensionHistory` | Retrieves the extension history for a specified training plan. | [operations-5.md](operations-5.md#describetrainingplanextensionhistory) |
+| `DescribeTrainingSession` | Retrieves detailed information about a training session, including its current status, model configuration, Low-Rank ... | [operations-5.md](operations-5.md#describetrainingsession) |
+| `DescribeTransformJob` | Returns information about a transform job. | [operations-5.md](operations-5.md#describetransformjob) |
+| `DescribeTrial` | Provides a list of a trial's properties. | [operations-5.md](operations-5.md#describetrial) |
+| `DescribeTrialComponent` | Provides a list of a trials component's properties. | [operations-5.md](operations-5.md#describetrialcomponent) |
+| `DescribeUserProfile` | Describes a user profile. | [operations-5.md](operations-5.md#describeuserprofile) |
+| `DescribeWorkforce` | Lists private workforce information, including workforce name, Amazon Resource Name (ARN), and, if applicable, allowed ... | [operations-5.md](operations-5.md#describeworkforce) |
+| `DescribeWorkteam` | Gets information about a specific work team. | [operations-5.md](operations-5.md#describeworkteam) |
+| `DetachClusterNodeVolume` | Detaches your Amazon Elastic Block Store (Amazon EBS) volume from a node in your EKS orchestrated SageMaker HyperPod ... | [operations-5.md](operations-5.md#detachclusternodevolume) |
+| `DisableSagemakerServicecatalogPortfolio` | Disables using Service Catalog in SageMaker. | [operations-5.md](operations-5.md#disablesagemakerservicecatalogportfolio) |
+| `DisassociateTrialComponent` | Disassociates a trial component from a trial. | [operations-5.md](operations-5.md#disassociatetrialcomponent) |
+| `EnableSagemakerServicecatalogPortfolio` | Enables using Service Catalog in SageMaker. | [operations-5.md](operations-5.md#enablesagemakerservicecatalogportfolio) |
+| `ExtendTrainingPlan` | Extends an existing training plan by purchasing an extension offering. | [operations-5.md](operations-5.md#extendtrainingplan) |
+| `GetCandidate` | Returns information about a candidate on a leaderboard, including all of its evaluation metrics. | [operations-5.md](operations-5.md#getcandidate) |
+| `GetCapacityReservationUsage` | Returns the number of instances in use from a SageMaker Capacity Reservation, for each account that uses them. | [operations-5.md](operations-5.md#getcapacityreservationusage) |
+| `GetDeviceFleetReport` | Describes a fleet. | [operations-5.md](operations-5.md#getdevicefleetreport) |
+| `GetEndpointPolicy` | Returns the resource-based policy that is attached to an endpoint. | [operations-5.md](operations-5.md#getendpointpolicy) |
+| `GetLeaderboard` | Returns information about a leaderboard. | [operations-5.md](operations-5.md#getleaderboard) |
+| `GetLineageGroupPolicy` | The resource policy for the lineage group. | [operations-5.md](operations-5.md#getlineagegrouppolicy) |
+| `GetModelMonitorConfig` | Returns information about a model monitor configuration. | [operations-5.md](operations-5.md#getmodelmonitorconfig) |
+| `GetModelMonitorExecution` | Returns information about one execution of a model monitor configuration. | [operations-5.md](operations-5.md#getmodelmonitorexecution) |
+| `GetModelPackageGroupPolicy` | Gets a resource policy that manages access for a model group. | [operations-5.md](operations-5.md#getmodelpackagegrouppolicy) |
+| `GetSagemakerServicecatalogPortfolioStatus` | Gets the status of Service Catalog in SageMaker. | [operations-5.md](operations-5.md#getsagemakerservicecatalogportfoliostatus) |
+| `GetScalingConfigurationRecommendation` | Starts an Amazon SageMaker Inference Recommender autoscaling recommendation job. | [operations-5.md](operations-5.md#getscalingconfigurationrecommendation) |
+| `GetSearchSuggestions` | An auto-complete API for the search functionality in the SageMaker console. | [operations-5.md](operations-5.md#getsearchsuggestions) |
+| `ImportHubContent` | Import hub content. | [operations-5.md](operations-5.md#importhubcontent) |
 | `ListAIBenchmarkJobs` | Returns a list of AI benchmark jobs in your account. | [operations-6.md](operations-6.md#listaibenchmarkjobs) |
 | `ListAIRecommendationJobs` | Returns a list of AI recommendation jobs in your account. | [operations-6.md](operations-6.md#listairecommendationjobs) |
 | `ListAIWorkloadConfigs` | Returns a list of AI workload configurations in your account. | [operations-6.md](operations-6.md#listaiworkloadconfigs) |
@@ -316,6 +363,68 @@
 | `ListTrialComponents` | Lists the trial components in your account. | [operations-7.md](operations-7.md#listtrialcomponents) |
 | `ListTrials` | Lists the trials in your account. | [operations-7.md](operations-7.md#listtrials) |
 | `ListUltraServersByReservedCapacity` | Lists all UltraServers that are part of a specified reserved capacity. | [operations-7.md](operations-7.md#listultraserversbyreservedcapacity) |
+| `ListUserProfiles` | Lists user profiles. | [operations-8.md](operations-8.md#listuserprofiles) |
+| `ListWorkforces` | Use this operation to list all private and vendor workforces in an Amazon Web Services Region. | [operations-8.md](operations-8.md#listworkforces) |
+| `ListWorkteams` | Gets a list of private work teams that you have defined in a region. | [operations-8.md](operations-8.md#listworkteams) |
+| `MoveClusterNodes` | Moves running nodes from one instance group to another instance group. | [operations-8.md](operations-8.md#moveclusternodes) |
+| `PutEndpointPolicy` | Attaches a resource-based policy to an endpoint. | [operations-8.md](operations-8.md#putendpointpolicy) |
+| `PutModelPackageGroupPolicy` | Adds a resouce policy to control access to a model group. | [operations-8.md](operations-8.md#putmodelpackagegrouppolicy) |
+| `QueryLineage` | Use this action to inspect your lineage and discover relationships between entities. | [operations-8.md](operations-8.md#querylineage) |
+| `RegisterDevices` | Register devices. | [operations-8.md](operations-8.md#registerdevices) |
+| `RemoveInferenceGateway` | Removes an in-cluster inference gateway from a global inference gateway. | [operations-8.md](operations-8.md#removeinferencegateway) |
+| `RenderUiTemplate` | Renders the UI template so that you can preview the worker's experience. | [operations-8.md](operations-8.md#renderuitemplate) |
+| `RetryPipelineExecution` | Retry the execution of the pipeline. | [operations-8.md](operations-8.md#retrypipelineexecution) |
+| `Search` | Finds SageMaker resources that match a search query. | [operations-8.md](operations-8.md#search) |
+| `SearchTrainingPlanOfferings` | Searches for available training plan offerings based on specified criteria. | [operations-8.md](operations-8.md#searchtrainingplanofferings) |
+| `SendPipelineExecutionStepFailure` | Notifies the pipeline that the execution of a callback step failed, along with a message describing why. | [operations-8.md](operations-8.md#sendpipelineexecutionstepfailure) |
+| `SendPipelineExecutionStepSuccess` | Notifies the pipeline that the execution of a callback step succeeded and provides a list of the step's output ... | [operations-8.md](operations-8.md#sendpipelineexecutionstepsuccess) |
+| `StartClusterHealthCheck` | Start deep health checks for a SageMaker HyperPod cluster. | [operations-8.md](operations-8.md#startclusterhealthcheck) |
+| `StartEdgeDeploymentStage` | Starts a stage in an edge deployment plan. | [operations-8.md](operations-8.md#startedgedeploymentstage) |
+| `StartInferenceExperiment` | Starts an inference experiment. | [operations-8.md](operations-8.md#startinferenceexperiment) |
+| `StartMlflowTrackingServer` | Programmatically start an MLflow Tracking Server. | [operations-8.md](operations-8.md#startmlflowtrackingserver) |
+| `StartMonitoringSchedule` | Starts a previously stopped monitoring schedule. | [operations-8.md](operations-8.md#startmonitoringschedule) |
+| `StartNotebookInstance` | Launches an ML compute instance with the latest version of the libraries and attaches your ML storage volume. | [operations-8.md](operations-8.md#startnotebookinstance) |
+| `StartPipelineExecution` | Starts a pipeline execution. | [operations-8.md](operations-8.md#startpipelineexecution) |
+| `StartSession` | Initiates a remote connection session between a local integrated development environments (IDEs) and a remote SageMaker ... | [operations-8.md](operations-8.md#startsession) |
+| `StopAIBenchmarkJob` | Stops a running AI benchmark job. | [operations-8.md](operations-8.md#stopaibenchmarkjob) |
+| `StopAIRecommendationJob` | Stops a running AI recommendation job. | [operations-8.md](operations-8.md#stopairecommendationjob) |
+| `StopAutoMLJob` | A method for forcing a running job to shut down. | [operations-8.md](operations-8.md#stopautomljob) |
+| `StopCompilationJob` | Stops a model compilation job. | [operations-8.md](operations-8.md#stopcompilationjob) |
+| `StopEdgeDeploymentStage` | Stops a stage in an edge deployment plan. | [operations-8.md](operations-8.md#stopedgedeploymentstage) |
+| `StopEdgePackagingJob` | Request to stop an edge packaging job. | [operations-8.md](operations-8.md#stopedgepackagingjob) |
+| `StopHyperParameterTuningJob` | Stops a running hyperparameter tuning job and all running training jobs that the tuning job launched. | [operations-8.md](operations-8.md#stophyperparametertuningjob) |
+| `StopInferenceExperiment` | Stops an inference experiment. | [operations-8.md](operations-8.md#stopinferenceexperiment) |
+| `StopInferenceRecommendationsJob` | Stops an Inference Recommender job. | [operations-8.md](operations-8.md#stopinferencerecommendationsjob) |
+| `StopJob` | Stops a running job. | [operations-8.md](operations-8.md#stopjob) |
+| `StopLabelingJob` | Stops a running labeling job. | [operations-8.md](operations-8.md#stoplabelingjob) |
+| `StopMlflowTrackingServer` | Programmatically stop an MLflow Tracking Server. | [operations-8.md](operations-8.md#stopmlflowtrackingserver) |
+| `StopMonitoringSchedule` | Stops a previously started monitoring schedule. | [operations-8.md](operations-8.md#stopmonitoringschedule) |
+| `StopNotebookInstance` | Terminates the ML compute instance. | [operations-8.md](operations-8.md#stopnotebookinstance) |
+| `StopOptimizationJob` | Ends a running inference optimization job. | [operations-8.md](operations-8.md#stopoptimizationjob) |
+| `StopPipelineExecution` | Stops a pipeline execution. | [operations-8.md](operations-8.md#stoppipelineexecution) |
+| `StopProcessingJob` | Stops a processing job. | [operations-8.md](operations-8.md#stopprocessingjob) |
+| `StopTrainingJob` | Stops a training job. | [operations-8.md](operations-8.md#stoptrainingjob) |
+| `StopTrainingSession` | Stops a running training session and sets the session status to `Stopping`. | [operations-8.md](operations-8.md#stoptrainingsession) |
+| `StopTransformJob` | Stops a batch transform job. | [operations-8.md](operations-8.md#stoptransformjob) |
+| `UpdateAction` | Updates an action. | [operations-8.md](operations-8.md#updateaction) |
+| `UpdateAppImageConfig` | Updates the properties of an AppImageConfig. | [operations-8.md](operations-8.md#updateappimageconfig) |
+| `UpdateArtifact` | Updates an artifact. | [operations-8.md](operations-8.md#updateartifact) |
+| `UpdateCluster` | Updates a SageMaker HyperPod cluster. | [operations-8.md](operations-8.md#updatecluster) |
+| `UpdateClusterExtension` | Updates the configuration or the version of an extension installed on a SageMaker HyperPod cluster. | [operations-8.md](operations-8.md#updateclusterextension) |
+| `UpdateClusterSchedulerConfig` | Update the cluster policy configuration. | [operations-8.md](operations-8.md#updateclusterschedulerconfig) |
+| `UpdateClusterSoftware` | Updates the platform software of a SageMaker HyperPod cluster for security patching. | [operations-8.md](operations-8.md#updateclustersoftware) |
+| `UpdateCodeRepository` | Updates the specified Git repository with the specified values. | [operations-8.md](operations-8.md#updatecoderepository) |
+| `UpdateComputeQuota` | Update the compute allocation definition. | [operations-8.md](operations-8.md#updatecomputequota) |
+| `UpdateContext` | Updates a context. | [operations-8.md](operations-8.md#updatecontext) |
+| `UpdateDeviceFleet` | Updates a fleet of devices. | [operations-8.md](operations-8.md#updatedevicefleet) |
+| `UpdateDevices` | Updates one or more devices in a fleet. | [operations-8.md](operations-8.md#updatedevices) |
+| `UpdateDomain` | Updates the default settings for new user profiles in the domain. | [operations-8.md](operations-8.md#updatedomain) |
+| `UpdateEndpoint` | Deploys the `EndpointConfig` specified in the request to a new fleet of instances. | [operations-8.md](operations-8.md#updateendpoint) |
+| `UpdateEndpointWeightsAndCapacities` | Updates variant weight of one or more variants associated with an existing endpoint, or capacity of one variant ... | [operations-8.md](operations-8.md#updateendpointweightsandcapacities) |
+| `UpdateExperiment` | Adds, updates, or removes the description of an experiment. | [operations-8.md](operations-8.md#updateexperiment) |
+| `UpdateFeatureGroup` | Updates the feature group by either adding features or updating the online store configuration. | [operations-8.md](operations-8.md#updatefeaturegroup) |
+| `UpdateFeatureMetadata` | Updates the description and parameters of the feature group. | [operations-8.md](operations-8.md#updatefeaturemetadata) |
+| `UpdateGlobalInferenceGateway` | Updates the routing configuration of a global inference gateway. | [operations-8.md](operations-8.md#updateglobalinferencegateway) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `sagemaker`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `sagemaker`. | [shapes-2.md](shapes-2.md) |
 | Data types (shapes-3) | Structures, unions, enums and errors referenced by the operations of `sagemaker`. | [shapes-3.md](shapes-3.md) |
