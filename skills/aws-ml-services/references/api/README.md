@@ -36,3 +36,4 @@
 | Amazon Textract (`textract`) | Amazon Textract detects and analyzes text in documents and converts it into machine-readable text. | [textract/README.md](textract/README.md) |
 | Amazon Transcribe Service (`transcribe`) | Amazon Transcribe offers three main types of batch transcription: Standard, Medical, and Call Analytics. | [transcribe/README.md](transcribe/README.md) |
 | Amazon Transcribe Streaming Service (`transcribe-streaming`) | Amazon Transcribe streaming offers four main types of real-time transcription: Standard, Medical, Call Analytics, and ... | [transcribe-streaming/README.md](transcribe-streaming/README.md) |
+| Amazon Translate (`translate`) | Provides translation of the input content from the source language to the target language. | [translate/README.md](translate/README.md) |
