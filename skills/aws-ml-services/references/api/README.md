@@ -31,3 +31,6 @@
 | Amazon SageMaker Metrics Service (`sagemaker-metrics`) | Contains all data plane API operations and data types for Amazon SageMaker Metrics. | [sagemaker-metrics/README.md](sagemaker-metrics/README.md) |
 | Amazon SageMaker Runtime (`sagemaker-runtime`) | The Amazon SageMaker AI runtime API. | [sagemaker-runtime/README.md](sagemaker-runtime/README.md) |
 | Amazon SageMaker Runtime HTTP2 (`sagemaker-runtime-http2`) | The Amazon SageMaker AI runtime HTTP/2 API. | [sagemaker-runtime-http2/README.md](sagemaker-runtime-http2/README.md) |
+| Sagemaker Job Runtime Service (`sagemakerjobruntime`) | Agentic RFT Runtime Service - manages trajectory and transition data for reinforcement fine-tuning jobs. | [sagemakerjobruntime/README.md](sagemakerjobruntime/README.md) |
+| SageMaker Training Session Runtime (`sagemakertrainingsessionruntime`) | Amazon SageMaker Training Session Runtime provides APIs for executing training operations and sampling operations ... | [sagemakertrainingsessionruntime/README.md](sagemakertrainingsessionruntime/README.md) |
+| Amazon Textract (`textract`) | Amazon Textract detects and analyzes text in documents and converts it into machine-readable text. | [textract/README.md](textract/README.md) |
