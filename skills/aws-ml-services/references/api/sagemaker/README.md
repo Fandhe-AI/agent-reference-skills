@@ -174,6 +174,49 @@
 | `DescribeAutoMLJob` | Returns information about an AutoML job created by calling CreateAutoMLJob. | [operations-3.md](operations-3.md#describeautomljob) |
 | `DescribeAutoMLJobV2` | Returns information about an AutoML job created by calling CreateAutoMLJobV2 or CreateAutoMLJob. | [operations-3.md](operations-3.md#describeautomljobv2) |
 | `DescribeCapacityReservation` | Returns details about a SageMaker Capacity Reservation, such as its instance type, instance count, Availability Zone, ... | [operations-3.md](operations-3.md#describecapacityreservation) |
+| `DescribeCluster` | Retrieves information of a SageMaker HyperPod cluster. | [operations-4.md](operations-4.md#describecluster) |
+| `DescribeClusterEvent` | Retrieves detailed information about a specific event for a given HyperPod cluster. | [operations-4.md](operations-4.md#describeclusterevent) |
+| `DescribeClusterExtension` | Retrieves information about an extension installed on a SageMaker HyperPod cluster. | [operations-4.md](operations-4.md#describeclusterextension) |
+| `DescribeClusterNode` | Retrieves information of a node (also called a instance interchangeably) of a SageMaker HyperPod cluster. | [operations-4.md](operations-4.md#describeclusternode) |
+| `DescribeClusterOperation` | Retrieves detailed information about a specific operation for a given HyperPod cluster, such as a scaling operation or ... | [operations-4.md](operations-4.md#describeclusteroperation) |
+| `DescribeClusterSchedulerConfig` | Description of the cluster policy. | [operations-4.md](operations-4.md#describeclusterschedulerconfig) |
+| `DescribeCodeRepository` | Gets details about the specified Git repository. | [operations-4.md](operations-4.md#describecoderepository) |
+| `DescribeCompilationJob` | Returns information about a model compilation job. | [operations-4.md](operations-4.md#describecompilationjob) |
+| `DescribeComputeQuota` | Description of the compute allocation definition. | [operations-4.md](operations-4.md#describecomputequota) |
+| `DescribeContext` | Describes a context. | [operations-4.md](operations-4.md#describecontext) |
+| `DescribeDataQualityJobDefinition` | Gets the details of a data quality monitoring job definition. | [operations-4.md](operations-4.md#describedataqualityjobdefinition) |
+| `DescribeDevice` | Describes the device. | [operations-4.md](operations-4.md#describedevice) |
+| `DescribeDeviceFleet` | A description of the fleet the device belongs to. | [operations-4.md](operations-4.md#describedevicefleet) |
+| `DescribeDomain` | The description of the domain. | [operations-4.md](operations-4.md#describedomain) |
+| `DescribeEdgeDeploymentPlan` | Describes an edge deployment plan with deployment status per stage. | [operations-4.md](operations-4.md#describeedgedeploymentplan) |
+| `DescribeEdgePackagingJob` | A description of edge packaging jobs. | [operations-4.md](operations-4.md#describeedgepackagingjob) |
+| `DescribeEndpoint` | Returns the description of an endpoint. | [operations-4.md](operations-4.md#describeendpoint) |
+| `DescribeEndpointConfig` | Returns the description of an endpoint configuration created using the `CreateEndpointConfig` API. | [operations-4.md](operations-4.md#describeendpointconfig) |
+| `DescribeExperiment` | Provides a list of an experiment's properties. | [operations-4.md](operations-4.md#describeexperiment) |
+| `DescribeFeatureGroup` | Use this operation to describe a `FeatureGroup`. | [operations-4.md](operations-4.md#describefeaturegroup) |
+| `DescribeFeatureMetadata` | Shows the metadata for a feature within a feature group. | [operations-4.md](operations-4.md#describefeaturemetadata) |
+| `DescribeFlowDefinition` | Returns information about the specified flow definition. | [operations-4.md](operations-4.md#describeflowdefinition) |
+| `DescribeGlobalInferenceGateway` | Retrieves information about a global inference gateway, including its status, endpoints, and routing configuration. | [operations-4.md](operations-4.md#describeglobalinferencegateway) |
+| `DescribeHub` | Describes a hub. | [operations-4.md](operations-4.md#describehub) |
+| `DescribeHubContent` | Describe the content of a hub. | [operations-4.md](operations-4.md#describehubcontent) |
+| `DescribeHumanTaskUi` | Returns information about the requested human task user interface (worker task template). | [operations-4.md](operations-4.md#describehumantaskui) |
+| `DescribeHyperParameterTuningJob` | Returns a description of a hyperparameter tuning job, depending on the fields selected. | [operations-4.md](operations-4.md#describehyperparametertuningjob) |
+| `DescribeImage` | Describes a SageMaker AI image. | [operations-4.md](operations-4.md#describeimage) |
+| `DescribeImageVersion` | Describes a version of a SageMaker AI image. | [operations-4.md](operations-4.md#describeimageversion) |
+| `DescribeInferenceComponent` | Returns information about an inference component. | [operations-4.md](operations-4.md#describeinferencecomponent) |
+| `DescribeInferenceExperiment` | Returns details about an inference experiment. | [operations-4.md](operations-4.md#describeinferenceexperiment) |
+| `DescribeInferenceRecommendationsJob` | Provides the results of the Inference Recommender job. | [operations-4.md](operations-4.md#describeinferencerecommendationsjob) |
+| `DescribeInferenceRouter` | Returns information about an inference router, including the routing status of each destination. | [operations-4.md](operations-4.md#describeinferencerouter) |
+| `DescribeJob` | Returns detailed information about a job, including its current status, secondary status, configuration, and timestamps. | [operations-4.md](operations-4.md#describejob) |
+| `DescribeJobSchemaVersion` | Returns the JSON schema for a specified job category and schema version. | [operations-4.md](operations-4.md#describejobschemaversion) |
+| `DescribeLabelingJob` | Gets information about a labeling job. | [operations-4.md](operations-4.md#describelabelingjob) |
+| `DescribeLineageGroup` | Provides a list of properties for the requested lineage group. | [operations-4.md](operations-4.md#describelineagegroup) |
+| `DescribeMlflowApp` | Returns information about an MLflow App. | [operations-4.md](operations-4.md#describemlflowapp) |
+| `DescribeMlflowTrackingServer` | Returns information about an MLflow Tracking Server. | [operations-4.md](operations-4.md#describemlflowtrackingserver) |
+| `DescribeModel` | Describes a model that you created using the `CreateModel` API. | [operations-4.md](operations-4.md#describemodel) |
+| `DescribeModelBiasJobDefinition` | Returns a description of a model bias job definition. | [operations-4.md](operations-4.md#describemodelbiasjobdefinition) |
+| `DescribeModelCard` | Describes the content, creation time, and security configuration of an Amazon SageMaker Model Card. | [operations-4.md](operations-4.md#describemodelcard) |
+| `DescribeModelCardExportJob` | Describes an Amazon SageMaker Model Card export job. | [operations-4.md](operations-4.md#describemodelcardexportjob) |
 | `ListAIBenchmarkJobs` | Returns a list of AI benchmark jobs in your account. | [operations-6.md](operations-6.md#listaibenchmarkjobs) |
 | `ListAIRecommendationJobs` | Returns a list of AI recommendation jobs in your account. | [operations-6.md](operations-6.md#listairecommendationjobs) |
 | `ListAIWorkloadConfigs` | Returns a list of AI workload configurations in your account. | [operations-6.md](operations-6.md#listaiworkloadconfigs) |
@@ -223,6 +266,56 @@
 | `ListInferenceGateways` | Lists the in-cluster inference gateways in a global inference gateway, in the order that they were added. | [operations-6.md](operations-6.md#listinferencegateways) |
 | `ListInferenceRecommendationsJobSteps` | Returns a list of the subtasks for an Inference Recommender job. | [operations-6.md](operations-6.md#listinferencerecommendationsjobsteps) |
 | `ListInferenceRecommendationsJobs` | Lists recommendation jobs that satisfy various filters. | [operations-6.md](operations-6.md#listinferencerecommendationsjobs) |
+| `ListInferenceRouters` | Lists the inference routers in your account in the current Amazon Web Services Region. | [operations-7.md](operations-7.md#listinferencerouters) |
+| `ListJobSchemaVersions` | Lists available configuration schema versions for a specified job category. | [operations-7.md](operations-7.md#listjobschemaversions) |
+| `ListJobs` | Lists jobs in a specified category. | [operations-7.md](operations-7.md#listjobs) |
+| `ListLabelingJobs` | Gets a list of labeling jobs. | [operations-7.md](operations-7.md#listlabelingjobs) |
+| `ListLabelingJobsForWorkteam` | Gets a list of labeling jobs assigned to a specified work team. | [operations-7.md](operations-7.md#listlabelingjobsforworkteam) |
+| `ListLeaderboards` | Lists the leaderboards in the caller's account and Region. | [operations-7.md](operations-7.md#listleaderboards) |
+| `ListLineageGroups` | A list of lineage groups shared with your Amazon Web Services account. | [operations-7.md](operations-7.md#listlineagegroups) |
+| `ListMlflowApps` | Lists all MLflow Apps | [operations-7.md](operations-7.md#listmlflowapps) |
+| `ListMlflowTrackingServers` | Lists all MLflow Tracking Servers. | [operations-7.md](operations-7.md#listmlflowtrackingservers) |
+| `ListModelBiasJobDefinitions` | Lists model bias jobs definitions that satisfy various filters. | [operations-7.md](operations-7.md#listmodelbiasjobdefinitions) |
+| `ListModelCardExportJobs` | List the export jobs for the Amazon SageMaker Model Card. | [operations-7.md](operations-7.md#listmodelcardexportjobs) |
+| `ListModelCardVersions` | List existing versions of an Amazon SageMaker Model Card. | [operations-7.md](operations-7.md#listmodelcardversions) |
+| `ListModelCards` | List existing model cards. | [operations-7.md](operations-7.md#listmodelcards) |
+| `ListModelExplainabilityJobDefinitions` | Lists model explainability job definitions that satisfy various filters. | [operations-7.md](operations-7.md#listmodelexplainabilityjobdefinitions) |
+| `ListModelMetadata` | Lists the domain, framework, task, and model name of standard machine learning models found in common model zoos. | [operations-7.md](operations-7.md#listmodelmetadata) |
+| `ListModelMonitorConfigs` | Lists the model monitor configurations that are attached to a single target, a SageMaker AI endpoint or an Amazon ... | [operations-7.md](operations-7.md#listmodelmonitorconfigs) |
+| `ListModelMonitorExecutions` | Lists the executions of a model monitor configuration, newest first. | [operations-7.md](operations-7.md#listmodelmonitorexecutions) |
+| `ListModelPackageGroups` | Gets a list of the model groups in your Amazon Web Services account. | [operations-7.md](operations-7.md#listmodelpackagegroups) |
+| `ListModelPackages` | Lists the model packages that have been created. | [operations-7.md](operations-7.md#listmodelpackages) |
+| `ListModelQualityJobDefinitions` | Gets a list of model quality monitoring job definitions in your account. | [operations-7.md](operations-7.md#listmodelqualityjobdefinitions) |
+| `ListModels` | Lists models created with the `CreateModel` API. | [operations-7.md](operations-7.md#listmodels) |
+| `ListMonitoringAlertHistory` | Gets a list of past alerts in a model monitoring schedule. | [operations-7.md](operations-7.md#listmonitoringalerthistory) |
+| `ListMonitoringAlerts` | Gets the alerts for a single monitoring schedule. | [operations-7.md](operations-7.md#listmonitoringalerts) |
+| `ListMonitoringExecutions` | Returns list of all monitoring job executions. | [operations-7.md](operations-7.md#listmonitoringexecutions) |
+| `ListMonitoringSchedules` | Returns list of all monitoring schedules. | [operations-7.md](operations-7.md#listmonitoringschedules) |
+| `ListNotebookInstanceLifecycleConfigs` | Lists notebook instance lifestyle configurations created with the CreateNotebookInstanceLifecycleConfig API. | [operations-7.md](operations-7.md#listnotebookinstancelifecycleconfigs) |
+| `ListNotebookInstances` | Returns a list of the SageMaker AI notebook instances in the requester's account in an Amazon Web Services Region. | [operations-7.md](operations-7.md#listnotebookinstances) |
+| `ListOptimizationJobs` | Lists the optimization jobs in your account and their properties. | [operations-7.md](operations-7.md#listoptimizationjobs) |
+| `ListPartnerApps` | Lists all of the SageMaker Partner AI Apps in an account. | [operations-7.md](operations-7.md#listpartnerapps) |
+| `ListPipelineExecutionSteps` | Gets a list of `PipeLineExecutionStep` objects. | [operations-7.md](operations-7.md#listpipelineexecutionsteps) |
+| `ListPipelineExecutions` | Gets a list of the pipeline executions. | [operations-7.md](operations-7.md#listpipelineexecutions) |
+| `ListPipelineParametersForExecution` | Gets a list of parameters for a pipeline execution. | [operations-7.md](operations-7.md#listpipelineparametersforexecution) |
+| `ListPipelineVersions` | Gets a list of all versions of the pipeline. | [operations-7.md](operations-7.md#listpipelineversions) |
+| `ListPipelines` | Gets a list of pipelines. | [operations-7.md](operations-7.md#listpipelines) |
+| `ListProcessingJobs` | Lists processing jobs that satisfy various filters. | [operations-7.md](operations-7.md#listprocessingjobs) |
+| `ListProjects` | Gets a list of the projects in an Amazon Web Services account. | [operations-7.md](operations-7.md#listprojects) |
+| `ListResourceCatalogs` | Lists Amazon SageMaker Catalogs based on given filters and orders. | [operations-7.md](operations-7.md#listresourcecatalogs) |
+| `ListSpaces` | Lists spaces. | [operations-7.md](operations-7.md#listspaces) |
+| `ListStageDevices` | Lists devices allocated to the stage, containing detailed device information and deployment status. | [operations-7.md](operations-7.md#liststagedevices) |
+| `ListStudioLifecycleConfigs` | Lists the Amazon SageMaker AI Studio Lifecycle Configurations in your Amazon Web Services Account. | [operations-7.md](operations-7.md#liststudiolifecycleconfigs) |
+| `ListSubscribedWorkteams` | Gets a list of the work teams that you are subscribed to in the Amazon Web Services Marketplace. | [operations-7.md](operations-7.md#listsubscribedworkteams) |
+| `ListTags` | Returns the tags for the specified SageMaker resource. | [operations-7.md](operations-7.md#listtags) |
+| `ListTrainingJobs` | Lists training jobs. | [operations-7.md](operations-7.md#listtrainingjobs) |
+| `ListTrainingJobsForHyperParameterTuningJob` | Gets a list of TrainingJobSummary objects that describe the training jobs that a hyperparameter tuning job launched. | [operations-7.md](operations-7.md#listtrainingjobsforhyperparametertuningjob) |
+| `ListTrainingPlans` | Retrieves a list of training plans for the current account. | [operations-7.md](operations-7.md#listtrainingplans) |
+| `ListTrainingSessions` | Lists training sessions in your account. | [operations-7.md](operations-7.md#listtrainingsessions) |
+| `ListTransformJobs` | Lists transform jobs. | [operations-7.md](operations-7.md#listtransformjobs) |
+| `ListTrialComponents` | Lists the trial components in your account. | [operations-7.md](operations-7.md#listtrialcomponents) |
+| `ListTrials` | Lists the trials in your account. | [operations-7.md](operations-7.md#listtrials) |
+| `ListUltraServersByReservedCapacity` | Lists all UltraServers that are part of a specified reserved capacity. | [operations-7.md](operations-7.md#listultraserversbyreservedcapacity) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `sagemaker`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `sagemaker`. | [shapes-2.md](shapes-2.md) |
 | Data types (shapes-3) | Structures, unions, enums and errors referenced by the operations of `sagemaker`. | [shapes-3.md](shapes-3.md) |
