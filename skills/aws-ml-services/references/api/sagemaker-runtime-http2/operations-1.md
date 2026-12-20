@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Operations of `sagemaker-runtime-http2` (sdkId `SageMaker Runtime HTTP2`, protocol `restJson1`), from the Smithy model. Nested types link to `shapes-N.md`.
 
-Generated example (not in the official docs): the request line of `InvokeEndpointWithBidirectionalStream`, built from the `smithy.api#http` trait; no values or body.
+Generated example (not in the official docs): the request line of `InvokeEndpointWithBidirectionalStream`, built from the `smithy.api#http` trait; no values or body. HTTP version omitted: this operation streams events in both directions, which requires HTTP/2.
 
 ```http
 POST /endpoints/{EndpointName}/invocations-bidirectional-stream
