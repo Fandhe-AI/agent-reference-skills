@@ -1,7 +1,7 @@
 ---
 name: aws-ml-services
 description: >
-  AWS (Amazon Web Services) の機械学習・AI サービスの operation・データ型・enum・エラー型。Amazon Comprehend・Forecast・Kendra・Lex・Rekognition・SageMaker A2I / Edge Manager / Feature Store Runtime / Gateway Runtime。DetectLabels・StartHumanLoop・PutRecord・InvokeGlobalInferenceGateway、rekognition・sagemaker-a2i-runtime・sagemaker-edge・sagemaker-featurestore-runtime・sagemaker-gateway-runtime、IAM actions・boto3・AWS CLI 名
+  AWS (Amazon Web Services) の機械学習・AI サービスの operation・データ型・enum・エラー型。Amazon Comprehend・Forecast・Fraud Detector・Kendra・Lex・Rekognition・SageMaker A2I / Feature Store Runtime / Gateway Runtime。DetectEntities・CreateAutoPredictor・GetEventPrediction・Query・PutBot・DetectLabels・StartHumanLoop・PutRecord、comprehend・frauddetector・kendra・rekognition・sagemaker-a2i-runtime、IAM actions・boto3・AWS CLI 名
 user-invocable: false
 ---
 
@@ -220,7 +220,7 @@ skills/aws-ml-services/
 - operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_comprehend.html`、`list_forecast.html`、`list_frauddetector.html`、`list_kendra.html`、`list_kendra-ranking.html`、`list_lex.html`、`list_lex-v2.html`、`list_lookoutequipment.html`、`list_machinelearning.html`、`list_personalize.html`、`list_rekognition.html`、`list_sagemaker.html`、`list_polly.html`、`list_qapps.html`、`list_qbusiness.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - Lex V1 のサポート終了（`lex-model-building-service`・`lex-runtime-service` の `## Notes`）: Amazon Connect Customer Administrator Guide の "Add an Amazon Lex bot to Connect Customer"（`https://docs.aws.amazon.com/connect/latest/adminguide/amazon-lex.html`）、取得 2026-12-17（CC BY-SA 4.0）。`lex-runtime-service` は SAR の `list_lex.html`（取得 2026-12-18）も引く
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<service>/<version>/service-2.json`（`comprehend`・`forecast`・`forecastquery`・`frauddetector`・`kendra`・`kendra-ranking`・`lex-models`・`lex-runtime`・`lexv2-models`・`lexv2-runtime`・`lookoutequipment`・`machinelearning`・`personalize`・`personalize-events`・`personalize-runtime`・`polly`・`qapps`・`qbusiness`・`rekognition`・`sagemaker-a2i-runtime`・`sagemaker-edge`・`sagemaker-featurestore-runtime`・`sagemaker-gateway-runtime`、版は上記と同じ）から `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `comprehend`・`forecast`・`forecastquery`・`frauddetector`・`kendra`・`kendra-ranking`・`lex-models`・`lex-runtime`・`lexv2-models`・`lexv2-runtime`・`machinelearning`・`personalize`・`personalize-events`・`personalize-runtime`・`polly`・`qapps`・`qbusiness`・`rekognition`・`sagemaker-a2i-runtime`・`sagemaker-edge`・`sagemaker-featurestore-runtime`・`sagemaker-gateway-runtime` ページに載るコマンドのみ（`lex-models`・`lookoutequipment` の operation と、`lexv2-runtime`・`polly`・`qbusiness` の一部 operation は載っていない）
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `comprehend`・`forecast`・`forecastquery`・`frauddetector`・`kendra`・`kendra-ranking`・`lex-models`・`lex-runtime`・`lexv2-models`・`lexv2-runtime`・`machinelearning`・`personalize`・`personalize-events`・`personalize-runtime`・`polly`・`qapps`・`qbusiness`・`rekognition`・`sagemaker-a2i-runtime`・`sagemaker-edge`・`sagemaker-featurestore-runtime`・`sagemaker-gateway-runtime` ページに載るコマンドのみ（`lex-models`・`lookoutequipment` の operation と、`lexv2-runtime`・`polly`・`qbusiness`・`sagemaker-gateway-runtime` の一部 operation は載っていない）
 - `lex-runtime-service` 2016-11-28: Smithy モデル（上記と同じ pin）
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
