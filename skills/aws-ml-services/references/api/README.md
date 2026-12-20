@@ -11,3 +11,5 @@
 | Amazon Lex Model Building Service (`lex-model-building-service`) | Amazon Lex is an AWS service for building conversational voice and text interfaces. | [lex-model-building-service/README.md](lex-model-building-service/README.md) |
 | Amazon Lex Model Building V2 (`lex-models-v2`) | This document provides detailed information about the Amazon Lex V2 API actions and their parameters. | [lex-models-v2/README.md](lex-models-v2/README.md) |
 | Amazon Lex Runtime Service (`lex-runtime-service`) | Amazon Lex provides both build and runtime endpoints. | [lex-runtime-service/README.md](lex-runtime-service/README.md) |
+| Amazon Lex Runtime V2 (`lex-runtime-v2`) | This section contains documentation for the Amazon Lex V2 Runtime V2 API operations. | [lex-runtime-v2/README.md](lex-runtime-v2/README.md) |
+| Amazon Lookout for Equipment (`lookoutequipment`) | Amazon Lookout for Equipment is a machine learning service that uses advanced analytics to identify anomalies in ... | [lookoutequipment/README.md](lookoutequipment/README.md) |
