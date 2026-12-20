@@ -1,7 +1,7 @@
 ---
 name: aws-ml-services
 description: >
-  AWS (Amazon Web Services) の機械学習・AI の operation・型・エラー型。Amazon Textract・Transcribe Streaming・Comprehend・Forecast・Kendra。textract・transcribe-streaming・comprehend・forecast・forecastquery・frauddetector・kendra・kendra-ranking・lex-models-v2。AnalyzeDocument・StartStreamTranscription・DetectEntities・CreateAutoPredictor・GetEventPrediction・Rescore・PutBot・CreateBot、Entity・DialogAction、IAM actions・boto3・AWS CLI
+  AWS 機械学習・AI の operation・型・エラー。Amazon Textract・Transcribe Streaming・Comprehend・Forecast・Fraud Detector・Kendra・Lex。textract・transcribe-streaming・frauddetector・kendra-ranking・lex-model-building-service・lex-models-v2・lex-runtime-service。AnalyzeDocument・StartStreamTranscription・DetectEntities・CreateAutoPredictor・GetEventPrediction・Rescore・Query・PutBot、Entity・QueryResultItem・DialogAction、IAM actions
 user-invocable: false
 ---
 
