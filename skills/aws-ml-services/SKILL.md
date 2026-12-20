@@ -33,7 +33,7 @@ AWS (Amazon Web Services) の機械学習・AI サービス向けスキル。**�
 - 収録済み: `sagemaker-gateway-runtime`（Amazon SageMaker Gateway Runtime、2 operation）の operation・データ型・エラー型（全ページ）
 - 収録済み: `sagemaker-geospatial`（19 operation）
 - 収録済み: `sagemaker-inference-router-runtime`（2 operation）・`sagemaker-metrics`（2）・`sagemaker-runtime`（3）・`sagemaker-runtime-http2`（1 operation）の全ページ（注記は各 `## Notes`）
-- 一部: `sagemaker` は `shapes-1.md`〜`shapes-5.md` のデータ型のみ（operation は未収録）
+- 一部: `sagemaker` は `shapes-1.md`〜`shapes-7.md` のデータ型のみ（operation は未収録）
 - 未収録: 残り 6 モデル（`sagemakerjobruntime`・`sagemakertrainingsessionruntime`・`textract`・`transcribe`・`transcribe-streaming`・`translate`）
 - 未収録: IAM アクションのページ（`references/iam-actions/`）
 - 手書きガイド: 未収録（範囲は未定）
@@ -187,6 +187,8 @@ skills/aws-ml-services/
         shapes-3.md
         shapes-4.md
         shapes-5.md
+        shapes-6.md
+        shapes-7.md
 ```
 
 `samples/` と `scripts/` は本スキルに無い。
@@ -237,7 +239,7 @@ skills/aws-ml-services/
 | SageMaker Metrics（`sagemaker-metrics`）の operation（`BatchPutMetrics` 等） | api (sagemaker-metrics) | [references/api/sagemaker-metrics/README.md](references/api/sagemaker-metrics/README.md) |
 | SageMaker Runtime（`sagemaker-runtime`）の operation（`InvokeEndpoint` 等） | api (sagemaker-runtime) | [references/api/sagemaker-runtime/README.md](references/api/sagemaker-runtime/README.md) |
 | SageMaker Runtime HTTP2（`sagemaker-runtime-http2`）の operation | api (sagemaker-runtime-http2) | [references/api/sagemaker-runtime-http2/README.md](references/api/sagemaker-runtime-http2/README.md) |
-| SageMaker（`sagemaker`）のデータ型のみ（`shapes-1.md`〜`shapes-5.md`） | api (sagemaker) | [references/api/sagemaker/README.md](references/api/sagemaker/README.md) |
+| SageMaker（`sagemaker`）のデータ型のみ（`shapes-1.md`〜`shapes-7.md`） | api (sagemaker) | [references/api/sagemaker/README.md](references/api/sagemaker/README.md) |
 
 ## 他スキルとの使い分け
 
