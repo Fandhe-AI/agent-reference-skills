@@ -33,7 +33,7 @@ AWS (Amazon Web Services) の機械学習・AI サービス向けスキル。**�
 - 収録済み: `sagemaker-gateway-runtime`（Amazon SageMaker Gateway Runtime、2 operation）の operation・データ型・エラー型（全ページ）
 - 収録済み: `sagemaker-geospatial`（19 operation）
 - 収録済み: `sagemaker-inference-router-runtime`（2 operation）・`sagemaker-metrics`（2）・`sagemaker-runtime`（3）・`sagemaker-runtime-http2`（1 operation）の全ページ（注記は各 `## Notes`）
-- 一部: `sagemaker` は `shapes-1.md`〜`shapes-12.md` のデータ型（全ページ）と `operations-6.md`（49 operation、`ListAIBenchmarkJobs`〜`ListInferenceRecommendationsJobs`）。残りの operation ページ（`operations-1`〜`5`・`7`〜`9`）は未収録
+- 一部: `sagemaker` は `shapes-1.md`〜`shapes-12.md` のデータ型（全ページ）と `operations-1.md`（52 件、`AddAssociation`〜`CreateInferenceRouter`）と `operations-6.md`（49 件、`ListAIBenchmarkJobs`〜`ListInferenceRecommendationsJobs`）。残りの operation ページ（`operations-2`〜`5`・`7`〜`9`）は未収録
 - 未収録: 残り 6 モデル（`sagemakerjobruntime`・`sagemakertrainingsessionruntime`・`textract`・`transcribe`・`transcribe-streaming`・`translate`）
 - 未収録: IAM アクションのページ（`references/iam-actions/`）
 - 手書きガイド: 未収録（範囲は未定）
@@ -182,6 +182,7 @@ skills/aws-ml-services/
         shapes-1.md
       sagemaker/
         README.md
+        operations-1.md
         operations-6.md
         shapes-1.md
         shapes-2.md
@@ -245,7 +246,7 @@ skills/aws-ml-services/
 | SageMaker Metrics（`sagemaker-metrics`）の operation（`BatchPutMetrics` 等） | api (sagemaker-metrics) | [references/api/sagemaker-metrics/README.md](references/api/sagemaker-metrics/README.md) |
 | SageMaker Runtime（`sagemaker-runtime`）の operation（`InvokeEndpoint` 等） | api (sagemaker-runtime) | [references/api/sagemaker-runtime/README.md](references/api/sagemaker-runtime/README.md) |
 | SageMaker Runtime HTTP2（`sagemaker-runtime-http2`）の operation | api (sagemaker-runtime-http2) | [references/api/sagemaker-runtime-http2/README.md](references/api/sagemaker-runtime-http2/README.md) |
-| SageMaker（`sagemaker`）の一覧系 operation（`ListEndpoints`・`ListClusters` 等、`operations-6.md`）と、データ型（`shapes-1.md`〜`shapes-12.md`） | api (sagemaker) | [references/api/sagemaker/README.md](references/api/sagemaker/README.md) |
+| SageMaker（`sagemaker`）の operation（`operations-1.md`: `AddTags` 等の追加・関連付けと `CreateCluster`・`CreateEndpoint`・`CreateApp` 等の作成系、`CreateInferenceRouter` まで。`operations-6.md`: `ListEndpoints`・`ListClusters` 等の一覧系）と、データ型（`shapes-1.md`〜`shapes-12.md`） | api (sagemaker) | [references/api/sagemaker/README.md](references/api/sagemaker/README.md) |
 
 ## 他スキルとの使い分け
 
