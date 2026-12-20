@@ -204,4 +204,14 @@ skills/aws-ml-services/
       qapps.md
       qbusiness.md
       rekognition.md
+      sagemaker-1.md
+      sagemaker-2.md
+      sagemaker-3.md
+      sagemaker-4.md
+      sagemaker-data-science-assistant.md
+      sagemaker-geospatial.md
+      sagemaker-mlflow.md
+      textract.md
+      transcribe.md
+      translate.md
 ```

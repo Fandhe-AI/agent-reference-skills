@@ -16,3 +16,13 @@
 | `qapps` | IAM actions of Amazon Q Business Q Apps (39 actions, 3 resource types, 7 condition keys) | [qapps.md](qapps.md) |
 | `qbusiness` | IAM actions of Amazon Q Business (93 actions, 10 resource types, 5 condition keys) | [qbusiness.md](qbusiness.md) |
 | `rekognition` | IAM actions of Amazon Rekognition (76 actions, 5 resource types, 3 condition keys) | [rekognition.md](rekognition.md) |
+| `sagemaker` (part 1/4) | IAM actions of Amazon SageMaker (490 actions, 78 resource types, 70 condition keys) | [sagemaker-1.md](sagemaker-1.md) |
+| `sagemaker` (part 2/4) | IAM actions of Amazon SageMaker (490 actions, 78 resource types, 70 condition keys) | [sagemaker-2.md](sagemaker-2.md) |
+| `sagemaker` (part 3/4) | IAM actions of Amazon SageMaker (490 actions, 78 resource types, 70 condition keys) | [sagemaker-3.md](sagemaker-3.md) |
+| `sagemaker` (part 4/4) | IAM actions of Amazon SageMaker (490 actions, 78 resource types, 70 condition keys) | [sagemaker-4.md](sagemaker-4.md) |
+| `sagemaker-data-science-assistant` | IAM actions of Amazon SageMaker data science assistant (1 actions, 0 resource types, 0 condition keys) | [sagemaker-data-science-assistant.md](sagemaker-data-science-assistant.md) |
+| `sagemaker-geospatial` | IAM actions of Amazon SageMaker geospatial capabilities (19 actions, 3 resource types, 3 condition keys) | [sagemaker-geospatial.md](sagemaker-geospatial.md) |
+| `sagemaker-mlflow` | IAM actions of Amazon SageMaker with MLflow (61 actions, 1 resource types, 1 condition keys) | [sagemaker-mlflow.md](sagemaker-mlflow.md) |
+| `textract` | IAM actions of Amazon Textract (38 actions, 5 resource types, 3 condition keys) | [textract.md](textract.md) |
+| `transcribe` | IAM actions of Amazon Transcribe (53 actions, 9 resource types, 7 condition keys) | [transcribe.md](transcribe.md) |
+| `translate` | IAM actions of Amazon Translate (19 actions, 2 resource types, 3 condition keys) | [translate.md](translate.md) |
