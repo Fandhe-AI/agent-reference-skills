@@ -1,18 +1,28 @@
 ---
 name: aws-ml-services
 description: >
-  AWS (Amazon Web Services) の機械学習・AI サービスの operation・データ型・enum・エラー型。comprehend・forecast・forecastquery・frauddetector・kendra・kendra-ranking・lex-model-building-service・lex-models-v2・lex-runtime-service・personalize・polly・qapps。Polly・Q Apps。DetectEntities・CreateAutoPredictor・GetEventPrediction・Rescore・Query・PutBot・CreateBot・SynthesizeSpeech、Entity・QueryResultItem・DialogAction、IAM actions・boto3・AWS CLI 名
+  AWS (Amazon Web Services) の機械学習・AI サービスの operation・データ型・enum・エラー型。comprehend・forecast・forecastquery・frauddetector・kendra・kendra-ranking・lex-model-building-service・lex-models-v2・lex-runtime-service。Amazon Comprehend・Forecast・Fraud Detector・Kendra。DetectEntities・CreateAutoPredictor・GetEventPrediction・Rescore・Query・PutBot・CreateBot、Entity・QueryResultItem・DialogAction、IAM actions・boto3・AWS CLI 名
 user-invocable: false
 ---
 
 # aws-ml-services
 
-AWS (Amazon Web Services) の機械学習・AI サービス向けスキル。**現時点で収録しているのは `comprehend`・`forecast`・`forecastquery`・`frauddetector`・`kendra`・`kendra-ranking`・`lex-model-building-service`・`lex-models-v2`・`lex-runtime-service`・`lex-runtime-v2`・`lookoutequipment`・`machine-learning`・`personalize`・`personalize-runtime`・`polly`・`qapps` の 16 モデル**。
+AWS (Amazon Web Services) の機械学習・AI サービス向けスキル。**現時点で収録しているのは `comprehend`・`forecast`・`forecastquery`・`frauddetector`・`kendra`・`kendra-ranking`・`lex-model-building-service`・`lex-models-v2`・`lex-runtime-service`・`lex-runtime-v2`・`lookoutequipment`・`machine-learning`・`personalize`・`personalize-runtime`・`qapps` の 15 モデル**。
 
-- 収録済み（operation・データ型・enum・エラー型の全ページ）: `comprehend`（85 operation）・`forecast`（63）・`forecastquery`（2）・`frauddetector`（73）・`kendra`（66）・`kendra-ranking`（9）・`lex-model-building-service`（42）・`lex-models-v2`（107）・`lookoutequipment`（49）・`machine-learning`（28）・`personalize`（71）・`personalize-runtime`（3）・`polly`（16）
-- deprecated: `lex-model-building-service`（Lex V1）と `lookoutequipment` は全 operation がモデルで deprecated。Lex V1 のサポート終了と `lookoutequipment` の 2026-10-07 のサポート終了は各ページの `## Notes`
-- 一部: `lex-runtime-service`・`lex-runtime-v2`・`qapps`（`QApps`）はデータ型のみ（operation は未収録）。Lex V1 のサポート終了の注記は `lex-runtime-service` の `shapes-1.md` の `## Notes`
-- 未収録: 残り 19 モデル（`personalize-events`・`qbusiness` 〜 `translate`。`rekognition`・`sagemaker` 系・`textract` 等）
+- 収録済み: `comprehend`（85 operation）の operation・データ型・enum・エラー型（全ページ）
+- 収録済み: `forecast`（Amazon Forecast Service、63 operation）の operation・データ型・enum・エラー型（全ページ）
+- 収録済み: `forecastquery`（Amazon Forecast Query Service、2 operation）の operation・データ型・enum・エラー型（全ページ）
+- 収録済み: `frauddetector`（Amazon Fraud Detector、73 operation）の operation・データ型・enum・エラー型（全ページ）
+- 収録済み: `kendra`（AWSKendraFrontendService、66 operation）の operation・データ型・enum・エラー型（全ページ）
+- 収録済み: `kendra-ranking`（Amazon Kendra Intelligent Ranking、9 operation）の operation・データ型・enum・エラー型（全ページ）
+- 収録済み: `lex-model-building-service`（Amazon Lex Model Building Service = Lex V1、42 operation）の operation・データ型・enum・エラー型（全ページ）。全 operation がモデルで deprecated。Lex V1 のサポート終了は各ページの `## Notes`
+- 収録済み: `lex-models-v2`（Amazon Lex Model Building V2、107 operation）の全ページ
+- 収録済み: `lookoutequipment`（Amazon Lookout for Equipment、49 operation）。全 operation がモデルで deprecated。2026-10-07 のサポート終了は各 operations ページの `## Notes`
+- 収録済み: `machine-learning`（Amazon Machine Learning、28 operation）の operation・データ型・enum・エラー型（全ページ）
+- 収録済み: `personalize-runtime`（Amazon Personalize Runtime、3 operation）の operation・データ型・enum・エラー型（全ページ）
+- 収録済み: `personalize`（Amazon Personalize、71 operation）の operation・データ型・enum・エラー型（全ページ）
+- 一部: `lex-runtime-service`（Amazon Lex Runtime Service）・`lex-runtime-v2`（Amazon Lex Runtime V2）・`qapps`（Amazon Q Apps）はデータ型のみ（operation は未収録）。Lex V1 のサポート終了の注記は `lex-runtime-service` の `shapes-1.md` の `## Notes`
+- 未収録: 残り 20 モデル（`personalize-events`・`polly`・`qbusiness` 〜 `translate`。`rekognition`・`sagemaker` 系・`textract` 等）
 - 未収録: IAM アクションのページ（`references/iam-actions/`）
 - 手書きガイド: 未収録（範囲は未定）
 
@@ -24,24 +34,94 @@ AWS (Amazon Web Services) の機械学習・AI サービス向けスキル。**�
 skills/aws-ml-services/
   SKILL.md
   LICENSE.md
-  references/api/
-    README.md
-    <model>/README.md          ← 各モデルの索引
-    <model>/operations-N.md    ← operation（データ型のみのモデルには無い）
-    <model>/shapes-N.md        ← データ型・enum・エラー型
+  references/
+    api/
+      README.md
+      comprehend/
+        README.md
+        operations-1.md
+        operations-2.md
+        shapes-1.md
+        shapes-2.md
+      forecast/
+        README.md
+        operations-1.md
+        operations-2.md
+        shapes-1.md
+      forecastquery/
+        README.md
+        operations-1.md
+        shapes-1.md
+      frauddetector/
+        README.md
+        operations-1.md
+        operations-2.md
+        shapes-1.md
+      kendra/
+        README.md
+        operations-1.md
+        operations-2.md
+        shapes-1.md
+        shapes-2.md
+      kendra-ranking/
+        README.md
+        operations-1.md
+        shapes-1.md
+      lex-model-building-service/
+        README.md
+        operations-1.md
+        operations-2.md
+        shapes-1.md
+      lex-models-v2/
+        README.md
+        operations-1.md
+        operations-2.md
+        operations-3.md
+        shapes-1.md
+        shapes-2.md
+        shapes-3.md
+      lex-runtime-service/
+        README.md
+        shapes-1.md
+      lex-runtime-v2/
+        README.md
+        shapes-1.md
+      lookoutequipment/
+        README.md
+        operations-1.md
+        operations-2.md
+        shapes-1.md
+      machine-learning/
+        README.md
+        operations-1.md
+        shapes-1.md
+      personalize/
+        README.md
+        operations-1.md
+        operations-2.md
+        shapes-1.md
+      personalize-runtime/
+        README.md
+        operations-1.md
+        shapes-1.md
+      qapps/
+        README.md
+        shapes-1.md
 ```
 
-`<model>` は上記 16 モデル。`samples/`・`scripts/` は無い。
+`samples/` と `scripts/` は本スキルに無い。
 
 ## 探索手順
 
+タスクからカテゴリを引き、カテゴリの README.md で目的のページを特定する。
+
 1. 下記マッピング表でタスクに対応するカテゴリを探す
-2. そのカテゴリの README.md で目的のページを特定する
+2. そのカテゴリの README.md を参照して目的のページを特定する
 3. 該当ページの `.md` を Read して詳細を確認する
 
 補足:
 
-- operation は README の Name 列から `operations-N.md#<小文字アンカー>` を引く（各 operation に HTTP・CLI・boto3・IAM actions の行）
+- operation は README の Name 列から `operations-N.md#<小文字アンカー>` を引く（各 operation に HTTP・CLI・boto3・IAM actions の行がある）
 - データ型・enum・エラー型は `shapes-N.md` の `### <型名>` で引ける
 
 ## タスク → カテゴリ マッピング
@@ -49,22 +129,21 @@ skills/aws-ml-services/
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
 | 収録済みのモデルから目的のものを探したい | api | [references/api/README.md](references/api/README.md) |
-| Amazon Comprehend の operation（`DetectEntities` 等）と IAM アクション、データ型（`Entity` 等） | api (comprehend) | [references/api/comprehend/README.md](references/api/comprehend/README.md) |
-| Amazon Forecast の operation（`CreateAutoPredictor`・`CreateForecast` 等）と IAM アクション、データ型（`Schema` 等） | api (forecast) | [references/api/forecast/README.md](references/api/forecast/README.md) |
-| Amazon Forecast Query Service の operation（`QueryForecast` 等）と IAM アクション、データ型（`DataPoint` 等） | api (forecastquery) | [references/api/forecastquery/README.md](references/api/forecastquery/README.md) |
-| Amazon Fraud Detector の operation（`GetEventPrediction`・`PutDetector` 等）と IAM アクション、データ型（`Rule`・`Model` 等） | api (frauddetector) | [references/api/frauddetector/README.md](references/api/frauddetector/README.md) |
-| Amazon Kendra の index・data source・検索の operation（`Query`・`Retrieve`・`CreateIndex` 等）と IAM アクション、データ型（`QueryResultItem` 等） | api (kendra) | [references/api/kendra/README.md](references/api/kendra/README.md) |
-| Amazon Kendra Intelligent Ranking の operation（`Rescore` 等）と IAM アクション、データ型（`Document` 等） | api (kendra-ranking) | [references/api/kendra-ranking/README.md](references/api/kendra-ranking/README.md) |
-| Amazon Lex V1 の bot・intent・slot type・V2 移行の operation（`PutBot`・`GetBot`・`StartMigration` 等。全 deprecated）と IAM アクション、データ型（`Intent` 等） | api (lex-model-building-service) | [references/api/lex-model-building-service/README.md](references/api/lex-model-building-service/README.md) |
-| Amazon Lex Model Building V2 の bot・locale・intent・slot の operation（`CreateBot`・`BuildBotLocale` 等）と IAM アクション、データ型（`BotSummary` 等） | api (lex-models-v2) | [references/api/lex-models-v2/README.md](references/api/lex-models-v2/README.md) |
-| Amazon Lex Runtime Service のデータ型・enum・エラー型（`DialogAction`・`ResponseCard` 等。operation は未収録）、Lex V1 のサポート終了の注記 | api (lex-runtime-service) | [references/api/lex-runtime-service/README.md](references/api/lex-runtime-service/README.md) |
-| Amazon Lex Runtime V2 のデータ型・enum・エラー型（`DialogAction`・`Intent`・`SessionState`・`ImageResponseCard` 等。operation は未収録） | api (lex-runtime-v2) | [references/api/lex-runtime-v2/README.md](references/api/lex-runtime-v2/README.md) |
-| Amazon Lookout for Equipment の operation（`CreateInferenceScheduler` 等。全 deprecated）と IAM アクション、データ型 | api (lookoutequipment) | [references/api/lookoutequipment/README.md](references/api/lookoutequipment/README.md) |
-| Amazon Machine Learning の operation（`CreateMLModel`・`Predict` 等）と IAM アクション、データ型（`MLModel` 等） | api (machine-learning) | [references/api/machine-learning/README.md](references/api/machine-learning/README.md) |
-| Amazon Personalize の operation（`CreateCampaign`・`CreateSolutionVersion`・`CreateBatchInferenceJob` 等）と IAM アクション、データ型（`Campaign` 等） | api (personalize) | [references/api/personalize/README.md](references/api/personalize/README.md) |
-| Amazon Personalize Runtime の推薦・再ランキングの operation（`GetRecommendations` 等）と IAM アクション、データ型（`PredictedItem` 等） | api (personalize-runtime) | [references/api/personalize-runtime/README.md](references/api/personalize-runtime/README.md) |
-| Amazon Polly の operation（`SynthesizeSpeech`・`StartSpeechSynthesisTask`・`PutLexicon` 等）と IAM アクション、データ型・enum・エラー型 | api (polly) | [references/api/polly/README.md](references/api/polly/README.md) |
-| Amazon Q Apps（`qapps`）のデータ型（`AppDefinition`・`Card`・`LibraryItemMember` 等。operation は未収録） | api (qapps) | [references/api/qapps/README.md](references/api/qapps/README.md) |
+| Amazon Comprehend のエンティティ・PII・感情・構文・言語検出、文書分類、非同期ジョブ、flywheel などの operation（`DetectEntities`・`ClassifyDocument` 等）と IAM アクション、データ型、enum、エラー型（`Entity`・`PiiEntity` 等） | api (comprehend) | [references/api/comprehend/README.md](references/api/comprehend/README.md) |
+| Amazon Forecast の予測子・データセット・インポート・forecast・export・what-if・monitor などの operation（`CreateAutoPredictor`・`CreateForecast`・`CreateDatasetImportJob` 等）と IAM アクション、データ型、enum、エラー型（`Schema`・`FeaturizationConfig`・`PredictorSummary` 等） | api (forecast) | [references/api/forecast/README.md](references/api/forecast/README.md) |
+| Amazon Forecast Query Service の operation（`QueryForecast`・`QueryWhatIfForecast`）と IAM アクション、データ型（`DataPoint`・`Forecast` 等） | api (forecastquery) | [references/api/forecastquery/README.md](references/api/forecastquery/README.md) |
+| Amazon Fraud Detector の operation（`GetEventPrediction`・`PutDetector`・`CreateModelVersion`・`SendEvent` 等）と IAM アクション、データ型、enum、エラー型（`Rule`・`Model`・`ModelScores`・`RuleResult` 等） | api (frauddetector) | [references/api/frauddetector/README.md](references/api/frauddetector/README.md) |
+| Amazon Kendra（`kendra`）の index・data source・文書投入・検索などの operation（`Query`・`Retrieve`・`BatchPutDocument`・`CreateIndex` 等）と IAM アクション、データ型、enum、エラー型（`QueryResultItem`・`DataSourceConfiguration`・`AttributeFilter` 等） | api (kendra) | [references/api/kendra/README.md](references/api/kendra/README.md) |
+| Amazon Kendra Intelligent Ranking の operation（`Rescore`・`CreateRescoreExecutionPlan` 等）と IAM アクション、データ型、enum、エラー型（`Document`・`RescoreResultItem` 等） | api (kendra-ranking) | [references/api/kendra-ranking/README.md](references/api/kendra-ranking/README.md) |
+| Amazon Lex V1（`lex-model-building-service`）の bot・intent・slot type・alias・import / export・V2 移行の operation（`PutBot`・`GetBot`・`PutIntent`・`StartMigration` 等。全 operation がモデルで deprecated）と IAM アクション、データ型・enum・エラー型（`Intent`・`Slot`・`BotMetadata` 等） | api (lex-model-building-service) | [references/api/lex-model-building-service/README.md](references/api/lex-model-building-service/README.md) |
+| Amazon Lex Model Building V2（`lex-models-v2`）の bot・locale・alias・intent・slot・custom vocabulary・export の operation（`CreateBot`・`BuildBotLocale`・`CreateIntent`・`DescribeBot` 等）と IAM アクション、データ型・enum・エラー型（`BotSummary`・`DialogAction`・`ConditionalSpecification` 等） | api (lex-models-v2) | [references/api/lex-models-v2/README.md](references/api/lex-models-v2/README.md) |
+| Amazon Lex Runtime Service（`lex-runtime-service`）のデータ型・enum・エラー型（`DialogAction`・`ResponseCard` 等。operation は未収録）、Lex V1 のサポート終了の注記 | api (lex-runtime-service) | [references/api/lex-runtime-service/README.md](references/api/lex-runtime-service/README.md) |
+| Amazon Lex Runtime V2（`lex-runtime-v2`）のデータ型・enum・エラー型（`DialogAction`・`Intent`・`Interpretation`・`SessionState`・`ImageResponseCard` 等。operation は未収録） | api (lex-runtime-v2) | [references/api/lex-runtime-v2/README.md](references/api/lex-runtime-v2/README.md) |
+| Amazon Lookout for Equipment（`lookoutequipment`）の dataset・データ取り込み・モデル・推論 / 再学習 scheduler・label の operation（`CreateInferenceScheduler`・`StartDataIngestionJob`・`ListInferenceEvents`・`DescribeModelVersion` 等。サポート終了で全 operation が deprecated）と IAM アクション、データ型、enum、エラー型 | api (lookoutequipment) | [references/api/lookoutequipment/README.md](references/api/lookoutequipment/README.md) |
+| Amazon Machine Learning（`machine-learning`）の MLModel・DataSource・Evaluation の operation（`CreateMLModel`・`Predict` 等）と IAM アクション、データ型、enum、エラー型（`MLModel`・`DataSource` 等） | api (machine-learning) | [references/api/machine-learning/README.md](references/api/machine-learning/README.md) |
+| Amazon Personalize（`personalize`）の dataset・solution・campaign・batch job・recommender などの operation（`CreateCampaign`・`CreateSolutionVersion`・`CreateBatchInferenceJob` 等）と IAM アクション、データ型、enum、エラー型（`Campaign` 等） | api (personalize) | [references/api/personalize/README.md](references/api/personalize/README.md) |
+| Amazon Personalize Runtime（`personalize-runtime`）の推薦・再ランキングの operation（`GetRecommendations` 等）と IAM アクション、データ型、enum、エラー型（`PredictedItem` 等） | api (personalize-runtime) | [references/api/personalize-runtime/README.md](references/api/personalize-runtime/README.md) |
+| Amazon Q Apps（`qapps`）のデータ型・enum・エラー型（`AppDefinition`・`Card`・`LibraryItemMember` 等。operation は未収録） | api (qapps) | [references/api/qapps/README.md](references/api/qapps/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -79,11 +158,11 @@ skills/aws-ml-services/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`comprehend` 2017-11-27・`forecast` 2018-06-26・`forecastquery` 2018-06-26・`frauddetector` 2019-11-15・`kendra` 2019-02-03・`kendra-ranking` 2022-10-19・`lex-model-building-service` 2017-04-19・`lex-models-v2` 2020-08-07・`lookoutequipment` 2020-12-15・`machine-learning` 2014-12-12・`personalize` 2018-05-22・`personalize-runtime` 2018-05-22・`polly` 2016-06-10）
-- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_comprehend.html`、`list_forecast.html`、`list_frauddetector.html`、`list_kendra.html`、`list_kendra-ranking.html`、`list_lex.html`、`list_lex-v2.html`、`list_lookoutequipment.html`、`list_machinelearning.html`、`list_personalize.html`、`list_polly.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`comprehend` 2017-11-27・`forecast` 2018-06-26・`forecastquery` 2018-06-26・`frauddetector` 2019-11-15・`kendra` 2019-02-03・`kendra-ranking` 2022-10-19・`lex-model-building-service` 2017-04-19・`lex-models-v2` 2020-08-07・`lookoutequipment` 2020-12-15・`machine-learning` 2014-12-12・`personalize` 2018-05-22・`personalize-runtime` 2018-05-22）
+- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_comprehend.html`、`list_forecast.html`、`list_frauddetector.html`、`list_kendra.html`、`list_kendra-ranking.html`、`list_lex.html`、`list_lex-v2.html`、`list_lookoutequipment.html`、`list_machinelearning.html`、`list_personalize.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - Lex V1 のサポート終了（`lex-model-building-service`・`lex-runtime-service` の `## Notes`）: Amazon Connect Customer Administrator Guide の "Add an Amazon Lex bot to Connect Customer"（`https://docs.aws.amazon.com/connect/latest/adminguide/amazon-lex.html`）、取得 2026-12-17（CC BY-SA 4.0）。`lex-runtime-service` は SAR の `list_lex.html`（取得 2026-12-18）も引く
-- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<service>/<version>/service-2.json`（`comprehend`・`forecast`・`forecastquery`・`frauddetector`・`kendra`・`kendra-ranking`・`lex-models`・`lexv2-models`・`lookoutequipment`・`machinelearning`・`personalize`・`personalize-runtime`・`polly`、版は上記と同じ）から `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `comprehend`・`forecast`・`forecastquery`・`frauddetector`・`kendra`・`kendra-ranking`・`lex-models`・`lexv2-models`・`machinelearning`・`personalize`・`personalize-runtime`・`polly` ページに載るコマンドのみ（`lex-models`・`lookoutequipment` の operation は載っていない）
+- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<service>/<version>/service-2.json`（`comprehend`・`forecast`・`forecastquery`・`frauddetector`・`kendra`・`kendra-ranking`・`lex-models`・`lexv2-models`・`lookoutequipment`・`machinelearning`・`personalize`・`personalize-runtime`、版は上記と同じ）から `xform_name` で導出
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `comprehend`・`forecast`・`forecastquery`・`frauddetector`・`kendra`・`kendra-ranking`・`lex-models`・`lexv2-models`・`machinelearning`・`personalize`・`personalize-runtime` ページに載るコマンドのみ（`lex-models`・`lookoutequipment` の operation は載っていない）
 - `lex-runtime-service` 2016-11-28・`lex-runtime-v2` 2020-08-07・`qapps` 2023-11-27: Smithy モデルのみ（上記と同じ pin。型のページだけ）
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:

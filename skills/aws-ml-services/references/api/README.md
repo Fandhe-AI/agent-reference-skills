@@ -16,5 +16,4 @@
 | Amazon Machine Learning (`machine-learning`) | Definition of the public APIs exposed by Amazon Machine Learning | [machine-learning/README.md](machine-learning/README.md) |
 | Amazon Personalize (`personalize`) | Amazon Personalize is a machine learning service that makes it easy to add individualized recommendations to customers. | [personalize/README.md](personalize/README.md) |
 | Amazon Personalize Runtime (`personalize-runtime`) | (no description in the model) | [personalize-runtime/README.md](personalize-runtime/README.md) |
-| Amazon Polly (`polly`) | Amazon Polly is a web service that makes it easy to synthesize speech from text. | [polly/README.md](polly/README.md) |
 | QApps (`qapps`) | The Amazon Q Apps feature capability within Amazon Q Business allows web experience users to create lightweight, ... | [qapps/README.md](qapps/README.md) |
