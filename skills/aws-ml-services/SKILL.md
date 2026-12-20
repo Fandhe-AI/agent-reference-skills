@@ -7,39 +7,26 @@ user-invocable: false
 
 # aws-ml-services
 
-AWS (Amazon Web Services) の機械学習・AI サービス向けスキル。**現時点で収録しているのは `comprehend`・`forecast`・`forecastquery`・`frauddetector`・`kendra`・`kendra-ranking`・`lex-model-building-service`・`lex-models-v2`・`lex-runtime-service`・`lex-runtime-v2`・`lookoutequipment`・`machine-learning`・`personalize`・`personalize-events`・`personalize-runtime`・`polly`・`qapps`・`qbusiness`・`rekognition`・`sagemaker-a2i-runtime`・`sagemaker-edge`・`sagemaker-featurestore-runtime`・`sagemaker-gateway-runtime`・`sagemaker`・`sagemakerjobruntime`・`sagemakertrainingsessionruntime`・`textract`・`transcribe-streaming` を含む 33 モデル**。
+AWS (Amazon Web Services) の機械学習・AI サービス向けスキル。**現時点で収録しているのは `comprehend`・`forecast`・`forecastquery`・`frauddetector`・`kendra`・`kendra-ranking`・`lex-model-building-service`・`lex-models-v2`・`lex-runtime-service`・`lex-runtime-v2`・`lookoutequipment`・`machine-learning`・`personalize`・`personalize-events`・`personalize-runtime`・`polly`・`qapps`・`qbusiness`・`rekognition`・`sagemaker-a2i-runtime`・`sagemaker-edge`・`sagemaker-featurestore-runtime`・`sagemaker-gateway-runtime`・`sagemaker`・`sagemakerjobruntime`・`sagemakertrainingsessionruntime`・`textract`・`transcribe`（データ型のみ）・`transcribe-streaming` を含む 34 モデル**。
 
-- 収録済み: `comprehend`（85 operation）の operation・データ型・enum・エラー型（全ページ）
-- 収録済み: `forecast`（Amazon Forecast Service、63 operation）の operation・データ型・enum・エラー型（全ページ）
-- 収録済み: `forecastquery`（Amazon Forecast Query Service、2 operation）の operation・データ型・enum・エラー型（全ページ）
-- 収録済み: `frauddetector`（Amazon Fraud Detector、73 operation）の operation・データ型・enum・エラー型（全ページ）
-- 収録済み: `kendra`（AWSKendraFrontendService、66 operation）の operation・データ型・enum・エラー型（全ページ）
-- 収録済み: `kendra-ranking`（Amazon Kendra Intelligent Ranking、9 operation）の operation・データ型・enum・エラー型（全ページ）
 - 収録済み: `lex-model-building-service`（Amazon Lex Model Building Service = Lex V1、42 operation）の operation・データ型・enum・エラー型（全ページ）。全 operation がモデルで deprecated。Lex V1 のサポート終了は各ページの `## Notes`
+- 収録済み（operation・データ型・enum・エラー型の全ページ）: `comprehend`・`forecast`・`forecastquery`・`frauddetector`・`kendra`・`kendra-ranking`・`machine-learning`・`personalize-events`・`personalize-runtime`・`personalize`・`qapps`・`rekognition`・`sagemaker-a2i-runtime`・`sagemaker-featurestore-runtime`・`textract`
 - 収録済み: `lex-models-v2`（Amazon Lex Model Building V2、107 operation）の全ページ
 - 収録済み: `lookoutequipment`（Amazon Lookout for Equipment、49 operation）。全 operation がモデルで deprecated。2026-10-07 のサポート終了は各 operations ページの `## Notes`
-- 収録済み: `machine-learning`（Amazon Machine Learning、28 operation）の operation・データ型・enum・エラー型（全ページ）
-- 収録済み: `personalize-events`（Amazon Personalize Events、5 operation）の operation・データ型・enum・エラー型（全ページ）
-- 収録済み: `personalize-runtime`（Amazon Personalize Runtime、3 operation）の operation・データ型・enum・エラー型（全ページ）
-- 収録済み: `personalize`（Amazon Personalize、71 operation）の operation・データ型・enum・エラー型（全ページ）
-- 収録済み: `qapps`（Amazon Q Apps、35 operation）の operation・データ型・enum・エラー型（全ページ）
 - 収録済み: `lex-runtime-v2`（Amazon Lex Runtime V2、6 operation）・`qbusiness`（Amazon Q Business、83 operation）の operation・データ型・enum・エラー型（全ページ）
 - 収録済み: `lex-runtime-service`（Amazon Lex Runtime Service、5 operation）の operation・データ型・enum・エラー型（全ページ）。Lex V1 のサポート終了の注記は `operations-1.md` と `shapes-1.md` の `## Notes`
 - 収録済み: `polly`（Amazon Polly、16 operation）の operation・データ型・enum・エラー型（全ページ）。`StartSpeechSynthesisStream` は CLI 未掲載で boto3 にメソッドが無い旨を `operations-1.md` の `## Notes` に記載
-- 収録済み: `rekognition`（Amazon Rekognition、75 operation）の operation・データ型・enum・エラー型（全ページ）
-- 収録済み: `sagemaker-a2i-runtime`（Amazon Augmented AI Runtime、5 operation）の operation・データ型・enum・エラー型（全ページ）
 - 収録済み: `sagemaker-edge`（Amazon Sagemaker Edge Manager、3 operation）の operation・データ型・enum・エラー型（全ページ）。IAM アクションの一部は SAR の actions 表から補った旨を `operations-1.md` の `## Notes` に記載
-- 収録済み: `sagemaker-featurestore-runtime`（Amazon SageMaker Feature Store Runtime、7 operation）の operation・データ型・enum・エラー型（全ページ）
 - 収録済み: `sagemaker-gateway-runtime`（Amazon SageMaker Gateway Runtime、2 operation）の operation・データ型・エラー型（全ページ）
 - 収録済み: `sagemaker-geospatial`（19 operation）
 - 収録済み: `sagemaker-inference-router-runtime`（2 operation）・`sagemaker-metrics`（2）・`sagemaker-runtime`（3）・`sagemaker-runtime-http2`（1 operation）の全ページ（注記は各 `## Notes`）
 - 収録済み: `sagemaker`（453 operation）の全ページ（`operations-1.md`〜`operations-9.md`、`shapes-1.md`〜`shapes-12.md`）
 - 収録済み: `sagemakerjobruntime`（Sagemaker Job Runtime Service、4 operation）の operation・データ型・エラー型（全ページ）
 - 収録済み: `sagemakertrainingsessionruntime`（SageMaker Training Session Runtime、6 operation）の operation・データ型・エラー型（全ページ）
-- 収録済み: `textract`（Amazon Textract、38 operation）の operation・データ型・enum・エラー型（全ページ）
 - 収録済み: `transcribe-streaming`（Amazon Transcribe Streaming Service、5 operation）の operation・データ型・enum・エラー型（全ページ）。CLI 未掲載で boto3 のクライアントが無い旨を `operations-1.md` の `## Notes` に記載
-- 未収録: 残り 2 モデル（`transcribe`・`translate`）
-- 未収録: IAM アクションのページ（`references/iam-actions/`）
+- 一部: `transcribe`（Amazon Transcribe Service）はデータ型のみ（`shapes-1.md`）。operation ページは未収録
+- 未収録: `translate`
+- 一部: `references/iam-actions/` は `comprehend.md`（Amazon Comprehend の 85 actions）のみ。他サービスは未収録
 - 手書きガイド: 未収録（範囲は未定）
 
 参照本文は英語（Smithy モデル等からの生成物）。
@@ -219,10 +206,16 @@ skills/aws-ml-services/
         README.md
         operations-1.md
         shapes-1.md
+      transcribe/
+        README.md
+        shapes-1.md
       transcribe-streaming/
         README.md
         operations-1.md
         shapes-1.md
+    iam-actions/
+      README.md
+      comprehend.md
 ```
 
 `samples/` と `scripts/` は本スキルに無い。
@@ -239,6 +232,7 @@ skills/aws-ml-services/
 
 - operation は README の Name 列から `operations-N.md#<小文字アンカー>` を引く（各 operation に HTTP・CLI・boto3・IAM actions の行がある）
 - データ型・enum・エラー型は `shapes-N.md` の `### <型名>` で引ける
+- IAM アクション・リソース型 ARN・condition key は `references/iam-actions/`（現在は Comprehend のみ。README の Name 列から引く）
 
 ## タスク → カテゴリ マッピング
 
@@ -278,6 +272,8 @@ skills/aws-ml-services/
 | SageMaker Training Session Runtime（`sagemakertrainingsessionruntime`）の training session の operation（`ExecuteTrainingOperation`・`ExecuteSamplingOperation`・`GetTrainingOperationResult`・`SampleTrainingSession` 等）と IAM アクション、データ型・エラー型 | api (sagemakertrainingsessionruntime) | [references/api/sagemakertrainingsessionruntime/README.md](references/api/sagemakertrainingsessionruntime/README.md) |
 | Amazon Textract（`textract`）の文書解析・テキスト検出・経費・ID・lending・adapter・blueprint の operation（`AnalyzeDocument`・`AnalyzeExpense`・`StartDocumentAnalysis`・`GetDocumentTextDetection`・`CreateAdapter`・`CreateBlueprint` 等）と IAM アクション、データ型・enum・エラー型（`Block`・`Document`・`ExpenseDocument`・`Adapter` 等） | api (textract) | [references/api/textract/README.md](references/api/textract/README.md) |
 | Amazon Transcribe Streaming Service（`transcribe-streaming`）のストリーミング文字起こし・通話分析・医療・HealthScribe の operation（`StartStreamTranscription`・`StartCallAnalyticsStreamTranscription`・`StartMedicalStreamTranscription`・`StartMedicalScribeStream`・`GetMedicalScribeStream`）と IAM アクション、データ型・enum・エラー型（`TranscriptEvent`・`Result`・`Entity`・`AudioStream` 等） | api (transcribe-streaming) | [references/api/transcribe-streaming/README.md](references/api/transcribe-streaming/README.md) |
+| Amazon Transcribe Service（`transcribe`）のデータ型・enum・エラー型（データ型のみ。operation ページは未収録） | api (transcribe) | [references/api/transcribe/README.md](references/api/transcribe/README.md) |
+| Amazon Comprehend の IAM アクション（アクセスレベル・リソース型・ARN・condition key・operation との対応） | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -292,7 +288,7 @@ skills/aws-ml-services/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`comprehend` 2017-11-27・`forecast` 2018-06-26・`forecastquery` 2018-06-26・`frauddetector` 2019-11-15・`kendra` 2019-02-03・`kendra-ranking` 2022-10-19・`lex-model-building-service` 2017-04-19・`lex-models-v2` 2020-08-07・`lex-runtime-v2` 2020-08-07・`lookoutequipment` 2020-12-15・`machine-learning` 2014-12-12・`personalize` 2018-05-22・`personalize-events` 2018-03-22・`personalize-runtime` 2018-05-22・`polly` 2016-06-10・`qapps` 2023-11-27・`qbusiness` 2023-11-27・`rekognition` 2016-06-27・`sagemaker-a2i-runtime` 2019-11-07・`sagemaker-edge` 2020-09-23・`sagemaker-featurestore-runtime` 2020-07-01・`sagemaker-gateway-runtime` 2026-10-01・`sagemaker` 2017-07-24・`sagemaker-geospatial` 2020-05-27・`sagemaker-inference-router-runtime` 2026-01-01・`sagemaker-metrics` 2022-09-30・`sagemaker-runtime` 2017-05-13・`sagemaker-runtime-http2` 2025-10-01・`sagemakerjobruntime` 2026-02-01・`sagemakertrainingsessionruntime` 2025-02-10・`textract` 2018-06-27・`transcribe-streaming` 2017-10-26）
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`comprehend` 2017-11-27・`forecast` 2018-06-26・`forecastquery` 2018-06-26・`frauddetector` 2019-11-15・`kendra` 2019-02-03・`kendra-ranking` 2022-10-19・`lex-model-building-service` 2017-04-19・`lex-models-v2` 2020-08-07・`lex-runtime-v2` 2020-08-07・`lookoutequipment` 2020-12-15・`machine-learning` 2014-12-12・`personalize` 2018-05-22・`personalize-events` 2018-03-22・`personalize-runtime` 2018-05-22・`polly` 2016-06-10・`qapps` 2023-11-27・`qbusiness` 2023-11-27・`rekognition` 2016-06-27・`sagemaker-a2i-runtime` 2019-11-07・`sagemaker-edge` 2020-09-23・`sagemaker-featurestore-runtime` 2020-07-01・`sagemaker-gateway-runtime` 2026-10-01・`sagemaker` 2017-07-24・`sagemaker-geospatial` 2020-05-27・`sagemaker-inference-router-runtime` 2026-01-01・`sagemaker-metrics` 2022-09-30・`sagemaker-runtime` 2017-05-13・`sagemaker-runtime-http2` 2025-10-01・`sagemakerjobruntime` 2026-02-01・`sagemakertrainingsessionruntime` 2025-02-10・`textract` 2018-06-27・`transcribe` 2017-10-26・`transcribe-streaming` 2017-10-26）
 - operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_comprehend.html`、`list_forecast.html`、`list_frauddetector.html`、`list_kendra.html`、`list_kendra-ranking.html`、`list_lex.html`、`list_lex-v2.html`、`list_lookoutequipment.html`、`list_machinelearning.html`、`list_personalize.html`、`list_rekognition.html`、`list_sagemaker.html`、`list_sagemaker-geospatial.html`、`list_polly.html`、`list_qapps.html`、`list_qbusiness.html`、`list_textract.html`、`list_transcribe.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - Lex V1 のサポート終了（`lex-model-building-service`・`lex-runtime-service` の `## Notes`）: Amazon Connect Customer Administrator Guide の "Add an Amazon Lex bot to Connect Customer"（`https://docs.aws.amazon.com/connect/latest/adminguide/amazon-lex.html`）、取得 2026-12-17（CC BY-SA 4.0）。`lex-runtime-service` は SAR の `list_lex.html`（取得 2026-12-18）も引く
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<service>/<version>/service-2.json`（`comprehend`・`forecast`・`forecastquery`・`frauddetector`・`kendra`・`kendra-ranking`・`lex-models`・`lex-runtime`・`lexv2-models`・`lexv2-runtime`・`lookoutequipment`・`machinelearning`・`personalize`・`personalize-events`・`personalize-runtime`・`polly`・`qapps`・`qbusiness`・`rekognition`・`sagemaker-a2i-runtime`・`sagemaker-edge`・`sagemaker-featurestore-runtime`・`sagemaker-gateway-runtime`・`sagemaker`・`sagemaker-geospatial`・`sagemaker-inference-router-runtime`・`sagemaker-metrics`・`sagemaker-runtime`・`sagemakerjobruntime`・`sagemakertrainingsessionruntime`・`textract`、版は上記と同じ。http2 と `transcribe-streaming` は client 無し）から `xform_name` で導出
@@ -301,11 +297,11 @@ skills/aws-ml-services/
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
-- AWS ドキュメントの本文由来の内容（`references/api/` ページの「IAM actions」行と、`lex-model-building-service`・`lex-runtime-service` の `## Notes` の Lex V1 サポート終了の引用）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（MIT-0）は現在のページに含まれない（ポリシー例・コード例なし）
+- AWS ドキュメントの本文由来の内容（`references/iam-actions/` と `references/api/` ページの「IAM actions」行と、`lex-model-building-service`・`lex-runtime-service` の `## Notes` の Lex V1 サポート終了の引用）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
+- AWS ドキュメントのコード（MIT-0）は `references/iam-actions/comprehend.md` の公式ポリシー例（逐語）のみ
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
-- コードブロックは、モデルの protocol または `http` trait から組んだ要求行（`Generated example (not in the official docs)` 行付き）と Smithy モデル JSON の逐語スニペットのみ
+- コードブロックは、`iam-actions/comprehend.md` の公式ポリシー例（逐語）と、モデルの protocol または `http` trait から組んだ要求行（`Generated example (not in the official docs)` 行付き）と Smithy モデル JSON の逐語スニペットのみ
 
 改変内容: 抜粋、トピック単位のページへの再構成、Markdown 表への変換（Smithy JSON AST の変換、`smithy.api#documentation` の HTML の Markdown 化を含む）。
 
