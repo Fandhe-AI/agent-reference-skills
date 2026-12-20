@@ -6,6 +6,7 @@ SKILL.md から分けたディレクトリツリー（原文のまま）。
 skills/aws-ml-services/
   SKILL.md
   LICENSE.md
+  layout.md
   references/
     api/
       README.md
