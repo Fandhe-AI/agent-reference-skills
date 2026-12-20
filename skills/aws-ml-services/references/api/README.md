@@ -13,3 +13,7 @@
 | Amazon Lex Runtime Service (`lex-runtime-service`) | Amazon Lex provides both build and runtime endpoints. | [lex-runtime-service/README.md](lex-runtime-service/README.md) |
 | Amazon Lex Runtime V2 (`lex-runtime-v2`) | This section contains documentation for the Amazon Lex V2 Runtime V2 API operations. | [lex-runtime-v2/README.md](lex-runtime-v2/README.md) |
 | Amazon Lookout for Equipment (`lookoutequipment`) | Amazon Lookout for Equipment is a machine learning service that uses advanced analytics to identify anomalies in ... | [lookoutequipment/README.md](lookoutequipment/README.md) |
+| Amazon Machine Learning (`machine-learning`) | Definition of the public APIs exposed by Amazon Machine Learning | [machine-learning/README.md](machine-learning/README.md) |
+| Amazon Personalize (`personalize`) | Amazon Personalize is a machine learning service that makes it easy to add individualized recommendations to customers. | [personalize/README.md](personalize/README.md) |
+| Amazon Personalize Events (`personalize-events`) | Amazon Personalize can consume real-time user event data, such as stream or click data, and use it for model training ... | [personalize-events/README.md](personalize-events/README.md) |
+| Amazon Personalize Runtime (`personalize-runtime`) | (no description in the model) | [personalize-runtime/README.md](personalize-runtime/README.md) |
