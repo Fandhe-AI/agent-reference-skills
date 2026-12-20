@@ -41,5 +41,41 @@
 | `GetFaceSearch` | Gets the face search results for Amazon Rekognition Video face search started by StartFaceSearch. | [operations-1.md](operations-1.md#getfacesearch) |
 | `GetLabelDetection` | Gets the label detection results of a Amazon Rekognition Video analysis started by StartLabelDetection. | [operations-1.md](operations-1.md#getlabeldetection) |
 | `GetMediaAnalysisJob` | Retrieves the results for a given media analysis job. | [operations-1.md](operations-1.md#getmediaanalysisjob) |
+| `GetPersonTracking` | Gets the path tracking results of a Amazon Rekognition Video analysis started by StartPersonTracking. | [operations-2.md](operations-2.md#getpersontracking) |
+| `GetSegmentDetection` | Gets the segment detection results of a Amazon Rekognition Video analysis started by StartSegmentDetection. | [operations-2.md](operations-2.md#getsegmentdetection) |
+| `GetTextDetection` | Gets the text detection results of a Amazon Rekognition Video analysis started by StartTextDetection. | [operations-2.md](operations-2.md#gettextdetection) |
+| `IndexFaces` | Detects faces in the input image and adds them to the specified collection. | [operations-2.md](operations-2.md#indexfaces) |
+| `ListCollections` | Returns list of collection IDs in your account. | [operations-2.md](operations-2.md#listcollections) |
+| `ListDatasetEntries` | Lists the entries (images) within a dataset. | [operations-2.md](operations-2.md#listdatasetentries) |
+| `ListDatasetLabels` | Lists the labels in a dataset. | [operations-2.md](operations-2.md#listdatasetlabels) |
+| `ListFaces` | Returns metadata for faces in the specified collection. | [operations-2.md](operations-2.md#listfaces) |
+| `ListMediaAnalysisJobs` | Returns a list of media analysis jobs. | [operations-2.md](operations-2.md#listmediaanalysisjobs) |
+| `ListProjectPolicies` | Gets a list of the project policies attached to a project. | [operations-2.md](operations-2.md#listprojectpolicies) |
+| `ListStreamProcessors` | Gets a list of stream processors that you have created with CreateStreamProcessor. | [operations-2.md](operations-2.md#liststreamprocessors) |
+| `ListTagsForResource` | Returns a list of tags in an Amazon Rekognition collection, stream processor, or Custom Labels model. | [operations-2.md](operations-2.md#listtagsforresource) |
+| `ListUsers` | Returns metadata of the User such as `UserID` in the specified collection. | [operations-2.md](operations-2.md#listusers) |
+| `PutProjectPolicy` | Attaches a project policy to a Amazon Rekognition Custom Labels project in a trusting AWS account. | [operations-2.md](operations-2.md#putprojectpolicy) |
+| `RecognizeCelebrities` | Returns an array of celebrities recognized in the input image. | [operations-2.md](operations-2.md#recognizecelebrities) |
+| `SearchFaces` | For a given input face ID, searches for matching faces in the collection the face belongs to. | [operations-2.md](operations-2.md#searchfaces) |
+| `SearchFacesByImage` | For a given input image, first detects the largest face in the image, and then searches the specified collection for ... | [operations-2.md](operations-2.md#searchfacesbyimage) |
+| `SearchUsers` | Searches for UserIDs within a collection based on a `FaceId` or `UserId`. | [operations-2.md](operations-2.md#searchusers) |
+| `SearchUsersByImage` | Searches for UserIDs using a supplied image. | [operations-2.md](operations-2.md#searchusersbyimage) |
+| `StartCelebrityRecognition` | Starts asynchronous recognition of celebrities in a stored video. | [operations-2.md](operations-2.md#startcelebrityrecognition) |
+| `StartContentModeration` | Starts asynchronous detection of inappropriate, unwanted, or offensive content in a stored video. | [operations-2.md](operations-2.md#startcontentmoderation) |
+| `StartFaceDetection` | Starts asynchronous detection of faces in a stored video. | [operations-2.md](operations-2.md#startfacedetection) |
+| `StartFaceSearch` | Starts the asynchronous search for faces in a collection that match the faces of persons detected in a stored video. | [operations-2.md](operations-2.md#startfacesearch) |
+| `StartLabelDetection` | Starts asynchronous detection of labels in a stored video. | [operations-2.md](operations-2.md#startlabeldetection) |
+| `StartMediaAnalysisJob` | Initiates a new media analysis job. | [operations-2.md](operations-2.md#startmediaanalysisjob) |
+| `StartPersonTracking` | Starts the asynchronous tracking of a person's path in a stored video. | [operations-2.md](operations-2.md#startpersontracking) |
+| `StartProjectVersion` | Starts the running of the version of a model. | [operations-2.md](operations-2.md#startprojectversion) |
+| `StartSegmentDetection` | Starts asynchronous detection of segment detection in a stored video. | [operations-2.md](operations-2.md#startsegmentdetection) |
+| `StartStreamProcessor` | Starts processing a stream processor. | [operations-2.md](operations-2.md#startstreamprocessor) |
+| `StartTextDetection` | Starts asynchronous detection of text in a stored video. | [operations-2.md](operations-2.md#starttextdetection) |
+| `StopProjectVersion` | Stops a running model. | [operations-2.md](operations-2.md#stopprojectversion) |
+| `StopStreamProcessor` | Stops a running stream processor that was created by CreateStreamProcessor. | [operations-2.md](operations-2.md#stopstreamprocessor) |
+| `TagResource` | Adds one or more key-value tags to an Amazon Rekognition collection, stream processor, or Custom Labels model. | [operations-2.md](operations-2.md#tagresource) |
+| `UntagResource` | Removes one or more tags from an Amazon Rekognition collection, stream processor, or Custom Labels model. | [operations-3.md](operations-3.md#untagresource) |
+| `UpdateDatasetEntries` | Adds or updates one or more entries (images) in a dataset. | [operations-3.md](operations-3.md#updatedatasetentries) |
+| `UpdateStreamProcessor` | Allows you to update a stream processor. | [operations-3.md](operations-3.md#updatestreamprocessor) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `rekognition`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `rekognition`. | [shapes-2.md](shapes-2.md) |

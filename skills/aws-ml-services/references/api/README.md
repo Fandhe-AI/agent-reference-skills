@@ -21,3 +21,7 @@
 | QApps (`qapps`) | The Amazon Q Apps feature capability within Amazon Q Business allows web experience users to create lightweight, ... | [qapps/README.md](qapps/README.md) |
 | QBusiness (`qbusiness`) | This is the Amazon Q Business API Reference. | [qbusiness/README.md](qbusiness/README.md) |
 | Amazon Rekognition (`rekognition`) | This is the API Reference for Amazon Rekognition Image, Amazon Rekognition Bulk Image Analysis, Amazon Rekognition ... | [rekognition/README.md](rekognition/README.md) |
+| Amazon Augmented AI Runtime (`sagemaker-a2i-runtime`) | Amazon Augmented AI (Amazon A2I) adds the benefit of human judgment to any machine learning application. | [sagemaker-a2i-runtime/README.md](sagemaker-a2i-runtime/README.md) |
+| Amazon Sagemaker Edge Manager (`sagemaker-edge`) | SageMaker Edge Manager dataplane service for communicating with active agents. | [sagemaker-edge/README.md](sagemaker-edge/README.md) |
+| Amazon SageMaker Feature Store Runtime (`sagemaker-featurestore-runtime`) | Contains all data plane API operations and data types for the Amazon SageMaker Feature Store. | [sagemaker-featurestore-runtime/README.md](sagemaker-featurestore-runtime/README.md) |
+| Amazon SageMaker Gateway Runtime (`sagemaker-gateway-runtime`) | Use the Amazon SageMaker Gateway Runtime API to run inference through a Global Inference Gateway. | [sagemaker-gateway-runtime/README.md](sagemaker-gateway-runtime/README.md) |
