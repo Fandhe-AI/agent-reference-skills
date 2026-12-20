@@ -1310,7 +1310,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/transcribe/service/2017-10-26/transcribe-2017-10-26.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
-- Empty cross-references in the source: in the Smithy model's documentation strings, the text of some cross-reference links is empty (for example "see .", "See  for more detail.", "use instead the `` parameter"). The sentences are reproduced verbatim as in the model, and the link targets cannot be recovered from the model, so no names are supplied here.
+- Source inconsistency: the model documentation of `AbsoluteTimeRange` and `RelativeTimeRange` each ends with a sentence that points to another page but gives no name: `AbsoluteTimeRange` says "If you prefer to use percentage instead of milliseconds, see ." and `RelativeTimeRange` says "If you prefer to use milliseconds instead of percentage, see ."; the text of the reference after "see" is empty in the model, so the model does not say which page is meant. This page does not fill it in. The table keeps the model text.
 
 ## Related
 
