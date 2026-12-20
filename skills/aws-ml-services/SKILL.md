@@ -33,7 +33,7 @@ AWS (Amazon Web Services) の機械学習・AI サービス向けスキル。**�
 - 収録済み: `sagemaker-gateway-runtime`（Amazon SageMaker Gateway Runtime、2 operation）の operation・データ型・エラー型（全ページ）
 - 収録済み: `sagemaker-geospatial`（19 operation）
 - 収録済み: `sagemaker-inference-router-runtime`（2 operation）・`sagemaker-metrics`（2）・`sagemaker-runtime`（3）・`sagemaker-runtime-http2`（1 operation）の全ページ（注記は各 `## Notes`）
-- 一部: `sagemaker` は `shapes-1.md`〜`shapes-11.md` のデータ型のみ（operation は未収録）
+- 一部: `sagemaker` は `shapes-1.md`〜`shapes-12.md` のデータ型（全ページ）と `operations-6.md`（49 operation、`ListAIBenchmarkJobs`〜`ListInferenceRecommendationsJobs`）。残りの operation ページ（`operations-1`〜`5`・`7`〜`9`）は未収録
 - 未収録: 残り 6 モデル（`sagemakerjobruntime`・`sagemakertrainingsessionruntime`・`textract`・`transcribe`・`transcribe-streaming`・`translate`）
 - 未収録: IAM アクションのページ（`references/iam-actions/`）
 - 手書きガイド: 未収録（範囲は未定）
@@ -182,6 +182,7 @@ skills/aws-ml-services/
         shapes-1.md
       sagemaker/
         README.md
+        operations-6.md
         shapes-1.md
         shapes-2.md
         shapes-3.md
@@ -193,6 +194,7 @@ skills/aws-ml-services/
         shapes-9.md
         shapes-10.md
         shapes-11.md
+        shapes-12.md
 ```
 
 `samples/` と `scripts/` は本スキルに無い。
@@ -243,7 +245,7 @@ skills/aws-ml-services/
 | SageMaker Metrics（`sagemaker-metrics`）の operation（`BatchPutMetrics` 等） | api (sagemaker-metrics) | [references/api/sagemaker-metrics/README.md](references/api/sagemaker-metrics/README.md) |
 | SageMaker Runtime（`sagemaker-runtime`）の operation（`InvokeEndpoint` 等） | api (sagemaker-runtime) | [references/api/sagemaker-runtime/README.md](references/api/sagemaker-runtime/README.md) |
 | SageMaker Runtime HTTP2（`sagemaker-runtime-http2`）の operation | api (sagemaker-runtime-http2) | [references/api/sagemaker-runtime-http2/README.md](references/api/sagemaker-runtime-http2/README.md) |
-| SageMaker（`sagemaker`）のデータ型のみ（`shapes-1.md`〜`shapes-11.md`） | api (sagemaker) | [references/api/sagemaker/README.md](references/api/sagemaker/README.md) |
+| SageMaker（`sagemaker`）の一覧系 operation（`ListEndpoints`・`ListClusters` 等、`operations-6.md`）と、データ型（`shapes-1.md`〜`shapes-12.md`） | api (sagemaker) | [references/api/sagemaker/README.md](references/api/sagemaker/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -262,7 +264,7 @@ skills/aws-ml-services/
 - operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_comprehend.html`、`list_forecast.html`、`list_frauddetector.html`、`list_kendra.html`、`list_kendra-ranking.html`、`list_lex.html`、`list_lex-v2.html`、`list_lookoutequipment.html`、`list_machinelearning.html`、`list_personalize.html`、`list_rekognition.html`、`list_sagemaker.html`、`list_sagemaker-geospatial.html`、`list_polly.html`、`list_qapps.html`、`list_qbusiness.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - Lex V1 のサポート終了（`lex-model-building-service`・`lex-runtime-service` の `## Notes`）: Amazon Connect Customer Administrator Guide の "Add an Amazon Lex bot to Connect Customer"（`https://docs.aws.amazon.com/connect/latest/adminguide/amazon-lex.html`）、取得 2026-12-17（CC BY-SA 4.0）。`lex-runtime-service` は SAR の `list_lex.html`（取得 2026-12-18）も引く
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<service>/<version>/service-2.json`（`comprehend`・`forecast`・`forecastquery`・`frauddetector`・`kendra`・`kendra-ranking`・`lex-models`・`lex-runtime`・`lexv2-models`・`lexv2-runtime`・`lookoutequipment`・`machinelearning`・`personalize`・`personalize-events`・`personalize-runtime`・`polly`・`qapps`・`qbusiness`・`rekognition`・`sagemaker-a2i-runtime`・`sagemaker-edge`・`sagemaker-featurestore-runtime`・`sagemaker-gateway-runtime`・`sagemaker`・`sagemaker-geospatial`・`sagemaker-inference-router-runtime`・`sagemaker-metrics`・`sagemaker-runtime`、版は上記と同じ。http2 は client 無し）から `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `comprehend`・`forecast`・`forecastquery`・`frauddetector`・`kendra`・`kendra-ranking`・`lex-models`・`lex-runtime`・`lexv2-models`・`lexv2-runtime`・`machinelearning`・`personalize`・`personalize-events`・`personalize-runtime`・`polly`・`qapps`・`qbusiness`・`rekognition`・`sagemaker-a2i-runtime`・`sagemaker-edge`・`sagemaker-featurestore-runtime`・`sagemaker-gateway-runtime`・`sagemaker-geospatial`・`sagemaker-inference-router-runtime`・`sagemaker-metrics`・`sagemaker-runtime` ページに載るコマンドのみ（http2 と、`lex-models`・`lookoutequipment` の operation と、`lexv2-runtime`・`polly`・`qbusiness`・`sagemaker-gateway-runtime`・`sagemaker-runtime` の一部 operation は載っていない）
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `comprehend`・`forecast`・`forecastquery`・`frauddetector`・`kendra`・`kendra-ranking`・`lex-models`・`lex-runtime`・`lexv2-models`・`lexv2-runtime`・`machinelearning`・`personalize`・`personalize-events`・`personalize-runtime`・`polly`・`qapps`・`qbusiness`・`rekognition`・`sagemaker-a2i-runtime`・`sagemaker-edge`・`sagemaker-featurestore-runtime`・`sagemaker-gateway-runtime`・`sagemaker-geospatial`・`sagemaker-inference-router-runtime`・`sagemaker-metrics`・`sagemaker`・`sagemaker-runtime` ページに載るコマンドのみ（http2 と、`lex-models`・`lookoutequipment` の operation と、`lexv2-runtime`・`polly`・`qbusiness`・`sagemaker-gateway-runtime`・`sagemaker-runtime` の一部 operation は載っていない）
 - `lex-runtime-service` 2016-11-28: Smithy モデル（上記と同じ pin）
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
