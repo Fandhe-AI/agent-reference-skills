@@ -11,7 +11,7 @@ Operations of `sagemaker-runtime-http2` (sdkId `SageMaker Runtime HTTP2`, protoc
 Generated example (not in the official docs): the request line of `InvokeEndpointWithBidirectionalStream`, built from the `smithy.api#http` trait; no values or body.
 
 ```http
-POST /endpoints/{EndpointName}/invocations-bidirectional-stream HTTP/1.1
+POST /endpoints/{EndpointName}/invocations-bidirectional-stream
 ```
 
 ## Options / Props
