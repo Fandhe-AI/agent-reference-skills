@@ -1,7 +1,7 @@
 ---
 name: aws-ml-services
 description: >
-  AWS 機械学習・AI サービスの operation・データ型・enum・エラー型。comprehend・forecast・forecastquery・frauddetector・kendra・kendra-ranking・lex-model-building-service・lex-models-v2・lex-runtime-service・qapps・qbusiness。Amazon Comprehend・Forecast・Fraud Detector・Kendra・Q Apps・Q Business。DetectEntities・CreateAutoPredictor・GetEventPrediction・Rescore・Query・PutBot・CreateBot・CreateQApp、Entity・DialogAction、IAM actions・boto3・AWS CLI 名
+  AWS (Amazon Web Services) の機械学習・AI サービスの operation・データ型・enum・エラー型。comprehend・forecast・forecastquery・frauddetector・kendra・kendra-ranking・lex-model-building-service・lex-models-v2・lex-runtime-service。Amazon Comprehend・Forecast・Fraud Detector・Kendra。DetectEntities・CreateAutoPredictor・GetEventPrediction・Rescore・Query・PutBot・CreateBot、Entity・QueryResultItem・DialogAction、IAM actions・boto3・AWS CLI 名
 user-invocable: false
 ---
 
@@ -23,7 +23,7 @@ AWS (Amazon Web Services) の機械学習・AI サービス向けスキル。**�
 - 収録済み: `personalize`（Amazon Personalize、71 operation）の operation・データ型・enum・エラー型（全ページ）
 - 収録済み: `qapps`（Amazon Q Apps、35 operation）の operation・データ型・enum・エラー型（全ページ）
 - 一部: `lex-runtime-service`（Amazon Lex Runtime Service）・`lex-runtime-v2`（Amazon Lex Runtime V2）・`qbusiness`（Amazon Q Business）はデータ型のみ（operation は未収録）。Lex V1 のサポート終了の注記は `lex-runtime-service` の `shapes-1.md` の `## Notes`
-- 未収録: 残り 19 モデル（`personalize-events`・`polly`・`rekognition` 〜 `translate`。`rekognition`・`sagemaker` 系・`textract` 等。`qbusiness` は上記のとおりデータ型のみ収録済み）
+- 未収録: 残り 19 モデル（`personalize-events`・`polly`・`rekognition` 〜 `translate`。`sagemaker` 系・`textract` 等）
 - 未収録: IAM アクションのページ（`references/iam-actions/`）
 - 手書きガイド: 未収録（範囲は未定）
 
