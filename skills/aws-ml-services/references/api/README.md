@@ -17,3 +17,4 @@
 | Amazon Personalize (`personalize`) | Amazon Personalize is a machine learning service that makes it easy to add individualized recommendations to customers. | [personalize/README.md](personalize/README.md) |
 | Amazon Personalize Runtime (`personalize-runtime`) | (no description in the model) | [personalize-runtime/README.md](personalize-runtime/README.md) |
 | QApps (`qapps`) | The Amazon Q Apps feature capability within Amazon Q Business allows web experience users to create lightweight, ... | [qapps/README.md](qapps/README.md) |
+| QBusiness (`qbusiness`) | This is the Amazon Q Business API Reference. | [qbusiness/README.md](qbusiness/README.md) |
