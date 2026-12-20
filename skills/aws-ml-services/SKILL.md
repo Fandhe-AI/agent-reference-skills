@@ -1,13 +1,13 @@
 ---
 name: aws-ml-services
 description: >
-  AWS (Amazon Web Services) の機械学習・AI サービスの operation・データ型・enum・エラー型。comprehend・forecast・forecastquery・frauddetector・kendra・kendra-ranking・lex-model-building-service・lex-models-v2・lex-runtime-service。Amazon Comprehend・Forecast・Fraud Detector・Kendra。DetectEntities・CreateAutoPredictor・GetEventPrediction・Rescore・Query・PutBot・CreateBot、Entity・QueryResultItem・DialogAction、IAM actions・boto3・AWS CLI 名
+  AWS (Amazon Web Services) の機械学習・AI サービスの operation・データ型・enum・エラー型。comprehend・forecast・forecastquery・frauddetector・kendra・kendra-ranking・lex-model-building-service・lex-models-v2・lex-runtime-service・qapps・qbusiness。Comprehend・Kendra・Q Apps。DetectEntities・CreateAutoPredictor・GetEventPrediction・Rescore・Query・PutBot・CreateBot・CreateQApp、Entity・QueryResultItem・DialogAction、IAM actions・boto3・AWS CLI 名
 user-invocable: false
 ---
 
 # aws-ml-services
 
-AWS (Amazon Web Services) の機械学習・AI サービス向けスキル。**現時点で収録しているのは `comprehend`・`forecast`・`forecastquery`・`frauddetector`・`kendra`・`kendra-ranking`・`lex-model-building-service`・`lex-models-v2`・`lex-runtime-service`・`lex-runtime-v2`・`lookoutequipment`・`machine-learning`・`personalize`・`personalize-runtime`・`qapps` の 15 モデル**。
+AWS (Amazon Web Services) の機械学習・AI サービス向けスキル。**現時点で収録しているのは `comprehend`・`forecast`・`forecastquery`・`frauddetector`・`kendra`・`kendra-ranking`・`lex-model-building-service`・`lex-models-v2`・`lex-runtime-service`・`lex-runtime-v2`・`lookoutequipment`・`machine-learning`・`personalize`・`personalize-runtime`・`qapps`・`qbusiness` の 16 モデル**。
 
 - 収録済み: `comprehend`（85 operation）の operation・データ型・enum・エラー型（全ページ）
 - 収録済み: `forecast`（Amazon Forecast Service、63 operation）の operation・データ型・enum・エラー型（全ページ）
@@ -21,8 +21,9 @@ AWS (Amazon Web Services) の機械学習・AI サービス向けスキル。**�
 - 収録済み: `machine-learning`（Amazon Machine Learning、28 operation）の operation・データ型・enum・エラー型（全ページ）
 - 収録済み: `personalize-runtime`（Amazon Personalize Runtime、3 operation）の operation・データ型・enum・エラー型（全ページ）
 - 収録済み: `personalize`（Amazon Personalize、71 operation）の operation・データ型・enum・エラー型（全ページ）
-- 一部: `lex-runtime-service`（Amazon Lex Runtime Service）・`lex-runtime-v2`（Amazon Lex Runtime V2）・`qapps`（Amazon Q Apps）はデータ型のみ（operation は未収録）。Lex V1 のサポート終了の注記は `lex-runtime-service` の `shapes-1.md` の `## Notes`
-- 未収録: 残り 20 モデル（`personalize-events`・`polly`・`qbusiness` 〜 `translate`。`rekognition`・`sagemaker` 系・`textract` 等）
+- 収録済み: `qapps`（Amazon Q Apps、35 operation）の operation・データ型・enum・エラー型（全ページ）
+- 一部: `lex-runtime-service`（Amazon Lex Runtime Service）・`lex-runtime-v2`（Amazon Lex Runtime V2）・`qbusiness`（Amazon Q Business）はデータ型のみ（operation は未収録）。Lex V1 のサポート終了の注記は `lex-runtime-service` の `shapes-1.md` の `## Notes`
+- 未収録: 残り 19 モデル（`personalize-events`・`polly`・`qbusiness` を除く `rekognition` 〜 `translate`。`rekognition`・`sagemaker` 系・`textract` 等）
 - 未収録: IAM アクションのページ（`references/iam-actions/`）
 - 手書きガイド: 未収録（範囲は未定）
 
@@ -106,7 +107,13 @@ skills/aws-ml-services/
         shapes-1.md
       qapps/
         README.md
+        operations-1.md
+        operations-2.md
         shapes-1.md
+      qbusiness/
+        README.md
+        shapes-1.md
+        shapes-2.md
 ```
 
 `samples/` と `scripts/` は本スキルに無い。
@@ -143,7 +150,8 @@ skills/aws-ml-services/
 | Amazon Machine Learning（`machine-learning`）の MLModel・DataSource・Evaluation の operation（`CreateMLModel`・`Predict` 等）と IAM アクション、データ型、enum、エラー型（`MLModel`・`DataSource` 等） | api (machine-learning) | [references/api/machine-learning/README.md](references/api/machine-learning/README.md) |
 | Amazon Personalize（`personalize`）の dataset・solution・campaign・batch job・recommender などの operation（`CreateCampaign`・`CreateSolutionVersion`・`CreateBatchInferenceJob` 等）と IAM アクション、データ型、enum、エラー型（`Campaign` 等） | api (personalize) | [references/api/personalize/README.md](references/api/personalize/README.md) |
 | Amazon Personalize Runtime（`personalize-runtime`）の推薦・再ランキングの operation（`GetRecommendations` 等）と IAM アクション、データ型、enum、エラー型（`PredictedItem` 等） | api (personalize-runtime) | [references/api/personalize-runtime/README.md](references/api/personalize-runtime/README.md) |
-| Amazon Q Apps（`qapps`）のデータ型・enum・エラー型（`AppDefinition`・`Card`・`LibraryItemMember` 等。operation は未収録） | api (qapps) | [references/api/qapps/README.md](references/api/qapps/README.md) |
+| Amazon Q Apps（`qapps`）の Q App・library item・session の operation（`CreateQApp`・`ListLibraryItems`・`StartQAppSession` 等）と IAM アクション、データ型・enum・エラー型（`AppDefinition`・`Card`・`LibraryItemMember` 等） | api (qapps) | [references/api/qapps/README.md](references/api/qapps/README.md) |
+| Amazon Q Business（`qbusiness`）のデータ型・enum・エラー型（`Application`・`Plugin`・`Retriever`・`ActionConfiguration` 等。operation は未収録） | api (qbusiness) | [references/api/qbusiness/README.md](references/api/qbusiness/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -158,12 +166,12 @@ skills/aws-ml-services/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`comprehend` 2017-11-27・`forecast` 2018-06-26・`forecastquery` 2018-06-26・`frauddetector` 2019-11-15・`kendra` 2019-02-03・`kendra-ranking` 2022-10-19・`lex-model-building-service` 2017-04-19・`lex-models-v2` 2020-08-07・`lookoutequipment` 2020-12-15・`machine-learning` 2014-12-12・`personalize` 2018-05-22・`personalize-runtime` 2018-05-22）
-- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_comprehend.html`、`list_forecast.html`、`list_frauddetector.html`、`list_kendra.html`、`list_kendra-ranking.html`、`list_lex.html`、`list_lex-v2.html`、`list_lookoutequipment.html`、`list_machinelearning.html`、`list_personalize.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`comprehend` 2017-11-27・`forecast` 2018-06-26・`forecastquery` 2018-06-26・`frauddetector` 2019-11-15・`kendra` 2019-02-03・`kendra-ranking` 2022-10-19・`lex-model-building-service` 2017-04-19・`lex-models-v2` 2020-08-07・`lookoutequipment` 2020-12-15・`machine-learning` 2014-12-12・`personalize` 2018-05-22・`personalize-runtime` 2018-05-22・`qapps` 2023-11-27）
+- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_comprehend.html`、`list_forecast.html`、`list_frauddetector.html`、`list_kendra.html`、`list_kendra-ranking.html`、`list_lex.html`、`list_lex-v2.html`、`list_lookoutequipment.html`、`list_machinelearning.html`、`list_personalize.html`、`list_qapps.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - Lex V1 のサポート終了（`lex-model-building-service`・`lex-runtime-service` の `## Notes`）: Amazon Connect Customer Administrator Guide の "Add an Amazon Lex bot to Connect Customer"（`https://docs.aws.amazon.com/connect/latest/adminguide/amazon-lex.html`）、取得 2026-12-17（CC BY-SA 4.0）。`lex-runtime-service` は SAR の `list_lex.html`（取得 2026-12-18）も引く
-- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<service>/<version>/service-2.json`（`comprehend`・`forecast`・`forecastquery`・`frauddetector`・`kendra`・`kendra-ranking`・`lex-models`・`lexv2-models`・`lookoutequipment`・`machinelearning`・`personalize`・`personalize-runtime`、版は上記と同じ）から `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `comprehend`・`forecast`・`forecastquery`・`frauddetector`・`kendra`・`kendra-ranking`・`lex-models`・`lexv2-models`・`machinelearning`・`personalize`・`personalize-runtime` ページに載るコマンドのみ（`lex-models`・`lookoutequipment` の operation は載っていない）
-- `lex-runtime-service` 2016-11-28・`lex-runtime-v2` 2020-08-07・`qapps` 2023-11-27: Smithy モデルのみ（上記と同じ pin。型のページだけ）
+- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<service>/<version>/service-2.json`（`comprehend`・`forecast`・`forecastquery`・`frauddetector`・`kendra`・`kendra-ranking`・`lex-models`・`lexv2-models`・`lookoutequipment`・`machinelearning`・`personalize`・`personalize-runtime`・`qapps`、版は上記と同じ）から `xform_name` で導出
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `comprehend`・`forecast`・`forecastquery`・`frauddetector`・`kendra`・`kendra-ranking`・`lex-models`・`lexv2-models`・`machinelearning`・`personalize`・`personalize-runtime`・`qapps` ページに載るコマンドのみ（`lex-models`・`lookoutequipment` の operation は載っていない）
+- `lex-runtime-service` 2016-11-28・`lex-runtime-v2` 2020-08-07・`qbusiness` 2023-11-27: Smithy モデルのみ（上記と同じ pin。型のページだけ）
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
