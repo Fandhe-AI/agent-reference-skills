@@ -2,6 +2,58 @@
 
 | Name | Description | Path |
 |---|---|---|
+| `AddAssociation` | Creates an association between the source and the destination. | [operations-1.md](operations-1.md#addassociation) |
+| `AddCandidate` | Adds a candidate and its evaluation metrics to a leaderboard, or adds evaluation metrics to an existing candidate. | [operations-1.md](operations-1.md#addcandidate) |
+| `AddInferenceGateway` | Adds an in-cluster inference gateway to a global inference gateway. | [operations-1.md](operations-1.md#addinferencegateway) |
+| `AddTags` | Adds or overwrites one or more tags for the specified SageMaker resource. | [operations-1.md](operations-1.md#addtags) |
+| `AssociateTrialComponent` | Associates a trial component with a trial. | [operations-1.md](operations-1.md#associatetrialcomponent) |
+| `AttachClusterNodeNetworkInterface` | Attaches an elastic network interface (ENI) to a node in a HyperPod cluster. | [operations-1.md](operations-1.md#attachclusternodenetworkinterface) |
+| `AttachClusterNodeVolume` | Attaches your Amazon Elastic Block Store (Amazon EBS) volume to a node in your EKS orchestrated HyperPod cluster. | [operations-1.md](operations-1.md#attachclusternodevolume) |
+| `BatchAddClusterNodes` | Adds nodes to a HyperPod cluster by incrementing the target count for one or more instance groups. | [operations-1.md](operations-1.md#batchaddclusternodes) |
+| `BatchDeleteClusterNodes` | Deletes specific nodes within a SageMaker HyperPod cluster. | [operations-1.md](operations-1.md#batchdeleteclusternodes) |
+| `BatchDescribeModelPackage` | This action batch describes a list of versioned model packages | [operations-1.md](operations-1.md#batchdescribemodelpackage) |
+| `BatchRebootClusterNodes` | Reboots specific nodes within a SageMaker HyperPod cluster using a soft recovery mechanism. | [operations-1.md](operations-1.md#batchrebootclusternodes) |
+| `BatchReplaceClusterNodes` | Replaces specific nodes within a SageMaker HyperPod cluster with new hardware. | [operations-1.md](operations-1.md#batchreplaceclusternodes) |
+| `CreateAIBenchmarkJob` | Creates a benchmark job that runs performance benchmarks against inference infrastructure using a predefined AI ... | [operations-1.md](operations-1.md#createaibenchmarkjob) |
+| `CreateAIRecommendationJob` | Creates a recommendation job that generates intelligent optimization recommendations for generative AI inference ... | [operations-1.md](operations-1.md#createairecommendationjob) |
+| `CreateAIWorkloadConfig` | Creates a reusable AI workload configuration that defines datasets, data sources, and benchmark tool settings for ... | [operations-1.md](operations-1.md#createaiworkloadconfig) |
+| `CreateAction` | Creates an action. | [operations-1.md](operations-1.md#createaction) |
+| `CreateAlgorithm` | Create a machine learning algorithm that you can use in SageMaker and list in the Amazon Web Services Marketplace. | [operations-1.md](operations-1.md#createalgorithm) |
+| `CreateApp` | Creates a running app for the specified UserProfile. | [operations-1.md](operations-1.md#createapp) |
+| `CreateAppImageConfig` | Creates a configuration for running a SageMaker AI image as a KernelGateway app. | [operations-1.md](operations-1.md#createappimageconfig) |
+| `CreateArtifact` | Creates an artifact. | [operations-1.md](operations-1.md#createartifact) |
+| `CreateAutoMLJob` | Creates an Autopilot job also referred to as Autopilot experiment or AutoML job. | [operations-1.md](operations-1.md#createautomljob) |
+| `CreateAutoMLJobV2` | Creates an Autopilot job also referred to as Autopilot experiment or AutoML job V2. | [operations-1.md](operations-1.md#createautomljobv2) |
+| `CreateCluster` | Creates an Amazon SageMaker HyperPod cluster. | [operations-1.md](operations-1.md#createcluster) |
+| `CreateClusterExtension` | Installs an extension, such as `sagemaker-observability`, on a SageMaker HyperPod cluster orchestrated by Slurm. | [operations-1.md](operations-1.md#createclusterextension) |
+| `CreateClusterSchedulerConfig` | Create cluster policy configuration. | [operations-1.md](operations-1.md#createclusterschedulerconfig) |
+| `CreateCodeRepository` | Creates a Git repository as a resource in your SageMaker AI account. | [operations-1.md](operations-1.md#createcoderepository) |
+| `CreateCompilationJob` | Starts a model compilation job. | [operations-1.md](operations-1.md#createcompilationjob) |
+| `CreateComputeQuota` | Create compute allocation definition. | [operations-1.md](operations-1.md#createcomputequota) |
+| `CreateContext` | Creates a context. | [operations-1.md](operations-1.md#createcontext) |
+| `CreateDataQualityJobDefinition` | Creates a definition for a job that monitors data quality and drift. | [operations-1.md](operations-1.md#createdataqualityjobdefinition) |
+| `CreateDeviceFleet` | Creates a device fleet. | [operations-1.md](operations-1.md#createdevicefleet) |
+| `CreateDomain` | Creates a `Domain`. | [operations-1.md](operations-1.md#createdomain) |
+| `CreateEdgeDeploymentPlan` | Creates an edge deployment plan, consisting of multiple stages. | [operations-1.md](operations-1.md#createedgedeploymentplan) |
+| `CreateEdgeDeploymentStage` | Creates a new stage in an existing edge deployment plan. | [operations-1.md](operations-1.md#createedgedeploymentstage) |
+| `CreateEdgePackagingJob` | Starts a SageMaker Edge Manager model packaging job. | [operations-1.md](operations-1.md#createedgepackagingjob) |
+| `CreateEndpoint` | Creates an endpoint using the endpoint configuration specified in the request. | [operations-1.md](operations-1.md#createendpoint) |
+| `CreateEndpointConfig` | Creates an endpoint configuration that SageMaker hosting services uses to deploy models. | [operations-1.md](operations-1.md#createendpointconfig) |
+| `CreateExperiment` | Creates a SageMaker experiment. | [operations-1.md](operations-1.md#createexperiment) |
+| `CreateFeatureGroup` | Create a new `FeatureGroup`. | [operations-1.md](operations-1.md#createfeaturegroup) |
+| `CreateFlowDefinition` | Creates a flow definition. | [operations-1.md](operations-1.md#createflowdefinition) |
+| `CreateGlobalInferenceGateway` | Creates a global inference gateway. | [operations-1.md](operations-1.md#createglobalinferencegateway) |
+| `CreateHub` | Create a hub. | [operations-1.md](operations-1.md#createhub) |
+| `CreateHubContentPresignedUrls` | Creates presigned URLs for accessing hub content artifacts. | [operations-1.md](operations-1.md#createhubcontentpresignedurls) |
+| `CreateHubContentReference` | Create a hub content reference in order to add a model in the JumpStart public hub to a private hub. | [operations-1.md](operations-1.md#createhubcontentreference) |
+| `CreateHumanTaskUi` | Defines the settings you will use for the human review workflow user interface. | [operations-1.md](operations-1.md#createhumantaskui) |
+| `CreateHyperParameterTuningJob` | Starts a hyperparameter tuning job. | [operations-1.md](operations-1.md#createhyperparametertuningjob) |
+| `CreateImage` | Creates a custom SageMaker AI image. | [operations-1.md](operations-1.md#createimage) |
+| `CreateImageVersion` | Creates a version of the SageMaker AI image specified by `ImageName`. | [operations-1.md](operations-1.md#createimageversion) |
+| `CreateInferenceComponent` | Creates an inference component, which is a SageMaker AI hosting object that you can use to deploy a model to an ... | [operations-1.md](operations-1.md#createinferencecomponent) |
+| `CreateInferenceExperiment` | Creates an inference experiment using the configurations specified in the request. | [operations-1.md](operations-1.md#createinferenceexperiment) |
+| `CreateInferenceRecommendationsJob` | Starts a recommendation job. | [operations-1.md](operations-1.md#createinferencerecommendationsjob) |
+| `CreateInferenceRouter` | Creates an inference router. | [operations-1.md](operations-1.md#createinferencerouter) |
 | `ListAIBenchmarkJobs` | Returns a list of AI benchmark jobs in your account. | [operations-6.md](operations-6.md#listaibenchmarkjobs) |
 | `ListAIRecommendationJobs` | Returns a list of AI recommendation jobs in your account. | [operations-6.md](operations-6.md#listairecommendationjobs) |
 | `ListAIWorkloadConfigs` | Returns a list of AI workload configurations in your account. | [operations-6.md](operations-6.md#listaiworkloadconfigs) |
