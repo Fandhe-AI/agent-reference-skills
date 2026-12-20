@@ -425,6 +425,36 @@
 | `UpdateFeatureGroup` | Updates the feature group by either adding features or updating the online store configuration. | [operations-8.md](operations-8.md#updatefeaturegroup) |
 | `UpdateFeatureMetadata` | Updates the description and parameters of the feature group. | [operations-8.md](operations-8.md#updatefeaturemetadata) |
 | `UpdateGlobalInferenceGateway` | Updates the routing configuration of a global inference gateway. | [operations-8.md](operations-8.md#updateglobalinferencegateway) |
+| `UpdateHub` | Update a hub. | [operations-9.md](operations-9.md#updatehub) |
+| `UpdateHubContent` | Updates SageMaker hub content (either a `Model` or `Notebook` resource). | [operations-9.md](operations-9.md#updatehubcontent) |
+| `UpdateHubContentReference` | Updates the contents of a SageMaker hub for a `ModelReference` resource. | [operations-9.md](operations-9.md#updatehubcontentreference) |
+| `UpdateImage` | Updates the properties of a SageMaker AI image. | [operations-9.md](operations-9.md#updateimage) |
+| `UpdateImageVersion` | Updates the properties of a SageMaker AI image version. | [operations-9.md](operations-9.md#updateimageversion) |
+| `UpdateInferenceComponent` | Updates an inference component. | [operations-9.md](operations-9.md#updateinferencecomponent) |
+| `UpdateInferenceComponentRuntimeConfig` | Runtime settings for a model that is deployed with an inference component. | [operations-9.md](operations-9.md#updateinferencecomponentruntimeconfig) |
+| `UpdateInferenceExperiment` | Updates an inference experiment that you created. | [operations-9.md](operations-9.md#updateinferenceexperiment) |
+| `UpdateInferenceRouter` | Updates the routing targets of an inference router. | [operations-9.md](operations-9.md#updateinferencerouter) |
+| `UpdateMlflowApp` | Updates an MLflow App. | [operations-9.md](operations-9.md#updatemlflowapp) |
+| `UpdateMlflowTrackingServer` | Updates properties of an existing MLflow Tracking Server. | [operations-9.md](operations-9.md#updatemlflowtrackingserver) |
+| `UpdateModelCard` | Update an Amazon SageMaker Model Card. | [operations-9.md](operations-9.md#updatemodelcard) |
+| `UpdateModelMonitorConfig` | Updates a model monitor configuration. | [operations-9.md](operations-9.md#updatemodelmonitorconfig) |
+| `UpdateModelPackage` | Updates a versioned model. | [operations-9.md](operations-9.md#updatemodelpackage) |
+| `UpdateMonitoringAlert` | Update the parameters of a model monitor alert. | [operations-9.md](operations-9.md#updatemonitoringalert) |
+| `UpdateMonitoringSchedule` | Updates a previously created schedule. | [operations-9.md](operations-9.md#updatemonitoringschedule) |
+| `UpdateNotebookInstance` | Updates a notebook instance. | [operations-9.md](operations-9.md#updatenotebookinstance) |
+| `UpdateNotebookInstanceLifecycleConfig` | Updates a notebook instance lifecycle configuration created with the CreateNotebookInstanceLifecycleConfig API. | [operations-9.md](operations-9.md#updatenotebookinstancelifecycleconfig) |
+| `UpdatePartnerApp` | Updates all of the SageMaker Partner AI Apps in an account. | [operations-9.md](operations-9.md#updatepartnerapp) |
+| `UpdatePipeline` | Updates a pipeline. | [operations-9.md](operations-9.md#updatepipeline) |
+| `UpdatePipelineExecution` | Updates a pipeline execution. | [operations-9.md](operations-9.md#updatepipelineexecution) |
+| `UpdatePipelineVersion` | Updates a pipeline version. | [operations-9.md](operations-9.md#updatepipelineversion) |
+| `UpdateProject` | Updates a machine learning (ML) project that is created from a template that sets up an ML pipeline from training to ... | [operations-9.md](operations-9.md#updateproject) |
+| `UpdateSpace` | Updates the settings of a space. | [operations-9.md](operations-9.md#updatespace) |
+| `UpdateTrainingJob` | Update a model training job to request a new Debugger profiling configuration or to change warm pool retention length. | [operations-9.md](operations-9.md#updatetrainingjob) |
+| `UpdateTrial` | Updates the display name of a trial. | [operations-9.md](operations-9.md#updatetrial) |
+| `UpdateTrialComponent` | Updates one or more properties of a trial component. | [operations-9.md](operations-9.md#updatetrialcomponent) |
+| `UpdateUserProfile` | Updates a user profile. | [operations-9.md](operations-9.md#updateuserprofile) |
+| `UpdateWorkforce` | Use this operation to update your workforce. | [operations-9.md](operations-9.md#updateworkforce) |
+| `UpdateWorkteam` | Updates an existing work team with new member definitions or description. | [operations-9.md](operations-9.md#updateworkteam) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `sagemaker`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `sagemaker`. | [shapes-2.md](shapes-2.md) |
 | Data types (shapes-3) | Structures, unions, enums and errors referenced by the operations of `sagemaker`. | [shapes-3.md](shapes-3.md) |
