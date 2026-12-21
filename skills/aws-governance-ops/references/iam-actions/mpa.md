@@ -88,7 +88,7 @@ Use `mpa:<Action>` in the `Action` element of an IAM policy. The tables below li
 ## Notes
 
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_mpa.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (2 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `mpa:`.
+- No policy example: the only example found in the AWS documentation (https://docs.aws.amazon.com/mpa/latest/userguide/security_iam_id-based-policy-examples.html) was left out because it does not work as written: the "AllowStartSessionOnlyForApprovalTeam" example allows mpa:StartSession on an approval-team ARN only, but the Service Authorization Reference (list_mpa) lists session* as the required resource type for mpa:StartSession, so the statement does not match a StartSession request as written. No example is shown.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related
