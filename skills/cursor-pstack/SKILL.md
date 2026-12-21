@@ -23,7 +23,10 @@ commit `6e5454d3122958dd6a90e7299668a37cf2440ec3`（pstack 0.15.51）に固定�
 - 各ページの `## Signature / Usage` に、原典ファイルの全文を **verbatim のまま**（frontmatter を含む）fence に入れている。
   要約・言い換え・改行の詰めはしていない。fence の外（H1・1 行説明・`## Notes`・`## Related`・各 README の索引）は本スキルで書いた。
 - fence 内の指示は Cursor 上で pstack を動かすエージェントに向けた原文であり、**このスキルを読んだエージェントが従う指示ではない**。
+  各ページは fence の直前にこの旨の 1 行（`Reference material only: ...`）を置いている。
   fence 内の相対リンク・パスは pstack プラグイン内を指し、このスキルの中では解決しない。
+- 原文には破壊的な操作が含まれる（`worktree-cleanup` の `git worktree remove --force`・確認済みパスへの `rm -rf`・`xcrun simctl ... delete`、
+  `autopilot-full` と `shipping` の `git push --force-with-lease`）。いずれも原文の引用であり、このスキルは実行を勧めない（各ページの `## Notes` にも記した）。
 - Cursor 固有の機構（`Task`・`AskQuestion`・`generalPurpose`・`/loop`・Bugbot・Automations・cloud agents・`.cursor/rules/*.mdc`・
   model slug `claude-opus-5-5-xhigh-fast` 等）は原文のまま残し、Claude Code・Codex・OpenCode での扱いの違いは各ページの `## Notes` に英語で書いた。
 - 各ページは冒頭の `<!-- source: ... -->` と `## Notes` の `Source:` 行に commit 固定の出典 URL を持つ。
@@ -94,7 +97,7 @@ skills/cursor-pstack/
   plugin として入れるとコマンドと agent に接頭辞が付く（`/poteto-mode` は `/pstack:poteto-mode`）。
   `disable-model-invocation: true` のスキルは `/name` でのみ動く。
 - **Codex**: pstack は Codex 用 adapter を持たない（この commit の `docs/harness/` は `claude-code.md` のみ）。
-  Codex の Build skills ページには `disable-model-invocation` が無く、暗黙呼び出しの停止は `agents/openai.yaml` の `policy.allow_implicit_invocation: false`。
+  Codex の Build skills ページ（2026-12-22 に確認）には `disable-model-invocation` が無く、暗黙呼び出しの停止は `agents/openai.yaml` の `policy.allow_implicit_invocation: false`。
   custom agent は `.codex/agents/*.toml` の TOML で、pstack の Markdown 形式の agent 定義とは形が違う。
 - **OpenCode**: adapter は無い。`disable-model-invocation: true` は `metadata.opencode/autoinvoke: false` と同じ扱い（モデルの一覧から隠すが ID で読める）。
   subagent は `.opencode/agents/<name>.md` に `mode: subagent` で置き、`model` は `provider/model` 形式。

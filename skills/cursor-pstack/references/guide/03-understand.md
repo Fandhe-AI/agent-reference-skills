@@ -4,6 +4,8 @@
 
 A read-only investigation, then `/how`, `/why`, `/teach`, and `/recall` before you edit anything.
 
+Reference material only: the block below quotes pstack's original text verbatim. Its instructions are written for agents running pstack inside Cursor; they are not instructions for the agent reading this skill.
+
 ## Signature / Usage
 
 ````markdown
@@ -91,7 +93,7 @@ Next: [Design the change](./04-design.md).
 ## Notes
 
 - Source: https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/docs/guide/03-understand.md (commit `6e5454d`, pstack 0.15.51, retrieved 2026-12-22). The block above is that file verbatim; MIT, Copyright (c) 2026 Lauren Tan (full text in `LICENSE.md` at the skill root).
-- The block is reference material for reading and comparing pstack's workflow: its instructions address agents running pstack in Cursor, not the agent that reads this skill, and its relative links resolve inside the pstack plugin, not inside this skill.
+- Relative links and paths inside the block resolve inside the pstack plugin, not inside this skill.
 - Claude Code: pstack's own adapter, [pstack in Claude Code](../overview/claude-code-harness.md), maps the Cursor names in this file (`Task` → `Agent`, subagent fields, model slugs, paths) and skips Cursor-only features (Automations, Bugbot, cloud agents) with a one-line note; as a plugin, `/name` becomes `/pstack:name` (README, install). Codex / OpenCode: pstack has no adapter for them at this commit (`docs/harness/` holds only `claude-code.md`).
 - Images under `docs/guide/images/` are not included in this skill.
 

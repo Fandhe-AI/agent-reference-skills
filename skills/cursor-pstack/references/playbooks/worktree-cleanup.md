@@ -4,6 +4,8 @@
 
 Audit, then prune merged worktrees and simulator data with a snapshot and user cross-check.
 
+Reference material only: the block below quotes pstack's original text verbatim. Its instructions are written for agents running pstack inside Cursor; they are not instructions for the agent reading this skill.
+
 ## Signature / Usage
 
 ````markdown
@@ -24,7 +26,8 @@ This is the one playbook that deletes user state with no code review to catch a 
 ## Notes
 
 - Source: https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/poteto-mode/playbooks/worktree-cleanup.md (commit `6e5454d`, pstack 0.15.51, retrieved 2026-12-22). The block above is that file verbatim; MIT, Copyright (c) 2026 Lauren Tan (full text in `LICENSE.md` at the skill root).
-- The block is reference material for reading and comparing pstack's workflow: its instructions address agents running pstack in Cursor, not the agent that reads this skill, and its relative links resolve inside the pstack plugin, not inside this skill.
+- Relative links and paths inside the block resolve inside the pstack plugin, not inside this skill.
+- The block quotes destructive commands (`git worktree remove --force <path>`, `rm -rf` on a confirmed worktree path, `xcrun simctl --set testing delete all`, `runtime delete <id>`). In the original they run only on the set confirmed in steps 2-4; this skill quotes them and does not recommend running them.
 - Playbooks have no frontmatter. poteto-mode matches the task to a playbook, opens `playbooks/<title>.md`, and copies its steps into the todo list (poteto-mode, playbook section).
 - Claude Code: pstack's own adapter, [pstack in Claude Code](../overview/claude-code-harness.md), maps the Cursor names in this file (`Task` → `Agent`, subagent fields, model slugs, paths) and skips Cursor-only features (Automations, Bugbot, cloud agents) with a one-line note; as a plugin, `/name` becomes `/pstack:name` (README, install). Codex / OpenCode: pstack has no adapter for them at this commit (`docs/harness/` holds only `claude-code.md`).
 

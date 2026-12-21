@@ -4,6 +4,8 @@
 
 A deranged comment-hater that savors deletion and condemns workaround code.
 
+Reference material only: the block below quotes pstack's original text verbatim. Its instructions are written for agents running pstack inside Cursor; they are not instructions for the agent reading this skill.
+
 ## Signature / Usage
 
 ````markdown
@@ -44,7 +46,7 @@ Report only. Name touched files, deletion count, `MUST KILL` flags with one line
 ## Notes
 
 - Source: https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/agents/comment-sicko.md (commit `6e5454d`, pstack 0.15.51, retrieved 2026-12-22). The block above is that file verbatim; MIT, Copyright (c) 2026 Lauren Tan (full text in `LICENSE.md` at the skill root).
-- The block is reference material for reading and comparing pstack's workflow: its instructions address agents running pstack in Cursor, not the agent that reads this skill, and its relative links resolve inside the pstack plugin, not inside this skill.
+- Relative links and paths inside the block resolve inside the pstack plugin, not inside this skill.
 - Claude Code: a plugin agent is spawned as `pstack:<name>` (adapter, Subagent fields). Subagent frontmatter there takes `model` (`sonnet`, `opus`, `haiku`, `fable`, a full model ID, or `inherit`) and `background` (Source: https://code.claude.com/docs/en/sub-agents).
 - Codex: custom agents are TOML files in `.codex/agents/*.toml` or `~/.codex/agents/*.toml`, not Markdown with frontmatter (Source: https://learn.chatgpt.com/docs/agent-configuration/subagents).
 - OpenCode: subagents are Markdown files in `.opencode/agents/<name>.md` with `mode: subagent`, and `model` takes a `provider/model` ID (Source: https://opencode.ai/docs/agents/).

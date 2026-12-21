@@ -4,6 +4,8 @@
 
 pstack's own adapter that maps Cursor tool names, subagent fields, model slugs, `setup-pstack`, paths, and Cursor-only features to Claude Code.
 
+Reference material only: the block below quotes pstack's original text verbatim. Its instructions are written for agents running pstack inside Cursor; they are not instructions for the agent reading this skill.
+
 ## Signature / Usage
 
 ````markdown
@@ -80,7 +82,7 @@ Claude Code has no Cursor Automations, Bugbot, Cursor cloud agents, or built-in 
 ## Notes
 
 - Source: https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/docs/harness/claude-code.md (commit `6e5454d`, pstack 0.15.51, retrieved 2026-12-22). The block above is that file verbatim; MIT, Copyright (c) 2026 Lauren Tan (full text in `LICENSE.md` at the skill root).
-- The block is reference material for reading and comparing pstack's workflow: its instructions address agents running pstack in Cursor, not the agent that reads this skill, and its relative links resolve inside the pstack plugin, not inside this skill.
+- Relative links and paths inside the block resolve inside the pstack plugin, not inside this skill.
 - This is pstack's own mapping for Claude Code. The names it targets (`Agent`, `AskUserQuestion`, `TodoWrite`, `isolation: "worktree"`, `~/.claude/rules/`) are documented in the anthropic-claude-code and anthropic-claude-code-extend skills.
 - Codex / OpenCode: pstack has no adapter for them at this commit (`docs/harness/` holds only `claude-code.md`).
 - Codex: custom agents are TOML files in `.codex/agents/*.toml` or `~/.codex/agents/*.toml`, not Markdown with frontmatter (Source: https://learn.chatgpt.com/docs/agent-configuration/subagents).
