@@ -36,5 +36,6 @@ Keep a test that catches the first edit and survives the second. Rewrite or dele
 
 ## Related
 
+- [Steer with principle names](../guide/08-principles.md)
 - [poteto-mode](../poteto-mode/poteto-mode.md)
 - [License and attribution](../../LICENSE.md)

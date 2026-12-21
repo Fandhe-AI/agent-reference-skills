@@ -38,5 +38,6 @@ Make simplification a continual investment. Leave the design slightly simpler an
 
 ## Related
 
+- [Steer with principle names](../guide/08-principles.md)
 - [poteto-mode](../poteto-mode/poteto-mode.md)
 - [License and attribution](../../LICENSE.md)

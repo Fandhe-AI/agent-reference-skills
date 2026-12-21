@@ -34,5 +34,6 @@ When the work isn't trivial, build the tool that does it (a codemod, script, gen
 
 ## Related
 
+- [Steer with principle names](../guide/08-principles.md)
 - [poteto-mode](../poteto-mode/poteto-mode.md)
 - [License and attribution](../../LICENSE.md)

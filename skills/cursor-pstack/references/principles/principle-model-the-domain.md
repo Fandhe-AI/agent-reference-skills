@@ -35,5 +35,6 @@ The sign that you skipped this: a feature that grows an if/else chain by one mor
 
 ## Related
 
+- [Steer with principle names](../guide/08-principles.md)
 - [poteto-mode](../poteto-mode/poteto-mode.md)
 - [License and attribution](../../LICENSE.md)

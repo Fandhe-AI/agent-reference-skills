@@ -132,6 +132,7 @@ Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensic
 
 ## Related
 
+- [Playbooks index](../playbooks/README.md)
 - [worker.md](./worker.md)
 - [Principles index](../principles/README.md)
 - [License and attribution](../../LICENSE.md)
