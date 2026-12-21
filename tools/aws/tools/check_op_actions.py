@@ -187,7 +187,11 @@ def main():
                 partners[(m, o)] |= ms - {m}
 
     def contradicted(mid, op, a):
-        """action 表のリンクが、別 API の operation（同名 operation を持つ他モデル、または畳まれた相手）のページだけを指すか。"""
+        """action 表のリンクが、別 API の operation（同名 operation を持つ他モデル、または畳まれた相手）のページだけを指すか。
+        V4（dropped・unattributable）が「落としたのに矛盾していない」action を選ぶための述語で、V3 の判定そのものではない。
+        ADDDROP（qbusiness の qapps:*）の免除を持たないのは意図どおり: その免除は V3（check()）が qapps の Tag 系 action を
+        「表示してよい」とするための規則で、V4 に入れると qapps の Tag 系を「落とした」と数える側に回る。表示の有無は
+        pinned() の PIN qapps が固定で見ている（gen126 の出力では、免除を入れても結果は同じ）。"""
         p, _, n = a.partition(':')
         if p not in sar or n not in sar[p]['links']:
             return False

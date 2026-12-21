@@ -557,6 +557,10 @@ def load_errata(path):
         # gen96（PR #3273 の local-llm P1 = devops-agent の returnToEndpoint の pattern が AWS 社内環境のドメインを並べる）:
         # kind adapted の `pattern:` 行は、Constraints のセルの pattern の中の match（`pattern:` の後ろ）を table_text に置き換える
         # （説明のセルは置き換えない）。表の直前の Adapted 行と Notes の行は他の adapted 行と同じ
+        # gen127: `pattern:` の後ろが空の match は、空文字列が常にどの pattern にも含まれるため当たり判定が常に真になり、
+        # kind adapted では table_text が pattern の文字の間ごとに入って表が壊れる。load の時点で止める
+        if r['match'].startswith('pattern:') and not r['match'][len('pattern:'):].strip():
+            raise SystemExit(f'errata.tsv:{i}: a pattern: row needs a non-empty string after pattern:')
         if r['match'].startswith('pattern:') and r['kind'] == 'adapted':
             if r['member'] in ('-', '*') or r['shape'] == '*' or not r.get('table_text'):
                 raise SystemExit(f'errata.tsv:{i}: an adapted pattern: row needs a shape, a member and table_text')
@@ -681,6 +685,20 @@ def model_note_lines(model_id, page='operations'):
 MENTION_TAIL_SELF = ' (no `smithy.api#deprecated` trait; the text may refer to another item or to a status value, so read it for what is deprecated).'
 MENTION_TAIL_MEMBERS = (' (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, '
                         'so read it for what is deprecated).')
+
+
+def assert_notes_unique(L, fn):
+    """gen126: ページの ## Notes に同じ行が 2 本出たら止める。別々の入力（手書きの TSV と自動の生成）が同じ事実を二重に出した状態
+    （2026-12-21、review_notes.tsv の lightsail 行が gen92 から自動で出る行と重複した）を、検査の前に生成器自身が拒否する"""
+    if '## Notes' not in L:
+        return
+    a = L.index('## Notes')
+    b = next((j for j in range(a + 1, len(L)) if L[j].startswith('## ')), len(L))
+    seen = set()
+    for l in L[a + 1:b]:
+        if l.strip() and l in seen:
+            raise SystemExit(f'{fn}: the same line appears twice in ## Notes: {l[:120]}')
+        seen.add(l)
 
 
 def deprecated_notes(model, sids, kind):
@@ -897,6 +915,8 @@ EOS_RX = re.compile(r'^End of support notice:')
 
 
 def eos_paras(doc, name):
+    # 段落に ` が 1 つでもあれば止める（dep_split は対になる ` をコードスパンとして引くが、End of support の告知は実データに
+    # ` を含む段落が無い。含むものが来たら引用の書き方を決めてから許可する。黙って verbatim でなくなるより止める側に倒す）
     out = []
     for seg in DEP_BLOCK.split(doc or ''):
         t = plain_doc(seg)
@@ -913,6 +933,7 @@ EOS_DT_RX = re.compile(r'(?:^|(?<=[.!?] ))Support for [^.]+ (?:is scheduled to e
 
 
 def eos_dt_paras(doc, name):
+    # ` の扱いは eos_paras と同じ（1 つでもあれば止める）
     out = []
     for seg in DEP_BLOCK.split(doc or ''):
         t = plain_doc(seg)
@@ -1602,6 +1623,7 @@ def generate(model_path, model_id, cli_ns, row, boto_names, removals, out_root, 
               'reference lists them.', '',
               '## Related', '', '- [README](README.md)', '']
         fn = f'operations-{i}.md'
+        assert_notes_unique(L, f'{model_id}/{fn}')
         open(os.path.join(outdir, fn), 'w', encoding='utf-8').write('\n'.join(L))
         written.append(fn)
     for i, ch in enumerate(shape_chunks, 1):
@@ -1631,6 +1653,7 @@ def generate(model_path, model_id, cli_ns, row, boto_names, removals, out_root, 
         L += ['## Notes', ''] + availability_lines(model) + model_note_lines(model_id, 'shapes') + \
             [f'- Source: {src} (api-models-aws commit `{PIN.split("@")[1]}`, {PIN_DATE}).'] + \
             deprecated_notes(model, ch, 'data type') + errata_lines(model, model_id, ch) + ['', '## Related', '', '- [README](README.md)', '']
+        assert_notes_unique(L, f'{model_id}/shapes-{i}.md')
         open(os.path.join(outdir, f'shapes-{i}.md'), 'w', encoding='utf-8').write('\n'.join(L))
         written.append(f'shapes-{i}.md')
     STATS['max_page_lines'] = max(STATS['max_page_lines'], *(len(open(os.path.join(outdir, w_), encoding='utf-8').read().split('\n'))

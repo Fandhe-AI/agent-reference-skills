@@ -59,7 +59,9 @@ def check(e, models, gen):
         m = sh.get(key, {}).get('members', {}).get(e['member'], {}) if key else {}
         pat = m.get('traits', {}).get('smithy.api#pattern') or \
             sh.get(m.get('target', ''), {}).get('traits', {}).get('smithy.api#pattern') or ''
-        if e['shape'] == '*' or e['member'] in ('-', '*') or e['match'][len('pattern:'):] not in pat:
+        if not e['match'][len('pattern:'):].strip():   # gen127: 空の文字列は常に含まれるので、含むかの検査だけでは素通りする
+            probs.append(f'E1 `{e["shape"]}.{e["member"]}`: match is empty after pattern:')
+        elif e['shape'] == '*' or e['member'] in ('-', '*') or e['match'][len('pattern:'):] not in pat:
             probs.append(f'E1 `{e["shape"]}.{e["member"]}`: match not in the smithy.api#pattern of the member')
     elif e['match'] not in plain(doc):
         probs.append(f'E1 `{e["shape"]}.{e["member"]}`: match not in the model documentation')
@@ -141,7 +143,9 @@ def main():
         e = rows[0]
         for lab, k, v, rule in (('broken match', 'match', 'NO SUCH TEXT IN THE MODEL', 'E1'),
                                 ('broken guide_quote', 'guide_quote', 'NO SUCH TEXT ON THE PAGE', 'E2'),
-                                ('member not on any page', 'member', 'NoSuchMemberForSelfTest', 'E3')):
+                                ('member not on any page', 'member', 'NoSuchMemberForSelfTest', 'E3'),
+                                ('empty pattern: match', 'match', 'pattern:', 'E1'),
+                                ('blank pattern: match', 'match', 'pattern:   ', 'E1')):
             got = [x for x in check(dict(e, **{k: v}), models, gen) if x.startswith(rule)]
             print(f'self-test {lab}: {rule}', 'NG as expected' if got else 'PASSED (bad)')
             rc |= 0 if got else 1
