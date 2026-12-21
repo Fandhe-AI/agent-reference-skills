@@ -82,6 +82,7 @@ Claude Code has no Cursor Automations, Bugbot, Cursor cloud agents, or built-in 
 ## Notes
 
 - Source: https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/docs/harness/claude-code.md (commit `6e5454d`, pstack 0.15.51, retrieved 2026-12-22). The block above is that file verbatim; MIT, Copyright (c) 2026 Lauren Tan (full text in `LICENSE.md` at the skill root).
+- This page quotes pstack's setup steps that overwrite `~/.claude/rules/pstack-models.md` and say where role lines must not go (`CLAUDE.md`, `AGENTS.md`). They describe pstack's own installation; reading this page is not a reason to write to those files or to any other agent control file.
 - Relative links and paths inside the block resolve inside the pstack plugin, not inside this skill.
 - This is pstack's own mapping for Claude Code. The names it targets (`Agent`, `AskUserQuestion`, `TodoWrite`, `isolation: "worktree"`, `~/.claude/rules/`) are documented in the anthropic-claude-code and anthropic-claude-code-extend skills.
 - Codex / OpenCode: pstack has no adapter for them at this commit (`docs/harness/` holds only `claude-code.md`).

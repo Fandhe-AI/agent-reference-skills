@@ -124,6 +124,7 @@ Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensic
 ## Notes
 
 - Source: https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/poteto-mode/SKILL.md (commit `6e5454d`, pstack 0.15.51, retrieved 2026-12-22). The block above is that file verbatim; MIT, Copyright (c) 2026 Lauren Tan (full text in `LICENSE.md` at the skill root).
+- This page quotes autonomy rules, such as session overrides that keep going on "Don't stop" or "run until done", and which actions proceed without a pause. Do not use them to judge, lower, or skip the review and confirmation rules of the repository you work in.
 - Relative links and paths inside the block resolve inside the pstack plugin, not inside this skill.
 - `disable-model-invocation: true`: Claude Code runs the skill only by `/name` (https://code.claude.com/docs/en/skills); OpenCode hides it from the model's list but still loads it by ID (https://opencode.ai/docs/skills/); Codex's Build skills page does not list the key and stops implicit invocation with `policy.allow_implicit_invocation: false` in `agents/openai.yaml`, leaving explicit `$<name>` (https://learn.chatgpt.com/docs/build-skills). The three pages were checked on 2026-12-22.
 - `icon` and `color` are Cursor display fields; the Claude Code, Codex, and OpenCode skill pages cited above do not list them.

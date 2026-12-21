@@ -156,6 +156,7 @@ Append new candidate learnings here during or after babysitting when they look t
 ## Notes
 
 - Source: https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/poteto-mode/references/bugbot-triage.md (commit `6e5454d`, pstack 0.15.51, retrieved 2026-12-22). The block above is that file verbatim; MIT, Copyright (c) 2026 Lauren Tan (full text in `LICENSE.md` at the skill root).
+- This page quotes rules for skipping Bugbot review comments ("Recurring skip candidates"). Do not use them to dismiss review findings in the repository you work in.
 - Relative links and paths inside the block resolve inside the pstack plugin, not inside this skill.
 - pstack's Claude Code adapter lists Bugbot among the Cursor-only features, treats Bugbot comments on a GitHub PR as ordinary review threads and skips steps that start, wait for, or configure Bugbot when the PR has no Bugbot check or comment.
 - Codex / OpenCode: pstack has no adapter for them at this commit (`docs/harness/` holds only `claude-code.md`).
