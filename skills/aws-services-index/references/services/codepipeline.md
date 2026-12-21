@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2015-07-09` |
 | CLI namespace | `aws codepipeline` |
 | IAM prefix | `codepipeline` |
-| Skill | Not yet covered (planned: `aws-devtools-cicd`) |
+| Skill | Covered by `aws-devtools-cicd` |
 | Guides | User Guide: https://docs.aws.amazon.com/codepipeline/latest/userguide/ |
 
 ## Notes

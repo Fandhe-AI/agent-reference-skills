@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2023-12-01` |
 | CLI namespace | `aws codeconnections` |
 | IAM prefix | `codeconnections` |
-| Skill | Not yet covered (planned: `aws-devtools-cicd`) |
+| Skill | Covered by `aws-devtools-cicd` |
 | Guides | API Reference: https://docs.aws.amazon.com/codeconnections/latest/APIReference/ |
 
 ## Notes

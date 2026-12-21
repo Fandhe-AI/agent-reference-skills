@@ -30,7 +30,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2015-02-01` |
 | CLI namespace | `aws efs` |
 | IAM prefix | `elasticfilesystem` |
-| Skill | Not yet covered (planned: `aws-storage-other`) |
+| Skill | Covered by `aws-storage-other` |
 | Guides | API Reference: https://docs.aws.amazon.com/efs/latest/APIReference/<br>User Guide: https://docs.aws.amazon.com/efs/latest/ug/ |
 
 ## Notes

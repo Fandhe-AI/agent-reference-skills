@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2014-10-31` |
 | CLI namespace | `aws neptune` |
 | IAM prefix | `rds` |
-| Skill | Not yet covered (planned: `aws-databases-other`) |
+| Skill | Covered by `aws-databases-other` |
 | Guides | API Reference: https://docs.aws.amazon.com/neptune/latest/apiref/<br>User Guide: https://docs.aws.amazon.com/neptune/latest/userguide/ |
 
 ## Notes

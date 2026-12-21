@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2021-01-01` |
 | CLI namespace | `aws memorydb` |
 | IAM prefix | `memorydb` |
-| Skill | Not yet covered (planned: `aws-databases-other`) |
+| Skill | Covered by `aws-databases-other` |
 | Guides | API Reference: https://docs.aws.amazon.com/memorydb/latest/APIReference/<br>Developer Guide: https://docs.aws.amazon.com/memorydb/latest/devguide/ |
 
 ## Notes

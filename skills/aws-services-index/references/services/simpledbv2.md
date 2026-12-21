@@ -28,7 +28,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2025-09-26` |
 | CLI namespace | `aws simpledbv2` |
 | IAM prefix | `sdb` |
-| Skill | Not yet covered (planned: `aws-databases-other`) |
+| Skill | Covered by `aws-databases-other` |
 | Guides | not matched (no `llms.txt` whose product equals the model title) |
 
 ## Notes

@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2012-06-01` |
 | CLI namespace | `aws glacier` |
 | IAM prefix | `glacier` |
-| Skill | Not yet covered (planned: `aws-storage-other`) |
+| Skill | Covered by `aws-storage-other` |
 | Guides | Developer Guide: https://docs.aws.amazon.com/amazonglacier/latest/dev/ |
 
 ## Notes

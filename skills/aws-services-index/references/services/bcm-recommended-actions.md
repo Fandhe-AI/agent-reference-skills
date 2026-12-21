@@ -28,7 +28,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2024-11-14` |
 | CLI namespace | `aws bcm-recommended-actions` |
 | IAM prefix | `bcm-recommended-actions` |
-| Skill | Not yet covered (planned: `aws-cost-billing`) |
+| Skill | Covered by `aws-cost-billing` |
 | Guides | not matched (no `llms.txt` whose product equals the model title) |
 
 ## Notes
