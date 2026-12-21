@@ -36,5 +36,6 @@ This is the method for preserving option value when integrating changes into an 
 
 ## Related
 
+- [Steer with principle names](../guide/08-principles.md)
 - [poteto-mode](../poteto-mode/poteto-mode.md)
 - [License and attribution](../../LICENSE.md)

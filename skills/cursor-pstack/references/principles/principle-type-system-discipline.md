@@ -35,5 +35,6 @@ For TypeScript syntax, see the **typescript-best-practices** skill.
 
 ## Related
 
+- [Steer with principle names](../guide/08-principles.md)
 - [poteto-mode](../poteto-mode/poteto-mode.md)
 - [License and attribution](../../LICENSE.md)

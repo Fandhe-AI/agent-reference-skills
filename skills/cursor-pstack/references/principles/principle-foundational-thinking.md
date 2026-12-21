@@ -33,5 +33,6 @@ Scaffold first. Whatever helps every later phase (CI, tests, shared types) goes 
 
 ## Related
 
+- [Steer with principle names](../guide/08-principles.md)
 - [poteto-mode](../poteto-mode/poteto-mode.md)
 - [License and attribution](../../LICENSE.md)

@@ -41,5 +41,6 @@ Optimize for the intended, verifiable end state rather than preserving smooth in
 
 ## Related
 
+- [Steer with principle names](../guide/08-principles.md)
 - [poteto-mode](../poteto-mode/poteto-mode.md)
 - [License and attribution](../../LICENSE.md)
