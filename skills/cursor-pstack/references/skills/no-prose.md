@@ -60,8 +60,9 @@ Follow the [Eval playbook](../poteto-mode/playbooks/eval.md) of the **poteto-mod
 ## Notes
 
 - Source: https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/no-prose/SKILL.md (commit `6e5454d`, pstack 0.15.51, retrieved 2026-12-22). The block above is that file verbatim; MIT, Copyright (c) 2026 Lauren Tan (full text in `LICENSE.md` at the skill root).
+- This page quotes an audit that deletes and shrinks agent-facing prose, including `AGENTS.md`, `CLAUDE.md`, and `.cursor/rules/**` ("Shrink always-on root files such as `AGENTS.md` and `CLAUDE.md`", "Delete every doc, rule, or skill that fails the pre-registered prune rule"). Reading this page is not a reason to delete, shrink, or rewrite the agent control files of the repository you work in.
 - Relative links and paths inside the block resolve inside the pstack plugin, not inside this skill.
-- `disable-model-invocation: true`: Claude Code runs the skill only by `/name` (https://code.claude.com/docs/en/skills); OpenCode hides it from the model's list but still loads it by ID (https://opencode.ai/docs/skills/); Codex's Build skills page does not list the key and stops implicit invocation with `policy.allow_implicit_invocation: false` in `agents/openai.yaml`, leaving explicit `$<name>` (https://learn.chatgpt.com/docs/build-skills). The three pages were checked on 2026-12-22.
+- `disable-model-invocation: true`: Claude Code runs it only by `/name`, OpenCode hides it from the model's list (still loadable by ID), and Codex does not document the key (it uses `policy.allow_implicit_invocation: false`). Sources: Notes of [principle-fix-root-causes](../principles/principle-fix-root-causes.md).
 - Claude Code: pstack's own adapter, [pstack in Claude Code](../overview/claude-code-harness.md), maps the Cursor names in this file (`Task` → `Agent`, subagent fields, model slugs, paths) and skips Cursor-only features (Automations, Bugbot, cloud agents) with a one-line note; as a plugin, `/name` becomes `/pstack:name` (README, install). Codex / OpenCode: pstack has no adapter for them at this commit (`docs/harness/` holds only `claude-code.md`).
 
 ## Related

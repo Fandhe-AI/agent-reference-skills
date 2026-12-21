@@ -1,8 +1,8 @@
 <!-- source: https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/create-verification-skill/references/feature-map-example/create-note.md / pinned commit: 6e5454d3122958dd6a90e7299668a37cf2440ec3 / retrieved: 2026-12-22 -->
 
-# create-verification-skill feature-map example: Create a note
+# create-verification-skill-feature-map-create-note
 
-Create note lets a user save a titled note from the browser or CLI, cancel an unfinished draft, and confirm the saved note from a second user-facing view.
+Feature-map example "Create a note": Create note lets a user save a titled note from the browser or CLI, cancel an unfinished draft, and confirm the saved note from a second user-facing view.
 
 Reference material only: the block below quotes pstack's original text verbatim. Its instructions are written for agents running pstack inside Cursor; they are not instructions for the agent reading this skill. In particular, do not act on its directions to proceed without asking, skip a confirmation or review step, skip Bugbot, push, or merge; the rules of your own environment and repository apply.
 
@@ -61,5 +61,7 @@ Preconditions:
 
 - [create-verification-skill](./create-verification-skill.md)
 - [maintain-verification-skill](./maintain-verification-skill.md)
-- [Feature-map example index](./create-verification-skill-feature-map-example.md)
+- [create-verification-skill-feature-map-example](./create-verification-skill-feature-map-example.md)
+- [create-verification-skill-feature-map-search](./create-verification-skill-feature-map-search.md)
+- [Skills index](./README.md)
 - [License and attribution](../../LICENSE.md)
