@@ -30,7 +30,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2016-01-01` |
 | CLI namespace | `aws dms` |
 | IAM prefix | `dms` |
-| Skill | Not yet covered (planned: `aws-databases-other`) |
+| Skill | Covered by `aws-databases-other` |
 | Guides | API Reference: https://docs.aws.amazon.com/dms/latest/APIReference/<br>User Guide: https://docs.aws.amazon.com/dms/latest/userguide/ |
 
 ## Notes

@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2015-04-13` |
 | CLI namespace | `aws codecommit` |
 | IAM prefix | `codecommit` |
-| Skill | Not yet covered (planned: `aws-devtools-cicd`) |
+| Skill | Covered by `aws-devtools-cicd` |
 | Guides | API Reference: https://docs.aws.amazon.com/codecommit/latest/APIReference/<br>User Guide: https://docs.aws.amazon.com/codecommit/latest/userguide/ |
 
 ## Notes

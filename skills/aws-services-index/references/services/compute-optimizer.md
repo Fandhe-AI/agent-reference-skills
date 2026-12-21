@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2019-11-01` |
 | CLI namespace | `aws compute-optimizer` |
 | IAM prefix | `compute-optimizer` |
-| Skill | Not yet covered (planned: `aws-cost-billing`) |
+| Skill | Covered by `aws-cost-billing` |
 | Guides | API Reference: https://docs.aws.amazon.com/compute-optimizer/latest/APIReference/<br>User Guide: https://docs.aws.amazon.com/compute-optimizer/latest/ug/ |
 
 ## Notes

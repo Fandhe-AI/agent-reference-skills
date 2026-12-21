@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2018-09-22` |
 | CLI namespace | `aws codeartifact` |
 | IAM prefix | `codeartifact` |
-| Skill | Not yet covered (planned: `aws-devtools-cicd`) |
+| Skill | Covered by `aws-devtools-cicd` |
 | Guides | not matched (no `llms.txt` whose product equals the model title) |
 
 ## Notes

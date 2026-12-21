@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2015-02-02` |
 | CLI namespace | `aws elasticache` |
 | IAM prefix | `elasticache` |
-| Skill | Not yet covered (planned: `aws-databases-other`) |
+| Skill | Covered by `aws-databases-other` |
 | Guides | API Reference: https://docs.aws.amazon.com/AmazonElastiCache/latest/APIReference/<br>User Guide: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/ |
 
 ## Notes

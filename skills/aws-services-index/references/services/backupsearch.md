@@ -28,7 +28,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2018-05-10` |
 | CLI namespace | `aws backupsearch` |
 | IAM prefix | `backup-search` |
-| Skill | Not yet covered (planned: `aws-storage-other`) |
+| Skill | Covered by `aws-storage-other` |
 | Guides | not matched (no `llms.txt` whose product equals the model title) |
 
 ## Notes

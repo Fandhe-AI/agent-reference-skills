@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2023-11-26` |
 | CLI namespace | `aws bcm-data-exports` |
 | IAM prefix | `bcm-data-exports` |
-| Skill | Not yet covered (planned: `aws-cost-billing`) |
+| Skill | Covered by `aws-cost-billing` |
 | Guides | not matched (no `llms.txt` whose product equals the model title) |
 
 ## Notes

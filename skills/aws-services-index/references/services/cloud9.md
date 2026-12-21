@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2017-09-23` |
 | CLI namespace | `aws cloud9` |
 | IAM prefix | `cloud9` |
-| Skill | Not yet covered (planned: `aws-devtools-cicd`) |
+| Skill | Covered by `aws-devtools-cicd` |
 | Guides | API Reference: https://docs.aws.amazon.com/cloud9/latest/APIReference/<br>User Guide: https://docs.aws.amazon.com/cloud9/latest/user-guide/ |
 
 ## Notes
