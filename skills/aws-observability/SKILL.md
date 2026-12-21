@@ -1,7 +1,7 @@
 ---
 name: aws-observability
 description: >
-  AWS (Amazon Web Services) のオブザーバビリティ。cloudtrail：CreateTrail・LookupEvents、CloudTrail Data：PutAuditEvents、cloudwatch-logs、Managed Grafana (grafana)、CloudWatch investigations/AWS AI Ops (aiops)：CreateInvestigationGroup、Managed Service for Prometheus (amp)：CreateWorkspace・CreateScraper、Application Insights、Application Signals：CreateServiceLevelObjective、xray・synthetics・rum・devops-guru・oam
+  AWS (Amazon Web Services) のオブザーバビリティ。cloudtrail：CreateTrail・LookupEvents、CloudTrail Data：PutAuditEvents、cloudwatch-logs、Managed Grafana(grafana)、CloudWatch investigations/AI Ops(aiops)：CreateInvestigationGroup、Managed Service for Prometheus(amp)：CreateWorkspace・CreateScraper、Application Insights、Application Signals：CreateServiceLevelObjective、xray・synthetics・rum・devops-guru・oam・observabilityadmin
 user-invocable: false
 ---
 

@@ -1,7 +1,7 @@
 ---
 name: aws-databases-other
 description: >
-  AWS (Amazon Web Services) の CloudDirectory・Database Migration Service (DMS)・DocumentDB・docdb-elastic・ElastiCache・Keyspaces・keyspacesstreams・MemoryDB・neptune・neptune-graph・neptunedata・odb・simpledbv2・timestream-influxdb の API。CreateDirectory・CreateReplicationTask・CreateDBCluster・CreateCloudVmCluster・StartDBCluster・CreateGraph・GetRecords・CreateKeyspace・StartDomainExport・CreateDbInstance、IAM・boto3・CLI
+  AWS (Amazon Web Services) の CloudDirectory・Database Migration Service (DMS)・DocumentDB・docdb-elastic・ElastiCache・Keyspaces・MemoryDB・neptune・neptune-graph・neptunedata・odb・simpledbv2・Timestream (influxdb・query・write) の API。CreateDirectory・CreateReplicationTask・CreateDBCluster・CreateCloudVmCluster・StartDBCluster・CreateGraph・GetRecords・CreateKeyspace・StartDomainExport・CreateDbInstance、IAM・boto3・CLI
 user-invocable: false
 ---
 
