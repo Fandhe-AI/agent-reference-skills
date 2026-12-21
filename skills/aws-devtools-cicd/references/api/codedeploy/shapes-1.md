@@ -1474,6 +1474,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 - Deprecated: the data type `InstanceIdRequiredException` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This exception is deprecated, use DeploymentTargetIdRequiredException instead.").
 - Deprecated: the data type `InstanceStatus` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "InstanceStatus is deprecated, use TargetStatus instead.").
 - Deprecated: the data type `InstanceSummary` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "InstanceSummary is deprecated, use DeploymentTarget instead.").
+- Mentions deprecation: the model description of the data type `AppSpecContent` says "A revision for an Lambda or Amazon ECS deployment that is a YAML-formatted or JSON-formatted string. For Lambda and Amazon ECS deployments, the revision is the same as the AppSpec file. This method replaces the deprecated RawString data type." (no `smithy.api#deprecated` trait; the text may refer to another item or to a status value, so read it for what is deprecated).
 
 ## Related
 

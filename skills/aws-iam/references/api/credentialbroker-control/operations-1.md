@@ -301,7 +301,7 @@ Request (`TagResourceRequest`):
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
 | `resourceArn` | string | body | yes | length 1..1010; pattern `^arn:(aws\|aws-cn\|aws-us-gov\|aws-iso\|aws-iso-b):credentialbroker:[a-z0-9-]*:[0-9]{12}:credentialproviderpool/[a-z0-9]+((/credentialprovider/[a-z0-9]+)?)$` | Amazon Resource Name of a taggable resource, either a credential provider pool or a credential provider within a pool. |
-| `tags` | map<string, string> | body | yes | length 1..50; length 0..50 | Tags attached to a resource, as key-value pairs. Keys are unique within a resource and are case-sensitive. Use tags to categorize resources and to control access with tag-based IAM policies. |
+| `tags` | map<string, string> | body | yes | length 1..50 | Tags attached to a resource, as key-value pairs. Keys are unique within a resource and are case-sensitive. Use tags to categorize resources and to control access with tag-based IAM policies. |
 
 Response (`TagResourceResponse`):
 

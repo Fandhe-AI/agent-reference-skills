@@ -1472,7 +1472,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/opensearch/service/2021-01-01/opensearch-2021-01-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
 - Deprecated: the model description of the data type `AutoTuneMaintenanceSchedule` says "This object is deprecated. Use the domain's off-peak window to schedule Auto-Tune optimizations. For migration instructions, see Migrating from Auto-Tune maintenance windows.".
 - Deprecated: members of the data type `AutoTuneOptions`: the model description of `MaintenanceSchedules` says "DEPRECATED. Use off-peak window instead.".
-- Deprecated: members of the data type `AutoTuneOptionsInput`: the model description of `MaintenanceSchedules` says "A list of maintenance schedules during which Auto-Tune can deploy changes. Maintenance windows are deprecated and have been replaced with off-peak windows.".
+- Mentions deprecation: members of the data type `AutoTuneOptionsInput`: the model description of `MaintenanceSchedules` says "A list of maintenance schedules during which Auto-Tune can deploy changes. Maintenance windows are deprecated and have been replaced with off-peak windows." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 
 ## Related
 

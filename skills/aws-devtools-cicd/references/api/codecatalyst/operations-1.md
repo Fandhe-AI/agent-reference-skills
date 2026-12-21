@@ -470,7 +470,7 @@ Request (`GetWorkflowRequest`):
 |---|---|---|---|---|---|
 | `spaceName` | string | uri | yes | length 3..63; pattern `^[a-zA-Z0-9]+(?:[-_\.][a-zA-Z0-9]+)*$` | The name of the space. |
 | `id` | string | uri | yes | pattern `^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$` | The ID of the workflow. To rerieve a list of workflow IDs, use ListWorkflows. |
-| `projectName` | string | uri | yes | length 1..; length 3..63; pattern `^[a-zA-Z0-9]+(?:[-_\.][a-zA-Z0-9]+)*$` | The name of the project in the space. |
+| `projectName` | string | uri | yes | length 1..; pattern `^[a-zA-Z0-9]+(?:[-_\.][a-zA-Z0-9]+)*$` | The name of the project in the space. |
 
 Response (`GetWorkflowResponse`):
 
@@ -503,7 +503,7 @@ Request (`GetWorkflowRunRequest`):
 |---|---|---|---|---|---|
 | `spaceName` | string | uri | yes | length 3..63; pattern `^[a-zA-Z0-9]+(?:[-_\.][a-zA-Z0-9]+)*$` | The name of the space. |
 | `id` | string | uri | yes | pattern `^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$` | The ID of the workflow run. To retrieve a list of workflow run IDs, use ListWorkflowRuns. |
-| `projectName` | string | uri | yes | length 1..; length 3..63; pattern `^[a-zA-Z0-9]+(?:[-_\.][a-zA-Z0-9]+)*$` | The name of the project in the space. |
+| `projectName` | string | uri | yes | length 1..; pattern `^[a-zA-Z0-9]+(?:[-_\.][a-zA-Z0-9]+)*$` | The name of the project in the space. |
 
 Response (`GetWorkflowRunResponse`):
 
@@ -743,7 +743,7 @@ Request (`ListWorkflowRunsRequest`):
 |---|---|---|---|---|---|
 | `spaceName` | string | uri | yes | length 3..63; pattern `^[a-zA-Z0-9]+(?:[-_\.][a-zA-Z0-9]+)*$` | The name of the space. |
 | `workflowId` | string | query `workflowId` | no | pattern `^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$` | The ID of the workflow. To retrieve a list of workflow IDs, use ListWorkflows. |
-| `projectName` | string | uri | yes | length 1..; length 3..63; pattern `^[a-zA-Z0-9]+(?:[-_\.][a-zA-Z0-9]+)*$` | The name of the project in the space. |
+| `projectName` | string | uri | yes | length 1..; pattern `^[a-zA-Z0-9]+(?:[-_\.][a-zA-Z0-9]+)*$` | The name of the project in the space. |
 | `nextToken` | string | query `nextToken` | no | length 1..2048 | A token returned from a call to this API to indicate the next batch of results to return, if any. |
 | `maxResults` | integer | query `maxResults` | no | range 1..50 | The maximum number of results to show in a single call to this API. If the number of results is larger than the number you specified, the response will include a `NextToken` element, which you can use to obtain additional results. |
 | `sortBy` | list<[WorkflowRunSortCriteria](shapes-1.md#workflowrunsortcriteria)> | body | no | length ..1 | Information used to sort the items in the returned list. |
@@ -769,7 +769,7 @@ Request (`ListWorkflowsRequest`):
 
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
-| `spaceName` | string | uri | yes | length 1..; length 3..63; pattern `^[a-zA-Z0-9]+(?:[-_\.][a-zA-Z0-9]+)*$` | The name of the space. |
+| `spaceName` | string | uri | yes | length 1..; pattern `^[a-zA-Z0-9]+(?:[-_\.][a-zA-Z0-9]+)*$` | The name of the space. |
 | `projectName` | string | uri | yes | length 3..63; pattern `^[a-zA-Z0-9]+(?:[-_\.][a-zA-Z0-9]+)*$` | The name of the project in the space. |
 | `nextToken` | string | query `nextToken` | no | length 1..2048 | A token returned from a call to this API to indicate the next batch of results to return, if any. |
 | `maxResults` | integer | query `maxResults` | no | range 1..100 | The maximum number of results to show in a single call to this API. If the number of results is larger than the number you specified, the response will include a `NextToken` element, which you can use to obtain additional results. |
@@ -851,8 +851,8 @@ Request (`StartWorkflowRunRequest`):
 
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
-| `spaceName` | string | uri | yes | length 1..; length 3..63; pattern `^[a-zA-Z0-9]+(?:[-_\.][a-zA-Z0-9]+)*$` | The name of the space. |
-| `projectName` | string | uri | yes | length 1..; length 3..63; pattern `^[a-zA-Z0-9]+(?:[-_\.][a-zA-Z0-9]+)*$` | The name of the project in the space. |
+| `spaceName` | string | uri | yes | length 1..; pattern `^[a-zA-Z0-9]+(?:[-_\.][a-zA-Z0-9]+)*$` | The name of the space. |
+| `projectName` | string | uri | yes | length 1..; pattern `^[a-zA-Z0-9]+(?:[-_\.][a-zA-Z0-9]+)*$` | The name of the project in the space. |
 | `workflowId` | string | query `workflowId` | yes | pattern `^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$` | The system-generated unique ID of the workflow. To retrieve a list of workflow IDs, use ListWorkflows. |
 | `clientToken` | string | body | no | length 1..64; pattern `^[a-zA-Z0-9]+(?:[-_\.][a-zA-Z0-9]+)*$` | A user-specified idempotency token. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries return the result from the original successful request and have no additional effect. |
 

@@ -1467,6 +1467,10 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ssm/service/2014-11-06/ssm-2014-11-06.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Mentions deprecation: members of the data type `AssociationFilter`: the model description of `key` says "InstanceId has been deprecated." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
+- Deprecated: members of the data type `CommandPlugin`: the model description of `OutputS3Region` says "(Deprecated) You can no longer specify this parameter. The system ignores it. Instead, Amazon Web Services Systems Manager automatically determines the S3 bucket region.".
+- Deprecated: the model description of the data type `DocumentFilter` says "This data type is deprecated. Instead, use DocumentKeyValuesFilter.".
+- Mentions deprecation: members of the data type `InstanceInformationStringFilter`: the model description of `Key` says "Valid values for the PingStatus filter key: Online | ConnectionLost | Inactive (deprecated)" (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 
 ## Related
 
