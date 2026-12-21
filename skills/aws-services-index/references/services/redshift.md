@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2012-12-01` |
 | CLI namespace | `aws redshift` |
 | IAM prefix | `redshift` |
-| Skill | Not yet covered (planned: `aws-analytics`) |
+| Skill | Covered by `aws-analytics` |
 | Guides | API Reference: https://docs.aws.amazon.com/redshift/latest/APIReference/<br>Getting Started Guide: https://docs.aws.amazon.com/redshift/latest/gsg/ |
 
 ## Notes

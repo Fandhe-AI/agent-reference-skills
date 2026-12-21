@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2019-10-09` |
 | CLI namespace | `aws appconfig` |
 | IAM prefix | `appconfig` |
-| Skill | Not yet covered (planned: `aws-governance-ops`) |
+| Skill | Covered by `aws-governance-ops` |
 | Guides | not matched (no `llms.txt` whose product equals the model title) |
 
 ## Notes

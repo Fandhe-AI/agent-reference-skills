@@ -30,7 +30,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2017-01-06` |
 | CLI namespace | `aws cur` |
 | IAM prefix | `cur` |
-| Skill | Not yet covered (planned: `aws-cost-billing`) |
+| Skill | Covered by `aws-cost-billing` |
 | Guides | not matched (no `llms.txt` whose product equals the model title) |
 
 ## Notes

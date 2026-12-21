@@ -26,7 +26,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2020-07-20` |
 | CLI namespace | `aws proton` |
 | IAM prefix | `proton` |
-| Skill | Not yet covered (planned: `aws-devtools-cicd`) |
+| Skill | Covered by `aws-devtools-cicd` |
 | Guides | API Reference: https://docs.aws.amazon.com/proton/latest/APIReference/<br>User Guide: https://docs.aws.amazon.com/proton/latest/userguide/ |
 
 ## Notes

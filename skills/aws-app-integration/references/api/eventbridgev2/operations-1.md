@@ -619,7 +619,7 @@ Request (`TagResourceRequest`):
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `ResourceArn` | string | yes | length 1..1011; pattern `^arn:aws(-[a-z0-9]+)*:events:[a-z][a-z0-9]*(-[a-z0-9]+)*:([0-9]{12}):(event-busv2\|subscriber\|event-sourcev2\/(aws\.service\|aws\.partner\|webhook))\/[A-Za-z0-9][\.\-_A-Za-z0-9]{0,255}\/[a-z0-9]{25}$` | ARN for an EventBridge resource that supports tagging: event buses, subscribers, and event sources. |
-| `Tags` | map<string, string> | yes | length 1..; length ..200 | Tags attached to a resource, as key-value pairs. |
+| `Tags` | map<string, string> | yes | length 1.. | Tags attached to a resource, as key-value pairs. |
 
 Response (`TagResourceResponse`):
 
@@ -641,7 +641,7 @@ Request (`UntagResourceRequest`):
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `ResourceArn` | string | yes | length 1..1011; pattern `^arn:aws(-[a-z0-9]+)*:events:[a-z][a-z0-9]*(-[a-z0-9]+)*:([0-9]{12}):(event-busv2\|subscriber\|event-sourcev2\/(aws\.service\|aws\.partner\|webhook))\/[A-Za-z0-9][\.\-_A-Za-z0-9]{0,255}\/[a-z0-9]{25}$` | ARN for an EventBridge resource that supports tagging: event buses, subscribers, and event sources. |
-| `TagKeys` | list<string> | yes | length 1..; length ..200 | List of tag keys. |
+| `TagKeys` | list<string> | yes | length 1.. | List of tag keys. |
 
 Response (`UntagResourceResponse`):
 

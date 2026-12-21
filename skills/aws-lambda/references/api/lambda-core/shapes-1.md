@@ -450,6 +450,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lambda-core/service/2026-04-30/lambda-core-2026-04-30.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Mentions deprecation: members of the data type `RuntimeInfo`: the model description of `ReleaseLifecycle` says "The runtime lifecycle for the runtime. Used to schedule runtime deprecation." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
+- Mentions deprecation: the model description of the data type `RuntimeReleaseLifecycle` says "The runtime lifecycle for the runtime or alias. Optional. Used to schedule runtime deprecation. Omitting or providing an empty object removes the existing lifecycle." (no `smithy.api#deprecated` trait; the text may refer to another item or to a status value, so read it for what is deprecated).
+- Mentions deprecation: members of the data type `RuntimeReleaseLifecycle`: the model description of `ReleaseState` says "Optional, with no default applied. DEPRECATED requires a DeprecationDate on or before today (UTC); PREVIEW and GA require a later one, or none. Reads report DEPRECATED once DeprecationDate is reached." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 
 ## Related
 

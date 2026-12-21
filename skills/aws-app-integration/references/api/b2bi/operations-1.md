@@ -13,7 +13,7 @@ Operations of `b2bi` (sdkId `b2bi`, protocol `awsJson1_0`), from the Smithy mode
 ### `CreateCapability`
 
 - Instantiates a capability based on the specified parameters. A trading capability contains the information required to transform incoming EDI documents into JSON or XML outputs.
-- HTTP: `POST /capabilities` (success 201)
+- HTTP: `POST /` with `X-Amz-Target: B2BI.CreateCapability`
 - CLI: `aws b2bi create-capability`
 - boto3: `create_capability` (client `b2bi`)
 - IAM actions: `b2bi:CreateCapability`, `b2bi:TagResource`
@@ -123,7 +123,7 @@ Example from the model (`smithy.api#examples` of `CreateCapability`, lines 1250-
 ### `CreatePartnership`
 
 - Creates a partnership between a customer and a trading partner, based on the supplied parameters. A partnership represents the connection between you and your trading partner. It ties together a profile and one or more trading capabilities.
-- HTTP: `POST /partnerships` (success 201)
+- HTTP: `POST /` with `X-Amz-Target: B2BI.CreatePartnership`
 - CLI: `aws b2bi create-partnership`
 - boto3: `create_partnership` (client `b2bi`)
 - IAM actions: `b2bi:CreatePartnership`, `b2bi:TagResource`
@@ -199,7 +199,7 @@ Example from the model (`smithy.api#examples` of `CreatePartnership`, lines 1472
 ### `CreateProfile`
 
 - Creates a customer profile. You can have up to five customer profiles, each representing a distinct private network. A profile is the mechanism used to create the concept of a private network.
-- HTTP: `POST /profiles` (success 201)
+- HTTP: `POST /` with `X-Amz-Target: B2BI.CreateProfile`
 - CLI: `aws b2bi create-profile`
 - boto3: `create_profile` (client `b2bi`)
 - IAM actions: `b2bi:CreateProfile`, `b2bi:TagResource`
@@ -269,7 +269,7 @@ Example from the model (`smithy.api#examples` of `CreateProfile`, lines 1694-172
 ### `CreateStarterMappingTemplate`
 
 - Amazon Web Services B2B Data Interchange uses a mapping template in JSONata or XSLT format to transform a customer input file into a JSON or XML file that can be converted to EDI.<br>If you provide a sample EDI file with the same structure as the EDI files that you wish to generate, then the service can generate a mapping template. The starter template contains placeholder values which you can replace with JSONata or XSLT expressions to take data from your input file and insert it into the JSON or XML file that is used to generate the EDI.<br>If you do not provide a sample EDI file, then the service can generate a mapping template based on the EDI settings in the `templateDetails` parameter.<br>Currently, we only support generating a template that can generate the input to produce an Outbound X12 EDI file.
-- HTTP: `POST /createmappingstarttemplate` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: B2BI.CreateStarterMappingTemplate`
 - CLI: `aws b2bi create-starter-mapping-template`
 - boto3: `create_starter_mapping_template` (client `b2bi`)
 - IAM actions: `b2bi:CreateStarterMappingTemplate`
@@ -317,7 +317,7 @@ Example from the model (`smithy.api#examples` of `CreateStarterMappingTemplate`,
 ### `CreateTransformer`
 
 - Creates a transformer. Amazon Web Services B2B Data Interchange currently supports two scenarios:<br>- Inbound EDI: the Amazon Web Services customer receives an EDI file from their trading partner. Amazon Web Services B2B Data Interchange converts this EDI file into a JSON or XML file with a service-defined structure. A mapping template provided by the customer, in JSONata or XSLT format, is optionally applied to this file to produce a JSON or XML file with the structure the customer requires.<br>- Outbound EDI: the Amazon Web Services customer has a JSON or XML file containing data that they wish to use in an EDI file. A mapping template, provided by the customer (in either JSONata or XSLT format) is applied to this file to generate a JSON or XML file in the service-defined structure. This file is then converted to an EDI file.<br>Note:<br>The following fields are provided for backwards compatibility only: `fileFormat`, `mappingTemplate`, `ediType`, and `sampleDocument`.<br>- Use the `mapping` data type in place of `mappingTemplate` and `fileFormat`<br>- Use the `sampleDocuments` data type in place of `sampleDocument`<br>- Use either the `inputConversion` or `outputConversion` in place of `ediType`
-- HTTP: `POST /transformers` (success 201)
+- HTTP: `POST /` with `X-Amz-Target: B2BI.CreateTransformer`
 - CLI: `aws b2bi create-transformer`
 - boto3: `create_transformer` (client `b2bi`)
 - IAM actions: `b2bi:CreateTransformer`, `b2bi:TagResource`
@@ -507,7 +507,7 @@ Example from the model (`smithy.api#examples` of `CreateTransformer`, lines 1997
 ### `DeleteCapability`
 
 - Deletes the specified capability. A trading capability contains the information required to transform incoming EDI documents into JSON or XML outputs.
-- HTTP: `DELETE /capabilities/{capabilityId}` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: B2BI.DeleteCapability`
 - CLI: `aws b2bi delete-capability`
 - boto3: `delete_capability` (client `b2bi`)
 - IAM actions: `b2bi:DeleteCapability`
@@ -537,7 +537,7 @@ Example from the model (`smithy.api#examples` of `DeleteCapability`, lines 2379-
 ### `DeletePartnership`
 
 - Deletes the specified partnership. A partnership represents the connection between you and your trading partner. It ties together a profile and one or more trading capabilities.
-- HTTP: `DELETE /partnerships/{partnershipId}` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: B2BI.DeletePartnership`
 - CLI: `aws b2bi delete-partnership`
 - boto3: `delete_partnership` (client `b2bi`)
 - IAM actions: `b2bi:DeletePartnership`
@@ -567,7 +567,7 @@ Example from the model (`smithy.api#examples` of `DeletePartnership`, lines 2441
 ### `DeleteProfile`
 
 - Deletes the specified profile. A profile is the mechanism used to create the concept of a private network.
-- HTTP: `DELETE /profiles/{profileId}` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: B2BI.DeleteProfile`
 - CLI: `aws b2bi delete-profile`
 - boto3: `delete_profile` (client `b2bi`)
 - IAM actions: `b2bi:DeleteProfile`
@@ -597,7 +597,7 @@ Example from the model (`smithy.api#examples` of `DeleteProfile`, lines 2507-251
 ### `DeleteTransformer`
 
 - Deletes the specified transformer. A transformer can take an EDI file as input and transform it into a JSON-or XML-formatted document. Alternatively, a transformer can take a JSON-or XML-formatted document as input and transform it into an EDI file.
-- HTTP: `DELETE /transformers/{transformerId}` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: B2BI.DeleteTransformer`
 - CLI: `aws b2bi delete-transformer`
 - boto3: `delete_transformer` (client `b2bi`)
 - IAM actions: `b2bi:DeleteTransformer`
@@ -627,7 +627,7 @@ Example from the model (`smithy.api#examples` of `DeleteTransformer`, lines 2569
 ### `GenerateMapping`
 
 - Takes sample input and output documents and uses Amazon Bedrock to generate a mapping automatically. Depending on the accuracy and other factors, you can then edit the mapping for your needs.<br>Note:<br>Before you can use the AI-assisted feature for Amazon Web Services B2B Data Interchange you must enable models in Amazon Bedrock. For details, see [AI-assisted template mapping prerequisites](https://docs.aws.amazon.com/b2bi/latest/userguide/ai-assisted-mapping.html#ai-assist-prereq) in the Amazon Web Services B2B Data Interchange User guide.<br>To generate a mapping, perform the following steps:<br>- Start with an X12 EDI document to use as the input.<br>- Call `TestMapping` using your EDI document.<br>- Use the output from the `TestMapping` operation as either input or output for your GenerateMapping call, along with your sample file.
-- HTTP: `POST /generate-mapping`
+- HTTP: `POST /` with `X-Amz-Target: B2BI.GenerateMapping`
 - CLI: `aws b2bi generate-mapping`
 - boto3: `generate_mapping` (client `b2bi`)
 - IAM actions: `b2bi:GenerateMapping`
@@ -670,7 +670,7 @@ Example from the model (`smithy.api#examples` of `GenerateMapping`, lines 2784-2
 ### `GetCapability`
 
 - Retrieves the details for the specified capability. A trading capability contains the information required to transform incoming EDI documents into JSON or XML outputs.
-- HTTP: `GET /capabilities/{capabilityId}` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: B2BI.GetCapability`
 - CLI: `aws b2bi get-capability`
 - boto3: `get_capability` (client `b2bi`)
 - IAM actions: `b2bi:GetCapability`
@@ -744,7 +744,7 @@ Example from the model (`smithy.api#examples` of `GetCapability`, lines 2904-294
 ### `GetPartnership`
 
 - Retrieves the details for a partnership, based on the partner and profile IDs specified. A partnership represents the connection between you and your trading partner. It ties together a profile and one or more trading capabilities.
-- HTTP: `GET /partnerships/{partnershipId}` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: B2BI.GetPartnership`
 - CLI: `aws b2bi get-partnership`
 - boto3: `get_partnership` (client `b2bi`)
 - IAM actions: `b2bi:GetPartnership`
@@ -802,7 +802,7 @@ Example from the model (`smithy.api#examples` of `GetPartnership`, lines 3058-30
 ### `GetProfile`
 
 - Retrieves the details for the profile specified by the profile ID. A profile is the mechanism used to create the concept of a private network.
-- HTTP: `GET /profiles/{profileId}` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: B2BI.GetProfile`
 - CLI: `aws b2bi get-profile`
 - boto3: `get_profile` (client `b2bi`)
 - IAM actions: `b2bi:GetProfile`
@@ -856,7 +856,7 @@ Example from the model (`smithy.api#examples` of `GetProfile`, lines 3209-3225 o
 ### `GetTransformer`
 
 - Retrieves the details for the transformer specified by the transformer ID. A transformer can take an EDI file as input and transform it into a JSON-or XML-formatted document. Alternatively, a transformer can take a JSON-or XML-formatted document as input and transform it into an EDI file.
-- HTTP: `GET /transformers/{transformerId}` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: B2BI.GetTransformer`
 - CLI: `aws b2bi get-transformer`
 - boto3: `get_transformer` (client `b2bi`)
 - IAM actions: `b2bi:GetTransformer`
@@ -970,7 +970,7 @@ Example from the model (`smithy.api#examples` of `GetTransformer`, lines 3353-34
 ### `GetTransformerJob`
 
 - Returns the details of the transformer run, based on the Transformer job ID.<br>Note:<br>If 30 days have elapsed since your transformer job was started, the system deletes it. So, if you run `GetTransformerJob` and supply a `transformerId` and `transformerJobId` for a job that was started more than 30 days previously, you receive a 404 response.
-- HTTP: `GET /transformer-jobs/{transformerJobId}`
+- HTTP: `POST /` with `X-Amz-Target: B2BI.GetTransformerJob`
 - CLI: `aws b2bi get-transformer-job`
 - boto3: `get_transformer_job` (client `b2bi`)
 - IAM actions: `b2bi:GetTransformerJob`
@@ -1018,7 +1018,7 @@ Example from the model (`smithy.api#examples` of `GetTransformerJob`, lines 3463
 ### `ListCapabilities`
 
 - Lists the capabilities associated with your Amazon Web Services account for your current or specified region. A trading capability contains the information required to transform incoming EDI documents into JSON or XML outputs.
-- HTTP: `GET /capabilities` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: B2BI.ListCapabilities`
 - CLI: `aws b2bi list-capabilities`
 - boto3: `list_capabilities` (client `b2bi`)
 - IAM actions: `b2bi:ListCapabilities`
@@ -1068,7 +1068,7 @@ Example from the model (`smithy.api#examples` of `ListCapabilities`, lines 3852-
 ### `ListPartnerships`
 
 - Lists the partnerships associated with your Amazon Web Services account for your current or specified region. A partnership represents the connection between you and your trading partner. It ties together a profile and one or more trading capabilities.
-- HTTP: `GET /partnerships` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: B2BI.ListPartnerships`
 - CLI: `aws b2bi list-partnerships`
 - boto3: `list_partnerships` (client `b2bi`)
 - IAM actions: `b2bi:ListPartnerships`
@@ -1124,7 +1124,7 @@ Example from the model (`smithy.api#examples` of `ListPartnerships`, lines 3957-
 ### `ListProfiles`
 
 - Lists the profiles associated with your Amazon Web Services account for your current or specified region. A profile is the mechanism used to create the concept of a private network.
-- HTTP: `GET /profiles` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: B2BI.ListProfiles`
 - CLI: `aws b2bi list-profiles`
 - boto3: `list_profiles` (client `b2bi`)
 - IAM actions: `b2bi:ListProfiles`
@@ -1175,7 +1175,7 @@ Example from the model (`smithy.api#examples` of `ListProfiles`, lines 4071-4090
 ### `ListTagsForResource`
 
 - Lists all of the tags associated with the Amazon Resource Name (ARN) that you specify. The resource can be a capability, partnership, profile, or transformer.
-- HTTP: `GET /tags/{ResourceARN}` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: B2BI.ListTagsForResource`
 - CLI: `aws b2bi list-tags-for-resource`
 - boto3: `list_tags_for_resource` (client `b2bi`)
 - IAM actions: `b2bi:ListTagsForResource`
@@ -1217,7 +1217,7 @@ Example from the model (`smithy.api#examples` of `ListTagsForResource`, lines 41
 ### `ListTransformers`
 
 - Lists the available transformers. A transformer can take an EDI file as input and transform it into a JSON-or XML-formatted document. Alternatively, a transformer can take a JSON-or XML-formatted document as input and transform it into an EDI file.
-- HTTP: `GET /transformers` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: B2BI.ListTransformers`
 - CLI: `aws b2bi list-transformers`
 - boto3: `list_transformers` (client `b2bi`)
 - IAM actions: `b2bi:ListTransformers`
@@ -1276,7 +1276,7 @@ Example from the model (`smithy.api#examples` of `ListTransformers`, lines 4249-
 ### `StartTransformerJob`
 
 - Runs a job, using a transformer, to parse input EDI (electronic data interchange) file into the output structures used by Amazon Web Services B2B Data Interchange.<br>If you only want to transform EDI (electronic data interchange) documents, you don't need to create profiles, partnerships or capabilities. Just create and configure a transformer, and then run the `StartTransformerJob` API to process your files.<br>Note:<br>The system stores transformer jobs for 30 days. During that period, you can run [GetTransformerJob](https://docs.aws.amazon.com/b2bi/latest/APIReference/API_GetTransformerJob.html) and supply its `transformerId` and `transformerJobId` to return details of the job.
-- HTTP: `POST /transformer-jobs`
+- HTTP: `POST /` with `X-Amz-Target: B2BI.StartTransformerJob`
 - CLI: `aws b2bi start-transformer-job`
 - boto3: `start_transformer_job` (client `b2bi`)
 - IAM actions: `b2bi:StartTransformerJob`
@@ -1325,7 +1325,7 @@ Example from the model (`smithy.api#examples` of `StartTransformerJob`, lines 49
 ### `TagResource`
 
 - Attaches a key-value pair to a resource, as identified by its Amazon Resource Name (ARN). Resources are capability, partnership, profile, transformers and other entities.<br>There is no response returned from this call.
-- HTTP: `POST /tags/{ResourceARN}` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: B2BI.TagResource`
 - CLI: `aws b2bi tag-resource`
 - boto3: `tag_resource` (client `b2bi`)
 - IAM actions: `b2bi:TagResource`
@@ -1361,7 +1361,7 @@ Example from the model (`smithy.api#examples` of `TagResource`, lines 5126-5137 
 ### `TestConversion`
 
 - This operation mimics the latter half of a typical Outbound EDI request. It takes an input JSON/XML in the B2Bi shape as input, converts it to an X12 EDI string, and return that string.
-- HTTP: `POST /testconversion` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: B2BI.TestConversion`
 - CLI: `aws b2bi test-conversion`
 - boto3: `test_conversion` (client `b2bi`)
 - IAM actions: `b2bi:TestConversion`
@@ -1452,6 +1452,8 @@ Example from the model (`smithy.api#examples` of `TestConversion`, lines 5217-52
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/b2bi/service/2022-06-23/b2bi-2022-06-23.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Deprecated: input members of the operation `CreateTransformer`: `fileFormat` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This is a legacy trait. Please use input-conversion or output-conversion."); `mappingTemplate` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This is a legacy trait. Please use input-conversion or output-conversion."); `ediType` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This is a legacy trait. Please use input-conversion or output-conversion."); `sampleDocument` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This is a legacy trait. Please use input-conversion or output-conversion.").
+- Deprecated: output members of the operation `CreateTransformer`: `fileFormat` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This is a legacy trait. Please use input-conversion or output-conversion."); `mappingTemplate` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This is a legacy trait. Please use input-conversion or output-conversion."); `ediType` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This is a legacy trait. Please use input-conversion or output-conversion."); `sampleDocument` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This is a legacy trait. Please use input-conversion or output-conversion.").
+- Deprecated: output members of the operation `GetTransformer`: `fileFormat` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This is a legacy trait. Please use input-conversion or output-conversion."); `mappingTemplate` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This is a legacy trait. Please use input-conversion or output-conversion."); `ediType` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This is a legacy trait. Please use input-conversion or output-conversion."); `sampleDocument` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This is a legacy trait. Please use input-conversion or output-conversion.").
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_b2bi.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
 - Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/b2bi/2022-06-23/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.

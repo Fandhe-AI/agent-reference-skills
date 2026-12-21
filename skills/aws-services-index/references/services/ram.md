@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2018-01-04` |
 | CLI namespace | `aws ram` |
 | IAM prefix | `ram` |
-| Skill | Not yet covered (planned: `aws-governance-ops`) |
+| Skill | Covered by `aws-governance-ops` |
 | Guides | User Guide: https://docs.aws.amazon.com/ram/latest/userguide/ |
 
 ## Notes

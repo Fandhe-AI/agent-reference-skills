@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2018-11-15` |
 | CLI namespace | `aws backup` |
 | IAM prefix | `backup` |
-| Skill | Not yet covered (planned: `aws-storage-other`) |
+| Skill | Covered by `aws-storage-other` |
 | Guides | API Reference: https://docs.aws.amazon.com/aws-backup/latest/APIReference/<br>Developer Guide: https://docs.aws.amazon.com/aws-backup/latest/devguide/ |
 
 ## Notes

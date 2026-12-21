@@ -721,6 +721,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/budgets/service/2016-10-20/budgets-2016-10-20.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Deprecated: members of the data type `Budget`: `CostFilters` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "CostFilters lack support for newer dimensions and filtering options. Please consider using the new 'FilterExpression' field.", since "2025-04-18"); `CostTypes` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "CostTypes lack support for newer record type dimensions and filtering options. Please consider using the new 'Metrics' field.", since "2025-04-18").
 
 ## Related
 

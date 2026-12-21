@@ -27,7 +27,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2023-09-06` |
 | CLI namespace | `aws cleanroomsml` |
 | IAM prefix | `cleanrooms-ml` |
-| Skill | Not yet covered (planned: `aws-analytics`) |
+| Skill | Covered by `aws-analytics` |
 | Guides | API Reference: https://docs.aws.amazon.com/cleanrooms-ml/latest/APIReference/ |
 
 ## Notes

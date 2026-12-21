@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2014-10-06` |
 | CLI namespace | `aws deploy` |
 | IAM prefix | `codedeploy` |
-| Skill | Not yet covered (planned: `aws-devtools-cicd`) |
+| Skill | Covered by `aws-devtools-cicd` |
 | Guides | API Reference: https://docs.aws.amazon.com/codedeploy/latest/APIReference/<br>User Guide: https://docs.aws.amazon.com/codedeploy/latest/userguide/ |
 
 ## Notes

@@ -597,6 +597,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lex-runtime-v2/service/2020-08-07/lex-runtime-v2-2020-08-07.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source inconsistency: the model documentation of `ActiveContext` says "you can set a context using the , , or  operations."; the names of the three operations that the sentence refers to are empty in the model text (`the , , or  operations`), so the model does not say which operations are meant. This page does not fill them in. The table keeps the model text.
 
 ## Related
 

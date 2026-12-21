@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2017-11-27` |
 | CLI namespace | `aws resource-groups` |
 | IAM prefix | `resource-groups` |
-| Skill | Not yet covered (planned: `aws-governance-ops`) |
+| Skill | Covered by `aws-governance-ops` |
 | Guides | User Guide: https://docs.aws.amazon.com/ARG/latest/userguide/ |
 
 ## Notes

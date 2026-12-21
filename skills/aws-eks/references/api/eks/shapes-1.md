@@ -1468,6 +1468,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/eks/service/2017-11-01/eks-2017-11-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Mentions deprecation: the model description of the data type `ClientStat` says "Details about clients using the deprecated resources." (no `smithy.api#deprecated` trait; the text may refer to another item or to a status value, so read it for what is deprecated).
+- Mentions deprecation: members of the data type `ClientStat`: the model description of `userAgent` says "The user agent of the Kubernetes client using the deprecated resource." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
+- Mentions deprecation: members of the data type `DeprecationDetail`: the model description of `usage` says "The deprecated version of the resource."; the model description of `stopServingVersion` says "The version of the software where the deprecated resource version will stop being served."; the model description of `clientStats` says "Details about Kubernetes clients using the deprecated resources." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 
 ## Related
 

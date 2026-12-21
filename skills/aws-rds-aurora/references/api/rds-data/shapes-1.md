@@ -361,6 +361,12 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds-data/service/2018-08-01/rds-data-2018-08-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Mentions deprecation: the model description of the data type `BadRequestException` says "There is an error in the call or in a SQL statement. This exception is deprecated." (no `smithy.api#deprecated` trait; the text may refer to another item or to a status value, so read it for what is deprecated).
+- Mentions deprecation: the model description of the data type `Record` says "This data structure is only used with the deprecated ExecuteSql operation. Use the BatchExecuteStatement or ExecuteStatement operation instead." (no `smithy.api#deprecated` trait; the text may refer to another item or to a status value, so read it for what is deprecated).
+- Mentions deprecation: the model description of the data type `ResultFrame` says "This data structure is only used with the deprecated ExecuteSql operation. Use the BatchExecuteStatement or ExecuteStatement operation instead." (no `smithy.api#deprecated` trait; the text may refer to another item or to a status value, so read it for what is deprecated).
+- Mentions deprecation: the model description of the data type `SqlStatementResult` says "This data structure is only used with the deprecated ExecuteSql operation. Use the BatchExecuteStatement or ExecuteStatement operation instead." (no `smithy.api#deprecated` trait; the text may refer to another item or to a status value, so read it for what is deprecated).
+- Mentions deprecation: the model description of the data type `StructValue` says "This data structure is only used with the deprecated ExecuteSql operation. Use the BatchExecuteStatement or ExecuteStatement operation instead." (no `smithy.api#deprecated` trait; the text may refer to another item or to a status value, so read it for what is deprecated).
+- Mentions deprecation: the model description of the data type `Value` says "This data structure is only used with the deprecated ExecuteSql operation. Use the BatchExecuteStatement or ExecuteStatement operation instead." (no `smithy.api#deprecated` trait; the text may refer to another item or to a status value, so read it for what is deprecated).
 
 ## Related
 

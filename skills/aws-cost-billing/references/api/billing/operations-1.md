@@ -704,7 +704,7 @@ Example from the model (`smithy.api#examples` of `ListBillingViewSegments`, line
 ### `ListBillingViews`
 
 - Lists the billing views available for a given time period.<br>Every Amazon Web Services account has a unique `PRIMARY` billing view that represents the billing data available by default. Accounts that use Billing Conductor also have `BILLING_GROUP` billing views representing pro forma costs associated with each created billing group.
-- HTTP: `POST /` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: AWSBilling.ListBillingViews`
 - CLI: `aws billing list-billing-views`
 - boto3: `list_billing_views` (client `billing`)
 - IAM actions: `billing:ListBillingViews`

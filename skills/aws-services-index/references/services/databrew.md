@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2017-07-25` |
 | CLI namespace | `aws databrew` |
 | IAM prefix | `databrew` |
-| Skill | Not yet covered (planned: `aws-analytics`) |
+| Skill | Covered by `aws-analytics` |
 | Guides | API Reference: https://docs.aws.amazon.com/databrew/latest/APIReference/<br>Developer Guide: https://docs.aws.amazon.com/databrew/latest/dg/ |
 
 ## Notes

@@ -28,7 +28,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2023-09-07` |
 | CLI namespace | `aws billing` |
 | IAM prefix | `billing` |
-| Skill | Not yet covered (planned: `aws-cost-billing`) |
+| Skill | Covered by `aws-cost-billing` |
 | Guides | User Guide: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ |
 
 ## Notes

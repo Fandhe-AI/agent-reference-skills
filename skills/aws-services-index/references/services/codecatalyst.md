@@ -26,7 +26,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2022-09-28` |
 | CLI namespace | `aws codecatalyst` |
 | IAM prefix | `codecatalyst` |
-| Skill | Not yet covered (planned: `aws-devtools-cicd`) |
+| Skill | Covered by `aws-devtools-cicd` |
 | Guides | API Reference: https://docs.aws.amazon.com/codecatalyst/latest/APIReference/<br>Developer Guide: https://docs.aws.amazon.com/codecatalyst/latest/adk/<br>Administrator Guide: https://docs.aws.amazon.com/codecatalyst/latest/adminguide/<br>User Guide: https://docs.aws.amazon.com/codecatalyst/latest/userguide/ |
 
 ## Notes

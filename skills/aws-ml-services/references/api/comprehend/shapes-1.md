@@ -52,7 +52,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### BatchDetectDominantLanguageItemResult
 
 - Kind: structure
-- The result of calling the operation. The operation returns one object for each document that is successfully processed by the operation.
+- The result of calling the [BatchDetectDominantLanguage](https://docs.aws.amazon.com/comprehend/latest/APIReference/API_BatchDetectDominantLanguage.html) operation. The operation returns one object for each document that is successfully processed by the operation.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -62,7 +62,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### BatchDetectEntitiesItemResult
 
 - Kind: structure
-- The result of calling the operation. The operation returns one object for each document that is successfully processed by the operation.
+- The result of calling the [BatchDetectEntities](https://docs.aws.amazon.com/comprehend/latest/APIReference/API_BatchDetectEntities.html) operation. The operation returns one object for each document that is successfully processed by the operation.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -72,7 +72,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### BatchDetectKeyPhrasesItemResult
 
 - Kind: structure
-- The result of calling the operation. The operation returns one object for each document that is successfully processed by the operation.
+- The result of calling the [BatchDetectKeyPhrases](https://docs.aws.amazon.com/comprehend/latest/APIReference/API_BatchDetectKeyPhrases.html) operation. The operation returns one object for each document that is successfully processed by the operation.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -82,7 +82,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### BatchDetectSentimentItemResult
 
 - Kind: structure
-- The result of calling the operation. The operation returns one object for each document that is successfully processed by the operation.
+- The result of calling the [BatchDetectSentiment](https://docs.aws.amazon.com/comprehend/latest/APIReference/API_BatchDetectSentiment.html) operation. The operation returns one object for each document that is successfully processed by the operation.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -361,7 +361,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### DocumentClassificationJobFilter
 
 - Kind: structure
-- Provides information for filtering a list of document classification jobs. For more information, see the operation. You can provide only one filter parameter in each request.
+- Provides information for filtering a list of document classification jobs. For more information, see the [ListDocumentClassificationJobs](https://docs.aws.amazon.com/comprehend/latest/APIReference/API_ListDocumentClassificationJobs.html) operation. You can provide only one filter parameter in each request.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -556,7 +556,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### DominantLanguageDetectionJobFilter
 
 - Kind: structure
-- Provides information for filtering a list of dominant language detection jobs. For more information, see the operation.
+- Provides information for filtering a list of dominant language detection jobs. For more information, see the [ListDominantLanguageDetectionJobs](https://docs.aws.amazon.com/comprehend/latest/APIReference/API_ListDominantLanguageDetectionJobs.html) operation.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -612,7 +612,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### EntitiesDetectionJobFilter
 
 - Kind: structure
-- Provides information for filtering a list of dominant language detection jobs. For more information, see the operation.
+- Provides information for filtering a list of entity detection jobs. For more information, see the [ListEntitiesDetectionJobs](https://docs.aws.amazon.com/comprehend/latest/APIReference/API_ListEntitiesDetectionJobs.html) operation.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -1082,7 +1082,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### KeyPhrasesDetectionJobFilter
 
 - Kind: structure
-- Provides information for filtering a list of dominant language detection jobs. For more information, see the operation.
+- Provides information for filtering a list of key phrase detection jobs. For more information, see the [ListKeyPhrasesDetectionJobs](https://docs.aws.amazon.com/comprehend/latest/APIReference/API_ListKeyPhrasesDetectionJobs.html) operation.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -1414,7 +1414,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### SentimentDetectionJobFilter
 
 - Kind: structure
-- Provides information for filtering a list of dominant language detection jobs. For more information, see the operation.
+- Provides information for filtering a list of sentiment detection jobs. For more information, see the [ListSentimentDetectionJobs](https://docs.aws.amazon.com/comprehend/latest/APIReference/API_ListSentimentDetectionJobs.html) operation.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -1458,6 +1458,15 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/comprehend/service/2017-11-27/comprehend-2017-11-27.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Corrected from the official docs: the model documentation of `BatchDetectDominantLanguageItemResult` says "The result of calling the operation."; the pinned model has no operation name at that place (only the two spaces around it remain), so the sentence names no API there; the API Reference page has the name, as a link to the operation page. The Amazon Comprehend API Reference (BatchDetectDominantLanguageItemResult) (https://docs.aws.amazon.com/comprehend/latest/APIReference/API_BatchDetectDominantLanguageItemResult.html, retrieved 2026-12-17) states "The result of calling the BatchDetectDominantLanguage operation.". The page shows the corrected text "The result of calling the [BatchDetectDominantLanguage](https://docs.aws.amazon.com/comprehend/latest/APIReference/API_BatchDetectDominantLanguage.html) operation. The operation returns one object for each document that is successfully processed by the operation." instead of the model text.
+- Corrected from the official docs: the model documentation of `BatchDetectEntitiesItemResult` says "The result of calling the operation."; the pinned model has no operation name at that place (only the two spaces around it remain), so the sentence names no API there; the API Reference page has the name, as a link to the operation page. The Amazon Comprehend API Reference (BatchDetectEntitiesItemResult) (https://docs.aws.amazon.com/comprehend/latest/APIReference/API_BatchDetectEntitiesItemResult.html, retrieved 2026-12-17) states "The result of calling the BatchDetectEntities operation.". The page shows the corrected text "The result of calling the [BatchDetectEntities](https://docs.aws.amazon.com/comprehend/latest/APIReference/API_BatchDetectEntities.html) operation. The operation returns one object for each document that is successfully processed by the operation." instead of the model text.
+- Corrected from the official docs: the model documentation of `BatchDetectKeyPhrasesItemResult` says "The result of calling the operation."; the pinned model has no operation name at that place (only the two spaces around it remain), so the sentence names no API there; the API Reference page has the name, as a link to the operation page. The Amazon Comprehend API Reference (BatchDetectKeyPhrasesItemResult) (https://docs.aws.amazon.com/comprehend/latest/APIReference/API_BatchDetectKeyPhrasesItemResult.html, retrieved 2026-12-17) states "The result of calling the BatchDetectKeyPhrases operation.". The page shows the corrected text "The result of calling the [BatchDetectKeyPhrases](https://docs.aws.amazon.com/comprehend/latest/APIReference/API_BatchDetectKeyPhrases.html) operation. The operation returns one object for each document that is successfully processed by the operation." instead of the model text.
+- Corrected from the official docs: the model documentation of `BatchDetectSentimentItemResult` says "The result of calling the operation."; the pinned model has no operation name at that place (only the two spaces around it remain), so the sentence names no API there; the API Reference page has the name, as a link to the operation page. The Amazon Comprehend API Reference (BatchDetectSentimentItemResult) (https://docs.aws.amazon.com/comprehend/latest/APIReference/API_BatchDetectSentimentItemResult.html, retrieved 2026-12-17) states "The result of calling the BatchDetectSentiment operation.". The page shows the corrected text "The result of calling the [BatchDetectSentiment](https://docs.aws.amazon.com/comprehend/latest/APIReference/API_BatchDetectSentiment.html) operation. The operation returns one object for each document that is successfully processed by the operation." instead of the model text.
+- Corrected from the official docs: the model documentation of `DocumentClassificationJobFilter` says "For more information, see the operation."; the pinned model has no operation name at that place (only the two spaces around it remain), so the sentence names no API there; the API Reference page has the name, as a link to the operation page. The Amazon Comprehend API Reference (DocumentClassificationJobFilter) (https://docs.aws.amazon.com/comprehend/latest/APIReference/API_DocumentClassificationJobFilter.html, retrieved 2026-12-17) states "For more information, see the ListDocumentClassificationJobs operation.". The page shows the corrected text "Provides information for filtering a list of document classification jobs. For more information, see the [ListDocumentClassificationJobs](https://docs.aws.amazon.com/comprehend/latest/APIReference/API_ListDocumentClassificationJobs.html) operation. You can provide only one filter parameter in each request." instead of the model text.
+- Corrected from the official docs: the model documentation of `DominantLanguageDetectionJobFilter` says "For more information, see the operation."; the pinned model has no operation name at that place (only the two spaces around it remain), so the sentence names no API there; the API Reference page has the name, as a link to the operation page. The Amazon Comprehend API Reference (DominantLanguageDetectionJobFilter) (https://docs.aws.amazon.com/comprehend/latest/APIReference/API_DominantLanguageDetectionJobFilter.html, retrieved 2026-12-17) states "For more information, see the ListDominantLanguageDetectionJobs operation.". The page shows the corrected text "Provides information for filtering a list of dominant language detection jobs. For more information, see the [ListDominantLanguageDetectionJobs](https://docs.aws.amazon.com/comprehend/latest/APIReference/API_ListDominantLanguageDetectionJobs.html) operation." instead of the model text.
+- Corrected from the official docs: the model documentation of `EntitiesDetectionJobFilter` says "filtering a list of dominant language detection jobs. For more information, see the operation."; the pinned model has no operation name at that place (only the two spaces around it remain), so the sentence names no API there; the API Reference page has the name, as a link to the operation page; the sentence also says "dominant language detection jobs", while this filter is for entity detection jobs, as the operation that takes it says. The API Reference page of the data type has the operation name but repeats "dominant language detection jobs". The Amazon Comprehend API Reference (ListEntitiesDetectionJobs) (https://docs.aws.amazon.com/comprehend/latest/APIReference/API_ListEntitiesDetectionJobs.html, retrieved 2026-12-17) states "Gets a list of the entity detection jobs that you have submitted.". The page shows the corrected text "Provides information for filtering a list of entity detection jobs. For more information, see the [ListEntitiesDetectionJobs](https://docs.aws.amazon.com/comprehend/latest/APIReference/API_ListEntitiesDetectionJobs.html) operation." instead of the model text.
+- Corrected from the official docs: the model documentation of `KeyPhrasesDetectionJobFilter` says "filtering a list of dominant language detection jobs. For more information, see the operation."; the pinned model has no operation name at that place (only the two spaces around it remain), so the sentence names no API there; the API Reference page has the name, as a link to the operation page; the sentence also says "dominant language detection jobs", while this filter is for key phrase detection jobs, as the operation that takes it says. The API Reference page of the data type has the operation name but repeats "dominant language detection jobs". The Amazon Comprehend API Reference (ListKeyPhrasesDetectionJobs) (https://docs.aws.amazon.com/comprehend/latest/APIReference/API_ListKeyPhrasesDetectionJobs.html, retrieved 2026-12-17) states "Get a list of key phrase detection jobs that you have submitted.". The page shows the corrected text "Provides information for filtering a list of key phrase detection jobs. For more information, see the [ListKeyPhrasesDetectionJobs](https://docs.aws.amazon.com/comprehend/latest/APIReference/API_ListKeyPhrasesDetectionJobs.html) operation." instead of the model text.
+- Corrected from the official docs: the model documentation of `SentimentDetectionJobFilter` says "filtering a list of dominant language detection jobs. For more information, see the operation."; the pinned model has no operation name at that place (only the two spaces around it remain), so the sentence names no API there; the API Reference page has the name, as a link to the operation page; the sentence also says "dominant language detection jobs", while this filter is for sentiment detection jobs, as the operation that takes it says. The API Reference page of the data type has the operation name but repeats "dominant language detection jobs". The Amazon Comprehend API Reference (ListSentimentDetectionJobs) (https://docs.aws.amazon.com/comprehend/latest/APIReference/API_ListSentimentDetectionJobs.html, retrieved 2026-12-17) states "Gets a list of sentiment detection jobs that you have submitted.". The page shows the corrected text "Provides information for filtering a list of sentiment detection jobs. For more information, see the [ListSentimentDetectionJobs](https://docs.aws.amazon.com/comprehend/latest/APIReference/API_ListSentimentDetectionJobs.html) operation." instead of the model text.
 
 ## Related
 
