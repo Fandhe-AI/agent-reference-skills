@@ -122,7 +122,7 @@ to keep [`/poteto-mode`](./skills/poteto-mode/SKILL.md) on across turns, pick it
 
 - Source: https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/README.md (commit `6e5454d`, pstack 0.15.51, retrieved 2026-12-22). The block above is the first part of that file, verbatim; MIT, Copyright (c) 2026 Lauren Tan (full text in `LICENSE.md` at the skill root).
 - Relative links and paths inside the block resolve inside the pstack plugin, not inside this skill.
-- The README is 28,946 bytes, so this skill splits it in two at the `## skills` heading. Part 1 holds the lines before that heading; nothing is reordered or removed.
+- The README is 28,946 bytes; as one page with this skill's source line and Notes it would pass the 30 KB per-page guideline, so this skill splits it in two at the `## skills` heading. Part 1 holds the lines before that heading; nothing is reordered or removed.
 - Claude Code: pstack's own adapter, [pstack in Claude Code](../overview/claude-code-harness.md), maps the Cursor names in this file (`Task` → `Agent`, subagent fields, model slugs, paths) and skips Cursor-only features (Automations, Bugbot, cloud agents) with a one-line note; as a plugin, `/name` becomes `/pstack:name` (README, install). Codex / OpenCode: pstack has no adapter for them at this commit (`docs/harness/` holds only `claude-code.md`).
 
 ## Related

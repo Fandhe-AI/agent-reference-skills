@@ -28,7 +28,7 @@ Claude Code 用 adapter（`docs/harness/claude-code.md`）を含む。`docs/guid
 - Cursor 固有の機構（`Task`・`AskQuestion`・`generalPurpose`・`/loop`・Bugbot・Automations・cloud agents・`.cursor/rules/*.mdc`・
   model slug `claude-opus-5-5-xhigh-fast` 等）は原文のまま残し、Claude Code・Codex・OpenCode での扱いの違いは各ページの `## Notes` に英語で書いた。
 - 各ページは冒頭の `<!-- source: ... -->` と `## Notes` の `Source:` 行に commit 固定の出典 URL を持つ。
-- README（28,946 バイト）は 30 KB の目安を超えるため、`## skills` 見出しの前後で `readme-part-1.md` / `readme-part-2.md` に分けた（並べ替え・削除なし）。
+- README は 28,946 バイトあり、出典・Notes を付けた 1 ページにすると references 1 ページの目安 30 KB を超えるため、`## skills` 見出しの前後で `readme-part-1.md` / `readme-part-2.md` に分けた（並べ替え・削除なし）。
 
 ## ディレクトリ構成
 
