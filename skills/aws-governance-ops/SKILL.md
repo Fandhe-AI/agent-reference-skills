@@ -1,7 +1,7 @@
 ---
 name: aws-governance-ops
 description: >
-  AWS (Amazon Web Services) のガバナンス・運用API・データ型。CreateAbuseReport・CreateApplication・PutConfigRule・StartAppAssessment・StartTestRun・CreateSupportPermit。abuse-signal・account・appconfig・appconfigdata・artifact・auditmanager・chatbot・config-service・controlcatalog・ram・resiliencehub・resiliencehubv2・resource-explorer-2・service-catalog・service-catalog-appregistry・support・supportauthz・trustedadvisor・uxc。IAM actions
+  AWS (Amazon Web Services) のガバナンス・運用API・データ型。CreateAbuseReport・CreateApplication・PutConfigRule・StartAppAssessment・StartTestRun。abuse-signal・account・appconfig・artifact・auditmanager・chatbot・config-service・controlcatalog・Control Tower・FIS・Health・License Manager・Organizations・ram・resiliencehub・Resource Groups・Service Quotas・service-catalog・SSM Incident Manager・support・trustedadvisor。IAM actions
 user-invocable: false
 ---
 
