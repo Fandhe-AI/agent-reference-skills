@@ -28,7 +28,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2026-01-12` |
 | CLI namespace | `aws abuse-signal` |
 | IAM prefix | `abuse` |
-| Skill | Not yet covered (planned: `aws-governance-ops`) |
+| Skill | Covered by `aws-governance-ops` |
 | Guides | API Reference: https://docs.aws.amazon.com/abuse-signal/latest/APIReference/<br>User Guide: https://docs.aws.amazon.com/abuse-signal/latest/userguide/ |
 
 ## Notes

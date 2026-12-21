@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2016-06-10` |
 | CLI namespace | `aws polly` |
 | IAM prefix | `polly` |
-| Skill | Not yet covered (planned: `aws-ml-services`) |
+| Skill | Covered by `aws-ml-services` |
 | Guides | API Reference: https://docs.aws.amazon.com/polly/latest/APIReference/<br>Developer Guide: https://docs.aws.amazon.com/polly/latest/dg/ |
 
 ## Notes

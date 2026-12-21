@@ -26,7 +26,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2020-07-01` |
 | CLI namespace | `aws mwaa` |
 | IAM prefix | `airflow` |
-| Skill | Not yet covered (planned: `aws-analytics`) |
+| Skill | Covered by `aws-analytics` |
 | Guides | not matched (no `llms.txt` whose product equals the model title) |
 
 ## Notes

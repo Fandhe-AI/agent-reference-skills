@@ -30,7 +30,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2015-12-10` |
 | CLI namespace | `aws servicecatalog` |
 | IAM prefix | `servicecatalog` |
-| Skill | Not yet covered (planned: `aws-governance-ops`) |
+| Skill | Covered by `aws-governance-ops` |
 | Guides | API Reference: https://docs.aws.amazon.com/servicecatalog/latest/APIReference/<br>Administrator Guide: https://docs.aws.amazon.com/servicecatalog/latest/adminguide/<br>User Guide: https://docs.aws.amazon.com/servicecatalog/latest/userguide/ |
 
 ## Notes

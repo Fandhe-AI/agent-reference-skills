@@ -27,7 +27,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2022-07-28` |
 | CLI namespace | `aws resource-explorer-2` |
 | IAM prefix | `resource-explorer-2` |
-| Skill | Not yet covered (planned: `aws-governance-ops`) |
+| Skill | Covered by `aws-governance-ops` |
 | Guides | API Reference: https://docs.aws.amazon.com/resource-explorer/latest/apireference/<br>User Guide: https://docs.aws.amazon.com/resource-explorer/latest/userguide/ |
 
 ## Notes

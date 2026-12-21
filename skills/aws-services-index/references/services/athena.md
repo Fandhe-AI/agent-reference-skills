@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2017-05-18` |
 | CLI namespace | `aws athena` |
 | IAM prefix | `athena` |
-| Skill | Not yet covered (planned: `aws-analytics`) |
+| Skill | Covered by `aws-analytics` |
 | Guides | API Reference: https://docs.aws.amazon.com/athena/latest/APIReference/<br>User Guide: https://docs.aws.amazon.com/athena/latest/ug/ |
 
 ## Notes
