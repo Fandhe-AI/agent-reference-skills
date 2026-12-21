@@ -10,7 +10,9 @@ Usage:
     --units <dir>      read the unit lists <dir>/<skill>-<n>.txt instead of $A/out/units-v11. If <dir>/_known_review.tsv
                        exists (columns unit, path, line, rule; written only after the user approved the hits), its rows are
                        added to KNOWN_REVIEW. A file named _known_review.PROPOSED.tsv is never read.
-    --max-bytes <n>    size cap of the staged diff in bytes (default 340,000; wave 2 uses 300,000)
+    --max-bytes <n>    size cap of the staged diff in bytes (default 340,000; wave 2 uses 300,000). The review-diff check below
+                       requires <= this value minus 10,000, i.e. 330,000 with the default and 290,000 with --max-bytes 300000.
+                       The ai-review local-llm job refuses at 300,000, so run units with --max-bytes 300000 (gen129 note)
     --allow-claude-md  check only: CLAUDE.md may also change (the PR that first lands the skill adds it to Current Skills)
   Options added 2026-12-12 (waves 2/3, gen49 / units-v12; behaviour without them is unchanged):
     --gen <dir>        generated tree to copy / compare pages from instead of $A/out/gen38 (waves 2/3: $A/out/gen49).
@@ -69,7 +71,8 @@ check (fail-closed, exit 0 only if every item is OK):
   - size of `git diff --cached <base>`: added + deleted lines <= 4,500 and bytes of the diff text <= 340,000
     (gen98, 2026-12-18: the bytes are those of `git -c core.quotePath=false diff --cached --no-color --no-ext-diff
      --no-textconv --unified=10 <base>`, i.e. what the ai-review local-llm job measures against its max-diff-bytes, and
-     must be <= --max-bytes minus 10,000 (300,000 -> 290,000). PR #3290 passed with the default 3-line context
+     must be <= --max-bytes minus 10,000 (default 340,000 -> 330,000; the working value is --max-bytes 300000 -> 290,000,
+     which is what the ai-review job can accept). PR #3290 passed with the default 3-line context
      (294,475 B) and was refused by the reviewer at 300,868 B.)
   - secret_gate.py on the staged diff via STDIN (non-empty diff asserted; rc 0 = clean, 1 = review, >= 2 = error).
     Values are never printed.
@@ -403,7 +406,9 @@ def check(unit, wt, base):
     # gen98（PR #3290: unit check は既定の文脈 3 行の差分 294,475 B で通ったが、local-llm の AI レビューは
     # `git -c core.quotePath=false diff --no-color --no-ext-diff --no-textconv --unified=10 <merge-base> <head>` を
     # max-diff-bytes 300,000 と比べ、300,868 B で拒否した）: バイト数はレビュー側と同じオプションの差分で数え、上限から
-    # REVIEW_MARGIN を引いた値（既定 300,000 - 10,000 = 290,000）以下を求める。secret_gate には従来どおり diff を渡す。
+    # REVIEW_MARGIN を引いた値以下を求める（既定 LIM_BYTES 340,000 - 10,000 = 330,000。運用は --max-bytes 300000 を渡して
+    # 300,000 - 10,000 = 290,000。gen129: 既定値の説明が 290,000 になっていたのを実際の挙動に直した、挙動は同じ）。
+    # secret_gate には従来どおり diff を渡す。
     rdiff = git(wt, "-c", "core.quotePath=false", "diff", "--cached", "--no-color", "--no-ext-diff", "--no-textconv",
                 f"--unified={REVIEW_CONTEXT}", base, binary=True)
     cap = LIM_BYTES - REVIEW_MARGIN

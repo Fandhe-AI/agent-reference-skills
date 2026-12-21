@@ -1270,6 +1270,11 @@ def request_line(model, osid):
     # 2026-12-17（gen92、PR #3254 の Codex P0 = kendra-ranking）: smithy.api#http は HTTP バインディングのプロトコル
     # （restJson1 / restXml）でだけ使われ、awsJson1_0 / awsJson1_1 / awsQuery / ec2Query / rpcv2Cbor では送信時に無視される
     # （botocore も requestUri "/"）。プロトコルの規則を先に見て、http trait はそれ以外（rest* と宣言なし）にだけ使う
+    # gen129: 優先順は ①プロトコル（model.proto = 最初の aws.protocols#*（awsQueryCompatible を除く）。宣言が無く rpcv2Cbor だけなら
+    # rpcv2Cbor）②smithy.api#http ③作れない（None）。HTTP バージョンは別の軸で、双方向ストリーミングは全プロトコル共通で省く。
+    # 独立の検査（check_skills.py _rl_derive / rl_bidi、fence_audit.py expected_request）も同じ順で、pin の 20,429 operation のうち
+    # 20,426 で 3 者が一致する（残る 3 件は healthlake の ListTagsForResource 等 = 1 つのモデルに同名 operation が 2 つあり、check_skills 側が
+    # 再導出せず None を返す。healthlake は assign.tsv の OUT で、検査対象のページに出ない）
     if model.proto.startswith('awsJson'):
         return [f'POST /{ver}', f"X-Amz-Target: {model.sid.split('#')[1]}.{nm}"], \
                f'the `{model.proto}` protocol (`X-Amz-Target: <service>.<operation>`)'

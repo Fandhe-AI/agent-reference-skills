@@ -75,7 +75,10 @@ def parse(text):
         if new.get('scenarios') or old.get('scenarios'):   # gen105: SCENARIO 行（同名 action を複数の節で併合するときも 1 組にそろえる）
             for k in ('base_resource_list', 'base_condkey_list'):
                 old[k] = old.get(k, []) + [x for x in new.get(k, []) if x not in old.get(k, [])]
-            old['base_description'] = old.get('base_description', '') or new.get('base_description', '')
+            # gen129: base_description も description と同じく、同名 action を複数の節で併合するとき片方を黙って落とさない
+            # （重複を除いて <br> でつなぐ）。pin した SAR では SCENARIO を持つ action の併合は 0 件で、出力は変わらない
+            ob_, nb_ = old.get('base_description', ''), new.get('base_description', '')
+            old['base_description'] = (ob_ + '<br>' + nb_) if ob_ and nb_ and nb_ not in ob_.split('<br>') else (ob_ or nb_)
             old['scenarios'] = old.get('scenarios', []) + [s for s in new.get('scenarios', []) if s not in old.get('scenarios', [])]
     starts = [m for m in SEC.finditer(text)]
     for i, m in enumerate(starts):

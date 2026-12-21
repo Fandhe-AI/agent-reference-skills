@@ -327,6 +327,57 @@ def notes_dup_problems(body):
     return out
 
 
+# gen129（PR #3402 の local-llm P2: gen_ops が出す "- End of support:" 行を検査が見ていなかった）: End of support の行の独立の期待。
+# operation の説明文の段落のうち "End of support notice:" で始まるもの、data type の説明文の段落のうち文頭が "Support for <...> is
+# scheduled to end" / "Support for <...> ended" の文を含むもの（gen_ops.py eos_paras / eos_dt_paras とは別に書いた規則）が、ページの
+# ## Notes に "- End of support: the model description of the operation|data type `X` says "<段落>"" の行として verbatim で要る。
+# 逆に、その形の行があるのにモデルに根拠の段落が無ければ NG。dep_problems の中で同じページ・同じ節に掛ける
+EOS_OP_RX = re.compile(r'^End of support notice:')
+EOS_DT_RX = re.compile(r'(?:^|(?<=[.!?] ))Support for [^.]+ (?:is scheduled to end|ended)\b')
+EOS_LINE = re.compile(r'^- End of support: the model description of the (operation|data type) `([A-Za-z0-9_]+)` says ')
+_EOSCACHE = {}
+
+
+def eos_expect(model_file):
+    """{('op'|'dt', 名前): [verbatim であるべき段落 ...]}。"""
+    if model_file in _EOSCACHE:
+        return _EOSCACHE[model_file]
+    import json
+    if model_file not in _MCACHE:
+        _MCACHE[model_file] = json.load(open(model_file, encoding='utf-8'))
+    exp = {}
+    for sid, v in _MCACHE[model_file]['shapes'].items():
+        if v.get('type') == 'operation':
+            kind, rx = 'op', EOS_OP_RX
+        elif v.get('type') in ('structure', 'union', 'enum', 'intEnum', 'string', 'list', 'map', 'integer', 'long', 'blob',
+                               'boolean', 'timestamp', 'double', 'float', 'document', 'bigInteger', 'bigDecimal', 'byte', 'short'):
+            kind, rx = 'dt', EOS_DT_RX
+        else:
+            continue
+        ps = [t for t in (_dp_plain(x) for x in AV_BLOCK.split(v.get('traits', {}).get('smithy.api#documentation', '') or '')) if t and rx.search(t)]
+        if ps:
+            exp.setdefault((kind, sid.split('#')[1]), []).extend(ps)
+    _EOSCACHE[model_file] = exp
+    return exp
+
+
+def eos_problems(kind, secs, notes_flat, model_file):
+    """kind 'op' / 'dt'、secs = ページの節の名前、notes_flat = ## Notes の行（Markdown のエスケープを外したもの）。[問題の説明]"""
+    exp, probs = eos_expect(model_file), []
+    word = 'operation' if kind == 'op' else 'data type'
+    eos = [f for f in notes_flat if f.startswith('- End of support:')]
+    for sec in secs:
+        texts = exp.get((kind, sec))
+        if texts and not any(f.startswith(f'- End of support: the model description of the {word} `{sec}` says ')
+                             and all(x in f for x in texts) for f in eos):
+            probs.append(f'## Notes に {sec} の "- End of support:" 行（モデルの段落を verbatim）がない')
+    for f in eos:
+        m = EOS_LINE.match(f)
+        if not m or ('op' if m.group(1) == 'operation' else 'dt') != kind or (kind, m.group(2)) not in exp:
+            probs.append(f'## Notes の "- End of support:" 行に、モデルの説明文の根拠の段落がない: {f[:100]}')
+    return probs
+
+
 def dep_problems(rel, body, model_file):
     """operations-N / shapes-N ページの ## Notes の非推奨の行の照合。[問題の説明]。"""
     m = re.search(r'references/api/[^/]+/(operations|shapes)-\d+\.md$', rel.replace(os.sep, '/'))
@@ -356,6 +407,9 @@ def dep_problems(rel, body, model_file):
                 if wrong:
                     probs.append(f'## Notes の {sec}' + (f'.{mem}' if mem else '')
                                  + ' の引用が、非推奨と断定しない段落なのに "- Deprecated:" の行にある（"- Mentions deprecation:" が正）')
+    # gen129: End of support の行（上の eos_expect）。節は上と同じ、Notes の行はエスケープを外して照合する
+    probs += eos_problems(kind, list(dict.fromkeys(re.findall(r'^### `?([A-Za-z0-9_]+)`?\s*$', nb, re.M))),
+                          [re.sub(r'\\([\\`*_{}\[\]()#+\-.!|])', r'\1', l) for l in (nm.group(1).split('\n') if nm else [])], model_file)
     return probs
 
 
@@ -1243,6 +1297,34 @@ if '--self-test-deprecation' in sys.argv and MODELS:
             ('athena: CodeBlock mention under the Deprecated label', 'references/api/athena/operations-2.md', _ath, _pg(['`StartCalculationExecution`'], [_sce, _sce_cc, _sce_cb.replace('- Mentions deprecation:', '- Deprecated:')]), True),
             ('ssm: LoggingInfo data type line missing', _ssh, _ssm, _pg(['LoggingInfo'], []), True),
             ('swf: operation named Deprecate* needs no line', 'references/api/swf/operations-1.md', _swf, _pg(['`DeprecateDomain`'], []), False)]:
+        got_ = bool(dep_problems(rel_, b_, mf_))
+        print(f'self-test deprecation ({k_}):', 'NG' if got_ else 'OK', '-> as expected' if got_ == exp_ else '-> UNEXPECTED')
+        if got_ != exp_:
+            bad(f'self-test: deprecation case ({k_}) gave {"NG" if got_ else "OK"}')
+    # gen129: End of support の行（dms の operation、kendra の data type）。行あり → OK、行なし・引用の改変・根拠の無い行・種類違い → NG
+    _dms = os.path.join(MODELS, 'models/database-migration-service/service/2016-01-01/database-migration-service-2016-01-01.json')
+    _kdr = glob.glob(os.path.join(MODELS, 'models/kendra/service/*/*.json'))[0]
+    _dop, _dsh = 'references/api/database-migration-service/operations-2.md', 'references/api/kendra/shapes-1.md'
+    _eo = eos_expect(_dms)[('op', 'DescribeFleetAdvisorCollectors')]
+    _ed = eos_expect(_kdr)[('dt', 'FsxConfiguration')]
+    _eol = lambda w, n, ps: f'- End of support: the model description of the {w} `{n}` says ' + ' and '.join(f'"{x}"' for x in ps) + '.'
+    for k_, rel_, mf_, b_, exp_ in [
+            ('eos ops: DescribeFleetAdvisorCollectors line', _dop, _dms,
+             _pg(['`DescribeFleetAdvisorCollectors`'], [_eol('operation', 'DescribeFleetAdvisorCollectors', _eo)]), False),
+            ('eos ops: line missing', _dop, _dms, _pg(['`DescribeFleetAdvisorCollectors`'], []), True),
+            ('eos ops: quote altered', _dop, _dms,
+             _pg(['`DescribeFleetAdvisorCollectors`'], [_eol('operation', 'DescribeFleetAdvisorCollectors', _eo).replace('End of support notice: ', '')]), True),
+            ('eos ops: line for an operation whose description has no notice', _dop, _dms,
+             _pg(['`DescribeFleetAdvisorCollectors`', '`DescribeEndpoints`'],
+                 [_eol('operation', 'DescribeFleetAdvisorCollectors', _eo), _eol('operation', 'DescribeEndpoints', _eo)]), True),
+            ('eos ops: data type wording on an operations page', _dop, _dms,
+             _pg(['`DescribeFleetAdvisorCollectors`'], [_eol('data type', 'DescribeFleetAdvisorCollectors', _eo)]), True),
+            ('eos ops: operation without a notice needs no line', _dop, _dms, _pg(['`DescribeEndpoints`'], []), False),
+            ('eos shapes: FsxConfiguration line', _dsh, _kdr, _pg(['FsxConfiguration'], [_eol('data type', 'FsxConfiguration', _ed)]), False),
+            ('eos shapes: line missing', _dsh, _kdr, _pg(['FsxConfiguration'], []), True),
+            ('eos shapes: quote altered', _dsh, _kdr, _pg(['FsxConfiguration'], [_eol('data type', 'FsxConfiguration', _ed).replace('Support for', 'Help for')]), True),
+            ('eos shapes: line for a data type with no notice', _dsh, _kdr,
+             _pg(['FsxConfiguration', 'Principal'], [_eol('data type', 'FsxConfiguration', _ed), _eol('data type', 'Principal', _ed)]), True)]:
         got_ = bool(dep_problems(rel_, b_, mf_))
         print(f'self-test deprecation ({k_}):', 'NG' if got_ else 'OK', '-> as expected' if got_ == exp_ else '-> UNEXPECTED')
         if got_ != exp_:

@@ -105,9 +105,12 @@ def expected_request(src, op):
         return bool(st) and any(sh.get(m['target'], {}).get('type') == 'union' and 'smithy.api#streaming' in sh[m['target']].get('traits', {})
                                 for m in st.get('members', {}).values())
     ver = '' if _es(sh[o].get('input', {}).get('target')) and _es(sh[o].get('output', {}).get('target')) else ' HTTP/1.1'
-    if any(k.startswith('aws.protocols#awsJson') for k in tr):
+    # gen129: 複数の aws.protocols#* を宣言するモデル（pin では cloudwatch の awsJson1_0 + awsQuery の 1 件だけ）は、gen_ops.py の proto・
+    # check_skills.py の _rl_derive と同じく、trait の並びの先頭（awsQueryCompatible を除く）で決める
+    _pr = [k.split('#')[1] for k in tr if k.startswith('aws.protocols#') and k != 'aws.protocols#awsQueryCompatible']
+    if _pr and _pr[0].startswith('awsJson'):
         return [f'POST /{ver}', f"X-Amz-Target: {sid.split('#')[1]}.{op}"]
-    if 'aws.protocols#awsQuery' in tr or 'aws.protocols#ec2Query' in tr:
+    if _pr and _pr[0] in ('awsQuery', 'ec2Query'):
         return [f'POST /{ver}', '', f"Action={op}&Version={sh[sid].get('version', '')}"]
     # gen125: rpcv2Cbor は AWS 独自プロトコル（aws.protocols#*。awsQueryCompatible は除く）を 1 つも宣言しないモデルだけ
     # （check_skills.py _rl_derive・gen_ops.py の proto と同じ条件。restJson1 等との併記は smithy.api#http へ進む）
