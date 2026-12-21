@@ -163,6 +163,4 @@ Append new candidate learnings here during or after babysitting when they look t
 ## Related
 
 - [poteto-mode](./poteto-mode.md)
-- [Shipping](../playbooks/shipping.md)
-- [Babysit](../playbooks/babysit.md)
 - [License and attribution](../../LICENSE.md)

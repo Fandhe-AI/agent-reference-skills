@@ -35,6 +35,5 @@ The test: can a new reader answer "where does X come from?" and "what can change
 
 ## Related
 
-- [Steer with principle names](../guide/08-principles.md)
 - [poteto-mode](../poteto-mode/poteto-mode.md)
 - [License and attribution](../../LICENSE.md)

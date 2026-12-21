@@ -35,6 +35,5 @@ The test: what happens if this runs twice? What if the previous run crashed at e
 
 ## Related
 
-- [Steer with principle names](../guide/08-principles.md)
 - [poteto-mode](../poteto-mode/poteto-mode.md)
 - [License and attribution](../../LICENSE.md)

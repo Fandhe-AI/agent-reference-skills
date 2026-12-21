@@ -91,5 +91,4 @@ Claude Code has no Cursor Automations, Bugbot, Cursor cloud agents, or built-in 
 ## Related
 
 - [pstack README (part 1)](./readme-part-1.md)
-- [setup-pstack](../skills/setup-pstack.md)
 - [License and attribution](../../LICENSE.md)

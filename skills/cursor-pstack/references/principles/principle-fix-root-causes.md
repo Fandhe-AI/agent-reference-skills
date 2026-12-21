@@ -34,6 +34,5 @@ Fix the fault, not the place where it surfaced. The root cause is the first plac
 
 ## Related
 
-- [Steer with principle names](../guide/08-principles.md)
 - [poteto-mode](../poteto-mode/poteto-mode.md)
 - [License and attribution](../../LICENSE.md)

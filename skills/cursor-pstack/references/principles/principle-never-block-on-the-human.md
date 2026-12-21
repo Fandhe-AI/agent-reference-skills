@@ -35,6 +35,5 @@ The human supervises asynchronously. Agents must stay unblocked. Make reasonable
 
 ## Related
 
-- [Steer with principle names](../guide/08-principles.md)
 - [poteto-mode](../poteto-mode/poteto-mode.md)
 - [License and attribution](../../LICENSE.md)

@@ -31,6 +31,5 @@ Script the check when you can. A deterministic script that reruns the comparison
 
 ## Related
 
-- [Steer with principle names](../guide/08-principles.md)
 - [poteto-mode](../poteto-mode/poteto-mode.md)
 - [License and attribution](../../LICENSE.md)

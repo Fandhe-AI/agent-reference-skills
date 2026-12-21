@@ -31,6 +31,5 @@ Two tests. Is this data crossing a boundary right now? If not, the validation is
 
 ## Related
 
-- [Steer with principle names](../guide/08-principles.md)
 - [poteto-mode](../poteto-mode/poteto-mode.md)
 - [License and attribution](../../LICENSE.md)
