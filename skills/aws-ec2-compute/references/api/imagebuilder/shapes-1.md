@@ -1458,6 +1458,10 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/imagebuilder/service/2019-12-02/imagebuilder-2019-12-02.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Mentions deprecation: the model description of the data type `ComponentConfiguration` says "Configuration details of the component. You can specify each component only once in a recipe, regardless of version. Components with a status of DEPRECATED or DISABLED can't be added to new recipes." (no `smithy.api#deprecated` trait; the text may refer to another item or to a status value, so read it for what is deprecated).
+- Mentions deprecation: members of the data type `ComponentState`: the model description of `status` says "The current state of the component. Components with a status of DEPRECATED or DISABLED can't be added to new recipes." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
+- Mentions deprecation: members of the data type `ImageState`: the model description of `status` says "The status of the image. A new image moves through build, test, and distribution statuses during creation, and ends in the AVAILABLE, FAILED, or CANCELLED state. The DEPRECATED, DISABLED, and DELETED statuses come from later resource management actions." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
+- Mentions deprecation: members of the data type `ResourceState`: the model description of `status` says "The status to which you want to move the image resource. Set the status to AVAILABLE to restore an image that's currently deprecated or disabled." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 
 ## Related
 

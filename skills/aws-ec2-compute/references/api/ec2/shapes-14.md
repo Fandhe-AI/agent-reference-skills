@@ -1445,6 +1445,14 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Deprecated: members of the data type `Instance`: the model description of `ElasticGpuAssociations` says "Deprecated.".
+- Mentions deprecation: members of the data type `Instance`: the model description of `ElasticInferenceAcceleratorAssociations` says "Deprecated" (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
+- Deprecated: members of the data type `LaunchSpecification`: the model description of `AddressingType` says "Deprecated.".
+- Deprecated: members of the data type `RequestLaunchTemplateData`: `ElasticGpuSpecifications` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Specifying Elastic Graphics accelerators is no longer supported on the RunInstances API.", since "2024-01-08"); `ElasticInferenceAccelerators` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Specifying Elastic Inference accelerators is no longer supported on the RunInstances API.", since "2024-01-08").
+- Deprecated: members of the data type `RequestSpotLaunchSpecification`: the model description of `AddressingType` says "Deprecated.".
+- Deprecated: members of the data type `ResponseLaunchTemplateData`: the model description of `ElasticGpuSpecifications` says "Deprecated.".
+- Deprecated: members of the data type `SpotFleetLaunchSpecification`: the model description of `AddressingType` says "Deprecated.".
+- Deprecated: members of the data type `SpotInstanceRequest`: the model description of `ActualBlockHourlyPrice` says "Deprecated."; the model description of `BlockDurationMinutes` says "Deprecated.".
 
 ## Related
 

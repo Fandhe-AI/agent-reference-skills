@@ -1208,6 +1208,10 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/elastic-beanstalk/service/2010-12-01/elastic-beanstalk-2010-12-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Deprecated: members of the data type `EnvironmentTier`: the model description of `Version` says "This member is deprecated. Any specific version that you set may become out of date. We recommend leaving it unspecified.".
+- Mentions deprecation: members of the data type `PlatformBranchSummary`: the model description of `LifecycleState` says "Possible values: beta | supported | deprecated | retired" (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
+- Mentions deprecation: members of the data type `PlatformDescription`: the model description of `PlatformBranchLifecycleState` says "Possible values: Beta | Supported | Deprecated | Retired" (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
+- Mentions deprecation: members of the data type `PlatformSummary`: the model description of `PlatformBranchLifecycleState` says "Possible values: beta | supported | deprecated | retired" (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 
 ## Related
 

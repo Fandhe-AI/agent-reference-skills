@@ -556,6 +556,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/evs/service/2023-07-27/evs-2023-07-27.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Deprecated: the model description of the data type `TagPolicyException` says "TagPolicyException is deprecated. See ValidationException instead.".
+- Deprecated: the model description of the data type `TooManyTagsException` says "TooManyTagsException is deprecated. See ServiceQuotaExceededException instead.".
 
 ## Related
 

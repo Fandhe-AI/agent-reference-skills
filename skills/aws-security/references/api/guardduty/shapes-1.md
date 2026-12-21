@@ -1459,6 +1459,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/guardduty/service/2017-11-28/guardduty-2017-11-28.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Deprecated: members of the data type `Condition`: `Eq` is marked deprecated in the Smithy model (`smithy.api#deprecated`, no message); `Neq` is marked deprecated in the Smithy model (`smithy.api#deprecated`, no message); `Gt` is marked deprecated in the Smithy model (`smithy.api#deprecated`, no message); `Gte` is marked deprecated in the Smithy model (`smithy.api#deprecated`, no message); `Lt` is marked deprecated in the Smithy model (`smithy.api#deprecated`, no message); `Lte` is marked deprecated in the Smithy model (`smithy.api#deprecated`, no message).
+- Mentions deprecation: members of the data type `CoverageFilterCriterion`: the model description of `CriterionKey` says "Replace the enum value CLUSTER_NAME with EKS_CLUSTER_NAME. CLUSTER_NAME has been deprecated." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 
 ## Related
 
