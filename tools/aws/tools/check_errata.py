@@ -119,6 +119,8 @@ def member_rows(pages, shape, member):
 
 def cell_check(e, pages):
     """E4（gen96）: kind adapted の `pattern:` 行の表のセル。"""
+    if not e['table_text'].strip():   # gen128: 空の table_text は常にどの行にも含まれるので、含むかの検査だけでは素通りする
+        return [f'E4 adapted pattern row of `{e["shape"]}.{e["member"]}` has an empty table_text']
     rows = member_rows(pages, e['shape'], e['member'])
     new = e['table_text'].replace('|', '\\|')
     old = e['match'][len('pattern:'):].replace('|', '\\|')
@@ -154,6 +156,10 @@ def main():
             got = [x for x in check(dict(ap, table_text='NO SUCH PATTERN ON THE PAGE'), models, gen) if x.startswith('E4')]
             print('self-test broken adapted pattern table_text: E4', 'NG as expected' if got else 'PASSED (bad)')
             rc |= 0 if got else 1
+            for lab, v in (('empty', ''), ('blank', '   ')):   # gen128: table_text が空・空白だけの行は E4 の NG
+                got = [x for x in check(dict(ap, table_text=v), models, gen) if x.startswith('E4')]
+                print(f'self-test {lab} adapted pattern table_text: E4', 'NG as expected' if got else 'PASSED (bad)')
+                rc |= 0 if got else 1
     if '--self-test' in sys.argv:
         # gen125: operation ページの `Request (`<入力構造体>`):` / `Response (`<出力構造体>`):` の表も member_rows が見つけること
         import tempfile

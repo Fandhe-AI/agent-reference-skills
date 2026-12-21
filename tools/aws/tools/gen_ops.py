@@ -549,7 +549,7 @@ def load_errata(path):
         # `Adapted (not in the official docs): <display>`、Notes に `- Adapted from the official docs: <comment>` を置く（出典の列は空）
         if r['kind'] not in ('inconsistency', 'corrected', 'adapted'):
             raise SystemExit(f'errata.tsv:{i}: kind must be inconsistency, corrected or adapted')
-        if r['kind'] == 'adapted' and not (r.get('table_text') and r['display'] and r['comment'] and r['member'] not in ('-', '*')):
+        if r['kind'] == 'adapted' and not ((r.get('table_text') or '').strip() and r['display'] and r['comment'] and r['member'] not in ('-', '*')):
             raise SystemExit(f'errata.tsv:{i}: kind adapted needs member, display, comment and table_text')
         # match が `pattern:` で始まる行（2026-12-14、#2925 の local-llm P1 = bedrock-agent の TaggableResourcesArn の `/d{12}`）:
         # 説明ではなく、メンバーに効く smithy.api#pattern（メンバー自身か target の trait）に `pattern:` の後ろの文字列がある行。
@@ -559,10 +559,12 @@ def load_errata(path):
         # （説明のセルは置き換えない）。表の直前の Adapted 行と Notes の行は他の adapted 行と同じ
         # gen127: `pattern:` の後ろが空の match は、空文字列が常にどの pattern にも含まれるため当たり判定が常に真になり、
         # kind adapted では table_text が pattern の文字の間ごとに入って表が壊れる。load の時点で止める
+        # gen128: kind adapted の table_text が空・空白だけの行も同じ理由（表のセルが空になる、含むかの検査が常に真）で止める。
+        # 独立の検査 tools/check_errata.py（cell_check）も同じ行を E4 の NG にする
         if r['match'].startswith('pattern:') and not r['match'][len('pattern:'):].strip():
             raise SystemExit(f'errata.tsv:{i}: a pattern: row needs a non-empty string after pattern:')
         if r['match'].startswith('pattern:') and r['kind'] == 'adapted':
-            if r['member'] in ('-', '*') or r['shape'] == '*' or not r.get('table_text'):
+            if r['member'] in ('-', '*') or r['shape'] == '*' or not (r.get('table_text') or '').strip():
                 raise SystemExit(f'errata.tsv:{i}: an adapted pattern: row needs a shape, a member and table_text')
         elif r['match'].startswith('pattern:') and (r['kind'] != 'inconsistency' or r['member'] in ('-', '*')
                                                      or r.get('table_text')):
