@@ -1,7 +1,7 @@
 ---
 name: aws-networking
 description: >
-  AWS (Amazon Web Services) の Route 53 Domains RegisterDomain、route-53 (DNS) HostedZone 型、CloudFront CreateDistribution、Direct Connect CreateConnection、global-accelerator・vpc-lattice・network-firewall・servicediscovery (Cloud Map)・route53resolver・cloudfront-keyvaluestore、arc-region-switch CreatePlan、arc-zonal-shift autoshift StartZonalShift、Network Manager・Internet Monitor・Route 53 Recovery API・型。
+  AWS (Amazon Web Services) の Route 53 Domains RegisterDomain・TransferDomain、route-53 (DNS) HostedZone 型、CloudFront CreateDistribution・CreateInvalidation、Direct Connect CreateConnection・DirectConnectGateway、global-accelerator・vpc-lattice・network-firewall・servicediscovery (Cloud Map)・route53resolver・cloudfront-keyvaluestore、arc-region-switch CreatePlan、arc-zonal-shift autoshift StartZonalShift API・型。
 user-invocable: false
 ---
 

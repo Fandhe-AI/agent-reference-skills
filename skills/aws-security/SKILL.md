@@ -1,7 +1,7 @@
 ---
 name: aws-security
 description: >
-  AWS (Amazon Web Services) の KMS・Secrets Manager・Certificate Manager(acm:RequestCertificate)、Private CA(acm-pca:CreateCertificateAuthority)、CloudHSM(cloudhsm-v2:CreateCluster、cloudhsm)、WAF (waf・wafv2)・shield・securityhub・guardduty・inspector2・macie2・securitylake・detective・fms・directory-service・directory-service-data・continuum・Verified Permissions・Payment Cryptography・Signer・Security IR API・型
+  AWS (Amazon Web Services) の KMS (kms)・Secrets Manager (secrets-manager / secretsmanager)・Certificate Manager(acm:RequestCertificate・ACME endpoint・証明書 inventory)、Private CA(acm-pca:CreateCertificateAuthority)、CloudHSM(cloudhsm-v2:CreateCluster、cloudhsm)、WAF (waf・wafv2)・shield・securityhub・guardduty・inspector2・macie2・securitylake・detective・fms・directory-service・directory-service-data・continuum API・型
 user-invocable: false
 ---
 

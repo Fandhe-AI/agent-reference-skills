@@ -1,7 +1,7 @@
 ---
 name: aws-cost-billing
 description: >
-  AWS (Amazon Web Services) のコスト管理・請求 API・データ型。bcm-data-exports・bcm-dashboards・bcm-recommended-actions・applicationcostprofiler・billing・billingconductor・budgets・compute-optimizer・cost-explorer・CUR・Cost Optimization Hub・Free Tier・Invoicing・Payments・Savings Plans・Pricing Plan Manager・Sustainability・Tax Settings。CreateExport・PutReportDefinition・CreateBudget・CreateSavingsPlan、IAM actions・boto3・CLI 名
+  AWS (Amazon Web Services) のコスト管理・請求 API・データ型。bcm-data-exports・bcm-dashboards・bcm-recommended-actions・applicationcostprofiler・billing・billingconductor・budgets・compute-optimizer-automation・compute-optimizer・cost-explorer・CUR。CreateExport・CreateDashboard・ListRecommendedActions・PutReportDefinition・CreateBillingView・CreateBillingGroup・CreatePricingPlan・CreateBudget・ListAccounts、IAM actions・boto3・CLI 名
 user-invocable: false
 ---
 

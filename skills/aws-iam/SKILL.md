@@ -1,7 +1,7 @@
 ---
 name: aws-iam
 description: >
-  AWS (Amazon Web Services) の IAM・STS・IAM Roles Anywhere・IAM Identity Center(sso-admin・sso・sso-oidc・identitystore)・Sign-In・Access Analyzer・Account Access・CredentialBroker・IAM Toolbox。CreateRole・AssumeRole・GetCallerIdentity・CreateTrustAnchor・CreateProfile・CreatePermissionSet・CreateAccountAssignment・CreateAnalyzer・ValidatePolicy・CreateToken、IAM アクション(sts:*)・condition key・ARN、データ型、boto3・AWS CLI 名。
+  AWS (Amazon Web Services) の IAM・STS・IAM Roles Anywhere・IAM Identity Center(sso-admin・sso・sso-oidc)・Sign-In・Access Analyzer・Account Access・CredentialBroker・IAM Toolbox。CreateRole・AssumeRole・GetCallerIdentity・CreateTrustAnchor・CreateProfile・CreatePermissionSet・CreateAccountAssignment・CreateAnalyzer・ValidatePolicy・GetRoleCredentials・CreateToken、IAM アクション(sts:*)・condition key・ARN、データ型、boto3・AWS CLI 名。
 user-invocable: false
 ---
 
