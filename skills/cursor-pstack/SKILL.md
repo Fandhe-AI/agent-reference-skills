@@ -2,10 +2,10 @@
 name: cursor-pstack
 description: >
   Cursor の公式プラグイン pstack (cursor/plugins、poteto 作、MIT、v0.15.51) の原典リファレンス。
-  poteto-mode と playbook 22 本 (bug-fix / feature / refactoring / shipping / autopilot-full /
-  hillclimb)、principle 24 件 (fix-root-causes / prove-it-works / subtract-before-you-add /
-  laziness-protocol / build-the-lever)、pstack guide、poteto-agent・comment-sicko subagent、
-  Bugbot triage、README、Claude Code adapter (harness)。
+  poteto-mode と playbook 22 本、principle 24 件 (fix-root-causes / prove-it-works /
+  subtract-before-you-add / laziness-protocol)、swarm / arena / interrogate / architect / tdd /
+  unslop / create-verification-skill / maintain-verification-skill / setup-pstack、
+  poteto-agent・comment-sicko subagent、pstack guide、Claude Code adapter。
 user-invocable: false
 ---
 
@@ -14,7 +14,7 @@ user-invocable: false
 Cursor の公式プラグイン pstack（`cursor/plugins` リポジトリの `pstack/`、作者 Lauren Tan = poteto、MIT）の原典を、
 commit `6e5454d3122958dd6a90e7299668a37cf2440ec3`（pstack 0.15.51）に固定して収録した参照スキル。
 `/poteto-mode` と 22 本の playbook、24 件の principle、`poteto-agent`・`comment-sicko` の 2 subagent、README と `docs/guide/`、
-Claude Code 用 adapter（`docs/harness/claude-code.md`）を含む。principle と `poteto-mode` 以外の個別スキルは現時点で未収録。
+swarm・arena・interrogate など 34 件の個別スキル、Claude Code 用 adapter（`docs/harness/claude-code.md`）を含む。
 
 用途は、pstack の原則・ワークフローを他ツール向けに中立化するときの根拠の確認と、原文の引用である。
 
@@ -64,6 +64,10 @@ skills/cursor-pstack/
     playbooks/               # poteto-mode/playbooks/ の 22 本
       README.md
       bug-fix.md, feature.md, refactoring.md, shipping.md, autopilot-full.md, ...
+    skills/                  # principle-*・poteto-mode・make-bot-ui を除く 34 スキルの SKILL.md と feature-map 例 3 件
+      README.md
+      architect.md, arena.md, interrogate.md, swarm.md, tdd.md, unslop.md, ...
+      create-verification-skill-feature-map-example.md, ...-create-note.md, ...-search.md
     agents/                  # agents/ の 2 subagent
       README.md
       poteto-agent.md
@@ -75,7 +79,7 @@ skills/cursor-pstack/
 1. 下のマッピング表でタスクに対応するカテゴリを探す
 2. そのカテゴリの `references/<category>/README.md` の索引表で目的のページを特定する
 3. 該当ページを Read し、fence 内の原文と `## Notes`（出典・各ツールでの扱い）を確認する
-4. 原則・playbook の名前が分かっているときは、`references/` を名前で grep してよい（ファイル名は原典の名前と同じ）
+4. 原則・playbook・スキルの名前が分かっているときは、`references/` を名前で grep してよい（ファイル名は原典の名前と同じ）
 
 ## タスク → カテゴリ マッピング
 
@@ -86,6 +90,7 @@ skills/cursor-pstack/
 | principle 24 件（fix-root-causes・prove-it-works・subtract-before-you-add・laziness-protocol・boundary-discipline 等）の原文を引きたい | principles | [references/principles/README.md](references/principles/README.md) |
 | `/poteto-mode` 本体（Non-negotiables・Subagents・Principles 索引）・worker brief・Bugbot triage を確認したい | poteto-mode | [references/poteto-mode/README.md](references/poteto-mode/README.md) |
 | playbook（Bug fix・Feature・Refactoring・Shipping・Autopilot-full・Hillclimb・Eval・Babysit・Pause safely 等）の手順を引きたい | playbooks | [references/playbooks/README.md](references/playbooks/README.md) |
+| swarm・arena・interrogate・architect・tdd・unslop・no-comments・create-verification-skill（feature-map 例を含む）・maintain-verification-skill・setup-pstack・poteto-help 等の個別スキルを引きたい | skills | [references/skills/README.md](references/skills/README.md) |
 | `poteto-agent`・`comment-sicko` subagent の定義を見たい | agents | [references/agents/README.md](references/agents/README.md) |
 
 ## Claude Code・Codex・OpenCode での扱い
@@ -112,16 +117,16 @@ skills/cursor-pstack/
 - `skills/principle-*/SKILL.md` 24 件
 - `docs/guide/` の Markdown 11 ファイル
 - `skills/poteto-mode/` の `SKILL.md`・`worker.md`・`references/bugbot-triage.md`・`playbooks/*.md` 22 本
+- 上記と `make-bot-ui` を除く `skills/*/SKILL.md` 34 件
+- `skills/create-verification-skill/references/feature-map-example/` の 3 ファイル
 - `agents/*.md` 2 件
 - `LICENSE`（本スキルの `LICENSE.md` に全文）
 
 収録していない:
 
-- 現時点で未収録: principle と `poteto-mode` 以外の `skills/*/SKILL.md`（swarm・arena・interrogate 等）。
-  原文中でこれらを指す名前・パスは pstack 内のもので、このスキルには対応するページがまだ無い
 - `skills/make-bot-ui/`（Tailscale の `curl ... | sudo sh` 形式の導入例を含み、配布先へ未検証実行の例を広げないため）
 - 各スキルの `scripts/`（`poteto-mode`・`statechart`・`show-me-your-work` の実行コード）
-- `poteto-mode` 以外のスキルの `references/`（`create-verification-skill` の feature-map 例・`poteto-help` の prompting / recipes・`statechart` の render・
+- `poteto-mode` と `create-verification-skill` 以外のスキルの `references/`（`poteto-help` の prompting / recipes・`statechart` の render・
   `typescript-best-practices` の patterns・`show-me-your-work` の TSV 雛形）
 - `automations/benny/`（Slack の issue 報告を triage し、確認済みのバグを再現する Cursor Automations 2 本の設定一式。slash スキルではない）
 - 画像（`assets/logo.png`・`docs/guide/images/*.jpg`）と `.gitignore`
