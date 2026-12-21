@@ -64,6 +64,9 @@ Point the user at `/maintain-verification-skill` for keeping the map honest as t
 
 ## Related
 
+- [create-verification-skill-feature-map-example](./create-verification-skill-feature-map-example.md)
+- [create-verification-skill-feature-map-create-note](./create-verification-skill-feature-map-create-note.md)
+- [create-verification-skill-feature-map-search](./create-verification-skill-feature-map-search.md)
 - [poteto-mode](../poteto-mode/poteto-mode.md)
 - [Skills index](./README.md)
 - [License and attribution](../../LICENSE.md)

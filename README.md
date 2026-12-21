@@ -228,7 +228,7 @@ mcp-spec はプロトコル仕様そのもの、ホスト側の MCP 設定・SDK
 
 | スキル | 説明 |
 | -------- | ------ |
-| [cursor-pstack](skills/cursor-pstack/) | Cursor の pstack プラグイン原典 (commit 6e5454d・v0.15.51) — poteto-mode, playbook 22 本, principle 24 件, swarm / arena / interrogate 等 34 スキル, pstack guide, poteto-agent / comment-sicko, Claude Code adapter |
+| [cursor-pstack](skills/cursor-pstack/) | Cursor の pstack プラグイン原典 (commit 6e5454d・v0.15.51) — poteto-mode, playbook 22 本, principle 24 件, swarm / arena / interrogate 等 34 スキル, pstack guide, poteto-agent / comment-sicko, README, Claude Code adapter |
 | [mcp-spec](skills/mcp-spec/) | Model Context Protocol 仕様 (2026-07-28) — JSON-RPC, tools / resources / prompts, Streamable HTTP, authorization, MCP Apps (ui://), MCP Registry |
 | [vercel-ai-sdk](skills/vercel-ai-sdk/) | Vercel AI SDK v7 — generateText / streamText, ToolLoopAgent, createMCPClient, useChat, embed, AI Gateway, `@ai-sdk/*` プロバイダー |
 

@@ -1,11 +1,11 @@
 ---
 name: cursor-pstack
 description: >
-  Cursor の公式プラグイン pstack (cursor/plugins、poteto 作、MIT、v0.15.51) の原典リファレンス。
-  poteto-mode と playbook 22 本、principle 24 件 (fix-root-causes / prove-it-works /
-  subtract-before-you-add / laziness-protocol)、swarm / arena / interrogate / architect / tdd /
-  unslop / create-verification-skill / maintain-verification-skill / setup-pstack、
-  poteto-agent・comment-sicko subagent、pstack guide、Claude Code adapter。
+  Cursor 公式プラグイン pstack (poteto、MIT、v0.15.51) の原典。
+  poteto-mode・playbook 22 本 (bug-fix/feature/refactoring/shipping/autopilot-full/hillclimb)、
+  principle 24 件 (fix-root-causes/prove-it-works/subtract-before-you-add/laziness-protocol/build-the-lever)、
+  swarm/arena/interrogate/create-verification-skill、pstack guide、
+  poteto-agent・comment-sicko subagent、Bugbot triage、README、Claude Code adapter (harness)。
 user-invocable: false
 ---
 
