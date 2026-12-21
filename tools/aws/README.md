@@ -1,9 +1,9 @@
 # tools/aws — AWS スキルの生成ツールの保管
 
-AWS スキル（`aws-*`）の作業ディレクトリ `_/tools/aws/` のスナップショット。2026-12-21 に更新した分（下記）以外の `tools/` と `data/` は 2026-12-17 の生成物 gen85（機械生成 27 スキル）の時点、ルートのメモ・表は 2026-12-11 時点（gen85 の時点でも作業ディレクトリと同じ内容）。ただし `iam-no-example.txt` は gen130 の入力（`data/iam-twins/noex.tsv`）に合わせた版。
+AWS スキル（`aws-*`）の作業ディレクトリ `_/tools/aws/` のスナップショット。2026-12-21 に更新した分（下記）以外の `tools/` と `data/` は 2026-12-17 の生成物 gen85（機械生成 27 スキル）の時点、ルートのメモ・表は 2026-12-11 時点（gen85 の時点でも作業ディレクトリと同じ内容）。ただし `iam-no-example.txt` は gen131 の入力（`data/iam-twins/noex.tsv`）に合わせた版。
 `_/` は gitignore 対象のため、ローカルの `_/` が失われても既存の `aws-*` スキルを更新できる（機械生成ページの再生成、`/update-skill` の作業、検査の再実行）よう、ツールと小さな判断データだけをリポジトリに置く。`tools/azure/` と同じ扱い。
 
-2026-12-21 に 2 本の PR（A: API ページの生成器・検査と判断データ、B: IAM ページの生成器・データと errata）で更新した。`tools/` と `data/` のうち取り込んだものは A が gen129、B が gen130 の版（A と B の対象ファイルの一覧は各 PR の本文）。取り込んでいない `tools/` の補助スクリプトと、ルートのメモ・表は gen85 の時点のまま。
+2026-12-21 に 2 本の PR（A: API ページの生成器・検査と判断データ、B: IAM ページの生成器・データと errata）で更新した。`tools/` と `data/` のうち取り込んだものは A が gen129、B が gen130 の版（`data/iam-twins/`・`data/iam_notes.tsv`・`iam-no-example.txt` は mpa の公式例を載せる gen131 の版）（A と B の対象ファイルの一覧は各 PR の本文）。取り込んでいない `tools/` の補助スクリプトと、ルートのメモ・表は gen85 の時点のまま。
 
 - 中身は作業時のファイルを無加工でコピーしたもの（コード・メモ・表とも編集なし）。例外は下記「パスのプレースホルダー」の置き換えと、リポジトリ側だけで入った #3033 の `tools/check_skills.py` の変更（スキル直下の補助ファイル `coverage.md`・`layout.md`・`task-map.md`・`freshness.md` を日本語の検査から外し、件数の照合に含める）を gen85 の版に当て直したこと（作業ディレクトリの `check_skills.py` には入っていない）
 - 配布スキル（`skills/`）ではなく、`npx skills add` の対象外
@@ -157,7 +157,7 @@ shasum -a 256 _/tools/aws/data/botocore-1.44.15-handlers.py.txt
 - ルートのメモ: `phase0-A.md` / `phase0-B.md`（Phase 0 の報告）、`decisions-guides.md`（手書きガイドのユーザー決定）、`per_skill.md`（スキルごとの見積もり）、
   `brief-phase0-A.md` / `brief-phase0-B.md` / `brief-phase0-common.md` / `brief-trial-prep.md` / `brief-gen-fix.md` / `brief-guides.md`（サブエージェントへの指示書）
 - ルートの判断データ・割り当て表: `assign.tsv`（モデル・IAM prefix → スキル）、`services.tsv`（452 サービスの表）、`iam_prefix.tsv`、`boundary.tsv`、`a-case-override.tsv`、`guides.tsv`（ガイド一覧）、
-  `iam-no-example.txt`（ポリシー例の無い prefix。gen130 の入力の `data/iam-twins/noex.tsv` と同じ `iam_twins.py pick` の実行が書いた版。`check_skills.py` が `picks.tsv`・`noex.tsv` との食い違いを検出する）、`cli_commands_v2.txt`（CLI v2 の名前空間）、`cli_compare.tsv`
+  `iam-no-example.txt`（ポリシー例の無い prefix。gen131 の入力の `data/iam-twins/noex.tsv` と同じ `iam_twins.py pick` の実行が書いた版。`check_skills.py` が `picks.tsv`・`noex.tsv` との食い違いを検出する）、`cli_commands_v2.txt`（CLI v2 の名前空間）、`cli_compare.tsv`
 - `data/`: `errata.tsv`（モデル・docs の誤りの訂正）、`iam_notes.tsv`（`iam-actions` ページの Notes に足す行と根拠）、`example_fixes.tsv`、`review_notes.tsv`（レビューで足した Notes）、`not_published.tsv`（SAR JSON にだけあるものの件数）、
   `model_alias.tsv`（同じ API を別モデルが提供する対応）、`model_notes.tsv`（モデル単位の Notes の行と根拠）、`added_drop.tsv`（足さなかった同名 action と根拠）、
   `refine_drop.tsv`・`refine_explicit.tsv`（SAR の節の action の除外・衝突扱いしない明示）、`sar_fixes.tsv`（Service Authorization Reference の表の誤りの訂正）

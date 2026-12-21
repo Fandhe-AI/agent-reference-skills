@@ -173,7 +173,6 @@ mgn	no policy example with "mgn:" in Action / NotAction (1 page(s) of its own do
 migrationhub-orchestrator	no policy example with "migrationhub-orchestrator:" in Action / NotAction (its own docs unreachable (no HTTP 200 Markdown); 655 page(s) of the IAM User Guide)
 migrationhub-strategy	no policy example with "migrationhub-strategy:" in Action / NotAction (2 page(s) of its own docs; 655 page(s) of the IAM User Guide)
 mobileanalytics	no policy example with "mobileanalytics:" in Action / NotAction (its own docs unreachable (no HTTP 200 Markdown); 655 page(s) of the IAM User Guide)
-mpa	1 policy example(s) with "mpa:" excluded: they do not work as written (see exclude-fences.tsv)
 neptune-db	no policy example with "neptune-db:" in Action / NotAction (1 page(s) of its own docs; 655 page(s) of the IAM User Guide)
 neptune-graph	no policy example with "neptune-graph:" in Action / NotAction (1 page(s) of its own docs; 655 page(s) of the IAM User Guide)
 network-security-director	no policy example with "network-security-director:" in Action / NotAction (1 page(s) of its own docs; 655 page(s) of the IAM User Guide)
