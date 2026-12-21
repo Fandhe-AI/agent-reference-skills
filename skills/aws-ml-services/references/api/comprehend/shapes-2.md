@@ -31,7 +31,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### BatchDetectSyntaxItemResult
 
 - Kind: structure
-- The result of calling the operation. The operation returns one object that is successfully processed by the operation.
+- The result of calling the [BatchDetectSyntax](https://docs.aws.amazon.com/comprehend/latest/APIReference/API_BatchDetectSyntax.html) operation. The operation returns one object that is successfully processed by the operation.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -279,7 +279,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### TargetedSentimentDetectionJobFilter
 
 - Kind: structure
-- Provides information for filtering a list of dominant language detection jobs. For more information, see the `ListTargetedSentimentDetectionJobs` operation.
+- Provides information for filtering a list of targeted sentiment detection jobs. For more information, see the `ListTargetedSentimentDetectionJobs` operation.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -525,6 +525,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/comprehend/service/2017-11-27/comprehend-2017-11-27.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Corrected from the official docs: the model documentation of `BatchDetectSyntaxItemResult` says "The result of calling the operation."; the pinned model has no operation name at that place (only the two spaces around it remain), so the sentence names no API there; the API Reference page has the name, as a link to the operation page. The Amazon Comprehend API Reference (BatchDetectSyntaxItemResult) (https://docs.aws.amazon.com/comprehend/latest/APIReference/API_BatchDetectSyntaxItemResult.html, retrieved 2026-12-17) states "The result of calling the BatchDetectSyntax operation.". The page shows the corrected text "The result of calling the [BatchDetectSyntax](https://docs.aws.amazon.com/comprehend/latest/APIReference/API_BatchDetectSyntax.html) operation. The operation returns one object that is successfully processed by the operation." instead of the model text.
+- Corrected from the official docs: the model documentation of `TargetedSentimentDetectionJobFilter` says "Provides information for filtering a list of dominant language detection jobs."; this filter is for targeted sentiment detection jobs, as the operation the same sentence names says (`ListTargetedSentimentDetectionJobs`); the API Reference page of the data type repeats the model text. The Amazon Comprehend API Reference (ListTargetedSentimentDetectionJobs) (https://docs.aws.amazon.com/comprehend/latest/APIReference/API_ListTargetedSentimentDetectionJobs.html, retrieved 2026-12-17) states "Gets a list of targeted sentiment detection jobs that you have submitted.". The page shows the corrected text "Provides information for filtering a list of targeted sentiment detection jobs. For more information, see the `ListTargetedSentimentDetectionJobs` operation." instead of the model text.
 
 ## Related
 

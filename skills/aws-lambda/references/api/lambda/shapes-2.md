@@ -1086,7 +1086,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `NextAttemptDelaySeconds` | integer | no | range 1..31622400; range 0.. | The delay in seconds before the next retry attempt. |
+| `NextAttemptDelaySeconds` | integer | no | range 1..31622400 | The delay in seconds before the next retry attempt. |
 
 ### StepStartedDetails
 
@@ -1291,7 +1291,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `WaitSeconds` | integer | no | range 1..31622400; range 0.. | The duration to wait, in seconds. |
+| `WaitSeconds` | integer | no | range 1..31622400 | The duration to wait, in seconds. |
 
 ### WaitStartedDetails
 
@@ -1315,6 +1315,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lambda/service/2015-03-31/lambda-2015-03-31.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Mentions deprecation: members of the data type `LayerVersionsListItem`: the model description of `CompatibleRuntimes` says "The following list includes deprecated runtimes. For more information, see Runtime use after deprecation." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 
 ## Related
 

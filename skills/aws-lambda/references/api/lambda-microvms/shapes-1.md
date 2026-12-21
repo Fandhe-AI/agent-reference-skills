@@ -333,7 +333,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `description` | string | no |  | The description of the version. |
 | `codeArtifact` | [CodeArtifact](shapes-1.md#codeartifact) | yes |  | The code artifact for this version. |
 | `logging` | [Logging](shapes-1.md#logging) | no |  | The logging configuration for this version. |
-| `egressNetworkConnectors` | list<string> | no | length ..1; length ..10 | The list of egress network connectors available to the MicroVM at image build time. |
+| `egressNetworkConnectors` | list<string> | no | length ..1 | The list of egress network connectors available to the MicroVM at image build time. |
 | `cpuConfigurations` | list<[CpuConfiguration](shapes-1.md#cpuconfiguration)> | no |  | The list of supported CPU configurations for the MicroVM. |
 | `resources` | list<[Resources](shapes-1.md#resources)> | no | length ..1 | The resource requirements for the MicroVM. |
 | `additionalOsCapabilities` | list<[Capability](shapes-1.md#capability)> | no |  | Additional OS capabilities granted to the MicroVM runtime environment. |
@@ -495,6 +495,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lambda-microvms/service/2025-09-09/lambda-microvms-2025-09-09.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Mentions deprecation: members of the data type `ManagedMicrovmImageVersion`: the model description of `status` says "The lifecycle status of the managed MicroVM image version. Valid values: AVAILABLE (the version is available for use) or DEPRECATED (the version is deprecated; do not use it for new MicroVM images)." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 
 ## Related
 

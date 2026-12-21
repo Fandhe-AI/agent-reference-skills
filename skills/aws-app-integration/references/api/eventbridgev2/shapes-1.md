@@ -45,7 +45,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `AwsService` | string | yes | length 1..256; pattern `^aws\.[a-z0-9\-]+$` | A single AWS service source identifier, e.g. "aws.s3". Wildcards and lists are rejected. |
-| `Pattern` | string | no | length 0..3753; length 0..4096; sensitive | A filter pattern, as a JSON string, that defines which of the service's events are forwarded to the event bus. Do not include source, account, or region as top-level fields. If no pattern is specified, all events from the service are forwarded. |
+| `Pattern` | string | no | length 0..3753; sensitive | A filter pattern, as a JSON string, that defines which of the service's events are forwarded to the event bus. Do not include source, account, or region as top-level fields. If no pattern is specified, all events from the service are forwarded. |
 | `OnFailureConfiguration` | [OnFailureConfiguration](shapes-1.md#onfailureconfiguration) | no |  | The destination for events that could not be forwarded. |
 
 ### BatchConfiguration
@@ -521,7 +521,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `PartnerEventSourceArn` | string | yes | length 1..1600; pattern `^arn:aws(-[a-z0-9]+)*:events:[a-z][a-z0-9]*(-[a-z0-9]+)*:([0-9]{12})?:event-source\/aws\.partner(\/[\.\-_A-Za-z0-9]+){2,}$` | ARN of the partner event source to forward. It is a partner-owned resource, so the account segment is empty: arn:aws:events:\<region>::event-source/aws.partner/\<name>. |
-| `Pattern` | string | no | length 0..3753; length 0..4096; sensitive | A filter pattern, as a JSON string, that defines which of the partner event source's events are forwarded to the event bus. If no pattern is specified, all events from the partner event source are forwarded. |
+| `Pattern` | string | no | length 0..3753; sensitive | A filter pattern, as a JSON string, that defines which of the partner event source's events are forwarded to the event bus. If no pattern is specified, all events from the partner event source are forwarded. |
 | `PartnerBusKmsKeyIdentifier` | string | no | length 0..2048; pattern `^[a-zA-Z0-9_\-/:]*$` | Identifier of the AWS KMS customer managed key used to encrypt events: a key ID, key ARN, alias name, or alias ARN. When absent, events are encrypted with an AWS owned key. |
 | `OnFailureConfiguration` | [OnFailureConfiguration](shapes-1.md#onfailureconfiguration) | no |  | The destination for events that could not be forwarded, covering both the forwarding target and the managed partner event bus. |
 
