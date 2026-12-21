@@ -161,7 +161,7 @@ shasum -a 256 _/tools/aws/data/botocore-1.44.15-handlers.py.txt
 - `data/`: `errata.tsv`（モデル・docs の誤りの訂正）、`iam_notes.tsv`（`iam-actions` ページの Notes に足す行と根拠）、`example_fixes.tsv`、`review_notes.tsv`（レビューで足した Notes）、`not_published.tsv`（SAR JSON にだけあるものの件数）、
   `model_alias.tsv`（同じ API を別モデルが提供する対応）、`model_notes.tsv`（モデル単位の Notes の行と根拠）、`added_drop.tsv`（足さなかった同名 action と根拠）、
   `refine_drop.tsv`・`refine_explicit.tsv`（SAR の節の action の除外・衝突扱いしない明示）、`sar_fixes.tsv`（Service Authorization Reference の表の誤りの訂正）
-- `data/iam-twins/`: `picks.tsv`・`noex.tsv`・`plan.tsv`・`links.tsv`・`alias.tsv`・`flagged.tsv`・`redirects.tsv`・`links-extra.tsv`・`exclude-fences.tsv`・`unpublished.tsv`
+- `data/iam-twins/`: `picks.tsv`・`noex.tsv`・`plan.tsv`・`links.tsv`・`alias.tsv`・`flagged.tsv`・`redirects.tsv`・`links-extra.tsv`・`exclude-fences.tsv`・`unpublished.tsv`・`successor.tsv`
 - `data/guides/`: `sources.tsv`・`_doc_history.tsv`・`_guides.tsv`・`boto3/listing-1.44.15.tsv`
 - `tools/` の機械生成: `gen_all.sh`、`gen_ops.py`、`gen_iam.py`、`gen_index.py`、`overview.py`、`gen_cli_waiters.py`、`make_license_draft.py`、`md_ops.py`、`sar_md.py`、`service_map.py`、`models.py`、`doc_tags.py`、`op_links.py`
 - `tools/` の検査: `run_checks.sh`、`check_skills.py`、`check_operations.py`、`check_assign.py`、`check_op_actions.py`、`check_doc_tokens.py`、`check_errata.py`、`check_json_leak.py`、`fence_audit.py`、`verify_twin_snippets.py`、`sum_np_notes.py`、`compare_op_actions.py`、`compare_three.py`、`xcheck_refined_iam.py`、`secret_gate.py`、`secret_gate_selftest.py`、`make_stub_skills.py`、`preaudit.py`、`preaudit_triage.py`、`scan_*.py`、`show_fences.py`、`pr_blob_compare.py`
