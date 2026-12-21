@@ -602,7 +602,7 @@ Request (`GenerateRuleConfigurationRequest`):
 
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
-| `prompt` | string | body | yes | length 1..2000; pattern `^[A-Za-z0-9.,?!@&:;()'"\s\-\/\n_=<>+*\#\[\]{}]*$`; length ..32768; sensitive | A natural-language description of the configuration that you want to generate. |
+| `prompt` | string | body | yes | length 1..2000; pattern `^[A-Za-z0-9.,?!@&:;()'"\s\-\/\n_=<>+*\#\[\]{}]*$`; sensitive | A natural-language description of the configuration that you want to generate. |
 | `ruleFirewallType` | [RuleFirewallType](shapes-1.md#rulefirewalltype) | body | yes |  | The firewall type of the rule. |
 | `ruleType` | [RuleType](shapes-1.md#ruletype) | body | yes |  | The type of the rule. `CONFIGURATION` rules contain firewall settings, and `INSPECTION` rules contain rule groups. |
 | `wafConfigDataType` | [WAFConfigDataType](shapes-1.md#wafconfigdatatype) | body | no |  | For AWS WAF configuration rules, the specific AWS WAF configuration variant to generate. This is optional; if you omit it, the service selects the variant. |

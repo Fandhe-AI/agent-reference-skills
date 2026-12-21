@@ -1233,6 +1233,10 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Deprecated: members of the data type `CapacityReservation`: the model description of `EphemeralStorage` says "Deprecated.".
+- Deprecated: members of the data type `ClientVpnEndpoint`: `AssociatedTargetNetworks` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This property is deprecated. To view the target networks associated with a Client VPN endpoint, call DescribeClientVpnTargetNetworks and inspect the clientVpnTargetNetworks response element.").
+- Deprecated: the model description of the data type `VpcClassicLink` says "Deprecated.".
+- Deprecated: members of the data type `VpcPeeringConnectionOptionsDescription`: the model description of `AllowEgressFromLocalClassicLinkToRemoteVpc` says "Deprecated."; the model description of `AllowEgressFromLocalVpcToRemoteClassicLink` says "Deprecated.".
 
 ## Related
 

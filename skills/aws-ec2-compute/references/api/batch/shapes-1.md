@@ -1463,6 +1463,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/batch/service/2016-08-10/batch-2016-08-10.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Deprecated: members of the data type `ContainerOverrides`: `vcpus` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This field is deprecated, use resourceRequirements instead."); `memory` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This field is deprecated, use resourceRequirements instead.").
+- Mentions deprecation: members of the data type `Ec2Configuration`: the model description of `batchImageStatus` says "The field only appears after the compute environment has begun scaling instances using the imageType. The field is not present when an image is specified in ComputeResources.imageId (deprecated), the default launch template, or Ec2Configuration.imageIdOverride. The field is also not present when the compute environment has a launch template override. For more information on image selection, see AMI selection order." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 
 ## Related
 

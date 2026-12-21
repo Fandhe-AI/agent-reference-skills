@@ -1457,6 +1457,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lightsail/service/2016-11-28/lightsail-2016-11-28.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Deprecated: members of the data type `Disk`: `attachmentState` is marked deprecated in the Smithy model (`smithy.api#deprecated`, no message); `gbInUse` is marked deprecated in the Smithy model (`smithy.api#deprecated`, no message).
 
 ## Related
 

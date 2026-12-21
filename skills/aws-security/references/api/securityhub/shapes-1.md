@@ -1458,6 +1458,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/securityhub/service/2018-10-26/securityhub-2018-10-26.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Mentions deprecation: members of the data type `AwsCloudFrontDistributionViewerCertificate`: the model description of `Certificate` says "The identifier of the certificate. Note that in CloudFront, this attribute is deprecated."; the model description of `CertificateSource` says "The source of the certificate identified by Certificate. Note that in CloudFront, this attribute is deprecated." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 
 ## Related
 

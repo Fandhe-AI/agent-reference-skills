@@ -1463,6 +1463,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/wafv2/service/2019-07-29/wafv2-2019-07-29.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Deprecated: members of the data type `ManagedRuleGroupConfig`: `LoginPath` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Deprecated. Use AWSManagedRulesATPRuleSet LoginPath"); `PayloadType` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Deprecated. Use AWSManagedRulesATPRuleSet RequestInspection PayloadType"); `UsernameField` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Deprecated. Use AWSManagedRulesATPRuleSet RequestInspection UsernameField"); `PasswordField` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Deprecated. Use AWSManagedRulesATPRuleSet RequestInspection PasswordField").
 
 ## Related
 

@@ -1458,6 +1458,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/guardduty/service/2017-11-28/guardduty-2017-11-28.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Deprecated: members of the data type `FindingStatistics`: `CountBySeverity` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This parameter is deprecated. Please set GroupBy to 'SEVERITY' to return GroupedBySeverity instead.").
+- Deprecated: members of the data type `UsageCriteria`: `DataSources` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This parameter is deprecated, use Features instead").
 
 ## Related
 
