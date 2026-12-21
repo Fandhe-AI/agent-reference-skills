@@ -8,10 +8,11 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Operations of `lightsail` (sdkId `Lightsail`, protocol `awsJson1_1`), from the Smithy model. Nested types link to `shapes-N.md`.
 
-Generated example (not in the official docs): the request line of `DetachStaticIp`, built from the `smithy.api#http` trait; no values or body.
+Generated example (not in the official docs): the request line of `DetachStaticIp`, built from the `awsJson1_1` protocol (`X-Amz-Target: <service>.<operation>`); no values or body.
 
 ```http
-POST /ls/api/2016-11-28/DetachStaticIp HTTP/1.1
+POST / HTTP/1.1
+X-Amz-Target: Lightsail_20161128.DetachStaticIp
 ```
 
 ## Options / Props
@@ -19,7 +20,7 @@ POST /ls/api/2016-11-28/DetachStaticIp HTTP/1.1
 ### `DetachStaticIp`
 
 - Detaches a static IP from the Amazon Lightsail instance to which it is attached.
-- HTTP: `POST /ls/api/2016-11-28/DetachStaticIp` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.DetachStaticIp`
 - CLI: `aws lightsail detach-static-ip`
 - boto3: `detach_static_ip` (client `lightsail`)
 - IAM actions: `lightsail:DetachStaticIp`
@@ -41,7 +42,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `DisableAddOn`
 
 - Disables an add-on for an Amazon Lightsail resource. For more information, see the [Amazon Lightsail Developer Guide](https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-configuring-automatic-snapshots).
-- HTTP: `POST /ls/api/2016-11-28/DisableAddOn` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.DisableAddOn`
 - CLI: `aws lightsail disable-add-on`
 - boto3: `disable_add_on` (client `lightsail`)
 - IAM actions: `lightsail:DisableAddOn`
@@ -64,7 +65,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InvalidI
 ### `DownloadDefaultKeyPair`
 
 - Downloads the regional Amazon Lightsail default key pair.<br>This action also creates a Lightsail default key pair if a default key pair does not currently exist in the Amazon Web Services Region.
-- HTTP: `POST /ls/api/2016-11-28/DownloadDefaultKeyPair` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.DownloadDefaultKeyPair`
 - CLI: `aws lightsail download-default-key-pair`
 - boto3: `download_default_key_pair` (client `lightsail`)
 - IAM actions: `lightsail:DownloadDefaultKeyPair`
@@ -86,7 +87,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `EnableAddOn`
 
 - Enables or modifies an add-on for an Amazon Lightsail resource. For more information, see the [Amazon Lightsail Developer Guide](https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-configuring-automatic-snapshots).
-- HTTP: `POST /ls/api/2016-11-28/EnableAddOn` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.EnableAddOn`
 - CLI: `aws lightsail enable-add-on`
 - boto3: `enable_add_on` (client `lightsail`)
 - IAM actions: `lightsail:EnableAddOn`
@@ -109,7 +110,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InvalidI
 ### `ExportSnapshot`
 
 - Exports an Amazon Lightsail instance or block storage disk snapshot to Amazon Elastic Compute Cloud (Amazon EC2). This operation results in an export snapshot record that can be used with the `create cloud formation stack` operation to create new Amazon EC2 instances.<br>Exported instance snapshots appear in Amazon EC2 as Amazon Machine Images (AMIs), and the instance system disk appears as an Amazon Elastic Block Store (Amazon EBS) volume. Exported disk snapshots appear in Amazon EC2 as Amazon EBS volumes. Snapshots are exported to the same Amazon Web Services Region in Amazon EC2 as the source Lightsail snapshot.<br>The `export snapshot` operation supports tag-based access control via resource tags applied to the resource identified by `source snapshot name`. For more information, see the [Amazon Lightsail Developer Guide](https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-controlling-access-using-tags).<br>Note:<br>Use the `get instance snapshots` or `get disk snapshots` operations to get a list of snapshots that you can export to Amazon EC2.
-- HTTP: `POST /ls/api/2016-11-28/ExportSnapshot` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.ExportSnapshot`
 - CLI: `aws lightsail export-snapshot`
 - boto3: `export_snapshot` (client `lightsail`)
 - IAM actions: `lightsail:ExportSnapshot`
@@ -131,7 +132,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `GetActiveNames`
 
 - Returns the names of all active (not deleted) resources.
-- HTTP: `POST /ls/api/2016-11-28/GetActiveNames` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetActiveNames`
 - CLI: `aws lightsail get-active-names`
 - boto3: `get_active_names` (client `lightsail`)
 - IAM actions: `lightsail:GetActiveNames`
@@ -154,7 +155,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `GetAlarms`
 
 - Returns information about the configured alarms. Specify an alarm name in your request to return information about a specific alarm, or specify a monitored resource name to return information about all alarms for a specific resource.<br>An alarm is used to monitor a single metric for one of your resources. When a metric condition is met, the alarm can notify you by email, SMS text message, and a banner displayed on the Amazon Lightsail console. For more information, see [Alarms in Amazon Lightsail](https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-alarms).
-- HTTP: `GET /ls/api/2016-11-28/GetAlarms` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetAlarms`
 - CLI: `aws lightsail get-alarms`
 - boto3: `get_alarms` (client `lightsail`)
 - IAM actions: `lightsail:GetAlarms`
@@ -179,7 +180,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InvalidI
 ### `GetAutoSnapshots`
 
 - Returns the available automatic snapshots for an instance or disk. For more information, see the [Amazon Lightsail Developer Guide](https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-configuring-automatic-snapshots).
-- HTTP: `POST /ls/api/2016-11-28/GetAutoSnapshots` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetAutoSnapshots`
 - CLI: `aws lightsail get-auto-snapshots`
 - boto3: `get_auto_snapshots` (client `lightsail`)
 - IAM actions: `lightsail:GetAutoSnapshots`
@@ -203,7 +204,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InvalidI
 ### `GetBlueprints`
 
 - Returns the list of available instance images, or blueprints. You can use a blueprint to create a new instance already running a specific operating system, as well as a preinstalled app or development stack. The software each instance is running depends on the blueprint image you choose.<br>Note:<br>Use active blueprints when creating new instances. Inactive blueprints are listed to support customers with existing instances and are not necessarily available to create new instances. Blueprints are marked inactive when they become outdated due to operating system updates or new application releases.
-- HTTP: `POST /ls/api/2016-11-28/GetBlueprints` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetBlueprints`
 - CLI: `aws lightsail get-blueprints`
 - boto3: `get_blueprints` (client `lightsail`)
 - IAM actions: `lightsail:GetBlueprints`
@@ -228,7 +229,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `GetBucketAccessKeys`
 
 - Returns the existing access key IDs for the specified Amazon Lightsail bucket.<br>Important:<br>This action does not return the secret access key value of an access key. You can get a secret access key only when you create it from the response of the [CreateBucketAccessKey](https://docs.aws.amazon.com/lightsail/2016-11-28/api-reference/API_CreateBucketAccessKey.html) action. If you lose the secret access key, you must create a new access key.
-- HTTP: `POST /ls/api/2016-11-28/GetBucketAccessKeys` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetBucketAccessKeys`
 - CLI: `aws lightsail get-bucket-access-keys`
 - boto3: `get_bucket_access_keys` (client `lightsail`)
 - IAM actions: `lightsail:GetBucketAccessKeys`
@@ -250,7 +251,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InvalidI
 ### `GetBucketBundles`
 
 - Returns the bundles that you can apply to a Amazon Lightsail bucket.<br>The bucket bundle specifies the monthly cost, storage quota, and data transfer quota for a bucket.<br>Use the [UpdateBucketBundle](https://docs.aws.amazon.com/lightsail/2016-11-28/api-reference/API_UpdateBucketBundle.html) action to update the bundle for a bucket.
-- HTTP: `POST /ls/api/2016-11-28/GetBucketBundles` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetBucketBundles`
 - CLI: `aws lightsail get-bucket-bundles`
 - boto3: `get_bucket_bundles` (client `lightsail`)
 - IAM actions: `lightsail:GetBucketBundles`
@@ -272,7 +273,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InvalidI
 ### `GetBucketMetricData`
 
 - Returns the data points of a specific metric for an Amazon Lightsail bucket.<br>Metrics report the utilization of a bucket. View and collect metric data regularly to monitor the number of objects stored in a bucket (including object versions) and the storage space used by those objects.
-- HTTP: `POST /ls/api/2016-11-28/GetBucketMetricData` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetBucketMetricData`
 - CLI: `aws lightsail get-bucket-metric-data`
 - boto3: `get_bucket_metric_data` (client `lightsail`)
 - IAM actions: `lightsail:GetBucketMetricData`
@@ -301,7 +302,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InvalidI
 ### `GetBuckets`
 
 - Returns information about one or more Amazon Lightsail buckets. The information returned includes the synchronization status of the Amazon Simple Storage Service (Amazon S3) account-level block public access feature for your Lightsail buckets.<br>For more information about buckets, see [Buckets in Amazon Lightsail](https://docs.aws.amazon.com/lightsail/latest/userguide/buckets-in-amazon-lightsail) in the Amazon Lightsail Developer Guide.
-- HTTP: `POST /ls/api/2016-11-28/GetBuckets` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetBuckets`
 - CLI: `aws lightsail get-buckets`
 - boto3: `get_buckets` (client `lightsail`)
 - IAM actions: `lightsail:GetBuckets`
@@ -328,7 +329,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InvalidI
 ### `GetBundles`
 
 - Returns the bundles that you can apply to an Amazon Lightsail instance when you create it.<br>A bundle describes the specifications of an instance, such as the monthly cost, amount of memory, the number of vCPUs, amount of storage space, and monthly network data transfer quota.<br>Note:<br>Bundles are referred to as instance plans in the Lightsail console.
-- HTTP: `POST /ls/api/2016-11-28/GetBundles` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetBundles`
 - CLI: `aws lightsail get-bundles`
 - boto3: `get_bundles` (client `lightsail`)
 - IAM actions: `lightsail:GetBundles`
@@ -353,7 +354,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `GetCertificates`
 
 - Returns information about one or more Amazon Lightsail SSL/TLS certificates.<br>Note:<br>To get a summary of a certificate, omit `includeCertificateDetails` from your request. The response will include only the certificate Amazon Resource Name (ARN), certificate name, domain name, and tags.
-- HTTP: `POST /ls/api/2016-11-28/GetCertificates` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetCertificates`
 - CLI: `aws lightsail get-certificates`
 - boto3: `get_certificates` (client `lightsail`)
 - IAM actions: `lightsail:GetCertificates`
@@ -379,7 +380,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InvalidI
 ### `GetCloudFormationStackRecords`
 
 - Returns the CloudFormation stack record created as a result of the `create cloud formation stack` operation.<br>An AWS CloudFormation stack is used to create a new Amazon EC2 instance from an exported Lightsail snapshot.
-- HTTP: `POST /ls/api/2016-11-28/GetCloudFormationStackRecords` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetCloudFormationStackRecords`
 - CLI: `aws lightsail get-cloud-formation-stack-records`
 - boto3: `get_cloud_formation_stack_records` (client `lightsail`)
 - IAM actions: `lightsail:GetCloudFormationStackRecords`
@@ -402,7 +403,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `GetContactMethods`
 
 - Returns information about the configured contact methods. Specify a protocol in your request to return information about a specific contact method.<br>A contact method is used to send you notifications about your Amazon Lightsail resources. You can add one email address and one mobile phone number contact method in each Amazon Web Services Region. However, SMS text messaging is not supported in some Amazon Web Services Regions, and SMS text messages cannot be sent to some countries/regions. For more information, see [Notifications in Amazon Lightsail](https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-notifications).
-- HTTP: `GET /ls/api/2016-11-28/GetContactMethods` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetContactMethods`
 - CLI: `aws lightsail get-contact-methods`
 - boto3: `get_contact_methods` (client `lightsail`)
 - IAM actions: `lightsail:GetContactMethods`
@@ -424,7 +425,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InvalidI
 ### `GetContainerAPIMetadata`
 
 - Returns information about Amazon Lightsail containers, such as the current version of the Lightsail Control (lightsailctl) plugin.
-- HTTP: `GET /ls/api/2016-11-28/container-api-metadata` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetContainerAPIMetadata`
 - CLI: `aws lightsail get-container-api-metadata`
 - boto3: `get_container_api_metadata` (client `lightsail`)
 - IAM actions: `lightsail:GetContainerAPIMetadata`
@@ -444,7 +445,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`RegionSe
 ### `GetContainerImages`
 
 - Returns the container images that are registered to your Amazon Lightsail container service.<br>Note:<br>If you created a deployment on your Lightsail container service that uses container images from a public registry like Docker Hub, those images are not returned as part of this action. Those images are not registered to your Lightsail container service.
-- HTTP: `GET /ls/api/2016-11-28/container-services/{serviceName}/images` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetContainerImages`
 - CLI: `aws lightsail get-container-images`
 - boto3: `get_container_images` (client `lightsail`)
 - IAM actions: `lightsail:GetContainerImages`
@@ -466,7 +467,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InvalidI
 ### `GetContainerLog`
 
 - Returns the log events of a container of your Amazon Lightsail container service.<br>If your container service has more than one node (i.e., a scale greater than 1), then the log events that are returned for the specified container are merged from all nodes on your container service.<br>Note:<br>Container logs are retained for a certain amount of time. For more information, see [Amazon Lightsail endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/lightsail.html) in the Amazon Web Services General Reference.
-- HTTP: `GET /ls/api/2016-11-28/container-services/{serviceName}/containers/{containerName}/log` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetContainerLog`
 - CLI: `aws lightsail get-container-log`
 - boto3: `get_container_log` (client `lightsail`)
 - IAM actions: `lightsail:GetContainerLog`
@@ -494,7 +495,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InvalidI
 ### `GetContainerServiceDeployments`
 
 - Returns the deployments for your Amazon Lightsail container service<br>A deployment specifies the settings, such as the ports and launch command, of containers that are deployed to your container service.<br>The deployments are ordered by version in ascending order. The newest version is listed at the top of the response.<br>Note:<br>A set number of deployments are kept before the oldest one is replaced with the newest one. For more information, see [Amazon Lightsail endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/lightsail.html) in the Amazon Web Services General Reference.
-- HTTP: `GET /ls/api/2016-11-28/container-services/{serviceName}/deployments` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetContainerServiceDeployments`
 - CLI: `aws lightsail get-container-service-deployments`
 - boto3: `get_container_service_deployments` (client `lightsail`)
 - IAM actions: `lightsail:GetContainerServiceDeployments`
@@ -516,7 +517,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InvalidI
 ### `GetContainerServiceMetricData`
 
 - Returns the data points of a specific metric of your Amazon Lightsail container service.<br>Metrics report the utilization of your resources. Monitor and collect metric data regularly to maintain the reliability, availability, and performance of your resources.
-- HTTP: `GET /ls/api/2016-11-28/container-services/{serviceName}/metrics` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetContainerServiceMetricData`
 - CLI: `aws lightsail get-container-service-metric-data`
 - boto3: `get_container_service_metric_data` (client `lightsail`)
 - IAM actions: `lightsail:GetContainerServiceMetricData`
@@ -544,7 +545,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InvalidI
 ### `GetContainerServicePowers`
 
 - Returns the list of powers that can be specified for your Amazon Lightsail container services.<br>The power specifies the amount of memory, the number of vCPUs, and the base price of the container service.
-- HTTP: `GET /ls/api/2016-11-28/container-service-powers` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetContainerServicePowers`
 - CLI: `aws lightsail get-container-service-powers`
 - boto3: `get_container_service_powers` (client `lightsail`)
 - IAM actions: `lightsail:GetContainerServicePowers`
@@ -564,7 +565,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InvalidI
 ### `GetContainerServices`
 
 - Returns information about one or more of your Amazon Lightsail container services.
-- HTTP: `GET /ls/api/2016-11-28/container-services` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetContainerServices`
 - CLI: `aws lightsail get-container-services`
 - boto3: `get_container_services` (client `lightsail`)
 - IAM actions: `lightsail:GetContainerServices`
@@ -586,7 +587,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InvalidI
 ### `GetCostEstimate`
 
 - Retrieves information about the cost estimate for a specified resource. A cost estimate will not generate for a resource that has been deleted.
-- HTTP: `POST /budgettracker/getCostEstimate` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetCostEstimate`
 - CLI: `aws lightsail get-cost-estimate`
 - boto3: `get_cost_estimate` (client `lightsail`)
 - IAM actions: `lightsail:GetCostEstimate`
@@ -610,7 +611,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InvalidI
 ### `GetDisk`
 
 - Returns information about a specific block storage disk.
-- HTTP: `POST /ls/api/2016-11-28/GetDisk` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetDisk`
 - CLI: `aws lightsail get-disk`
 - boto3: `get_disk` (client `lightsail`)
 - IAM actions: `lightsail:GetDisk`
@@ -632,7 +633,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `GetDiskSnapshot`
 
 - Returns information about a specific block storage disk snapshot.
-- HTTP: `POST /ls/api/2016-11-28/GetDiskSnapshot` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetDiskSnapshot`
 - CLI: `aws lightsail get-disk-snapshot`
 - boto3: `get_disk_snapshot` (client `lightsail`)
 - IAM actions: `lightsail:GetDiskSnapshot`
@@ -654,7 +655,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `GetDiskSnapshots`
 
 - Returns information about all block storage disk snapshots in your AWS account and region.
-- HTTP: `POST /ls/api/2016-11-28/GetDiskSnapshots` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetDiskSnapshots`
 - CLI: `aws lightsail get-disk-snapshots`
 - boto3: `get_disk_snapshots` (client `lightsail`)
 - IAM actions: `lightsail:GetDiskSnapshots`
@@ -677,7 +678,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `GetDisks`
 
 - Returns information about all block storage disks in your AWS account and region.
-- HTTP: `POST /ls/api/2016-11-28/GetDisks` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetDisks`
 - CLI: `aws lightsail get-disks`
 - boto3: `get_disks` (client `lightsail`)
 - IAM actions: `lightsail:GetDisks`
@@ -700,7 +701,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `GetDistributionBundles`
 
 - Returns the bundles that can be applied to your Amazon Lightsail content delivery network (CDN) distributions.<br>A distribution bundle specifies the monthly network transfer quota and monthly cost of your distribution.
-- HTTP: `POST /ls/api/2016-11-28/GetDistributionBundles` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetDistributionBundles`
 - CLI: `aws lightsail get-distribution-bundles`
 - boto3: `get_distribution_bundles` (client `lightsail`)
 - IAM actions: `lightsail:GetDistributionBundles`
@@ -720,7 +721,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InvalidI
 ### `GetDistributionLatestCacheReset`
 
 - Returns the timestamp and status of the last cache reset of a specific Amazon Lightsail content delivery network (CDN) distribution.
-- HTTP: `POST /ls/api/2016-11-28/GetDistributionLatestCacheReset` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetDistributionLatestCacheReset`
 - CLI: `aws lightsail get-distribution-latest-cache-reset`
 - boto3: `get_distribution_latest_cache_reset` (client `lightsail`)
 - IAM actions: `lightsail:GetDistributionLatestCacheReset`
@@ -743,7 +744,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InvalidI
 ### `GetDistributionMetricData`
 
 - Returns the data points of a specific metric for an Amazon Lightsail content delivery network (CDN) distribution.<br>Metrics report the utilization of your resources, and the error counts generated by them. Monitor and collect metric data regularly to maintain the reliability, availability, and performance of your resources.
-- HTTP: `POST /ls/api/2016-11-28/GetDistributionMetricData` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetDistributionMetricData`
 - CLI: `aws lightsail get-distribution-metric-data`
 - boto3: `get_distribution_metric_data` (client `lightsail`)
 - IAM actions: `lightsail:GetDistributionMetricData`
@@ -772,7 +773,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InvalidI
 ### `GetDistributions`
 
 - Returns information about one or more of your Amazon Lightsail content delivery network (CDN) distributions.<br>Note:<br>The `defaultRootObject` and `customErrorResponses` values are returned only when you specify `distributionName` to retrieve a single distribution. When you call `GetDistributions` without a distribution name to list all distributions, these two fields aren't included in the response.
-- HTTP: `POST /ls/api/2016-11-28/GetDistributions` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetDistributions`
 - CLI: `aws lightsail get-distributions`
 - boto3: `get_distributions` (client `lightsail`)
 - IAM actions: `lightsail:GetDistributions`
@@ -796,7 +797,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InvalidI
 ### `GetDomain`
 
 - Returns information about a specific domain recordset.
-- HTTP: `POST /ls/api/2016-11-28/GetDomain` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetDomain`
 - CLI: `aws lightsail get-domain`
 - boto3: `get_domain` (client `lightsail`)
 - IAM actions: `lightsail:GetDomain`
@@ -818,7 +819,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `GetDomains`
 
 - Returns a list of all domains in the user's account.
-- HTTP: `POST /ls/api/2016-11-28/GetDomains` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetDomains`
 - CLI: `aws lightsail get-domains`
 - boto3: `get_domains` (client `lightsail`)
 - IAM actions: `lightsail:GetDomains`
@@ -841,7 +842,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `GetExportSnapshotRecords`
 
 - Returns all export snapshot records created as a result of the `export snapshot` operation.<br>An export snapshot record can be used to create a new Amazon EC2 instance and its related resources with the [CreateCloudFormationStack](https://docs.aws.amazon.com/lightsail/2016-11-28/api-reference/API_CreateCloudFormationStack.html) action.
-- HTTP: `POST /ls/api/2016-11-28/GetExportSnapshotRecords` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetExportSnapshotRecords`
 - CLI: `aws lightsail get-export-snapshot-records`
 - boto3: `get_export_snapshot_records` (client `lightsail`)
 - IAM actions: `lightsail:GetExportSnapshotRecords`
@@ -864,7 +865,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `GetInstance`
 
 - Returns information about a specific Amazon Lightsail instance, which is a virtual private server.
-- HTTP: `POST /ls/api/2016-11-28/GetInstance` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetInstance`
 - CLI: `aws lightsail get-instance`
 - boto3: `get_instance` (client `lightsail`)
 - IAM actions: `lightsail:GetInstance`
@@ -887,7 +888,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `GetInstanceAccessDetails`
 
 - Returns temporary SSH keys you can use to connect to a specific virtual private server, or instance.<br>The `get instance access details` operation supports tag-based access control via resource tags applied to the resource identified by `instance name`. For more information, see the [Amazon Lightsail Developer Guide](https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-controlling-access-using-tags).
-- HTTP: `POST /ls/api/2016-11-28/GetInstanceAccessDetails` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetInstanceAccessDetails`
 - CLI: `aws lightsail get-instance-access-details`
 - boto3: `get_instance_access_details` (client `lightsail`)
 - IAM actions: `lightsail:GetInstanceAccessDetails`
@@ -910,7 +911,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `GetInstanceMetricData`
 
 - Returns the data points for the specified Amazon Lightsail instance metric, given an instance name.<br>Metrics report the utilization of your resources, and the error counts generated by them. Monitor and collect metric data regularly to maintain the reliability, availability, and performance of your resources.
-- HTTP: `POST /ls/api/2016-11-28/GetInstanceMetricData` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetInstanceMetricData`
 - CLI: `aws lightsail get-instance-metric-data`
 - boto3: `get_instance_metric_data` (client `lightsail`)
 - IAM actions: `lightsail:GetInstanceMetricData`
@@ -939,7 +940,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `GetInstancePortStates`
 
 - Returns the firewall port states for a specific Amazon Lightsail instance, the IP addresses allowed to connect to the instance through the ports, and the protocol.
-- HTTP: `POST /ls/api/2016-11-28/GetInstancePortStates` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetInstancePortStates`
 - CLI: `aws lightsail get-instance-port-states`
 - boto3: `get_instance_port_states` (client `lightsail`)
 - IAM actions: `lightsail:GetInstancePortStates`
@@ -961,7 +962,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `GetInstanceSnapshot`
 
 - Returns information about a specific instance snapshot.
-- HTTP: `POST /ls/api/2016-11-28/GetInstanceSnapshot` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetInstanceSnapshot`
 - CLI: `aws lightsail get-instance-snapshot`
 - boto3: `get_instance_snapshot` (client `lightsail`)
 - IAM actions: `lightsail:GetInstanceSnapshot`
@@ -983,7 +984,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `GetInstanceSnapshots`
 
 - Returns all instance snapshots for the user's account.
-- HTTP: `POST /ls/api/2016-11-28/GetInstanceSnapshots` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetInstanceSnapshots`
 - CLI: `aws lightsail get-instance-snapshots`
 - boto3: `get_instance_snapshots` (client `lightsail`)
 - IAM actions: `lightsail:GetInstanceSnapshots`
@@ -1006,7 +1007,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `GetInstanceState`
 
 - Returns the state of a specific instance. Works on one instance at a time.
-- HTTP: `POST /ls/api/2016-11-28/GetInstanceState` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetInstanceState`
 - CLI: `aws lightsail get-instance-state`
 - boto3: `get_instance_state` (client `lightsail`)
 - IAM actions: `lightsail:GetInstanceState`
@@ -1028,7 +1029,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `GetInstances`
 
 - Returns information about all Amazon Lightsail virtual private servers, or instances.
-- HTTP: `POST /ls/api/2016-11-28/GetInstances` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetInstances`
 - CLI: `aws lightsail get-instances`
 - boto3: `get_instances` (client `lightsail`)
 - IAM actions: `lightsail:GetInstances`
@@ -1052,7 +1053,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `GetKeyPair`
 
 - Returns information about a specific key pair.
-- HTTP: `POST /ls/api/2016-11-28/GetKeyPair` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetKeyPair`
 - CLI: `aws lightsail get-key-pair`
 - boto3: `get_key_pair` (client `lightsail`)
 - IAM actions: `lightsail:GetKeyPair`
@@ -1074,7 +1075,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `GetKeyPairs`
 
 - Returns information about all key pairs in the user's account.
-- HTTP: `POST /ls/api/2016-11-28/GetKeyPairs` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetKeyPairs`
 - CLI: `aws lightsail get-key-pairs`
 - boto3: `get_key_pairs` (client `lightsail`)
 - IAM actions: `lightsail:GetKeyPairs`
@@ -1098,7 +1099,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `GetLoadBalancer`
 
 - Returns information about the specified Lightsail load balancer.
-- HTTP: `POST /ls/api/2016-11-28/GetLoadBalancer` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetLoadBalancer`
 - CLI: `aws lightsail get-load-balancer`
 - boto3: `get_load_balancer` (client `lightsail`)
 - IAM actions: `lightsail:GetLoadBalancer`
@@ -1120,7 +1121,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `GetLoadBalancerMetricData`
 
 - Returns information about health metrics for your Lightsail load balancer.<br>Metrics report the utilization of your resources, and the error counts generated by them. Monitor and collect metric data regularly to maintain the reliability, availability, and performance of your resources.
-- HTTP: `POST /ls/api/2016-11-28/GetLoadBalancerMetricData` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetLoadBalancerMetricData`
 - CLI: `aws lightsail get-load-balancer-metric-data`
 - boto3: `get_load_balancer_metric_data` (client `lightsail`)
 - IAM actions: `lightsail:GetLoadBalancerMetricData`
@@ -1149,7 +1150,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `GetLoadBalancerTlsCertificates`
 
 - Returns information about the TLS certificates that are associated with the specified Lightsail load balancer.<br>TLS is just an updated, more secure version of Secure Socket Layer (SSL).<br>You can have a maximum of 2 certificates associated with a Lightsail load balancer. One is active and the other is inactive.
-- HTTP: `POST /ls/api/2016-11-28/GetLoadBalancerTlsCertificates` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetLoadBalancerTlsCertificates`
 - CLI: `aws lightsail get-load-balancer-tls-certificates`
 - boto3: `get_load_balancer_tls_certificates` (client `lightsail`)
 - IAM actions: `lightsail:GetLoadBalancerTlsCertificates`
@@ -1171,7 +1172,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `GetLoadBalancerTlsPolicies`
 
 - Returns a list of TLS security policies that you can apply to Lightsail load balancers.<br>For more information about load balancer TLS security policies, see [Configuring TLS security policies on your Amazon Lightsail load balancers](https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-configure-load-balancer-tls-security-policy) in the Amazon Lightsail Developer Guide.
-- HTTP: `POST /ls/api/2016-11-28/GetLoadBalancerTlsPolicies` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetLoadBalancerTlsPolicies`
 - CLI: `aws lightsail get-load-balancer-tls-policies`
 - boto3: `get_load_balancer_tls_policies` (client `lightsail`)
 - IAM actions: `lightsail:GetLoadBalancerTlsPolicies`
@@ -1194,7 +1195,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `GetLoadBalancers`
 
 - Returns information about all load balancers in an account.
-- HTTP: `POST /ls/api/2016-11-28/GetLoadBalancers` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetLoadBalancers`
 - CLI: `aws lightsail get-load-balancers`
 - boto3: `get_load_balancers` (client `lightsail`)
 - IAM actions: `lightsail:GetLoadBalancers`
@@ -1217,7 +1218,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `GetOperation`
 
 - Returns information about a specific operation. Operations include events such as when you create an instance, allocate a static IP, attach a static IP, and so on.
-- HTTP: `POST /ls/api/2016-11-28/GetOperation` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetOperation`
 - CLI: `aws lightsail get-operation`
 - boto3: `get_operation` (client `lightsail`)
 - IAM actions: `lightsail:GetOperation`
@@ -1239,7 +1240,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `GetOperations`
 
 - Returns information about all operations.<br>Results are returned from oldest to newest, up to a maximum of 200. Results can be paged by making each subsequent call to `GetOperations` use the maximum (last) `statusChangedAt` value from the previous request.
-- HTTP: `POST /ls/api/2016-11-28/GetOperations` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetOperations`
 - CLI: `aws lightsail get-operations`
 - boto3: `get_operations` (client `lightsail`)
 - IAM actions: `lightsail:GetOperations`
@@ -1262,7 +1263,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `GetOperationsForResource`
 
 - Gets operations for a specific resource (an instance or a static IP).
-- HTTP: `POST /ls/api/2016-11-28/GetOperationsForResource` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetOperationsForResource`
 - CLI: `aws lightsail get-operations-for-resource`
 - boto3: `get_operations_for_resource` (client `lightsail`)
 - IAM actions: `lightsail:GetOperationsForResource`
@@ -1287,7 +1288,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `GetProfile`
 
 - Returns information about the profile of the Amazon Lightsail account that makes the request. The response includes the profile type and, for accounts enrolled in the Lightsail partner program, the partner membership details.
-- HTTP: `GET /ls/api/2016-11-28/GetProfile` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetProfile`
 - CLI: `aws lightsail get-profile`
 - boto3: `get_profile` (client `lightsail`)
 - IAM actions: not listed in the Service Authorization Reference
@@ -1308,7 +1309,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `GetRegions`
 
 - Returns a list of all valid regions for Amazon Lightsail. Use the `include availability zones` parameter to also return the Availability Zones in a region.
-- HTTP: `POST /ls/api/2016-11-28/GetRegions` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetRegions`
 - CLI: `aws lightsail get-regions`
 - boto3: `get_regions` (client `lightsail`)
 - IAM actions: `lightsail:GetRegions`
@@ -1331,7 +1332,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `GetRelationalDatabase`
 
 - Returns information about a specific database in Amazon Lightsail.
-- HTTP: `POST /ls/api/2016-11-28/GetRelationalDatabase` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetRelationalDatabase`
 - CLI: `aws lightsail get-relational-database`
 - boto3: `get_relational_database` (client `lightsail`)
 - IAM actions: `lightsail:GetRelationalDatabase`
@@ -1353,7 +1354,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `GetRelationalDatabaseBlueprints`
 
 - Returns a list of available database blueprints in Amazon Lightsail. A blueprint describes the major engine version of a database.<br>You can use a blueprint ID to create a new database that runs a specific database engine.
-- HTTP: `POST /ls/api/2016-11-28/GetRelationalDatabaseBlueprints` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetRelationalDatabaseBlueprints`
 - CLI: `aws lightsail get-relational-database-blueprints`
 - boto3: `get_relational_database_blueprints` (client `lightsail`)
 - IAM actions: `lightsail:GetRelationalDatabaseBlueprints`
@@ -1376,7 +1377,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `GetRelationalDatabaseBundles`
 
 - Returns the list of bundles that are available in Amazon Lightsail. A bundle describes the performance specifications for a database.<br>You can use a bundle ID to create a new database with explicit performance specifications.
-- HTTP: `POST /ls/api/2016-11-28/GetRelationalDatabaseBundles` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetRelationalDatabaseBundles`
 - CLI: `aws lightsail get-relational-database-bundles`
 - boto3: `get_relational_database_bundles` (client `lightsail`)
 - IAM actions: `lightsail:GetRelationalDatabaseBundles`
@@ -1400,7 +1401,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `GetRelationalDatabaseEvents`
 
 - Returns a list of events for a specific database in Amazon Lightsail.
-- HTTP: `POST /ls/api/2016-11-28/GetRelationalDatabaseEvents` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetRelationalDatabaseEvents`
 - CLI: `aws lightsail get-relational-database-events`
 - boto3: `get_relational_database_events` (client `lightsail`)
 - IAM actions: `lightsail:GetRelationalDatabaseEvents`
@@ -1425,7 +1426,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `GetRelationalDatabaseLogEvents`
 
 - Returns a list of log events for a database in Amazon Lightsail.
-- HTTP: `POST /ls/api/2016-11-28/GetRelationalDatabaseLogEvents` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetRelationalDatabaseLogEvents`
 - CLI: `aws lightsail get-relational-database-log-events`
 - boto3: `get_relational_database_log_events` (client `lightsail`)
 - IAM actions: `lightsail:GetRelationalDatabaseLogEvents`
@@ -1454,7 +1455,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ### `GetRelationalDatabaseLogStreams`
 
 - Returns a list of available log streams for a specific database in Amazon Lightsail.
-- HTTP: `POST /ls/api/2016-11-28/GetRelationalDatabaseLogStreams` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: Lightsail_20161128.GetRelationalDatabaseLogStreams`
 - CLI: `aws lightsail get-relational-database-log-streams`
 - boto3: `get_relational_database_log_streams` (client `lightsail`)
 - IAM actions: `lightsail:GetRelationalDatabaseLogStreams`
@@ -1476,6 +1477,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountS
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lightsail/service/2016-11-28/lightsail-2016-11-28.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Deprecated: output members of the operation `GetOperationsForResource`: `nextPageCount` is marked deprecated in the Smithy model (`smithy.api#deprecated`, no message).
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_lightsail.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
 - Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/lightsail/2016-11-28/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Deprecated: output members of the operation `GetOperationsForResource`: `nextPageCount` is marked deprecated in the Smithy model (`smithy.api#deprecated`, no message).
