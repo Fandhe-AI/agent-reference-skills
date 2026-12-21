@@ -28,7 +28,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2018-05-10` |
 | CLI namespace | `aws datazone` |
 | IAM prefix | `datazone` |
-| Skill | Not yet covered (planned: `aws-analytics`) |
+| Skill | Covered by `aws-analytics` |
 | Guides | API Reference: https://docs.aws.amazon.com/datazone/latest/APIReference/<br>User Guide: https://docs.aws.amazon.com/datazone/latest/userguide/ |
 
 ## Notes

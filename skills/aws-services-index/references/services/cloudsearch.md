@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2013-01-01` |
 | CLI namespace | `aws cloudsearch` |
 | IAM prefix | `cloudsearch` |
-| Skill | Not yet covered (planned: `aws-analytics`) |
+| Skill | Covered by `aws-analytics` |
 | Guides | Developer Guide: https://docs.aws.amazon.com/cloudsearch/latest/developerguide/ |
 
 ## Notes

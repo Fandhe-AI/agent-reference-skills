@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2017-07-25` |
 | CLI namespace | `aws auditmanager` |
 | IAM prefix | `auditmanager` |
-| Skill | Not yet covered (planned: `aws-governance-ops`) |
+| Skill | Covered by `aws-governance-ops` |
 | Guides | API Reference: https://docs.aws.amazon.com/audit-manager/latest/APIReference/<br>User Guide: https://docs.aws.amazon.com/audit-manager/latest/userguide/ |
 
 ## Notes

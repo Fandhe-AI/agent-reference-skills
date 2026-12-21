@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2017-03-31` |
 | CLI namespace | `aws glue` |
 | IAM prefix | `glue` |
-| Skill | Not yet covered (planned: `aws-analytics`) |
+| Skill | Covered by `aws-analytics` |
 | Guides | User Guide: https://docs.aws.amazon.com/glue/latest/dg/ |
 
 ## Notes

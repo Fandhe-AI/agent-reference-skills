@@ -29,7 +29,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | API version | `2022-01-01` |
 | CLI namespace | `aws osis` |
 | IAM prefix | `osis` |
-| Skill | Not yet covered (planned: `aws-analytics`) |
+| Skill | Covered by `aws-analytics` |
 | Guides | not matched (no `llms.txt` whose product equals the model title) |
 
 ## Notes
