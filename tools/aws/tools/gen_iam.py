@@ -187,6 +187,7 @@ def html_of(twin_url):
     return twin_url[:-3] + '.html' if twin_url.endswith('.md') else twin_url
 
 
+UNWORKABLE = '[exclude-fences] '   # iam_twins.py の同名の定数と同じ値（noex.tsv excluded_reasons の接頭辞）
 NOEXT = {}   # iam_twins.py の noex.tsv（picks.tsv と同じディレクトリ）。main() で読む
 SUCC, SUCC_DATE = {}, {}   # iam_twins.py --successor の入力 successor.tsv と statement_url の取得日（manifest.tsv）。main() で読む
 UNPUB = {}   # iam_twins.py --unpublished の入力 unpublished.tsv（picks.tsv と同じディレクトリ、無ければ空）。main() で読む
@@ -242,7 +243,17 @@ def noex_note(p):
                 'neither a documented AWS example credential nor marked `EXAMPLE`), so none is shown.')
     if r['kind'] == 'excluded':
         urls = ', '.join(html_of(u) for u in r['excluded_urls'].split())
-        why = r['excluded_reasons'].split(' | ')[0]
+        reasons = r['excluded_reasons'].split(' | ')
+        flagged = [x for x in reasons if not x.startswith(UNWORKABLE)]
+        if not flagged:
+            # gen130: exclude-fences.tsv で除いた例（公式の例が SAR と合わず動かない）だけが残らなかった prefix。ページの
+            # 警告ではないので "the page says" とは書かない。reason 末尾の作業用の注記（"(gen112 inspection)"）は書かない
+            why = re.sub(r'\s*\(gen\d+ inspection\)\s*$', '', reasons[0][len(UNWORKABLE):])
+            one = r['excluded'] == '1'
+            return (f"- No policy example: the {'only example' if one else 'examples'} found in the AWS documentation ({urls}) "
+                    f"{'was' if one else 'were'} left out because {'it does' if one else 'they do'} not work as written: "
+                    f"{why}. No example is shown.")
+        why = flagged[0]
         return (f'- No policy example: the only examples found in the AWS documentation ({urls}) illustrate policies '
                 f'that are flagged as problematic (the page says: "{why}"), so none is shown.')
     raise SystemExit(f'{p}: unknown kind {r["kind"]} in noex.tsv')
@@ -700,6 +711,32 @@ def check_sar_fixes_used():
         raise SystemExit(f'sar_fixes.tsv lines not used: {unused}')
 
 
+def succ_retrieved(q, r, man):
+    """successor.tsv の行 r（prefix q）の statement_url の取得日（manifest.tsv の retrieved）。manifest.tsv に無い URL は
+    他の入力の検査と同じく SystemExit で止める（gen130: KeyError の素の traceback を避ける。PR #3410 の local-llm P3）。"""
+    m = man.get(r['statement_url'])
+    if m is None:
+        raise SystemExit(f"successor.tsv: {q}: statement_url is not in manifest.tsv: {r['statement_url']}")
+    return m['retrieved']
+
+
+def self_test_successor():
+    """--self-test-successor: manifest.tsv に無い statement_url で SystemExit（prefix と URL を含む）、ある URL は取得日を返す。"""
+    row, bad = {'statement_url': 'https://docs.aws.amazon.com/x/latest/g/a.md'}, 0
+    try:
+        succ_retrieved('xx', row, {})
+        got = 'no error'
+    except SystemExit as e:
+        got = str(e)
+    ok = 'xx' in got and row['statement_url'] in got and 'manifest.tsv' in got
+    print('self-test successor.tsv statement_url absent from manifest.tsv:', 'SystemExit' if ok else got, '-> as expected' if ok else '-> UNEXPECTED')
+    bad += not ok
+    ok = succ_retrieved('xx', row, {row['statement_url']: {'retrieved': '2026-12-17'}}) == '2026-12-17'
+    print('self-test successor.tsv statement_url present in manifest.tsv: date', '-> as expected' if ok else '-> UNEXPECTED')
+    bad += not ok
+    sys.exit(1 if bad else 0)
+
+
 def main():
     if '--refined' in sys.argv:
         i = sys.argv.index('--refined')
@@ -743,7 +780,7 @@ def main():
         man = {r['url']: r for r in csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(picks_tsv)),
                'manifest.tsv'), encoding='utf-8'), delimiter='\t')}
         for q, r in SUCC.items():
-            SUCC_DATE[q] = man[r['statement_url']]['retrieved']
+            SUCC_DATE[q] = succ_retrieved(q, r, man)
             if (picks.get(q) or {}).get('origin') != 'successor':
                 raise SystemExit(f'{q}: successor.tsv row but picks.tsv origin is not successor')
     for q, r in picks.items():
@@ -801,4 +838,6 @@ def main():
 
 
 if __name__ == '__main__':
+    if '--self-test-successor' in sys.argv:
+        self_test_successor()
     main()

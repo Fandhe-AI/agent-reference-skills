@@ -199,6 +199,8 @@ if '--extra-links' in sys.argv:
 # --extra-links の行がある prefix は、サービス自身の docs の候補（own）を IAM User Guide（iam-ug）より先に比べる（gen69）
 EXTRA_PREFIXES = {r['prefix'] for r in EXTRA_LINKS}
 EXCLUDE_FENCES = {}   # (prefix, url, start) -> sha256（--exclude-fences）
+EXCLUDE_REASON = {}   # (prefix, url, start) -> reason（gen130: 例が 1 つも残らない prefix の noex.tsv に書く）
+UNWORKABLE = '[exclude-fences] '   # noex.tsv excluded_reasons の接頭辞。gen_iam.noex_note() が文言を分ける（ページの警告とは別物）
 EXCLUDE_USED = set()
 if '--exclude-fences' in sys.argv:
     i = sys.argv.index('--exclude-fences')
@@ -206,6 +208,7 @@ if '--exclude-fences' in sys.argv:
         if not r.get('reason', '').strip():
             raise SystemExit(f"--exclude-fences: empty reason for {r['prefix']} {r['url']} {r['start']}")
         EXCLUDE_FENCES[(r['prefix'], r['url'], int(r['start']))] = r['sha256']
+        EXCLUDE_REASON[(r['prefix'], r['url'], int(r['start']))] = r['reason'].strip()
     del sys.argv[i:i + 2]
 ALIAS = {}
 if '--alias' in sys.argv:
@@ -356,6 +359,10 @@ else:
                     if got_sha != EXCLUDE_FENCES[xk]:
                         raise SystemExit(f'--exclude-fences: sha256 differs for {xk}: {got_sha}')
                     EXCLUDE_USED.add(xk)
+                    # gen130: 除いた fence は、他に例が残らなければ「例なし」の理由（kind excluded）に数える。除外した例が
+                    # あるのに kind none（「どのページにも無い」）と書くと事実と違う（PR #3410 の Codex P1）
+                    excl += 1
+                    exd.append((m['effective_url'], UNWORKABLE + EXCLUDE_REASON[xk]))
                     continue
                 if has_prefix_action(doc, p, ('Action',)):
                     tier = 0
@@ -402,9 +409,11 @@ else:
                      f'{reachable} page(s) of its own docs')
             none.append((p, f'{gated} policy example(s) with "{p}:" withheld: the secret-pattern gate matched a value '
                          'neither on its allowlist nor containing EXAMPLE' if gated else
-                         f'{excl} policy example(s) with "{p}:" excluded: they illustrate a problematic or flagged policy '
-                         '(an IAM Access Analyzer policy-check page, or a warning / finding / not-recommended note before '
-                         'the example)' if excl else
+                         f'{excl} policy example(s) with "{p}:" excluded: ' +
+                         ('they do not work as written (see exclude-fences.tsv)' if all(r.startswith(UNWORKABLE) for _, r in exd) else
+                          'they illustrate a problematic or flagged policy '
+                          '(an IAM Access Analyzer policy-check page, or a warning / finding / not-recommended note before '
+                          'the example)') if excl else
                          f'no policy example with "{p}:" in Action / NotAction ({own_s}; {len(IAMUG)} page(s) of the '
                          'IAM User Guide)'))
     if set(SUCC) - SUCC_USED:

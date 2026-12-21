@@ -1082,6 +1082,43 @@ if SELFTEST:
         print(f'self-test iam no-fence ({k}):', 'NG' if got else 'OK', '-> as expected' if ok else '-> UNEXPECTED')
         if not ok:
             bad(f'self-test: iam no-fence case ({k}) gave {"NG" if got else "OK"}')
+
+
+def noex_consistency_problems(noex, picks, noex_tsv):
+    """--iam-no-example の prefix の集合 noex が、picks.tsv（fence を借りる prefix）・noex.tsv（fence を置かない prefix と理由）と
+    食い違う点の説明。免除の一覧が古いまま（fence のある prefix を免除したまま・免除が足りない）なのを検出する（PR #3410）。"""
+    out = []
+    both = sorted(noex & picks)
+    if both:
+        out.append(f'--iam-no-example の prefix が picks.tsv にもある（fence を置けるのに免除している）: {" ".join(both)}')
+    extra = sorted(noex - noex_tsv - picks)
+    if extra:
+        out.append(f'--iam-no-example の prefix が noex.tsv に無い: {" ".join(extra)}')
+    miss = sorted(noex_tsv - noex)
+    if miss:
+        out.append(f'noex.tsv の prefix が --iam-no-example に無い（fence も免除も無くなる）: {" ".join(miss)}')
+    return out
+
+
+def _tsv_prefixes(path):
+    return {l.split('\t')[0] for i, l in enumerate(open(path, encoding='utf-8').read().split('\n')) if i and l.strip()}
+
+
+if NOEX and FA:
+    for _m in noex_consistency_problems(NOEX, _tsv_prefixes(os.path.join(FA[1], 'picks.tsv')),
+                                        _tsv_prefixes(os.path.join(FA[1], 'noex.tsv'))):
+        bad(_m)
+if SELFTEST:
+    # 免除の一覧と picks.tsv / noex.tsv の整合（合成した集合）。一覧が古いと免除と fence が両立してしまう
+    for _k, _a, _want in [('consistent', ({'a', 'b'}, {'c'}, {'a', 'b'}), 0),
+                          ('exempt prefix has a pick', ({'a', 'c'}, {'c'}, {'a'}), 1),
+                          ('noex.tsv prefix not exempt', ({'a'}, {'c'}, {'a', 'b'}), 1),
+                          ('exempt prefix not in noex.tsv', ({'a', 'z'}, {'c'}, {'a'}), 1)]:
+        _got = noex_consistency_problems(*_a)
+        print(f'self-test iam no-example vs picks/noex ({_k}):', f'{len(_got)} problem(s)',
+              '-> as expected' if len(_got) == _want else '-> UNEXPECTED')
+        if len(_got) != _want:
+            bad(f'self-test: iam no-example consistency case ({_k}) gave {len(_got)} problem(s), expected {_want}')
 if MODELS:
     print('request-line fences checked:', rl_n, 'mismatches:', rl_bad)
 if SELFTEST and rl_sample is None and MODELS:

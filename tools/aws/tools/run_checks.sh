@@ -37,4 +37,6 @@ echo "compare prev exit $?" >> "$C/exits.txt"
 E="$C/empty"; mkdir -p "$E"
 (cd "$(dirname "$G")" && diff -ruN "$E" "$(basename "$G")" | python3 -I "$A/tools/secret_gate.py") > "$C/secret_gate_stdin.txt" 2>&1
 echo "secret_gate stdin exit $?" >> "$C/exits.txt"
+python3 -I "$A/tools/gen_iam.py" --self-test-successor > "$C/gen_iam_selftest.txt" 2>&1
+echo "gen_iam self-test exit $?" >> "$C/exits.txt"
 echo DONE >> "$C/exits.txt"
