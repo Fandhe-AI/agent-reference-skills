@@ -207,4 +207,5 @@ MIT
 
 - [pstack README (part 1)](./readme-part-1.md)
 - [Principles index](../principles/README.md)
+- [Skills index](../skills/README.md)
 - [License and attribution](../../LICENSE.md)
