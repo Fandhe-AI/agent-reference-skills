@@ -365,7 +365,9 @@ def eos_problems(kind, secs, notes_flat, model_file):
     """kind 'op' / 'dt'、secs = ページの節の名前、notes_flat = ## Notes の行（Markdown のエスケープを外したもの）。[問題の説明]"""
     exp, probs = eos_expect(model_file), []
     word = 'operation' if kind == 'op' else 'data type'
-    eos = [f for f in notes_flat if f.startswith('- End of support:')]
+    # この形（"the model description of the operation|data type `X` says"）の行だけが対象。gen99 の "- End of support: neither the
+    # service ..."（モデル全体について新規の顧客の受け付けを終えたと述べる行）は別の規則（README とページの Notes）で、ここでは見ない
+    eos = [f for f in notes_flat if EOS_LINE.match(f)]
     for sec in secs:
         texts = exp.get((kind, sec))
         if texts and not any(f.startswith(f'- End of support: the model description of the {word} `{sec}` says ')
@@ -373,7 +375,7 @@ def eos_problems(kind, secs, notes_flat, model_file):
             probs.append(f'## Notes に {sec} の "- End of support:" 行（モデルの段落を verbatim）がない')
     for f in eos:
         m = EOS_LINE.match(f)
-        if not m or ('op' if m.group(1) == 'operation' else 'dt') != kind or (kind, m.group(2)) not in exp:
+        if ('op' if m.group(1) == 'operation' else 'dt') != kind or (kind, m.group(2)) not in exp:
             probs.append(f'## Notes の "- End of support:" 行に、モデルの説明文の根拠の段落がない: {f[:100]}')
     return probs
 
