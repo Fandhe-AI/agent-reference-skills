@@ -29,6 +29,7 @@ from sar_md import parse  # noqa: E402
 # operation ページへリンクするが、DAX のアクセス制御は DynamoDB と別）。外した action は ADD_DROPPED に残し、Notes に書く
 ADD_DROP = {}       # (モデル, prefix) -> data/added_drop.tsv の行
 ADD_DROPPED = {}    # (モデル, operation) -> [(外した action, リンク)]
+UNATTR = {}       # gen97: (モデル, operation) -> [(帰属できず外した action, [この節の題名], [(定義している別の節の題名, アンカー, リンク)])]
 DROPPED = set()   # data/refine_drop.tsv の (モデル, operation)。gen_ops.refined_note が別 operation の権限だと書き添える
 BOTOCORE_VER = '1.44.15'
 BOTOCORE_TAG_OBJ = '5fcd9d76a0711fdd02f93b0a402971921fdc2d9d'   # refs/tags/1.44.15 の tag object
@@ -67,7 +68,7 @@ def opmap(md, rows, mops, boto_of):
     return auth, pref, stat
 
 
-def refine(md, rows, mops, boto_of, auth):
+def refine(md, rows, mops, boto_of, auth, sections=None):
     """opmap の対応を、SAR Markdown の action 表のリンク（op_links.link_of）で検証して直す（2026-12-02、試行 PR #1487 の P0）。
 
     背景: SAR の「API operations defined by」節は operation を名前で畳んでいる。例えば s3 と s3control の
@@ -92,6 +93,13 @@ def refine(md, rows, mops, boto_of, auth):
     - C が無ければ節のとおりに載せ、E のうち action 名が operation 名と同じものを足す（節に無い s3express:TagResource 等）。
     返り値: (検証後の対応, {(m, o): (節の action, [(衝突した action, そのリンク先 URL のリスト)], [(足した action, リンク先 URL)])}, NS,
     {(m, o): [(衝突なしで足した同名の action, リンク先 URL)]})。"""
+    # 2026-12-18（gen97、PR #3280 の指摘 = Lex V1 StartImport に lex:CreateCustomVocabulary / lex:CreateTestSet /
+    # lex:UpdateCustomVocabulary）: sections（sar_md.parse_sections の結果）を渡すと、リンクで衝突 C が証明された項目
+    # （= 節が複数 API の同名 operation を畳んでいる）に限り、帰属できない action も外す（UNATTR に記録）。帰属できない
+    # action: リンク先が operation ページでなく、prefix が同じ複数の節のうち、この operation をこのモデルに割り当てている
+    # 節の action 表には無く、同じ prefix の別の節の action 表にだけある action（Lex V1 の節の項目は、V2 の節にしか無い
+    # action を lexv2 のページへの絶対 URL で並べる）。refine_drop.tsv の行だけの C は証明にしない。prefix が違う action
+    # （iam:PassRole 等）は対象外
     sys.path.insert(0, HERE)
     from op_links import link_of
     keys = {r['id']: model_keys(r, boto_of[r['id']]) for r in rows}
@@ -185,6 +193,18 @@ def refine(md, rows, mops, boto_of, auth):
         if len(ms) > 1:
             for mid in ms:
                 coll[(mid, op)] |= ms - {mid}
+    # gen97: (m, o, prefix) -> (この operation を m に割り当てている節のアンカーの集合, その節の action 表の action 名の集合,
+    # 節の題名)。prefix が 2 節以上のものだけ
+    own_tab = {}
+    for pa, secl in (sections or {}).items():
+        if len(secl) < 2:
+            continue
+        for t_, an_, s_ in secl:
+            for op_, sdk_, _acts in s_['opitems']:
+                for mid in mops:
+                    if op_ in mops[mid] and (set(boto_of[mid]) & set(sdk_) if sdk_ else pa in keys[mid]):
+                        a0, n0, t0 = own_tab.get((mid, op_, pa), (set(), set(), []))
+                        own_tab[(mid, op_, pa)] = (a0 | {an_}, n0 | set(s_['actions']), t0 + ([t_] if t_ not in t0 else []))
     def refdir(u):
         return re.sub(r'[^/]*$', '', u.split('#')[0])
 
@@ -215,6 +235,12 @@ def refine(md, rows, mops, boto_of, auth):
                         C.append(a)
                         continue
                     ks = lks(a)
+                    # gen119: 同名 operation のページへのリンクが、その prefix を data/added_drop.tsv で足さない相手のモデルの名前空間を
+                    # 指すだけなら、自モデルの prefix の同名 action は衝突にしない（qapps:TagResource -> Q Business のページ）
+                    pa_, _, na_ = a.partition(':')
+                    if na_ == op and pa_ in own_pfx[mid] and any(
+                            k[1] == op and k[0] in NS[x] and (x, pa_) in ADD_DROP for k in ks for x in others):
+                        continue
                     # どれか 1 つのリンクが m 自身の名前空間なら、m の operation の権限として SAR が示している（衝突しない）。
                     # リンクが API の operation ページでない action（iam:PassRole、s3express:* の一部等）も衝突にしない
                     if not ks or any(k[0] in NS[mid] for k in ks):
@@ -229,6 +255,22 @@ def refine(md, rows, mops, boto_of, auth):
                 # #1786 で main を手で直した sso-oidc CreateToken -> sso-oauth:CreateTokenWithIAM を生成器へ移した）
                 C = [a for a in acts if (mid, op, a) in drop]
             E = list(dict.fromkeys(au for ns in sorted(NS[mid] - other_ns) for au in by_link.get((ns, op), [])))
+            if sections and any((mid, op, a) not in drop for a in C):
+                U = []
+                for a in acts:
+                    if a in C or (mid, op, a) in allow or lks(a):
+                        continue
+                    pa, _, na = a.partition(':')
+                    own_t = own_tab.get((mid, op, pa))
+                    if own_t is None or na in own_t[1]:
+                        continue
+                    oth = [(t_, an_, s_['actions'][na].get('doc_url', '')) for t_, an_, s_ in sections.get(pa, [])
+                           if an_ not in own_t[0] and na in s_['actions']]
+                    if oth:
+                        U.append((a, own_t[2], oth))
+                if U:
+                    UNATTR[(mid, op)] = U
+                    C = C + [a for a, _t, _o in U]
             if C:
                 # 2026-12-02（#1487 の再レビュー P0-1）: 衝突した action だけを外し、節のほかの action（iam:PassRole 等、
                 # 別 API のページを指していないもの）は残す。そのうえで明示のリンク E を足す

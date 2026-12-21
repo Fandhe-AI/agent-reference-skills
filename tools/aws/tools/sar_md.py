@@ -72,6 +72,14 @@ def parse(text):
             old['access'] = ', '.join(dict.fromkeys([x.strip() for x in (old['access'] + ',' + new['access']).split(',') if x.strip()]))
         if not old['doc_url']:
             old['doc_url'] = new['doc_url']
+        if new.get('scenarios') or old.get('scenarios'):   # gen105: SCENARIO 行（同名 action を複数の節で併合するときも 1 組にそろえる）
+            for k in ('base_resource_list', 'base_condkey_list'):
+                old[k] = old.get(k, []) + [x for x in new.get(k, []) if x not in old.get(k, [])]
+            # gen129: base_description も description と同じく、同名 action を複数の節で併合するとき片方を黙って落とさない
+            # （重複を除いて <br> でつなぐ）。pin した SAR では SCENARIO を持つ action の併合は 0 件で、出力は変わらない
+            ob_, nb_ = old.get('base_description', ''), new.get('base_description', '')
+            old['base_description'] = (ob_ + '<br>' + nb_) if ob_ and nb_ and nb_ not in ob_.split('<br>') else (ob_ or nb_)
+            old['scenarios'] = old.get('scenarios', []) + [s for s in new.get('scenarios', []) if s not in old.get('scenarios', [])]
     starts = [m for m in SEC.finditer(text)]
     for i, m in enumerate(starts):
         body = text[m.end(): starts[i + 1].start() if i + 1 < len(starts) else len(text)]
@@ -139,10 +147,32 @@ def parse(text):
                                     d[km.group(1).strip()].append(v)
                     rl = [x for v in d.get('Resource types (\\*required)', []) for x in names(v)]
                     cl = [x for v in d.get('Condition keys', []) for x in names(v)]
-                    put(svc, name, {'doc_url': it.group(2) or '', 'description': ' '.join(d.get('Description', [])),
-                                    'resource_list': list(dict.fromkeys(rl)), 'condkey_list': list(dict.fromkeys(cl)),
-                                    'resources': ' '.join(dict.fromkeys(rl)), 'condkeys': ' '.join(dict.fromkeys(cl)),
-                                    'access': ' '.join(d.get('Access level', []))})
+                    ent = {'doc_url': it.group(2) or '', 'description': ' '.join(d.get('Description', [])),
+                           'resource_list': list(dict.fromkeys(rl)), 'condkey_list': list(dict.fromkeys(cl)),
+                           'resources': ' '.join(dict.fromkeys(rl)), 'condkeys': ' '.join(dict.fromkeys(cl)),
+                           'access': ' '.join(d.get('Access level', []))}
+                    # gen105（PR #3317 の P1、devicefarm:ScheduleRun）: 項目の箇条書き 1 本 = SAR の表の 1 行。Description が
+                    # "**SCENARIO: **" で始まる行は、その行だけのリソース型・condition key を持つシナリオの行（原文の行の区切りを
+                    # 保つ）。上の集計（description / resource_list / condkey_list）は従来どおりで、SCENARIO を持つ action にだけ
+                    # base_*（SCENARIO 以外の行の集計）と scenarios（(説明, リソース型, condition key) の行ごとのリスト）を足す
+                    sc, bd, brl, bcl = [], [], [], []
+                    for line in re.findall(r'^[ \t]+- (.*)$', b, re.M):
+                        e = collections.defaultdict(list)
+                        for part in re.split(r' / (?=\*\*)', line):
+                            km = re.match(r'\*\*(.+?):\*\*[ \t]*(.*)$', part.strip())
+                            if km and km.group(2).strip():
+                                e[km.group(1).strip()].append(km.group(2).strip())
+                        dd = ' '.join(e.get('Description', []))
+                        r_ = [x for v in e.get('Resource types (\\*required)', []) for x in names(v)]
+                        c_ = [x for v in e.get('Condition keys', []) for x in names(v)]
+                        if dd.startswith('**SCENARIO: **'):
+                            sc.append((dd, list(dict.fromkeys(r_)), list(dict.fromkeys(c_))))
+                        else:
+                            bd.append(dd); brl += r_; bcl += c_
+                    if sc:
+                        ent.update({'scenarios': sc, 'base_description': ' '.join(x for x in bd if x),
+                                    'base_resource_list': list(dict.fromkeys(brl)), 'base_condkey_list': list(dict.fromkeys(bcl))})
+                    put(svc, name, ent)
                     if head.startswith('Permission-only'):
                         svc['perm_only'].add(name)
             elif head.startswith('Resource types defined'):

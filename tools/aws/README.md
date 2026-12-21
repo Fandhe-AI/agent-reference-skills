@@ -3,6 +3,8 @@
 AWS スキル（`aws-*`）の作業ディレクトリ `_/tools/aws/` のスナップショット。`tools/` と `data/` は 2026-12-17 の生成物 gen85（機械生成 27 スキル）の時点、ルートのメモ・表は 2026-12-11 時点（gen85 の時点でも作業ディレクトリと同じ内容。`iam-no-example.txt` だけ下記のとおり gen85 の入力に合わせて更新）。
 `_/` は gitignore 対象のため、ローカルの `_/` が失われても既存の `aws-*` スキルを更新できる（機械生成ページの再生成、`/update-skill` の作業、検査の再実行）よう、ツールと小さな判断データだけをリポジトリに置く。`tools/azure/` と同じ扱い。
 
+2026-12-21 から gen127 の時点へ 2 本の PR で段階的に更新している（A: API ページの生成器・検査と判断データ、B: IAM ページの生成器・データと errata）。A の時点で gen127 に揃うのは `tools/gen_ops.py`・`md_ops.py`・`sar_md.py`・`check_skills.py`・`fence_audit.py`・`check_errata.py`・`check_op_actions.py`・`run_checks.sh`・`unit_tree.py` と `data/model_notes.tsv`・`review_notes.tsv`・`added_drop.tsv`。`data/errata.tsv`、IAM 側（`gen_iam.py`・`iam_twins.py`・`data/iam-twins/`・`iam-no-example.txt`・`data/iam_notes.tsv`）は B が入るまで gen85 の時点のまま（`run_checks.sh` の `--iam-notes` / `--self-test-iam-notes` も B で足す）。
+
 - 中身は作業時のファイルを無加工でコピーしたもの（コード・メモ・表とも編集なし）。例外は下記「パスのプレースホルダー」の置き換えと、リポジトリ側だけで入った #3033 の `tools/check_skills.py` の変更（スキル直下の補助ファイル `coverage.md`・`layout.md`・`task-map.md`・`freshness.md` を日本語の検査から外し、件数の照合に含める）を gen85 の版に当て直したこと（作業ディレクトリの `check_skills.py` には入っていない）
 - 配布スキル（`skills/`）ではなく、`npx skills add` の対象外
 - このディレクトリから直接実行する想定ではない。下記の手順で `_/tools/aws/` へ戻してから使う
@@ -42,6 +44,16 @@ PY
 このアーカイブは分割 PR #2422〜#2427（1/6〜6/6）と、README の追記 1 本で投入した。2026-12-17 に gen85 の時点へ更新した（分割 PR 2 本。生成器・検査ツールとそれが読む data の PR を先に、残りのツールと README の PR を後に入れる）。
 
 その後、下記「除外したもの」の再取得・再生成を行う。
+
+### botocore の handlers.py の写し（`tools/run_checks.sh` → `tools/check_skills.py --botocore-handlers`）
+
+`data/botocore-1.44.15-handlers.py.txt`（68,835 B・1,792 行）は `boto/botocore` のタグ 1.44.15 の `botocore/handlers.py` を無加工で写したもの。収録しない。sha256 は `504f9fd31a56a197dd63ee46796f86de471c02e550b2813a5fbcfacf3bcd6819`（2026-12-21 にタグの raw と一致を確認）。
+
+```bash
+curl -sSL --fail -o _/tools/aws/data/botocore-1.44.15-handlers.py.txt \
+  https://raw.githubusercontent.com/boto/botocore/1.44.15/botocore/handlers.py
+shasum -a 256 _/tools/aws/data/botocore-1.44.15-handlers.py.txt
+```
 
 ## パスのプレースホルダー
 
