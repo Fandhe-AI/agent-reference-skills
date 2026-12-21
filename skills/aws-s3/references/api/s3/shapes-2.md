@@ -1461,6 +1461,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3/service/2006-03-01/s3-2006-03-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Deprecated: members of the data type `ReplicationRule`: `Prefix` is marked deprecated in the Smithy model (`smithy.api#deprecated`, no message); the model description of `ExistingObjectReplication` says "This parameter is no longer supported. To replicate existing objects, see Replicating existing objects with S3 Batch Replication in the Amazon S3 User Guide.".
 
 ## Related
 

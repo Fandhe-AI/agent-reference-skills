@@ -328,7 +328,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `integrationArn` | string | yes | length 1..1011; length 1..2048; pattern `^arn:.+$` | The ARN of an active AWS DevOps Agent integration in the account and Region of the configuration. At most 1011 characters, the AWS-wide ARN limit. |
+| `integrationArn` | string | yes | length 1..1011; pattern `^arn:.+$` | The ARN of an active AWS DevOps Agent integration in the account and Region of the configuration. At most 1011 characters, the AWS-wide ARN limit. |
 | `minimumSeverity` | [ObservationSeverity](shapes-1.md#observationseverity) | no |  | The lowest observation severity that starts an investigation. An investigation starts only for an observation whose severity, ranked LOW below MEDIUM below HIGH, is at or above this value. In a PutIntelligenceConfiguration request, an entry for the stored entry's integration sent without this member keeps the stored value. A new entry, or an entry for another integration, sent without it gets HIGH, so only HIGH observations start an investigation. GetIntelligenceConfiguration and the PutIntelligenceConfiguration output always show the value in effect, HIGH for an entry stored without one. |
 
 ### AwsCredentials
@@ -912,7 +912,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `type` | [IntelligenceNotificationTargetType](shapes-1.md#intelligencenotificationtargettype) | yes |  | The kind of destination. |
-| `arn` | string | yes | length 1..1011; length 1..2048; pattern `^arn:.+$` | For slack and pagerduty, the ARN of the connected integration, as returned by ListIntegrations, in the account and Region of the configuration. This is the integration ARN, not a channel or service ARN. For sns, the ARN of a standard SNS topic in the same partition and Region, in any account. At most 1011 characters, the AWS-wide ARN limit. |
+| `arn` | string | yes | length 1..1011; pattern `^arn:.+$` | For slack and pagerduty, the ARN of the connected integration, as returned by ListIntegrations, in the account and Region of the configuration. This is the integration ARN, not a channel or service ARN. For sns, the ARN of a standard SNS topic in the same partition and Region, in any account. At most 1011 characters, the AWS-wide ARN limit. |
 | `metadata` | map<string, string> | no | length ..20 | Target-specific metadata. The accepted keys depend on type, and any other key is rejected with ValidationException. - slack: channel (required), the Slack channel name, and channelId (optional), the Slack channel identifier. When a target is added, the service resolves the channel name to its identifier and stores it as channelId, and notifications are posted to that identifier, so renaming the channel does not break the target. A channel the integration's app cannot see is rejected. A channelId sent with a new target must identify the named channel. No other key is accepted. - pagerduty: service_name (required), the exact, case-sensitive name of the PagerDuty service or event orchestration to page, and the optional keys serviceId (the PagerDuty service identifier), class, group, and component. No other key is accepted. - sns: absent or empty. No key is accepted. |
 
 ### IntelligenceNotificationTargetEntry
@@ -1188,7 +1188,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `type` | [NotificationTargetType](shapes-1.md#notificationtargettype) | yes |  | The type of notification target. |
-| `arn` | string | yes | length 1..1024; length 1..2048; pattern `^arn:.+$` | The Amazon Resource Name (ARN) of the notification target. For {@code slack} and {@code pagerduty}, an integration ARN as returned by {@code ListIntegrations}. |
+| `arn` | string | yes | length 1..1024; pattern `^arn:.+$` | The Amazon Resource Name (ARN) of the notification target. For {@code slack} and {@code pagerduty}, an integration ARN as returned by {@code ListIntegrations}. |
 | `metadata` | map<string, string> | no | length ..20 | Additional target-specific metadata. |
 
 ### NotificationTargetType

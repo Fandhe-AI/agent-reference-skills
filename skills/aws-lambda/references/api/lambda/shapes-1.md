@@ -171,8 +171,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `TimeoutSeconds` | integer | no | range 0..99999999; range 0..; model default `0` | The timeout for the callback operation in seconds. If not specified or set to 0, the callback has no timeout. |
-| `HeartbeatTimeoutSeconds` | integer | no | range 0..99999999; range 0..; model default `0` | The heartbeat timeout for the callback operation, in seconds. If not specified or set to 0, heartbeat timeout is disabled. |
+| `TimeoutSeconds` | integer | no | range 0..99999999; model default `0` | The timeout for the callback operation in seconds. If not specified or set to 0, the callback has no timeout. |
+| `HeartbeatTimeoutSeconds` | integer | no | range 0..99999999; model default `0` | The heartbeat timeout for the callback operation, in seconds. If not specified or set to 0, heartbeat timeout is disabled. |
 
 ### CallbackStartedDetails
 
@@ -1461,6 +1461,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lambda/service/2015-03-31/lambda-2015-03-31.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Mentions deprecation: members of the data type `FunctionConfiguration`: the model description of `Runtime` says "The following list includes deprecated runtimes. Lambda blocks creating new functions and updating existing functions shortly after each runtime is deprecated. For more information, see Runtime use after deprecation." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 - Corrected from the official docs: the model documentation of `EventSourceMappingConfiguration.FilterCriteria` says "response of ListEventSourceMapping API calls"; the operation is `ListEventSourceMappings`; the model has no operation `ListEventSourceMapping`. The AWS Lambda API Reference (ListEventSourceMappings) (https://docs.aws.amazon.com/lambda/latest/dg/API_ListEventSourceMappings.html, retrieved 2026-12-02) states "Lists event source mappings.". The table keeps the model text.
 
 ## Related

@@ -58,7 +58,7 @@ Request (`CreateMicrovmImageRequest`):
 | `description` | string | body | no |  | A description of the MicroVM image. |
 | `codeArtifact` | [CodeArtifact](shapes-1.md#codeartifact) | body | yes |  | The code artifact containing the application code and metadata for the MicroVM image. |
 | `logging` | [Logging](shapes-1.md#logging) | body | no |  | The logging configuration for build-time and runtime logs. Specify {"cloudWatch": {"logGroup": "..."}} to stream logs to a custom CloudWatch log group, or {"disabled": {}} to turn off logging. |
-| `egressNetworkConnectors` | list<string> | body | no | length ..1; length ..10 | The list of egress network connectors available to the MicroVM at image build time. |
+| `egressNetworkConnectors` | list<string> | body | no | length ..1 | The list of egress network connectors available to the MicroVM at image build time. |
 | `cpuConfigurations` | list<[CpuConfiguration](shapes-1.md#cpuconfiguration)> | body | no |  | The list of supported CPU configurations for the MicroVM. |
 | `resources` | list<[Resources](shapes-1.md#resources)> | body | no | length ..1 | The resource requirements for the MicroVM. |
 | `additionalOsCapabilities` | list<[Capability](shapes-1.md#capability)> | body | no |  | Additional OS capabilities granted to the MicroVM runtime environment. |
@@ -85,7 +85,7 @@ Response (`CreateMicrovmImageResponse`):
 | `description` | string | body |  | The description of the MicroVM image. |
 | `codeArtifact` | [CodeArtifact](shapes-1.md#codeartifact) | body |  | The code artifact containing the application code and metadata for the MicroVM image. |
 | `logging` | [Logging](shapes-1.md#logging) | body |  | The logging configuration for build-time and runtime logs. Specify {"cloudWatch": {"logGroup": "..."}} to stream logs to a custom CloudWatch log group, or {"disabled": {}} to turn off logging. |
-| `egressNetworkConnectors` | list<string> | body | length ..1; length ..10 | The list of egress network connectors available to the MicroVM at image build time. |
+| `egressNetworkConnectors` | list<string> | body | length ..1 | The list of egress network connectors available to the MicroVM at image build time. |
 | `cpuConfigurations` | list<[CpuConfiguration](shapes-1.md#cpuconfiguration)> | body |  | The list of supported CPU configurations for the MicroVM. |
 | `resources` | list<[Resources](shapes-1.md#resources)> | body | length ..1 | The resource requirements for the MicroVM. |
 | `additionalOsCapabilities` | list<[Capability](shapes-1.md#capability)> | body |  | Additional OS capabilities granted to the MicroVM runtime environment. |
@@ -297,7 +297,7 @@ Response (`GetMicrovmImageVersionOutput`):
 | `description` | string | body |  | The description of the version. |
 | `codeArtifact` | [CodeArtifact](shapes-1.md#codeartifact) | body |  | The code artifact for this version. |
 | `logging` | [Logging](shapes-1.md#logging) | body |  | The logging configuration for this version. |
-| `egressNetworkConnectors` | list<string> | body | length ..1; length ..10 | The list of egress network connectors available to the MicroVM at image build time. |
+| `egressNetworkConnectors` | list<string> | body | length ..1 | The list of egress network connectors available to the MicroVM at image build time. |
 | `cpuConfigurations` | list<[CpuConfiguration](shapes-1.md#cpuconfiguration)> | body |  | The list of supported CPU configurations for the MicroVM. |
 | `resources` | list<[Resources](shapes-1.md#resources)> | body | length ..1 | The resource requirements for the MicroVM. |
 | `additionalOsCapabilities` | list<[Capability](shapes-1.md#capability)> | body |  | Additional OS capabilities granted to the MicroVM runtime environment. |
@@ -671,7 +671,7 @@ Request (`UpdateMicrovmImageRequest`):
 | `description` | string | body | no |  | The description of the MicroVM image. |
 | `codeArtifact` | [CodeArtifact](shapes-1.md#codeartifact) | body | yes |  | The code artifact containing the application code and metadata for the MicroVM image. |
 | `logging` | [Logging](shapes-1.md#logging) | body | no |  | The logging configuration for build-time and runtime logs. Specify {"cloudWatch": {"logGroup": "..."}} to stream logs to a custom CloudWatch log group, or {"disabled": {}} to turn off logging. |
-| `egressNetworkConnectors` | list<string> | body | no | length ..1; length ..10 | The list of egress network connectors available to the MicroVM at image build time. |
+| `egressNetworkConnectors` | list<string> | body | no | length ..1 | The list of egress network connectors available to the MicroVM at image build time. |
 | `cpuConfigurations` | list<[CpuConfiguration](shapes-1.md#cpuconfiguration)> | body | no |  | The list of supported CPU configurations for the MicroVM. |
 | `resources` | list<[Resources](shapes-1.md#resources)> | body | no | length ..1 | The resource requirements for the MicroVM. |
 | `additionalOsCapabilities` | list<[Capability](shapes-1.md#capability)> | body | no |  | Additional OS capabilities granted to the MicroVM runtime environment. |
@@ -697,7 +697,7 @@ Response (`UpdateMicrovmImageResponse`):
 | `description` | string | body |  | The description of the MicroVM image. |
 | `codeArtifact` | [CodeArtifact](shapes-1.md#codeartifact) | body |  | The code artifact containing the application code and metadata for the MicroVM image. |
 | `logging` | [Logging](shapes-1.md#logging) | body |  | The logging configuration for build-time and runtime logs. Specify {"cloudWatch": {"logGroup": "..."}} to stream logs to a custom CloudWatch log group, or {"disabled": {}} to turn off logging. |
-| `egressNetworkConnectors` | list<string> | body | length ..1; length ..10 | The list of egress network connectors available to the MicroVM at image build time. |
+| `egressNetworkConnectors` | list<string> | body | length ..1 | The list of egress network connectors available to the MicroVM at image build time. |
 | `cpuConfigurations` | list<[CpuConfiguration](shapes-1.md#cpuconfiguration)> | body |  | The list of supported CPU configurations for the MicroVM. |
 | `resources` | list<[Resources](shapes-1.md#resources)> | body | length ..1 | The resource requirements for the MicroVM. |
 | `additionalOsCapabilities` | list<[Capability](shapes-1.md#capability)> | body |  | Additional OS capabilities granted to the MicroVM runtime environment. |
@@ -735,7 +735,7 @@ Response (`UpdateMicrovmImageVersionResponse`):
 | `description` | string | body |  | The description of the version. |
 | `codeArtifact` | [CodeArtifact](shapes-1.md#codeartifact) | body |  | The code artifact for this version. |
 | `logging` | [Logging](shapes-1.md#logging) | body |  | The logging configuration for this version. |
-| `egressNetworkConnectors` | list<string> | body | length ..1; length ..10 | The list of egress network connectors available to the MicroVM at image build time. |
+| `egressNetworkConnectors` | list<string> | body | length ..1 | The list of egress network connectors available to the MicroVM at image build time. |
 | `cpuConfigurations` | list<[CpuConfiguration](shapes-1.md#cpuconfiguration)> | body |  | The list of supported CPU configurations for the MicroVM. |
 | `resources` | list<[Resources](shapes-1.md#resources)> | body | length ..1 | The resource requirements for the MicroVM. |
 | `additionalOsCapabilities` | list<[Capability](shapes-1.md#capability)> | body |  | Additional OS capabilities granted to the MicroVM runtime environment. |

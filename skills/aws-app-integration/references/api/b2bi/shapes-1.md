@@ -1089,6 +1089,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/b2bi/service/2022-06-23/b2bi-2022-06-23.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Deprecated: members of the data type `TransformerSummary`: `fileFormat` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This is a legacy trait. Please use input-conversion or output-conversion."); `mappingTemplate` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This is a legacy trait. Please use input-conversion or output-conversion."); `ediType` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This is a legacy trait. Please use input-conversion or output-conversion."); `sampleDocument` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This is a legacy trait. Please use input-conversion or output-conversion.").
 
 ## Related
 

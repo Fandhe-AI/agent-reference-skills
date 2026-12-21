@@ -13,7 +13,7 @@ Operations of `b2bi` (sdkId `b2bi`, protocol `awsJson1_0`), from the Smithy mode
 ### `TestMapping`
 
 - Maps the input file according to the provided template file. The API call downloads the file contents from the Amazon S3 location, and passes the contents in as a string, to the `inputFileContent` parameter.
-- HTTP: `POST /testmapping` (success 201)
+- HTTP: `POST /` with `X-Amz-Target: B2BI.TestMapping`
 - CLI: `aws b2bi test-mapping`
 - boto3: `test_mapping` (client `b2bi`)
 - IAM actions: `b2bi:TestMapping`
@@ -54,7 +54,7 @@ Example from the model (`smithy.api#examples` of `TestMapping`, lines 5357-5367 
 ### `TestParsing`
 
 - Parses the input EDI (electronic data interchange) file. The input file has a file size limit of 250 KB.
-- HTTP: `POST /testparsing` (success 201)
+- HTTP: `POST /` with `X-Amz-Target: B2BI.TestParsing`
 - CLI: `aws b2bi test-parsing`
 - boto3: `test_parsing` (client `b2bi`)
 - IAM actions: `b2bi:TestParsing`
@@ -236,7 +236,7 @@ Example from the model (`smithy.api#examples` of `TestParsing`, lines 5533-5591 
 ### `UntagResource`
 
 - Detaches a key-value pair from the specified resource, as identified by its Amazon Resource Name (ARN). Resources are capability, partnership, profile, transformers and other entities.
-- HTTP: `DELETE /tags/{ResourceARN}` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: B2BI.UntagResource`
 - CLI: `aws b2bi untag-resource`
 - boto3: `untag_resource` (client `b2bi`)
 - IAM actions: `b2bi:UntagResource`
@@ -270,7 +270,7 @@ Example from the model (`smithy.api#examples` of `UntagResource`, lines 5954-596
 ### `UpdateCapability`
 
 - Updates some of the parameters for a capability, based on the specified parameters. A trading capability contains the information required to transform incoming EDI documents into JSON or XML outputs.
-- HTTP: `PATCH /capabilities/{capabilityId}` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: B2BI.UpdateCapability`
 - CLI: `aws b2bi update-capability`
 - boto3: `update_capability` (client `b2bi`)
 - IAM actions: `b2bi:UpdateCapability`
@@ -373,7 +373,7 @@ Example from the model (`smithy.api#examples` of `UpdateCapability`, lines 6034-
 ### `UpdatePartnership`
 
 - Updates some of the parameters for a partnership between a customer and trading partner. A partnership represents the connection between you and your trading partner. It ties together a profile and one or more trading capabilities.
-- HTTP: `PATCH /partnerships/{partnershipId}` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: B2BI.UpdatePartnership`
 - CLI: `aws b2bi update-partnership`
 - boto3: `update_partnership` (client `b2bi`)
 - IAM actions: `b2bi:UpdatePartnership`
@@ -438,7 +438,7 @@ Example from the model (`smithy.api#examples` of `UpdatePartnership`, lines 6242
 ### `UpdateProfile`
 
 - Updates the specified parameters for a profile. A profile is the mechanism used to create the concept of a private network.
-- HTTP: `PATCH /profiles/{profileId}` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: B2BI.UpdateProfile`
 - CLI: `aws b2bi update-profile`
 - boto3: `update_profile` (client `b2bi`)
 - IAM actions: `b2bi:UpdateProfile`
@@ -501,7 +501,7 @@ Example from the model (`smithy.api#examples` of `UpdateProfile`, lines 6425-644
 ### `UpdateTransformer`
 
 - Updates the specified parameters for a transformer. A transformer can take an EDI file as input and transform it into a JSON-or XML-formatted document. Alternatively, a transformer can take a JSON-or XML-formatted document as input and transform it into an EDI file.
-- HTTP: `PATCH /transformers/{transformerId}` (success 200)
+- HTTP: `POST /` with `X-Amz-Target: B2BI.UpdateTransformer`
 - CLI: `aws b2bi update-transformer`
 - boto3: `update_transformer` (client `b2bi`)
 - IAM actions: `b2bi:UpdateTransformer`
@@ -689,6 +689,7 @@ Example from the model (`smithy.api#examples` of `UpdateTransformer`, lines 6608
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/b2bi/service/2022-06-23/b2bi-2022-06-23.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Deprecated: input members of the operation `UpdateTransformer`: `fileFormat` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This is a legacy trait. Please use input-conversion or output-conversion."); `mappingTemplate` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This is a legacy trait. Please use input-conversion or output-conversion."); `ediType` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This is a legacy trait. Please use input-conversion or output-conversion."); `sampleDocument` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This is a legacy trait. Please use input-conversion or output-conversion.").
+- Deprecated: output members of the operation `UpdateTransformer`: `fileFormat` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This is a legacy trait. Please use input-conversion or output-conversion."); `mappingTemplate` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This is a legacy trait. Please use input-conversion or output-conversion."); `ediType` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This is a legacy trait. Please use input-conversion or output-conversion."); `sampleDocument` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This is a legacy trait. Please use input-conversion or output-conversion.").
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_b2bi.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
 - Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/b2bi/2022-06-23/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.

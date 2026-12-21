@@ -260,7 +260,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `CaptureArguments` | list<string> | no | length ..10 | The function arguments to capture. Omit to capture defaults, use an empty list to capture none, use `["*"]` to capture all arguments, or specify argument names to capture selectively (up to 10 entries). |
 | `CaptureReturn` | boolean | no |  | Whether to capture the return value. Defaults to false. |
 | `CaptureStackTrace` | boolean | no |  | Whether to capture a stack trace when the instrumentation point is hit. Defaults to true. |
-| `CaptureLocals` | list<string> | no | length ..20; length ..10 | The local variables to capture by name. Omit or pass an empty list to capture none. You can specify up to 20 names. |
+| `CaptureLocals` | list<string> | no | length ..20 | The local variables to capture by name. Omit or pass an empty list to capture none. You can specify up to 20 names. |
 | `CaptureLimits` | [CaptureLimitsConfig](shapes-1.md#capturelimitsconfig) | yes |  | Safety limits that bound what is captured, including hit counts, string length, collection depth, and stack trace size. |
 
 ### CodeLocation

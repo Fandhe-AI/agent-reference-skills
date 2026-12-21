@@ -382,6 +382,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/appintegrations/service/2020-07-29/appintegrations-2020-07-29.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Deprecated: members of the data type `ApplicationSummary`: `IsService` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "IsService has been deprecated in favor of ApplicationType", since "2025-12-01").
 
 ## Related
 

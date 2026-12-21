@@ -1108,7 +1108,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 - HTTP: `GET /tags/{resourceARN}`
 - CLI: `aws qapps list-tags-for-resource`
 - boto3: `list_tags_for_resource` (client `qapps`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `qapps:ListTagsForResource`
 - Read-only
 
 Request (`ListTagsForResourceRequest`):
@@ -1241,7 +1241,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 - HTTP: `POST /tags/{resourceARN}`
 - CLI: `aws qapps tag-resource`
 - boto3: `tag_resource` (client `qapps`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `qapps:TagResource`
 - Idempotent
 
 Request (`TagResourceRequest`):
@@ -1277,7 +1277,7 @@ Example from the model (`smithy.api#examples` of `TagResource`, lines 6255-6263 
 - HTTP: `DELETE /tags/{resourceARN}`
 - CLI: `aws qapps untag-resource`
 - boto3: `untag_resource` (client `qapps`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `qapps:UntagResource`
 - Idempotent
 
 Request (`UntagResourceRequest`):
@@ -1420,8 +1420,7 @@ Example from the model (`smithy.api#examples` of `UpdateLibraryItemMetadata`, li
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/qapps/service/2023-11-27/qapps-2023-11-27.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_qapps.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation (or that every action it maps is documented for another API; see the line below).
-- Checked against the actions table of the Service Authorization Reference: the "API operations defined by" entry of these operations lists actions whose own entries in the actions table link to an operation of another API (the reference lists same-named operations of several APIs under one entry); only those actions are left out. `ListTagsForResource`: the entry lists `qapps:ListTagsForResource`; the actions table links `qapps:ListTagsForResource` to https://docs.aws.amazon.com/amazonq/latest/api-reference/API_ListTagsForResource.html, so that action is not shown; shown as "not listed" because no other action is documented for this operation | `TagResource`: the entry lists `qapps:TagResource`; the actions table links `qapps:TagResource` to https://docs.aws.amazon.com/amazonq/latest/api-reference/API_TagResource.html, so that action is not shown; shown as "not listed" because no other action is documented for this operation | `UntagResource`: the entry lists `qapps:UntagResource`; the actions table links `qapps:UntagResource` to https://docs.aws.amazon.com/amazonq/latest/api-reference/API_UntagResource.html, so that action is not shown; shown as "not listed" because no other action is documented for this operation.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_qapps.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
 - Added from the actions table of the Service Authorization Reference: the "API operations defined by" entry does not list these actions, but their own entries in the actions table link to the operation's API Reference page. `PredictQApp`: `qapps:PredictQApp` (linked to https://docs.aws.amazon.com/amazonq/latest/api-reference/API_qapps_PredictQApp.html).
 - Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/qapps/2023-11-27/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
