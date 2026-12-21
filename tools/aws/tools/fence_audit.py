@@ -35,7 +35,7 @@ if twins:
 import json
 
 # B として許す行（ユーザー決定 2026-12-01: method / URI / X-Amz-Target / query 系の Action・Version のみ、値なし）
-B_LINE = [re.compile(r'^(GET|POST|PUT|DELETE|PATCH|HEAD) /\S* HTTP/1\.1$'),
+B_LINE = [re.compile(r'^(GET|POST|PUT|DELETE|PATCH|HEAD) /\S*( HTTP/1\.1)?$'),   # gen120: 双方向ストリーミング operation は HTTP のバージョン無し（正誤は expected_request が決める）
           re.compile(r'^X-Amz-Target: [A-Za-z0-9_.]+$'),
           re.compile(r'^Action=[A-Za-z0-9]+&Version=[0-9-]+$'),
           re.compile(r'^$')]
@@ -97,14 +97,22 @@ def expected_request(src, op):
     if o is None:
         return None
     t = sh[o].get('traits', {})
-    if 'smithy.api#http' in t:
-        return [f"{t['smithy.api#http']['method']} {t['smithy.api#http']['uri']} HTTP/1.1"]
+    # gen92: プロトコルの規則を先に見る（awsJson / awsQuery / ec2Query / rpcv2Cbor では smithy.api#http は送信に使われない）
+    # gen120: 入力にも出力にもイベントストリーム（smithy.api#streaming の union を指すメンバー）がある operation は HTTP/2 専用で、
+    # 要求行に " HTTP/1.1" を付けない（check_skills.py rl_bidi と同じ判定を、このファイルで独立に書いたもの）
+    def _es(tid):
+        st = sh.get(tid) if tid else None
+        return bool(st) and any(sh.get(m['target'], {}).get('type') == 'union' and 'smithy.api#streaming' in sh[m['target']].get('traits', {})
+                                for m in st.get('members', {}).values())
+    ver = '' if _es(sh[o].get('input', {}).get('target')) and _es(sh[o].get('output', {}).get('target')) else ' HTTP/1.1'
     if any(k.startswith('aws.protocols#awsJson') for k in tr):
-        return ['POST / HTTP/1.1', f"X-Amz-Target: {sid.split('#')[1]}.{op}"]
+        return [f'POST /{ver}', f"X-Amz-Target: {sid.split('#')[1]}.{op}"]
     if 'aws.protocols#awsQuery' in tr or 'aws.protocols#ec2Query' in tr:
-        return ['POST / HTTP/1.1', '', f"Action={op}&Version={sh[sid].get('version', '')}"]
+        return [f'POST /{ver}', '', f"Action={op}&Version={sh[sid].get('version', '')}"]
     if 'smithy.protocols#rpcv2Cbor' in tr:
-        return [f"POST /service/{sid.split('#')[1]}/operation/{op} HTTP/1.1"]
+        return [f"POST /service/{sid.split('#')[1]}/operation/{op}{ver}"]
+    if 'smithy.api#http' in t:
+        return [f"{t['smithy.api#http']['method']} {t['smithy.api#http']['uri']}{ver}"]
     return None
 
 

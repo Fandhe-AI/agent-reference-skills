@@ -165,9 +165,21 @@ def snippet(pick, twin_dir):
 
 
 def origin_text(pick):
-    """picks.tsv の origin（iam_twins.py: own = サービス自身の docs、iam-ug = IAM User Guide）に合わせた出典の説明。"""
+    """picks.tsv の origin（iam_twins.py: own = サービス自身の docs、iam-ug = IAM User Guide、successor = 後継サービスの
+    ガイド。successor.tsv の行）に合わせた出典の説明。"""
+    if pick.get('origin') == 'successor':
+        return (f"a policy example from the {SUCC[pick['prefix']]['successor_guide']}, the guide of the successor service "
+                'named by the service\'s own guide (see Notes)')
     return ('a policy example from the IAM User Guide' if pick.get('origin') == 'iam-ug'
             else 'a policy example from the service\'s own documentation')
+
+
+def successor_note(pick):
+    """origin successor の Notes の出典行の後半: 自前ガイドの移行の明記（逐語）と、その twin の取得日。"""
+    s = SUCC[pick['prefix']]
+    return (f"of the {s['successor_guide']}, the guide of the successor service: the service's own guide states the move on "
+            f"{html_of(s['statement_url'])} (retrieved {SUCC_DATE[pick['prefix']]} as the Markdown twin {s['statement_url']}): "
+            f"\"{s['statement']}\"")
 
 
 def html_of(twin_url):
@@ -176,6 +188,7 @@ def html_of(twin_url):
 
 
 NOEXT = {}   # iam_twins.py の noex.tsv（picks.tsv と同じディレクトリ）。main() で読む
+SUCC, SUCC_DATE = {}, {}   # iam_twins.py --successor の入力 successor.tsv と statement_url の取得日（manifest.tsv）。main() で読む
 UNPUB = {}   # iam_twins.py --unpublished の入力 unpublished.tsv（picks.tsv と同じディレクトリ、無ければ空）。main() で読む
 
 
@@ -189,6 +202,13 @@ def noex_note(p):
     act = f'a JSON policy example whose `Action` or `NotAction` names `{p}:`'
     ug = f"{r['iamug_pages']} pages of the IAM User Guide"
     if r['kind'] == 'none':
+        # gen86: own の twin に初回取得日以外のもの（links-extra.tsv で後から取得したページ）があれば、その日付を書く
+        # （noex.tsv の own_retrieved 列。列が無い・空・初回取得日だけなら従来の文のまま）
+        od = sorted({d or TWIN_DATE for d in (r.get('own_retrieved') or '').split()} or {TWIN_DATE})
+        if od != [TWIN_DATE]:
+            return (f"- No policy example: none of the searched AWS documentation pages ({r['own_pages']} page(s) of the "
+                    f"service's own guide, Markdown twins retrieved {' and '.join(od)}, and {ug}, Markdown twins retrieved "
+                    f"{TWIN_DATE}) contains {act}.")
         return (f"- No policy example: none of the searched AWS documentation pages ({r['own_pages']} page(s) of the "
                 f"service's own guide and {ug}, Markdown twins retrieved {TWIN_DATE}) contains {act}.")
     if r['kind'] == 'unreachable':
@@ -199,6 +219,16 @@ def noex_note(p):
         # gen83: サービス自身のガイドが公開されなくなった prefix（iam_twins.py --unpublished、picks.tsv と同じディレクトリの
         # unpublished.tsv）。取得の失敗ではなく、確かめた URL がすべて HTTP 404 であることを書く
         u = UNPUB[p]
+        if (u.get('wording') or 'retired') == 'not-found':
+            # gen86: 公開をやめたと確かめられない prefix（SAR のリンク先が 404 で、ガイドの索引・目次も 404）。
+            # 「公開されなくなった」とは書かず、確かめた事実だけを書く
+            return (f"- No policy example: the service's own guide is not published at the address that the Service "
+                    f"Authorization Reference links: that IAM page ({u['guide_url']}), its Markdown twin, the guide's index "
+                    f"and its table of contents all return HTTP 404 (checked {u['checked']}), so no page of the service's "
+                    f"own guide could be searched; none of the {ug} searched (Markdown twins retrieved {TWIN_DATE}) "
+                    f"contains {act}.")
+        if (u.get('wording') or 'retired') != 'retired':
+            raise SystemExit(f"{p}: unknown wording {u.get('wording')!r} in unpublished.tsv")
         return (f"- No policy example: the service's own guide is no longer published: the IAM page that the Service "
                 f"Authorization Reference links ({u['guide_url']}), its Markdown twin, the guide's index and its table of "
                 f"contents all return HTTP 404 (checked {u['checked']}), so no page of the service's own guide exists to "
@@ -260,9 +290,19 @@ def _blocks(p, m):
     H = (HEADS[0], None, ['| Action | Description | Access level | Resource types (*required) | Condition keys |',
                           '|---|---|---|---|---|'])
     for an, a in m['actions'].items():
-        out.append((H, f"| {code(f'{p}:{an}')} | {cell(a['description']) or 'not listed'} | {cell(a['access']) or 'not listed'} | "
-                       f"{cell(', '.join(a['resource_list'])) or 'not listed'} | "
-                       f"{', '.join(code(x) for x in a['condkey_list']) or 'not listed'} |"))
+        sc = a.get('scenarios')
+        # gen105（PR #3317 の P1、devicefarm:ScheduleRun）: SCENARIO の行を持つ action は、SAR の表の行のとおり、SCENARIO 以外の行の
+        # 集計 1 行と、シナリオごとの行（Action と Access level のセルは空 = 上の行の続き）に分ける。1 つの表の単位（改行入りの
+        # 文字列）なのでページ分割で離れない。行頭が "| `" の行は action ごとに 1 行のまま（件数照合は変わらない）
+        d_, rl_, cl_ = ((a['base_description'], a['base_resource_list'], a['base_condkey_list']) if sc else
+                        (a['description'], a['resource_list'], a['condkey_list']))
+        row = (f"| {code(f'{p}:{an}')} | {cell(d_) or 'not listed'} | {cell(a['access']) or 'not listed'} | "
+               f"{cell(', '.join(rl_)) or 'not listed'} | "
+               f"{', '.join(code(x) for x in cl_) or 'not listed'} |")
+        for sd, srl, scl in sc or []:
+            row += (f"\n|  | {cell(sd)} |  | {cell(', '.join(srl)) or 'not listed'} | "
+                    f"{', '.join(code(x) for x in scl) or 'not listed'} |")
+        out.append((H, row))
     H = (HEADS[1], None, ['| Resource type | ARN | Condition keys |', '|---|---|---|'])
     for rn, r in m['resources'].items():
         arns = [x.strip() for x in unlink(r['arn']).split('<br />') if x.strip()]
@@ -288,6 +328,10 @@ def op_cell(p, op, sdk, acts):
     畳んでいる行（gen_ops.py の md_ops.refine が <out>.refined.tsv に書いた行）は、項目が 1 つのモデルにしか割り当たらなければ
     検証後の対応（API reference ページと同じ。action 表のリンクで決めたもの）に置き換え、何も残らなければ "not listed"。
     複数のモデルに割り当たり、モデルごとに対応が違う項目は節のとおり写し、行に "differs by API; see Notes" を付ける。"""
+    def _j(lst):
+        # gen98（PR #3290 の Codex P2）: 節の項目が同じ action を 2 回挙げることがある（bcm-data-exports の CreateExport の
+        # cur:PutReportDefinition、kinesis の ReceiveQueueRecords）。セルは最初の出現順で 1 回ずつ（md_ops.opmap と同じ）
+        return ', '.join(code(x) for x in dict.fromkeys(lst)) or 'not listed'
     k = (op, ','.join(sdk) or '-')
     r = REF_ITEMS.get(p, {}).get(k)
     ad = ADD_ITEMS.get(p, {}).get(k)
@@ -296,14 +340,14 @@ def op_cell(p, op, sdk, acts):
     if ad is not None:
         per = added_per_model(acts, ad)
         if per is None:
-            return (', '.join(code(x) for x in acts) or 'not listed') + ' (differs by API; see Notes)'
-        return ', '.join(code(x) for x in per) or 'not listed'
+            return _j(acts) + ' (differs by API; see Notes)'
+        return _j(per)
     if r is None:
-        return ', '.join(code(x) for x in acts) or 'not listed'
+        return _j(acts)
     models, shown = r
     if len(models) == 1 and models[0] in shown:
-        return ', '.join(code(x) for x in shown[models[0]]) or 'not listed'
-    return (', '.join(code(x) for x in acts) or 'not listed') + ' (differs by API; see Notes)'
+        return _j(shown[models[0]])
+    return _j(acts) + ' (differs by API; see Notes)'
 
 
 def added_per_model(acts, ad):
@@ -360,7 +404,8 @@ def gen(p, m, pages, pick, twin_dir, np_, secs=None):
         _, nl, first, kd = snippet_body(pick, twin_dir)
         tail.append(f"- Source: {html_of(pick['url'])} (retrieved {pick_date(pick)} as the Markdown twin {pick['url']}). "
                     'The policy example in Signature / Usage is copied from this page '
-                    + ('of the IAM User Guide' if pick.get('origin') == 'iam-ug' else 'of the service\'s own documentation')
+                    + ('of the IAM User Guide' if pick.get('origin') == 'iam-ug' else successor_note(pick)
+                       if pick.get('origin') == 'successor' else 'of the service\'s own documentation')
                     + (' with the change described in the next line' if nl else '')
                     + ' (code in the AWS documentation: MIT-0).')
         if kd == 'link':
@@ -381,6 +426,10 @@ def gen(p, m, pages, pick, twin_dir, np_, secs=None):
                     'description, access level, resource types and condition keys.')
     elif len(m['titles']) > 1:
         raise SystemExit(f'{p}: several SAR sections but no per-section data')
+    for r_ in IAM_NOTES:
+        if r_['prefix'] == p:
+            r_['_used'] = True
+            tail.append(r_['note'])
     tail.append(np_note(p, np_))
     if REF_ITEMS.get(p):
         # 2026-12-03（#1826 の Codex P1）: 節の項目が別 API の同名 operation の action を畳んでいる行は、表で検証後の対応を
@@ -398,6 +447,30 @@ def gen(p, m, pages, pick, twin_dir, np_, secs=None):
                         'rows, the other actions of the entry are kept, and actions whose entries in the actions table link '
                         'to this API\'s operation are added (the same mapping as the API reference pages generated from the '
                         'service models). "not listed" in these rows means that no action remains.')
+            # gen97（PR #3280、Lex V1 StartImport / DeleteBot）: 同じ prefix の別の節の action 表にだけある action（リンクが
+            # operation ページでないもの）も外れている（md_ops.refine の UNATTR）。節ごとの表から同じ判定で名前を出す
+            from op_links import link_of
+            un = []
+            for op, sdk in one:
+                ms, sh = REF_ITEMS[p][(op, sdk)]
+                for t_, an_, s_ in (secs or []):
+                    for o_, sdk_, acts_ in s_['opitems']:
+                        if o_ != op or (','.join(sdk_) or '-') != sdk:
+                            continue
+                        for a in acts_:
+                            pa, _, na = a.partition(':')
+                            if (pa != p or a in sh[ms[0]] or na in s_['actions']
+                                    or any(link_of(u) for u in m['actions'].get(na, {}).get('doc_urls', []))):
+                                continue
+                            oth = [t2 for t2, an2, s2 in secs if an2 != an_ and na in s2['actions']]
+                            if oth:
+                                un.append((op, a, t_, oth))
+            if un:
+                tail.append('- Also left out of these rows: actions of such an entry that have no entry in the actions table of '
+                            'the section that lists the operation and are defined only in the actions table of another '
+                            'section of this prefix, so they cannot be attributed to this API: '
+                            + '; '.join(f'`{op}` (section {t_}): `{a}` (defined only in {" / ".join(oth)})'
+                                        for op, a, t_, oth in un) + '.')
         if multi:
             parts = []
             for op, sdk, ms, sh in multi:
@@ -448,7 +521,10 @@ def gen(p, m, pages, pick, twin_dir, np_, secs=None):
                 prev, first = h, False
             L.append(row)
         L.append('')
-        L += tail
+        # gen105: シナリオの行（Action セルが空の行）があるページだけ、その読み方を SAR の Source 行の次に 1 行足す
+        sc_note = ['- A row with an empty Action cell continues the action above it: SCENARIO rows of the Service '
+                   'Authorization Reference (no Access level of their own).'] if any('\n|  |' in r_ for _, r_ in pu) else []
+        L += tail[:3] + sc_note + tail[3:]
         if n > 1:
             others = ', '.join(f'[{p}-{k}.md]({p}-{k}.md)' for k in range(1, n + 1) if k != i)
             L.append(f'- Other parts of this prefix: {others}.')
@@ -542,6 +618,48 @@ def load_sar_fixes():
             SAR_FIXES.append(r)
 
 
+# 2026-12-21（gen123、PR #3397 の Codex P1 = Lex V1 のサポート終了情報が iam-actions/lex.md に無い）: data/iam_notes.tsv（列 prefix /
+# note / evidence）。prefix のページ（分割時は全パート）の ## Notes に、"- Not published:" の行の前へ note を 1 行置く。note は
+# "- " で始まる 1 行の英語。evidence（` ||| ` 区切りの `<url> => <文字列>`）は gen_ops.py の data/model_notes.tsv と同じ規則: url は
+# docs.aws.amazon.com で note に含まれ、data/errata-src/ に保存した写しがあり、文字列がその写しに verbatim で在る（確かめられなければ
+# 止める）。どの prefix のページにも当たらない行も止める（全件生成のとき）。
+IAM_NOTES = []
+
+
+def _iam_twin_path(url):
+    rel = re.sub(r'\.html$', '.md', url.split('https://docs.aws.amazon.com/', 1)[-1].split('#')[0])
+    return os.path.join(A, 'data', 'errata-src', rel.replace('/', '__'))
+
+
+def load_iam_notes():
+    path = os.path.join(A, 'data', 'iam_notes.tsv')
+    if not os.path.exists(path):
+        return
+    norm = lambda s: re.sub(r'\s+', ' ', s).strip()
+    for i, r in enumerate(csv.DictReader(open(path, encoding='utf-8'), delimiter='\t'), 2):
+        r['_line'] = i
+        if not r['prefix'] or not r['note'].startswith('- ') or '\n' in r['note']:
+            raise SystemExit(f'iam_notes.tsv:{i}: needs a prefix and a one-line note starting with "- "')
+        if re.search(r'\]\((?!https?://)', r['note']):
+            raise SystemExit(f'iam_notes.tsv:{i}: note must not contain relative links')
+        for ev in [x for x in r['evidence'].split(' ||| ') if x.strip()]:
+            url, _, q = ev.partition(' => ')
+            src = _iam_twin_path(url.strip())
+            if not url.startswith('https://docs.aws.amazon.com/') or url.strip() not in r['note']:
+                raise SystemExit(f'iam_notes.tsv:{i}: evidence url must be a docs.aws.amazon.com URL named in the note: {url}')
+            if not os.path.exists(src):
+                raise SystemExit(f'iam_notes.tsv:{i}: no saved copy of {url} ({os.path.basename(src)})')
+            if norm(q) not in norm(open(src, encoding='utf-8').read()):
+                raise SystemExit(f'iam_notes.tsv:{i}: evidence not verbatim in {os.path.basename(src)}: {q[:60]}')
+        IAM_NOTES.append(r)
+
+
+def check_iam_notes_used():
+    unused = [r['_line'] for r in IAM_NOTES if not r.get('_used')]
+    if unused:
+        raise SystemExit(f'iam_notes.tsv lines did not match any page: {unused}')
+
+
 def apply_sar_fixes(p, res):
     rows = [r for r in SAR_FIXES if r['prefix'] == p]
     if not rows:
@@ -613,11 +731,24 @@ def main():
     up = os.path.join(os.path.dirname(os.path.abspath(picks_tsv)), 'unpublished.tsv')
     if os.path.exists(up):
         UNPUB.update({r['prefix']: r for r in csv.DictReader(open(up, encoding='utf-8'), delimiter='\t')})
+    sp = os.path.join(os.path.dirname(os.path.abspath(picks_tsv)), 'successor.tsv')
+    if os.path.exists(sp):
+        SUCC.update({r['prefix']: r for r in csv.DictReader(open(sp, encoding='utf-8'), delimiter='\t')})
+        man = {r['url']: r for r in csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(picks_tsv)),
+               'manifest.tsv'), encoding='utf-8'), delimiter='\t')}
+        for q, r in SUCC.items():
+            SUCC_DATE[q] = man[r['statement_url']]['retrieved']
+            if (picks.get(q) or {}).get('origin') != 'successor':
+                raise SystemExit(f'{q}: successor.tsv row but picks.tsv origin is not successor')
+    for q, r in picks.items():
+        if r.get('origin') == 'successor' and q not in SUCC:
+            raise SystemExit(f'{q}: picks.tsv origin successor without a successor.tsv row')
     for q, r in NOEXT.items():
         if (r['kind'] == 'unpublished') != (q in UNPUB):
             raise SystemExit(f'{q}: noex.tsv kind {r["kind"]} does not match unpublished.tsv')
     np_ = load_np(np_tsv)
     load_sar_fixes()
+    load_iam_notes()
     if mode == 'skills':
         owner = {}
         for r in csv.DictReader(open(os.path.join(A, 'assign.tsv'), encoding='utf-8'), delimiter='\t'):
@@ -649,6 +780,7 @@ def main():
                 print(p, fn, 'lines', len(L), 'bytes', len(t.encode()), 'fence', 'yes' if p in picks else 'no')
         if sys.argv[8:] == ['--all']:
             check_sar_fixes_used()
+            check_iam_notes_used()
         for out, rows in readme.items():
             open(os.path.join(out, 'README.md'), 'w', encoding='utf-8').write(
                 '\n'.join(['# IAM actions', '', '| Name | Description | Path |', '|---|---|---|'] + rows) + '\n')

@@ -464,17 +464,26 @@ class Model:
                 self.named_deps(m['target'], acc)
 
 
-def constraints(model, m):
-    """メンバーとターゲットの制約 trait を 1 セル分の文字列にする。"""
+def constraints(model, m, pat_fix=None):
+    """メンバーとターゲットの制約 trait を 1 セル分の文字列にする。pat_fix は (old, new): 実効の pattern の中の old を new に
+    置き換える（gen96、kind adapted の `pattern:` 行。adapted_pattern）。"""
     out = []
-    for src in (m.get('traits', {}), model.sh.get(m['target'], {}).get('traits', {})):
+    # gen94（PR #3271 の Codex P2 = cost-optimization-hub の maxResults に range 0..1000 と 0..100 が並んだ）: Smithy では
+    # メンバーに付けた trait が target の同名の trait を置き換える（値の併合はしない）。length / range / pattern は、メンバーに
+    # その trait があればメンバーの値だけ、無ければ target の値を出す（実効の制約だけ）
+    # 並び順は従来どおり（メンバーの trait、続いて target の trait）。target の trait はメンバーに同名が無いときだけ
+    mt_ = m.get('traits', {})
+    for src in (mt_, {k: v for k, v in model.sh.get(m['target'], {}).get('traits', {}).items() if k not in mt_}):
         if 'smithy.api#length' in src:
             l = src['smithy.api#length']; out.append(f"length {l.get('min', '')}..{l.get('max', '')}")
         if 'smithy.api#range' in src:
             r = src['smithy.api#range']; out.append(f"range {r.get('min', '')}..{r.get('max', '')}")
         if 'smithy.api#pattern' in src:
             # パターン内の制御文字（JSON で \t \n 等をデコードした実文字）は表を壊すので、エスケープ表記に戻す
-            pat = ''.join({'\t': '\\t', '\n': '\\n', '\r': '\\r'}.get(ch, ch) for ch in src['smithy.api#pattern'])
+            raw = src['smithy.api#pattern']
+            if pat_fix and pat_fix[0] in raw:
+                raw = raw.replace(pat_fix[0], pat_fix[1])
+            pat = ''.join({'\t': '\\t', '\n': '\\n', '\r': '\\r'}.get(ch, ch) for ch in raw)
             out.append(f"pattern {code_span(pat)}")   # ` を含むパターン（37 個）は長い区切り（gen71）
     mt = m.get('traits', {})
     if 'smithy.api#default' in mt and mt['smithy.api#default'] is not None:
@@ -545,8 +554,14 @@ def load_errata(path):
         # match が `pattern:` で始まる行（2026-12-14、#2925 の local-llm P1 = bedrock-agent の TaggableResourcesArn の `/d{12}`）:
         # 説明ではなく、メンバーに効く smithy.api#pattern（メンバー自身か target の trait）に `pattern:` の後ろの文字列がある行。
         # 公式の正規表現は自作の正規表現に差し替えないので kind inconsistency だけ（表のセルは verbatim のまま、Notes に 1 行）
-        if r['match'].startswith('pattern:') and (r['kind'] != 'inconsistency' or r['member'] in ('-', '*')
-                                                   or r.get('table_text')):
+        # gen96（PR #3273 の local-llm P1 = devops-agent の returnToEndpoint の pattern が AWS 社内環境のドメインを並べる）:
+        # kind adapted の `pattern:` 行は、Constraints のセルの pattern の中の match（`pattern:` の後ろ）を table_text に置き換える
+        # （説明のセルは置き換えない）。表の直前の Adapted 行と Notes の行は他の adapted 行と同じ
+        if r['match'].startswith('pattern:') and r['kind'] == 'adapted':
+            if r['member'] in ('-', '*') or r['shape'] == '*' or not r.get('table_text'):
+                raise SystemExit(f'errata.tsv:{i}: an adapted pattern: row needs a shape, a member and table_text')
+        elif r['match'].startswith('pattern:') and (r['kind'] != 'inconsistency' or r['member'] in ('-', '*')
+                                                     or r.get('table_text')):
             raise SystemExit(f'errata.tsv:{i}: a pattern: row needs kind inconsistency, a member and no table_text')
         r['table_text'] = r.get('table_text') or ''
         ERRATA.append(r)
@@ -637,6 +652,8 @@ def load_model_notes(path):
         r['_line'] = i
         if not r['note'].startswith('- '):
             raise SystemExit(f'model_notes.tsv:{i}: note must be a list item')
+        if (r.get('scope') or '') not in ('', 'all'):
+            raise SystemExit(f'model_notes.tsv:{i}: scope must be empty (operations pages) or all (operations and shapes pages)')
         for ev in [x for x in r['evidence'].split(' ||| ') if x.strip()]:
             url, _, q = ev.partition(' => ')
             src = _twin_path(url.strip())
@@ -649,10 +666,12 @@ def load_model_notes(path):
         MODEL_NOTES.append(r)
 
 
-def model_note_lines(model_id):
+def model_note_lines(model_id, page='operations'):
+    """page = operations | shapes。shapes ページには scope 列が all の行だけを置く（gen94、PR #3272 の Codex P1 = Lex V1 の
+    lex-model-building-service の shapes ページにサポート終了の告知が無い。既存の行は scope が空 = operations ページだけ）"""
     out = []
     for r in MODEL_NOTES:
-        if r['model'] == model_id:
+        if r['model'] == model_id and (page == 'operations' or (r.get('scope') or '') == 'all'):
             MODEL_NOTES_USED[r['_line']] += 1
             out.append(r['note'])
     return out
@@ -683,7 +702,58 @@ def deprecated_notes(model, sids, kind):
                    + (', ' + ', '.join(det) if det else ', no message') + ').')
     if kind == 'operation':
         out += prose_deprecated_notes(model, sids)
+    else:
+        # gen92（PR #3257 の Codex P1 = dms ReplicationInstance.ReplicationInstancePublicIpAddress 等）: data type の
+        # メンバーの smithy.api#deprecated trait（表の Constraints 列の `deprecated`）を、入力のメンバーと同じ書き方で
+        # 形状ごとに 1 行にまとめる。gen100 から trait の無いメンバーの説明文の段落も（dep_paras）
+        seen2 = set()
+        for sid in sids:
+            if sid in seen2:
+                continue
+            seen2.add(sid)
+            nm_ = sid.split('#')[1]
+            if 'smithy.api#deprecated' not in model.sh[sid].get('traits', {}):
+                # gen110: data type 自身の説明文の段落（trait のある型は上の trait 行が引くので除く）
+                ps0 = dep_paras(model.sh[sid].get('traits', {}).get('smithy.api#documentation', ''), nm_)
+                if ps0:
+                    STATS['deprecated_prose_data_types_gen110'] += 1
+                    out.append(f'- Deprecated: the model description of the data type `{nm_}` says {_quote_paras(ps0)}.')
+            parts = _trait_member_parts(model, sid, 'dt')
+            if parts:
+                out.append(f'- Deprecated: members of the data type `{sid.split("#")[1]}`: ' + '; '.join(parts) + '.')
+            # gen93（PR #3264 のレビュー = kendra の旧アーキテクチャのコネクタ）: data type 自身の説明文の段落のうち、
+            # 文頭が "Support for ... is scheduled to end" / "Support for ... ended" のもの（kendra の 5 形状だけが当たる）
+            ps = eos_dt_paras(model.sh[sid].get('traits', {}).get('smithy.api#documentation', ''), sid.split('#')[1])
+            if ps:
+                STATS['end_of_support_data_types'] += 1
+                out.append(f'- End of support: the model description of the data type `{sid.split("#")[1]}` says '
+                           f'{_quote_paras(ps)}.')
     return out
+
+
+def _trait_member_parts(model, sid, kind=''):
+    """kind = 'dt' | 'output'（gen100）: trait の無いメンバーの説明文の段落も dep_paras() の規則で引く（入力のメンバーと
+    同じ書き方。PR #3301 の Codex P1 = organizations Organization.AvailablePolicyTypes / Account.Status が表にしか無い）"""
+    parts = []
+    if sid.startswith('smithy.api#'):
+        return parts
+    for mn, m in (model.sh.get(sid, {}).get('members') or {}).items():
+        dp = m.get('traits', {}).get('smithy.api#deprecated')
+        if dp is None:
+            ps = dep_paras(m.get('traits', {}).get('smithy.api#documentation', ''), mn) if kind else []
+            if ps:
+                STATS[f'deprecated_prose_{kind}_members_gen100'] += 1
+                parts.append(f'the model description of `{mn}` says {_quote_paras(ps)}')
+            continue
+        det = []
+        if dp.get('message'):
+            det.append(f'message "{esc_emph(dp["message"])}"')
+        if dp.get('since'):
+            det.append(f'since "{esc_emph(dp["since"])}"')
+        STATS['deprecated_trait_members_gen92'] += 1
+        parts.append(f'`{mn}` is marked deprecated in the Smithy model (`smithy.api#deprecated`'
+                     + (', ' + ', '.join(det) if det else ', no message') + ')')
+    return parts
 
 
 # 2026-12-15（gen72、PR #3000 の Codex P1 = ec2 BundleInstance / CancelBundleTask のサポート終了と CopySnapshot 等の
@@ -694,20 +764,30 @@ def deprecated_notes(model, sids, kind):
 #     trait の無いメンバーの説明文の段落（同じ規則）。operation ごとに 1 行にまとめる。
 # 段落はモデルの文を verbatim で引用する（タグを除き空白を畳んだもの。置き換え先は段落の文のまま、抜き出さない）。
 # 規則は自己言及の文だけ: 段落が "Deprecated." で始まる、または文頭が "This <名詞> is|has been deprecated|no longer
-# supported" / "[The ]<自身の名前>[ <名詞>] is|has been ..."。値・別機能の非推奨（"Deprecated images ..."、
-# "The status value X is deprecated" 等）は対象外（README の gen72 の未対応点）。output のメンバー・data type の説明文は対象外。
+# supported" / "[The ]<自身の名前>[ <名詞>] is|has been ..."。gen110 から、これに外れる段落でも deprecated / deprecation の語を含めば引く（dep_paras の DEP_ANY。節・メンバー自身の名前に deprecat を含むものだけ除く）。gen100 から output のメンバー・data type のメンバーの説明文にも同じ規則を使う（_trait_member_parts の kind）。
 DEP_NOUN = r'(?:action|API|operation|parameter|member|field|property|attribute|target|data type|configuration)'
 DEP_BLOCK = re.compile(r'</?(?:p|note|important|li|ul|ol|dl|dt|dd|div|br)\b[^>]*>')
+DEP_ANY = re.compile(r'\bdeprecat(?:ed|ion)\b', re.I)
 
 
 def dep_paras(doc, name):
+    # gen100（PR #3301 の Codex P1 = organizations Account.Status "The Status parameter in the Account object will be retired
+    # on September 9, 2026."）: 述語に "will be"・"retired"・"removed" を足し、主語に "in|of the <名前> object|structure|data
+    # type" を許す。"no longer supported for|to new ..." は新規受付の終了（gen99 の Availability の領分）なので除く
     rx = re.compile(r'^Deprecated\.|(?:^|(?<=[.!?] ))(?:This ' + DEP_NOUN + r'|(?:The )?' + re.escape(name) + r'(?: '
-                    + DEP_NOUN + r')?) (?:is|has been) (?:deprecated|no longer supported)\b')
+                    + DEP_NOUN + r')?(?: (?:in|of) the \w+ (?:object|structure|data type))?) (?:is|has been|will be) '
+                    r'(?:deprecated|no longer supported(?! (?:to|for) new\b)|retired|removed)\b')
     out = []
+    # gen110: 自己言及の規則に外れても、段落が deprecated / deprecation の語を含めば引く（PR #3339 の ssm: LoggingInfo・SHA-1・
+    # ParametersFilter・PingStatus は別の機能・値の非推奨を述べる文）。除外は 1 つだけ: 節・メンバー自身の名前が deprecat を
+    # 含むもの（swf DeprecateDomain、ec2 EnableImageDeprecation、iot ThingTypeMetadata.deprecated 等は非推奨の管理が機能そのもの）
+    anyrx = None if 'deprecat' in name.lower() else DEP_ANY
     for seg in DEP_BLOCK.split(doc or ''):
         t = plain_doc(seg)
-        if t and rx.search(t):
-            if '`' in t or '<' in t:   # 引用の中でコードスパン・HTML と解釈される文字（" はそのまま引用する）
+        if t and (rx.search(t) or (anyrx and anyrx.search(t))):
+            # 引用の中で HTML と解釈される文字、対にならない `（" はそのまま引用する。gen100: モデルの文が対の ` を
+            # そのまま持つとき（cloudwatchomni CreateAlertOutput.alertArn）は、表のセルと同じくコードスパンとして引く）
+            if t.count('`') % 2 or '<' in t:
                 raise SystemExit(f'deprecation paragraph of {name} has a character that the quote cannot hold: {t[:80]}')
             out.append(t)
     return out
@@ -731,6 +811,10 @@ def prose_deprecated_notes(model, sids):
             if ps:
                 STATS['deprecated_prose_ops'] += 1
                 out.append(f'- Deprecated: the model description of the operation `{nm}` says {_quote_paras(ps)}.')
+        ps = eos_paras(t.get('smithy.api#documentation', ''), nm)
+        if ps:
+            STATS['end_of_support_ops'] += 1
+            out.append(f'- End of support: the model description of the operation `{nm}` says {_quote_paras(ps)}.')
         it = op.get('input', {}).get('target', '')
         parts = []
         for mn, m in ((model.sh.get(it, {}).get('members') or {}).items() if not it.startswith('smithy.api#') else ()):
@@ -752,7 +836,97 @@ def prose_deprecated_notes(model, sids):
                 parts.append(f'the model description of `{mn}` says {_quote_paras(ps)}')
         if parts:
             out.append(f'- Deprecated: input members of the operation `{nm}`: ' + '; '.join(parts) + '.')
+        # gen92: 出力のトップレベルのメンバーの smithy.api#deprecated trait（Response 表の `deprecated`）。gen100 から trait の無いメンバーの説明文の段落も
+        ot = op.get('output', {}).get('target', '')
+        oparts = _trait_member_parts(model, ot, 'output') if ot else []
+        if oparts:
+            out.append(f'- Deprecated: output members of the operation `{nm}`: ' + '; '.join(oparts) + '.')
     return out
+
+
+# gen92（PR #3257 の Codex P1 = dms Fleet Advisor）: operation の説明文の段落のうち "End of support notice:" で始まるもの
+# （AWS の定型の告知。chime-sdk-voice・dms・rekognition・s3・workspaces）を verbatim で引用する。告知の対象は operation
+# 自身とは限らない（s3 は Email Grantee ACL）ので、ラベルは Deprecated ではなく End of support とし、段落をそのまま引く
+EOS_RX = re.compile(r'^End of support notice:')
+
+
+def eos_paras(doc, name):
+    out = []
+    for seg in DEP_BLOCK.split(doc or ''):
+        t = plain_doc(seg)
+        if t and EOS_RX.search(t):
+            if '`' in t or '<' in t:
+                raise SystemExit(f'end-of-support paragraph of {name} has a character that the quote cannot hold: {t[:80]}')
+            out.append(t)
+    return out
+
+
+# gen93: data type の説明文の段落で、文頭が "Support for <...> is scheduled to end" / "Support for <...> ended" の文を含むもの。
+# 段落を verbatim で引く（eos_paras と同じ書き方）。data type のメンバーの説明文・operation の説明文は対象外
+EOS_DT_RX = re.compile(r'(?:^|(?<=[.!?] ))Support for [^.]+ (?:is scheduled to end|ended)\b')
+
+
+def eos_dt_paras(doc, name):
+    out = []
+    for seg in DEP_BLOCK.split(doc or ''):
+        t = plain_doc(seg)
+        if t and EOS_DT_RX.search(t):
+            if '`' in t or '<' in t:
+                raise SystemExit(f'end-of-support paragraph of {name} has a character that the quote cannot hold: {t[:80]}')
+            out.append(t)
+    return out
+
+
+# gen99（PR #3296 の Codex P1 = glacier の NoLongerSupportedException「the API is no longer supported for new customers」）:
+# モデル自身の文が、そのモデル全体について新規の顧客の受け付けを終えたと述べるときは、モデルの README と全ページの ## Notes の
+# 先頭に 1 回だけ引く。対象はモデル全体にかかる 2 か所だけ: (a) service shape 自身の説明文、(b) モデルの全 operation が
+# errors に挙げる（または service の errors にある）error shape 自身の説明文。operation・data type・メンバーの説明文に
+# ある機能単位の告知（cloudtrail Lake、iot の Device Defender detect、s3 Select 等）は、その説明文が該当節にそのまま出るので
+# 対象外。段落を verbatim で引く（説明文と同じ md() でリンクを残す。service の説明文はページのどこにも出ないため）。
+# 告知の主語がモデル全体とは限らない（storage-gateway は FSx File Gateway）ので、ラベルは Availability とし判断を足さない
+AVAIL_RX = re.compile(r'\bno longer (?:be )?(?:(?:available|open|supported) (?:to|for)|accept(?:s|ing)) new customers\b')
+
+
+def avail_paras(doc, name):
+    out = []
+    for seg in DEP_BLOCK.split(doc or ''):
+        if AVAIL_RX.search(plain_doc(seg)):
+            t = re.sub(r'\s+', ' ', md(seg)).strip()
+            if '`' in t or '<' in t or '\n' in t:
+                raise SystemExit(f'availability paragraph of {name} has a character that the quote cannot hold: {t[:80]}')
+            out.append(t)
+    return out
+
+
+def availability_lines(model):
+    """モデル全体の新規受付終了の告知（AVAIL_RX）を ## Notes の行にする。モデルごとに 1 回計算してページと README で共有する。"""
+    if hasattr(model, '_avail'):
+        return list(model._avail)
+    out = []
+    q = lambda ps: ' and '.join(f'"{t}"' for t in ps)
+    sname = model.sid.split('#')[1]
+    ps = avail_paras(model.tr.get('smithy.api#documentation', ''), sname)
+    if ps:
+        out.append(f'- Availability: the model description of the service `{sname}` says {q(ps)}.')
+    n = len(model.ops)
+    svc_errs = {e['target'] for e in model.svc.get('errors', [])}
+    common = None
+    for o in model.ops:
+        es = {e['target'] for e in model.sh[o].get('errors', [])} | svc_errs
+        common = es if common is None else common & es
+    for e in sorted(common or (), key=lambda x: x.split('#')[1]):
+        if e not in model.sh:
+            continue
+        en = e.split('#')[1]
+        ps = avail_paras(model.sh[e].get('traits', {}).get('smithy.api#documentation', ''), en)
+        if ps:
+            out.append(f'- Availability: the model description of the error `{en}`, which all {n} operations of this model '
+                       f'list, says {q(ps)}.')
+    if out:
+        STATS['availability_models'] += 1
+        STATS['availability_notes'] += len(out)
+    model._avail = out
+    return list(out)
 
 
 def load_review_notes(path):
@@ -873,8 +1047,25 @@ def table_text(model, sid, mem):
     pd = plain_doc((model.sh.get(sid, {}).get('members') or {}).get(mem, {}).get('traits', {}).get('smithy.api#documentation', ''))
     for e in ERRATA:
         if e['table_text'] and e['model'] == getattr(model, 'model_id', None) and e['shape'] == sn and e['member'] == mem \
-                and e['match'] in pd:
+                and not e['match'].startswith('pattern:') and e['match'] in pd:
             return e['table_text']
+    return None
+
+
+def eff_pattern(model, m):
+    """メンバーに効く smithy.api#pattern（メンバー自身の trait、無ければ target の trait）。"""
+    return m.get('traits', {}).get('smithy.api#pattern') or \
+        model.sh.get(m.get('target', ''), {}).get('traits', {}).get('smithy.api#pattern') or ''
+
+
+def adapted_pattern(model, sid, mem):
+    """kind adapted の `pattern:` 行（gen96）のうち、このメンバーの実効の pattern に match があるものの (old, new)。無ければ None。"""
+    sn = sid.split('#')[1]
+    m = (model.sh.get(sid, {}).get('members') or {}).get(mem, {})
+    for e in ERRATA:
+        if e['kind'] == 'adapted' and e['match'].startswith('pattern:') and e['model'] == getattr(model, 'model_id', None) \
+                and e['shape'] == sn and e['member'] == mem and e['match'][len('pattern:'):] in eff_pattern(model, m):
+            return (e['match'][len('pattern:'):], e['table_text'])
     return None
 
 
@@ -912,8 +1103,10 @@ def adapted_lines(model, sid):
     for n, m in (model.sh.get(sid, {}).get('members') or {}).items():
         pd = plain_doc(m.get('traits', {}).get('smithy.api#documentation', ''))
         for e in ERRATA:
+            hit = (e['match'][len('pattern:'):] in eff_pattern(model, m)) if e['match'].startswith('pattern:') \
+                else (e['match'] in pd)
             if e['kind'] == 'adapted' and e['model'] == getattr(model, 'model_id', None) and e['shape'] == sn \
-                    and e['member'] == n and e['match'] in pd:
+                    and e['member'] == n and hit:
                 out += [f'Adapted (not in the official docs): {e["display"]}', '']
     return out
 
@@ -938,7 +1131,7 @@ def member_table(model, sid, shape_page, rest_proto, required_col=True, output=F
         req = 'yes' if 'smithy.api#required' in m.get('traits', {}) else 'no'
         r = f"| `{n}` | {tn} | " + (f"{location(m, output)} | " if rest_proto else '') + (f'{req} | ' if required_col else '')
         tt_ = table_text(model, sid, n)
-        r += f"{cell(constraints(model, m))} | {cell(tt_ if tt_ is not None else md(m.get('traits', {}).get('smithy.api#documentation', '')))} |"
+        r += f"{cell(constraints(model, m, adapted_pattern(model, sid, n)))} | {cell(tt_ if tt_ is not None else md(m.get('traits', {}).get('smithy.api#documentation', '')))} |"
         rows.append(r)
     return rows
 
@@ -978,30 +1171,87 @@ def gate_ok(lines):
     return all(ok for l in lines for _, ok in scan_line(l))
 
 
+# gen120: 双方向ストリーミング operation の要求行の説明に足す 1 文（モデルの構造と botocore handlers.py の docstring "Operation requires h2" で裏付く）
+BIDI_NOTE = 'HTTP version omitted: this operation streams events in both directions, which requires HTTP/2.'
+
+
+def event_stream_member(sh, struct_id):
+    """構造体 struct_id にイベントストリーム（smithy.api#streaming が付いた union を指すメンバー）があるか。"""
+    s = sh.get(struct_id)
+    if not s:
+        return False
+    return any(sh.get(m['target'], {}).get('type') == 'union' and 'smithy.api#streaming' in sh[m['target']].get('traits', {})
+               for m in s.get('members', {}).values())
+
+
+def is_bidirectional(model, osid):
+    """gen120: 入力にも出力にもイベントストリームがある operation（双方向ストリーミング）か。モデルの構造だけで判定し、
+    operation 名のリストは持たない。tools/check_skills.py rl_derive が同じ判定を独立に行う。"""
+    o = model.sh[osid]
+    return event_stream_member(model.sh, o.get('input', {}).get('target')) and \
+        event_stream_member(model.sh, o.get('output', {}).get('target'))
+
+
 def request_line(model, osid):
     """ユーザー決定 2026-12-01 の範囲の要求行（method・URI・X-Amz-Target・query 系の Action / Version だけ）。"""
     nm = osid.split('#')[1]
     t = model.sh[osid].get('traits', {})
-    if 'smithy.api#http' in t:
-        h = t['smithy.api#http']
-        return [f"{h['method']} {h['uri']} HTTP/1.1"], 'the `smithy.api#http` trait'
+    # gen120: 双方向ストリーミング operation（入力にも出力にもイベントストリーム）は HTTP/2 専用なので " HTTP/1.1" を付けない
+    ver = '' if is_bidirectional(model, osid) else ' HTTP/1.1'
+    # 2026-12-17（gen92、PR #3254 の Codex P0 = kendra-ranking）: smithy.api#http は HTTP バインディングのプロトコル
+    # （restJson1 / restXml）でだけ使われ、awsJson1_0 / awsJson1_1 / awsQuery / ec2Query / rpcv2Cbor では送信時に無視される
+    # （botocore も requestUri "/"）。プロトコルの規則を先に見て、http trait はそれ以外（rest* と宣言なし）にだけ使う
     if model.proto.startswith('awsJson'):
-        return ['POST / HTTP/1.1', f"X-Amz-Target: {model.sid.split('#')[1]}.{nm}"], \
+        return [f'POST /{ver}', f"X-Amz-Target: {model.sid.split('#')[1]}.{nm}"], \
                f'the `{model.proto}` protocol (`X-Amz-Target: <service>.<operation>`)'
     if model.proto in ('awsQuery', 'ec2Query'):
-        return ['POST / HTTP/1.1', '', f"Action={nm}&Version={model.svc.get('version', '')}"], \
+        return [f'POST /{ver}', '', f"Action={nm}&Version={model.svc.get('version', '')}"], \
                f'the `{model.proto}` protocol (`Action` and the service `version`)'
     if model.proto == 'rpcv2Cbor':
-        return [f"POST /service/{model.sid.split('#')[1]}/operation/{nm} HTTP/1.1"], \
+        return [f"POST /service/{model.sid.split('#')[1]}/operation/{nm}{ver}"], \
                'the Smithy RPC v2 CBOR protocol (`/service/<service>/operation/<operation>`)'
+    if 'smithy.api#http' in t:
+        h = t['smithy.api#http']
+        return [f"{h['method']} {h['uri']}{ver}"], 'the `smithy.api#http` trait'
     return None, None
 
 
+# 2026-12-20（gen118）: botocore 1.44.15 の botocore/handlers.py が `creating-client-class.<serviceId をハイフン化した名前>` で
+# クライアントのメソッドを消す operation（docstring "Operation requires h2 which is currently unsupported in Python"）。
+# service-2.json には operation があるが boto3 のメソッドは無い。キーは (ハイフン化した serviceId, メソッド名)、値は handlers.py の関数名。
+# 全件は handlers.py の `del class_attributes[...]`（5 件）。tools/check_skills.py が handlers.py の写しから独立に検査する。
+BOTO_REMOVED = {
+    ('lex-runtime-v2', 'start_conversation'): 'remove_lex_v2_start_conversation',
+    ('qbusiness', 'chat'): 'remove_qbusiness_chat',
+    ('bedrock-runtime', 'invoke_model_with_bidirectional_stream'): 'remove_bedrock_runtime_invoke_model_with_bidirectional_stream',
+    ('connecthealth', 'start_medical_scribe_listening_session'): 'remove_connecthealth_start_medical_scribe_listening_session',
+    ('polly', 'start_speech_synthesis_stream'): 'remove_polly_start_speech_synthesis_stream',
+}
+
+
+def boto_removed(row, name):
+    """BOTO_REMOVED の関数名（この operation のクライアントメソッドを botocore が消すとき）。無ければ None。"""
+    return BOTO_REMOVED.get((row['sdkId'].replace(' ', '-').lower(), xform(name, '_')))
+
+
+def boto_removed_note(row, names):
+    """このページの operation のうち botocore がクライアントメソッドを消すものの Notes の行（0 行か 1 行）。"""
+    hit = [(n, boto_removed(row, n)) for n in names if boto_removed(row, n)]
+    if not hit:
+        return []
+    return ['- boto3: ' + ' | '.join(
+        f"`{n}`: botocore 1.44.15 `botocore/handlers.py` (https://github.com/boto/botocore/blob/{BOTOCORE_COMMIT}/botocore/handlers.py) "
+        f"deletes the client method `{xform(n, '_')}` when the client class is created (`{f}`, registered for "
+        f"`creating-client-class.{row['sdkId'].replace(' ', '-').lower()}`; docstring \"Operation requires h2 which is currently "
+        "unsupported in Python\"), so the operation is in `service-2.json` but the boto3 client has no such method"
+        for n, f in hit) + '.']
+
+
 def boto_line(model, name, boto_names, row):
-    """boto3 欄（botocore 1.44.15 の service-2.json に operation があるときだけ xform_name の名前）と、出典のパス。"""
+    """boto3 欄（botocore 1.44.15 の service-2.json に operation があり、botocore がメソッドを消さないときだけ xform_name の名前）と、出典のパス。"""
     if not boto_names:
         return 'not listed (no boto3 client for this service in botocore 1.44.15)', []
-    got, paths = [], []
+    got, paths, removed = [], [], []
     for bn in boto_names:
         s = BOTO.service(bn, row.get('version'))
         if not s:
@@ -1011,7 +1261,12 @@ def boto_line(model, name, boto_names, row):
             continue
         paths.append(s[3])
         if name in s[1]:
-            got.append(f"`{xform(name, '_')}` (client `{bn}`)")
+            if boto_removed(row, name):
+                removed.append(f"`{xform(name, '_')}` (client `{bn}`)")
+            else:
+                got.append(f"`{xform(name, '_')}` (client `{bn}`)")
+    if not got and removed:
+        return (f"not listed (botocore 1.44.15 removes the client method {', '.join(removed)}; see Notes)"), paths
     return (', '.join(got) if got else 'not listed in botocore 1.44.15'), paths
 
 
@@ -1122,15 +1377,16 @@ def generate(model_path, model_id, cli_ns, row, boto_names, removals, out_root, 
             b.append(f"- Deprecated{': ' + dp['message'] if dp.get('message') else ''}")
         d0 = desc_text(model, o) or md(t.get('smithy.api#documentation', ''))
         b.append(f"- {esc_emph(first_sentence(d0) if FIRST_SENTENCE else d0) or '(no description in the model)'}")
-        if 'smithy.api#http' in t:
-            h = t['smithy.api#http']; b.append(f"- HTTP: `{h['method']} {h['uri']}`" + (f" (success {h['code']})" if h.get('code') else ''))
-        elif model.proto.startswith('awsJson'):
+        # gen92: プロトコルの規則が http trait より先（request_line と同じ理由）
+        if model.proto.startswith('awsJson'):
             b.append(f"- HTTP: `POST /` with `X-Amz-Target: {model.sid.split('#')[1]}.{name}`")
         elif model.proto in ('awsQuery', 'ec2Query'):
             b.append(f"- HTTP: `POST /` with `Action={name}`")
         elif model.proto == 'rpcv2Cbor':
             # Smithy RPC v2 CBOR の要求パス（/service/<サービス形状名>/operation/<operation 名>、Smithy-Protocol ヘッダー）
             b.append(f"- HTTP: `POST /service/{model.sid.split('#')[1]}/operation/{name}` with `Smithy-Protocol: rpc-v2-cbor`")
+        elif 'smithy.api#http' in t:
+            h = t['smithy.api#http']; b.append(f"- HTTP: `{h['method']} {h['uri']}`" + (f" (success {h['code']})" if h.get('code') else ''))
         # CLI: xform で作った名前を CLI v2 コマンドリファレンスの一覧で検証できたものだけ（載らないものは名前を出さない）
         clis = [f"aws {c} {xform(name, '-')}" for c in cli_ns if (c, xform(name, '-')) in CLI_REF]
         STATS['cli_listed' if clis else 'cli_not_listed'] += 1
@@ -1162,10 +1418,12 @@ def generate(model_path, model_id, cli_ns, row, boto_names, removals, out_root, 
         aacts = OPMAP.get((al['id'], name), []) if al and not acts else []
         if aacts:
             # バッククォートは action 名だけ（check_json_leak.py / check_op_actions.py が行の `...` を action として読む）
+            # gen98: 行の action は最初の出現順で 1 回ずつ（OPMAP は md_ops.opmap で重複を除いてあるが、行の側でも保証する。
+            # check_skills.py が同じ行の重複を NG にする）
             b.append('- IAM actions: not listed for this model; the Service Authorization Reference maps this operation '
-                     f"under the name of model {al['id']} (sdkId {al['sdkId']}) to " + ', '.join(f'`{a}`' for a in aacts))
+                     f"under the name of model {al['id']} (sdkId {al['sdkId']}) to " + ', '.join(f'`{a}`' for a in dict.fromkeys(aacts)))
         else:
-            b.append('- IAM actions: ' + (', '.join(f'`{a}`' for a in acts) if acts else
+            b.append('- IAM actions: ' + (', '.join(f'`{a}`' for a in dict.fromkeys(acts)) if acts else
                                           'not listed in the Service Authorization Reference'))
         # 2026-12-02（#1487 の再レビュー P0-1）: operation の説明（モデルの documentation）が名指しする権限で、上の行に無いもの。
         # SAR の action 表にある名前だけ（推測しない。aws: の condition key 等は除く）。UpdateAccessGrantsLocation の iam:PassRole 等
@@ -1251,7 +1509,7 @@ def generate(model_path, model_id, cli_ns, row, boto_names, removals, out_root, 
             if rl:
                 # 公式の例ではない。ユーザー決定の例外（値・本文の無い要求行だけ）であることを明記する
                 fence = [f'Generated example (not in the official docs): the request line of `{pg[0][2]}`, built from '
-                         f'{how}; no values or body.', '', '```http'] + rl + ['```', '']
+                         f'{how}; no values or body.' + (' ' + BIDI_NOTE if is_bidirectional(model, pg[0][1]) else ''), '', '```http'] + rl + ['```', '']
                 STATS['page_fence_request_line'] += 1
         L += fence or []
         L += ['## Options / Props', '']
@@ -1260,7 +1518,7 @@ def generate(model_path, model_id, cli_ns, row, boto_names, removals, out_root, 
             L += blk
             wh += w_
             index_rows.append((nm, f'operations-{i}.md'))
-        L += ['## Notes', ''] + model_note_lines(model_id) + [
+        L += ['## Notes', ''] + availability_lines(model) + model_note_lines(model_id) + [
               f'- Source: {src} (api-models-aws commit `{PIN.split("@")[1]}`, {PIN_DATE}). Generated from the Smithy '
               'JSON AST; descriptions are the model\'s `smithy.api#documentation` converted from HTML (paragraphs and '
               'list items joined with `<br>`).',
@@ -1284,7 +1542,7 @@ def generate(model_path, model_id, cli_ns, row, boto_names, removals, out_root, 
               'method names are botocore\'s `xform_name(operation, "_")` for operations present in that file.',
               ] + review_lines(model_id, [o_ for _b, o_, _n, _w in pg] + [model.sh[o_][k_]['target'] for _b, o_, _n, _w in pg for k_ in ('input', 'output')
                                           if k_ in model.sh[o_] and not model.sh[o_][k_]['target'].startswith('smithy.api#')]) + [
-              x_ for _b, o_, _n, _w in pg for x_ in EX_NOTES.get(o_, [])] + alias_note(model_id, row) + [
+              x_ for _b, o_, _n, _w in pg for x_ in EX_NOTES.get(o_, [])] + alias_note(model_id, row) + boto_removed_note(row, [nm for _b, _o, nm, _w in pg]) + [
               np_ops_note(model_id, row),
               ] + errata_lines(model, model_id, [o_ for _b, o_, _n, _w in pg] + [model.sh[o_][k_]['target'] for _b, o_, _n, _w in pg for k_ in ('input', 'output')
                                                   if k_ in model.sh[o_] and not model.sh[o_][k_]['target'].startswith('smithy.api#')], review=False) + (
@@ -1324,7 +1582,8 @@ def generate(model_path, model_id, cli_ns, row, boto_names, removals, out_root, 
         L += ['## Options / Props', '']
         for sid in ch:
             L += shape_block(model, sid, sp)
-        L += ['## Notes', '', f'- Source: {src} (api-models-aws commit `{PIN.split("@")[1]}`, {PIN_DATE}).'] + \
+        L += ['## Notes', ''] + availability_lines(model) + model_note_lines(model_id, 'shapes') + \
+            [f'- Source: {src} (api-models-aws commit `{PIN.split("@")[1]}`, {PIN_DATE}).'] + \
             deprecated_notes(model, ch, 'data type') + errata_lines(model, model_id, ch) + ['', '## Related', '', '- [README](README.md)', '']
         open(os.path.join(outdir, f'shapes-{i}.md'), 'w', encoding='utf-8').write('\n'.join(L))
         written.append(f'shapes-{i}.md')
@@ -1341,6 +1600,13 @@ def generate(model_path, model_id, cli_ns, row, boto_names, removals, out_root, 
     for w_ in sps:
         lab = 'Data types' if len(sps) == 1 else f'Data types ({w_[:-3]})'
         R.append(f'| {lab} | Structures, unions, enums and errors referenced by the operations of `{model_id}`. | [{w_}]({w_}) |')
+    # gen99: モデル全体の新規受付終了の告知は README にも ## Notes として置く（表の後。告知の無いモデルの README は従来どおり）
+    # gen102（PR #3308 の Codex P1 = 引用を含む README に出典 URL と commit pin が無い）: README には frontmatter が無いので、
+    # Availability 行にだけ、各ページの frontmatter の source: と同じ URL（pin したモデルの .json）を引用の直後に付ける。
+    # 他の Notes 行・告知の無い README は変えない。ページ側（operations / shapes）は frontmatter があるので従来どおり
+    if availability_lines(model):
+        R += ['', '## Notes', ''] + [f'{l[:-1]} (Source: {src}).' if l.endswith('.') else f'{l} (Source: {src})'
+                                     for l in availability_lines(model)]
     open(os.path.join(outdir, 'README.md'), 'w', encoding='utf-8').write('\n'.join(R) + '\n')
     written.append('README.md')
     return outdir, written, len(model.ops), len(named), title, md(strip_notices(model.tr.get('smithy.api#documentation', '')))
@@ -1545,11 +1811,21 @@ def refined_note(model_id, names):
     if not hit:
         return []
     parts = []
+    import md_ops as _mo
     for n, (acts, conf, add) in hit:
-        cl = '; '.join(f"`{a}` to {' and '.join(urls)}" for a, urls in conf)
+        # gen97: md_ops.UNATTR の action（同じ prefix の別の節の action 表にだけあるもの）は理由を分けて書く
+        un = _mo.UNATTR.get((model_id, n), [])
+        una = [a for a, _t, _o in un]
+        lconf = [(a, urls) for a, urls in conf if a not in una]
+        cl = '; '.join(f"`{a}` to {' and '.join(urls)}" for a, urls in lconf)
         kept = [a for a in acts if a not in [c for c, _ in conf]]
         txt = (f"`{n}`: the entry lists {', '.join(f'`{a}`' for a in acts)}; the actions table links {cl}, so "
-               f"{'that action is' if len(conf) == 1 else 'those actions are'} not shown")
+               f"{'that action is' if len(lconf) == 1 else 'those actions are'} not shown")
+        for a, own_t, oth in un:
+            txt += (f"; `{a}` has no entry in the actions table of the section {' / '.join(own_t)} (the section whose entry "
+                    f"lists `{n}` for this API) and is defined only in the actions table of the section "
+                    + ' / '.join(f'{t} (linked to {u})' if u else t for t, _an, u in oth)
+                    + ', so it cannot be attributed to this API and is not shown')
         if kept:
             txt += f"; kept: {', '.join(f'`{a}`' for a in kept)}"
         if add:
@@ -1563,7 +1839,10 @@ def refined_note(model_id, names):
     return ['- Checked against the actions table of the Service Authorization Reference: the "API operations defined by" '
             'entry of these operations lists actions whose own entries in the actions table link to an operation of '
             'another API (the reference lists same-named operations of several APIs under one entry); only those actions '
-            'are left out. ' + ' | '.join(parts) + '.']
+            + ('are left out. ' if not any(_mo.UNATTR.get((model_id, n)) for n, _h in hit) else
+               'are left out, together with actions of such an entry that are defined only in the actions table of another '
+               "API's section of the reference. ")
+            + ' | '.join(parts) + '.']
 
 
 def np_ops_note(model_id, row):
@@ -1607,7 +1886,10 @@ def load_common(model_dir, full_md, llms, bc_data, np_tsv):
     auth, pref, stat = opmap(mdp, rows, mops, {r['id']: boto_for(r, None) for r in rows})
     # 2026-12-02（試行 PR #1487 の P0）: 節の項目が別 API の同名 operation のもの（SAR が名前で畳んだもの）を、action 表の
     # リンクで検出して外す（md_ops.refine）。not_published.tsv（sar_json_counts.py）は検証前の対応と JSON を比べた件数のまま
-    ref, changes, _ns, added = refine(mdp, rows, mops, {r['id']: boto_for(r, None) for r in rows}, auth)
+    # gen97: 節ごとの action 表（md_ops.refine が帰属できない action を判定する。PR #3280）
+    from sar_md import parse_sections
+    ref, changes, _ns, added = refine(mdp, rows, mops, {r['id']: boto_for(r, None) for r in rows}, auth,
+                                      sections=parse_sections(open(full_md, encoding='utf-8').read()))
     OPMAP.update(ref); OPPREF.update(pref); REFINED.update(changes); ADDED.update(added)
     for p_, svc in mdp.items():
         SAR_ACTIONS[p_] = set(svc['actions'])

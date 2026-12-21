@@ -16,6 +16,8 @@ brief-gen-fix.md Task 1。試行 PR #1487 の P0「s3-control の operation に�
   モデル自身の名前空間（下記）の、その operation の API Reference ページ。どちらも無ければ NG。
 - V4 落としていない（2026-12-02、#1487 再レビュー P0-1）: 節がそのモデルの client でその operation に列挙する action が、
   V3 の意味で矛盾しない（または畳まれた相手の API のページだけを指していない）のに表示されていなければ NG。
+- V5 帰属（gen97）: 節が複数 API を畳んでいるとリンクで示された項目で、同じ prefix の別の節の action 表にだけある action
+  （リンクが operation ページでないもの）を表示していれば NG。V4 はそのような action を落としても NG にしない。
 - V3 矛盾なし: action 表のその action のリンクが operation ページで、どれもモデル自身の名前空間に無く、どれかが
   同名 operation を持つ他のモデルの名前空間にあれば NG（= SAR 自身が別 API の operation の権限として示している）。
 名前空間（API Reference のページ URL のディレクトリと API_<ns>_ の ns）: 全モデルの中で 1 つのモデルにしか無い operation
@@ -43,6 +45,12 @@ DROP = set()
 _dp = os.path.join(os.path.dirname(HERE), 'data', 'refine_drop.tsv')
 if os.path.exists(_dp):
     DROP = {(r['model'], r['operation'], r['action']) for r in csv.DictReader(open(_dp, encoding='utf-8'), delimiter='\t')}
+# data/added_drop.tsv（gen119）: (model, prefix)。そのモデルの operation ページが同名 action を足さない prefix（qbusiness の qapps:*）。
+# V3 は、action の prefix が自モデルのもので、リンクがこの行のモデルの名前空間の同名 operation ページを指すだけのとき外す
+ADDDROP = set()
+_xp = os.path.join(os.path.dirname(HERE), 'data', 'added_drop.tsv')
+if os.path.exists(_xp):
+    ADDDROP = {(r['model'], r['prefix']) for r in csv.DictReader(open(_xp, encoding='utf-8'), delimiter='\t')}
 SEC = re.compile(r'^### Actions, resources, and condition keys for (.+)$', re.M)
 PFX = re.compile(r'\(service prefix: `([^`]+)`\)')
 ACT_ITEM = re.compile(r'^- \*\*\s+\[([^\]]+)\]\(([^)]*)\)\s+\*\*\s*$', re.M)
@@ -61,6 +69,10 @@ def page_of(url):
     return ((m.group(1), ns), op) if re.fullmatch(r'[A-Z][A-Za-z0-9]*', op) else None
 
 
+SECS = collections.defaultdict(list)   # gen97: prefix -> [(節の題名, action 表の action 名の集合, [(op, [sdk], [p:action])])]
+UNATTR_RULE = True                     # gen97: --self-test が一時的に False にして V4 が戻ることを確かめる
+
+
 def read_sar(path):
     """prefix -> {'links': {action: [url ...]}, 'ops': [(op, [sdk], [p:action])]}（同じ prefix の節は併合）。"""
     text = open(path, encoding='utf-8').read()
@@ -72,6 +84,8 @@ def read_sar(path):
         if not pm:
             continue
         s = out[pm.group(1)]
+        sec = (m.group(1).strip(), set(), [])   # gen97: (節の題名, その節の action 表の action 名, その節の項目)
+        SECS[pm.group(1)].append(sec)
         s['refs'] |= {re.sub(r'[^/]*$', '', u.split('#')[0]) for u in
                       re.findall(r'\[API operations available for this service\]\(([^)]+)\)', body[:3000])}
         for sub in re.split(r'^#### ', body, flags=re.M)[1:]:
@@ -79,11 +93,13 @@ def read_sar(path):
             if head.startswith('Actions defined') or head.startswith('Permission-only actions'):
                 for rx in (ACT_ITEM, ACT_ROW):
                     for a in rx.finditer(rest):
+                        sec[1].add(a.group(1))
                         if a.group(2) not in s['links'][a.group(1)]:
                             s['links'][a.group(1)].append(a.group(2))
                 for rx in (ACT_ITEM_NOLINK, ACT_ROW_NOLINK):
                     for a in rx.finditer(rest):
                         if a.group(1) not in ('Actions', '---'):
+                            sec[1].add(a.group(1))
                             s['links'].setdefault(a.group(1), [])
             elif head.startswith('API operations defined'):
                 for blk in re.split(r'^(?=- \*\*\s)', rest, flags=re.M):
@@ -93,6 +109,7 @@ def read_sar(path):
                     sdk = re.findall(r'^\s+- \*\*SDK client:\*\*\s*(\S+)', blk, re.M)
                     acts = re.findall(r'\*\*IAM action:\*\*\s+\[([^\]]+)\]', blk)
                     s['ops'].append(((it.group(1) or it.group(2)).strip(), sdk, acts))
+                    sec[2].append(((it.group(1) or it.group(2)).strip(), sdk, acts))
     return out
 
 
@@ -193,11 +210,29 @@ def main():
         # あることだけを確かめる（md_ops.refine も名前空間の無いモデルで行の action を外す。sso-oidc CreateToken の行）
         return any(x and (x[0] in own if own else True) and x[1] == n for x in (page_of(u) for u in sar[p]['links'][n]))
 
+    def unattributable(mid, op, a):
+        """gen97（PR #3280、Lex V1 StartImport）: 項目が別 API の operation ページへのリンクで矛盾する action を持ち
+        （= 節が複数 API の同名 operation を畳んでいると full.md のリンクで示されている）、この action のリンクが operation
+        ページでなく、prefix が同じ複数の節のうち、この operation をこのモデルに割り当てる節の action 表には無く、同じ
+        prefix の別の節の action 表にだけあるか。prefix の違う action（iam:PassRole 等）は対象外。"""
+        p, _, n = a.partition(':')
+        if not UNATTR_RULE or len(SECS.get(p, [])) < 2 or p not in sar:
+            return False
+        if any(page_of(u) for u in sar[p]['links'].get(n, [])):
+            return False
+        if not any(contradicted(mid, op, b) for b in entry_acts.get((mid, op), []) if b != a):
+            return False
+        own = [sc for sc in SECS[p] if any(o == op and (set(sdk) & set(boto[mid]) if sdk else p in keys[mid])
+                                           for o, sdk, _al in sc[2])]
+        if not own or any(n in sc[1] for sc in own):
+            return False
+        return any(n in sc[1] for sc in SECS[p] if sc not in own)
+
     def dropped(mid, op, acts):
         """V4: 節がこのモデルの operation に列挙し、矛盾するリンクも無いのに表示されていない action。"""
         return [f'V4 `{a}` is listed by the entry of `{op}` and not contradicted, but it is not shown'
                 for a in entry_acts.get((mid, op), []) if a not in (acts or []) and not contradicted(mid, op, a)
-                and not same_api_other_op(mid, op, a)]
+                and not same_api_other_op(mid, op, a) and not unattributable(mid, op, a)]
 
     def check(mid, op, acts):
         probs = []
@@ -219,9 +254,17 @@ def main():
             others = set().union(*[NS.get(x, set()) for x in owners[op] - {mid}]) if owners[op] - {mid} else set()
             # 2026-12-13（#2889）: data/refine_explicit.tsv の行は、full.md に SDK client がこのモデルの名前だけの項目
             # （畳まれていない項目）があり、その項目がこの action を列挙するときだけ V3 を外す（行だけでは外さない）
+            # gen97: 帰属できない action（unattributable）を表示していれば NG（PR #3280 の Lex V1 StartImport）
+            if unattributable(mid, op, a):
+                probs.append(f'V5 `{a}` is defined only in the actions table of another section of `{p}` and the entry '
+                             'of this operation is proven by links to merge several APIs, so it cannot be attributed')
+                continue
             explicit = (mid, op, a) in ALLOW and any(
                 o == op and a in al and sdk and set(sdk) <= set(boto[mid]) for _pp, s in sar.items() for o, sdk, al in s['ops'])
             if explicit:
+                continue
+            if n == op and p in ownp[mid] and any(
+                    x[1] == op and x[0] in NS.get(m2, set()) and (m2, p) in ADDDROP for x in pgs for m2 in owners[op] - {mid}):
                 continue
             if own and pgs and not any(x[0] in own for x in pgs) and any(x[0] in others for x in pgs):
                 probs.append(f'V3 `{a}`: the actions table links it to {", ".join(sorted({x[1] for x in pgs}))} of another API')
@@ -234,6 +277,13 @@ def main():
         for k, v in want.items():
             if k in g and g[k][0] != v:
                 probs.append(f'PIN {k[0]} {k[1]}: {g[k][0]} != {v}')
+        # gen119: Q Apps の Tag 系は qapps:<名前> を示し、Q Business の Tag 系に qapps: の action を載せない（SAR の action 表が
+        # qapps:TagResource 等を Q Business のページへリンクしている）
+        for o in ('TagResource', 'UntagResource', 'ListTagsForResource'):
+            if ('qapps', o) in g and g[('qapps', o)][0] != [f'qapps:{o}']:
+                probs.append(f'PIN qapps {o}: {g[("qapps", o)][0]} != [qapps:{o}]')
+            if ('qbusiness', o) in g and any(a.startswith('qapps:') for a in (g[('qbusiness', o)][0] or [])):
+                probs.append(f'PIN qbusiness {o}: has a qapps: action {g[("qbusiness", o)][0]}')
         for o in ('PutBucketLifecycleConfiguration', 'PutBucketPolicy', 'PutBucketReplication', 'PutBucketTagging',
                   'PutBucketVersioning'):
             k = ('s3-control', o)
@@ -304,6 +354,29 @@ def main():
             rc |= 0 if v4d else 1
         else:
             print('self-test V4: s3-control PutBucketReplication does not show iam:PassRole in this tree (bad)')
+            rc |= 1
+        # gen97: Lex V1 StartImport の帰属できない action（V2 の節にだけある lex:CreateCustomVocabulary 等）。規則を切ると
+        # V4 が戻ること、規則があっても iam:PassRole（prefix が違う）と lex:TagResource（V1 の表にある）は外せないこと
+        k = ('lex-model-building-service', 'StartImport')
+        if k in got and got[k][0] is not None:
+            global UNATTR_RULE
+            UNATTR_RULE = False
+            v4u = dropped(*k, got[k][0])
+            UNATTR_RULE = True
+            print('self-test unattributable rule off (lex-model-building-service StartImport): V4',
+                  f'{len(v4u)} NG as expected' if len(v4u) == 3 else f'{len(v4u)} NG (bad)')
+            rc |= 0 if len(v4u) == 3 else 1
+            old_si = got[k][0] + ['lex:CreateCustomVocabulary', 'lex:CreateTestSet', 'lex:UpdateCustomVocabulary']
+            v5 = [x for x in check(*k, old_si) if x.startswith('V5')]
+            print('self-test gen96 mapping of StartImport (3 actions of the Lex V2 section shown): V5',
+                  f'{len(v5)} NG as expected' if len(v5) == 3 else f'{len(v5)} NG (bad)')
+            rc |= 0 if len(v5) == 3 else 1
+            v4k = dropped(*k, [a for a in got[k][0] if a not in ('iam:PassRole', 'lex:TagResource')])
+            print('self-test dropping iam:PassRole and lex:TagResource from StartImport: V4',
+                  f'{len(v4k)} NG as expected' if len(v4k) == 2 else f'{len(v4k)} NG (bad)')
+            rc |= 0 if len(v4k) == 2 else 1
+        else:
+            print('self-test unattributable: lex-model-building-service StartImport not in the tree (bad)')
             rc |= 1
         # リンクだけが根拠で、別の API Reference の prefix の action（SAR のリンクの誤り）を V2 で NG にする
         if ('servicediscovery', 'RegisterInstance') in got:

@@ -8,8 +8,11 @@
   verbatim である（twin の {{...}} の書き方の違いは比べる前に外す）。
 - kind adapted の行は E2 を見ず、E3 は Notes の `- Adapted from the official docs: <comment>` の行で見る（2026-12-13）。
 - E3 ページ: そのモデルの生成ページのどれかの Notes に `<shape>.<member>` と url を含む正誤の行がある。
+- E4 セル（gen96）: kind adapted の `pattern:` 行は、そのシェイプの表の `<member>` の行の Constraints に table_text があり、
+  match（`pattern:` の後ろ）が無い（表のセルの '|' は '\\|' にして比べる）。
 --partial: 一部のページだけの木では、シェイプ（または operation）の見出しが木にある行だけ E3 を見る。
---self-test: match を壊した行・guide_quote を壊した行・ページに無い行で E1・E2・E3 がそれぞれ NG になることを確かめる。"""
+--self-test: match を壊した行・guide_quote を壊した行・ページに無い行で E1・E2・E3 がそれぞれ NG になることを確かめる。
+  kind adapted の `pattern:` 行があれば、table_text を壊した行で E4 が NG になることも確かめる（gen96）。"""
 import sys, os, re, csv, json, glob, html
 
 PARTIAL = '--partial' in sys.argv
@@ -83,12 +86,39 @@ def check(e, models, gen):
         if not any(re.search(r'^' + re.escape('- Adapted from the official docs: ' + e['comment']) + r'$',
                              open(p, encoding='utf-8').read(), re.M) for p in pages):
             probs.append(f'E3 no Adapted Notes line for `{e["shape"]}.{e["member"]}` on the pages of {e["model"]}')
+        if e['match'].startswith('pattern:'):
+            probs += cell_check(e, pages)
         return probs
     tre = (r'[A-Za-z0-9]+\.' + re.escape(e['member'])) if e['shape'] == '*' else re.escape(tgt)
     if not any(re.search(r'^- (Source inconsistency|Corrected from the official docs): .*`' + tre
                          + r'`.*' + re.escape(e['url']), open(p, encoding='utf-8').read(), re.M) for p in pages):
         probs.append(f'E3 no Notes line for `{e["shape"]}.{e["member"]}` on the pages of {e["model"]}')
     return probs
+
+
+def member_rows(pages, shape, member):
+    """`### <shape>` の節（次の `## ` / `### ` まで）の表の `<member>` の行。"""
+    out = []
+    for p in pages:
+        sec = False
+        for l in open(p, encoding='utf-8'):
+            if l.startswith('### ') or l.startswith('## '):
+                sec = l.rstrip() in (f'### {shape}', f'### `{shape}`')
+            elif sec and l.startswith(f'| `{member}` |'):
+                out.append(l)
+    return out
+
+
+def cell_check(e, pages):
+    """E4（gen96）: kind adapted の `pattern:` 行の表のセル。"""
+    rows = member_rows(pages, e['shape'], e['member'])
+    new = e['table_text'].replace('|', '\\|')
+    old = e['match'][len('pattern:'):].replace('|', '\\|')
+    if not rows:
+        return [f'E4 no table row for `{e["shape"]}.{e["member"]}` on the pages of {e["model"]}']
+    if not all(new in r and old not in r for r in rows):
+        return [f'E4 table row of `{e["shape"]}.{e["member"]}` does not show the adapted pattern (or still shows the match)']
+    return []
 
 
 def main():
@@ -108,6 +138,11 @@ def main():
                                 ('member not on any page', 'member', 'NoSuchMemberForSelfTest', 'E3')):
             got = [x for x in check(dict(e, **{k: v}), models, gen) if x.startswith(rule)]
             print(f'self-test {lab}: {rule}', 'NG as expected' if got else 'PASSED (bad)')
+            rc |= 0 if got else 1
+        ap = next((r for r in rows if r['kind'] == 'adapted' and r['match'].startswith('pattern:')), None)
+        if ap:
+            got = [x for x in check(dict(ap, table_text='NO SUCH PATTERN ON THE PAGE'), models, gen) if x.startswith('E4')]
+            print('self-test broken adapted pattern table_text: E4', 'NG as expected' if got else 'PASSED (bad)')
             rc |= 0 if got else 1
     sys.exit(rc)
 
