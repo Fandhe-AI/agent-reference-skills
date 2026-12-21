@@ -81,16 +81,17 @@ def usable(m, url):
     return r
 
 
-def fences(lines):
-    """行頭 ``` の fence を (本文開始行, 本文終了行, 本文の行リスト) で返す（1 始まり、``` の行は含まない）。"""
+def fences(lines, indented=False):
+    """``` の fence を (本文開始行, 本文終了行, 本文の行リスト) で返す（1 始まり、``` の行は含まない）。
+    indented=True（--indented-fences の prefix だけ）は 0〜3 個の空白で字下げした fence も読み、本文は字下げごと返す。"""
     i = 0
     while i < len(lines):
-        m = re.match(r'^(```+)\S*\s*$', lines[i])
+        m = re.match(r'^( {0,3})(```+)\S*\s*$' if indented else r'^()(```+)\S*\s*$', lines[i])
         if not m:
             i += 1
             continue
         j = i + 1
-        while j < len(lines) and lines[j].rstrip() != m.group(1):
+        while j < len(lines) and lines[j].rstrip() != m.group(1) + m.group(2):
             j += 1
         yield i + 2, j, lines[i + 1:j]
         i = j + 1
@@ -226,6 +227,21 @@ if '--unpublished' in sys.argv:
         UNPUB[r['prefix']] = r
     del sys.argv[i:i + 2]
 UNPUB_USED = set()
+# --indented-fences <prefix,...>（gen87）: 列挙した prefix だけ、字下げした fence（リスト項目内のポリシー例）も候補にする。
+# 全 prefix に広げると main のページ（guardduty / logs / xray / continuum）の選択が変わるため限定する
+INDENT_OK = set()
+# --successor <successor.tsv>（gen88）: サービス自身のガイドが後継サービスへの移行を明記している prefix だけ、後継サービスの
+# ガイドのページ（successor_url）を候補に足す。statement_url の twin に statement の文が逐語で無ければ止める。
+# 列: prefix statement_url statement successor_guide successor_url。gen_iam.py が同じファイルを読み出典を書く
+SUCC, SUCC_USED = {}, set()
+if '--successor' in sys.argv:
+    i = sys.argv.index('--successor')
+    SUCC = {r['prefix']: r for r in csv.DictReader(open(sys.argv[i + 1], encoding='utf-8'), delimiter='\t')}
+    del sys.argv[i:i + 2]
+if '--indented-fences' in sys.argv:
+    i = sys.argv.index('--indented-fences')
+    INDENT_OK = set(sys.argv[i + 1].split(','))
+    del sys.argv[i:i + 2]
 if mode == 'plan':
     t = open(sys.argv[2], encoding='utf-8').read()
     sec = {}
@@ -293,16 +309,28 @@ else:
         tws = [r['twin'] for r in plan if r['prefix'] == p and r['twin']]   # 空でも IAM User Guide は候補にする
         own = [x for tw in tws for x in [tw] + ALIAS.get(tw, [])] + [l['url'] for l in links if l['prefix'] == p]
         cands = [(u, 'own') for u in own] + [(u, 'iam-ug') for u in IAMUG if u not in own]
+        if p in SUCC:
+            s = SUCC[p]
+            ms = usable(man, s['statement_url'])
+            if not ms or s['statement'] not in open(os.path.join(d, ms['file']), encoding='utf-8').read():
+                raise SystemExit(f'--successor: {p}: statement not found verbatim in {s["statement_url"]}')
+            if not usable(man, s['successor_url']):
+                raise SystemExit(f'--successor: {p}: successor page not fetched: {s["successor_url"]}')
+            cands = [(u, o) for u, o in cands if o == 'own'] + [(s['successor_url'], 'successor')] + \
+                    [(u, o) for u, o in cands if o != 'own']
         # 選び方（2026-12-01、試行 1 の追補・コーディネーター指示）: 候補はサービス自身の docs（own）と IAM User Guide の
         # twin 全部（iam-ug）。Action に "<prefix>:" を持つ fence を NotAction だけのものより優先し、その中で行数の最も
         # 少ないもの、同じ行数なら行末空白の無いもの、次に own、最後に候補の順・twin 内の出現順。
         best, reachable, gated, excl, exd = None, 0, 0, 0, []
+        own_dates = set()   # gen86: own の到達できた twin の manifest の取得日（noex.tsv の own_retrieved 列）
         for rank, (u, origin) in enumerate(cands):
             m = usable(man, u)
             if not m:
                 continue
             if u.endswith(EXCLUDE_PAGES) or m['effective_url'].endswith(EXCLUDE_PAGES):
                 reachable += origin == 'own'
+                if origin == 'own':
+                    own_dates.add(m['retrieved'])
                 Lx = open(os.path.join(d, m['file']), encoding='utf-8').read().split('\n')
                 for ax, _, bx in fences(Lx):
                     try:
@@ -314,8 +342,10 @@ else:
                         exd.append((m['effective_url'], flag_reason(Lx, ax)))
                 continue
             reachable += origin == 'own'
+            if origin == 'own':
+                own_dates.add(m['retrieved'])
             L = open(os.path.join(d, m['file']), encoding='utf-8').read().split('\n')
-            for a, b, body in fences(L):
+            for a, b, body in fences(L, p in INDENT_OK):
                 try:
                     doc = json.loads('\n'.join(body))
                 except ValueError:
@@ -344,11 +374,15 @@ else:
                 # 直前の空でない行が "**Output:**" の fence は CLI / SDK の実行結果の表示なので、同じ行数ならポリシー例を優先する
                 prev = next((L[k].strip() for k in range(a - 3, -1, -1) if L[k].strip()), '')
                 key = (p in EXTRA_PREFIXES and origin != 'own', tier, WILDCARD_LAST and broad(doc, p), len(body), any(x != x.rstrip() for x in body),
-                       prev == '**Output:**', origin != 'own', rank, a)
+                       prev == '**Output:**', {'own': 0, 'successor': 1}.get(origin, 2), rank, a)
                 if best is None or key < best[0]:
                     best = (key, (m['effective_url'], a, b, m['file'], m['sha256'], origin, 'Action' if tier == 0 else 'NotAction',
                                   m['retrieved']))
         got = best[1] if best else None
+        if p in SUCC:
+            if not got or got[5] != 'successor':
+                raise SystemExit(f'--successor: {p}: the pick is not from the successor page ({got and got[5]})')
+            SUCC_USED.add(p)
         if got:
             picks.append((p,) + got)
         else:
@@ -360,7 +394,8 @@ else:
                 kind = 'unpublished'
                 UNPUB_USED.add(p)
             NOEXT.append((p, kind, reachable, len(IAMUG), gated, excl,
-                          ' '.join(dict.fromkeys(u for u, _ in exd)), ' | '.join(dict.fromkeys(r for _, r in exd if r))))
+                          ' '.join(dict.fromkeys(u for u, _ in exd)), ' | '.join(dict.fromkeys(r for _, r in exd if r)),
+                          ' '.join(sorted(own_dates))))
             own_s = ('no "using IAM" link in the SAR Markdown section' if not tws else
                      f"its own guide no longer published (HTTP 404, checked {UNPUB[p]['checked']})" if kind == 'unpublished' else
                      'its own docs unreachable (no HTTP 200 Markdown)' if not reachable else
@@ -372,6 +407,8 @@ else:
                          'the example)' if excl else
                          f'no policy example with "{p}:" in Action / NotAction ({own_s}; {len(IAMUG)} page(s) of the '
                          'IAM User Guide)'))
+    if set(SUCC) - SUCC_USED:
+        raise SystemExit(f'--successor: rows matched no prefix: {sorted(set(SUCC) - SUCC_USED)}')
     if set(UNPUB) - UNPUB_USED:
         raise SystemExit(f'--unpublished: rows matched no prefix without an example: {sorted(set(UNPUB) - UNPUB_USED)}')
     if set(EXCLUDE_FENCES) - EXCLUDE_USED:
@@ -391,7 +428,8 @@ else:
     # fence を置かない prefix の理由の構造化版（gen_iam.py が picks.tsv と同じディレクトリから読み、Notes の
     # "No policy example:" 行を書く）。kind: none / unreachable / unpublished / no-link / gated / excluded
     with open(os.path.join(os.path.dirname(os.path.abspath(sys.argv[6])), 'noex.tsv'), 'w', encoding='utf-8') as f:
-        f.write('prefix\tkind\town_pages\tiamug_pages\tgated\texcluded\texcluded_urls\texcluded_reasons\n')
+        # gen86: own_retrieved = own の到達できた twin の取得日（空白区切り・昇順）。gen_iam.py の kind none の行が使う
+        f.write('prefix\tkind\town_pages\tiamug_pages\tgated\texcluded\texcluded_urls\texcluded_reasons\town_retrieved\n')
         for x in NOEXT:
             f.write('\t'.join(str(v).replace('\t', ' ') for v in x) + '\n')
     # 除いた fence の一覧（ページ、fence の本文開始行）
