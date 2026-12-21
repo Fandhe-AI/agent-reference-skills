@@ -739,6 +739,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/servicediscovery/service/2017-03-14/servicediscovery-2017-03-14.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Deprecated: members of the data type `DnsConfig`: `NamespaceId` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Top level attribute in request should be used to reference namespace-id").
+- Deprecated: members of the data type `HealthCheckCustomConfig`: `FailureThreshold` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Configurable FailureThreshold of HealthCheckCustomConfig is deprecated.  It will always have value 1.").
 
 ## Related
 

@@ -931,6 +931,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/apiportal/service/2026-04-30/apiportal-2026-04-30.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Deprecated: members of the data type `OrganizationDiscoveryConfigurationData`: the model description of `exclusionFilters` says "Exclusion filters for organization-scoped discovery. @deprecated. Remove this once client (Console) moves to discoveryFilters".
 
 ## Related
 

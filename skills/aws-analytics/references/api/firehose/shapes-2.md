@@ -420,6 +420,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/firehose/service/2015-08-04/firehose-2015-08-04.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Deprecated: members of the data type `DestinationDescription`: the model description of `S3DestinationDescription` says "[Deprecated] The destination in Amazon S3.".
 
 ## Related
 

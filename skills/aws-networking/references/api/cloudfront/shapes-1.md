@@ -1458,6 +1458,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cloudfront/service/2020-05-31/cloudfront-2020-05-31.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Deprecated: the model description of the data type `CookiePreference` says "This field is deprecated. We recommend that you use a cache policy or an origin request policy instead of this field.".
+- Deprecated: members of the data type `CookiePreference`: the model description of `Forward` says "This field is deprecated. We recommend that you use a cache policy or an origin request policy instead of this field."; the model description of `WhitelistedNames` says "This field is deprecated. We recommend that you use a cache policy or an origin request policy instead of this field.".
 
 ## Related
 

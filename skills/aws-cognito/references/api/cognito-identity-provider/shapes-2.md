@@ -1157,6 +1157,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cognito-identity-provider/service/2016-04-18/cognito-identity-provider-2016-04-18.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Deprecated: members of the data type `UserPoolDescriptionType`: `Status` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This property is no longer available.").
+- Deprecated: members of the data type `UserPoolType`: `Status` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This property is no longer available."); the model description of `EmailConfigurationFailure` says "Deprecated. Review error codes from API requests with EventSource:cognito-idp.amazonaws.com in CloudTrail for information about problems with user pool email configuration.".
 
 ## Related
 

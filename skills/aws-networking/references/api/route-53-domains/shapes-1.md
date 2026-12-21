@@ -748,6 +748,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/route-53-domains/service/2014-05-15/route-53-domains-2014-05-15.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Deprecated: members of the data type `BillingRecord`: the model description of `InvoiceId` says "Deprecated property. This field is retained in report structure for backwards compatibility, but will appear blank.".
+- Deprecated: members of the data type `DnssecKey`: `Flags` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "The DnssecKey response no longer returns the flags.", since "2026-10-01"); `PublicKey` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "The DnssecKey response no longer returns the public key.", since "2026-10-01").
 
 ## Related
 

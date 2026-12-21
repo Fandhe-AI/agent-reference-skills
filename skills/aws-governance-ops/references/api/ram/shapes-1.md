@@ -712,7 +712,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ram/service/2018-01-04/ram-2018-01-04.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Deprecated: members of the data type `AssociatedPermission`: the model description of `status` says "DEPRECATED – The permission owner deprecated this permission. It can't be associated with new resource shares, but existing associations continue to function.".
 - Deprecated: members of the data type `ResourceShareInvitation`: `resourceShareAssociations` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This member has been deprecated. Use ListPendingInvitationResources.").
+- Deprecated: members of the data type `ResourceSharePermissionDetail`: the model description of `status` says "DEPRECATED – The permission owner deprecated this permission. It can't be associated with new resource shares, but existing associations continue to function.".
 - Source inconsistency: the model documentation of `Principal.external` says "same organization"; the User Guide (https://docs.aws.amazon.com/ram/latest/userguide/security-iam-policies.html, retrieved 2026-12-19) states "external principal is an AWS account outside of your organization". The table keeps the model text.
 
 ## Related

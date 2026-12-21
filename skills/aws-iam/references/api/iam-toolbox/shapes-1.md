@@ -201,6 +201,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/iam-toolbox/service/2018-05-10/iam-toolbox-2018-05-10.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Deprecated: members of the data type `Evaluation`: `matchedPolicies` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Use checks, which group matched policies by the requirement they apply to.", since "2026-11-13").
 
 ## Related
 

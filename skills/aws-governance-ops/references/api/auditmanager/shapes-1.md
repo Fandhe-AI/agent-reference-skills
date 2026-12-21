@@ -1113,6 +1113,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/auditmanager/service/2017-07-25/auditmanager-2017-07-25.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Deprecated: members of the data type `AssessmentControl`: `description` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This data type will be deprecated on May 19, 2025. To view the assessment control description, use GetControl.", since "2025-05-19").
+- Deprecated: members of the data type `Framework`: `controlSources` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Use controlSources from the Control", since "2025-07-24").
+- Deprecated: members of the data type `Scope`: `awsServices` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "You can't specify services in scope when creating/updating an assessment. If you use the parameter to specify one or more AWS services, Audit Manager ignores the input. Instead the value of the parameter will show as empty indicating that the services are defined and managed by Audit Manager.").
 
 ## Related
 
