@@ -224,10 +224,11 @@ cloudflare-workers はランタイム API、cloudflare-wrangler は Wrangler CLI
 
 ### AI / LLM 横断
 
-mcp-spec はプロトコル仕様そのもの、ホスト側の MCP 設定・SDK は `anthropic-*` / `openai-*` の各スキルが担当。vercel-ai-sdk はプロバイダー API のアダプター層で、生 API は各プロバイダーのスキルが担当。
+mcp-spec はプロトコル仕様そのもの、ホスト側の MCP 設定・SDK は `anthropic-*` / `openai-*` の各スキルが担当。vercel-ai-sdk はプロバイダー API のアダプター層で、生 API は各プロバイダーのスキルが担当。cursor-pstack は Cursor の pstack プラグインの原文を commit 固定で収録し、Claude Code / Codex / OpenCode 本体の仕様は各スキルが担当。
 
 | スキル | 説明 |
 | -------- | ------ |
+| [cursor-pstack](skills/cursor-pstack/) | Cursor の pstack プラグイン原典 (commit 6e5454d・v0.15.51) — poteto-mode, playbook 22 本, principle 24 件, swarm / arena / interrogate, poteto-agent, pstack guide, Claude Code adapter |
 | [mcp-spec](skills/mcp-spec/) | Model Context Protocol 仕様 (2026-07-28) — JSON-RPC, tools / resources / prompts, Streamable HTTP, authorization, MCP Apps (ui://), MCP Registry |
 | [vercel-ai-sdk](skills/vercel-ai-sdk/) | Vercel AI SDK v7 — generateText / streamText, ToolLoopAgent, createMCPClient, useChat, embed, AI Gateway, `@ai-sdk/*` プロバイダー |
 
