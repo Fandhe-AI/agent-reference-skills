@@ -677,6 +677,12 @@ def model_note_lines(model_id, page='operations'):
     return out
 
 
+# gen124: "- Mentions deprecation:" 行の末尾。要素が非推奨とは断定せず、trait が無いことと、何が非推奨かは引用を読むことだけを述べる
+MENTION_TAIL_SELF = ' (no `smithy.api#deprecated` trait; the text may refer to another item or to a status value, so read it for what is deprecated).'
+MENTION_TAIL_MEMBERS = (' (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, '
+                        'so read it for what is deprecated).')
+
+
 def deprecated_notes(model, sids, kind):
     """ページの節（operation / 形状）のうち smithy.api#deprecated trait を持つものを ## Notes の行にする。
 
@@ -714,13 +720,20 @@ def deprecated_notes(model, sids, kind):
             nm_ = sid.split('#')[1]
             if 'smithy.api#deprecated' not in model.sh[sid].get('traits', {}):
                 # gen110: data type 自身の説明文の段落（trait のある型は上の trait 行が引くので除く）
-                ps0 = dep_paras(model.sh[sid].get('traits', {}).get('smithy.api#documentation', ''), nm_)
+                ps0, mps0 = dep_split(model.sh[sid].get('traits', {}).get('smithy.api#documentation', ''), nm_)
                 if ps0:
                     STATS['deprecated_prose_data_types_gen110'] += 1
                     out.append(f'- Deprecated: the model description of the data type `{nm_}` says {_quote_paras(ps0)}.')
-            parts = _trait_member_parts(model, sid, 'dt')
+                if mps0:
+                    STATS['mentions_deprecation_data_types_gen124'] += 1
+                    out.append(f'- Mentions deprecation: the model description of the data type `{nm_}` says {_quote_paras(mps0)}'
+                               + MENTION_TAIL_SELF)
+            parts, mparts = _trait_member_parts(model, sid, 'dt')
             if parts:
                 out.append(f'- Deprecated: members of the data type `{sid.split("#")[1]}`: ' + '; '.join(parts) + '.')
+            if mparts:
+                out.append(f'- Mentions deprecation: members of the data type `{sid.split("#")[1]}`: ' + '; '.join(mparts)
+                           + MENTION_TAIL_MEMBERS)
             # gen93（PR #3264 のレビュー = kendra の旧アーキテクチャのコネクタ）: data type 自身の説明文の段落のうち、
             # 文頭が "Support for ... is scheduled to end" / "Support for ... ended" のもの（kendra の 5 形状だけが当たる）
             ps = eos_dt_paras(model.sh[sid].get('traits', {}).get('smithy.api#documentation', ''), sid.split('#')[1])
@@ -732,18 +745,22 @@ def deprecated_notes(model, sids, kind):
 
 
 def _trait_member_parts(model, sid, kind=''):
-    """kind = 'dt' | 'output'（gen100）: trait の無いメンバーの説明文の段落も dep_paras() の規則で引く（入力のメンバーと
-    同じ書き方。PR #3301 の Codex P1 = organizations Organization.AvailablePolicyTypes / Account.Status が表にしか無い）"""
-    parts = []
+    """kind = 'dt' | 'output'（gen100）: trait の無いメンバーの説明文の段落も dep_split() の規則で引く（入力のメンバーと
+    同じ書き方。PR #3301 の Codex P1 = organizations Organization.AvailablePolicyTypes / Account.Status が表にしか無い）。
+    gen124: (trait と自己言及の段落の部分, 語を含むだけの段落の部分) を返す"""
+    parts, mparts = [], []
     if sid.startswith('smithy.api#'):
-        return parts
+        return parts, mparts
     for mn, m in (model.sh.get(sid, {}).get('members') or {}).items():
         dp = m.get('traits', {}).get('smithy.api#deprecated')
         if dp is None:
-            ps = dep_paras(m.get('traits', {}).get('smithy.api#documentation', ''), mn) if kind else []
+            ps, mps = dep_split(m.get('traits', {}).get('smithy.api#documentation', ''), mn) if kind else ([], [])
             if ps:
                 STATS[f'deprecated_prose_{kind}_members_gen100'] += 1
                 parts.append(f'the model description of `{mn}` says {_quote_paras(ps)}')
+            if mps:
+                STATS[f'mentions_deprecation_{kind}_members_gen124'] += 1
+                mparts.append(f'the model description of `{mn}` says {_quote_paras(mps)}')
             continue
         det = []
         if dp.get('message'):
@@ -753,7 +770,7 @@ def _trait_member_parts(model, sid, kind=''):
         STATS['deprecated_trait_members_gen92'] += 1
         parts.append(f'`{mn}` is marked deprecated in the Smithy model (`smithy.api#deprecated`'
                      + (', ' + ', '.join(det) if det else ', no message') + ')')
-    return parts
+    return parts, mparts
 
 
 # 2026-12-15（gen72、PR #3000 の Codex P1 = ec2 BundleInstance / CancelBundleTask のサポート終了と CopySnapshot 等の
@@ -765,32 +782,50 @@ def _trait_member_parts(model, sid, kind=''):
 # 段落はモデルの文を verbatim で引用する（タグを除き空白を畳んだもの。置き換え先は段落の文のまま、抜き出さない）。
 # 規則は自己言及の文だけ: 段落が "Deprecated." で始まる、または文頭が "This <名詞> is|has been deprecated|no longer
 # supported" / "[The ]<自身の名前>[ <名詞>] is|has been ..."。gen110 から、これに外れる段落でも deprecated / deprecation の語を含めば引く（dep_paras の DEP_ANY。節・メンバー自身の名前に deprecat を含むものだけ除く）。gen100 から output のメンバー・data type のメンバーの説明文にも同じ規則を使う（_trait_member_parts の kind）。
-DEP_NOUN = r'(?:action|API|operation|parameter|member|field|property|attribute|target|data type|configuration)'
+# gen124（PR #3405 の Codex P0 / Antigravity P0 / local-llm P1: bedrock FoundationModelLifecycle の "available or deprecated"、codedeploy の移行先への
+# 言及、athena StartCalculationExecution の別メンバーの非推奨など、語を含むだけの段落が "- Deprecated:" になる）: 段落を 2 つに分ける。
+#   (1) 自己言及の段落（rx）: 従来どおり "- Deprecated:"。gen124 で rx に足したのは標識だけ（段落の先頭が "DEPRECATED." / "(Deprecated)" /
+#       "[Deprecated]"、主語が "This structure|object"）。足した分はすべて gen123 でも DEP_ANY で "- Deprecated:" に出ていた段落
+#   (2) rx に外れて deprecated / deprecation の語を含むだけの段落（DEP_ANY。gen110）: "- Mentions deprecation:"（その要素が非推奨とは断定しない）
+DEP_NOUN = r'(?:action|API|operation|parameter|member|field|property|attribute|target|data type|configuration|structure|object)'
 DEP_BLOCK = re.compile(r'</?(?:p|note|important|li|ul|ol|dl|dt|dd|div|br)\b[^>]*>')
 DEP_ANY = re.compile(r'\bdeprecat(?:ed|ion)\b', re.I)
 
 
-def dep_paras(doc, name):
-    # gen100（PR #3301 の Codex P1 = organizations Account.Status "The Status parameter in the Account object will be retired
-    # on September 9, 2026."）: 述語に "will be"・"retired"・"removed" を足し、主語に "in|of the <名前> object|structure|data
-    # type" を許す。"no longer supported for|to new ..." は新規受付の終了（gen99 の Availability の領分）なので除く
-    rx = re.compile(r'^Deprecated\.|(?:^|(?<=[.!?] ))(?:This ' + DEP_NOUN + r'|(?:The )?' + re.escape(name) + r'(?: '
-                    + DEP_NOUN + r')?(?: (?:in|of) the \w+ (?:object|structure|data type))?) (?:is|has been|will be) '
-                    r'(?:deprecated|no longer supported(?! (?:to|for) new\b)|retired|removed)\b')
-    out = []
-    # gen110: 自己言及の規則に外れても、段落が deprecated / deprecation の語を含めば引く（PR #3339 の ssm: LoggingInfo・SHA-1・
-    # ParametersFilter・PingStatus は別の機能・値の非推奨を述べる文）。除外は 1 つだけ: 節・メンバー自身の名前が deprecat を
-    # 含むもの（swf DeprecateDomain、ec2 EnableImageDeprecation、iot ThingTypeMetadata.deprecated 等は非推奨の管理が機能そのもの）
+def dep_split(doc, name):
+    """-> (自己言及の段落, 語を含むだけの段落)。どちらも段落の文（タグを除き空白を畳んだもの）の verbatim。
+
+    gen100（PR #3301 の Codex P1 = organizations Account.Status "The Status parameter in the Account object will be retired
+    on September 9, 2026."）: 述語に "will be"・"retired"・"removed" を足し、主語に "in|of the <名前> object|structure|data
+    type" を許す。"no longer supported for|to new ..." は新規受付の終了（gen99 の Availability の領分）なので除く。
+    gen110: 自己言及に外れても deprecated / deprecation の語を含む段落は別に返す。除外は 1 つだけ: 節・メンバー自身の名前が
+    deprecat を含むもの（swf DeprecateDomain、ec2 EnableImageDeprecation、iot ThingTypeMetadata.deprecated 等は非推奨の管理が機能そのもの）
+    """
+    rx = re.compile(r'^(?:Deprecated\.|DEPRECATED\.|\(Deprecated\)|\[Deprecated\])|(?:^|(?<=[.!?] ))(?:This ' + DEP_NOUN + r'|(?:The )?'
+                    + re.escape(name) + r'(?: ' + DEP_NOUN + r')?(?: (?:in|of) the \w+ (?:object|structure|data type))?) '
+                    r'(?:is|has been|will be) (?:deprecated|no longer supported(?! (?:to|for) new\b)|retired|removed)\b')
     anyrx = None if 'deprecat' in name.lower() else DEP_ANY
+    selfp, mention = [], []
     for seg in DEP_BLOCK.split(doc or ''):
         t = plain_doc(seg)
-        if t and (rx.search(t) or (anyrx and anyrx.search(t))):
+        if not t:
+            continue
+        is_self = bool(rx.search(t))
+        if is_self or (anyrx and anyrx.search(t)):
             # 引用の中で HTML と解釈される文字、対にならない `（" はそのまま引用する。gen100: モデルの文が対の ` を
             # そのまま持つとき（cloudwatchomni CreateAlertOutput.alertArn）は、表のセルと同じくコードスパンとして引く）
             if t.count('`') % 2 or '<' in t:
                 raise SystemExit(f'deprecation paragraph of {name} has a character that the quote cannot hold: {t[:80]}')
-            out.append(t)
-    return out
+            (selfp if is_self else mention).append(t)
+    return selfp, mention
+
+
+def dep_paras(doc, name):
+    return dep_split(doc, name)[0]
+
+
+def dep_mention_paras(doc, name):
+    return dep_split(doc, name)[1]
 
 
 def _quote_paras(ps):
@@ -807,16 +842,20 @@ def prose_deprecated_notes(model, sids):
         nm = sid.split('#')[1]
         t = op.get('traits', {})
         if 'smithy.api#deprecated' not in t:
-            ps = dep_paras(t.get('smithy.api#documentation', ''), nm)
+            ps, mps = dep_split(t.get('smithy.api#documentation', ''), nm)
             if ps:
                 STATS['deprecated_prose_ops'] += 1
                 out.append(f'- Deprecated: the model description of the operation `{nm}` says {_quote_paras(ps)}.')
+            if mps:
+                STATS['mentions_deprecation_ops_gen124'] += 1
+                out.append(f'- Mentions deprecation: the model description of the operation `{nm}` says {_quote_paras(mps)}'
+                           + MENTION_TAIL_SELF)
         ps = eos_paras(t.get('smithy.api#documentation', ''), nm)
         if ps:
             STATS['end_of_support_ops'] += 1
             out.append(f'- End of support: the model description of the operation `{nm}` says {_quote_paras(ps)}.')
         it = op.get('input', {}).get('target', '')
-        parts = []
+        parts, mparts = [], []
         for mn, m in ((model.sh.get(it, {}).get('members') or {}).items() if not it.startswith('smithy.api#') else ()):
             mt = m.get('traits', {})
             dp = mt.get('smithy.api#deprecated')
@@ -830,17 +869,24 @@ def prose_deprecated_notes(model, sids):
                 parts.append(f'`{mn}` is marked deprecated in the Smithy model (`smithy.api#deprecated`'
                              + (', ' + ', '.join(det) if det else ', no message') + ')')
                 continue
-            ps = dep_paras(mt.get('smithy.api#documentation', ''), mn)
+            ps, mps = dep_split(mt.get('smithy.api#documentation', ''), mn)
             if ps:
                 STATS['deprecated_prose_members'] += 1
                 parts.append(f'the model description of `{mn}` says {_quote_paras(ps)}')
+            if mps:
+                STATS['mentions_deprecation_input_members_gen124'] += 1
+                mparts.append(f'the model description of `{mn}` says {_quote_paras(mps)}')
         if parts:
             out.append(f'- Deprecated: input members of the operation `{nm}`: ' + '; '.join(parts) + '.')
+        if mparts:
+            out.append(f'- Mentions deprecation: input members of the operation `{nm}`: ' + '; '.join(mparts) + MENTION_TAIL_MEMBERS)
         # gen92: 出力のトップレベルのメンバーの smithy.api#deprecated trait（Response 表の `deprecated`）。gen100 から trait の無いメンバーの説明文の段落も
         ot = op.get('output', {}).get('target', '')
-        oparts = _trait_member_parts(model, ot, 'output') if ot else []
+        oparts, omparts = _trait_member_parts(model, ot, 'output') if ot else ([], [])
         if oparts:
             out.append(f'- Deprecated: output members of the operation `{nm}`: ' + '; '.join(oparts) + '.')
+        if omparts:
+            out.append(f'- Mentions deprecation: output members of the operation `{nm}`: ' + '; '.join(omparts) + MENTION_TAIL_MEMBERS)
     return out
 
 

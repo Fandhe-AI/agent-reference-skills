@@ -3,6 +3,8 @@
 AWS スキル（`aws-*`）の作業ディレクトリ `_/tools/aws/` のスナップショット。`tools/` と `data/` は 2026-12-17 の生成物 gen85（機械生成 27 スキル）の時点、ルートのメモ・表は 2026-12-11 時点（gen85 の時点でも作業ディレクトリと同じ内容。`iam-no-example.txt` だけ下記のとおり gen85 の入力に合わせて更新）。
 `_/` は gitignore 対象のため、ローカルの `_/` が失われても既存の `aws-*` スキルを更新できる（機械生成ページの再生成、`/update-skill` の作業、検査の再実行）よう、ツールと小さな判断データだけをリポジトリに置く。`tools/azure/` と同じ扱い。
 
+2026-12-21 から gen125 の時点へ 2 本の PR で段階的に更新している（1/2）。1/2 で更新したのは生成器 `tools/gen_ops.py`・`tools/md_ops.py`・`tools/sar_md.py`、検査 `tools/check_errata.py`・`tools/check_op_actions.py` と、それらが読む `data/errata.tsv`・`data/model_notes.tsv`・`data/review_notes.tsv`・`data/added_drop.tsv`。ほかの `tools/` と `data/`（`gen_iam.py`・`iam_twins.py`・`check_skills.py`・`fence_audit.py`・`unit_tree.py`・`run_checks.sh`、`data/iam-twins/`、`iam-no-example.txt`）は 2/2 までは gen85 の時点のまま。
+
 - 中身は作業時のファイルを無加工でコピーしたもの（コード・メモ・表とも編集なし）。例外は下記「パスのプレースホルダー」の置き換えと、リポジトリ側だけで入った #3033 の `tools/check_skills.py` の変更（スキル直下の補助ファイル `coverage.md`・`layout.md`・`task-map.md`・`freshness.md` を日本語の検査から外し、件数の照合に含める）を gen85 の版に当て直したこと（作業ディレクトリの `check_skills.py` には入っていない）
 - 配布スキル（`skills/`）ではなく、`npx skills add` の対象外
 - このディレクトリから直接実行する想定ではない。下記の手順で `_/tools/aws/` へ戻してから使う

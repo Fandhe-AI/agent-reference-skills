@@ -96,14 +96,20 @@ def check(e, models, gen):
     return probs
 
 
+RT_LINE = re.compile(r'^(?:Request|Response) \(`([^`]+)`\):\s*$')
+
+
 def member_rows(pages, shape, member):
-    """`### <shape>` の節（次の `## ` / `### ` まで）の表の `<member>` の行。"""
+    """`### <shape>` の節（次の `## ` / `### ` まで）の表と、operation の節の `Request (`<shape>`):` / `Response (`<shape>`):`
+    の表（gen125: 入出力の構造体は operations ページにこの形で出る）の `<member>` の行。"""
     out = []
     for p in pages:
         sec = False
         for l in open(p, encoding='utf-8'):
             if l.startswith('### ') or l.startswith('## '):
                 sec = l.rstrip() in (f'### {shape}', f'### `{shape}`')
+            elif RT_LINE.match(l):
+                sec = RT_LINE.match(l).group(1) == shape
             elif sec and l.startswith(f'| `{member}` |'):
                 out.append(l)
     return out
@@ -144,6 +150,24 @@ def main():
             got = [x for x in check(dict(ap, table_text='NO SUCH PATTERN ON THE PAGE'), models, gen) if x.startswith('E4')]
             print('self-test broken adapted pattern table_text: E4', 'NG as expected' if got else 'PASSED (bad)')
             rc |= 0 if got else 1
+    if '--self-test' in sys.argv:
+        # gen125: operation ページの `Request (`<入力構造体>`):` / `Response (`<出力構造体>`):` の表も member_rows が見つけること
+        import tempfile
+        td = tempfile.mkdtemp(prefix='check_errata_selftest_')
+        tf = os.path.join(td, 'operations-1.md')
+        try:
+            open(tf, 'w', encoding='utf-8').write('\n'.join([
+                '## Options / Props', '', '### `DoThing`', '', 'Request (`DoThingInput`):', '', '| Name | Type |', '|---|---|',
+                '| `mark` | string |', '', 'Response (`DoThingOutput`):', '', '| Name | Type |', '|---|---|', '| `mark` | string |', '',
+                'Errors: none', '', '### `Other`', '', 'Request (`OtherInput`):', '', '| Name | Type |', '|---|---|', '| `mark` | string |', '']))
+            for lab, shp, exp in (('input structure table', 'DoThingInput', 1), ('output structure table', 'DoThingOutput', 1),
+                                  ('the operation section itself', 'DoThing', 0), ('a structure that is on no page', 'NoSuchInput', 0)):
+                n = len(member_rows([tf], shp, 'mark'))
+                print(f'self-test member_rows ({lab}): {n} row(s)', 'as expected' if n == exp else 'UNEXPECTED (bad)')
+                rc |= 0 if n == exp else 1
+        finally:
+            os.remove(tf)
+            os.rmdir(td)
     sys.exit(rc)
 
 

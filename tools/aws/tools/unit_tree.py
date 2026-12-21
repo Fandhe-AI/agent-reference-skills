@@ -63,19 +63,12 @@ check (fail-closed, exit 0 only if every item is OK):
   - every relative link of every page of the skill resolves inside the skill (code spans / fences excluded)
   - check_skills.py on the skill (--expect-prefix, --license-draft, --iam-no-example; --models / --fence-audit only when
     the pinned copy $A/data/models-pinned/api-models-aws exists -- otherwise SKIPPED, the byte identity with gen38
-    carries those audits because gen38 passed them, $A/out/gen38-checks/); since gen100 with --deprecation-pages <the
-    unit's list>, so check_skills' deprecation-notes check looks only at this unit's pages (pages already on main that
-    predate the rule do not fail later units)
+    carries those audits because gen38 passed them, $A/out/gen38-checks/)
   - size of `git diff --cached <base>`: added + deleted lines <= 4,500 and bytes of the diff text <= 340,000
-    (gen98, 2026-12-18: the bytes are those of `git -c core.quotePath=false diff --cached --no-color --no-ext-diff
-     --no-textconv --unified=10 <base>`, i.e. what the ai-review local-llm job measures against its max-diff-bytes, and
-     must be <= --max-bytes minus 10,000 (300,000 -> 290,000). PR #3290 passed with the default 3-line context
-     (294,475 B) and was refused by the reviewer at 300,868 B.)
   - secret_gate.py on the staged diff via STDIN (non-empty diff asserted; rc 0 = clean, 1 = review, >= 2 = error).
     Values are never printed.
 markdownlint needs npx (network) and is run separately (see the template).
 """
-import tempfile
 import os
 import re
 import subprocess
@@ -102,8 +95,6 @@ MODELS = os.path.join(A, "data", "models-pinned", "api-models-aws")
 # cli-waiters の unit 分割は units-v2（2026-12-02 コーディネーターが再分割。旧 _units.tsv は cli-waiters-1 が上限超過）
 WAIT_UNITS = os.path.join(WAIT, "units-v3", "_units.tsv")
 LIM_LINES, LIM_BYTES = 4500, 340000
-# gen98: AI レビュー（ai-review の diff-context-lines: 10）と同じ文脈行数で数え、上限から余裕を引く（check の size の行）
-REVIEW_CONTEXT, REVIEW_MARGIN = 10, 10000
 ALLOW_CLAUDE_MD = False
 # (unit, path, line in the new file, rule): gate hits approved by the coordinator. Measured 2026-12-02 by scanning every
 # unit's file set: only aws-lambda-2 has a hit, this one.
@@ -400,16 +391,8 @@ def check(unit, wt, base):
     num = git(wt, "diff", "--cached", "--numstat", base)
     lines = sum(int(a) + int(b) for a, b, *_ in (l.split("\t") for l in num.splitlines() if l) if a != "-")
     diff = git(wt, "diff", "--cached", base, binary=True)
-    # gen98（PR #3290: unit check は既定の文脈 3 行の差分 294,475 B で通ったが、local-llm の AI レビューは
-    # `git -c core.quotePath=false diff --no-color --no-ext-diff --no-textconv --unified=10 <merge-base> <head>` を
-    # max-diff-bytes 300,000 と比べ、300,868 B で拒否した）: バイト数はレビュー側と同じオプションの差分で数え、上限から
-    # REVIEW_MARGIN を引いた値（既定 300,000 - 10,000 = 290,000）以下を求める。secret_gate には従来どおり diff を渡す。
-    rdiff = git(wt, "-c", "core.quotePath=false", "diff", "--cached", "--no-color", "--no-ext-diff", "--no-textconv",
-                f"--unified={REVIEW_CONTEXT}", base, binary=True)
-    cap = LIM_BYTES - REVIEW_MARGIN
-    (ok if lines <= LIM_LINES and len(rdiff) <= cap else bad)(
-        f"size: {lines} changed lines (<= {LIM_LINES}), review diff (--unified={REVIEW_CONTEXT}) {len(rdiff)} bytes "
-        f"(<= {cap} = {LIM_BYTES} - margin {REVIEW_MARGIN}); default-context diff {len(diff)} bytes")
+    (ok if lines <= LIM_LINES and len(diff) <= LIM_BYTES else bad)(
+        f"size: {lines} changed lines (<= {LIM_LINES}), diff {len(diff)} bytes (<= {LIM_BYTES})")
     # check_skills
     cmd = [sys.executable, "-I", os.path.join(A, "tools", "check_skills.py"), os.path.join(wt, "skills"), skill,
            "--expect-prefix", "AWS (Amazon Web Services) の", "--license-draft", DRAFT,
@@ -420,18 +403,10 @@ def check(unit, wt, base):
         note = "--models / --fence-audit not applicable to aws-cli (CLI reference fences)"
     elif os.path.isdir(os.path.join(MODELS, "models")):
         cmd += ["--models", MODELS, "--fence-audit", MODELS, os.path.join(A, "data", "iam-twins")]
-        # gen100: check_skills の非推奨の Notes の検査（dep_problems）は、この unit の一覧にあるページだけに掛ける。
-        # 規則より前に main へ入ったページ（再生成 PR 待ち）で、後の unit の検査を止めないため
-        dpf = tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False, encoding="utf-8")
-        dpf.write("".join(f + "\n" for f in files))
-        dpf.close()
-        cmd += ["--deprecation-pages", dpf.name]
-        note = "with --models / --fence-audit, deprecation notes on the unit's pages only"
+        note = "with --models / --fence-audit"
     else:
         note = "--models / --fence-audit SKIPPED (pinned model copy missing; byte identity with gen38 stands in)"
     cp = subprocess.run(cmd, capture_output=True, text=True)
-    if "--deprecation-pages" in cmd:
-        os.unlink(cmd[cmd.index("--deprecation-pages") + 1])
     last = (cp.stdout.strip().splitlines() or [""])[-1]
     ngs, waived = [], []
     pend = pending_iam_groups(uid)
