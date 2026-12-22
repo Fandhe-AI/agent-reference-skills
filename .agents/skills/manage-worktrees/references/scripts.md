@@ -1,6 +1,6 @@
 # worktree.sh の契約
 
-このスキルの `scripts/worktree.sh`（SKILL.md と同じディレクトリ）の仕様。依存は git・jq・date・mktemp。対象の照合は `scripts/lib/worktree-guard.sh`（audit.sh と共用）。bash 3.2 と 5 の両方で動く。
+このスキルの `scripts/worktree.sh`（SKILL.md と同じディレクトリ）の仕様。依存は git・jq・find・date・mktemp。対象の照合は `scripts/lib/worktree-guard.sh`（audit.sh と共用）。bash 3.2 と 5 の両方で動く。
 
 ## サブコマンドと終了コード
 
@@ -29,8 +29,20 @@ audit.sh にも同じ線引きを適用する。判定できないときは必�
   - その先が `<共通>/worktrees/<id>` で、`worktrees` と `<id>` が symlink でない
   - `commondir` が共通の管理領域を、`gitdir` が対象の `.git` を指す
   - `config.worktree` が無い（中身の安全は判定しない）
-- submodule の中へは降りない。status は `--ignore-submodules=all` で呼び、index の gitlink の先に `.git` があるか、管理エントリに `modules` があれば初期化済みとみなす。gitlink の変更は index と HEAD の比較で数える。
+- submodule の中へは降りない。status は `--ignore-submodules=all` で呼び、index の gitlink の先に `.git` があるか、管理エントリに `modules` があれば初期化済みとみなす。gitlink のパスに置かれたファイルは親の status に出ないので、未初期化として通すのは、パスが無いか、空の実ディレクトリだと確かめられたときだけ。gitlink の変更は index と HEAD の比較で数える。
 - 最初の git は、カレントから上で最初に `.git` を持つディレクトリで呼ぶ。そこが linked worktree なら、先に管理エントリの位置と `commondir` を確かめ、外れたら git を呼ばずに exit 1（全サブコマンド）。カレントの `.git` が独立したリポジトリを指すときは、利用者が選んだものとして信頼する。
+
+### 検査しないもの
+
+`git worktree remove` で失われ得るが、実害が小さいか判定が高くつくので、remove も audit も知らせない。
+
+- reflog・`ORIG_HEAD`・`FETCH_HEAD` だけから辿れるコミット（reset や amend のたびに生じ、ほぼ全ての worktree が該当する）
+- 書きかけのコミットメッセージ（`COMMIT_EDITMSG`・`MERGE_MSG`）と、管理エントリに手で置いたファイル
+- `core.fileMode=false`・`core.symlinks=false` で隠れる、実行ビットとファイル種別だけの変更
+- 大文字小文字を区別しない場所での、大文字小文字だけの改名（内容は失われない）
+- 共通 config の clean filter が捨てる差（filter を通した内容が同じになる変更）
+- サイズと更新時刻を保ったまま、index の記録と同じ秒のうちに行われた書き換え（git が変更と見なさない）
+- 空のディレクトリ・FIFO・ソケット（git が扱わず、内容を持たない）
 
 ## create の検証
 
@@ -80,9 +92,13 @@ porcelain の取得に失敗したら exit 1（空の一覧にしない）。
   - カレントディレクトリが対象の中にある / lock されている / 実体が無い（`git worktree prune` の対象。中を検査できない）
   - `.git` の構成を検証できない（「信頼境界」の照合に外れた）・git のトップレベルが対象と一致しない・`git status` や submodule の検査に失敗した（検査不能）
   - 未コミットの変更（staged と gitlink の変更を含む）・未追跡ファイル・無視ファイル（件数だけ出し、ファイル名は出さない）
+  - submodule のパスに中身がある、または空だと確かめられない
+  - 進行中の操作がある（rebase・am・merge・cherry-pick・revert・bisect・notes のマージ。autostash は管理エントリだけが指す）
+  - worktree 固有の ref（`refs/worktree`・`refs/bisect`・`refs/rewritten`）だけが指すものがある、または確かめられない（ブランチ・リモート・タグから辿れるコミットなら保持しない）
+  - 入れ子の `.git` がある（追跡ファイルのあるディレクトリの `.git` は status に出ない）/ 読めないディレクトリがある（検査不能。git は途中まで消してから失敗する）
   - 初期化済みの submodule を含む / detached の HEAD がどのブランチ・リモート・タグからも辿れない
   - `git worktree remove`（force なし）が拒否した
-- status は `--untracked-files=all --ignored=matching` を明示し、利用者の `status.showUntrackedFiles` に左右されない。
+- status は `--untracked-files=all --ignored=matching` を明示し、利用者の `status.showUntrackedFiles` に左右されない。stat の比較を緩める `core.trustctime`・`core.checkStat` は既定値で上書きし、大文字小文字を区別する場所では `core.ignorecase=true` を打ち消す。rename・copy は 1 件に数える。
 - 削除の後、実際に 1 件消したときだけ `git worktree prune` を 1 回実行する。prune は全体に効くので、実体なしで detached か HEAD が 0 の登録（コミットの唯一の参照かもしれない）が他にあれば `prune=skipped` にする。`git worktree prune` はエントリが symlink だとリンク先の中身を消すので、`<共通>/worktrees` 自体と全エントリに symlink が無いと確かめられないときも `prune=skipped` にして警告する。
 - メタ情報は、削除が確かめられた後に `_/worktrees/.meta/<slug>.json` が通常ファイルで `path` が対象と一致するときだけ消す。一致しなければ残して警告する。
 - ブランチは消さない。未 push は通知だけ（ブロックしない）。リモート追跡 ref が 1 本も無ければ `unknown`。

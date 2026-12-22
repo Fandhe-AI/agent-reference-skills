@@ -22,7 +22,7 @@ audit の結果から remove までを、データを失わない順で進める
 | safe | 使用中の確認を通ったものだけを dry-run へ進め、まとめて承認を得る。dry-run が exit 4 なら保持し、理由を報告する |
 | wip | 削除へ進めない。判断材料として、追跡ファイルの変更件数・未追跡と無視ファイルの有無だけを示す（下の「wip の件数の見方」のとおり audit の列を使い、ファイル名は出さない。diff の本文も転載しない）。選択肢を番号付きで示す: (1) 保持する、(2) 利用者がコミットか push をしてから棚卸しし直す、(3) 利用者が自分で片付ける。無視ファイルだけが残る worktree（node_modules 等）も remove は必ず保持する |
 | open-pr | 保持する。PR 番号だけを示す |
-| review | 保持する。理由になった列（locked・prunable・`dirty` の `?`・`hidden`・`merged` の `no`/`?`・`pr` の `?`・remote）を示す。辿れない detached（remove が保持する）、PR を照会できない、ブランチ名の再利用などは利用者の確認事項として列挙する |
+| review | 保持する。理由になった列（locked・prunable・`dirty` の `?`・`hidden`・`merged` の `no`/`?`・`pr` の `?`・remote）と、stderr の `警告:` に出た理由（進行中の操作・固有の ref など）を示す。辿れない detached（remove が保持する）、PR を照会できない、ブランチ名の再利用などは利用者の確認事項として列挙する |
 
 - 不明（`?`・null）は safe の根拠にしない。
 - `hidden` が true の行は、assume-unchanged・skip-worktree のファイルの変更が status に出ないので review に留まる。sparse-checkout の worktree は除外したファイルに skip-worktree が付くため、変更が無くても常にこの扱いになる。消すかどうかは利用者が中身を確かめて決める（ビットを外す操作はエージェントが提案も実行もしない）。

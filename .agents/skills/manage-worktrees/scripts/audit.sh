@@ -28,7 +28,7 @@ done
 NOW="${WT_AUDIT_NOW:-}"
 if [[ -n "${WT_AUDIT_NOW+x}" && ! "${NOW}" =~ ^[0-9]+$ ]]; then echo "エラー: WT_AUDIT_NOW は数字（epoch 秒）だけ" >&2; exit 2; fi
 
-for c in git jq du stat date mktemp; do command -v "${c}" >/dev/null 2>&1 || die "${c} が無い"; done
+for c in git jq du find stat date mktemp; do command -v "${c}" >/dev/null 2>&1 || die "${c} が無い"; done
 
 SELF_DIR="$(cd -P -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 # shellcheck source=lib/audit-classify.sh
@@ -104,7 +104,7 @@ STATUS_TMP="$(mktemp)" || die "一時ファイルを作れない"
 trap 'rm -f -- "${STATUS_TMP}"' EXIT
 
 d_wt="${root}/_/worktrees"; d_meta="${root}/_/worktrees/.meta"; d_cl="${root}/.claude/worktrees"
-GIT_RO=(git --no-optional-locks -c core.fsmonitor=false)
+GIT_RO=("${WG_GIT[@]}")
 ROOT_COMMON="$("${GIT_RO[@]}" -C "${root}" rev-parse --path-format=absolute --git-common-dir 2>/dev/null)" || ROOT_COMMON=""
 ROOT_COMMON="$(real_dir "${ROOT_COMMON}")" || ROOT_COMMON=""
 
@@ -133,7 +133,7 @@ query_prs() {
 # worktree の status を 3 列（追跡の変更件数・未追跡・無視）に分けて S_* へ入れる。submodule は見ない（probe_index で調べる）。
 probe_status() {
   S_DIRTY="?"; S_UNTR="?"; S_IGN="?"
-  "${GIT_RO[@]}" -C "$1" status --porcelain=v2 -z --untracked-files=all --ignored=traditional --ignore-submodules=all >"${STATUS_TMP}" 2>/dev/null || return 1
+  "${GIT_RO[@]}" -C "$1" ${WG_CASE:+-c "${WG_CASE}"} status --porcelain=v2 -z --untracked-files=all --ignored=traditional --ignore-submodules=all >"${STATUS_TMP}" 2>/dev/null || return 1
   local rec skip=0 d=0 u=no i=no
   while IFS= read -r -d '' rec; do
     if [[ "${skip}" -eq 1 ]]; then skip=0; continue; fi
@@ -226,10 +226,10 @@ audit_one() {
       if probe_index "${p}" "${WG_ADMIN}"; then
         hidden="${S_HIDDEN}"
         [[ "${dirty}" == "?" ]] || dirty=$((dirty + WG_SUB_CHANGED))
-        # 初期化済みの submodule は中を調べないので、ほかに変更が無くても clean と言わない。
-        if [[ "${WG_SUBS}" -gt 0 ]]; then
+        # submodule のパスの中は調べないので、空だと確かめられなければ、ほかに変更が無くても clean と言わない。
+        if [[ "${WG_SUBS}" -gt 0 || "${WG_SUB_CONTENT}" -gt 0 ]]; then
           [[ "${dirty}" != 0 ]] || dirty="?"
-          warn "${p}" "submodule の中（初期化済み）"
+          warn "${p}" "submodule のパスの中（初期化済み、または空だと確かめられない）"
         fi
       else
         [[ "${dirty}" != 0 ]] || dirty="?"
@@ -253,6 +253,13 @@ audit_one() {
   fi
 
   wa_classify "${dirty}" "${untr}" "${ign}" "${yn_l}" "${yn_p}" "${pr}" "${WA_MERGED}" "${hidden}"
+  if [[ "${WA_CLASS}" == safe ]]; then
+    wg_unseen_loss "${p}" "${WG_ADMIN}"
+    if [[ -n "${WG_UNSEEN}" ]]; then
+      WA_CLASS=review
+      while IFS= read -r v; do [[ -z "${v}" ]] || echo "警告: ${p}: ${v}" >&2; done <<<"${WG_UNSEEN}"
+    fi
+  fi
 
   ROWS="${ROWS}$(sanitize "${p}")"$'\t'"${loc}"$'\t'"$(sanitize "${brs}")"$'\t'"${head}"$'\t'"${size}"$'\t'"${last}"$'\t'"${age}"$'\t'"${hc}"$'\t'"${dirty}"$'\t'"${untr}"$'\t'"${ign}"$'\t'"${yn_l}"$'\t'"${yn_p}"$'\t'"${meta}"$'\t'"$(sanitize "${slug}")"$'\t'"$(sanitize "${remote}")"$'\t'"$(sanitize "${WA_MERGED}")"$'\t'"$(sanitize "${pr}")"$'\t'"${WA_CLASS}"$'\t'"${hidden}"$'\n'
 }

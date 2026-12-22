@@ -1,6 +1,6 @@
 # audit.sh の契約
 
-このスキルの `scripts/audit.sh`（SKILL.md と同じディレクトリ）の仕様。main 以外の全 worktree の事実を集め、マージ判定と分類（wip / open-pr / safe / review）まで行う。依存は git（2.36 以上）・jq・du・stat・date・mktemp と、PR 照会用の gh（任意）。判定の純関数は `scripts/lib/audit-classify.sh`、対象の照合は `scripts/lib/worktree-guard.sh`。bash 3.2 と 5 の両方で動く。
+このスキルの `scripts/audit.sh`（SKILL.md と同じディレクトリ）の仕様。main 以外の全 worktree の事実を集め、マージ判定と分類（wip / open-pr / safe / review）まで行う。依存は git（2.36 以上）・jq・du・find・stat・date・mktemp と、PR 照会用の gh（任意）。判定の純関数は `scripts/lib/audit-classify.sh`、対象の照合は `scripts/lib/worktree-guard.sh`。bash 3.2 と 5 の両方で動く。
 
 ## 使い方と終了コード
 
@@ -28,7 +28,7 @@
 | `lastActivity` | worktree の index の更新時刻（UTC ISO）。index が無い・stat が使えないときは HEAD のコミット時刻 |
 | `ageDays` | `lastActivity` から現在までの切り捨て日数 |
 | `headCommitted` | HEAD のコミット時刻（UTC ISO） |
-| `dirty` | 追跡ファイルの変更件数（rename・unmerged・gitlink の変更を含む。0 は clean）。初期化済みの submodule があり、ほかに変更が無ければ `?` |
+| `dirty` | 追跡ファイルの変更件数（rename・unmerged・gitlink の変更を含む。0 は clean）。submodule のパスが初期化済みか、空だと確かめられず、ほかに変更が無ければ `?` |
 | `untracked` | 未追跡ファイルの有無 |
 | `ignored` | 無視ファイルの有無（名前は出さない） |
 | `locked`・`prunable` | porcelain の有無（理由文は出さない） |
@@ -64,14 +64,15 @@
 
 - 不明（`?`）は safe の根拠にしない。gh が使えず `pr` が不明なら、祖先でも review。locked と prunable は review。
 - `hidden` が yes・不明なら review（変更の有無を status で確かめられない）。wip・open-pr の判定は変えない。sparse-checkout の worktree は除外したファイルに skip-worktree が付くので、常に review になる。
-- 初期化済みの submodule を持つ worktree は中を調べないので safe にしない（ほかに変更が無ければ `dirty` が不明で review）。
+- submodule のパスの中は調べない。初期化済みか、空だと確かめられないものがあれば safe にしない（ほかに変更が無ければ `dirty` が不明で review）。
+- 表の条件で safe になっても、進行中の操作・worktree 固有の ref だけが指すもの・入れ子の `.git`・読めないディレクトリのどれかがあれば review にし、理由を stderr に `警告: <path>: <理由>` で出す（列には出ない。safe にならない行では調べない）。語彙は `references/scripts.md` の「remove の判定」と同じ。
 - `create` 直後でコミットの無い `wt/<slug>` は、clean なら origin/HEAD の祖先なので safe になる（失うデータが無い）。
 - `safe` は削除の候補にすぎない。実削除は `worktree.sh remove` の dry-run と承認を経る（分類は remove の判定に連動しない）。
 
 ## 読み取り専用の保証
 
 - 信頼境界は `references/scripts.md` の「信頼境界」と同じ。照合に外れた worktree の中では git を 1 回も呼ばず、status・`hidden`・最終更新・経過日数を不明にする。`config.worktree` を持つもの（`git sparse-checkout` を使ったものなど）と、`.git/worktrees` が symlink のリポジトリの worktree もこの扱いになる。
-- worktree 内の git は `--no-optional-locks -c core.fsmonitor=false` で呼ぶ。index を書き戻さず、worktree 側の設定による外部コマンドの実行を避ける。
+- worktree 内の git は `--no-optional-locks -c core.fsmonitor=false -c core.trustctime=true -c core.checkStat=default` で呼ぶ。index を書き戻さず、worktree 側の設定による外部コマンドの実行を避ける。
 - status は `--porcelain=v2 -z --untracked-files=all --ignored=traditional --ignore-submodules=all`。追跡の変更・未追跡・無視を別々に数える（未追跡ディレクトリ内の無視ファイルも見つけるため `all`）。assume-unchanged・skip-worktree と submodule は `ls-files -v -s -z`、gitlink の変更は `diff-index --cached --raw` で調べる。照合を通っても、トップレベルか HEAD が登録内容と一致しない worktree は同じく不明にする。
 - gh は `pr list` の読み取りだけ。worktree・ブランチ・メタ情報・`info/exclude` を書かない。一時ファイルは `mktemp` の 1 つだけ（終了時に消す）。
 
@@ -81,6 +82,6 @@
 
 ## 限界
 
-- submodule の中の変更は調べない（初期化済みなら safe にしないだけ）。
+- submodule の中の変更は調べない（safe にしないだけ）。safe でも失われ得るものは `references/scripts.md` の「検査しないもの」。
 - `ageDays` の基準は index の更新時刻で、直近の編集とは限らない。
 - GHE など github.com 以外のホストは PR を照会しない（`?`）。同名の PR が 100 件を超える分は見ない。

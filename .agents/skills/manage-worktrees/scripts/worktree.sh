@@ -3,7 +3,7 @@
 # 使い方: worktree.sh create --slug S --purpose T [--issue R] [--branch B] [--base REF] [--tool N]
 #         worktree.sh list [--json]
 #         worktree.sh remove (--slug S | --path P) [--dry-run]
-# - 前提: git と jq が使える。bash 3.2 と 5 の両方で動く
+# - 前提: git と jq（remove は find も）が使える。bash 3.2 と 5 の両方で動く
 # - 終了コード: 0 成功 / 1 拒否・停止 / 2 使い方の誤り / 3 _/ が git に無視されていない（提案のみ・何も書かない）
 #   / 4 remove が保持した（安全ゲートに当たった。何も消さない）
 # 詳細: references/scripts.md
@@ -219,11 +219,9 @@ cmd_list() {
 }
 
 # 証拠で消してよいと確かめられた worktree だけを消す。--force も再帰 rm も使わず、git が拒めば残す。
-# - 保持（exit 4）: lock・実体なし・未コミット・未追跡・無視ファイル・submodule・検査不能・辿れない detached・cwd が対象内
+# - 保持（exit 4）: lock・実体なし・未コミット・未追跡・無視ファイル・submodule・進行中の操作・固有の ref・検査不能・辿れない detached・cwd が対象内
 # - ブランチは消さない。未 push は通知のみ。prune は 1 件消したときだけ（全体に効く）
 cmd_remove() {
-  # 対象の中の設定・フックを動かさない（index を書き戻さなければ post-index-change も走らない）
-  local GIT_RO=(git --no-optional-locks -c core.fsmonitor=false)
   local slug="" tpath="" dry=0
   while [[ $# -gt 0 ]]; do
     case "$1" in
@@ -235,6 +233,7 @@ cmd_remove() {
   done
   if [[ -n "${slug}" && -n "${tpath}" ]]; then usage; fi
   if [[ -z "${slug}" && -z "${tpath}" ]]; then usage; fi
+  command -v find >/dev/null 2>&1 || die "find が無い"
 
   local root
   root="$(main_root)"
@@ -246,7 +245,7 @@ cmd_remove() {
     case "${tpath}" in /*) ;; *) die "path は絶対パスだけ" ;; esac
     if [[ "${tpath}" =~ [[:cntrl:]] ]]; then die "path に制御文字は使えない"; fi
     case "${tpath}" in */./*|*/../*|*/.|*/..) die "path に . や .. の成分は使えない" ;; esac
-    tpath="${tpath%/}"
+    while [[ "${tpath}" == ?*/ ]]; do tpath="${tpath%/}"; done
     [[ ! -L "${tpath}" ]] || die "${tpath} は symlink のため拒否する"
     if [[ -d "${tpath}" ]]; then path="$(cd -P -- "${tpath}" && pwd -P)" || die "path を解決できない"; else path="${tpath}"; fi
     [[ "${path}" == "${root}/"* ]] || die "main worktree のルートの外は扱わない: ${path}"
@@ -298,19 +297,20 @@ cmd_remove() {
     if ! wg_target_check "${path}" "${common}"; then
       add_reason ".git の構成を検証できない（検査不能）"
     else
-      local top out rc=0 nm=0 nu=0 ni=0 base raw
-      top="$("${GIT_RO[@]}" -C "${path}" rev-parse --show-toplevel 2>/dev/null)" || top=""
+      local top out rc=0 nm=0 nu=0 ni=0 base raw skip=0
+      top="$("${WG_GIT[@]}" -C "${path}" rev-parse --show-toplevel 2>/dev/null)" || top=""
       if [[ -z "${top}" || "$(cd -P -- "${top}" 2>/dev/null && pwd -P)" != "${path}" ]]; then
         add_reason "git のトップレベルが対象と一致しない（検査不能）"
       else
         # submodule の中へは降りない。gitlink の変更と初期化済みの submodule は index から調べる。
-        if out="$("${GIT_RO[@]}" -C "${path}" ls-files -v -s -z 2>/dev/null | tr '\n\0' '\001\n')"; then
+        if out="$("${WG_GIT[@]}" -C "${path}" ls-files -v -s -z 2>/dev/null | tr '\n\0' '\001\n')"; then
           wg_scan_index "${path}" "${WG_ADMIN}" "${out}"
           [[ "${WG_HIDDEN}" -eq 0 ]] || add_reason "assume-unchanged / skip-worktree のファイルがある（${WG_HIDDEN} 件。変更を検査できない）"
           [[ "${WG_SUBS}" -eq 0 ]] || add_reason "初期化済みの submodule を含む"
+          [[ "${WG_SUB_CONTENT}" -eq 0 ]] || add_reason "submodule のパスに中身がある、または空だと確かめられない（${WG_SUB_CONTENT} 件。status に出ない）"
           base="${t_head}"
           if [[ "${base}" =~ ^0+$ ]]; then base="$(git -C "${root}" hash-object -t tree /dev/null 2>/dev/null)" || base=""; fi
-          if [[ -n "${base}" ]] && raw="$("${GIT_RO[@]}" -C "${path}" diff-index --cached --raw --no-renames --no-ext-diff --ignore-submodules=none "${base}" -- 2>/dev/null)"; then
+          if [[ -n "${base}" ]] && raw="$("${WG_GIT[@]}" -C "${path}" diff-index --cached --raw --no-renames --no-ext-diff --ignore-submodules=none "${base}" -- 2>/dev/null)"; then
             wg_scan_gitlinks "${raw}"
             nm="${WG_SUB_CHANGED}"
           else
@@ -319,13 +319,16 @@ cmd_remove() {
         else
           add_reason "git ls-files に失敗した（検査不能）"
         fi
-        out="$("${GIT_RO[@]}" -C "${path}" status --porcelain=v1 -z --untracked-files=all --ignored=matching --ignore-submodules=all 2>/dev/null | tr '\0' '\n')" || rc=$?
+        # NUL を改行に、名前の中の改行を \001 に置き換え、1 行 1 項目で読む。R・C の次の項目は旧パス。
+        out="$("${WG_GIT[@]}" -C "${path}" ${WG_CASE:+-c "${WG_CASE}"} status --porcelain=v1 -z --untracked-files=all --ignored=matching --ignore-submodules=all 2>/dev/null | tr '\n\0' '\001\n')" || rc=$?
         if [[ "${rc}" -ne 0 ]]; then
           add_reason "git status に失敗した（検査不能）"
         else
           while IFS= read -r line; do
+            if [[ "${skip}" -eq 1 ]]; then skip=0; continue; fi
             [[ -n "${line}" ]] || continue
             case "${line:0:2}" in
+              *[RC]*) nm=$((nm + 1)); skip=1 ;;
               '!!') ni=$((ni + 1)) ;;
               '??') nu=$((nu + 1)) ;;
               *) nm=$((nm + 1)) ;;
@@ -335,6 +338,8 @@ cmd_remove() {
         [[ "${nm}" -eq 0 ]] || add_reason "未コミットの変更がある（${nm} 件）"
         [[ "${nu}" -eq 0 ]] || add_reason "未追跡ファイルがある（${nu} 件）"
         [[ "${ni}" -eq 0 ]] || add_reason "無視ファイルがある（${ni} 件）"
+        wg_unseen_loss "${path}" "${WG_ADMIN}"
+        reasons="${reasons}${WG_UNSEEN}"
         if [[ "${t_det}" -eq 1 ]]; then
           local refs
           if refs="$(git -C "${root}" for-each-ref --count=1 --contains "${t_head}" refs/heads refs/remotes refs/tags 2>/dev/null)"; then
@@ -374,8 +379,9 @@ cmd_remove() {
     return 0
   fi
 
+  # WG_GIT で呼ぶ: git が中で走らせる status に、対象の中のフックを動かさせない（index を書き戻さなければ post-index-change も走らない）。
   local err
-  err="$("${GIT_RO[@]}" -C "${root}" worktree remove -- "${path}" 2>&1)" || {
+  err="$("${WG_GIT[@]}" -C "${root}" worktree remove -- "${path}" 2>&1)" || {
     echo "保持: git worktree remove が拒否した: $(sanitize "${err}")" >&2
     exit 4
   }
