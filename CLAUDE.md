@@ -66,6 +66,7 @@ Layout (`-a codex` / `-a opencode` → `.agents/skills/<name>/`; with `-a claude
     github-actions.md        ← GitHub Actions キャッシュ方針 (save on main push only; hash the root lockfile only)
     skill-update-pitfalls.md ← スキル更新で AI レビューが繰り返し指摘する型 (書式 / 内容 / 取得と委譲 / PR 運用)
     context-budget.md        ← context 予算規約 (SKILL.md・補助ファイル・references・CLAUDE.md・rules・agents のサイズ上限。詳細は docs/context-budget.md)
+    worktree.md              ← worktree 運用規約。worktree を作成・削除・棚卸しする前に必ず読む（`paths:` 付き。置き場は `_/worktrees/`、操作は `manage-worktrees`）
   skills/                    ← Workflow skills for this repo's own development
     create-skill/            ← /create-skill — orchestrate new-skill creation
     update-skill/            ← /update-skill — refresh a skill against latest docs
@@ -91,6 +92,8 @@ Layout (`-a codex` / `-a opencode` → `.agents/skills/<name>/`; with `-a claude
     project-archive-done/    ← Archive completed project items
     contribute-skill/        ← Contribute a local skill to an upstream repo via PR
     sync-skills-lock/        ← Sync skills-lock.json computedHash with upstream
+    manage-worktrees/        ← Create, list, remove and audit git worktrees
+    dev-principles/          ← Index of development principles
 skills/
   <library-name>/
     SKILL.md                 ← Entry point with YAML frontmatter (name, description, user-invocable)
@@ -148,6 +151,7 @@ Read-only agents (`skill-coverage-analyzer`, `skill-structure-validator`, `refer
 - 配布スキルは Claude Code に加え Codex / OpenCode（`.agents/skills/`）でも読まれるため、`name` は Agent Skills 標準の `^[a-z0-9]+(-[a-z0-9]+)*$` に従い、各ツールの組み込みスキル ID と衝突させない（OpenCode は同 ID を後勝ちで解決し組み込みを置き換える。Codex は同名スキルをマージしない）。frontmatter は `name` / `description` / `user-invocable` の 3 キーのみとし、Claude Code 固有の `model` 等は書かない（旧 28 スキルにあった `model: sonnet` は自動読み込みのたびにそのターンのモデルを Sonnet へ切り替えるため削除済み）。詳細は `.claude/rules/skill-anatomy.md` と `.claude/rules/description-style.md`（上限 400 字・先頭 160 字に要点）
 - Cross-skill relative links (`../../../<other-skill>/...`) must never be used — skills are installed individually via `npx skills add`, so such links always break. Reference the other skill by name in plain text instead
 - When editing `.claude/` files, use the `_/dotclaude/` staging pattern (write there first, then `mv` to `.claude/`)
+- 開発原則: 設計・実装・レビュー・デバッグで判断に迷ったら、`dev-principles` の索引から場面に合う原則を選び、`references/<群>.md` の該当節だけを読む（本書と rules の規約が優先）
 
 ## Skill Anatomy
 
@@ -172,13 +176,4 @@ The body contains: a directory tree, a lookup procedure ("探索手順"), and a 
 
 ## Adding a New Skill
 
-Run `/create-skill <library> [base_url]` — it orchestrates the whole flow via delegation, so the main agent never crawls docs itself:
-
-1. (optional) `skill-coverage-analyzer` confirms the skill is worth adding and scopes it
-2. `create-plan` writes `_/local-plans/<library>-skill.md`
-3. `reference-researcher` runs **in parallel per scope** → `references/`; `sample-curator` → `samples/`; `script-collector` → `scripts/`
-4. `skill-author` writes `SKILL.md` (`description` refined by `description-optimizer` if needed)
-5. `reference-linter` + `skill-structure-validator` validate; findings are handed back to the relevant agent
-6. `update-docs` reflects the new skill into CLAUDE.md
-
-`reference-researcher` takes four parameters: `library`, `base_url`, `scope`, `output_dir`, and never creates `SKILL.md` itself. To refresh an existing skill against the latest docs, run `/update-skill <library> [check|apply]` (driven by `reference-updater`).
+Run `/create-skill`. The steps are in `docs/claude-md-details.md`.
