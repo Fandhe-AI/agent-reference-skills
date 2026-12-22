@@ -11,12 +11,12 @@
 
 ```toml
 [dependencies]
-fandhe-backend-plugin-jwt = { version = "0.6.1", features = ["dpop"] }
+fandhe-backend-plugin-jwt = { version = "0.8.1", features = ["dpop"] }
 # hub 共通配線から使うとき
-fandhe-backend-plugin-hub-wiring = { version = "0.6.1", features = ["dpop"] }
+fandhe-backend-plugin-hub-wiring = { version = "0.8.1", features = ["dpop"] }
 ```
 
-ガイドの配線例（説明用でコンパイル検証の対象外）:
+ガイドの配線例（`keys`・`policy` と `use std::time::Duration;` は利用側で用意する）:
 
 ```rust
 use fandhe_backend_plugin_jwt::dpop::{DpopConfig, DpopMode, IatWindow, PublicOrigin};
@@ -199,7 +199,7 @@ impl<E> Claims<E> {
 
 ## Notes
 
-- v0.6.0 で追加（crates.io 公開版 0.5.0 には未収録）。feature `dpop` が必要で既定は無効。`fandhe-backend-plugin-hub-wiring` 側にも feature `dpop` があり、`fandhe-backend-plugin-jwt/dpop` の転送のみ（新規依存なし）
+- v0.6.0 で追加（crates.io 公開版 0.5.0 には未収録）。v0.7.x / v0.8.x で DPoP の公開 API は変わっていない。プリフライトの扱いは [jwt](./jwt.md) の `exempt_cors_preflight`（`DPoP` ヘッダを伴う要求は免除されない）。feature `dpop` が必要で既定は無効。`fandhe-backend-plugin-hub-wiring` 側にも feature `dpop` があり、`fandhe-backend-plugin-jwt/dpop` の転送のみ（新規依存なし）
 - **DPoP を設定していないゲートは、結合トークンも bearer として受理する。** feature を有効にしただけでは検査は始まらない。feature が無効、または未設定の下流でも同じ。DPoP を強制したいゲートは必ず `JwtAuthenticatorBuilder::dpop` で設定する（`cnf` を持つトークンも bearer として受理される点は CHANGELOG 記載）
 - hub-wiring: `dpop` feature を有効にしただけでは挙動は変わらず、DPoP を設定した認証器を `TenantGateConfig::from_authenticator` に渡したときだけ DPoP の検証と `WWW-Authenticate: DPoP` が働く（CHANGELOG）。plugin-jwt の `dpop` だけが有効で hub の `dpop` が無効のままだと、チャレンジが付かないことがある（拒否は 401 のまま）。テナント境界の `org_id` による 403 は DPoP の検査が通った後に判定され、DPoP の拒否は 401 のまま。詳細は [hub-wiring](./hub-wiring.md)
 - **`jti` の保持はゲートごと・プロセスごと。複数インスタンス間では共有しない。** 写し取った proof を `iat` の窓の中で別インスタンスへ送る使い回しは防げないため、窓を短くして余地を限る。アクセストークンだけの写しは、秘密鍵を持たない者には proof を作れないため使えない。`DPoP-Nonce` は扱わない
@@ -213,8 +213,8 @@ impl<E> Claims<E> {
 - `unauthorized_response` は DPoP 未設定なら従来どおり `Bearer` 1 行。ヘッダの付与に失敗した場合はヘッダ無しの 401 に倒す。`dpop_mode()` は hub 共通配線が DPoP 用チャレンジを付けるか決めるために使う
 - トークン・proof・`jwk`・`jti` をログに出さない。本クレートのエラー型の `Debug` もこれらを含まず、`ProofContext` の `Debug` はアクセストークンを、`VerifiedProof` の `Debug` は `jti` を出さない
 - 追加コストは proof の署名検証が支配的（ガイド記載: RS256 で約 13.8 µs、ES256 で約 32.2 µs。計測条件は repo 内 `benches/reports/issue906-jwt-dpop-gate-performance.md`）
-- Adapted: 原本の依存例は `version = "..."` だが、本スキルの対象版 0.6.1 を明記した
-- 出典: https://fandhe-ai.github.io/fandhe-backend/guides/dpop/ ・ https://docs.rs/crate/fandhe-backend-plugin-jwt/0.6.1/source/src/dpop.rs
+- Adapted: 原本の依存例は `version = "..."` だが、本スキルの対象版 0.8.1 を明記した
+- 出典: https://fandhe-ai.github.io/fandhe-backend/guides/dpop/ ・ https://docs.rs/crate/fandhe-backend-plugin-jwt/0.8.1/source/src/dpop.rs
 
 ## Related
 

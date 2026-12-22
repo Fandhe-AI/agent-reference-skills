@@ -13,10 +13,16 @@ use fandhe_backend_http::socket::configure_stream;
 use tokio::net::{TcpListener, TcpStream};
 
 let listener = TcpListener::bind("127.0.0.1:0").await?;
-// accept 後
-let (stream, _) = listener.accept().await.unwrap();
-configure_stream(&stream).unwrap();
-assert!(stream.nodelay().unwrap());
+let addr = listener.local_addr()?;
+
+let accept_task = tokio::spawn(async move {
+    let (stream, _) = listener.accept().await.unwrap();
+    configure_stream(&stream).unwrap();
+    assert!(stream.nodelay().unwrap());
+});
+
+let _client: TcpStream = TcpStream::connect(addr).await?;
+accept_task.await.unwrap();
 ```
 
 ## Options / Props
@@ -31,6 +37,7 @@ assert!(stream.nodelay().unwrap());
 - 小さいリクエスト／レスポンスを都度フラッシュする HTTP/1.1 の応答性を優先し、ACK 待ちによる遅延蓄積を避けるため既定で有効化する
 - 失敗時はソケットオプション設定の失敗を握りつぶさず `io::Error` として伝播する。呼び出し元は該当接続のみをクローズし、accept ループ全体を継続できる（フェイルセーフ）
 - 本クレートは `tokio::net` を `TcpStream` の 1 メソッド呼び出しのみに限定して利用する（pay-for-what-you-use）
+- 出典: https://docs.rs/crate/fandhe-backend-http/0.8.1/source/src/socket.rs（2026-12-22、git 285983d2d）
 
 ## Related
 

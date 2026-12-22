@@ -10,6 +10,9 @@
 | Interceptor | リクエスト差し替え・レスポンス書き換えフック（v0.2.0） | [interceptor.md](./interceptor.md) |
 | Middleware | リクエスト/レスポンス観測専用フック | [middleware.md](./middleware.md) |
 | RebindHandle | 稼働中サーバの listener を accept loop を止めずに差し替えるハンドル。`BoundServer::rebind_handle()` で取得する | [rebind-handle.md](./rebind-handle.md) |
+| RouterStreamingExt | `Router` にストリーミングルートを登録する拡張 trait（v0.8.0） | [router-streaming.md](./router-streaming.md) |
+| Per-core | 実験 feature `unstable-per-core` の N ワーカ起動 | [per-core.md](./per-core.md) |
+| Server Limits | DoS 上限・タイムアウトと `ServerLimits` | [server-limits.md](./server-limits.md) |
 | RequestGate | 早期拒否可能な拡張点（フェイルクローズ） | [request-gate.md](./request-gate.md) |
 | Server | 4 拡張点・既定ハンドラを登録するビルダー | [server.md](./server.md) |
 | StreamingResponse / BodyWriter | chunked ストリーミング送信の opt-in API | [streaming-response.md](./streaming-response.md) |

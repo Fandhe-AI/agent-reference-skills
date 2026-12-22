@@ -4,9 +4,9 @@
 
 ```toml
 [dependencies]
-fandhe-backend-core = "0.6.1"
-fandhe-backend-http = "0.6.1"
-fandhe-backend-routes = "0.6.1"
+fandhe-backend-core = "0.8.1"
+fandhe-backend-http = "0.8.1"
+fandhe-backend-routes = "0.8.1"
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "signal"] }
 ```
 
@@ -49,3 +49,5 @@ curl -v http://127.0.0.1:3000/    # 200 応答
 - `shutdown` は `Future<Output = ()>` であれば何でもよい。シグナル源はコアで扱わず利用者が任意の Future として渡す設計（SIGTERM 等は `tokio::signal::unix::signal` で組み立てた Future を渡せばよい）
 - `run()` は `run_until(std::future::pending::<()>())` への薄い委譲。ベンチ・使い捨て実行以外は本番運用で `run_until` の利用を推奨する
 - shutdown フラグ受信後に到着した WebSocket 等の Upgrade リクエストは委譲せず 503 で拒否する
+- v0.7.0 で `BoundServer::run` / `run_until` の accept ループは tokio の worker タスクで動く。`task_local!` の scope や tracing の span は accept ループへ引き継がれない
+- Migration (v0.7 → v0.8): shutdown 時に accept キューで待っていた接続も、受け付けて `Connection: close` で応答してから閉じる（最大 1,024 件）。`run` / `run_until` を呼ぶ前の `RebindHandle::rebind` は `Err` になるため、別タスクで動かすときは `tokio::spawn(bound.run())` の形にする

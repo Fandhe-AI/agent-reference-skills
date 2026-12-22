@@ -17,16 +17,16 @@ DPoP を設定したゲートが行うこと:
 
 ```toml
 [dependencies]
-fandhe-backend-plugin-jwt = { version = "0.6.1", features = ["dpop"] }
+fandhe-backend-plugin-jwt = { version = "0.8.1", features = ["dpop"] }
 # hub 共通配線から使うとき
-fandhe-backend-plugin-hub-wiring = { version = "0.6.1", features = ["dpop"] }
+fandhe-backend-plugin-hub-wiring = { version = "0.8.1", features = ["dpop"] }
 ```
 
 無効のままなら依存もコードも増えない。有効にしても新しい依存は増えない（暗号は既存の `ring` のみ）。
 
-配線（原本の注記: 説明用で、コンパイル検証の対象外。API の呼び出し方は rustdoc の doc test（`JwtAuthenticatorBuilder::dpop`、`TenantGateConfig::from_authenticator`）が「正」）。plugin-jwt を直接使う場合:
+配線（原本の注記: コンパイル検査の対象。API の呼び出し形は rustdoc の doc test（`JwtAuthenticatorBuilder::dpop`、`TenantGateConfig::from_authenticator`）も「正」。`keys`・`policy`・`Duration` の import などは省略されている）。plugin-jwt を直接使う場合:
 
-```rust,ignore
+```rust,no_run
 use fandhe_backend_plugin_jwt::dpop::{DpopConfig, DpopMode, IatWindow, PublicOrigin};
 use fandhe_backend_plugin_jwt::{Algorithm, AllowedAlgorithms, JwtAuthenticator, JwtGate, NoExtraClaims};
 
@@ -46,7 +46,7 @@ let gate = JwtGate::new(auth); // Server::gate(gate) で登録する
 
 hub 共通配線を使う場合は、DPoP を設定した認証器を `Authenticator::from_jwt` で包んで渡す。
 
-```rust,ignore
+```rust,no_run
 let auth = JwtAuthenticator::<HubClaims>::builder(keys, policy).dpop(cfg).build();
 let config = TenantGateConfig::from_authenticator(Authenticator::from_jwt(auth));
 ```
@@ -91,7 +91,7 @@ let config = TenantGateConfig::from_authenticator(Authenticator::from_jwt(auth))
 - トークン・proof・`jwk`・`jti` をログに出さない。本クレートのエラー型の `Debug` もこれらを含まない
 - 追加コストは proof の署名検証が支配的（RS256 で約 13.8 µs、ES256 で約 32.2 µs。計測条件は上記レポート）
 - v0.6.0 で追加（crates.io 公開版 0.6.0 で利用可）。設計の詳細は原本記載の `docs/design/jwt-verify-plugin.md` 9 章、受け入れ結果は `docs/acceptance/req16-jwt-verify.md`
-- Adapted: 原本の依存例は `version = "..."` だが、本スキルの対象版 0.6.1 を明記した
+- Adapted: 原本の依存例は `version = "..."` だが、本スキルの対象版 0.8.1 を明記した
 - 出典: https://fandhe-ai.github.io/fandhe-backend/guides/dpop/
 
 ## Related

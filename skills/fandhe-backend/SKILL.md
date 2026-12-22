@@ -1,10 +1,10 @@
 ---
 name: fandhe-backend
 description: >
-  Rust 製バックエンド HTTP サーバーフレームワーク fandhe-backend (v0.6) のリファレンス。
+  Rust 製バックエンド HTTP サーバーフレームワーク fandhe-backend (v0.8) のリファレンス。
   Server, BoundServer, Router, Handler。
   拡張点 Middleware / UpgradeHandler / RequestGate (RequestExtensions) / Interceptor。
-  Diagnostics, StreamingResponse, SetCookie session, sans-IO HTTP/1.1, graceful shutdown。
+  StreamingResponse, ServerLimits, per-core, Diagnostics, SetCookie session, sans-IO HTTP/1.1, graceful shutdown。
   プラグイン cors, websocket (WsSender), graphql, openapi, webrtc, jwt (JwtGate, JwtPolicy, DPoP), csrf (CsrfGate)。
 user-invocable: false
 ---
@@ -15,7 +15,10 @@ fandhe-backend は Rust 製バックエンド HTTP サーバーフレームワ�
 
 **他スキルとの使い分け** — `Server` / `Router` / `Middleware` / `CORS` / `WebSocket` という語は複数のフレームワークで共通するため誤参照しやすい。`hono`（Web Standards JS）・`fastify`（Node.js ネイティブ）・`go-echo`（Go）は別フレームワークであり、いずれも本スキルとは別物。`fandhe-frontend` は同じ fandhe ファミリーの Rust 製フロントエンド層（SSR / SPA / SSG）であり、Rust 製バックエンド HTTP サーバーを調べる場合は本スキル（`fandhe-backend`）を参照すること。
 
-対象バージョン: v0.6.1（2026-10-28 crates.io 公開、15 クレート lockstep、git 9a75278。各ページ内の「vX.Y.Z で追加」は導入バージョンを示す）。v0.6.0 で `RequestGate::check` に第 3 引数 `extensions` が加わる破壊的変更あり。
+対象バージョン: v0.8.1（2026-12-22 crates.io 公開、15 クレート lockstep、git 285983d2d。各ページ内の「vX.Y.Z で追加」は導入バージョンを示す）。0.6.1 から上げるときの主な破壊的変更は次のとおり（詳細は各ページの `## Notes` の `Migration`）。
+
+- v0.6 → v0.7: `GET` ルートが `HEAD` にも応答する（`GET` だけを検査するゲートはコンパイルが通ったまま避けられる）。200 未満の最終応答は 500。request-target の `#` は 400。`handle_upgrade` と `apply_compression` は削除。tokio は 1.51 以上
+- v0.7 → v0.8: HTTP/1.1 の要求に `Host` が必須。`POST /graphql` は `Content-Type: application/json` が必須。`WebSocketConfig::with_send_timeout` は `Result` を返す。`ConsentError` / `OutboxError` は `#[non_exhaustive]`
 
 公式ドキュメント: https://fandhe-ai.github.io/fandhe-backend/
 
@@ -43,6 +46,8 @@ skills/fandhe-backend/
       dpop.md
       jwks-refresh.md
       ws-gate-extensions.md
+      build-optimization.md
+      per-core-capacity.md
     core/
       README.md
       server.md
@@ -55,6 +60,9 @@ skills/fandhe-backend/
       rebind-handle.md
       interceptor.md
       streaming-response.md
+      router-streaming.md
+      server-limits.md
+      per-core.md
       diagnostics.md
       extension-points.md
     routes/
@@ -79,6 +87,8 @@ skills/fandhe-backend/
       error.md
       socket.md
       connection.md
+      date.md
+      preflight.md
     plugins/
       README.md
       cors.md
@@ -115,6 +125,7 @@ skills/fandhe-backend/
     session-cookie-see-other.md
   scripts/
     README.md
+    build.md
     install.md
     dev.md
 ```
@@ -135,6 +146,12 @@ skills/fandhe-backend/
 | 最小サーバから Middleware 実装までの段階的チュートリアル、feature 別サンプル一覧、4 拡張点の契約・自作手順、ストリーミング送信、graceful shutdown の手順、ガイド群の読み方・対象読者を知りたい | guides | [references/guides/README.md](references/guides/README.md) |
 | `Server` / `BoundServer` / `Handler` / `Middleware` / `RequestGate` / `UpgradeHandler` / `Interceptor` / `StreamingResponse` の型定義・API、`GateContext`（`RequestGate::check` へ渡される接続コンテキスト、peer_addr）、`BoundServer::rebind_handle` / `RebindHandle`（稼働中 listener の無停止差し替え）、4 拡張点・plugin シームの全体フローを知りたい | core | [references/core/README.md](references/core/README.md) |
 | リダイレクト返却・レスポンス差し替え（`Interceptor` の `intercept` / `map_response`）を知りたい | core | [references/core/README.md](references/core/README.md) |
+| `Router` にストリーミングルートを登録したい（`RouterStreamingExt` / `route_streaming`）、DoS 上限・タイムアウト（`ServerLimits`、`body_read_timeout`、`linger_timeout`、`max_chunk_count`）を調整したい | core | [references/core/README.md](references/core/README.md) |
+| N ワーカの per-core 起動（実験 feature `unstable-per-core`。semver 対象外、Linux のみ）を使いたい | core / guides | [references/core/README.md](references/core/README.md) / [references/guides/README.md](references/guides/README.md) |
+| release profile・PGO・アロケータ、per-core の容量計画と切り戻しを知りたい | guides | [references/guides/README.md](references/guides/README.md) |
+| `Date` ヘッダ整形（`HttpDate`）、CORS プリフライト判定（`is_preflight` / `CorsPreflight`）を知りたい | http | [references/http/README.md](references/http/README.md) |
+| プリフライトを認証から外す（`exempt_cors_preflight`）、トークン有効期間の上限（`with_max_lifetime`）、検証キャッシュ容量（`cache_capacity`）、未同意フィールドの除去（`filter_fields`）を使いたい | plugins | [references/plugins/README.md](references/plugins/README.md) |
+| WebSocket のサブプロトコル・送信タイムアウト・受信バッファを設定したい | plugins | [references/plugins/README.md](references/plugins/README.md) |
 | 実行時診断の送信先を差し替えたい（`Diagnostics` trait / `DiagnosticEvent` / `StderrDiagnostics` / `Server::diagnostics`） | core | [references/core/README.md](references/core/README.md) |
 | ステータスコード付きアクセスログを取りたい（`Middleware::on_response_with_status`） | core | [references/core/README.md](references/core/README.md) |
 | `Router` のルーティング規則、`{name}` / `{*name}` パスパターン、`HandlerFuture` 等の公開型エイリアス、`Router::merge` による複数 Router の合成と衝突検出を知りたい | routes | [references/routes/README.md](references/routes/README.md) |
@@ -148,4 +165,4 @@ skills/fandhe-backend/
 | DPoP 検証の導入手順、JWKS 取り直しの手順を知りたい | guides | [references/guides/README.md](references/guides/README.md) |
 | CORS・圧縮・静的配信・トレーシング・WebSocket・GraphQL・OpenAPI・WebRTC（in-process / proxy）・hub 共通配線・JWT / CSRF ゲートなど、プラグイン API を知りたい | plugins | [references/plugins/README.md](references/plugins/README.md) |
 | 最小サーバ、CRUD ルーティング、Middleware / RequestGate / Interceptor 自作、CORS・WebSocket・GraphQL・ストリーミング・graceful shutdown・静的配信・圧縮・JwtGate・CsrfGate・セッション Cookie + 303 の動く配線例、実運用形テンプレートを知りたい | samples | [samples/README.md](samples/README.md) |
-| クレート導入・feature 有効化コマンド、ビルド・実行・テスト・lint・依存監査コマンドを知りたい | scripts | [scripts/README.md](scripts/README.md) |
+| クレート導入・feature 有効化コマンド、ビルド・実行・テスト・lint・依存監査・PGO ビルドのコマンドを知りたい | scripts | [scripts/README.md](scripts/README.md) |

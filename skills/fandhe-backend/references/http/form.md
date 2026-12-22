@@ -71,10 +71,11 @@ assert_eq!(
 - 処理順: `body.len() > MAX_FORM_BYTES` 検査 → UTF-8 検証 → `parse_query` で `&`/`=` 分解 → 各 key/value に `+` → 空白 → percent-decode を適用（WHATWG URL パーサ準拠）
 - `+` → 半角スペース置換は percent-decode より**先**に適用する不変条件（逆順だと `%2B` が誤って空白化される）
 - 二重デコード禁止: 返した `Vec<(String, String)>` の値を再度デコードに通してはならない（多重エンコードによるフィルタ回避防止、OWASP A03）。デコード後の再検証は呼び出し元の責務
-- `is_form_content_type` は media-type 部分（最初の `;` より前）を OWS trim + 大小文字無視で厳密一致比較する。前置一致（`application/x-www-form-urlencoded-extra`）や別 media type は `false`
+- `is_form_content_type` は media-type 部分（最初の `;` より前）を OWS（SP / HTAB のみ。v0.7.3 で変更）trim + 大小文字無視で厳密一致比較する。前置一致（`application/x-www-form-urlencoded-extra`）や別 media type は `false`
 - v0.5.0（#831）: 上限は `FormLimits` + `parse_form_with_limit` で指定できる。既定値と `parse_form` の挙動は変わらない。クエリ上限とは独立で、内部では上限引数版のクエリ分解へ委譲するため二重判定で食い違わない
 - `parse_form_with_limit` の実効上限は本文層の `MAX_BODY_BYTES`（既定 1 MiB、`Server::max_body_bytes` で変更可）でも上から抑えられる。大きな上限は解析コスト増につながる。上限 0 は空ボディのみ受理する
 - `FormError` は `IntoResponse` と `From<FormError> for HttpError` を実装（v0.5.0）。`BodyTooLong`（`form body too large`）・`TooManyPairs`（`too many form fields`）は 413、`InvalidUtf8Body`（`form body is not valid UTF-8`）・`Decode(_)`（`invalid form encoding`）は 400。固定メッセージのみで、位置情報・ボディ内容は応答に含めない。`Result<Response, HttpError>` を返すハンドラで `parse_form(body)?` と書ける
+- 出典: https://docs.rs/crate/fandhe-backend-http/0.8.1/source/src/form.rs（2026-12-22、git 285983d2d）
 
 ## Related
 

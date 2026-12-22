@@ -4,10 +4,10 @@
 
 ```toml
 [dependencies]
-fandhe-backend-core = { version = "0.6.1", features = ["cors"] }
-fandhe-backend-http = "0.6.1"
-fandhe-backend-routes = "0.6.1"
-fandhe-backend-plugin-cors = "0.6.1"
+fandhe-backend-core = { version = "0.8.1", features = ["cors"] }
+fandhe-backend-http = "0.8.1"
+fandhe-backend-routes = "0.8.1"
+fandhe-backend-plugin-cors = "0.8.1"
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "signal", "sync"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
@@ -93,3 +93,5 @@ curl -si http://127.0.0.1:3000/todos -H 'Origin: https://evil.example'
 - CORS は「プリフライト（`options_fallback`）」と「実リクエストへのヘッダ付与（`Server::cors`）」の 2 点で配線する。片方だけでは機能しない
 - `CorsConfig::builder().allow_any_origin()` と `allow_credentials(true)` の併用は `build()` が `Err` を返す（フェイルクローズ、credentials 付き全開放の防止）
 - `Server::cors` を未登録のまま `cors` feature を有効化しても完全にフォールスルーする（opt-in）
+- v0.7.3 以降、許可リスト方式（`allow_origin`）の応答には `Origin` の有無や可否によらず `Vary: Origin` が付く（`allow_any_origin` では付かない）
+- 認証ゲート（`JwtGate` / `TenantGate`）と併用するとプリフライトは既定で 401 になる。通すには v0.7.0 で追加された `exempt_cors_preflight` を使う
