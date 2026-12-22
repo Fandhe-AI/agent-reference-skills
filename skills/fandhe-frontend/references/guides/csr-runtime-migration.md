@@ -129,7 +129,7 @@ wasm-client の `wasm-bindgen-exports` と wasm-full の既定のエクスポー
 | wasm-full の `shared_layout::{capture_before, play_after, play_after_excluding}` | `OwnedRuntime` が自動で呼びます |
 | wasm-full の `render_component_html`・`dispatch_and_render_headless` | `fandhe_frontend_core::render(&component.view())` と `fandhe_frontend_interactive::dispatch` を直接呼びます |
 | frontend-animation の `presence::snapshot_rows` | `presence::snapshot_keyed_rows` |
-| wasm-client の `BindingTable`・`BindingSource`・`BindingSpec` | `template!` の束縛点と `OwnedView::values`。読み戻しは `OwnedView::read_back`（値の型 `wasm_client::BoundValue` は残しています） |
+| wasm-client の `BindingTable`・`BindingSource`・`BindingSpec` | `template!` の束縛点と `OwnedView::value`。読み戻しは `OwnedView::read_back`（値の型 `wasm_client::BoundValue` は残しています） |
 | interactive の `DirtyTracked`・`AppState::dirty` | `Refresher::apply` が前回値との比較で書く箇所を決めます。dirty の申告は不要です |
 | core の `bind_text`・`bind_attr`・`bind_class`・`data-bind-*` マーカー | `template!` の束縛点 |
 | core の `keyed::{keyed_list, write_keyed_list, KeyedItem, BIND_LIST_ATTR, KEY_ATTR}` | `TemplateList`、または `OwnedRuntime` の `Region::List`（上限と `KeyedListError` は残しています） |
@@ -166,7 +166,9 @@ wasm-client の `wasm-bindgen-exports` と wasm-full の既定のエクスポー
 
 ### 原文との食い違い
 
-- Stale in the official docs: the guide says `examples/interactive-view-transitions` still depends on wasm-full 0.40.4 and uses the old `Runtime`, but at git SHA `0f1c59706` its `wasm/Cargo.toml` requires `fandhe-frontend-wasm-full` 0.62.0.
+- 公式ガイドは `examples/interactive-view-transitions` が wasm-full 0.40.4 に依存し旧 `Runtime` を使うと書くが、git SHA `0f1c59706` の `wasm/Cargo.toml` は `fandhe-frontend-wasm-full` 0.62.0 を要求しており、古い記述。
+- 公式ガイドは移し先を `OwnedView::values` と書くが、wasm-full 0.62.5 の `OwnedView` トレイトにあるのは `value` のため、表では `OwnedView::value` に直した。
+- 本文の「dist-server の最小構成は変わりません」は、旧 `Runtime` を削除した 0.58.0 時点の話。その後、0.60.0 の `headless-wiring` 追加で `WASM_DIST_FEATURES` は 7 から 8 feature になった。
 - 本文の「headless のクリックを常時」は公式ガイドの原文どおり。wasm-full 0.62.5 の `src/owned_dom.rs` では feature `headless-wiring`（既定 on）が有効なときだけ配線される。`default-features = false` で使う場合は明示して有効にする。
 
 ### 出典
