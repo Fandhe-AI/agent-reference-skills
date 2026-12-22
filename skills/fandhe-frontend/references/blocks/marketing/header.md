@@ -110,7 +110,7 @@ pub fn demo() -> Node {
 - 無 JS の静的表示のため、狭幅のハンバーガーは開閉を行わず、ドロップダウンパネルは常時展開で描画される（`header-floating-pill` の全文では `collapsible::root(OpenState::Open, true, ..)`）。
 - 代表 block `header-floating-pill` の公式 md は `## 原案差分メモ` を持たない。`header-flyout-menu` は集約元のバリエーションを 3 形並記する。各 block の詳細は公式 md を参照。
 - 全 block は `<form>` を持たない静的な表示例。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: `crates/docs-site/src/blocks/marketing/header/<slug_snake>.rs`、`site/blocks/<slug>.md`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: `crates/docs-site/src/blocks/marketing/header/<slug_snake>.rs`、`site/blocks/<slug>.md`。
 
 ## Related
 

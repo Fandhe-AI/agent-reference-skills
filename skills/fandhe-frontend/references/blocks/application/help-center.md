@@ -107,7 +107,7 @@ fn breadcrumb_row() -> Node {
 - docs-site は crates.io 未公開の crate で、`demo()` は利用者が `use` できる API ではない。利用者は block のコード例をコピーし、既存部品を合成して使う。
 - すべての Demo は無 JS の静的表示で `<form>` を含まない。コレクション名・記事タイトル・件数・著者アバターは架空のダミーデータ。
 - `help-center-article-list` の差分メモ: 記事リンクの `href` と、パンくずの中間項目（ドキュメントトップ）は docs サイト内の実在する索引ページを指す。実際に使う際は自分のページ URL へ差し替える。記事行間の罫線・狭幅時のカード余白の詰めは `card` / `link` 部品自体の機能ではなく block の CSS が付与する。見出し・シェブロンのアイコンは自作の線画（SVG path）。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: `crates/docs-site/src/blocks/application/help_center/help_center_article_list.rs`（コードは `// blocks-code:begin`〜`end` の範囲）、公式 md は `site/blocks/<slug>.md`。`help-center-collection-grid` は同ディレクトリの `help_center_collection_grid.rs`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: `crates/docs-site/src/blocks/application/help_center/help_center_article_list.rs`（コードは `// blocks-code:begin`〜`end` の範囲）、公式 md は `site/blocks/<slug>.md`。`help-center-collection-grid` は同ディレクトリの `help_center_collection_grid.rs`。
 
 ## Related
 

@@ -103,7 +103,7 @@ const POSTS: [Post; 4] = [
 - 各 block の `BLOCK.parts` の label と公式 md 冒頭の使用部品は一致する（`BLOCK` の構造は [overview.md](./overview.md) を参照）。
 - 静的表示（docs サイトは JS ハイドレーションを行わない）。データ取得・送信は行わず `<form>` は使わない。ボタンは `type="button"` のまま送信先を持たず、`feed-comments-timeline` の公開範囲 select は常に閉じた静的表示（開閉には `fandhe-frontend-wasm-full` の JS 配線が必要）。文言・人名・日時は架空。
 - 差分メモの要点: `feed-comments-timeline` の上のインスタンスは返信スレッドと投稿者バッジを 1 件のコメントへ組み込み、下のインスタンスはイベントのみを indicator の記号 + 本文 1 行 + 日時で簡潔に並べる。`feed-upvote-cards` は集約元が 1 件のみで、投票ボタンはちょうど 1 件だけ「投票済み」（`aria-pressed="true"`）で固定し、各ボタンのアクセシブル名は投稿ごとに一意にする。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: 公式 md は `site/blocks/<slug>.md`、Rust ソースは `crates/docs-site/src/blocks/application/feed/<slug_snake>.rs`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: 公式 md は `site/blocks/<slug>.md`、Rust ソースは `crates/docs-site/src/blocks/application/feed/<slug_snake>.rs`。
 
 ## Related
 

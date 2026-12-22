@@ -127,7 +127,7 @@ pub fn demo() -> Node {
 - `blocks-content-*` などのクラス名に当たるレイアウト CSS は `Block.layout_css`（`LayoutCss`）として `.rs` 側に別途登録されており、公式 md のフェンスには含まれない。Rust コードだけではレイアウトのスタイルは付かない。
 - 代表 block `content-columns-screenshot` の差分メモ（各 block ページ末尾に `## 原案差分メモ` などで個別に記載）: 2 列への切替は lg ではなく md（48rem）、CTA は `button` パーツ（`type="button"`）、eyebrow は `badge`、見出しは `h3`、画像下端のフェード先はデモ枠の背景色（`--fandhe-color-bg-subtle`）。
 - 全 block は `<form>` を持たない静的な表示例で、文言・人名はすべて架空。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: `crates/docs-site/src/blocks/marketing/content/<slug_snake>.rs`（`// blocks-code:begin`〜`end` の範囲が公式 md のフェンスと一致）、`site/blocks/<slug>.md`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: `crates/docs-site/src/blocks/marketing/content/<slug_snake>.rs`（`// blocks-code:begin`〜`end` の範囲が公式 md のフェンスと一致）、`site/blocks/<slug>.md`。
 
 ## Related
 

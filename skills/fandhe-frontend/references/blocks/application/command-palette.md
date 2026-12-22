@@ -93,7 +93,7 @@ fn row(label: &'static str, value: &'static str) -> Node {
 - docs-site は crates.io 未公開の crate で、`demo()` は利用者が `use` できる API ではない。コードの `crate::blocks::dummy_assets`（架空の人名・役職・社名・アバター画像）も docs-site 内部で未公開のため、コピー利用時は自前のデータ・画像へ差し替える。
 - Demo は無 JS の静的表示のみで、絞り込み・選択切替は行わない。候補一覧の先頭 1 件のみを選択中として固定表示し、`command::input` の `aria-activedescendant` を同じ id へ向ける。`<form>` は含まない。
 - ダイアログは既に開いた状態のみを描き、`trigger` / `title` は置かない。見出しを持たない構成のため `content` の `aria-label` がアクセシブルネームを担う。狭幅（コンテナ幅 40rem 未満）ではプレビューを候補一覧の下へ移す。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: `crates/docs-site/src/blocks/application/command_palette/command_palette_preview.rs`（コードは `// blocks-code:begin`〜`end` の範囲）、公式 md は `site/blocks/command-palette-preview.md`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: `crates/docs-site/src/blocks/application/command_palette/command_palette_preview.rs`（コードは `// blocks-code:begin`〜`end` の範囲）、公式 md は `site/blocks/command-palette-preview.md`。
 
 ## Related
 

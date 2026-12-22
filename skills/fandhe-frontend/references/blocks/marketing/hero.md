@@ -69,7 +69,7 @@ pub fn demo() -> Node {
 - 全 block は静的な表示例で `<form>` を持たない。ボタンは送信先を持たず、文言は架空
 - `text-split-reveal` は `prefers-reduced-motion: reduce` で最終状態のまま表示される。`hero-editorial-stagger` / `hero-terminal` は同条件で消える
 - 各 block 公式ページ末尾の「原案差分メモ」は、参照元の配色・実画像・文言を持ち込まず、テーマトークンと架空の素材・文言へ置き換えた旨の記録
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: `site/blocks/<slug>.md`、`crates/docs-site/src/blocks/marketing/hero/<slug_snake>.rs`（`text-split-reveal` も hero ディレクトリ配下の `text_split_reveal.rs`）。`rust` フェンスは rs の `// blocks-code:begin` 〜 `end` 範囲と一致
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: `site/blocks/<slug>.md`、`crates/docs-site/src/blocks/marketing/hero/<slug_snake>.rs`（`text-split-reveal` も hero ディレクトリ配下の `text_split_reveal.rs`）。`rust` フェンスは rs の `// blocks-code:begin` 〜 `end` 範囲と一致
 
 ## Related
 

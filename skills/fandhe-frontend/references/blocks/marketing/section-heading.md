@@ -90,7 +90,7 @@ const STATS: [StatItem; 4] = [
 - `blocks-section-heading-*` などのクラス名に当たるレイアウト CSS（`sm` / `md` での列数切替を含む）は `Block.layout_css`（`LayoutCss`）として `.rs` 側に別途登録されており、公式 md のフェンスには含まれない。Rust コードだけではレイアウトのスタイルは付かない。
 - 代表 block `section-heading-stats` の差分メモ（各 block ページ末尾に個別記載）: 参照元から取り込んだのは構造（大見出し・リード文・リンク列・数値指標の領域配置と部品構成）のみ。背景画像は持ち込まず `--fandhe-color-bg-muted` で層を見せる、矢印は `icon` 部品ではなく `aria-hidden="true"` の文字「→」、リンクは本リポジトリの固定 URL のみ（`href="#"` は不使用）、数値指標はすべて架空値、畳み方は 1 列から sm（640px）以上でリンク 2 列、md（768px）以上でリンク・指標とも 4 列。
 - `<form>` は出力せず、送信処理・入力値検証は持たない（`docs/policy/intentional-non-adoption.md` §3.25 の責務境界）。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: `crates/docs-site/src/blocks/marketing/section_heading/<slug_snake>.rs`、`site/blocks/<slug>.md`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: `crates/docs-site/src/blocks/marketing/section_heading/<slug_snake>.rs`、`site/blocks/<slug>.md`。
 
 ## Related
 

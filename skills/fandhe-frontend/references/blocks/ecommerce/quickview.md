@@ -108,7 +108,7 @@ fn option_item(
 - `docs-site` は crates.io 未公開 crate のため `use` できる API ではない。コードをコピーして `fandhe_frontend_pre_styled_ui::*` / `fandhe_frontend_core::*` の呼び出し規約の見本として使う前提。`use crate::blocks::dummy_assets;` は docs-site 内部モジュールで、コピー時は自前の画像 URL に置き換える。
 - 無 JS の静的表示（開状態のダイアログを固定描画）で `<form>` を持たない。開閉・選択・カート追加の処理はなく、操作要素はすべてネイティブ `disabled`。
 - 差分メモ: 主参照は対応表 ID R1181（集約元 R1182 / R1183 / R1184）。サイズガイドへのリンクは実在の遷移先がないため置かず、詳細リンクは実在する相対パス（`../product-overview-gallery-split/`）。R1182 は詳細リンクなし・サイズ選択 8 段、R1183 は色選択なしで `radio_card::item_description` 付きの大きいサイズカード、R1184 はサイズ選択グループ自体を持たない構成。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: 公式 md `site/blocks/quickview-image-split.md`、Rust ソース `crates/docs-site/src/blocks/ecommerce/quickview/quickview_image_split.rs`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: 公式 md `site/blocks/quickview-image-split.md`、Rust ソース `crates/docs-site/src/blocks/ecommerce/quickview/quickview_image_split.rs`。
 
 ## Related
 

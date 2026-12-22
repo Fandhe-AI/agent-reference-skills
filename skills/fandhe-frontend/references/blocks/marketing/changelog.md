@@ -102,7 +102,7 @@ const RELEASES: [Release; 4] = [
 - `blocks-changelog-*` などのクラス名に当たるレイアウト CSS は `Block.layout_css`（`LayoutCss`）として `.rs` 側に別途登録されており、公式 md のフェンスには含まれない。Rust コードだけではレイアウトのスタイルは付かない。
 - 代表 block `changelog-accordion` の差分メモ（各 block ページ末尾に個別記載）: 見出しは `h3`、トリガーの装飾バッジを外して version・日付・タイトルの 3 点のみ、全件を open + disabled に固定した静的表示（JS の状態機械は再現しない）、開閉インジケータはテキスト「▾」、日付に機械可読な `datetime` 属性を付与。
 - 文言・バージョン番号・日付・変更点はすべて架空。静的表示で `<form>` は使わず、データ取得・送信も行わない。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: `crates/docs-site/src/blocks/marketing/changelog/<slug_snake>.rs`、`site/blocks/<slug>.md`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: `crates/docs-site/src/blocks/marketing/changelog/<slug_snake>.rs`、`site/blocks/<slug>.md`。
 
 ## Related
 

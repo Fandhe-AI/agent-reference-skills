@@ -94,7 +94,7 @@ fn glyph_lines() -> Node {
 - `blocks-comparison-*` や `data-blocks-comparison-*` に対応するレイアウト CSS（md / lg での列数切替を含む）は `Block.layout_css`（`LayoutCss`）として `.rs` 側に別途登録されており、公式 md のフェンスには含まれない。Rust コードだけではレイアウトのスタイルは付かない。
 - 代表 block `comparison-feature-rows` の差分メモ（各 block ページ末尾に個別記載）: アイコンは参照元の SVG をコピーせず自作の抽象図形、見出しは `h3` / 機能名は `h4`、自社側を強調配色（`Solid` + `Accent`）・他社側を中立配色（`Outline` + `Neutral`）、md（48rem）の 2 列段階を追加、文言はすべて独自。
 - 文言は架空で、実在の企業名・製品名・競合名は使わず中立的な「自社」「他社」ラベルのみ。静的表示で `<form>` は使わず、データ取得・送信も行わない。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: `crates/docs-site/src/blocks/marketing/comparison/<slug_snake>.rs`、`site/blocks/<slug>.md`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: `crates/docs-site/src/blocks/marketing/comparison/<slug_snake>.rs`、`site/blocks/<slug>.md`。
 
 ## Related
 

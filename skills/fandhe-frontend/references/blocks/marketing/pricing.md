@@ -126,7 +126,7 @@ pub fn demo() -> Node {
 - 全 block は静的な表示例で `<form>` を持たない。プラン名・価格・利用量は架空
 - `pricing-usage-slider` は JS ハイドレーションを行わない docs サイトの静的表示で、`slider` は固定の初期値（50）で描画される。スライダーの値をリアルタイムに `stat` へ反映するライブ連動は実装されておらず、組み込む場合は `fandhe-frontend-wasm-full` のハイドレーション配線を購読して価格表示を書き換える処理を利用者自身の Rust コードで実装する。`price_for` は外部入力を受け取らない決定的な範囲テーブル
 - `pricing-usage-slider` のコードは `fandhe_frontend_pre_styled_ui::fandhe_frontend_headless_ui::slider::Slider` を使う（pre-styled-ui 経由で再公開される headless-ui の状態型）
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: `site/blocks/<slug>.md`、`crates/docs-site/src/blocks/marketing/pricing/<slug_snake>.rs`。`rust` フェンスは rs の `// blocks-code:begin` 〜 `end` 範囲と一致
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: `site/blocks/<slug>.md`、`crates/docs-site/src/blocks/marketing/pricing/<slug_snake>.rs`。`rust` フェンスは rs の `// blocks-code:begin` 〜 `end` 範囲と一致
 
 ## Related
 

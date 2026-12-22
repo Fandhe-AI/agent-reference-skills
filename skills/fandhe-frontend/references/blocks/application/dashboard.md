@@ -82,7 +82,7 @@ fn stat_card(
 - Demo は静的な表示例で、`<form>` 要素を持たず、値の送信・検証・認証処理・データ取得を行わない。期間切替（toggle-group）・タブ切替・行選択（checkbox）は初期状態を固定して掲示する。ブランド名・ユーザー名・メールアドレス・統計値はすべて架空のもの。
 - shadcn/ui 側との差分メモ: data table のドラッグハンドル・列表示切替・ページネーション・行ごとのアクションメニューは未合成（公式 md は、その時点で `data-table` 系部品が未実装だったため既存の `table` + `checkbox` の合成で静的な行選択の見た目のみを再現すると記す）。チャートは日次 90 点ではなく週次 13 点（Apr 3 〜 Jun 30）。sidebar の Quick Create はドロップダウンではなく単一の `button::button`（Outline）。Cmd/Ctrl+B によるサイドバー開閉は wasm-full 側の実行時責務で、この SSR 合成例の対象外。統計カードのトレンドバッジは `badge::badge`（Outline）+ `stat::up_indicator` / `down_indicator` で代替。
 - `sidebar::root` と `sidebar::inset` は同じ `provider` の直接の子として並べる（`variant: Inset` の面パネル化が `provider[data-variant="inset"] > inset` の子結合子 CSS で効くため）。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: `crates/docs-site/src/blocks/application/dashboard/dashboard_01.rs`（コードは `// blocks-code:begin`〜`end` の範囲）、公式 md は `site/blocks/dashboard-01.md`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: `crates/docs-site/src/blocks/application/dashboard/dashboard_01.rs`（コードは `// blocks-code:begin`〜`end` の範囲）、公式 md は `site/blocks/dashboard-01.md`。
 
 ## Related
 

@@ -101,7 +101,7 @@ fn name_row() -> Node {
 - docs-site は crates.io 未公開の crate で、`demo()` は利用者が `use` できる API ではない。上記コードの `crate::blocks::dummy_assets`（架空の人名・役職・社名・アバター画像）も docs-site 内部で未公開のため、コピー利用時は自前のデータ・画像へ差し替える。
 - すべての Demo は無 JS の静的表示で `<form>` を含まない。氏名・役職・社名・自己紹介・数値はすべて架空のデータで、フォロー状態は「未フォロー」固定。
 - `profile-header-follow` の差分メモ: フォロワー数・フォロー中数は `stat` 部品（`<dl>` / `<dt>` / `<dd>`）で表現し、独自の数値整形ロジックは実装しない。アバター右配置版は CSS の `grid-template-columns` / `order` 切り替えのみで実現し、DOM 構造・データは左配置版と同一。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: `crates/docs-site/src/blocks/application/profile/profile_header_follow.rs`（コードは `// blocks-code:begin`〜`end` の範囲）、公式 md は `site/blocks/<slug>.md`。他 3 件も同ディレクトリの `profile_<slug_snake>.rs`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: `crates/docs-site/src/blocks/application/profile/profile_header_follow.rs`（コードは `// blocks-code:begin`〜`end` の範囲）、公式 md は `site/blocks/<slug>.md`。他 3 件も同ディレクトリの `profile_<slug_snake>.rs`。
 
 ## Related
 

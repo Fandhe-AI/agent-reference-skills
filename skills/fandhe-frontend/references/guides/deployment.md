@@ -78,9 +78,38 @@ Routing Middleware（Basic 認証、vercel-ssg の opt-in）:
 }
 ```
 
+### wasm の preload（dist-server、自動）
+
+`fandhe-frontend-dist-server` 0.10.0 以降は、wasm を出荷しているビルドで hydrate script を参照する 200 の HTML ページに `Link` ヘッダを付けます。glue JS の `modulepreload`、glue が import する `snippets/<crate>-<hash>/inline<n>.js` の `modulepreload`（0.10.12 以降。ビルド時に glue の import から作る固定値。無いビルドでは出ない）、wasm の `preload`（`crossorigin` 付き）で、wasm と snippet の取得を JS の評価と並行に始めます。設定は不要で、本文は変わりません。
+
+- 静的ホスティングへ置くときは、`static/wasm/` を `snippets/` を含めて出力先ごと丸ごと配置します（`ssg::missing_hydrate_dependencies` が glue の import 先の不足も検出します）
+- URL は `/static/wasm/...` の論理パスのままです（ハッシュ付き URL にすると glue の取得と一致せず二重取得になります）
+- 同一オリジンのみのため、`default-src 'self'` 等の CSP でも許可されます
+- wasm を出荷しないビルド（`FANDHE_FRONTEND_WASM_BUILD=0` 等）や hydrate script のないページには付きません
+
+### Speculation Rules（dist-server、オプトイン）
+
+`fandhe-frontend-dist-server` 0.8.0 以降は、環境変数 `FANDHE_FRONTEND_SPECULATION_RULES` で投機的読み込みを有効にできます。
+
+| 値 | 動作 |
+|----|------|
+| 未設定・空文字・`off`（既定） | 何も出さない。本文・ヘッダは従来と同一 |
+| `prefetch` | 次の遷移先を先読みする（まずこちらを推奨） |
+| `prerender` | 次の遷移先を先に描画する |
+
+- 有効時は 200 の HTML ページに `Speculation-Rules: "/speculation-rules.json"` が付き、ルール JSON は同じオリジンの
+  `/speculation-rules.json`（`application/speculationrules+json`）で配られます。`curl -I http://127.0.0.1:3100/` で確認できます
+- ルールは `moderate`（ホバーかポインタ押下で発火）で、`/static/*`・`/__bench/*`・`rel=nofollow` のリンクを除きます
+- それ以外の値は起動に失敗します（黙って無効にはしません）
+- 投機リクエストは GET です。状態を変える GET を持つアプリでは有効にしないでください（dist-server 自体は GET / HEAD だけで副作用はありません）
+- `prerender` 中は、グルー JS の `hydrate` を `document.prerendering` が false になる（`prerenderingchange`）まで遅らせてください。
+  参照実装は `static/wasm-full-init.js` です。`data-nav` を `start_router` で横取りするページでは prerender した文書は使われません
+- 命中率が低く転送量だけが増えるときは `prefetch` へ戻します。ページは常に `Cache-Control: no-cache` で、bfcache を阻害しません
+- 計測結果は `docs/reports/perf-baseline-2026-12-phase2-implications.md` §6.13 を参照してください。docs-site（GitHub Pages）は HTTP ヘッダを付けられないため対象外です
+
 ## Notes
 
-- 出典: https://fandhe-ai.github.io/fandhe-frontend/guides/deployment/
+- 出典: https://fandhe-ai.github.io/fandhe-frontend/guides/deployment/ （wasm の preload と Speculation Rules の節は git SHA `0f1c59706` の原本から追加、取得 2026-12-22）
 - 配布形態は 2 通り: 静的出力（`fandhe_frontend_server::ssg::generate_pages` で静的 HTML を書き出し任意の静的ホスティングへ。正本サンプル `examples/ssg-blog`）と、単一実行ファイル（`fandhe-frontend-dist-server` で SSR / 動的処理込みの単一バイナリを Docker で配布。REQ-9。正本サンプル `examples/dist-server-docker`）
 - 案 c は Vercel 側に Rust ツールチェーン不要・Beta 機能に依存しない。案 d はリクエストごとの描画が必要な場合にだけ選び、Beta 依存の影響を SSR 用途に限定する
 - 案 d の注意: Container Images は公式に Beta でチームでの有効化権限が必要な場合がある。`PORT` は **1024 以上**（例 `3100`）を設定（イメージが非 root の `USER 65532:65532` で動くため既定の `80` は使えない）。`Dockerfile.vercel` は `FANDHE_FRONTEND_BIND_ADDR` を設定しない（`PORT` より優先されてしまうため）。`fandhe-frontend-dist-server` 0.3.4 以降を使用。SIGTERM 後は最大 25 秒かけて接続を終える（Vercel の猶予 30 秒以内）。静的アセットと WASM は出荷しない。Vercel 実機での検証は未実施
@@ -132,3 +161,4 @@ Routing Middleware（Basic 認証、vercel-ssg の opt-in）:
 - [JS ゼロ SSG 利用ガイド](./no-js-ssg.md)
 - [npm アセットビルド](./npm-asset-build.md)
 - [最小埋め込みガイド](./embedding-guide.md)
+- [dist-server のアセットキャッシュ方針と移行](./dist-server-asset-caching.md)

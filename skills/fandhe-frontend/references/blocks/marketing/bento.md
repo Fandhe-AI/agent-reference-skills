@@ -98,7 +98,7 @@ const ITEMS: [BentoItem; 6] = [
 - フェンス内の doc comment が参照する `LAYOUT_CSS` や `blocks-bento-*` などのクラス名・`data-blocks-bento-staggered-*` 属性に対応するレイアウト CSS（`grid-column` / `grid-row` span、`animation-timeline` など）は `Block.layout_css`（`LayoutCss`）として `.rs` 側に別途登録されており、公式 md のフェンスには含まれない。Rust コードだけではレイアウトとアニメーションのスタイルは付かない。
 - 代表 block `bento-staggered` の差分メモ: 出典は Motion+ で、コードを転写せず CSS のみで独自に再実装している。stagger は `animation-delay` ではなく `animation-range` の開始点オフセット（`--fandhe-motion-stagger-index`）で表現し、`prefers-reduced-motion: reduce` ではアニメーションを無効化する。JS ランタイム機構（`fandhe-frontend-wasm-full` の `content_height.rs`）は使わない。機能名・説明は架空。
 - `bento-staggered` のフェンスが使う `stagger_index_style` は `fandhe_frontend_pre_styled_ui::recipe` の関数。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: `crates/docs-site/src/blocks/marketing/bento/<slug_snake>.rs`、`site/blocks/<slug>.md`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: `crates/docs-site/src/blocks/marketing/bento/<slug_snake>.rs`、`site/blocks/<slug>.md`。
 
 ## Related
 

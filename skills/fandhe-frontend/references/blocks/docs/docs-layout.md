@@ -98,7 +98,7 @@ fn meta_stack(direction_label: &'static str, title: &'static str) -> Node {
 - 全 block は無 JS の静的表示で `<form>` を持たない。`docs-layout-toc-progress` の現在位置は Demo 内で固定した静的表示で、scroll spy のような実行時更新は行わない。ページタイトル・概要文は架空。
 - 差分メモ（`docs-layout-prev-next`）: 主参照 R0083（版 A）に R0081（版 B、前後 1 件ずつの 2 ボタン）・R0082（版 C、淡色帯 + 次側に概要文）を集約。版 A/B は `pagination` の `prev-trigger` / `next-trigger`（`ItemMode::Link`）、版 C は `card` の Subtle variant の帯の中に `pagination::root` + `link::root` を置く。コンテナ幅 32rem 未満（`@container`）で各 `nav` が縦積み。トリガーの固定高さは block の CSS で `height: auto` に解除。矢印アイコンは自作の線画（SVG path）。
 - 他 6 block の差分メモは公式 md を参照（`docs-layout-page-header` は主参照 R0080・集約元 R0091 / R0079、`docs-layout-sidebar-api` は主参照 R0089、`docs-layout-sidebar-nav` は主参照 R0085・集約元 R0084 / R0086 / R0087 / R0088、`docs-layout-toc` は R0364（A）・R0365（B）、`docs-layout-toc-collapsible` は主参照 R0366、`docs-layout-toc-progress` は主参照 R0367）。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: 公式 md `site/blocks/<slug>.md`、Rust ソース `crates/docs-site/src/blocks/docs/docs_layout/<slug_snake>.rs`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: 公式 md `site/blocks/<slug>.md`、Rust ソース `crates/docs-site/src/blocks/docs/docs_layout/<slug_snake>.rs`。
 
 ## Related
 

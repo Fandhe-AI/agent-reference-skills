@@ -106,7 +106,7 @@ fn prop_row(row: &PropRow) -> Node {
 - 全 block は静的な表示例で、`<form>` を持たず、データ取得・送信を行わない。`api-reference-playground` は docs サイトが JS を使わないため言語選択を閉じたまま固定し、コピー・送信・Try it のボタンは `disabled`（すべて `type="button"`）。API の経路・トークン・値・プロパティ名は架空の UI 部品（`Toast`）のもので、実在の製品名ではない。
 - 差分メモ（`api-reference-props-table`）: 参照（対応表 ID R0196、集約元 1 件・4 列構成）からの意図的な差分は、説明を独立した 4 列目にしたこと（既定値の下へ続ける形は不採用）、プロパティ名を行見出し `table::row_header`（`<th scope="row">`）に置いたこと、見出しレベルを `h3`（ページ側が `## Demo` として `h2` を出すため）にしたこと、配色は既存トークンのみで参照元の装飾を持ち込まないこと。プロパティ名は accent の等幅 `code`、型・既定値は Neutral の等幅 `code`、各セルは上揃え。
 - 他 3 block の差分メモは公式 md を参照（`api-reference-param-accordion` は主参照 R0197、`api-reference-param-list` は主参照 R0194・集約元 R0195）。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: 公式 md `site/blocks/<slug>.md`、Rust ソース `crates/docs-site/src/blocks/docs/api_reference/<slug_snake>.rs`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: 公式 md `site/blocks/<slug>.md`、Rust ソース `crates/docs-site/src/blocks/docs/api_reference/<slug_snake>.rs`。
 
 ## Related
 

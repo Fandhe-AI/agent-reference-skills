@@ -114,7 +114,7 @@ fn item_row(name: &str, qty: u32, unit_price: u32) -> Node {
 - 各 block の `BLOCK.parts` の label と公式 md 冒頭の使用部品は一致する（`BLOCK` の構造は [overview.md](./overview.md) を参照）。
 - 無 JS の静的表示で `<form>` は含まない。取引先名・担当者名・金額・日付・コミット情報はすべて架空データで、実在の企業・人物・PII を含まない。
 - 差分メモの要点: `table-summary-rows` は集計行を `tfoot` に置き、ラベルは `colspan="2"` の行見出し（`th scope="row"`）で右寄せ、狭幅（`47.99rem` 以下）では数量列を DOM から削除せず非表示にして数量の補足を品目名の下へ回す。`table-rich-rows` は副次列のみ `@container` で狭幅時に非表示にし、各テーブルを `table::scroll_area`（`role="region"` + `aria-label` + `tabindex="0"`）で包んで横スクロール可能にする。`table-sortable-bulk` は開閉・選択の JS 配線を持たないため状態を固定して併記する。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: 公式 md は `site/blocks/<slug>.md`、Rust ソースは `crates/docs-site/src/blocks/application/table/<slug_snake>.rs`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: 公式 md は `site/blocks/<slug>.md`、Rust ソースは `crates/docs-site/src/blocks/application/table/<slug_snake>.rs`。
 
 ## Related
 

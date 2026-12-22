@@ -98,7 +98,7 @@ const NARROW_CONTENT_ID: &str = "blocks-store-nav-category-row-narrow-content";
 - 全 block は静的な表示例で、`<form>` を持たない。開いたカテゴリのトリガー、検索・カートの操作アイコンボタンは送信先・遷移先を持たない `disabled` 表示。ブランド名・文言は架空。
 - 差分メモ（`store-nav-category-row`）: 参照では全カテゴリがトリガーだが、本 block は開いた「コレクション」1 件だけを trigger にし他はリンクのみ。参照の 2 列メニューに対し 3 列グループを auto-fit で並べ、幅に応じて列数が減る。パネルはカテゴリ一覧（`list`）の外に置き通常フローで表示。画像は持たない。
 - 他 2 block の差分メモは公式 md を参照（`store-nav-centered-logo` は主参照 R1316・集約元 1 件のみ、`store-nav-mega-menu` は主参照 R0711）。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: 公式 md `site/blocks/<slug>.md`、Rust ソース `crates/docs-site/src/blocks/ecommerce/store_nav/<slug_snake>.rs`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: 公式 md `site/blocks/<slug>.md`、Rust ソース `crates/docs-site/src/blocks/ecommerce/store_nav/<slug_snake>.rs`。
 
 ## Related
 

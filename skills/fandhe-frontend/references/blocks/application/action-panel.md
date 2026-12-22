@@ -130,7 +130,7 @@ pub fn demo() -> Node {
 - docs-site は crates.io 未公開の crate で、`demo()` は利用者が `use` できる API ではない。利用者は block のコード例をコピーし、`fandhe_frontend_pre_styled_ui::*` / `fandhe_frontend_headless_ui::*` / `fandhe_frontend_core::*` の部品を合成して使う。
 - すべての Demo は静的な表示例で、`<form>` 要素を持たず、ボタンは `type="button"` のまま送信先・状態管理を持たない。文言はすべて架空のデータ。
 - `action-panel-with-input` の差分メモ: `field::root` / `field::label` は使わず、ラベルは `visually_hidden::root` で clip した実 `<label for>` 要素として組み立てる（`aria-label` による省略ではない）。入力欄の `id` は `FieldIds::control` で固定。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: `crates/docs-site/src/blocks/application/action_panel/action_panel_with_input.rs`（コードは `// blocks-code:begin`〜`end` の範囲）、公式 md は `site/blocks/<slug>.md`。他 4 件も同ディレクトリの `action_panel_<slug_snake>.rs`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: `crates/docs-site/src/blocks/application/action_panel/action_panel_with_input.rs`（コードは `// blocks-code:begin`〜`end` の範囲）、公式 md は `site/blocks/<slug>.md`。他 4 件も同ディレクトリの `action_panel_<slug_snake>.rs`。
 
 ## Related
 

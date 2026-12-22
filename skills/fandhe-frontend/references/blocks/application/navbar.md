@@ -100,7 +100,7 @@ fn nav(aria_label: &str, with_badge: bool) -> Node {
 - 各 block の `BLOCK.parts` の label と公式 md 冒頭の使用部品は一致する（`BLOCK` の構造は [overview.md](./overview.md) を参照）。
 - 無 JS の静的表示のため、通知ボタン・アバターメニューのトリガー・ハンバーガー・主操作ボタンは `disabled: true` で固定する。狭い幅（Demo 枠基準の container query、`48rem` 未満）ではデスクトップ用ナビを隠し、ハンバーガーの常時展開パネルへナビの複製を畳む（`aria-controls` で指す。パネルは `OpenState::Open` で常に到達可能）。
 - 差分メモの要点: 集約元の配色・文言・アイコンは持ち込まず、アイコンは実在ブランドを模さない自作の幾何図形。デスクトップ用とパネル用でナビが 2 回出力されるため、`aria-label` と `id` は variant ごとに一意にする。`navbar-with-search` は検索欄を幅にかかわらず常時表示する（アイコンボタンへの折りたたみは行わない）。`navbar-app-links` の `href` は実在の自リポジトリ / 自組織 URL を使う。`navbar-docs-site` は代表構成（中央検索）を基準に、検索トリガーの位置・リンクのボタン化の差分を右寄せ検索・ボタン型トリガーの variant へ集約し、配色違いは既存のテーマトークン（`--fandhe-*`）に吸収されるため Demo を増やさない。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: 公式 md は `site/blocks/<slug>.md`、Rust ソースは `crates/docs-site/src/blocks/application/navbar/<slug_snake>.rs`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: 公式 md は `site/blocks/<slug>.md`、Rust ソースは `crates/docs-site/src/blocks/application/navbar/<slug_snake>.rs`。
 
 ## Related
 

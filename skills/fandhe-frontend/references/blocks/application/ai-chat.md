@@ -95,7 +95,7 @@ fn suggestion_button(variant: ButtonVariant, label: &'static str) -> Node {
 - AI Chat は UI 部品の合成例のみで、LLM 呼び出し・ストリーミング・永続化のロジックは含まない。送信・添付・ツール選択・生成の処理を行わず、ボタンは `type="button"` のまま送信先を持たない。ツール選択メニューは閉じた状態の固定表示（開閉には `fandhe-frontend-wasm-full` の JS 配線が必要で、docs サイトは JS ハイドレーションを行わない）。文言・モデル名・プロンプトは架空のもの。
 - `ai-chat-prompt-start` の差分メモ: `field` / `input-group` が使用部品に含まれないため、`textarea::textarea` を素の `div` で直接包んでいる。「入力欄を画面下端に固定する」要件は、Demo 表示枠が横スクロールコンテナで `position: sticky` が保証されないため `margin-top: auto` で表現している（実アプリでは `position: sticky; bottom: 0` を使える）。アイコンはすべて独自の抽象 SVG path。
 - `ai-chat-code-preview` では右列に実物の `tabs::tabs` を使わず、タブ列の見た目を再現して「プレビュー / コード」両パネルを常時併記する。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: `crates/docs-site/src/blocks/application/ai_chat/ai_chat_prompt_start.rs`（コードは `// blocks-code:begin`〜`end` の範囲）、公式 md は `site/blocks/<slug>.md`。他 2 件も同ディレクトリの `ai_chat_<slug_snake>.rs`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: `crates/docs-site/src/blocks/application/ai_chat/ai_chat_prompt_start.rs`（コードは `// blocks-code:begin`〜`end` の範囲）、公式 md は `site/blocks/<slug>.md`。他 2 件も同ディレクトリの `ai_chat_<slug_snake>.rs`。
 
 ## Related
 

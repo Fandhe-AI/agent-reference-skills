@@ -123,6 +123,7 @@ provider
 - `trigger` は `aria-expanded` / `aria-controls` を持つキーボード操作可能な開閉ボタン。`rail` は `tabindex="-1"` のマウス専用領域。
 - `inset` は `div`（`main` ではない）。`role="main"` が必要なら呼び出し側が `attrs` で渡す。
 - `data-state` の語彙は `expanded` / `collapsed` で、`OpenState`（`open` / `closed`）とは別型。
+- Migration (v0.73 → v0.75): `Sidebar` の `DirtyTracked` 実装を削除した（`dirty_fields()` は呼べない）
 - `menu-skeleton`（ローディング装飾）は本層に含まれず pre-styled-ui 側の責務。Cmd/Ctrl+B ショートカット・モバイル drawer 切替・`menu-button` の tooltip hover 配線の実 DOM 配線は本層の範囲外（`fandhe-frontend-wasm-full` の後続責務）。
 - 自前 CSS の最小例: `[data-scope="sidebar"][data-part="provider"][data-state="collapsed"] { width: 3rem; }`。
 - `@ark-ui/react` の JS/TS API とは別物（Rust 製、`fandhe-frontend-headless-ui`）。

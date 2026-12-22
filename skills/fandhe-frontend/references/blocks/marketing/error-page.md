@@ -121,7 +121,7 @@ pub fn demo() -> Node {
 - `blocks-error-page-*` などのクラス名に当たるレイアウト CSS（スクリムの重ね方や中央寄せを含む）は `Block.layout_css`（`LayoutCss`）として `.rs` 側に別途登録されており、公式 md のフェンスには含まれない。Rust コードだけではレイアウトのスタイルは付かない。
 - 代表 block `error-page-background-image` の差分メモ（各 block ページ末尾に個別記載）: 参照元の白文字直書きをやめ、`--fandhe-color-bg` を半透明にしたスクリムの上に `--fandhe-color-fg` / `--fandhe-color-fg-muted` で文字を描く設計に変更（ライト/ダーク両テーマのコントラストを維持）。全画面高ではなく Demo 枠内の `min-height` 表示。
 - 静的な表示例で `<form>` は持たず、遷移処理・送信処理も行わない。文言はすべて架空のダミー。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: `crates/docs-site/src/blocks/marketing/error_page/<slug_snake>.rs`、`site/blocks/<slug>.md`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: `crates/docs-site/src/blocks/marketing/error_page/<slug_snake>.rs`、`site/blocks/<slug>.md`。
 
 ## Related
 

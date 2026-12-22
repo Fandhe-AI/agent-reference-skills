@@ -89,7 +89,7 @@ fn post_meta(post: &Post) -> Node {
 - 全 block は静的な表示例で `<form>` を持たない。記事タイトル・著者名・日付は架空。リンク先はすべてリポジトリへの固定リンクで、`href="#"` の死リンクは使わない
 - 記事カード全体のクリック領域は疑似要素ではなく `link-overlay` 部品（`link_overlay::overlay`）で表現する
 - 公式ページの差分メモ（`blog-overlay-cards`）: 見出しレベルは `h2` から `h3` へ変更（ページ側が `## Demo` として `h2` を出すため）、暗色固定の配色はテーマトークンの fg / bg 反転ペアへ置換（dark テーマでは明るいスクリムと暗色文字）、`datetime` の機械可読値と表示値は常に同じ日を指す組にしている
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: `site/blocks/<slug>.md`、`crates/docs-site/src/blocks/marketing/blog/<slug_snake>.rs`。`rust` フェンスは rs の `// blocks-code:begin` 〜 `end` 範囲と一致
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: `site/blocks/<slug>.md`、`crates/docs-site/src/blocks/marketing/blog/<slug_snake>.rs`。`rust` フェンスは rs の `// blocks-code:begin` 〜 `end` 範囲と一致
 
 ## Related
 

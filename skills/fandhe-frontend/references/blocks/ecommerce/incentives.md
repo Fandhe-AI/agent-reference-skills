@@ -113,7 +113,7 @@ fn intro() -> Node {
 - 全 block は無 JS の静的表示で `<form>` を持たない。特典の文言は架空で、アイコンは自作の単純な幾何パス（線画）のみ。
 - 差分メモ（`incentives-split-header`）: 主参照 R1015（導入 2 列 + 特典 3 点）の集約元は 1 件のみで Demo は 1 形。文言・アイコンは独自の架空（送料無料・返品・サポート窓口）で、参照元の文言・配色・装飾・アイコンは持ち込まない。画像は同梱のビルド時生成プレースホルダー SVG。幅 md（48rem）未満では上段 2 列・下段の特典 3 点とも 1 列に縦積み。lucide 等の著作物アイコンは複製しない。
 - 他 2 block の差分メモは公式 md を参照（`incentives-inline-strip` は主参照 R1022・集約元 R0560）。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: 公式 md `site/blocks/<slug>.md`、Rust ソース `crates/docs-site/src/blocks/ecommerce/incentives/<slug_snake>.rs`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: 公式 md `site/blocks/<slug>.md`、Rust ソース `crates/docs-site/src/blocks/ecommerce/incentives/<slug_snake>.rs`。
 
 ## Related
 

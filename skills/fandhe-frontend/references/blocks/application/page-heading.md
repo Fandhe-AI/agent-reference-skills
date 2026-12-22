@@ -135,7 +135,7 @@ pub fn demo() -> Node {
 - 各 block の `BLOCK.parts` の label と公式 md 冒頭の使用部品は一致する（`BLOCK` の構造は [overview.md](./overview.md) を参照）。
 - 静的表示（docs サイトは JS ハイドレーションを行わない）。ボタンは押下先を持たず、三点メニューは閉じた固定表示。開閉には `fandhe-frontend-wasm-full` の JS 配線が必要。
 - 差分メモの要点: 各 block は参照元の配色・文言・アイコンを持ち込まず、既存の Themes トークンに揃える。アイコンは自作の単純幾何図形。複数の集約元がある block は複数形（例 A / B ...）を併記する。`page-heading-cover` は集約元が 1 件のみ。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: 公式 md は `site/blocks/<slug>.md`、Rust ソースは `crates/docs-site/src/blocks/application/page_heading/<slug_snake>.rs`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: 公式 md は `site/blocks/<slug>.md`、Rust ソースは `crates/docs-site/src/blocks/application/page_heading/<slug_snake>.rs`。
 
 ## Related
 

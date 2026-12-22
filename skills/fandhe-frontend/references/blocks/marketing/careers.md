@@ -100,7 +100,7 @@ fn job_item(job: &Job, with_separator: bool) -> Node {
 - `blocks-careers-*` などのクラス名に当たるレイアウト CSS（lg での 2 カラム切替を含む）は `Block.layout_css`（`LayoutCss`）として `.rs` 側に別途登録されており、公式 md のフェンスには含まれない。Rust コードだけではレイアウトのスタイルは付かない。
 - 代表 block `careers-split-photo-list` の差分メモ（各 block ページ末尾に個別記載）: 見出しは `h3` / `h4` に 1 段下げ、`dl`/`dt`/`dd` をやめて `div` + visually-hidden ラベル、`href="#"` を固定外部 URL に置換、「すべての募集を見る」リンクは全面リンクの外の兄弟として配置、参照元の分類は blog だが右列が求人一覧のため careers に分類。
 - 応募処理などのアプリケーションロジックは持たず、リンク先はすべてリポジトリへの固定リンク。`<form>` は使用しない。給与・勤務地・文言はすべて架空値。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: `crates/docs-site/src/blocks/marketing/careers/<slug_snake>.rs`、`site/blocks/<slug>.md`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: `crates/docs-site/src/blocks/marketing/careers/<slug_snake>.rs`、`site/blocks/<slug>.md`。
 
 ## Related
 

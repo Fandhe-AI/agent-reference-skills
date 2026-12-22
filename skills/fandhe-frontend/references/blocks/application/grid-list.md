@@ -132,7 +132,7 @@ pub fn demo() -> Node {
 - 各 block の `BLOCK.parts` の label と公式 md 冒頭の使用部品は一致する（`BLOCK` の構造は [overview.md](./overview.md) を参照）。
 - 静的表示（docs サイトは JS ハイドレーションを行わない）。ボタン・三点メニューは閉じた固定表示で、開閉には `fandhe-frontend-wasm-full` の JS 配線が必要。文言・人名・ファイル名・金額は架空で、実在の企業・人物・PII を含まない。
 - 差分メモの要点: 参照元の配色・文言・アイコンは持ち込まず、領域配置・部品構成・状態の見せ方のみを取り込む。`grid-list-file-thumbnails` の `visually-hidden` は `fandhe-frontend-headless-ui` 由来の部品。`grid-list-file-thumbnails` は集約元が 1 件のみで差分の並記はない。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: 公式 md は `site/blocks/<slug>.md`、Rust ソースは `crates/docs-site/src/blocks/application/grid_list/<slug_snake>.rs`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: 公式 md は `site/blocks/<slug>.md`、Rust ソースは `crates/docs-site/src/blocks/application/grid_list/<slug_snake>.rs`。
 
 ## Related
 

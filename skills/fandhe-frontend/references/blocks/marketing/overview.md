@@ -18,8 +18,14 @@ pub const BLOCK: Block = Block {
     rust_source: "crates/docs-site/src/blocks/marketing/hero/hero_terminal.rs",
     demo_class: "blocks-hero-terminal",
     parts: &[
-        Part { label: "Code", path: "/themes/code/" },
-        Part { label: "Kbd", path: "/themes/kbd/" },
+        Part {
+            label: "Code",
+            path: "/themes/code/",
+        },
+        Part {
+            label: "Kbd",
+            path: "/themes/kbd/",
+        },
     ],
     layout_css: LayoutCss::Static(LAYOUT_CSS),
     demo,
@@ -39,9 +45,9 @@ pub struct Block {
     /// block 名（`## Demo` 節の見出しにはならないが `title` 属性等の将来利用
     /// に備え保持する。現状は [`insert_generated_sections`] からは未使用）。
     pub title: &'static str,
-    /// この block が属するカテゴリ（イシュー #2733）。`/blocks/` 索引ページの
+    /// この block が属するカテゴリ。`/blocks/` 索引ページの
     /// 「区分 → カテゴリ」節分類に用いる唯一の入力。新規カテゴリが必要な
-    /// 場合は [`category`] モジュールの [`BlockCategory`] へ追加すること
+    /// 場合は `category` モジュールの [`BlockCategory`] へ追加すること
     /// （未知カテゴリは全域 `match` によりコンパイル時に弾かれる）。
     pub category: BlockCategory,
     /// 対応する実装ファイルの repo 相対パス（`blocks_code_drift.rs` が
@@ -52,7 +58,7 @@ pub struct Block {
     pub demo_class: &'static str,
     /// Demo が使用する Themes/Primitives 部品一覧（`## 使用部品`）。
     pub parts: &'static [Part],
-    /// この block が [`stylesheet`] へ寄与する固有 CSS（イシュー #2734）。
+    /// この block が [`stylesheet`] へ寄与する固有 CSS。
     pub layout_css: LayoutCss,
     /// Demo 本体を組み立てる純関数。呼び出しごとに決定的な `Node` を返す
     /// （状態機械を持たない、他の Rust 生成コンテンツ供給元と同じ設計）。
@@ -125,7 +131,7 @@ Marketing 区分の全 23 カテゴリ。
 - Blocks は無 JS の静的な表示例で、公式 md の導入文は `<form>` を使わず、ボタンは `type="button"` で送信先を持たない旨を述べる（`docs/policy/intentional-non-adoption.md` §3.25 の責務境界）。送信・Cookie 保存・検証などのアプリケーションロジックは利用者側の実装に委ねる。文言・数値・人名は架空。
 - docs-site の `BlockCategory` enum には nav 未掲載で 0 件の空カテゴリ `Calendar` と `Drawer` が存在し、`mod.rs` の doc は「66 カテゴリ」と記すが、nav 上の実カテゴリは 65 で、本スキルは実数を正とする。
 - 公式 md は 1 block 1 ページで、導入文 → `## Rust コード` → 任意の差分メモ（`## 原案差分メモ` / `## 集約元との差分メモ` / `## 差分メモ`）の構成。本スキルではカテゴリ単位に集約している。個別 block の全文は公式 URL `https://fandhe-ai.github.io/fandhe-frontend/blocks/<slug>/` を参照。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: `crates/docs-site/src/blocks/mod.rs`、`crates/docs-site/src/blocks/marketing/<category_snake>/<slug_snake>.rs`、`site/blocks/<slug>.md`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: `crates/docs-site/src/blocks/mod.rs`、`crates/docs-site/src/blocks/marketing/<category_snake>/<slug_snake>.rs`、`site/blocks/<slug>.md`。
 
 ## Related
 

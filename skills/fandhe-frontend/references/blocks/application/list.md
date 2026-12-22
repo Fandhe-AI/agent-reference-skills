@@ -107,7 +107,7 @@ fn initial_avatar(name: &str) -> Node {
 - 各 block の `BLOCK.parts` の label と公式 md 冒頭の使用部品は一致する（`BLOCK` の構造は [overview.md](./overview.md) を参照）。
 - 静的表示（docs サイトは JS ハイドレーションを行わない）。データ取得・送信は行わず `<form>` は使わない。文言・人名・日時は架空で、メールは予約ドメイン `example.com` を使う（`mailto:` リンクにはしない）。
 - 差分メモの要点: `list-narrow-activity` の省略は CSS のみ（`-webkit-line-clamp` / `text-overflow: ellipsis`）で行い、DOM には全文が残る。`list-sticky-groups` の見出しは `position: sticky` のみで実現し、スクロール領域は `scroll-area` の Viewport（`role="region"` + `aria-label`）でキーボードスクロール可能、アバターは名前の頭文字の fallback 表示。集約元からは領域配置・部品構成・状態の見せ方といった構造のみを取り込む。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: 公式 md は `site/blocks/<slug>.md`、Rust ソースは `crates/docs-site/src/blocks/application/list/<slug_snake>.rs`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: 公式 md は `site/blocks/<slug>.md`、Rust ソースは `crates/docs-site/src/blocks/application/list/<slug_snake>.rs`。
 
 ## Related
 

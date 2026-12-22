@@ -54,9 +54,9 @@ pub struct Block {
     /// block 名（`## Demo` 節の見出しにはならないが `title` 属性等の将来利用
     /// に備え保持する。現状は [`insert_generated_sections`] からは未使用）。
     pub title: &'static str,
-    /// この block が属するカテゴリ（イシュー #2733）。`/blocks/` 索引ページの
+    /// この block が属するカテゴリ。`/blocks/` 索引ページの
     /// 「区分 → カテゴリ」節分類に用いる唯一の入力。新規カテゴリが必要な
-    /// 場合は [`category`] モジュールの [`BlockCategory`] へ追加すること
+    /// 場合は `category` モジュールの [`BlockCategory`] へ追加すること
     /// （未知カテゴリは全域 `match` によりコンパイル時に弾かれる）。
     pub category: BlockCategory,
     /// 対応する実装ファイルの repo 相対パス（`blocks_code_drift.rs` が
@@ -67,31 +67,11 @@ pub struct Block {
     pub demo_class: &'static str,
     /// Demo が使用する Themes/Primitives 部品一覧（`## 使用部品`）。
     pub parts: &'static [Part],
-    /// この block が [`stylesheet`] へ寄与する固有 CSS（イシュー #2734）。
+    /// この block が [`stylesheet`] へ寄与する固有 CSS。
     pub layout_css: LayoutCss,
     /// Demo 本体を組み立てる純関数。呼び出しごとに決定的な `Node` を返す
     /// （状態機械を持たない、他の Rust 生成コンテンツ供給元と同じ設計）。
     pub demo: fn() -> Node,
-}
-
-/// 使用部品一覧の 1 件（`## 使用部品` の `<li><a>`）。`path` は
-/// `/themes/<kebab>/` または `/primitives/<kebab>/` を指す。
-#[derive(Debug, Clone, Copy)]
-pub struct Part {
-    /// リンクの表示テキスト（部品名）。
-    pub label: &'static str,
-    /// リンク先ページの絶対パス（`base_path` を含まない、`layout::asset_href`
-    /// が付与する）。
-    pub path: &'static str,
-}
-
-#[derive(Clone, Copy)]
-pub enum LayoutCss {
-    /// ビルド時に確定する静的な CSS 文字列。
-    Static(&'static str),
-    /// 実行時に組み立てる CSS 文字列（トークン参照の展開等、静的文字列の
-    /// リテラル結合だけでは表現できない block が使う）。
-    Dynamic(fn() -> String),
 }
 ```
 
@@ -136,7 +116,7 @@ Application 区分は 26 カテゴリ・計 130 block。各カテゴリページ
 - 静的表示の前提: docs サイトは JS ハイドレーションを行わないため、Demo は `<form>` を持たず、ボタンは `type="button"` のまま、メニュー・ダイアログ・サイドバー等の開閉は固定状態の併記になる。開閉などの対話には `fandhe-frontend-wasm-full` の JS 配線が必要。送信処理・データ取得は利用側で実装する。
 - 文言・人名・金額・日時は架空で、実在の企業名・人物・PII・クレデンシャルを含まない。他社製品名は一般名へ置換されている。
 - `BLOCK.parts` の `path` は `/themes/<kebab>/` または `/primitives/<kebab>/`（本スキルでは各カテゴリページの Parts 列から対応する Themes ページへリンクする）。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: 公式 md は `site/blocks/<slug>.md`、Rust ソースは `crates/docs-site/src/blocks/application/<category_snake>/<slug_snake>.rs`、`Block` 定義は `crates/docs-site/src/blocks/mod.rs`。公式 URL は `https://fandhe-ai.github.io/fandhe-frontend/blocks/<slug>/`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: 公式 md は `site/blocks/<slug>.md`、Rust ソースは `crates/docs-site/src/blocks/application/<category_snake>/<slug_snake>.rs`、`Block` 定義は `crates/docs-site/src/blocks/mod.rs`。公式 URL は `https://fandhe-ai.github.io/fandhe-frontend/blocks/<slug>/`。
 
 ## Related
 

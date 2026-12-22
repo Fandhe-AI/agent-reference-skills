@@ -112,7 +112,7 @@ pub fn demo() -> Node {
 - `fnb-*` などのクラス名に当たるレイアウト CSS は `Block.layout_css`（`LayoutCss`）として `.rs` 側に別途登録されており、公式 md のフェンスには含まれない。Rust コードだけではレイアウトのスタイルは付かない。
 - 代表 block `footer-newsletter-band` の公式 md は導入 1 行と関連情報のみで差分メモを持たない。`footer-newsletter` は `docs/policy/intentional-non-adoption.md` §3.25 に従い送信処理を利用者の Rust コードに委ねる旨を明記している。
 - 無 JS の静的な表示例で `<form>` は使わない（導入文で明記されている block が大半）。リンク先は GitHub への外部 URL（`footer-newsletter` / `footer-sticky-reveal` / `footer-inline-nav` の導入文に記載）。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: `crates/docs-site/src/blocks/marketing/footer/<slug_snake>.rs`、`site/blocks/<slug>.md`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: `crates/docs-site/src/blocks/marketing/footer/<slug_snake>.rs`、`site/blocks/<slug>.md`。
 
 ## Related
 

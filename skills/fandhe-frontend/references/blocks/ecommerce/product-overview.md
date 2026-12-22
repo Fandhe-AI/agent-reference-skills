@@ -114,7 +114,7 @@ fn rating_row() -> Node {
 - 全 block は無 JS の静的表示で `<form>` を持たない。購入ボタンは `disabled` 固定、サイズ選択はネイティブ `disabled` の radio card。商品名・価格・評価件数は架空データ。
 - 差分メモ（`product-overview-featured-split`）: 主参照・集約元は対応表 ID R1177 の 1 件のみで状態違い（在庫切れ版等）は併記しない。`48rem` のブレークポイントは CSS メディアクエリのため同一ページ内で狭い幅を静的再現できず、`cargo test` による出力検証のみ。狭い幅での画像の挟み込みは `display: none` や DOM 重複ではなく `grid-template-areas` の切り替えのみ（DOM 順は常に `summary → media → details`）。
 - 他 3 block の差分メモは公式 md を参照（`gallery-split` は主参照 R0611、集約元 R0613・R0614・R0615・R0616・R0617・R1176。`image-grid` は主参照 R1178）。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: 公式 md `site/blocks/<slug>.md`、Rust ソース `crates/docs-site/src/blocks/ecommerce/product_overview/<slug_snake>.rs`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: 公式 md `site/blocks/<slug>.md`、Rust ソース `crates/docs-site/src/blocks/ecommerce/product_overview/<slug_snake>.rs`。
 
 ## Related
 

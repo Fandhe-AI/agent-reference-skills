@@ -76,7 +76,7 @@ Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'
 
 - 出典: https://fandhe-ai.github.io/fandhe-frontend/guides/ssr-embedding/（原本は pin SHA `94b47bc` の `docs/guides/ssr-embedding.md`、取得 2026-12-10。`Document::to_node` の記述はこの再取得で追加）
 - 公式ガイドは `Document` を 0.2.7、CSP / `ViewTransitions` を 0.2.8 の導入と記すが、crates.io に `fandhe-frontend-app` 0.2.7 は存在しない（0.2.6 → 0.2.8）。実際に利用できるのは 0.2.8 以降。同じく `Document::to_node` を公式ガイドは 0.2.9 での追加と記すが 0.2.9 も crates.io に存在せず（0.2.8 → 0.2.10）、`src/document.rs` に `to_node` があるのは 0.2.10 以降（0.2.10 の tarball で実測）
-- `page_shell` はこの用途の入口ではない。`/static/hydrate.js` とインラインの `<style>` が固定されているため、代わりに `Document` を使う
+- `page_shell` はこの用途の入口ではない。ハイドレーション対象のあるページで固定の `/static/hydrate.js` を出し、インラインの `<style>` も固定されているため、代わりに `Document` を使う
 - `Document` は HTTP ヘッダを持たない純関数層。既定エスケープ（REQ-1）が一次防御で、CSP は二次防御
 - 検証エラーなど利用者入力由来の文字列は必ず `text` 経由で渡す。`raw_html` に入れたり、HTML を `format!` で組み立てたりしない
 - フォームは素の `<form method="post">` を `el("form", ...)` で組む。構造は既存の `field` / `fieldset` 部品が担う。`Form` 部品は提供しない（バリデーションや送信処理を内包する部品は実装しない方針。`docs/policy/intentional-non-adoption.md` §3.25 に決定記録）。検証は利用者の Rust コードで行い、結果を渡す

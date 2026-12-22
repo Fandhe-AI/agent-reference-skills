@@ -109,7 +109,7 @@ fn nav_group(title: &'static str, active: Option<&'static str>, subs: &[&'static
 - 各 block の `BLOCK.parts` の label と公式 md 冒頭の使用部品は一致する（`BLOCK` の構造は [overview.md](./overview.md) を参照）。
 - docs サイトは JS ハイドレーションを行わないため、サイドバーの開閉（トリガーボタン・Cmd/Ctrl+B）は `fandhe-frontend-wasm-full` 側の実行時責務で本 SSR 合成例では動作しない。開閉状態は静的に固定して並記する。
 - 差分メモの要点（shadcn 側との差分）: `sidebar-03` は header に検索 `input` や version-switcher を持たず `size="lg"` の `menu_button` 1 個のみ（shadcn 実物に忠実）。ナビ項目は `href: None`（`<button type="button">`）で組み、現在項目は `href` に依らない `data-active` で表現する（`href="#"` の死リンクは契約テストが禁止）。他社製品固有の名称は一般名（Config Options / Compiler / Bundler / Hot Reload）へ置換、アイコンは自作の単純な矩形 SVG path。`sidebar-03` は `collapsible` / `menu` / `avatar` を使わない点が `sidebar-07` との違い。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: 公式 md は `site/blocks/<slug>.md`、Rust ソースは `crates/docs-site/src/blocks/application/sidebar/<slug_snake>.rs`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: 公式 md は `site/blocks/<slug>.md`、Rust ソースは `crates/docs-site/src/blocks/application/sidebar/<slug_snake>.rs`。
 
 ## Related
 
