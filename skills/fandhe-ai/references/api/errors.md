@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/enum.AutodiffError.html
+source: https://docs.rs/fandhe-ai/0.18.3/fandhe_ai/enum.AutodiffError.html
 ---
 
 # AutodiffError / BackendError / ShapeError / CreationError / RngError

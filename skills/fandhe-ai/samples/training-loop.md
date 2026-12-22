@@ -1,5 +1,5 @@
 ---
-source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/crates/facade/examples/training_loop.rs
+source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.18.3/crates/facade/examples/training_loop.rs
 ---
 
 # Training Loop
@@ -132,4 +132,4 @@ for _ in 0..STEPS {
 - Source inconsistency: 0.17.2 のサイト原稿（`site/examples/training-loop.md`）のコードブロックは 1 行だけ example と異なり（`// 満たさない場合は Err を返して `cargo run` を失敗終了させる` の次に `// （イシュー #875 レビュー指摘）。` が続く）、example ファイルにはその行がない。本ページは example ファイル（tarball の `examples/training_loop.rs`）に合わせた
 - `Sequential::bind` が返す `SequentialVars` は `&model` / `&tape` を借用するため、`apply_parameters`（`&mut model`）を呼ぶ前に必ずスコープを抜けて借用を解放する
 - 重み初期化は `add_linear` の `seed` 引数、データ生成は `manual_seed` で固定し再現可能にする
-- Source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/crates/facade/examples/training_loop.rs（v0.17.2, 取得日 2026-12-10）
+- Source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.18.3/crates/facade/examples/training_loop.rs（v0.18.3。取得日 2026-12-10 は v0.17.2 時点）

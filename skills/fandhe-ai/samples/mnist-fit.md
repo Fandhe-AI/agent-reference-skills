@@ -183,7 +183,7 @@ fn run_with(args: &Args, round_trip_supported: bool) -> Result<RunOutcome, DynEr
 - 合成データでの実行結果（サイト原稿の記載）: epoch 1/3 loss = 0.6468、epoch 2/3 loss = 0.0126、epoch 3/3 loss = 0.0054、`test accuracy = 1.0000`、往復の bit 不一致 0。下位桁は CPU・コンパイラ・並列実行順序に依存しうる
 - 0.17.2 で追加された example。`fit` の CPU 学習の例で、GPU 学習は `gpu-fit.md`。学習ループを自分で書く版は `training-loop.md`
 - `save_model` / `load_model` の契約は `references/api/compat-model-io.md`
-- Source: https://fandhe-ai.github.io/fandhe-ai/examples/mnist-fit/ と https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/site/examples/mnist-fit.md（v0.17.2, 取得日 2026-12-10。コードは `crates/facade/examples/mnist_mlp.rs` の抜粋）
+- Source: https://fandhe-ai.github.io/fandhe-ai/examples/mnist-fit/ と https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.18.3/site/examples/mnist-fit.md（v0.18.3。取得日 2026-12-10 は v0.17.2 時点。コードは `crates/facade/examples/mnist_mlp.rs` の抜粋）
 
 ## Related
 

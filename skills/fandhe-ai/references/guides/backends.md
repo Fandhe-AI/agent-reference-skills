@@ -35,7 +35,7 @@ let tape = match tape_for(Device::Cuda(0)) {
 
 - GPU での学習入口 `Sequential::fit_on` / `fit_on_with_callbacks`（0.16.0）も暗黙の CPU フォールバックをしない。対応範囲は `gpu-training.md`
 - ROCm は実機（AMD GPU）での実行確認が未実施（README・rustdoc に #3159・#3867 として明記）。AMD の ROCm / HIP プログラミングモデル自体は amd-rocm スキルが担当し、本ページは fandhe-ai の `Device` 切替の観点のみを扱う
-- Source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/crates/facade/src/lib.rs の `tape_for` / `available_devices` rustdoc、https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/fn.tape_for.html（0.17.2, 取得日 2026-12-10）。サイト原稿（上記 `source:`）は ROCm に言及しない
+- Source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.18.3/crates/facade/src/lib.rs の `tape_for` / `available_devices` rustdoc、https://docs.rs/fandhe-ai/0.18.3/fandhe_ai/fn.tape_for.html（0.18.3。取得日 2026-12-10 は 0.17.2 時点）。サイト原稿（上記 `source:`）は ROCm に言及しない
 - デバイス列挙 `available_devices()` と CUDA / Metal のチューニングフラグ（TF32 GEMM・CUDA Graph・managed memory など）は `api/device.md` と `api/backend-tuning.md` を参照
 
 ## Related

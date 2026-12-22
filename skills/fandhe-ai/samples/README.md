@@ -25,3 +25,4 @@
 | Safetensors Save and Load | `Sequential::state_dict` を safetensors バイト列に保存し、別のモデルへ `load_state_dict` で復元する。dtype 混在（typed API）の往復と bf16 チェックポイントも含む。 | [safetensors-save-load.md](./safetensors-save-load.md) |
 | Text Vectorization | `TextVectorization`（Keras `TextVectorization` 相当）で文字列を整数 id にし、`Var::embedding` へ渡す。出力モード（count / multi-hot / tf-idf）も含む。 | [text-vectorization.md](./text-vectorization.md) |
 | Training Loop | `compat::Sequential` と `fandhe_ai::optim::Sgd` で最小の学習ループを手書きし、loss が減少することを確認する。 | [training-loop.md](./training-loop.md) |
+| Text CNN Masked Max | `Var::conv1d_relu_masked_max` で C3 型テキスト CNN を手組みして学習する（CPU / Metal / CUDA）。 | [text-cnn-masked-max.md](./text-cnn-masked-max.md) |

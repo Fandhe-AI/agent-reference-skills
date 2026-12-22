@@ -24,7 +24,7 @@ example のターゲット名は `facade_gemm_bench`（`crates/facade/Cargo.toml
 - 簡易計測（`std::time::Instant`）と本格計測（`criterion`）を明確に区別し、性能判定には本格計測（`bench-harness`）を使う
 - ビルド成果物（`target/`）が肥大化しやすいため、ルート `Cargo.toml` の `[profile.dev.package."*"]` で依存クレートのデバッグ情報を行番号のみにしている（`dev`・`test` に効き、本リポジトリのクレートは full debuginfo のまま。README の「開発環境セットアップ」）
 - 起動コストと GEMM ピークメモリの計測は `make startup-bench` / `make peak-memory-bench`（`scripts/bench-harness.sh`。環境変数 `BACKEND`（`cpu` / `cuda` / `metal`）・`TRIALS`・`SIZE` で切り替える。ROCm は指定できない）。`bench-harness` の詳細は `internals/bench-harness.md` を参照
-- Source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/scripts/bench-harness.sh、https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/Makefile（v0.17.2, 取得日 2026-12-10）
+- Source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.18.3/scripts/bench-harness.sh、https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.18.3/Makefile（v0.18.3。取得日 2026-12-10 は v0.17.2 時点）
 - CUDA C++ / PTX / CUTLASS のチューニングは nvidia-cuda スキル、MSL / MPSGraph は apple-silicon スキルが担当する。本ページは fandhe-ai の Rust API レベルの性能方針を扱う
 
 ## Related

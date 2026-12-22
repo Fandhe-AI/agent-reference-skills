@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/optim/index.html
+source: https://docs.rs/fandhe-ai/0.18.3/fandhe_ai/optim/index.html
 ---
 
 # Optimizers（Sgd / Adam / AdamW / RmsProp / Adagrad / Lamb / Adadelta / Adamax / NAdam / RAdam / Adafactor / Lion / Rprop / Asgd / Lbfgs）
@@ -158,7 +158,7 @@ let updated = opt
 - 状態の保存・復元と param groups は `param-groups-state.md` を参照
 - `AdamW::with_bias_correction(bias_correction: bool) -> Self`（ビルダー。0.17.2 の `fandhe-ai-autodiff` で確認、導入版は未確認）: `true`（`AdamW::new` の既定）は torch 式の補正（`lr / bias_correction1`、`sqrt(v) / sqrt(bias_correction2)`）で従来と bit 一致、`false` は MLX の `bias_correction=False` と同じ更新式（`lr * m / (sqrt(v) + eps)`）。m・v の更新は FMA 契約（`f32::mul_add`）のため MLX と bit 一致はしない。`AdamWConfig` にフィールドは足されず（既存の構造体リテラルを壊さない）、host 版 `AdamW` 限定の設定で、`compat::Optimizer::AdamW` やデバイス常駐の学習経路では切れない。state_dict の形式は補正の有無で変わらない。MLX から移すときの差は `guides/from-mlx.md`
 - 本ページの既定値は `fandhe-ai` 0.11.0 同梱の `fandhe-ai-autodiff` 0.11.0 のソースによる（`fandhe-ai-autodiff` の `nn/optim/` のソースは 0.11.0 と 0.14.0 で差分なし。0.14.0 → 0.17.2 は `adamw.rs` の `with_bias_correction` の追加のみで、他の optimizer・LR スケジューラはコメント以外の差分なし。0.14.0 の `fandhe_ai::optim` モジュール doc で変わったのは `compat::Optimizer` への統合と param groups 周辺の記述のみ）
-- Source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/optim/index.html（0.17.2, 取得日 2026-12-10）
+- Source: https://docs.rs/fandhe-ai/0.18.3/fandhe_ai/optim/index.html（0.18.3。取得日 2026-12-10 は 0.17.2 時点）
 
 ## Related
 

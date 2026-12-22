@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/interop/onnx/struct.OnnxModel.html
+source: https://docs.rs/fandhe-ai/0.18.3/fandhe_ai/interop/onnx/struct.OnnxModel.html
 ---
 
 # interop::onnx（OnnxModel / OnnxValue / OnnxExportOptions / OnnxExternalDataLimits / OnnxError / OnnxAutograd*）
@@ -175,7 +175,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 - ONNX は非信頼入力。dims 非負・要素数 overflow 拒否・データ長一致・名前重複 / SSA / トポロジカル順の検証は内部クレートの既存検査を通す。入力総バイト数の明示上限は導入されていない（external data の予算は `OnnxExternalDataLimits` で別管理）
 - `from_path` / `to_path` はパスをシェル展開・連結せずそのまま渡す
 - 読み込みのピークメモリは最大でおよそ「予算上限 + 最大テンソル 1 個分」。上限を上げるとピークメモリが増える。確保失敗はプロセス終了ではなく `OnnxError::Io(OutOfMemory)`（OS のページコミット時 OOM は残存リスク）
-- Source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/interop/onnx/struct.OnnxModel.html（0.17.2, 取得日 2026-12-10）。`bind_autograd` 関連はタグ v0.17.2 の `src/interop/onnx.rs` rustdoc と `docs/onnx-autograd-decision.md` §8
+- Source: https://docs.rs/fandhe-ai/0.18.3/fandhe_ai/interop/onnx/struct.OnnxModel.html（0.18.3。取得日 2026-12-10 は 0.17.2 時点）。`bind_autograd` 関連はタグ v0.17.2 の `src/interop/onnx.rs` rustdoc と `docs/onnx-autograd-decision.md` §8
 
 ## Related
 
