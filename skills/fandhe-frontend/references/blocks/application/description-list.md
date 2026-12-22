@@ -107,7 +107,7 @@ fn field_full(label: &str, value_children: Vec<Node>) -> Node {
 - Blocks は Themes / Primitives / core 部品の合成例で、公開 crate の API を使う側のコード例。`docs-site` crate は crates.io 未公開のため `use` できず、コードをコピーして利用する前提。`crate::blocks::dummy_assets` は docs-site 内部のダミー素材で、コピー時に置き換える。
 - 各 block の `BLOCK.parts` の label と公式 md 冒頭の使用部品は一致する（`BLOCK` の構造は [overview.md](./overview.md) を参照）。
 - 静的表示で、氏名・金額・期日・ファイル名は架空データ。`description-list-two-column` は 2 インスタンス（操作ボタンなし / 見出し行に操作ボタンあり）を併記する。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: 公式 md は `site/blocks/<slug>.md`、Rust ソースは `crates/docs-site/src/blocks/application/description_list/<slug_snake>.rs`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: 公式 md は `site/blocks/<slug>.md`、Rust ソースは `crates/docs-site/src/blocks/application/description_list/<slug_snake>.rs`。
 
 ## Related
 

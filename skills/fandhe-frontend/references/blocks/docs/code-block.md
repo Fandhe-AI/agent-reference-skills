@@ -92,7 +92,7 @@ fn frame(
 - 全 block は無 JS の静的表示で `<form>` を持たない。docs サイトは無 JS のためタブを切り替えられず、`code-block-language-tabs` は各インスタンスで選択されていない言語の trigger を `disabled` に固定する（コピー対象の値は常に表示中のコードと一致）。コピーボタンは実アプリに組み込めば機能するが、Demo 単体では静的表示。コード・コマンドは架空。
 - 差分メモ（`code-block-language-tabs`）: A は R0058（基準形、タイトルなし、`Line` タブ + コピーのみ、選択 Rust）、B は R0059（タイトルを大文字・字間広めで控えめに、`Enclosed` + 小サイズのタブ、選択 TOML）、C は R0060（淡色面のヘッダー帯でタイトルを左・タブとコピーを右へ両端寄せ、選択 Shell）。狭い幅ではタブ列がヘッダーの 2 行目へ折り返す。
 - `code-block-header` の差分メモは公式 md を参照（主参照 R0054、集約元 R0055 / R0057）。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: 公式 md `site/blocks/<slug>.md`、Rust ソース `crates/docs-site/src/blocks/docs/code_block/<slug_snake>.rs`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: 公式 md `site/blocks/<slug>.md`、Rust ソース `crates/docs-site/src/blocks/docs/code_block/<slug_snake>.rs`。
 
 ## Related
 

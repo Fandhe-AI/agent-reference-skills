@@ -97,7 +97,7 @@ fn step<'a>(s: &Steps, index: usize, heading: &'a str, description: &'a str) -> 
 - すべての Demo は静的な表示例で、`<form>` を出力せずボタンは `type="button"` のまま送信先・状態管理を持たない。文言・アイコンは独自に書き下ろした架空のもの。
 - `empty-state-setup-steps` の差分メモ: 手順は `steps::trigger`（実 `<button>`）を使わず `item` 直下へ番号・見出し・説明を静的に組み立てる。説明は `steps::content` を使わず素の `div` で常時表示する（`content` は非 current の段が `data-state="closed"` で隠れるため）。現在地の段にのみ `aria-current="step"` を明示付与する。
 - `empty-state-starter-grid` / `empty-state-starter-list` の `href` はサイト内の索引ページを指す。実際に使う際は自分のページ URL へ差し替える。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: `crates/docs-site/src/blocks/application/empty_state/empty_state_setup_steps.rs`（コードは `// blocks-code:begin`〜`end` の範囲）、公式 md は `site/blocks/<slug>.md`。他 4 件も同ディレクトリの `empty_state_<slug_snake>.rs`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: `crates/docs-site/src/blocks/application/empty_state/empty_state_setup_steps.rs`（コードは `// blocks-code:begin`〜`end` の範囲）、公式 md は `site/blocks/<slug>.md`。他 4 件も同ディレクトリの `empty_state_<slug_snake>.rs`。
 
 ## Related
 

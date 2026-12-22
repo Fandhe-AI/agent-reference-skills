@@ -133,7 +133,7 @@ pub fn demo() -> Node {
 - 全 block は静的な表示例で `<form>` を持たない。質問・回答の文言は架空
 - 開閉する block（`faq-accordion-centered` / `faq-split-accordion` / `faq-tabbed-accordion`）は `accordion` を使い、開閉のない block（`faq-question-rows` / `faq-split-static` / `faq-static-grid`）は `accordion` を使わない
 - `faq-static-grid` の公式ページ本文は導入文 1 行（「常時表示の FAQ グリッド。文言は架空です。」）と `## Rust コード` のみ
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: `site/blocks/<slug>.md`、`crates/docs-site/src/blocks/marketing/faq/<slug_snake>.rs`。`rust` フェンスは rs の `// blocks-code:begin` 〜 `end` 範囲と一致
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: `site/blocks/<slug>.md`、`crates/docs-site/src/blocks/marketing/faq/<slug_snake>.rs`。`rust` フェンスは rs の `// blocks-code:begin` 〜 `end` 範囲と一致
 
 ## Related
 

@@ -98,7 +98,7 @@ fn media_object_root(variant: &'static str, media: Node, content: Node) -> Node 
 - docs-site は crates.io 未公開の crate で、`demo()` は利用者が `use` できる API ではない。コードの `crate::blocks::dummy_assets`（`PRODUCT_SRC` のモノトーン抽象図形 SVG）も docs-site 内部で未公開のため、コピー利用時は自前の画像へ差し替える。
 - Demo は静的な整列パターン集で、`<form>`・ボタン・リンク・`id` 属性を持たず、データ取得・送信・状態管理を行わない。画像は装飾用のプレースホルダ（`alt=""`）で、見出し・説明文は架空のもの。
 - 狭幅パターン（`stack` / `stack-full`）はビューポート幅ではなくパネル自体の実測幅（`@container`）で折り返しを切り替え、パネルへ `max-width: 20rem` を与えて同一ビューポートのまま狭幅後の見た目を再現する。`nested` は本文（`item::content`）の末尾へ、より小さい media object（media `2.5rem` 角）を入れ子にし、入れ子側の `item::root` には外側専用の上書きフック（`data-blocks-media-object-root`）を付与せず既定の折り返しレイアウトを継承させる。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: `crates/docs-site/src/blocks/application/media_object/media_object_alignments.rs`（slug `media-object` に対し rs ファイル名は `media_object_alignments.rs`。コードは `// blocks-code:begin`〜`end` の範囲）、公式 md は `site/blocks/media-object.md`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: `crates/docs-site/src/blocks/application/media_object/media_object_alignments.rs`（slug `media-object` に対し rs ファイル名は `media_object_alignments.rs`。コードは `// blocks-code:begin`〜`end` の範囲）、公式 md は `site/blocks/media-object.md`。
 
 ## Related
 

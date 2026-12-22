@@ -85,6 +85,8 @@ root
 - `trigger` は未選択時に `data-placeholder-shown`（`value_text` と同様）を出力。`item` は選択時のみ `data-selected` 存在属性を追加し、`item_text` は `data-state` / `data-disabled` / `data-highlighted`、`item_group_label` は `role="presentation"`、`item_indicator` は `aria-hidden="true"` を出力する。`separator` / `scroll_up_button` / `scroll_down_button` は装飾用で `aria-hidden="true"`（可視性判定・スクロール動作はクライアント層の責務）
 - ハイライト移動・typeahead・キーボードナビゲーション自体は CSR 挙動層のスコープ。本モジュールは `data-highlighted`/`aria-activedescendant` の SSR 静的表現のみ提供する
 - `combobox` と異なり `aria-activedescendant` は `content` 側に配線する（`select` の trigger は combobox 化しない）
+- 選択後のラベル再同期は `fandhe-frontend-wasm-full` の `headless_select` が `value_text` パーツの `textContent` を書き換えて行う
+- Migration (v0.73 → v0.75): 公開定数 `select::VALUE_TEXT_FIELD` を削除し、`value_text` は `data-bind-text` を出力しなくなった。呼び出し側が `attrs` に渡した `data-bind-text` の除去もしない
 - `@ark-ui/react` の JS/TS API とは別物（Rust 製）
 
 ## Related

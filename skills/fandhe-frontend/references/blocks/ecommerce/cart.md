@@ -103,7 +103,7 @@ fn item_row(index: usize, name: &str, attrs: &str, price: &str, qty: u8) -> Node
 - 全 block は無 JS の静的表示で `<form>` を持たない。商品名・属性・価格は架空データ。
 - 差分メモ（`cart-dialog`）: 開く/閉じるボタンは docs サイトが JS ハイドレーションを行わない設計のため、ネイティブ `disabled` + `data-disabled` でフォーカス・クリック不能を明示（`store-nav-centered-logo` と同型）。数量 select・削除・「レジに進む」も同じ理由で `disabled`。閉じる機構がないため `aria-modal` は false（`contact-dialog-form` と同じ判断）。主参照 R1251（中央モーダル + 集計 + 次へボタン）に集約元 R0680 の商品行構成を統合。コンテナ幅 36rem 未満では `@container` によりダイアログが全幅に近づき、商品行コントロールと次へボタンが縦積み・全幅。
 - 他 5 block の差分メモは公式 md を参照（`cart-drawer` は主参照 R1250・集約元 R0679、`cart-line-item-table` は主参照 R0325、`cart-mini-panel` は主参照 R1252・集約元 R0326 / R0327、`cart-single-column` は主参照 R1248・集約元 R1249、`cart-two-column-summary` は主参照 R1247・集約元 R0324 / R0681 / R0682）。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: 公式 md `site/blocks/<slug>.md`、Rust ソース `crates/docs-site/src/blocks/ecommerce/cart/<slug_snake>.rs`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: 公式 md `site/blocks/<slug>.md`、Rust ソース `crates/docs-site/src/blocks/ecommerce/cart/<slug_snake>.rs`。
 
 ## Related
 

@@ -110,7 +110,7 @@ pub fn demo() -> Node {
 - docs-site は crates.io 未公開のため `use` できない。各 block のコードはコピーして自アプリへ取り込む前提。一部 block のコードは docs-site 内部の `crate::blocks::dummy_assets`（ダミー素材）や `LAYOUT_CSS`（block 固有のレイアウト CSS）に依存するため、そのままではコンパイルできない。上記 Signature / Usage のコードも `dummy_assets`（背景画像・引用文・人名・役職・社名のダミー）に依存する
 - 全 block は静的な表示例で `<form>` を持たない。引用文・人名・役職・社名は架空
 - `testimonial-background-image` の背景画像は装飾扱い（`alt=""` + `aria-hidden="true"`）で支援技術から読み上げられない。公式ページの差分メモによると、参照元の配色・実ロゴ・実写真・実文言は持ち込まず、`--fandhe-*` トークンの反転ペア（`color-mix()`）・抽象図形ロゴ・共通ダミー素材へ置き換え、全画面の高さ表示は Demo 枠内に収めるため `min-height` に変更している
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: `site/blocks/<slug>.md`、`crates/docs-site/src/blocks/marketing/testimonial/<slug_snake>.rs`。`rust` フェンスは rs の `// blocks-code:begin` 〜 `end` 範囲と一致
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: `site/blocks/<slug>.md`、`crates/docs-site/src/blocks/marketing/testimonial/<slug_snake>.rs`。`rust` フェンスは rs の `// blocks-code:begin` 〜 `end` 範囲と一致
 
 ## Related
 

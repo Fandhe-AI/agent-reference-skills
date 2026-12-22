@@ -15,9 +15,9 @@ pub struct Block {
     /// block 名（`## Demo` 節の見出しにはならないが `title` 属性等の将来利用
     /// に備え保持する。現状は [`insert_generated_sections`] からは未使用）。
     pub title: &'static str,
-    /// この block が属するカテゴリ（イシュー #2733）。`/blocks/` 索引ページの
+    /// この block が属するカテゴリ。`/blocks/` 索引ページの
     /// 「区分 → カテゴリ」節分類に用いる唯一の入力。新規カテゴリが必要な
-    /// 場合は [`category`] モジュールの [`BlockCategory`] へ追加すること
+    /// 場合は `category` モジュールの [`BlockCategory`] へ追加すること
     /// （未知カテゴリは全域 `match` によりコンパイル時に弾かれる）。
     pub category: BlockCategory,
     /// 対応する実装ファイルの repo 相対パス（`blocks_code_drift.rs` が
@@ -28,7 +28,7 @@ pub struct Block {
     pub demo_class: &'static str,
     /// Demo が使用する Themes/Primitives 部品一覧（`## 使用部品`）。
     pub parts: &'static [Part],
-    /// この block が [`stylesheet`] へ寄与する固有 CSS（イシュー #2734）。
+    /// この block が [`stylesheet`] へ寄与する固有 CSS。
     pub layout_css: LayoutCss,
     /// Demo 本体を組み立てる純関数。呼び出しごとに決定的な `Node` を返す
     /// （状態機械を持たない、他の Rust 生成コンテンツ供給元と同じ設計）。
@@ -109,7 +109,7 @@ pub const BLOCK: Block = Block {
 - 全 block は無 JS の静的表示で `<form>` を持たない。購入・追加・開閉などの操作要素は `type="button"` かつ `disabled` 固定のものが多く、実際の動作は利用者側のハイドレーション（`fandhe-frontend-wasm-full`）で実装する。商品名・価格・氏名・文言はすべて架空データ。
 - 公式 md の `## Rust コード` フェンスは Rust ソースの `// blocks-code:begin`〜`end` の範囲と一致する（`blocks_code_drift.rs` で保証）。各カテゴリページの `## Signature / Usage` はそのカテゴリで最も短い block の当該フェンスの転記。
 - Ecommerce 区分の Rust ソースのディレクトリ名は、Category カテゴリのみ `category_listing`。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: 公式 md `site/blocks/<slug>.md`（`https://fandhe-ai.github.io/fandhe-frontend/blocks/<slug>/`）、`crates/docs-site/src/blocks/mod.rs`、`crates/docs-site/src/blocks/ecommerce/`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: 公式 md `site/blocks/<slug>.md`（`https://fandhe-ai.github.io/fandhe-frontend/blocks/<slug>/`）、`crates/docs-site/src/blocks/mod.rs`、`crates/docs-site/src/blocks/ecommerce/`。
 
 ## Related
 

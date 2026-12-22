@@ -26,6 +26,7 @@ let node = signature_pad::root(false, true, vec![], vec![]);
 ## Notes
 
 - headless 層のスタイリングは `fandhe-frontend-pre-styled-ui` へ委譲する構図（本ページ自体が styled 層）。
+- Migration (v0.245 → v0.247): 再エクスポートする `SignaturePad` から `DirtyTracked` 実装と、`view()` の `data-bind-list` / `data-key` マーカーがなくなった（headless-ui 0.75.0）
 - `@chakra-ui/react` の JS/TS API とは別物（Rust 製）。
 
 ## Related

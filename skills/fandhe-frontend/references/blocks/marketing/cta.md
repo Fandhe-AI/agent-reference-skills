@@ -68,7 +68,7 @@ pub fn demo() -> Node {
 - 全 block は静的な表示例で、CTA ボタンは送信先を持たない（`type="button"` のまま）。`<form>` は出力しない
 - `cta-banner-magnetic` の `data-fandhe-magnetic` は値なしの存在属性で、`fandhe-frontend-wasm-full` の `magnetic` feature（既定 on）が消費する。`fandhe-frontend-animation::magnetic::compute_pull` / `write_offset` が CSS カスタムプロパティ `--fandhe-motion-magnetic-x` / `-y` を書き込み、CSS 側の `transform: translate(var(..))` がそれを消費する。docs サイトは JS ハイドレーションを行わないため、Demo ではポインタ追従は発生せず、マークアップと opt-in 属性の使い方のみを示す
 - `button::button` は呼び出し側 `attrs` の `class` を除去する（`drop_class_attr`）ため、CSS フックは `data-blocks-*` 属性で渡している。`heading::heading` も同様
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: `site/blocks/<slug>.md`、`crates/docs-site/src/blocks/marketing/cta/<slug_snake>.rs`。`rust` フェンスは rs の `// blocks-code:begin` 〜 `end` 範囲と一致
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: `site/blocks/<slug>.md`、`crates/docs-site/src/blocks/marketing/cta/<slug_snake>.rs`。`rust` フェンスは rs の `// blocks-code:begin` 〜 `end` 範囲と一致
 
 ## Related
 

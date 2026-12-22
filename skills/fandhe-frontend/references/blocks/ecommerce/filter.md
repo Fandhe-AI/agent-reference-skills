@@ -112,7 +112,7 @@ const GROUPS: &[FilterGroup] = &[
 - 全 block は無 JS の静的表示で `<form>` を持たない。チェックボックス・並び替え項目は `disabled` 固定、選択肢（価格帯・色・サイズ・カテゴリ）は架空データ。
 - 差分メモ（`filter-expandable-panel`）: 集約元は R0817 の 1 件のみ。パネルを閉じた状態や適用中フィルタのタグ列併記は入れず、初期状態をパネルが開いた状態に固定した 1 枚の静的見本。並び替えメニューは閉じた状態（`おすすめ順` 選択済み）で表示し、トリガーを押しても開かない。
 - 他 3 block の差分メモは公式 md を参照（`filter-sidebar` は主参照 R0818、集約元 R0819 / R0621）。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: 公式 md `site/blocks/<slug>.md`、Rust ソース `crates/docs-site/src/blocks/ecommerce/filter/<slug_snake>.rs`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: 公式 md `site/blocks/<slug>.md`、Rust ソース `crates/docs-site/src/blocks/ecommerce/filter/<slug_snake>.rs`。
 
 ## Related
 

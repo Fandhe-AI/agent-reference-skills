@@ -85,7 +85,7 @@ fn step_list(s: &Steps) -> Node {
 - docs-site は crates.io 未公開の crate で、`demo()` は利用者が `use` できる API ではない。上記コードの `crate::blocks::dummy_assets`（`SCREENSHOT_SRC` 等のビルド時生成プレースホルダー画像）も docs-site 内部で未公開のため、コピー利用時は自前の画像へ差し替える。
 - すべての Demo は無 JS の静的表示で `<form>` を含まない。`onboarding-vertical-steps` では trigger / prev-trigger / next-trigger / 再生ボタンをネイティブ `disabled` にして dead control を避ける。`onboarding-split-image` の選択カードもすべて `disabled: true` の静的表示。ステップ題名・説明は架空のデータ。
 - `onboarding-vertical-steps` の差分メモ: 参照構成は前へ・次へをステップ一覧側（左）に描くが、`steps` 部品の縦向きレイアウト契約（`root` の直下は `list` と `body` の 2 要素のみ）を優先し、前へ・次へを右カラム（`body` 側）へ配置している。動画は 16:9 のプレースホルダー静止画枠 + 装飾的な「動画を再生」ボタンで代替する。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: `crates/docs-site/src/blocks/application/onboarding/onboarding_vertical_steps.rs`（コードは `// blocks-code:begin`〜`end` の範囲）、公式 md は `site/blocks/<slug>.md`。他 3 件も同ディレクトリの `onboarding_<slug_snake>.rs`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: `crates/docs-site/src/blocks/application/onboarding/onboarding_vertical_steps.rs`（コードは `// blocks-code:begin`〜`end` の範囲）、公式 md は `site/blocks/<slug>.md`。他 3 件も同ディレクトリの `onboarding_<slug_snake>.rs`。
 
 ## Related
 

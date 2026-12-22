@@ -2,11 +2,11 @@
 name: fandhe-frontend
 description: >
   Rust 製フロントエンドフレームワーク fandhe-frontend のリファレンス。
-  SSR/SPA/SSG/View Transitions、hydration、Document builder(SSR 組み込み、CSP meta)、SeoHead(OGP)、単一実行ファイル配布。
-  クレート core/app/interactive/server(generate_pages) /
+  SSR/SPA/SSG/View Transitions、hydration、template!/OwnedRuntime(CSR)、Document(SSR 組み込み、CSP meta)、SeoHead(OGP)、単一実行ファイル配布。
+  core/app/interactive/server(generate_pages) /
   headless-ui(Primitives, AutocompleteToken, passkey) / pre-styled-ui(Themes, motion) /
   wireframe-ui(Wireframes) / animation(data-* 属性) / wasm-full。
-  Blocks(Hero / Pricing / Cart 等セクション例 335 件)。CLI fw。
+  Blocks(Hero/Pricing/Cart 等 335 件)。CLI fw。
 user-invocable: false
 ---
 
@@ -24,18 +24,18 @@ Wireframes（`fandhe-frontend-wireframe-ui`）は低忠実度ワイヤーフレ�
 
 | クレート | バージョン |
 | --- | --- |
-| core | 0.4.6 |
-| app | 0.2.12 |
-| interactive | 0.2.10 |
-| server | 0.2.12 |
-| headless-ui | 0.73.3 |
-| pre-styled-ui | 0.245.3 |
-| wireframe-ui | 0.52.3 |
-| cli (`fw`) | 0.5.8 |
-| wasm-full | 0.48.5 |
-| animation | 0.17.4 |
+| core | 0.8.1 |
+| app | 0.4.7 |
+| interactive | 0.4.1 |
+| server | 0.5.7 |
+| headless-ui | 0.75.1 |
+| pre-styled-ui | 0.247.1 |
+| wireframe-ui | 0.53.7 |
+| cli (`fw`) | 0.5.80 |
+| wasm-full | 0.62.5 |
+| animation | 0.19.1 |
 
-公式 docs サイトは commit 94b47bc 時点（2026-12-10 に再確認。再取得して本文を直したのは `api/component-api.md`・`api/app-api.md`・`guides/ssr-embedding.md` のみで、他ページの `source` pin は 7256504 のまま。差分は spec パスの付け替えと内部コメントの文言のみ）。クレートの版は 2026-12-10 時点の crates.io 最新（core 0.4.6 の公開時 git SHA は `864cf7f`）で、2026-10-16 の版との差分は core の `SeoHead` / `SeoError` / `TwitterCard` と app の `Document::to_node` の追加のみ。`api/keyed-list-api.md` と `api/binding-api.md` は公式 docs 索引外で、crate ソース由来。
+版は 2026-12-22 時点の crates.io 最新（公開時 git SHA: core / app / interactive / server は `0f1c59706`、cli は `789ed857b`、wasm-full は `0f24e2454`）。`api/`・`guides/` で本文を直したページは `0f1c59706` 時点の公式 docs と crate ソースに基づく（本文を直していないページの pin は各ページの記載どおり）。破壊的変更は各ページの `## Notes` の `Migration (vX → vY)`、CSR の移行は `references/guides/csr-runtime-migration.md`。`api/template-api.md`・`api/owned-runtime-api.md`・`api/keyed-list-api.md` は公式 docs の API 索引外で crate ソース由来。
 
 ## ディレクトリ構成
 
@@ -61,6 +61,8 @@ skills/fandhe-frontend/
       animation.md
       deployment.md
       docs-site-external-repos.md
+      csr-runtime-migration.md
+      dist-server-asset-caching.md
     api/
       README.md
       component-api.md
@@ -74,7 +76,8 @@ skills/fandhe-frontend/
       pre-styled-recipe-api.md
       server-api.md
       keyed-list-api.md
-      binding-api.md
+      template-api.md
+      owned-runtime-api.md
     primitives/                    # fandhe-frontend-headless-ui（Rust, unstyled）計 75 ページ
       form/                        # 25 ページ
         README.md
@@ -285,7 +288,7 @@ skills/fandhe-frontend/
 | --- | --- | --- |
 | fandhe-frontend とは何か、特徴・設計思想を知りたい / `fw new` での最短経路 | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
 | マクロ非依存のコンポーネント記述 / 既存 HTML への埋め込み / 既存サーバー（fandhe-backend 等）のハンドラからの SSR 組み込み（`Document` ビルダー・CSP メタタグ・`ViewTransitions`） / View Transitions 有効化 / NPM 静的アセット取り込み | guides | [references/guides/README.md](references/guides/README.md) |
-| `el`/`text`/`render`/`raw_html` などコア API、App/Loader/Router API、`Document` ビルダー（`to_node`）、`SeoHead`（OGP / Twitter カード / canonical の head ノード）、Hydration API・状態フォーマット、headless-ui/pre-styled-ui の公開 API・slot recipe、keyed list diff（`keyed`/`keyed_diff`）、属性・テキスト・class バインディング（`bind`/`binding`） | api | [references/api/README.md](references/api/README.md) |
+| `el`/`text`/`render`/`raw_html` などコア API、App/Loader/Router API、`Document` ビルダー（`to_node`）、`SeoHead`（OGP / Twitter カード / canonical の head ノード）、Hydration API・状態フォーマット、headless-ui/pre-styled-ui の公開 API・slot recipe、コンパイル時テンプレート（`template!` / `HtmlWriter`）、CSR ランタイム（`OwnedRuntime` / `OwnedView`）、keyed 一覧の上限 | api | [references/api/README.md](references/api/README.md) |
 | クライアント JS ゼロの SSG 構成での制約・代替パターン、`fandhe-frontend-server` の SSG API（`generate`/`generate_with`/`generate_pages`/`generate_assets`） | guides / api | [references/guides/README.md](references/guides/README.md) / [references/api/README.md](references/api/README.md) |
 | Checkbox, Slider, Color Picker などフォーム系 Primitives（unstyled）API、型付き autocomplete（`AutocompleteToken`・passkey の `webauthn`）を知りたい | primitives/form | [references/primitives/form/README.md](references/primitives/form/README.md) |
 | Combobox, Select, Tree View などコレクション系 Primitives（unstyled）API を知りたい | primitives/collections | [references/primitives/collections/README.md](references/primitives/collections/README.md) |
@@ -306,6 +309,7 @@ skills/fandhe-frontend/
 | Calendar, Date Picker, Timer など日時系 Themes（styled）部品を知りたい | themes/date-time | [references/themes/date-time/README.md](references/themes/date-time/README.md) |
 | Separator, SkipNav, VisuallyHidden などユーティリティ系 Themes（styled）部品を知りたい | themes/utilities | [references/themes/utilities/README.md](references/themes/utilities/README.md) |
 | アニメーション（`data-*` 属性機能・`fandhe-animation` コア/Web アダプタ）、`pre-styled-ui` の `motion` feature、`wasm-full` の feature 選択、Vercel デプロイ（SSG / SSR）を知りたい | guides | [references/guides/README.md](references/guides/README.md) |
+| 旧 `Runtime` から `OwnedRuntime` への CSR 移行、dist-server のキャッシュ・ETag・事前圧縮 | guides | [references/guides/README.md](references/guides/README.md) |
 | docs サイト生成器（`docs-site`）を外部リポジトリで使う（導入・`nav.toml`・ブランドキー・GitHub Pages 公開） | guides | [references/guides/README.md](references/guides/README.md) |
 | LP・マーケティングサイトの完成済みセクション例（Hero / Pricing / CTA / FAQ / Footer 等）を探す | blocks/marketing | [references/blocks/marketing/README.md](references/blocks/marketing/README.md) |
 | アプリ画面の完成済みセクション例（App Shell / Dashboard / Auth / Settings / Dialog 等）を探す | blocks/application | [references/blocks/application/README.md](references/blocks/application/README.md) |

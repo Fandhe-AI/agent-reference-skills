@@ -105,7 +105,7 @@ root
 - `progress` は `role="progressbar"` + `aria-valuemin="0"` / `aria-valuemax="100"` / `aria-valuenow` / `aria-valuetext`（`{percent}% complete`）。
 - `options` は Radio Group / Checkbox Group のパーツ、`freeform` は Field の `textarea` を入れ子にする純スロット。各 `data-scope` は questionnaire scope と独立して残る。
 - `back` / `next` / `skip` は `button type="button"`。キーボード操作は Tab / Shift+Tab / Enter / Space のみで、矢印キー等の独自ハンドリングはない。
-- 公式 docs: back / next / skip の click → dispatch の DOM 配線は `fandhe-frontend-wasm-full` 0.18.0 以降の `Runtime::mount` / `Runtime::hydrate` が自動配線する。遷移が実際に起きたときのみアプリへ `"questionnaire:prev"` / `"questionnaire:next"` / `"questionnaire:skip"`（payload は遷移前の step）が通知される。
+- 公式 docs: back / next / skip の click → dispatch の DOM 配線は `fandhe-frontend-wasm-full` 0.18.0 で追加され、現行（0.58.0 以降）は `OwnedRuntime::mount` / `OwnedRuntime::hydrate` が自動配線する（feature `questionnaire`）。遷移が実際に起きたときのみアプリへ `"questionnaire:prev"` / `"questionnaire:next"` / `"questionnaire:skip"`（payload は遷移前の step）が通知される。
 - shadcn/ui との差分: `QuestionnaireError` / `QuestionnaireSubmit` / `QuestionnaireChoice` / `QuestionnaireInput`、英数字キーのショートカット、`items` 配列からの一括描画、回答状態管理、バリデーション、失敗時のフォーカス移動は非採用。
 - 自前 CSS の最小例: `[data-scope="questionnaire"][data-part="question"][hidden] { display: none; }`。
 - `@ark-ui/react` の JS/TS API とは別物（Rust 製、`fandhe-frontend-headless-ui`）。

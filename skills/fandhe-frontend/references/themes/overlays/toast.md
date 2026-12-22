@@ -59,6 +59,21 @@ group（live region、role="region"）
 - `group` の `z-index` は `var(--fandhe-z-index-toast, 9999)`
 - タイマーによる自動 dismiss・`ActionTrigger` の実配線はスコープ外
 
+### stack 表示（`toast_motion`、feature `motion`）
+
+`toast_motion::stack_group` は `toast::group` に `data-fandhe-toast-stack`（`STACK_ATTR`）・stagger / FLIP のオプトイン属性と、各 root の初期 `--fandhe-motion-stagger-index` を足す。`items` は DOM 順（先頭 = 最新）。
+
+```rust
+pub fn stack_group<'a>(
+    placement: ToastPlacement,
+    label: &'a str,
+    attrs: Vec<(&'a str, &'a str)>,
+    items: Vec<Node>,
+) -> Node
+```
+
+- Migration (v0.245 → v0.247): `stack_group_keyed(placement, label, attrs, field, items: Vec<(String, Node)>) -> Result<Node, KeyedListError>` を `stack_group` へ置き換えた。`field` 引数とキーは不要になり、戻り値は `Node`。出力に `data-bind-list` / `data-key` は含まれない
+
 ## Related
 
 - [primitives/overlays/toast](../../primitives/overlays/toast.md)

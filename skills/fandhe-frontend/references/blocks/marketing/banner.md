@@ -139,7 +139,7 @@ pub fn demo() -> Node {
 - フェンス内の doc comment が参照する `LAYOUT_CSS` や `blocks-banner-*` などのクラス名に当たるレイアウト CSS は `Block.layout_css`（`LayoutCss`）として `.rs` 側に別途登録されており、公式 md のフェンスには含まれない。Rust コードだけではレイアウトのスタイルは付かない。
 - 代表 block `banner-email-signup` の差分メモ（各 block ページ末尾に個別記載）: 閉じるボタンは 1 DOM のみ（`grid-template-areas` の切替で再配置）、`<form>` 化・実送信はしない、可視ラベルなしは `visually-hidden` な `<label for>` で補う、文言・配色は独自。
 - Cookie 同意・登録・閉じる等の動作ロジックは `docs/policy/intentional-non-adoption.md` §3.25 の責務境界により UI コンポーネント層に含まれず、利用者の Rust/JS コードで実装する。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: `crates/docs-site/src/blocks/marketing/banner/<slug_snake>.rs`、`site/blocks/<slug>.md`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: `crates/docs-site/src/blocks/marketing/banner/<slug_snake>.rs`、`site/blocks/<slug>.md`。
 
 ## Related
 

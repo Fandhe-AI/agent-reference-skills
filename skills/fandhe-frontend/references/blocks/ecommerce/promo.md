@@ -99,7 +99,7 @@ fn announcement() -> Node {
 - 全 block は無 JS の静的表示で、CTA は `type="button"` の静的ボタンまたはサイト内リンク。送信処理・状態管理を持たない。商品名・価格は架空データ。
 - 差分メモ（`promo-sale-products`）: 集約元は主参照 R0039 の 1 件のみ。参照元の文言・配色・装飾・アイコンは持ち込まず `--fandhe-color-*` / `--fandhe-space-*` トークンのみで組み直し。CTA は `type="button"` の静的表示。`40rem` 未満のコンテナ幅（`container-type: inline-size` のコンテナクエリ）で告知面を上・グリッドを下に縦積みし、商品グリッドも 1 列に畳む。
 - 他 8 block の差分メモは公式 md を参照（`promo-background-image` は主参照 R1196（基準形）に角丸カード形 R1198 とトップページ向け大見出し形 R1202 を並記形として集約、`promo-offers-split` は主参照 R1200、`promo-signup-offer` は主参照 R0346、`promo-with-testimonials` は主参照 R1195）。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: 公式 md `site/blocks/<slug>.md`、Rust ソース `crates/docs-site/src/blocks/ecommerce/promo/<slug_snake>.rs`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: 公式 md `site/blocks/<slug>.md`、Rust ソース `crates/docs-site/src/blocks/ecommerce/promo/<slug_snake>.rs`。
 
 ## Related
 

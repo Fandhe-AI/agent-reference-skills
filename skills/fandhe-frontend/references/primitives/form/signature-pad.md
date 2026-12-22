@@ -52,7 +52,9 @@ pad.root(vec![], vec![
 - `control` / `label` / `guide` の固定属性（`role`、`aria-*`、`tabindex`、`data-disabled`）の上書きは呼び出し側 `attrs` から除去される。`control` のアクセシブルネームは呼び出し側が `attrs` で `aria-label` / `aria-labelledby` を渡す
 - dispatch: `"add-stroke"`（座標列ペイロード）/ `"clear"` / `"undo"`。`disabled` / `read_only`（`is_locked`）のときは no-op。点数は `MAX_POINTS_PER_STROKE`（10,000）、ストローク数は `MAX_STROKES`（1,000）が上限で、超過は拒否される
 - `getDataUrl()` 相当の画像エクスポートと筆圧・可変線幅は未提供
-- `Component`/`Hydrate` に加えて `DirtyTracked` を実装する（未保存変更の状態を追跡する）
+- `Component`/`Hydrate` を実装する
+- `Component::view` は各ストロークを `segment`（`<svg>`）直下の `<path>` として描画し、`data-bind-list` / `data-key` は出力しない
+- Migration (v0.73 → v0.75): `DirtyTracked` 実装を削除（`dirty_fields()` は呼べない）。`view()` の `data-bind-list="strokes"` / `data-key` マーカーも削除した
 - 実際のポインター/canvas 描画配線は持たない。このモジュールは SSR マークアップとディスパッチ契約のみを提供する
 - `@ark-ui/react` の JS/TS API とは別物（Rust 製、`fandhe-frontend-headless-ui`）
 

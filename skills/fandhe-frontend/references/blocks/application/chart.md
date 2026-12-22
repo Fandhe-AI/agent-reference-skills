@@ -94,7 +94,7 @@ pub fn demo() -> Node {
 - docs-site は crates.io 未公開の crate で、`demo()` は利用者が `use` できる API ではない。利用者は block のコード例をコピーし、既存部品を合成して使う。
 - すべての Demo は静的な表示例で、`<form>` 要素を持たず、データ取得・送信・状態管理を行わない。デモデータ・文言は独自に書いた架空のもの。`chart-metric-area` の指標切り替えボタンは `aria-pressed` で選択状態を静的に伝えるのみで、クリックしても表示は変化しない。
 - `chart-bar-list` の差分メモ: 系列色は既定の `--fandhe-color-chart-1`。見出しは `card::title` ではなく `heading(HeadingLevel::H3, ...)` を直接合成する。値の右寄せは `bar-list` 部品自身の 2 列グリッド構成で実現しており、block 固有の追加 CSS は持たない。`bar_list::root` は並び順を変更しないため、ランキング順は呼び出し側で `sort_by_series` を適用する。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: `crates/docs-site/src/blocks/application/chart/chart_bar_list.rs`（コードは `// blocks-code:begin`〜`end` の範囲）、公式 md は `site/blocks/<slug>.md`。他 2 件も同ディレクトリの `chart_<slug_snake>.rs`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: `crates/docs-site/src/blocks/application/chart/chart_bar_list.rs`（コードは `// blocks-code:begin`〜`end` の範囲）、公式 md は `site/blocks/<slug>.md`。他 2 件も同ディレクトリの `chart_<slug_snake>.rs`。
 
 ## Related
 

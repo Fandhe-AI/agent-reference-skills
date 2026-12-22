@@ -99,7 +99,7 @@ fn signup(tone: &'static str, email_field_id: &'static str) -> Node {
 - 送信ボタンは `type="button"` のまま送信先を持たず、`<form>` 要素も出力しない（UI コンポーネント層はアプリケーションロジックを内包しない責務境界）。文言は架空
 - 可視ラベルは表示せず、`visually_hidden::root` で包んだ `field::label` と `<label for>` の関連付けで入力欄のアクセシブル名を確保する。複数インスタンス間で入力欄の `id` は一意にする
 - 公式ページの差分メモ（`newsletter-split`）: `card` tone の「暗色」はテーマの `fg` / `bg` 反転トークンで表現しており、ダークテーマでは明色カードへ反転する（意図的な簡略化）。`plain` / `accent` は lg（1024px）以上、`card` は xl（1280px）以上で 2 列化する。フォーム下部のリンクは固定のリポジトリ URL へ遷移し、実在しないプライバシーポリシーへの同意を主張しない文言にしている
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: `site/blocks/<slug>.md`、`crates/docs-site/src/blocks/marketing/newsletter/<slug_snake>.rs`。`rust` フェンスは rs の `// blocks-code:begin` 〜 `end` 範囲と一致
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: `site/blocks/<slug>.md`、`crates/docs-site/src/blocks/marketing/newsletter/<slug_snake>.rs`。`rust` フェンスは rs の `// blocks-code:begin` 〜 `end` 範囲と一致
 
 ## Related
 

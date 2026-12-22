@@ -141,7 +141,7 @@ pub fn demo() -> Node {
 - `blocks-gallery-*` などのクラス名に当たるレイアウト CSS（`column-count` による段数切替を含む）は `Block.layout_css`（`LayoutCss`）として `.rs` 側に別途登録されており、公式 md のフェンスには含まれない。Rust コードだけではレイアウトのスタイルは付かない。
 - 代表 block `gallery-masonry` の差分メモ（各 block ページ末尾に個別記載）: 比率は image 部品の variant 4 種（正方形・横長・縦長・動画サムネイル比）と配置側の直接指定 2 種（2:3・3:2）の計 6 種に絞った、2 段への切替を sm（640px）にした、`column-count` は上から下へ詰めてから次の段へ移るためグリッドのような行揃えにはならない、画像は `alt=""`（装飾扱い）。
 - カルーセル系 block は無 JS の静的描画のため、前後ボタン・インジケーターは操作できない。静的な合成例で `<form>` は使わず、送信処理・データ取得も持たない。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: `crates/docs-site/src/blocks/marketing/gallery/<slug_snake>.rs`、`site/blocks/<slug>.md`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: `crates/docs-site/src/blocks/marketing/gallery/<slug_snake>.rs`、`site/blocks/<slug>.md`。
 
 ## Related
 

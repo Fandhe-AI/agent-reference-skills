@@ -87,7 +87,7 @@ fn text_field(
 - 全 block は無 JS の静的表示で、`<form>` を含まない。`reviews-write-form` の投稿ボタンは `type="button"` で送信先・バリデーション・状態管理を持たず、評価は readonly の `rating-group`（既定値 4）の静的表示。実際の値変更・送信は利用者側のハイドレーション（`fandhe-frontend-wasm-full`）で実装する。名前・メール・本文の文言は架空。
 - 差分メモ（`reviews-write-form`）: 集約元は主参照 R0213 の 1 件のみ。見出しはページ側が `## Demo` として `h2` を出すため `h3`。評価は参照元の星評価選択 UI を既存 `rating-group` へ置換し既定値 4 で固定。狭い画面でも常に 1 列（メディアクエリ・コンテナクエリによる切り替えなし）。参照素材が着手時点で閲覧不能だったため対応表 ID のみを根拠に独自実装。
 - 他 3 block の差分メモは公式 md を参照（`reviews-card-grid` は主参照 R0214、`reviews-stacked-list` は主参照 R1218、`reviews-summary-split` は主参照 R1219・集約元 R0215）。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: 公式 md `site/blocks/<slug>.md`、Rust ソース `crates/docs-site/src/blocks/ecommerce/reviews/<slug_snake>.rs`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: 公式 md `site/blocks/<slug>.md`、Rust ソース `crates/docs-site/src/blocks/ecommerce/reviews/<slug_snake>.rs`。
 
 ## Related
 

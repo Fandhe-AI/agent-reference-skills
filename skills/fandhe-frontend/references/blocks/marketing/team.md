@@ -97,7 +97,7 @@ fn social_links() -> Node {
 - 全 block は静的な表示例で `<form>` を持たない。人名・役職・紹介文は架空
 - SNS リンクは架空人物のため実在アカウントを持たず、全メンバーとも本リポジトリ・本組織の GitHub ページへ遷移する。アクセシブルネームはメンバー名を含まない遷移先と食い違わない固定文字列（`team-avatar-grid` と同じ判断）
 - 公式ページの差分メモ（`team-bio-rows`）: 見出し左 + 区切り線付き縦リスト（`variant="side"`）と見出し上 + 2 列グリッド（`variant="top"`）の 2 形を集約。狭い幅ではどちらも写真を本文の上に縦積みにする
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: `site/blocks/<slug>.md`、`crates/docs-site/src/blocks/marketing/team/<slug_snake>.rs`。`rust` フェンスは rs の `// blocks-code:begin` 〜 `end` 範囲と一致
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: `site/blocks/<slug>.md`、`crates/docs-site/src/blocks/marketing/team/<slug_snake>.rs`。`rust` フェンスは rs の `// blocks-code:begin` 〜 `end` 範囲と一致
 
 ## Related
 

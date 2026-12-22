@@ -98,7 +98,7 @@ fn logo() -> Node {
 - 各 block の `BLOCK.parts` の label と公式 md 冒頭の使用部品は一致する（`BLOCK` の構造は [overview.md](./overview.md) を参照）。
 - 無 JS の静的表示で `<form>` は出力しない。docs サイトは JS ハイドレーションを行わないため、サイドバーの開閉やメニューの開閉は固定状態を並記し、通知・プロフィールなどのボタンは `disabled` で固定する（開閉には `fandhe-frontend-wasm-full` の JS 配線が必要）。ブランド名・ユーザー名・本文は架空のサンプル。
 - 差分メモの要点（`app-shell-navbar-columns`）: 集約元 3 件を 2 variant（左右カラム sticky の 3 列 / 2 列 + フッター）へ集約。集約元の配色・文言・アイコン・ハンバーガーメニュー・ドロップダウン開閉は持ち込まず、ナビバーは常に主要リンクが並んだ状態で、狭幅でも折り返しのみでリンクへ到達できる。sticky・列切り替えの判定はビューポート幅ではなく Demo 枠自体の幅（コンテナクエリ）基準で、sticky の確認には Demo 枠幅を `48rem` 以上にする必要がある。DOM 順はメイン → 左 → 右。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: 公式 md は `site/blocks/<slug>.md`、Rust ソースは `crates/docs-site/src/blocks/application/app_shell/<slug_snake>.rs`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: 公式 md は `site/blocks/<slug>.md`、Rust ソースは `crates/docs-site/src/blocks/application/app_shell/<slug_snake>.rs`。
 
 ## Related
 

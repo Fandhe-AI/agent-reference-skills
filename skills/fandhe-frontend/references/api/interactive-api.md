@@ -74,7 +74,6 @@ pub struct AppState {
     pub counter: i64,
     pub draft: String,
     pub items: Vec<String>,
-    pub dirty: Vec<&'static str>,   // 描画同期メタデータ（PartialEq・ハイドレーション対象外）
     pub item_ids: Vec<u64>,         // items と同順の keyed list 用安定 id（同上）
     pub next_item_id: u64,          // 同上
 }
@@ -89,20 +88,33 @@ impl AppState {
 pub enum Action { Increment, Decrement, Reset, SetDraft(String), AddItem, RemoveItem(u64) }
 ```
 
-## DirtyTracked（イシュー #341 追記）
+### OwnedRuntime 向けの描画（0.4 系で追加）
 
 ```rust
-pub trait DirtyTracked: Component {
-    fn dirty_fields(&self) -> &[&'static str];
+pub const OWNED_ROOT_ID: &str = "interactive-root";
+pub const OWNED_CONTROLS_ID: &str = "interactive-controls";
+pub const OWNED_ITEMS_ID: &str = "interactive-items";
+pub const OWNED_ITEMS_TESTID: &str = "item-list";
+pub const REGION_CONTROLS: usize = 0;
+pub const REGION_ITEMS: usize = 1;
+pub const OWNED_CONTROLS: Template // 束縛点 0 = カウンター、1 = input の value
+pub const OWNED_ITEM_ROW: Template // 束縛点 0 = 項目、1 = data-payload
+
+impl AppState {
+    pub fn owned_value(&self, region: usize, binding: usize) -> Option<Cow<'_, str>>
+    pub fn owned_row_count(&self, region: usize) -> usize
+    pub fn owned_row_key(&self, region: usize, row: usize) -> Cow<'_, str>
+    pub fn owned_row_value(&self, region: usize, row: usize, binding: usize) -> Option<Cow<'_, str>>
+    pub fn write_owned_for_hydration(&self, w: &mut HtmlWriter) -> Result<(), TemplateValueError>
 }
 ```
 
-直前の `update()` で変更されたフィールドを追跡する、`Component` とは別立てのオプトイン・トレイト。`Component::update` のシグネチャは変更しない。実装者が `update()` 冒頭で記録をクリアし、実際に値が変わったフィールド名（`&'static str`）だけを積み上げる契約で、順序は実装依存だが決定的であること。`update()` を経由しない公開フィールドへの直接代入は追跡対象外。
+SSR と `OwnedView` 実装（`fandhe-frontend-wasm-full` の `owned_app_state`、[OwnedRuntime API](./owned-runtime-api.md)）は同じ関数を使う。`write_owned_for_hydration` の動的な値は `BoundValue` だけで `raw_html` は使わない。`Err` のときは出力全体を捨てる。
 
 ## Notes
 
-- パッケージ名は `fandhe-frontend-interactive`（`crates/interactive/`、crate 0.2.10 で確認）。`#![forbid(unsafe_code)]` + `#![warn(missing_docs)]`、外部クレート依存はゼロ（`fandhe-frontend-core` のみ）
-- `AppState` は `Component` / `Hydrate` / `DirtyTracked` を実装する参照実装（カウンター・下書き・動的リスト）。`PartialEq` は `counter` / `draft` / `items` のみを比較する。`decode_action` の対応: `"increment"` → `Increment`、`"decrement"` → `Decrement`、`"reset"` → `Reset`、`"set_draft"` → `SetDraft(payload)`、`"add_item"` → `AddItem`、`"remove_item"` → `RemoveItem(payload を u64 にパース、失敗時は None)`、その他は `None`。`counter` は `saturating_add` / `saturating_sub` で更新され、極端値から復元されても panic しない
+- パッケージ名は `fandhe-frontend-interactive`（`crates/interactive/`、crate 0.4.1 で確認）。`#![forbid(unsafe_code)]` + `#![warn(missing_docs)]`、外部クレート依存はゼロ（`fandhe-frontend-core` のみ）
+- `AppState` は `Component` / `Hydrate` を実装する参照実装（カウンター・下書き・動的リスト）。`PartialEq` は `counter` / `draft` / `items` のみを比較する。`decode_action` の対応: `"increment"` → `Increment`、`"decrement"` → `Decrement`、`"reset"` → `Reset`、`"set_draft"` → `SetDraft(payload)`、`"add_item"` → `AddItem`、`"remove_item"` → `RemoveItem(payload を u64 にパース、失敗時は None)`、その他は `None`。`counter` は `saturating_add` / `saturating_sub` で更新され、極端値から復元されても panic しない
 - `render_for_hydration` は `view()` のルートが `Node::Element` でない場合（`Text` / `RawHtml`）、属性を付与せず `view()` の戻り値をそのまま返す（panic しない）
 - `view()` は `Node` のみ返却し、既定エスケープを必ず経由する
 - `decode_action` は文字列変換の単一窓口。未知アクションは `None` を返す
@@ -110,9 +122,12 @@ pub trait DirtyTracked: Component {
 - 未知アクション名の `dispatch` は no-op（安全側フォールバック）
 - codec のラウンドトリップは区切り文字・エスケープ文字を含む入力でも成立する
 - 関数本体実装・テストスイート・イベント配線統合・状態注入実配線はスコープ外
+- Migration (v0.2 → v0.4): `DirtyTracked` トレイトと `AppState::dirty` を削除。`OwnedRuntime` の `Refresher::apply` が束縛点ごとに前回値と比べるため、`update()` 側の申告は不要
+- Source: https://crates.io/crates/fandhe-frontend-interactive/0.4.1 の `src/lib.rs` / `src/owned.rs`（git SHA `0f1c59706`、取得 2026-12-22）
 
 ## Related
 
 - [コンポーネント記述 API](./component-api.md)
 - [fandhe-frontend-app API](./app-api.md)
 - [hydrate() API](./hydration-api.md)
+- [OwnedRuntime API](./owned-runtime-api.md)
