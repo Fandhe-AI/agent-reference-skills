@@ -36,7 +36,7 @@ pub use require_keys::{LoadError, require_keys};
 
 - 0.17.2 → 0.18.3 は `src/` に差分がない
 - 公式が非サポートと明言する内部 crate。アプリケーションからは `fandhe-ai` 公開 API を使う
-- crates.io に公開済み（初出は 0.10.0、2026-10-03。0.11.0・0.14.0・0.17.2・0.18.3 でも公開）。公開は依存解決のためで、内部クレートの直接利用は引き続き非サポート。出典は docs.rs の 0.17.2（0.14.0 → 0.17.2 は公開シグネチャの追加のみ）
+- crates.io に公開済み（初出は 0.10.0、2026-10-03。0.11.0・0.14.0・0.17.2・0.18.3 でも公開）。公開は依存解決のためで、内部クレートの直接利用は引き続き非サポート。出典は docs.rs の 0.18.3（0.14.0 → 0.17.2 は公開シグネチャの追加のみ、0.17.2 → 0.18.3 は差分なし）
 - Source: https://docs.rs/fandhe-ai-onnx-interop/0.18.3/fandhe_ai_onnx_interop/index.html（0.18.3, 取得日 2026-12-22）
 - 0.14.0 → 0.17.2 の公開面の追加: `st_load::{load_safetensors_f32_from_path, load_safetensors_typed_from_path}` と `st_save::{save_safetensors_f32_to_path, save_safetensors_typed_to_path}`（`impl AsRef<Path>` を受ける入口。既存の `&Path` 版は不変。facade の `interop::safetensors` が再エクスポート）、`onnx::graph::Graph::required_inputs`（facade の `OnnxModel::input_names` の実体。initializer を除いた入力名）。import 対応 op は 0.14.0・0.17.2 とも 36（`ops/auto_pad.rs` の内部ファイルが加わった）
 - facade からの再エクスポート（`fandhe_ai::interop::onnx` の `OnnxModel` / `OnnxValue` / `OnnxError` / `OnnxExportOptions` / `OnnxExternalDataLimits`、`fandhe_ai::interop::safetensors` の `load_safetensors_f32` 等）の公開面は `guides/interop.md` を参照
