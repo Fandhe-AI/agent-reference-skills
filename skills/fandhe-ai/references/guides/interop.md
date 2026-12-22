@@ -4,7 +4,7 @@ source: https://fandhe-ai.github.io/fandhe-ai/guides/interop/
 
 # ONNX・safetensors・npy 相互運用
 
-ONNX・safetensors・NumPy（npy / npz）との相互運用層の設計と、0.17.2 時点でのサポート境界。いずれも `fandhe-ai` クレートの `interop` モジュールから公開されている（実装は内部クレート `fandhe-ai-onnx-interop` / `fandhe-ai-tensor-core`。内部クレートの直接 `use` はサポート対象外）。
+ONNX・safetensors・NumPy（npy / npz）との相互運用層の設計と、0.18.3 時点でのサポート境界。いずれも `fandhe-ai` クレートの `interop` モジュールから公開されている（実装は内部クレート `fandhe-ai-onnx-interop` / `fandhe-ai-tensor-core`。内部クレートの直接 `use` はサポート対象外）。
 
 ## Signature / Usage
 
@@ -158,12 +158,12 @@ match &back["b"] {
 - safetensors の保存 → 読込は bit 完全一致を保証し、`load_state_dict` は不足キー・形状不一致を型付き `Err` で fail-closed に拒否する（strict・two-pass アトミック契約。既存 `Sequential` の shape が保存前と異なる場合はパラメータが一切変更されない）
 - ONNX の protobuf デコードは `prost` を使うが `prost-build`（ビルド時に `protoc` を要求する）は使わず手書き derive で対応する。外部フォーマットのパースは長さ・形状の検証をデータ変換より先に行う（OWASP A03 相当）
 - `ModelRegistry::load` / `available_models` は no-follow オープン（シンボリックリンク経由の脱出対策）が Linux（x86_64 / aarch64）・macOS 限定実装のため、Windows および上記以外のアーキテクチャでは現時点で常に失敗する（`load` はエラー、`available_models` は常に空の一覧）。キャッシュルートの解決自体は Windows でも動作する
-- `fandhe-ai-onnx-interop` は crates.io 公開済み（0.17.2 を確認）だが、依存解決のための公開であり直接利用はサポート対象外（`internals/onnx-interop.md` 参照）。各 API の詳細は新規の `interop/` カテゴリを参照
+- `fandhe-ai-onnx-interop` は crates.io 公開済み（0.18.3 を確認）だが、依存解決のための公開であり直接利用はサポート対象外（`internals/onnx-interop.md` 参照）。各 API の詳細は新規の `interop/` カテゴリを参照
 
 - `OnnxModel::bind_autograd` のホスト実行について: `set_cuda_onnx_gpu_execution_enabled` 等の opt-in は `OnnxModel::run` にだけ効き、`bind_autograd` は見ない（実行先は `Tape` の device で決まるが、11 op の計算はホストで行われる）。書き戻し API はなく、`OnnxModel` 側の initializer は学習では更新されない（公式 rustdoc の記述: 学習ループはステップごとに新しい `Tape` へ bind し、更新後の重みを initializer と同名の feed として `OnnxModel::run` に渡す）。`run` の feed による initializer の上書きはその呼び出し内に限られ（`run` は `&self`）、次の `bind_autograd` は同じモデルの initializer から始まる。更新済みの重みは呼び出し側が保持し（`g.params()` の `Var` の値など）、更新後の推論は `run` の同名 feed で行う。次の学習ステップへ更新値を渡す専用 API は公式に無い
 - `from_sequential` は再パラメータ化済み（`weight_norm` / `spectral_norm`）の `Linear` を含むと fail-closed で拒否する（有効重みを出力できないため。`onnx-interop` の `export_nn`）
 - `ModelRegistry::load` は F32 限定契約のため、bf16 / f16 のチェックポイントは `interop::safetensors::load_safetensors_typed` で読む
-- Source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/site/guides/interop.md、https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/interop/index.html（0.17.2, 取得日 2026-12-10）
+- Source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.18.3/site/guides/interop.md、https://docs.rs/fandhe-ai/0.18.3/fandhe_ai/interop/index.html（0.18.3。取得日 2026-12-10 は 0.17.2 時点）
 - Migration (v0.14 → v0.17): `OnnxModel::input_names` / `output_names` と safetensors の `*_from_path` / `*_to_path` の追加、`from_sequential` の対応層への `Permute` / `Transpose` の追加（7 種 → 9 種）。`interop/onnx.md`・`interop/safetensors.md` の Notes を参照
 
 ## Related

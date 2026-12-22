@@ -14,7 +14,7 @@ state::Disclosure       // 開閉状態機械（dispatch: "open" / "close" / "to
 state::SingleSelect      // 単一選択状態機械
 state::TextInput         // 自由入力文字列状態機械
 
-// 位置決め（positioning モジュール、クレートルートから再エクスポート。fandhe-frontend-headless-ui 0.73.3 のソースで確認）
+// 位置決め（positioning モジュール、クレートルートから再エクスポート。fandhe-frontend-headless-ui 0.75.1 のソースで確認）
 fn positioning::compute_position(anchor: Rect, floating: Size, viewport: Size, config: &PositioningConfig, has_arrow: bool) -> ResolvedPosition
 // 同モジュールの再エクスポート: css_vars_style / data_align / data_side / placement_attrs /
 // Align / ArrowPosition / Placement / PositioningConfig / Rect / ResolvedPosition / Side / Size
@@ -81,6 +81,8 @@ const fn AutocompleteToken::as_str(self) -> &'static str                       /
 - `password_input` は値を一切保持しない設計
 - SSR は状態機械を経由せず自由関数で静的マークアップを生成し、CSR/hydration は `Component`/`Hydrate` trait経由で状態遷移する。DOM操作は wasm層（`fandhe-frontend-wasm-full`）の責務
 - JS ゼロ SSG（wasm 層を配線しない構成）では `data-state` 等の表示状態は SSR/SSG ビルド時に渡した引数の値で固定表示され、開閉・選択操作は反映されない（イシュー #1118）。Accordion 等の開閉挙動をクリックのみで実現したい場合は本層の状態機械ではなくブラウザネイティブの `<details>`/`<summary>` 等を使う
+- Migration (v0.73 → v0.75): `select::VALUE_TEXT_FIELD` と value-text の `data-bind-text` マーカーを削除（`wasm-full` の配線が `value-text` パーツへ直接書く）。`DirtyTracked` 実装も削除
+- Source: https://crates.io/crates/fandhe-frontend-headless-ui/0.75.1（0.73.3 → 0.75.1 の `pub` 行差分は `VALUE_TEXT_FIELD` の削除のみ、取得 2026-12-22）
 
 ## Related
 

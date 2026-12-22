@@ -38,6 +38,7 @@ curl -v http://127.0.0.1:3001/    # 200 応答
 
 ## Notes
 
+- `run` / `run_until` は呼び出した時点を開始とみなす。rebind する場合は `tokio::spawn(bound.run())` の形にする（開始前の `rebind` は `Err`）
 - shutdown シーケンス: (1) accept 停止（shutdown フラグを立てリスニングソケットを drop、以降の新規接続は OS レベルで拒否） → (2) in-flight 完了待ち（`shutdown_grace_period` 既定 30 秒を上限に全 in-flight 接続の完了を待ち、処理中のリクエストは完走させつつ以後の応答には `Connection: close` を付ける） → (3) 上限超過時は残存接続を強制クローズ（フェイルクローズ）し、その後に `DiagnosticEvent::ShutdownGraceExceeded { grace }` を `Server::diagnostics` のシンクへ通知する（既定シンクは stderr への警告 1 行）
 - v0.4.2（イシュー #720）で grace 超過の通知経路が変わった。v0.4.0 以前は警告ログ（`eprintln!`）を出してから強制クローズしていたが、v0.4.2 では強制クローズの確定後に診断シンクへ通知する。利用側シンクの異常・遅延が有界時間でのクローズを妨げない。rebind による旧世代 drain の grace 超過も同様に、強制クローズ後に `DiagnosticEvent::RebindDrainGraceExceeded { grace }` を通知する。`grace` はいずれも `Server::shutdown_grace_period` の値。イベント・シンクの詳細は [Diagnostics](../core/diagnostics.md) を参照
 - `ShutdownGraceExceeded` の通知待ち: 既定シンク（`Server::diagnostics` 未呼び出し）は `run_until` の返却前に同期的に通知を完了する。カスタムシンクは OS スレッドへ切り離して最大 200ms だけ完了を待ち、超過時は待たずに返る。このため通知直後にプロセスが終了すると通知が失われうる。シンクは非ブロッキングで実装すること
@@ -49,8 +50,19 @@ curl -v http://127.0.0.1:3001/    # 200 応答
 - 稼働中の listener をダウンタイムなしで差し替える `BoundServer::rebind_handle()` / `RebindHandle::rebind(addr)`（#485）も同じ世代キャンセルシグナルの仕組みに乗る。rebind 時は旧世代の in-flight 接続・WS タスクが上記の有界ドレインで片付けられてから新 listener に切り替わる
 - accept エラー（`ECONNABORTED`・fd 枯渇等）は一過性として扱い、`run_until` を終了させず短い待機の後に accept を再試行する（1 件のエラーでリスナー全体が停止しない可用性設計）
 - `run()` は `run_until` への薄い委譲として残っており既存の `run()` 利用箇所は無変更のまま動作する。新規コードでは `run_until` の利用を推奨する
-- `run_until` が返す Future 自体を呼び出し側の `tokio::select!` 等で外部キャンセルした場合、in-flight 接続は abort されず独立タスクとして完走する（従来の detached spawn 時代の挙動を維持）。ただしこの経路では grace 上限による強制クローズも働かないため、確実に片付けたい場合はキャンセルではなく `shutdown` Future の完了で止めること
+- `run` / `run_until` の Future 自体を `tokio::select!` 等で外部キャンセル（drop）した場合、graceful shutdown のシーケンスは動かない（ランタイムごと終わる場合を除く）。WebSocket の委譲済みセッションは 1001 を送り `close_grace` を上限に閉じる。HTTP の接続タスクは独立して続き `Connection: close` にもならない。WebRTC の `PeerConnection` は閉じずレジストリに残る。grace 上限の強制クローズも働かない。確実に片付けるには `shutdown` Future の完了で止める
+- エラー応答の後や `Connection: close` で閉じる際に未読入力が残る接続は、読み捨て（`Server::linger_timeout`、既定 2 秒以内）も待つ
+- 終了時に accept キューで待っていた接続は、受け付けて `Connection: close` で応答してから閉じる（v0.8.0、最大 1,024 件）
 - 利用側アプリで `tokio::signal` を使う場合は自分の `Cargo.toml` で tokio の `signal` feature を有効にする（fandhe-backend 側では dev-dependencies 限定でコアの依存グラフには現れない）
+- Source: https://github.com/Fandhe-AI/fandhe-backend/blob/285983d2d/docs/guide/graceful-shutdown.md （v0.8.1、2026-12-22 取得）
+
+### Cloud Run での猶予
+
+Cloud Run では `PORT`（`1..=65535`、未設定のみ 8080）を `0.0.0.0` で待ち受け、停止の合図は SIGTERM（`tokio::signal::unix::signal(SignalKind::terminate())`）で、10 秒後に SIGKILL される。`shutdown_grace_period` に猶予超過時の診断通知待ち（最大 200ms）と出力完了待ちを足して 10 秒未満にする（公式 example は 8 秒）。`StderrDiagnostics` の同期 `eprintln!` が終了を塞がないよう、`Server::diagnostics` で有界チャネルへ `try_send` するシンクを登録する。SIGTERM は PID 1 に届くため、Dockerfile は exec 形式で起動する。実行可能な完全例は `crates/core/examples/cloud_run.rs`。
+
+```dockerfile
+CMD ["/app/server"]
+```
 
 ## Related
 

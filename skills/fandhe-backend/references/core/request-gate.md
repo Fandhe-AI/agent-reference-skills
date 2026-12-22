@@ -63,6 +63,12 @@ impl RequestGate for RequireAuthHeader {
 - `GateOutcome` と `GateContext` は v0.6.0 で変わらない。`RequestExtensions` の詳細は [RequestExtensions](../http/extensions.md) を参照
 - Migration (v0.5 → v0.6): `RequestGate::check` に第 3 引数 `extensions: &mut RequestExtensions` を追加（BREAKING、非推奨期間なし）。値を渡さない既存ゲートは `impl RequestGate` の `check` に第 3 引数 `_extensions: &mut RequestExtensions` を足すだけで、挙動は変わらない。`check` を直接呼ぶテストは `gate.check(&head, &ctx, &mut RequestExtensions::new())` のように空の器を渡す。値を渡したいゲートは `extensions.insert(value)` で入れ、`Err` のときは拒否を返す。影響した workspace 内の実装は `fandhe-backend-plugin-csrf` の `CsrfGate`、`fandhe-backend-plugin-hub-wiring` の `TenantGate`、`fandhe-backend-plugin-jwt` の `JwtGate`（シグネチャの追随のみ）
 
+- method で判定するゲートは `HEAD` も `GET` と同じに扱う。`Router` は `GET` のルートで `HEAD` にも応答するため、`matches!(head.method(), "GET" | "HEAD")` のように判定する
+- 拒否応答のステータスは 200〜999。それ以外はコアが空の 500 に変える
+- `JwtGate` / `TenantGate` の `exempt_cors_preflight()`（v0.7.0）を使うと、免除されたプリフライトは `Handler::handle_exempt_preflight` だけに届く
+- Migration (v0.6 → v0.7): `GET` だけを検査するゲートは `HEAD` も検査する（コンパイルは通るため見落とすと `HEAD` で検査を避けられる）
+- Source: https://docs.rs/crate/fandhe-backend-core/0.8.1/source/src/extension.rs （0.8.1 / git `285983d2d`、2026-12-22 取得）
+
 ## Related
 
 - [Server](./server.md)

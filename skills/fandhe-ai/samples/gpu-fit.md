@@ -1,5 +1,5 @@
 ---
-source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/crates/facade/examples/gpu_fit.rs
+source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.18.3/crates/facade/examples/gpu_fit.rs
 ---
 
 # GPU Fit
@@ -202,7 +202,7 @@ mod tests {
 - Metal の Tanh は `Unsupported` のため ReLU に限っている。対応範囲・エラー優先順位は `references/guides/gpu-training.md`
 - `device_fit_caps` や ROCm（`fit_on` 未対応）は `references/guides/gpu-training.md` と `references/internals/backend-rocm.md`
 - GPU のカーネル・プログラミングモデルは `nvidia-cuda` / `apple-silicon` / `amd-rocm` スキルの担当
-- Source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/crates/facade/examples/gpu_fit.rs（v0.17.2, 取得日 2026-12-10。モジュール doc の `//!` は省略）
+- Source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.18.3/crates/facade/examples/gpu_fit.rs（v0.18.3。取得日 2026-12-10 は v0.17.2 時点。モジュール doc の `//!` は省略）
 
 ## Related
 

@@ -4,7 +4,7 @@
 
 ```toml
 [dependencies]
-fandhe-backend-http = "0.6.1"
+fandhe-backend-http = "0.8.1"
 ```
 
 ```rust
@@ -41,5 +41,5 @@ fn main() {
 - TLS はリバースプロキシで終端する前提（`Secure` は外せない）。`SameSite` を変えたい場合は `SetCookie::session_with` に `SessionSameSite` を渡す（`SessionSameSite` は `Lax` / `Strict` のみで、`SameSite=None` を型で排除するのは `session_with` の引数（入口）に限る。返された `SetCookie` に汎用の `same_site(SameSite::None)` を呼べば後から明示的に opt-out できる）
 - `Response::see_other` は構築時検証済みの `SameOriginLocation` のみを受け取るため、オープンリダイレクトとヘッダ注入が型で防がれ、失敗しない。`//evil.com` のような値は `SameOriginLocation::new` が `Err` を返す
 - 実際のレスポンスへ Cookie を付与するには `Response::with_set_cookie(cookie)` を使う
-- 出典: https://docs.rs/crate/fandhe-backend-http/0.5.0/source/src/cookie.rs
-- 出典: https://docs.rs/crate/fandhe-backend-http/0.5.0/source/src/response.rs
+- 出典: https://docs.rs/crate/fandhe-backend-http/0.8.1/source/src/cookie.rs
+- 出典: https://docs.rs/crate/fandhe-backend-http/0.8.1/source/src/response.rs

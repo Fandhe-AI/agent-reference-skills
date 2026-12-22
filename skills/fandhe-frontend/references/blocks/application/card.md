@@ -78,7 +78,7 @@ pub fn demo() -> Node {
 - docs-site は crates.io 未公開の crate で、`demo()` は利用者が `use` できる API ではない。利用者は block のコード例をコピーし、既存部品を合成して使う。
 - すべての Demo は静的な表示例で、`<form>` 要素を持たず、データ取得・送信・状態管理を行わない。`card-form-footer` のボタンは `type="button"` のまま送信先を持たない。`card-meta-cta` の商品版の数量入力・評価は readonly の固定値表示。
 - `cursor-hover-cards` の差分メモ: `data-fandhe-cursor-target`（値 `"ring"`）、`data-fandhe-cursor-target-label`（hover 中にカーソルへ表示するラベル）、`data-fandhe-cursor-target-magnetic`（値なし存在属性、カーソルをカード中心へ吸着）はいずれも `fandhe-frontend-wasm-full` の `cursor` feature（既定 on）が消費する opt-in マーカー。追従演算は `fandhe-frontend-animation::cursor` が `--fandhe-motion-cursor-x` / `-y` の 2 個の CSS カスタムプロパティを書き込む。docs サイトは JS ハイドレーションを行わないため、この Demo ではカーソル追従・hover バリアント変化は発生せず、マークアップと opt-in 属性の使い方のみを示す。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: `crates/docs-site/src/blocks/application/card/cursor_hover_cards.rs`（コードは `// blocks-code:begin`〜`end` の範囲）、公式 md は `site/blocks/<slug>.md`。他 3 件も同ディレクトリの `card_<slug_snake>.rs`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: `crates/docs-site/src/blocks/application/card/cursor_hover_cards.rs`（コードは `// blocks-code:begin`〜`end` の範囲）、公式 md は `site/blocks/<slug>.md`。他 3 件も同ディレクトリの `card_<slug_snake>.rs`。
 
 ## Related
 

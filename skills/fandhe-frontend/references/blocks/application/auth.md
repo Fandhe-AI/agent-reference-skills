@@ -104,7 +104,7 @@ pub fn demo() -> Node {
 - 各 block の `BLOCK.parts` の label と公式 md 冒頭の使用部品は一致する（`BLOCK` の構造は [overview.md](./overview.md) を参照）。
 - 認証・送信・検証・データ取得は一切行わない静的表示。`<form>` 要素を出力せず（無 JS 前提で Enter キーの暗黙 submit を避けるため）、送信ボタンは `type="button"` のまま。リンク風の操作は死リンク `href="#"` ではなく `ButtonVariant::Link` ボタンで表現する。実際の送信処理は利用側のコードで実装する。
 - `login-*` / `signup-*` の差分メモ（shadcn 側との差分）の要点: 実企業名・実ブランドは持ち込まない（例: shadcn の「Login with Google」を「Login with SSO」へ置換）。shadcn の `FieldGroup` は `field::group` で再現。レイアウトは shadcn のスクリーンショットに一致させ、配色・タイポグラフィは `Theme` トークンに従う。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: 公式 md は `site/blocks/<slug>.md`、Rust ソースは `crates/docs-site/src/blocks/application/auth/<slug_snake>.rs`。後から追加された 6 件（`auth-device-approve` / `auth-passkey-manage` / `auth-passkey-sign-in` / `auth-recovery-code-input` / `auth-recovery-codes` / `auth-totp-enroll`）は pin SHA `7256504c881df5d924e3a4bdcdfe3942d4d7eda0` 由来。代表スニペットは `login-01` のまま。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: 公式 md は `site/blocks/<slug>.md`、Rust ソースは `crates/docs-site/src/blocks/application/auth/<slug_snake>.rs`。代表スニペットは `login-01` のまま。
 
 ## Related
 

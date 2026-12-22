@@ -91,7 +91,7 @@ fn option_item(hook: &'static str, title: &str, description: &str) -> Node {
 - 全 block は無 JS の静的表示で `<form>` を持たず、送信処理・データ取得を行わない。支払い段にカード番号・CVC 等の決済情報入力欄を置かない block がある（実在の決済フォームに見せないための判断）。文言・金額は架空。
 - 差分メモ（`checkout-wizard-steps`）: 集約元は対応表 ID R0430 の 1 件のみ。ステップ表示は番号 + ラベルで、狭幅（`@container` 30rem 以下）ではラベルを視覚的にのみ隠し番号中心の簡略表示へ切り替える。1 段目のみ現在ステップとして固定表示し、2〜4 段目は `hidden` 属性で隠す（JS ハイドレーションなしのため静的な初期状態のみ）。支払い段は入力欄を置かず支払い方法の一覧（`item`）に留める。
 - 他 2 block の差分メモは公式 md を参照（`checkout-form-summary-split` は集約元 R0833 / R0834 / R0836 / R0837 / R0429 / R0431）。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: 公式 md `site/blocks/<slug>.md`、Rust ソース `crates/docs-site/src/blocks/ecommerce/checkout/<slug_snake>.rs`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: 公式 md `site/blocks/<slug>.md`、Rust ソース `crates/docs-site/src/blocks/ecommerce/checkout/<slug_snake>.rs`。
 
 ## Related
 

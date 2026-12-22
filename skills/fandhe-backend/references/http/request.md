@@ -55,6 +55,21 @@ let buf = b"GET / HTTP/1.1\r\nHost: example.com\r\n\r\n";
 let outcome = parse_request_head(buf).unwrap();
 ```
 
+HTTP/1.1 で `Host` がない要求は拒否し、HTTP/1.0 は受理する（rustdoc の例）。
+
+```rust
+use fandhe_backend_http::request::{parse_request_head, ParseError, ParseOutcome};
+
+assert!(matches!(
+    parse_request_head(b"GET / HTTP/1.1\r\n\r\n"),
+    Err(ParseError::InvalidHeader)
+));
+assert!(matches!(
+    parse_request_head(b"GET / HTTP/1.0\r\n\r\n"),
+    Ok(ParseOutcome::Complete { .. })
+));
+```
+
 ## Options / Props
 
 | Name | Type | Description |
@@ -62,7 +77,7 @@ let outcome = parse_request_head(buf).unwrap();
 | `MAX_HEADER_BYTES` | `usize` (16 KiB) | リクエストヘッド（リクエストライン + ヘッダ + 空行）の許容バイト数上限。超過は `ParseError::HeaderSectionTooLarge` |
 | `MAX_HEADER_COUNT` | `usize` (100) | 1 リクエストで許容するヘッダ本数上限。超過は `ParseError::TooManyHeaders` |
 | `RequestHead::method()` | `-> &str` | RFC 9110 tchar のみで構成される token として検証済み（v0.4.0 でフィールドからアクセサに変更、issue #591） |
-| `RequestHead::target()` | `-> &str` | SP・制御文字を含まないことを検証済み（無正規化・非デコード、v0.4.0 でフィールドからアクセサに変更、issue #591） |
+| `RequestHead::target()` | `-> &str` | SP・制御文字・`#` を含まないことを検証済み（無正規化・非デコード、v0.4.0 でフィールドからアクセサに変更、issue #591） |
 | `RequestHead::version` | `HttpVersion` | `Http10` / `Http11` のみ受理 |
 
 ## Notes
@@ -76,6 +91,11 @@ let outcome = parse_request_head(buf).unwrap();
 - `extensions()` はパーサー構築直後は常に空（クライアント入力から値が入る経路はない）。本番経路で書き込むのはコアのみ（全ゲート通過後に器を移す）で、`&RequestHead` しか持たない後段は読み取り専用。`extensions_mut()` はハンドラの単体テストで値を仕込む用途にも使える
 - `RequestHead` の `PartialEq` は `extensions` を比較対象に含めない（ワイヤ上の値ではないため）
 - `is_tchar` は `response::AllowedMethods` と判定基準を共有する（`pub(crate)`）
+- `Host` の検査（RFC 9112 3.2）: 2 つ以上の `Host`、`uri-host [":" port]` の形でない値（HTTP/1.0 でも同じ、v0.7.3 で追加）、HTTP/1.1 での欠落（v0.8.0 で追加）は `ParseError::InvalidHeader`（400）。空の値・空のポート・IPv6 リテラル・アンダースコアを含む名前は受理し、非 ASCII の名前と IPv6 のゾーン ID は受理しない
+- request-target の `#` は `InvalidRequestLine`（400、v0.7.0 で追加）。`%23` は対象外
+- Migration (v0.6 → v0.7): BREAKING。`#` を含む target を送るクライアントは `%23` に変える。v0.7.3 で `Host` の重複・不正な値も 400 になった
+- Migration (v0.7 → v0.8): BREAKING。HTTP/1.1 の要求には `Host` が必須（生ソケットのクライアント・ヘルスチェック・`parse_request_head` を直接呼ぶテスト入力を含む。コンパイルは通る）。エラー型に新しい variant はない
+- 出典: https://docs.rs/crate/fandhe-backend-http/0.8.1/source/src/request.rs（2026-12-22、git 285983d2d）
 
 ## Related
 

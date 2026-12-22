@@ -34,6 +34,7 @@ assert!(buf.unread().is_empty());
 - ゼロ埋め回避: 追加読み取りは `Vec::reserve` + `AsyncReadExt::read_buf` でスペア容量へ直接書き込み、`resize` によるゼロ埋めを行わない
 - 内部定数 `READ_CHUNK_BYTES`（8 KiB）は一括読み取りするチャンクサイズ、`MAX_RETAINED_CAPACITY`（64 KiB）はリクエスト処理完了時に容量をこの上限まで縮小する閾値（大 body 処理後の keep-alive 接続でのメモリ滞留を防ぐ）
 - `consume` / `take_exact` / `reserve_for_read` / `shrink_if_oversized` / `read_chunk` は `pub(crate)` であり、外部からは `unread()` / `capacity()` のみ利用可能
+- 出典: https://docs.rs/crate/fandhe-backend-http/0.8.1/source/src/buffer.rs（2026-12-22、git 285983d2d）
 
 ## Related
 

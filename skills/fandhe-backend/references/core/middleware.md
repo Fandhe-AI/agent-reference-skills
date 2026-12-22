@@ -63,6 +63,9 @@ impl Middleware for CountingMiddleware {
 - `Server::middleware(m)` で登録すると登録順に `on_request`/`on_response_with_status` が呼ばれる
 - コアが呼び出すのは新フック `on_response_with_status` のみ。`on_response` だけを実装した既存コードは、既定実装の委譲によりこれまでどおり呼ばれる（非破壊）。両方を override した場合、`on_response` はコアから呼ばれなくなる
 - `on_response_with_status` が呼ばれるのは `on_response` と同じく応答が完走した場合のみ。Upgrade 委譲・委譲失敗時の 501・write 失敗・ストリーミング打ち切り/タイムアウト・パースエラー応答では呼ばれない
+- `Interceptor::map_response` 後に 200 未満や 999 超へ置き換わった場合、`on_response_with_status` には実際に送った 500 が渡る
+- ストリーミングの `HEAD` はヘッダ送信後に 1 回呼ばれる
+- Source: https://docs.rs/crate/fandhe-backend-core/0.8.1/source/src/extension.rs （0.8.1 / git `285983d2d`、2026-12-22 取得）
 
 ## Related
 

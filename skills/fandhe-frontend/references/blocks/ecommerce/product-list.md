@@ -110,7 +110,7 @@ const PRODUCTS: [Product; 8] = [
 - 全 block は無 JS の静的表示で `<form>` を持たない。商品名・価格・レビュー件数は架空データ。
 - 差分メモ（`product-list-bordered-grid`）: 主参照は対応表 ID R1170 で、参照元ファイルが参照できないため Issue 本文の文章仕様（罫線区切り・中央寄せ・2〜4 列）から独自に再構成。レビュー件数は遷移先の Reviews block が当時未登録のためリンクにせず可視テキスト。評価は `readonly` の静的表示で、ラベルは `visually-hidden` で「5 段階中 n」を読み上げ専用に与える。商品数は 2 列でも 4 列でも端数が出ない 8 件で、3 列段は設けない。画像は全セルで同じ同梱 SVG プレースホルダー。
 - 他 3 block の差分メモは公式 md を参照（`product-list-rich-cards` は主参照 R0208、集約元 R0209・R0210・R0211・R0212・R1167）。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: 公式 md `site/blocks/<slug>.md`、Rust ソース `crates/docs-site/src/blocks/ecommerce/product_list/<slug_snake>.rs`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: 公式 md `site/blocks/<slug>.md`、Rust ソース `crates/docs-site/src/blocks/ecommerce/product_list/<slug_snake>.rs`。
 
 ## Related
 

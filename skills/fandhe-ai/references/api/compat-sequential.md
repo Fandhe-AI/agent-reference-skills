@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/compat/struct.Sequential.html
+source: https://docs.rs/fandhe-ai/0.18.3/fandhe_ai/compat/struct.Sequential.html
 ---
 
 # compat::Sequential / SequentialVars
@@ -154,7 +154,7 @@ impl Module for Residual {
 - `impl nn::Module for Sequential`（0.14.0 で追加された公開面。公開名の追加はない）: inherent の `forward(&Tape)` がメソッド解決で優先されるため、`TapeRef` を渡す呼び出しは UFCS（`fandhe_ai::nn::Module::forward(&seq, tape, x)`）で書くか、`fandhe_ai::nn::Sequential` で包む。`set_requires_grad` / `freeze` は既定のまま（パラメータを持てば `InvalidArgument`）で、`children` は空（葉扱い）。パラメータ付きの入れ子を外側で `fit` / `bind` すると型付き `Err`。`save_model` は `UnsupportedModel`、ONNX export は `UnsupportedLayer` のまま
 - `parametrize_weight_norm` / `parametrize_spectral_norm` の拒否条件（いずれも `InvalidArgument`）: 添字が範囲外・対象が `Linear` / Conv 系でない・二重適用・`compile` 後（optimizer のパラメータ数が固定済みのため、compile 前に適用する）。非対応（型付きエラー）: デバイス常駐経路（`init_device_param_store` 等は `BackendError::Unsupported`）・低精度（AMP）forward・ONNX export。`predict` は tape 経路で有効重みを再構成して動作する。`save_model` / `load_model` は基底 7 種 × weight_norm / spectral_norm の 14 kind で往復する（`compat-model-io.md`）
 - 新しい `add_*` の常駐経路・保存・ONNX の扱い: 3D 系（`add_conv_transpose3d` / `add_max_pool3d` / `add_avg_pool3d` / `add_adaptive_*_pool3d` / `add_fractional_max_pool*`）・`add_lp_pool*`・`add_unfold` / `add_fold`・`add_local_response_norm` の常駐経路は fail-closed（`Unsupported`。非常駐の tape 経路で動く）。保存は kind を持つ層（`conv_transpose3d` / `max_pool3d` / `avg_pool3d` / `lp_pool1d`〜`3d` / `adaptive_avg_pool3d` / `adaptive_max_pool3d` / `fractional_max_pool2d`・`3d`〈RNG 状態は保存しない〉/ `unfold` / `fold` / `local_response_norm` / `batch_norm3d` / `hardshrink` / `softshrink` / `upsample_scale_factor` / `channel_shuffle`）で往復し、ONNX export は `UnsupportedLayer`。AMP 低精度は無視して f32 で計算する層がある（`add_conv_transpose3d` / `add_unfold` / `add_fold` / `add_local_response_norm`）。`add_max_pool3d` / `add_adaptive_max_pool3d` / `add_fractional_max_pool*` の層は値だけを返す（索引が要る場合は `Var` のメソッドまたは `FunctionalBuilder::max_pool*_with_indices`）
-- Source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/compat/struct.Sequential.html（0.17.2, 取得日 2026-12-10）
+- Source: https://docs.rs/fandhe-ai/0.18.3/fandhe_ai/compat/struct.Sequential.html（0.18.3。取得日 2026-12-10 は 0.17.2 時点）
 - 層の引数が複数行にわたる `add_*`（`add_conv*` / `add_batch_norm*` / `add_embedding*` / `add_transformer*` / `add_max_pool*` / `add_avg_pool*` / `add_upsample` など）の完全なシグネチャは docs.rs の `Sequential` ページを参照
 
 ## Related

@@ -102,7 +102,7 @@ const ITEMS: [FeatureItem; 6] = [
 - 全 block は静的な表示例で `<form>` を持たない。ボタンは送信先を持たず、機能名・説明は架空
 - `feature-expand` は Motion+ 由来の合成例（shadcn/ui 由来ではない）。hover の新規配線は行わず CSS のみ（`:hover` / `:focus-within`）で実装し、`fandhe-frontend-wasm-full` の `content_height.rs`（JS ランタイム機構）は使わない。各カードに `Ghost` variant の `button` を置き、キーボード操作者も展開内容へ到達できる
 - `feature-tabs-panel` / `feature-vertical-tabs` はタブ列を見た目のみ模した静的表示で、実物の `tabs` コンポーネントを使わない
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: `site/blocks/<slug>.md`、`crates/docs-site/src/blocks/marketing/feature/<slug_snake>.rs`。`rust` フェンスは rs の `// blocks-code:begin` 〜 `end` 範囲と一致
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: `site/blocks/<slug>.md`、`crates/docs-site/src/blocks/marketing/feature/<slug_snake>.rs`。`rust` フェンスは rs の `// blocks-code:begin` 〜 `end` 範囲と一致
 
 ## Related
 

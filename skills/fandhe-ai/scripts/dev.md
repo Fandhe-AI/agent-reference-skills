@@ -1,10 +1,10 @@
 ---
-source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/README.md, https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/Makefile, https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/scripts/help.sh
+source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.18.3/README.md, https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.18.3/Makefile, https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.18.3/scripts/help.sh
 ---
 
 # dev
 
-`fandhe-ai` workspace（クローン済みリポジトリ）でのビルド・実行・テストコマンド集。対象は v0.17.2。
+`fandhe-ai` workspace（クローン済みリポジトリ）でのビルド・実行・テストコマンド集。対象は v0.18.3。
 
 ## Signature / Usage
 
@@ -43,6 +43,7 @@ cargo run -p fandhe-ai --example training_loop
 cargo run -p fandhe-ai --example inference
 cargo run -p fandhe-ai --example main
 cargo run -p fandhe-ai --example reference_models
+cargo run --release -p fandhe-ai --example text_cnn_masked_max
 cargo run -p fandhe-ai --example hf_safetensors_sequential
 ```
 
@@ -197,11 +198,11 @@ cargo run -p docs-site -- --out dist/
 
 ## Notes
 
-- 対象は v0.17.2 の README・Makefile・`scripts/help.sh`。Makefile のターゲットは `scripts/*.sh` への薄い入口で、追加・変更時は `scripts/help.sh` も同じ変更で更新される運用（`scripts/help.sh` の冒頭コメント）
+- 対象は v0.18.3 の README・Makefile・`scripts/help.sh`。Makefile のターゲットは `scripts/*.sh` への薄い入口で、追加・変更時は `scripts/help.sh` も同じ変更で更新される運用（`scripts/help.sh` の冒頭コメント）
 - `make setup` 等は `docs/spec`（private サブモジュール）が取得できない環境では一部失敗しうる
 - ROCm / CUDA の実機テストは対象ハードのあるホストでのみ実行する
 - Adapted: the `BACKEND=… make startup-bench` / `make peak-memory-bench` examples are assembled from the Makefile comments and `scripts/bench-harness.sh` defaults, not quoted from the README
-- Source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/Makefile（v0.17.2, 取得日 2026-12-10）
+- Source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.18.3/Makefile（v0.18.3, 取得日 2026-12-22）
 
 ## Related
 

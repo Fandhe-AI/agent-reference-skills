@@ -42,6 +42,8 @@ impl UpgradeHandler for WebSocketUpgrade {
 - コアループでの評価順は `Middleware::on_request` → `RequestGate::check` → `UpgradeHandler::matches` → `plugin::try_intercept` → `Handler::handle`
 - マッチ後、読み取りバッファを明示解放してから委譲処理へ渡す
 - shutdown_flag 受信後（graceful shutdown 中）は `matches` が `true` でも Upgrade へ委譲せず 503 で拒否する
+- 503（shutdown 後）・501（委譲先なし）で閉じる際も、未読入力があれば `linger_timeout` の範囲で読み捨てる（v0.8.0）
+- Source: https://docs.rs/crate/fandhe-backend-core/0.8.1/source/src/extension.rs （0.8.1 / git `285983d2d`、2026-12-22 取得）
 
 ## Related
 

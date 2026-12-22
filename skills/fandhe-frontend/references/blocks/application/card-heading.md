@@ -113,7 +113,7 @@ fn overflow_menu(content_id: &'static str) -> Node {
 - 各 block の `BLOCK.parts` の label と公式 md 冒頭の使用部品は一致する（`BLOCK` の構造は [overview.md](./overview.md) を参照）。
 - 静的表示（docs サイトは JS ハイドレーションを行わない）。`<form>` は出力せず、ボタンは `type="button"` のまま送信先を持たない。三点メニューは閉じた状態で固定し、開閉には `fandhe-frontend-wasm-full` の JS 配線が必要。文言はすべて架空で、実企業名・実クレデンシャル・PII を含まない。
 - 差分メモの要点: `card-heading-basic` は下罫線の有無が形ごとに異なり、`data-blocks-card-heading-basic-divider` 属性で表現する（1・2・4 に付与、3・5・6 には付与しない）。`card-heading-toolbar` は 2 パネル間で `id` が重複しないよう接尾辞（`content` / `empty`）で一意化する。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: 公式 md は `site/blocks/<slug>.md`、Rust ソースは `crates/docs-site/src/blocks/application/card_heading/<slug_snake>.rs`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: 公式 md は `site/blocks/<slug>.md`、Rust ソースは `crates/docs-site/src/blocks/application/card_heading/<slug_snake>.rs`。
 
 ## Related
 

@@ -36,6 +36,9 @@ pub async fn try_handle_rtc_offer(head: &RequestHead, body: &[u8], config: &Prox
 - 上流アドレスはビルド時・起動時の `ProxyConfig` による静的設定のみで決定し、リクエスト内容からは導出しない（SSRF 防止）
 - `crates/plugin-webrtc`（in-process 実装、`webrtc-rs` 依存）とはクレート境界で完全に分離しており、本クレートは `webrtc-rs` に一切依存しない
 - MVP では TLS/mTLS 非対応。プライベートネットワーク内の HTTP/1.1 サーバを前提とする
+- v0.8.0（#1452）: 上流応答のヘッダ名と `Content-Length` の値の前後から取り除くのは空白とタブだけ。token でないヘッダ名、`Content-Length` の値の前後の空白とタブ以外の文字（FF・単独の CR 等）は `ProxyError::UpstreamProtocol`
+- Migration (v0.7 → v0.8): 上記の形式の上流応答はこれまで受理されていても拒否される
+- 出典: https://docs.rs/crate/fandhe-backend-plugin-webrtc-proxy/0.8.1/source/src/client.rs（0.8.1、git 285983d2d、取得 2026-12-22）
 
 ## Related
 

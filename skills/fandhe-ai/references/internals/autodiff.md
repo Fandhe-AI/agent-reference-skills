@@ -1,12 +1,12 @@
 ---
-source: https://docs.rs/fandhe-ai-autodiff/0.17.2/fandhe_ai_autodiff/
+source: https://docs.rs/fandhe-ai-autodiff/0.18.3/fandhe_ai_autodiff/
 ---
 
 # autodiff
 
 dynamic-tape 方式の自動微分を提供するクレート。`Tensor<f32>` の演算はテープを構築しないが、`Var` の演算はテープを構築するという型分離で微分対象を明示する設計。
 
-- crate 名: `fandhe-ai-autodiff`（docs.rs `fandhe-ai-autodiff/0.17.2`）
+- crate 名: `fandhe-ai-autodiff`（docs.rs `fandhe-ai-autodiff/0.18.3`）
 
 ## Signature / Usage
 
@@ -21,7 +21,7 @@ let grads = tape.backward(&y.sum(None)?)?;
 
 ## Options / Props
 
-モジュール構成（0.17.2 の `lib.rs` の `pub mod` は 55。0.14.0 は 52、0.11.0 は 45、0.3.0 は `compat` / `nn` / `optim` の 3 モジュールだった）:
+モジュール構成（0.18.3 の `lib.rs` の `pub mod` は 56。0.17.2 は 55、0.14.0 は 52、0.11.0 は 45、0.3.0 は `compat` / `nn` / `optim` の 3 モジュールだった）:
 
 | Module | Description |
 | --- | --- |
@@ -35,6 +35,7 @@ let grads = tape.backward(&y.sum(None)?)?;
 | `distributed` | 0.11.0 → 0.14.0 で追加。DDP 初期形のホスト側 collective。ランク発見（`Rendezvous` / `RendezvousConfig`）・TCP リング上の all-reduce（`RingCommunicator` / `CollectiveOptions` / `ReduceOp`）・optimizer への結線（`step` モジュール）・エラー型（`DistributedError`）。`std::net` のみで依存追加なし。認証も暗号化も無く、既定は loopback のみ。facade の公開面は `fandhe_ai::distributed` |
 | `eager_release` | 0.11.0 → 0.14.0 で追加。同じ `Tape` で `matmul` を繰り返す reuse モードの結果バッファ蓄積を避ける、consumer のない eager matmul 結果の自動解放（既定 OFF のゲート） |
 | `backward_breakdown` | 0.14.0 → 0.17.2 で追加。`Tape::backward_impl` の走査を段ごとに計る診断（既定 OFF、`#[doc(hidden)]`、facade へは再公開しない。有効化はスコープガード `__diagnostic_backward_breakdown_scope` のみ） |
+| `conv_pool_fused` | 0.18.0 で追加。`conv1d → relu → マスク加算 → 時間軸 max` の内部融合 Op の入口・診断・VJP（`#[doc(hidden)]`）。公開されるのは `Var::conv1d_relu_masked_max` だけで、前提が崩れると eager 合成へ戻す（`../guides/masked-max-pool.md`） |
 | `conv_forward_resident` / `conv_backward_resident` | 0.14.0 → 0.17.2 で追加。tape の `Var::conv2d` 順伝播と `Op::Conv2d` VJP を、能力ゲート（`BackendOps::conv2d_forward_prefers_resident` / `conv2d_backward_prefers_resident`）が `true` のバックエンドで常駐部品の 1 回の完了待ちにまとめる経路。encode 前に判る未対応は `Ok(None)` で従来合成へ戻し、encode 後の失敗は黙ってホストへ落とさずエラーで返す |
 
 主要な型:
@@ -51,10 +52,12 @@ let grads = tape.backward(&y.sum(None)?)?;
 
 ## Notes
 
+- 0.18.x で非公開モジュール `replay`（学習 step の「記録と再生」）が加わった。`__Replay*` / `__set_replay_*` は `#[doc(hidden)]` の診断入口で既定 OFF、facade へは再公開されず、サポート対象外（`docs/migration/0.18.1.md`・`0.18.2.md`）
+- Source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.18.3/docs/migration/0.18.1.md、https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.18.3/docs/migration/0.18.2.md（v0.18.3, 取得日 2026-12-22）
 - 公式が非サポートと明言する内部 crate。アプリケーションからは `fandhe-ai` 公開 API を使う
 - 依存の流れは `compat` → `nn`/`var`/`tape` の一方向。`compat` は非推奨のシムのためアプリケーションからの新規利用は非推奨
 - `create_graph` / `custom` / `hooks` / `tape` / `var` / `grad` / `backward` などの非公開モジュールが実体を持ち、`Tape` の高階微分・カスタム VJP・backward hook は facade の `Tape` メソッド経由で公開される（`api/tape.md`）
-- Source: https://docs.rs/fandhe-ai-autodiff/0.17.2/fandhe_ai_autodiff/（0.17.2, 取得日 2026-12-10）
+- Source: https://docs.rs/fandhe-ai-autodiff/0.18.3/fandhe_ai_autodiff/（0.18.3, 取得日 2026-12-22）
 - 0.3.0 のページが示した `Var::new(&t, 2.0)` / `&x * &x` / `y.backward()` の使用例は 0.11.0・0.14.0 の公開 API には存在しない（`Var` の構築は `Tape::var` 経由、演算は `Var` のメソッド）
 - `fandhe-ai` 公開 API の `tape()` / `tape_for(Device)` はこのクレートの `Tape` を薄くラップしたもの
 

@@ -107,7 +107,7 @@ fn product_line(name: &'static str, option: &'static str, price: &'static str) -
 - 全 block は無 JS の静的表示で `<form>` を持たず、決済処理・送信先を持たない。氏名・住所・追跡番号・価格は架空、カード番号は末尾 4 桁の伏字表現のみ。
 - 差分メモ（`order-confirmation-split-image`）: 主参照 R1121（左半分画像 + 右列に注文内容）からの差分。文言・配色・アイコンは独自。コンテナ幅 48rem 未満では `@container` で画像を上部の帯にする。配送先と支払い情報は幅にかかわらず `data-list` を 2 列 grid にし、合計行の強調も block 固有 CSS。節の区切りには `separator`。「買い物を続ける」リンクは `href="#"` を避けて架空 URL（`https://example.com/products`、`external: true`）。
 - 他 4 block の差分メモは公式 md を参照（`order-history-panels` は主参照 R1116）。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: 公式 md `site/blocks/<slug>.md`、Rust ソース `crates/docs-site/src/blocks/ecommerce/order/<slug_snake>.rs`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: 公式 md `site/blocks/<slug>.md`、Rust ソース `crates/docs-site/src/blocks/ecommerce/order/<slug_snake>.rs`。
 
 ## Related
 

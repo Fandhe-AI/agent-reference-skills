@@ -115,7 +115,7 @@ pub fn demo() -> Node {
 - docs-site は crates.io 未公開のため `use` できない。各 block のコードはコピーして自アプリへ取り込む前提。一部 block のコードは docs-site 内部の `crate::blocks::dummy_assets`（ダミー素材）や `LAYOUT_CSS`（block 固有のレイアウト CSS）に依存するため、そのままではコンパイルできない。上記 Signature / Usage のコードも `dummy_assets`（背景画像のダミー）に依存する
 - 全 block は静的な表示例で `<form>` を持たない。数値・文言は架空
 - `stats-background-image` の背景画像は装飾扱い（`alt=""` + `aria-hidden="true"`）。公式ページの差分メモによると、暗幕を `--fandhe-color-fg` ベース、文字を `--fandhe-color-bg` ベースの反転ペア（`color-mix()`）としているため、ライトテーマでは暗い暗幕・明るい文字、ダークテーマでは明暗が入れ替わる。薄い背景画像の変種は別インスタンスとして持ち込まず、スクリムの `color-mix()` 比率を下げて再現する。全画面の高さ表示は Demo 枠内に収めるため `min-height` に変更している
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: `site/blocks/<slug>.md`、`crates/docs-site/src/blocks/marketing/stats/<slug_snake>.rs`。`rust` フェンスは rs の `// blocks-code:begin` 〜 `end` 範囲と一致
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: `site/blocks/<slug>.md`、`crates/docs-site/src/blocks/marketing/stats/<slug_snake>.rs`。`rust` フェンスは rs の `// blocks-code:begin` 〜 `end` 範囲と一致
 
 ## Related
 

@@ -10,7 +10,14 @@ fn el(tag: &'static str, attrs: Vec<(&str, &str)>, children: Vec<Node>) -> Node
 fn text(s: impl Into<String>) -> Node
 fn raw_html(s: impl Into<String>) -> Node
 fn render(node: &Node) -> String
-// escape モジュール re-export: escape_html / escape_html_into
+// escape モジュール re-export
+pub fn escape_html(input: &str) -> Cow<'_, str>
+pub fn escape_html_into(input: &str, out: &mut String)
+
+// 出力プロファイルと見積もり（core 0.8 系で公開）
+pub enum EscapeProfile { #[default] Strict, Minimal }
+pub fn render_with(node: &Node, profile: EscapeProfile) -> String
+pub fn estimated_html_len(node: &Node) -> usize
 
 // 拡張 API（イシュー #1117, #1121 追記。既存 API を置き換えるものではなく追加のみ）
 fn el_owned(tag: &'static str, attrs: Vec<(String, String)>, children: Vec<Node>) -> Node
@@ -68,6 +75,9 @@ assert_eq!(render(&node), r#"<p class="greeting">hello</p>"#);
 | `text` | fn | テキストノード（既定でエスケープ対象） |
 | `raw_html` | fn | 生 HTML ノード（エスケープを迂回する唯一の明示的オプトイン） |
 | `render` | fn | ノード木を HTML 文字列へ変換 |
+| `escape_html` | fn | 対象文字が無ければ `Cow::Borrowed` を返す |
+| `EscapeProfile` / `render_with` | enum / fn | `Strict`（既定、`render` と同じ）か `Minimal`（本文は `&` `<` `>`、二重引用符の属性値は `&` `"` `<` `>` のみ）。URL / `on*` / 名前の検査は共通 |
+| `estimated_html_len` | fn | 出力バイト数の近似見積もり（事前確保用） |
 | `json_ld` | fn | JSON-LD を `<script type="application/ld+json">` へ安全に埋め込む。`<`/`>`/`&`/U+2028/U+2029 を `\uXXXX` エスケープした上で内部的に `raw_html` を使う（イシュー #1117） |
 | `attr_if` | fn | `cond` が真の場合のみ真偽値属性（値なし属性）を返す。偽の場合 `None`（属性ごと省略） |
 | `attr_if_value` | fn | `cond` が真の場合のみ任意値の属性を返す。偽の場合 `None` |
@@ -98,14 +108,15 @@ assert_eq!(render(&node), r#"<div class="card"><p>hello</p></div>"#);
 - URL 属性値は `is_safe_url` 検証パスを経由し、`on*` イベントハンドラは一律出力しない
 - ハイドレーション支援 API（`find_attr_values`/`find_nav_targets`、[ハイドレーション API](./hydration-api.md)）・状態管理（`fandhe-frontend-interactive`）・イベントハンドラ API は本設計のスコープ外
 - 本ページが記す API は「凍結」表記だが、これは初期リリース時点の API 表面の安定性を指す。`el_owned`/`json_ld`/`attr_if`/`attr_if_value` はその後の追加であり、既存シグネチャの変更は伴わない
-- `fandhe-frontend-core` は `keyed`（`keyed_list()`/`KeyedListError`/`BIND_LIST_ATTR`/`KEY_ATTR`。構造変化を伴うリストを表現する唯一の経路）と `bind`（`bind_text`/`bind_attr_token`/`bind_class_token` 等、部分再描画向けの束縛点マーカー）も提供する。詳細は [keyed_list API](./keyed-list-api.md) / [束縛 (binding) API](./binding-api.md) を参照
+- 静的 HTML と束縛点をコンパイル時に確定する `template!` と `HtmlWriter` は [テンプレート API](./template-api.md)、keyed 一覧の上限と `KeyedListError` は [keyed 一覧の上限とエラー](./keyed-list-api.md) を参照
+- Migration (v0.4 → v0.8): `bind` モジュール・`fx_hash`・`keyed::keyed_list` 系は削除。`escape_html` の戻り値は `String` から `Cow<'_, str>` へ変更（`String` を要求する箇所は `.into_owned()`）
 
 - `SeoHead` の URL 検証は外部依存なしの自前検査。スキームは `http` / `https`、ASCII の可視文字のみ、userinfo・IPv6 リテラル・`xn--` の国際化ドメイン・先頭ゼロ付きポートは不可（受理条件の全文は `SeoHead` の rustdoc）。`image()` は http も受理するが、X Developer Policy はカードのアセットに HTTPS を求めるため、Twitter カードでは https の画像 URL を渡す。`nodes()` の出力順は description・robots・canonical・og:*・twitter:* で決定的。`nodes()` は `<head>` の子ノード列で、`<head>` に差し込んで `html` ノードを組み `(path, Node)` として `generate_pages`（`fandhe-frontend-server`）へ渡す。`fandhe-frontend-app` の `Document::head_node` / `Document::to_node` でもよい（[app API](./app-api.md)）
-- Source: https://crates.io/crates/fandhe-frontend-core/0.4.6 の `src/seo.rs` / `src/lib.rs`（0.4.3 → 0.4.6 の `src/` の `pub` 行差分は `SeoHead` / `SeoError` / `TwitterCard` の追加のみ、取得 2026-12-10）。公式設計書 https://github.com/Fandhe-AI/fandhe-frontend/blob/94b47bc782bd7a88549b8893fe3cadd9ff09afea/docs/api/component-api.md（pin SHA `94b47bc`）
+- Source: https://crates.io/crates/fandhe-frontend-core/0.8.1 の `src/lib.rs` / `src/escape.rs` / `src/seo.rs`（git SHA `0f1c59706`、取得 2026-12-22）。公式設計書 https://github.com/Fandhe-AI/fandhe-frontend/blob/0f1c59706/docs/api/component-api.md
 
 ## Related
 
 - [fandhe-frontend-app API](./app-api.md)
 - [状態管理 API](./interactive-api.md)
-- [keyed_list API](./keyed-list-api.md)
-- [束縛 (binding) API](./binding-api.md)
+- [テンプレート API](./template-api.md)
+- [keyed 一覧の上限とエラー](./keyed-list-api.md)

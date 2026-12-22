@@ -58,6 +58,7 @@ pub fn stylesheet() -> String
 - arrow パーツ/CSS は存在しない（`--fandhe-arrow-*` は一切消費されない）: `PositionedKind::has_arrow()` は Select を除外する
 - `item` のハイライトは `data-highlighted`（仮想フォーカス、実 DOM フォーカスは `trigger` に留まる）を使う。`trigger` は `:focus-visible` を受け取る
 - `Select` 状態機械と headless の自由関数 `root` は再エクスポートされない（エスケープハッチ: `fandhe_frontend_headless_ui::select::Select`）
+- Migration (v0.245 → v0.247): 再エクスポートする `value_text` は `data-bind-text` を出力しなくなった（headless-ui 0.75.0）
 - `@ark-ui/react` の JS/TS API とは別物（Rust 製）
 - `@chakra-ui/react` の JS/TS API とは別物（Rust 製）。
 

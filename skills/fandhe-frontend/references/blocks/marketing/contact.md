@@ -97,7 +97,7 @@ fn media() -> Node {
 - 全 block は静的な表示例で `<form>` 要素を出力しない（フォーム系 block も入力欄・送信ボタンを並べるのみで、送信先やバリデーションを持たない）。データの取得・送信・状態管理は行わない
 - `contact-image-info` の電話・メールリンクは `tel:` / `mailto:` の実プロトコルリンクだが、番号・アドレスは架空値（電話は北米の架空番号用予約域 555-01xx、メールは RFC 2606 の予約ドメイン `example.com`）。住所リンクはリポジトリへの固定外部 URL で、実在の地図サービスへは接続しない
 - 公式ページの差分メモ（`contact-image-info`）: 見出しは `h3`（ページ側が `## Demo` として `h2` を出すため）、`href="#"` の死リンクは使わない、アイコンは自作の幾何アイコン（線画）、`id` や `aria-labelledby` は出力しない、ブレークポイントは `48rem`（`md`）固定
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: `site/blocks/<slug>.md`、`crates/docs-site/src/blocks/marketing/contact/<slug_snake>.rs`。`rust` フェンスは rs の `// blocks-code:begin` 〜 `end` 範囲と一致
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: `site/blocks/<slug>.md`、`crates/docs-site/src/blocks/marketing/contact/<slug_snake>.rs`。`rust` フェンスは rs の `// blocks-code:begin` 〜 `end` 範囲と一致
 
 ## Related
 

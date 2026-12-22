@@ -20,7 +20,8 @@ pub fn init_tracing(output: TracingOutput) -> WorkerGuard;
 
 impl TracingLayer {
     pub fn new(config: &TracingConfig) -> Self;
-    pub fn record_response(&self, head: &RequestHead, elapsed: Duration);
+    // v0.7.0 で status を追加
+    pub fn record_response(&self, head: &RequestHead, status: u16, elapsed: Duration);
 }
 
 // v0.2.0 で公開
@@ -46,11 +47,15 @@ impl Sampler {
 ## Notes
 
 - これは Rust 製 fandhe-backend の API であり、JS/TS の `hono` や Go の `go-echo` の同名機能（トレーシングミドルウェア）とは別物
-- 記録フィールドは `method`・`path`・`elapsed_ms` の 3 つに限定。ヘッダ値（`Authorization`/`Cookie` 等）・ボディ・クエリ文字列は一切記録しない。`path` はクエリ文字列（`?` 以降）を必ず除去してから記録する
+- 記録フィールドは `method`・`path`・`status`・`elapsed_ms` の 4 つに限定（`status` は v0.7.0 で追加。`Interceptor::map_response` 適用後に実際に送出した値）。ヘッダ値（`Authorization`/`Cookie` 等）・ボディ・クエリ文字列は一切記録しない。`path` はクエリ文字列（`?` 以降）を必ず除去してから記録する。制御文字（C1・U+0085 を含む）・U+2028〜U+202E・U+2066〜U+2069・`\\` は `\\u{85}` の形にエスケープする（C1・U+2028・U+2029 は v0.7.3、双方向の書式文字と `\\` は v0.8.0 で追加）
 - `init_tracing` の戻り値 `WorkerGuard` はプロセス終了までスコープを保持すること。drop すると非同期 writer のフラッシュスレッドが停止し以降のログが失われる
 - 非同期・バッファ済み writer は lossy（バックプレッシャ時にイベントを黙って破棄する）。欠落を許容できないログには不向き
 - 記録は応答時の 1 イベントに統合済み（TASK-10.2、span は生成しない）
 - `Sampler`（v0.2.0 で `pub` 公開）: `interval` 回に 1 回だけ `true` を返す単体のサンプリングカウンタ（`AtomicU64` の `fetch_add` で原子的に判定、複数スレッドから同時呼び出し可）。`TracingLayer` 内部の実装をそのまま外部から再利用したい場合に使う
+- 応答が完走しなかった要求（Upgrade 委譲・書き込み失敗・ストリーミング打ち切り・パースエラー応答等）は記録されない
+- Migration (v0.6 → v0.7): `TracingLayer::record_response` を直接呼ぶコードは第 2 引数に `status: u16` を足す（`Server::tracing` だけを使うコードは変更不要）。ログを行の形で解析している場合は `status` の追加に対応する
+- Migration (v0.7 → v0.8): `\` を含む path の出力が `\u{5c}` に変わる。ログを照合している場合は期待値を合わせる（`exclude_paths` の照合は変わらない）
+- 出典: https://docs.rs/crate/fandhe-backend-plugin-tracing/0.8.1/source/src/layer.rs（0.8.1、git 285983d2d、取得 2026-12-22）
 
 ## Related
 

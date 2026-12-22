@@ -4,10 +4,10 @@
 
 ```toml
 [dependencies]
-fandhe-backend-core = { version = "0.6.1", features = ["graphql"] }
-fandhe-backend-http = "0.6.1"
-fandhe-backend-routes = "0.6.1"
-fandhe-backend-plugin-graphql = "0.6.1"
+fandhe-backend-core = { version = "0.8.1", features = ["graphql"] }
+fandhe-backend-http = "0.8.1"
+fandhe-backend-routes = "0.8.1"
+fandhe-backend-plugin-graphql = "0.8.1"
 async-graphql = { version = "7", default-features = false, features = ["dynamic-schema"] }
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "signal"] }
 ```
@@ -66,10 +66,12 @@ async fn main() -> std::io::Result<()> {
 
 ```bash
 # クエリ実行（{"data":{"hello":"world"}} を確認）
-curl -s -X POST http://127.0.0.1:3000/graphql -d '{"query":"{ hello }"}'
+curl -s -X POST http://127.0.0.1:3000/graphql \
+    -H 'Content-Type: application/json' -d '{"query":"{ hello }"}'
 
 # variables 付きクエリ実行（{"data":{"echo":"hi"}} を確認）
 curl -s -X POST http://127.0.0.1:3000/graphql \
+    -H 'Content-Type: application/json' \
     -d '{"query":"query($v: String!) { echo(value: $v) }","variables":{"v":"hi"}}'
 
 # 無関係パス（GraphQL インターセプトが波及しないことを確認）
@@ -82,3 +84,5 @@ curl -s http://127.0.0.1:3000/
 - `#[Object]` 派生マクロではなく `async_graphql::dynamic`（実行時スキーマ構築 API）を使う。派生マクロの生成コードは workspace の forbid lint と衝突しうる
 - クエリ深さ・複雑度制限（`limit_depth` / `limit_complexity`）は本体クレートが既定値を提供しないため、呼び出し側で必ず設定する
 - introspection は `async-graphql` の既定で有効のまま。本番相当の非開発環境では `Schema::disable_introspection` の追加を検討する
+- Migration (v0.7 → v0.8): BREAKING。`POST /graphql` は `Content-Type: application/json` がちょうど 1 件でないと 415、`variables` がオブジェクト・`null`・省略以外だと 400 になる。別オリジンのブラウザから呼ぶ場合は CORS プリフライトの配線が要る
+- v0.7.0 で追加: `GraphQlConfig::with_request_data` で、ゲートが `RequestExtensions` に入れた検証結果を resolver の `ctx.data_opt::<T>()` へ渡せる

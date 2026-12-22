@@ -104,7 +104,7 @@ fn row(direction: MarqueeDirection, decorative: bool, attr: &'static str) -> Nod
 - 全 block は静的な表示例で `<form>` を持たない。ロゴはビルド時生成のプレースホルダー SVG、社名は架空
 - `logo-cloud-marquee` のアニメーション・両端フェード・`prefers-reduced-motion: reduce` 時の折り返し表示・hover / focus 時の一時停止は `marquee` 部品が内蔵する契約。本 block は `--fandhe-marquee-*` custom property（フェード幅・間隔・速度）を上書きするのみで、アニメーション CSS は書かない。2 段目は 1 段目と同一内容の再掲のため `decorative: true`（`aria-hidden` + `inert`）で二重読み上げを防ぐ
 - 公式ページの差分メモ（`logo-cloud-marquee`）: 参照元の `speed`（px/s 指定）は `marquee` 部品の契約外のため不採用。速度・間隔は `--fandhe-marquee-duration` / `--fandhe-marquee-gap`（秒指定）で与える
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: `site/blocks/<slug>.md`、`crates/docs-site/src/blocks/marketing/logo_cloud/<slug_snake>.rs`。`rust` フェンスは rs の `// blocks-code:begin` 〜 `end` 範囲と一致
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: `site/blocks/<slug>.md`、`crates/docs-site/src/blocks/marketing/logo_cloud/<slug_snake>.rs`。`rust` フェンスは rs の `// blocks-code:begin` 〜 `end` 範囲と一致
 
 ## Related
 

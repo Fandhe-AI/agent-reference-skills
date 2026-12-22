@@ -31,7 +31,7 @@ assert_eq!(render(&greeting), r#"<p class="greeting">hello, world</p>"#);
 | `fn text(s: impl Into<String>) -> Node` | function | テキストノードを組み立てる（既定エスケープの入口 API） |
 | `fn raw_html(s: impl Into<String>) -> Node` | function | 生 HTML ノードを組み立てる。エスケープを迂回できる唯一の明示的オプトイン API（React の `dangerouslySetInnerHTML` 相当） |
 | `fn render(node: &Node) -> String` | function | ノード木を HTML 文字列にレンダリングする |
-| `fn escape_html(input: &str) -> String` / `fn escape_html_into(input: &str, out: &mut String)` | function | `render()` が内部で使うエスケープ関数。`&`/`<`/`>`/`"`/`'` をエンティティ化する（OWASP XSS Prevention Cheat Sheet Rule #1 準拠） |
+| `fn escape_html(input: &str) -> Cow<'_, str>` / `fn escape_html_into(input: &str, out: &mut String)` | function | `render()` が内部で使うエスケープ関数。`&`/`<`/`>`/`"`/`'` をエンティティ化する（OWASP XSS Prevention Cheat Sheet Rule #1 準拠）。対象文字を含まない入力は `Cow::Borrowed`（確保なし） |
 
 ## Notes
 
@@ -46,8 +46,10 @@ assert_eq!(render(&greeting), r#"<p class="greeting">hello, world</p>"#);
 - `format!("<div>{}</div>", user_input)` のような文字列組み立てによる HTML 生成は既定エスケープの保証が一切効かないため禁止
 - ネスト 3 段を超えたら関数抽出、意味のあるまとまりには中間 `let` 束縛で名前を付けるのが可読性規約。整形は `cargo fmt` に委ねる
 - `href` / `src` 等 URL 属性の値は `is_safe_url` を通過したものだけが出力され（`javascript:` 等は属性ごと省略）、`on*` イベントハンドラ属性は値によらず一律出力されない。`script` / `style` / `iframe` のインライン内容は `text()` を経由するため JS/CSS としては動作せず、外部ファイル参照（`src` / `href`）が推奨。インラインが不可避な場合のみ `raw_html()` をレビュー済みオプトインで使う。JSON-LD の埋め込みには `json_ld()` を使う（[コンポーネント記述 API](../api/component-api.md) 参照）
-- `fandhe-frontend-core` 0.4.6 の `tags` モジュールは 41 のタグヘルパーを提供する（ソースで確認）
-- ハイドレーション・状態管理（`fandhe-frontend-interactive`）は本ガイドの範囲外
+- `fandhe-frontend-core` 0.8.1 の `tags` モジュールは 41 のタグヘルパーを提供する（ソースで確認）
+- ハイドレーション・状態管理（`fandhe-frontend-interactive`）は本ガイドの範囲外。静的部分と束縛点を固定する `template!` は [テンプレート API](../api/template-api.md)
+- Migration (v0.4 → v0.8): `escape_html` の戻り値は `String` から `Cow<'_, str>` へ変更
+- Source: https://fandhe-ai.github.io/fandhe-frontend/guides/component-authoring/ （git SHA `0f1c59706`、取得 2026-12-22）
 
 ## Related
 

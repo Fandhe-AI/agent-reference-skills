@@ -110,7 +110,7 @@ fn instance(root_id: &'static str, selected: &'static str) -> Node {
 - 全 block は静的な表示例で `<form>` を持たない。docs サイトは JS ハイドレーションを行わないため、選択していないタブは `disabled`、クリップボードは未コピー（idle）状態の固定表示、「外部で開く」は遷移先を持たず押下不能。実際のコピー・遷移には `fandhe-frontend-wasm-full` の JS 配線が必要。コード片はプレビューと同内容の自己完結の Rust コードで、実企業名・実クレデンシャル・PII を含まない。
 - 差分メモ（`example-preview-tabs`）: 主参照 R0092（カード内のプレビュー/コード切替）に対し、タブ列と同じ行の右端へコピー・外部で開く操作を並べる。集約元 R0093（タブ + 右寄せの外部リンク）の差分は「コピー操作が無い」程度に小さく基本仕様に含まれるため 3 つ目のインスタンスは追加しない。参照元の文言・配色・アイコンは持ち込まない。
 - `example-preview-toolbar` の差分メモは公式 md を参照（主参照 R0094）。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: 公式 md `site/blocks/<slug>.md`、Rust ソース `crates/docs-site/src/blocks/docs/example_preview/<slug_snake>.rs`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: 公式 md `site/blocks/<slug>.md`、Rust ソース `crates/docs-site/src/blocks/docs/example_preview/<slug_snake>.rs`。
 
 ## Related
 

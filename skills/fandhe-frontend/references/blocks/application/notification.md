@@ -114,7 +114,7 @@ fn notification_item(
 - docs-site は crates.io 未公開の crate で、`demo()` は利用者が `use` できる API ではない。コードの `crate::blocks::dummy_assets`（架空の人名・アバター画像等）も docs-site 内部で未公開のため、コピー利用時は自前のデータ・画像へ差し替える。
 - すべての Demo は無 JS の静的表示で、ポップオーバーは開いた状態・操作メニューは閉じた状態で固定し、`<form>` を持たない。ベルボタン・メニュートリガー・フッターボタンは `disabled` 固定（押しても何も起きない dead control を避けるため）。人名は架空のデータ。
 - `notification-tray-tabs` の差分メモ: `popover` の `positioner` は既定でオーバーレイ配置（`position: absolute`）だが、掲示用に `position: static` へ中和している。タブは実物の `tabs` 部品で、選択状態は初期値で固定。無 JS のため「未読」パネルを可視化する目的で代表構成を `selected` 違いの 2 インスタンスで併記する。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: `crates/docs-site/src/blocks/application/notification/notification_tray_tabs.rs`（コードは `// blocks-code:begin`〜`end` の範囲）、公式 md は `site/blocks/<slug>.md`。`notification-tray` は同ディレクトリの `notification_tray.rs`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: `crates/docs-site/src/blocks/application/notification/notification_tray_tabs.rs`（コードは `// blocks-code:begin`〜`end` の範囲）、公式 md は `site/blocks/<slug>.md`。`notification-tray` は同ディレクトリの `notification_tray.rs`。
 
 ## Related
 

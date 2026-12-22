@@ -115,7 +115,7 @@ pub fn demo() -> Node {
 - docs-site は crates.io 未公開の crate で、`demo()` は利用者が `use` できる API ではない。利用者は block のコード例をコピーし、既存部品を合成して使う。
 - Motion+ `examples/game-ui`（ゲーム風 UI カテゴリの実例）参照のモーダル入場アニメーション例。`<form>` は使わず、無 JS のためモーダルが既に開いた状態のみを固定表示する。静的デモは閉じる機構を持たないため `aria-modal` は `false`。
 - 公式 md は Motion+ が購入者限定素材のため取得手段・内部識別子は記載していない。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: `crates/docs-site/src/blocks/application/dialog/game_ui_modal.rs`（コードは `// blocks-code:begin`〜`end` の範囲）、公式 md は `site/blocks/game-ui-modal.md`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: `crates/docs-site/src/blocks/application/dialog/game_ui_modal.rs`（コードは `// blocks-code:begin`〜`end` の範囲）、公式 md は `site/blocks/game-ui-modal.md`。
 
 ## Related
 

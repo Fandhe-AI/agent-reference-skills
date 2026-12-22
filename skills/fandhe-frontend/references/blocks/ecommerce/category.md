@@ -117,7 +117,7 @@ pub fn demo() -> Node {
 - 全 block は無 JS の静的表示で `<form>` を持たない。カテゴリ名・説明文は架空データ。
 - 差分メモ（`category-split-panels`）: 見出しはページ側が `## Demo` として `h2` を出すため `HeadingLevel::H3`。参照元 R0826 の配色は持ち込まず `--fandhe-color-bg` ベースの淡い半透明面 + 既定 `--fandhe-color-fg` のトークン配色に置換（`category-featured-banner` の形 A の反転ペアとは逆の非反転ペア）。背景は共通ダミー素材、買い物導線リンクは死リンク `href="#"` を避け GitHub 固定リンク（repository ルート「GitHub で見る」・`/releases`「リリースを見る」）。レイアウト切り替えは `@media` ではなく `@container`（Demo ルートに `container-type: inline-size`、`40rem` 以上で 2 列）で、列数を変える要素は container 宣言要素とは別の内側ラッパーに分離。
 - 他 5 block の差分メモは公式 md を参照（`category-featured-banner` は主参照 R0823、R0608 を集約。`category-grid-captioned` は主参照 R0824。`category-mosaic-featured` は主参照 R0821）。
-- Rust ソースのディレクトリは `category_listing`（`category` ではない）。出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: 公式 md `site/blocks/<slug>.md`、Rust ソース `crates/docs-site/src/blocks/ecommerce/category_listing/<slug_snake>.rs`。
+- Rust ソースのディレクトリは `category_listing`（`category` ではない）。出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: 公式 md `site/blocks/<slug>.md`、Rust ソース `crates/docs-site/src/blocks/ecommerce/category_listing/<slug_snake>.rs`。
 
 ## Related
 

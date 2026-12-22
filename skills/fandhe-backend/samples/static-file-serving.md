@@ -4,10 +4,10 @@
 
 ```toml
 [dependencies]
-fandhe-backend-core = { version = "0.6.1", features = ["static"] }
-fandhe-backend-http = "0.6.1"
-fandhe-backend-routes = "0.6.1"
-fandhe-backend-plugin-static = "0.6.1"
+fandhe-backend-core = { version = "0.8.1", features = ["static"] }
+fandhe-backend-http = "0.8.1"
+fandhe-backend-routes = "0.8.1"
+fandhe-backend-plugin-static = "0.8.1"
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
 ```
 
@@ -48,3 +48,5 @@ curl -si --path-as-is http://127.0.0.1:3000/../Cargo.toml # パストラバー�
 - 先頭が `.` のセグメント（ドットファイル・ドットディレクトリ）は一律拒否するため、`root` 配下に `.env`・`.git/config` 等が誤って置かれていても配信されない
 - ファイル未検出・検証失敗・サイズ超過（`max_file_bytes`、既定 8 MiB）は一律 404（存在オラクルを作らないフェイルクローズ）。ファイル I/O は `tokio::task::spawn_blocking` に閉じ、非同期ランタイムスレッドをブロックしない
 - `Server::static_files` を未登録のまま `static` feature を有効化しても完全にフォールスルーする（opt-in）
+- v0.7.0 以降は `HEAD` も `GET` と同じく静的配信が先に応答する。同じパスにファイルがある `HEAD` ルートには届かないため、mount の外へ置く
+- Migration (v0.7 → v0.8): HTTP/1.1 の要求に `Host` が無いと 400 になる（curl は自動で付ける。生ソケットのクライアントや試験では自分で付ける）

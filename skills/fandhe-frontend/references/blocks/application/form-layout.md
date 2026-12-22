@@ -109,7 +109,7 @@ fn bio_row(id: &str) -> Node {
 - 各 block の `BLOCK.parts` の label と公式 md 冒頭の使用部品は一致する（`BLOCK` の構造は [overview.md](./overview.md) を参照）。
 - 静的表示で、`<form>` 要素は一切持たず、データの取得・送信・バリデーションを行わない（ボタンはすべて `type="button"`）。実際の送信処理は利用側の Rust / JS コードで実装する。文言・氏名・会社名は架空。
 - 差分メモの要点: `form-layout-stacked` のチェックボックス・ラジオは初期状態を固定した静的表示で、操作を許すと見た目の状態と実際の値が食い違うため `disabled: true` を指定する。ファイル選択欄の `<input type="file">` はすべて `hidden` で、ネイティブのファイル選択 UI は表示されない。`form-layout-inline-labels` は説明リスト版（集約元）の統合で、variant B は保存ボタンを持たない。`form-layout-property-panel` は集約元 4 件で、`number_input` の増減ボタンと入力本体は静的固定のため `readonly`（`aria-valuenow` が初期値のまま更新されず表示値とずれるのを防ぐ）、`segment_group` / `collapsible` の trigger は開閉・切替が JS ハイドレーション前提のためネイティブ `disabled` で操作不能にする。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: 公式 md は `site/blocks/<slug>.md`、Rust ソースは `crates/docs-site/src/blocks/application/form_layout/<slug_snake>.rs`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: 公式 md は `site/blocks/<slug>.md`、Rust ソースは `crates/docs-site/src/blocks/application/form_layout/<slug_snake>.rs`。
 
 ## Related
 

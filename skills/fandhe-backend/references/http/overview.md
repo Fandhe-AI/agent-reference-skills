@@ -18,6 +18,8 @@ use fandhe_backend_http::request::parse_request_head;
 | `buffer` | 読み取りバッファの接続単位再利用 |
 | `socket` | `TCP_NODELAY` 最適化（feature `net` 前提） |
 | `response` | HTTP/1.1 レスポンス直列化 |
+| `date` | `Date` ヘッダ値（IMF-fixdate）の整形（`HttpDate`、v0.7.0 で追加）。[`date`](./date.md) 参照 |
+| `preflight` | CORS プリフライト判定（`is_preflight` / `CorsPreflight`、v0.7.0 で追加）。[`preflight`](./preflight.md) 参照 |
 | `chunked` | chunked transfer-coding のデコード・エンコード |
 | `query` | クエリ文字列 key-value パーサー |
 | `cookie` | `Cookie` / `Set-Cookie` ヘッダの読み取り・構築時検証済み書き込み型 |
@@ -29,10 +31,12 @@ use fandhe_backend_http::request::parse_request_head;
 
 ## Notes
 
-- crate ルート doc（`src/lib.rs`）は依存を tokio `io-util` のみと書いているが、`Cargo.toml` は `memchr` も宣言しており（`docs/api/http-api.md` も「tokio + memchr の 2 件」）、`Cargo.toml` の方を正とした
+- crate ルート doc は実行時依存を tokio `io-util` のみと書いているが、`Cargo.toml` は `memchr` も宣言しており、`Cargo.toml` の方を正とした
+- `#![forbid(unsafe_code)]`。`Host` 値の検証モジュール `host` は非公開
 - 全パーサー・エンコーダーは sans-IO（ソケット I/O を持たない純関数・状態機械）として実装される。入力不足は `Incomplete` を返し、呼び出し元が追い読みして再入力する契約
 - エラー型に `thiserror` 等を使わず手実装している（依存最小化のため）
 - 各モジュールの DoS 対策上限値は [`body`](./body.md)・[`chunked`](./chunked.md)・[`query`](./query.md)・[`form`](./form.md)・[`cookie`](./cookie.md)・[`request`](./request.md) の各ページを参照
+- 出典: https://docs.rs/crate/fandhe-backend-http/0.8.1/source/src/lib.rs（2026-12-22、git 285983d2d）
 
 ## Related
 

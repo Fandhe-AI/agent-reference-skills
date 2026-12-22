@@ -4,9 +4,9 @@
 
 ```toml
 [dependencies]
-fandhe-backend-core = "0.6.1"
-fandhe-backend-http = "0.6.1"
-fandhe-backend-routes = "0.6.1"
+fandhe-backend-core = "0.8.1"
+fandhe-backend-http = "0.8.1"
+fandhe-backend-routes = "0.8.1"
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
 ```
 
@@ -44,3 +44,4 @@ curl -v http://127.0.0.1:3000/missing     # 404 応答（未登録パス）
 - `127.0.0.1` 固定でループバックにのみ待ち受ける。外部公開時はバインドアドレスを明示的に変更する必要がある
 - `Router` は `impl Handler for Router` により `Server::handler` にそのまま渡せる
 - 本番運用では `bound.run()`（シグナル無視）ではなく `bound.run_until(shutdown)` を使う（[graceful-shutdown.md](./graceful-shutdown.md) 参照）
+- v0.7.0 以降、`GET` を登録したパスは `HEAD` にも `GET` のハンドラで応答し（本文なし）、405 の `Allow` に `HEAD` が含まれる

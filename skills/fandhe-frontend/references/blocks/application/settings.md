@@ -118,7 +118,7 @@ fn card_with(key_area: Node) -> Node {
 - 各 block の `BLOCK.parts` の label と公式 md 冒頭の使用部品は一致する（`BLOCK` の構造は [overview.md](./overview.md) を参照）。
 - 静的表示（docs サイトは JS ハイドレーションを行わない）。送信・取得は行わず、ダイアログ・メニュー・アコーディオンの開閉などは固定状態の併記。キー値は `fd_demo_` 接頭辞の架空データ、組織名・氏名・金額・URL も架空で、実在の企業・人物・PII・クレデンシャルを含まない。
 - 差分メモの要点（`settings-api-key-created`）: 版 B（複数キー行）は各行のコピーボタンを `clipboard` scope の外側の `input_group::button` にして `disabled` とする。`headless_clipboard` 配線は 1 root : 1 状態機械の契約で、Demo 内に `clipboard` root を複数置くと 1 つのコピーで他のキーまで「コピーしました」表示になるため、`clipboard` root は版 A の 1 個に限る。行ごとにコピーさせる実アプリでは `clipboard` を行ごとに別のマウントルートへ置き個別に `mount` / `hydrate` する。他の block も主参照 + 集約元の複数版を併記する構成で、配色・文言・アイコンは持ち込まない。
-- 出典（pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9`）: 公式 md は `site/blocks/<slug>.md`、Rust ソースは `crates/docs-site/src/blocks/application/settings/<slug_snake>.rs`。
+- 出典（pin SHA `789ed857be543f12e05c0b91915677b4bf555c37`）: 公式 md は `site/blocks/<slug>.md`、Rust ソースは `crates/docs-site/src/blocks/application/settings/<slug_snake>.rs`。
 
 ## Related
 

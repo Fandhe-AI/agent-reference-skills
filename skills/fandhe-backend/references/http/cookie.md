@@ -109,6 +109,7 @@ assert_eq!(cookie.to_header_value(), "__Host-sid=abc; Path=/; Secure; HttpOnly")
 - `session` 系は後から汎用の `same_site(SameSite::None)` で opt-out できる（型による排除は入口のみ）。TLS はリバースプロキシで終端する前提（`Secure` は外せない）
 - Migration (v0.4.2 → v0.5.0): 接頭辞付きの名前は `host_prefixed` / `secure_prefixed` で作る（`SetCookie::new` は `ReservedPrefix` で拒否する）。`CookieError` を網羅 match している場合は `_ =>` アームを足す
 - セッション ID 等のシークレットには `http_only()` の付与を強く推奨する（XSS 経由の cookie 窃取防止）
+- 出典: https://docs.rs/crate/fandhe-backend-http/0.8.1/source/src/cookie.rs（2026-12-22、git 285983d2d）
 
 ## Related
 
