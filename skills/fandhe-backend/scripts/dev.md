@@ -23,7 +23,7 @@ curl -v http://127.0.0.1:3000/health      # 200 応答
 cargo run
 ```
 
-コピー後は `Cargo.toml` の依存から `path = ...` を外し、`version = "0.6.1"` のみの crates.io 版参照に切り替える。
+コピー後は `Cargo.toml` の依存から `path = ...` を外し、`version = "0.8.1"` のみの crates.io 版参照に切り替える。
 
 ## feature 別サンプルを実行する（fandhe-backend 本体クローン内）
 
@@ -36,6 +36,15 @@ cargo run --release --example ws_nfr6 -p fandhe-backend-core --features websocke
 
 # graphql
 cargo run --release --example graphql_nfr6 -p fandhe-backend-core --features graphql
+
+# graphql（認証ゲートの結果を resolver で読む。待受は 3006、v0.7.0 で追加）
+cargo run --example graphql_auth -p fandhe-backend-core --features graphql
+
+# openapi（NFR-6 計測専用、v0.7.0 で追加）
+cargo run --release --example openapi_nfr6 -p fandhe-backend-core --features openapi
+
+# unstable-per-core（実験 feature。semver 対象外で Linux のみ動作。専有機受入計測用、v0.7.0 で追加）
+cargo run --release --example per_core_accept -p fandhe-backend-core --features unstable-per-core
 
 # webrtc（in-process、攻撃表面が大きいため通常は webrtc-proxy を推奨）
 cargo build --release --example webrtc_nfr6 -p fandhe-backend-core --features webrtc
@@ -77,6 +86,9 @@ cargo run --release --example minimal -p fandhe-backend-core
 
 # graceful shutdown（BoundServer::run_until + tokio::signal::ctrl_c の利用例）
 cargo run --example graceful_shutdown -p fandhe-backend-core
+
+# Cloud Run 向けの最小構成（0.0.0.0 で待ち受け、PORT 既定 8080。TLS 終端の背後が前提。v0.7.0 で追加）
+PORT=8081 cargo run --example cloud_run -p fandhe-backend-core
 
 # async ハンドラ（Router::route_async / route_param_async による最小 todo API）
 cargo run --example todo_async -p fandhe-backend-core

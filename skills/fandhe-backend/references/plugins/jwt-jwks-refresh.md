@@ -12,20 +12,20 @@
 
 ```toml
 [dependencies]
-fandhe-backend-plugin-jwt = { version = "0.6.1", features = ["jwks-refresh"] }
+fandhe-backend-plugin-jwt = { version = "0.8.1", features = ["jwks-refresh"] }
 ```
 
-ガイドの配線例（説明用でコンパイル検証の対象外。`HttpJwksFetcher` は利用側が実装する取得関数）:
+ガイドの配線例（`HttpJwksFetcher` は利用側が実装する取得関数、`policy` も利用側で用意する）:
 
 ```rust
 use std::time::Duration;
 
 use fandhe_backend_plugin_jwt::{
-    JwksRefresher, JwtAuthenticator, JwtGate, NoExtraClaims, RefreshConfig, SharedKeySet,
+    JwksRefresher, JwtAuthenticator, JwtGate, KeySet, NoExtraClaims, RefreshConfig, SharedKeySet,
 };
 
 // 起動直後は空の鍵集合から始め、最初の取得で埋める
-let keys = SharedKeySet::new(/* 初期の KeySet */);
+let keys = SharedKeySet::new(KeySet::empty());
 
 // 周期は必須。min_interval の既定は 10 秒、fetch_timeout の既定は 5 秒、max_stale は opt-in
 let cfg = RefreshConfig::builder(Duration::from_secs(300))
@@ -163,19 +163,20 @@ impl<E> JwtAuthenticatorBuilder<E> {
 ## Notes
 
 - v0.6.0 で追加。feature `jwks-refresh` が必要で既定は無効（有効にしないとコードも依存も増えない）
-- **HTTP クライアントも TLS も持たない。** JWKS を実際に取得する `JwksFetcher` はアプリが書いて渡す（どの HTTP クライアントを使うかは利用側の選択、クライアントの版選定と脆弱性監査も利用側の責務）。ガイドに `reqwest` を使った実装例がある（コンパイル検証の対象外）。`RequestGate::check` は同期・I/O なしの契約のため、取得は必ずゲートの外のタスクで行う
+- **HTTP クライアントも TLS も持たない。** JWKS を実際に取得する `JwksFetcher` はアプリが書いて渡す（どの HTTP クライアントを使うかは利用側の選択、クライアントの版選定と脆弱性監査も利用側の責務）。ガイドに `reqwest` を使った実装例がある。`RequestGate::check` は同期・I/O なしの契約のため、取得は必ずゲートの外のタスクで行う
 - タスクの動作: 一定周期で JWKS を取得し `SharedKeySet::set` で差し替える。知らない `kid` のトークンが来たときは最小間隔の下限を守って取り直す。取得に失敗したら現行の鍵を保持する。`max_stale`（opt-in）を超えて更新できない場合は鍵集合を空にし全トークンを拒否する。次の周期は `period.min(max_age).max(min_interval)`（`max_age` なしは `period`）。失敗時の再試行は `min_interval` 後。起動直後は「タスク開始」を最後の成功とみなして鮮度期限を数える
 - 待機の優先順位は 停止 > 鮮度超過 > 取得時刻 > 取得の合図。取得中に鮮度超過が来た場合は取得を捨てずに鍵集合を空にして待ち続ける
 - **タスクは spawn しないと動かない。** `RefreshTask` は `Future<Output = ()>`。spawn しない・途中で drop すると、定期取得に加え `max_stale` によるフェイルクローズも働かない（鍵集合は現行のまま残る）。time ドライバ付き（`enable_time`）のランタイムで spawn する。`JwksRefresher::new` / `with_observer` 自体はタイマーも基準時刻も作らずランタイム外でも呼べる
 - `RefreshHandle` は `Clone` できず、drop すると `shutdown()` と同じく停止する。サーバの寿命の間は保持する。`shutdown` は取得中でも取得の future を即座に drop して終わる
 - `RefreshTrigger`（`handle.trigger()` で得る、`Clone` 可）は `tokio::sync::Notify` の許可 1 つに畳まれ、ブロックも I/O もしない。最小間隔より短い間に届いた合図は「直前の取得開始 + 最小間隔」の 1 回の取得にまとまる。保持してもタスクは生きない・止まらない。停止後の合図は何もしない。`kid` は読まない（取得先は構築時に固定）
+- `unknown_key_min_interval` は通知専用の設定で、取り直しの間隔には効かない（取り直し側は `RefreshConfig` の `min_interval`）
 - 合図の登録は `unknown_key_notifier` ではなく `jwks_refresh_trigger` を使う。`RefreshTrigger` は `UnknownKeyNotifier` も実装するが、`unknown_key_notifier` で登録すると `NotifyThrottle`（既定 10 秒・秒精度）の後ろに並び取り直しの遅延が延びる。`jwks_refresh_trigger`（枠は 1 つ、再度呼ぶと後勝ち）は間引きを通らず未知 `kid` のたびに合図し、判定確定後に同期・非ブロックで送られる
 - 未知 `kid` のトークンはその場で 401 のままで、取り直しの完了は待たない
 - 発行元が `{"keys":[]}` を返した場合は成功として反映され、全トークンが拒否される。反映されるのは `KeySet::from_json` の検査を通った集合だけで、落ちた応答は失敗（`Parse`）として扱われ現行の鍵が残る
 - 観測口 `RefreshObserver` は同期・非ブロック・I/O なし・panic なしの契約（`UnknownKeyNotifier` と同じ）。panic してもタスクは止まらない（`panic = "abort"` では保護が効かない）。`RefreshStatus` は `#[non_exhaustive]`、`handle.status()` で取得。`consecutive_failures` は成功で 0 に戻り、`is_cleared` は次の成功で `false` に戻る
 - 取得関数自身が panic した場合は `RefreshFailure::Panicked` として扱われる（契約としては panic しないこと）
-- Adapted: 原本の依存例は `version = "..."` だが、本スキルの対象版 0.6.1 を明記した
-- 出典: https://fandhe-ai.github.io/fandhe-backend/guides/jwks-refresh/ ・ https://docs.rs/crate/fandhe-backend-plugin-jwt/0.6.1/source/src/refresh.rs ・ https://docs.rs/crate/fandhe-backend-plugin-jwt/0.6.1/source/src/refresh/task.rs
+- Adapted: 原本の依存例は `version = "..."` だが、本スキルの対象版 0.8.1 を明記した
+- 出典: https://fandhe-ai.github.io/fandhe-backend/guides/jwks-refresh/ ・ https://docs.rs/crate/fandhe-backend-plugin-jwt/0.8.1/source/src/refresh.rs ・ https://docs.rs/crate/fandhe-backend-plugin-jwt/0.8.1/source/src/refresh/task.rs
 
 ## Related
 

@@ -63,6 +63,7 @@ assert_eq!(err.body, br#"{"error":"item not found"}"#);
 - `Content-Type` は `Response::with_content_type` を使って設定する（このクレートの唯一の CRLF 混入対策済みヘッダ付与経路）
 - `IntoResponse` は `Result<T, E>`（両辺が `IntoResponse` を実装）にも blanket impl されており、ハンドラ内で `?` 演算子によりエラーを伝播させたあと境界で 1 回だけ `.into_response()` を呼ぶ使い方を想定する
 - `HttpError` は `Display` / `std::error::Error` を実装する（`<status> <message>` 形式）
+- 出典: https://docs.rs/crate/fandhe-backend-http/0.8.1/source/src/error.rs（2026-12-22、git 285983d2d）
 
 ## Related
 

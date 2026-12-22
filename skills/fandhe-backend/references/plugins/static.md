@@ -15,7 +15,13 @@ let config = StaticFilesConfig::builder("/static", "./public").build()?;
 ```
 
 ```rust,ignore
-pub async fn try_handle_static(head: &RequestHead, config: &StaticFilesConfig) -> Option<Response>;
+pub async fn try_handle_static(head: &RequestHead, config: &StaticFilesConfig) -> Option<Response>; // GET のみ
+
+// v0.7.0 で追加
+pub async fn try_handle_static_head(
+    head: &RequestHead,
+    config: &StaticFilesConfig,
+) -> Option<Response>; // HEAD のみ
 ```
 
 ## Options / Props
@@ -45,6 +51,10 @@ pub async fn try_handle_static(head: &RequestHead, config: &StaticFilesConfig) -
 - ディレクトリ解決時は `index.html` を試す（SPA 向けの最小既定）
 - `fallthrough_on_miss(true)` は未一致時に `None` を返すのみで、二層防御（字句検証・`canonicalize` 後 root 配下チェック）自体はマウント一致リクエストに対して従来どおり適用される
 - 組み込み MIME テーブルに `webmanifest`（`application/manifest+json`）を含む。`mime()` で未登録でも Web App Manifest はテーブルのみで正しい Content-Type が解決される
+- メソッドは大文字の完全一致（`GET` / `HEAD`）。`get` / `Get` は静的ファイルを返さず既定の `Handler` に渡る（v0.7.3）。`HEAD` には `GET` と同じステータスとヘッダ（`Content-Length`・圧縮時の `Content-Encoding` を含む）を本文なしで返す（v0.7.0）
+- 字句検査に加え、`canonicalize` 後の実体パスでも root から先の先頭ドット要素を 404 にする。Kubernetes の ConfigMap / Secret ボリューム（`<mount>/<key>` → `..data/<key>`）をそのまま root にすると全キーが 404 になる。公式の推奨は、イメージに焼き込むか initContainer で実体を emptyDir へコピーして root にする方法
+- Migration (v0.6 → v0.7): 静的配信の mount 配下では `HEAD` も静的配信が先に応答する。同じパスにファイルがある自作の `HEAD` ルートには届かないため mount の外へ移す（ファイルのないパスは `fallthrough_on_miss(true)` で届く）。0.7.3 から小文字の `get` は配信しない
+- 出典: https://docs.rs/crate/fandhe-backend-plugin-static/0.8.1/source/src/lib.rs（0.8.1、git 285983d2d、取得 2026-12-22）
 
 ## Related
 

@@ -23,7 +23,7 @@ cargo add fandhe-backend-core --features websocket
 cargo add fandhe-backend-core --features graphql,openapi,cors
 ```
 
-feature を何も指定しない場合、`fandhe-backend-plugin-*` の依存・コードは一切バイナリに含まれない（pay-for-what-you-use）。`fandhe-backend-core` の feature 一覧: `websocket` / `graphql` / `webrtc-proxy` / `webrtc` / `tracing` / `openapi` / `cors` / `compression` / `static`。
+feature を何も指定しない場合、`fandhe-backend-plugin-*` の依存・コードは一切バイナリに含まれない（pay-for-what-you-use）。`fandhe-backend-core` の feature 一覧: `websocket` / `graphql` / `webrtc-proxy` / `webrtc` / `tracing` / `openapi` / `cors` / `compression` / `static`。v0.7.0 以降は実験 feature `unstable-per-core`（semver 対象外、Linux 以外の `Server::bind_per_core` は `Unsupported`）もある。v0.7.0 以降の tokio の下限は 1.51。
 
 ## Gate 型プラグイン（hub-wiring / jwt / csrf）を導入する
 
@@ -38,4 +38,4 @@ cargo add fandhe-backend-plugin-jwt
 cargo add fandhe-backend-plugin-csrf
 ```
 
-Gate 型の `fandhe-backend-plugin-hub-wiring` / `fandhe-backend-plugin-jwt` / `fandhe-backend-plugin-csrf` は `fandhe-backend-core` の feature を持たない独立クレート。直接依存に追加し、`Server::gate` で登録する。`fandhe-backend-plugin-jwt` と `fandhe-backend-plugin-csrf` は 0.5.0 で初公開（CHANGELOG 記載。0.4.2 以前の crates.io には存在しない）。0.6.1 時点の任意 feature（いずれも既定無効）は、`fandhe-backend-plugin-jwt` が `dpop` / `jwks-refresh`、`fandhe-backend-plugin-hub-wiring` が `dpop`（jwt の `dpop` を有効化）。
+Gate 型の `fandhe-backend-plugin-hub-wiring` / `fandhe-backend-plugin-jwt` / `fandhe-backend-plugin-csrf` は `fandhe-backend-core` の feature を持たない独立クレート。直接依存に追加し、`Server::gate` で登録する。`fandhe-backend-plugin-jwt` と `fandhe-backend-plugin-csrf` は 0.5.0 で初公開（CHANGELOG 記載。0.4.2 以前の crates.io には存在しない）。0.8.1 時点の任意 feature（いずれも既定無効）は、`fandhe-backend-plugin-jwt` が `dpop` / `jwks-refresh`、`fandhe-backend-plugin-hub-wiring` が `dpop`（jwt の `dpop` を有効化）。

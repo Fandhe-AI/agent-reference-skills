@@ -4,10 +4,10 @@
 
 ```toml
 [dependencies]
-fandhe-backend-core = { version = "0.6.1", features = ["compression"] }
-fandhe-backend-http = "0.6.1"
-fandhe-backend-routes = "0.6.1"
-fandhe-backend-plugin-compression = "0.6.1"
+fandhe-backend-core = { version = "0.8.1", features = ["compression"] }
+fandhe-backend-http = "0.8.1"
+fandhe-backend-routes = "0.8.1"
+fandhe-backend-plugin-compression = "0.8.1"
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
 ```
 
@@ -46,3 +46,4 @@ curl -si http://127.0.0.1:3000/large
 - `CompressionConfig::builder()` は最小圧縮対象サイズ `min_size`（既定 1024 バイト）・圧縮対象 `Content-Type` リスト `compressible_types`（既定 `text/*`・`application/json` 等）を提供する
 - 秘密情報を含みやすいレスポンスは BREACH 類似の情報漏洩リスクがあるため、対象 `Content-Type` から除外することを推奨する
 - `Server::compression` を未登録のまま `compression` feature を有効化しても完全にフォールスルーする（opt-in）
+- v0.7.3 以降、部分応答（206 / `Content-Range` 付き）と 205 は圧縮せず、圧縮した応答の強い `ETag` は弱い `ETag`（`W/` 付き）になる。`If-Match` は強い比較なので、この弱い `ETag` とは一致しない

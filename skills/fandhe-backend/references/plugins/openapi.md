@@ -44,6 +44,10 @@ impl OpenApiDoc {
 - `OpenApiDoc::from_json` の検証は構築時（起動シーケンス内）に一度だけ行い、リクエスト処理経路では再検証しない（fail-closed、実行時コストゼロ）
 - 本クレートは独立クレート = プラグイン境界。core / http / routes / 他プラグインのどこからも参照されない限り `utoipa` 系依存は外に現れない
 - `from_json(json)` は `OpenApiDoc` 構築時の必須引数であり既定値を持たない（未指定では構築できない）
+- パスは完全一致で比べ、クエリ付き（`/openapi.json?v=1` 等）は対象にせず次の処理へ進む
+- v0.8.0: 登録時は `HEAD /openapi.json` / `HEAD /openapi.yaml` にも `GET` と同じ status とヘッダ（`Content-Type`・`Content-Length` を含む）を本文なしで返し、利用者の `Handler`・`Router` より先に応答する。未登録時と、`openapi_with` で YAML 未登録のときの `/openapi.yaml` は従来どおりフォールスルー
+- Migration (v0.7 → v0.8): `Server::openapi()` と併せて自作した `HEAD /openapi.json`・`/openapi.yaml` の処理には届かなくなる
+- 出典: https://docs.rs/crate/fandhe-backend-plugin-openapi/0.8.1/source/src/lib.rs（0.8.1、git 285983d2d、取得 2026-12-22）
 
 ## Related
 

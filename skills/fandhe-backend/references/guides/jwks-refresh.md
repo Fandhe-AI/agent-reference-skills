@@ -16,22 +16,22 @@
 
 ```toml
 [dependencies]
-fandhe-backend-plugin-jwt = { version = "0.6.1", features = ["jwks-refresh"] }
+fandhe-backend-plugin-jwt = { version = "0.8.1", features = ["jwks-refresh"] }
 ```
 
 無効のままなら依存もコードも増えない。有効にすると、workspace に既にある `tokio`（`time`・`sync`）への optional 依存が加わるだけで、新しい crate は増えない。
 
 配線:
 
-```rust,ignore
+```rust,no_run
 use std::time::Duration;
 
 use fandhe_backend_plugin_jwt::{
-    JwksRefresher, JwtAuthenticator, JwtGate, NoExtraClaims, RefreshConfig, SharedKeySet,
+    JwksRefresher, JwtAuthenticator, JwtGate, KeySet, NoExtraClaims, RefreshConfig, SharedKeySet,
 };
 
 // 起動直後は空の鍵集合から始め、最初の取得で埋める
-let keys = SharedKeySet::new(/* 初期の KeySet */);
+let keys = SharedKeySet::new(KeySet::empty());
 
 // 周期は必須。min_interval の既定は 10 秒、fetch_timeout の既定は 5 秒、max_stale は opt-in
 let cfg = RefreshConfig::builder(Duration::from_secs(300))
@@ -163,13 +163,13 @@ fn parse_max_age(v: &str) -> Option<Duration> {
 - `FetchError` は固定文言で本文や URL を含まない。取得関数は panic しない（`panic = "abort"` の構成では panic の保護が効かない）
 - タスクは spawn しないと動かない。spawn しない・途中で drop すると、定期取得だけでなく `max_stale` によるフェイルクローズも働かない。time ドライバ付き（`enable_time`）のランタイムで spawn する
 - `RefreshHandle` を drop するとタスクが止まる。サーバの寿命の間は保持する。明示的に止めるには `handle.shutdown()`
-- 取り直しの合図は `unknown_key_notifier` ではなく `jwks_refresh_trigger` に登録する。通知の間引きを通らず、「最小間隔 + 取得時間」以内の追従が成り立つ
+- 取り直しの合図は `unknown_key_notifier` ではなく `jwks_refresh_trigger` に登録する。通知の間引きを通らず、「最小間隔 + 取得時間」以内の追従が成り立つ（間引きの間隔 `unknown_key_min_interval` は通知専用の設定で、取り直しには効かない）
 - 未知の `kid` のトークンはその場で 401 のままで、取り直しの完了は待たない
 - 発行元が `{"keys":[]}` を返した場合は成功として反映され、全トークンが拒否される
 - 観測は `RefreshObserver` と `handle.status()`。観測口はブロックせず panic もしない契約で、件数と種別だけを渡し、本文や URL は含まない
 - 反映されるのは `KeySet::from_json` の検査を通った集合だけ。検査に落ちた応答は失敗として扱われ、現行の鍵が残る
 - v0.6.0 で追加（crates.io 公開版 0.6.0 で利用可）。rustdoc は `fandhe_backend_plugin_jwt::refresh`、設計の詳細は原本記載の `docs/design/jwt-verify-plugin.md` 8 章
-- Adapted: 原本の依存例は `version = "..."` だが、本スキルの対象版 0.6.1 を明記した
+- Adapted: 原本の依存例は `version = "..."` だが、本スキルの対象版 0.8.1 を明記した
 - 出典: https://fandhe-ai.github.io/fandhe-backend/guides/jwks-refresh/
 
 ## Related

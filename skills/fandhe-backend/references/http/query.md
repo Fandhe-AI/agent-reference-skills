@@ -44,6 +44,7 @@ assert_eq!(pairs, vec![("a", "1"), ("a", "2")]);
 - percent-decode・`+` → 半角スペースのデコードは一切行わない（ルーティング層とのデコード差異による正規化バイパスを防ぐ契約）
 - 上限超過時は `QueryPairs` を一切生成せず `Err` を返す（fail-closed、部分結果を返さない）
 - `QueryPairs` はゼロコピーイテレータで、追加の割り当ては行わない
+- 出典: https://docs.rs/crate/fandhe-backend-http/0.8.1/source/src/query.rs（2026-12-22、git 285983d2d）
 
 ## Related
 

@@ -38,6 +38,7 @@ assert_eq!(decode_str("%E6%97%A5%E6%9C%AC%E8%AA%9E").unwrap(), "日本語");
 - `+` は空白に変換しない（`application/x-www-form-urlencoded` の意味論は [`form`](./form.md) の責務）
 - 不正シーケンスは置換文字（U+FFFD）へ黙殺せず、必ず `Err` として呼び出し元に伝える（フェイルクローズ）
 - デコードは 1 パス・再帰なしの `O(n)` で、出力長は常に入力長以下。入力は上流の `MAX_HEADER_BYTES`（16 KiB）で有界なため追加のサイズ上限は設けない
+- 出典: https://docs.rs/crate/fandhe-backend-http/0.8.1/source/src/percent.rs（2026-12-22、git 285983d2d）
 
 ## Related
 

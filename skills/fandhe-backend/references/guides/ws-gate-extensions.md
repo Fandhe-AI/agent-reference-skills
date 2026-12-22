@@ -10,6 +10,8 @@
 
 ゲートが拒否した upgrade は 101 を返さず、フックにもハンドラにも届かない。ゲートを登録していないサーバでは器は空で、クライアントが送ったヘッダが値になることはない。続けて張った別の接続にも値は現れない。
 
+`CsrfGate` は `GET` を通すため、別サイトからの WebSocket 接続を止めない。Cookie で認証する場合はフックで `Origin` も検査する（コード例は公式ガイド https://fandhe-ai.github.io/fandhe-backend/guides/feature-samples/ ）。
+
 ## Signature / Usage
 
 `TenantGate::verified` と `JwtGate::verified` は `&RequestHead` を取るので、WebSocket のコンテキストからは呼べない。代わりに型で引く。
@@ -17,13 +19,15 @@
 - hub 共通配線: `ctx.extensions().get::<TenantVerified>()` から `.tenant().org_id()`
 - `JwtGate`: `ctx.extensions().get::<GateVerified<E>>()` から `.claims()`。`E` はゲート登録時と同じ型でないと `None` になる
 
-`None` は拒否側に倒す（fail-closed）。以下は原本の説明用コード（`rust,ignore`、コンパイル検証の対象外。API の呼び出し形は各 rustdoc の doc test が「正」）。
+`None` は拒否側に倒す（fail-closed）。以下は原本のコード（コンパイル検査の対象。API の呼び出し形は各 rustdoc の doc test も「正」。`tenant_gate` は利用側で用意する）。
 
-```rust,ignore
+```rust,no_run
 use fandhe_backend_core::Server;
 use fandhe_backend_http::response::Response;
 use fandhe_backend_plugin_hub_wiring::TenantVerified;
-use fandhe_backend_plugin_websocket::handler::{WsMessageHandler, WsOpenContext};
+use fandhe_backend_plugin_websocket::handler::{
+    BoxFuture, WsHandlerError, WsMessage, WsMessageHandler, WsOpenContext, WsOutcome,
+};
 use fandhe_backend_plugin_websocket::{WebSocketConfig, WsHandshakeContext};
 
 struct MyHandler;
@@ -43,7 +47,10 @@ impl WsMessageHandler for MyHandler {
         let _ = org_id;
     }
 
-    // on_message ほかは省略
+    // on_message ほかは省略。必須の on_message は最小の実装を置く。
+    fn on_message(&self, _msg: WsMessage) -> BoxFuture<'_, Result<WsOutcome, WsHandlerError>> {
+        Box::pin(async { Ok(WsOutcome::Reply(Vec::new())) })
+    }
 }
 
 // 101 の前に拒否する書き方（推奨）。
