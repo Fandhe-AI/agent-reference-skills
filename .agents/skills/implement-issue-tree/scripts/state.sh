@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # state.sh — 状態ファイル（_/issue-trees/<親>.json）の書き込みを決定的に行う
 # 使い方（通常は run-verified.sh 経由。ホストがコマンドを組み立て、state 書込みエージェントが 1 回実行する）:
-#   bash state.sh --file _/issue-trees/N.json merge            （標準入力: [{"numbers":[…],"patch":{…}}…]）
-#   bash state.sh --file _/issue-trees/N.json init             （標準入力: [{"number":N,"type":"implement|verify-close"}…]）
+#   bash state.sh --file _/issue-trees/N.json merge            （標準入力: [{"numbers":[…],"patch":{…},"log":{…}?}…]）
+#   bash state.sh --file _/issue-trees/N.json init             （標準入力: [{"number":N,"type":"implement|verify-close"}…]、または {"entries":[…],"contract":{…}}）
 #   bash state.sh --file _/issue-trees/N.json hw-max --bytes B --version V
 #   bash state.sh --file _/issue-trees/N.json hw-set --bytes B --version V
 #   bash state.sh --nonce NONCE --file _/issue-trees/N.json verify [--page P]   （読み取り専用。標準入力なし）
@@ -12,7 +12,8 @@
 # 出力: 標準出力の最後の 1 行が `STATE_RESULT {"ok":true}` または `STATE_RESULT {"ok":false,"reason":"…"}`（reason は固定語彙: invalid-input / no-file / rewrite-failed / changed-concurrently / no-temp。patch の内容は出さない）。書き込みの失敗を含め結果を出せたら exit 0。
 #   verify だけは STATE_RESULT を出さず封筒 {nonce, payload, sha256} を 1 行で出す（lib/state-verify-lib.sh。outcome = ok / nofile / error。壊れた・読めないファイルは nofile にせず error）
 # 終了コード: 0 結果の行（verify は封筒）を出力した / 2 使い方の誤り（結果の行なし）/ 3 jq が無い・verify の封筒を作れない
-# 自衛: 書き込み先は _/issue-trees/<正の整数>.json の 1 形だけ。一時ファイルはその隣（<file>.XXXXXX・<file>.snap.XXXXXX・<file>.in.XXXXXX）に作り、TMPDIR を使わない。rm は自分が作った一時ファイルだけ。互換: macOS（bash 3.2）と Linux
+# 判断ログ: merge の log（許可キー・固定語彙・整数だけ）と init の contract は、書き換え成功後に _/issue-trees/N.log.jsonl へ 1 行 1 件で追記する（書き込み専用。ホストは読まない。不正な log・contract と追記の失敗は捨て、STATE_RESULT に影響させない）
+# 自衛: 書き込み先は _/issue-trees/<正の整数>.json と、その隣の .log.jsonl（symlink・非通常ファイルへは追記しない）。一時ファイルはその隣（<file>.XXXXXX・<file>.snap.XXXXXX・<file>.in.XXXXXX）に作り、TMPDIR を使わない。rm は自分が作った一時ファイルだけ。互換: macOS（bash 3.2）と Linux
 
 set -u
 unset POSIXLY_CORRECT
@@ -115,6 +116,10 @@ case "${mode}" in
     pf=$(mktemp "${file}.in.XXXXXX") || result no-temp
     printf '%s\n' "${body}" >"${pf}" || result no-temp
     st_rewrite "${file}" "${prog}" --slurpfile "${var}" "${pf}" --arg ts "${ts}" || rc=$?
+    # 判断ログは状態の書き換えが成功した後だけ。追記の成否は結果に影響させない
+    if [ "${rc}" -eq 0 ]; then
+      if [ "${mode}" = merge ]; then st_log_merge "${file}" "${pf}" "${ts}"; else st_log_init "${file}" "${pf}" "${ts}"; fi
+    fi
     ;;
   hw-max | hw-set)
     st_uint "${bytes}" || usage "--bytes は 0 以上の整数で指定する"

@@ -104,6 +104,7 @@ fi
 | conventional-commits.md | Conventional Commits 詳細規約があるか |
 | code-comment-style.md | コメント規約（役割・契約・理由を短く書く方針）があるか。ある場合は最新版か（「長さの目安」の節があり、「積極的に記載」「背景・経緯」を書く対象にしていないこと。満たさなければ旧版） |
 | out-of-scope-tracking.md | スコープ外事項の追跡規約（Issue 確認→ユーザー承認→起票フロー）があるか |
+| worktree.md | 存在するか。無ければ同梱の雛形を追加し、既存は上書きしない（判定は `references/worktree-update.md`） |
 | context-budget.md | 存在するか。ある場合は過去に配った雛形とバイト一致する（旧雛形のまま）か。それ以外の中身は比べず差分も提案しない（判定は `references/rules-update.md`） |
 
 #### 2-3. Skills 診断
@@ -117,6 +118,7 @@ fi
 - `implement-review`・`implement-review-pr`
 - `update-docs`
 - `comment-code`（`code-comment-style.md` 規約に従うコメント追加・補強・整理スキル）
+- `manage-worktrees`（worktree の作成・棚卸し・削除）・`dev-principles`（開発原則の索引）
 
 #### 2-4. hooks 診断
 
@@ -133,9 +135,12 @@ fi
 | Sub-agents 一覧 | カテゴリ別 Agent の表があるか |
 | Rules 一覧 | ルールファイルの表があるか |
 | Current Skills | 導入済みスキル一覧があるか |
+| worktree・原則の索引 | Rules 表に `worktree.md` の行があるか、`dev-principles` の索引の 1 行があるか（`references/worktree-update.md`） |
 | ツリーの詳細の置き場所 | 構造ツリーの詳細を `docs/repo-structure-details.md`・`docs/repo-structure/<dir>.md` 以外へ移していれば、update-docs の宣言（`<!-- update-docs:tree-details <パス> [<dir> ...] -->`）があるか |
 
 #### 2-6. implement-issue-tree 前提診断
+
+`_/` が git に無視されているかも診断する（`references/worktree-update.md` の「`_/` の無視の診断」。`propose:` ならギャップに加える）。
 
 ```bash
 gh auth status
@@ -181,6 +186,7 @@ fi
 - [ ] code-comment-style.md: 旧版（長さの目安が無い／経緯を書く対象にしている）。雛形との差分を提示し、承認後に更新
 - [ ] context-budget.md: 存在しない。同梱の雛形をそのまま追加
 - [ ] context-budget.md: 旧雛形のまま。雛形との差分を提示し、承認後に差し替え
+- [ ] worktree.md: 存在しない。同梱の雛形をそのまま追加
 - ...
 
 #### Skills（npx skills add で補完可能）
@@ -194,7 +200,11 @@ fi
 
 #### CLAUDE.md
 - [ ] 委譲方針表: パスベース切り替え表がない
+- [ ] Rules 表に worktree.md の行がない／dev-principles の索引 1 行がない
 - ...
+
+#### .gitignore
+- [ ] `_/` が無視されていない（または info/exclude だけ）。1 行の追補を提案
 
 #### implement-issue-tree 前提
 - [ ] workflow js: .claude/workflows/implement-issue-tree.js が存在しない
@@ -249,20 +259,17 @@ frontmatter のキーは Claude Code の subagent 定義仕様に従い `name` �
 対象リポのパス構成に合わせてカスタマイズする。
 
 `code-comment-style.md` と `out-of-scope-tracking.md` が不足している場合は、
-`init-claude` スキルの雛形骨子（前者は SKILL.md の 3-3、後者は `references/rule-templates.md`）を参照して生成する。
+`init-claude` スキルの雛形骨子（どちらも `references/rule-templates.md`）を参照して生成する。
 生成時は対象リポの言語・構成（ドキュメンテーションコメント形式・ディレクトリ構成等）に合わせて調整する。
 
 既存の `code-comment-style.md` が旧版のときは、承認を得たうえで更新する（上書き確認の対象）。
 旧版の判定は `references/rules-update.md` の「code-comment-style.md の旧版判定」節。
 
-手順:
-
-1. `init-claude` の雛形骨子を対象リポの言語・構成に合わせて調整したものを、一時ファイルに作る（対象リポに `dotclaude-via-temp` ルールがあれば `_/dotclaude/rules/` 経由。無ければ任意の一時ディレクトリ）
-2. `diff -u .claude/rules/code-comment-style.md <一時ファイル>` の差分をユーザーに提示し、承認を待つ。リポ固有の節（言語別の細則・独自の例）は保持する前提で、旧版の「書く対象」と「長さ」に当たる節だけを置き換える案にする
-3. 承認された場合だけ更新する。承認が無い、または対話できない環境では更新せず、差分と旧版である旨を報告して止める
-4. 更新後は旧版の判定を再実行し、旧版の表示が出ないことを確かめる
+更新の手順（一時ファイル作成・`diff -u` の提示・承認・再判定）は `references/rules-update.md` の「code-comment-style.md の更新手順」節。
 
 `context-budget.md` が無い場合は、承認後にこのスキルの `assets/rules/context-budget.md`（SKILL.md と同じディレクトリの下）をそのまま写す。既にある `context-budget.md` が過去に配った雛形とバイト一致するときだけ、雛形との差分を提示し、承認後に差し替える。承認が無い、または対話できない環境では差し替えず、差分と旧雛形である旨を報告して止める。それ以外の既にある `context-budget.md` は上書きせず、中身の差分も提案しない（リポごとに調整済みのため）。手順は `references/rules-update.md` の「context-budget.md の追加と旧雛形の差し替え」節。
+
+`worktree.md`（`paths:` 付き）が無い場合は、承認後にこのスキルの `assets/rules/worktree.md` をそのまま写す。既にあるものは上書きせず、差分は提示だけにして、個別に承認されたときだけ更新する。判定と手順は `references/worktree-update.md`。
 
 #### 4-3. 不足スキルを補完する
 
@@ -309,7 +316,7 @@ PostToolUse 自動整形フックは言語のツール存在確認後に提案�
 
 #### 4-5. CLAUDE.md を更新する
 
-不足セクション（委譲方針表・Sub-agents 一覧・Rules 一覧・model 配分表・Current Skills）を追補する。
+不足セクション（委譲方針表・Sub-agents 一覧・Rules 一覧・model 配分表・Current Skills）を追補する。`worktree.md` を追加したときの Rules 表の行と、`dev-principles` の索引 1 行も、無ければ足す（文面は `references/worktree-update.md`）。
 **既存セクションを上書きする場合は承認済み項目のみ変更する。**
 
 #### 4-6. implement-issue-tree の前提を整備する
@@ -392,6 +399,10 @@ fi
 
 sub_issues API が使用できない場合は GitHub Apps の有効化をユーザーに案内する。
 
+#### 4-7. `_/` を .gitignore に追補する（承認された場合だけ）
+
+診断が `propose:` で承認されたときだけ、`references/worktree-update.md` の「`_/` の追記」で 1 行足す。コミットはしない。承認が無い、または対話できない環境では書かずに提案を報告する。
+
 ### Step 5: 追補結果を報告する
 
 報告項目:
@@ -457,4 +468,5 @@ gh auth status
 - `skills` CLI は固定版で実行する。固定版の決め方・更新手順は「skills CLI のバージョン固定と更新手順」節を参照
 - 対象リポに `dotclaude-via-temp` ルールがある場合はそのルールに従う（ない場合は直接書き込み可）
 - Agent の `tools` リストは最小権限原則に従い必要なもののみ列挙する
+- settings.json に `WorktreeCreate` / `WorktreeRemove` の hook を追補しない（理由は `references/worktree-update.md`）
 - セキュリティ問題（秘密情報の混入・インジェクションリスク）を発見した場合は追補を中断してユーザーに警告する

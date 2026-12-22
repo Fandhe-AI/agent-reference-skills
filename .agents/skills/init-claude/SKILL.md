@@ -60,6 +60,7 @@ cat <target-repo>/.github/workflows/*.yml 2>/dev/null | head -60 || true
 - ビルドコマンド（`cargo build` / `npm run build` / `make` など）
 - テストコマンド（`cargo test` / `npm test` / `pytest` など）
 - 既存の `.claude/` ディレクトリの有無
+- `_/` が git に無視されているか（`references/worktree-setup.md` の「`_/` の無視の診断」。`propose:` なら Step 2 の構成案に追補の提案を含める）
 
 既存の `.claude/` がある場合は `update-claude` スキルへ誘導して処理を中断する。
 
@@ -102,6 +103,7 @@ cat <target-repo>/.github/workflows/*.yml 2>/dev/null | head -60 || true
 | `code-comment-style.md` | コメント規約（役割・契約・理由だけを短く・長さの目安・経緯は書かない）。規約（rule）は init-claude が生成し、規約に従ってコメントを追加・補強・整理する `comment-code`（skill）は npx skills add で導入される |
 | `out-of-scope-tracking.md` | 実装対象外の追跡規約（スコープ外事項を放置しない） |
 | `context-budget.md` | context 予算（常時ロードの予算・書き足す原則・読み方）。`paths:` 無し。同梱の雛形をそのまま置き、リポに合わせて変えない |
+| `worktree.md` | worktree の作成・削除・棚卸し規約。`paths:` 付き。同梱の `assets/rules/worktree.md` をそのまま置く（手順は `references/worktree-setup.md`） |
 
 #### Skills 設計方針
 
@@ -116,6 +118,8 @@ cat <target-repo>/.github/workflows/*.yml 2>/dev/null | head -60 || true
 - `implement-review-pr` — PR レビュー対応
 - `update-docs` — CLAUDE.md 更新
 - `comment-code` — `code-comment-style.md` 規約に従ったコメント・ドキュメンテーションコメントの追加・補強・整理（既存コメントの圧縮）
+- `manage-worktrees` — worktree の作成・一覧・削除・棚卸し（`worktree.md` の参照先）
+- `dev-principles` — 開発原則の索引（CLAUDE.md の Conventions の参照先）
 
 #### hooks 設計方針
 
@@ -130,14 +134,14 @@ cat <target-repo>/.github/workflows/*.yml 2>/dev/null | head -60 || true
 | 調査・生成・実装・レビュー | 標準 tier |
 | 機械的集計・lint・ドキュメント更新 | 軽量 tier |
 
-上記の構成案（Agent 一覧・Rules 一覧・model 配分・hooks・Skills）を**ユーザーに提示し承認を得てから**次の Step に進む。
+上記の構成案（Agent 一覧・Rules 一覧・model 配分・hooks・Skills・`_/` の追補の要否）を**ユーザーに提示し承認を得てから**次の Step に進む。
 
 ### Step 3: .claude/ 一式を生成する
 
 承認後、以下の順で生成する。対象リポに `dotclaude-via-temp` ルール（`_/dotclaude/` 経由）がない場合は
 対象リポの `.claude/` へ直接書き込んで良い。
 
-サブステップの実行順は **3-1（CLAUDE.md 骨子）→ 3-2（agents/）→ 3-3（rules/）→ 3-4（settings.json）→ 3-5（スキル導入）→ 3-6（CLAUDE.md 確定）** の順とする。CLAUDE.md は Agent・Rules・Skills の一覧を参照するため、3-1 では確定済みの項目（Overview / Repository Structure 等）のみ記載し、`Sub-agents` / `Rules` / `Current Skills` の各表は 3-2〜3-5 完了後に 3-6 で実体に合わせて確定する。
+サブステップの実行順は **3-1（CLAUDE.md 骨子）→ 3-2（agents/）→ 3-3（rules/）→ 3-4（settings.json）→ 3-5（スキル導入）→ 3-6（CLAUDE.md 確定）→ 3-7（`_/` の追補）** の順とする。CLAUDE.md は Agent・Rules・Skills の一覧を参照するため、3-1 では確定済みの項目（Overview / Repository Structure 等）のみ記載し、`Sub-agents` / `Rules` / `Current Skills` の各表は 3-2〜3-5 完了後に 3-6 で実体に合わせて確定する。
 
 #### 3-1. CLAUDE.md の骨子を生成する
 
@@ -161,13 +165,13 @@ main の役割・パスベース切り替え表・model 配分表
 ## Rules
 （3-1 では見出しのみ。ルールファイル一覧の表は 3-3 完了後に 3-6 で確定する）
 （標準セット: delegation / delegation-impl / coding-<lang> / security / japanese-style /
-  conventional-commits / code-comment-style / out-of-scope-tracking / context-budget）
+  conventional-commits / code-comment-style / out-of-scope-tracking / context-budget / worktree）
 
 ## Current Skills
 （3-1 では見出しのみ。導入済みスキル一覧は 3-5 完了後に 3-6 で確定する）
 
 ## Conventions
-Conventional Commits・セキュリティレビュー・日本語出力・ユーザー承認フローなど
+Conventional Commits・セキュリティレビュー・日本語出力・ユーザー承認フロー・開発原則の索引（`dev-principles` の 1 行）など
 
 ## hooks（settings.json）
 SessionStart / PostToolUse の説明
@@ -200,54 +204,20 @@ Step 2 で設計したルールを `.claude/rules/` に作成する。
 `delegation.md`・`delegation-impl.md` は本リポの実例（Fandhe-AI/agent-cli-skills）を参考に
 対象リポのパス構成に合わせてカスタマイズする。
 
-`code-comment-style.md` と `out-of-scope-tracking.md` は以下の雛形骨子をベースに、
+`code-comment-style.md` と `out-of-scope-tracking.md` は `references/rule-templates.md` の雛形骨子をベースに、
 対象リポの言語・構成に合わせて調整して生成する。
 
 ##### code-comment-style.md の雛形骨子
 
-正本は Fandhe-AI/agent-cli-skills の `.claude/rules/code-comment-style.md`。対象リポの言語・構成に合わせて調整する（`paths` frontmatter で対象拡張子を絞ってよい）。
-
-```markdown
-# コメント規約
-
-読み手は長いコメントを読み飛ばす。今のコードを読むのに要る要点だけを短く書く。
-
-## 書くこと
-
-- 役割: 1 行。自明なら省く
-- 契約: 前提・戻り値・エラーの意味・呼び出し元が守ること
-- 理由: コードから読めない why・制約（1〜2 行）
-- セキュリティ上の前提（認証・権限・信頼境界）: 短くても省かない
-
-## 書かないこと
-
-- 経緯（旧実装との比較・撤回の理由・修正の巡・レビュー指摘名・日付やタスク番号ごとの履歴）→ コミット本文・PR 本文へ
-- コードの言い換え・シグネチャの繰り返し
-- 起こり得る全ケースの散文での列挙 → テスト・references / docs へ
-- 他ファイルの内容の再掲 → パスで参照する
-- 自明なモジュールの「責務境界」節
-
-## 長さの目安
-
-| 対象 | 上限 |
-|------|------|
-| 関数・型の doc | 要約 1 行 + 本文 5 行まで |
-| ファイル・モジュール冒頭 | 15 行まで |
-| 関数内 | 3 行まで |
-
-超える詳細は references / docs へ移し、コメントには 1 行の参照を残す。
-
-## 書き方
-
-- 1 文 1 要点。契約が 3 項目以上なら「- 前提:」「- 戻り値:」「- エラー:」のラベル付き箇条書き
-- 参照（Issue 番号・文書パス）は 1 つまで。経緯の説明には使わない
-- コードを変えたらコメントも直す。古くなった経緯は消す
-- 言語の doc 形式に従う（Rust: `///`、TypeScript / JavaScript: `/** */`、Python: docstring 等）。doc 内のコード例は消さず、長さの目安にも数えない
-```
+`references/rule-templates.md` の「code-comment-style.md の雛形骨子」節にある。
 
 ##### out-of-scope-tracking.md の雛形骨子
 
 `references/rule-templates.md` の「out-of-scope-tracking.md の雛形骨子」節にある。
+
+##### worktree.md
+
+調整せず、`assets/rules/worktree.md` をバイト単位でそのまま写す（`paths:` 付き）。手順と CLAUDE.md に入れる 2 行（Rules 表の行・`dev-principles` の索引）は `references/worktree-setup.md`。
 
 ##### context-budget.md
 
@@ -298,7 +268,11 @@ npx --yes "skills@${SKILLS_CLI_VERSION}" add Fandhe-AI/agent-cli-skills || {
 
 3-2〜3-5 で生成した Agent・Rules・導入スキルの実体をもとに、3-1 で見出しのみとした
 `Sub-agents` / `Rules` / `Current Skills` の各表を実際の一覧（subagent_type / model /
-ファイル名 / 導入スキル名）で埋めて確定する。未存在の項目を列挙したまま残さない。
+ファイル名 / 導入スキル名）で埋めて確定する。未存在の項目を列挙したまま残さない。`worktree.md` の行と `dev-principles` の索引の 1 行も入れる（文面は `references/worktree-setup.md`）。
+
+#### 3-7. `_/` を .gitignore に追補する（承認された場合だけ）
+
+Step 1 の診断が `propose:` で、Step 2 の承認に含まれていたときだけ、`references/worktree-setup.md` の「`_/` の追記」で 1 行足す。コミットはしない。承認が無い、または対話できない環境では書かずに提案を報告する。
 
 ### Step 4: implement-issue-tree の動作前提を確認する
 
@@ -477,3 +451,4 @@ fi
 - `skills` CLI は固定版で実行する。固定版の決め方・更新手順は「skills CLI のバージョン固定と更新手順」節を参照
 - 言語別 PostToolUse 整形フック（rustfmt / biome / prettier / ruff）は対象リポのツール存在確認後に提案する
 - Agent の `tools` リストは最小権限原則に従い必要なもののみ列挙する
+- settings.json の雛形に `WorktreeCreate` / `WorktreeRemove` の hook を入れない（理由は `references/worktree-setup.md`）

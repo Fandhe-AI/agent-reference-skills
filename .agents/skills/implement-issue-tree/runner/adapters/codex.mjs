@@ -114,7 +114,7 @@ import { mergeExecCommandFor } from '../lib/guard.mjs'
 import { isNormalizedAbsPathList } from '../lib/path-list.mjs'
 import { isMergeTarget } from '../lib/merge-target.mjs'
 import { GUARD_SCRIPT_MISSING, findGuardScript } from '../lib/guard-script.mjs'
-import { gitLocationFreeEnv } from '../lib/worktree.mjs'
+import { gitLocationFreeEnv, worktreeParentDirs } from '../lib/worktree.mjs'
 import { decodeStrictText, strictifySchema } from './codex-strict.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
@@ -186,7 +186,7 @@ export function worktreeGit(mainRoot, worktreeGitdir) {
 
 /**
  * req.recoverGit（回復の段の git の書き込み先。agent-host が lib/recover-git.mjs で決める）を検証して返す（無ければ null）。
- * 共通ディレクトリは <main>/.git、worktree は <main>/.claude/worktrees/ の直下、gitdir は <main>/.git/worktrees/ の直下で、
+ * 共通ディレクトリは <main>/.git、worktree は <main>/_/worktrees/ か旧置き場 <main>/.claude/worktrees/ の直下、gitdir は <main>/.git/worktrees/ の直下で、
  * worktree と gitdir は両方あるか両方無いか。<main> は mainRoot の realpath（lib/recover-git.mjs と同じ基準）。合わなければ例外（実行しない）。
  */
 export function checkRecoverGit(mainRoot, v) {
@@ -197,8 +197,8 @@ export function checkRecoverGit(mainRoot, v) {
   try { root = realpathSync(mainRoot) } catch { root = mainRoot }
   const ok = typeof v === 'object' && v.commonDir === join(root, '.git') &&
     ((v.worktree === null && v.gitdir === null) ||
-      (norm(v.worktree) && dirname(v.worktree) === join(root, '.claude', 'worktrees') && norm(v.gitdir) && dirname(v.gitdir) === join(root, '.git', 'worktrees')))
-  if (!ok) throw new AdapterError('denied', 'recoverGit がメインの .git・.claude/worktrees/・.git/worktrees/ の形でない')
+      (norm(v.worktree) && worktreeParentDirs(root).includes(dirname(v.worktree)) && basename(v.worktree) !== '.meta' && norm(v.gitdir) && dirname(v.gitdir) === join(root, '.git', 'worktrees')))
+  if (!ok) throw new AdapterError('denied', 'recoverGit がメインの .git・_/worktrees/ か .claude/worktrees/・.git/worktrees/ の形でない')
   return { commonDir: v.commonDir, worktree: v.worktree, gitdir: v.gitdir }
 }
 

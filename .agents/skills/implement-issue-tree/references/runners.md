@@ -93,7 +93,7 @@ API 残量の測定（`rate-limit:measure`・`scripts/measure-rate-limit.sh`。I
 - ログは `<メイン worktree>/_/iit-runner/<runId>/` に残る。`host.log`・段ごとの `agents/<seq>-<label>/`（プロンプト・Codex のイベント・標準出力）を含む。構成は runner/README.md の「出力」を参照する。
 - ツールの出力（コマンドの出力・読んだファイルの中身）がそのまま残るため、秘密が出力されていれば残る。`_/` は gitignore 済みだが、共有・転記の前に中身を確かめ、要らなくなったら消す。
 - 終了時（SIGINT・SIGTERM・SIGHUP による中断を含む）に、アダプタが起動したプロセスを止め、設定の `cleanup.deleteSessions`（既定 true）なら、ラン中に作った Codex のセッションを削除する。想定外の例外で落ちたときは、プロセスは止めるがセッションの削除は行えないことがある。
-- 隔離 worktree は `<メイン worktree>/.claude/worktrees/<runId>-<n>` に作る。後始末はホストの判断に従う（review・pr-create の worktree は記録だけして消さない）。残りは状態ファイル `_/issue-trees/<parent>.json` で確かめ、復旧は [recovery.md](recovery.md) を参照する。
+- 隔離 worktree は `<メイン worktree>/_/worktrees/<runId>-<n>` に作り、メタ情報を `_/worktrees/.meta/<runId>-<n>.json` に書く。旧置き場 `.claude/worktrees/` の残骸も掃除・回復の対象。後始末はホストの判断に従う（review・pr-create の worktree は記録だけして消さない）。残りは状態ファイル `_/issue-trees/<parent>.json` で確かめ、復旧は [recovery.md](recovery.md) を参照する。
 
 ## 検証
 
