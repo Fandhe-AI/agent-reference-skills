@@ -55,7 +55,7 @@
 import { spawn, spawnSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { isAbsolute, join, resolve } from 'node:path'
+import { basename, isAbsolute, join, resolve } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
 import { isAdapterError } from './adapter-error.mjs'
 import { extractJsonObject } from './extract-json.mjs'
@@ -67,7 +67,7 @@ import { checkPins, launcherPinPaths, mergePins, pinFiles } from './pins.mjs'
 import { recoverGitFor } from './recover-git.mjs'
 import { CLEANUP_LABEL, CLEAR_WORDS, checkCleanupTarget, parseCleanupPrompt } from './cleanup-host.mjs'
 import { STATE_READ_LABEL, readStateFile, stateDirOf, stateFileOf, stateParentOf } from './state-read.mjs'
-import { createSequencer, createWorktree, gitLocationFreeEnv, relockOwnWorktree, runExclusive, unlockOwnWorktree, verifyWorktreeGitdir } from './worktree.mjs'
+import { createSequencer, createWorktree, gitLocationFreeEnv, relockOwnWorktree, removeOwnWorktreeMeta, runExclusive, unlockOwnWorktree, verifyWorktreeGitdir } from './worktree.mjs'
 
 // ---- 実行仕様 ----
 
@@ -507,12 +507,19 @@ export function createAgentHost({ adapter, cfg }) {
       else if (r === 'error') log(`⚠️ ${label}: 残った worktree を lock し直せない（${key}）`)
     }
   }
-  /** 直接実行する worktree-remove.sh の対象のパス（remove の --path・sweep の候補）。--require-missing は空（lock を外さない）。 */
+  /** worktree-remove.sh の後、消えた worktree のメタ情報（自分が書いたもの）だけを消す。残す形は理由だけをログに出す。 */
+  async function dropOwnMeta(paths, label) {
+    for (const path of paths) {
+      const r = await removeOwnWorktreeMeta({ mainRoot, path })
+      if (r.removed) log(`${label}: worktree のメタ情報を消した（${basename(path)}）`)
+      else if (/^error/.test(r.reason ?? '')) log(`⚠️ ${label}: worktree のメタ情報を消せない（${r.reason}）`)
+    }
+  }
+  /** 直接実行する worktree-remove.sh の対象のパス（remove の --path・sweep の候補）。メタの掃除に使う（実体不在・未登録は removeOwnWorktreeMeta が再確認する）。 */
   const removeTargets = (spec, input) => {
     if (spec.script !== 'worktree-remove.sh') return []
     const a = spec.argv
     if (a[0] === 'remove') {
-      if (a.includes('--require-missing')) return []
       const i = a.indexOf('--path')
       return i >= 0 && typeof a[i + 1] === 'string' ? [a[i + 1]] : []
     }
@@ -565,7 +572,9 @@ export function createAgentHost({ adapter, cfg }) {
     const input = spec.stdinHex === undefined ? Buffer.alloc(0) : Buffer.from(spec.stdinHex, 'hex')
     writeLog(logDir, 'exec.json', { script: spec.script, argv: spec.argv, ret: spec.ret, stdinBytes: input.length, cwd: mainRoot })
     const started = Date.now()
-    const unlocked = await unlockOwn(removeTargets(spec, input), label)
+    const targets = removeTargets(spec, input)
+    // --require-missing は lock を外さない（メタの掃除だけ対象にする）
+    const unlocked = spec.argv.includes('--require-missing') ? [] : await unlockOwn(targets, label)
     if (unlocked.length > 0) rec.unlocked = unlocked
     let r
     try {
@@ -575,6 +584,7 @@ export function createAgentHost({ adapter, cfg }) {
     } finally {
       await relockOwn(unlocked, label)
     }
+    await dropOwnMeta(targets, label)
     writeLog(logDir, 'stdout.txt', r.stdout ?? '')
     writeLog(logDir, 'stderr.txt', r.stderr ?? '')
     const value = interpretExecResult(spec.ret, r)
@@ -644,6 +654,7 @@ export function createAgentHost({ adapter, cfg }) {
     } finally {
       await relockOwn(unlocked, label)
     }
+    if (!s1.refused) await dropOwnMeta([p.path], label)
     if (s1.refused) return refuse(s1.refused)
     const raw = interpretExecResult('line:WORKTREE_REMOVE_RESULT', s1.r)
     const base = { code: s1.r.code, timedOut: s1.r.timedOut, overflow: s1.r.overflow }
@@ -763,6 +774,7 @@ export function createAgentHost({ adapter, cfg }) {
     if (opts.isolation === 'worktree') {
       // 失敗は例外のまま上げる（契約で throw してよい 2 つのうちの 1 つ。gitdir の検証失敗も作成失敗として扱う）
       const wt = await makeWorktree({ mainRoot, runId, n })
+      if (wt.meta === null) log(`⚠️ ${label}: worktree のメタ情報を書けなかった（${wt.metaError ?? '理由不明'}。ランは続ける）`)
       cwd = wt.path
       worktreePath = wt.path
       if (typeof wt.lockReason === 'string' && wt.lockReason !== '' && typeof wt.path === 'string') ownLocks.set(wt.path, wt.lockReason)

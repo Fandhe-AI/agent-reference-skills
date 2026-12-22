@@ -240,7 +240,7 @@ Codex で実行するときは `references/skill-details-runtime-notes.md`「Cod
 4. 対象リポジトリの CLAUDE.md・rules・テスト実行規約に従いビルド・lint・テストを通す。失敗したら根本原因を調査してから修正する（同一箇所で 3 回失敗したら `blocked` として記録し報告する）
 4b. **opt-in テスト宣言がある場合のみ**: 宣言コマンドごとに実行前確認 → 単一コマンドとして実行（`sh -c` / `eval` 禁止）→ `pass` / `fail` / `not-run` を報告する。実行していないものを `pass` と報告してはならない
 5. OWASP Top 10 観点でセキュリティチェックを実施し、問題があれば修正してから次へ進む
-6. `create-commit` スキルに従い Conventional Commits で**実装コミットを 1 つ**作成する。コミット前に対象リポの commitlint 設定を**読み取って** `type-enum` / `scope-enum` を確認し、許可された値のみを使う（該当 scope が無ければ省略）。**scope にイシュー番号を置かない**（`scope-enum` を持つリポで必ず落ち、Review 3 巡を消費した後の push で初めて検出される）。紐付けは footer の `Refs #<N>` と PR 本文の `Closes #<N>`。base 取り込みマージコミットの subject も同じ手順で決める（拒否されたら `git merge --abort` して push せず fail-closed）
+6. `create-commit` スキルに従い Conventional Commits で**単位ごとに**コミットする。コミット前に対象リポの commitlint 設定を**読み取って** `type-enum` / `scope-enum` を確認し、許可された値のみを使う（該当 scope が無ければ省略）。**scope にイシュー番号を置かない**（`scope-enum` を持つリポで必ず落ち、Review 3 巡を消費した後の push で初めて検出される）。紐付けは footer の `Refs #<N>` と PR 本文の `Closes #<N>`。base 取り込みマージコミットの subject も同じ手順で決める（拒否されたら `git merge --abort` して push せず fail-closed）
 7. **push・PR 作成はここでは行わない**。追跡ファイルの未コミット変更があれば `git add -u` で追加コミットとして積み（amend しない）、`git checkout --detach` でブランチを worktree から外して終了し、Review へ渡す（Review の fix は別の隔離 worktree で detached HEAD のまま作業・コミットし、コミット後にだけブランチへ付けて `git merge --ff-only` で進め、直ちに detach する）
 
 詳細: skill-details.md「Step 4 実装の手順（全文）」。
@@ -381,9 +381,7 @@ open のサブイシューが残っている場合、または受入基準が未
 
 ## 中断・失敗からの再開
 
-実行中の状態は `_/issue-trees/<親イシュー番号>.json` に自動保存される。セッションが中断・強制終了した場合でも、**同じ `args` で再実行するだけで再開できる**。状態ファイルの `status` 遷移表・worktree の自動削除・実装エージェントによる既存 PR / リモートブランチの再利用手順は以下を参照。
-
-詳細: [references/recovery.md](references/recovery.md)
+実行中の状態は `_/issue-trees/<親>.json` に自動保存される。中断しても**同じ `args` で再実行するだけで再開できる**。`status` 遷移表・worktree 削除・既存 PR / ブランチの再利用は [references/recovery.md](references/recovery.md)。契約と判断ログ（`<親>.log.jsonl`・書き込み専用）の読み返しは [references/run-contract-log.md](references/run-contract-log.md)。
 
 ## 実装対象外（out-of-scope）の扱い
 

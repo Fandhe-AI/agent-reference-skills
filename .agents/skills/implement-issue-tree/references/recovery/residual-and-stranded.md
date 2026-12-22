@@ -6,7 +6,7 @@
 
 **症状**: 実ディスク空き容量ゲートのログで、1 worktree あたりの予約が不自然に大きく（数十 GiB 単位）、未着手 leaf が一斉に `blocked` になる。実ディスクには十分な空きがあるのに新規着手が全件止まる場合、この症状を疑う。
 
-**原因**: isolation worktree は `<main>/.claude/worktrees/<runId>-N` に、メイン worktree 配下として作られる。前ランの worktree が削除されずに残っていると、その中身（依存関係・ビルド成果物込みで 1 件あたり数〜十数 GiB）がメイン worktree の du に丸ごと含まれ、実際には無関係な二重計上になる（ネストした残置分は別途、残置バイト軸の測定でも個別に計上済みのため、実際の容量が計上から漏れることはない）。加えて、この膨張した見積りが「縮めない」方針の高水位フィールド（`.perWorktreeByteReserveHighWater`）へ永続化されると、worktree を手動で掃除しても次ラン以降に膨張値が引き継がれ続ける。
+**原因**: isolation worktree は、メイン worktree 配下の `<main>/.claude/worktrees/<runId>-N`（Claude Code の Workflow）か `<main>/_/worktrees/<runId>-N`（Codex ランナー）に作られる。前ランの worktree が削除されずに残っていると、その中身（依存関係・ビルド成果物込みで 1 件あたり数〜十数 GiB）がメイン worktree の du に丸ごと含まれ、実際には無関係な二重計上になる（ネストした残置分は別途、残置バイト軸の測定でも個別に計上済みのため、実際の容量が計上から漏れることはない）。加えて、この膨張した見積りが「縮めない」方針の高水位フィールド（`.perWorktreeByteReserveHighWater`）へ永続化されると、worktree を手動で掃除しても次ラン以降に膨張値が引き継がれ続ける。
 
 **自動是正**: 2 段構えで自動的に是正される。(1) メイン worktree の内容測定（`measureMainWorktreeContentBytes`）が、メイン worktree 配下にあるネストした linked worktree のパスを検出し、その分を差し引いてから見積りを確定する。(2) ラン開始時に、永続化済みの高水位が旧形式（`perWorktreeByteReserveHighWaterVersion` が現行版と不一致）なら無効化し、現行版でも実測との乖離が大きい（残置実測サンプルが十分にあり、かつ永続化値が直近の見積りを大きく超える）場合は 1 ランあたり最大半減までの段階的引き下げを行う。いずれも自動処理であり、手動リセットは通常不要。
 
@@ -33,8 +33,8 @@ cat _/issue-trees/<親イシュー番号>.json | jq '.items | to_entries[] | {is
 git worktree remove --force -- <path>
 
 # 5. 未登録の残骸が無いか確認する（git worktree list に載っていないものだけを対象にする）
-du -sh <main>/.claude/worktrees
-ls <main>/.claude/worktrees
+du -sh <main>/_/worktrees <main>/.claude/worktrees
+ls <main>/_/worktrees <main>/.claude/worktrees
 ```
 
 **high-water のリセット**（自動是正が効かない・手動で強制的に 0 へ戻したい場合のみ。通常は不要）:

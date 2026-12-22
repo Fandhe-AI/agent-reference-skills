@@ -2,7 +2,8 @@
 // ランナーの共通層が実 git で行う境界（計画 C の方針 4。仕様は _/local-plans/iit-runners-phase0.md の 0-5）。
 //
 // 再現する契約（過去ランの残骸ブランチ・reflog・状態ファイルからの実測）:
-//   - パス: <メイン worktree>/.claude/worktrees/<runId>-<N>。ホストは `.claude/worktrees/` 接頭辞に依存する。
+//   - パス: <メイン worktree>/_/worktrees/<runId>-<N>（Claude Code の既定の `.claude/worktrees/` ではなく manage-worktrees と同じ置き場）。
+//     作成時に `_/worktrees/.meta/<runId>-<N>.json` を manage-worktrees の契約（schemaVersion 1）で書く。旧置き場の残骸も受け入れる（WORKTREE_PARENTS）。
 //   - ブランチ: worktree-<runId>-<N>。ホストは `worktree-wf_…` 形のブランチを命名違反として弾くため、
 //     実装ブランチへ付け替えるのはエージェントの責務で、ここでは作らない。
 //   - 起点: 作成時点の最新の origin/<既定ブランチ>（ローカル HEAD ではない）。
@@ -29,10 +30,18 @@
 // branch -D）が別の worktree add と重なったりして、ref・管理領域・packed-refs の lock の競合で失敗し得るため。
 import { spawn, spawnSync } from 'node:child_process'
 import { randomBytes } from 'node:crypto'
-import { existsSync, lstatSync, mkdirSync, realpathSync, rmSync } from 'node:fs'
-import { basename, dirname, isAbsolute, join } from 'node:path'
+import { closeSync, existsSync, lstatSync, mkdirSync, openSync, readFileSync, realpathSync, renameSync, rmSync, unlinkSync, writeSync } from 'node:fs'
+import { basename, dirname, isAbsolute, join, resolve } from 'node:path'
 
 const RUN_ID = /^wf_[0-9a-f]{8}-[0-9a-f]{3}$/
+const OWN_NAME = /^wf_[0-9a-f]{8}-[0-9a-f]{3}-[1-9][0-9]*$/
+
+/** worktree の置き場（メイン worktree 直下からの相対）。先頭が作成先、2 つ目は旧置き場（受け入れ・掃除・回復のみ）。 */
+export const WORKTREE_PARENTS = Object.freeze([Object.freeze(['_', 'worktrees']), Object.freeze(['.claude', 'worktrees'])])
+/** root 直下の置き場の絶対パスの配列（WORKTREE_PARENTS の順）。 */
+export const worktreeParentDirs = (root) => WORKTREE_PARENTS.map((seg) => join(root, ...seg))
+/** メタ情報の createdBy に書く値（manage-worktrees の `--tool` に相当）。 */
+export const RUNNER_META_TOOL = 'implement-issue-tree'
 
 /** git の出力に載った URL の認証情報（`scheme://user:pass@host`）を伏せる。エラー文・ログへ流さないため。 */
 export function maskUrlCredentials(text) {
@@ -220,7 +229,7 @@ export function worktreeNames(mainRoot, runId, n) {
   if (!RUN_ID.test(runId)) throw new Error(`runId の形が不正: ${runId}`)
   if (!Number.isInteger(n) || n < 1) throw new Error(`通し番号が不正: ${n}`)
   return {
-    path: join(mainRoot, '.claude', 'worktrees', `${runId}-${n}`),
+    path: join(mainRoot, ...WORKTREE_PARENTS[0], `${runId}-${n}`),
     branch: `worktree-${runId}-${n}`,
   }
 }
@@ -280,8 +289,9 @@ export function verifyWorktreeGitdir(mainRoot, gitdir) {
  * 片づけも失敗したら、残ったパス・ブランチを例外の文面に足す（利用者が手で消せるように）。
  * @param {{ mainRoot: string, runId: string, n: number, baseBranch?: string, fetch?: boolean, lock?: boolean, pid?: number,
  *   fetchTimeoutMs?: number, gitTimeoutMs?: number, gitKillGraceMs?: number }} p
- * @returns {Promise<{ path: string, branch: string, baseBranch: string, baseSha: string, gitdir: string, lockReason: string|null }>}
- *   lockReason は付けた lock の理由（lock: false なら null）。agent-host が unlockOwnWorktree の照合に使う
+ * @returns {Promise<{ path: string, branch: string, baseBranch: string, baseSha: string, gitdir: string, lockReason: string|null, meta: string|null, metaError?: string }>}
+ *   lockReason は付けた lock の理由（lock: false なら null）。agent-host が unlockOwnWorktree の照合に使う。
+ *   meta は書いた `_/worktrees/.meta/<runId>-<n>.json` の絶対パス（書けなければ null で、理由は metaError。作成は成功扱い）
  */
 export async function createWorktree({ mainRoot, runId, n, baseBranch, fetch = true, lock = true, pid = process.pid, fetchTimeoutMs = DEFAULT_FETCH_TIMEOUT_MS, gitTimeoutMs = DEFAULT_GIT_TIMEOUT_MS, gitKillGraceMs = DEFAULT_GIT_KILL_GRACE_MS }) {
   const { path, branch } = worktreeNames(mainRoot, runId, n)
@@ -301,7 +311,13 @@ export async function createWorktree({ mainRoot, runId, n, baseBranch, fetch = t
     // 「作成時点の最新の origin/<既定>」を起点にする。fetch の失敗・時間切れは握りつぶさない（古い起点で隔離を作らない）
     if (fetch) await g(mainRoot, ['fetch', '--quiet', 'origin', `+refs/heads/${base}:refs/remotes/origin/${base}`], { timeoutMs: fetchTimeoutMs })
     const sha = await g(mainRoot, ['rev-parse', '--verify', `refs/remotes/origin/${base}^{commit}`])
-    mkdirSync(join(mainRoot, '.claude', 'worktrees'), { recursive: true })
+    // `_`・`_/worktrees` が symlink なら作らない（外へ書かない）。作った後にも確かめる
+    const parentDir = join(mainRoot, ...WORKTREE_PARENTS[0])
+    assertPlainDirOrAbsent(join(mainRoot, WORKTREE_PARENTS[0][0]))
+    assertPlainDirOrAbsent(parentDir)
+    mkdirSync(parentDir, { recursive: true })
+    assertPlainDirOrAbsent(join(mainRoot, WORKTREE_PARENTS[0][0]))
+    assertPlainDirOrAbsent(parentDir)
     // add の前にあったもの（同じ番号の衝突等）は、add が失敗しても片づけない。調べられなければ（null）add へ進まない
     const before = await probeState(mainRoot, path, branch, g)
     const unprobed = STATE_KINDS.filter((k) => before[k] === null)
@@ -326,15 +342,88 @@ export async function createWorktree({ mainRoot, runId, n, baseBranch, fetch = t
       throw err
     }
     // lock・検証とその失敗の片づけもキューの中で行う（片づけが同じリポジトリの別の add と重ならないように）
+    let metaPath = null
     try {
       const lockReason = lock ? `claude agent ${runId}-${n} (pid ${pid})` : null
       if (lock) await g(mainRoot, ['worktree', 'lock', '--reason', lockReason, '--', path])
       const gitdir = verifyWorktreeGitdir(mainRoot, await g(path, ['rev-parse', '--absolute-git-dir']))
-      return { path, branch, baseBranch: base, baseSha: sha, gitdir, lockReason }
+      // メタ情報は最後に書く。失敗しても作成は成功（meta: null）
+      let metaError = null
+      try { metaPath = writeOwnMeta({ mainRoot, path, name: `${runId}-${n}`, branch, base, sha }) } catch (e) { metaError = String(e?.code ?? e?.message ?? e).slice(0, 80) }
+      return { path, branch, baseBranch: base, baseSha: sha, gitdir, lockReason, meta: metaPath, ...(metaError === null ? {} : { metaError }) }
     } catch (e) {
+      if (metaPath !== null) { try { unlinkSync(metaPath) } catch { /* 残っても removeOwnWorktreeMeta が拾える */ } }
       throw await discardCreated(mainRoot, path, branch, e, g)
     }
   })
+}
+
+/** p が通常のディレクトリか無いこと（symlink・通常ファイルなら例外。作成失敗として扱う）。 */
+function assertPlainDirOrAbsent(p) {
+  let st
+  try { st = lstatSync(p) } catch (e) { if (e?.code === 'ENOENT') return; throw e }
+  if (!st.isDirectory()) throw new Error(`worktree の置き場が通常のディレクトリでない（symlink 等）: ${p.slice(0, 160)}`)
+}
+
+/**
+ * manage-worktrees の契約（schemaVersion 1）のメタ情報を `_/worktrees/.meta/<name>.json` へ原子的に書く（tmp を wx で作って rename）。
+ * 値は検証済みの runId・ブランチ・sha だけ。失敗は例外（呼び出し側が meta: null にする）。
+ */
+function writeOwnMeta({ mainRoot, path, name, branch, base, sha }) {
+  const metaDir = join(mainRoot, ...WORKTREE_PARENTS[0], '.meta')
+  mkdirSync(metaDir, { recursive: true })
+  assertPlainDirOrAbsent(metaDir)
+  const body = JSON.stringify({
+    schemaVersion: 1, slug: name, path, purpose: `implement-issue-tree の隔離 worktree（${name}）`, issue: null,
+    base: `origin/${base}`, baseSha: sha, createdAt: new Date().toISOString().replace(/\.\d+Z$/, 'Z'), createdBy: RUNNER_META_TOOL, branch,
+  }, null, 2) + '\n'
+  const dest = join(metaDir, `${name}.json`)
+  const tmp = join(metaDir, `.${name}.${randomBytes(4).toString('hex')}.tmp`)
+  const fd = openSync(tmp, 'wx', 0o600)
+  try {
+    try { writeSync(fd, body) } finally { closeSync(fd) }
+    renameSync(tmp, dest)
+  } catch (e) {
+    try { unlinkSync(tmp) } catch { /* 無ければよい */ }
+    throw e
+  }
+  return dest
+}
+
+/**
+ * ランナー自身が書いたメタ情報だけを消す（worktree-remove.sh で worktree が消えた後の掃除。例外は投げない）。
+ * 次をすべて満たすときだけ unlink する: path が `<main>/_/worktrees/wf_…-<n>` の直下 1 階層、`_`・`_/worktrees`・`.meta` が symlink でない、
+ * メタ情報が通常ファイルで createdBy が RUNNER_META_TOOL・path が一致、対象が lstat で無く、git の登録も無い。
+ * @returns {Promise<{ removed: boolean, reason?: string }>}
+ */
+export async function removeOwnWorktreeMeta({ mainRoot, path, gitTimeoutMs = DEFAULT_GIT_TIMEOUT_MS, gitKillGraceMs = DEFAULT_GIT_KILL_GRACE_MS }) {
+  const no = (reason) => ({ removed: false, reason })
+  try {
+    if (typeof path !== 'string' || !isAbsolute(path) || path.split('/').includes('..')) return no('path-invalid')
+    const p = resolve(path)
+    let rootReal = mainRoot
+    try { rootReal = realpathSync(mainRoot) } catch { /* 渡された形のまま */ }
+    const parents = [...new Set([join(rootReal, ...WORKTREE_PARENTS[0]), join(mainRoot, ...WORKTREE_PARENTS[0])])]
+    if (!parents.includes(dirname(p))) return no('not-own-location')
+    const name = basename(p)
+    if (!OWN_NAME.test(name)) return no('name-invalid')
+    const parent = dirname(p)
+    const metaDir = join(parent, '.meta')
+    for (const d of [dirname(parent), parent, metaDir]) if (!lstatSync(d).isDirectory()) return no('not-plain-dir')
+    const metaFile = join(metaDir, `${name}.json`)
+    if (!lstatSync(metaFile).isFile()) return no('meta-not-file')
+    const meta = JSON.parse(readFileSync(metaFile, 'utf8'))
+    if (meta === null || typeof meta !== 'object' || meta.createdBy !== RUNNER_META_TOOL) return no('other-tool')
+    if (meta.path !== p) return no('path-mismatch')
+    try { lstatSync(p); return no('worktree-exists') } catch (e) { if (e?.code !== 'ENOENT') return no('lstat-failed') }
+    const list = await gitAsync(mainRoot, ['worktree', 'list', '--porcelain'], { timeoutMs: gitTimeoutMs, killGraceMs: gitKillGraceMs })
+    const lines = list.split('\n')
+    if (lines.includes(`worktree ${p}`) || lines.includes(`worktree ${join(rootReal, ...WORKTREE_PARENTS[0], name)}`)) return no('still-registered')
+    unlinkSync(metaFile)
+    return { removed: true }
+  } catch (e) {
+    return no(e?.code === 'ENOENT' ? 'meta-missing' : `error: ${String(e?.code ?? e?.message ?? e).slice(0, 60)}`)
+  }
 }
 
 /**

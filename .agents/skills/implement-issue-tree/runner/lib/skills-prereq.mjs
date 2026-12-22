@@ -7,7 +7,7 @@
 // REQUIRED_SKILLS は src（dev/implement-issue-tree/scripts/implement-issue-tree.src.js）から導く。対象は
 // 「<name> スキルに従」（手順をそのスキルに委ねる）と「skills/<name>/SKILL.md」（そのファイルの観点を読ませる）の
 // 2 形で名指しされたもの。src に名前が出るだけの言及（「create-plan / implement-issue の計画粒度」）は含めない
-// （create-plan は init-codex の導入対象 9 件に無いため、必須にすると配布先が起動できなくなる）。
+// （create-plan は init-codex の導入対象 11 件に無いため、必須にすると配布先が起動できなくなる）。
 // src との一致は dev/implement-issue-tree/tests/runner-skills-prereq.test.mjs が両方向で固定する。
 //
 // 探索先（対象リポジトリのメイン worktree 直下だけを見る。利用者のホームの探索先は見ない）:

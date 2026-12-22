@@ -75,7 +75,7 @@ _/iit-runner/<runId>/
   実行中に遅延で読むガード（`agent-guard.sh`）・Codex の hook（`adapters/codex-hook.sh`）の sha256 を固定し、`host.log` に記録する。実行仕様の段の起動前とモデルの段の
   各ターンの前後に照合し、1 度でも食い違えば以降の段はすべて実行しない（実行仕様は `exec-refused` で失敗値、モデルの段は
   `null`。`reason` は `pin-mismatch`）。照合から起動までの間の差し替え（TOCTOU）と、固定より前の書き換え、1 つのターンの中で書き換えて元に戻したもの（hook・ガードはターン中に読まれ、照合はターンの前後だけ）は防がない。
-- 隔離 worktree は `<mainRoot>/.claude/worktrees/<runId>-<n>` に作る。
+- 隔離 worktree は `<mainRoot>/_/worktrees/<runId>-<n>` に作り（`_`・`_/worktrees` が symlink なら作らない）、manage-worktrees と同じ契約のメタ情報 `_/worktrees/.meta/<runId>-<n>.json` を書く（書けなくてもランは続ける）。ホストが `worktree-remove.sh` で worktree を消した後、自分が書いたメタ情報だけを消す（`removeOwnWorktreeMeta`）。旧置き場 `<mainRoot>/.claude/worktrees/` の残骸も、掃除・回復・未追跡の除外の対象として受け入れる（`WORKTREE_PARENTS`）。
 
 ## Workflow 版との違い
 
@@ -117,10 +117,10 @@ _/iit-runner/<runId>/
 ## 既知の限界
 
 - Codex の回復の段（`recover:#N`）は読み取りの profile に、`<main>/.git` の objects・refs・logs・packed-refs・`FETCH_HEAD` と、
-  ホストのプロンプトの `recover-prep.sh` の行から取って検証できた旧 worktree（`<main>/.claude/worktrees/` の直下で、
+  ホストのプロンプトの `recover-prep.sh` の行から取って検証できた旧 worktree（`<main>/_/worktrees/` か旧置き場 `<main>/.claude/worktrees/` の直下で、
   `<main>/.git/worktrees/` に登録がちょうど 1 つあるもの）とその gitdir だけを書き込み可として足す（`lib/recover-git.mjs`）。
   他の worktree の gitdir は足さないため、使用中ブランチの解放（Issue #755。握り手の gitdir に `HEAD.lock` を作る）は
-  この段のサンドボックスでは書けない（解放の経路は実測していない）。`.claude/worktrees/` の外にある旧 worktree は WIP コミットできず、
+  この段のサンドボックスでは書けない（解放の経路は実測していない）。この 2 つの置き場の外にある旧 worktree は WIP コミットできず、
   `wipCommitted:false` で保全される。
 - Codex の実モデルでの通しで、コマンド実行後に最終応答を返さず止まる事象が run の 2〜4 割で起きる。
   時間切れで `null` になり、ホストの再試行・fail-closed に倒れるため誤った値は通らないが、その分ランが長くなる。

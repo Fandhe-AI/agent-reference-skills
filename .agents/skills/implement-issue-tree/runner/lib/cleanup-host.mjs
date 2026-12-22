@@ -22,8 +22,8 @@
 // 値（sha256・パス・ブランチ名・状態ファイルの番号・イシュー番号）はプロンプトの行から取り、label の N と本文の numbers を束縛する。
 // discard は結びつけ（--expect-branch・--branch・--require-missing のどれか 1 つ）が付いた形だけを読む（無い形は HEAD を照合せずに消すため）。
 // 対象の worktree は、ホストが次を確かめたものに限る（checkCleanupTarget）:
-//   - 字面で <main>/.claude/worktrees/ の直下（<main> は mainRoot そのもの、またはその realpath）。.claude/worktrees は symlink で外へ出ない
-//   - 実体があれば、その realpath も同じ直下（symlink で外を指さない）でディレクトリ。実体が無い（手で消された）ときは拒まない
+//   - 字面で <main>/_/worktrees/ か旧置き場 <main>/.claude/worktrees/ の直下（<main> は mainRoot そのもの、またはその realpath）。置き場は symlink で外へ出ない。`.meta` は対象にしない
+//   - 実体があれば、その realpath も同じ置き場の直下（symlink で外を指さない。置き場をまたぐ symlink も拒む）でディレクトリ。実体が無い（手で消された）ときは拒まない
 //     （拒むと状態の記録が消えないまま残る。worktree-remove.sh が not-registered か登録だけの片づけで扱う）
 //   - <main>/.git/worktrees/ の下にその worktree を指す gitdir（中身が相対パスなら gitdir ファイルのディレクトリを基準に直す）があれば、ちょうど 1 つで、realpath がその直下、commondir が
 //     <main>/.git を指し、worktree の .git ファイルがその gitdir を指す
@@ -32,7 +32,7 @@
 // 呼び出し元: lib/agent-host.mjs（label が CLEANUP_LABEL に当たり、0 行目が実行仕様でない呼び出し）。
 import { lstatSync, readFileSync, readdirSync, realpathSync } from 'node:fs'
 import { basename, dirname, isAbsolute, join, resolve } from 'node:path'
-import { verifyWorktreeGitdir } from './worktree.mjs'
+import { WORKTREE_PARENTS, verifyWorktreeGitdir, worktreeParentDirs } from './worktree.mjs'
 import { gitdirTarget } from './recover-git.mjs'
 
 // runStateAgent がモデルを切り替えるときに付ける `:fallback-<model>` だけを許す（:retry 等は付かない）
@@ -111,7 +111,6 @@ export function checkCleanupTarget({ mainRoot, path, parent, issue }) {
   const no = (reason) => ({ ok: false, reason })
   try {
     const root = realpathSync(mainRoot)
-    const wtParent = join(root, '.claude', 'worktrees')
     const commonDir = join(root, '.git')
     if (!lstatSync(commonDir).isDirectory()) return no('メインの .git がディレクトリでない')
     if (typeof path !== 'string' || !isAbsolute(path)) return no('パスが絶対パスでない')
@@ -119,16 +118,20 @@ export function checkCleanupTarget({ mainRoot, path, parent, issue }) {
     // 位置の検査は正規化した形で行い、argv と状態の記録の照合は元の綴りのまま行う
     if (path.split('/').includes('..')) return no('パスに .. の区間がある')
     const p = resolve(path)
-    if (basename(p) === '') return no('パスが worktree を指さない')
-    if (dirname(p) !== wtParent && dirname(p) !== join(mainRoot, '.claude', 'worktrees')) return no('パスが <main>/.claude/worktrees/ の直下でない')
-    // .claude/worktrees 自体が symlink 等で別の場所にあるときは扱わない（無ければ worktree も無い）
-    if (lstatOrNull(join(root, '.claude', 'worktrees')) !== null && realpathSync(wtParent) !== wtParent) return no('.claude/worktrees がメイン worktree の外を指す')
+    if (basename(p) === '' || basename(p) === '.meta') return no('パスが worktree を指さない')
+    // 置き場は 2 つ（新: _/worktrees、旧: .claude/worktrees）。字面の親で決め、実体の親も同じ置き場に束縛する
+    const parents = worktreeParentDirs(root)
+    const idx = [0, 1].find((i) => dirname(p) === parents[i] || dirname(p) === worktreeParentDirs(mainRoot)[i])
+    if (idx === undefined) return no('パスが <main>/_/worktrees/ か <main>/.claude/worktrees/ の直下でない')
+    const wtParent = parents[idx]
+    // 置き場自体が symlink 等で別の場所にあるときは扱わない（無ければ worktree も無い）
+    if (lstatOrNull(wtParent) !== null && realpathSync(wtParent) !== wtParent) return no(`${WORKTREE_PARENTS[idx].join('/')} がメイン worktree の外を指す`)
     // 末尾の / があると lstat が symlink を辿るため、正規化した形で調べる
     const own = lstatOrNull(p)
     let real = null
     if (own !== null) {
       real = realpathSync(p)
-      if (dirname(real) !== wtParent) return no('worktree の実体が <main>/.claude/worktrees/ の直下にない（symlink で外を指す）')
+      if (dirname(real) !== wtParent) return no('worktree の実体が同じ置き場の直下にない（symlink で外を指す・または別の置き場へまたぐ）')
       if (!lstatSync(real).isDirectory()) return no('worktree の実体がディレクトリでない')
     }
     // この worktree を指す gitdir（<main>/.git/worktrees/<name>/gitdir の中身が <worktree>/.git）。中身が相対パス
