@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/compat/struct.FitConfig.html
+source: https://docs.rs/fandhe-ai/0.18.3/fandhe_ai/compat/struct.FitConfig.html
 ---
 
 # compat: compile / fit / evaluate / AMP / train step
@@ -52,6 +52,7 @@ let loss = model.evaluate(&x, &y, 2).unwrap();
 
 ## Notes
 
+- 0.18.3 から Metal の `fit_on` は `add_transformer_encoder` を `Mse`・SGD（`momentum = 0`）・検証データなしの範囲で受け付ける（`Mean` は CPU だけ。CUDA・ROCm は `TransformerEncoderLayer` を拒否）。`fit_on` の rustdoc（0.18.3 の `src/compat/training.rs`）で確認（2026-12-22）
 - `Loss` はここの `compat::Loss`（`compile()` / `fit` 用の 9 種・Mean 固定）であり、`nn::loss` の損失構造体や `Var` の損失メソッドとは別レイヤー（`nn/loss.md` / `var-losses.md`）
 - `fit` 系は train / eval モードを fit 開始時に記憶し、終了時（成功・失敗とも）に復元する。optimizer 状態は `fit` 呼び出しをまたいで継続する（`fit(1)+fit(1) == fit(2)`）
 - 複数の `fit_with_*` 入口は互いに合成できない（`fit_with_prefetch` と `fit_with_train_step` / `fit_with_weights` 等）
@@ -60,7 +61,7 @@ let loss = model.evaluate(&x, &y, 2).unwrap();
 - 空でない param groups と `Callback::LrSchedule` の併用では、加法項を持つスケジュール（`eta_min > 0` の Cosine・CyclicLr・OneCycleLr・Plateau の下限など）が PyTorch の group ごとの評価と一致するかは rustdoc でも未確認とされている。`fit_with_train_step` のフック内 `opt.step` には epoch 開始時の有効 groups（学習率スケジュールの倍率を反映）が適用される
 - Migration (v0.14 → v0.17): `fit_on` / `fit_on_with_callbacks`（0.16.0）、`FitConfig::{epochs, batch_size, verbose}` と `Default`・`Verbosity`・`History::stopped_epoch`（0.17.2 の公開面で確認。導入版は未確認）を追加。既存のシグネチャは tarball の公開アイテム比較で変更なし
 - `fit_on` 系はデバイスが使えないときに CPU へ切り替えない。`Err` を見て呼び出し側で `fit` へ切り替える（`guides/backends.md` の fail-fast と同じ）。静的に分かる未対応構成は最初の 1 件で止まらず、まとめて 1 つの `AutodiffError::Backend(BackendError::Unsupported(String))` に列挙される
-- Source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/compat/enum.Optimizer.html、https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/compat/struct.FitConfig.html（0.17.2, 取得日 2026-12-10）。`fit_on` 系・`Verbosity`・`stopped_epoch` のシグネチャは `fandhe-ai` 0.17.2 の `src/compat/training.rs` で確認
+- Source: https://docs.rs/fandhe-ai/0.18.3/fandhe_ai/compat/enum.Optimizer.html、https://docs.rs/fandhe-ai/0.18.3/fandhe_ai/compat/struct.FitConfig.html（0.18.3, 取得日 2026-12-22）。`fit_on` 系・`Verbosity`・`stopped_epoch` のシグネチャは `fandhe-ai` 0.18.3 の `src/compat/training.rs` で確認
 
 ## Related
 

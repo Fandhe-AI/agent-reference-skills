@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/crate/fandhe-ai/0.17.2/source/src/data.rs
+source: https://docs.rs/crate/fandhe-ai/0.18.3/source/src/data.rs
 ---
 
 # Dataset and DataLoader

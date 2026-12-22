@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/struct.Var.html
+source: https://docs.rs/fandhe-ai/0.18.3/fandhe_ai/struct.Var.html
 ---
 
 # Var: conv / pool / norm / dropout / attention
@@ -24,6 +24,7 @@ let n = pooled.layer_norm(None, None, 1e-5)?;
 | Name | Type | Description |
 | --- | --- | --- |
 | `conv1d(&self, weight: &Var<'t>, bias: Option<&Var<'t>>, stride: usize, padding: usize, dilation: usize, groups: usize)` | メソッド | 入力 `[N, Cin, L]`。`conv2d` を reshape 併合で呼ぶ薄いラッパー |
+| `conv1d_relu_masked_max(&self, weight: &Var<'t>, bias: Option<&Var<'t>>, padding: usize, valid_mask: Option<&Tensor<bool>>)` | メソッド | 0.18.0 で追加。`conv1d → relu → 無効位置の除外 → 時間方向の max` を 1 回で求め `[N, O]` を返す。入力 `[N, C, T]`、`weight` は `[O, C, k]`、`valid_mask` は `[N, T_out]`（`true` が有効）。stride・dilation・groups は 1 固定。二階微分は対象外（`../guides/masked-max-pool.md`） |
 | `conv2d(&self, weight: &Var<'t>, bias: Option<&Var<'t>>, stride: [usize; 2], padding: [usize; 2], dilation: [usize; 2], groups: usize)` | メソッド | `torch.nn.functional.conv2d`（cross-correlation）。入力 `[N, Cin, H, W]` |
 | `conv3d(&self, weight: &Var<'t>, bias: Option<&Var<'t>>, stride: [usize; 3], padding: [usize; 3], dilation: [usize; 3], groups: usize)` | メソッド | 入力 `[N, Cin, D, H, W]`、`weight` は `[Cout, Cin/groups, kD, kH, kW]`、`bias` は `[Cout]` |
 | `conv_transpose1d(&self, weight: &Var<'t>, bias: Option<&Var<'t>>, stride: usize, padding: usize, output_padding: usize, dilation: usize, groups: usize)` | メソッド | 入力 `[N, Cin, L]`、`weight` は `[Cin, Cout/groups, k]`、`bias` は `[Cout]` |
@@ -103,11 +104,12 @@ RNN セル（`GateParams` は `PyTorch` のパラメータ順 `weight_ih, weight
 
 ## Notes
 
+- `conv1d_relu_masked_max` は有効な位置が 1 つもない行・形の不一致・0 を含む形を `InvalidArgument`、別テープを `TapeMismatch` にする。勾配は mask へ流れず、戻り値を通る `backward_create_graph` は `AutodiffError::Backward`。同じ backend で通常の合成と出力・勾配が `to_bits` 一致する（`fandhe-ai-autodiff` 0.18.3 の `src/conv_pool_fused.rs`。確認日 2026-12-22）
 - 検査は tape 操作より前に完了するため、`Err` のとき孤児ノードを残さない
 - `max_pool2d` / `avg_pool2d` の `ceil_mode = true` は v1 では未対応
 - `pixel_shuffle` / `dropout2d` / `alpha_dropout` / `embedding_bag` / `conv_transpose1d` / `conv3d` などは `nn` 側の層型と共有する forward への 1 行委譲。層型は `nn` カテゴリ（Module）を参照
 - `max_pool*` / `adaptive_max_pool3d` / `fractional_max_pool*` が返す `index` は `max_unpool*` にそのまま渡せる。`compat::FunctionalBuilder` では `max_pool*_with_indices` / `max_unpool*`（`compat-functional.md`）が同じ役割を持つ
-- Source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/struct.Var.html（0.17.2, 取得日 2026-12-10。`adaptive_avg_pool3d` / `adaptive_max_pool3d` / `fractional_max_pool2d` / `fractional_max_pool3d` / `lp_pool1d` / `lp_pool2d` / `lp_pool3d` / `channel_shuffle` / `bilinear` / `cosine_similarity` / `pairwise_distance` の追加を確認）
+- Source: https://docs.rs/fandhe-ai/0.18.3/fandhe_ai/struct.Var.html（0.18.3, 取得日 2026-12-22。`adaptive_avg_pool3d` / `adaptive_max_pool3d` / `fractional_max_pool2d` / `fractional_max_pool3d` / `lp_pool1d` / `lp_pool2d` / `lp_pool3d` / `channel_shuffle` / `bilinear` / `cosine_similarity` / `pairwise_distance` の追加を確認）
 - `scaled_dot_product_attention` の対象外: `dropout_p`、`enable_gqa`、attention weights の返却、f16 / bf16（既存カーネルの合成のみで実装され、新規 `Op` / `BackendOps` メソッドは追加されていない）
 
 ## Related

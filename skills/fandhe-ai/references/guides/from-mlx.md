@@ -80,7 +80,7 @@ fandhe-ai の `conv1d` は torch と同じ並びです（出力は `[N, Cout, Lo
 
 - MLX 自体（`mx.array`・`mlx.nn`・`mlx.optimizers`）は `apple-silicon` スキルの担当。本ページは fandhe-ai 側の挙動差だけを扱い、MLX 側の既定値は公式サイトの記述を転記している（MLX の一次情報は未確認）
 - `AdamW::with_bias_correction` は `fandhe-ai-autodiff` 0.17.2 の公開面で確認した（`fandhe_ai::optim::AdamW` はその再エクスポート）。`AdamWConfig` のフィールドは増えておらず、`compat::Optimizer::AdamW` やデバイス常駐の学習経路では補正を切れない（`../optim/optimizers.md`）
-- Source: https://fandhe-ai.github.io/fandhe-ai/guides/from-mlx/ と https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/site/guides/from-mlx.md（v0.17.2, 取得日 2026-12-10）
+- Source: https://fandhe-ai.github.io/fandhe-ai/guides/from-mlx/ と https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.18.3/site/guides/from-mlx.md（v0.18.3。取得日 2026-12-10 は v0.17.2 時点）
 
 ## Related
 

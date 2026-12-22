@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/interop/safetensors/index.html
+source: https://docs.rs/fandhe-ai/0.18.3/fandhe_ai/interop/safetensors/index.html
 ---
 
 # interop::safetensors（load / save safetensors F32 / typed）
@@ -141,7 +141,7 @@ match &back["b"] {
 - 非 contiguous の（view）テンソルは `contiguous()` で論理 row-major に詰めてから書き出す
 - `save_npz` / `save_npy`（`interop::npy`）と異なり、`save_safetensors_f32` は一時ファイル + `rename` でクラッシュ時にも完全なファイルか元ファイルのいずれかのみが残る
 - 層構成のシリアライズ（`compat::save_model` / `compat::load_model`）は本モジュールの `save_safetensors_f32_to_bytes` / `load_safetensors_f32_from_bytes` を再利用する別 API。`model::ModelRegistry::save` / `load` もこのモジュールの safetensors 読み書きを使う
-- Source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/interop/safetensors/index.html（0.17.2, 取得日 2026-12-10）。typed API の挙動はタグ v0.17.2 の `src/interop/safetensors.rs` rustdoc と `fandhe-ai-onnx-interop` 0.17.2 の `st_load.rs` / `st_save.rs`
+- Source: https://docs.rs/fandhe-ai/0.18.3/fandhe_ai/interop/safetensors/index.html（0.18.3。取得日 2026-12-10 は 0.17.2 時点）。typed API の挙動はタグ v0.17.2 の `src/interop/safetensors.rs` rustdoc と `fandhe-ai-onnx-interop` 0.17.2 の `st_load.rs` / `st_save.rs`
 
 ## Related
 

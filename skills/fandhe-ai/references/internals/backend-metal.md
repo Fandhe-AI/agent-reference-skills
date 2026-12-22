@@ -1,12 +1,12 @@
 ---
-source: https://docs.rs/fandhe-ai-backend-metal/0.17.2/fandhe_ai_backend_metal/
+source: https://docs.rs/fandhe-ai-backend-metal/0.18.3/fandhe_ai_backend_metal/
 ---
 
 # backend-metal
 
 `tensor-core` の計算グラフノードを Metal カーネルとして実行する macOS 専用バックエンド。`wgpu` のような抽象層を経由せず `objc2-metal` を直接バインドする。
 
-- crate 名: `fandhe-ai-backend-metal`（docs.rs `fandhe-ai-backend-metal/0.17.2`）
+- crate 名: `fandhe-ai-backend-metal`（docs.rs `fandhe-ai-backend-metal/0.18.3`）
 - 依存: `fandhe-ai-tensor-core`, `half`, `objc2`, `objc2-foundation`, `objc2-metal`
 
 ## Signature / Usage
@@ -60,9 +60,25 @@ GEMM は `gemm` モジュールの `SplitKFallbackReason` / `SplitKRoute` が加
 | メモリ操作 | — | `StorageModeShared`（UMA）を用いたバッファ管理 |
 | 融合カーネル | — | RMSNorm・online softmax の融合実装 |
 
+### 0.18.x の追加
+
+0.18.3 の `lib.rs` の `pub mod` は 82（0.17.2 は 75）。
+
+増えた `pub mod` は次の 7 件。
+
+| Module 群 | Description |
+| --- | --- |
+| `conv_simdgroup_runtime` | conv の順伝播と dX を k-major im2col と simdgroup GEMM で流す経路の切り替え（既定 ON）と診断カウンタ |
+| `exact_sum` | f32 項の binary64 逐次和を、途中の和が正確な間は整数で求める加算器（MSL のホスト側逐語モデル） |
+| `replay_encode_runtime` / `replay_small_model` / `replay_fused_model` / `replay_residual_add_model` / `replay_nonfinite_model` | 学習 step の「記録と再生」（非公開・既定 OFF）の encode 補助と起動計画モデル |
+
+`Var::conv1d_relu_masked_max` の順伝播（1 dispatch）と疎な逆伝播のカーネルは `conv_pool_fused*`（`pub(crate)`）にある。
+
 ## Notes
 
-- Source: https://docs.rs/fandhe-ai-backend-metal/0.17.2/fandhe_ai_backend_metal/（0.17.2, 取得日 2026-12-10）
+- 0.18.x で relu → マスク → 時間軸 max の 1 dispatch 融合、im2col・broadcast 二項演算の添字の 32bit 化、常駐チェーンの Embedding 逆伝播の行走査カーネルが入った（性能改善。conv の simdgroup 経路は `../guides/numerical-parity.md` の Migration を参照）
+- 0.18.3 の facade（`compat`）の `metal_fit_caps` は `TransformerEncoderLayer` を受理する（`../guides/gpu-training.md`）
+- Source: https://docs.rs/fandhe-ai-backend-metal/0.18.3/fandhe_ai_backend_metal/（0.18.3, 取得日 2026-12-22）
 - 公式が非サポートと明言する内部 crate。アプリケーションからは `fandhe-ai` 公開 API を使う
 - MSL 言語仕様 / MPSGraph / MLX などの Apple Silicon GPU コンピュートスタック自体は apple-silicon スキルが担当。本ページは fandhe-ai の Rust バックエンド実装（`objc2` 経由の呼び出し構造）のみを扱う
 - `cfg(target_os = "macos")` を要求するのは `objc2` FFI バインディングを使うモジュールのみ。`pad` / `tile` は純粋関数のため macOS 以外の CI でもビルド・テスト可能

@@ -1,5 +1,5 @@
 ---
-source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/crates/facade/examples/array_shapes.rs
+source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.18.3/crates/facade/examples/array_shapes.rs
 ---
 
 # Array Shapes
@@ -28,4 +28,4 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 - `compat::array` は numpy `np.array` 慣習でテンソルを組み立てる薄いラッパーで、shape 検査は `fandhe_ai_tensor_core::Tensor::new` へ委譲される
 - 2-D 入力（`Vec<Vec<f32>>`）は行優先（row-major）で平坦化される
-- Source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/crates/facade/examples/array_shapes.rs（v0.17.2, 取得日 2026-12-10。0.14.0 → 0.17.2 でコメント以外の example の差分なし）
+- Source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.18.3/crates/facade/examples/array_shapes.rs（v0.18.3。取得日 2026-12-10 は v0.17.2 時点。0.14.0 → 0.17.2 でコメント以外の example の差分なし）

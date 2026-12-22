@@ -126,7 +126,7 @@ ROCm は `Unsupported` です。
 
 ### 段階 3: `LayerNorm`・`Embedding`・`MultiheadAttention`（CPU・CUDA・Metal）
 
-`add_transformer_encoder`・`Mean` を除き、CUDA と Metal も CPU と同じ構成を SGD（`momentum = 0`）で学習できます（Metal の `LayerNorm` の `hidden` は 2^24 まで）。
+`Mean` を除き、Metal も CPU と同じ構成を SGD（`momentum = 0`）で学習できます（Metal の `LayerNorm` の `hidden` は 2^24 まで）。CUDA は `add_transformer_encoder`・`Mean` を除きます。
 
 | 構成 | 対応 |
 |---|---|
@@ -134,7 +134,7 @@ ROCm は `Unsupported` です。
 | 先頭が `LayerNorm`（x は rank 2 か rank 3）→ `Linear`・`LayerNorm` の列 | 対応（同上） |
 | `MultiheadAttention`（`batch_first = true`）だけの列（x・y は rank 3） | 対応（SGD・`Mse` のみ） |
 | `MultiheadAttention` と `Linear`・`LayerNorm`・`Embedding`・`Flatten` の混在（例: `Embedding → MultiheadAttention → Flatten → Linear`） | 対応（SGD・`Mse`。`Flatten` は `(1, 2)` を 1 回だけ置け、`Flatten` を含むモデルは検証データなし。この列の `Linear` の活性化は `ReLU` だけ） |
-| `add_transformer_encoder`（層型 `TransformerEncoderLayer`。`Mean` を含まない構成。例: `TransformerEncoder → Flatten → Linear`） | 対応（CPU だけ。SGD の `momentum = 0`・`Mse`・検証データなし。`Flatten` の後ろには置けない。CUDA・Metal は `Unsupported`） |
+| `add_transformer_encoder`（層型 `TransformerEncoderLayer`。`Mean` を含まない構成。例: `TransformerEncoder → Flatten → Linear`） | 対応（CPU・Metal。SGD の `momentum = 0`・`Mse`・検証データなし。`Flatten` の後ろには置けない。CUDA は `Unsupported`） |
 | `Mean`（系列平均。`add_mean(1, false)` だけ）を含むモデル（例: `Embedding → TransformerEncoder → Mean → Linear`） | 対応（CPU だけ。`MultiheadAttention`・`add_transformer_encoder` の後ろに 1 回だけ置け、`Flatten` とは同じモデルに置けません。SGD の `momentum = 0`・`Mse`・検証データなし。`dim = 1` 以外・`keepdim = true`・`MultiheadAttention` を含まないモデルの `Mean` は未対応） |
 | 系列出力（rank 3）や `MultiheadAttention` 列と `CrossEntropy` の組合せ（`Mean` を含むハンズオンの分類器の形も同じで、`CrossEntropy` での学習は未対応） | 未対応 |
 | `Adam`・`AdamW` | `MultiheadAttention` を含むモデルは未対応。それ以外は CPU だけ（CUDA・Metal では未対応。SGD の `momentum = 0` だけ） |
@@ -150,7 +150,7 @@ ROCm は `Unsupported` です。
 - 層: 上の表にない層すべて。`Conv2d`・`MaxPool2d`・`Flatten`（段階 2）と
   `LayerNorm`・`Embedding`・`MultiheadAttention`（段階 3）は **CPU・CUDA・Metal だけ**、上の構成に限って対応しています。
   ROCm では `Unsupported` です。Metal の `Tanh` は引き続き `Unsupported` です
-  `add_transformer_encoder` と `Mean` は CPU だけ、上の段階 3 の表の構成に限って対応します（`Mean` は上の表のとおり `MultiheadAttention`・`add_transformer_encoder` の後ろだけ対応）。`gelu_tanh` は対象外です
+  `add_transformer_encoder` は CPU・Metal、`Mean` は CPU だけ、上の段階 3 の表の構成に限って対応します（`Mean` は上の表のとおり `MultiheadAttention`・`add_transformer_encoder` の後ろだけ対応）。`gelu_tanh` は対象外です
 - モデルの形: 空モデル、先頭の活性化、連続する活性化、活性化のない中間 `Linear`（`Linear → Linear`）、
   最終出力幅 0 の `Linear`、再パラメータ化した `Linear`、パラメータなしの `add_module`、
   p > 0 の Dropout 系
@@ -197,6 +197,8 @@ ROCm は `Unsupported` です。
 
 ## Notes
 
+- Migration (v0.17 → v0.18): 0.18.3 から Metal の `fit_on` が `add_transformer_encoder`（`TransformerEncoderLayer`）を受け付けるようになった（対象は `Mse`・SGD の範囲だけ。`Mean`・`CrossEntropy`・Adam 系・検証データ付き・`Flatten` の後ろは拒否のまま。CUDA・ROCm は拒否のまま）。シグネチャの変更はない（`docs/migration/0.18.3.md`）
+- Source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.18.3/docs/migration/0.18.3.md（v0.18.3, 取得日 2026-12-22）
 - `fit_on` 系は crates.io では 0.16.0 から提供しています（2026-12-01 公開）。 `fandhe-ai = "0.15.0"` 以前には含まれません。インストール手順は [Getting Started](../getting-started/installation.md) を参照してください。
 - `fit_on` 系の導入版 0.16.0 はサイト原稿の記述で、`fandhe-ai` 0.17.2 の tarball には 0.14.0 に無い `fit_on` / `fit_on_with_callbacks` / `Verbosity` が存在する
 - Source inconsistency: 本文の「引数は `fit_with_callbacks` に `device` を足した形です」は原文のまま。`metrics` 引数を取る `fit_on_with_callbacks` は `fit_with_metrics` に `device` を足した形（`../api/compat-sequential.md` の表と `fandhe-ai` 0.17.2 の `src/compat/` で確認）
@@ -219,12 +221,12 @@ CPU 版との比較は REQ-2 の統一複合判定（[数値一致契約](./nume
 
 ### 参考
 
-- 設計判断: [`docs/compat-gpu-fit-entry-decision.md`](https://github.com/Fandhe-AI/fandhe-ai/blob/v0.17.2/docs/compat-gpu-fit-entry-decision.md)
+- 設計判断: [`docs/compat-gpu-fit-entry-decision.md`](https://github.com/Fandhe-AI/fandhe-ai/blob/v0.18.3/docs/compat-gpu-fit-entry-decision.md)
 - [compat API](../api/compat-sequential.md)（`init_device_param_store`・`predict_resident`）
 - CPU の `fit` の例: [fit による MNIST 学習](../../samples/mnist-fit.md)
 - [バックエンド構成](./backends.md)
 
-- Source: https://fandhe-ai.github.io/fandhe-ai/guides/gpu-training/ と https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/site/guides/gpu-training.md（v0.17.2, 取得日 2026-12-10）。`fit_on` / `fit_on_with_callbacks` / `init_device_param_store` / `predict_resident` のシグネチャは `fandhe-ai` 0.17.2 の `src/compat/` で確認
+- Source: https://fandhe-ai.github.io/fandhe-ai/guides/gpu-training/ と https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.18.3/site/guides/gpu-training.md（v0.18.3, 取得日 2026-12-22）。`fit_on` / `fit_on_with_callbacks` / `init_device_param_store` / `predict_resident` のシグネチャは `fandhe-ai` 0.17.2 の `src/compat/` で確認
 
 ## Related
 

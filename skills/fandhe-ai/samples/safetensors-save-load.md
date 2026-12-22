@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/crate/fandhe-ai/0.17.2/source/src/interop/safetensors.rs
+source: https://docs.rs/crate/fandhe-ai/0.18.3/source/src/interop/safetensors.rs
 ---
 
 # Safetensors Save and Load

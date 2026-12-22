@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/nn/trait.Module.html
+source: https://docs.rs/fandhe-ai/0.18.3/fandhe_ai/nn/trait.Module.html
 ---
 
 # nn::Module / TapeRef / nn::summary
