@@ -22,6 +22,7 @@ Required: primary **Category** (and subcategory if applicable). Optional: second
 ## Notes
 
 - Failure to provide a required privacy policy can result in certification failure.
+- Win32 and Desktop Bridge products (including packaged WinUI 3, WPF, and Windows Forms apps) always need a privacy policy, regardless of the condition above (Microsoft Store Policies 10.5.1: https://learn.microsoft.com/en-us/windows/apps/publish/store-policies).
 - Source: https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/enter-app-properties (ms.date 2026-12-02, windows-dev-docs `9faccce`; fetched 2026-12-23).
 
 ## Related

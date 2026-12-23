@@ -39,7 +39,7 @@ Certification:
 | Crash or hang | App failed on the test device | Test on a clean device and fix |
 | Privacy policy failure (10.5.1) | No privacy policy URL | Add it on the **Properties** page and resubmit |
 | Listing content failure | Screenshots, description, or privacy policy do not meet requirements | Update the listing; listing-only fixes do not always need a new package |
-| Stops responding without network | App assumes it is always online | Handle no-connection cases with a clear message; test with networking off |
+| Crashes or stops responding without a network connection | App assumes it is always online | Handle no-connection cases with a clear message; test with networking off |
 | Testers could not reach features behind a sign-in | No test account provided | Add a test account and steps in **Notes for certification** |
 | App appears incomplete | Placeholder content, unfinished sections, links to pages under construction | Submit only when finished |
 

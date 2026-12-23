@@ -13,7 +13,7 @@ Alternatively, submissions can be created programmatically via the Microsoft Sto
 | Section | Required | Notes |
 |---|---|---|
 | Pricing and availability | Markets, Audience, Discoverability, Schedule, Base price required | Free trial, Sale pricing, Organizational licensing optional |
-| Properties | Category required | Privacy policy URL required if collecting personal data; Contact details required for company accounts |
+| Properties | Category required | Privacy policy URL required if collecting personal data, and always for Win32 / Desktop Bridge products; Contact details required for company accounts |
 | Age ratings | All questions required | Drives the IARC rating generation |
 | Packages | At least one app package required | Section stays "Incomplete" until all mandatory package config is set, even if individual packages show "Validated" |
 | Store listings | Description, at least one screenshot, Store logos (for some OS versions) required | Needed for at least one supported language |
@@ -22,6 +22,7 @@ Alternatively, submissions can be created programmatically via the Microsoft Sto
 ## Notes
 
 - Sections can be completed in any order.
+- Win32 and Desktop Bridge products (including packaged WinUI 3, WPF, and Windows Forms apps) always need a privacy policy URL (Microsoft Store Policies 10.5.1: https://learn.microsoft.com/en-us/windows/apps/publish/store-policies).
 - A developer account in Partner Center is required to submit apps.
 - Any user added to a developer account can submit or modify MSI/EXE apps — role/permission restrictions do not currently apply to MSI/EXE app management.
 
