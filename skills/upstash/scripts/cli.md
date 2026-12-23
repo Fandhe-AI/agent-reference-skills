@@ -241,5 +241,6 @@ upstash redis list | jq '.[].database_id'
 
 - Source: https://upstash.com/docs/agent-resources/cli (fetched 2026-11-14; no version pin on the site)
 - Source: https://github.com/upstash/cli/releases (v1.6.0: blob `--write-env` / `--cors` validation and `redis backup enable-daily` / `disable-daily` send PATCH; v1.7.0: `redis create-branch`; checked 2026-11-14)
+- Source: https://github.com/upstash/cli/releases (v1.8.0: `DX-3314: remove the start-redis command`, 2026-11-20; v1.9.0: `Restore the start-redis command`, 2026-12-15; checked 2026-12-24)
 - Source: https://github.com/upstash/cli/blob/v1.9.0/README.md (`start-redis`、create 後の skill 導入、setup 案内の抑止; fetched 2026-12-24)
 - History: `start-redis` は 1.8.0 でのみ削除され、1.9.0 で復活した
