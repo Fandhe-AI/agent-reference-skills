@@ -35,7 +35,7 @@ POST https://api.appstoreconnect.apple.com/v1/gameCenterActivityImages
 | POST | `/v1/gameCenterActivityVersions` | Create an activity version (supports `fallbackUrl` for pre-iOS 26) |
 | GET | `/v1/gameCenterActivityVersions/{id}` | Read version information |
 | GET | `/v1/gameCenterActivityVersions/{id}/defaultImage` | Read the default image for a version |
-| POST | `/v1/gameCenterActivityVersionReleases` | Add a version release for an activity *(deprecated)* |
+| POST (deprecated) | `/v1/gameCenterActivityVersionReleases` | Add a version release for an activity (deprecated in 4.3) |
 
 ### Localizations / Images
 
@@ -46,24 +46,28 @@ POST https://api.appstoreconnect.apple.com/v1/gameCenterActivityImages
 | POST | `/v1/gameCenterActivityImages` | Reserve an image for an activity |
 | PATCH | `/v1/gameCenterActivityImages/{id}` | Commit an uploaded image as an activity image |
 
-### Required attributes on create
+### Attributes on create
 
-| Name | Type | Description |
-|------|------|-------------|
-| `referenceName` | string | Alphanumeric label, 40 characters or fewer |
-| `vendorIdentifier` | string | Reverse-URL-scheme label |
-| `minimumPlayersCount` / `maximumPlayersCount` | number | Player count bounds |
-| `supportsPartyCode` | boolean | Whether the activity supports party codes |
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `referenceName` | string | Yes | Alphanumeric label, 40 characters or fewer |
+| `vendorIdentifier` | string | Yes | Reverse-URL-scheme label |
+| `minimumPlayersCount` / `maximumPlayersCount` | integer | No | Player count bounds |
+| `supportsPartyCode` | boolean | No | Whether the activity supports party codes |
+| `playStyle` | string | No | `ASYNCHRONOUS`, `SYNCHRONOUS` |
+| `properties` | object | No | String-to-string map |
 
 ## Notes
 
 - Requires Game Center enabled in the binary and a Game Center detail already enabled.
-- Non-multiplayer activities must relate to a leaderboard via `PATCH /v1/gameCenterLeaderboards/{id}/relationships/activity`.
-- Submission requires at least one localization and a default image; submit via `POST /v1/gameCenterActivityVersionReleases` then `POST /v1/reviewSubmissions`.
+- Non-multiplayer activities must relate to a leaderboard via `PATCH /v2/gameCenterLeaderboards/{id}/relationships/activity` (the v1 endpoint is deprecated since 4.3).
+- Submission requires at least one localization and a default image; submit by creating a review submission (`POST /v1/reviewSubmissions`) and adding the `gameCenterActivityVersion` with `POST /v1/reviewSubmissionItems`.
 - `POST/DELETE .../relationships/achievements` and `.../relationships/leaderboards` (non-V2) are deprecated in favor of the `achievementsV2` / `leaderboardsV2` relationships.
+- Source: https://developer.apple.com/documentation/appstoreconnectapi/patch-v2-gamecenterleaderboards-_id_-relationships-activity , https://developer.apple.com/documentation/appstoreconnectapi/post-v1-gamecenteractivityversionreleases , https://developer.apple.com/documentation/appstoreconnectapi/app-store-connect-api-4-2-release-notes , https://developer.apple.com/sample-code/app-store-connect/app-store-connect-openapi-specification.zip (version 4.6.1) (fetched 2026-12-24)
 
 ## Related
 
 - [Game Center Challenges](./game-center-challenges.md)
 - [Game Center Leaderboards](./game-center-leaderboards.md)
 - [Game Center Achievements](./game-center-achievements.md)
+- [Review Submissions and Items](../asc-app-store/review-submissions.md)
