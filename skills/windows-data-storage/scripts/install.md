@@ -39,7 +39,7 @@ static void Init()
 
 `Microsoft.Data.Sqlite` 11.0 の対象は `net10.0` のみ（10.0 までは `netstandard2.0` でも参照可能）。
 
-**10.0.x 以前**（SQLitePCLRaw 2.x）: `SQLitePCLRaw.bundle_winsqlite3` を併せて参照する構成。この bundle は更新終了で最終版は 2.1.11、`SQLitePCLRaw.Core` 3.0 以降と非互換。`Microsoft.Data.Sqlite.Core` 11.0.1 は `SQLitePCLRaw.core` 3.0.5 に依存するため、この構成では `Microsoft.Data.Sqlite.Core` の版を 10.0.x に指定する（版指定なしでは 11 系が入り競合する）。
+**10.0.x**（SQLitePCLRaw 2.x）: `SQLitePCLRaw.bundle_winsqlite3` を併せて参照する構成が使われていた。この bundle は更新終了で最終版は 2.1.11。公式は `SQLitePCLRaw.Core` 3.x と併せて直接参照すると競合するとして、移行を案内している。
 
 Custom SQLite versions のページは bundle を現在も掲載しているが、EF Core 11 の breaking changes の記述を優先している。
 

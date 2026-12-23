@@ -130,6 +130,6 @@ skills/windows-data-storage/
 | 動作する実装例を見たい | samples | [samples/README.md](samples/README.md) |
 | NuGet パッケージの導入コマンドを知りたい | scripts | [scripts/README.md](scripts/README.md) |
 
-出典: learn.microsoft.com (en-us) Windows apps docs、2026-10-16 取得（再取得分: `windows-app-sdk-save-picker.md` と `windows-app-sdk-file-management.md` は 2026-12-23、`windows-app-sdk-pickers.md` は 2026-11-14、`scripts/install.md` の SQLite 部分は 2026-12-23）。2026-12-23 に windows-dev-docs `9faccce` までの差分を確認。
+出典: learn.microsoft.com (en-us) Windows apps docs、2026-10-16 取得（再取得分: `windows-app-sdk-save-picker.md` と `windows-app-sdk-file-management.md` は 2026-12-23、`windows-app-sdk-pickers.md` は 2026-11-14、`scripts/install.md` の `winsqlite3.dll` の節は 2026-12-23）。2026-12-23 に windows-dev-docs `9faccce` までの差分を確認。
 
 このスキルは Windows App SDK / WinRT のファイル・設定・データ保存 API のみを扱う。コントロール UI は windows-winui-controls、ライフサイクル・ウィンドウ・通知は windows-app-sdk が担当し、いずれもここでは扱わない。共有業務データの認証付きサービス層（ID / API 呼び出し）もこのスキルの範囲外。
