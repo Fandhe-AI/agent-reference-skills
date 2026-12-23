@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """GoogleSQL / INFORMATION_SCHEMA / bq CLI / Dataform CLI のリファレンスを Markdown twin から機械変換する。
 
-使い方: python3 -I gen_sqlref.py <twin_dir> <html_dir> <out_skill_dir> [--only <name,...>] [--fetched YYYY-MM-DD]
+使い方: python3 -I gen_sqlref.py <twin_dir> <html_dir> <out_skill_dir> [--only <name,...>] [--fetched YYYY-MM-DD] [--write <file>] [--existing <references dir>]
   twin_dir: fetch_guides.sh の出力（<path を __ で連結>.md）
   html_dir: 同名の .html（docs.cloud.google.com のレンダリング済みページ。結果表の罫線の照合用）
   out_skill_dir: 例 _/tools/gcp/out/gcp-bigquery（references/<group>/ に書く）
@@ -2736,6 +2736,35 @@ only to legacy SQL queries.''',
 
 def is_present(group, fname):
     return PRESENT is None or f'{group}/{fname}' in PRESENT
+
+
+# 部分更新: --write <file>（"<group>/<file>.md" を 1 行ずつ）のページだけを書く（README は書かない）。
+# 入力は全ページを読んでリンク解決に使い、SQL_FIXES は書くページにだけ当てる。
+# --existing <references dir> があれば、書かないページへのリンクは実在する見出しだけをローカルに残す
+WRITE = (set(open(args[args.index('--write') + 1], encoding='utf-8').read().split())
+         if '--write' in args else None)
+EXISTING = args[args.index('--existing') + 1] if '--existing' in args else None
+
+
+def existing_text(group, fname):
+    fp = os.path.join(EXISTING or '', group, fname)
+    if not EXISTING or not os.path.isfile(fp):
+        return None
+    with open(fp, encoding='utf-8') as f:
+        return f.read()
+
+
+def is_linkable(group, fname, anchor):
+    """ローカルリンクにしてよいか。"""
+    if not is_present(group, fname):
+        return False
+    if WRITE is None or f'{group}/{fname}' in WRITE:
+        return True
+    text = existing_text(group, fname)
+    if text is None:
+        return False
+    seen = {}
+    return not anchor or anchor in {slug(tx, seen) for _, tx in headings_of(text.split('\n'))}
 # 索引・案内だけのページ（本文に固有の内容が無い）。functions-all は googlesql-functions/README.md の行になる
 SKIP = {'bigquery/docs/reference/standard-sql/functions-all',
         'bigquery/docs/reference/standard-sql/window-functions',
@@ -3391,8 +3420,8 @@ def main():
                     return m.group(0)
             else:
                 tf = b['files'][0][0]
-            back = rev is not None and not is_present(b['group'], tf)
-            if not back and not is_present(b['group'], tf):
+            back = rev is not None and not is_linkable(b['group'], tf, a)
+            if not back and not is_linkable(b['group'], tf, a):
                 return m.group(0)
             if p == here_path and tf == here_file:
                 return '](#' + a + ')' if a else m.group(0)
@@ -3414,7 +3443,7 @@ def main():
                 return rev[m.group(0)][0]
             g, fn, a = m.group(2) or here_group, m.group(3), m.group(4)
             pp = fidx.get((g, fn))
-            if pp is None or is_present(g, fn):
+            if pp is None or is_linkable(g, fn, a or ''):
                 return m.group(0)
             if a:
                 oa = next((k for k, v in built[pp]['alias'].items() if v == (fn, a)), a)
@@ -3428,10 +3457,19 @@ def main():
         n = len(b['files'])
         for i, (fname, pl) in enumerate(b['files'], 1):
             text = '\n'.join(pl).rstrip('\n')
+            if WRITE is not None and f'{b["group"]}/{fname}' not in WRITE:
+                continue
             # コード内はリンク置換しない
             segs = re.split(r'(^\s*(?:`{3,}|~{3,})[^\n]*\n.*?^\s*(?:`{3,}|~{3,})\s*$)', text, flags=re.S | re.M)
             rev = {}
             text = ''.join(s if k % 2 else relink(s, path, fname, rev) for k, s in enumerate(segs))
+            if WRITE is not None:
+                old_page = existing_text(b['group'], fname)
+                # 既存ページの fence 名を保つ（SQL_FIXES の old も既存の名前で書かれている）
+                if old_page is not None and '```googlesql' not in old_page:
+                    text = re.sub(r'^([ \t]*`{3,})googlesql$', r'\1sql', text, flags=re.M)
+                # twin はコード表記の中に <var> を残す
+                text = re.sub(r'`[^`\n]*</?var>[^`\n]*`', lambda m: re.sub(r'</?var>', '', m.group(0)), text)
             fixnotes = []
             edited = f'{b["group"]}/{fname}' in STD_PREFIX_PAGES  # 公式の本文・コードを書き換えたページ
             for fp, old, new, note in SQL_FIXES:
@@ -3444,7 +3482,7 @@ def main():
                         fixnotes.append(note)
             if f'{b["group"]}/{fname}' in STD_PREFIX_PAGES:
                 text = std_prefix(text)
-            if PRESENT is not None:
+            if PRESENT is not None or WRITE is not None:
                 segs = re.split(r'(^\s*(?:`{3,}|~{3,})[^\n]*\n.*?^\s*(?:`{3,}|~{3,})\s*$)', text, flags=re.S | re.M)
                 text = ''.join(s if k % 2 else unrelink(s, rev, b['group']) for k, s in enumerate(segs))
             segs = re.split(r'(^\s*(?:`{3,}|~{3,})[^\n]*\n.*?^\s*(?:`{3,}|~{3,})\s*$)', text, flags=re.S | re.M)
@@ -3483,7 +3521,7 @@ def main():
           'bigqueryml-sql': 'BigQuery ML SQL', 'graph-gql': 'BigQuery Graph (GQL)',
           'information-schema': 'INFORMATION_SCHEMA views', 'bq-cli': 'bq command-line tool',
           'dataform-cli': 'Dataform CLI and Dataform core', 'legacy-sql': 'Legacy SQL'}
-    for g, items in sorted(groups.items()):
+    for g, items in sorted(groups.items() if WRITE is None else []):
         rows = []
         for path, b in sorted(items, key=lambda x: x[1]['files'][0][0]):
             n = len(b['files'])
