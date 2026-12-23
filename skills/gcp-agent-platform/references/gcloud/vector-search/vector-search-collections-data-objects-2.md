@@ -26,6 +26,15 @@ SYNOPSIS
           --combine-top-k=COMBINE_TOP_K]] [GCLOUD_WIDE_FLAG ...]
 ```
 
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders.
+
+```bash
+gcloud beta vector-search collections data-objects batch-search \
+    --collection=COLLECTION \
+    --location=LOCATION \
+    --searches-from-file=SEARCHES_FROM_FILE
+```
+
 ### gcloud beta vector-search collections data-objects batch-update
 
 ```text
@@ -53,6 +62,14 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud beta vector-search collections data-objects create DATA_OBJECT_ID \
+    --collection=COLLECTION \
+    --location=LOCATION
+```
+
 ### gcloud beta vector-search collections data-objects delete
 
 ```text
@@ -64,6 +81,14 @@ SYNOPSIS
     gcloud beta vector-search collections data-objects delete
         (DATA_OBJECT : --collection=COLLECTION --location=LOCATION)
         [--etag=ETAG] [GCLOUD_WIDE_FLAG ...]
+```
+
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud beta vector-search collections data-objects delete DATA_OBJECT_ID \
+    --collection=COLLECTION \
+    --location=LOCATION
 ```
 
 ### gcloud beta vector-search collections data-objects describe
@@ -106,6 +131,14 @@ SYNOPSIS
         [--sort-by=[FIELD,...]] [--uri] [GCLOUD_WIDE_FLAG ...]
 ```
 
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders.
+
+```bash
+gcloud beta vector-search collections data-objects query \
+    --collection=COLLECTION \
+    --location=LOCATION
+```
+
 ### gcloud beta vector-search collections data-objects search
 
 ```text
@@ -134,6 +167,17 @@ SYNOPSIS
           --dense-scann-search-leaves-pct=PERCENTAGE]] [GCLOUD_WIDE_FLAG ...]
 ```
 
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; for each required choice it uses the first alternative (`--semantic-search-field=SEMANTIC_SEARCH_FIELD --semantic-search-text=SEMANTIC_SEARCH_TEXT --semantic-task-type=SEMANTIC_TASK_TYPE`); the flag takes one of a list of values, so `retrieval-query`, the value of the help examples, is used.
+
+```bash
+gcloud beta vector-search collections data-objects search \
+    --collection=COLLECTION \
+    --location=LOCATION \
+    --semantic-search-field=SEMANTIC_SEARCH_FIELD \
+    --semantic-search-text=SEMANTIC_SEARCH_TEXT \
+    --semantic-task-type=retrieval-query
+```
+
 ### gcloud beta vector-search collections data-objects update
 
 ```text
@@ -150,13 +194,23 @@ SYNOPSIS
           | --remove-vectors=REMOVE_VECTORS] [GCLOUD_WIDE_FLAG ...]
 ```
 
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; the flag takes a map, so the value of the help example is used; it also passes `--data=DATA`, the first update flag in the SYNOPSIS that takes a single value, as the field to change; check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud beta vector-search collections data-objects update DATA_OBJECT_ID \
+    --collection=COLLECTION \
+    --location=LOCATION \
+    --data='{"year":1995}'
+```
+
 ## Notes
 
+- Adapted from the official docs: the help of `gcloud beta vector-search collections data-objects batch-search` / `gcloud beta vector-search collections data-objects create` / `gcloud beta vector-search collections data-objects delete` / `gcloud beta vector-search collections data-objects query` / `gcloud beta vector-search collections data-objects search` / `gcloud beta vector-search collections data-objects update` have no EXAMPLES in any release track on this page; this page adds a minimal example after each help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values); optional arguments are left out. Before running `gcloud beta vector-search collections data-objects create` / `gcloud beta vector-search collections data-objects delete` / `gcloud beta vector-search collections data-objects update`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change. The minimal example of `gcloud beta vector-search collections data-objects update` also passes `--data=DATA`, the first update flag in the SYNOPSIS that takes a single value, as the field to change; use the update flags on this page for other fields.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - The alpha / beta commands on this page have GA versions; the help text and EXAMPLES of the GA commands (including their runnable forms) are on [vector-search-collections-data-objects-1.md](./vector-search-collections-data-objects-1.md).
-- So that this split page has a code example, the EXAMPLES of `gcloud beta vector-search collections data-objects describe` (a read-only command) are verbatim from `gcloud beta vector-search collections data-objects describe --help` of Google Cloud CLI 593.0.0 (retrieved 2026-11-26); the other alpha / beta commands on this page show NAME and SYNOPSIS only.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command on this page; the EXAMPLES of `gcloud beta vector-search collections data-objects describe` come from its `--help` (see the line on the split page above). Release tracks on this page: beta.
-- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- So that this split page has a code example, the EXAMPLES of `gcloud beta vector-search collections data-objects describe` (a read-only command) are verbatim from `gcloud beta vector-search collections data-objects describe --help` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23); the other alpha / beta commands on this page show NAME and SYNOPSIS only.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23): the NAME and SYNOPSIS of every command on this page; the EXAMPLES of `gcloud beta vector-search collections data-objects describe` come from its `--help` (see the line on the split page above). Release tracks on this page: beta.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/vector-search/collections/data-objects (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
