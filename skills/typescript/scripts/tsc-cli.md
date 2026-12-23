@@ -68,7 +68,7 @@ tsc app.ts util.ts --target esnext --outDir dist
 tsc --runExternalCode
 ```
 
-Required for TypeScript 7.1 to execute content mappers (https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/).
+Required for TypeScript 7.1 to execute content mappers (https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/, retrieved 2026-12-23).
 
 ## Generate tsconfig.json
 

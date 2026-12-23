@@ -60,7 +60,7 @@ Deprecations that are now hard errors with no-op behavior:
 
 ## Notes
 
-- Compatibility: practically any code that compiles cleanly with TypeScript 6.0 (with `stableTypeOrdering` on, and no `ignoreDeprecations`) should compile identically in 7.0. typescript-go README status table: program creation, parsing, type resolution, type checking ("Same errors, locations, and messages as TS 6.0"; types printback in errors may display differently), JSX, declaration emit, emit, build mode / project references, incremental build are "done"; watch mode was "prototype" in the README table (the blog describes a rebuilt `--watch`); language service (LSP) "in progress"; API "not ready".
+- Compatibility: practically any code that compiles cleanly with TypeScript 6.0 (with `stableTypeOrdering` on, and no `ignoreDeprecations`) should compile identically in 7.0. typescript-go README status table: program creation, parsing, type resolution, type checking ("Same errors, locations, and messages as TS 6.0"; types printback in errors may display differently), JSX, declaration emit, emit, build mode / project references, incremental build are "done"; watch mode was "prototype" in the README table (the blog describes a rebuilt `--watch`); language service (LSP) "in progress"; API "not ready". The items below are intentional differences from 6.0.
 - Changed (7.0): `--watch` is rebuilt on a file-watcher foundation based on Parcel's `@parcel/watcher` (ported to Go).
 - Changed (7.0): template literal type inference preserves Unicode code points.
 

@@ -6,7 +6,7 @@ source: https://github.com/microsoft/TypeScript/blob/v7.1.2/README.md
 
 Commands to install TypeScript. Since 7.0 the native `tsc` is the default.
 
-> Sources: microsoft/TypeScript README at tag `v7.1.2` (retrieved 2026-12-23) and the official blog https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/
+> Sources: microsoft/TypeScript README at tag `v7.1.2` (retrieved 2026-12-23), the typescript-go README at tag `typescript/v7.0.2` (https://github.com/microsoft/typescript-go/blob/typescript/v7.0.2/README.md, retrieved 2026-12-24; former nightly package section), and the official blog https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/
 
 ## Install the latest stable release
 
