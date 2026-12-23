@@ -1,12 +1,12 @@
 # Configuration
 
-All options for `biome.json` / `biome.jsonc` (per the Biome 2.6.10 schema).
+All options for `biome.json` / `biome.jsonc` (per the Biome 2.6.12 schema).
 
 ## Signature / Usage
 
 ```json
 {
-  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
   "files": { "includes": ["src/**"] },
   "formatter": { "enabled": true },
   "linter": { "enabled": true, "rules": { "preset": "recommended" } }
@@ -17,7 +17,7 @@ All options for `biome.json` / `biome.jsonc` (per the Biome 2.6.10 schema).
 
 | プロパティ | 説明 |
 |-----------|------|
-| `$schema` | Path to the JSON schema. Local: `./node_modules/@biomejs/biome/configuration_schema.json` (always matches the installed version). Online: `https://biomejs.dev/schemas/2.6.10/schema.json` (match the version in use; Biome warns on a mismatch) |
+| `$schema` | Path to the JSON schema. Local: `./node_modules/@biomejs/biome/configuration_schema.json` (always matches the installed version). Online: `https://biomejs.dev/schemas/2.6.12/schema.json` (match the version in use; Biome warns on a mismatch) |
 | `extends` | 他の設定ファイルへのパスの配列。モノレポでは `"//"` がルート設定を指す |
 | `root` | ルート設定かどうか（既定: true）。ネストした設定では false にする |
 | `files` | 処理対象ファイルの範囲 |
@@ -69,7 +69,7 @@ All options for `biome.json` / `biome.jsonc` (per the Biome 2.6.10 schema).
 | オプション | 説明 |
 |-----------|------|
 | `linter.enabled` / `linter.includes` | リンターの有効化 / 対象ファイル（`files.includes` を絞り込むのみ） |
-| `linter.domains` | `Record<ドメイン名, "recommended" \| "all" \| "none">`。15 ドメイン: astro / drizzle / next / playwright / project / qwik / react / reactNative / solid / svelte / tailwind / test / turborepo / types / vue（`domains.md` 参照） |
+| `linter.domains` | `Record<ドメイン名, "recommended" \| "all" \| "none">`。19 ドメイン: astro / biomePlugin / convex / drizzle / github / next / playwright / project / qwik / react / reactNative / solid / svelte / tailwind / tanstackQuery / test / turborepo / types / vue（`domains.md` 参照） |
 | `linter.rules.recommended` | 非推奨。次期メジャーで削除予定。`linter.rules.preset` または `biome migrate` を使う |
 | `linter.rules.preset` | `"recommended"`（既定）\| `"all"`（nursery 以外の全ルール）\| `"none"` |
 | `linter.rules.[group]` | `"off" \| "on" \| "info" \| "warn" \| "error" \| { preset?, recommended?, [rule]? }` |

@@ -2,7 +2,7 @@
 
 ## Signature / Usage
 
-Targets Biome 2.6.10. There are no Biome exclusive actions for JavaScript (the only official exclusive action is CSS's `useSortedProperties`). Actions are enabled in `assist.actions.source`:
+Targets Biome 2.6.12. There are no Biome exclusive actions for JavaScript (the only official exclusive action is CSS's `useSortedProperties`). Actions are enabled in `assist.actions.source`:
 
 ```json title="biome.json"
 {

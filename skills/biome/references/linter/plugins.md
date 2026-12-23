@@ -13,6 +13,13 @@ For the JavaScript plugin API see `reference/javascript-plugins.md`, for distrib
 
 npm packages containing GritQL / JavaScript rules. Install one and enable it with `plugins` (see `guides/publish-packages.md` for the steps). They are third-party, and the Biome team takes no responsibility for maintaining them or their content. To add one to the list, open a PR against `src/content/plugins.yaml` in the website repository.
 
+The list at website commit `b83164e00b` (descriptions as written there):
+
+| Plugin | Description | Repository |
+|------|------|------|
+| biome-plugin-padding | Define rules for blank lines between adjacent JavaScript and TypeScript statements and let Biome add or remove them automatically. A Biome alternative to ESLint Stylistic’s @stylistic/padding-line-between-statements. | https://github.com/Alexandrsv/biome-plugin-padding |
+| biome-plugin-boundaries | Set which folders can import from which, and get an error when a file breaks the rule. | https://github.com/bbehjoo/biome-plugin-boundaries |
+
 ## Writing a GritQL plugin
 
 Write a GritQL snippet in a file with the `.grit` extension:
@@ -209,6 +216,8 @@ Writing only `lint/plugin` suppresses all plugins.
 - Verified on 2.6.10: GritQL plugins (including `range()`) and JavaScript plugins (`ast()` / `grit()` queries, `--write` application of `createMutation` + `removeNode`) work as described above, and `lint --only=plugin` runs only your own plugins. `biome inspect plugins` lists JavaScript plugins by file name only and does not print rule names ("Biome doesn't run JavaScript plugins during inspection")
 - The JavaScript plugin code examples on the official page have been checked against the 2.6.10 type definitions of `@biomejs/runtime/plugin`. Official examples that disagree with the type definitions (the nonexistent kind `JS_DEBUGGER`, and `JsDebuggerStatement`, which cannot be imported as a value) are recorded in the Notes of `reference/javascript-plugins.md`
 - `severity` of `register_diagnostic()` is `"info"` / `"warn"`, and `registerDiagnostic()` in JavaScript takes `"information"` / `"warning"` (`"fatal"` is also accepted)
+
+- Community plugins list: https://github.com/biomejs/website/blob/b83164e00b/src/content/plugins.yaml (retrieved 2026-12-23)
 
 ### 2.6.x での変更
 
