@@ -20,6 +20,8 @@ Since Distributed Cloud connected 1.14, Symcloud Storage is integrated into the 
 
 On a cluster that already has a Symcloud Storage installation, migrating to the integration keeps the existing configuration and volumes.
 
+Creating or modifying a cluster requires the Edge Container Admin role (`roles/edgecontainer.admin`) in your Google Cloud project.
+
 For a new cluster, use one of these options:
 
 - Console: when ordering hardware or creating or editing a 3-machine zone before turnup begins, select **Create a cluster for this zone**, then **Enable Robin CNS** in **Cluster details**.
@@ -37,6 +39,8 @@ gcloud alpha edge-cloud container clusters update CLUSTER_ID \
     --enable-robin-cns
 ```
 
+The command prompts you to confirm before proceeding. The default is no, so passing `--quiet` cancels the update.
+
 If Symcloud Storage was previously enabled from Google Cloud Marketplace, the cluster is switched to the integrated license: it stops reporting usage to Cloud Marketplace and Symcloud Storage is billed as part of the Distributed Cloud connected order. The switch does not cancel your Cloud Marketplace subscription; before you switch, contact your Google account team to confirm that your order includes Symcloud Storage.
 
 Verify the `RobinCluster` service and Symcloud Storage nodes:
@@ -45,22 +49,7 @@ Verify the `RobinCluster` service and Symcloud Storage nodes:
 kubectl describe robinclusters -n robinio
 ```
 
-The expected status of the service and the nodes is `Ready`:
-
-```text
-[...]
-Status:
-[...]
-Phase:              Ready
-robin_node_status:
-[...]
- Status:           Ready
-[...]
- Status:           Ready
-[...]
- Status:           Ready
-[...]
-```
+In the command output, verify that `Phase` is `Ready`.
 
 Set a Symcloud Storage class as the default (`STORAGE_CLASS` is one of the classes in the table below):
 

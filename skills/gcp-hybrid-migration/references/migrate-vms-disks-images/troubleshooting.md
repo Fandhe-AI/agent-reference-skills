@@ -71,6 +71,7 @@ Then edit the VM: detach the current boot disk and attach it under **Additional 
 - Corrected from the official docs: both commands create a disk named `new-disk-name`, although the second one reads the disk that the first one creates ("disk created on step #2"); the first disk is `CLONED_DISK_NAME` and the second `NEW_BOOT_DISK_NAME`.
 - Distance: `gcp-compute` holds `gcloud compute disks create` and licenses; `gcp-networking` holds Shared VPC; `gcp-foundation` holds service accounts and IAM.
 - Adapted from the official docs: the source's commands use `${PROJECT}`, `${ZONE}` and `${DISK}` without defining them; the example sets them first with placeholders.
+- The two rows about Migrate Connector registration (`PERMISSION_DENIED` and `INVALID_ARGUMENT` for the connector service account) are taken from the HTML version of the source page; the `.md.txt` twin retrieved 2026-12-24 does not contain them.
 - Source: https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0/support/troubleshooting (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
