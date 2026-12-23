@@ -24,13 +24,13 @@ Ask a cloud agent to fix CI failures on your own PR by tagging it:
 
 ## Notes
 
-- Source: https://docs.grok.com/build/agents-window/cloud-agent/capabilities (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/cloud-agent/capabilities (retrieved 2026-12-24)
 - Grok Build Cloud Agents, not Claude Code on the web (skill `anthropic-claude-code-surfaces`) or OpenAI Codex cloud (`openai-codex`). The MCP behaviour here is Grok Build's; it differs from MCP in Claude Code (skills `anthropic-claude-code-*`), Codex (`openai-codex`), and OpenCode (`opencode-usage`).
 - Event subscriptions are documented in [subscriptions.md](./subscriptions.md); the built-in Cloud MCP in [cloud-mcp.md](./cloud-mcp.md).
 
 ### Computer use
 
-Each cloud agent runs in its own isolated VM with a full desktop environment. Agents can use a mouse and keyboard to control the desktop and browser: start dev servers, open the app in a browser, click through UI flows, and verify their changes before pushing a PR. On Self-Hosted Machines, start the worker with `--computer-use` to let the agent drive that machine's desktop (macOS workers use the Cursor Computer Use helper app; Linux workers use an X11 display). See [self-hosted-computer-use.md](./self-hosted-computer-use.md).
+Each cloud agent runs in its own isolated VM with a full desktop environment. Agents can use a mouse and keyboard to control the desktop and browser: start dev servers, open the app in a browser, click through UI flows, and verify their changes before pushing a PR. A subagent runs on its parent's computer unless placed on a machine of its own (such as a cloud subagent on its own VM); sharing the computer means sharing the screen, mouse, and keyboard. On Self-Hosted Machines, start the worker with `--computer-use` to let the agent drive that machine's desktop (macOS and x64 Windows workers use the Cursor Computer Use helper app; Linux workers use an X11 display). See [self-hosted-computer-use.md](./self-hosted-computer-use.md).
 
 ### Demos and artifacts
 

@@ -40,7 +40,7 @@ A policy is a configuration element attached to a flow; for example, a Quota pol
 
 | Category | Policies | Description |
 |---|---|---|
-| AI | LLMTokenQuota, PromptTokenLimit, SemanticCacheLookup, SemanticCachePopulate, SanitizeUserPrompt, SanitizeModelResponse | Optimize and secure AI workloads and models. |
+| AI | DecisionCallout, LLMTokenQuota, PromptTokenLimit, SemanticCacheLookup, SemanticCachePopulate, SanitizeUserPrompt, SanitizeModelResponse | Optimize and secure AI workloads and models. |
 | Extension | DataCapture, FlowCallout, IntegrationCallout, JavaCallout, JavaScript, MessageLogging, PythonScript, ServiceCallout, SetIntegrationRequest, TraceCapture | Custom functionality: service callout, message data collection, Java / JavaScript / Python scripts. |
 | Mediation | AccessEntity, AssignMessage, ExtractVariables, KeyValueMapOperations, MonetizationLimitsCheck, ParseDialogflowRequest, ParsePayload, SetDialogflowResponse, XSLTransform | Message transformation, parsing, validation. |
 | Security | BasicAuthentication, JSONThreatProtection, DecodeJWS, GenerateJWS, VerifyJWS, GenerateJWT, DeleteOAuthv2Info, GetOAuthv2Info, OAuthv2, RevokeOAuthv2, SetOAuthv2Info, RegularExpressionProtection, SAMLAssertion, VerifyAPIKey, XMLThreatProtection | OAuth, API key validation, and other threat protection. |
@@ -48,12 +48,13 @@ A policy is a configuration element attached to a flow; for example, a Quota pol
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/reference-overview-policy (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/reference-overview-policy (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/quota-policy
 - If a standard and an extensible policy would both perform the function you need, use the standard policy.
 - For Pay-as-you-go users, the policy types you can use in a proxy depend on the environment types you deploy that proxy to; see the Pay-as-you-go entitlements and Subscription 2024 entitlement pages linked from the source.
 - Policy names above are the names shown in the source's category tables; the per-policy pages are linked from https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/reference-overview-policy.
 - Distance: only the Quota, ResetQuota and SpikeArrest pages are in this category; other policies are in other categories of `gcp-apigee`.
+- The official Security policies list also names AuthMediation; Auth Manager is documented as coming soon and not available in Apigee organizations yet, so it is not covered.
 
 ## Related
 

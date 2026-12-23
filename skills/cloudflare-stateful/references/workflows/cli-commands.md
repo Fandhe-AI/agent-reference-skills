@@ -87,7 +87,7 @@ Subcommand-specific flags and arguments:
 ## Notes
 
 - `<ID>` accepts `latest` for the most recent instance on describe, send-event, terminate, restart, pause, resume, and delete.
-- `cf` instance commands take an explicit instance ID (from `cf workflows instances list --workflow-name <WORKFLOW_NAME>`). For `pause`, `resume`, `terminate` and `restart`, pass `--status` with the value matching the subcommand (for example `--status pause`); the `--status` value, not the subcommand, selects the action. `terminate` and `delete` ask for confirmation; add `--force` in non-interactive shells. Argument spellings come from the official `cf` tab (`cf` is in beta and was not installed to confirm with `--help`).
+- `cf` instance commands take an explicit instance ID (from `cf workflows instances list --workflow-name <WORKFLOW_NAME>`). For `pause`, `resume`, `terminate` and `restart`, pass `--status` with the value matching the subcommand (for example `--status pause`); the `--status` value, not the subcommand, selects the action. `terminate` and `delete` ask for confirmation; add `--force` in non-interactive shells. Argument spellings come from the official `cf` tab (`cf` was not installed to confirm with `--help`).
 - Wrangler global flags (`--config`, `--env`, `--cwd`, `--env-file`, `--profile`, version, and so on) are covered in the cloudflare-wrangler skill, as are the command pages for the rest of Wrangler.
 - `terminate` is irreversible and `delete` removes state; run them only against the intended Workflow.
 - `--local` requires Wrangler 4.79.0 or greater and a running `wrangler dev` session; see [local-development.md](./local-development.md).

@@ -55,11 +55,12 @@ curl -X POST \
 - Integrations with suspension-based tasks (Approval, Suspend, Timer) cannot be tested before publishing.
 - Publishing a version automatically unpublishes any previously published version, and all services that relied on it use the latest published version.
 - Unpublishing an active version automatically stops all services that rely on it. Try on a disposable project first; do not unpublish a version that live triggers use unless intended.
+- When a version is unpublished, in-process executions continue to completion and executions in the `PENDING` state are canceled automatically. With a large number of pending executions (for example, tens of thousands), not all of them might be canceled; manually cancel the rest (https://docs.cloud.google.com/application-integration/docs/cancel-executions) or let them complete. Canceled work is one more reason to try unpublishing on a disposable project first.
 - A published integration is locked from editing by default; **Enable editing** creates a new version.
 - Best practice: define input / output variables before testing, and define error handling.
 - Snippet taken from https://docs.cloud.google.com/application-integration/docs/configure-api-trigger (the test and publish page has no code block).
 - Quotas and limits: https://docs.cloud.google.com/application-integration/docs/quotas
-- Source: https://docs.cloud.google.com/application-integration/docs/test-publish-integrations (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/application-integration/docs/test-publish-integrations (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

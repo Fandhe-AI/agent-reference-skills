@@ -48,6 +48,14 @@ Base URL: `https://contactcenteraiplatform.googleapis.com`. Methods are listed b
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `ContactCenter`; Response: `Operation`
 
+### `contactcenteraiplatform.projects.locations.contactCenters.phoneNumbers.list`
+
+- Versions: v1alpha1
+- `GET https://contactcenteraiplatform.googleapis.com/v1alpha1/{+parent}/phoneNumbers`
+- Lists phone numbers allocated to a single ContactCenter.
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Request: —; Response: `ListPhoneNumbersResponse`
+
 ### `contactcenteraiplatform.projects.locations.generateShifts`
 
 - Versions: v1alpha1
@@ -164,6 +172,14 @@ Authorization: Bearer ACCESS_TOKEN
 | `requestId` | query | string | no | Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). |
 | `updateMask` | query | string (google-fieldmask) | yes | Required. Field mask is used to specify the fields to be overwritten in the ContactCenter resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. Send a mask that names only the fields to change: this description both requires a mask and describes omitting it (source inconsistency; see Notes). |
 
+### `contactcenteraiplatform.projects.locations.contactCenters.phoneNumbers.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Required. The parent ContactCenter resource name. Format: projects/{project}/locations/{location}/contactCenters/{contact_center} |
+| `pageSize` | query | integer (int32) | no | Optional. Requested page size. The maximum value is 1000; values above 1000 will be coerced to 1000. If unspecified, the default page size is 500. |
+| `pageToken` | query | string | no | Optional. Page token from a previous ListPhoneNumbers call. In the REST JSON response the field is `nextPageToken` (`ListPhoneNumbersResponse`); pass its value as `pageToken`. |
+
 ### `contactcenteraiplatform.projects.locations.generateShifts` parameters
 
 | Parameter | In | Type | Required | Description |
@@ -222,9 +238,10 @@ Authorization: Bearer ACCESS_TOKEN
 
 ## Notes
 
-- Generated from the Discovery document(s) v1alpha1 of `contactcenteraiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/contactcenteraiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1alpha1 (revision 20260423) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/contactcenteraiplatform.v1alpha1.json). Resources on this page: projects.
+- Generated from the Discovery document(s) v1alpha1 of `contactcenteraiplatform` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/contactcenteraiplatform.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1alpha1 (revision 20261104) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/contactcenteraiplatform.v1alpha1.json). Resources on this page: projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/contactcenteraiplatform/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
+- Added to the Discovery description: the `pageToken` rows of `contactcenteraiplatform.projects.locations.contactCenters.list`, `contactcenteraiplatform.projects.locations.contactCenters.phoneNumbers.list`, `contactcenteraiplatform.projects.locations.list` and `contactcenteraiplatform.projects.locations.operations.list` end with "In the REST JSON response the field is `nextPageToken` (...); pass its value as `pageToken`."; the Discovery descriptions do not say this. The name and the response type come from the same method in the Discovery document.
 - Not confirmed: the `returnPartialSuccess` description of the `operations.list` methods marked "is the common `google.longrunning` text" keeps the example `projects/example/locations/-` because it matches the method's `flatPath`, but the example comes from the common `google.longrunning` text, and neither the Discovery document nor the official docs used here say whether this API supports `-` in place of a location; the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise".
 - Shortened from the Discovery document: the `contactCenterId` description of `contactCenters.create` reads "Required. Id of the requesting object If auto-generating Id server-side, remove this field and contact_center_id from the method_signature of Create RPC". The second sentence is a note for whoever implements the API, so the table keeps only "Required." The Discovery `required` flag is not set on this parameter and `googleapis/googleapis` has no proto for this API, so whether the server accepts a request without it is not confirmed.
 - Source inconsistency: the Discovery description of `updateMask` on `contactCenters.patch` starts with "Required." and also says "If the user does not provide a mask then all fields will be overwritten." The Discovery document does not say which applies, and `googleapis/googleapis` has no proto for this API, so this page keeps the text and tells you to send a mask.

@@ -6,7 +6,7 @@ A struct for training a machine learning model that recognizes and classifies so
 
 ```swift
 // Synchronous training (data source: labeled directory of audio files per class)
-let classifier = MLSoundClassifier(
+let classifier = try MLSoundClassifier(
     trainingData: .labeledDirectories(at: audioURL),
     parameters: MLSoundClassifier.ModelParameters()
 )
@@ -40,6 +40,7 @@ try classifier.write(to: modelURL, metadata: nil)
 - Requires at least 10 audio examples per class and at least one background/negative class
 - Supported audio formats: M4A, MP3, AIFF, WAV; recommended single-channel, 16 kHz+
 - `predictions(from:overlapFactor:predictionTimeWindowSize:)` allows sliding-window inference
+- Source: https://developer.apple.com/documentation/createml/mlsoundclassifier (retrieved 2026-12-24)
 
 ## Related
 

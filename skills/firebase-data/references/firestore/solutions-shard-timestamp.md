@@ -165,6 +165,8 @@ firebase deploy --only firestore:indexes
 - `fs` and `Timestamp` setup come from your own code. Repeat the composite index for each filtered field (`instrumentType`, `price.currency`); query errors link to the missing index.
 - Index changes can also be made in the Firebase or Google Cloud console.
 - Lexicographically close index values share a tablet, which creates hot spots.
+- `firebase deploy --only firestore:indexes` compares the project with the file. It asks whether to delete indexes and field overrides that are not in the file, keeps them with `--non-interactive`, and deletes them without a question with `--force`. Export the current ones with `firebase firestore:indexes` first.
+- Source: https://github.com/firebase/firebase-tools/blob/v16.0.1/src/firestore/api.ts (deletion of indexes, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/firestore/query-data/queries (`in` limit, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/firestore/solutions/shard-timestamp (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

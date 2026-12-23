@@ -124,6 +124,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_pro
 | Amazon Q Developer in chat applications | 
 | Amazon Q in Connect | 
 | Amazon RDS Data API | 
+| Amazon Redshift | 
 | Amazon Redshift Data API | 
 | Amazon Redshift Serverless | 
 | Amazon Rekognition | 
@@ -136,6 +137,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_pro
 | Amazon S3 Tables | 
 | Amazon S3 Vectors | 
 | Amazon SageMaker AI geospatial capabilities | 
+| Amazon SageMaker Unified Studio | 
 | Amazon Security Lake | 
 | Amazon Simple Notification Service (Amazon SNS) | 
 | Amazon Simple Storage Service (Amazon S3) | 
@@ -177,6 +179,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_pro
 | AWS CodeBuild | 
 | AWS CodeCommit | 
 | AWS CodeStar Notifications | 
+| AWS Context | 
 | AWS Control Catalog | 
 | AWS Control Tower | 
 | AWS Cost and Usage Report | 
@@ -240,6 +243,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_pro
 | AWS Private CA Connector for Active Directory | 
 | AWS Private CA Connector for SCEP | 
 | AWS Proton | 
+| AWS Quick | 
 | AWS re:Post Private | 
 | AWS Resilience Hub | 
 | AWS Resource Access Manager (AWS RAM) | 
@@ -301,8 +305,8 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_pro
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_services.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_services.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_cloudtrail.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the page lists the AWS services that support recording TIP context in AWS CloudTrail, and the borrowed fence is a shortened CloudTrail event that records TIP context.
+- Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_services.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_services.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-01)
+- Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_cloudtrail.html (retrieved 2026-12-24): the source page has no code, so a snippet from a related page of this skill is borrowed; the page lists the AWS services that support recording TIP context in AWS CloudTrail, and the borrowed fence is a shortened CloudTrail event that records TIP context.
 
 ## Related
 

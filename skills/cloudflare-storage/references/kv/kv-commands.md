@@ -210,7 +210,7 @@ Global flags (all commands):
 
 ## Notes
 
-- Source: https://developers.cloudflare.com/kv/reference/kv-commands/ (cloudflare-docs production `9849621`, retrieved 2026-12-10). The page was renamed from "Wrangler KV commands" to "KV CLI commands" and now documents `cf kv` alongside Wrangler.
+- Source: https://developers.cloudflare.com/kv/reference/kv-commands/ (cloudflare-docs production `71961e3c3c7862e3c5f3cad99e20e1c41f1a3466`, retrieved 2026-12-24). The page was renamed from "Wrangler KV commands" to "KV CLI commands" and now documents `cf kv` alongside Wrangler.
 - Corrected from the official docs: the official global-flags block writes the aliases as `--v`, `--c` and `--e`; the real Wrangler short aliases are single-dash `-v`, `-c` and `-e`.
 - Deprecation: since Wrangler 3.60.0 the `kv ...` syntax is supported; the older `kv:...` syntax (versions below 3.60.0) is deprecated and will be removed in a future major version.
 

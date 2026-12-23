@@ -62,6 +62,22 @@ curl -X POST \
   }'
 ```
 
+### Allow `server/discover` for stateless MCP clients
+
+Stateless clients (protocol `2026-07-28`) call `server/discover` instead of `initialize`. With API-product-based authentication it must be listed in the client's API product, otherwise the request gets `401 Unauthorized`. Append to the existing `operationConfigs` array:
+
+```json
+{
+  "apiSource": "MCP_PROXY_NAME",
+  "operations": [
+    { "operation": "server/discover" }
+  ],
+  "quota": { "limit": "1000", "interval": "1", "timeUnit": "minute" }
+}
+```
+
+Products that serve only stateful clients do not need it. Apigee hybrid supports it from `1.17.4`; on `1.17.0` to `1.17.3` ParsePayload rejects `server/discover` with HTTP `400` `policies.parsepayload.InvalidPayloadFormat`.
+
 ### Authentication policies (choose one)
 
 ```xml
@@ -187,7 +203,7 @@ curl -X POST "https://RUNTIME_HOSTNAME/mcp?apikey=API_KEY" \
 | Limitation |
 |---|
 | ParsePayload supports only `JSON-RPC-2.0` as the payload type. |
-| API product tool operations support only `tools/call` and `tools/list`; `tools/list` filtering applies only to `tools/call` operations configured in the API product. |
+| API product `payloadOperationGroup` entries support the `tools/call`, `tools/list` and `server/discover` method names; `tools/list` filtering applies only to `tools/call` operations configured in the API product. |
 | ParsePayload parses the full request body: default request body size limit 10 MB, configurable up to 30 MB with the `request.payload.parse.limit` property. |
 | ParsePayload with MCP parses only JSON-RPC request payloads (with `method` and `params`); response payloads are not parsed. |
 | `tools/list` filtering requires ParsePayload and an authentication policy in the request PreFlow. |
@@ -200,7 +216,7 @@ curl -X POST "https://RUNTIME_HOSTNAME/mcp?apikey=API_KEY" \
 - Security: the API key example reads the key from a query parameter (`request.queryparam.apikey`), and the source also shows reading it from the header `request.header.x-api-key`; keys in URLs can appear in logs. The example `curl` calls pass `API_KEY` / `ACCESS_TOKEN` as placeholders.
 - The source also shows the Console steps (API product Payload Operation panel, debug screenshots), the registration of an app developer and developer app to get a consumer key, per-tool quota JSON (limits 300 and 3 per minute), the `curl` calls for API key and OAuth 2.0 requests, and the filtered `tools/list` JSON response; they are omitted here.
 - Distance line: API products and developer apps are covered in `gcp-apigee` pages for the developer portal; the OAuthV2, VerifyAPIKey, and Quota policy references are covered by the policy pages of `gcp-apigee`.
-- Source: https://docs.cloud.google.com/apigee/docs/api-platform/apigee-mcp/manage-mcp-tool-access (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/api-platform/apigee-mcp/manage-mcp-tool-access (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

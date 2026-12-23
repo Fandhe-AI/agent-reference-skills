@@ -21,6 +21,23 @@ Point Tauri at a dev server via `devUrl` and `beforeDevCommand`:
 }
 ```
 
+Where the command runs: `beforeDevCommand`, `beforeBuildCommand` and `beforeBundleCommand` are run by a shell (`sh -c` on Linux and macOS, `cmd /S /C` on Windows). By default their working directory is your frontend folder: the folder you run the Tauri CLI from if it contains a `package.json`, otherwise the first subfolder (up to two levels deep, such as `apps/web`) that contains one. If no `package.json` is found, the parent folder of `src-tauri` is used.
+
+To run a command in another folder, use the object form and set `cwd`. A relative `cwd` is resolved from the `src-tauri` folder (the folder that contains `tauri.conf.json`):
+
+`tauri.conf.json`
+
+```json
+{
+  "build": {
+    "beforeDevCommand": {
+      "script": "npm run dev",
+      "cwd": "../frontend"
+    }
+  }
+}
+```
+
 Without a UI framework or bundler, point Tauri at the frontend sources and the CLI starts a dev server (the `src` folder must include an `index.html` and any other assets):
 
 `tauri.conf.json`
@@ -114,6 +131,7 @@ export default defineConfig({
 - Tauri APIs only work inside the app window, so the frontend cannot be opened in the system browser once Tauri APIs are used. To use browser DevTools, configure tauri-invoke-http (https://github.com/tauri-apps/tauri-invoke-http) to bridge Tauri API calls through an HTTP server.
 - Source control: commit `src-tauri/Cargo.lock` with `src-tauri/Cargo.toml` (deterministic builds). Do not commit `src-tauri/target`.
 - Source: https://github.com/tauri-apps/tauri-docs/blob/e79774ee328580b1e273b61879334de6f15c101c/src/content/docs/develop/index.mdx — tauri-apps/tauri-docs@e79774e (fetched 2026-12-10)
+- Source: https://github.com/tauri-apps/tauri-docs/blob/6856fac941d56366b3f6dc72436674b9427b05fb/src/content/docs/develop/index.mdx — tauri-apps/tauri-docs@6856fac (fetched 2026-12-23); the "Where the command runs" note only
 
 ## Related
 

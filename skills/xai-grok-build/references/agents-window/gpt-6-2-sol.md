@@ -56,4 +56,3 @@ gpt-6.2-sol-fast
 ## Related
 
 - [Models and pricing](./models-and-pricing.md)
-- [GPT-6.2 Astra](./gpt-6-2-astra.md)

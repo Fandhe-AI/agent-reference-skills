@@ -40,7 +40,8 @@ SIGNAL_HOME_CHANNEL=+1234567890
 - Note to Self works when `SIGNAL_ACCOUNT` is your own number (linked secondary device); echo-back is filtered.
 - SSE reconnect with exponential backoff 2s to 60s; pings after 120s of silence. Phone numbers redacted in logs.
 - Only one signal-cli instance may listen on a number (duplicate messages otherwise). Session data in `~/.local/share/signal-cli/` is credentials.
-- Source: https://hermesagent.com/docs/user-guide/messaging/signal (pinned to v1.0.3, retrieved 2026-12-13)
+- `SIGNAL_REQUIRE_MENTION` (default `false`; or `platforms.signal.extra.require_mention`) answers only @mentions in allowed groups; `SIGNAL_REACTIONS` (default `true`) and `SIGNAL_IGNORE_STORIES` (default `true`) control reactions and story messages.
+- Source: https://hermesagent.com/docs/user-guide/messaging/signal (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23)
 - v1.0.3 (SSH loopback tunnel): if the HTTP endpoint is reached through an SSH tunnel and requests are rejected, use the same explicit port for the local forward, the remote loopback listener and `SIGNAL_HTTP_URL`, for example `ssh -L 18080:127.0.0.1:18080 ...`, `daemon --http 127.0.0.1:18080` and `SIGNAL_HTTP_URL=http://127.0.0.1:18080`. signal-cli 0.14.4 validates an explicit HTTP authority port against the daemon's listener port. If the port is occupied locally, choose another port on both ends rather than overriding the Host header or widening the listener's bind address.
 
 ## Related

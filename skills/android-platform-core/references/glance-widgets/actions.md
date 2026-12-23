@@ -10,13 +10,10 @@ public inline fun <reified T : Activity> actionStartActivity(
 ): Action
 
 public inline fun <reified T : Service> actionStartService(
-    parameters: ActionParameters = actionParametersOf(),
     isForegroundService: Boolean = false,
 ): Action
 
-public inline fun <reified T : BroadcastReceiver> actionSendBroadcast(
-    parameters: ActionParameters = actionParametersOf(),
-): Action
+public inline fun <reified T : BroadcastReceiver> actionSendBroadcast(): Action
 
 public inline fun <reified T : ActionCallback> actionRunCallback(
     parameters: ActionParameters = actionParametersOf(),
@@ -28,30 +25,85 @@ public interface ActionCallback {
 ```
 
 ```kotlin
-Button(text = "Home", onClick = actionStartActivity<MyActivity>())
+@Composable
+fun MyContent() {
+    // ..
+    Button(
+        text = "Go Home",
+        onClick = actionStartActivity<MyActivity>()
+    )
+}
+```
 
-Image(
-    provider = ImageProvider(R.drawable.ic_hourglass_animated),
-    contentDescription = "Refresh",
-    modifier = GlanceModifier.clickable(onClick = actionRunCallback<RefreshAction>()),
-)
+```kotlin
+@Composable
+private fun MyContent() {
+    // ..
+    Image(
+        provider = ImageProvider(R.drawable.ic_hourglass_animated),
+        modifier = GlanceModifier.clickable(
+            onClick = actionRunCallback<RefreshAction>()
+        ),
+        contentDescription = "Refresh"
+    )
+}
 
 class RefreshAction : ActionCallback {
-    override suspend fun onAction(context: Context, glanceId: GlanceId, parameters: ActionParameters) {
+    override suspend fun onAction(
+        context: Context,
+        glanceId: GlanceId,
+        parameters: ActionParameters
+    ) {
+        // TODO implement
+    }
+}
+```
+
+To refresh the widget from the callback, implement `onAction` like this (replaces the stub above):
+
+```kotlin
+class RefreshAction : ActionCallback {
+    override suspend fun onAction(
+        context: Context,
+        glanceId: GlanceId,
+        parameters: ActionParameters
+    ) {
+        // do some work but offset long-term tasks (e.g a Worker)
         MyAppWidget().update(context, glanceId)
     }
 }
 ```
 
 ```kotlin
-private val destinationKey = ActionParameters.Key<String>("destination")
-
-Button(
-    text = "Work",
-    onClick = actionStartActivity<NavigationActivity>(
-        actionParametersOf(destinationKey to "work"),
-    ),
+private val destinationKey = ActionParameters.Key<String>(
+    NavigationActivity.KEY_DESTINATION
 )
+
+class MyAppWidget : GlanceAppWidget() {
+
+    // ..
+
+    @Composable
+    private fun MyContent() {
+        // ..
+        Button(
+            text = "Home",
+            onClick = actionStartActivity<NavigationActivity>(
+                actionParametersOf(destinationKey to "home")
+            )
+        )
+        Button(
+            text = "Work",
+            onClick = actionStartActivity<NavigationActivity>(
+                actionParametersOf(destinationKey to "work")
+            )
+        )
+    }
+
+    override suspend fun provideGlance(context: Context, id: GlanceId) {
+        provideContent { MyContent() }
+    }
+}
 ```
 
 ## Options / Props
@@ -73,6 +125,11 @@ Button(
 - `GlanceModifier.clickable(block: () -> Unit)` (a plain lambda) runs in a `WorkManager` worker context; avoid starting activities from it on Android 12+ — use `actionStartActivity` instead.
 - After state changes inside an action, call `GlanceAppWidget().update(context, glanceId)` (or `updateAll`) to refresh the widget.
 - Package: `androidx.glance.appwidget.action` (`actionRunCallback`, `ActionCallback`) and `androidx.glance.action` (`ActionParameters`), artifact `androidx.glance:glance-appwidget`.
+
+- The reified `actionStartService` and `actionSendBroadcast` overloads take no `ActionParameters`.
+- Source: https://developer.android.com/develop/ui/compose/glance/user-interaction (fetched 2026-12-23).
+- Source: `androidx.glance:glance-appwidget:1.2.0` sources.jar, https://dl.google.com/android/maven2/androidx/glance/glance-appwidget/1.2.0/glance-appwidget-1.2.0-sources.jar (fetched 2026-12-23).
+- Source: `androidx.glance:glance:1.2.0` sources.jar, https://dl.google.com/android/maven2/androidx/glance/glance/1.2.0/glance-1.2.0-sources.jar (fetched 2026-12-23).
 
 ## Related
 

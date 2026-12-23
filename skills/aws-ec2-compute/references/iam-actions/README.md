@@ -21,6 +21,6 @@
 | `elasticloadbalancing` | IAM actions of AWS Elastic Load Balancing / AWS Elastic Load Balancing V2, one table row per documentation section (109 actions, 12 resource types, 21 condition keys) | [elasticloadbalancing.md](elasticloadbalancing.md) |
 | `evs` | IAM actions of Amazon Elastic VMware Service (24 actions, 1 resource types, 3 condition keys) | [evs.md](evs.md) |
 | `imagebuilder` | IAM actions of Amazon EC2 Image Builder (77 actions, 16 resource types, 8 condition keys) | [imagebuilder.md](imagebuilder.md) |
-| `lightsail` | IAM actions of Amazon Lightsail (161 actions, 19 resource types, 3 condition keys) | [lightsail.md](lightsail.md) |
+| `lightsail` | IAM actions of Amazon Lightsail (161 actions, 18 resource types, 3 condition keys) | [lightsail.md](lightsail.md) |
 | `pcs` | IAM actions of AWS Parallel Computing Service (20 actions, 3 resource types, 3 condition keys) | [pcs.md](pcs.md) |
 | `rbin` | IAM actions of AWS Recycle Bin (10 actions, 1 resource types, 5 condition keys) | [rbin.md](rbin.md) |

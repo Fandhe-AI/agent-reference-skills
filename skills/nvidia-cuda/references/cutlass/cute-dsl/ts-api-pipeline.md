@@ -26,6 +26,9 @@ TSPipelineTmaAsync.create(
     cta_layout_vmnk: cute.Layout | None = None,
     mcast_mode_mn: tuple[int, int] = (1, 1),
     defer_sync: bool = False,
+    defer_init: bool = False,
+    storage_offset_full: int | None = None,
+    storage_offset_empty: int | None = None,
 ) -> TSPipelineTmaAsync
 
 class cutlass.experimental.task_scheduling.pipeline.TSPipelineUmmaUmma(
@@ -41,6 +44,9 @@ TSPipelineUmmaUmma.create(
     barrier_storage: cute.Pointer,
     cta_layout_vmnk: cute.Layout | None = None,
     defer_sync: bool = False,
+    defer_init: bool = False,
+    storage_offset_full: int | None = None,
+    storage_offset_empty: int | None = None,
 ) -> TSPipelineUmmaUmma
 
 class cutlass.experimental.task_scheduling.pipeline.TSPipelineAsyncUmma(
@@ -58,6 +64,9 @@ TSPipelineAsyncUmma.create(
     cta_layout_vmnk: cute.Layout | None = None,
     producer_op: PipelineOp = PipelineOp.AsyncThread,
     defer_sync: bool = False,
+    defer_init: bool = False,
+    storage_offset_full: int | None = None,
+    storage_offset_empty: int | None = None,
 ) -> TSPipelineAsyncUmma
 ```
 
@@ -78,7 +87,9 @@ TSPipelineAsyncUmma.create(
 - These classes subclass the `cutlass.pipeline` classes documented in the CuTe DSL pipeline API page and are distinct implementations used by the TS framework; the `PipelineType` names (`TmaAsync`, `TmaUmma`, ...) in TS configs correspond to them.
 - The module also exposes `dsl_user_op(fn=None, *args, **kwargs)` (no docstring on the official page).
 - Module path is `cutlass.experimental.task_scheduling` (experimental).
-- Document version: CUTLASS v4.8.0 — [pipeline](https://docs.nvidia.com/cutlass/latest/media/docs/pythonDSL/ts_api/pipeline.html) (source: [ts_api/pipeline.rst](https://github.com/NVIDIA/cutlass/blob/v4.8.0/media/docs/pythonDSL/ts_api/pipeline.rst))
+- Official page: [pipeline](https://docs.nvidia.com/cutlass/latest/media/docs/pythonDSL/ts_api/pipeline.html) (autodoc; the `.rst` only names the module, so it does not change when the source does).
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/python/CuTeDSL/cutlass/experimental/task_scheduling/pipeline.py (tag v4.9.0, retrieved 2026-12-24)
+- Signatures and member names follow the source at tag v4.9.0; descriptive prose carried over from the v4.8.0 page was not re-verified line by line.
 
 ## Related
 

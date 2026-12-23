@@ -32,6 +32,25 @@ export DATA_CONNECT_EMULATOR_HOST="127.0.0.1:9399"
 
 ### Generated SDK
 
+Add the generator to `connector.yaml`, then generate:
+
+Snippet taken from https://firebase.google.com/docs/sql-connect/generate-admin-sdk
+
+```yaml
+connectorId: default
+generate:
+  adminNodeSdk:
+    outputDir: ../../dataconnect-generated/admin-generated
+    package: "@dataconnect/admin-generated"
+    packageJsonDir: ../..
+```
+
+```bash
+firebase dataconnect:sdk:generate
+```
+
+Call the generated functions:
+
 ```ts
 import { initializeApp } from "firebase-admin/app";
 import { getDataConnect } from "firebase-admin/data-connect";
@@ -233,8 +252,10 @@ await dc.upsertMany("movie" /*table name*/, data);
 - Every request is one round trip to Cloud SQL, so batches are faster. Very large batches exceed the length limit of an SQL statement.
 - The examples assume tables such as `User` (`id`, `name`), `Movie` (`title`, `genre`) and `Review` (`movie`, `user`, `rating`, `reviewText`). The generated functions belong to your own operations.
 - Pass values as `variables`. Do not build the query string from user input.
+- After a change of the queries or mutations, generate the SDK again and redeploy the services that use it.
 - Client and admin SDKs generate functions with the same names. Check the import path, or use an alias.
 - Corrected: the official query `query getProfile(id: AuthID)` is not valid GraphQL, because a variable needs a `$`. The `@allow` description says that the directive locks down the fields of the variable, but the official example leaves out `user`.
+- Source: https://firebase.google.com/docs/sql-connect/generate-admin-sdk (generator settings, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/reference/sql-connect/gql/directive (`@allow`, retrieved 2026-12-23)
 - Source: https://www.npmjs.com/package/firebase-admin/v/14.7.0 (type definitions, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/sql-connect/admin-sdk (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)

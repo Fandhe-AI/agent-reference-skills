@@ -106,13 +106,15 @@ origin-local    https://origin.cursor.com/{owner}/{repo}.git/local (push)
 
 ## Notes
 
+- On a repo mirrored from GitHub, `git push` to the Origin clone URL goes to GitHub (the source of truth); Origin updates after GitHub accepts it. This includes `git push origin origin/my-state`, which sends the branch to GitHub. When GitHub is unavailable, `/local` is the supported write path; Git LFS batch does not fail over.
+- Inbound mirrors accept only `origin/<name>` refs at `/local`; on repos created directly on Origin, push any branch to `origin`.
 - Origin does not rename `origin/` branches: `origin/my-state` is stored as `refs/heads/origin/my-state`. `git fetch origin-local` tracks them as `origin-local/origin/<name>`.
 - A branch named exactly `origin` is reserved and is not pushable to `/local`. Only `origin/<name>` refs are accepted at `/local`; inbound sync skips `origin` and `origin/*` from GitHub.
 - `/local` exists only on inbound mirrors and is enabled per repository. If git reports the repository as not found, the endpoint is not enabled for that repo yet.
 - Git also uses `origin/` for remote-tracking refs; create the local branch with an explicit name (`git branch origin/my-state HEAD` or `git switch -c origin/my-state`).
 - Troubleshooting: for HTTPS failures confirm `origin auth login`; for SSH confirm the key with `origin ssh-key list`; if `command not found: origin`, add `~/.local/bin` to `PATH`.
 - A `REMOTE HOST IDENTIFICATION HAS CHANGED` warning with no announced rotation means the connection is not reaching Origin; stop and don't update `known_hosts`.
-- Source: https://docs.grok.com/build/agents-window/origin/git (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/origin/git (retrieved 2026-12-24)
 
 ## Related
 

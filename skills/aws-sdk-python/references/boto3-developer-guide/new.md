@@ -51,8 +51,8 @@ sqs = boto3.client('sqs')
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/boto3/latest/guide/new.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/new.rst, tag 1.44.15; retrieved 2026-12-02)
-- Snippet taken from https://docs.aws.amazon.com/boto3/latest/guide/clients.html (retrieved 2026-12-02): creating a client, one of the major features listed on this page.
+- Source: https://docs.aws.amazon.com/boto3/latest/guide/new.html (reStructuredText source https://github.com/boto/boto3/blob/1.45.7/docs/source/guide/new.rst, tag 1.45.7; retrieved 2026-12-24)
+- Snippet taken from https://docs.aws.amazon.com/boto3/latest/guide/clients.html (retrieved 2026-12-24): creating a client, one of the major features listed on this page.
 <!-- markdownlint-disable-file MD049 -->
 
 ## Related

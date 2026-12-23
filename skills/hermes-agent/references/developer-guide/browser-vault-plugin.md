@@ -51,7 +51,7 @@ class MyBrowserPages(BrowserPageBackend):
         ...  # True when this task already has a live tab here; never open one to answer
 
     def evaluate(self, task_id: str, expression: str, *, secret: bool):
-        ...  # run the script on that tab and return its value; raise on failure
+        ...
 
 
 def register(ctx):
@@ -81,9 +81,11 @@ Isolation rules (Hermes wraps every plugin backend in a core-owned adapter):
 - Construct the backend without fetching credentials or reading agent state; read the active agent's config lazily. Registration is agent-scoped and removed when the plugin unloads.
 - `fill_context()` defaults to a no-op; a backend may return a context manager that locks fills and freezes credential-reference/origin config for the operation. Hermes enters it only for fills of your own handles, after the page origin matched `get_meta()`, calls `get_meta()` again inside it, and exits with `(None, None, None)`. Release on exit even when the fill failed.
 - Raise exceptions with fixed diagnostics; never put credential values or response bodies in them. Never expose a model-facing tool that returns a password.
+- `evaluate` runs the script on the task's current page (never opening a tab), raises on failure, and returns plain JSON data (`None`, a bool, finite number or string, a list, or a dict with string keys); the vault refuses any other value, so an object never stands in for the page origin.
+- The vault uses the `BrowserBackend` protocol for both plugin pages and Desktop previews; plugins still register an `agent.browser_page_backend.BrowserPageBackend`.
 - Page backends: when `has_page(task_id)` is true, the vault reads the origin, inspects the form and writes the password through `evaluate` instead of CDP. A `secret=True` script arrives wrapped; send it only over loopback or HTTPS, never follow a redirect with it, never log it. The same provenance rule applies and registration is refused under `plugins.isolation: host`.
 - These rules are an API contract, not a sandbox: an in-process plugin is ordinary Python.
-- Source: https://hermesagent.com/docs/developer-guide/browser-vault-plugin (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/developer-guide/browser-vault-plugin (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
 
 ## Related
 

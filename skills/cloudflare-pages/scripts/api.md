@@ -22,7 +22,9 @@ read -rs CLOUDFLARE_API_TOKEN && export CLOUDFLARE_API_TOKEN  # paste the token,
 
 ### List projects
 
-`page` must be at least `1` and `per_page` accepts integers from `1` to `10`; a `per_page` greater than `10` returns HTTP `400` (error `8000024`). Adapted (not in the official docs): the official page shows this request as an `APIRequest` component only, so the shell form below is composed from its path, method and parameters.
+`page` starts at `1`; an out-of-range `page` or `per_page` returns HTTP `400` (error `8000024`). `per_page` is `1` to `10` (default `10`) for projects, `1` to `25` (default `25`) for deployments, and `1` to `25` (default `20`) for domains.
+
+Adapted (not in the official docs): the variables are written as `${VAR}` inside quoted strings.
 
 ```bash
 curl "https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/pages/projects?page=2&per_page=10" \
@@ -31,6 +33,8 @@ curl "https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/pages/projects
 ```
 
 ### List deployments of a project
+
+Adapted (not in the official docs): the variables are written as `${VAR}` inside quoted strings.
 
 ```bash
 curl "https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/pages/projects/${PROJECT_NAME}/deployments" \
@@ -60,9 +64,10 @@ Deploy hooks are created in the dashboard under the Pages project **Settings** >
 
 - The API token needs the Cloudflare Pages permission (`Pages Read` for reads, `Pages Write` for changes). Create it under Account API tokens as a custom token (**Create Custom Token** > **Get started**) with the Cloudflare Pages permission set to Edit (or Read for read-only requests); the page no longer mentions the Edit Cloudflare Workers template.
 - Export credentials once in the shell and never commit them.
+- Adapted (not in the official docs): the list-projects and list-deployments commands write the variables as `${VAR}` inside quoted strings.
 
 - Pages automatically deletes deployments older than 30 days (except the 100 most recent and the current production deployment), per the Limits page; the official cron examples that delete old preview deployments call the delete endpoint with `?force=true` and skip production deployments.
-- Source: https://developers.cloudflare.com/pages/configuration/api/ (fetched 2026-12-10, cloudflare-docs 9849621)
+- Source: https://developers.cloudflare.com/pages/configuration/api/ (fetched 2026-12-23, cloudflare-docs 41582ade5)
 
 ## Related
 

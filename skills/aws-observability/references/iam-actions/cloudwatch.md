@@ -56,7 +56,6 @@ Snippet taken from https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitorin
 | `cloudwatch:CreateDomainAccessGrantForOrganization` | Grants permission to create a domain access grant for an organization | Permissions management, Write | not listed | `cloudwatch:HasAccessGrant` |
 | `cloudwatch:CreateDomainForOrganization` | Grants permission to create a domain for an organization | Write | not listed | not listed |
 | `cloudwatch:CreateExperiment` | Grants permission to create an experiment | Write | not listed | `aws:RequestTag/${TagKey}`, `aws:TagKeys`, `cloudwatch:HasAccessGrant` |
-| `cloudwatch:CreateIngestionEndpoint` | Grants permission to create an ingestion endpoint | Write | not listed | not listed |
 | `cloudwatch:CreateIntegration` | Grants permission to create an integration | Write | not listed | `cloudwatch:HasAccessGrant` |
 | `cloudwatch:CreateLookup` | Grants permission to create a lookup | Write | not listed | `aws:RequestTag/${TagKey}`, `aws:TagKeys`, `cloudwatch:HasAccessGrant` |
 | `cloudwatch:CreateOmniAgentAsset` | Grants permission to create an agent asset | Write | not listed | `cloudwatch:HasAccessGrant` |
@@ -81,7 +80,6 @@ Snippet taken from https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitorin
 | `cloudwatch:DeleteDomainForOrganization` | Grants permission to delete a domain for an organization | Write | organization-domain\* | `aws:ResourceTag/${TagKey}` |
 | `cloudwatch:DeleteExperiment` | Grants permission to delete an experiment | Write | experiment\* | `aws:ResourceTag/${TagKey}`, `cloudwatch:HasAccessGrant` |
 | `cloudwatch:DeleteExperimentRun` | Grants permission to delete a run of an experiment | Write | experiment\* | `aws:ResourceTag/${TagKey}`, `cloudwatch:HasAccessGrant` |
-| `cloudwatch:DeleteIngestionEndpoint` | Grants permission to delete an ingestion endpoint | Write | ingestion-endpoint\* | `aws:ResourceTag/${TagKey}` |
 | `cloudwatch:DeleteInsightRules` | Grants permission to delete a collection of insight rules | Write | insight-rule\* | `aws:ResourceTag/${TagKey}` |
 | `cloudwatch:DeleteIntegration` | Grants permission to delete an integration | Write | integration\* | `aws:ResourceTag/${TagKey}`, `cloudwatch:HasAccessGrant` |
 | `cloudwatch:DeleteLookup` | Grants permission to delete a lookup | Write | lookup\* | `aws:ResourceTag/${TagKey}`, `cloudwatch:HasAccessGrant` |
@@ -120,7 +118,6 @@ Snippet taken from https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitorin
 | `cloudwatch:GetDomainForOrganization` | Grants permission to get a domain for an organization | Read | organization-domain\* | `aws:ResourceTag/${TagKey}` |
 | `cloudwatch:GetExperiment` | Grants permission to get an experiment | Read | experiment\* | `aws:ResourceTag/${TagKey}`, `cloudwatch:HasAccessGrant` |
 | `cloudwatch:GetExperimentRun` | Grants permission to get a run of an experiment | Read | experiment\* | `aws:ResourceTag/${TagKey}`, `cloudwatch:HasAccessGrant` |
-| `cloudwatch:GetIngestionEndpoint` | Grants permission to get an ingestion endpoint | Read | ingestion-endpoint\* | `aws:ResourceTag/${TagKey}` |
 | `cloudwatch:GetInsightRuleReport` | Grants permission to return the top-N report of unique contributors over a time range for a given insight rule | Read | insight-rule\* | `aws:ResourceTag/${TagKey}` |
 | `cloudwatch:GetIntegration` | Grants permission to get an integration | Read | integration\* | `aws:ResourceTag/${TagKey}`, `cloudwatch:HasAccessGrant` |
 | `cloudwatch:GetIntelligenceConfiguration` | Grants permission to get an intelligence configuration | Read | not listed | `cloudwatch:HasAccessGrant` |
@@ -160,7 +157,6 @@ Snippet taken from https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitorin
 | `cloudwatch:ListDomains` | Grants permission to list domains | List | not listed | not listed |
 | `cloudwatch:ListExperimentRuns` | Grants permission to list the runs of an experiment | List | experiment\* | `aws:ResourceTag/${TagKey}`, `cloudwatch:HasAccessGrant` |
 | `cloudwatch:ListExperiments` | Grants permission to list experiments | List | not listed | `cloudwatch:HasAccessGrant` |
-| `cloudwatch:ListIngestionEndpoints` | Grants permission to list ingestion endpoints | List | not listed | not listed |
 | `cloudwatch:ListIntegrationTargets` | Grants permission to list the targets available on an integration | List | integration\* | `aws:ResourceTag/${TagKey}`, `cloudwatch:HasAccessGrant` |
 | `cloudwatch:ListIntegrations` | Grants permission to list integrations | List | not listed | `cloudwatch:HasAccessGrant` |
 | `cloudwatch:ListLookups` | Grants permission to list lookups | List | not listed | `cloudwatch:HasAccessGrant` |
@@ -247,7 +243,6 @@ Snippet taken from https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitorin
 | `cloudwatch:UpdateDomain` | Grants permission to update a domain | Write | domain\* | `aws:ResourceTag/${TagKey}` |
 | `cloudwatch:UpdateDomainForOrganization` | Grants permission to update a domain for an organization | Write | organization-domain\* | `aws:ResourceTag/${TagKey}` |
 | `cloudwatch:UpdateExperiment` | Grants permission to update an experiment | Write | experiment\* | `aws:ResourceTag/${TagKey}`, `cloudwatch:HasAccessGrant` |
-| `cloudwatch:UpdateIngestionEndpoint` | Grants permission to update an ingestion endpoint | Write | ingestion-endpoint\* | `aws:ResourceTag/${TagKey}` |
 | `cloudwatch:UpdateIntegration` | Grants permission to update an integration | Write | integration\* | `aws:ResourceTag/${TagKey}`, `cloudwatch:HasAccessGrant` |
 | `cloudwatch:UpdateLookup` | Grants permission to update a lookup | Write | lookup\* | `aws:ResourceTag/${TagKey}`, `cloudwatch:HasAccessGrant` |
 | `cloudwatch:UpdateOmniAgentAsset` | Grants permission to update an agent asset | Write | omni-agent-asset\* | `aws:ResourceTag/${TagKey}`, `cloudwatch:HasAccessGrant` |
@@ -286,7 +281,6 @@ Snippet taken from https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitorin
 | `dataset` | `arn:${Partition}:cloudwatch:${Region}:${Account}:dataset/${DatasetId}` | `aws:ResourceTag/${TagKey}` |
 | `domain` | `arn:${Partition}:cloudwatch:${Region}:${Account}:domain/${DomainId}` | `aws:ResourceTag/${TagKey}` |
 | `experiment` | `arn:${Partition}:cloudwatch:${Region}:${Account}:experiment/${ExperimentId}` | `aws:ResourceTag/${TagKey}` |
-| `ingestion-endpoint` | `arn:${Partition}:cloudwatch:${Region}:${Account}:ingestion-endpoint/${IngestionEndpointName}/${IngestionEndpointId}` | `aws:ResourceTag/${TagKey}` |
 | `insight-rule` | `arn:${Partition}:cloudwatch:${Region}:${Account}:insight-rule/${InsightRuleName}` | `aws:ResourceTag/${TagKey}` |
 | `integration` | `arn:${Partition}:cloudwatch:${Region}:${Account}:integration/${IntegrationId}` | `aws:ResourceTag/${TagKey}` |
 | `lookup` | `arn:${Partition}:cloudwatch:${Region}:${Account}:lookup/${LookupName}/${LookupId}` | `aws:ResourceTag/${TagKey}` |
@@ -377,14 +371,20 @@ Snippet taken from https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitorin
 | `UntagResource` | `cloudwatch` | `cloudwatch:UntagResource` |
 | `UpdateOTelEnrichment` | `cloudwatch` | `cloudwatch:UpdateOTelEnrichment` |
 | `UpdateResourceMetricsConfiguration` | `cloudwatch` | `cloudwatch:UpdateResourceMetricsConfiguration` |
+| `BatchGetOmniSloReport` | `cloudwatchomni` | `cloudwatch:BatchGetOmniSloReport` |
+| `CompleteExperimentRun` | `cloudwatchomni` | `cloudwatch:CompleteExperimentRun` |
 | `CreateAccessGrant` | `cloudwatchomni` | `cloudwatch:CreateAccessGrant`, `cloudwatch:TagResource` |
 | `CreateAccessProfile` | `cloudwatchomni` | `cloudwatch:CreateAccessProfile`, `cloudwatch:TagResource` |
 | `CreateDomain` | `cloudwatchomni` | `cloudwatch:CreateDomain`, `cloudwatch:TagResource` |
 | `CreateDomainAccessGrantForOrganization` | `cloudwatchomni` | `cloudwatch:CreateDomainAccessGrantForOrganization`, `cloudwatch:TagResource` |
 | `CreateDomainForOrganization` | `cloudwatchomni` | `cloudwatch:CreateDomainForOrganization`, `cloudwatch:TagResource`, `iam:PassRole` |
-| `CreateIntegration` | `cloudwatchomni` | `cloudwatch:CreateIntegration`, `cloudwatch:TagResource`, `iam:PassRole` |
+| `CreateExperiment` | `cloudwatchomni` | `cloudwatch:CreateExperiment`, `cloudwatch:TagResource`, `iam:PassRole` |
+| `CreateIntegration` | `cloudwatchomni` | `cloudwatch:CreateIntegration`, `cloudwatch:PutRecords`, `cloudwatch:TagResource`, `iam:PassRole` |
+| `CreateLookup` | `cloudwatchomni` | `cloudwatch:CreateLookup`, `cloudwatch:GetTelemetryQueryResults`, `cloudwatch:TagResource` |
 | `CreateOmniDashboard` | `cloudwatchomni` | `cloudwatch:CreateOmniDashboard`, `cloudwatch:TagResource` |
+| `CreateOmniSlo` | `cloudwatchomni` | `cloudwatch:CreateOmniSlo`, `cloudwatch:TagResource` |
 | `CreateOneTimeDeepLinkCode` | `cloudwatchomni` | `cloudwatch:CreateOneTimeDeepLinkCode` |
+| `CreateProvisioningRolesForOrganization` | `cloudwatchomni` | `cloudwatch:CreateProvisioningRolesForOrganization` |
 | `CreateSpace` | `cloudwatchomni` | `cloudwatch:CreateSpace`, `cloudwatch:TagResource`, `iam:PassRole` |
 | `CreateView` | `cloudwatchomni` | `cloudwatch:CreateView`, `cloudwatch:TagResource` |
 | `DeleteAccessGrant` | `cloudwatchomni` | `cloudwatch:DeleteAccessGrant` |
@@ -393,8 +393,12 @@ Snippet taken from https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitorin
 | `DeleteDomain` | `cloudwatchomni` | `cloudwatch:DeleteDomain` |
 | `DeleteDomainAccessGrantForOrganization` | `cloudwatchomni` | `cloudwatch:DeleteDomainAccessGrantForOrganization` |
 | `DeleteDomainForOrganization` | `cloudwatchomni` | `cloudwatch:DeleteDomainForOrganization` |
+| `DeleteExperiment` | `cloudwatchomni` | `cloudwatch:DeleteExperiment` |
+| `DeleteExperimentRun` | `cloudwatchomni` | `cloudwatch:DeleteExperimentRun` |
 | `DeleteIntegration` | `cloudwatchomni` | `cloudwatch:DeleteIntegration` |
+| `DeleteLookup` | `cloudwatchomni` | `cloudwatch:DeleteLookup` |
 | `DeleteOmniDashboard` | `cloudwatchomni` | `cloudwatch:DeleteOmniDashboard` |
+| `DeleteOmniSlo` | `cloudwatchomni` | `cloudwatch:DeleteOmniSlo` |
 | `DeleteSpace` | `cloudwatchomni` | `cloudwatch:DeleteSpace` |
 | `DeleteView` | `cloudwatchomni` | `cloudwatch:DeleteView` |
 | `GetAccessGrant` | `cloudwatchomni` | `cloudwatch:GetAccessGrant` |
@@ -404,9 +408,14 @@ Snippet taken from https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitorin
 | `GetDomain` | `cloudwatchomni` | `cloudwatch:GetDomain` |
 | `GetDomainAccessGrantForOrganization` | `cloudwatchomni` | `cloudwatch:GetDomainAccessGrantForOrganization` |
 | `GetDomainForOrganization` | `cloudwatchomni` | `cloudwatch:GetDomainForOrganization` |
+| `GetExperiment` | `cloudwatchomni` | `cloudwatch:GetExperiment` |
+| `GetExperimentRun` | `cloudwatchomni` | `cloudwatch:GetExperimentRun` |
 | `GetIntegration` | `cloudwatchomni` | `cloudwatch:GetIntegration` |
 | `GetIntelligenceConfiguration` | `cloudwatchomni` | `cloudwatch:GetIntelligenceConfiguration` |
+| `GetLookup` | `cloudwatchomni` | `cloudwatch:GetLookup` |
+| `GetLookupData` | `cloudwatchomni` | `cloudwatch:GetLookup` |
 | `GetOmniDashboard` | `cloudwatchomni` | `cloudwatch:GetOmniDashboard` |
+| `GetOmniSlo` | `cloudwatchomni` | `cloudwatch:GetOmniSlo` |
 | `GetSpace` | `cloudwatchomni` | `cloudwatch:GetSpace` |
 | `GetSpaceCredentialsForOrganization` | `cloudwatchomni` | `cloudwatch:GetSpaceCredentialsForOrganization` |
 | `GetSpaceDataAccess` | `cloudwatchomni` | `cloudwatch:GetSpaceDataAccess` |
@@ -415,39 +424,52 @@ Snippet taken from https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitorin
 | `ListAccessGrants` | `cloudwatchomni` | `cloudwatch:ListAccessGrants` |
 | `ListAccessProfiles` | `cloudwatchomni` | `cloudwatch:ListAccessProfiles` |
 | `ListAlerts` | `cloudwatchomni` | `cloudwatch:ListAlerts` |
+| `ListAnomalies` | `cloudwatchomni` | `cloudwatch:ListAnomalies` |
 | `ListDomainAccessGrantsForOrganization` | `cloudwatchomni` | `cloudwatch:ListDomainAccessGrantsForOrganization` |
 | `ListDomains` | `cloudwatchomni` | `cloudwatch:ListDomains` |
+| `ListExperimentRuns` | `cloudwatchomni` | `cloudwatch:ListExperimentRuns` |
+| `ListExperiments` | `cloudwatchomni` | `cloudwatch:ListExperiments` |
 | `ListIntegrations` | `cloudwatchomni` | `cloudwatch:ListIntegrations` |
+| `ListLookups` | `cloudwatchomni` | `cloudwatch:ListLookups` |
+| `ListObservations` | `cloudwatchomni` | `cloudwatch:ListObservations` |
 | `ListOmniDashboards` | `cloudwatchomni` | `cloudwatch:ListOmniDashboards` |
+| `ListOmniSlos` | `cloudwatchomni` | `cloudwatch:ListOmniSlos` |
 | `ListSpaces` | `cloudwatchomni` | `cloudwatch:ListSpaces` |
 | `ListSpacesForOrganization` | `cloudwatchomni` | `cloudwatch:ListSpacesForOrganization` |
 | `ListTelemetryFields` | `cloudwatchomni` | `cloudwatch:GetRecords`, `cloudwatch:ListMetrics`, `cloudwatch:ListTelemetryFields` |
 | `ListTelemetryQuerySessions` | `cloudwatchomni` | `cloudwatch:ListTelemetryQuerySessions` |
 | `ListViews` | `cloudwatchomni` | `cloudwatch:ListViews` |
+| `PutExperimentRunResults` | `cloudwatchomni` | `cloudwatch:PutExperimentRunResults` |
 | `PutIntelligenceConfiguration` | `cloudwatchomni` | `cloudwatch:PutIntelligenceConfiguration` |
 | `SearchPrincipals` | `cloudwatchomni` | `cloudwatch:SearchPrincipals` |
+| `StartExperimentRun` | `cloudwatchomni` | `cloudwatch:StartExperimentRun` |
 | `StartTelemetryQuery` | `cloudwatchomni` | `cloudwatch:GetMetricData`, `cloudwatch:GetRecords`, `cloudwatch:ListMetrics`, `cloudwatch:StartTelemetryQuery` |
 | `StartTelemetryQuerySession` | `cloudwatchomni` | `cloudwatch:StartTelemetryQuerySession` |
+| `StopExperimentRun` | `cloudwatchomni` | `cloudwatch:StopExperimentRun` |
 | `StopTelemetryQuery` | `cloudwatchomni` | `cloudwatch:StopTelemetryQuery` |
 | `StopTelemetryQuerySession` | `cloudwatchomni` | `cloudwatch:StopTelemetryQuerySession` |
+| `SubmitFeedback` | `cloudwatchomni` | `cloudwatch:SubmitFeedback` |
 | `UpdateAccessProfile` | `cloudwatchomni` | `cloudwatch:UpdateAccessProfile` |
 | `UpdateAlert` | `cloudwatchomni` | `cloudwatch:UpdateAlert` |
 | `UpdateDomain` | `cloudwatchomni` | `cloudwatch:UpdateDomain` |
 | `UpdateDomainForOrganization` | `cloudwatchomni` | `cloudwatch:UpdateDomainForOrganization` |
+| `UpdateExperiment` | `cloudwatchomni` | `cloudwatch:UpdateExperiment`, `iam:PassRole` |
 | `UpdateIntegration` | `cloudwatchomni` | `cloudwatch:UpdateIntegration`, `iam:PassRole` |
+| `UpdateLookup` | `cloudwatchomni` | `cloudwatch:UpdateLookup` |
 | `UpdateOmniDashboard` | `cloudwatchomni` | `cloudwatch:UpdateOmniDashboard` |
+| `UpdateOmniSlo` | `cloudwatchomni` | `cloudwatch:UpdateOmniSlo` |
 | `UpdateSpace` | `cloudwatchomni` | `cloudwatch:UpdateSpace`, `iam:PassRole` |
 | `UpdateView` | `cloudwatchomni` | `cloudwatch:UpdateView` |
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudwatch.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there, except the rows of "API operations and the actions they authorize" named under "Checked against the actions table" and "Added from the actions table" below. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudwatch.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there, except the rows of "API operations and the actions they authorize" named under "Checked against the actions table" and "Added from the actions table" below. "not listed" means the documentation has no value.
 - A row with an empty Action cell continues the action above it: SCENARIO rows of the Service Authorization Reference (no Access level of their own).
 - Source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/customer-managed-policies-cw.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/customer-managed-policies-cw.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 - Checked against the actions table: the "API operations defined by" entry of the reference lists same-named operations of several APIs under one item. For the rows of `ListTagsForResource` (SDK client `cloudwatch`), `TagResource` (SDK client `cloudwatch`), `UntagResource` (SDK client `cloudwatch`), the entry lists actions whose own entries in the actions table link to an operation of another API. Those actions are left out of these rows, the other actions of the entry are kept, and actions whose entries in the actions table link to this API's operation are added (the same mapping as the API reference pages generated from the service models). "not listed" in these rows means that no action remains.
 - Added from the actions table: the "API operations defined by" entry of the reference does not list the following actions for these rows, but their own entries in the actions table link to the operation's API Reference page, so they are added to the row (the same mapping as the API reference pages generated from the service models). `ListTelemetryFields` (SDK client `cloudwatchomni`): `cloudwatch:ListTelemetryFields` (linked to https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_ListTelemetryFields.html) | `StartTelemetryQuery` (SDK client `cloudwatchomni`): `cloudwatch:StartTelemetryQuery` (linked to https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_StartTelemetryQuery.html).
-- API operations without an entry: the "API operations defined by" section of the reference has 117 entries for this prefix (the rows of "API operations and the actions they authorize"). For 28 further operations of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
+- API operations without an entry: the "API operations defined by" section of the reference has 145 entries for this prefix (the rows of "API operations and the actions they authorize"). For 1 further operation of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
 
 ## Related
 

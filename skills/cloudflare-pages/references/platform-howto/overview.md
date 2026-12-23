@@ -18,7 +18,7 @@ Deploy by connecting a Git provider, uploading prebuilt assets with Direct Uploa
 
 ## Notes
 
-- Cloudflare's Pages landing page says "Start new projects with Workers" (the banner text now reads: "For new static sites and full-stack applications, start with Cloudflare Workers", pointing to static assets, framework guides, automatic configuration, Git-connected builds and the Pages to Workers migration guide). See the cloudflare-workers skill (static-assets/migrate-from-pages) for the migration guide and the Pages-versus-Workers compatibility matrix.
+- Cloudflare's Pages landing page says "For new static sites and full-stack applications, start with Cloudflare Workers", pointing to static assets, framework guides, automatic configuration, Git-connected builds and the Pages to Workers migration guide. See the cloudflare-workers skill (static-assets/migrate-from-pages) for the migration guide and the Pages-versus-Workers compatibility matrix.
 - Available on all plans. Features highlighted: Pages Functions (server-side code), Rollbacks, Redirects.
 - Related products listed: Workers (Static Assets and Workers Builds), R2, D1, Zaraz. The landing page now links a "Migrate to Workers" card instead of the Framework guides card.
 - Limits note on the landing page: 500 deploys per month on the Free plan (see Limits).

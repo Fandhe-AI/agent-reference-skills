@@ -243,8 +243,9 @@ interface WorkflowInstanceTerminateOptions {
 - `terminate` throws for instances that are errored, terminated, or complete; a terminated instance cannot be resumed.
 - `restart()` immediately cancels in-progress steps, erases intermediate state, and treats the run as new, but keeps the previous instance's concurrency slot. A recursive unconditional `restart()` runs forever and effectively removes a concurrency slot. Restarting from a step reuses cached results of earlier steps; it throws if no matching step exists in the history. State that must survive a restart (for example a pagination cursor) must be kept outside the instance, such as in R2.
 - `delete()` removes stored state; deleting a running instance stops it without running rollback handlers, and if a Workflow deletes itself, code after `await instance.delete()` does not run.
-- While rollback runs the Workers API still reports `status: "running"`; check `rollback` once the instance is terminal.
+- While rollback runs the Workers API still reports `status: "running"`; check `rollback` once the instance is terminal. In local development, `status()` does not return the `rollback` field.
 - A Workflow can create another Workflow instance from inside a `step.do`; the parent continues without waiting, and a failed creation retries the step.
+- Source: (only for the local-development sentence about the `rollback` field above) https://developers.cloudflare.com/workflows/build/sleeping-and-retrying/index.md (cloudflare-docs production 71961e3c3, fetched 2026-12-24)
 
 ## Related
 

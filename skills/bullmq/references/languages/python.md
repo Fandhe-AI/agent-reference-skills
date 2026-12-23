@@ -70,11 +70,13 @@ if __name__ == "__main__":
 ## Notes
 
 - The API is asyncio-based, so `async` / `await` (running inside an event loop such as `asyncio.run`) is required; `await` cannot be used at module top level in a plain script.
-- The official v6.3.15 and v6.7.6 Python introductions write `return doSomethingAsync(job)` without `await`; when the helper is a coroutine function it must be awaited, otherwise the processor returns an un-awaited coroutine instead of the result.
+- The official v6.3.15 and v6.9.1 Python introductions write `return doSomethingAsync(job)` without `await`; when the helper is a coroutine function it must be awaited, otherwise the processor returns an un-awaited coroutine instead of the result.
 - If Redis responses are in binary format, pass the `decode_responses` option as `True`.
 - In the official Python section, the Flow Producer, Job Scheduler, Lock Manager, Global Concurrency and Rate Limit, Job Cancellation and Queue Events pages are stubs that point to the language tabs of the shared guides (`guide/flows`, `guide/job-schedulers`, `guide/workers/cancelling-jobs` and `stalled-jobs`, `guide/queues/global-concurrency` and `global-rate-limit`, `guide/events`). For Python-specific implementation see the official repository's `python/bullmq/*.py` (`flow_producer.py`, `job_scheduler.py`, `lock_manager.py`, `queue.py`, `abort_controller.py`, `worker.py`, `queue_events.py`, `queue_events_producer.py`).
 
-- Source: https://github.com/taskforcesh/bullmq/blob/v6.7.6/docs/gitbook/python/introduction.md (tag v6.7.6, fetched 2026-11-14). The v6.3.15 page described Python as "an experimental python package"; v6.7.6 describes it as native, with the sections below added.
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/python/introduction.md (tag v6.9.1, fetched 2026-12-23). The v6.3.15 page described Python as "an experimental python package"; v6.9.1 describes it as native, with the sections below added.
+- Changelog: 3.7.0 adds `FlowProducer.getFlow`, `getIgnoredChildrenFailures` and `RateLimitError`; 3.8.0 adds queue count getters.
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/python/changelog.md (tag v6.9.1, fetched 2026-12-23).
 
 ### Redis Cluster
 

@@ -11,7 +11,7 @@ Entry Points: CLI (cli.py)   Gateway (gateway/run.py)   ACP (acp_adapter/)
         v
 AIAgent (run_agent.py)
   Prompt Builder (prompt_builder.py)   Provider Resolution (runtime_provider.py)   Tool Dispatch (tools/calls.py)
-  Compression & Caching                3 API modes: chat_completions / codex_responses / anthropic_messages
+  Compression & Caching                5 API modes (chat_completions, codex_responses, ...)
                                                                                     Tool Registry (registry.py): 70+ tools, 28 toolsets
         |                                              |
         v                                              v
@@ -31,18 +31,18 @@ persistence/ (persistence/sqlite/), gateway/session.py
 | `batch_runner.py` | Batch trajectory generation |
 | `agent/` | Internals: `prompt_builder.py`, `context_engine.py` (pluggable ABC), `context_compressor.py`, `prompt_caching.py`, `auxiliary_client.py`, `model_metadata.py`, `models_dev.py`, `anthropic_adapter.py`, `display.py`, `skill_commands.py`, `memory_manager.py`, `memory_provider.py`, `trajectory.py` |
 | `hermes_cli/` | CLI subcommands and setup: `main.py`, `config.py` (`DEFAULT_CONFIG`), `commands.py` (`COMMAND_REGISTRY`), `auth.py`, `runtime_provider.py`, `models.py`, `model_switch.py`, `setup.py`, `skin_engine.py`, `skills_config.py`, `skills_hub.py`, `tools_config.py`, `plugins.py` (`PluginManager`), `callbacks.py`, `gateway.py` |
-| `tools/` | One file per tool: `registry.py`, `approval.py`, `terminal_tool.py`, `process_registry.py`, `file_tools.py`, `web_tools.py`, `browser_use_cli.py` (`browser_exec`, Python over CDP via browser-harness), `code_execution_tool.py`, `delegate_task_tool.py` (the `delegate_task` tool; runtime in `agent/subagents/`), `mcp/` (MCP client package), `credential_files.py`, `env_passthrough.py`, `ansi_strip.py`, `environments/` (terminal backends: local, docker, ssh, modal, daytona, vercel_sandbox) |
+| `tools/` | Tool implementations: `registry.py`, `terminal_tool.py`, `builtin/files/` (read_file, write_file, patch, search_files), approval gate in `approval/`, terminal backends and `process_registry.py` in `terminal_backends/`, `web_tools.py`, `browser_use_cli.py` (`browser_exec`, Python over CDP via browser-harness), `code_execution_tool.py`, `delegate_task_tool.py` (the `delegate_task` tool; runtime in `agent/subagents/`), `mcp/` (MCP client package), with `credential_files.py` and `env_passthrough.py` alongside them |
 | `browser/` | Browser sessions, Chromium launch and the CDP supervisor: `session.py` (per-task browser sessions, + `session_*.py` siblings), `launcher.py` (local Chromium launch, reuse and orphan reaping), `supervisor.py` (persistent CDP supervisor for dialogs and frames) |
 | `gateway/` | `run.py` (`GatewayRunner` facade, + `run_*.py` siblings), `session.py`, `delivery.py`, `pairing.py`, `hooks.py`, `mirror.py`, `status.py`, `platforms/` (core ingress adapters: api_server, webhook, msgraph_webhook) |
-| `plugins/platforms/` | Bundled platform plugins: telegram, discord, slack, whatsapp, matrix, mattermost, email, sms, feishu, irc, line, teams, google_chat, buzz, ntfy, photon, raft, simplex, whatsapp_cloud, signal, weixin, bluebubbles (Home Assistant is the `homeassistant` catalog plugin; QQ Bot is the official `qqbot` plugin, installed by default; Yuanbao, DingTalk and WeCom are Hermes Labs plugins) |
-| `acp_adapter/`, `cron/`, `plugins/memory/`, `plugins/context_engine/` | ACP server (VS Code / Zed / JetBrains), scheduler (`jobs.py`, `scheduler.py`), memory provider plugins, context engine plugins |
-| `skills/`, `optional-skills/`, `apps/docs/`, `tests/` | Bundled skills, official optional skills, Fumadocs documentation app, Pytest suite (~25,000 tests across ~1,250 files) |
+| `plugins/platforms/` | Bundled platform plugins: telegram, discord, slack, whatsapp, matrix, mattermost, email, sms, irc, line, teams, google_chat, a2a, buzz, ntfy, photon, raft, simplex, whatsapp_cloud, signal, bluebubbles (catalog plugins installed separately: official feishu, weixin, homeassistant and qqbot (installed by default); Hermes Labs yuanbao, dingtalk, wecom) |
+| `acp_adapter/`, `cron/`, `plugins/memory/`, `plugins/context_engine/` | ACP server (VS Code / Zed / JetBrains), scheduler (`jobs.py`, `scheduler.py`), memory provider discovery (honcho, mem0, openviking and other providers are catalog plugins), context engine plugin discovery |
+| `skills/`, `optional-skills/`, `apps/docs/`, `tests/` | Bundled skills, official optional skills, Fumadocs documentation app, Pytest suite (~70,000 tests across ~9,400 files) |
 
 ## Major Subsystems
 
 ### Agent Loop
 
-The synchronous orchestration engine (`AIAgent`): provider selection, prompt construction, tool execution, retries, fallback, callbacks, compression, persistence. Supports three API modes.
+The synchronous orchestration engine (`AIAgent`): provider selection, prompt construction, tool execution, retries, fallback, callbacks, compression, persistence. Supports five API modes: `chat_completions`, `codex_responses`, `anthropic_messages`, `bedrock_converse`, `codex_app_server`.
 
 ### Prompt System
 
@@ -77,10 +77,10 @@ Cron: first-class agent tasks stored in JSON, with skills/scripts and delivery t
 ## Data Flow
 
 ```text
-CLI:     User input -> HermesCLI.process_input() -> AIAgent.run_conversation()
-           -> prompt_builder.build_system_prompt() -> runtime_provider.resolve_runtime_provider()
+CLI:     User input -> HermesCLI.chat() -> AIAgent.run_conversation()
+           -> system_prompt.build_system_prompt() -> runtime_provider.resolve_runtime_provider()
            -> API call -> tool_calls? -> tools.calls.handle_function_call() -> loop -> display -> session store
-Gateway: Platform event -> Adapter.on_message() -> MessageEvent -> GatewayRunner._handle_message()
+Gateway: Platform event -> adapter listener -> MessageEvent -> BasePlatformAdapter.handle_message() -> GatewayRunner._handle_message()
            -> authorize user -> resolve session key -> AIAgent (with history) -> deliver via adapter
 Cron:    Scheduler tick -> load due jobs from jobs.json -> fresh AIAgent (no history)
            -> inject attached skills -> run job prompt -> deliver -> update job state and next_run
@@ -108,7 +108,7 @@ tools/*.py  (each calls registry.register() at import time)
        ^
 tools/schemas.py  (imports tools/registry + triggers tool discovery)
        ^
-run_agent.py, cli.py, batch_runner.py, environments/
+run_agent.py, cli.py, batch_runner.py
 ```
 
 Tool registration happens at import time, before any agent instance exists. `discover_builtin_tools()` imports the tool modules named in `_TOOL_MODULES` in `tools/registry.py`; `just check` fails when a file that registers a tool is missing from that list.
@@ -126,10 +126,10 @@ Tool registration happens at import time, before any agent instance exists. `dis
 
 ## Notes
 
-- Source: https://hermesagent.com/docs/developer-guide/architecture (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/developer-guide/architecture (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23)
 - Release notes: https://github.com/NousResearch/hermes-agent/releases/tag/v0.22.0
 - v0.22.0 simplified the codebase with no behavior change (source about 1.06M to 698K lines; `gateway/run.py` 34,847 to 5,512 lines, per the v0.22.0 release notes linked above), which is why `run_agent.py`, `cli.py`, `gateway/run.py`, `hermes_state.py`, and tool modules are now facades with sibling modules.
-- Counts such as "70+ tools across ~28 toolsets" are as printed on this page; the Built-in Tools Reference lists ~100 tools.
+- Counts such as "70+ tools across ~28 toolsets" are as printed on this page; the Built-in Tools Reference at v1.0.8 gives no total (it depends on the platform, configuration and plugins).
 - Messaging platform adapters mostly live as bundled plugins under `plugins/platforms/` rather than `gateway/platforms/`.
 
 ### Migration (v0.23 -> v1.0)

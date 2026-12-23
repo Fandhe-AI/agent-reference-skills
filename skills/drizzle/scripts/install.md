@@ -1,5 +1,5 @@
 ---
-source: https://orm.drizzle.team/docs/get-started-postgresql
+source: https://orm.drizzle.team/docs/get-started-postgresql, https://orm.drizzle.team/docs/connect-neon, https://orm.drizzle.team/docs/connect-vercel-postgres
 ---
 
 # install
@@ -66,6 +66,8 @@ const result = await db.execute('select 1');
 
 ## Neon serverless driver
 
+Not required with Drizzle Postgres (`drizzle-orm/postgres/neon-http` / `neon-ws`), which needs no package beyond `drizzle-orm`.
+
 ```sh
 npm i drizzle-orm@rc @neondatabase/serverless
 npm i -D drizzle-kit@rc
@@ -81,6 +83,8 @@ const result = await db.execute('select 1');
 ```
 
 ## Vercel Postgres
+
+Not required with Drizzle Postgres, which connects with `drizzle-orm` alone; `@vercel/postgres` is deprecated on npm.
 
 ```sh
 npm i drizzle-orm@rc @vercel/postgres

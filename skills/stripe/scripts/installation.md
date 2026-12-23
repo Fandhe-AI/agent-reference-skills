@@ -62,7 +62,7 @@ PHP 7.4+ が必要。`curl`、`json`、`mbstring` 拡張が必要（Composer が
 ## Java（Gradle）
 
 ```groovy
-implementation "com.stripe:stripe-java:34.0.0"
+implementation "com.stripe:stripe-java:35.0.0"
 ```
 
 `build.gradle` の `dependencies` ブロックに追加する。Java 8, 11, 17, 21, 25 (LTS) に対応。
@@ -73,11 +73,11 @@ implementation "com.stripe:stripe-java:34.0.0"
 <dependency>
   <groupId>com.stripe</groupId>
   <artifactId>stripe-java</artifactId>
-  <version>34.0.0</version>
+  <version>35.0.0</version>
 </dependency>
 ```
 
-`pom.xml` の `<dependencies>` に追加する。
+`pom.xml` の `<dependencies>` に追加する。35.0.0 は破壊的変更を含むため、34 系からの更新時は CHANGELOG を確認する。(Source: https://github.com/stripe/stripe-java/blob/v35.0.0/CHANGELOG.md, retrieved 2026-12-24)
 
 ## .NET（dotnet CLI）
 
@@ -103,11 +103,23 @@ Install-Package Stripe.net
 npm install -g @stripe/cli
 ```
 
-Node.js 18 以上が必要（stripe-cli v1.53.1 の README 記載）。`PATH` に追加せず一度だけ実行する場合は次の形式を使う。
+Node.js 18 以上が必要（stripe-cli v1.57.0 の README 記載）。`PATH` に追加せず一度だけ実行する場合は次の形式を使う。
 
 ```sh
 npx @stripe/cli login
 ```
+
+## Stripe CLI（インストールスクリプト / macOS・Linux）
+
+Adapted (not in the official docs): downloads the script to a file and reviews it before running, instead of piping it to `sh`.
+
+```sh
+curl -fsSL https://cli.stripe.com/install.sh -o stripe-cli-install.sh
+less stripe-cli-install.sh
+sh stripe-cli-install.sh
+```
+
+README が推奨する導入方法。自動アップデートが既定で有効になる。(Source: https://github.com/stripe/stripe-cli/blob/v1.57.0/README.md, retrieved 2026-12-24)
 
 ## Stripe CLI の自動アップデート無効化
 

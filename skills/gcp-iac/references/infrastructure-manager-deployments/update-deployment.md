@@ -72,6 +72,7 @@ gcloud infra-manager deployments apply projects/PROJECT_ID/locations/LOCATION/de
 - In the Console you can change Terraform version, service account, source, input values, labels and annotations, worker pools and the artifact bucket, but not **Deployment ID** or **Location**.
 - A private Git repository needs the host and repository connected to Cloud Build (GitHub, GitHub Enterprise, GitLab, GitLab Enterprise) or the Developer Connect Git proxy.
 - `--provider-source` is accepted by gcloud 593.0.0 (values `PROVIDER_SOURCE_UNSPECIFIED`, `SERVICE_MAINTAINED`) but is not listed in its help text; the REST field is `providerConfig.sourceType` (Discovery document `config.v1`: `PROVIDER_SOURCE_UNSPECIFIED` "Unspecified source type, default to public sources.", `SERVICE_MAINTAINED` "Service maintained provider source type.").
+- From gcloud 595.0.0, `deployments apply` populates `updateMask` when updating an existing deployment, so `--labels=""`, `--annotations=""` and `--input-values=""` clear existing entries while unspecified labels, annotations and partial Git source fields are preserved (release notes: https://docs.cloud.google.com/sdk/docs/release-notes, retrieved 2026-12-24).
 - Source: https://docs.cloud.google.com/infrastructure-manager/docs/update-deployment (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

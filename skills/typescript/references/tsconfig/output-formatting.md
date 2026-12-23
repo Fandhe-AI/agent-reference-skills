@@ -22,8 +22,8 @@ Three options that control how compiler messages are printed: error truncation, 
 
 | Option | Default | Allowed | Description |
 | --- | --- | --- | --- |
-| `noErrorTruncation` | — | — | Disable truncating types in error messages. |
-| `preserveWatchOutput` | — | — | Disable wiping the console in watch mode. |
+| `noErrorTruncation` | `false` | — | Disable truncating types in error messages. |
+| `preserveWatchOutput` | `false` | — | Disable wiping the console in watch mode. |
 | `pretty` | `true` | — | Enable color and formatting in TypeScript's output to make compiler errors easier to read. |
 
 ## Notes
@@ -32,7 +32,8 @@ Three options that control how compiler messages are printed: error truncation, 
 - `noErrorTruncation`: do not truncate error messages; the default is `false`, so very long types in messages are truncated.
 - `preserveWatchOutput`: keeps outdated console output in watch mode instead of clearing the screen on every change.
 - `pretty`: stylizes errors and messages with color and context; on by default.
-- Changed (7.0): the Go-based compiler is documented to produce the same errors, locations and messages as 6.0 (typescript-go README); the 7.0 announcement describes a new `--watch` implementation, covered in the project-config references.
+- Changed (7.0): the Go-based compiler is documented to produce the same errors, locations and messages as 6.0 (typescript-go README), and intentional differences are listed in the [TypeScript 7.0](../versions/typescript-7-0.md) version notes; the 7.0 announcement describes a new `--watch` implementation, covered in the project-config references.
+- Source: https://www.typescriptlang.org/tsconfig/ (retrieved 2026-12-24; TypeScript 7.1, TypeScript-Website `0f42ac7`)
 
 ## Related
 

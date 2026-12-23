@@ -2,4 +2,4 @@
 
 | Name | Description | Path |
 |---|---|---|
-| Agent Identity API (agentidentity) | 41 schemas | [agentidentity.md](./agentidentity.md) |
+| Agent Identity API (agentidentity) | 42 schemas | [agentidentity.md](./agentidentity.md) |

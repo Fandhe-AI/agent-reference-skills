@@ -14,7 +14,7 @@ hermes fallback check --live --json
 ```yaml
 fallback_providers:
   - provider: openrouter
-    model: anthropic/claude-sonnet-4
+    model: anthropic/claude-sonnet-5.5
 ```
 
 Each entry requires both `provider` and `model`; entries missing either (and string entries such as `custom/my-model`) are ignored: Hermes logs one warning naming each ignored entry, and `hermes fallback list` / `hermes fallback check` list them by position with the missing key. Custom OpenAI-compatible endpoint entry:
@@ -58,9 +58,9 @@ auxiliary:
     model: glm-4v-flash
     fallback_chain:
       - provider: openrouter
-        model: google/gemini-3-flash-preview
+        model: google/gemini-3.8-flash
       - provider: nous
-        model: anthropic/claude-sonnet-4
+        model: anthropic/claude-sonnet-5.5
 ```
 
 Auxiliary provider values: `auto` (default), `openrouter`, `nous`, `codex`, `main` (auxiliary only), `anthropic`, `llamacpp`. Setting `base_url` on a task bypasses provider resolution; `api_key` falls back to `OPENAI_API_KEY`, never `OPENROUTER_API_KEY`.
@@ -82,7 +82,8 @@ Auto chain with `provider: auto`: main provider + main model, then `auxiliary.<t
 - Cron: unpinned jobs inherit the chain; a job with its own provider/model/base_url never falls back to it. Subagents inherit the parent chain unless pinned.
 - A custom provider entry naming a `providers.<name>` block inherits its `transport` / `api_mode` unless the entry sets `api_mode` (alias `transport`).
 - The upstream example uses `provider: glm`, which is not in the documented auxiliary provider values above; the main-provider ID for z.ai / GLM is `zai` (integrations/providers.md). Prefer a documented value (e.g. `openrouter` with its model ID), or set an explicit `base_url` + `api_key` for GLM.
-- Source: https://hermesagent.com/docs/user-guide/features/fallback-providers (pinned to v1.0.3, retrieved 2026-12-13)
+- v1.0.8: Google AI Studio (`gemini`) is provided by the official `google` plugin, which new installs get by default; run `hermes plugins install google` if it is missing.
+- Source: https://hermesagent.com/docs/user-guide/features/fallback-providers (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23)
 
 ### Migration (v0.22 -> v0.23)
 

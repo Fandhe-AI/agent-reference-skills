@@ -180,7 +180,7 @@ def my_workflow():
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/boto3/latest/guide/clients.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/clients.rst, tag 1.44.15; retrieved 2026-12-02)
+- Source: https://docs.aws.amazon.com/boto3/latest/guide/clients.html (reStructuredText source https://github.com/boto/boto3/blob/1.45.7/docs/source/guide/clients.rst, tag 1.45.7; retrieved 2026-12-24)
 - Adapted (not in the official docs): the official block under "General Example" defines `do_s3_task` with only a comment as its body, which raises `IndentationError`; `pass` was added. The block is a `.. code:: python` directive.
 - Adapted (not in the official docs): the waiter-listing example wraps `s3.waiter_names` and `sqs.waiter_names` in `print()` so that the names are actually displayed.
 - Link targets in the source: Botocore Events → https://docs.aws.amazon.com/botocore/latest/topics/events.html

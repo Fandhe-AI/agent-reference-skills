@@ -84,6 +84,8 @@ class Default(WorkerEntrypoint):
   ```
 
   To target an exact Worker, use `POST /cdn-cgi/local/explorer/api/local/scheduled?worker=<WORKER_NAME>`.
+- The `scheduled()` handler runs on underutilized machines and does not use Worker Placement directly. To run scheduled work in a specific location, configure an explicit Placement Hint and call a placed Worker's `fetch()` handler through a service binding (see ../configuration/placement.md).
+- Source: https://developers.cloudflare.com/workers/runtime-apis/handlers/scheduled/ (cloudflare-docs production 548ef49a0, fetched 2026-12-24)
 - Cron trigger configuration keys (`triggers.crons`) belong to the cloudflare-wrangler skill.
 
 ## Related

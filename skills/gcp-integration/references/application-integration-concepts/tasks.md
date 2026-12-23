@@ -28,7 +28,7 @@ SELECT * FROM Employees where LastName=?
 
 - Snippet taken from https://docs.cloud.google.com/application-integration/docs/configure-connectors-task (the tasks page has no code block).
 - Quotas and limits: https://docs.cloud.google.com/application-integration/docs/quotas
-- Source: https://docs.cloud.google.com/application-integration/docs/tasks (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/application-integration/docs/tasks (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

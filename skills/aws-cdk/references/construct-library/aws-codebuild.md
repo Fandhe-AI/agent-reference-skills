@@ -1237,5 +1237,5 @@ new codebuild.Project(this, 'MyProject', {
 ## Related
 
 - [construct-library](./README.md)
-- [Amazon CloudWatch Construct Library](./aws-cloudwatch.md)
+- [Amazon CloudWatch Construct Library](./aws-cloudwatch-1.md)
 - [The CloudFormation layer (L1 constructs)](../developing-cdk-applications/cfn-layer.md)

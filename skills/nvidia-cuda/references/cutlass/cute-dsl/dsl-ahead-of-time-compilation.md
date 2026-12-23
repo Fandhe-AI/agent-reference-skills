@@ -2,8 +2,10 @@
 
 ## Signature / Usage
 
+Adapted (not in the official docs): illustrative outline condensed from the v4.9.0 guide, with qualified names from the source.
+
 ```python
-compiled_fn: cute.JitCompiledFunction = cute.compile(my_kernel, ...)
+compiled_fn = cute.compile(my_kernel, ...)
 compiled_fn.export_to_c(
     file_path="./out",
     file_name="my_kernel",

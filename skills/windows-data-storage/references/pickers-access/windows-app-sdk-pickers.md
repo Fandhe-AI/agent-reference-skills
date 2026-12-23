@@ -118,8 +118,9 @@ Members documented on the `FileOpenPicker`, `FileSavePicker` and `FolderPicker` 
 - Because results are plain file-system paths, integrate with `System.IO` or convert to `StorageFile.GetFileFromPathAsync(path)` if `Windows.Storage` APIs are needed downstream.
 - Official tip: when the app accesses a file or folder through a picker, add it to `FutureAccessList` or `MostRecentlyUsedList` (WinRT APIs) to keep track of it. See StorageApplicationPermissions.
 - The official examples set `SuggestedStartLocation` to `DocumentsLibrary`; if the specified location doesn't exist on the user's machine, it falls back to the `DocumentsLibrary`.
+- For complete C# and C++ examples, see the Windows App SDK Storage Pickers sample, which demonstrates file open, file save, and folder pickers: https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/StoragePickers
 - Updated in this revision (official page ms.date 2026-11-10): the previous version of this page listed `FileTypeFilter` as available on `FolderPicker`; the official files overview states `FolderPicker.FileTypeFilter` is excluded, and `FileSavePicker` and `FileOpenPicker` are the pickers with `FileTypeChoices`.
-- Source: https://learn.microsoft.com/en-us/windows/apps/develop/files/using-file-folder-pickers (retrieved 2026-11-14)
+- Source: https://learn.microsoft.com/en-us/windows/apps/develop/files/using-file-folder-pickers (ms.date 2026-11-10, retrieved 2026-12-23)
 - Source: https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.windows.storage.pickers.fileopenpicker (API reference, retrieved 2026-11-14; the `filesavepicker` and `folderpicker` pages under the same path were read too)
 
 ### Differences from the WinRT pickers

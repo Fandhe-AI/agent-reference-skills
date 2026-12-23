@@ -25,14 +25,14 @@ func write(to: URL, metadata: MLModelMetadata?) throws
 | Name | Type | Description |
 |------|------|-------------|
 | `init(trainingData:parameters:)` | `throws` | Creates a style transfer model with a training dataset represented by a data source |
-| `init(checkpoint:)` | `MLCheckpoint` | Creates a model from a training session checkpoint |
-| `train(trainingData:parameters:sessionParameters:)` | `static func -> MLJob<MLStyleTransfer>` | Begins an asynchronous training session |
-| `makeTrainingSession(trainingData:parameters:sessionParameters:)` | `static func -> MLTrainingSession<MLStyleTransfer>` | Creates an asynchronous training session |
-| `resume(_:)` | `static func -> MLJob<MLStyleTransfer>` | Begins or continues an asynchronous training session |
-| `restoreTrainingSession(sessionParameters:)` | `static func -> MLTrainingSession<MLStyleTransfer>` | Restores an existing training session's state from its parameters |
-| `stylize(image:)` | `func (CGImage) -> CGImage?` | Applies the style the model learned to an image |
-| `write(to:metadata:)` | `func (URL, MLModelMetadata?)` | Exports as a Core ML model file to a file-system location |
-| `write(toFile:metadata:)` | `func (String, MLModelMetadata?)` | Exports as a Core ML model file to the file path |
+| `init(checkpoint:)` | `(MLCheckpoint) throws` | Creates a model from a training session checkpoint |
+| `train(trainingData:parameters:sessionParameters:)` | `static func throws -> MLJob<MLStyleTransfer>` | Begins an asynchronous training session |
+| `makeTrainingSession(trainingData:parameters:sessionParameters:)` | `static func throws -> MLTrainingSession<MLStyleTransfer>` | Creates an asynchronous training session |
+| `resume(_:)` | `static func throws -> MLJob<MLStyleTransfer>` | Begins or continues an asynchronous training session |
+| `restoreTrainingSession(sessionParameters:)` | `static func throws -> MLTrainingSession<MLStyleTransfer>` | Restores an existing training session's state from its parameters |
+| `stylize(image:)` | `func (CGImage) throws -> CGImage?` | Applies the style the model learned to an image |
+| `write(to:metadata:)` | `func (URL, MLModelMetadata?) throws` | Exports as a Core ML model file to a file-system location |
+| `write(toFile:metadata:)` | `func (String, MLModelMetadata?) throws` | Exports as a Core ML model file to the file path |
 | `downloadAssets()` | `static func throws` | Downloads the mlmodel assets required for Style Transfer training |
 | `DataSource` | enum | A data source for a style transfer model |
 | `ModelParameters` | struct | Parameters affecting the training process |
@@ -42,7 +42,7 @@ func write(to: URL, metadata: MLModelMetadata?) throws
 - Availability: iOS 15.0+, iPadOS 15.0+, Mac Catalyst 15.0+, macOS 11.0+, visionOS 1.0+
 - `downloadAssets()` is performed automatically at training time if needed, but can be run independently prior to training
 - The source page for this symbol carries no prose overview or code example; the snippet above is assembled from the declarations listed on the page
-- Source: https://developer.apple.com/documentation/createml/mlstyletransfer
+- Source: https://developer.apple.com/documentation/createml/mlstyletransfer (retrieved 2026-12-24)
 
 ## Related
 

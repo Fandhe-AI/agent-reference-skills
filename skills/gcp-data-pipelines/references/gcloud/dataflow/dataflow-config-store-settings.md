@@ -21,29 +21,34 @@ SYNOPSIS
     gcloud dataflow config-store-settings create
         (SETTING
           : --folder=FOLDER --location=LOCATION --organization=ORGANIZATION)
-        --value=VALUE [GCLOUD_WIDE_FLAG ...]
+        (--disable | --enable | --value=VALUE) [GCLOUD_WIDE_FLAG ...]
 
 DESCRIPTION
     Create a new Dataflow ConfigStore setting.
 
 EXAMPLES
-    To create a setting on a project (note: the project must be specified as a
-    project number, not a project ID):
+    To create a string setting on a project (use either project ID or project
+    number):
 
-        $ gcloud dataflow config-store-settings create \
-            default_launcher_machine_type --project=123456789012 \
-            --location=us-central1 --value="e2-standard-2"
+        $ gcloud dataflow config-store-settings create SETTING_NAME \
+            --project=PROJECT_ID --location=us-central1 --value="VALUE"
 
-    To create the same setting on a folder or an organization:
+        $ gcloud dataflow config-store-settings create SETTING_NAME \
+            --project=PROJECT_NUMBER --location=us-central1 --value="VALUE"
 
-        $ gcloud dataflow config-store-settings create \
-            default_launcher_machine_type --folder=FOLDER_ID \
-            --location=us-central1 --value="e2-standard-2" \
+    To create a boolean setting on a project:
+
+        $ gcloud dataflow config-store-settings create SETTING_NAME \
+            --project=PROJECT_ID --location=us-central1 --enable
+
+    To create a setting on a folder or an organization:
+
+        $ gcloud dataflow config-store-settings create SETTING_NAME \
+            --folder=FOLDER_ID --location=us-central1 --value="VALUE" \
             --project=PROJECT_ID
 
-        $ gcloud dataflow config-store-settings create \
-            default_launcher_machine_type --organization=ORGANIZATION_ID \
-            --location=us-central1 --value="e2-standard-2" \
+        $ gcloud dataflow config-store-settings create SETTING_NAME \
+            --organization=ORGANIZATION_ID --location=us-central1 --value="VALUE" \
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
@@ -97,8 +102,18 @@ POSITIONAL ARGUMENTS
             specified for resource of type [org_setting].
 
 REQUIRED FLAGS
-     --value=VALUE
-        The string value of the configuration setting.
+     Value of the configuration setting.
+
+     Exactly one of these must be specified:
+
+       --disable
+          Disable the boolean configuration setting.
+
+       --enable
+          Enable the boolean configuration setting.
+
+       --value=VALUE
+          String value of the configuration setting.
 
 GCLOUD WIDE FLAGS
     These flags are available to all commands: --access-token-file, --account,
@@ -133,23 +148,22 @@ DESCRIPTION
     Delete a Dataflow ConfigStore setting.
 
 EXAMPLES
-    To delete a setting on a project (note: the project must be specified as a
-    project number, not a project ID):
+    To delete a setting on a project (use either project ID or project number):
 
-        $ gcloud dataflow config-store-settings delete \
-            default_launcher_machine_type --project=123456789012 \
-            --location=us-central1
+        $ gcloud dataflow config-store-settings delete SETTING_NAME \
+            --project=PROJECT_ID --location=us-central1
+
+        $ gcloud dataflow config-store-settings delete SETTING_NAME \
+            --project=PROJECT_NUMBER --location=us-central1
 
     To delete the same setting on a folder or an organization:
 
-        $ gcloud dataflow config-store-settings delete \
-            default_launcher_machine_type --folder=FOLDER_ID \
-            --location=us-central1 \
+        $ gcloud dataflow config-store-settings delete SETTING_NAME \
+            --folder=FOLDER_ID --location=us-central1 \
             --project=PROJECT_ID
 
-        $ gcloud dataflow config-store-settings delete \
-            default_launcher_machine_type --organization=ORGANIZATION_ID \
-            --location=us-central1 \
+        $ gcloud dataflow config-store-settings delete SETTING_NAME \
+            --organization=ORGANIZATION_ID --location=us-central1 \
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
@@ -235,23 +249,23 @@ DESCRIPTION
     Describe a Dataflow ConfigStore setting.
 
 EXAMPLES
-    To describe a setting on a project (note: the project must be specified as
-    a project number, not a project ID):
+    To describe a setting on a project (use either project ID or project
+    number):
 
-        $ gcloud dataflow config-store-settings describe \
-            default_launcher_machine_type --project=123456789012 \
-            --location=us-central1
+        $ gcloud dataflow config-store-settings describe SETTING_NAME \
+            --project=PROJECT_ID --location=us-central1
+
+        $ gcloud dataflow config-store-settings describe SETTING_NAME \
+            --project=123456789 --location=us-central1
 
     To describe the same setting on a folder or an organization:
 
-        $ gcloud dataflow config-store-settings describe \
-            default_launcher_machine_type --folder=FOLDER_ID \
-            --location=us-central1 \
+        $ gcloud dataflow config-store-settings describe SETTING_NAME \
+            --folder=FOLDER_ID --location=us-central1 \
             --project=PROJECT_ID
 
-        $ gcloud dataflow config-store-settings describe \
-            default_launcher_machine_type --organization=ORGANIZATION_ID \
-            --location=us-central1 \
+        $ gcloud dataflow config-store-settings describe SETTING_NAME \
+            --organization=ORGANIZATION_ID --location=us-central1 \
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
@@ -334,11 +348,14 @@ DESCRIPTION
     List Dataflow ConfigStore settings.
 
 EXAMPLES
-    To list the settings on a project (note: the project must be specified as a
-    project number, not a project ID):
+    To list the settings on a project (use either project ID or project
+    number):
 
-        $ gcloud dataflow config-store-settings list \
-            --project=123456789012 --location=us-central1
+        $ gcloud dataflow config-store-settings list --project=my-project \
+            --location=us-central1
+
+        $ gcloud dataflow config-store-settings list --project=123456789 \
+            --location=us-central1
 
     To list the settings on a folder or an organization:
 
@@ -427,23 +444,23 @@ DESCRIPTION
     Resolve the effective value of a Dataflow ConfigStore setting.
 
 EXAMPLES
-    To resolve a setting on a project (note: the project must be specified as a
-    project number, not a project ID):
+    To resolve a setting on a project (use either project ID or project
+    number):
 
-        $ gcloud dataflow config-store-settings resolve \
-            default_launcher_machine_type --project=123456789012 \
-            --location=us-central1
+        $ gcloud dataflow config-store-settings resolve SETTING_NAME \
+            --project=PROJECT_ID --location=us-central1
+
+        $ gcloud dataflow config-store-settings resolve SETTING_NAME \
+            --project=123456789 --location=us-central1
 
     To resolve the same setting on a folder or an organization:
 
-        $ gcloud dataflow config-store-settings resolve \
-            default_launcher_machine_type --folder=FOLDER_ID \
-            --location=us-central1 \
+        $ gcloud dataflow config-store-settings resolve SETTING_NAME \
+            --folder=FOLDER_ID --location=us-central1 \
             --project=PROJECT_ID
 
-        $ gcloud dataflow config-store-settings resolve \
-            default_launcher_machine_type --organization=ORGANIZATION_ID \
-            --location=us-central1 \
+        $ gcloud dataflow config-store-settings resolve SETTING_NAME \
+            --organization=ORGANIZATION_ID --location=us-central1 \
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
@@ -521,7 +538,7 @@ SYNOPSIS
     gcloud alpha dataflow config-store-settings create
         (SETTING
           : --folder=FOLDER --location=LOCATION --organization=ORGANIZATION)
-        --value=VALUE [GCLOUD_WIDE_FLAG ...]
+        (--disable | --enable | --value=VALUE) [GCLOUD_WIDE_FLAG ...]
 ```
 
 ### gcloud alpha dataflow config-store-settings delete
@@ -587,7 +604,9 @@ SYNOPSIS
 | `gcloud dataflow config-store-settings create` | `--folder=FOLDER` | POSITIONAL ARGUMENTS | The Google Cloud folder ID. |
 | `gcloud dataflow config-store-settings create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the ConfigStore setting (e.g. us-central1). |
 | `gcloud dataflow config-store-settings create` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | The Google Cloud organization ID. |
-| `gcloud dataflow config-store-settings create` | `--value=VALUE` | REQUIRED FLAGS | The string value of the configuration setting. |
+| `gcloud dataflow config-store-settings create` | `--disable` | REQUIRED FLAGS | Disable the boolean configuration setting. |
+| `gcloud dataflow config-store-settings create` | `--enable` | REQUIRED FLAGS | Enable the boolean configuration setting. |
+| `gcloud dataflow config-store-settings create` | `--value=VALUE` | REQUIRED FLAGS | String value of the configuration setting. |
 | `gcloud dataflow config-store-settings delete` | `SETTING` | POSITIONAL ARGUMENTS | ID of the setting or fully qualified identifier for the setting. |
 | `gcloud dataflow config-store-settings delete` | `--folder=FOLDER` | POSITIONAL ARGUMENTS | The Google Cloud folder ID. |
 | `gcloud dataflow config-store-settings delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the ConfigStore setting (e.g. us-central1). |
@@ -607,10 +626,10 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-28); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-28) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `resolve` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`FOLDER_ID`, `ORGANIZATION_ID`), also in their descriptions.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-28). Release tracks on this page: alpha, ga.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/dataflow/config-store-settings (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

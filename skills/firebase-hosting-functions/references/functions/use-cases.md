@@ -137,7 +137,6 @@ development could post GitHub commits to a workgroup chat room.
 
 ## Notes
 
-- Corrected: in the official notification steps the product name is missing ("send via ." and "sends the notification message"); it is Firebase Cloud Messaging.
 - A webhook endpoint (such as the GitHub example) is public: verify the sender's signature before acting on a request.
 - Source: https://firebase.google.com/docs/functions/use-cases (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

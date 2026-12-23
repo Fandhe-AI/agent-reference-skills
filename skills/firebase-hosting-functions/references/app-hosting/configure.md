@@ -116,7 +116,6 @@ Values set in the console override both `apphosting.yaml` and `dotenv` files. Ne
 
 `FIREBASE_CONFIG` (build and runtime, set when `appId` is set on the backend) configures a no-argument Admin SDK `initializeApp()`:
 
-Corrected: the official sample wraps the bucket name in backticks, which is removed.
 ```json
 {
   "databaseURL": "https://DATABASE_NAME.firebaseio.com",
@@ -127,7 +126,7 @@ Corrected: the official sample wraps the bucket name in backticks, which is remo
 
 `FIREBASE_WEBAPP_CONFIG` (build only) is read by the JS SDK `postinstall` script ([details](./firebase-sdks.md)):
 
-Corrected: the official sample has backticks around the bucket name and a trailing `</span>`; both are removed.
+Corrected: the official sample has a trailing `</span>`, which is removed.
 ```json
 {
   "apiKey": "API_KEY",
@@ -226,7 +225,7 @@ Delete a backend (this disables its domains and deletes the Cloud Run service):
 firebase apphosting:backends:delete BACKEND_ID --project PROJECT_ID
 ```
 
-Then remove the images in `firebaseapphosting-images` in Artifact Registry and the secrets with `apphosting` in the name, after checking that no other backend uses them.
+Then delete the secrets with `apphosting` in the name, after checking that no other backend or other part of your Firebase project uses them. Optionally, also delete the image of this backend (only this one) in `firebaseapphosting-images` in Artifact Registry.
 
 ## Options / Props
 
@@ -255,7 +254,7 @@ Then remove the images in `firebaseapphosting-images` in Artifact Registry and t
 - The CLI commands `apphosting:backends:create` and `delete` need `firebase-tools` 13.15.4 or later.
 - Corrected: the official page repeats the "Variable hierarchy" section and writes `firebase_config json` and `firebase_webapp_config` there; the two sections are merged and use `FIREBASE_CONFIG` and `FIREBASE_WEBAPP_CONFIG`.
 - Adapted: the `fetchData` example checks `response.ok`, because `fetch` does not reject on HTTP error statuses.
-- Corrected: the `FIREBASE_CONFIG` and `FIREBASE_WEBAPP_CONFIG` samples have leftover markup on the official page (backticks around the bucket name, and a `</span>` in the second one), which makes the JSON invalid.
+- Corrected: the official `FIREBASE_WEBAPP_CONFIG` sample ends with a leftover `</span>`, which makes that JSON invalid; it is removed here.
 - Corrected: the official `apphosting:secrets:grantaccess` command names no backend or user. `firebase-tools` 16.0.1 requires `--backend` or `--emails`.
 - Corrected: the `gcloud` grants follow `firebase-tools` 16.0.1 (`lib/apphosting/secrets/index.js`), which gives `secretAccessor` to the build and run service accounts, `viewer` to the build service account, and `secretVersionManager` to the service agent. Cloud Run requires `secretAccessor` on the [service identity](https://docs.cloud.google.com/run/docs/configuring/services/secrets).
 - Source: https://firebase.google.com/docs/app-hosting/configure (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)

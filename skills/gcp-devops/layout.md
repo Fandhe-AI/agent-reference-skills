@@ -10,7 +10,7 @@ skills/gcp-devops/
   task-map.md                     # タスク → カテゴリ マッピングの詳細表（SKILL.md から分離）
   layout.md                       # このディレクトリツリー（SKILL.md から分離）
   references/
-    gcloud/                       # 機械生成: gcloud 593.0.0、取得 2026-11-14 / 2026-11-30 / 2026-12-01（device-run は 2026-11-30）
+    gcloud/                       # 機械生成: gcloud 593.0.0（取得 2026-11-14 / 2026-11-30 / 2026-12-01）/ 596.0.1（取得 2026-12-23）（device-run は 2026-11-30）
       README.md
       artifacts/                  # Artifact Registry: repositories・packages・docker・files・tags・versions・attachments・sbom・vulnerabilities 等
         README.md
@@ -54,12 +54,12 @@ skills/gcp-devops/
     iam/                          # 機械生成: IAM roles-permissions reference、取得 2026-11-14 / 2026-12-23
       README.md
       <service>.md                # artifactregistry-1/2・cloudbuild・clouddeploy・containerregistry・securesourcemanager・source・developerconnect・apphub-1/2・designcenter・saasservicemgmt・workloadmanager・progressiverollout・remotebuildexecution・apphubendpoint・appoptimize・devicerun・saasconfig
-    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14
+    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14 / 2026-12-23
       README.md
       <api>/
         README.md                 # artifactregistry / cloudbuild / clouddeploy / securesourcemanager / developerconnect / apphub / saasservicemgmt / workloadmanager / devicerun
         <api>.md
-    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14
+    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14 / 2026-12-23
       README.md
       <api>/
         README.md                 # rest/ と同じ 9 API

@@ -29,6 +29,7 @@ origin repo delete acme/my-project
 ```text
 origin repo list
 origin repo view acme/checkout
+origin repo rename checkout-api
 origin repo edit --visibility private
 origin repo clone acme/checkout
 origin repo doctor
@@ -66,7 +67,9 @@ origin pr checkout 13
 origin pr edit -t "New title"
 origin pr ready
 origin pr review --approve
+origin pr review dismiss <review-id> -m "Fixed in the latest version"
 origin pr comment -b "LGTM"
+origin pr reviewer search ada
 origin pr thread list
 origin pr refresh
 ```
@@ -195,10 +198,10 @@ origin pr thread --help
 
 ## Notes
 
-- Source: https://docs.grok.com/build/agents-window/origin/cli/reference/commands (retrieved 2026-12-07)
-- Source: https://docs.grok.com/build/agents-window/origin/cli/reference/pull-requests (retrieved 2026-12-07)
-- Source: https://docs.grok.com/build/agents-window/origin/cli/reference/stacks (retrieved 2026-12-07)
-- Source: https://docs.grok.com/build/agents-window/origin/cli (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/origin/cli/reference/commands (retrieved 2026-12-24)
+- Source: https://docs.grok.com/build/agents-window/origin/cli/reference/pull-requests (retrieved 2026-12-24)
+- Source: https://docs.grok.com/build/agents-window/origin/cli/reference/stacks (retrieved 2026-12-24)
+- Source: https://docs.grok.com/build/agents-window/origin/cli (retrieved 2026-12-24)
 - Origin is currently released in early beta. The Origin CLI (`origin`) is separate from `grok`, the Grok Build TUI.
 - Origin never rebases a branch for you. `origin stack restack` rebases onto your local trunk, so run `origin stack get` or `origin stack sync` first.
 - Stack commands exit `2` when they refuse and change nothing, for example on a dirty working tree.

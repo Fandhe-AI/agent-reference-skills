@@ -46,7 +46,8 @@ In Meta's dashboard (WhatsApp -> Configuration) set Callback URL `https://<tunne
 - Native interactive messages for clarify (buttons for 1-3 choices, list for 4+), approvals and slash-command confirmations; read receipts and typing indicator; voice notes need ffmpeg (else MP3 attachment); messages split at 4096 chars.
 - Errors: `graph error 100` means a phone number was pasted into the Phone Number ID field; `190` subcode 463 token expired, 467 invalidated. `/health` reports `ffmpeg_present`, `verify_token_configured`, `app_secret_configured`.
 - Both Baileys (`whatsapp`) and Cloud (`whatsapp_cloud`) adapters can run simultaneously on different numbers.
-- Source: https://hermesagent.com/docs/user-guide/messaging/whatsapp-cloud (pinned to v1.0.3, retrieved 2026-12-13)
+- STT default (v1.0.8): Local Whisper without a Nous Portal sign-in (installed on first transcription unless `security.allow_lazy_installs: false`); signing in makes the Nous Subscription route the default.
+- Source: https://hermesagent.com/docs/user-guide/messaging/whatsapp-cloud (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23)
 
 ## Related
 

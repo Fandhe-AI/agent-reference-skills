@@ -63,11 +63,13 @@ Pages API token roles: Pages Metadata Read, Pages Read, Pages Write.
 ## Notes
 
 - Routes and Custom Domains: need `Editor` on the Worker and `Workers Routes Write` for every affected zone (API tokens: Zone > Workers Routes > Write). Afterwards, new versions deploy with only `Editor` unless the connection changes.
+- VPC Service and VPC Network bindings require Workers VPC permissions (https://developers.cloudflare.com/workers-vpc/api/#required-roles) in addition to `Editor` access; for other bound resources (KV, R2, D1) no separate permission is needed to deploy.
+- Exporting a Durable Object's SQLite database (`cf durable-objects export` or the REST API) requires at least `Editor` access to the Worker that implements the Durable Object, matching Data Studio.
 - Combine product-level `Metadata Read-Only` with per-Worker `Editor` for broad visibility and limited edit access.
 - Limitations: product-level Workers roles do not grant access to other Developer Platform products; API tokens lack platform-level permissions; creating a Worker requires Workers Admin; Custom Domains do not support per-Worker roles yet; no deprecation date for legacy permissions.
 - Pages: members and User Groups use Developer Platform roles, not Workers roles.
 - Also covers https://developers.cloudflare.com/workers/authorization/durable-objects/: Durable Objects have no separate roles. Access follows the implementing Worker's role. `Metadata Read-Only` includes DO metrics, logs, and traces (not stored data); the **Total KV storage** metric is unavailable for KV-backed Durable Objects. Durable Objects Data Studio (SQLite-backed only) needs at least `Editor` on the implementing Worker.
-- Source: https://developers.cloudflare.com/workers/authorization/workers/ (cloudflare-docs production 9849621, fetched 2026-12-10)
+- Source: https://developers.cloudflare.com/workers/authorization/workers/ (cloudflare-docs production 548ef49a0, fetched 2026-12-24)
 
 ## Related
 

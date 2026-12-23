@@ -6,7 +6,7 @@ A compact mini-language for `Path.Data` / `PathIcon.Data` that describes a `Path
 
 ```xaml
 <Path x:Name="Arrow" Fill="White" Height="11" Width="9.67"
-      Data="M4.12,0 L9.67,5.47 L4.12,10.94 L0,10.88 L5.56,5.47 L0,0.06" />
+  Data="M4.12,0 L9.67,5.47 L4.12,10.94 L0,10.88 L5.56,5.47 L0,0.06" />
 ```
 
 ## Options / Props
@@ -30,7 +30,8 @@ A compact mini-language for `Path.Data` / `PathIcon.Data` that describes a `Path
 - Each draw command maps to one `PathSegment`-derived object inside a single `PathFigure` in the resulting `PathGeometry`; repeating the same command letter can be omitted (`L 100,200 300,400` == `L 100,200 L 300,400`).
 - Whitespace between tokens is optional if commas separate all numbers (e.g. `F1M0,58L2,56L6,60z` is valid), but conventional style keeps whitespace between commands for readability.
 - Don't use a comma as the decimal point — numbers are parsed with `en-us`-style formatting regardless of locale. `Infinity`, `-Infinity`, `NaN`, and scientific notation (`+1.e17`) are accepted as values.
-- Many third-party vector-export tools (originally written for WPF/Silverlight) emit this same syntax; most such XAML pastes into WinUI/UWP directly, except brushes unsupported here (e.g. `RadialGradientBrush`).
+- Many third-party vector-export tools (originally written for WPF) emit this same syntax; most such XAML pastes into WinUI/UWP directly, except brushes unsupported here (e.g. `RadialGradientBrush`).
+- Source: https://learn.microsoft.com/en-us/windows/apps/develop/platform/xaml/move-draw-commands-syntax (page updated 2026-11-05; fetched 2026-12-24)
 
 ## Related
 

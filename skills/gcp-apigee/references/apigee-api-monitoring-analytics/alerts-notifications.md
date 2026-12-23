@@ -90,7 +90,7 @@ logName="projects/<project_id>/logs/apigee.googleapis.com%2Fanomaly_event"
 - The source also shows the Console steps for notification channels and incident details.
 - Distance: Cloud Monitoring / Logging alerting itself is covered by `gcp-observability`.
 - Deprecated: the Apigee deprecations page (https://docs.cloud.google.com/apigee/docs/deprecations, retrieved 2026-11-30) lists "`ProxyV2` and `TargetV2` metrics | April 17, 2024 | April 17, 2025" (deprecation date / shutdown date), so the original `proxyv2` / `targetv2` metrics above are past their shutdown date.
-- Deprecated: the Apigee hybrid supported-platforms page (https://docs.cloud.google.com/apigee/docs/hybrid/supported-platforms, retrieved 2026-11-30) says "The official EOL dates for Apigee hybrid versions 1.13 and older have been reached." This covers the hybrid v1.10, v1.11 and v1.12 versions named on this page.
+- Deprecated: the Apigee hybrid supported-platforms page (https://docs.cloud.google.com/apigee/docs/hybrid/supported-platforms, retrieved 2026-12-23) says "The official EOL dates for Apigee hybrid versions 1.14 and older have been reached." This covers the hybrid v1.10, v1.11 and v1.12 versions named on this page.
 - Source: https://docs.cloud.google.com/apigee/docs/api-monitoring/alerts-notifications (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

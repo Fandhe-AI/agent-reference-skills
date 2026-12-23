@@ -106,7 +106,7 @@ export const Route = createFileRoute('/search')({
 - TanStack Router support is experimental and does not yet cover TanStack Start.
 - TanStack Router `validateSearch`: `partialOutput` allows specifying a subset of search params and does not reflect them in the URL automatically. Only trivial state types (string-based, number-based, boolean, JSON parsers) are supported for type-safe linking; the `urlKeys` feature is not supported.
 - Testing: `NuqsTestingAdapter` is documented on the official testing page (https://nuqs.dev/docs/testing).
-- Source: https://nuqs.dev/docs/adapters (nuqs v2.10.2).
+- Source: https://nuqs.dev/docs/adapters (nuqs v2.10.3).
 
 ## Related
 

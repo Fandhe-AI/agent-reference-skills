@@ -40,12 +40,12 @@ gcloud bigtable clusters create my-cluster-id \
 ## Notes
 
 - Tables cannot be assigned to an individual cluster, per-cluster garbage collection policies are not possible, and clusters cannot store different data for the same table when replicating.
-- The in-memory tier (Preview) is available only with Enterprise Plus; infrequent access storage (tiered storage, Preview) is available for SSD instances.
+- The in-memory tier is available only with Enterprise Plus; infrequent access storage (tiered storage, Preview) is available for SSD instances.
 - In most cases, enable autoscaling so Bigtable adds and removes nodes as needed.
 - Monitor CPU and disk usage and add nodes when metrics exceed the recommendations in the performance page; node availability in a zone is not guaranteed.
 - Data Boost can serve high-throughput read jobs with serverless compute instead of cluster nodes.
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/bigtable/clusters/create (the instances, clusters, and nodes page has no code block). Adding a second cluster starts replication.
-- Source: https://docs.cloud.google.com/bigtable/docs/instances-clusters-nodes (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/bigtable/docs/instances-clusters-nodes (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

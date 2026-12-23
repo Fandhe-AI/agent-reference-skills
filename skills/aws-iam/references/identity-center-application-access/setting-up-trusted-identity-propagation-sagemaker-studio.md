@@ -16,7 +16,7 @@ Before you can get started with this tutorial, you'll need to complete the follo
 
 1. [Provision the users and groups from your source of identities into IAM Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/tutorials.html).
 
-1. [Confirm that user background sessions are enabled](https://docs.aws.amazon.com/singlesignon/latest/userguide/user-background-sessions.html) in the IAM Identity Center console. By default, user background sessions are enabled and the session duration is set to 7 days. You can change this duration.
+1. [Confirm that user background sessions are enabled](https://docs.aws.amazon.com/singlesignon/latest/userguide/user-background-sessions.html) in the IAM Identity Center console. For new IAM Identity Center instances, user background sessions are turned on by default and the session duration is set to 7 days. For other instances, turn on user background sessions. You can change this duration.
 
 To set up trusted identity propagation from SageMaker Studio, the SageMaker Studio administrator must perform the following steps.
 
@@ -169,7 +169,7 @@ For more information about **MaxRuntimeInSeconds**, see the guidance for the `Cr
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/setting-up-trusted-identity-propagation-sagemaker-studio.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/setting-up-trusted-identity-propagation-sagemaker-studio.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
+- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/setting-up-trusted-identity-propagation-sagemaker-studio.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/setting-up-trusted-identity-propagation-sagemaker-studio.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-13)
 - Adapted (not in the official docs): the source says "MaxRuntimeInSeconds **"; the space before the closing emphasis marker is removed to satisfy markdownlint MD037.
 - Omitted: the images (screenshots and diagrams) of the source page; sentences that point to an image (for example "the following diagram" or "the following image") refer to a figure that is not reproduced here.
 

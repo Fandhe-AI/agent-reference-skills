@@ -48,7 +48,7 @@ pnpm add bullmq
 bun add bullmq
 ```
 
-Install commands from the official quick-start (v6.7.6). Bun can also be used through Bun's built-in Redis client.
+Install commands from the official quick-start (v6.9.1). Bun can also be used through Bun's built-in Redis client.
 
 ## Starting a local development Redis (Docker)
 
@@ -66,7 +66,7 @@ From the official quick-start, adapted for local development (disposable Redis, 
 pip install bullmq
 ```
 
-To use the PostgreSQL backend, add the `postgres` extra (psycopg driver) (v6.7.6 Python introduction):
+To use the PostgreSQL backend, add the `postgres` extra (psycopg driver) (v6.9.1 Python introduction):
 
 ```sh
 pip install "bullmq[postgres]"
@@ -85,6 +85,14 @@ cargo add bullmq-official --rename bullmq
 ```
 
 The crate is published as `bullmq-official` and imported in code as `bullmq` (the `bullmq` name on crates.io belongs to an unrelated third-party crate).
+
+## Installing Go (Go modules)
+
+```sh
+go get github.com/taskforcesh/bullmq-go
+```
+
+Requires Go 1.26 or newer (v6.9.1 Go introduction). The module contains both the Redis (`redisbackend`) and the PostgreSQL (`postgresbackend`) backends.
 
 ## BullMQ Pro のインストール（npm）
 

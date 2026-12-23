@@ -52,7 +52,7 @@ const response = await env.AI.run(
 
 - The `Model agreement` error (`5016`) is resolved by agreeing to Meta's license, as shown in the Llama vision tutorial.
 - `${model}`, `${type}`, `{what}`, `${date}` are placeholders in the messages.
-- `5028` / HTTP `410 Gone`: starting 2026-11-20, models listed in the planned-deprecation announcement stop returning responses and fail with this error. The date was moved from November 15 to November 20, 2026. Source: https://developers.cloudflare.com/changelog/post/2026-11-05-planned-model-deprecations/ and https://developers.cloudflare.com/workers-ai/platform/errors/ (pin 34d908a / fetched 2026-11-14).
+- `5028` / HTTP `410 Gone`: the models in the planned-deprecation announcement were retired on 2026-11-20 and fail with this error. The date was moved from November 15 to November 20, 2026. Source: https://developers.cloudflare.com/changelog/post/2026-11-05-planned-model-deprecations/ and https://developers.cloudflare.com/workers-ai/platform/errors/ (pin 41582ade / fetched 2026-12-23).
 - Batch failures surface as `batch.failed` events with `internalCode` and `httpCode`.
 
 ## Related

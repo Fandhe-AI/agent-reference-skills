@@ -155,7 +155,7 @@ agent-sdk --version
 - Source: https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/worker-reference (retrieved 2026-12-07; product naming re-checked against the source 2026-12-10)
 - Source: https://docs.grok.com/build/agents-window/origin/cli (retrieved 2026-12-07; product naming re-checked against the source 2026-12-10)
 - Source: https://docs.grok.com/build/agents-window/agent-sdk/quickstart and https://docs.grok.com/build/agents-window/agent-sdk/reference/cli (retrieved 2026-12-07)
-- The Grok Build TUI installer does not install `cursor-agent`; they are separate installs. The Origin CLI (`origin`) is separate from `grok`.
+- Install `cursor-agent` with its own installer (see "Install cursor-agent" above). Don't swap in `grok worker`: which worker it starts depends on your `grok` build. The Origin CLI (`origin`) is separate from `grok`.
 - Organization-managed teams: an admin has to unify plans before the legacy CLIs can move to the new CLI.
 - Grok Build is a separate product from Claude Code, OpenAI Codex and OpenCode (see the anthropic-claude-code-*, openai-codex and opencode-usage skills). It is also unrelated to the inference service Groq.
 - Adapted from the official docs: the piped one-line installers (`curl ... | bash` / `curl ... | sh` / `irm ... | iex`) are split into download, inspect, run so the script can be reviewed before it executes.

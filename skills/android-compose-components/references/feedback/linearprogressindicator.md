@@ -13,7 +13,14 @@ fun LinearProgressIndicator(
     trackColor: Color = ProgressIndicatorDefaults.linearTrackColor,
     strokeCap: StrokeCap = ProgressIndicatorDefaults.LinearStrokeCap,
     gapSize: Dp = ProgressIndicatorDefaults.LinearIndicatorTrackGapSize,
-    drawStopIndicator: DrawScope.() -> Unit = { /* draws stop indicator */ },
+    drawStopIndicator: DrawScope.() -> Unit = {
+        drawStopIndicator(
+            drawScope = this,
+            stopSize = ProgressIndicatorDefaults.LinearTrackStopIndicatorSize,
+            color = color,
+            strokeCap = strokeCap,
+        )
+    },
 )
 
 @Composable
@@ -52,6 +59,7 @@ if (loading) {
 - Omitting `progress` selects the indeterminate, continuously animating overload.
 - Update `progress` from a coroutine (e.g. via `rememberCoroutineScope()`) to avoid blocking the UI thread.
 - Package: `androidx.compose.material3`.
+- Source: https://dl.google.com/android/maven2/androidx/compose/material3/material3-android/1.5.0/material3-android-1.5.0-sources.jar (ProgressIndicator.kt, retrieved 2026-12-24)
 
 ## Related
 

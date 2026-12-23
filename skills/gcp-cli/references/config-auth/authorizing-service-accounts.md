@@ -1,72 +1,96 @@
 ---
-source: https://docs.cloud.google.com/sdk/docs/authorizing
+source: https://docs.cloud.google.com/sdk/docs/authenticate
 ---
 
-# Authorize the gcloud CLI: service accounts
+# Authenticate for the gcloud CLI: workloads and service accounts
 
-`gcloud auth login` can authorize access with a service account by using a credential file stored on your local file system. This credential can be a user credential with permission to impersonate the service account, a credential configuration file for Workload Identity Federation, or a service account key. Part 3 of 4 of the official Authorize page.
+How automated workloads authenticate the gcloud CLI: Workload Identity Federation, service account impersonation, and service account keys (part 3 of 4 of the official Authenticate page). On a resource with a Compute Engine metadata server, the attached service account is used by default.
 
 ## Signature / Usage
 
-### Authorize a service account using service account impersonation
+### Workload Identity Federation
 
-1. In the Google Cloud console, go to the Service Accounts page.
-2. Choose an existing account or create a new account by clicking **Create service account**.
-3. Ask your administrator to grant you the Service Account Token Creator (`roles/iam.serviceAccountTokenCreator`) IAM role on the service account. This predefined role contains the `iam.serviceAccounts.getAccessToken` permission, which is required to impersonate a service account. You might also be able to get this permission with custom roles or other predefined roles.
-4. Authorize the gcloud CLI with your user identity by running `gcloud auth login`.
-5. To set up the gcloud CLI to use the identity and access provided by a service account by default:
+A workload can access resources directly as a principal of a workload identity pool, or impersonate a service account. Direct access is recommended; use impersonation only when Google Cloud APIs don't support Workload Identity Federation. Create a credential configuration file for your identity provider, then define its path in one of three ways.
+
+- Environment variable: set `CLOUDSDK_AUTH_CREDENTIAL_FILE_OVERRIDE` to the path (clear it to stop).
+- Configuration property (unset it to stop):
 
 ```
-gcloud config set auth/impersonate_service_account SERVICE_ACCT_EMAIL
+gcloud config set auth/credential_file_override CONFIGURATION_PATH
 ```
 
-6. To stop using impersonated service account credentials with the gcloud CLI by default:
+```
+gcloud config unset auth/credential_file_override
+```
+
+- `gcloud auth login` with `--cred-file`:
+
+```
+gcloud auth login \
+    --cred-file=CONFIGURATION_PATH
+```
+
+> **Caution:** Any user with access to your file system can use the stored access credentials created by `gcloud auth login`. Strictly separate human and workload use, and don't use `gcloud auth login` for automated workloads on remote systems with persistent storage. Where possible, use a secret manager in combination with environment variables instead.
+
+### Service account impersonation
+
+For resource access that isn't ordinarily available to your principal, the page recommends Privileged Access Manager instead of impersonation. If that doesn't fit:
+
+1. Make sure the Service Account Credentials API is enabled.
+2. Grant the principal the Service Account Token Creator role (`roles/iam.serviceAccountTokenCreator`, containing `iam.serviceAccounts.getAccessToken`) on the service account.
+3. Authenticate for the gcloud CLI with that principal.
+
+For all commands, set the `CLOUDSDK_AUTH_IMPERSONATE_SERVICE_ACCOUNT` environment variable, or set the property:
+
+```
+gcloud config set auth/impersonate_service_account SERVICE_ACCOUNT_EMAIL
+```
 
 ```
 gcloud config unset auth/impersonate_service_account
 ```
 
-### Authorize a service account using Workload Identity Federation
-
-1. In the Google Cloud console, go to the Service Accounts page.
-2. Choose an existing account or create a new account by clicking **Create service account**.
-3. Create a credential configuration file for Workload Identity Federation by following the directions for your supported identity provider.
-4. To activate your service account, run `gcloud auth login` with the `--cred-file` flag:
+For a single command:
 
 ```
-gcloud auth login --cred-file=CONFIGURATION_FILE
+gcloud compute instances list \
+    --impersonate-service-account=SERVICE_ACCOUNT_EMAIL
 ```
 
-Replace `CONFIGURATION_FILE` with the path to a credential configuration file for Workload Identity Federation.
+### Service account key
 
-### Authorize a service account using a service account key
+Use Workload Identity Federation for most workloads outside Google Cloud; use keys only for isolated external environments that don't support it. Keys don't expire unless revoked manually.
 
-Note: service account keys are a security risk if not managed correctly. Choose a more secure alternative to service account keys whenever possible. If you must authenticate with a service account key, you are responsible for the security of the private key and for other operations described by Best practices for managing service account keys. If you are prevented from creating a key, key creation might be disabled for your organization (secure-by-default organizations). If you acquired the key from an external source, you must validate it before use (Security requirements for externally sourced credentials).
+> **Caution:** Service account keys introduce risks that need to be managed carefully.
 
-1. In the Google Cloud console, go to the Service Accounts page.
-2. Choose an existing account or create a new account by clicking **Create service account**.
-3. To create service account keys, see the IAM instructions to Create a service account key.
-4. To activate your service account, run `gcloud auth login` with the `--cred-file` flag:
+Create the key, store it in a secure location, then set `CLOUDSDK_AUTH_CREDENTIAL_FILE_OVERRIDE` to its path, or set the property, or sign in with `--cred-file`:
 
 ```
-gcloud auth login --cred-file=KEY_FILE
+gcloud config set auth/credential_file_override KEY_PATH
 ```
 
-Replace `KEY_FILE` with the path to a service account key file.
+```
+gcloud auth login \
+    --cred-file=KEY_PATH
+```
 
 ## Options / Props
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `auth/impersonate_service_account` | property | Service account the gcloud CLI impersonates by default |
-| `--cred-file` | flag (`gcloud auth login`) | Credential configuration file (Workload Identity Federation) or service account key file |
-| `roles/iam.serviceAccountTokenCreator` | IAM role | Required (via `iam.serviceAccounts.getAccessToken`) to impersonate a service account |
+| `auth/credential_file_override` | property | Credential file used for authentication |
+| `CLOUDSDK_AUTH_CREDENTIAL_FILE_OVERRIDE` | environment variable | Credential file used for authentication |
+| `auth/impersonate_service_account` | property | Service account impersonated by default |
+| `CLOUDSDK_AUTH_IMPERSONATE_SERVICE_ACCOUNT` | environment variable | Service account impersonated |
+| `--cred-file` | flag (`gcloud auth login`) | Credential configuration file or service account key file |
+| `--impersonate-service-account` | global flag | Impersonate for one command |
 
 ## Notes
 
-- Scope: this page covers only the gcloud CLI side. Service account key lifecycle, impersonation design, and Workload Identity Federation setup belong to the `gcp-foundation` skill.
-- The scripting page uses a different command for key files, `gcloud auth activate-service-account --key-file [KEY_FILE]` (see scripting-gcloud.md); the cheatsheet lists it as "similar to `gcloud auth login` but with service account credentials".
-- Source: https://docs.cloud.google.com/sdk/docs/authorizing (retrieved 2026-11-14; CC BY 4.0, code samples Apache 2.0)
+- For P12 (legacy format) service account keys, use `gcloud auth activate-service-account`.
+- The scripting page uses `gcloud auth activate-service-account --key-file [KEY_FILE]` for key files (see scripting-gcloud.md).
+- Scope: key lifecycle, impersonation design, and Workload Identity Federation setup belong to the `gcp-foundation` skill.
+- Source: https://docs.cloud.google.com/sdk/docs/authenticate (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

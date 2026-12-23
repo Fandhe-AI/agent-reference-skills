@@ -49,6 +49,7 @@ export XAI_API_KEY="xai-..."
 | `GROK_AGENT` | `grok-build` | Built-in agent name, profile, or absolute path to an agent definition. |
 | `GROK_WRITE_FILE` | `1` | Disable the `write` tool with `0` (read-only sessions). |
 | `GROK_LSP_TOOLS` | `0` | Enable the LSP code-intel tool (`1`/`0`). |
+| `GROK_KEYBINDINGS` | use config if unset | Force custom keys from `keybindings.toml` on or off for this process (`1`/`0`); overrides `[features] keybindings`. |
 
 ### UI and appearance
 
@@ -98,7 +99,7 @@ All default **on** (`true` / `1` or `false` / `0`):
 ## Notes
 
 - The `GROK_CLAUDE_*` variables make Grok Build scan Claude Code's files; Grok Build remains a separate product from Claude Code (see anthropic-claude-code-*).
-- Source: https://docs.grok.com/build/settings/reference (retrieved 2026-12-07; product naming re-checked against the source 2026-12-10)
+- Source: https://docs.grok.com/build/settings/reference (retrieved 2026-12-24)
 
 ## Related
 

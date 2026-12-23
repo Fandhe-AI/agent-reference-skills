@@ -618,7 +618,7 @@ Message types referenced by the methods listed under `references/rest/datastream
 
 ### `PostgresqlProfile`
 
-- Profile for connecting to a PostgreSQL source.
+- Profile for connecting to a PostgreSQL source or destination.
 - Version: v1
 
 ### `PostgresqlRdbms`
@@ -925,7 +925,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `mysqlProfile` | MysqlProfile (definition for this version: [`MysqlProfile` (v1)](#mysqlprofile)) | Profile for connecting to a MySQL source. |
 | `name` | string | Output only. Identifier. The resource's name. |
 | `oracleProfile` | OracleProfile (definition for this version: [`OracleProfile` (v1)](#oracleprofile)) | Profile for connecting to an Oracle source. |
-| `postgresqlProfile` | PostgresqlProfile | Profile for connecting to a PostgreSQL source. |
+| `postgresqlProfile` | PostgresqlProfile | Profile for connecting to a PostgreSQL source or destination. |
 | `privateConnectivity` | PrivateConnectivity (definition for this version: [`PrivateConnectivity` (v1)](#privateconnectivity)) | Private connectivity. |
 | `salesforceMarketingCloudProfile` | SalesforceMarketingCloudProfile | Profile for connecting to a Salesforce Marketing Cloud source. |
 | `salesforceProfile` | SalesforceProfile | Profile for connecting to a Salesforce source. |
@@ -1958,7 +1958,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1alpha1 of `datastream` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/datastream.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20260923) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/datastream.v1.json, v1alpha1 (revision 20260719) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/datastream.v1alpha1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1alpha1 of `datastream` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/datastream.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261105) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/datastream.v1.json, v1alpha1 (revision 20260719) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/datastream.v1alpha1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Deprecated version (the `v1alpha1` Discovery document only; `v1` is generally available): the Datastream documentation says "The v1 version of the Datastream API is now generally available. If you're using the v1alpha1 version of this API, then we strongly recommend migrating to the v1 version. The v1alpha1 version will be deprecated by the end of 2022." (https://docs.cloud.google.com/datastream/docs/use-the-datastream-api (retrieved 2026-11-28)); it gives no shutdown date. The `v1alpha1` methods and types are listed because the pinned Discovery document is still published; use `v1`.
 - Corrected from the source proto: Discovery dropped the bracket expressions from the `ErrorInfo` `metadata` key regular expression (shown as `a-z+`); in google/rpc/error_details.proto (googleapis commit 97f6460, https://github.com/googleapis/googleapis/blob/97f6460c3558c1435d7fd001a9251f8df058ae2f/google/rpc/error_details.proto) it is `[a-z][a-zA-Z0-9-_]+`.
 - Corrected from the source proto: Discovery dropped the bracket expressions from the `ErrorInfo` / `FieldViolation` `reason` regular expression (shown as `A-Z+[A-Z0-9]`); in google/rpc/error_details.proto (googleapis commit 97f6460, https://github.com/googleapis/googleapis/blob/97f6460c3558c1435d7fd001a9251f8df058ae2f/google/rpc/error_details.proto) it is `[A-Z][A-Z0-9_]+[A-Z0-9]` (UPPER_SNAKE_CASE).

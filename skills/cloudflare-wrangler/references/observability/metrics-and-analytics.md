@@ -4,7 +4,7 @@ source: https://developers.cloudflare.com/workers/observability/metrics-and-anal
 
 # Metrics and analytics
 
-Two graphical sources of Workers traffic information: per-Worker Workers metrics and zone-based Workers analytics. Metrics are powered by GraphQL.
+Two graphical sources of Workers traffic information: per-Worker Workers metrics and zone-based Workers analytics. The per-Worker **Metrics** tab is a dashboard of panels grouped into sections; panels query the SQL API.
 
 ## Signature / Usage
 
@@ -26,7 +26,20 @@ export default {
 
 ## Options / Props
 
-Invocation statuses (**Workers & Pages** > your Worker > **Summary** graph in **Metrics** > **Errors**):
+**Metrics** tab sections (**Workers & Pages** > your Worker > **Metrics**):
+
+| Section | Panels |
+| --- | --- |
+| Key metrics | Invocations, Error rate, Request duration P99, CPU time P99, Wall time P99, Startup time P99, each compared with the previous period of the same length |
+| Traffic | Invocations by type, Invocations by version, Responses by status code |
+| Cache (if the Worker has cache turned on) | Requests to the cache by cache status and the share served from cache |
+| Errors | Error rate, Errors by outcome, Errors by version, Top errors (needs Workers Logs) |
+| Latency | CPU time and Wall time (P50, P90, P99) |
+| Runtime | Startup time, Cold starts, Garbage collection time, Memory usage, Full garbage collections |
+| Subrequests | Subrequests by host, Subrequest time to response P99 |
+| Locations | Requests by location, Location health |
+
+Invocation statuses (**Errors by outcome** panel):
 
 | Invocation status | Definition | Workers error code | GraphQL field |
 | --- | --- | --- | --- |
@@ -38,23 +51,20 @@ Invocation statuses (**Workers & Pages** > your Worker > **Summary** graph in **
 
 ## Notes
 
-- Workers metrics aggregate request data for an individual Worker (across all its domains and `*.workers.dev`). View: **Workers & Pages** > **Overview** > select your Worker.
-- Requests graph: Total (all incoming requests; requests blocked by WAF or other security features are not counted), Success (Success or Client Disconnected status), Errors (Script Threw Exception, Exceeded Resources, or Internal Error). Data may drop off near the last few minutes for ranges under six hours because of aggregation delay.
-- Subrequests: requests triggered by `fetch` from within a Worker; an uncaught-error subrequest is not counted. Total / Cached / Uncached.
-- Wall time per execution: elapsed ms from invocation start until the runtime determines no more JavaScript needs to run, including I/O wait and `waitUntil()` time. Not the same as time to send the final byte. Quantiles use reservoir sampling.
-- CPU Time per execution: quantiles via reservoir sampling; higher quantiles may appear to exceed CPU time limits without errors because of rollover CPU time for requests below the limit.
-- Execution duration (GB-seconds): duration per Worker invocation, shown in quantiles.
-- Memory usage: V8 isolate memory at each invocation (P50, P90, P99, P999). Isolates have a 128 MB limit shared across concurrent requests; deployment markers help detect regressions. Upward trend may indicate a leak; use DevTools memory profiling locally.
-- Exceeded Resources is most commonly excessive CPU time, but also exceeding startup time or free tier limits. Internal Error is a runtime failure not caused by Worker code or limits, not counted towards billing; check https://www.cloudflarestatus.com if elevated.
+- Workers metrics aggregate request data for an individual Worker (across all its domains and `*.workers.dev`). Invocations blocked by WAF or other security features are not counted. Error rate excludes client disconnects.
+- Use the time range picker and version picker; deployment markers on time series panels show when each version was deployed (turn off with **Show deployment markers** in **Chart settings**). Previews have their own **Metrics** tab with a fixed set of charts.
+- Request traffic may drop off near the last few minutes for ranges under six hours because of aggregation delay.
+- Filter with **Add filter** (for example `coloCode`, `status`, `httpResponseStatus`); panels that read Workers Logs ignore these filters. **Edit** moves, resizes, removes or adds panels (including SQL API panels); saved dashboards are Custom Dashboards. A **Request duration** panel can be added.
+- Wall time is the elapsed time between the start of an invocation and when the runtime determines no more JavaScript needs to run, including I/O wait and `waitUntil()`; it is not the time to send the final byte. Higher CPU time quantiles may appear to exceed CPU limits without errors because of rollover CPU time.
+- Memory usage is V8 isolate memory at the end of each invocation; isolates have a 128 MB limit shared across concurrent requests. An upward trend may indicate a leak; use DevTools memory profiling locally. Garbage collection time is part of CPU time.
+- Exceeded resources is most commonly excessive CPU time, but also exceeding startup time or free tier limits. Internal error is a runtime failure not caused by Worker code or limits, not counted towards billing. The **Errors by outcome** panel shows Worker threw exception as `Uncaught exception` and Exceeded resources as `Exceeded CPU limit`.
+- A Worker can return HTTP `200` headers and then have its response body canceled; check whether the body finished. When a client disconnects, the runtime may cancel pending subrequests; a Worker called by a subrequest may also report Client Disconnected. This status alone does not tell you which Worker canceled first.
 - Investigate exceptions with `wrangler tail`.
-- Request duration chart: only available with Smart Placement enabled; compares requests with Smart Placement enabled vs disabled (by default 1% are routed with it disabled), from entering a data center until response delivery.
-- Metrics retention: up to three months in the past, in maximum increments of one week.
-- Zone analytics aggregate request data for all Workers on routes defined for a zone (dashboard: zone **Workers Analytics** page; last 30 days): Subrequests by cache status, Bandwidth by cache status, Status codes, Total requests (200-level successful, 400 to 500-level failed).
-- GraphQL: see the "Querying Workers Metrics with GraphQL" tutorial (https://developers.cloudflare.com/analytics/graphql-api/tutorials/querying-workers-metrics/).
-- Custom analytics: use Workers Analytics Engine (https://developers.cloudflare.com/analytics/analytics-engine/) for custom business metrics, per-customer analytics, usage-based billing and performance tracking. Writes are non-blocking; query via the SQL API or Grafana. Example: https://developers.cloudflare.com/workers/examples/analytics-engine/.
-- The **Success** request count includes requests that returned a Success or Client Disconnected invocation status, including requests canceled before the client received the full response.
-- A Worker can return HTTP `200` headers and then have its response body canceled; check whether the body finished as well as the HTTP status. When a client disconnects, the runtime may cancel pending subrequests and open streams or connections tied to that request; a Worker called by a subrequest may also report Client Disconnected. This status alone does not tell you which Worker canceled first or whether an exception or resource limit caused it; the official page points to service bindings docs (request cancellation, "Find out why a request was canceled"; see cloudflare-workers).
-- Source: https://developers.cloudflare.com/workers/observability/metrics-and-analytics/ (cloudflare-docs production `34d908a`, fetched 2026-11-14)
+- Metrics retention: on the **Metrics** tab you can select a time range within the last 32 days.
+- Zone analytics aggregate request data for all Workers on routes defined for a zone (zone **Workers Analytics** page; last 30 days): Subrequests by cache status, Bandwidth by cache status, Status codes, Total requests.
+- GraphQL: Workers metrics can also be queried with the GraphQL Analytics API (https://developers.cloudflare.com/analytics/graphql-api/tutorials/querying-workers-metrics/).
+- Custom analytics: use Workers Analytics Engine (https://developers.cloudflare.com/analytics/analytics-engine/).
+- Source: https://developers.cloudflare.com/workers/observability/metrics-and-analytics/ (cloudflare-docs production `71961e3`, fetched 2026-12-24)
 
 ## Related
 

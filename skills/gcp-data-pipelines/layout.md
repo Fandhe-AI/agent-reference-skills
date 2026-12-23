@@ -8,7 +8,7 @@ skills/gcp-data-pipelines/
   layout.md                       # ディレクトリ構成の全一覧（SKILL.md から分離）
   task-map.md                     # タスク → カテゴリ マッピング（手書きガイド。SKILL.md から分離）
   references/
-    gcloud/                       # 機械生成: gcloud 593.0.0、取得 2026-11-28
+    gcloud/                       # 機械生成: gcloud 593.0.0（取得 2026-11-28）/ 596.0.1（取得 2026-12-23）
       README.md
       dataflow/                   # jobs・flex-template・snapshots・yaml・logs・metrics・config-store-settings
         README.md

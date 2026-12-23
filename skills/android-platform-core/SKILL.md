@@ -16,7 +16,7 @@ Android プラットフォーム公式ドキュメント（app components / mani
 
 ## 対象バージョン
 
-- Android 17 (API 37) まで追従（取得日 2026-11-14）。Android 17 の動作変更・新機能は `references/app-components/android-17-platform-changes.md`、Contact Picker は `references/permissions-privacy/contact-picker.md`、ローカルネットワーク権限は `references/permissions-privacy/nearby-devices-permissions.md`。
+- Android 17 (API 37) まで追従。androidx.core は 1.20.0（2026-12-16）を確認。2026-12-23 に照合して直したページだけが新しい取得日で、ほかは各ページの `Source:` の日付のまま。Android 17 の動作変更・新機能は `references/app-components/android-17-platform-changes.md`、Contact Picker は `references/permissions-privacy/contact-picker.md`、ローカルネットワーク権限は `references/permissions-privacy/nearby-devices-permissions.md`。
 - Glance は androidx.glance 1.2.0（2026-08-26）安定版まで反映。1.3.0-alpha は一部のみ（`lazy-lists.md`）。
 - 各ページの出典は `## Notes` の `Source:` に記載。Android 17 以前に作成したページは取得日が個別に異なる。
 

@@ -72,6 +72,7 @@ mutation CreatePost($text: String!, $visibility: String) @auth(level: USER) {
 
 ## Related
 
+- [Quickstart](./quickstart.md)
 - [Authorization and security](./authorization-and-security.md)
 - [Configuration files](./configuration-reference.md)
 - [Admin SDK](./admin-sdk.md)

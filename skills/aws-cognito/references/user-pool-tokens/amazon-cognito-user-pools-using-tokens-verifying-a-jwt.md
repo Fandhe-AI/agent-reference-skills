@@ -22,7 +22,7 @@ These steps describe verifying a user pool JSON web token (JWT).
 
 ### Prerequisites
 
-Your library, SDK, or software framework might already handle the tasks in this section. AWS SDKs provide tools for Amazon Cognito user pool token handling and management in your app. AWS Amplify includes functions to retrieve and refresh Amazon Cognito tokens.
+Your library, SDK, or software framework might already handle the tasks in this section. AWS SDKs provide tools for Amazon Cognito user pool token handling and management in your app. AWS Amplify includes functions to retrieve and refresh Amazon Cognito tokens. The Amazon Cognito Identity SDK for JavaScript also refreshes tokens, and on a server it can keep them in HttpOnly cookies.
 
 For more information, see the following pages.
 
@@ -138,7 +138,7 @@ The JWT signature is a hashed combination of the header and the payload. Amazon 
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-tokens-verifying-a-jwt.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-tokens-verifying-a-jwt.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
+- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-tokens-verifying-a-jwt.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-tokens-verifying-a-jwt.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-14)
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; callouts are written as GitHub alerts; list markers `+` are written as `-`; links to anchors within the page are written with the page URL; the wording is unchanged.
 - Omitted: the manual procedure "To verify the signature of a JWT token" (decode the token, download the JWKS, and search it for a `kid` that matches), including its sample `jwks.json` and key-parameter definitions, because the steps end at matching the `kid` and never verify the signature cryptographically with the public key, so a token that follows only these steps could be forged and still accepted. Use the `aws-jwt-verify` example above or another reputable JWT library, which verifies the signature.

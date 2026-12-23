@@ -43,7 +43,7 @@ When you return to the legacy experience:
 - **The change affects new sign-in sessions only.** Sessions vended while the simplified experience was enabled, and existing user sign-ins that are already using the simplified experience, continue to use it until they end. Legacy behavior applies only to fresh sign-in sessions created after you switch back.
 - Those new sessions enforce OAuth scopes again.
 - IAM Identity Center keeps the application registrations, user and group assignments, and OAuth scopes that you configured before you turned on the simplified experience. They apply again when you switch back.
-- You lose access to capabilities available only through the simplified experience (identity propagation for IAM roles created from permission sets, and newer service features that only support the simplified experience) until you turn it on again.
+- You lose access to capabilities available only through the simplified experience (identity propagation for IAM roles created from permission sets, and newer service features that only support the simplified experience) until you turn it on again. For the services that support the simplified experience, see [Analytics and storage services that support the simplified experience](https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html#simplified-tip-supported-services).
 
 For the AWS managed applications that support the legacy experience of trusted identity propagation, see the trusted identity propagation column in [AWS managed applications that you can use with IAM Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/awsapps-that-work-with-identity-center.html).
 
@@ -78,7 +78,7 @@ Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/sim
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-enabling.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-enabling.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
+- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-enabling.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-enabling.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-13)
 - Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-prerequisites.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the borrowed policy is a prerequisite example for the simplified experience.
 - Caution: `service:ActionOne`, `resource1Arn`, and `resource2Arn` are placeholders of the source; replace them with the real service action and resource ARNs, and avoid `"Resource": "*"` where the downstream service provides ARNs.
 

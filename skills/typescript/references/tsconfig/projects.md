@@ -22,11 +22,11 @@ Six options for composite projects, project references and incremental builds (`
 
 | Option | Default | Allowed | Description |
 | --- | --- | --- | --- |
-| `composite` | — | — | Enable constraints that allow a TypeScript project to be used with project references. |
-| `disableReferencedProjectLoad` | — | — | Reduce the number of projects loaded automatically by TypeScript. |
-| `disableSolutionSearching` | — | — | Opt a project out of multi-project reference checking when editing. |
-| `disableSourceOfProjectReferenceRedirect` | — | — | Disable preferring source files instead of declaration files when referencing composite projects. |
-| `incremental` | `true` if `composite`; `false` otherwise. | — | Save .tsbuildinfo files to allow for incremental compilation of projects. |
+| `composite` | `false` | — | Enable constraints that allow a TypeScript project to be used with project references. |
+| `disableReferencedProjectLoad` | `false` | — | Reduce the number of projects loaded automatically by TypeScript. |
+| `disableSolutionSearching` | `false` | — | Opt a project out of multi-project reference checking when editing. |
+| `disableSourceOfProjectReferenceRedirect` | `false` | — | Disable preferring source files instead of declaration files when referencing composite projects. |
+| `incremental` | `false`, unless `composite` is set | — | Save .tsbuildinfo files to allow for incremental compilation of projects. |
 | `tsBuildInfoFile` | `.tsbuildinfo` | — | The file to store `.tsbuildinfo` incremental build information in. |
 
 ## Notes
@@ -38,9 +38,10 @@ Six options for composite projects, project references and incremental builds (`
 - `disableSolutionSearching`: excludes a composite project from multi-project features like find all references or jump to definition; improves responsiveness in large composite projects.
 - `disableSourceOfProjectReferenceRedirect`: goes back to the pre-3.7 behavior where `.d.ts` files are the boundaries between modules; since 3.7 the source `.ts` files are the source of truth.
 - `incremental`: saves project graph information from the last compilation to `.tsbuildinfo` files next to the compilation output; not used at runtime and safe to delete. Use `tsBuildInfoFile` to control where they go.
-- `tsBuildInfoFile` default depends on other settings: with `outFile` it is `<outFile>.tsbuildinfo`; with `rootDir` and `outDir` it is `<outDir>/<relative path to config from rootDir>/<config name>.tsbuildinfo`; with only `outDir` it is `<outDir>/<config name>.tsbuildinfo`; otherwise `<config name>.tsbuildinfo` (the rendered page spells these two as `.tsbuildInfo`; the emitted extension is lowercase `.tsbuildinfo`).
-- `outFile` was removed in 6.0 per the 6.0 release notes (listed under a "Deprecated" heading; see the emit page), so the `outFile` branch of the `tsBuildInfoFile` default only applies on older versions.
+- `tsBuildInfoFile`: for `incremental` and `composite` projects. By default the file is placed next to the config file or output directory: with `rootDir` and `outDir` it is `<outDir>/<relative path to config from rootDir>/<config name>.tsbuildinfo`; with only `outDir` it is `<outDir>/<config name>.tsbuildinfo`; otherwise `<config name>.tsbuildinfo`.
+- With `outFile` (TypeScript 6.0 and below only; see the emit page), the `tsBuildInfoFile` default was `<outFile>.tsbuildinfo`.
 - The CLI-only build flags `verbose`, `force`, `clean` and `stopBuildOnErrors` are not rendered on the `/tsconfig/` page; see the project-config references instead.
+- Source: https://www.typescriptlang.org/tsconfig/ (retrieved 2026-12-24; TypeScript 7.1, TypeScript-Website `0f42ac7`)
 
 ## Related
 

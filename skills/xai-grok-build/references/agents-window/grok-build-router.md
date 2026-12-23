@@ -69,12 +69,12 @@ with Agent.create(
 ## Notes
 
 - With **Auto** and **Balance** or **Intelligence** selected, a classifier runs on each agent request and routes by task type and complexity. Routing is data-driven and managed by Grok Build; you cannot hand-pick the model, and the model pool changes over time.
-- On Enterprise plans the router respects model access controls; blocking too many models reduces routing quality and can disable the router. Enabling Grok 4.6 is a requirement for the router to work.
+- On Enterprise plans the router respects your team's model access controls. If a model is blocked for your team, the router routes to an allowed model instead. No single model is required, but blocking many models reduces routing quality, and blocking every model a mode routes to turns the router off.
 - Pricing: Cost mode bills as a Grok Build-model request and draws from the weekly pool, with no Grok Build Token Rate. Balance and Intelligence bill at the list price of the model each request is routed to; a third-party route there also incurs the Grok Build Token Rate unless its cache-read price is strictly below $0.10 per million tokens across every pricing tier. Balance and Intelligence use usage limits faster than Cost.
 - Call `Cursor.models.list()` to confirm Router is available for the API key's team before hard-coding a selection. The SDK runs Grok Build agent workflows; it is not a standalone chat-completions or raw inference API.
 - The source text still contains Cursor names (`@cursor/sdk`, `cursor_sdk`, the page path `cursor-router`).
 - Distinct from Claude Code, OpenAI Codex, and OpenCode model routing; this page describes Grok Build only.
-- Source: https://docs.grok.com/build/agents-window/cursor-router (retrieved 2026-12-07; product naming re-checked against the source 2026-12-10)
+- Source: https://docs.grok.com/build/agents-window/cursor-router (retrieved 2026-12-24; product naming re-checked against the source 2026-12-10)
 
 ## Related
 
