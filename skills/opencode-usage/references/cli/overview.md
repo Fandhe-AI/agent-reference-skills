@@ -99,7 +99,7 @@ Run `opencode uninstall` to confirm removal. OpenCode stops registered backgroun
 
 ## Notes
 
-- Source: https://opencode.ai/docs/cli/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/cli/ (tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - `opencode uninstall` removes the installation; preview with `--dry-run` first and use `--force` only in environments where removal is intended.
 
 ## Related
