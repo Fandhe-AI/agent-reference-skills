@@ -20,14 +20,15 @@ Change-management guidelines to reduce reliability risk when modifying infrastru
 
 ### Monitor availability of Google Cloud infrastructure
 
-- Google Cloud Service Health Dashboard shows the current status of services across all regions; a history page lists incidents per service with duration, affected zones and regions, affected services and recommended workarounds.
-- Personalized Service Health shows incidents relevant to your project; Service Health can also return incident information through an API per project or per organization, and lets you configure alerts.
+- Google Cloud Service Health (https://status.cloud.google.com/) shows the current status of services across all regions; the public incident history page lists incidents per service with duration, affected zones and regions, affected services and recommended workarounds.
+- For project-specific visibility, including smaller-scoped incidents that don't appear on the public dashboard, view incidents relevant to your project with Personalized Service Health; Service Health can also return incident information through an API per project or per organization, and lets you configure alerts.
 - Google provides regular status updates for each incident, including an estimated time for the next update; status updates are available programmatically through an RSS feed (see "Use Google Cloud Service Health as a fallback").
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/architecture/infra-reliability-guide/manage-and-monitor (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/architecture/infra-reliability-guide/manage-and-monitor (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - The source cautions that "Even when there's no infrastructure outage, your application might be unavailable due to errors in the application or configuration issues" (for example a software update crashing application servers, or an administrator inadvertently deleting load balancer forwarding rules).
+- The source links two pages on change management and fallback: "How Google Cloud manages changes" (https://docs.cloud.google.com/docs/cloud-approach-to-change) and "Use Google Cloud Service Health as a fallback" (https://docs.cloud.google.com/service-health/docs/service-health-fallback).
 - Service Health product-level setup belongs to gcp-observability; VPC and load balancer changes to gcp-networking and gcp-load-balancing.
 
 ## Related
