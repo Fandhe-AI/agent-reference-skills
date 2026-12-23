@@ -92,7 +92,7 @@ Base URL: `https://cloudidentity.googleapis.com`. Methods are listed by `id`; th
 - Creates a device. Only company-owned device may be created. \*\*Note\*\*: This method is available only to customers who have one of the following SKUs: Enterprise Standard, Enterprise Plus, Enterprise for Education, and Cloud Identity Premium
 - Scopes: `https://www.googleapis.com/auth/cloud-identity.devices`
 - Request: [`GoogleAppsCloudidentityDevicesV1Device` (v1)](../../rest-schemas/cloudidentity/cloudidentity-1.md#googleappscloudidentitydevicesv1device), [`CreateDeviceRequest` (v1beta1)](../../rest-schemas/cloudidentity/cloudidentity-1.md#createdevicerequest); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `androidSpecificAttributes`, `assetTag`, `basebandVersion`, `bootloaderVersion`, `brand`, `buildNumber`, `compromisedState`, `createTime`, `deviceId`, `deviceType`, `enabledDeveloperOptions`, `enabledUsbDebugging` and 20 more (v1 only); `customer`, `device` (v1beta1 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `assetTag`, `deviceId`, `hostname`, `lastSyncTime`, `serialNumber`, `wifiMacAddresses` (v1 only); `customer`, `device` (v1beta1 only). Send only the fields of the version you call. The v1 request schema (`GoogleAppsCloudidentityDevicesV1Device`) also has output-only fields, so do not send them in a request body: `androidSpecificAttributes`, `basebandVersion`, `bootloaderVersion`, `brand`, `buildNumber`, `compromisedState`, `createTime`, `deviceType`, `enabledDeveloperOptions`, `enabledUsbDebugging`, `encryptionState`, `endpointVerificationSpecificAttributes` and 14 more.
 
 ### `cloudidentity.devices.delete`
 
