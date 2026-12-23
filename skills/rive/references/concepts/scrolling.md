@@ -4,7 +4,7 @@ Two constraints that work with Layouts: **Scroll** makes the content of a Layout
 
 ## Signature / Usage
 
-**Content scrolling** hierarchy: a Scroll view Layout (defines the visible scroll area) containing a Scroll content Layout containing the Scroll items. Add the **Scroll** constraint to the Scroll content Layout. Its size sets how far the content can scroll, so set it to hug its contents or to a fixed size larger than the scroll view.
+**Content scrolling** hierarchy: a Scroll view Layout (defines the visible scroll area) containing a Scroll content Layout containing the Scroll items. Add the **Scroll** constraint to the Scroll content Layout. Its size sets how far the content can scroll, so set it to hug its contents or to a fixed size larger than the scroll view. If the Scroll content holds text directly, such as a long block of text, hugging also needs **Hug past bounds** so it can grow larger than the scroll view; Scroll content made of child Layouts doesn't need this.
 
 **Scroll bar** hierarchy: a Scroll bar Layout (track) containing a Scroll thumb Layout. Add a **Scroll Bar Thumb** constraint to the thumb, then use the target button in its options to select the Layout with the Scroll constraint.
 

@@ -7,7 +7,7 @@
 | Caching a Rive File | Loads a `.riv` file once via `useRiveFile` and reuses it across multiple `useRive` component instances, avoiding redundant fetches. | [caching-a-rive-file.md](./caching-a-rive-file.md) |
 | Data Binding | Connects React application state to Rive animated elements through View Models and View Model Instances. Replaces the deprecated `useStateMachineInput` pattern. | [data-binding.md](./data-binding.md) |
 | Focus (React) | Keyboard focus navigation (Tab / arrow keys), `tabIndex`, `focusOptions.allowFocusInterrupt` and `rive.clearFocus()` with `useRive`. | [focus.md](./focus.md) |
-| Fonts (React) | Loading and replacing fonts at runtime, and supplying fallback fonts for glyphs the active font cannot render. | [fonts.md](./fonts.md) |
+| Fonts (React) | Loading and replacing fonts at runtime, fallback fonts and Noto fallback fetching for glyphs the active font cannot render. | [fonts.md](./fonts.md) |
 | GPU Canvas (React) | Opt a Rive component into GPU Canvas to render 3D and shader content in React. Experimental; available in `@rive-app/react-webgl2` `4.34.0+`. | [gpu-canvas.md](./gpu-canvas.md) |
 | Layout Props | Controls how a Rive artboard scales and positions itself within its container. Pass a `Layout` instance to the `layout` prop of the `Rive` component or the `useRive` hook. | [layout.md](./layout.md) |
 | Loading Assets (React) | Loading and replacing Rive file assets (fonts, images, audio) dynamically at runtime via the `assetLoader` callback of `useRive` / `useRiveFile`. | [loading-assets.md](./loading-assets.md) |

@@ -61,6 +61,7 @@ end
 ## Notes
 
 - This is the Luau scripting-runtime `Artboard` type, distinct from the JS `RiveFile`/`Rive` artboard concepts in `references/runtimes-web/rive-file.md`.
+- Drawing passes (`drawingPasses`, `drawPass`) need web runtime 2.60.0+; earlier versions don't have them (https://github.com/rive-app/rive-wasm/releases/tag/2.60.0).
 - Source: https://rive.app/docs/scripting/api-reference/artboards/artboard.md (fetched 2026-12-23)
 
 ## Related
