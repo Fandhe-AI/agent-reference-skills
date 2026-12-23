@@ -56,6 +56,7 @@ Choose the simulation type (for example get), a path, and an authentication prov
 - Adapted: the official Cloud Storage sample renders `<UID>` as literal HTML entities in its comment.
 - The official Cloud Firestore sample (`allow read, write` comparing `request.resource.data.author_uid`) lacks a `;` and reads `request.resource` for reads, so it is not shown.
 - The Realtime Database rules examples keep the `//` comments as the official page writes them. They are rules files, not strict JSON, so a JSON parser rejects them.
+- Version: the rules examples without a `rules_version` line run as version 1, the default. They do not need a version 2 feature. In your own file, put `rules_version = '2';` on the first line.
 - Source: https://firebase.google.com/docs/rules/simulator (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

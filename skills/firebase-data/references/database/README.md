@@ -28,3 +28,6 @@
 | Profile a database | firebase database:profile and its report | [usage-profile.md](./usage-profile.md) |
 | Multiple databases | Sharding, instances, deploy targets | [usage-sharding.md](./usage-sharding.md) |
 | Backups | Automatic backups, restore, JSON import and export | [backups.md](./backups.md) |
+| FAQ and troubleshooting | Database URL, Firebase config, behavior at the limits | [faq-and-troubleshooting.md](./faq-and-troubleshooting.md) |
+| Regular expressions | matches() syntax and sample patterns | [security-regex.md](./security-regex.md) |
+| Cloud Audit Logs | Audited data access and instance methods | [cloud-audit-logs.md](./cloud-audit-logs.md) |

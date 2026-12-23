@@ -176,6 +176,7 @@ service cloud.firestore {
 - Batches of hundreds of documents may hit the transaction size limit; use fewer per batch. For bulk loads use a server client library with parallelized individual writes, not a mobile / web SDK.
 - Documents larger than 1 MiB (up to 16 MiB in Enterprise edition): use parallel individual writes with bounded concurrency and exponential backoff, or `WriteBatch` where supported. Do not use `BulkWriter` for them, because server SDKs batch by document count, not bytes.
 - For server-side contention and operations, see the `gcp-databases-nosql` skill.
+- Version: the rules examples without a `rules_version` line run as version 1, the default. They do not need a version 2 feature. In your own file, put `rules_version = '2';` on the first line.
 - Source: https://firebase.google.com/docs/firestore/manage-data/transactions (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
