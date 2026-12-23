@@ -32,7 +32,7 @@ Receive a binding, as a property wrapper or as a type directly:
 var value: SessionBinding<Int>
 ```
 
-Adapted (not in the official docs): the tool conforms to `@unchecked Sendable`, and `description` and the `Args` type are added so that the example compiles.
+Adapted (not in the official docs): the child component is a `DynamicInstructions` type that reads the binding, instead of a `Tool` that changes it (see Notes).
 
 ```swift
 // Parent component owns the state
@@ -40,28 +40,20 @@ struct BudgetWorkflow: DynamicInstructions {
     @SessionState var budget = 100
 
     var body: some DynamicInstructions {
-      IncrementBudget(value: $budget)
+      BudgetInstructions(value: $budget)
     }
 }
 
 // Child component receives binding
-struct IncrementBudget: Tool, @unchecked Sendable {
-    let description = "Adds an amount to the budget"
-
-    @Generable
-    struct Args {
-        let amount: Int
-    }
-
+struct BudgetInstructions: DynamicInstructions {
     @SessionBinding var value: Int
 
     init(value: SessionBinding<Int>) {
         self._value = value
     }
 
-    func call(arguments: Args) -> String {
-        value += arguments.amount
-        return "Budget is now \(value)"
+    var body: some DynamicInstructions {
+        Instructions("The remaining budget is \(value).")
     }
 }
 ```
@@ -96,7 +88,8 @@ struct IncrementBudget: Tool, @unchecked Sendable {
 - Availability: iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, tvOS 27.0+, visionOS 27.0+, watchOS 27.0+ (both types and all of the type aliases).
 - `SessionState` owns and initializes its value. `SessionBinding` receives its value from an external source, typically `$parentState`, and must be provided via an initializer.
 - `SessionState` conforms to `Sendable` when `Value` does. `SessionBinding` doesn't conform to `Sendable`, while `Tool` requires it.
-- Adapted: the official example declares `struct IncrementBudget: Tool` without `description` and without defining `Args`. With those added, Swift 6.4.4 and the macOS 27.3 SDK still report "stored property '_value' of 'Sendable'-conforming struct 'IncrementBudget' has non-Sendable type" (an error in the Swift 6 language mode, a warning in Swift 5). `@unchecked Sendable` turns that check off, so you must make sure that concurrent tool calls don't race on the value.
+- Adapted: the child in the official example is `struct IncrementBudget: Tool`, which runs `value += arguments.amount` in `call(arguments:)`. Even with its missing `description` and `Args` type added, Swift 6.4.4 and the macOS 27.3 SDK report "stored property '_value' of 'Sendable'-conforming struct 'IncrementBudget' has non-Sendable type" (an error in the Swift 6 language mode, a warning in Swift 5).
+- Don't silence that error with `@unchecked Sendable` alone: the framework can run tools concurrently, and an unsynchronized read, add, and write back can lose updates.
 - Source fetched 2026-12-23 (DocC JSON; no version in URL).
 
 ## Related
