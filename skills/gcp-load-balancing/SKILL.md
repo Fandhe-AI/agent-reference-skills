@@ -1,7 +1,7 @@
 ---
 name: gcp-load-balancing
 description: >
-  Google Cloud (GCP) の Cloud Load Balancing (Application Load Balancer・proxy / passthrough Network Load Balancer)・backend services・NEG (zonal / serverless / internet / hybrid)・URL map・SSL 証明書 (Google-managed)・SSL policies・mTLS・認可ポリシー・Cloud CDN (cache modes・invalidation・画像最適化)・Media CDN (gcloud edge-cache)・Service Extensions (callouts・Wasm plugins)。compute は gcp-compute、VPC は gcp-networking とは別。
+  Google Cloud (GCP) の Cloud Load Balancing (Application Load Balancer・proxy / passthrough Network Load Balancer)・認可ポリシー・Cloud CDN (画像最適化・cache modes・invalidation)・backend services・NEG (zonal / serverless / internet / hybrid)・URL map・SSL 証明書 (Google-managed)・SSL policies・mTLS・Media CDN (gcloud edge-cache)・Service Extensions (callouts・Wasm plugins)。compute は gcp-compute、VPC は gcp-networking とは別。
 user-invocable: false
 ---
 
@@ -95,8 +95,7 @@ skills/gcp-load-balancing/
 - `gcp-security` — Cloud Armor・IAP・Certificate Manager。ロードバランサーに付ける SSL 証明書 / SSL policies / mTLS は本スキル（`lb-tls`）
 - `gcp-observability`— Cloud Logging・Cloud Monitoring
 - `cloudflare-workers` / `vercel` — Cloudflare・Vercel のエッジ / CDN は別の製品。Google Cloud の Cloud CDN・Media CDN とは無関係
-
-- Agent Gateway の概念・ガバナンスは `gcp-agent-platform`、`authz-policies` / `agent-gateways` / `extension-bindings` の gcloud ページは `gcp-networking`
+- `gcp-agent-platform` — Agent Gateway の概念・ガバナンス。`authz-policies` / `agent-gateways` / `extension-bindings` の gcloud ページは `gcp-networking`
 
 ## 対象外
 
@@ -105,7 +104,7 @@ skills/gcp-load-balancing/
 - 機械生成ページ（gcloud・REST・IAM）— `gcp-compute` と `gcp-networking` に収録
 - 各カテゴリの個別手順の一部（ロードバランサーの種類別の作成手順・ログとモニタリング・トラブルシューティング・料金・リリースノート・SLA）。収録ページは各カテゴリの README を参照
 - Cloud Armor・IAP・Certificate Manager（`gcp-security`）
-- 画像最適化の監視・トラブルシュート、Agent Gateway の全手順
+- 画像最適化のモニタリング・トラブルシューティング、Agent Gateway の全手順
 
 ## 鮮度・ライセンス・既知の制約
 

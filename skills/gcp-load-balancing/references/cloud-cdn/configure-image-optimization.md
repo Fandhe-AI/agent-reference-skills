@@ -61,8 +61,6 @@ https://www.example.com/image.jpg?imop=Resize,width=800;Quality,level=85;Convert
 | `OPTIONS` | `204` with `Allow: OPTIONS, GET, HEAD` |
 | `POST`, `PUT`, `DELETE`, `PATCH` | `405` |
 
-On a cache miss Cloud CDN sends `Accept-Encoding: identity` to the origin and removes client `Range` headers. Requests without `imop` pass through unmodified.
-
 ### Formats
 
 | Format | `Content-Type` | Use |
@@ -90,8 +88,6 @@ On a cache miss Cloud CDN sends `Accept-Encoding: identity` to the origin and re
 | `415` | Unsupported content type with `imop` (`GET` is still billed), or the origin sends any `Content-Encoding` header |
 | `429` | Processing capacity exhausted in the region and adjacent regions |
 
-A transformation that takes too long times out and returns an error code.
-
 ### IAM
 
 | Role or permission | Purpose |
@@ -107,6 +103,8 @@ A transformation that takes too long times out and returns an error code.
 - Service Extensions can restrict `imop` to an allowlist of values (for example widths `200`, `400`, `800`) and reject others with `403`.
 - Transformation charges apply only on transformation cache misses; standard Cloud CDN charges still apply. For high volume, coordinate capacity with your account team.
 - Terraform (`google_compute_url_map`) and GKE Gateway (`GCPHTTPFilter`) configuration are on the source page. Monitoring and troubleshooting (not copied): https://docs.cloud.google.com/cdn/docs/image-opt-monitor-troubleshoot.
+- On a cache miss Cloud CDN sends `Accept-Encoding: identity` to the origin and removes client `Range` headers. Requests without `imop` pass through unmodified.
+- A transformation that takes too long times out and returns an error code.
 - Source: https://docs.cloud.google.com/cdn/docs/configure-image-optimization (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/cdn/docs/imageoptimization (retrieved 2026-12-24)
 - Source: https://docs.cloud.google.com/cdn/docs/image-opt-limitations (retrieved 2026-12-24)

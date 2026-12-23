@@ -35,7 +35,12 @@ gcloud network-security authz-policies import my-authz-policy-deny-by-default \
 
 ### Supported load balancers
 
-Application Load Balancers with scheme `EXTERNAL_MANAGED` or `INTERNAL_MANAGED`: global external, regional external, regional internal, cross-region internal. `DENY_BY_DEFAULT` isn't supported on global external.
+| Application Load Balancer | Load balancing scheme | `DENY_BY_DEFAULT` |
+|---|---|---|
+| Global external | `EXTERNAL_MANAGED` | Not supported |
+| Regional external | `EXTERNAL_MANAGED` | Supported |
+| Regional internal | `INTERNAL_MANAGED` | Supported |
+| Cross-region internal | `INTERNAL_MANAGED` | Supported |
 
 ### Actions
 
@@ -54,17 +59,14 @@ Application Load Balancers with scheme `EXTERNAL_MANAGED` or `INTERNAL_MANAGED`:
 | `to` | Allowed operations, such as URL paths or HTTP methods |
 | `when` | Additional constraints as CEL expressions |
 
-A policy matches when at least one HTTP rule matches or when the policy has no HTTP rules. With no authorization policy, requests are allowed by default.
-
 ### Evaluation order
 
-Without policy profiles: `CUSTOM` → `DENY` → `ALLOW` → `DENY_BY_DEFAULT`. A custom provider denial or a `DENY` match rejects immediately. If `ALLOW` policies exist and none match, the request is denied.
-
-With policy profiles: `CUSTOM` (`REQUEST_AUTHZ`) → `DENY` → `ALLOW` → `CUSTOM` (`CONTENT_AUTHZ`) → `DENY_BY_DEFAULT`.
+| Policy profiles | Order |
+|---|---|
+| Not used | `CUSTOM` → `DENY` → `ALLOW` → `DENY_BY_DEFAULT` |
+| Used | `CUSTOM` (`REQUEST_AUTHZ`) → `DENY` → `ALLOW` → `CUSTOM` (`CONTENT_AUTHZ`) → `DENY_BY_DEFAULT` |
 
 ### Policy profiles (Preview)
-
-Supported for regional external and regional internal Application Load Balancers, Agent Gateway and Secure Web Proxy. A policy has one profile; the default is `REQUEST_AUTHZ`.
 
 | Profile | Basis | Actions |
 |---|---|---|
@@ -77,8 +79,6 @@ Supported for regional external and regional internal Application Load Balancers
 |---|---|---|---|---|---|
 | `REQUEST_AUTHZ` | Yes | No | Yes | Yes | Yes |
 | `CONTENT_AUTHZ` | No | Yes | No | Yes | Yes |
-
-User-managed services must support Envoy's `ext_proc` or `ext_authz` protocol.
 
 ### Delegating to IAP
 
@@ -94,6 +94,10 @@ User-managed services must support Envoy's `ext_proc` or `ext_authz` protocol.
 - Quotas: up to 5 authorization policies per forwarding rule, of which `DENY_BY_DEFAULT` can be 1 (see [quotas.md](../lb-overview/quotas.md)).
 - With only `DENY_BY_DEFAULT` attached, denials log `details: "denied_by_default"`; when `ALLOW` policies also exist, unmatched requests log `denied_as_no_allow_policies_matched_request`. Alerts should cover both.
 - `gcloud network-security authz-policies` flags are in the `gcp-networking` skill.
+- A policy matches when at least one HTTP rule matches or when the policy has no HTTP rules. With no authorization policy, requests are allowed by default.
+- A custom provider denial or a `DENY` match rejects immediately. If `ALLOW` policies exist and none match, the request is denied.
+- Policy profiles are supported for regional external and regional internal Application Load Balancers, Agent Gateway and Secure Web Proxy. A policy has one profile; the default is `REQUEST_AUTHZ`.
+- User-managed services used as delegation targets must support Envoy's `ext_proc` or `ext_authz` protocol.
 - Source: https://docs.cloud.google.com/load-balancing/docs/auth-policy/auth-policy-overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/load-balancing/docs/auth-policy/set-up-auth-policy-app-lb (retrieved 2026-12-24)
 - Source: https://docs.cloud.google.com/load-balancing/docs/release-notes (2026-11-19, retrieved 2026-12-24)

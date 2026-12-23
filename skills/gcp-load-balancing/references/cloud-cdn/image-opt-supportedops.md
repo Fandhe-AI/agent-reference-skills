@@ -41,12 +41,12 @@ On a 1000×1000 source the first yields 100×200, the second 200×400: geometric
 
 ### Processing order
 
-1. `Freeze` and `Scale` (`Scale` first in the string; `Freeze` at the start or right after `Scale`).
-2. `Crop`, `Rotate`, `Mirror`, `Resize`, `Blur`, `Tone`, `Sharpen`, in query order.
-3. Encoding: `Convert`, `Compress`, `Quality`, `Metadata`.
-4. `Canvas`, always last.
-
-`Freeze` after `Blur`, `Tone` or `Sharpen` returns `500`. EXIF orientation and ICC profiles are applied to the pixels before transformations.
+| Order | Operations | Rule |
+|---|---|---|
+| 1 | `Freeze`, `Scale` | `Scale` first in the string; `Freeze` at the start or right after `Scale` |
+| 2 | `Crop`, `Rotate`, `Mirror`, `Resize`, `Blur`, `Tone`, `Sharpen` | Run in query order |
+| 3 | `Convert`, `Compress`, `Quality`, `Metadata` | Encoding |
+| 4 | `Canvas` | Always last |
 
 ### C2PA Content Credentials
 
@@ -64,6 +64,7 @@ On a 1000×1000 source the first yields 100×200, the second 200×400: geometric
 - Each unique parameter combination is a separate cache entry; parameter order doesn't matter for the cache key. Invalidating the base image path (for example `/images/my-picture.jpg`) also purges its variants. Cache tags are recommended.
 - The `transformationList` field in Cloud Logging can list attributes and operations in a normalized order that differs from the request.
 - Source inconsistency: the configure page applies `Freeze` to animated GIF, WebP and AVIF/HEIF, while the use cases page mentions only animated GIF.
+- `Freeze` after `Blur`, `Tone` or `Sharpen` returns `500`. EXIF orientation and ICC profiles are applied to the pixels before transformations.
 - Source: https://docs.cloud.google.com/cdn/docs/image-opt-supportedops (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/cdn/docs/image-opt-use-cases (retrieved 2026-12-24)
 - Source: https://docs.cloud.google.com/cdn/docs/configure-image-optimization (ordering rules, retrieved 2026-12-24)
