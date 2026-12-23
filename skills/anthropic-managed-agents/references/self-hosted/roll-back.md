@@ -11,6 +11,10 @@ Roll back when an upgrade causes a problem you can't fix (if the upgrade itself 
 | **Redeploy** the old release | It accepts the migrated database | You keep every record |
 | **Restore** your backup | It refuses the migrated database (log contains `cannot downgrade`) | You lose everything written since the backup started |
 
+Before you redeploy, plan for an outage: stop your clients and let running sessions finish if they can, then stop any workers that you started yourself.
+
+If the old release is 0.16.x or earlier, [copy the files that you need](./restore-a-backup.md) now, because sessions can lose them when it starts. You can recover the files only on Docker Compose.
+
 Redeploy on Kubernetes (after stopping the dispatcher, sandbox pods, and servers):
 
 ```bash
@@ -76,6 +80,18 @@ docker compose up --build -d
 | `multiagent_20261001` | Change to `coordinator` (or remove `multiagent` if there are no subagents) |
 | Async tools | Let sessions finish, then archive them |
 | Files API | Let sessions finish, download outputs, stop sending `self-hosted-files-2026-12-09` |
+
+### Turn idle cleanup back on later
+
+While idle cleanup is off, idle sessions keep their files, so watch your disk space. Leave it off for as long as either of these applies:
+
+- **You run 0.17.x or earlier:** wait until you upgrade again.
+- **You recently restored a backup:** wait until your usual idle limit, such as 7 days, has passed since the restore.
+
+**Days with cleanup off count as idle time.** Within minutes of applying the limit, you can lose the `/workspace` files of every session that's past it. When neither case applies, [copy the files that you want to keep](./restore-a-backup.md), then put your limit back:
+
+- **Kubernetes:** in the running release's sandbox values files, set `dispatcher.retentionDays` to the values that you wrote down, and run the sandbox chart's `helm upgrade` for each environment from that release's archive.
+- **Docker Compose:** set up the terminal as above (unset the three `ANTHROPIC_*` variables; export `COMPOSE_FILE` and `COMPOSE_PROJECT_NAME` if your stack uses them). In the running release's `.env`, set `CMA_SANDBOX_WORKSPACE_KEEP` to the value that you wrote down (if you added the line, delete it instead). Wait until no session is running, because the next command stops running sandboxes, then run `docker compose up --build -d` in that release's Compose directory.
 
 ## Notes
 

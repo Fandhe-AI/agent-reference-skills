@@ -98,10 +98,15 @@ docker compose exec -T postgres sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES
 
 The new release migrates the database and then starts the server.
 
-Kubernetes: check that `pg_stat_activity` shows no long-running query or transaction, then, from the new archive's top directory, upgrade the server chart (add `--timeout 30m` for a database larger than a few gigabytes) and, after it succeeds, the sandbox chart for each environment, which starts the dispatcher again. With autoscaling, the usual `helm upgrade` doesn't start stopped servers (see "Autoscaled servers" on the official special cases page).
+Kubernetes: check that `pg_stat_activity` shows no long-running query or transaction, then, from the new archive's top directory, upgrade the server chart (add `--timeout 30m` for a database larger than a few gigabytes). With autoscaling, the usual `helm upgrade` doesn't start stopped servers (see "Autoscaled servers" on the official special cases page).
 
 ```bash
 helm upgrade cma-server kubernetes/server/chart --namespace cma-server -f cma-server-values.yaml --wait
+```
+
+After that command succeeds, upgrade the sandbox chart, which starts the dispatcher again. On GKE 1.36.3-gke.1767000 or later with sandboxes on the `v1alpha1` API, follow the [steps for your GKE version](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#choose-your-path) instead. On any other cluster, run this command for each environment with its Helm release name, namespace, and sandbox values file:
+
+```bash
 helm upgrade cma kubernetes/chart --namespace cma -f cma-values.yaml --wait
 ```
 
@@ -135,6 +140,14 @@ Start a session and ask the agent to run a command. If the command runs, your cl
 | A `developer` can set session metadata that other services trust | Give the role only to people you trust |
 | PgBouncer in transaction mode, hand-written connection strings, custom authorization service | See [special cases](./upgrade-special-cases.md) before upgrading |
 | Memory cap by quota or policy | Allow 6 GiB per server, or set `server.resources.limits.memory` to `4Gi` |
+
+### From 0.17.0 or earlier
+
+**On Kubernetes, 0.17.0 and earlier can delete files that a session still needs if `dispatcher.retentionDays` is more than `0`.** Before you upgrade, set it to `0` and apply the change to the old release, through Argo CD or a similar tool if you use one. If you've paused an agent on Kubernetes, keep `dispatcher.retentionDays` at `0` until that agent's sessions have run again.
+
+### From 0.16.0 or earlier
+
+**On Kubernetes, the upgrade can permanently delete the `/workspace` volumes of sessions that were deleted or lost in a restore.** While the old release still runs, copy any files that you need (see [Upgrade special cases](./upgrade-special-cases.md)).
 
 Older releases need more changes (for example, an `issuer_url` or secret manager address over `http://` is refused after 0.16.x/0.17.x); follow the "From" section for your release on the official page.
 
