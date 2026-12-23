@@ -83,3 +83,16 @@ greenlight	https://docs.aws.amazon.com/greenlight/latest/userguide/security-iam.
 greenlight	https://docs.aws.amazon.com/greenlight/latest/userguide/security-iam.md	https://docs.aws.amazon.com/greenlight/latest/userguide/doc-history.md
 greenlight	https://docs.aws.amazon.com/greenlight/latest/userguide/security-iam.md	https://docs.aws.amazon.com/greenlight/latest/userguide/monitoring-overview.md
 greenlight	https://docs.aws.amazon.com/greenlight/latest/userguide/security-iam.md	https://docs.aws.amazon.com/greenlight/latest/userguide/logging-using-cloudtrail.md
+backup	https://docs.aws.amazon.com/aws-backup/latest/devguide/security-considerations.md	https://docs.aws.amazon.com/aws-backup/latest/devguide/create-a-vault-access-policy.md
+drs	https://docs.aws.amazon.com/drs/latest/userguide/security_iam_authentication.md	https://docs.aws.amazon.com/drs/latest/userguide/supported-iam-actions-tagging.md
+elasticfilesystem	https://docs.aws.amazon.com/efs/latest/ug/security-considerations.md	https://docs.aws.amazon.com/efs/latest/ug/efs-networking-policy-examples.md
+backup-storage	https://docs.aws.amazon.com/aws-backup/latest/devguide/security-considerations.md	https://docs.aws.amazon.com/aws-backup/latest/devguide/create-a-vault.md
+datasync	https://docs.aws.amazon.com/datasync/latest/userguide/iam.md	https://docs.aws.amazon.com/datasync/latest/userguide/supported-iam-actions-tagging.md
+fsx	https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/security-iam.md	https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/copy-backups.md
+snowball	https://docs.aws.amazon.com/snowball/latest/developer-guide/authentication-and-access-control.md	https://docs.aws.amazon.com/snowball/latest/developer-guide/access-control-managing-permissions.md
+storagegateway	https://docs.aws.amazon.com/storagegateway/latest/vgw/security-iam.md	https://docs.aws.amazon.com/storagegateway/latest/vgw/DeletingASnapshot.md
+finops-agent	https://docs.aws.amazon.com/finops-agent/latest/userguide/security-iam.md	https://docs.aws.amazon.com/finops-agent/latest/userguide/setting-up.md
+invoicing	https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/security-iam.md	https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-example-policies.md
+payments	https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/security-iam.md	https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-payments-tags.md
+payments	https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/security-iam.md	https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-connected-accounts.md
+backup	https://docs.aws.amazon.com/aws-backup/latest/devguide/security-considerations.md	https://docs.aws.amazon.com/aws-backup/latest/devguide/create-cross-account-backup.md
