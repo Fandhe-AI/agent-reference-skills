@@ -27,3 +27,4 @@
 | Organization API: model access | Preview routes that read and update model access for linked teams | [organization-api-model-access.md](./organization-api-model-access.md) |
 | Organization API: groups | Create, list, update, and delete organization groups, and manage their members | [organization-api-groups.md](./organization-api-groups.md) |
 | Organization API: audit logs and Grok Bot computers | Organization-wide audit logs and Grok Bot computer recreate, terminate, and delete operations | [organization-api-audit-bot.md](./organization-api-audit-bot.md) |
+| Agentic settings | Letting Cloud Agents view and update team admin settings from chat, with web approval | [agentic-settings.md](./agentic-settings.md) |

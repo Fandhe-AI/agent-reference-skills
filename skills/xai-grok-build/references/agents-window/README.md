@@ -43,3 +43,7 @@
 | GPT-6.2 Astra | OpenAI's most capable GPT-6 family model for the hardest end-to-end engineering work | [gpt-6-2-astra.md](./gpt-6-2-astra.md) |
 | GPT-6.2 Sol | OpenAI GPT-6 family model for complex coding, computer use, and professional work | [gpt-6-2-sol.md](./gpt-6-2-sol.md) |
 | Muse Wonder | Meta's flagship model, built for agentic coding over long tool-use chains | [models-and-pricing.md#muse-wonder](./models-and-pricing.md#muse-wonder) |
+| Claude Opus 5.6 | Anthropic's latest Opus model, successor to Opus 5.5 | [claude-opus-5-6.md](./claude-opus-5-6.md) |
+| Claude Sonnet 5.6 | Anthropic's Claude Sonnet 5.6 model in Grok Build | [claude-sonnet-5-6.md](./claude-sonnet-5-6.md) |
+| GPT-6.3 Astra | OpenAI's GPT-6.3 Astra model in Grok Build | [gpt-6-3-astra.md](./gpt-6-3-astra.md) |
+| Muse Ember 1.1 | Meta's fast, low-cost model for everyday coding and agentic subtasks | [muse-ember-1-1.md](./muse-ember-1-1.md) |
