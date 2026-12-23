@@ -30,9 +30,9 @@ function transform(evt, headers = {}, queryParams = {}) {
 - Manage webhooks with REST API v2 (`/v2/webhooks`), `inngest api` (`create-webhook` / `get-webhooks` / `update-webhook`), or MCP; Inngest Cloud only. Create needs the `webhooks:write:create` permission and update needs `webhooks:write:update`
 - Each webhook's page has a **Recent activity** section with ingested, failed, and filtered totals and failure reasons
 - Providers that need a specific HTTP response (verification challenges) can use a `respond` function. Details: [Webhooks (events)](../events/webhooks.md)
-- Source: https://www.inngest.com/docs-markdown/durable-execution/guides-and-advanced/events-and-triggers/receive-webhook-events (management and monitoring notes retrieved 2026-12-24)
 - Branch environments: pass `?env=<branch-name>` or `x-inngest-env` header to route events to a specific branch environment
 - Supported content types: JSON, `application/x-www-form-urlencoded`, and multipart
+- Source: https://www.inngest.com/docs-markdown/durable-execution/guides-and-advanced/events-and-triggers/receive-webhook-events (management and monitoring notes retrieved 2026-12-24)
 
 ## Related
 

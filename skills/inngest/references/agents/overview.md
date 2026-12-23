@@ -71,6 +71,8 @@ export const ticketReplied = eventType("ticket/replied", {
 
 `inngest/agents/support.ts`:
 
+Adapted (not in the official docs): `tools` is a function that binds each tool to the thread's ticket, so the model can't choose the ticket.
+
 ```typescript
 import { agents } from "../client";
 import { ticketOpened, ticketReplied } from "../events";
@@ -84,7 +86,9 @@ export const support = agents.agent({
   thread: (event) => event.data.ticket,
   model: claude,
   system: "You answer customer questions about orders. Send each answer with sendReply.",
-  tools: { lookupOrder, sendReply },
+  tools: ({ thread }) => {
+    return { lookupOrder: lookupOrder(thread.key), sendReply: sendReply(thread.key) };
+  },
 });
 ```
 
@@ -94,40 +98,55 @@ export const support = agents.agent({
 
 - **Model and system prompt** (lines 11-12): With a model and no handler, the agent runs the loop for you: it calls the model, runs the tools it asks for, and repeats until the model answers. [Models and the loop](https://www.inngest.com/docs-markdown/labs/agents/models)
 
-- **Tools** (line 13): Each tool call runs in your app as its own step. If `sendReply` fails, only that call retries, and the customer never gets the same reply twice. [Tools](https://www.inngest.com/docs-markdown/labs/agents/tools)
+- **Tools** (lines 13-15): Each tool call runs in your app as its own step. If `sendReply` fails, only that call retries, and the customer never gets the same reply twice. [Tools](https://www.inngest.com/docs-markdown/labs/agents/tools)
 
 A tool is a description, an input schema, and a function:
 
 `inngest/tools/lookupOrder.ts`:
 
+Adapted (not in the official docs): returns an order only when it belongs to the ticket's customer.
+
 ```typescript
 import { tool } from "inngest/experimental";
+import { agent } from "inngest/experimental/agents";
 import { z } from "zod";
+import { helpdesk } from "../lib/helpdesk";
 import { orders } from "../lib/orders";
 
-export const lookupOrder = tool({
-  description: "Look up an order by its ID",
-  input: z.object({ id: z.string() }),
-  run: async ({ id }) => {
-    return await orders.get(id);
-  },
-});
+export const lookupOrder = (ticket: string) =>
+  tool({
+    description: "Look up an order by its ID",
+    input: z.object({ id: z.string() }),
+    run: async ({ id }) => {
+      const customer = await helpdesk.customer(ticket);
+      const order = await orders.get(id);
+
+      if (order?.customerId !== customer.id) {
+        return agent.toolError(`Order ${id} wasn't found for this customer.`);
+      }
+
+      return order;
+    },
+  });
 ```
 
 `inngest/tools/sendReply.ts`:
+
+Adapted (not in the official docs): the ticket is bound by the agent, not passed by the model.
 
 ```typescript
 import { tool } from "inngest/experimental";
 import { z } from "zod";
 import { helpdesk } from "../lib/helpdesk";
 
-export const sendReply = tool({
-  description: "Send a reply to the customer on their ticket",
-  input: z.object({ ticket: z.string(), body: z.string() }),
-  run: async ({ ticket, body }) => {
-    return await helpdesk.reply(ticket, body);
-  },
-});
+export const sendReply = (ticket: string) =>
+  tool({
+    description: "Send a reply to the customer on their ticket",
+    input: z.object({ body: z.string() }),
+    run: async ({ body }) => {
+      return await helpdesk.reply(ticket, body);
+    },
+  });
 ```
 
 `orders` and `helpdesk` are your own API clients. The [Support assistant recipe](https://www.inngest.com/docs-markdown/labs/agents/recipes/support-assistant) has the complete project.
@@ -138,6 +157,8 @@ A `tool()` runs as one step. When a tool does several things that can fail separ
 
 `inngest/tools/refundOrder.ts`:
 
+Adapted (not in the official docs): refunds only an order that belongs to the ticket's customer, and takes the ticket from the agent instead of the model.
+
 ```typescript
 import { step } from "inngest";
 import { tool } from "inngest/experimental";
@@ -147,47 +168,57 @@ import { helpdesk } from "../lib/helpdesk";
 import { orders } from "../lib/orders";
 import { payments } from "../lib/payments";
 
-export const refundOrder = tool.group({
-  description: "Refund a delivered order in full and email the customer a receipt",
-  input: z.object({ id: z.string(), ticket: z.string() }),
-  run: async ({ id, ticket }, { idempotencyKey }) => {
-    const order = await step.run("load-order", async () => {
-      return await orders.get(id);
-    });
+export const refundOrder = (ticket: string) =>
+  tool.group({
+    description: "Refund a delivered order in full and email the customer a receipt",
+    input: z.object({ id: z.string() }),
+    run: async ({ id }, { idempotencyKey }) => {
+      const customer = await step.run("load-customer", async () => {
+        return await helpdesk.customer(ticket);
+      });
 
-    if (order.status !== "delivered") {
-      return agent.toolError(`Order ${id} hasn't been delivered yet, so it can't be refunded.`);
-    }
+      const order = await step.run("load-order", async () => {
+        return await orders.get(id);
+      });
 
-    const refund = await step.run("issue-refund", async () => {
-      return await payments.refund(order.paymentId, order.total, idempotencyKey);
-    });
+      if (order?.customerId !== customer.id) {
+        return agent.toolError(`Order ${id} wasn't found for this customer.`);
+      }
 
-    await step.run("email-receipt", async () => {
-      return await helpdesk.reply(ticket, `We refunded ${order.total} for order ${id}.`);
-    });
+      if (order.status !== "delivered") {
+        return agent.toolError(`Order ${id} hasn't been delivered yet, so it can't be refunded.`);
+      }
 
-    return { refundId: refund.id, amount: order.total };
-  },
-});
+      const refund = await step.run("issue-refund", async () => {
+        return await payments.refund(order.paymentId, order.total, idempotencyKey);
+      });
+
+      await step.run("email-receipt", async () => {
+        return await helpdesk.reply(ticket, `We refunded ${order.total} for order ${id}.`);
+      });
+
+      return { refundId: refund.id, amount: order.total };
+    },
+  });
 ```
 
-- **tool.group()** (line 9): The tool has no step of its own. Each `step.run()` inside it is a step in the agent's run. [Tools](https://www.inngest.com/docs-markdown/labs/agents/tools#run-several-steps-in-one-tool)
+- **tool.group()** (line 10): The tool has no step of its own. Each `step.run()` inside it is a step in the agent's run. [Tools](https://www.inngest.com/docs-markdown/labs/agents/tools#run-several-steps-in-one-tool)
 
-- **idempotencyKey** (line 12): Stays the same across retries of this tool call. Pass it to APIs that deduplicate writes, so a retry never refunds twice.
+- **idempotencyKey** (line 13): Stays the same across retries of this tool call. Pass it to APIs that deduplicate writes, so a retry never refunds twice.
 
-- **Stop early** (lines 17-19): Returns an error the model can read and explain to the customer. The steps after it don't run.
+- **Stop early** (lines 22-28): Returns an error the model can read and explain to the customer. The steps after it don't run.
 
-- **One step per action** (lines 21-27): If `email-receipt` fails, only the email is retried. The refund already issued is saved and isn't repeated.
+- **One step per action** (lines 30-36): If `email-receipt` fails, only the email is retried. The refund already issued is saved and isn't repeated.
 
-- **The result** (line 29): The model sees this value once every step has finished, and never sees the retries.
+- **The result** (line 38): The model sees this value once every step has finished, and never sees the retries.
 
-Add it to the agent's tools, `tools: { lookupOrder, sendReply, refundOrder }`. When a customer asks for a refund, the run looks like this:
+Add `refundOrder: refundOrder(thread.key)` to the object the agent's `tools` function returns. When a customer asks for a refund, the run looks like this:
 
 The run's steps:
 
 ```text
 model call        the model asks for refundOrder
+load-customer     refundOrder
 load-order        refundOrder
 issue-refund      refundOrder
 email-receipt     refundOrder
@@ -205,6 +236,8 @@ To run your own code before and after the model, write a handler. Here, the hand
 
 `inngest/agents/support.ts`:
 
+Adapted (not in the official docs): `lookupOrder` is bound to the thread's ticket.
+
 ```typescript
 import { agents } from "../client";
 import { ticketOpened, ticketReplied } from "../events";
@@ -219,7 +252,9 @@ export const support = agents.agent(
     thread: (event) => event.data.ticket,
     model: claude,
     system: "You answer customer questions about orders.",
-    tools: { lookupOrder },
+    tools: ({ thread }) => {
+      return { lookupOrder: lookupOrder(thread.key) };
+    },
   },
   async ({ inbox, loop, step, thread }) => {
     const customer = await step.run("load-customer", async () => {
@@ -243,13 +278,13 @@ export const support = agents.agent(
 );
 ```
 
-- **A step before the loop** (lines 17-19): Runs once per run. Its result is saved, so a retry later in the run doesn't call the helpdesk again. [step.run](https://www.inngest.com/docs-markdown/durable-execution/primitives/step-run)
+- **A step before the loop** (lines 19-21): Runs once per run. Its result is saved, so a retry later in the run doesn't call the helpdesk again. [step.run](https://www.inngest.com/docs-markdown/durable-execution/primitives/step-run)
 
-- **The loop** (line 22): Each model call and each `lookupOrder` call is its own step. The model no longer needs a `sendReply` tool, because your code sends the answer. [Models and the loop](https://www.inngest.com/docs-markdown/labs/agents/models#write-a-handler)
+- **The loop** (line 24): Each model call and each `lookupOrder` call is its own step. The model no longer needs a `sendReply` tool, because your code sends the answer. [Models and the loop](https://www.inngest.com/docs-markdown/labs/agents/models#write-a-handler)
 
-- **A step after the loop** (lines 24-26): Sends the model's answer. If it fails, only this step retries.
+- **A step after the loop** (lines 26-28): Sends the model's answer. If it fails, only this step retries.
 
-- **Branch on your own data** (lines 28-32): Ordinary `if` statements decide which steps run.
+- **Branch on your own data** (lines 30-34): Ordinary `if` statements decide which steps run.
 
 A ticket that needs one order lookup produces this run:
 
@@ -467,6 +502,7 @@ Agents are Inngest functions, so an agent and your plain functions can live in t
 ## Notes
 
 - Inngest Agents is an Inngest Labs project: the APIs are experimental and can change between releases.
+- Adapted: the support assistant's tools take the ticket from `thread.key` instead of the model and check that an order belongs to that ticket's customer (`order.customerId` and `customer.id` stand for your own fields).
 - Requires `inngest` 4.28.0 or newer (`inngest/experimental/agents`), the Dev Server 1.56.0 or newer, and Zod 4 for tool schemas.
 - inngest@4.28.1: old agent history is trimmed when thread state exceeds 2 MiB. The thread keeps pending messages, the latest context and existing summaries; evicted messages cannot be retrieved. Source: https://github.com/inngest/inngest-js/releases/tag/inngest%404.28.1
 - inngest@4.28.1: when `message_agent` continues a completed thread, the specialist's result is returned to the parent agent; messages handled in one run produce one reply per parent. Source: https://github.com/inngest/inngest-js/releases/tag/inngest%404.28.1
