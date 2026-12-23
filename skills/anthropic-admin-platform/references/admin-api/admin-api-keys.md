@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/admin-api-keys, https://platform.claude.com/docs/en/manage-claude/enterprise-admin-api-key-scopes / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/admin-api-keys, https://platform.claude.com/docs/en/manage-claude/enterprise-admin-api-key-scopes / last verified: 2026-12-23 -->
 
 # Admin API keys and tokens
 
@@ -26,26 +26,18 @@ https://claude.ai/admin-settings/api-access
 https://admin.claude.com/api-keys
 ```
 
-Install the `ant` CLI (latest version required) on Linux/WSL:
+Install the `ant` CLI (latest version required; compare `ant --version` with the newest release at https://github.com/anthropics/anthropic-cli/releases) on macOS, Linux, or WSL.
 
-Adapted (not in the official docs): the official one-line `curl ... | sudo tar -xz -C /usr/local/bin` is split into download, inspect, and run, installs to the user directory without `sudo`, and stops on an unsupported architecture.
+Adapted (not in the official docs): the official one-line `curl -fsSL https://platform.claude.com/install/ant.sh | sh` is split into download, inspect, and run.
 
 ```bash
-VERSION=2.18.0
-OS=$(uname -s | tr '[:upper:]' '[:lower:]')
-case $(uname -m) in
-  x86_64) ARCH=amd64 ;;
-  aarch64) ARCH=arm64 ;;
-  *) echo "unsupported architecture: $(uname -m)" >&2; exit 1 ;;
-esac
 TMP=$(mktemp -d)
-curl -fsSL -o "${TMP}/ant.tar.gz" "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_${OS}_${ARCH}.tar.gz"
-tar -tzf "${TMP}/ant.tar.gz"
-mkdir -p "${HOME}/.local/bin"
-tar -xzf "${TMP}/ant.tar.gz" -C "${HOME}/.local/bin" ant
+curl -fsSL -o "${TMP}/ant.sh" https://platform.claude.com/install/ant.sh
+less "${TMP}/ant.sh"
+sh "${TMP}/ant.sh"
 ```
 
-macOS: `brew install anthropics/tap/ant`. From source: `go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest` (Go 1.26.10 or later).
+macOS: `brew install anthropics/tap/ant`. From source: `go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest` (Go 1.26.11 or later).
 
 ## Options / Props
 
@@ -85,7 +77,7 @@ macOS: `brew install anthropics/tap/ant`. From source: `go install github.com/an
 - Send a key or token as `Authorization: Bearer <credential>`; a key also works in `x-api-key`
 - Replace a key: create a new one, switch the program and check calls succeed, then delete the old one (Console: Admin keys page; Enterprise: API settings in claude.ai)
 - On Claude Models on Google Cloud (Anthropic managed) or Claude Platform on AWS, use that platform's credentials instead of an Admin API key
-- Source: https://platform.claude.com/docs/en/manage-claude/admin-api-keys (retrieved 2026-12-10)
+- Source: https://platform.claude.com/docs/en/manage-claude/admin-api-keys (retrieved 2026-12-23)
 
 ### Keys under Centralized Management
 

@@ -4,6 +4,8 @@
 
 Copy-pasteable `curl` calls for the Admin API (`/v1/organizations/*`). All examples authenticate with an **Admin API key** (`sk-ant-admin...`) in the `x-api-key` header, exported as `ANTHROPIC_ADMIN_KEY`. Every request sends `anthropic-version: 2026-10-21`, as the current official examples do.
 
+Adapted (not in the official docs): 本ファイルの例は公式例の環境変数名・ID・日付・`anthropic-version` を置き換え、一部は仕様から組んだもの。公式の逐語例は `../references/` の各ページと出典を参照。
+
 ```bash
 export ANTHROPIC_ADMIN_KEY="sk-ant-admin01-..."
 ```

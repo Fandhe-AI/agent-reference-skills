@@ -7,7 +7,7 @@
 | Enterprise Admin API key scopes | Enterprise Admin API キーのスコープ・選択可能な role・到達範囲 | [enterprise-admin-api-key-scopes.md](./enterprise-admin-api-key-scopes.md) |
 | Analytics APIs | Claude Code / Claude Enterprise 分析 API の選択・プロビジョニング | [analytics-api.md](./analytics-api.md) |
 | Claude Code Analytics API | Claude Code 使用分析・生産性メトリクス（セッション・コミット・ツール受理率ほか） | [claude-code-analytics-api.md](./claude-code-analytics-api.md) |
-| Claude Tag API (Claude Enterprise, beta) | Claude Tag（Slack 上の Claude）組織設定 API（Claude Enterprise・beta） | [claude-tag-api.md](./claude-tag-api.md) |
+| Claude Tag API (Claude Enterprise, beta) | Claude Tag（Slack 上の Claude）の workspace / channel 設定と Bundle の API（Claude Enterprise・beta） | [claude-tag-api.md](./claude-tag-api.md) |
 | Claude Tag Bundles (beta) | Claude Tag Bundle の instructions・repositories・plugins・credentials・domains の管理 | [claude-tag-bundles.md](./claude-tag-bundles.md) |
 | Configure Inference hooks | Inference hooks エンドポイント・設定・ロールアウト・失敗時処理 | [inference-hooks-configuration.md](./inference-hooks-configuration.md) |
 | Develop an Inference hooks integration | Inference hooks 検証・verdict 返却の AI security server 実装 | [inference-hooks-endpoint.md](./inference-hooks-endpoint.md) |
@@ -16,7 +16,7 @@
 | Manage the IP allowlist with the Admin API (beta) | Admin API による IP allowlist の取得・置換（beta）: 認証・制限・エラー | [ip-allowlist-api.md](./ip-allowlist-api.md) |
 | IP allowlisting (beta) | IP allowlisting（beta）: 対象リクエスト・エントリ形式・ロックアウト復旧 | [ip-allowlist.md](./ip-allowlist.md) |
 | Organization webhooks (beta) | Organization webhooks（beta）: 制限・停止イベント通知・署名・配信 | [organization-webhooks.md](./organization-webhooks.md) |
-| Plugins API (Claude Enterprise plugin inventory, beta) | Claude Enterprise 組織の plugin・version・インストール設定・marketplace を管理するベータ API | [plugins-api.md](./plugins-api.md) |
+| Plugins API (Claude Enterprise plugin inventory) | Claude Enterprise 組織の plugin・version・インストール設定・marketplace を管理する API | [plugins-api.md](./plugins-api.md) |
 | User management | Admin API によるメンバー管理: ユーザー・ロール・招待・グループ管理 | [user-management.md](./user-management.md) |
 | Send an End Customer a Link to the Verification Portal | エンドカスタマー向け Verification Portal リンク（enrollment URL）の発行 | [user-profiles-verification-portal.md](./user-profiles-verification-portal.md) |
 | User Profiles for End-Customer Attribution | User profiles（uprof_）によるエンドカスタマー帰属と enforcement 状態 | [user-profiles.md](./user-profiles.md) |
