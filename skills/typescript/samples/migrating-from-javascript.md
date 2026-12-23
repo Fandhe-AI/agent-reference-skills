@@ -53,6 +53,8 @@ maybeList!.length; // postfix `!` asserts non-null
 - For missing declarations install `@types/<package>` (the source shows `npm install --save-dev @types/lodash`), and make sure `moduleResolution` matches your environment (such as `bundler` or `nodenext`).
 - The source says to choose a module system with `module` (such as `nodenext`, `esnext`, `preserve`, or `commonjs`). From 6.0 the default `module` is `esnext`, where `import foo = require("foo")` and `export = foo2` are not allowed; set `"module": "commonjs"` (or `nodenext`) explicitly to use them.
 - The TypeScript example combines several short examples from the source into one block.
+- The sample config does not set `moduleResolution`. The older `node` / `node10` value is deprecated in 6.0 and not supported in 7.0. With `"module": "commonjs"`, the 6.0 announcement describes `"moduleResolution": "bundler"` as often the most suitable upgrade path; for code that runs directly in Node.js, use `nodenext` for both settings. Source: https://devblogs.microsoft.com/typescript/announcing-typescript-6-0/ (retrieved 2026-12-24).
+- `"target": "es2022"` is the source's current value (earlier revisions used `es5`, which 7.0 no longer supports).
 - The source's `tsconfig.json` has no `module` or `rootDir` setting. Without `rootDir`, TypeScript 7.1.2 reports TS5011 for this layout.
 - Source: https://www.typescriptlang.org/docs/handbook/migrating-from-javascript.html (retrieved 2026-12-23, TypeScript-Website `0f42ac7`).
 - The Gulp section of the source is intentionally not reproduced.
