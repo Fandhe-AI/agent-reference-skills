@@ -67,7 +67,7 @@ final class DirectionObserver {
 - Decide preview mirroring from the direction map, not from `position`: set `automaticallyAdjustsVideoMirroring = false` on the connection before assigning `isVideoMirrored` (assigning while automatic adjustment is on raises an exception). Re-apply after each new map and after connecting a new device.
 - Create a new `AVCaptureDevice.RotationCoordinator` each time you switch cameras.
 - On a single-display iPhone, front cameras arrive in the forward-facing array and back cameras in the backward-facing array; cameras with unspecified position arrive in neither. Directions never change, so the handler fires once.
-- Sources: https://developer.apple.com/documentation/avkit/choosing-a-camera-by-the-direction-it-faces , https://developer.apple.com/documentation/avkit/avcapturedevicedirectioncoordinator , https://developer.apple.com/documentation/avkit/avcapturedevicedirectionmap , https://developer.apple.com/documentation/avkit/avcapturedevicedescriptor (DocC JSON, fetched 2026-12-23)
+- Sources: https://developer.apple.com/documentation/avkit/choosing-a-camera-by-the-direction-it-faces , https://developer.apple.com/documentation/avkit/avcapturedevicedirectioncoordinator , https://developer.apple.com/documentation/avkit/avcapturedevicedirectionmap , https://developer.apple.com/documentation/avkit/avcapturedevicedescriptor , https://developer.apple.com/documentation/avfoundation/avcapturedevice/devicetype-swift.struct/builtinouterultrawidecamera , https://developer.apple.com/documentation/avfoundation/avcapturedevice/devicetype-swift.struct/builtininnerultrawidecamera (DocC JSON, fetched 2026-12-23)
 
 ## Related
 
