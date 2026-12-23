@@ -1,5 +1,5 @@
 <!-- source: https://platform.claude.com/docs/en/api/versioning / last verified: 2026-11-14 -->
-<!-- source: https://platform.claude.com/docs/en/api/beta-headers / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/api/beta-headers / last verified: 2026-12-23 -->
 <!-- source: https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand / last verified: 2026-10-17 -->
 
 # headers
@@ -27,7 +27,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "anthropic-beta: context-management-2025-06-27" \
   -H "content-type: application/json" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 1024,
     "messages": [
       {"role": "user", "content": "Hello, Claude"}
@@ -66,7 +66,7 @@ Claude API は `anthropic-beta` ヘッダーをすべて読むため、カンマ
 ```bash
 ant beta:messages create \
   --beta context-management-2025-06-27 \
-  --model claude-opus-5-5 \
+  --model claude-opus-5-6 \
   --max-tokens 1024 \
   --message '{role: user, content: "Hello, Claude"}'
 ```
@@ -79,11 +79,13 @@ ant beta:messages create \
 client = Anthropic()
 
 response = client.beta.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
     betas=["context-management-2025-06-27"],
 )
+
+print(response.content)
 ```
 
 ## オンデマンド compaction の beta ヘッダー（compact-2026-09-04）
@@ -111,6 +113,7 @@ curl https://api.anthropic.com/v1/messages \
 
 ## Notes
 
+- 2026-12 頃に追加された beta: `resumption-2026-10-08`（Resumable Messages）、`thinking-display-titles-2026-12-01`（thinking titles）、`mcp-client-2026-11-21`。一覧は `references/api-basics/beta-headers.md`。
 - 閾値ベースの compaction（`compact_20260112`）は別の beta 名 `compact-2026-01-12` を使う。このファイルの `compact-2026-09-04` はオンデマンド compaction 用。
 - エンドポイント固有の必須 beta ヘッダー: `/v1/agents` `/v1/sessions` `/v1/environments` は `managed-agents-2026-04-01`、`/v1/tunnels` は `mcp-tunnels-2026-06-22`、`/v1/memory_stores` 系は `agent-memory-2026-07-22`。
 - `agent-memory-2026-07-22` と `managed-agents-2026-04-01` は memory-store 系エンドポイントに同時送信不可（400 エラー）。SDK の `client.beta` 名前空間はこれらのヘッダーを自動付与する。

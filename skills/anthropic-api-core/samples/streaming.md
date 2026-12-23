@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/build-with-claude/streaming / last verified: 2026-08-07 -->
+<!-- source: https://platform.claude.com/docs/en/build-with-claude/streaming / last verified: 2026-12-23 -->
 
 # Streaming Messages
 
@@ -8,9 +8,9 @@ Set `stream: true` (or use the SDK's `.stream()` helper) to receive a Message in
 client = anthropic.Anthropic()
 
 with client.messages.stream(
-    model="claude-opus-5-5",
+    max_tokens=1024,
     messages=[{"role": "user", "content": "Hello"}],
-    max_tokens=256,
+    model="claude-opus-5-6",
 ) as stream:
     for text in stream.text_stream:
         print(text, end="", flush=True)
@@ -19,27 +19,28 @@ with client.messages.stream(
 ```typescript
 const client = new Anthropic();
 
-const stream = client.messages.stream({
-  model: "claude-opus-5-5",
-  messages: [{ role: "user", content: "Hello" }],
-  max_tokens: 256
-});
-
-for await (const event of stream) {
-  if (event.type === "content_block_delta" && event.delta.type === "text_delta") {
-    process.stdout.write(event.delta.text);
-  }
-}
+await client.messages
+  .stream({
+    messages: [{ role: "user", content: "Hello" }],
+    model: "claude-opus-5-6",
+    max_tokens: 1024
+  })
+  .on("text", (text) => {
+    console.log(text);
+  });
 ```
 
 Raw SSE event flow for the same request:
 
-```text
+```sse
 event: message_start
-data: {"type": "message_start", "message": {"id": "msg_1nZdL29xx5MUA1yADyHTEsnR8uuvGzszyY", "type": "message", "role": "assistant", "content": [], "model": "claude-opus-5-5", "stop_reason": null, "stop_sequence": null, "usage": {"input_tokens": 25, "output_tokens": 1}}}
+data: {"type": "message_start", "message": {"id": "msg_1nZdL29xx5MUA1yADyHTEsnR8uuvGzszyY", "type": "message", "role": "assistant", "content": [], "model": "claude-opus-5-6", "stop_reason": null, "stop_sequence": null, "usage": {"input_tokens": 25, "output_tokens": 1}}}
 
 event: content_block_start
 data: {"type": "content_block_start", "index": 0, "content_block": {"type": "text", "text": ""}}
+
+event: ping
+data: {"type": "ping"}
 
 event: content_block_delta
 data: {"type": "content_block_delta", "index": 0, "delta": {"type": "text_delta", "text": "Hello"}}
@@ -51,10 +52,11 @@ event: content_block_stop
 data: {"type": "content_block_stop", "index": 0}
 
 event: message_delta
-data: {"type": "message_delta", "delta": {"stop_reason": "end_turn", "stop_sequence": null}, "usage": {"output_tokens": 15}}
+data: {"type": "message_delta", "delta": {"stop_reason": "end_turn", "stop_sequence":null}, "usage": {"output_tokens": 15}}
 
 event: message_stop
 data: {"type": "message_stop"}
+
 ```
 
 ## Notes

@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/build-with-claude/prompt-caching / last verified: 2026-08-07 -->
+<!-- source: https://platform.claude.com/docs/en/build-with-claude/prompt-caching / last verified: 2026-12-23 -->
 
 # Prompt Caching
 
@@ -8,15 +8,17 @@ Mark a large, reused system prompt with `cache_control: {"type": "ephemeral"}` s
 client = anthropic.Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     cache_control={"type": "ephemeral"},
-    system="You are an AI assistant tasked with analyzing literary works. Your goal is to provide insightful commentary on themes, characters, and writing style.",
+    system="You are a helpful assistant that remembers our conversation.",
     messages=[
+        {"role": "user", "content": "My name is Alex. I work on machine learning."},
         {
-            "role": "user",
-            "content": "Analyze the major themes in 'Pride and Prejudice'.",
-        }
+            "role": "assistant",
+            "content": "Nice to meet you, Alex! How can I help with your ML work today?",
+        },
+        {"role": "user", "content": "What did I say I work on?"},
     ],
 )
 print(response.usage.model_dump_json())
@@ -26,16 +28,17 @@ print(response.usage.model_dump_json())
 const client = new Anthropic();
 
 const response = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   cache_control: { type: "ephemeral" },
-  system:
-    "You are an AI assistant tasked with analyzing literary works. Your goal is to provide insightful commentary on themes, characters, and writing style.",
+  system: "You are a helpful assistant that remembers our conversation.",
   messages: [
+    { role: "user", content: "My name is Alex. I work on machine learning." },
     {
-      role: "user",
-      content: "Analyze the major themes in 'Pride and Prejudice'."
-    }
+      role: "assistant",
+      content: "Nice to meet you, Alex! How can I help with your ML work today?"
+    },
+    { role: "user", content: "What did I say I work on?" }
   ]
 });
 console.log(response.usage);

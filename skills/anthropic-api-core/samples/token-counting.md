@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/build-with-claude/token-counting / last verified: 2026-08-07 -->
+<!-- source: https://platform.claude.com/docs/en/build-with-claude/token-counting / last verified: 2026-12-23 -->
 
 # Token Counting
 
@@ -8,7 +8,7 @@ Estimate the input token cost of a request with `messages.count_tokens` before s
 client = anthropic.Anthropic()
 
 response = client.messages.count_tokens(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     system="You are a scientist",
     messages=[{"role": "user", "content": "Hello, Claude"}],
 )
@@ -20,7 +20,7 @@ print(response.json())
 const client = new Anthropic();
 
 const response = await client.messages.countTokens({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   system: "You are a scientist",
   messages: [
     {

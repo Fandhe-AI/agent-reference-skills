@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand / last verified: 2026-12-23 -->
 
 # Compaction on Demand
 
@@ -24,9 +24,9 @@ history: list[BetaMessageParam] = [
 ]
 
 response = client.beta.messages.create(
-    model="claude-opus-5-5",
-    # max_tokens caps the whole call, including any thinking, so allow several thousand tokens.
-    max_tokens=4096,
+    model="claude-opus-5-6",
+    # max_tokens caps the whole call, including any thinking, so leave room for a long summary.
+    max_tokens=16000,
     betas=["compact-2026-09-04"],
     messages=history,
     compaction={"type": "summarize"},
@@ -41,7 +41,7 @@ Response (the block alone, `stop_reason` `"compaction"`):
   "id": "msg_013Zva2CMHLNnXjNJJKqJ2EF",
   "type": "message",
   "role": "assistant",
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "content": [
     {
       "type": "compaction",
@@ -62,7 +62,7 @@ Continue from the summary (the block goes first in `messages`, summarized messag
 
 ```json
 {
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "max_tokens": 2048,
   "messages": [
     {
@@ -92,7 +92,7 @@ from anthropic.types.beta import BetaMessageParam
 client = anthropic.Anthropic()
 
 # Set this near your real input budget. It is low here so a short conversation compacts.
-COMPACT_AT_TOKENS = 2500
+COMPACT_AT_TOKENS = 2000
 SYSTEM = "You help design a recipe app's data model. Keep answers short."
 
 QUESTIONS = [
@@ -110,7 +110,7 @@ history: list[BetaMessageParam] = []
 for turn, question in enumerate(QUESTIONS, start=1):
     history.append({"role": "user", "content": question})
     response = client.beta.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=8192,
         system=SYSTEM,
         betas=["compact-2026-09-04"],
@@ -122,14 +122,17 @@ for turn, question in enumerate(QUESTIONS, start=1):
     conversation_tokens = response.usage.input_tokens + response.usage.output_tokens
     if conversation_tokens > COMPACT_AT_TOKENS and turn < len(QUESTIONS):
         summary = client.beta.messages.create(
-            model="claude-opus-5-5",
-            max_tokens=4096,
+            model="claude-opus-5-6",
+            max_tokens=16000,
             system=SYSTEM,
             betas=["compact-2026-09-04"],
             messages=history,
             compaction={"type": "summarize"},
         )
         if summary.stop_reason == "compaction":
+            # Use client.beta.messages. If you call client.messages and serialize blocks yourself,
+            # use to_dict() or model_dump(exclude_none=True): a plain model_dump() adds
+            # citations: null and text: null to the block, and the API rejects it.
             history = [{"role": "assistant", "content": summary.content}]
             print(f"Compacted before turn {turn + 1}")
 ```
