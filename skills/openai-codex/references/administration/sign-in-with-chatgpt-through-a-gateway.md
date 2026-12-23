@@ -60,6 +60,7 @@ x-portkey-metadata = '{"tool_id":"codex"}'
 - Proxy `/models` and `/responses` to `https://chatgpt.com/backend-api/codex`, forwarding the ChatGPT `Authorization` and any `ChatGPT-Account-ID` header unchanged.
 - Codex reserves header names starting with `X-OpenAI-`, `X-Codex-`, or `Sec-WebSocket-`. For a static gateway API key use a custom authentication header (see connect-to-a-gateway.md) and keep `Authorization` for the ChatGPT credential.
 - A generic OpenAI `/v1/models` response is insufficient: Codex expects a `models` array.
+- This page is a supplement: the provider setup and authentication methods are in [connect-to-a-gateway.md](./connect-to-a-gateway.md).
 - Updated 2026-12-23: the standalone page was merged into the gateway connection guide; the launch-helper option that sent the key in `X-Gateway-Key` was replaced by `gateway_oauth` with `openai_delivery`, `delivery`, or `credential_export`.
 - Source: https://learn.chatgpt.com/docs/enterprise/connect-to-a-gateway#sign-in-with-chatgpt-through-a-gateway (`.md` twin retrieved 2026-12-23).
 
