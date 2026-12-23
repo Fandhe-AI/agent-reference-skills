@@ -4,16 +4,9 @@ source: https://docs.cloud.google.com/architecture/hybrid-multicloud-patterns
 
 # Build hybrid and multicloud architectures
 
-First of three documents on planning and architecting hybrid and multicloud environments with Google Cloud. It looks at the opportunities and considerations from a business and technology point of view, defines the terms hybrid cloud and multicloud, and introduces the document set.
+Planning and architecting hybrid and multicloud environments with Google Cloud. It looks at the opportunities and considerations from a business and technology point of view and defines the terms hybrid cloud and multicloud.
 
 ## Signature / Usage
-
-### Document set
-
-- Build hybrid and multicloud architectures: planning a strategy for architecting a hybrid and multicloud setup with Google Cloud (this article).
-- Hybrid and multicloud architecture patterns: common architecture patterns to adopt as part of a hybrid and multicloud strategy.
-- Hybrid and multicloud secure networking architecture patterns: hybrid and multicloud networking architecture patterns from a networking perspective.
-- Each article can be read independently, but "for the most benefit, we recommend reading them in sequence before making an architectural decision."
 
 ### Why a hybrid strategy
 
@@ -28,13 +21,13 @@ First of three documents on planning and architecting hybrid and multicloud envi
 - Hybrid cloud: an architecture in which workloads are deployed across multiple computing environments, one based in the public cloud and at least one being private (for example an on-premises data center or a colocation facility).
 - Multicloud: an architecture that combines at least two public CSPs. Sometimes it also includes a private computing environment (which might include a private cloud component); that arrangement is called a hybrid and multicloud architecture.
 - The terms are sometimes used inconsistently because each hybrid cloud strategy must be adapted to the enterprise's own workloads, infrastructure and processes.
-- The source's diagram shows the three architectures discussed in the series: hybrid, multicloud, and a mix of hybrid and multicloud.
-- "Hybrid and multicloud" refers to any combination of the three architectures (hybrid, multicloud, mix of both); where possible the series is specific about which one it means.
+- The source's diagram shows three architectures: hybrid, multicloud, and a mix of hybrid and multicloud.
+- "Hybrid and multicloud" refers to any combination of the three architectures (hybrid, multicloud, mix of both); where possible the source is specific about which one it means.
 
 ## Notes
 
 - The guide does not discuss multicloud architectures that use SaaS products (such as CRM systems or email) alongside a cloud service provider (CSP).
-- Source: https://docs.cloud.google.com/architecture/hybrid-multicloud-patterns (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/architecture/hybrid-multicloud-patterns (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

@@ -53,19 +53,20 @@ Starting-point questions (not exhaustive):
 
 #### Loop pattern
 
-- Repeatedly executes a predefined sequence of specialized subagents until a termination condition is met. After all subagents finish, the loop agent evaluates the exit condition (a maximum number of iterations or a custom state); the exit condition can be evaluated at any point in the flow.
+- Repeatedly executes a predefined sequence of specialized subagents until a termination condition is met. After all subagents finish, the loop evaluates the exit condition (a maximum number of iterations or a custom state); the exit condition can be evaluated at any point in the flow.
 - Use for iterative refinement or self-correction, such as generating content and having a critic agent review it until it meets a quality standard.
-- Primary trade-off: risk of an infinite loop if the termination condition isn't correctly defined or subagents fail to produce the required state, leading to excessive operational cost, high resource consumption and potential system hangs.
+- Primary trade-off: risk of an infinite loop if the termination condition isn't correctly defined or subagents fail to produce the required state, leading to excessive operational cost, high resource consumption and systems that stop responding.
 
 #### Review and critique pattern
 
-- Also called the generator and critic pattern; an implementation of the loop agent pattern. A generator agent creates an initial output (such as code or a summary); a critic agent evaluates it against predefined criteria (factual accuracy, formatting rules, safety guidelines) and can approve, reject, or return it with feedback for revision.
+- Also called the generator and critic pattern; an implementation of the loop pattern. A generator agent creates an initial output (such as code or a summary); a critic agent evaluates it against predefined criteria (factual accuracy, formatting rules, safety guidelines) and can approve, reject, or return it with feedback for revision.
 - Suitable where outputs must be highly accurate or conform to strict constraints before being presented or used downstream. Example: a critic agent acting as a security auditor checks generated code for vulnerabilities or verifies it passes all unit tests.
 - Improves quality, accuracy and reliability with a dedicated verification step, at the cost of latency and operational expense: at least one additional model call, and with revision loops both latency and cost accumulate per iteration.
 
 #### Iterative refinement pattern
 
-- An implementation of the loop agent pattern. One or more agents work in a loop to modify a result stored in the session state each iteration, until the output meets a predefined quality threshold or a maximum number of iterations is reached (which prevents infinite loops).
+- An implementation of the loop pattern. One or more agents work in a loop to modify a result stored in the session state each iteration, until the output meets a predefined quality threshold or a maximum number of iterations is reached (which prevents infinite loops).
+- Example from the source: a generator loop agent sends its output to a quality evaluator subagent. If the quality score meets requirements, the generator sends the approved response to the user; if not, the quality evaluator passes the result to a prompt enhancer subagent, which sends an updated prompt back to the generator for the next cycle.
 - Suitable for complex generation where output is hard to achieve in one step: writing and debugging code, a detailed multi-part plan, drafting and revising a long-form document (for example generate a blog draft, critique flow and tone, rewrite).
 - Can produce highly complex or polished outputs; the loop increases latency and cost each cycle and adds architectural complexity, requiring carefully designed exit conditions such as a quality evaluation or a maximum iteration limit.
 
@@ -84,7 +85,7 @@ Starting-point questions (not exhaustive):
 
 #### Swarm pattern
 
-- A collaborative, all-to-all communication approach: multiple specialized agents iteratively refine a solution to a complex problem. A dispatcher agent interprets the request and routes it to the agent best suited to begin; each agent can communicate with every other agent to share findings, critique proposals and build on each other's work; any agent can hand off to a better-suited agent or return the final response to the user.
+- A collaborative, all-to-all communication approach: multiple specialized agents iteratively refine a solution to a complex problem. A dispatcher agent interprets the request and routes it to the agent best suited to begin; each agent can communicate with every other agent to share findings, critique proposals and build on each other's work; any agent can hand off to a better-suited agent or communicate the final response to the user through the dispatcher agent.
 - A swarm typically lacks a central supervisor or coordinator; the dispatcher doesn't orchestrate the workflow (unlike the coordinator pattern) but facilitates communication between the swarm subagents and the user. "To ensure that the swarm eventually stops and returns a result, you must define an explicit exit condition", often a maximum number of iterations, a time limit, or achievement of a goal such as consensus.
 - Use for ambiguous or highly complex problems that benefit from debate and iterative refinement. Example: designing a new product with market researcher, engineering and financial modeling agents converging on a specification.
 - Can produce exceptionally high-quality and creative solutions, but is the most complex and costly multi-agent pattern. With no model-based orchestrator there is a risk of unproductive loops or failure to converge; you must design sophisticated logic for inter-agent communication, the iterative workflow, and the cost and latency of a dynamic multi-turn conversation.
@@ -105,7 +106,7 @@ Starting-point questions (not exhaustive):
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - The tables in Options / Props summarize the source's prose; the source has no such tables.
 - Product-level setup of Agent Gateway, Agent Identity, Agent Registry and ADK belongs to the `gcp-agent-platform` skill.
 

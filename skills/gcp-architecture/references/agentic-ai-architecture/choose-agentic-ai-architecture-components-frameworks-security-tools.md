@@ -10,20 +10,26 @@ First part of the guide to choosing architectural components for agentic AI appl
 
 ### Agent architecture overview
 
-- The design process is iterative: "periodically reassess your architecture as your workload characteristics change, as your requirements evolve, or as new Google Cloud products and features become available."
+- The design process is iterative: "Periodically reassess your architecture as your workload characteristics change, as your requirements evolve, or as new Google Cloud products and features become available."
 - An agent is an application that achieves a goal by processing input, reasoning with available tools and acting on its decisions. An AI model is the core reasoning engine; tools let the model interact with external systems and data; a memory system can maintain context and learn from interactions. The goal is an autonomous system that understands user intent, creates a multi-step plan and executes it with the available tools.
-- Components: agent development framework; frontend framework; agent security and governance; agent tools; agent memory; agent design patterns; agent runtime; AI models; model runtime.
+- Components: agent development framework; frontend framework; agent security and governance; agent tools (databases, APIs, services, files and functions, used directly as functions or through a communication protocol); agent memory (short-term and long-term); agent design patterns; agent runtime; AI models; model runtime.
+- Interactions in the source diagram:
+  1. A user interacts with a frontend app built with a frontend framework.
+  2. The frontend app communicates with the agent system, built with an agent development framework and hosted in an agent runtime.
+  3. The agent system exchanges reasoning requests and responses with an AI model hosted in a model runtime.
+  4. The agent system reads and writes context in the memory system and accesses tools through a communication protocol.
+  5. Security and governance controls connect to the frontend app, agent runtime, model runtime and tools.
 
 ### Agent development frameworks
 
-- To accelerate agent development in Google Cloud, "we recommend that you use ADK": an open-source, opinionated, modular framework with a high level of abstraction for workflows from simple tasks to complex multi-agent systems; optimized for Gemini models and Google Cloud but compatible with other frameworks, models and runtimes. It provides code samples across industries (many show conversational flows, but it also suits autonomous backend agents; for non-interactive use cases choose a pattern that handles a single self-contained request and implements robust error handling).
+- To accelerate agent development in Google Cloud, "we recommend that you use Agent Development Kit (ADK)": an open-source, opinionated, modular framework with a high level of abstraction for workflows from simple tasks to complex multi-agent systems; optimized for Gemini models and Google Cloud but compatible with other frameworks, models and runtimes. It provides code samples across industries (many show conversational flows, but it also suits autonomous backend agents; for non-interactive use cases choose a pattern that handles a single self-contained request and implements structured error handling).
 - To build a custom agent architecture you can use a general-purpose AI framework like Genkit, which gives fine-grained control over agent logic without ADK's high-level abstraction; a dedicated agent framework like ADK provides specialized tools for agentic applications.
 
 ### Frontend framework
 
-- The frontend framework defines the backend requirements: a basic internal demo might need only a synchronous HTTP API; a production-grade application needs a backend with streaming protocols and robust state management.
+- The frontend framework defines the backend requirements: a basic internal demo might need only a synchronous HTTP API; a production-grade application needs a backend with streaming protocols and persistent state management.
 - **Prototyping and internal tool frameworks**: prioritize developer experience and velocity with a direct synchronous request-response model, which is ideal for quickly testing agent logic and tool integrations but might not suit scalable, public-facing, real-time applications. Common options: the built-in ADK web interface and Gradio.
-- **Production frameworks**: for scalable, responsive, feature-rich applications for external users, choose a framework that allows custom components. The backend should support streaming protocols, a stateless API design, and a robust externalized memory system to manage conversation state across sessions. Common: Streamlit, React, Flutter AI Toolkit.
+- **Production frameworks**: for scalable, responsive, feature-rich applications for external users, choose a framework that allows custom components. The backend should support streaming protocols, a stateless API design, and a persistent, externalized memory system to manage conversation state across sessions. Common: Streamlit, React, Flutter AI Toolkit.
 - Open agent-frontend protocols: **AG-UI** (Agent-User Interaction), an open, event-based protocol that tells the frontend when to render the agent's response, update application state or trigger a client-side action; **A2UI** (Agent-to-UI), an open format and protocol for backend agents to stream declarative, structured UI components to the client.
 
 ### Agent security and governance
@@ -39,8 +45,8 @@ First part of the guide to choosing architectural components for agentic AI appl
 
 ### Agent tools
 
-- *Agent tools* are functions or APIs available to the AI model; they turn the agent from a standalone text generator into a system that can automate complex multi-step tasks.
-- Evaluate tools on functional capabilities and operational reliability. Prioritize tools that are observable, easy to debug and have robust error handling, so you can trace actions and resolve failures quickly; also evaluate the agent's ability to select the right tool.
+- *Agent tools* are functions or APIs available to the AI model (the component overview also lists databases, services and files); they turn the agent from a standalone text generator into a system that can automate complex multi-step tasks.
+- Evaluate tools on functional capabilities and operational reliability. Prioritize tools that are observable, straightforward to debug and built with structured error handling, so you can trace actions and resolve failures efficiently; also evaluate the agent's ability to select the right tool.
 
 #### Built-in tools
 
@@ -108,7 +114,7 @@ First part of the guide to choosing architectural components for agentic AI appl
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/architecture/choose-agentic-ai-architecture-components (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/architecture/choose-agentic-ai-architecture-components (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - The tables in Options / Props other than the "Use case" tables summarize the source's prose; the source has no such tables.
 - Product setup of Agent Gateway, Agent Identity, Agent Registry and ADK belongs to the `gcp-agent-platform` skill; Model Armor, IAP and PAB to `gcp-security` / `gcp-security-compliance`; Apigee to `gcp-apigee` and API Gateway to `gcp-api-management`.
 
