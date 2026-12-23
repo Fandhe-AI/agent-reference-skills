@@ -32,7 +32,7 @@ Google Cloud (GCP) の Architecture Center（`docs.cloud.google.com/architecture
 
 ## 出典と版
 
-- 出典: `docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin する。取得 2026-11-30
+- 出典: `docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin する。基準は 2026-11-30 の取得。2026-12-23 に収録済みの全 163 出典を再取得して比較し、更新・追加したページだけ Source 行の取得日が 2026-12-23
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 
 ## 名称の変更・終了（原文のまま、範囲を限る）
@@ -46,6 +46,10 @@ Google Cloud (GCP) の Architecture Center（`docs.cloud.google.com/architecture
 - **Deployment Manager**（`disaster-recovery-planning/dr-scenarios-for-applications.md` が原文どおり名指し）: 「Support for Google Cloud Deployment Manager was discontinued on April 1, 2026.」「After June 30, 2027, you won't be able to use the Deployment Manager service」。代替の Infrastructure Manager・Terraform は `gcp-iac`
 - **Cloud Source Repositories**（`enterprise-foundations-blueprint/blueprint-summary.md` が blueprint の既定のリポジトリとして名指し）: 「Effective June 17, 2024, Cloud Source Repositories isn't available to new customers.」
 - **Policy Controller**（`waf-security/implement-shift-left-security.md`）: 「Policy Controller is deprecated as of November 12, 2026, and reaches end of support on December 31, 2027.」
+- **出典 URL の 301**（2026-12-23 確認）: 次の 23 出典（27 ページ）は HTML の URL が 301 で転送される。`.md.txt` twin は 2026-12-23 時点で取得できる。廃止の告知文は確認できていないため、ページは残している。転送先はいずれも `/architecture/` 配下
+  - `hybrid-multicloud-patterns-and-practices` と配下（9 URL）、`hybrid-multicloud-secure-networking-patterns` と配下（10 URL）、`patterns-for-authenticating-corporate-users-in-a-hybrid-environment` → `hybrid-multicloud`
+  - `database-migration-concepts-principles-part-1` / `part-2` → `migrations`
+  - `pci-dss-compliance-in-gcp` → `security-iam`
 
 ## Google 公式の WAF Agent Skills との関係
 
@@ -172,6 +176,7 @@ skills/gcp-architecture/
 
 次は収録していない。必要なときは公式ドキュメントを確認する（https://docs.cloud.google.com/architecture 配下）。
 
+- `migrate-across-regions` のうち `design-resilient-single-region-environments` と `prepare-data-and-batch-workloads`。後日の候補
 - 製品横断の reference architecture 97 ページ（AI の RAG・agentic / 生成 AI の use case・AI のネットワーク、identity の deploy 手順の一部、アプリ開発・データ・可用性・ストレージ・hybrid の各種ガイド）は容量のため見送り。後日の候補
 - `disaster-recovery`（Architecting for cloud infrastructure outages）の 99 製品の DR 付録（Appendix: Product reference）
 - identity の deploy 手順 17 ページ（AD / Entra ID / Okta / Keycloak との連携の構築手順）と partners 配下の 15 ページ（第三者製品）
@@ -182,7 +187,7 @@ skills/gcp-architecture/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-30（`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）
+- 取得日: 基準は 2026-11-30、更新・追加したページは 2026-12-23（`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - 23 カテゴリはすべて公式ガイド由来の手書きで、機械生成層は無い
 - 公式の URL パスは旧名のまま（`architecture/framework`、`blueprints/security-foundations`）。各ページの `source:` はその URL
