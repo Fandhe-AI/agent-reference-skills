@@ -140,6 +140,8 @@ mv .conventional-changelog-lintrc commitlint.config.js
 
 ## Version 4 to 5
 
+Adapted (not in the official docs): the trailing `;` after the closing quote of the official `echo` command is removed.
+
 ```bash
 npm remove --save-dev @commitlint/config-angular
 npm install --save @commitlint/cli @commitlint/config-conventional
@@ -190,3 +192,8 @@ echo 'module.exports = {extends: ["@commitlint/config-conventional"]};'
 ### Breaking changes
 
 - **resolve-extends**: `extends` の解決順序が右から左（right-to-left）から左から右（left-to-right）に変更された
+
+## Notes
+
+- Source: https://commitlint.js.org/support/upgrade (docs of v21.3.0, retrieved 2026-12-24)
+- The official Version 4 to 5 `echo` command ends with `;';`; the trailing `;` is removed here.
