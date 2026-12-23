@@ -32,8 +32,10 @@ python3 setup.py flux
 
 The FLUX.1-dev and FLUX.1-dev-onnx repositories need approved access on Hugging Face. Export a token from that account:
 
+Adapted (not in the official docs): the `HF_TOKEN` placeholder is quoted, because the shell reads a bare `<...>` as a redirection.
+
 ```bash
-export HF_TOKEN=<YOUR_HUGGING_FACE_TOKEN>
+export HF_TOKEN="<YOUR_HUGGINGFACE_TOKEN>"
 ```
 
 Then run one of the `demo_txt2img_flux.py` commands (BF16, FP8, or FP4) in Step 5 of the playbook, which pass the token with the `--hf-token` option.
@@ -50,6 +52,7 @@ Then run one of the `demo_txt2img_flux.py` commands (BF16, FP8, or FP4) in Step 
 - Requires Blackwell GPU, Docker with NVIDIA Container Runtime, HuggingFace token, min 48GB VRAM for FP16 Flux.1 Schnell
 - Uses `nvidia-modelopt` for quantization across precision levels
 - Adapted from the official docs: shell variables in the commands were double-quoted to prevent word splitting and globbing.
+- Adapted from the official docs: the `HF_TOKEN` placeholder was quoted.
 - Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-multi-modal-inference/README.md (commit c2de3ce, 2026-12-18)
 
 ## Related

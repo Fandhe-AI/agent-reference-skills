@@ -30,8 +30,10 @@ docker run \
 
 Llama 3.1 8B is a gated model. On its [model page](https://huggingface.co/meta-llama/Llama-3.1-8B), accept the license and wait for access approval with the same Hugging Face account that issued the token. Then, inside the container, export the token:
 
+Adapted (not in the official docs): the `HF_TOKEN` placeholder is quoted, because the shell reads a bare `<...>` as a redirection.
+
 ```bash
-export HF_TOKEN=<your_huggingface_token>
+export HF_TOKEN="<YOUR_HUGGINGFACE_TOKEN>"
 ```
 
 Run the LoRA recipe:
@@ -60,6 +62,7 @@ automodel examples/llm_finetune/llama3_1/llama3_1_8b_squad_peft_rtx_spark.yaml \
 - NeMo AutoModel does not overwrite a completed checkpoint. Runs that share a checkpoint directory fail with `FileExistsError: Checkpoint directory ... already holds a published checkpoint` when the later run saves an already saved step. To repeat an example from the start, remove its directory first
 - Publish with `hf upload my-cool-model checkpoints/llama3_1_8b_lora/LATEST/model` (the token needs Write permission)
 - Duration: 45-90 minutes for setup and initial fine-tuning
+- Adapted from the official docs: the `HF_TOKEN` placeholder was quoted.
 - Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-nemo-fine-tune/README.md (commit c2de3ce, 2026-12-18)
 
 ## Related

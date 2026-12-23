@@ -4,21 +4,23 @@ Set up four DGX Sparks in a switchless QSFP ring with the `spark-hpc` tool (netw
 
 ## Signature / Usage
 
-Download and verify the toolkit on node1:
+Download and verify the toolkit on node1.
+
+Adapted (not in the official docs): both URLs are pinned to commit c2de3ce instead of the mutable `main` branch.
 
 ```bash
 (
   set -e
   cd "$HOME"
   test ! -e spark-hpc || { echo "$HOME/spark-hpc already exists; preserve it before continuing."; exit 1; }
-  curl -fL --retry 3 "https://raw.githubusercontent.com/NVIDIA/dgx-spark-playbooks/refs/heads/main/nvidia/playbook-hpc-sdk/assets/spark-hpc.tar.gz" -o spark-hpc.tar.gz
-  curl -fL --retry 3 "https://raw.githubusercontent.com/NVIDIA/dgx-spark-playbooks/refs/heads/main/nvidia/playbook-hpc-sdk/assets/spark-hpc.tar.gz.sha256" -o spark-hpc.tar.gz.sha256
+  curl -fL --retry 3 "https://raw.githubusercontent.com/NVIDIA/dgx-spark-playbooks/c2de3cef48dad40df22556dec43e08798bcd731e/nvidia/playbook-hpc-sdk/assets/spark-hpc.tar.gz" -o spark-hpc.tar.gz
+  curl -fL --retry 3 "https://raw.githubusercontent.com/NVIDIA/dgx-spark-playbooks/c2de3cef48dad40df22556dec43e08798bcd731e/nvidia/playbook-hpc-sdk/assets/spark-hpc.tar.gz.sha256" -o spark-hpc.tar.gz.sha256
   sha256sum -c spark-hpc.tar.gz.sha256
   tar -xzf spark-hpc.tar.gz
 )
 ```
 
-Adapted (not in the official docs): an inspect step was added before running the toolkit, because it is downloaded from the mutable `main` branch and changes system settings with `sudo` on all four Sparks.
+Adapted (not in the official docs): an inspect step was added before running the toolkit, because it changes system settings with `sudo` on all four Sparks.
 
 ```bash
 less ~/spark-hpc/README.md
@@ -120,8 +122,8 @@ cd ~/spark-hpc
 - Neighbors communicate at 200 Gb/s with RDMA; the diagonal pairs (node1 and node3, node2 and node4) go through a neighbor over TCP and are slower
 - Setup changes ring networking, firewall forwarding, user limits (removes the stack size limit for every user), NFS, MPI settings, and shell startup files; node1 exports `/srv/hpc-shared`. Management-port settings are unchanged
 - Rollback keeps the installed SDK, the files in `/srv/hpc-shared`, and the SSH keys. It restores files that existed before setup from `/var/backups/spark-hpc/originals`; with no ownership record, cleanup stops instead of deleting
-- The toolkit URL tracks the `main` branch, and the checksum is downloaded from the same location, so it detects a corrupted download but not a changed or tampered toolkit
-- Adapted from the official docs: `less` inspect steps were added between extracting the toolkit and running it.
+- The checksum is downloaded from the same location as the toolkit, so it detects only a corrupted download; the pinned commit is what keeps the content fixed
+- Adapted from the official docs: the toolkit and checksum URLs were pinned to commit c2de3ce instead of `main`, and `less` inspect steps were added between extracting the toolkit and running it.
 - Duration: 60 minutes; Risk: Medium. Last updated 11/23/2026
 - Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-hpc-sdk/README.md (commit c2de3ce, 2026-12-18)
 

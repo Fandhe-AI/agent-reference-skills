@@ -6,10 +6,12 @@ Train a multi-concept LoRA on FLUX.2 Klein (4B or 9B) with AI Toolkit on DGX Spa
 
 FLUX.2 Klein is gated: request access on its Hugging Face model card (Klein 4B for 64 GB systems, Klein 9B for 128 GB) before running `download.sh`.
 
+Adapted (not in the official docs): the `HF_TOKEN` placeholder is quoted, because the shell reads a bare `<...>` as a redirection.
+
 ```bash
 git clone https://github.com/NVIDIA/dgx-spark-playbooks
 cd dgx-spark-playbooks/nvidia/playbook-flux-finetuning/assets
-export HF_TOKEN=<YOUR_HF_TOKEN>
+export HF_TOKEN="<YOUR_HUGGINGFACE_TOKEN>"
 sh download.sh
 docker build -f Dockerfile.train -t flux2-train .
 sh launch_train.sh
@@ -35,6 +37,7 @@ sh launch_train.sh
 - Model download ~30-45 minutes; estimated total 4 hours; Risk: Medium. Rollback: remove containers, models, `hf_cache/`, and LoRA checkpoints
 - On unified memory, flush buffer cache with `sudo sh -c 'sync; echo 3 > /proc/sys/vm/drop_caches'` if you hit memory pressure
 - Last Updated 10/21/2026
+- Adapted from the official docs: the `HF_TOKEN` placeholder was quoted.
 - Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-flux-finetuning/README.md (commit c2de3ce, 2026-12-18)
 
 ## Related
