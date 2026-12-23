@@ -4,21 +4,22 @@ source: https://opencode.ai/docs/console/members/
 
 # Members
 
-Owners and admins manage people from **Settings › Members**. Open a member to see their usage and budget policies.
+Owners and admins manage people in **Team › Members**. If you're the only member, open **Members** directly in the sidebar.
 
 ## Signature / Usage
 
 ### Invite members
 
-1. Open **Settings › Members** and click **Invite Members**.
+1. On **Members**, click **Invite**.
 2. Add one or more email addresses. Separate them with spaces, commas, or semicolons, or paste a list.
-3. Click **Send invitations**.
+3. Choose **Member** or **Admin** under **Role**. For your first invitation, review the team name and spend limit.
+4. Click the invite button. For example, with two addresses it reads **Invite 2 people**.
 
 Each person receives an email titled **Join Acme Inc. on OpenCode** with a **Join workspace** button.
 
-Invitations expire after 7 days. Everyone joins as **Member**; [change their role](#change-a-role) after they join.
+Invitations expire after 7 days. To make someone an owner, [change their role](#change-a-role) after they join.
 
-On [OpenCode Go](../console/go-overview.md) and Go Plus, people you invite use free models or the workspace balance. To give everyone their own Go limits, upgrade to Go Teams ($20 per member per month, starting from one member). Each member who joins is charged $20 a month from when they join.
+On Go and Go Plus, people you invite use free models or the workspace balance. To give everyone their own Go limits, upgrade to [Go Teams](../console/go-overview.md).
 
 Members can also join automatically:
 
@@ -42,12 +43,12 @@ Snippet taken from https://opencode.ai/docs/console/workspaces/#connect-opencode
 
 ### Manage pending invitations
 
-Pending invitations appear in the Members table as **Pending · Expires** followed by the date, or **Expired**.
+Look for **Pending** on **Members**. Expired and revoked invitations are listed separately.
 
 | Action | How |
 | --- | --- |
 | Resend | **⋯ › Resend invitation**. Sends a new link valid for 7 days; the old link stops working. |
-| Revoke | **⋯ › Remove...**. The link stops working immediately. |
+| Revoke | **⋯ › Remove**. The link stops working immediately. |
 
 ### Change a role
 
@@ -57,21 +58,21 @@ You can only grant roles up to your own, and the workspace always keeps at least
 
 ### Remove a member
 
-1. Click **⋯ › Remove...** in the member's row.
+1. Click **⋯ › Remove…** in the member's row.
 2. Confirm with **Remove member**.
 
 Access is revoked immediately, and you can invite them again later. Their past usage stays in the workspace's reports.
 
-Removing a member also revokes the API keys they created in the workspace, including service account keys. Service accounts themselves stay, and keys other people created keep working. See [Revocation](../api/overview.md).
+Removing a member revokes their personal API keys in the workspace. Service account keys they created stay unless you choose to revoke them when removing the member; service accounts themselves and keys other people created keep working. See [Revocation](../api/overview.md#revocation).
 
 ### Member details
 
-Click a member to see their monthly budget, models and clients they use, usage charts, and request logs. From here you can set their [budget](./budgets.md) and export their usage as CSV.
+Click a member to see their usage, recent requests, API keys, and rules. From here you can set their [spend limit](./budgets.md#member-budgets) or click **Export usage** to download a CSV.
 
 ## Notes
 
-- Source: https://opencode.ai/docs/console/members/ (anomalyco/opencode tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
-- New members always join as Member; roles are described in [Workspaces](./workspaces.md).
+- Source: https://opencode.ai/docs/console/members/ (anomalyco/opencode tag v2.6.7, commit e78283a, retrieved 2026-12-23)
+- Invitations can grant **Member** or **Admin**; owners are promoted after joining. Roles are described in [Workspaces](./workspaces.md#roles). The same operations are available to scripts through the [Management API](../api/management.md).
 - OpenCode Go is a Console subscription name, not the Go programming language (go-echo).
 
 ## Related
@@ -80,3 +81,4 @@ Click a member to see their monthly budget, models and clients they use, usage c
 - [SSO](./sso.md)
 - [Directory sync](./scim.md)
 - [Budgets](./budgets.md)
+- [Management API](../api/management.md)

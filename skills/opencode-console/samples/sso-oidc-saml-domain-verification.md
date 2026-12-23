@@ -29,7 +29,7 @@ Value:  oc-verify=...
 
 ## Notes
 
-- Owners configure SSO in **Settings › Security** (**Configure SSO**); each workspace has one SSO connection. Use the scopes `openid`, `email`, and `profile` for OIDC.
+- Owners configure SSO in **Settings › Identity** (**Set up single sign-on**); each workspace has one SSO connection. Use the scopes `openid`, `email`, and `profile` for OIDC.
 - Your SAML provider must sign the response or the assertion, and send the user's email as an `email` attribute or as the NameID.
-- Click **Verify Domain** after the TXT record is published; DNS propagation can take a while. Each domain can belong to only one workspace.
+- Click **Verify domain** after the TXT record is published; DNS propagation can take a while. Each domain can belong to only one workspace.
 - Once active, admins and members must sign in through SSO; owners can still sign in without it.

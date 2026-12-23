@@ -68,7 +68,7 @@ curl https://opencode.ai/inference/v1/models
 ## Notes
 
 - Replace `<token>` with a personal API key or service account key; paid models require the `Authorization: Bearer <token>` header.
-- Each model is served by one API family. Anthropic Messages requires `max_tokens`. Replace `:generateContent` with `:streamGenerateContent` to stream with Gemini.
+- Each text model is served by one API family. Anthropic Messages requires `max_tokens`. Replace `:generateContent` with `:streamGenerateContent` to stream with Gemini.
 - Free-tier chat models return HTTP `403` outside OpenCode, even with an API key.
 - Cost is reported in `usage` (OpenAI, Anthropic) or `usageMetadata` (Gemini). `opencode.billing_source` is `free`, `balance`, `go`, `go-plus`, or `byok`.
 - These are OpenCode Console endpoints, not the vendors' own APIs; use openai-api-core / anthropic-api-core for the vendor APIs.

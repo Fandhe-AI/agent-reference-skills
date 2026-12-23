@@ -1,5 +1,5 @@
 ---
-source: https://opencode.ai/docs/console/models/#endpoints
+source: https://opencode.ai/docs/console/models/#jev
 ---
 
 # System One models (Jev, Decision)
@@ -78,9 +78,8 @@ curl https://opencode.ai/inference/systemone/v1/systemone \
 
 ## Notes
 
-- Source: https://opencode.ai/docs/console/models/#endpoints (anomalyco/opencode tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/console/models/#jev (anomalyco/opencode tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - [Go](./go-endpoints.md) serves the decision models it includes at `/inference/go/systemone/v1/systemone`; OpenAI's Decisions format is accepted at `/inference/openai/v1/decisions` (and `/inference/go/openai/v1/decisions`).
-- Sections "Jev" and "GPT 6 Luna Decision and Gemini Decision 1" are H3 headings under "Endpoints"; their anchors were not measured, so `source` points at `#endpoints`.
 - Prices for these models are in [Model pricing](./models-pricing.md); endpoint rows are in [Model endpoints](./models-endpoints.md).
 
 ## Related
