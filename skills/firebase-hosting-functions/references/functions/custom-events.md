@@ -35,6 +35,7 @@ const {getFirestore} = require("firebase-admin/firestore");
 
 ```
 In your function code, pass in the event name as shown for the example function:
+Adapted (not in the official docs): `replaceAll` is used instead of `replace`.
 ```javascript
 exports.onimageresized = onCustomEventPublished(
   "firebase.extensions.storage-resize-images.v1.complete",
@@ -43,7 +44,7 @@ exports.onimageresized = onCustomEventPublished(
     // For example, write resized image details into Firestore.
     return getFirestore()
       .collection("images")
-      .doc(event.subject.replace("/", "_")) // original file path
+      .doc(event.subject.replaceAll("/", "_")) // original file path
       .set(event.data); // resized images paths and sizes
   },
 );
@@ -69,6 +70,8 @@ Custom channels can be useful for cases where you have special permission needs 
 ## Notes
 - Custom events are labeled public preview on the official page.
 - Eventarc usage fees apply.
+- Adapted: the official sample calls `replace("/", "_")`, which changes only the first slash. A file path with more slashes would still contain `/` and be read as a nested document path, so `replaceAll` is used.
+- `subject` is optional in the `firebase-functions` 7.4.1 `CloudEvent` type. Check it before use when you handle events from publishers that may omit it.
 - Source: https://firebase.google.com/docs/functions/custom-events (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

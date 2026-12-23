@@ -172,6 +172,8 @@ The `WithAuthContext` variants add `event.authType` and `event.authId` to the ev
 - Corrected: the official write-back sample does not return the `set()` promise, so the function can end before the write completes; `return` is added.
 - Server-side Firestore administration is covered by the `gcp-databases-nosql` skill.
 - Adapted: `get()` is called on the `after` snapshot, and the duplicate placeholder write-back function is removed.
+- The last sample also needs `onDocumentWritten` from `firebase-functions/v2/firestore`.
+- The `countnamechanges` sample reads and writes the count without a transaction, so concurrent or repeated events can produce a wrong count. Use `FieldValue.increment()` or a transaction, and make the function idempotent.
 - Source: https://firebase.google.com/docs/functions/firestore-events (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

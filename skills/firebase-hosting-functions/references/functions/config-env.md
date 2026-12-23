@@ -260,9 +260,9 @@ firebase functions:secrets:prune
 ```
 For the `access` and `destroy` commands, you can provide the optional version parameter to manage a particular version. For example:
 
-Adapted (not in the official docs): the `firebase` command name is added.
+Adapted (not in the official docs): the `firebase` command name is added, and the optional version is written without brackets and quoted.
 ```
-firebase functions:secrets:access SECRET_NAME[@VERSION]
+firebase functions:secrets:access "SECRET_NAME@VERSION"
 ```
 ### Billing
 Secret Manager allows 6 active secret [versions](https://cloud.google.com/secret-manager/docs/overview#version) at no cost. This means that you can have 6 secrets per month in a Firebase project at no cost.
@@ -302,6 +302,7 @@ Similar to Cloud Functions emulator support for environment variables, you can o
 - Omitted: the TypeScript and service account file initialization samples, and the `FIREBASE_CONFIG` and multi-environment output listings.
 - Adapted: missing `params` and `define*` imports are added, split strings are joined, `params.PICK_STORAGE_BUCKET` becomes `params.BUCKET_PICKER`, `export const` becomes `exports.`, and the missing `firebase` command name is added to the Secret Manager commands.
 - The function names in the parameter type table come from the `firebase-functions` 7.4.1 `params` module. `defineFloat` is exported at runtime but marked `@internal` and missing from the type definitions, so calling it is a TypeScript error.
+- Adapted: `SECRET_NAME[@VERSION]` is written as `"SECRET_NAME@VERSION"`, because unquoted brackets are a shell glob pattern. `@VERSION` is optional.
 - Source: https://firebase.google.com/docs/functions/config-env (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

@@ -8,7 +8,7 @@ Tutorial that creates an HTTP function and a Cloud Firestore trigger, runs them 
 
 ## Signature / Usage
 ### Full sample
-Adapted (not in the official docs): `addmessage` rejects a missing, empty, repeated, or oversized `text` parameter with a 400 response.
+Adapted (not in the official docs): `addmessage` rejects a missing, empty, repeated, or oversized `text` parameter with a 400 response, and `makeuppercase` exits when `original` is not a string.
 ```javascript
 // The Cloud Functions for Firebase SDK to create Cloud Functions and triggers.
 const {logger} = require("firebase-functions");
@@ -51,6 +51,10 @@ exports.addmessage = onRequest(async (req, res) => {
 exports.makeuppercase = onDocumentCreated("/messages/{documentId}", (event) => {
   // Grab the current value of what was written to Firestore.
   const original = event.data.data().original;
+  // Exit when the value is not a string.
+  if (typeof original !== "string") {
+    return null;
+  }
 
   // Access the parameter `{documentId}` with `event.params`
   logger.log("Uppercasing", event.params.documentId, original);
@@ -152,6 +156,7 @@ In production, you may want to optimize function performance and control costs b
 - The text under Deploy says the function redirects the browser to the Firebase console, but the `addmessage` sample does not redirect: it returns a JSON message with `res.json()`.
 - Adapted: the official `addmessage` sample stores `req.query.text` without checking it. The value is `undefined` when the parameter is missing and an array when it is repeated, which breaks the Firestore write or `toUpperCase()` in `makeuppercase`. The endpoint is also unauthenticated; add authorization and adjust the example `MAX_TEXT_BYTES` limit to your app before production use.
 - Console steps for creating a Firebase project are omitted.
+- Adapted: the uppercase sample exits when `original` is missing or not a string, because any client with write access can store another type and `toUpperCase()` would throw.
 - Source: https://firebase.google.com/docs/functions/get-started (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

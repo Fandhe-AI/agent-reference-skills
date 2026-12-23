@@ -45,6 +45,7 @@ const contentType = event.data.contentType; // File content type.
 ```
 ### Download, transform, and upload a file
 For some cases, it may not be necessary to download files from Cloud Storage. However, to perform intensive tasks such as generating a thumbnail image from a file stored in Cloud Storage, you need to download files to the functions instance---that is, the virtual machine that runs your code.
+Adapted (not in the official docs): `contentType` is read with optional chaining.
 ```javascript
 /**
  * When an image is uploaded in the Storage bucket,
@@ -57,7 +58,7 @@ exports.generateThumbnail = onObjectFinalized({cpu: 2}, async (event) => {
   const contentType = event.data.contentType; // File content type.
 
   // Exit if this is triggered on a file that is not an image.
-  if (!contentType.startsWith("image/")) {
+  if (!contentType?.startsWith("image/")) {
     return logger.log("This is not an image.");
   }
   // Exit if the image is already a thumbnail.
@@ -115,6 +116,8 @@ A mismatch between locations can result in deployment failure. Also, distance be
 - Corrected: the official list says `onMetadataUpdated`; the export in `firebase-functions` 7.4.1 is `onObjectMetadataUpdated`.
 - The archive description mentions `onArchive`; the 2nd gen handler is `onObjectArchived`.
 - Avoid writing back to the same bucket without an exit condition (the thumbnail sample checks the `thumb_` prefix).
+- Adapted: `contentType` is optional in the `firebase-functions` 7.4.1 types, and objects can be stored without it, so the thumbnail sample uses `contentType?.startsWith()` and skips such objects.
+- The thumbnail sample loads the whole object into memory. Check `event.data.size` against the memory of your function if users can upload large files.
 - Source: https://firebase.google.com/docs/functions/gcp-storage-events (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

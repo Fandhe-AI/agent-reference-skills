@@ -138,6 +138,7 @@ If a map with an unknown `@type` field is deserialized, it is left as a map. Thi
 - The response body text on the official page mentions `data` or `error`; per the preceding sentence the success key is `result`.
 - The `Authorization` header value in the example is a placeholder.
 - Omitted: the Swift call sample.
+- The page says that requests with other headers are rejected. The `firebase-functions` 7.4.1 request check only covers the method, `Content-Type`, and body fields, so extra headers alone do not cause a rejection.
 - Source: https://firebase.google.com/docs/functions/callable-reference (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

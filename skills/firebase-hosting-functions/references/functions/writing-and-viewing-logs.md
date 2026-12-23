@@ -61,8 +61,9 @@ exports.helloError = functions.https.onRequest((request, response) => {
 ```bash
 firebase functions:log
 ```
+Adapted (not in the official docs): the placeholder is quoted.
 ```bash
-firebase functions:log --only <FUNCTION_NAME>
+firebase functions:log --only "<FUNCTION_NAME>"
 ```
 ```bash
 firebase help functions:log
@@ -109,6 +110,7 @@ To disable logging execution ID in your log entries, set the [environment variab
 - Cloud Logging is billed beyond the no-cost quota.
 - Do not log secrets, tokens, or personal data.
 - Omitted: the sample that uses each log type.
+- Adapted: the `<FUNCTION_NAME>` placeholder is quoted, because an unquoted `<...>` is a shell redirection.
 - Source: https://firebase.google.com/docs/functions/writing-and-viewing-logs (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

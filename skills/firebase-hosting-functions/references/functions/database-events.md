@@ -63,6 +63,8 @@ In either case, Firebase interprets that the event occurs at `/foo/bar`, and the
 When a Realtime Database event triggers, it passes an `Event` object to your handler function. This object has a `data` property, which, for creation and deletion events, contains a snapshot of the data created or deleted.
 
 In this example, the function retrieves the data for the referenced path, converts the string at that location to uppercase, and writes that modified string to the database:
+
+Adapted (not in the official docs): the function exits when `original` is not a string.
 ```javascript
 // Listens for new messages added to /messages/:pushId/original and creates an
 // uppercase version of the message to /messages/:pushId/uppercase
@@ -72,6 +74,10 @@ exports.makeuppercase = onValueCreated(
   (event) => {
     // Grab the current value of what was written to the Realtime Database.
     const original = event.data.val();
+    // Exit when the value is not a string.
+    if (typeof original !== "string") {
+      return null;
+    }
     logger.log("Uppercasing", event.params.pushId, original);
     const uppercase = original.toUpperCase();
     // You must return a Promise when performing
@@ -88,7 +94,7 @@ For `write` or `update` events, the `data` property is a `Change` object that co
 
 For example, the `before` property can be used to make sure the function only uppercases text when it is first created:
 
-Adapted (not in the official docs): `exports makeUppercase` is a syntax error; it is written as `exports.makeUppercase`.
+Adapted (not in the official docs): `exports makeUppercase` is a syntax error; it is written as `exports.makeUppercase`, and the function exits when `original` is not a string.
 ```javascript
   exports.makeUppercase = onValueWritten("/messages/{pushId}/original", (event) => {
         // Only edit data when it is first created.
@@ -101,6 +107,10 @@ Adapted (not in the official docs): `exports makeUppercase` is a syntax error; i
         }
         // Grab the current value of what was written to the Realtime Database.
         const original = event.data.after.val();
+        // Exit when the value is not a string.
+        if (typeof original !== "string") {
+          return null;
+        }
         console.log('Uppercasing', event.params.pushId, original);
         const uppercase = original.toUpperCase();
         // You must return a Promise when performing asynchronous tasks inside a Functions such as
@@ -213,6 +223,7 @@ For functions triggered by RTDB eventarc events, authentication context is inclu
 - The auth context sample checks `event.authType === "admin"` and compares a stored `senderId` with `event.authId`. A client can write `senderId` itself, so enforce ownership with Realtime Database Security Rules as well.
 - Path wildcards do not support the multi-segment `**`.
 - Adapted: the syntax error `exports makeUppercase` is written as `exports.makeUppercase`. The auth context sample exits when the new value is not a string, because `onValueWritten` also fires on deletion, where `event.data.after.val()` is `null` and `toUpperCase()` throws.
+- Adapted: the uppercase samples exit when `original` is missing or not a string, because any client with write access can store another type and `toUpperCase()` would throw.
 - Source: https://firebase.google.com/docs/functions/database-events (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

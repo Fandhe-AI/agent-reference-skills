@@ -24,24 +24,26 @@ In this example, a dependency is listed in the `package.json` file:
 ```
 The dependency is then imported in the function:
 
-Adapted (not in the official docs): `require("firebase-functions/https")` is destructured; the module object is not callable.
+Adapted (not in the official docs): `require("firebase-functions/https")` is destructured, because the module object is not callable, and `req.body` is read with optional chaining.
 ```javascript
 const {onRequest} = require("firebase-functions/https");
 const escapeHtml = require("escape-html");
 
 // Return a greeting with the input HTML-escaped.
 exports.hello = onRequest((req, res) => {
-  res.send(`Hello ${escapeHtml(req.query.name || req.body.name || "World")}!`);
+  res.send(`Hello ${escapeHtml(req.query.name || req.body?.name || "World")}!`);
 });
 ```
 TypeScript:
+
+Adapted (not in the official docs): `req.body` is read with optional chaining.
 ```typescript
 import { onRequest } from "firebase-functions/https";
 import * as escapeHtml from "escape-html";
 
 // Return a greeting with the input HTML-escaped.
 export let hello = onRequest((req, res) => {
-  res.send(`Hello ${escapeHtml(req.query.name || req.body.name || "World")}!`);
+  res.send(`Hello ${escapeHtml(req.query.name || req.body?.name || "World")}!`);
 });
 ```
 ### Local modules
@@ -106,6 +108,7 @@ Replace:
 - Never commit a real token in `.npmrc`; use `${NPM_TOKEN}` from the environment and a read-only token.
 - Omitted: the Python section.
 - Adapted: `onRequest` is destructured from `require("firebase-functions/https")`.
+- Adapted: `req.body?.name` avoids an exception when no body was parsed (`req.body` is `undefined` in that case in Express 5).
 - Source: https://firebase.google.com/docs/functions/handle-dependencies (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

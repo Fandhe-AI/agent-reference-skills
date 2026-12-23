@@ -9,6 +9,7 @@ Serverless framework that runs JavaScript or TypeScript backend code in response
 ## Signature / Usage
 ### Background function
 Snippet taken from https://firebase.google.com/docs/functions/get-started
+Adapted (not in the official docs): the function exits when `original` is not a string.
 ```javascript
 // Listens for new messages added to /messages/:documentId/original
 // and saves an uppercased version of the message
@@ -16,6 +17,10 @@ Snippet taken from https://firebase.google.com/docs/functions/get-started
 exports.makeuppercase = onDocumentCreated("/messages/{documentId}", (event) => {
   // Grab the current value of what was written to Firestore.
   const original = event.data.data().original;
+  // Exit when the value is not a string.
+  if (typeof original !== "string") {
+    return null;
+  }
 
   // Access the parameter `{documentId}` with `event.params`
   logger.log("Uppercasing", event.params.documentId, original);
@@ -57,6 +62,7 @@ In addition to listening for events with a background function, you can call fun
 - Python and Dart (experimental) are also offered by Firebase; this skill covers Node.js only.
 - Use cases, HTTP triggers, scheduled functions, TypeScript, and locations are separate official pages that are linked by URL until they are added to this skill.
 - Corrected: redirect tracking parameters (`sa`, `ust`, `usg`) are removed from the Cloud Build logs link.
+- Adapted: the uppercase sample exits when `original` is missing or not a string, because any client with write access can store another type and `toUpperCase()` would throw.
 - Source: https://firebase.google.com/docs/functions (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

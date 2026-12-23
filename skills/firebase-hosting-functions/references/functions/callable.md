@@ -28,7 +28,7 @@ exports.addmessage = onCall((request) => {
   // ...
 });
 ```
-The `request` parameter contains the client data and the context, such as `auth`:
+The `request` parameter contains the client data and the context, such as `auth`. Run the checks in [Handle errors](#handle-errors) before this code, because `text` is untrusted input and `request.auth` is undefined for unauthenticated calls:
 ```javascript
 // Message text passed from the client.
 const text = request.data.text;
@@ -250,6 +250,7 @@ Before you launch your app, you should enable [App Check](https://firebase.googl
 - The server sample exports `addmessage`, while the client samples call `addMessage`. Use the exported name.
 - Omitted: the namespaced web API, Apple, Android, C++, Unity, and the experimental Dart SDK.
 - Adapted: the missing `);` is added to the server snippet, the streaming sample validates the type, number, and coordinate range of `locations` (`MAX_LOCATIONS` is an example value), and the CORS regular expression is anchored.
+- The streaming sample does not check `request.auth`, so any client that can reach the function can trigger the external API calls. Add the authentication check and App Check enforcement when the data is not public.
 - Source: https://firebase.google.com/docs/functions/callable (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

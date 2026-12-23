@@ -217,6 +217,7 @@ During the transition period, both functions will trigger on the same event. Thi
 - Corrected: the official table lists `({ snapshot, context })` for every Cloud Firestore and Realtime Database trigger. In the `firebase-functions` 7.4.1 types, the updated and written triggers (including the `WithAuthContext` variants) expose `change` instead, so the table splits those rows.
 - Corrected: the official page puts the delimiter row of the provider mapping table above its header row.
 - Omitted: the sample output of `functions:config:export` (broken code fence in the source), the 1st gen "before" samples for parameterized configuration and runtime options, and some passthrough (including the `myPubSub.run()` sample) and destructuring migration code; step 4 therefore names the `run` method instead of `myPubSub.run()`.
+- `cors: true` in the samples allows requests from every origin. Pass a list of allowed origins when the function is not meant to be public.
 - Source: https://firebase.google.com/docs/functions/2nd-gen-upgrade (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

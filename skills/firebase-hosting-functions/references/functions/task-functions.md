@@ -92,7 +92,7 @@ exports.enqueuebackuptasks = onRequest(async (_request, response) => {
 });
 ```
 - The sample code tries to spread out execution of tasks by associating a delay of Nth minutes for the Nth task. This translates to triggering \~ 1 task/minute. Note that you can also use `scheduleTime` (Node.js) or `schedule_time` (Python) if you want Cloud Tasks to trigger a task at a specific time.
-- The sample code sets the maximum amount of time Cloud Tasks will wait for a task to complete. This deadline applies to each attempt: if the function does not respond within 5 minutes, that attempt is cancelled and marked as a `DEADLINE_EXCEEDED` failure, and Cloud Tasks retries the task following the retry configuration of the queue. The total retry period is controlled by the queue, not by this deadline: Cloud Tasks stops retrying only after both the `maxAttempts` and the `maxRetrySeconds` limits in `retryConfig` are met.
+- The sample code sets the maximum amount of time Cloud Tasks will wait for a task to complete. This deadline applies to each attempt: if the function does not respond within 5 minutes, that attempt is cancelled and marked as a `DEADLINE_EXCEEDED` failure, and Cloud Tasks retries the task following the retry configuration of the queue. The total retry period is controlled by the queue, not by this deadline: when both `maxAttempts` and `maxRetrySeconds` are set in `retryConfig`, Cloud Tasks stops retrying only after both limits are met.
 ### Test task queue functions
 For most cases, the Cloud Functions emulator is the best way to test task queue functions. See the Emulator Suite documentation to learn how to [instrument your app for task queue functions emulation](./local-emulator.md).
 > **Important:** Note that this configuration set in the Admin SDK is applied on a per-task basis, unlike retry and rate limit configuration, which are applied per-queue. You can enqueue multiple tasks with the Admin SDK for the same function with different configurations (`scheduleTime`) and so on.
@@ -146,6 +146,8 @@ gcloud functions add-invoker-policy-binding "${FUNCTION_NAME}" \
 - Corrected: the official page says the task is cancelled if the whole process, including retries, takes more than 5 minutes. The `firebase-admin` 14.7.0 types define `dispatchDeadlineSeconds` as the deadline for each request sent to the worker, after which the attempt fails and is retried. The stop condition for retries comes from the [Cloud Tasks queue configuration](https://docs.cloud.google.com/tasks/docs/configuring-queues) page (checked 2026-12-23).
 - Corrected: the broken fragment (`#impersonate-sa-%0Alevel`) is removed from the IAM documentation link.
 - Adapted: the broken line continuations in the `curl` command are fixed, its URL is quoted, and shell variables in the `gcloud` commands are quoted.
+- `maxAttempts` includes the first attempt, so `maxAttempts: 5` means at most 4 retries, although the table says "retried up to 5 times" ([`RetryConfig`](https://docs.cloud.google.com/tasks/docs/reference/rpc/google.cloud.tasks.v2), checked 2026-12-23).
+- The text describes a delay of N minutes for the Nth task, but the sample delays each batch of `HOURLY_BATCH_SIZE` tasks by N hours. Follow the code.
 - Source: https://firebase.google.com/docs/functions/task-functions (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
