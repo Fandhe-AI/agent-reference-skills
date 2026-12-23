@@ -71,9 +71,15 @@ FROM
 - Index size and storage can be checked with the `INFORMATION_SCHEMA.VECTOR_INDEXES` view (also shows coverage). Limits: see Vector index limits and generative AI function limits on the BigQuery quotas page.
 - These functions call Vertex AI (Agent Platform) embedding models from BigQuery; the Gemini Developer API and the `google-genai` SDK are in `google-gemini-api`.
 - Source: https://docs.cloud.google.com/bigquery/docs/vector-search-intro (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- AI indexes (Preview) let `AI.SEARCH` search text columns without managing embeddings or vector indexes. Each table has at most one AI index, and a table with one can't have a vector index or an automatically generated embedding column (see ai-index.md).
+- `VECTOR_SEARCH` has a single query syntax (generally available) that improves performance when you search for a single vector (see search_functions.md).
+- `AI.EMBED` also accepts the built-in `embeddinggemma-2` model (Preview): 8,192-token context window, for long text and code; billed for compute and model input tokens. The built-in `embeddinggemma-300m` model is generally available.
+- Source: https://docs.cloud.google.com/bigquery/docs/vector-search-intro (retrieved 2026-12-24; AI index limits only)
+- Source: https://docs.cloud.google.com/bigquery/docs/release-notes (retrieved 2026-12-24)
 
 ## Related
 
 - [vector-index-intro.md](./vector-index-intro.md)
 - [generative-ai-overview.md](./generative-ai-overview.md)
 - [ai-introduction.md](./ai-introduction.md)
+- [ai-index.md](./ai-index.md)

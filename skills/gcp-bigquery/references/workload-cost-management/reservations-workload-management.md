@@ -86,7 +86,7 @@ OPTIONS (
 
 ## Notes
 
-- Projects use the single most specific reservation: a project assignment overrides a folder assignment, which overrides an organization assignment. Without an assigned or inherited reservation, jobs use on-demand pricing. Assigning to `None` always uses on-demand pricing.
+- Projects use the single most specific reservation: a project assignment overrides a folder assignment, which overrides an organization assignment. Without an assigned or inherited reservation, jobs use on-demand pricing. Assigning to `None` always uses on-demand pricing. With assignment precedence (Preview), a higher `precedence` value is applied before the hierarchy is considered (see conditional-assignments.md).
 - Flexible assignment: specify a reservation at query runtime (CLI, UI, SQL, or API) in the same region; requires the `bigquery.reservations.use` permission (included in `roles/bigquery.resourceAdmin` and `roles/bigquery.resourceEditor`); an Enterprise Plus default can be overridden only with an Enterprise Plus reservation. IAM conditions on the administration project can restrict `bigquery.reservations.use` by reservation name.
 - Create a dedicated administration project (for example `bq-COMPANY_NAME-admin`); only projects in the same Organization can be assigned; reservations and commitments cannot move to another administration project. The administration project is billed for committed slots.
 - `PIPELINE` assignment removes load and extract jobs from the free shared pool (shown as `default-pipeline`); monitor capacity. Without `BACKGROUND` assignments, CDC background jobs (job ID contains `queueworker_cdc_background_merge_coalesce`) use on-demand pricing.
@@ -100,9 +100,11 @@ OPTIONS (
 - The source writes the permission as `reservations.use`; its full IAM name is `bigquery.reservations.use`.
 - Source: https://docs.cloud.google.com/bigquery/docs/reservations-workload-management (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
 - Snippets taken from https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language (retrieved 2026-11-19).
+- Source: https://docs.cloud.google.com/bigquery/docs/reservations-assignments (retrieved 2026-12-24; assignment precedence only)
 
 ## Related
 
 - [slots.md](./slots.md)
 - [editions-intro.md](./editions-intro.md)
 - [best-practices-costs.md](./best-practices-costs.md)
+- [conditional-assignments.md](./conditional-assignments.md)
