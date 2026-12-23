@@ -8,7 +8,7 @@ user-invocable: false
 
 対象バージョン: Rive docs ([rive.app/docs](https://rive.app/docs/llms.txt)、版数なし) を 2026-12-23 に差分再取得（初回取得は 2026-10-16、前回 2026-12-10。rive-docs `b6cc9ea` と照合）。参考版は `@rive-app/webgl2` 2.61.0 / `@rive-app/react-webgl2` 4.45.0（npm `latest`。型定義は 2.61.0 の `rive.d.ts` で照合）。script fetch は Web `2.60.0+`・React `4.44.0+`、WebXR（`xr` / `enterXR`、実験的）は Web 2.61.0（docs ページ無し、リリースノートと型定義が根拠）、Noto fallback の取得は Web v2.59.0・React v4.43.0。`deferDecoding` は Web v2.51.0・React v4.40.0、`enableSettling` は Web v2.52.0・React v4.40.0、`enableInkbleed` / `inkbleed`（実験的、webgl2 のみ）は 2026-12-10 に追加。`stateMachine` パラメーターと非推奨化は Web v2.41.0、GPU Canvas (`enableGPUCanvas`) は v2.42.0、Web のテキスト入力 (hidden input) は v2.44.0・Gamepad 入力は `2.48.0+`、React のテキスト入力は v4.36.0、`useStateMachineInput` の非推奨化は React v4.33.0。
 
-未追従: AnimaScript API reference（`scripting/animascript/`）、2026-12-10 より前の差分のうち `editor/data-binding`・`editor/state-machine`・`editor/layouts`（scrolling を除く）・`cli/`・scripting の configuration / creating-scripts / util-scripts / keyboard-shortcuts の本文、Rive Cloud（`RuntimeLoader.setCloud`）と `@rive-app/webgpu`。
+未追従: AnimaScript API reference（`scripting/animascript/`）、2026-12-10 より前の差分のうち `editor/data-binding`・`editor/state-machine`・`editor/layouts`（scrolling を除く）・`cli/`・scripting の configuration / creating-scripts / util-scripts / keyboard-shortcuts の本文、Rive Cloud の詳細（`rive/cloud` のスクリプト API。`RuntimeLoader.setCloud` は `runtimes-web/rive-methods.md` に記載のみ）と `@rive-app/webgpu`。
 
 ## ディレクトリ構成
 
