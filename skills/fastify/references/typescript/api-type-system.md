@@ -137,12 +137,13 @@ All hook handler types share the generics `<RawServer, RawRequest, RawReply, Req
 | `fastify.onSendHookHandler<OnSendPayload, ...>` | 6 | May only change payload to a string, Buffer, stream, `ReadableStream`, `Response`, or null |
 | `fastify.onResponseHookHandler` | 7 (last) | Runs after the response is sent; cannot send more data to the client |
 | `fastify.onErrorHookHandler` | — | For logging/headers on error only; not for changing the error; runs before the custom error handler |
-| `fastify.onRouteHookHandler` | — | Synchronous; fires when a route is registered, receives `RouteOptions & { routePath, path, prefix, isGeneratedHeadRoute }` |
+| `fastify.onRouteHookHandler` | — | Synchronous; fires when a route is registered, receives `RouteOptions & { path, prefix }` |
 | `fastify.onRegisterHookHandler` | — | Fires when a new encapsulation context is created; not called for plugins wrapped in `fastify-plugin` |
 | `fastify.onCloseHookHandler` | — | Fires on `fastify.close()`, useful for shutting down external connections |
 
 ## Notes
 
+- At v5.12.10, `types/hooks.d.ts` types the `onRouteHookHandler` options as `RouteOptions & { routePath, path, prefix, isGeneratedHeadRoute }`, which is more than `Reference/TypeScript.md` lists. Source: https://github.com/fastify/fastify/blob/v5.12.10/types/hooks.d.ts
 - `FastifyPlugin` (unparameterized) is deprecated; use `FastifyPluginCallback` or `FastifyPluginAsync` instead, since `FastifyPlugin` cannot correctly infer types for async functions.
 - `FastifyRequestContext` / `FastifyReplyContext` are documented upstream as potentially incomplete.
 - `onErrorHookHandler`'s `done` callback does not accept an error argument, unlike the other lifecycle hooks.
