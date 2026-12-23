@@ -18,7 +18,7 @@ cmake --build . --config Release -j 4
 | CMake | 3.18+ |
 | Python | 3.6+ |
 | `--config` | `Release` / `Debug` — build type passed to `cmake --build` |
-| `CMAKE_SUPPRESS_REGENERATION` | `ON` | Prevents unnecessary CMake reruns (requires manual reruns when CMakeLists changes) |
+| `CMAKE_SUPPRESS_REGENERATION` | `ON` — Prevents unnecessary CMake reruns (requires manual reruns when CMakeLists changes) |
 
 ## Notes
 
