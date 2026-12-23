@@ -184,6 +184,7 @@ dispatches a schedule once and returns `{scheduleId, sessionIds}`.
 
 ## Notes
 
+- `/v1/mcp` and `/v1/mcp/tools` are MCP endpoints served by an Agent SDK (`@grok/agent-sdk`) server, distinct from the MCP server configuration of Claude Code, OpenAI Codex, and OpenCode.
 - MCP endpoint: both MCP routes use stateless streamable HTTP, so they take `POST` and return `405` for `GET` and `DELETE`. `/v1/mcp` serves `ask`, `check`, and `call_tool` when server tools exist, behind the session API auth chain. `/v1/mcp/tools` serves only deterministic server tools, behind the CLI-level loopback, bearer, or anonymous auth chain. [MCP connections](./reference-connections.md) connects one agent to another. This is the Agent SDK's own MCP endpoint, not a Claude Code, Codex, or OpenCode MCP server.
 - Source: https://docs.grok.com/build/agents-window/agent-sdk/reference/http-api (retrieved 2026-12-23)
 
