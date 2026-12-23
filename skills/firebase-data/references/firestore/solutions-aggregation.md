@@ -84,7 +84,7 @@ exports.aggregateRatings = functions.firestore
           avgRating: newAvgRating,
           numRatings: newNumRatings
         });
-        transaction.set(eventRef, { processedAt: context.timestamp });
+        transaction.set(eventRef, { processedAt: new Date(context.timestamp) });
       });
     });
 ```
