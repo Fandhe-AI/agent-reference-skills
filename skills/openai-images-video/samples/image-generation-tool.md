@@ -69,6 +69,7 @@ response_fwup = client.responses.create(
 
 ## Notes
 
+- Updated 2026-12-23: the mainline model in the Responses API examples is `gpt-6.3-astra`, as in the current official guide https://developers.openai.com/api/docs/guides/tools-image-generation (`.md` twin retrieved 2026-12-23).
 - Generated images arrive base64-encoded in `output` items of type `image_generation_call`, under the `.result` field.
 - The top-level `model` is a mainline Responses model; the image model is set separately in the tool's `model` field (`gpt-image-2.5-sunburst` for precise editing, `gpt-image-2.5-flare` for fast, high-quality generation).
 - Multi-turn editing works via either `previous_response_id` (chain full context) or by passing the prior `image_generation_call` id back in `input` (reference a specific image).

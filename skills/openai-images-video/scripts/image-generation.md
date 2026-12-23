@@ -218,3 +218,7 @@ tools:
 input: Generate an image of a gray tabby cat hugging an otter with an orange scarf.
 YAML
 ```
+
+## Notes
+
+- Updated 2026-12-23: the mainline model in the Responses API examples is `gpt-6.3-astra`, as in the current official guide https://developers.openai.com/api/docs/guides/tools-image-generation (`.md` twin retrieved 2026-12-23).

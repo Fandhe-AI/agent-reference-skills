@@ -4,7 +4,7 @@ Prompting guide for the GPT Image models: choosing a model, model parameters, mi
 
 ## Signature / Usage
 
-The guide's "Run a complete example" (Python): generate four transparent PNG logo variations, then edit an input image into a transparent cutout. This runnable example remains pinned to `gpt-image-2`; use it as a baseline, then choose an available model and its supported request settings for your evaluation.
+The guide's "Run a complete example" (Python): generate four transparent PNG logo variations, then edit an input image into a transparent cutout. This runnable example remains pinned to `gpt-image-2.5-sunburst`; use it as a baseline, then choose an available model and its supported request settings for your evaluation.
 
 ```python
 import base64
@@ -186,7 +186,8 @@ Repeated edits can still change details you intended to preserve. Restate those 
 
 ## Notes
 
-- Deprecations (official deprecations page, retrieved 2026-11-14): `gpt-image-1` was removed on October 23, 2026; `gpt-image-1.5`, `gpt-image-1-mini`, and `chatgpt-image-latest` had a December 1, 2026 shutdown date (passed); `gpt-image-2` on February 10, 2027. The deprecations page lists `gpt-image-2.6-sunburst` or `gpt-image-2.6-flare` as the replacement for the latter three groups. The tab text below that still says "validate with `gpt-image-2`" is the guide's own earlier wording.
+- Deprecations (official deprecations page, retrieved 2026-11-14): `gpt-image-1` was removed on October 23, 2026; `gpt-image-1.5`, `gpt-image-1-mini`, and `chatgpt-image-latest` had a December 1, 2026 shutdown date (passed); `gpt-image-2` is scheduled for removal on February 10, 2027. The deprecations page lists `gpt-image-2.6-sunburst` or `gpt-image-2.6-flare` as the replacement for the latter three groups. The tab text below that still says "validate with `gpt-image-2`" is the guide's own earlier wording.
+- Updated 2026-12-23: the runnable example follows the current official page (model `gpt-image-2.5-sunburst`, input image passed as a filename / path / MIME tuple). Source: https://developers.openai.com/api/docs/guides/image-prompting (`.md` twin retrieved 2026-12-23).
 - Source (2.6 sections): https://developers.openai.com/api/docs/guides/image-prompting (`.md` twin retrieved 2026-11-14). The guide opens with the GPT-Image-2.6 guide and keeps a second, GPT Image 2.5 copy of the same sections (`data-legacy-heading-model="gpt-image-2.5"`); this page's GPT Image 2.5 / 2 / 1.5 material comes from the legacy copy and reference tabs.
 - The guide also contains scenario examples (style and lighting, infographics, exact-text ads, reusable logos, comic strips, UI mockups, slides and charts, translation with layout preservation, style transfer, identity-preserving clothing edits, reference combining, transparent cutouts, sketch-to-render, object removal, multi-turn refinement). Each has a sample prompt and settings on the official page; they are not reproduced here. Original prompts and runnable workflows: the pinned cookbook notebook, https://github.com/openai/openai-cookbook/blob/d310dfa05d20fb653caa9c1c4b89ac1a4aeeeae4/examples/multimodal/image-gen-models-prompting-guide.ipynb
 

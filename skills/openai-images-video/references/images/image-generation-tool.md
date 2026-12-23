@@ -97,6 +97,7 @@ Image models used by the tool (`model` field): `gpt-image-2.5-sunburst`, `gpt-im
 
 ## Notes
 
+- Updated 2026-12-23: the mainline model in the Responses API examples is `gpt-6.3-astra`, as in the current official guide https://developers.openai.com/api/docs/guides/tools-image-generation (`.md` twin retrieved 2026-12-23).
 - Distinct from `images.generate` / `images.edit` on the standalone Images API (`image-generation.md`) — the tool adds multi-turn editing and accepts File IDs as input images, but Responses API requests also bill the mainline model's own token usage.
 - For GPT Image 2 and GPT Image 2.5, cached input pricing applies only through this tool in the Responses API (not to direct Images API requests). Cached token counts aren't included in the response's `usage`.
 - GPT-Image-2.6 (`gpt-image-2.6-sunburst` / `gpt-image-2.6-flare`, changelog Nov 4, 2026) is documented for the Images API (`image-generation.md`). As of 2026-11-14 the official tool guide still names only the GPT-Image-2.5 models for this tool (the image generation guide says markup edits through the Responses API should use a mask instead). Source: https://developers.openai.com/api/docs/guides/tools-image-generation (retrieved 2026-11-14).
