@@ -24,7 +24,7 @@ tool use / Agent Skills / MCP 定義を担当）。
 
 未追従・未収録:
 
-- 本文全体を再照合していないページは、last verified が 2026-12-23 より前のまま（2026-12-23 は差分のある箇所だけを直したページを含む）
+- 本文全体を再照合していないページは、last verified が 2026-12-23 より前のまま。2026-12-23 に差分のある箇所だけを直したページは、`Source:` 行に更新日を記載
 - MCP tunnels の Claude Enterprise ページは概要（上限・認証情報・releases を含む）だけを収録。`https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/` 配下の setup / configuration / security / troubleshooting など残りのページは未収録
 
 ## ディレクトリ構成

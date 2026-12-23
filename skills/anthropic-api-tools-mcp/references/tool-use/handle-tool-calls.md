@@ -37,7 +37,7 @@ Parse `tool_use` blocks, format `tool_result` responses, and signal errors with 
 - `content` may be omitted entirely for an empty tool result.
 - Messages API streaming/caching/thinking general mechanics: see anthropic-api-core skill.
 - Async tools: with `status`, a call's first `tool_result` must still immediately follow its `tool_use`; later blocks for that call go in later messages. See make-tool-calls-async.md for the field's values and what the request and loop need.
-- Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls (fetched 2026-11-14; async-tools additions re-checked 2026-12-10)
+- Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls (fetched 2026-11-14; async-tools additions re-checked 2026-12-10) (model, platform or error-code details updated 2026-12-23)
 
 ## Related
 

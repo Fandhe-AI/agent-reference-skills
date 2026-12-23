@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-platform/overview (with https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/overview) / last verified: 2026-12-23 -->
+<!-- source: https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-platform/overview (with https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/overview) / last verified: 2026-11-14 -->
 
 # MCP tunnels
 
@@ -48,7 +48,7 @@ curl https://api.anthropic.com/v1/messages \
 
 ## Notes
 
-- Source: https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-platform/overview (fetched 2026-12-23)
+- Source: https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-platform/overview (fetched 2026-12-23; changed points updated, rest of page last verified 2026-11-14)
 - Source: https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/overview (fetched 2026-12-23; product selection page)
 - If the server is already reachable from the internet, connect to it directly instead of using a tunnel.
 - Availability: research preview on Claude API only (Messages API and Managed Agents), every model; not eligible for zero data retention or HIPAA. Applicable endpoint: `/v1/tunnels`.

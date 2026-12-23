@@ -84,7 +84,7 @@ Only a custom tool defined in the request. Not async: server tool or MCP connect
 - Empty response (`content` has no blocks): leave it out of `messages`. The API accepts it with the late result after it, but Claude might call `wait` and not report the result.
 - Text the API adds: short text in running and late results counts toward input tokens (one or two tokens per output line in a late result); the wait tool can add a short paragraph to the system prompt (uses context window, not counted as input tokens). Claude's per-call reference text is not the call `id`; do not send or parse it.
 - Worked example (3 requests): user task -> Claude calls `run_tests`; running result -> Claude says tests are running and calls `wait`; after 4 minutes, `wait` answer plus late result -> Claude reports the failure. Official example request uses model `claude-opus-5-6` with `anthropic-version: 2026-10-21`.
-- Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async (fetched 2026-12-10)
+- Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async (fetched 2026-12-10) (model, platform or error-code details updated 2026-12-23)
 
 ## Related
 

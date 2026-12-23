@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool / last verified: 2026-12-23 -->
+<!-- source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool / last verified: 2026-11-14 -->
 
 # Computer use tool
 
@@ -92,7 +92,7 @@ Partner-operated platforms set their own retirement schedules.
 - Image limits: returned screenshot/zoom images must already fit the model's limits (the API does not downscale; oversize is a validation error). Opus 4.7 and later models, including every toolset model, accept up to 2,576 px on the long edge and 4,784 visual tokens (`ceil(w/28) * ceil(h/28)`, about 3.75 MP); earlier models 1,568 px / about 1.15 MP. Once a request carries more than 20 images, every image is held to a stricter per-side limit; resize or keep 20 or fewer.
 - Screenshot history: each screenshot costs roughly 1,000-1,800 input tokens. Keep one cache breakpoint after system prompt and tools plus up to three on the latest `tool_result` blocks (at most one per turn in a batch). On models with preserved thinking, use on-demand compaction (beta) and avoid client-side pruning, because removing an earlier screenshot invalidates later thinking blocks; on other models, prune in batches (e.g. keep the last 3, prune every 25 turns). If you must prune on a model with preserved thinking, send the `thinking-binding-controls-2026-08-01` beta header with `thinking.type: "adaptive"` and `thinking.block_binding.prefix_mismatch_behavior: "drop_block"` on the first pruned request and every later one. `drop_block` does not work with `thinking.type` `"disabled"` or `"between_tools"`; there, remove every `thinking` / `redacted_thinking` block after the earliest pruned screenshot.
 - Effort tips apply to `computer_20251124` only: Opus 4.7 `high` (or `low` for throughput), Sonnet 4.6 / Opus 4.6 `medium`, avoid `max`.
-- Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool (fetched 2026-12-23)
+- Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool (fetched 2026-12-23; changed points updated, rest of page last verified 2026-11-14)
 - Pricing: declaring `computer_toolset_20260801` with default members adds about 4,500 input tokens (about 4,590 on Claude Sonnet 5, about 4,520 on the other supported models); disabling `zoom` removes about 410. The 466-499 system prompt tokens and about 735 tokens per tool definition apply to `computer_20251124` / `computer_20250124` only. Plus screenshot and zoom image tokens (vision pricing) and tool-result tokens; bash / text-editor tools alongside have their own costs.
 
 ## Related

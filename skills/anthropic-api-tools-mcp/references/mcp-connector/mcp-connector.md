@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/agents-and-tools/mcp-connector / last verified: 2026-12-23 -->
+<!-- source: https://platform.claude.com/docs/en/agents-and-tools/mcp-connector / last verified: 2026-11-14 -->
 
 # MCP connector
 
@@ -52,7 +52,7 @@ Connect to remote Model Context Protocol (MCP) servers directly from the Message
 - Server names on Claude Opus 5.6 and Claude Sonnet 5.6: the API also checks them, including names in `mcp_tool_use` blocks you send back. An empty or too long name, or one with an unsupported character (such as the colon in `localhost:8080`), returns 400 with error code `mcp_server_name_invalid`. Use a short name of ASCII letters, digits, hyphens and underscores.
 - Response blocks: `mcp_tool_use` (`id` like `mcptoolu_...`, `name`, `server_name`, `input`) and `mcp_tool_result` (`tool_use_id`, `is_error`, `content`). `content` holds `text` blocks and, when you get images from MCP tools, `image` blocks.
 - OAuth: you obtain and refresh the access token yourself and pass it as `authorization_token` (MCP inspector `npx @modelcontextprotocol/inspector` can obtain one for testing).
-- Source: https://platform.claude.com/docs/en/agents-and-tools/mcp-connector (fetched 2026-12-23)
+- Source: https://platform.claude.com/docs/en/agents-and-tools/mcp-connector (fetched 2026-12-23; changed points updated, rest of page last verified 2026-11-14)
 - Only `tools` calls from the MCP spec are supported (no prompts/resources); server must be publicly exposed via Streamable HTTP or SSE (no local STDIO).
 - Config precedence: tool-specific `configs` > set-level `default_config` > system defaults. Every server in `mcp_servers` must be referenced by exactly one MCPToolset.
 - Claude does not call an MCP tool for general knowledge questions about a connected service (for example "how do Notion databases work?" is answered directly; "what's in my Projects database?" triggers the tool). Steer this through the system prompt.

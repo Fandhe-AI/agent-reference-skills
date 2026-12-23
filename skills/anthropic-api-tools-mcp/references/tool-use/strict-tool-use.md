@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use / last verified: 2026-12-23 -->
+<!-- source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use / last verified: 2026-11-14 -->
 
 # Strict tool use
 
@@ -38,8 +38,8 @@ Set `strict: true` on a tool definition to guarantee Claude's tool inputs match 
 - Uses the same grammar compilation pipeline as structured outputs; supports the same JSON Schema subset (see Structured Outputs docs for limitations).
 - Tool schemas compiled for strict mode are cached up to 24 hours since last use; prompts/responses are not retained beyond the API response. Strict tool use is HIPAA eligible, but PHI must not be included in `input_schema` property names, `enum`/`const` values, or `pattern` regexes — only in message content.
 - Not supported together with programmatic tool calling (see programmatic-tool-calling.md).
-- Availability: every model; stable on Claude API, Amazon Bedrock (incl. bedrock-runtime), Claude Platform on AWS, Claude Models on Google Cloud (Google managed), and Microsoft Foundry. Zero data retention: qualified (excludes Covered Models); only the JSON schema is cached, up to 24 hours since last use.
-- Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use and https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools (fetched 2026-12-23)
+- Availability: every model; stable on Claude API, Amazon Bedrock (incl. bedrock-runtime), Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed and Google managed), and Microsoft Foundry. Zero data retention: qualified (excludes Covered Models); only the JSON schema is cached, up to 24 hours since last use.
+- Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use and https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools (fetched 2026-12-23; changed points updated, rest of page last verified 2026-11-14)
 
 ### When a call does not match
 
