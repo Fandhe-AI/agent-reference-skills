@@ -31,7 +31,7 @@ If the storage reaches 100% capacity or runs out of file system inodes, Cloud Sh
 
 4. Remove build caches and temporary files.
 
-   > **Warning:** the `rm -rf` below permanently deletes these cache directories. `.m2/repository` can also hold artifacts you installed locally that cannot be downloaded again. Check what they contain first; the `du` command below shows only their sizes.
+   > **Warning:** the `rm -rf` below permanently deletes these cache directories. Check what they contain first; the `du` command below shows only their sizes. The official command also deletes `.m2/repository`, but that directory can hold artifacts you installed locally that cannot be downloaded again, so it is not in the removal below: delete only individual artifacts there that you have confirmed you can download again.
 
    Adapted (not in the official docs): the user name is held in one variable guarded by `${cs_user:?}` with quoted paths, and a size check of the same directories is added before the removal.
 
@@ -40,11 +40,11 @@ If the storage reaches 100% capacity or runs out of file system inodes, Cloud Sh
    du -sh -- "/home/${cs_user:?}/.cache" "/home/${cs_user:?}/.npm" "/home/${cs_user:?}/.m2/repository" "/home/${cs_user:?}/.gradle/caches" "/home/${cs_user:?}/.gradle/wrapper"
    ```
 
-   Adapted (not in the official docs): same guarded variable and quoted paths as the size check above.
+   Adapted (not in the official docs): same guarded variable and quoted paths as the size check above; `.m2/repository` is left out.
 
    ```sh
    cs_user="${SUDO_USER:-$USER}"
-   rm -rf -- "/home/${cs_user:?}/.cache" "/home/${cs_user:?}/.npm" "/home/${cs_user:?}/.m2/repository" "/home/${cs_user:?}/.gradle/caches" "/home/${cs_user:?}/.gradle/wrapper"
+   rm -rf -- "/home/${cs_user:?}/.cache" "/home/${cs_user:?}/.npm" "/home/${cs_user:?}/.gradle/caches" "/home/${cs_user:?}/.gradle/wrapper"
    ```
 
 5. Clean up Python bytecode files. Preview the directories first:
@@ -125,7 +125,7 @@ gcloud config set accessibility/screen_reader false
 
 ## Notes
 
-- Adapted from the official docs: the official cache removal is a single `rm -rf` of `/home/${SUDO_USER:-$USER}/...` paths; here the user name goes through `${cs_user:?}` with quoted paths and a `du -sh` size check comes first. The `find` preview and removal are split into two fences, with the same `${cs_user:?}` guard and `-prune` added.
+- Adapted from the official docs: the official cache removal is a single `rm -rf` of `/home/${SUDO_USER:-$USER}/...` paths; here the user name goes through `${cs_user:?}` with quoted paths, a `du -sh` size check comes first, and `.m2/repository` is not deleted because locally installed artifacts there may not be recoverable. The `find` preview and removal are split into two fences, with the same `${cs_user:?}` guard and `-prune` added.
 - Cloud Shell is intended for interactive use only. Coin mining and network scanning using Cloud Shell are strictly prohibited; violating the Terms of Service results in Cloud Shell being disabled for your account.
 - If your session is terminated and can't be re-established because you violated a service limit or the terms of service, Cloud Shell displays an error with additional information; to appeal, open a ticket with details on your workload at Google Cloud console Support (https://console.cloud.google.com/support).
 - The majority of these limits are not present in Cloud Workstations.
