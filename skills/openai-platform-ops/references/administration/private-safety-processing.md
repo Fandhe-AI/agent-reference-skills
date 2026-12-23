@@ -66,15 +66,6 @@ curl --fail-with-body -sS -X POST \
 
 ## Options / Props
 
-### Models that require PSP
-
-Projects using Zero Data Retention or Modified Abuse Monitoring set up PSP before using these models.
-
-| Model | Model ID |
-|---|---|
-| GPT-6 Cyber | `gpt-6-cyber` |
-| GPT-6.2 Cyber | `gpt-6.2-cyber` |
-
 `provider` object fields by `type`:
 
 | type | Fields |
@@ -102,6 +93,15 @@ Common errors:
 | `401 customer_storage_not_ready` | Check validated storage exists for the project's geography. |
 | `incorrect_hostname` | Use the hostname matching the fixed-residency project. |
 | `503 external_storage_validation_unavailable` | Retry later; contact support if it persists. |
+
+### Models that require PSP
+
+Projects using Zero Data Retention or Modified Abuse Monitoring set up PSP before using these models.
+
+| Model | Model ID |
+|---|---|
+| GPT-6 Cyber | `gpt-6-cyber` |
+| GPT-6.2 Cyber | `gpt-6.2-cyber` |
 
 ## Notes
 
