@@ -68,7 +68,7 @@ OIDC authentication from Google Cloud: Go, C#, Ruby in all supported versions; J
 
 ## Notes
 
-- Field names matching `__.*__` are escaped by adding `r:` in Firestore: BSON `__foo__` becomes `__r:foo__`.
+- Field names matching `__.*__` (except reserved names matching `__fs_.*__`, `__.{1,3}:.*__` or `__esc.*__`) are escaped by adding `r:` in Firestore: BSON `__foo__` becomes `__r:foo__`. Empty field names (`""`) are stored as `__empty__`; a field named `__empty__` is escaped to `__r:empty__`.
 - Some tools need a connection string; `gcloud firestore databases connection-string` returns it (https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/connection-string).
 - The source also shows Java, Android Java and Go samples for BSON types, and older supported-feature pages (4.0, 3.6).
 - Source: https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/supported-data-types-drivers (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
