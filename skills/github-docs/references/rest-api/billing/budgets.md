@@ -51,7 +51,7 @@ curl -L \
 | Name | Type | 説明 |
 |---|---|---|
 | `budget_amount` | integer | 予算額（整数ドル）。ライセンス型プロダクトではライセンス数 |
-| `prevent_further_usage` | boolean | 予算超過後の追加支出を止めるか。`false` はアラートだけの予算（user レベルのスコープを含む） |
+| `prevent_further_usage` | boolean | 予算超過後の追加支出を止めるか。`false` はアラートだけの予算（user レベルのスコープを含むと原文は記すが、`user` スコープのアラートは常に無効） |
 | `budget_alerting` | object | `will_alert`（boolean）と `alert_recipients`（login の配列）。`user` スコープでは指定すると拒否される（アラートは常に無効） |
 | `budget_scope` | string | `organization` / `repository` / `multi_user_customer` / `user`。`user` と `multi_user_customer` は `budget_product_sku` が `ai_credits` または `premium_requests` の場合のみ |
 | `budget_entity_name` | string | 予算対象のエンティティ名。`repository` スコープではリポジトリ名または `owner/repo`。`organization` / `multi_user_customer` / `user` では使わない（`user` は `user` フィールドで指定） |
@@ -65,7 +65,7 @@ curl -L \
 | Name | Type | 説明 |
 |---|---|---|
 | `budget_amount` | integer | 予算額（整数ドル） |
-| `prevent_further_usage` | boolean | 予算超過後の追加支出を止めるか。`false` はアラートだけの予算（user レベルのスコープを含む） |
+| `prevent_further_usage` | boolean | 予算超過後の追加支出を止めるか。`false` はアラートだけの予算（user レベルのスコープを含むと原文は記すが、`user` スコープのアラートは常に無効） |
 | `budget_alerting` | object | `will_alert` / `alert_recipients`。`user` スコープでは無視される |
 | `expires_at` | string / null / integer | `YYYY-MM-DD`。`null` または `0` で失効日を削除。既存の `user` スコープ予算のみ |
 
@@ -77,11 +77,11 @@ curl -L \
 
 ## 注意事項
 
-- 1 アカウントあたりの予算数の上限は 40,000
+- 1 アカウントあたりの予算数の上限は 40,000（出典: https://docs.github.com/en/billing/concepts/budgets-and-alerts、取得 2026-12-24）
 - 原文の IMPORTANT 注記: リクエストボディのスキーマには必須フィールドの記載漏れがある。`budget_scope` が `user` のとき `user` フィールド（対象 GitHub ユーザー名）も必須で、省略すると `HTTP 400: Missing required fields: budget_entity_name` が返る。`user` スコープでは `budget_entity_name` は空文字でよい
 - `user` スコープ予算の例（原文）: `budget_amount: 30` / `prevent_further_usage: true` / `budget_scope: "user"` / `budget_entity_name: ""` / `budget_type: "BundlePricing"` / `budget_product_sku: "ai_credits"` / `budget_alerting: {will_alert: false, alert_recipients: []}` / `user: "USERNAME"`（月間 Copilot AI credits を 1 ユーザー 30 USD に制限）
 - ステータスコード: POST は 200 / 400 / 401 / 403 / 404 / 422 / 500、PATCH は 200 / 400 / 401 / 403 / 404 / 422 / 500、GET 一覧は 200 / 403 / 404 / 500、GET 単体・DELETE は 200 / 400 / 403 / 404 / 500 / 503
-- 出典: https://docs.github.com/en/rest/billing/budgets（取得 2026-10、API バージョン `2026-03-10`。`prevent_further_usage` / `budget_entity_name` と上限は 2026-12-24 に再取得）
+- 出典: https://docs.github.com/en/rest/billing/budgets（取得 2026-10、API バージョン `2026-03-10`。`prevent_further_usage` / `budget_entity_name` は 2026-12-24 に再取得）
 
 ## Related
 
