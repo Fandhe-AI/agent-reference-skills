@@ -8,6 +8,120 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `qapps:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `qapps` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/deploy-q-apps-iam-permissions.html (lines 32-138 of its Markdown twin https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/deploy-q-apps-iam-permissions.md, retrieved 2026-12-24, verbatim except for the placeholder braces removed as noted below: a policy example from the service's own documentation):
+
+Adapted (not in the official docs): the Markdown twin wraps 6 placeholder values in this policy in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
+
+```json
+{
+    "Version":"2012-10-17",
+    "Statement": [
+        {
+            "Sid": "QAppsResourceAgnosticPermissions",
+            "Effect": "Allow",
+            "Action": [
+                "qapps:CreateQApp",
+                "qapps:PredictQApp",
+                "qapps:PredictProblemStatementFromConversation",
+                "qapps:PredictQAppFromProblemStatement",
+                "qapps:ListQApps",
+                "qapps:ListLibraryItems",
+                "qapps:CreateSubscriptionToken"
+            ],
+            "Resource": "arn:aws:qbusiness:us-east-1:111122223333:application/application-id"
+        },
+        {
+            "Sid": "QAppsAppUniversalPermissions",
+            "Effect": "Allow",
+            "Action": [
+                "qapps:DisassociateQAppFromUser"
+            ],
+            "Resource": "arn:aws:qapps:us-east-1:111122223333:application/application-id/qapp/*"
+        },
+        {
+            "Sid": "QAppsAppOwnerPermissions",
+            "Effect": "Allow",
+            "Action": [
+                "qapps:GetQApp",
+                "qapps:CopyQApp",
+                "qapps:UpdateQApp",
+                "qapps:DeleteQApp",
+                "qapps:ImportDocument",
+                "qapps:CreateLibraryItem",
+                "qapps:UpdateLibraryItem",
+                "qapps:StartQAppSession",
+                "qapps:DescribeQAppPermissions",
+                "qapps:UpdateQAppPermissions"
+            ],
+            "Resource": "arn:aws:qapps:us-east-1:111122223333:application/application-id/qapp/*",
+            "Condition": {
+                "StringEqualsIgnoreCase": {
+                    "qapps:UserIsAppOwner": "true"
+                }
+            }
+        },
+        {
+            "Sid": "QAppsPublishedAppPermissions",
+            "Effect": "Allow",
+            "Action": [
+                "qapps:GetQApp",
+                "qapps:CopyQApp",
+                "qapps:AssociateQAppWithUser",
+                "qapps:GetLibraryItem",
+                "qapps:CreateLibraryItemReview",
+                "qapps:AssociateLibraryItemReview",
+                "qapps:DisassociateLibraryItemReview",
+                "qapps:StartQAppSession",
+                "qapps:DescribeQAppPermissions"
+            ],
+            "Resource": "arn:aws:qapps:us-east-1:111122223333:application/application-id/qapp/*",
+            "Condition": {
+                "StringEqualsIgnoreCase": {
+                    "qapps:AppIsPublished": "true"
+                }
+            }
+        },
+        {
+            "Sid": "QAppsAppSessionModeratorPermissions",
+            "Effect": "Allow",
+            "Action": [
+                "qapps:ImportDocument",
+                "qapps:GetQAppSession",
+                "qapps:GetQAppSessionMetadata",
+                "qapps:UpdateQAppSession",
+                "qapps:UpdateQAppSessionMetadata",
+                "qapps:StopQAppSession",
+                "qapps:ListQAppSessionData",
+                "qapps:ExportQAppSessionData"
+            ],
+            "Resource": "arn:aws:qapps:us-east-1:111122223333:application/application-id/qapp/*/session/*",
+            "Condition": {
+                "StringEqualsIgnoreCase": {
+                    "qapps:UserIsSessionModerator": "true"
+                }
+            }
+        },
+        {
+            "Sid": "QAppsSharedAppSessionPermissions",
+            "Effect": "Allow",
+            "Action": [
+                "qapps:ImportDocument",
+                "qapps:GetQAppSession",
+                "qapps:GetQAppSessionMetadata",
+                "qapps:UpdateQAppSession",
+                "qapps:ListQAppSessionData"
+            ],
+            "Resource": "arn:aws:qapps:us-east-1:111122223333:application/application-id/qapp/*/session/*",
+            "Condition": {
+                "StringEqualsIgnoreCase": {
+                    "qapps:SessionIsShared": "true"
+                }
+            }
+        }
+    ]
+}
+```
+
 ## Options / Props
 
 ### Actions
@@ -115,8 +229,10 @@ Use `qapps:<Action>` in the `Action` element of an IAM policy. The tables below 
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_qapps.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (2 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `qapps:`.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_qapps.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/deploy-q-apps-iam-permissions.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/deploy-q-apps-iam-permissions.md). The policy example in Signature / Usage is copied from this page of the service's own documentation with the change described in the next line (code in the AWS documentation: MIT-0).
+- Adapted from the official docs: in lines 32-138 the Markdown twin wraps 6 placeholder values of the policy example in double curly braces (for example `{{application-id}}`); only the braces were removed, leaving the values unchanged.
+- Caution about the policy example above (https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/deploy-q-apps-iam-permissions.html): its last two statements apply the condition keys `qapps:UserIsSessionModerator` and `qapps:SessionIsShared` also to `qapps:GetQAppSessionMetadata`, `qapps:UpdateQAppSessionMetadata`, `qapps:ListQAppSessionData` and `qapps:ExportQAppSessionData`, but the actions table does not list these keys for those actions.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 - API operations without an entry: the "API operations defined by" section of the reference has 34 entries for this prefix (the rows of "API operations and the actions they authorize"). For 1 further operation of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
 
