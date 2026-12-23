@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/agent-sdk/custom-tools / last verified: 2026-12-23 -->
+<!-- source: https://code.claude.com/docs/en/agent-sdk/custom-tools / last verified: 2026-11-14 -->
 
 # Custom Tools
 

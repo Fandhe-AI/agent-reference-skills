@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/agent-sdk/file-checkpointing.md / last verified: 2026-12-23 -->
+<!-- source: https://code.claude.com/docs/en/agent-sdk/file-checkpointing.md / last verified: 2026-11-14 -->
 
 # Rewind file changes with checkpointing
 

@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/agent-sdk/permissions.md , https://code.claude.com/docs/en/agent-sdk/user-input.md / last verified: 2026-12-23 -->
+<!-- source: https://code.claude.com/docs/en/agent-sdk/permissions.md , https://code.claude.com/docs/en/agent-sdk/user-input.md / last verified: 2026-10-17 -->
 
 # Permission Modes, Tool Allowlists, and canUseTool
 
