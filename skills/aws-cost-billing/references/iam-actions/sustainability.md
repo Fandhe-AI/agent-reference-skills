@@ -8,6 +8,17 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `sustainability:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `sustainability` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/sustainability/latest/userguide/security_iam_service-with-iam.html (lines 75-78 of its Markdown twin https://docs.aws.amazon.com/sustainability/latest/userguide/security_iam_service-with-iam.md, retrieved 2026-12-24, verbatim except for the placeholder braces removed as noted below: a fragment, only the `Action` element of a policy and not a complete policy, from the service's own documentation):
+
+Adapted (not in the official docs): the Markdown twin wraps 2 placeholder values in this policy in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
+
+```text
+"Action": [
+   "sustainability:GetEstimatedCarbonEmissions",
+   "sustainability:GetEstimatedCarbonEmissionsDimensionValues"
+]
+```
+
 ## Options / Props
 
 ### Actions
@@ -31,8 +42,10 @@ Use `sustainability:<Action>` in the `Action` element of an IAM policy. The tabl
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_sustainability.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (2 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `sustainability:`.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_sustainability.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/sustainability/latest/userguide/security_iam_service-with-iam.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/sustainability/latest/userguide/security_iam_service-with-iam.md). The policy example in Signature / Usage (a fragment, only the `Action` element of a policy and not a complete policy) is copied from this page of the service's own documentation with the change described in the next line (code in the AWS documentation: MIT-0).
+- Adapted from the official docs: in lines 75-78 the Markdown twin wraps 2 placeholder values of the policy example in double curly braces (for example `{{GetEstimatedCarbonEmissions}}`); only the braces were removed, leaving the values unchanged.
+- No complete policy example: the example above (https://docs.aws.amazon.com/sustainability/latest/userguide/security_iam_service-with-iam.html) is only the `Action` element. No page of the AWS Sustainability User Guide and the AWS Sustainability API Reference (all pages searched, retrieved 2026-12-24) contains a complete JSON policy example whose `Action` or `NotAction` names `sustainability:`.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related
