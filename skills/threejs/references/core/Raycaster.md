@@ -80,6 +80,7 @@ new Raycaster(origin?, direction?, near?, far?)
 - A ray hitting a triangle mesh exactly along an edge shared by two faces may be reported by both faces, returning two coincident intersections (identical point and distance).
 - Set `raycaster.layers` to match object layers to ignore hidden objects.
 - `params.Line.threshold` and `params.Points.threshold` set hit proximity distance for non-mesh objects.
+- Source: https://threejs.org/docs/pages/Raycaster.html (three.js r188, `src/core/Raycaster.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

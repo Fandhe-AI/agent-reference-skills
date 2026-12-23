@@ -24,7 +24,7 @@ const interpolant = new THREE.LinearInterpolant(
 
 ## Notes
 
-- Source: `src/math/interpolants/LinearInterpolant.js`. Official docs: https://threejs.org/docs/pages/LinearInterpolant.html
+- Source: https://threejs.org/docs/pages/LinearInterpolant.html (three.js r188, `src/math/interpolants/LinearInterpolant.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

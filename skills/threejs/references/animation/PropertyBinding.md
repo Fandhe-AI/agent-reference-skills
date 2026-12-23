@@ -48,6 +48,7 @@ new PropertyBinding(rootNode, path, parsedPath)
   - `uuid.property[index]`
   - `parentName/nodeName.property`
   - `.bones[Armature.DEF_cog].position`
+- Source: https://threejs.org/docs/pages/PropertyBinding.html (three.js r188, `src/animation/PropertyBinding.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

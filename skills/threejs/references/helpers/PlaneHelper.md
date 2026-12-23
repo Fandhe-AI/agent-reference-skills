@@ -31,6 +31,10 @@ scene.add(helper);
 |------|-----------|-------------|
 | `.dispose()` | `()` | Frees GPU-related resources |
 
+## Notes
+
+- Source: https://threejs.org/docs/pages/PlaneHelper.html (three.js r188, `src/helpers/PlaneHelper.js`; JSDoc from tag r188 / commit ef8cc64)
+
 ## Related
 
 - [Box3Helper](./Box3Helper.md)

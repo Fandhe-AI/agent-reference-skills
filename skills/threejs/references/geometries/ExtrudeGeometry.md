@@ -39,6 +39,7 @@ scene.add( mesh );
 - `.parameters` holds the constructor arguments; modifying it after instantiation does not update the geometry.
 - When `extrudePath` is set, beveling is ignored.
 - Inherits from `BufferGeometry`.
+- Source: https://threejs.org/docs/pages/ExtrudeGeometry.html (three.js r188, `src/geometries/ExtrudeGeometry.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

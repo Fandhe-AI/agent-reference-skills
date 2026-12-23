@@ -25,7 +25,7 @@ const interpolant = new THREE.CubicInterpolant(
 ## Notes
 
 - Derived from a Hermitian construction setting the first derivative at each sample position to the linear slope between neighboring positions over their parameter interval.
-- Source: `src/math/interpolants/CubicInterpolant.js`. Official docs: https://threejs.org/docs/pages/CubicInterpolant.html
+- Source: https://threejs.org/docs/pages/CubicInterpolant.html (three.js r188, `src/math/interpolants/CubicInterpolant.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

@@ -33,7 +33,7 @@ const visible = frustumArray.intersectsObject( object );
 ## Notes
 
 - `setFromArrayCamera` must be called once per render before `containsPoint` / `intersectsBox` / `intersectsObject` / `intersectsSphere` / `intersectsSprite`.
-- Source: `src/math/FrustumArray.js`. Official docs: https://threejs.org/docs/pages/FrustumArray.html
+- Source: https://threejs.org/docs/pages/FrustumArray.html (three.js r188, `src/math/FrustumArray.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

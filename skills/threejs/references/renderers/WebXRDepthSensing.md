@@ -24,6 +24,7 @@ Provides access to the WebXR Depth Sensing API within three.js. Used internally 
 
 - Not instantiated directly. Access via `renderer.xr` depth sensing helpers (`hasDepthSensing()`, `getDepthTexture()`, `getDepthSensingMesh()`).
 - Requires the WebXR session to be started with depth sensing features enabled.
+- Source: https://threejs.org/docs/pages/WebXRDepthSensing.html (three.js r188, `src/renderers/webxr/WebXRDepthSensing.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

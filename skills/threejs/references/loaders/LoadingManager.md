@@ -40,6 +40,7 @@ loader.load( 'model.obj', onLoad );
 
 - Use separate `LoadingManager` instances to maintain independent loading queues (e.g., separate progress bars for geometry vs. textures).
 - `addHandler` is useful for delegating specific file extensions to specialised loaders (e.g., `.tga` → `TGALoader`).
+- Source: https://threejs.org/docs/pages/LoadingManager.html (three.js r188, `src/loaders/LoadingManager.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

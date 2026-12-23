@@ -64,6 +64,7 @@ new InterleavedBuffer(array: TypedArray, stride: number)
 
 - `usage` cannot be changed after the buffer has been uploaded to the GPU.
 - Pair with `InterleavedBufferAttribute` to expose individual attributes from the shared buffer.
+- Source: https://threejs.org/docs/pages/InterleavedBuffer.html (three.js r188, `src/core/InterleavedBuffer.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

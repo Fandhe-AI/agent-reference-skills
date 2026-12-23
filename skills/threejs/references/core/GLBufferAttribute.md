@@ -58,6 +58,7 @@ new GLBufferAttribute(buffer, type, itemSize, elementSize, count, normalized?)
 
 - The renderer does not create a VBO for this attribute; it uses the one you provide.
 - Use `setBuffer()` to swap the VBO after a GPGPU computation completes.
+- Source: https://threejs.org/docs/pages/GLBufferAttribute.html (three.js r188, `src/core/GLBufferAttribute.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

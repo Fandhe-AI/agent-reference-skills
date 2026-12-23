@@ -43,6 +43,7 @@ scene.add(camera);
 
 - Call `updateProjectionMatrix()` after changing `fov`, `aspect`, `near`, or `far`.
 - When the canvas is resized, update `camera.aspect` and call `updateProjectionMatrix()`.
+- Source: https://threejs.org/docs/pages/PerspectiveCamera.html (three.js r188, `src/cameras/PerspectiveCamera.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

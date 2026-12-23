@@ -20,7 +20,7 @@ const { delta } = await timer.end();
 |------|------|-------------|
 | `renderer` | `Renderer` | Constructor parameter and property: the renderer whose passes are timed. Must be initialized before `begin()` is called |
 
-## Methods
+### Methods
 
 | Method | Returns | Description |
 |--------|---------|-------------|

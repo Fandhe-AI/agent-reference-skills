@@ -30,6 +30,7 @@ Updates the left and right sub-cameras based on the given `PerspectiveCamera`.
 
 - Objects only on **layer 1** are rendered by the left camera only; objects only on **layer 2** by the right camera only.
 - `eyeSep` affects the perceived depth of the stereoscopic effect.
+- Source: https://threejs.org/docs/pages/StereoCamera.html (three.js r188, `src/cameras/StereoCamera.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

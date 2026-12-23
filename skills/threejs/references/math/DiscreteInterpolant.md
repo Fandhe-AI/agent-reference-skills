@@ -24,7 +24,7 @@ const interpolant = new THREE.DiscreteInterpolant(
 
 ## Notes
 
-- Source: `src/math/interpolants/DiscreteInterpolant.js`. Official docs: https://threejs.org/docs/pages/DiscreteInterpolant.html
+- Source: https://threejs.org/docs/pages/DiscreteInterpolant.html (three.js r188, `src/math/interpolants/DiscreteInterpolant.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

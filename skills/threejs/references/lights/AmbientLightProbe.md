@@ -30,6 +30,7 @@ scene.add(lightProbe);
 - Removed in r157 (https://github.com/mrdoob/three.js/pull/26715): the file exists at r156 and is gone at r157; it is also absent from the r186 docs index. Since r188 `LightProbe` is deprecated too; use `Scene.environment` or a `LightProbeGrid` (https://github.com/mrdoob/three.js/pull/35615).
 - Does not emit light directly; provides indirect-lighting approximation via spherical harmonics.
 - Unlike `AmbientLight`, position does not matter.
+- Source: `src/lights/AmbientLightProbe.js` at tag r156 (last release with the class); the deprecation of `LightProbe` is from `src/lights/LightProbe.js` at tag r188.
 
 ## Related
 

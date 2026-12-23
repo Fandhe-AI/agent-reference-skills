@@ -24,7 +24,7 @@ const interpolant = new THREE.QuaternionLinearInterpolant(
 
 ## Notes
 
-- Source: `src/math/interpolants/QuaternionLinearInterpolant.js`. Official docs: https://threejs.org/docs/pages/QuaternionLinearInterpolant.html
+- Source: https://threejs.org/docs/pages/QuaternionLinearInterpolant.html (three.js r188, `src/math/interpolants/QuaternionLinearInterpolant.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

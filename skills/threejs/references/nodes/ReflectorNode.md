@@ -38,6 +38,7 @@ Properties:
 |------|------|-------------|
 | `reflector` | `ReflectorBaseNode` | Reference to the internal reflector node |
 | `target` | `Object3D` | Reference to the 3D object the reflector is linked to |
+| `updateMatrix` | `boolean` (readonly) | `false`, because the reflection is sampled using screen-space UVs |
 
 ## Methods
 

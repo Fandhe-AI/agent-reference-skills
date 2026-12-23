@@ -68,7 +68,7 @@ new Renderer(backend, parameters)
 | `setAnimationLoop(callback)` | Define animation loop (async; initializes the renderer if needed). Passing `null` does not start the animation loop. |
 | `getAnimationLoop()` | Returns the current animation loop callback or `null`. |
 | `setRenderTarget(renderTarget)` / `getOutputRenderTarget()` | Set/get render target. |
-| `setViewport(x, y, width, height)` / `setScissor(x, y, width, height)` / `setScissorTest(boolean)` | Viewport and scissor control. These only affect rendering to the canvas; a render target uses its own `viewport` / `scissor` / `scissorTest`. |
+| `setViewport(x, y, width, height, minDepth, maxDepth)` / `setScissor(x, y, width, height)` / `setScissorTest(boolean)` | Viewport and scissor control. `minDepth` (default `0`) and `maxDepth` (default `1`) are WebGPU only. These only affect rendering to the canvas; a render target uses its own `viewport` / `scissor` / `scissorTest`. |
 | `initTexture(texture)` / `copyTextureToTexture(srcTexture, dstTexture)` / `readRenderTargetPixelsAsync()` | Texture and buffer utilities. `readRenderTargetPixelsAsync()` takes a `faceIndex` (cube face, depth slice or array layer index, default `0`). |
 | `hasFeature(name)` / `hasCompatibility(name)` | Check backend feature / compatibility support. Both throw if the renderer is not initialized via `init()`. |
 | `updateFrame(deltaTime?)` | Finishes the current frame and starts a new one; call once per frame when `frameAutoUpdate` is `false`. `deltaTime` is in seconds (default: time since the last frame update). |

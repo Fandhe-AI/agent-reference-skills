@@ -36,6 +36,7 @@ new VectorKeyframeTrack(name, times, values, interpolation)
 
 - The number of values per keyframe matches the vector dimension (2 for Vector2, 3 for Vector3).
 - Inherits all methods from `KeyframeTrack`.
+- Source: https://threejs.org/docs/pages/VectorKeyframeTrack.html (three.js r188, `src/animation/tracks/VectorKeyframeTrack.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

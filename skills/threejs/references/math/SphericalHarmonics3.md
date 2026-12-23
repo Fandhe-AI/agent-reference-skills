@@ -44,6 +44,7 @@ sh.lerp(otherSH, 0.5);
 - `SphericalHarmonics3.getBasisAt(normal, shBasis)` evaluates the 9 SH basis functions (static utility).
 - See official docs: https://threejs.org/docs/#api/en/math/SphericalHarmonics3
 - Migration (r187 → r188): `LightProbe` is deprecated; use `Scene.environment` or a `LightProbeGrid` for lighting (https://github.com/mrdoob/three.js/pull/35615).
+- Source: https://threejs.org/docs/pages/SphericalHarmonics3.html (three.js r188, `src/math/SphericalHarmonics3.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

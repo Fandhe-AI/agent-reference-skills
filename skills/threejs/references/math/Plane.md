@@ -45,6 +45,7 @@ const dist = plane.distanceToPoint(someVector3);
 
 - Positive `distanceToPoint` means the point is on the same side as the normal; negative means opposite side.
 - See official docs for full method list: https://threejs.org/docs/#api/en/math/Plane
+- Source: https://threejs.org/docs/pages/Plane.html (three.js r188, `src/math/Plane.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

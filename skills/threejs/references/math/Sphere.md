@@ -45,6 +45,7 @@ sphere2.setFromPoints(pointsArray);
 - A sphere with `radius < 0` is considered empty (`isEmpty()` returns `true`).
 - `makeEmpty()` resets radius to `-1`.
 - See official docs for full method list: https://threejs.org/docs/#api/en/math/Sphere
+- Source: https://threejs.org/docs/pages/Sphere.html (three.js r188, `src/math/Sphere.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

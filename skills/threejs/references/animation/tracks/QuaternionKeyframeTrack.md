@@ -42,6 +42,7 @@ new QuaternionKeyframeTrack(name, times, values, interpolation)
 - Values array has 4 elements per keyframe (X, Y, Z, W).
 - Linear interpolation uses SLERP (`QuaternionLinearInterpolant`) rather than standard linear interpolation to avoid gimbal lock.
 - Inherits all other methods from `KeyframeTrack`.
+- Source: https://threejs.org/docs/pages/QuaternionKeyframeTrack.html (three.js r188, `src/animation/tracks/QuaternionKeyframeTrack.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

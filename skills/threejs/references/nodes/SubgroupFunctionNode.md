@@ -16,12 +16,11 @@ class SubgroupFunctionNode extends Node {
 |------|------|---------|-------------|
 | `method` | `string` | — | The subgroup/wave intrinsic method to construct |
 | `aNode` | `Node` | `null` | The method's first argument |
-| `bNode` | `Node` | `null` | The method's second argument |
+| `bNode` | `Node<uint\|int>` | `null` | The method's second argument |
 
 ## Notes
 
-- The r186 docs page documents only the constructor and these properties.
-- Source: https://threejs.org/docs/pages/SubgroupFunctionNode.html (three.js r187, `src/nodes/gpgpu/SubgroupFunctionNode.js`; JSDoc from tag r187 / commit 7e89746)
+- Source: https://threejs.org/docs/pages/SubgroupFunctionNode.html (three.js r188, `src/nodes/gpgpu/SubgroupFunctionNode.js`; JSDoc from tag r188 / commit ef8cc64)
 - Migration (r186 → r187): extends `Node` instead of `TempNode`; `TempNode` is deprecated in r187 ("Extend Node instead").
 
 ## Related

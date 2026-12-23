@@ -16,7 +16,7 @@ class AtomicFunctionNode extends Node {
 |------|------|-------------|
 | `method` | `string` | The signature of the atomic function to construct |
 | `pointerNode` | `Node` | An atomic variable or element of an atomic buffer |
-| `valueNode` | `Node` | The value that mutates the atomic variable |
+| `valueNode` | `Node<uint\|int>` | The value that mutates the atomic variable |
 | `parents` | `boolean` (default `true`) | Creates a list of parents to detect whether the node needs to return a value (overrides `Node#parents`) |
 
 ## Methods
@@ -29,7 +29,7 @@ class AtomicFunctionNode extends Node {
 ## Notes
 
 - WebGPU backend only.
-- Source: https://threejs.org/docs/pages/AtomicFunctionNode.html (three.js r186, `src/nodes/gpgpu/AtomicFunctionNode.js`)
+- Source: https://threejs.org/docs/pages/AtomicFunctionNode.html (three.js r188, `src/nodes/gpgpu/AtomicFunctionNode.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

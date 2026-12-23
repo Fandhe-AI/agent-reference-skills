@@ -42,6 +42,7 @@ helper.update();
 ## Notes
 
 - Call `.update()` whenever the light, its target, or light properties change.
+- Source: https://threejs.org/docs/pages/DirectionalLightHelper.html (three.js r188, `src/helpers/DirectionalLightHelper.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

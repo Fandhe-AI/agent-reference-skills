@@ -36,6 +36,7 @@ new ColorKeyframeTrack(name, times, values, interpolation)
 
 - Values array has 3 elements per keyframe (R, G, B).
 - Inherits all methods from `KeyframeTrack`.
+- Source: https://threejs.org/docs/pages/ColorKeyframeTrack.html (three.js r188, `src/animation/tracks/ColorKeyframeTrack.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

@@ -31,9 +31,10 @@ texture.needsUpdate = true;
 ## Notes
 
 - Since r184, `load()` has no return value; always retrieve the image bitmap through the `onLoad` callback (or use `loadAsync()`) (https://github.com/mrdoob/three.js/pull/33380).
-- `Texture#flipY` and `Texture#premultiplyAlpha` are **ignored** with ImageBitmap. Configure these via `setOptions()` before loading instead.
+- `Texture#flipY` and `Texture#premultiplyAlpha` are **ignored** with ImageBitmap in `WebGLRenderer` and the WebGL backend of `WebGPURenderer` (the WebGPU backend applies them). Configure these via `setOptions()` before loading instead.
 - When Cache is enabled, different options for the same URL may return a stale cached result — the cache key is URL only.
 - To match default `TextureLoader` behaviour, use `{ imageOrientation: 'flipY', premultiplyAlpha: 'none' }`.
+- Source: https://threejs.org/docs/pages/ImageBitmapLoader.html (three.js r188, `src/loaders/ImageBitmapLoader.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

@@ -31,6 +31,7 @@ await loader.loadAsync( 'data.json' ); // cached after first load
 
 - Cache is a static/global object — there is only one shared instance.
 - `ImageBitmapLoader` only avoids duplicate requests when Cache is enabled.
+- Source: https://threejs.org/docs/pages/Cache.html (three.js r188, `src/loaders/Cache.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

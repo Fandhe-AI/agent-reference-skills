@@ -43,6 +43,7 @@ class ComputeNode extends Node {
 ## Notes
 
 - Removed in r186: `ComputeNode` no longer has its own `dispose()` override (r184 documented `dispose()` as "Dispatches a dispose event"; it is absent from the r186 page).
+- Source: https://threejs.org/docs/pages/ComputeNode.html (three.js r188, `src/nodes/gpgpu/ComputeNode.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

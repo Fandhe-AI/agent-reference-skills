@@ -47,6 +47,7 @@ const area = tri.getArea();
 - Static equivalents exist for most instance methods: `Triangle.getNormal(a, b, c, target)`, etc.
 - `getBarycoord` returns `null` when the triangle is degenerate (zero area).
 - See official docs for full method list: https://threejs.org/docs/#api/en/math/Triangle
+- Source: https://threejs.org/docs/pages/Triangle.html (three.js r188, `src/math/Triangle.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

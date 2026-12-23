@@ -31,6 +31,10 @@ class UniformNode extends InputNode {
 | `setName(name)` | `UniformNode` | Sets `name` |
 | `label(name)` | `UniformNode` | Deprecated alias for `setName()` |
 
+## Notes
+
+- Source: https://threejs.org/docs/pages/UniformNode.html (three.js r188, `src/nodes/core/UniformNode.js`; JSDoc from tag r188 / commit ef8cc64)
+
 ## Related
 
 - [Node](./Node.md)

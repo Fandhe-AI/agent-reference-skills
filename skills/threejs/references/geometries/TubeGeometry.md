@@ -35,7 +35,7 @@ scene.add( mesh );
 | `radialSegments` | number | `8` | Number of segments making up the cross-section |
 | `closed` | boolean | `false` | Whether the tube ends are connected |
 
-## Properties
+### Properties
 
 | Name | Type | Description |
 |------|------|-------------|
