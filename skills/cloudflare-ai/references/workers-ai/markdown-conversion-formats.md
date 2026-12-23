@@ -47,7 +47,7 @@ In this table the Type column holds file extensions and the Description column h
 - Animated GIFs: only the first frame is analyzed.
 - SVGs are converted to PNG internally.
 - An image is "too big" if its width is over 1280px or its height is over 720px; resizing is attempted, and the original is used if resizing fails.
-- Object detection uses `@cf/facebook/detr-resnet-50`; detected objects are appended to a prompt for an image-to-text model; the final prompt and image go to `@cf/google/gemma-4-26b-a4b-it`. A preferred `descriptionLanguage` adds a language directive.
+- Object detection uses `@cf/facebook/detr-resnet-50` (as the official page states; the ID is not in the public model catalog at pin 41582ade, so do not call it directly); detected objects are appended to a prompt for an image-to-text model; the final prompt and image go to `@cf/google/gemma-4-26b-a4b-it`. A preferred `descriptionLanguage` adds a language directive.
 
 ### PDFs
 

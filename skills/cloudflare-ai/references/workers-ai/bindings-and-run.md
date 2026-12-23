@@ -95,6 +95,7 @@ export default {
 - The dashboard "LLM Chat App" template and `npm create cloudflare@latest -- [<DIRECTORY>] --type=pre-existing` are described in the dashboard getting-started page.
 - Model IDs shown in the catalog (https://developers.cloudflare.com/workers-ai/models/) are the source of truth for inputs and outputs per model.
 - Worker configuration can also be written in `cloudflare.config.ts` for the Cloudflare CLI (`cf`): `env: { AI: bindings.ai({ dev: { remote: true } }) }` with `defineConfig` / `bindings` from `cf/config`; Workers AI has no local simulation, so `dev: { remote: true }` makes `cf dev` run inference remotely (standard usage charges apply). Local dev with `cf dev` serves http://localhost:5173 (Wrangler: 8787); sign in first with `cf auth login`. Source: https://developers.cloudflare.com/workers-ai/configuration/bindings/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
+- `@cf/meta/llama-3.1-8b-instruct` is kept as the official docs publish it, but it was deprecated on 2026-05-30 and is not in the model catalog (pin 41582ade); use a listed model instead. Of the replacements the announcement recommends, `@cf/zai-org/glm-4.7-flash` and `@cf/google/gemma-4-26b-a4b-it` are still listed. Those two return an OpenAI-style `choices` array; `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, also in the catalog, returns a `response` field like the retired model. Source: https://developers.cloudflare.com/changelog/post/2026-05-08-planned-model-deprecations/ (fetched 2026-12-24).
 
 ## Related
 

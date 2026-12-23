@@ -8,7 +8,7 @@ Define `tools` for a model that supports function calling; the model returns the
 
 ## Signature / Usage
 
-Adapted (not in the official docs): the official handler returns the caught `Error` object (not a `Response`), assumes `tool_calls[0]` exists, and interpolates the model-provided username into the URL unencoded; this version returns Responses, checks for a tool call, and encodes the path segment. The tool definition is declared once instead of twice; see Notes.
+Adapted (not in the official docs): the official handler returns the caught `Error` object (not a `Response`), assumes `tool_calls[0]` exists, and interpolates the model-provided username into the URL unencoded; this version returns Responses, checks for a tool call, and encodes the path segment. The tool definition is declared once instead of twice; see Notes. `@hf/nousresearch/hermes-2-pro-mistral-7b` was deprecated on 2026-05-30 and is not in the model catalog (see Notes).
 
 ```js
 const tools = [
@@ -119,6 +119,7 @@ Response field:
 - Look for models with the function calling property in the catalog; `@hf/nousresearch/hermes-2-pro-mistral-7b` is a fine-tuned Mistral 7B for function calling.
 - Embedded function calling (execute function code alongside inference) is Workers-only and described separately. A demo app: https://github.com/craigsdennis/lightbulb-moment-tool-calling/blob/main/src/index.ts
 - Vercel AI SDK tool calling API: vercel-ai-sdk; OpenAI / Anthropic function-calling formats: openai-api-core / anthropic-api-tools-mcp.
+- `@hf/nousresearch/hermes-2-pro-mistral-7b` is kept as the official docs publish it, but it was deprecated on 2026-05-30 and is not in the model catalog (pin 41582ade); use a listed model instead. Of the replacements the announcement recommends, `@cf/zai-org/glm-4.7-flash` and `@cf/google/gemma-4-26b-a4b-it` are still listed. Both have the function calling property and return an OpenAI-style `choices` array; `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, also listed with function calling, returns `response` / `tool_calls` like the retired model. Source: https://developers.cloudflare.com/changelog/post/2026-05-08-planned-model-deprecations/ (fetched 2026-12-24).
 
 ## Related
 
