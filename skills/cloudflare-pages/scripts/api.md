@@ -64,6 +64,7 @@ Deploy hooks are created in the dashboard under the Pages project **Settings** >
 
 - The API token needs the Cloudflare Pages permission (`Pages Read` for reads, `Pages Write` for changes). Create it under Account API tokens as a custom token (**Create Custom Token** > **Get started**) with the Cloudflare Pages permission set to Edit (or Read for read-only requests); the page no longer mentions the Edit Cloudflare Workers template.
 - Export credentials once in the shell and never commit them.
+- Adapted (not in the official docs): the list-projects and list-deployments commands write the variables as `${VAR}` inside quoted strings.
 
 - Pages automatically deletes deployments older than 30 days (except the 100 most recent and the current production deployment), per the Limits page; the official cron examples that delete old preview deployments call the delete endpoint with `?force=true` and skip production deployments.
 - Source: https://developers.cloudflare.com/pages/configuration/api/ (fetched 2026-12-23, cloudflare-docs 41582ade5)
