@@ -46,14 +46,14 @@ qm migrate <vmid> <target-node> --online
 | `--scsi0` | SCSI disk (VirtIO SCSI controller recommended) |
 | `--ide2` | CD-ROM / ISO attachment |
 | `--scsihw` | Controller type: `virtio-scsi-pci`, `virtio-scsi-single` (with iothread) |
-| `--discard` | Enable TRIM/discard pass-through (requires thin-provisioned storage) |
+| `discard=on` | Disk sub-option (e.g. `--scsi0 <volume>,discard=on`): pass TRIM/discard through (requires thin-provisioned storage) |
 
 ### Network
 
 | Option | Description |
 |--------|-------------|
 | `--net0` | NIC config: `virtio,bridge=vmbr0` (VirtIO delivers ~3× E1000 throughput) |
-| `--queues` | Multiqueue count — set to vCPU count for high packet-rate workloads |
+| `queues=<integer>` | `--net[n]` sub-option: multiqueue count — set to vCPU count for high packet-rate workloads |
 
 ### Firmware
 
@@ -68,7 +68,7 @@ qm migrate <vmid> <target-node> --online
 |--------|-------------|
 | `--cicustom` | Custom cloud-init snippet path |
 | `--ciuser` | Default user to create |
-| `--sshkeys` | SSH public keys to inject |
+| `--sshkeys` | Cloud-init public SSH keys file (one key per line, OpenSSH format) |
 | `--ipconfig0` | Network config: `ip=dhcp` or `ip=x.x.x.x/24,gw=x.x.x.x` |
 
 ## Notes
@@ -89,7 +89,7 @@ qm migrate <vmid> <target-node> --online
 - Virtio-fs shares a host directory with a VM without the network stack: create a directory mapping, then add `virtiofs0` (e.g. `qm set <vmid> -virtiofs0 dirid=<dirid>,cache=always,direct-io=1`); `virtiofsd` runs automatically on VM start (install with `apt install virtiofsd`). Linux guests mount with `mount -t virtiofs <dirid> <mount point>`. Known limitations: a crashing virtiofsd leaves the mount hanging until the VM is fully stopped; memory hotplug does not work with virtiofs; do not expose ACLs for Windows VMs (the device would not be visible)
 - Guest agent clock sync: with `sync-time-on-resume` enabled (`qm set <vmid> --agent 1,sync-time-on-resume=1`, default off), the guest clock is set to host time via `guest-set-time` after resume, hibernation resume, rollback to a RAM snapshot, snapshot of a running VM, live migration and suspend-mode backup. Warning: the `host` CPU type can expose new CPU features to the guest when it restarts after a host upgrade.
 - Saved VM state (snapshot with RAM, hibernation) is skipped on storages that allow VM disks but not `vm-state`; saving fails if such a storage is the target or `vmstatestorage`. The read-only `meta` property (`ctime`, `creation-qemu`, `uid`, `rtime`) is described in [guest-identity.md](./guest-identity.md).
-- Source: https://pve.proxmox.com/pve-docs/chapter-qm.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-10)
+- Source: https://pve.proxmox.com/pve-docs/chapter-qm.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-23)
 
 ## Related
 

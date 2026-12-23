@@ -169,7 +169,7 @@ Mount sub-options:
 
 | Name | Type | Description |
 |------|------|-------------|
-| `lxc[n]` | key=value | Raw LXC configuration lines passed through directly (advanced use) |
+| `lxc.<key>` | key=value | Raw LXC configuration lines passed through directly (advanced use) |
 
 ## Notes
 
@@ -181,7 +181,7 @@ Mount sub-options:
 - Use `pct set <ctid> --<option> <value>` rather than editing the file directly while the container is running.
 - The `meta` property is unknown to nodes older than 9.3 and dropped when they write the config, so migrating or cloning to such a node is refused (see [guest-identity.md](../core/guest-identity.md)). Containers created before 9.3 have no `ctime`.
 - The `mknod` feature no longer carries an "experimental" label in the 9.3 reference; it still needs a kernel with seccomp trap to user space support (5.3 or newer).
-- Source: https://pve.proxmox.com/pve-docs/pct.conf.5.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-10)
+- Source: https://pve.proxmox.com/pve-docs/pct.conf.5.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-23)
 
 ## Related
 

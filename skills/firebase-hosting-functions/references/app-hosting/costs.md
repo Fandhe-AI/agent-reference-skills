@@ -21,7 +21,7 @@ runConfig:
   memoryMiB: 1024
 ```
 
-**Set up [budget alerts](https://firebase.google.com/docs/projects/billing/budget-alerts) and a [spend cap on Cloud Run](https://firebase.google.com/docs/projects/billing/spend-caps).** App Hosting relies on Cloud Run, so a cap on Cloud Run effectively caps App Hosting.
+**Set up [budget alerts](../projects/billing-budget-alerts.md) and a [spend cap on Cloud Run](../projects/billing-spend-caps.md).** App Hosting relies on Cloud Run, so a cap on Cloud Run effectively caps App Hosting.
 
 Formulas:
 

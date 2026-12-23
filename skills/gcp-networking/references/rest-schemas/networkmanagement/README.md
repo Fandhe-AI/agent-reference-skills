@@ -2,4 +2,4 @@
 
 | Name | Description | Path |
 |---|---|---|
-| Network Management API (networkmanagement) | 91 schemas | [networkmanagement.md](./networkmanagement.md) |
+| Network Management API (networkmanagement) | 93 schemas | [networkmanagement.md](./networkmanagement.md) |

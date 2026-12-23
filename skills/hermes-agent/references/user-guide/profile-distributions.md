@@ -53,7 +53,11 @@ Ownership on update: distribution-owned (`SOUL.md`, `config.yaml`, `mcp.json`, `
 - A shipped cron job can pin its own `timezone` (for example a 09:00 `America/New_York` market update that every installer gets at the same instant) while the others follow each user's own timezone (see the Cron page, "Pinned and local-time jobs in a shipped agent").
 - Desktop export: **Cmd+K -> Export agent...**, or right-click an agent square in the agent rail -> **Export agent...**; a desktop export adds `desktop.json` (skin, light/dark mode, custom themes, rail color, window layout).
 - Pick a distribution for a versioned agent others track; pick an export for a one-off handoff or moving machines.
-- Source: https://hermesagent.com/docs/user-guide/profile-distributions (v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/user-guide/profile-distributions (v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
+
+### v1.0.8 additions
+
+- A one-off copy of an agent needs no repository: `/backup export` / `/backup import` (or `hermes profile export` / `import`) use a single `.tar.gz` file.
 
 ## Related
 

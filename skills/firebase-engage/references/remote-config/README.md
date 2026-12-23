@@ -11,9 +11,12 @@
 | real-time-best-practices | When to use real-time listeners | [real-time-best-practices.md](./real-time-best-practices.md) |
 | parameters | Parameters, conditions, client and server templates | [parameters.md](./parameters.md) |
 | parameters-client | Client value priority, rule types, custom signals | [parameters-client.md](./parameters-client.md) |
+| parameters-server | Server value priority, percentage and custom signal conditions | [parameters-server.md](./parameters-server.md) |
 | condition-reference | Condition expression elements and operators | [condition-reference.md](./condition-reference.md) |
 | config-analytics | Targeting with Google Analytics | [config-analytics.md](./config-analytics.md) |
 | templates | Templates, versions, rollback | [templates.md](./templates.md) |
+| templates-client | Client template versions, rollback, download, publish | [templates-client.md](./templates-client.md) |
+| templates-server | Server template versions in the console | [templates-server.md](./templates-server.md) |
 | automate-rc | Admin SDK, REST, and CLI template management | [automate-rc.md](./automate-rc.md) |
 | extend-with-functions | Cloud Functions trigger on template updates | [extend-with-functions.md](./extend-with-functions.md) |
 | server | Server templates with the Node.js Admin SDK (Preview) | [server.md](./server.md) |

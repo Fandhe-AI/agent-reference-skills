@@ -27,11 +27,14 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot
 | `sts:DecodeAuthorizationMessage` | Grants permission to decode additional information about the authorization status of a request from an encoded message returned in response to an AWS request | Write | not listed | not listed |
 | `sts:GetAccessKeyInfo` | Grants permission to obtain details about the access key id passed as a parameter to the request | Read | not listed | not listed |
 | `sts:GetCallerIdentity` | Grants permission to obtain details about the IAM identity whose credentials are used to call the API | Read | not listed | not listed |
+| `sts:GetCertificate` | Grants permission to obtain an X.509 SPIFFE Verifiable Identity Document (X.509-SVID) for the agent or workload identity that the calling session carries | Write | not listed | not listed |
 | `sts:GetDelegatedAccessToken` | Returns temporary security credentials for accessing an AWS account after temporary delegation request approval. This API requires the tradeInToken provided upon request delegation approval and is intended to be used only by Amazon or AWS Partners | Write | not listed | not listed |
 | `sts:GetFederationToken` | Grants permission to obtain a set of temporary security credentials (consisting of an access key ID, a secret access key, and a security token) for a federated user | Write | federated-user | `aws:RequestTag/${TagKey}`, `aws:TagKeys` |
 | `sts:GetScopedCredentials` | Grants permission to obtain a set of temporary security credentials whose permissions and lifetime are scoped down from the calling session, while preserving the same IAM identity | Write | not listed | `sts:DurationSeconds` |
 | `sts:GetSessionToken` | Grants permission to obtain a set of temporary security credentials (consisting of an access key ID, a secret access key, and a security token) for an AWS account or IAM user | Read | not listed | not listed |
-| `sts:GetWebIdentityToken` | Grants permission to obtain a short-lived, publicly verifiable JSON Web Token (JWT) that represents the calling IAM principal's identity | Write | not listed | `aws:RequestTag/${TagKey}`, `aws:TagKeys`, `sts:DurationSeconds`, `sts:IdentityTokenAudience`, `sts:IdentityTokenScope`, `sts:SigningAlgorithm`, `sts:SubjectMode` |
+| `sts:GetTrustBundles` | Grants permission to retrieve the trust bundles of a workload identity provider | Read | not listed | not listed |
+| `sts:GetWebIdentityToken` | Grants permission to obtain a short-lived, publicly verifiable JSON Web Token (JWT) that represents the calling IAM principal's identity | Write | not listed | `aws:RequestTag/${TagKey}`, `aws:TagKeys`, `sts:DurationSeconds`, `sts:IdentityTokenAudience`, `sts:IdentityTokenScope`, `sts:SigningAlgorithm`, `sts:SubjectMode`, `sts:TokenType` |
+| `sts:IssueWorkloadIdentityContext` | Grants permission to issue a context that attaches an agent or workload identity to a role session | Write | not listed | not listed |
 | `sts:GetServiceBearerToken` | Grants permission to obtain a STS bearer token for an AWS root user, IAM role, or an IAM user | Read | not listed | `sts:AWSServiceName`, `sts:DurationSeconds` |
 | `sts:SetContext` | Grants permission to set context keys on a STS session | Write | role, self-session | `aws:ResourceTag/${TagKey}`, `iam:ResourceTag/${TagKey}`, `sts:RequestContext/${ContextKey}`, `sts:RequestContextProviders` |
 | `sts:SetSourceIdentity` | Grants permission to set a source identity on a STS session | Write | role | `aws:ResourceTag/${TagKey}`, `iam:ResourceTag/${TagKey}`, `sts:RequestContext/${ContextKey}`, `sts:RequestContextProviders`, `sts:SourceIdentity` |
@@ -153,6 +156,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot
 | `sts:SourceIdentity` | Filters access by the source identity that is passed in the request | String |
 | `sts:SubjectMode` | Filters access by the subject mode that is passed in the request | String |
 | `sts:TaskPolicyArn` | Filters access by TaskPolicyARN | ARN |
+| `sts:TokenType` | Filters access by the token type that is passed in the request | String |
 | `sts:TransitiveTagKeys` | Filters access by the transitive tag keys that are passed in the request | ArrayOfString |
 | `token.actions.${Domain}.ghe.com:actor` | Filters access by the personal account that initiated the workflow run | String |
 | `token.actions.${Domain}.ghe.com:actor_id` | Filters access by the ID of the personal account that initiated the workflow run | String |
@@ -196,18 +200,21 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot
 | `DecodeAuthorizationMessage` | not listed | `sts:DecodeAuthorizationMessage` |
 | `GetAccessKeyInfo` | not listed | `sts:GetAccessKeyInfo` |
 | `GetCallerIdentity` | not listed | `sts:GetCallerIdentity` |
+| `GetCertificate` | not listed | `sts:GetCertificate` |
 | `GetDelegatedAccessToken` | not listed | `sts:GetDelegatedAccessToken` |
 | `GetFederationToken` | not listed | `sts:GetFederationToken`, `sts:TagSession` |
 | `GetScopedCredentials` | not listed | `sts:GetScopedCredentials` |
 | `GetSessionToken` | not listed | `sts:GetSessionToken` |
+| `GetTrustBundles` | not listed | `sts:GetTrustBundles` |
 | `GetWebIdentityToken` | not listed | `sts:GetWebIdentityToken`, `sts:SetWebIdentityTokenScope`, `sts:TagGetWebIdentityToken` |
+| `IssueWorkloadIdentityContext` | not listed | `sts:IssueWorkloadIdentityContext` |
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_sts.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_sts.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_iam-ec2.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_iam-ec2.md). The policy example in Signature / Usage is copied from this page of the IAM User Guide (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
-- API operations without an entry: the "API operations defined by" section of the reference has 10 entries for this prefix (the rows of "API operations and the actions they authorize"). For 2 further operations of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
+- API operations without an entry: the "API operations defined by" section of the reference has 13 entries for this prefix (the rows of "API operations and the actions they authorize"). For 2 further operations of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
 
 ## Related
 

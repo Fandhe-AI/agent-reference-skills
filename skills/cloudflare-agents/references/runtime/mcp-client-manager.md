@@ -8,7 +8,9 @@ source: https://developers.cloudflare.com/agents/runtime/capabilities/mcp-client
 
 ## Signature / Usage
 
-Install: `npm i agents @modelcontextprotocol/client@2.3.1`.
+Adapted (not in the official docs): the MCP package versions are raised to ones that resolve with `agents` 0.38.1 (see Notes).
+
+Install: `npm i agents @modelcontextprotocol/client@2.4.0`.
 
 Adapted (not in the official docs): `onRequest()` lists tools and registers a server, so it now requires a caller check; `isAuthorizedCaller()` is a placeholder that rejects everyone until you implement verification; see Notes.
 
@@ -191,6 +193,7 @@ A `filter` limits results by `serverId`, `serverName`, or connection `state` (on
 
 ## Notes
 
+- Adapted from the official docs: the official install commands pin `@modelcontextprotocol/server@2.3.1`, `@modelcontextprotocol/client@2.3.1`, and `@modelcontextprotocol/sdk@1.32.1`. `agents` 0.38.1 declares the peer ranges `@modelcontextprotocol/client@^2.4.0`, `@modelcontextprotocol/server@^2.4.0`, and `@modelcontextprotocol/sdk@1.32.2`, so `npm install` of each official pin with `agents@0.38.1` fails with `ERESOLVE`, while `2.4.0` / `1.32.2` resolve (checked with npm on 2026-12-23; other package managers not checked).
 - Adding a server is three calls: `registerServer()` (stores without connecting), `connectToServer()`, `discoverIfConnected()`. Servers stay registered after the object leaves memory; on next start the manager reconnects to every stored server in the background, so startup never waits on an MCP server.
 - A connection that fails after its quick attempts, or whose authorization was refused, is recorded as `failed`. Nothing retries it on a timer, and later starts do not contact the server again. `connectToServer(id)` is the explicit retry: it clears the recorded failure and the step-up budget before it connects. For which failures count as refused, see the Failures and reconnecting section of https://developers.cloudflare.com/agents/model-context-protocol/apis/client-api/.
 - Connection work for one server runs one operation at a time (`connectToServer()`, `discoverIfConnected()`, OAuth callback handling and restore for the same server wait for each other); work for different servers runs in parallel.

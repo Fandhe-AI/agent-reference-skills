@@ -100,12 +100,13 @@ const { items } = await search.search({
 - Invalid `limit`, `maxDescriptionChars`, `timeoutMs`, or `byokAlias` throws a `RangeError` at creation. The model's input is a `query` of 1 to 1,024 characters plus optional positive integer `limit`.
 - The model sees a numbered list (title, URL, trimmed description); the application receives the full `WebSearchToolOutput` (`items`, `metadata` with `requestId` and `latencyMs`, `provider`). The API does not paginate.
 - In Pi's code mode a script calls `tools.web_search({ query, limit })` and gets `{ query, items: [{ title, url, description?, lastModifiedDate? }] }` (descriptions are trimmed as for the model; a failed search rejects with the model's text). To search and then read the results in one script, see Web fetch.
+- From Agents SDK v0.38.0, the script's result also records each call's `{ query }` as its `subject`. See "Read what a code mode script called" in [Pi harness](../harnesses/pi.md).
 - Pi tool is `replay: "safe"`; an eviction mid-search reruns it as a second billed search. Results are not cached.
 - When wrapping a source, spread it (`...source`) so its `provider` is kept.
 - Store the API token (`CF_API_TOKEN`) as a Workers secret, not in Wrangler configuration, and never in tool arguments. Search results are untrusted web content.
 - Errors are `WebSearchError` (`status`, `code`, `retryable`, `requestId`); Pi returns `ok: false` in `details`, other adapters throw.
 - AI Gateway belongs to the cloudflare-ai skill (ai-gateway; https://developers.cloudflare.com/ai-gateway/); Web Search API docs: https://developers.cloudflare.com/web-search/
-- Source: https://developers.cloudflare.com/agents/tools/web-search/ (cloudflare-docs commit 9849621, retrieved 2026-12-09)
+- Source: https://developers.cloudflare.com/agents/tools/web-search/ (cloudflare-docs commit 548ef49a0, retrieved 2026-12-23)
 
 ## Related
 

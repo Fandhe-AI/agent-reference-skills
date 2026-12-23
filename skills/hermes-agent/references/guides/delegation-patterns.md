@@ -46,13 +46,13 @@ delegation:
 
 - Delegate: reasoning-heavy subtasks, context-flooding tasks, parallel independent work, fresh-context review. Do not delegate: single tool calls, mechanical logic (use `execute_code`), tasks needing user interaction (`clarify`), quick edits, or durable work (use `cronjob_manage` (survives both session closure and restart), or `terminal(background=true, persist_on_release=true)` (survives session closure; a gateway or host shutdown ends it)).
 - Subagents know nothing about the conversation: pass file paths, errors, structure, and constraints in `goal` / `context`.
-- Subagents inherit the parent's enabled toolsets; `delegate_task` has no model-facing `toolsets` parameter. Child-blocked tools: `clarify`, `memory`, `send_message`; children keep `execute_code`.
-- Leaf subagents cannot call `delegate_task`, `clarify`, `memory`, `send_message`, or `cronjob_manage`. When `max_spawn_depth` > 1, children above the leaf depth keep `delegate_task`; the other four remain blocked.
+- Subagents inherit the parent's enabled toolsets; `delegate_task` has no model-facing `toolsets` parameter. Child-blocked tools: `clarify`, `memory`, `send_message`, `desktop_project`; children keep `execute_code`.
+- Leaf subagents cannot call `delegate_task`, `clarify`, `memory`, `send_message`, `desktop_project`, or `cronjob_manage`. When `max_spawn_depth` > 1, children above the leaf depth keep `delegate_task`; the other restrictions remain blocked.
 - Each subagent has its own terminal session, which starts in the parent's working directory and tracks its own `cd`s (a separate checkout needs `delegation.worktree_isolation`); avoid two subagents editing the same file.
 - Top-level delegation is asynchronous but process-local: session closure, `/stop`, `/new`, or restart can cancel in-progress work.
 - Failed subagents are reported as `⚠️ Subagent failed — "your goal": <reason>`.
 - Verify subagent summaries yourself.
-- Source: https://hermesagent.com/docs/guides/delegation-patterns (v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/guides/delegation-patterns (v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23)
 
 ## Related
 

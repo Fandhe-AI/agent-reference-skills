@@ -27,7 +27,7 @@
 | Pipe Script Output to Messaging Platforms | `hermes send` pushes text from any shell script, cron job, CI hook, or daemon to Telegram, Discord, Slack, Signal, and other configured platforms, without an LLM or a running gateway (for bot-token platforms). | [pipe-script-output.md](./pipe-script-output.md) |
 | Use Hermes as a Python Library | Embed `AIAgent` in Python scripts, web apps, or pipelines without the CLI. | [python-library.md](./python-library.md) |
 | Run Hermes Agent with Nous Portal | Start-to-finish walkthrough: subscribe, set up, switch models, enable Tool Gateway routing, and verify. | [run-hermes-with-nous-portal.md](./run-hermes-with-nous-portal.md) |
-| Run Nemotron 3 Ultra Free in Hermes Agent | Guide for accessing Nemotron 3 Ultra at no cost through Nous Portal, via either the Hermes Desktop app or the command-line interface. | [run-nemotron-3-ultra-free.md](./run-nemotron-3-ultra-free.md) |
+| Run Nemotron 3 Ultra in Hermes Agent | Use Nemotron 3 Ultra through OpenRouter's free variant or NVIDIA Build | [run-nemotron-3-ultra-free.md](./run-nemotron-3-ultra-free.md) |
 | Running Hermes on a Personal or Work Machine | Security-posture walkthrough for running Hermes Agent on the machine you live on: what the defaults protect, how to tighten, and how to undo mistakes. | [secure-hermes-on-a-work-machine.md](./secure-hermes-on-a-work-machine.md) |
 | Team Telegram Assistant | Tutorial: set up a Hermes-powered Telegram bot that multiple team members can use, with per-user sessions and authorization. | [team-telegram-assistant.md](./team-telegram-assistant.md) |
 | Tips & Best Practices | Not sure which model to pick? `hermes setup --portal` gives 300+ models under one Nous Portal subscription. | [tips.md](./tips.md) |

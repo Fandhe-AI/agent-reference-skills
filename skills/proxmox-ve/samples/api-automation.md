@@ -73,6 +73,6 @@ pvesh ls /nodes/pve1
 ## Notes
 
 - API tokens with `--privsep 0` inherit the owner's full permissions; use `--privsep 1` and assign minimal ACLs for service accounts.
-- `curl -sk` disables certificate verification (`-k`) for self-signed certs; replace with `-cacert /etc/pve/pve-root-ca.pem` in production.
+- `curl -sk` disables certificate verification (`-k`) for self-signed certs; replace with `--cacert /etc/pve/pve-root-ca.pem` in production.
 - Write operations (POST/PUT/DELETE) via curl do not need a `CSRFPreventionToken` header when using API tokens (only ticket-based auth requires it).
 - All API calls return UPID task IDs for async operations; poll `GET /nodes/{node}/tasks/{upid}/status` to track completion.

@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cloudwatch-logs/service/2014-03-28/cloudwatch-logs-2014-03-28.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/cloudwatch-logs/service/2014-03-28/cloudwatch-logs-2014-03-28.json
 ---
 
 # Amazon CloudWatch Logs data types (cloudwatch-logs) (part 1/2)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `cloudwatch-logs`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cloudwatch-logs/service/2014-03-28/cloudwatch-logs-2014-03-28.json#L3535-L3545 (shape `DeliverySourceStatusReason`, lines 3535-3545 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/cloudwatch-logs/service/2014-03-28/cloudwatch-logs-2014-03-28.json#L3572-L3582 (shape `DeliverySourceStatusReason`, lines 3572-3582 of the model file, verbatim):
 
 ```json
     "com.amazonaws.cloudwatchlogs#DeliverySourceStatusReason": {
@@ -49,7 +49,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### AddKeyEntry
 
 - Kind: structure
-- This object defines one key that will be added with the [addKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-addKey) processor.
+- This object defines one key that will be added with the [addKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-addKeys) processor.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -60,7 +60,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### AddKeys
 
 - Kind: structure
-- This processor adds new key-value pairs to the log event.<br>For more information about this processor including examples, see [addKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-addKeys) in the CloudWatch Logs User Guide.
+- This processor adds new key-value pairs to the log event.<br>For more information about this processor including examples, see [addKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-addKeys) in the CloudWatch Logs User Guide.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -110,7 +110,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### CSV
 
 - Kind: structure
-- The `CSV` processor parses comma-separated values (CSV) from the log events into columns.<br>For more information about this processor including examples, see [csv](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-csv) in the CloudWatch Logs User Guide.
+- The `CSV` processor parses comma-separated values (CSV) from the log events into columns.<br>For more information about this processor including examples, see [csv](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-csv) in the CloudWatch Logs User Guide.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -132,7 +132,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### CopyValue
 
 - Kind: structure
-- This processor copies values within a log event. You can also use this processor to add metadata to log events by copying the values of the following metadata keys into the log events: `@logGroupName`, `@logGroupStream`, `@accountId`, `@regionName`.<br>For more information about this processor including examples, see [copyValue](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-copyValue) in the CloudWatch Logs User Guide.
+- This processor copies values within a log event. You can also use this processor to add metadata to log events by copying the values of the following metadata keys into the log events: `@logGroupName`, `@logGroupStream`, `@accountId`, `@regionName`.<br>For more information about this processor including examples, see [copyValue](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-copyValue) in the CloudWatch Logs User Guide.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -141,7 +141,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### CopyValueEntry
 
 - Kind: structure
-- This object defines one value to be copied with the [copyValue](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-copoyValue) processor.
+- This object defines one value to be copied with the [copyValue](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-copyValue) processor.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -193,7 +193,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### DateTimeConverter
 
 - Kind: structure
-- This processor converts a datetime string into a format that you specify.<br>For more information about this processor including examples, see [datetimeConverter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-datetimeConverter) in the CloudWatch Logs User Guide.
+- This processor converts a datetime string into a format that you specify.<br>For more information about this processor including examples, see [datetimeConverter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Datatype.html#CloudWatch-Logs-Transformation-datetimeConverter) in the CloudWatch Logs User Guide.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -208,7 +208,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### DeleteKeys
 
 - Kind: structure
-- This processor deletes entries from a log event. These entries are key-value pairs.<br>For more information about this processor including examples, see [deleteKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-deleteKeys) in the CloudWatch Logs User Guide.
+- This processor deletes entries from a log event. These entries are key-value pairs.<br>For more information about this processor including examples, see [deleteKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-deleteKeys) in the CloudWatch Logs User Guide.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -522,7 +522,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `source` | string | no | length 1..128 | The path to the field in the log event that you want to parse. If you omit this value, the whole log message is parsed. |
-| `match` | string | yes | length 1..512 | The grok pattern to match against the log event. For a list of supported grok patterns, see [Supported grok patterns](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-Grok). |
+| `match` | string | yes | length 1..512 | The grok pattern to match against the log event. For a list of supported grok patterns, see [Supported grok patterns](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#Grok-Patterns). |
 
 ### GroupingIdentifier
 
@@ -757,7 +757,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### ListToMap
 
 - Kind: structure
-- This processor takes a list of objects that contain key fields, and converts them into a map of target keys.<br>For more information about this processor including examples, see [listToMap](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Processors.html#CloudWatch-Logs-Transformation-listToMap) in the CloudWatch Logs User Guide.
+- This processor takes a list of objects that contain key fields, and converts them into a map of target keys.<br>For more information about this processor including examples, see [listToMap](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-listToMap) in the CloudWatch Logs User Guide.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -959,7 +959,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### LowerCaseString
 
 - Kind: structure
-- This processor converts a string to lowercase.<br>For more information about this processor including examples, see [lowerCaseString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-lowerCaseString) in the CloudWatch Logs User Guide.
+- This processor converts a string to lowercase.<br>For more information about this processor including examples, see [lowerCaseString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-lowerCaseString) in the CloudWatch Logs User Guide.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -989,7 +989,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### MoveKeyEntry
 
 - Kind: structure
-- This object defines one key that will be moved with the [moveKey](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-moveKey) processor.
+- This object defines one key that will be moved with the [moveKey](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-moveKeys) processor.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -1000,7 +1000,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### MoveKeys
 
 - Kind: structure
-- This processor moves a key from one field to another. The original key is deleted.<br>For more information about this processor including examples, see [moveKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-moveKeys) in the CloudWatch Logs User Guide.
+- This processor moves a key from one field to another. The original key is deleted.<br>For more information about this processor including examples, see [moveKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-moveKeys) in the CloudWatch Logs User Guide.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -1191,7 +1191,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### ParseCloudfront
 
 - Kind: structure
-- This processor parses CloudFront vended logs, extract fields, and convert them into JSON format. Encoded field values are decoded. Values that are integers and doubles are treated as such. For more information about this processor including examples, see [parseCloudfront](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseCloudfront)<br>For more information about CloudFront log format, see [Configure and use standard logs (access logs)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/AccessLogs.html).<br>If you use this processor, it must be the first processor in your transformer.
+- This processor parses CloudFront vended logs, extract fields, and convert them into JSON format. Encoded field values are decoded. Values that are integers and doubles are treated as such. For more information about this processor including examples, see [parseCloudfront](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseCloudFront)<br>For more information about CloudFront log format, see [Configure and use standard logs (access logs)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/AccessLogs.html).<br>If you use this processor, it must be the first processor in your transformer.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -1200,7 +1200,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### ParseJSON
 
 - Kind: structure
-- This processor parses log events that are in JSON format. It can extract JSON key-value pairs and place them under a destination that you specify.<br>Additionally, because you must have at least one parse-type processor in a transformer, you can use `ParseJSON` as that processor for JSON-format logs, so that you can also apply other processors, such as mutate processors, to these logs.<br>For more information about this processor including examples, see [parseJSON](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseJSON) in the CloudWatch Logs User Guide.
+- This processor parses log events that are in JSON format. It can extract JSON key-value pairs and place them under a destination that you specify.<br>Additionally, because you must have at least one parse-type processor in a transformer, you can use `ParseJSON` as that processor for JSON-format logs, so that you can also apply other processors, such as mutate processors, to these logs.<br>For more information about this processor including examples, see [parseJSON](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-parseJSON) in the CloudWatch Logs User Guide.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -1210,7 +1210,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### ParseKeyValue
 
 - Kind: structure
-- This processor parses a specified field in the original log event into key-value pairs.<br>For more information about this processor including examples, see [parseKeyValue](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseKeyValue) in the CloudWatch Logs User Guide.
+- This processor parses a specified field in the original log event into key-value pairs.<br>For more information about this processor including examples, see [parseKeyValue](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-parseKeyValue) in the CloudWatch Logs User Guide.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -1225,7 +1225,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### ParsePostgres
 
 - Kind: structure
-- Use this processor to parse RDS for PostgreSQL vended logs, extract fields, and and convert them into a JSON format. This processor always processes the entire log event message. For more information about this processor including examples, see [parsePostGres](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parsePostGres).<br>For more information about RDS for PostgreSQL log format, see [RDS for PostgreSQL database log filesTCP flag sequence](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_LogAccess.Concepts.PostgreSQL.html#USER_LogAccess.Concepts.PostgreSQL.Log_Format.log-line-prefix).<br>Important:<br>If you use this processor, it must be the first processor in your transformer.
+- Use this processor to parse RDS for PostgreSQL vended logs, extract fields, and and convert them into a JSON format. This processor always processes the entire log event message. For more information about this processor including examples, see [parsePostGres](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parsePostGres).<br>For more information about RDS for PostgreSQL log format, see [RDS for PostgreSQL database log filesTCP flag sequence](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_LogAccess.Concepts.PostgreSQL.html#USER_LogAccess.Concepts.PostgreSQL.Log_Format.log-line-prefix).<br>Important:<br>If you use this processor, it must be the first processor in your transformer.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -1234,7 +1234,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### ParseRoute53
 
 - Kind: structure
-- Use this processor to parse Route 53 vended logs, extract fields, and and convert them into a JSON format. This processor always processes the entire log event message. For more information about this processor including examples, see [parseRoute53](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseRoute53).<br>Important:<br>If you use this processor, it must be the first processor in your transformer.
+- Use this processor to parse Route 53 vended logs, extract fields, and and convert them into a JSON format. This processor always processes the entire log event message. For more information about this processor including examples, see [parseRoute53](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseRoute53).<br>Important:<br>If you use this processor, it must be the first processor in your transformer.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -1243,7 +1243,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### ParseToOCSF
 
 - Kind: structure
-- This processor converts logs into [Open Cybersecurity Schema Framework (OCSF)](https://ocsf.io) events.<br>For more information about this processor including examples, see [parseToOCSF](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseToOCSF) in the CloudWatch Logs User Guide.
+- This processor converts logs into [Open Cybersecurity Schema Framework (OCSF)](https://ocsf.io) events.<br>For more information about this processor including examples, see [parseToOCSF](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-parseToOCSF.html) in the CloudWatch Logs User Guide.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -1255,7 +1255,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### ParseVPC
 
 - Kind: structure
-- Use this processor to parse Amazon VPC vended logs, extract fields, and and convert them into a JSON format. This processor always processes the entire log event message.<br>This processor doesn't support custom log formats, such as NAT gateway logs. For more information about custom log formats in Amazon VPC, see [parseVPC](https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-records-examples.html#flow-log-example-tcp-flag) For more information about this processor including examples, see [parseVPC](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseVPC).<br>Important:<br>If you use this processor, it must be the first processor in your transformer.
+- Use this processor to parse Amazon VPC vended logs, extract fields, and and convert them into a JSON format. This processor always processes the entire log event message.<br>This processor doesn't support custom log formats, such as NAT gateway logs. For more information about custom log formats in Amazon VPC, see [parseVPC](https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-records-examples.html#flow-log-example-tcp-flag) For more information about this processor including examples, see [parseVPC](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseVPC).<br>Important:<br>If you use this processor, it must be the first processor in your transformer.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -1264,7 +1264,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### ParseWAF
 
 - Kind: structure
-- Use this processor to parse WAF vended logs, extract fields, and and convert them into a JSON format. This processor always processes the entire log event message. For more information about this processor including examples, see [parseWAF](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parsePostGres).<br>For more information about WAF log format, see [Log examples for web ACL traffic](https://docs.aws.amazon.com/waf/latest/developerguide/logging-examples.html).<br>Important:<br>If you use this processor, it must be the first processor in your transformer.
+- Use this processor to parse WAF vended logs, extract fields, and and convert them into a JSON format. This processor always processes the entire log event message. For more information about this processor including examples, see [parseWAF](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseWAF).<br>For more information about WAF log format, see [Log examples for web ACL traffic](https://docs.aws.amazon.com/waf/latest/developerguide/logging-examples.html).<br>Important:<br>If you use this processor, it must be the first processor in your transformer.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -1449,7 +1449,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### RenameKeyEntry
 
 - Kind: structure
-- This object defines one key that will be renamed with the [renameKey](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-renameKey) processor.
+- This object defines one key that will be renamed with the [renameKey](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-renameKeys) processor.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -1460,7 +1460,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### RenameKeys
 
 - Kind: structure
-- Use this processor to rename keys in a log event.<br>For more information about this processor including examples, see [renameKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-renameKeys) in the CloudWatch Logs User Guide.
+- Use this processor to rename keys in a log event.<br>For more information about this processor including examples, see [renameKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-renameKeys) in the CloudWatch Logs User Guide.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -1468,7 +1468,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cloudwatch-logs/service/2014-03-28/cloudwatch-logs-2014-03-28.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/cloudwatch-logs/service/2014-03-28/cloudwatch-logs-2014-03-28.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Deprecated: members of the data type `LogStream`: `storedBytes` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Starting on June 17, 2019, this parameter will be deprecated for log streams, and will be reported as zero. This change applies only to log streams. The storedBytes parameter for log groups is not affected.").
 
 ## Related

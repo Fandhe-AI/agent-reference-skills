@@ -207,7 +207,8 @@ Model kinds: `@cf/` ids (Workers AI via `env.AI.run()` with a compatibility laye
 - WebSocket example has no authentication or rate limiting: authenticate the upgrade request and limit prompt size/rate before exposing it, since each message triggers a billed model call. To survive a dropped connection, persist responses with the SQLite storage API on `this.ctx.storage` and replay history on reconnect. Official sample also shows an OpenAI-SDK-to-Gemini streaming example via `baseURL`, which goes straight to the vendor.
 - Binding setup for the Durable Object: cloudflare-stateful skill (durable-objects; https://developers.cloudflare.com/durable-objects/); AI Gateway docs: cloudflare-ai skill (ai-gateway; https://developers.cloudflare.com/ai-gateway/); model catalog: cloudflare-ai skill (workers-ai-models; https://developers.cloudflare.com/workers-ai/).
 - AI SDK concepts (`generateText`, `streamText`) are in the vercel-ai-sdk skill.
-- Source: https://developers.cloudflare.com/agents/models/ (cloudflare-docs commit 9849621, retrieved 2026-12-09)
+- Other AI SDK providers can be used directly, without `createAI`: the call goes straight to the vendor with your own API key and skips AI Gateway. For direct calls to Anthropic, OpenAI, Amazon Bedrock, or Google Vertex AI without storing static API keys, pass a federated credential binding (`env.<BINDING>.fetch`) to the vendor SDK instead: https://developers.cloudflare.com/workers/configuration/federated-credentials/
+- Source: https://developers.cloudflare.com/agents/models/ (cloudflare-docs commit 548ef49a0, retrieved 2026-12-23)
 
 ## Related
 

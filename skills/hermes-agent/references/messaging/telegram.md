@@ -73,7 +73,9 @@ Setup flow: create a bot with @BotFather (`/newbot`), find your numeric user ID 
 - Slash command split: `allow_admin_from` + `user_allowed_commands` (plus `group_allow_admin_from` / `group_user_allowed_commands`); `/help` and `/whoami` always allowed; unset admin list disables gating for that scope.
 - Do not reuse one bot token across running gateways (Telegram rejects concurrent polling).
 - Always set `TELEGRAM_ALLOWED_USERS`; without it the gateway denies all users.
-- Source: https://hermesagent.com/docs/user-guide/messaging/telegram (pinned to v1.0.3, retrieved 2026-12-13)
+- Per-agent lifecycle commands act on that agent only: `hermes -p research gateway stop` takes it offline while the others keep running; `hermes -p research gateway start` brings it back.
+- `reload-mcp` and `reload-skills` in an allow list still admit `/reload mcp` and `/reload skills` (one each); `reload` admits both.
+- Source: https://hermesagent.com/docs/user-guide/messaging/telegram (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23)
 
 ### Changes in v0.23 (from v0.22.2)
 
@@ -116,7 +118,7 @@ Setup flow: create a bot with @BotFather (`/newbot`), find your numeric user ID 
 - TLS handshake failures with OpenSSL 3.5 (repeated empty `httpx.ConnectError` or `SSL: UNEXPECTED_EOF_WHILE_READING` while curl works through the same proxy): opt in with `platforms.telegram.extra.tls_classic_key_exchange: true` (default `false`) and restart the gateway; it forces classic X25519 for Telegram only (Bot API, long polling, proxy and fallback-IP connections, DoH discovery, one-shot sends), keeping TLS 1.3 and certificate verification. Compare the default handshake with X25519 before enabling.
 - `platforms.telegram.extra.typing_indicator: false` (`gateway.platforms.telegram.extra`, default `true`) stops all `sendChatAction` calls (some clients jump the view while the indicator is on).
 - `Telegram polling conflict` (409): usually the gateway's own previous long poll; the adapter retries for about 200 s, then reconnects about 2, 5 and 10 minutes later; if the token is still in use `hermes status` shows `fatal` with `token_in_use_elsewhere` and the gateway stops retrying. Stop the other poller, then `hermes gateway restart`.
-- Terminology: the docs now say "agent" where v0.23.1 said "profile" (several agents in one group need one bot token and one gateway each; the DM topic-mode namespace is per agent).
+- Terminology: the docs now say "agent" where v0.23.1 said "profile" (several agents in one group need one bot token each; one gateway run from the default agent serves every agent on the host; the DM topic-mode namespace is per agent).
 
 ## Related
 

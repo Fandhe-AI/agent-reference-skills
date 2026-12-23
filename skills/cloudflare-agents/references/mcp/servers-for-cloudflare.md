@@ -75,7 +75,8 @@ Other agents use `npx skills add https://github.com/cloudflare/skills` or copy s
 - Treat API tokens as secrets: use a token with only the permissions needed and keep it in a secret store, not in committed MCP config.
 - The servers support the MCP 2026-07-28 specification and stateless requests from 2025 Streamable HTTP clients.
 - Distance lines: the protocol spec is mcp-spec; connecting these servers from Claude Code is anthropic-claude-code-extend; Claude API MCP connector is anthropic-api-tools-mcp; OpenAI Agents SDK MCP is openai-agents; ChatGPT MCP apps are openai-apps-sdk.
-- Source: https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/ (cloudflare-docs commit 9849621, retrieved 2026-12-09)
+- Telemetry: Cloudflare collects usage data about tool calls and the Cloudflare API requests they send, to find bugs and improve the Cloudflare API MCP server. Refer to the telemetry policy for what is and is not collected: https://github.com/cloudflare/mcp/blob/main/TELEMETRY.md
+- Source: https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/ (cloudflare-docs commit 548ef49a0, retrieved 2026-12-23)
 
 ## Related
 

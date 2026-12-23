@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/apigee/docs/api-platform/develop/ui-create
 
 # Creating an API Proxy
 
-Applies to Apigee and Apigee hybrid (Apigee Edge is documented separately). Create an API proxy in the Apigee UI (template **Reverse proxy (Most common)**) or with the Apigee API by importing a configuration bundle.
+Applies to Apigee and Apigee hybrid (Apigee Edge is documented separately). Create an API proxy in the Apigee UI wizard (for example template **Reverse proxy (Most common)**, or **LLM**) or with the Apigee API by importing a configuration bundle.
 
 ## Signature / Usage
 
@@ -92,11 +92,11 @@ Example response:
 ## Notes
 
 - Applies to Apigee and Apigee hybrid. In environments enabled for archive deployments you cannot develop proxies with the Apigee UI, API or gcloud; use Apigee in VS Code (see manage-archive-deployments.md).
-- UI steps: Apigee > Proxy development > API proxies > **+ Create**, template Reverse proxy, then name (for example `myproxy`), base path (defaults to the name), description, target `https://mocktarget.apigee.net` (an Apigee-hosted service that needs no API key or access token), optional Space, optional deployment environments and optional service account; **Create**. The source also shows these Console steps. If the page shows "Welcome to Apigee API Management", provision the Apigee organization first.
+- UI steps: Apigee > Proxy development > API proxies > **+ Create**. The wizard is **Template** (for a standard reverse proxy, **Reverse proxy (Most common)**; **LLM** fronts a large language model), **Continue**, **Proxy details** (name, for example `myproxy`; base path, which defaults to the name; description; target `https://mocktarget.apigee.net`, an Apigee-hosted service that needs no API key or access token; optional Space), **Continue**, any extra steps of the template (such as **LLM**), then the optional **Deploy** step (environments and service account; for the **LLM** template, skip it until a caller authentication policy is attached) and **Create**. The source also shows these Console steps. If the page shows "Welcome to Apigee API Management", provision the Apigee organization first.
 - After creating a proxy, add policies and features, or deploy it (see ui-deploy-new.md).
 - Distance: provisioning the organization is covered in `gcp-apigee-ops`.
 - Source inconsistency: the source says the UI proxy name takes "alphanumeric characters, dash (-), or underscore (_)" and the API `name` "the characters used in the name to the following: `A-Za-z0-9._\-$ %`"; the Apigee API Discovery document (`organizations.apis.create`, parameter `name`) says "Name of the API proxy. Restrict the characters used to: A-Za-z0-9._-".
-- Source: https://docs.cloud.google.com/apigee/docs/api-platform/develop/ui-create-proxy (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/api-platform/develop/ui-create-proxy (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

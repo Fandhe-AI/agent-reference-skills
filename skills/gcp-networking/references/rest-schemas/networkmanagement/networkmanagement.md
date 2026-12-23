@@ -131,6 +131,11 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 - For display only. Metadata associated with a serverless direct VPC egress connection.
 - Version: v1 (same fields in v1beta1)
 
+### `DirectVpcIngressConnectionInfo`
+
+- For display only. Metadata associated with resolving an endpoint supporting direct VPC ingress.
+- Version: v1 (same fields in v1beta1)
+
 ### `DropInfo`
 
 - Details of the final state "drop" and associated resource.
@@ -475,6 +480,11 @@ version: 3
 - For display only. Metadata associated with a Compute Engine route.
 - Version: v1 (same fields in v1beta1)
 
+### `ServerlessEndpointInfo`
+
+- For display only. Metadata associated with ARRIVE_AT_SERVERLESS_ENDPOINT state.
+- Version: v1 (same fields in v1beta1)
+
 ### `ServerlessExternalConnectionInfo`
 
 - For display only. Metadata associated with a serverless public connection.
@@ -595,7 +605,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `cause` | string enum | Causes that the analysis is aborted. Values: `CAUSE_UNSPECIFIED`, `UNKNOWN_NETWORK` (deprecated, see Notes), `UNKNOWN_PROJECT` (deprecated, see Notes), `NO_EXTERNAL_IP` (deprecated, see Notes), `UNINTENDED_DESTINATION` (deprecated, see Notes), `SOURCE_ENDPOINT_NOT_FOUND` (deprecated, see Notes), `MISMATCHED_SOURCE_NETWORK` (deprecated, see Notes), `DESTINATION_ENDPOINT_NOT_FOUND` (deprecated, see Notes), `MISMATCHED_DESTINATION_NETWORK` (deprecated, see Notes), `UNKNOWN_IP`, `GOOGLE_MANAGED_SERVICE_UNKNOWN_IP`, `SOURCE_IP_ADDRESS_NOT_IN_SOURCE_NETWORK`, `PERMISSION_DENIED`, `PERMISSION_DENIED_NO_CLOUD_NAT_CONFIGS`, `PERMISSION_DENIED_NO_NEG_ENDPOINT_CONFIGS`, `PERMISSION_DENIED_NO_CLOUD_ROUTER_CONFIGS`, `NO_SOURCE_LOCATION`, `NO_SOURCE_GCP_NETWORK_LOCATION`, `NO_SOURCE_NON_GCP_NETWORK_LOCATION`, `NO_SOURCE_INTERNET_LOCATION`, `INVALID_ARGUMENT`, `TRACE_TOO_LONG`, `INTERNAL_ERROR`, `UNSUPPORTED`, `MISMATCHED_IP_VERSION`, `GKE_KONNECTIVITY_PROXY_UNSUPPORTED`, `RESOURCE_CONFIG_NOT_FOUND`, `VM_INSTANCE_CONFIG_NOT_FOUND`, `NETWORK_CONFIG_NOT_FOUND`, `FIREWALL_CONFIG_NOT_FOUND`, `ROUTE_CONFIG_NOT_FOUND`, `GOOGLE_MANAGED_SERVICE_AMBIGUOUS_PSC_ENDPOINT`, `GOOGLE_MANAGED_SERVICE_AMBIGUOUS_ENDPOINT`, `SOURCE_PSC_CLOUD_SQL_UNSUPPORTED`, `SOURCE_EXTERNAL_CLOUD_SQL_UNSUPPORTED`, `SOURCE_REDIS_CLUSTER_UNSUPPORTED`, `SOURCE_REDIS_INSTANCE_UNSUPPORTED`, `SOURCE_FORWARDING_RULE_UNSUPPORTED`, `NON_ROUTABLE_IP_ADDRESS`, `UNKNOWN_ISSUE_IN_GOOGLE_MANAGED_PROJECT`, `UNSUPPORTED_GOOGLE_MANAGED_PROJECT_CONFIG`, `NO_SERVERLESS_IP_RANGES`, `IP_VERSION_PROTOCOL_MISMATCH`, `GKE_POD_UNKNOWN_ENDPOINT_LOCATION`, `RESPONSE_TOO_LARGE`, `DESTINATION_CLOUD_RUN_SERVICE_REVISION_UNSUPPORTED`, `DESTINATION_CLOUD_RUN_VPC_CONNECTOR_UNSUPPORTED`, `CLOUD_RUN_RESOURCE_NOT_CONNECTED_TO_VPC`. |
 | `ipAddress` | string | IP address that caused the abort. |
 | `projectsMissingPermission` | `array<string>` | List of project IDs the user specified in the request but lacks access to. In this case, analysis is aborted with the PERMISSION_DENIED cause. |
-| `resourceUri` | string | URI of the resource that caused the abort. Format: \* `projects/{project_id}/global/networks/{network_id}` (VPC network) \* `projects/{project_id}/zones/{zone}/instances/{instance_id}` (VM instance) |
+| `resourceUri` | string | URI of the resource that caused the abort. Format: \* `projects/{project}/global/networks/{network}` (VPC network) \* `projects/{project}/zones/{zone}/instances/{instance}` (VM instance) |
 
 ### `AppEngineVersionEndpoint` fields
 
@@ -610,7 +620,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `displayName` | string | Name of an App Engine version. |
 | `environment` | string | App Engine execution environment for a version. |
 | `runtime` | string | Runtime of the App Engine version. |
-| `uri` | string | URI of the App Engine version. Format: `apps/{app_id}/services/{service_id}/versions/{version_id}` |
+| `uri` | string | URI of the App Engine version. Format: `apps/{app}/services/{service}/versions/{version}` |
 
 ### `AuditConfig` fields
 
@@ -646,7 +656,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `displayName` | string | Name of a Cloud Function. |
 | `location` | string | Location in which the Cloud Function is deployed. |
-| `uri` | string | URI of the Cloud Function. Format: `projects/{project_id}/locations/{location}/functions/{function_id}` |
+| `uri` | string | URI of the Cloud Function. Format: `projects/{project}/locations/{location}/functions/{function}` |
 | `versionId` | string (int64) | Latest successfully deployed version id of the Cloud Function. |
 
 ### `CloudRunJobInfo` fields
@@ -655,7 +665,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `displayName` | string | Name of a Cloud Run job. |
 | `location` | string | Location in which this job is deployed. |
-| `uri` | string | URI of the Cloud Run job. Format: `projects/{project_id}/locations/{location}/jobs/{job_id}` |
+| `uri` | string | URI of the Cloud Run job. Format: `projects/{project}/locations/{location}/jobs/{job}` |
 
 ### `CloudRunRevisionEndpoint` fields
 
@@ -663,6 +673,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `serviceUri` | string | Output only. The URI of the Cloud Run service that the revision belongs to. The format is: projects/{project}/locations/{location}/services/{service}. Mutually exclusive with worker_pool_uri. |
 | `uri` | string | A Cloud Run (https://cloud.google.com/run) revision (https://cloud.google.com/run/docs/reference/rest/v1/namespaces.revisions/get) URI. The format is: projects/{project}/locations/{location}/revisions/{revision} |
+| `workerPoolUri` | string | Output only. The URI of the worker pool that the revision belongs to. The format is: projects/{project}/locations/{location}/workerPools/{workerPool}. Mutually exclusive with service_uri. |
 
 ### `CloudRunRevisionInfo` fields
 
@@ -671,9 +682,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `displayName` | string | Name of a Cloud Run revision. |
 | `ipAddress` | string | IP address of a Cloud Run revision. If the Cloud Run revision is in dual-stack subnetwork, this is the IP address relevant to the trace. Populated for `ARRIVE_AT_CLOUD_RUN_REVISION` steps. |
 | `location` | string | Location in which this revision is deployed. |
-| `serviceUri` | string | URI of Cloud Run service this revision belongs to. Format: `projects/{project_id}/locations/{location}/services/{service_id}` Mutually exclusive with `worker_pool_uri`. |
-| `uri` | string | URI of the Cloud Run revision. Format: `projects/{project_id}/locations/{location}/revisions/{revision_id}` |
-| `workerPoolUri` | string | URI of Cloud Run worker pool this revision belongs to. Format: `projects/{project_id}/locations/{location}/workerPools/{worker_pool_id}` Mutually exclusive with `service_uri`. |
+| `serviceUri` | string | URI of Cloud Run service this revision belongs to. Format: `projects/{project}/locations/{location}/services/{service}` Mutually exclusive with `worker_pool_uri`. |
+| `uri` | string | URI of the Cloud Run revision. Format: `projects/{project}/locations/{location}/revisions/{revision}` |
+| `workerPoolUri` | string | URI of Cloud Run worker pool this revision belongs to. Format: `projects/{project}/locations/{location}/workerPools/{worker_pool}` Mutually exclusive with `service_uri`. |
 
 ### `CloudSQLInstanceInfo` fields
 
@@ -721,11 +732,22 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `networkUri` | string | URI of the VPC network for direct egress. Format: `projects/{project_id}/global/networks/{network_id}` |
+| `networkUri` | string | URI of the VPC network for direct egress. Format: `projects/{project}/global/networks/{network}` |
 | `region` | string | Region in which the Direct VPC egress is deployed. |
 | `selectedIpAddress` | string | Selected starting IP address, from the selected IP range. |
 | `selectedIpRange` | string | Selected IP range. |
-| `subnetworkUri` | string | URI of the subnetwork for direct egress. Format: `projects/{project_id}/regions/{region}/subnetworks/{subnetwork_id}` |
+| `subnetworkUri` | string | URI of the subnetwork for direct egress. Format: `projects/{project}/regions/{region}/subnetworks/{subnetwork}` |
+
+### `DirectVpcIngressConnectionInfo` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `endpointUri` | string | URI of the endpoint to which the destination IP address is resolved. |
+| `networkUri` | string | URI of the VPC network for direct ingress. Format: `projects/{project}/global/networks/{network}` |
+| `region` | string | Region in which the Direct VPC ingress is deployed. |
+| `selectedIpAddress` | string | Selected destination IP address, from the selected IP range. |
+| `selectedIpRange` | string | Selected IP range. |
+| `subnetworkUri` | string | URI of the subnetwork for direct ingress. Format: `projects/{project}/regions/{region}/subnetworks/{subnetwork}` |
 
 ### `DropInfo` fields
 
@@ -735,7 +757,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `destinationGeolocationCode` | string | Geolocation (region code) of the destination IP address (if relevant). |
 | `destinationIp` | string | Destination IP address of the dropped packet (if relevant). |
 | `region` | string | Region of the dropped packet (if relevant). |
-| `resourceUri` | string | URI of the resource that caused the drop. Format: \* `projects/{project_id}/global/firewalls/{firewall_id}` (firewall rule) \* `projects/{project_id}/global/routes/{route_id}` (route) |
+| `resourceUri` | string | URI of the resource that caused the drop. Format: \* `projects/{project}/global/firewalls/{firewall}` (firewall rule) \* `projects/{project}/global/routes/{route}` (subnet, static or peering subnet route) \* `projects/{project}/locations/{location}/policyBasedRoutes/{route}` (policy-based route) |
 | `sourceGeolocationCode` | string | Geolocation (region code) of the source IP address (if relevant). |
 | `sourceIp` | string | Source IP address of the dropped packet (if relevant). |
 
@@ -771,7 +793,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `appEngineVersion` | AppEngineVersionEndpoint | An App Engine (https://cloud.google.com/appengine) service version (https://cloud.google.com/appengine/docs/admin-api/reference/rest/v1/apps.services.versions). Applicable only to source endpoint. |
 | `cloudFunction` | CloudFunctionEndpoint | A Cloud Function (https://cloud.google.com/functions). Applicable only to source endpoint. |
 | `cloudRunJob` | string | A Cloud Run (https://cloud.google.com/run) job (https://docs.cloud.google.com/run/docs/reference/rest/v2/projects.locations.jobs#Job) URI. Applicable only to source endpoint. The format is: projects/{project}/locations/{location}/jobs/{job} |
-| `cloudRunRevision` | CloudRunRevisionEndpoint | A Cloud Run (https://cloud.google.com/run) revision (https://cloud.google.com/run/docs/reference/rest/v1/namespaces.revisions/get) Applicable only to source endpoint. |
+| `cloudRunRevision` | CloudRunRevisionEndpoint | A Cloud Run (https://cloud.google.com/run) revision (https://cloud.google.com/run/docs/reference/rest/v1/namespaces.revisions/get). Applicable to source endpoints for Cloud Run service and worker pool revisions, and to destination endpoints for Cloud Run worker pool revisions. |
 | `cloudSqlInstance` | string | A Cloud SQL (https://cloud.google.com/sql) instance URI. |
 | `datastreamPrivateConnection` | string | A Datastream Private Connection (https://docs.cloud.google.com/datastream/docs/reference/rest/v1/projects.locations.privateConnections) name format: projects/{project}/locations/{location}/privateConnections/{privateConnection}. |
 | `dmsPrivateConnection` | string | A DMS Private Connection (https://docs.cloud.google.com/database-migration/docs/reference/rest/v1/projects.locations.privateConnections) name format: projects/{project}/locations/{location}/privateConnections/{privateConnection}. |
@@ -796,12 +818,12 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `destinationIp` | string | Destination IP address. |
-| `destinationNetworkUri` | string | URI of the network where this packet is sent to. Format: `projects/{project_id}/global/networks/{network_id}` |
+| `destinationNetworkUri` | string | URI of the network where this packet is sent to. Format: `projects/{project}/global/networks/{network}` |
 | `destinationPort` | integer (int32) | Destination port. Only valid when protocol is TCP or UDP. |
 | `protocol` | string | IP protocol in string format, for example: "TCP", "UDP", "ICMP". |
 | `sourceAgentUri` | string | URI of the source telemetry agent this packet originates from. |
 | `sourceIp` | string | Source IP address. |
-| `sourceNetworkUri` | string | URI of the network where this packet originates from. Format: `projects/{project_id}/global/networks/{network_id}` |
+| `sourceNetworkUri` | string | URI of the network where this packet originates from. Format: `projects/{project}/global/networks/{network}` |
 | `sourcePort` | integer (int32) | Source port. Only valid when protocol is TCP or UDP. |
 
 ### `Expr` fields
@@ -824,19 +846,19 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `networkUri` | string | The URI of the VPC network that the firewall rule is associated with in format "projects/{project}/global/networks/{network}". This field is not applicable to hierarchical firewall policy rules. |
 | `policy` | string | The name of the firewall policy that this rule is associated with. This field is not applicable to VPC firewall rules and implied VPC firewall rules. |
 | `policyPriority` | integer (int32) | The priority of the firewall policy that this rule is associated with. This field is not applicable to VPC firewall rules and implied VPC firewall rules. |
-| `policyUri` | string | The URI of the firewall policy that this rule is associated with. This field is not applicable to VPC firewall rules and implied VPC firewall rules. Format: \* `locations/global/firewallPolicies/{policy_id}` (hierarchical policy) \* `projects/{project_id}/global/firewallPolicies/{policy_id}` (global network firewall policy) \* `projects/{project_id}/regions/{region}/firewallPolicies/{policy_id}` (regional network firewall policy) |
+| `policyUri` | string | The URI of the firewall policy that this rule is associated with. This field is not applicable to VPC firewall rules and implied VPC firewall rules. Format: \* `locations/global/firewallPolicies/{policy}` (hierarchical policy) \* `projects/{project}/global/firewallPolicies/{policy}` (global network firewall policy) \* `projects/{project}/regions/{region}/firewallPolicies/{policy}` (regional network firewall policy) |
 | `priority` | integer (int32) | The priority of the firewall rule. |
 | `targetServiceAccounts` | `array<string>` | The target service accounts specified by the firewall rule. |
 | `targetTags` | `array<string>` | The target tags defined by the VPC firewall rule. This field is not applicable to firewall policy rules. |
 | `targetType` | string enum | Target type of the firewall rule. Values: `TARGET_TYPE_UNSPECIFIED`, `INSTANCES`, `INTERNAL_MANAGED_LB`. |
-| `uri` | string | The URI of the firewall rule in format "projects/{project}/global/firewalls/{firewall}". This field is not applicable to implied VPC firewall rules. |
+| `uri` | string | The URI of the firewall rule in format \* `locations/global/firewallPolicies/{policy}/priority/{priority}` (hierarchical policy) \* `projects/{project}/global/firewallPolicies/{policy}/priority/{priority}` (global network firewall policy) \* `projects/{project}/regions/{region}/firewallPolicies/{policy}/priority/{priority}` (regional network firewall policy) \* `projects/{project}/global/firewalls/{firewall}` (VPC firewall rule). This field is not applicable to implied VPC firewall rules. |
 
 ### `ForwardInfo` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `ipAddress` | string | IP address of the target (if applicable). |
-| `resourceUri` | string | URI of the resource that the packet is forwarded to. Format: \* `projects/{project_id}/global/networks/{network_id}` (VPC peering network) \* `projects/{project_id}/regions/{region}/vpnGateways/{vpn_gateway_id}` (VPN gateway) |
+| `resourceUri` | string | URI of the resource that the packet is forwarded to. Format: \* `projects/{project}/global/networks/{network}` (VPC peering network) \* `projects/{project}/regions/{region}/vpnGateways/{vpn_gateway}` (VPN gateway) |
 | `target` | string enum | Target type where this packet is forwarded to. Values: `TARGET_UNSPECIFIED`, `PEERING_VPC`, `VPN_GATEWAY`, `INTERCONNECT`, `GKE_MASTER` (deprecated, see Notes), `IMPORTED_CUSTOM_ROUTE_NEXT_HOP`, `CLOUD_SQL_INSTANCE` (deprecated, see Notes), `ANOTHER_PROJECT`, `NCC_HUB`, `ROUTER_APPLIANCE`, `SECURE_WEB_PROXY_GATEWAY`. |
 
 ### `ForwardingRuleInfo` fields
@@ -860,8 +882,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `clusterNetworkUri` | string | URI of the GKE cluster network. Format: `projects/{project_id}/global/networks/{network_id}` |
-| `clusterUri` | string | URI of the GKE cluster. Format: \* `projects/{project_id}/locations/{location}/clusters/{cluster_id}` (regional cluster) \* `projects/{project_id}/zones/{zone}/clusters/{cluster_id}` (zonal cluster) |
+| `clusterNetworkUri` | string | URI of the GKE cluster network. Format: `projects/{project}/global/networks/{network}` |
+| `clusterUri` | string | URI of the GKE cluster. Format: \* `projects/{project}/locations/{location}/clusters/{cluster}` (regional cluster) \* `projects/{project}/zones/{zone}/clusters/{cluster}` (zonal cluster) |
 | `dnsEndpoint` | string | DNS endpoint of a GKE cluster control plane. |
 | `externalIp` | string | External IP address of a GKE cluster control plane. |
 | `internalIp` | string | Internal IP address of a GKE cluster control plane. |
@@ -905,7 +927,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `ipAddress` | string | IP address of a GKE Pod. If the Pod is dual-stack, this is the IP address relevant to the trace. |
-| `networkUri` | string | URI of the network containing the GKE Pod. Format: `projects/{project_id}/global/networks/{network_id}` |
+| `networkUri` | string | URI of the network containing the GKE Pod. Format: `projects/{project}/global/networks/{network}` |
 | `podUri` | string | URI of a GKE Pod. For Pods in regional Clusters, the URI format is: `projects/{project}/locations/{location}/clusters/{cluster}/k8s/namespaces/{namespace}/pods/{pod}` For Pods in zonal Clusters, the URI format is: `projects/{project}/zones/{zone}/clusters/{cluster}/k8s/namespaces/{namespace}/pods/{pod}` |
 
 ### `GoogleServiceInfo` fields
@@ -941,7 +963,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `displayName` | string | Name of a hybrid subnet. |
 | `region` | string | Name of a Google Cloud region where the hybrid subnet is configured. |
-| `uri` | string | URI of the hybrid subnet. Format: `projects/{project_id}/regions/{region}/subnetworks/{subnetwork_id}` |
+| `uri` | string | URI of the hybrid subnet. Format: `projects/{project}/regions/{region}/subnetworks/{subnetwork}` |
 
 ### `InstanceInfo` fields
 
@@ -963,13 +985,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `cloudRouterUri` | string | URI of the Cloud Router to be used for dynamic routing. Format: `projects/{project_id}/regions/{region}/routers/{router_id}` |
+| `cloudRouterUri` | string | URI of the Cloud Router to be used for dynamic routing. Format: `projects/{project}/regions/{region}/routers/{router}` |
 | `displayName` | string | Name of an Interconnect attachment. |
-| `interconnectUri` | string | URI of the Interconnect. Format: `projects/{project_id}/global/interconnects/{interconnect_id}` |
+| `interconnectUri` | string | URI of the Interconnect. Format: `projects/{project}/global/interconnects/{interconnect}` |
 | `l2AttachmentMatchedIpAddress` | string | Appliance IP address that was matched for L2_DEDICATED attachments. |
 | `region` | string | Name of a Google Cloud region where the Interconnect attachment is configured. |
 | `type` | string enum | The type of interconnect attachment this is. Values: `TYPE_UNSPECIFIED`, `DEDICATED`, `PARTNER`, `PARTNER_PROVIDER`, `L2_DEDICATED`. |
-| `uri` | string | URI of the Interconnect attachment. Format: `projects/{project_id}/regions/{region}/interconnectAttachments/{attachment_id}` |
+| `uri` | string | URI of the Interconnect attachment. Format: `projects/{project}/regions/{region}/interconnectAttachments/{attachment}` |
 
 ### `IpMasqueradingSkippedInfo` fields
 
@@ -1058,7 +1080,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `healthCheckAllowingFirewallRules` | `array<string>` | A list of firewall rule URIs allowing probes from health check IP ranges. |
 | `healthCheckBlockingFirewallRules` | `array<string>` | A list of firewall rule URIs blocking probes from health check IP ranges. |
 | `healthCheckFirewallState` | string enum | State of the health check firewall configuration. Values: `HEALTH_CHECK_FIREWALL_STATE_UNSPECIFIED`, `CONFIGURED`, `MISCONFIGURED`. |
-| `uri` | string | URI of the backend instance or network endpoint. Format: \* `projects/{project_id}/zones/{zone}/instances/{instance_id}` (instance) \* `projects/{project_id}/zones/{zone}/networkEndpointGroups/{neg_id}` (zonal NEG) \* `projects/{project_id}/regions/{region}/networkEndpointGroups/{neg_id}` (regional NEG) \* `projects/{project_id}/global/networkEndpointGroups/{neg_id}` (global NEG) |
+| `uri` | string | URI of the backend instance or network endpoint. Format: \* `projects/{project}/zones/{zone}/instances/{instance}` (instance) \* `projects/{project}/zones/{zone}/networkEndpointGroups/{neg}` (zonal NEG) \* `projects/{project}/regions/{region}/networkEndpointGroups/{neg}` (regional NEG) \* `projects/{project}/global/networkEndpointGroups/{neg}` (global NEG) |
 
 ### `LoadBalancerBackendInfo` fields
 
@@ -1067,11 +1089,11 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `backendBucketUri` | string | URI of the backend bucket this backend targets (if applicable) in format "projects/{project}/global/backendBuckets/{backend_bucket}". |
 | `backendServiceUri` | string | URI of the backend service this backend belongs to (if applicable) in format "projects/{project}/regions/{region}/backendServices/{backend_service}" (regional) or "projects/{project}/global/backendServices/{backend_service}" (global). |
 | `healthCheckFirewallsConfigState` | string enum | Output only. Health check firewalls configuration state for the backend. This is a result of the static firewall analysis (verifying that health check traffic from required IP ranges to the backend is allowed or not). The backend might still be unhealthy even if these firewalls are configured. Please refer to the documentation for more information: https://cloud.google.com/load-balancing/docs/firewall-rules Values: `HEALTH_CHECK_FIREWALLS_CONFIG_STATE_UNSPECIFIED`, `FIREWALLS_CONFIGURED`, `FIREWALLS_PARTIALLY_CONFIGURED`, `FIREWALLS_NOT_CONFIGURED`, `FIREWALLS_UNSUPPORTED`. |
-| `healthCheckUri` | string | URI of the health check attached to this backend (if applicable). Format: \* `projects/{project_id}/global/healthChecks/{health_check_id}` \* `projects/{project_id}/regions/{region}/healthChecks/{health_check_id}` \* `projects/{project_id}/global/httpHealthChecks/{health_check_id}` (legacy) |
+| `healthCheckUri` | string | URI of the health check attached to this backend (if applicable). Format: \* `projects/{project}/global/healthChecks/{health_check}` \* `projects/{project}/regions/{region}/healthChecks/{health_check}` \* `projects/{project}/global/httpHealthChecks/{health_check}` (legacy) |
 | `instanceGroupUri` | string | URI of the instance group this backend belongs to (if applicable) in format "projects/{project}/zones/{zone}/instanceGroups/{instance_group}". |
 | `instanceUri` | string | URI of the backend instance (if applicable) in format "projects/{project}/zones/{zone}/instances/{instance}". Populated for instance group backends, and zonal NEG backends. |
 | `name` | string | Display name of the backend. For example, it might be an instance name for the instance group backends, or an IP address and port for zonal network endpoint group backends. |
-| `networkEndpointGroupUri` | string | URI of the network endpoint group this backend belongs to (if applicable) Format: \* `projects/{project_id}/zones/{zone}/networkEndpointGroups/{neg_id}` (zonal NEG) \* `projects/{project_id}/regions/{region}/networkEndpointGroups/{neg_id}` (regional NEG) \* `projects/{project_id}/global/networkEndpointGroups/{neg_id}` (global NEG) |
+| `networkEndpointGroupUri` | string | URI of the network endpoint group this backend belongs to (if applicable) Format: \* `projects/{project}/zones/{zone}/networkEndpointGroups/{neg}` (zonal NEG) \* `projects/{project}/regions/{region}/networkEndpointGroups/{neg}` (regional NEG) \* `projects/{project}/global/networkEndpointGroups/{neg}` (global NEG) |
 | `pscGoogleApiTarget` | string | PSC Google API target this PSC NEG backend targets (if applicable). |
 | `pscServiceAttachmentUri` | string | URI of the PSC service attachment this PSC NEG backend targets (if applicable) in format "projects/{project}/regions/{region}/serviceAttachments/{service_attachment}". |
 
@@ -1080,7 +1102,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `backendType` | string enum | Type of load balancer's backend configuration. Values: `BACKEND_TYPE_UNSPECIFIED`, `BACKEND_SERVICE`, `TARGET_POOL`, `TARGET_INSTANCE`. |
-| `backendUri` | string | URI of the backend associated with the load balancer. Format: \* `projects/{project_id}/regions/{region}/backendServices/{backend_service_id}` \* `projects/{project_id}/global/backendServices/{backend_service_id}` \* `projects/{project_id}/regions/{region}/targetPools/{target_pool_id}` \* `projects/{project_id}/zones/{zone}/targetInstances/{target_instance_id}` |
+| `backendUri` | string | URI of the backend associated with the load balancer. Format: \* `projects/{project}/regions/{region}/backendServices/{backend_service}` \* `projects/{project}/global/backendServices/{backend_service}` \* `projects/{project}/regions/{region}/targetPools/{target_pool}` \* `projects/{project}/zones/{zone}/targetInstances/{target_instance}` |
 | `backends` | `array<LoadBalancerBackend>` | Information for the loadbalancer backends. |
 | `healthCheckUri` | string | URI of the health check for the load balancer. Deprecated and no longer populated as different load balancer backends might have different health checks. |
 | `loadBalancerType` | string enum | Type of the load balancer. Values: `LOAD_BALANCER_TYPE_UNSPECIFIED`, `INTERNAL_TCP_UDP`, `NETWORK_TCP_UDP`, `HTTP_PROXY`, `TCP_PROXY`, `SSL_PROXY`. |
@@ -1125,7 +1147,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `cloudNatGatewayType` | string enum | Type of Cloud NAT gateway. Only valid when `type` is CLOUD_NAT. Values: `CLOUD_NAT_GATEWAY_TYPE_UNSPECIFIED`, `PUBLIC_NAT44`, `PUBLIC_NAT64`, `PRIVATE_NAT_NCC`, `PRIVATE_NAT_HYBRID`, `PRIVATE_NAT64`. |
 | `natGatewayName` | string | The name of Cloud NAT Gateway. Only valid when type is CLOUD_NAT. |
-| `networkUri` | string | URI of the VPC network where NAT translation takes place. Format: `projects/{project_id}/global/networks/{network_id}` |
+| `networkUri` | string | URI of the VPC network where NAT translation takes place. Format: `projects/{project}/global/networks/{network}` |
 | `newDestinationIp` | string | Destination IP address after NAT translation. |
 | `newDestinationPort` | integer (int32) | Destination port after NAT translation. Only valid when protocol is TCP or UDP. |
 | `newSourceIp` | string | Source IP address after NAT translation. |
@@ -1135,7 +1157,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `oldSourceIp` | string | Source IP address before NAT translation. |
 | `oldSourcePort` | integer (int32) | Source port before NAT translation. Only valid when protocol is TCP or UDP. |
 | `protocol` | string | IP protocol in string format, for example: "TCP", "UDP", "ICMP". |
-| `routerUri` | string | URI of the Cloud Router. Only valid when type is CLOUD_NAT. Format: `projects/{project_id}/regions/{region}/routers/{router_id}` |
+| `routerUri` | string | URI of the Cloud Router. Only valid when type is CLOUD_NAT. Format: `projects/{project}/regions/{region}/routers/{router}` |
 | `ruleNumber` | integer (int32) | The number of the NAT rule that was matched. Only valid when `type` is CLOUD_NAT. |
 | `type` | string enum | Type of NAT. Values: `TYPE_UNSPECIFIED`, `INTERNAL_TO_EXTERNAL`, `EXTERNAL_TO_INTERNAL`, `CLOUD_NAT`, `PRIVATE_SERVICE_CONNECT`, `GKE_POD_IP_MASQUERADING`. |
 
@@ -1198,7 +1220,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `securityProfileGroupUri` | string | URI of the security profile group associated with this firewall packet inspection. Format: `organizations/{organization_id}/locations/global/securityProfileGroups/{security_profile_group_id}` |
+| `securityProfileGroupUri` | string | URI of the security profile group associated with this firewall packet inspection. Format: `organizations/{organization}/locations/global/securityProfileGroups/{security_profile_group}` |
 
 ### `Operation` fields
 
@@ -1235,7 +1257,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `uri` | string | URI of the Private Connection in format "projects/{project_id}/locations/{location}/privateConnections/{private_connection_id}" |
+| `uri` | string | URI of the Private Connection in format "projects/{project}/locations/{location}/privateConnections/{private_connection}" |
 
 ### `ProbingDetails` fields
 
@@ -1265,7 +1287,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `networkUri` | string | URI of the VPC network where connection is proxied. Format: `projects/{project_id}/global/networks/{network_id}` |
+| `networkUri` | string | URI of the VPC network where connection is proxied. Format: `projects/{project}/global/networks/{network}` |
 | `newDestinationIp` | string | Destination IP address of a new connection. |
 | `newDestinationPort` | integer (int32) | Destination port of a new connection. Only valid when protocol is TCP or UDP. |
 | `newSourceIp` | string | Source IP address of a new connection. |
@@ -1275,7 +1297,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `oldSourceIp` | string | Source IP address of an original connection. |
 | `oldSourcePort` | integer (int32) | Source port of an original connection. Only valid when protocol is TCP or UDP. |
 | `protocol` | string | IP protocol in string format, for example: "TCP", "UDP", "ICMP". |
-| `subnetUri` | string | URI of the proxy subnet. Format: `projects/{project_id}/regions/{region}/subnetworks/{subnetwork_id}` |
+| `subnetUri` | string | URI of the proxy subnet. Format: `projects/{project}/regions/{region}/subnetworks/{subnetwork}` |
 
 ### `QueryOrgVpcFlowLogsConfigsResponse` fields
 
@@ -1301,9 +1323,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `discoveryEndpointIpAddress` | string | Discovery endpoint IP address of a Redis Cluster. |
 | `displayName` | string | Name of a Redis Cluster. |
 | `location` | string | Name of the region in which the Redis Cluster is defined. For example, "us-central1". |
-| `networkUri` | string | URI of the network containing the Redis Cluster endpoints in format "projects/{project_id}/global/networks/{network_id}". |
+| `networkUri` | string | URI of the network containing the Redis Cluster endpoints in format "projects/{project}/global/networks/{network}". |
 | `secondaryEndpointIpAddress` | string | Secondary endpoint IP address of a Redis Cluster. |
-| `uri` | string | URI of a Redis Cluster in format "projects/{project_id}/locations/{location}/clusters/{cluster_id}" |
+| `uri` | string | URI of a Redis Cluster in format "projects/{project}/locations/{location}/clusters/{cluster}" |
 
 ### `RedisInstanceInfo` fields
 
@@ -1326,7 +1348,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `destPortRanges` | `array<string>` | Destination port ranges of the route. POLICY_BASED routes only. |
 | `displayName` | string | Name of a route. |
 | `instanceTags` | `array<string>` | Instance tags of the route. |
-| `nccHubRouteUri` | string | For PEERING_SUBNET and PEERING_DYNAMIC routes that are advertised by NCC Hub, the URI of the corresponding route in NCC Hub's routing table. Format: `projects/{project_id}/locations/global/hubs/{hub_id}/routeTables/{route_table_id}/routes/{route_id}` |
+| `nccHubRouteUri` | string | For PEERING_SUBNET and PEERING_DYNAMIC routes that are advertised by NCC Hub, the URI of the corresponding route in NCC Hub's routing table. Format: `projects/{project}/locations/global/hubs/{hub}/routeTables/{route_table}/routes/{route}` |
 | `nccHubUri` | string | URI of the NCC Hub the route is advertised by in format "projects/{project}/locations/global/hubs/{hub}". PEERING_SUBNET and PEERING_DYNAMIC routes that are advertised by NCC Hub only. |
 | `nccSpokeUri` | string | URI of the destination NCC Spoke in format "projects/{project}/locations/{location}/spokes/{spoke}" (regional) or "projects/{project}/locations/global/spokes/{spoke}" (global). PEERING_SUBNET and PEERING_DYNAMIC routes that are advertised by NCC Hub only. |
 | `networkUri` | string | URI of a VPC network where route is located in format "projects/{project}/global/networks/{network}". |
@@ -1335,7 +1357,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `nextHopType` | string enum | Type of next hop. Values: `NEXT_HOP_TYPE_UNSPECIFIED`, `NEXT_HOP_IP`, `NEXT_HOP_INSTANCE`, `NEXT_HOP_NETWORK`, `NEXT_HOP_PEERING`, `NEXT_HOP_INTERCONNECT`, `NEXT_HOP_VPN_TUNNEL`, `NEXT_HOP_VPN_GATEWAY`, `NEXT_HOP_INTERNET_GATEWAY`, `NEXT_HOP_BLACKHOLE`, `NEXT_HOP_ILB`, `NEXT_HOP_ROUTER_APPLIANCE`, `NEXT_HOP_NCC_HUB`, `SECURE_WEB_PROXY_GATEWAY`. |
 | `nextHopUri` | string | URI of the next hop resource. |
 | `originatingRouteDisplayName` | string | For PEERING_SUBNET, PEERING_STATIC and PEERING_DYNAMIC routes, the name of the originating SUBNET/STATIC/DYNAMIC route. |
-| `originatingRouteUri` | string | For PEERING_SUBNET and PEERING_STATIC routes, the URI of the originating SUBNET/STATIC route. Format: `projects/{project_id}/global/routes/{route_id}` |
+| `originatingRouteUri` | string | For PEERING_SUBNET and PEERING_STATIC routes, the URI of the originating SUBNET/STATIC route. Format: `projects/{project}/global/routes/{route}` |
 | `priority` | integer (int32) | Priority of the route. |
 | `protocols` | `array<string>` | Protocols of the route. POLICY_BASED routes only. |
 | `region` | string | Region of the route. DYNAMIC, PEERING_DYNAMIC, POLICY_BASED and ADVERTISED routes only. If set for POLICY_BASED route, this is a region of VLAN attachments for Cloud Interconnect the route applies to. If set to "all" for POLICY_BASED route, the route applies to VLAN attachments of Cloud Interconnect in all regions. |
@@ -1343,7 +1365,17 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `routeType` | string enum | Type of route. Values: `ROUTE_TYPE_UNSPECIFIED`, `SUBNET`, `STATIC`, `DYNAMIC`, `PEERING_SUBNET`, `PEERING_STATIC`, `PEERING_DYNAMIC`, `POLICY_BASED`, `ADVERTISED`. |
 | `srcIpRange` | string | Source IP address range of the route. POLICY_BASED routes only. |
 | `srcPortRanges` | `array<string>` | Source port ranges of the route. POLICY_BASED routes only. |
-| `uri` | string | URI of a route in format "projects/{project}/global/routes/{route}". SUBNET, STATIC, PEERING_SUBNET (only for peering network) and POLICY_BASED routes only. |
+| `uri` | string | For SUBNET, STATIC and PEERING_SUBNET (only for peering network) URI of a route in format "projects/{project}/global/routes/{route}". For POLICY_BASED routes URI of a route in format "projects/{project}/locations/{location}/policyBasedRoutes/{route}". Not set for other route types. |
+
+### `ServerlessEndpointInfo` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `endpointType` | string enum | Type of the serverless endpoint. Values: `SERVERLESS_ENDPOINT_TYPE_UNSPECIFIED`, `CLOUD_RUN_WORKER_POOL_REVISION`. |
+| `ipAddress` | string | IP address of the serverless endpoint. |
+| `networkUri` | string | URI of the serverless endpoint network. Format: `projects/{project}/global/networks/{network}` |
+| `uri` | string | URI of the serverless endpoint. Currently only Cloud Run worker pool revisions are supported, in format: `projects/{project}/locations/{location}/revisions/{revision}` |
+| `workerPoolUri` | string | URI of the worker pool that is parent to the revision (if relevant). |
 
 ### `ServerlessExternalConnectionInfo` fields
 
@@ -1406,6 +1438,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `deliver` | DeliverInfo | Display information of the final state "deliver" and reason. |
 | `description` | string | A description of the step. Usually this is a summary of the state. |
 | `directVpcEgressConnection` | DirectVpcEgressConnectionInfo | Display information of a serverless direct VPC egress connection. |
+| `directVpcIngressConnection` | DirectVpcIngressConnectionInfo | Display information of a serverless direct VPC ingress connection. |
 | `dmsPrivateConnection` | PrivateConnectionInfo | Display information of a DMS Private Connection. |
 | `drop` | DropInfo | Display information of the final state "drop" and reason. |
 | `endpoint` | EndpointInfo | Display information of the source and destination under analysis. The endpoint information in an intermediate state may differ with the initial input, as it might be modified by state like NAT, or Connection Proxy. |
@@ -1431,9 +1464,10 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `redisCluster` | RedisClusterInfo | Display information of a Redis Cluster. |
 | `redisInstance` | RedisInstanceInfo | Display information of a Redis Instance. |
 | `route` | RouteInfo | Display information of a Compute Engine route. |
+| `serverlessEndpoint` | ServerlessEndpointInfo | Display information of a Serverless endpoint. |
 | `serverlessExternalConnection` | ServerlessExternalConnectionInfo | Display information of a serverless public (external) connection. |
 | `serverlessNeg` | ServerlessNegInfo | Display information of a Serverless network endpoint group backend. Used only for return traces. |
-| `state` | string enum | Each step is in one of the pre-defined states. Values: `STATE_UNSPECIFIED`, `START_FROM_INSTANCE`, `START_FROM_INTERNET`, `START_FROM_GOOGLE_SERVICE`, `START_FROM_PRIVATE_NETWORK`, `START_FROM_GKE_MASTER`, `START_FROM_CLOUD_SQL_INSTANCE`, `START_FROM_GKE_POD`, `START_FROM_REDIS_INSTANCE`, `START_FROM_REDIS_CLUSTER`, `START_FROM_CLOUD_FUNCTION`, `START_FROM_APP_ENGINE_VERSION`, `START_FROM_CLOUD_RUN_REVISION`, `START_FROM_CLOUD_RUN_JOB`, `START_FROM_STORAGE_BUCKET`, `START_FROM_PSC_PUBLISHED_SERVICE`, `START_FROM_SERVERLESS_NEG`, `START_FROM_DMS_PRIVATE_CONNECTION`, `START_FROM_DATASTREAM_PRIVATE_CONNECTION`, `APPLY_INGRESS_FIREWALL_RULE`, `APPLY_EGRESS_FIREWALL_RULE`, `APPLY_ROUTE`, `APPLY_FORWARDING_RULE`, `ANALYZE_LOAD_BALANCER_BACKEND`, `SPOOFING_APPROVED`, `ARRIVE_AT_INSTANCE`, `ARRIVE_AT_INTERNAL_LOAD_BALANCER` (deprecated, see Notes), `ARRIVE_AT_EXTERNAL_LOAD_BALANCER` (deprecated, see Notes), `ARRIVE_AT_HYBRID_SUBNET`, `ARRIVE_AT_VPN_GATEWAY`, `ARRIVE_AT_VPN_TUNNEL`, `ARRIVE_AT_INTERCONNECT_ATTACHMENT`, `ARRIVE_AT_VPC_CONNECTOR`, `ARRIVE_AT_GKE_POD`, `DIRECT_VPC_EGRESS_CONNECTION`, `SERVERLESS_EXTERNAL_CONNECTION`, `NGFW_PACKET_INSPECTION`, `NAT`, `SKIP_GKE_POD_IP_MASQUERADING`, `SKIP_GKE_INGRESS_NETWORK_POLICY`, `SKIP_GKE_EGRESS_NETWORK_POLICY`, `APPLY_INGRESS_GKE_NETWORK_POLICY`, `APPLY_EGRESS_GKE_NETWORK_POLICY`, `PROXY_CONNECTION`, `DELIVER`, `DROP`, `FORWARD`, `ABORT`, `VIEWER_PERMISSION_MISSING`. |
+| `state` | string enum | Each step is in one of the pre-defined states. Values: `STATE_UNSPECIFIED`, `START_FROM_INSTANCE`, `START_FROM_INTERNET`, `START_FROM_GOOGLE_SERVICE`, `START_FROM_PRIVATE_NETWORK`, `START_FROM_GKE_MASTER`, `START_FROM_CLOUD_SQL_INSTANCE`, `START_FROM_GKE_POD`, `START_FROM_REDIS_INSTANCE`, `START_FROM_REDIS_CLUSTER`, `START_FROM_CLOUD_FUNCTION`, `START_FROM_APP_ENGINE_VERSION`, `START_FROM_CLOUD_RUN_REVISION`, `START_FROM_CLOUD_RUN_JOB`, `START_FROM_STORAGE_BUCKET`, `START_FROM_PSC_PUBLISHED_SERVICE`, `START_FROM_SERVERLESS_NEG`, `START_FROM_DMS_PRIVATE_CONNECTION`, `START_FROM_DATASTREAM_PRIVATE_CONNECTION`, `APPLY_INGRESS_FIREWALL_RULE`, `APPLY_EGRESS_FIREWALL_RULE`, `APPLY_ROUTE`, `APPLY_FORWARDING_RULE`, `ANALYZE_LOAD_BALANCER_BACKEND`, `SPOOFING_APPROVED`, `ARRIVE_AT_INSTANCE`, `ARRIVE_AT_INTERNAL_LOAD_BALANCER` (deprecated, see Notes), `ARRIVE_AT_EXTERNAL_LOAD_BALANCER` (deprecated, see Notes), `ARRIVE_AT_HYBRID_SUBNET`, `ARRIVE_AT_VPN_GATEWAY`, `ARRIVE_AT_VPN_TUNNEL`, `ARRIVE_AT_INTERCONNECT_ATTACHMENT`, `ARRIVE_AT_VPC_CONNECTOR`, `ARRIVE_AT_GKE_POD`, `ARRIVE_AT_SERVERLESS_ENDPOINT`, `DIRECT_VPC_EGRESS_CONNECTION`, `RESOLVE_DIRECT_VPC_INGRESS_DESTINATION_IP_ADDRESS`, `SERVERLESS_EXTERNAL_CONNECTION`, `NGFW_PACKET_INSPECTION`, `NAT`, `SKIP_GKE_POD_IP_MASQUERADING`, `SKIP_GKE_INGRESS_NETWORK_POLICY`, `SKIP_GKE_EGRESS_NETWORK_POLICY`, `APPLY_INGRESS_GKE_NETWORK_POLICY`, `APPLY_EGRESS_GKE_NETWORK_POLICY`, `PROXY_CONNECTION`, `DELIVER`, `DROP`, `FORWARD`, `ABORT`, `VIEWER_PERMISSION_MISSING`. |
 | `storageBucket` | StorageBucketInfo | Display information of a Storage Bucket. Used only for return traces. |
 | `viewerPermissionMissingInfo` | ViewerPermissionMissingInfo | Display information of a step that is redacted due to missing permissions. |
 | `vpcConnector` | VpcConnectorInfo | Display information of a VPC connector. |
@@ -1478,7 +1512,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `displayName` | string | Name of a VPC connector. |
 | `location` | string | Location in which the VPC connector is deployed. |
-| `uri` | string | URI of a VPC connector. Format: `projects/{project_id}/locations/{location}/connectors/{connector_id}` |
+| `uri` | string | URI of a VPC connector. Format: `projects/{project}/locations/{location}/connectors/{connector}` |
 
 ### `VpcFlowLogsConfig` fields
 
@@ -1509,24 +1543,24 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `displayName` | string | Name of a VPN gateway. |
 | `ipAddress` | string | IP address of the VPN gateway. |
-| `networkUri` | string | URI of the VPC network where the VPN gateway is configured. Format: `projects/{project_id}/global/networks/{network_id}` |
+| `networkUri` | string | URI of the VPC network where the VPN gateway is configured. Format: `projects/{project}/global/networks/{network}` |
 | `region` | string | Name of a Google Cloud region where this VPN gateway is configured. |
-| `uri` | string | URI of the VPN gateway. Format: \* `projects/{project_id}/regions/{region}/vpnGateways/{vpn_gateway_id}` (HA VPN gateway) \* `projects/{project_id}/regions/{region}/targetVpnGateways/{target_vpn_gateway_id}` (Classic VPN gateway) |
-| `vpnTunnelUri` | string | URI of the VPN tunnel associated with the VPN gateway. There may be multiple VPN tunnels configured on a VPN gateway, and only the one relevant to the test is displayed. Format: `projects/{project_id}/regions/{region}/vpnTunnels/{vpn_tunnel_id}` |
+| `uri` | string | URI of the VPN gateway. Format: \* `projects/{project}/regions/{region}/vpnGateways/{vpn_gateway}` (HA VPN gateway) \* `projects/{project}/regions/{region}/targetVpnGateways/{target_vpn_gateway}` (Classic VPN gateway) |
+| `vpnTunnelUri` | string | URI of the VPN tunnel associated with the VPN gateway. There may be multiple VPN tunnels configured on a VPN gateway, and only the one relevant to the test is displayed. Format: `projects/{project}/regions/{region}/vpnTunnels/{vpn_tunnel}` |
 
 ### `VpnTunnelInfo` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `displayName` | string | Name of a VPN tunnel. |
-| `networkUri` | string | URI of the VPC network where the VPN tunnel is configured. Format: `projects/{project_id}/global/networks/{network_id}` |
+| `networkUri` | string | URI of the VPC network where the VPN tunnel is configured. Format: `projects/{project}/global/networks/{network}` |
 | `region` | string | Name of a Google Cloud region where this VPN tunnel is configured. |
-| `remoteGateway` | string | URI of a VPN gateway at remote end of the tunnel. Format: \* `projects/{project_id}/regions/{region}/vpnGateways/{vpn_gateway_id}` (GCP HA VPN gateway) \* `projects/{project_id}/global/peerVpnGateways/{peer_vpn_gateway_id}` (GCP peer VPN gateway) |
+| `remoteGateway` | string | URI of a VPN gateway at remote end of the tunnel. Format: \* `projects/{project}/regions/{region}/vpnGateways/{vpn_gateway}` (GCP HA VPN gateway) \* `projects/{project}/global/peerVpnGateways/{peer_vpn_gateway}` (GCP peer VPN gateway) |
 | `remoteGatewayIp` | string | Remote VPN gateway's IP address. |
 | `routingType` | string enum | Type of the routing policy. Values: `ROUTING_TYPE_UNSPECIFIED`, `ROUTE_BASED`, `POLICY_BASED`, `DYNAMIC`. |
-| `sourceGateway` | string | URI of the VPN gateway at local end of the tunnel. Format: \* `projects/{project_id}/regions/{region}/vpnGateways/{vpn_gateway_id}` (HA VPN gateway) \* `projects/{project_id}/regions/{region}/targetVpnGateways/{target_vpn_gateway_id}` (Classic VPN gateway) |
+| `sourceGateway` | string | URI of the VPN gateway at local end of the tunnel. Format: \* `projects/{project}/regions/{region}/vpnGateways/{vpn_gateway}` (HA VPN gateway) \* `projects/{project}/regions/{region}/targetVpnGateways/{target_vpn_gateway}` (Classic VPN gateway) |
 | `sourceGatewayIp` | string | Local VPN gateway's IP address. |
-| `uri` | string | URI of the VPN tunnel. Format: `projects/{project_id}/regions/{region}/vpnTunnels/{vpn_tunnel_id}` |
+| `uri` | string | URI of the VPN tunnel. Format: `projects/{project}/regions/{region}/vpnTunnels/{vpn_tunnel}` |
 
 ### `WebPath` fields
 
@@ -1551,7 +1585,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta1 of `networkmanagement` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/networkmanagement.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261028) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/networkmanagement.v1.json, v1beta1 (revision 20261014) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/networkmanagement.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1beta1 of `networkmanagement` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/networkmanagement.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/networkmanagement.v1.json, v1beta1 (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/networkmanagement.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Adapted from the Discovery document: the JSON and YAML examples of the `Policy` description grant `roles/resourcemanager.organizationAdmin` to `domain:google.com`, a real domain; this page writes that member as `domain:example.com`, a domain reserved for examples (RFC 2606). The examples show the policy format only: do not apply them as they are, and grant each principal only the narrowest role it needs on the target resource.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - Adapted from the Discovery document: the `AuditConfig` description embeds an "Example Policy with multiple AuditConfigs" in one line with the proto field names (`audit_configs`, `audit_log_configs`, `log_type`, `exempted_members`); this page shows it as a JSON block of a `Policy` with the REST JSON (camelCase) field names; the values are unchanged.

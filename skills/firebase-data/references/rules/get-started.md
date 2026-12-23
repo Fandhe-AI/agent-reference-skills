@@ -40,6 +40,7 @@ service firebase.storage {
 
 - Edit rules with one method (console or CLI) consistently to avoid overwriting updates. The console always shows the latest deployed version.
 - If any rule grants access to a dataset, access is granted; a subpath cannot narrow it.
+- Version: the rules examples without a `rules_version` line run as version 1, the default. They do not need a version 2 feature. In your own file, put `rules_version = '2';` on the first line.
 - Source: https://firebase.google.com/docs/rules/basics (retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/rules/get-started (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
