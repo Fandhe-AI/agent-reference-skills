@@ -89,13 +89,19 @@ If you provide children you can even render a custom environment. It will render
 
 You can even mix a generic HDRI environment into a custom one with either the `preset` or the `files` prop.
 
+Adapted (not in the official docs): the closing lines are added.
+
 ```jsx
 return (
   <Environment background near={1} far={1000} resolution={256} preset="warehouse">
     <mesh />
+  </Environment>
+)
 ```
 
 Declarative environment content can also animate with the `frames` prop, the envmap can be live. Give it a low resolution and this will happen at little cost
+
+Adapted (not in the official docs): the closing lines are added.
 
 ```jsx
 return (
@@ -103,6 +109,8 @@ return (
     <Float>
       <mesh />
     </Float>
+  </Environment>
+)
 ```
 
 ### Ground projection
@@ -163,7 +171,7 @@ Adapted (not in the official docs): the comment on `radius` gives the default of
 - Without `files` or `preset`, including in `<Environment ground />`, the six default files are requested from the root of your site; pass `files` or `preset` if you do not have them. With `ground` they are requested even if `map` is given.
 - `colorSpace` has no effect on the `files` or `preset` mixed into a custom environment.
 - With `children`, the frame counter is a local variable that starts again whenever the component re-renders, and `frames={1}` films again when `children` change. A finite `frames` above 1 films `frames - 1` times.
-- The examples that start with `return (` elide their closing tags, as published. `suspend` comes from the separate `suspend-react` package.
+- Adapted: the published examples that start with `return (` stop before their closing lines. `suspend` comes from the separate `suspend-react` package.
 - The underlying three.js class API belongs to the `threejs` skill; `Canvas`, `useFrame` and `useThree` belong to the `react-three-fiber` skill.
 - Implementation checked against: <https://github.com/pmndrs/drei/blob/v10.7.9/src/core/Environment.tsx>, <https://github.com/pmndrs/drei/blob/v10.7.9/src/core/useEnvironment.tsx>, <https://github.com/pmndrs/drei/blob/v10.7.9/src/helpers/environment-assets.ts>
 - Source: https://github.com/pmndrs/drei/blob/v10.7.9/docs/staging/environment.mdx (v10.7.9, commit 66b9bda, retrieved 2026-12-23)

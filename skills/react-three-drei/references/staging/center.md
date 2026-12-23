@@ -16,6 +16,8 @@ Group `children` together and -offset them by half of their bounding box.
 
 Optionally you can define `onCentered` which calls you back when contents have been measured. This would allow you to easily scale to fit. The following for instance fits a model to screen height.
 
+Adapted (not in the official docs): the closing lines are added.
+
 ```jsx
 function ScaledModel() {
   const viewport = useThree((state) => state.viewport)
@@ -23,6 +25,8 @@ function ScaledModel() {
     <Center onCentered={({ container, height }) => container.scale.setScalar(viewport.height / height)}>
       <Model />
     </Center>
+  )
+}
 ```
 
 ## Options / Props
@@ -62,7 +66,7 @@ Other `group` props are passed through.
 
 - `cacheKey` is missing from the published props. Children are not a dependency of the measuring effect, so contents that change size later are measured again only when `cacheKey` or another prop listed above changes.
 - An inline `onCentered` is a new function on every render, so it measures on every render; memoize it with `useCallback` if that is expensive.
-- The last example elides its closing characters, as published. `Model` stands for your own component.
+- Adapted: the published last example stops before its closing `)` and `}`. `Model` stands for your own component.
 - The underlying three.js class API belongs to the `threejs` skill; `Canvas`, `useFrame` and `useThree` belong to the `react-three-fiber` skill.
 - Implementation checked against: <https://github.com/pmndrs/drei/blob/v10.7.9/src/core/Center.tsx>
 - Source: https://github.com/pmndrs/drei/blob/v10.7.9/docs/staging/center.mdx (v10.7.9, commit 66b9bda, retrieved 2026-12-23)

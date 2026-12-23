@@ -6,7 +6,7 @@ source: https://github.com/pmndrs/drei/blob/v10.7.9/.storybook/stories/KeyboardC
 
 Move a cone with the arrow keys or WASD, and toggle its color with the space bar.
 
-Adapted (not in the official docs): the import comes from `@react-three/drei`, and the story's `map` argument is written inline.
+Adapted (not in the official docs): the import comes from `@react-three/drei`, the story's `map` argument is written inline, and opposite keys pressed together cancel each other out.
 
 ```tsx
 import { useFrame } from '@react-three/fiber'
@@ -59,13 +59,8 @@ const Player = ({ color }: PlayerProps) => {
   useFrame((_s, dl) => {
     if (!ref.current) return
     const state = get()
-    if (state.left && !state.right) _velocity.x = -1
-    if (state.right && !state.left) _velocity.x = 1
-    if (!state.left && !state.right) _velocity.x = 0
-
-    if (state.forward && !state.back) _velocity.z = -1
-    if (state.back && !state.forward) _velocity.z = 1
-    if (!state.forward && !state.back) _velocity.z = 0
+    _velocity.x = Number(state.right) - Number(state.left)
+    _velocity.z = Number(state.back) - Number(state.forward)
 
     ref.current.position.addScaledVector(_velocity, speed * dl)
 
@@ -85,6 +80,7 @@ const Player = ({ color }: PlayerProps) => {
 - Render `<KeyboardControlsScene />` inside a `<Canvas>` with a light; the story looks down from `[0, 10, 0]`.
 - `Player` reads the keys through the non-reactive getter inside `useFrame`, so moving does not re-render it.
 - `onChange` fires again for every repeated `keydown` while a key is held; set `up: false` on the `color` entry to get one call per press (its state then stays `true` after the key is released).
+- Adapted: the story sets the velocity with one `if` per case and has none for both keys of an axis, so the cone keeps its last velocity while both are held.
 - Adapted: the story imports from `../../src`, which exists only in the Drei repository, and receives `map` through Storybook.
 - Source: https://github.com/pmndrs/drei/blob/v10.7.9/.storybook/stories/KeyboardControls.stories.tsx (v10.7.9, commit 66b9bda, retrieved 2026-12-23)
 

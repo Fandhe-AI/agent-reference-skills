@@ -19,10 +19,13 @@ A Volumetric spotlight.
 
 Optionally you can provide a depth-buffer which converts the spotlight into a soft particle.
 
+Adapted (not in the official docs): the closing line is added.
+
 ```jsx
 function Foo() {
   const depthBuffer = useDepthBuffer()
   return <SpotLight depthBuffer={depthBuffer} />
+}
 ```
 
 ## Options / Props
@@ -48,7 +51,7 @@ Other `spotLight` props are passed through.
 
 - The light has `castShadow` on by default; shadows also need `<Canvas shadows>`.
 - `children` are cloned with a reference to the light, so pass exactly one element.
-- The second example elides its closing characters, as published.
+- Adapted: the published second example stops before its closing `}`.
 - The underlying three.js class API belongs to the `threejs` skill; `Canvas`, `useFrame` and `useThree` belong to the `react-three-fiber` skill.
 - Implementation checked against: <https://github.com/pmndrs/drei/blob/v10.7.9/src/core/SpotLight.tsx>, <https://github.com/pmndrs/drei/blob/v10.7.9/src/materials/SpotLightMaterial.tsx>
 - Source: https://github.com/pmndrs/drei/blob/v10.7.9/docs/staging/spot-light.mdx (v10.7.9, commit 66b9bda, retrieved 2026-12-23)
