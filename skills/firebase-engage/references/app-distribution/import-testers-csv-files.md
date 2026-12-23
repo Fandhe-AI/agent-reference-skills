@@ -24,7 +24,7 @@ cal@example.com,Cal Nguyen (ignored)
 ## Notes
 
 - Create a group first, then upload the file in the **Testers & Groups** tab of the App Distribution page.
-- A group can have at most 200 testers.
+- By default a group can have at most 200 testers; the console can request a higher limit at no cost.
 - The file contains personal data. Do not commit it to a repository.
 - Source: https://firebase.google.com/docs/app-distribution/import-testers-csv-files (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
