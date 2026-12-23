@@ -106,7 +106,6 @@ An App Store Connect API Key with App Manager access is required. `export_option
 ## Notes
 
 - The deployment/ios page refers to the supported deployment platforms reference (`/reference/supported-platforms#mobile-platforms`) for the supported iOS versions; that reference lists iOS 15–27 as supported and 14 and earlier as unsupported.
-- Source: https://docs.flutter.dev/deployment/ios (flutter/website `b3fb139`, fetched 2026-12-23).
 - Shell expansions are quoted here (the official snippet leaves them unquoted).
 - The search is narrowed to build/ios/ipa (the official snippet searches the whole tree).
 - The official snippet lists the openssl export and the ssh-keygen creation as alternatives; run only one so cert_key is not overwritten.
@@ -115,6 +114,7 @@ An App Store Connect API Key with App Manager access is required. `export_option
 - The Codemagic CLI procedure creates a temporary keychain isolated from your login keychain; handle API keys and certificate private keys as secrets and run it only on a disposable or trusted build machine.
 - This page covers the Flutter-specific build and upload steps; App Store Connect, signing and distribution in general are covered by the apple-distribution skill.
 - Migration (Flutter 3.44): iOS native dependencies are managed with Swift Package Manager by default (see Swift Package Manager for app developers).
+- Source: https://docs.flutter.dev/deployment/ios (flutter/website `b3fb139`, fetched 2026-12-23).
 
 ## Related
 
