@@ -74,7 +74,7 @@ Use `license-manager-user-subscriptions:<Action>` in the `Action` element of an 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_license-manager-user-subscriptions.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (1 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `license-manager-user-subscriptions:`.
+- No policy example: no page of the AWS License Manager User Guide, the AWS License Manager API Reference, the License Manager Linux Subscriptions API Reference and the License Manager User Subscriptions API Reference (all pages searched, retrieved 2026-12-24), and none of the 655 searched pages of the IAM User Guide (retrieved 2026-12-01), contains a JSON policy example whose `Action` or `NotAction` names `license-manager-user-subscriptions:`.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related

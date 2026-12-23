@@ -283,6 +283,9 @@ Lambda manages these addresses for you. They appear in Amazon EC2 `DescribeAddre
 To use service-managed Elastic IP addresses, you must meet the following requirements:
 - The VPC of the connector subnets must have an internet gateway attached, or the connector will fail with `InternetGatewayNotAttached`. For traffic to reach the internet through the Elastic IP addresses, the connector subnets also need a route to the internet gateway.
 - The operator role must allow `ec2:AllocateAddress` and `ec2:AssociateAddress`. For more information, see [Operator role permissions](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-networking.html#web-functions-networking-vpc-operator-role).
+- If VPC Block Public Access is turned on for your account in the connector's Region, the connector subnets must have a bidirectional exclusion. Without one, the connector still creates successfully, but outbound connections through its Elastic IP addresses time out. An egress-only exclusion isn't enough: it allows outbound traffic only through NAT gateways and egress-only internet gateways, and the connector's Elastic IP addresses send traffic directly through the internet gateway.
+
+  A bidirectional exclusion also allows inbound internet traffic to other resources in the excluded subnets, so use subnets dedicated to the connector. For more information, see [Create and delete exclusions](https://docs.aws.amazon.com/vpc/latest/userguide/security-vpc-bpa-basics.html#security-vpc-bpa-exclusions) in the *Amazon VPC User Guide*.
 
 The following AWS CLI command creates a connector with service-managed Elastic IP addresses. Replace the connector name, subnet IDs, security group ID, and account ID with your own values.
 
@@ -367,7 +370,7 @@ Don't determine `IPv6` availability by inspecting interfaces inside an execution
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/web-functions-networking.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/web-functions-networking.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/web-functions-networking.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/web-functions-networking.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - Caution (not in the official docs): adding an Allow for the CloudFront service principal does not by itself prevent direct access to an `IamAuth` endpoint. A principal in the same account that already has an identity-based Allow for invoking the endpoint can call the endpoint domain directly and bypass AWS WAF. Review and remove or restrict such existing invoke permissions as well, so that only the distribution can invoke the endpoint.
 - Omitted: the figure of a CloudFront front door in front of an endpoint is not reproduced.
 - The operator role permissions policies use wildcard `Resource` ARNs such as `arn:aws:ec2:*:*:network-interface/*`, as published; scope them to your own account and Regions for real use.

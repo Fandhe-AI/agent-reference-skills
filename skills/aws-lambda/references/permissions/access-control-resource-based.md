@@ -71,6 +71,13 @@ To add a full JSON permissions policy to your function, use the [PutResourcePoli
 
 To add individual permissions to a function's policy, use the [AddPermission](https://docs.aws.amazon.com/lambda/latest/api/API_AddPermission.html) API action.
 
+### Resource-based policies and asynchronous invocation
+
+When a service or caller invokes your Event Function asynchronously, Lambda first checks the caller against the function's resource-based policy. It then queues the event. When Lambda runs the queued event, it invokes your function as the `lambda.amazonaws.com` service principal and evaluates the resource-based policy again. You don't need an `Allow` statement for `lambda.amazonaws.com`, but a `Deny` statement that matches `lambda.amazonaws.com` still applies to that invocation.
+
+> [!NOTE]
+> If you use a `Deny` statement to block all principals except the services that invoke your function, also add `lambda.amazonaws.com` to the `aws:PrincipalServiceName` values that the `Deny` statement exempts. Otherwise, Lambda denies asynchronous events when it tries to run them and doesn't run your function. If you configured an [on-failure destination](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html#invocation-async-destinations), Lambda sends the events there. Exempting `lambda.amazonaws.com` doesn't exempt IAM users or roles that invoke your function directly. The `Deny` statement still applies to them.
+
 ### Viewing a function's resource-based policy
 
 #### Console
@@ -342,7 +349,7 @@ The following Lambda API actions support resource-based policies:
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - The example uses `"Principal": "*"` as in the source; it is intentionally broad / public and must be narrowed to the principals you intend for real use.
 - Caution: `aws lambda delete-resource-policy` deletes the resource-based policy of the function, version, or alias given by `--resource-arn` (the ARN, including any version or alias suffix); check that ARN before you run the command.
