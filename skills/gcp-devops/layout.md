@@ -132,7 +132,7 @@ skills/gcp-devops/
       <page>.md
 ```
 
-`references/gcloud/` が担当する gcloud グループ（13）: `artifacts` / `builds` / `deploy` / `source-manager` / `source` / `developer-connect` / `apphub` / `design-center` / `app-lifecycle-manager` / `app-optimize` / `workload-manager` / `software-delivery-trust` / `device-run`。GA コマンドのページは gcloud help の verbatim、alpha / beta は NAME と SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）（GA 版の無いコマンドは EXAMPLES も）（各ページ冒頭に明記）。
+`references/gcloud/` が担当する gcloud グループ（13）: `artifacts` / `builds` / `deploy` / `source-manager` / `source` / `developer-connect` / `apphub` / `design-center` / `app-lifecycle-manager` / `app-optimize` / `workload-manager` / `software-delivery-trust` / `device-run`。GA コマンドのページは gcloud help の verbatim、alpha / beta は NAME と SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）（各ページ冒頭に明記）。
 
 - alpha のみのグループは `workload-manager` と `software-delivery-trust`、beta のみのグループは `app-optimize`。`device-run` は alpha と beta のみ（devices・sessions・software-versions は alpha / beta、operations・locations は alpha のみ）。`design-center` は GA と alpha、`app-lifecycle-manager` は GA・alpha・beta のコマンドを持つ（gcloud 593.0.0 の生成ページで確認）
 - `source` グループは Cloud Source Repositories（新規顧客は利用不可）。Secure Source Manager は `source-manager` グループ

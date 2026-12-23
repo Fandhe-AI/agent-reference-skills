@@ -61,7 +61,7 @@ skills/gcp-devops/
 
 タスクからカテゴリを引き、カテゴリの README.md で目的のページを特定する。
 
-1. gcloud コマンド → 下記マッピング表で `gcloud` を選び、`references/gcloud/README.md` からグループの README（例: `references/gcloud/builds/README.md`）→ グループページ・コマンドページを引く。GA は help の verbatim、alpha / beta は NAME と SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）（GA 版の無いコマンドは EXAMPLES も）（各ページ冒頭に明記）なので、フラグの詳細が要るときは `gcloud alpha|beta <command> --help` を使う。`workload-manager` と `software-delivery-trust` は alpha のみ、`app-optimize` は beta のみなので、ページに載るコマンドはすべて NAME と SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）まで
+1. gcloud コマンド → 下記マッピング表で `gcloud` を選び、`references/gcloud/README.md` からグループの README（例: `references/gcloud/builds/README.md`）→ グループページ・コマンドページを引く。GA は help の verbatim、alpha / beta は NAME と SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）（各ページ冒頭に明記）なので、フラグの詳細が要るときは `gcloud alpha|beta <command> --help` を使う。`workload-manager` と `software-delivery-trust` は alpha のみ、`app-optimize` は beta のみなので、ページに載るコマンドはすべて NAME と SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）まで
 2. REST（メソッド・パス・パラメータ）→ `references/rest/<api>/README.md`、メッセージ型 → `references/rest-schemas/<api>/README.md`。`<api>` は上記 9 API。App Lifecycle Manager は `saasservicemgmt`、Device Run は `devicerun`
 3. IAM ロール・権限 → `references/iam/README.md` の索引から `<service>.md` を引く。ロール ID（例: `roles/cloudbuild.builds.editor`・`roles/artifactregistry.writer`・`roles/clouddeploy.operator`・`roles/securesourcemanager.admin`）で `references/iam/` 配下を grep して該当ファイルを特定する。Artifact Registry と App Hub は `-1` `-2` に分かれる。`appoptimize`・`apphubendpoint`・`devicerun`・`saasconfig` も同じ場所にある
 4. 概念・手順 → 下記マッピング表でガイドのカテゴリを選び、その README.md から個別ページを特定して Read する（ガイド直下に README.md は無く、各カテゴリ（サブディレクトリ）に README.md がある）
