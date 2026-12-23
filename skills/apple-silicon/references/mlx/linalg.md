@@ -30,8 +30,8 @@ sign, logabsdet = mx.linalg.slogdet(A, stream=mx.cpu)
 | `inv`, `tri_inv` | Matrix inverse / triangular-matrix inverse |
 | `det`, `slogdet` | Determinant / sign-and-log-determinant |
 | `norm` | Vector or matrix norm |
-| `vector_norm(x, *, axis=None, keepdims=False, ord=2)` | Vector norm along `axis`; over all values when `axis` is `None` (0.33.0) |
-| `matrix_norm(x, *, keepdims=False, ord='fro')` | Matrix norm over the last two axes; `ord` `2`, `-2` and `"nuc"` use SVD and require a CPU stream (0.33.0) |
+| `vector_norm(x, /, *, axis=None, keepdims=False, ord=2)` | Vector norm along `axis`; over all values when `axis` is `None` (0.33.0) |
+| `matrix_norm(x, /, *, keepdims=False, ord='fro')` | Matrix norm over the last two axes; `ord` `2`, `-2` and `"nuc"` use SVD and require a CPU stream (0.33.0) |
 | `diagonal(a, /, *, offset=0)` | Diagonals over the last two axes (0.33.0) |
 | `trace(a, /, *, offset=0, dtype=None)` | Sum of the diagonal over the last two axes (0.33.0) |
 | `qr` | QR factorization |
@@ -48,7 +48,7 @@ sign, logabsdet = mx.linalg.slogdet(A, stream=mx.cpu)
 
 - `eigh`/`eigvalsh`/`cholesky` require symmetric (real) or Hermitian (complex) input; use the plain `eig`/`eigvals` variants for general matrices.
 - These are standard dense linear-algebra routines exposed as ordinary MLX ops — they participate in the same lazy graph and can be wrapped in `mx.grad`/`mx.compile` like any other operation, subject to each primitive having a defined gradient/vmap rule.
-- Many routines do not run on the GPU and raise `ValueError` on the default GPU stream; pass `stream=mx.cpu`. With mlx 0.33.0 on Apple silicon these are `inv`, `tri_inv`, `det`, `slogdet`, `qr`, `svd`, `lu`, `cholesky`, `cholesky_inv`, `eig`, `eigh`, `eigvals`, `eigvalsh`, `solve`, `solve_triangular`, `pinv`, and `norm` / `matrix_norm` with `ord` `2`, `-2` or `"nuc"`.
+- Many routines do not run on the GPU and raise `ValueError` on the default GPU stream; pass `stream=mx.cpu`. With mlx 0.33.0 on Apple silicon these are `inv`, `tri_inv`, `det`, `slogdet`, `qr`, `svd`, `lu`, `cholesky`, `cholesky_inv`, `eig`, `eigh`, `eigvals`, `eigvalsh`, `solve`, `solve_triangular`, `pinv`, and matrix norms from `norm` / `matrix_norm` with `ord` `2`, `-2` or `"nuc"`.
 - `mlx.core.linalg.diagonal` and `mlx.core.linalg.trace` always use the last two axes; `mlx.core.diagonal` and `mlx.core.trace` use the first two axes by default.
 - `mlx.core.linalg` also exposes `matrix_transpose`, `outer`, `matmul`, `tensordot` and `vecdot` as aliases of the `mlx.core` functions (same objects, not listed in `linalg.rst`). Separately, the top-level `mx.matrix_norm` is bound to `mx.linalg.norm`, not to `mx.linalg.matrix_norm`.
 - The `norm` lines and the `qr`, `eigh`, `slogdet` lines above are the docstring examples in `linalg.cpp`.
