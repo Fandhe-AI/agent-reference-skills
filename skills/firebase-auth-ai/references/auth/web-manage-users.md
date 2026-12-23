@@ -211,7 +211,7 @@ reauthenticateWithCredential(user, credential).then(() => {
 | Function | Requires recent sign-in | Description |
 | --- | --- | --- |
 | `updateProfile` | — | Update `displayName` and `photoURL` |
-| `updateEmail` | Yes | Set the primary email address |
+| `updateEmail` | Yes | Set the primary email address (deprecated; see Notes) |
 | `updatePassword` | Yes | Set the password |
 | `deleteUser` | Yes | Delete the account |
 | `reauthenticateWithCredential` | — | Provide fresh credentials after a recent-sign-in error |
@@ -224,6 +224,7 @@ reauthenticateWithCredential(user, credential).then(() => {
 - `currentUser` can also be `null` because the Auth object has not finished initializing. With an observer you don't need to handle this case. With `signInWithRedirect`, `onAuthStateChanged` waits until `getRedirectResult` resolves.
 - `displayName` and `photoURL` are not filtered. Escape or validate them before displaying them, to prevent XSS-type attacks.
 - A comment in the official profile example says to use `User.getToken()` for backend authentication. In the modular SDK the method is `getIdToken()`; verify the token on the server (see [verify ID tokens](./admin-verify-id-tokens.md)) instead of trusting the `uid` sent by the client.
+- `updateEmail` is deprecated in the Web SDK and throws `auth/operation-not-allowed` when [email enumeration protection](./web-password-auth.md) is enabled, which is the default for projects created on or after September 15, 2023. Use `verifyBeforeUpdateEmail(user, newEmail)` instead: it sends a verification email to the new address, and the email is updated after the user verifies it. Source: the `updateEmail` and `verifyBeforeUpdateEmail` type documentation in `@firebase/auth` 1.13.13.
 - `getASecureRandomPassword()` and `promptForCredentials()` are placeholders you implement.
 - Email templates are customized in **Security > Authentication > Templates**; a [continue URL](./web-passing-state-in-email-actions.md) can carry state back to the app.
 - Accounts can be imported in bulk with the CLI command [`auth:import`](./import-export-users-cli.md).

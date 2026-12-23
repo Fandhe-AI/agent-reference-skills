@@ -156,6 +156,7 @@ unlink(auth.currentUser, providerId).then(() => {
 - The official page reports a [known issue](https://github.com/firebase/firebase-js-sdk/issues/7675) that prevents linking with a credential from working correctly in some projects; see the issue for a workaround and status.
 - If a user signs in again with a provider after it has been unlinked, Firebase creates a new, separate user account instead of restoring the link.
 - `MyUserDataRepo` and `newCredential` are placeholders. The merge example deletes the previous account: verify that the merged data is saved before deleting it.
+- `deleteUser(prevUser)` also signs out the current user: in the Web SDK (`@firebase/auth` 1.13.13), `User.delete()` ends with `auth.signOut()`, even when the deleted user is no longer the current one. After the merge example, the account you merged into is signed out, and `repo.delete(prevUser)` runs signed out. Either sign the user in again, or delete the previous account on the server with the [Admin SDK](./admin-manage-users.md), after [verifying](./admin-verify-id-tokens.md) the previous user's ID token and taking the UID from it (never delete a UID just because the client sends it).
 - Follow the [redirect best practices](./web-redirect-best-practices.md) when using `linkWithRedirect`.
 - Adapted: `getRedirectResult` resolves to `null` when no redirect took place (<https://firebase.google.com/docs/reference/js/auth#getredirectresult_c35dc1f>).
 - See [verified email addresses](./users.md) if linking accounts causes errors.
