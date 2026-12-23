@@ -59,6 +59,8 @@
 | `GetReputationEntity` | Retrieve information about a specific reputation entity, including its reputation management policy, customer-managed ... | [operations-1.md](operations-1.md#getreputationentity) |
 | `GetSuppressedDestination` | Retrieves information about a specific email address that's on the suppression list for your account or for a specific ... | [operations-1.md](operations-1.md#getsuppresseddestination) |
 | `GetTenant` | Get information about a specific tenant, including the tenant's name, ID, ARN, creation timestamp, tags, sending ... | [operations-1.md](operations-1.md#gettenant) |
+| `ListConfigurationSets` | List all of the configuration sets associated with your account in the current region. | [operations-1.md](operations-1.md#listconfigurationsets) |
+| `ListContactLists` | Lists all of the contact lists available. | [operations-1.md](operations-1.md#listcontactlists) |
 | `ListContacts` | Lists the contacts present in a specific contact list. | [operations-2.md](operations-2.md#listcontacts) |
 | `ListCustomVerificationEmailTemplates` | Lists the existing custom verification email templates for your account in the current Amazon Web Services Region. | [operations-2.md](operations-2.md#listcustomverificationemailtemplates) |
 | `ListDedicatedIpPools` | List all of the dedicated IP pools that exist in your Amazon Web Services account in the current Region. | [operations-2.md](operations-2.md#listdedicatedippools) |
@@ -117,7 +119,5 @@
 | `UpdateEmailTemplate` | Updates an email template. | [operations-2.md](operations-2.md#updateemailtemplate) |
 | `UpdateReputationEntityCustomerManagedStatus` | Update the customer-managed sending status for a reputation entity. | [operations-2.md](operations-2.md#updatereputationentitycustomermanagedstatus) |
 | `UpdateReputationEntityPolicy` | Update the reputation management policy for a reputation entity. | [operations-2.md](operations-2.md#updatereputationentitypolicy) |
-| `ListConfigurationSets` | List all of the configuration sets associated with your account in the current region. | [operations-1.md](operations-1.md#listconfigurationsets) |
-| `ListContactLists` | Lists all of the contact lists available. | [operations-1.md](operations-1.md#listcontactlists) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `sesv2`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `sesv2`. | [shapes-2.md](shapes-2.md) |
