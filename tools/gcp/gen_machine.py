@@ -3133,6 +3133,8 @@ def page_notes(text, name=''):
                        'The path of this method (`v1/operations`) has no project or location and its `name` query parameter is marked "Not used.", so the example value does not fit it')
              .replace('whether these routes support reading', 'whether this method supports reading')
              .replace('description of the `operations.list` methods marked', 'description of `operations.list` marked') for x in n]
+        if any('does not match the method\'s `flatPath`' in x and '`returnPartialSuccess`' in x for x in n):
+            print('WARNING: servicemanagement: the returnPartialSuccess note was not rewritten (the wording of the common note changed)', file=sys.stderr)
     if name == 'aiplatform' and 'a2aEndpoint' in text:
         _an = _a2a_note(text)
         if _an:
@@ -3440,7 +3442,7 @@ def gen_rest():
                                 p = dict(p, description=_d.replace(_bare, '').replace('field.This ', 'field. This ').replace('collections.This ', 'collections. This '))
                                 _pt = (' (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`. The generic example `projects/example/locations/-` '
                                        'of the text is omitted because `name` on this route takes the form above; whether this method supports reading across collections is not documented, see Notes.)')
-                            elif _np.get('location') == 'query' and _np.get('description') == 'Not used.' and _tick in _d and 'projects/' not in (m.get('flatPath') or m.get('path') or ''):
+                            elif _np.get('location') == 'query' and _np.get('description') == 'Not used.' and _tick in _d and not re.search(r'(?:projects|locations)/', m.get('flatPath') or m.get('path') or ''):
                                 p = dict(p, description=_d.replace(_tick, ''))
                                 _pt = (' (Corrected from the Discovery document: the text says `parent`; the method has no `parent`, and its `name` query parameter is marked "Not used." '
                                        'The generic example `projects/example/locations/-` of the text is omitted because the path of this method (`' + (m.get('flatPath') or m.get('path')) + '`) has no project or location; '
