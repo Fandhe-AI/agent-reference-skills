@@ -138,7 +138,6 @@ Section of the Service Authorization Reference: https://docs.aws.amazon.com/serv
 | `AddApplicationCloudWatchLoggingOption` | not listed | `kinesisanalytics:AddApplicationCloudWatchLoggingOption`, `iam:PassRole` |
 | `AddApplicationInput` | not listed | `kinesisanalytics:AddApplicationInput`, `iam:PassRole` |
 | `AddApplicationOutput` | not listed | `kinesisanalytics:AddApplicationOutput`, `iam:PassRole` |
-| `AddApplicationReferenceDataSource` | not listed | `kinesisanalytics:AddApplicationReferenceDataSource`, `iam:PassRole` |
 | `CreateApplication` | not listed | `kinesisanalytics:CreateApplication`, `kinesisanalytics:TagResource`, `iam:PassRole` |
 | `DeleteApplication` | not listed | `kinesisanalytics:DeleteApplication` |
 | `DeleteApplicationCloudWatchLoggingOption` | not listed | `kinesisanalytics:DeleteApplicationCloudWatchLoggingOption` |
@@ -164,7 +163,6 @@ Section of the Service Authorization Reference: https://docs.aws.amazon.com/serv
 | `AddApplicationCloudWatchLoggingOption` | not listed | `kinesisanalytics:AddApplicationCloudWatchLoggingOption`, `iam:PassRole` |
 | `AddApplicationInput` | not listed | `kinesisanalytics:AddApplicationInput`, `iam:PassRole` |
 | `AddApplicationOutput` | not listed | `kinesisanalytics:AddApplicationOutput`, `iam:PassRole` |
-| `AddApplicationReferenceDataSource` | not listed | `kinesisanalytics:AddApplicationReferenceDataSource`, `iam:PassRole` |
 | `AddApplicationVpcConfiguration` | not listed | `kinesisanalytics:AddApplicationVpcConfiguration` |
 | `CreateApplication` | not listed | `kinesisanalytics:CreateApplication`, `kinesisanalytics:TagResource`, `iam:PassRole` |
 | `CreateApplicationPresignedUrl` | not listed | `kinesisanalytics:CreateApplicationPresignedUrl` |
@@ -204,11 +202,11 @@ Section of the Service Authorization Reference: https://docs.aws.amazon.com/serv
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_kinesisanalytics.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_kinesisanalyticsv2.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_kinesisanalytics.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_kinesisanalyticsv2.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - No policy example: none of the searched AWS documentation pages (1 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `kinesisanalytics:`.
 - The documentation lists this prefix in 2 sections (separate pages of the Service Authorization Reference). This page does not merge them: each table has one sub-table per section, headed by the section title and followed by the URL of its page, so an action, resource type or condition key that appears in several sections has one row per section with that section's own description, access level, resource types and condition keys.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
-- API operations without an entry: the "API operations defined by" section of the reference has 59 entries for this prefix (the rows of "API operations and the actions they authorize"). For 1 further operation of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
+- API operations without an entry: the "API operations defined by" section of the reference has 57 entries for this prefix (the rows of "API operations and the actions they authorize"). For 2 further operations of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
 
 ## Related
 
