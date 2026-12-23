@@ -27,7 +27,7 @@ For a branch, activate the custom domain first, then edit that CNAME target in D
 
 ## Notes
 
-- Cloudflare's Pages landing page says "Start new projects with Workers" (Workers + static assets supports most Pages use cases); see the cloudflare-workers skill (static-assets/migrate-from-pages).
+- Cloudflare's Pages landing page says "For new static sites and full-stack applications, start with Cloudflare Workers" (Workers supports static assets, framework guides and Git-connected builds); see the cloudflare-workers skill (static-assets/migrate-from-pages).
 - Only supported with a proxied Cloudflare DNS record. With an external DNS provider or an unproxied record the alias is sent to the production branch.
 - Steps: ensure a successful deployment on the branch; Pages project > **Custom domains** > **Set up a custom domain**; enter the domain; **Continue** > **Activate domain**; then edit the zone's DNS CNAME.
 - Result: the branch is served at the custom domain and always shows the branch's latest build.

@@ -2,7 +2,7 @@
 source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json
 ---
 
-# Amazon Relational Database Service operations (rds) (part 5/8)
+# Amazon Relational Database Service operations (rds) (part 5/9)
 
 ## Signature / Usage
 
@@ -1151,9 +1151,9 @@ Response (`TagListMessage`):
 |---|---|---|---|
 | `TagList` | list<[Tag](shapes-3.md#tag)> |  | List of tags returned by the `ListTagsForResource` operation. |
 
-Errors: [`BlueGreenDeploymentNotFoundFault`](shapes-1.md#bluegreendeploymentnotfoundfault), [`DBCapacityReservationNotFoundFault`](shapes-1.md#dbcapacityreservationnotfoundfault), [`DBClusterNotFoundFault`](shapes-1.md#dbclusternotfoundfault), [`DBInstanceNotFoundFault`](shapes-1.md#dbinstancenotfoundfault), [`DBProxyEndpointNotFoundFault`](shapes-1.md#dbproxyendpointnotfoundfault), [`DBProxyNotFoundFault`](shapes-1.md#dbproxynotfoundfault), [`DBProxyTargetGroupNotFoundFault`](shapes-1.md#dbproxytargetgroupnotfoundfault), [`DBShardGroupNotFoundFault`](shapes-1.md#dbshardgroupnotfoundfault), [`DBSnapshotNotFoundFault`](shapes-1.md#dbsnapshotnotfoundfault), [`DBSnapshotTenantDatabaseNotFoundFault`](shapes-1.md#dbsnapshottenantdatabasenotfoundfault), [`IntegrationNotFoundFault`](shapes-2.md#integrationnotfoundfault), [`TenantDatabaseNotFoundFault`](shapes-3.md#tenantdatabasenotfoundfault)
+Errors: [`BlueGreenDeploymentNotFoundFault`](shapes-1.md#bluegreendeploymentnotfoundfault), [`BranchNotFoundFault`](shapes-3.md#branchnotfoundfault), [`DataGroupNotFoundFault`](shapes-3.md#datagroupnotfoundfault), [`DBCapacityReservationNotFoundFault`](shapes-1.md#dbcapacityreservationnotfoundfault), [`DBClusterGroupAutomatedBackupNotFoundFault`](shapes-3.md#dbclustergroupautomatedbackupnotfoundfault), [`DBClusterGroupNotFoundFault`](shapes-3.md#dbclustergroupnotfoundfault), [`DBClusterGroupSnapshotNotFoundFault`](shapes-3.md#dbclustergroupsnapshotnotfoundfault), [`DBClusterNotFoundFault`](shapes-1.md#dbclusternotfoundfault), [`DBInstanceNotFoundFault`](shapes-1.md#dbinstancenotfoundfault), [`DBProxyEndpointNotFoundFault`](shapes-1.md#dbproxyendpointnotfoundfault), [`DBProxyNotFoundFault`](shapes-1.md#dbproxynotfoundfault), [`DBProxyTargetGroupNotFoundFault`](shapes-1.md#dbproxytargetgroupnotfoundfault), [`DBShardGroupNotFoundFault`](shapes-1.md#dbshardgroupnotfoundfault), [`DBSnapshotNotFoundFault`](shapes-1.md#dbsnapshotnotfoundfault), [`DBSnapshotTenantDatabaseNotFoundFault`](shapes-1.md#dbsnapshottenantdatabasenotfoundfault), [`IntegrationNotFoundFault`](shapes-2.md#integrationnotfoundfault), [`TenantDatabaseNotFoundFault`](shapes-3.md#tenantdatabasenotfoundfault)
 
-Example from the model (`smithy.api#examples` of `ListTagsForResource`, lines 23829-23847 of the model file, verbatim): To list tags on an Amazon RDS resource
+Example from the model (`smithy.api#examples` of `ListTagsForResource`, lines 28034-28052 of the model file, verbatim): To list tags on an Amazon RDS resource
 
 ```json
           {
@@ -1411,6 +1411,7 @@ Example from the model (`smithy.api#examples` of `ModifyDBCapacityReservation`, 
 - Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/rds/2014-10-31/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - Source: https://docs.aws.amazon.com/cli/latest/reference/rds/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Interim update: the sections `ListTagsForResource` on this page are generated from api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, the Service Authorization Reference retrieved 2026-12-23, botocore 1.45.7 and AWS CLI 2.44.7; the rest of this page is as described by the Source lines above.
 
 ## Related
 

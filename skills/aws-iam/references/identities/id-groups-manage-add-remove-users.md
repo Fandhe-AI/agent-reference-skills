@@ -89,7 +89,7 @@ Call the following operation:
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups_manage_add-remove-users.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups_manage_add-remove-users.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_iam_manage-group-membership.html (retrieved 2026-12-02): a policy that allows `iam:AddUserToGroup` and `iam:RemoveUserFromGroup`; it is in the access-management category of this skill.
-- The `"Resource": "*"` in the example policy is required: `iam:ListGroups` and `iam:ListUsers` do not support resource-level permissions (see `references/iam-actions/iam.md`, where the resource type is not listed), so do not replace it with an ARN. Narrow only the actions that support resource ARNs.
+- The `"Resource": "*"` in the example policy is required: `iam:ListGroups` and `iam:ListUsers` do not support resource-level permissions (see `references/iam-actions/iam-1.md`, where the resource type is not listed), so do not replace it with an ARN. Narrow only the actions that support resource ARNs.
 - Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related

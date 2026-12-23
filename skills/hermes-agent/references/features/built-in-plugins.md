@@ -92,7 +92,7 @@ Dashboard-only plugin (no hooks or model-visible tools) that auto-registers as a
 
 ## Notes
 
-- Bundled plugins are never auto-enabled, including on upgrade.
+- In-repo bundled plugins are never auto-enabled, including on upgrade. Default catalog plugins (marked `default: true`, e.g. `hermes-mobile-app-connector`) are installed and enabled once during install, `hermes update` or agent creation unless `security.allow_lazy_installs` is disabled; disabling or removing one is remembered.
 - Langfuse tracing is no longer bundled; install the catalog plugin with `hermes plugins install langfuse`. Profiles that had `observability/langfuse` enabled are migrated by `hermes update`.
 - Google Meet and Teams pipeline: agents that had `google_meet` or `teams_pipeline` enabled get the matching catalog plugin installed and enabled automatically by `hermes update` (or on the next agent or gateway start); the old names keep working as aliases in `plugins.enabled` / `plugins.disabled`. Tool names, the `google_meet` toolset, the `hermes meet` and `hermes teams-pipeline` commands, the `HERMES_MEET_*` and `MSGRAPH_*` variables, `platforms.teams.extra.meeting_pipeline` and the stored data (`workspace/meetings/`, `teams_pipeline_store.json`) are unchanged. The `google-meet` plugin opens the Meet URL in Playwright's Chromium (Meet sees the guest name and Chromium's fake camera and microphone in transcribe mode), scrapes captions into a local `transcript.txt` that reaches your model provider only as `meet_transcript` tool output; realtime mode sends the `meet_say` text (plus the session instructions and voice) to the OpenAI Realtime API and never meeting audio; a remote node is reached over a plain WebSocket with a shared token and runs transcribe mode only. Known limitation: Hermes runs `on_session_end` after every agent turn and the plugin's hook stops a running bot, so a meeting joined with `meet_join` is left when that turn ends (hermes-official-plugins#518). The `hermes-agent[google-meet]` extra is gone: `hermes plugins install google-meet` installs Playwright and `websockets` itself and `hermes meet install` still installs Chromium and the audio tools. The Microsoft Graph webhook adapter and the Teams chat platform stay in core.
 - NeMo Relay no longer uses a bundled Hermes plugin; Hermes supports it directly (see the NeMo Relay integration page). Do not run `hermes plugins enable observability/nemo_relay`. Configure through a Relay `plugins.toml` (`~/.config/nemo-relay/plugins.toml`, then `/etc/nemo-relay/plugins.toml`); `HERMES_NEMO_RELAY_PLUGINS_TOML` replaces the user file. `hermes migrate relay` (or `--all-profiles`) converts legacy `HERMES_NEMO_RELAY_ATOF_*` / `ATIF_*` variables.
@@ -105,7 +105,7 @@ gateway:
       on_compaction: false  # rotate after context compaction
       max_turns: 0          # 0 = unlimited; N = turns per segment
 ```
-- Source: https://hermesagent.com/docs/user-guide/features/built-in-plugins (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/user-guide/features/built-in-plugins (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23)
 
 ## Related
 

@@ -45,7 +45,10 @@ Scaffold(
   - `TopAppBarDefaults.enterAlwaysScrollBehavior(state, canScroll, snapAnimationSpec, flingAnimationSpec)` — bar collapses immediately on scroll-up, reappears immediately on scroll-down.
   - `TopAppBarDefaults.exitUntilCollapsedScrollBehavior(state, canScroll, snapAnimationSpec, flingAnimationSpec)` — bar scrolls away fully before content scrolls, and only re-expands once content is scrolled back to the top.
   - All three take `state: TopAppBarState = rememberTopAppBarState()` and `canScroll: () -> Boolean = { true }`.
+  - `pinnedScrollBehavior(scrollableState, state, canScroll)` and `enterAlwaysScrollBehavior(scrollableState, state, canScroll, snapAnimationSpec, flingAnimationSpec)` take a `ScrollableState`; use them for content with `reverseLayout` / `reverseScrolling`.
+  - The `enterAlwaysScrollBehavior` overloads that take `reverseLayout: Boolean` or an `isScrollingContentAtStart` callback are `@Deprecated`.
 - The equivalent for `BottomAppBar` is `BottomAppBarScrollBehavior`, created the same way and passed to `BottomAppBar`'s `scrollBehavior` parameter.
+- Source: https://dl.google.com/android/maven2/androidx/compose/material3/material3-android/1.5.0/material3-android-1.5.0-sources.jar (AppBar.kt, retrieved 2026-12-24)
 
 ## Related
 

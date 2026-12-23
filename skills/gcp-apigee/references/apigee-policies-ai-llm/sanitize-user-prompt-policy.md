@@ -183,8 +183,9 @@ Model Armor can override the error code and message; they populate the `sanitiza
 - Model Armor itself (templates, quotas) belongs to the Google Cloud security documentation (skill `gcp-security-compliance`); this page only covers the Apigee policy.
 - Source inconsistency: the example fault rule uses `(fault.name = "SetVariableFailed")` and `(sanitizeuserprompt.failed = true)`, and the example error code is `steps.sanitizeuserprompt.UnresolvedVariable`; the fault variables table gives `SanitizeUserPrompt.POLICY_NAME.failed` (for example `SanitizeUserPrompt.sanitize-prompt.failed = true`), and the runtime errors table lists only `steps.sanitize.user.prompt.*` and `steps.sanitize.modelarmor.*` codes, with neither `SetVariableFailed` nor `UnresolvedVariable`. The fault rule above is corrected (see the Corrected line); the error response example is kept verbatim.
 - Source inconsistency: this page describes `SanitizeUserPrompt.POLICY_NAME.requestSentToModelArmor` as a "Boolean value indicating whether a request was sent to Model Armor."; the SanitizeModelResponse policy reference (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/sanitize-llm-response-policy, retrieved 2026-11-30) says its `requestSentToModelArmor` variable "Specifies the JSON request sent to Model Armor." See [sanitize-llm-response-policy.md](./sanitize-llm-response-policy.md).
-- Source: https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/sanitize-user-prompt-policy (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/sanitize-user-prompt-policy (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the fault variables table's `fault.name` example is `fault.name Matches "UnresolvedVariable"`, but `UnresolvedVariable` is not in this page's runtime errors table; the example uses `FilterMatched`, which is.
+- `<FunctionResponseSource>` is supported on Apigee, and on Apigee hybrid version 1.16.14 and later, and version 1.17.0 and later.
 
 ## Related
 

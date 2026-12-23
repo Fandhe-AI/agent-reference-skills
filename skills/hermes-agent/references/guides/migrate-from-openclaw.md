@@ -48,7 +48,7 @@ Key mappings (OpenClaw to Hermes):
 | Custom providers | `models.providers.*` | `custom_providers` (auto-migrated to `providers:`) |
 | Max turns | `agents.defaults.timeoutSeconds` | `agent.max_turns` (`/10`, cap 200) |
 | Reasoning effort | `agents.defaults.thinkingDefault` | `agent.reasoning_effort` |
-| Compression | `agents.defaults.compaction.mode` / `.model` | `compression.enabled` / `compression.summary_model` |
+| Compression | `agents.defaults.compaction.mode` / `.model` | `compression.enabled` / `auxiliary.compression.model` |
 | Exec timeout | `tools.exec.timeoutSec` | `terminal.timeout` |
 | MCP servers | `mcp.servers.*` | `mcp_servers.*` (command / args / env / cwd / url / tools.include / tools.exclude) |
 | Approval mode | `approvals.exec.mode` | `approvals.mode` (auto to off, always to manual, smart to smart) |
@@ -78,7 +78,8 @@ Secret formats the migration resolves:
 - If TTS voice not migrated: `hermes config set tts.elevenlabs.voice_id YOUR_VOICE_ID`.
 - `hermes setup --portal` collapses a multi-provider setup into one OAuth.
 - Deciding between the two first? Hermes Agent vs OpenClaw (https://hermesagent.com/compare/openclaw) compares licensing, models and hosting with sources. The archived multi-agent list (`archive/agents-list.json`) maps to Hermes agents.
-- Source: https://hermesagent.com/docs/guides/migrate-from-openclaw (v1.0.3, retrieved 2026-12-13)
+- The migrated `HERMES_GATEWAY_TOKEN` is kept for reference only (Hermes does not read it). The working directory is skipped when the workspace is inside the OpenClaw directory, and an existing `terminal.cwd` is kept unless you pass `--overwrite`.
+- Source: https://hermesagent.com/docs/guides/migrate-from-openclaw (v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23)
 
 ### Migration (v0.22 -> v0.23): `hermes claw` moved into the `agent-importers` plugin
 
