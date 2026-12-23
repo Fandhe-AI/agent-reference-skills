@@ -169,7 +169,7 @@ FROM (
 - Data API: Android only, aggregated by app, date, and label; percentages do not sum to 100%. 7 days of history delayed up to 5 days; rounded and thresholded. `priorityLowered` shows high messages lowered to normal. Fields include `droppedTooManyPendingMessages`, `droppedDeviceInactive`, `delayedMessageThrottled`; divide a delivery performance value by `delivered` to isolate delivered messages.
 - Export setup: link BigQuery from the Integrations tab or the composer; initial propagation up to 48 hours, daily exports from 4:00 AM Pacific, backfill up to 30 days. Dataset location cannot be changed. Export is free; BigQuery pricing applies. Delivery events need Android SDK 20.1.0+, iOS 8.6.0+, or Web SDK 12.14.0+ and are off by default.
 - Replace `project ID.firebase_messaging.data` and the placeholders in the queries. `MESSAGE_DELIVERED` rows exist only when export is enabled.
-- Official example corrections: the fanout-percentage and latency queries have unbalanced parentheses, the Data API sample lacks a closing brace, and `getMessagingInSw` is not a public export of `firebase/messaging/sw` in `@firebase/messaging` 0.13.4.
+- Official example corrections: the delivered-percentage and latency queries have unbalanced parentheses, the Data API sample lacks a closing brace, and `getMessagingInSw` is not a public export of `firebase/messaging/sw` in `@firebase/messaging` 0.13.4.
 - Omitted: the Android and iOS export code, and the other count and trace queries (by instance, message type, topic, or message id).
 - Source: https://firebase.google.com/docs/cloud-messaging/understand-delivery (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
