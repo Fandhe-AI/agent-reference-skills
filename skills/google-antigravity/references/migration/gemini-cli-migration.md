@@ -33,14 +33,14 @@ MCP server definition using the modern `serverUrl` key:
 
 ```json
 {
-    "mcpServers": {
-        "remote-indexer": {
-            "serverUrl": "https://mcp.internal.enterprise.com/sse",
-            "env": {
-                "AUTH_TOKEN": "secure_alpha_token"
-            }
-        }
+  "mcpServers": {
+    "remote-indexer": {
+      "serverUrl": "https://mcp.example.com/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_API_TOKEN"
+      }
     }
+  }
 }
 ```
 
@@ -63,10 +63,10 @@ Both CLI platforms use identical workspace context rules; no modifications are n
 
 ### Updated skills paths
 
-| Configuration | Gemini CLI | Antigravity CLI |
+| Configuration | Gemini CLI | Antigravity |
 | --- | --- | --- |
-| Global shared path | `~/.gemini/skills/` | `~/.gemini/skills/` or `~/.gemini/antigravity-cli/skills/` |
-| Workspace project path | `.gemini/skills/` | `.agents/skills/` |
+| Global shared path | `~/.gemini/skills/` or `~/.agents/skills/` | `~/.gemini/config/skills/` (shared across App, CLI, and IDE); `~/.gemini/skills/` and `~/.gemini/antigravity-cli/skills/` work in CLI only |
+| Workspace project path | `.gemini/skills/` or `.agents/skills/` | `.agents/skills/` |
 
 ### MCP config formatting changes
 
@@ -78,11 +78,11 @@ Antigravity CLI separates MCP servers into dedicated JSON profiles instead of ne
 | Global servers (Antigravity CLI) | `~/.gemini/config/mcp_config.json` |
 | Workspace servers (Antigravity CLI) | `.agents/mcp_config.json` |
 
-When manually migrating remote WebSocket or SSE server definitions, update the URI key: legacy schema keys are `url` or `httpUrl`; the modern schema key is `serverUrl`.
+When manually migrating remote HTTP MCP servers, replace the legacy keys `httpUrl` and `sseUrl` with `serverUrl` (or `url`) pointing to a Streamable HTTP endpoint. Legacy HTTP+SSE transport is not supported: if a server only exposes a `/sse` endpoint, wrap it as a stdio server with `npx -y mcp-remote <url>`.
 
 ## Notes
 
-- Source: https://antigravity.google/docs/cli/gcli-migration (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/cli/gcli-migration (retrieved 2026-12-23)
 - Partial parity: while Antigravity CLI preserves support for workspace skills, rules, and MCP servers, certain customized terminal themes or experimental visual overlays from Gemini CLI might not be supported.
 - Action required: if your project contains custom workspace skills defined in `.gemini/skills/`, you must manually rename or relocate the folder to `.agents/skills/` for the Antigravity agent to recognize them as active slash commands.
 - Since Gemini CLI launched, the industry has standardized on the term plugins; Gemini CLI extensions correspond to Antigravity plugins.

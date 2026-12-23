@@ -26,15 +26,15 @@ Find all TODO and FIXME comments in this repository, group them by directory, an
 | --- | --- | --- | --- | --- |
 | **Single agent** | One conversation reads, edits, and verifies sequentially. | Focused bug fixes, single-module edits, and quick prototypes. | All surfaces | All plans |
 | **Orchestrator** | Pairs a planner model with a faster executor model inside one conversation. | Everyday feature work and multi-file debugging with lower latency. | App, CLI | Paid Pro, Ultra, Enterprise |
-| **Subagents (built-in & custom)** | Main agent delegates scoped tasks (`research`, `browser`, or `.agents/agents/*.md`) to isolated child sessions. | Deep codebase research, browser checks, or reusable audit roles. | App, CLI, IDE | All plans |
-| **Swarm (`/swarm`)** | A coordinator splits work across named workers and a `@verifier` on a shared live board. | Broad tasks that divide cleanly across separate files or packages. | App, CLI | All plans _(Preview)_ |
-| **Dynamic workflows (`/run-workflow`)** | Agent writes and runs a Python script coordinating `parallel()` and `pipeline()` agents. | Fan-out audits across many files or repeatable staged pipelines. | App, CLI | All plans |
-| **Boost (`/boost`)** | Multi-agent pipeline where workers implement, challenge, fix, and re-verify solutions. | Hard bugs, race conditions, and complex algorithms. | App, CLI | Paid plans |
-| **Teamwork (`/teamwork`)** | Scoping interview followed by milestone orchestration (`Critic`, `Challenger`, `Auditor`) in `~/teamwork_projects/`. | Multi-milestone migrations, simulations, and multi-day projects. | App, CLI | Paid plans |
+| **Subagents (built-in & custom)** | Main agent delegates scoped tasks (`research`, `browser`, or `.agents/agents/*.md`) to isolated child sessions. | Deep codebase research, browser checks, or reusable audit roles. | App, CLI, IDE extensions | All plans |
+| **Swarm (`/swarm`)** | A coordinator splits work across named workers and a `@verifier` on a shared live board. | Broad tasks that divide cleanly across separate files or packages. | App, CLI, Remote Agents | All plans _(Preview)_ |
+| **Dynamic workflows (`/run-workflow`)** | Agent writes and runs a Python script coordinating `parallel()` and `pipeline()` agents. | Fan-out audits across many files or repeatable staged pipelines. | App, CLI, Python SDK | All plans |
+| **Boost (`/boost`)** | Multi-agent pipeline where workers implement, challenge, fix, and re-verify solutions. | Hard bugs, race conditions, and complex algorithms. | App, CLI, IDE extensions | Paid plans |
+| **Teamwork (`/teamwork`)** | Scoping interview followed by milestone orchestration (`Critic`, `Challenger`, `Auditor`) in `~/teamwork_projects/`. | Multi-milestone migrations, simulations, and multi-day projects. | App, CLI, IDE extensions | Paid plans |
 
 ## Notes
 
-- Source: https://antigravity.google/docs/learn/how-agents-work (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/learn/how-agents-work (retrieved 2026-12-23)
 - Antigravity subagents, hooks, MCP configuration, plugin bundles, and skills are separate from the same-named concepts in Claude Code, OpenAI Codex, and OpenCode (see the anthropic-claude-code-extend, openai-codex, and opencode-usage skills).
 - Each parallel worker runs in its own fresh context window, preventing context bloat. Idle `/swarm` workers sleep on the board without using tokens. Active parallel workers still consume model quota faster than a single conversation.
 

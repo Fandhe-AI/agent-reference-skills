@@ -78,7 +78,7 @@ Multi-tool repository files:
 
 | File | Behavior in Antigravity |
 | --- | --- |
-| `.mcp.json` and `mcp.json` | Safely ignored by Antigravity because MCP servers load from `mcp_config.json`. `.mcp.json` is also automatically excluded when packaging the Marketplace bundle. |
+| `.mcp.json` and `mcp.json` | `.mcp.json` is ignored by Antigravity and excluded when packaging the Marketplace bundle. `mcp.json` is ignored in native plugins (which load from `mcp_config.json`), and is loaded when `plugin.json` declares an Agent Plugins specification (`agent-plugins.org`) `$schema`. |
 | `plugin.json` (repository root) | Safely shadowed when `.antigravity-plugin/plugin.json` is present. `.antigravity-plugin/plugin.json` takes precedence at runtime and is promoted to the root `plugin.json` when the Marketplace bundle is built. |
 | `AGENTS.md` (repository root) | Safely ignored at the repository root because Antigravity loads plugin rules only from `rules/` (such as `rules/AGENTS.md`). This keeps contributor documentation from being injected into end-user sessions as an active rule. |
 
@@ -112,9 +112,9 @@ Deep link URLs:
 - Other tool-specific files that Antigravity does not load from a native plugin (such as a root `GEMINI.md`, `hooks/hooks.json`, or `commands/`) emit similar warnings and can remain in the repository when their Antigravity equivalents (`rules/`, `hooks.json`, and `skills/`) are configured at the plugin root.
 - Neither `agy plugin install` nor the Marketplace packaging pipeline blocks on `--strict` warnings for shadowed or other-tool files. For CI in a multi-tool repository, run `agy plugin validate` without `--strict` (fails on errors only), or filter known multi-tool files with `--json`, keeping strict checks on all other warnings.
 - Publish: once the plugin passes validation (zero errors and no unresolved warnings on Antigravity files) and includes a complete `plugin.json` (`name`, `displayName`, `description`, `version`, `logo`, `suggestedPrompts`, and `author`), `README.md`, and bundled logo asset, submit it through the Antigravity Marketplace partner intake form (https://forms.gle/2EX5RFYPoJe1UgxR9).
-- Replace `<plugin-name>` in deep links with the `name` field of your published `plugin.json`. If a link names an unknown catalog entry, the App falls back to the **Customizations > Marketplace** browse tab. You can also link to the plugin's web card at `https://antigravity.google/docs/marketplace/?plugin=<plugin-name>#browse-marketplace-plugins`.
+- Replace `<plugin-name>` in deep links with the `name` field of your published `plugin.json`. If a link names an unknown catalog entry, the App falls back to the **Plugins > Marketplace** browse tab. You can also link to the plugin's web card at `https://antigravity.google/docs/marketplace/?plugin=<plugin-name>#browse-marketplace-plugins`.
 - Antigravity's Marketplace and plugin validation are separate from the Claude Code, OpenAI Codex, OpenCode, and Gemini CLI plugin ecosystems (anthropic-claude-code-extend, openai-codex, opencode-usage, google-gemini-cli).
-- Source: https://antigravity.google/docs/build-plugins (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/build-plugins (retrieved 2026-12-23)
 
 ## Related
 
