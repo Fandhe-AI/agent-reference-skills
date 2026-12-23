@@ -16,7 +16,7 @@ inngest.createFunction(
     ],
   },
   async ({ event, step }) => {
-    // event.name (or event.is()) to distinguish which trigger fired
+    // event.name to distinguish which trigger fired
   },
 );
 
