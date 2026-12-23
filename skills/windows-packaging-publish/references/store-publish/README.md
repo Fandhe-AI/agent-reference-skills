@@ -20,6 +20,7 @@
 | Developer Account (Partner Center) | Opening a Microsoft Store developer account in Partner Center | [developer-account.md](./developer-account.md) |
 | Distribute LOB Apps to Enterprises | Ways to distribute line-of-business (LOB) MSIX apps to an organization without publishing them broadly | [distribute-lob-apps.md](./distribute-lob-apps.md) |
 | Distribute a Win32 App Through the Store | Guidance for bringing an existing Win32 app into the Microsoft Store | [distribute-win32-app.md](./distribute-win32-app.md) |
+| Fix Store Submission and Certification Failures | Symptom tables by stage: local testing, package upload, certification | [fix-submission-failures.md](./fix-submission-failures.md) |
 | Gradual Package Rollout | Distributing an update's packages to only a percentage of existing customers | [gradual-package-rollout.md](./gradual-package-rollout.md) |
 | Health Report | Partner Center report surfacing app stability | [health-report.md](./health-report.md) |
 | Manage Submission Options (MSIX) | The optional Submission options page of the MSIX submission flow | [manage-submission-options.md](./manage-submission-options.md) |
@@ -48,9 +49,11 @@
 | Store Listings | The text and image content shown to customers on an app's Store page | [store-listings.md](./store-listings.md) |
 | Microsoft Store Policies | The certification and content standards every Store product must meet | [store-policies.md](./store-policies.md) |
 | StoreProduct | Represents a product listed in the Microsoft Store, including price and title | [store-product.md](./store-product.md) |
+| Microsoft Store Readiness Checklist (MSIX) | Checks before uploading: account, identity, version, signing, listing, local test | [store-readiness-checklist.md](./store-readiness-checklist.md) |
 | Microsoft Store Web Installer and Store Badges / Links | Store Web Installer stub .exe and Store badge customization for installing Store apps from websites | [store-web-installer.md](./store-web-installer.md) |
 | Microsoft Store Submission API (MSI/EXE) | Programmatic submission management for MSI/EXE desktop apps | [submission-api-msi.md](./submission-api-msi.md) |
 | Microsoft Store Submission API (MSIX) | Programmatic creation/management of app, add-on, and package flight submissions | [submission-api-msix.md](./submission-api-msix.md) |
+| Get Price Tiers for an App Submission | Read-only submission API method for legacy price tiers and market retail prices | [submission-api-price-tiers.md](./submission-api-price-tiers.md) |
 | Transition Users from a Web Unpackaged App to a Store Packaged App | Migrating users, data, pins and associations from a web-distributed app to a Store MSIX | [transition-web-to-store.md](./transition-web-to-store.md) |
 | Upload App Packages | The Packages page of the app submission process | [upload-app-packages.md](./upload-app-packages.md) |
 | Usage Report | Partner Center report showing how customers engage with an app over time | [usage-report.md](./usage-report.md) |
