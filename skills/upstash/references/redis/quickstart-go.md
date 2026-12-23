@@ -62,13 +62,13 @@ REDIS_URL="rediss://default:YOUR_TOKEN@YOUR_ENDPOINT:6379" go run .
 
 ### AWS Lambda (`provided.al2023`)
 
-Create the client once per execution environment and keep the pool small:
-
 ```shell
 mkdir go-lambda-upstash && cd go-lambda-upstash
 go mod init go-lambda-upstash
 go get github.com/redis/go-redis/v9 github.com/aws/aws-lambda-go
 ```
+
+Create the client once per execution environment and keep the pool small:
 
 ```go main.go
 package main
