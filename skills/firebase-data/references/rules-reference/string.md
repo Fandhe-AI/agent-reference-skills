@@ -68,7 +68,7 @@ string(null) == "null"
 
 - The `re` arguments use the Google RE2 syntax. `matches()` tests the whole string, so `matches('image/')` is `false` for `image/png`; write `matches('image/.*')`.
 - `replace()` and `split()` take a regular expression too. Write `[.]` for a literal dot.
-- Corrected: the official page gives `'---'` for `'foo@test.com'.replace(".", "-")`. The page says that all matches are replaced and that `.` matches every character, so the result has 12 hyphens.
+- Corrected: the official page gives a string of 15 hyphens for `'foo@test.com'.replace(".", "-")`. The page says that all matches are replaced and that `.` matches every character, so the result has 12 hyphens.
 - Source: https://firebase.google.com/docs/reference/rules/rules.String (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
