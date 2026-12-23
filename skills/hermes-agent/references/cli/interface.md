@@ -141,7 +141,7 @@ Then type `/status`, `/gpu`, or `/restart` in any chat.
 
 ```bash
 hermes -s codebase-inspection,github
-hermes chat -s github -s github-auth
+hermes chat -s github -s codebase-inspection
 ```
 
 Each named skill is loaded into the session prompt before the first turn (interactive and single-query mode). To load skills at the start of every new session (CLI, TUI, gateway, cron, API), set `skills.auto_load` in `config.yaml`:

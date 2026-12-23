@@ -13,7 +13,7 @@ hermes chat
 Model switching:
 
 ```bash
-/model anthropic/claude-sonnet-4.6
+/model anthropic/claude-sonnet-5.5
 /model openai/gpt-5.4
 /model google/gemini-3.8-flash
 /model deepseek/deepseek-v3.2
