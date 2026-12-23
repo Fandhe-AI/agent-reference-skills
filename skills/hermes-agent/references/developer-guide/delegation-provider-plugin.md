@@ -72,7 +72,7 @@ hermes plugins enable delegation-tiers
 | `is_available()` | no | No network calls; `False` fails delegation closed (tool error naming the fix: `/delegation default` or `hermes config set delegation.backend default`) |
 | `settings(config)` | inherited | Do not override |
 
-Route keys: `model`, `provider`, `base_url`, `api_key`, `api_mode`, `request_overrides`, `reasoning_effort`, `fallback_providers`, `service_tier` (`normal` / `fast` / `ultrafast`), `profile`, `label`. Unknown keys are dropped.
+Route keys: `model`, `provider`, `base_url`, `api_key`, `api_mode`, `request_overrides`, `reasoning_effort`, `fallback_providers`, `service_tier` (`normal` / `fast` / `ultrafast`), `profile`, `label`, `instructions`, `toolsets` (v1.0.8). Unknown keys are dropped; on an agent route `service_tier`, `reasoning_effort`, `instructions` and `toolsets` are ignored.
 
 ## Notes
 
