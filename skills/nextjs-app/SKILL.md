@@ -29,7 +29,12 @@ user-invocable: false
 | [GHSA-v3w4-h9c5-whmh](https://github.com/vercel/next.js/security/advisories/GHSA-v3w4-h9c5-whmh) | Moderate | query 条件付き matcher の proxy 認可が query パラメーターの重複で回避 |
 | [GHSA-ccxq-p9j9-rxm5](https://github.com/vercel/next.js/security/advisories/GHSA-ccxq-p9j9-rxm5) | Moderate | Turbopack の `next/font/google` が侵害された CA を信頼し続ける |
 
-15 系の影響下限は advisory ごとに異なる（13.0.0 以降、15.0.0 以降、15.2.1 以降、15.5.0 以降）。
+16 系より前の対象範囲（いずれも 15.5.29 以下、修正版 15.5.31）の下限は advisory ごとに異なる。
+
+- 13.0.0 以降（13〜15 系）: GHSA-4f2j-f7g9-g3gf
+- 15.0.0 以降: GHSA-rq6j-fh97-5944、GHSA-ccxq-p9j9-rxm5
+- 15.2.1 以降: GHSA-v7pf-f7p7-pj9g（15 系は `experimental.clientSegmentCache` 有効時のみ）
+- 15.5.0 以降: その他の 4 件
 
 ## 対象範囲
 
