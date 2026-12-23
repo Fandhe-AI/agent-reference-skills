@@ -93,7 +93,6 @@ prompt_caching:
 ### v1.0.8 additions
 
 - Rapid-refill pause: after three consecutive compactions that leave less than 10% of the threshold free and refill within three calls, automatic compaction pauses with a warning (manual `/compress` and overflow recovery still run; a single large input does not count).
-- The prompt-cache lifecycle lives in `agent/prompt_cache_lifecycle/` (`PromptCacheWarmer`, one per agent, no config key).
 
 ## Related
 
