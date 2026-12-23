@@ -18,17 +18,17 @@ Run end-to-end tests against a Tauri app through `tauri-driver` with the Webdriv
     "test": "wdio run wdio.conf.js"
   },
   "dependencies": {
-    "@wdio/cli": "^9.19.0"
-  },
-  "devDependencies": {
-    "@wdio/local-runner": "^9.19.0",
-    "@wdio/mocha-framework": "^9.19.0",
-    "@wdio/spec-reporter": "^9.19.0"
+    "@wdio/cli": "^10.2.0",
+    "@wdio/local-runner": "^10.2.0",
+    "@wdio/mocha-framework": "^10.2.0",
+    "@wdio/spec-reporter": "^10.2.0"
   }
 }
 ```
 
 `e2e-tests/wdio.conf.js`
+
+Adapted (not in the official docs): `specs` is `./test/specs/**/*.js` (the official config has `./tests/specs/**/*.js`) and the `spawnSync` result of the build step is checked.
 
 ```javascript
 import os from 'os';
@@ -152,15 +152,9 @@ function luma(hex) {
 
 describe('Hello Tauri', () => {
   it('should be cordial', async () => {
-    const header = await $('body > h1');
+    const header = await $('body h1');
     const text = await header.getText();
-    expect(text).toMatch(/^[hH]ello/);
-  });
-
-  it('should be excited', async () => {
-    const header = await $('body > h1');
-    const text = await header.getText();
-    expect(text).toMatch(/!$/);
+    expect(text).toMatch('Tauri');
   });
 
   it('should be easy on the eyes', async () => {
@@ -181,6 +175,9 @@ npm test
 
 - Tauri apps are tested through `tauri-driver` (WebDriver server), not through Playwright; see the playwright skill for Playwright.
 - The official page says most projects should use `@wdio/tauri-service` instead, which automates this wiring and supports macOS; this sample wires WebdriverIO to `tauri-driver` by hand.
-- The official snippets have a missing quote in package.json and specs set to ./develop/tests/specs; both are corrected here.
+- The official config sets `specs` to `./tests/specs/**/*.js` while the spec file is placed at `test/specs/example.e2e.js`; `./test/specs/**/*.js` is used here so the spec is found.
+- `@wdio/cli` 10.2.0 requires Node.js `>=22.23.4 <23 || >=24.22.1 <25 || >=26.12.1` (`engines` in the npm package metadata).
+- Full example: https://github.com/tauri-apps/webdriver-example/tree/main/v2/webdriver/webdriverio
 - Unlike the official snippet, the build step's spawnSync result is checked so a failed build aborts the run instead of testing a stale binary.
 - Remove the extra `--` in `onPrepare` if you do not use npm.
+- Source: https://github.com/tauri-apps/tauri-docs/blob/6856fac941d56366b3f6dc72436674b9427b05fb/src/content/docs/develop/Tests/WebDriver/Example/webdriverio.mdx (fetched 2026-12-23)

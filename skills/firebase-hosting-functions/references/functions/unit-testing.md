@@ -70,7 +70,7 @@ wrapped(data, {
   }
 });
 ```
-The second argument can also set `auth`, `authType`, `eventId`, `timestamp`, and `params`.
+The second argument can also set `eventId`, `timestamp`, and `params`, and, for Realtime Database functions only, `auth` and `authType`.
 ### Construct test data
 `firebase-functions-test` has a number of functions for constructing data needed to test your functions. For example, use `test.firestore.makeDocumentSnapshot` to create a Firestore `DocumentSnapshot`. The first argument is the data, and the second argument is the full reference path, and there is an [optional third argument](https://firebase.google.com/docs/reference/functions/test/test.firestore.DocumentSnapshotOptions) for other properties of the snapshot you can specify.
 ```javascript
@@ -91,7 +91,7 @@ const change = test.makeChange(beforeSnap, afterSnap);
 const wrapped = test.wrap(myFunctions.myFirestoreUpdateFunction);
 wrapped(change);
 ```
-`firebase-functions-test` can also generate example data:
+`firebase-functions-test` can also generate example data. For Cloud Firestore and Realtime Database, construct custom or example data only in online mode; in offline mode use stubbed objects:
 ```javascript
 // For Firestore onCreate or onDelete functions
 const snap = test.firestore.exampleDocumentSnapshot();

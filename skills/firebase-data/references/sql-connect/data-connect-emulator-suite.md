@@ -58,7 +58,7 @@ firebase emulators:start --only dataconnect
 | | Built-in PGlite | Own PostgreSQL |
 | --- | --- | --- |
 | Version | 17 | Yours |
-| Extensions | `uuid-ossp` and `pgvector` included | Install them, or allow `CREATE EXTENSION` |
+| Extensions | `uuid-ossp` and `pgvector` included | Install them on the server and allow `CREATE EXTENSION`, or install them in the database beforehand |
 | Data | `emulators.dataconnect.dataDir`, `--import`, `--export-on-exit`, `emulators:export` | Managed by your server; these options have no effect |
 | Reset | Delete `dataDir`, or run teardown mutations | In PostgreSQL, or teardown mutations |
 

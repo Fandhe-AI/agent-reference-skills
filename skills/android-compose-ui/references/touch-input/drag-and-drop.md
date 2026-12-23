@@ -53,7 +53,7 @@ Box(
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | `transferData` | `(Offset) -> DragAndDropTransferData?` | — | Called with the current drag offset; returns the payload to transfer, or `null` to abort the start of the transfer. |
-| `drawDragDecoration` | `DrawScope.() -> Unit` | (default shadow) | Overload param; draws a custom drag shadow instead of the default snapshot of the source composable. |
+| `drawDragDecoration` | `DrawScope.() -> Unit` | — | Overload param; draws a custom drag shadow instead of the default snapshot of the source composable. |
 | `shouldStartDragAndDrop` | `(startEvent: DragAndDropEvent) -> Boolean` | — | Inspects the starting event (e.g. its MIME types) to decide whether this target participates in the session. |
 | `target` | `DragAndDropTarget` | — | Remembered callback object receiving lifecycle events for the session. |
 
@@ -67,6 +67,7 @@ Box(
 - `event.toAndroidDragEvent()` converts the Compose `DragAndDropEvent` to a platform `android.view.DragEvent` for interop with View-based APIs; `event.mimeTypes()` reads the MIME types from the event's `ClipDescription`.
 - This is unrelated to `Modifier.draggable`/`detectDragGestures` (in-app pixel-offset dragging, no `ClipData`/system involvement); use `dragAndDropSource`/`dragAndDropTarget` only when the data must be recognized by the system drag-and-drop pipeline (e.g. drag out to another app, or accept drags from outside the app).
 - Package: `androidx.compose.foundation.draganddrop` (modifiers), `androidx.compose.ui.draganddrop` (`DragAndDropTarget`, `DragAndDropEvent`, `DragAndDropTransferData`).
+- Source: https://dl.google.com/android/maven2/androidx/compose/foundation/foundation-android/1.13.1/foundation-android-1.13.1-sources.jar (retrieved 2026-12-24)
 
 ## Related
 
