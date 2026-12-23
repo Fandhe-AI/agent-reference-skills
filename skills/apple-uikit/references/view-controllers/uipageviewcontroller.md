@@ -62,9 +62,10 @@ func pageViewController(
 
 ## Notes
 
-- iOS 5.0+, iPadOS 5.0+, Mac Catalyst 13.1+, tvOS 5.0+, visionOS 1.0+
+- iOS 5.0+, iPadOS 5.0+, Mac Catalyst 13.1+, tvOS, visionOS 1.0+
 - In tvOS, only full-screen content page swiping is supported; users cannot move focus between items on a page.
 - Implement `UIPageViewControllerDataSource` to support gesture-based navigation; without a data source, you must call `setViewControllers(_:direction:animated:completion:)` manually.
+- Source: https://developer.apple.com/documentation/uikit/uipageviewcontroller (DocC JSON fetched 2026-12-23)
 
 ## Related
 

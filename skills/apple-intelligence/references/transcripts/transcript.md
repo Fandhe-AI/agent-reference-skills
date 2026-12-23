@@ -67,17 +67,18 @@ func newContextualSession(with originalSession: LanguageModelSession) -> Languag
 | history | Transcript.HistoryView | The transcript entries excluding the leading instructions entry, if present. |
 | Transcript.HistoryView | struct | A mutable view into the conversational entries of a transcript. |
 | structuredTranscript | StructuredTranscript | A structured representation of this transcript, with tool calls, outputs, and responses collected into typed arrays. |
-| Transcript.DataAttachment | struct (beta) | A data attachment payload in a serialized, portable format. |
-| Transcript.DataEntry | struct (beta) | A top-level transcript entry payload in a serialized, portable format. |
+| Transcript.DataAttachment | struct | A data attachment payload in a serialized, portable format. |
+| Transcript.DataEntry | struct | A top-level transcript entry payload in a serialized, portable format. |
 | RandomAccessCollection Implementations | conformance | `Transcript` is a random-access collection of `Transcript.Entry`. |
 
 ## Notes
 
-- Availability: iOS 26.0+, iPadOS 26.0+, macOS 26.0+, Mac Catalyst 26.0+, visionOS 26.0+, watchOS 27.0+.
-- Beta: iOS 27.2+ for `Transcript.DataAttachment` and `Transcript.DataEntry`.
+- Availability: iOS 26.0+, iPadOS 26.0+, macOS 26.0+, Mac Catalyst 26.0+, tvOS 27.0+, visionOS 26.0+, watchOS 27.0+.
+- `Transcript.DataAttachment` and `Transcript.DataEntry` require iOS 27.2+.
 - A new `LanguageModelSession` does not contain the state of a previous session; initialize it with entries taken from a session transcript.
 - The history is a three-level hierarchy: entries, segments, and attachments. To present or analyze a transcript, iterate its entries and switch over the segment cases.
 - `structuredTranscript` is typed as `StructuredTranscript`, a type from the Evaluations framework (preciseIdentifier `s:11Evaluations20StructuredTranscriptV`).
+- Source fetched 2026-12-23 (DocC JSON; no version in URL).
 
 ## Related
 

@@ -122,6 +122,28 @@ echo "https://claude.ai/code/${CLAUDE_CODE_REMOTE_SESSION_ID/#cse_/session_}"
 
 - Anthropic services; version control (github.com and related hosts, gitlab.com, bitbucket.org); container registries (Docker Hub, `gcr.io`, `ghcr.io`, `mcr.microsoft.com`, `public.ecr.aws`); cloud platforms (Google, Azure, `*.amazonaws.com`, Oracle, `*.r2.cloudflarestorage.com`); package managers for JS (npm, yarn, jsr), Python, Ruby, Rust, Go, JVM, and others (Packagist, NuGet, pub.dev, hex.pm, CPAN, CocoaPods, Haskell, Swift); Linux distributions (Ubuntu, Launchpad, `*.nixos.org`); development tools (Kubernetes, HashiCorp, Anaconda, Apache, Eclipse, nodejs.org, `developer.apple.com`, `developer.android.com`, `pkg.stainless.com`, `binaries.prisma.sh`); monitoring (`*.datadoghq.com`, `*.datadoghq.eu`, `api.honeycomb.io`); mirrors and fonts (SourceForge, packagecloud, Google Fonts); schema hosts (`json-schema.org`, `json.schemastore.org`); `*.modelcontextprotocol.io`. See the official page for the full per-host list.
 
+### Network secrets in setup scripts (v2.1.353)
+
+- Put `with-network-secrets` before a setup-script command that needs an API key or token saved as a network secret. If the command honors `HTTPS_PROXY` (as `npm` and `curl` do), its HTTPS requests to the listed host get the secret. Some hosts, such as `registry.npmjs.org`, never get one.
+- The command and the programs it starts, such as a package's install scripts, can make requests with any of the environment's network secrets and with the session's GitHub access.
+- Some sessions start without `with-network-secrets`, so check for it first:
+
+```bash
+#!/bin/bash
+if command -v with-network-secrets; then
+  with-network-secrets npm install -g @example/cli --registry https://npm.example.com
+fi
+```
+
+- A script that uses it can run again in each new session, so new sessions can start more slowly.
+
+Source: https://code.claude.com/docs/en/cloud-environments.md, fetched 2026-12-23
+
+### Turn off personal environments
+
+- On Team and Enterprise plans an Owner can turn off personal (Anthropic-hosted, one-person) environments: set a shared default in **Organization settings > Claude Code**, then turn off **Allow members to create personal environments** in **Organization settings > Cloud environments**. New sessions, scheduled tasks, and project threads then can't start in a personal environment; a running session continues until idle and then can't run commands or reach its files, so ask members to push first.
+- Source: https://code.claude.com/docs/en/cloud-environments.md, fetched 2026-12-23
+
 ## Related
 
 - [headless.md](./headless.md)

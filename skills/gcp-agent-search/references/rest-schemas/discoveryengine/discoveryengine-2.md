@@ -5,7 +5,7 @@ source:
   - https://discoveryengine.googleapis.com/$discovery/rest?version=v1alpha
 ---
 
-# Discovery Engine API message schemas (discoveryengine) (part 2/13)
+# Discovery Engine API message schemas (discoveryengine) (part 2/12)
 
 ## Signature / Usage
 
@@ -265,6 +265,11 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1ControlFilterAction`
 
 - Specified which products may be included in results. Uses same filter as boost.
+- Version: v1 (same fields in v1beta, v1alpha)
+
+### `GoogleCloudDiscoveryengineV1ControlOnewaySynonymsAction`
+
+- Creates a one-way mapping of terms in search query to synonyms. The specified synonyms will act as synonyms for each of the specified search terms. The search terms will not act as synonyms for each other. Example: Query with "shoes" will also be considered as query with "running shoes", but query with "running shoes" will not be considered as query with "shoes".
 - Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1ControlPromoteAction`
@@ -1167,6 +1172,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `dataStore` | string | Required. Specifies which data store's documents can be filtered by this control. Full data store name e.g. projects/123/locations/global/collections/default_collection/dataStores/default_data_store |
 | `filter` | string | Required. A filter to apply on the matching condition results. Required Syntax documentation: `references/search-query-results/filter-search-metadata.md` and `references/ranking-serving-controls/configure-serving-controls.md` (the Discovery text links a Cloud Retail API guide; see Notes) Maximum length is 5000 characters. Otherwise an INVALID ARGUMENT error is thrown. |
+
+### `GoogleCloudDiscoveryengineV1ControlOnewaySynonymsAction` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `synonyms` | `array<string>` | Required. Defines a set of synonyms. Cannot contain duplicates. Can specify up to 100 synonyms. |
+| `terms` | `array<string>` | Required. Terms from the search query. Will treat synonyms as their synonyms. Not themselves synonyms of the synonyms. Can specify up to 100 terms. |
 
 ### `GoogleCloudDiscoveryengineV1ControlPromoteAction` fields
 

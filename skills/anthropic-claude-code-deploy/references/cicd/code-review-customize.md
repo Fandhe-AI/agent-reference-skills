@@ -82,7 +82,7 @@ What a review reads for each branch setup:
 - Counts as protection: default branch — a classic branch protection rule or a ruleset; any other branch — a ruleset only. A ruleset counts when it restricts updates or requires PRs with at least one approval; if it requires PRs, it must also dismiss approval on a new push or require approval after the last push.
 - `REVIEW.md` contents reach the agents that find issues and the agents that verify them, alongside the default guidance; the step that writes the final review consults it before settling severity and the summary. It changes what a review finds and reports, not the format.
 - The managed service reads both `CLAUDE.md` and `REVIEW.md`; the local `/code-review` command reads `CLAUDE.md` and, from Claude Code v2.1.333 (root file) / v2.1.334 (subdirectory files), the `REVIEW.md` on the default branch as of your last fetch (see `code-review-local.md`).
-- To change thoroughness or when reviews run, an Owner changes the review level or the **Review runs** setting.
+- To change thoroughness or when reviews run, an Owner or Claude Ship admin changes the review level or the **Review runs** setting (see `code-review-setup.md`).
 - Source: https://code.claude.com/docs/en/code-review-customize.md, fetched 2026-12-10
 
 ### Subdirectory REVIEW.md exclusions
@@ -132,6 +132,11 @@ Treat any change under `migrations/` as Important.
 - Path must be `.claude/skills/<folder>/SKILL.md` from the repository root, folder directly under `skills/`, no spaces; a matching-form path with no file is skipped and counted. Other files under `.claude/` and bundled, personal, or plugin skills can't be included directly; copy their guidance into a file beside `REVIEW.md`. `SKILL.md` must be a regular text file (symbolic links, whether file or folder, aren't followed). Keep the `@` line out of code fences and close every HTML comment and `<pre>` / `<script>` / `<style>` / `<textarea>` block above it.
 - A review gets only the body of `SKILL.md`: repeat needed frontmatter content in the body; write out what a `!` command would supply (the line or block is replaced with a placeholder); replace `$ARGUMENTS` and other substitutions with fixed text; scripts, linked files, and `@file` references aren't loaded; write exclusions and Nit caps in `REVIEW.md` or a file beside it, not in the skill; state in words what a link points to.
 - Code Review changes some characters in skill text (for example backticks become `ˋ`, `[` in `items[0]` becomes `(`, `<` in `List<String>` gets a following space, `|` becomes `¦`, `@alice` becomes `@ alice`); state such rules in words too.
+
+### Measuring a `REVIEW.md` change
+
+- [`/eval-builder`](./eval-builder.md) scores the local `/code-review` command on your past bugs and compares scores after a root `REVIEW.md` change.
+- Source: https://code.claude.com/docs/en/code-review-customize.md, fetched 2026-12-23
 
 ## Related
 

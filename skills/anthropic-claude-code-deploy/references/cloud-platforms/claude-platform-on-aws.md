@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/claude-platform-on-aws.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/claude-platform-on-aws.md / last verified: 2026-12-23 -->
 
 # Claude Code on Claude Platform on AWS
 
@@ -72,15 +72,18 @@ for await (const msg of query({ prompt: "What's in this repo?" })) {
 - Subscribing via AWS Marketplace provisions a **separate** Anthropic organization tied to the AWS account; credentials don't transfer from a pre-existing Claude Console org. Use the workspace ID and API keys from the AWS-linked organization.
 - Prerequisites: an active AWS Marketplace subscription, a workspace with its ID, and an IAM principal permitted to invoke the Anthropic service (the `aws-external-anthropic` actions) or a workspace-scoped API key. The AWS CLI is required only for the SSO login flow. For CI, give the runner an IAM role and set `AWS_REGION`.
 - `/login` and `/logout` don't sign you into a claude.ai subscription for this provider. With `awsAuthRefresh` configured, `/login` > **3rd-party platform** > **Claude Platform on AWS · refresh credentials** re-runs the command and re-reads credentials without a restart.
-- Region is resolved with the same precedence as Amazon Bedrock. Without `ANTHROPIC_DEFAULT_OPUS_MODEL`, the `opus` alias resolves to Opus 5.5 (Opus 5 before v2.1.280).
+- Region is resolved with the same precedence as Amazon Bedrock. Without pinning, the `opus` alias resolves to Opus 5.6, `sonnet` to Sonnet 5.6, and `haiku` to Haiku 4.5. On v2.1.354+ Claude Code can also switch models when this provider refuses one (and, per the changelog, switches to an older Opus or Sonnet when the account lacks the new one).
 - Prompt caching is automatic; `ENABLE_PROMPT_CACHING_1H=1` requests a 1-hour TTL (billed at a higher rate).
 - Verify with `/status`: `API provider` reads `Claude Platform on AWS`, plus `Workspace ID`, `AWS region`, and the base URL if overridden. The startup banner also shows the provider.
 - Troubleshooting: `403` / `AccessDenied` on every request means the IAM principal lacks the `aws-external-anthropic` actions, or a stale `ANTHROPIC_AWS_API_KEY` (which overrides SigV4) is set; a missing-workspace error means `ANTHROPIC_AWS_WORKSPACE_ID` is unset or empty; requests still going to `api.anthropic.com` mean `CLAUDE_CODE_USE_ANTHROPIC_AWS` is unset or not truthy, or `CLAUDE_CODE_USE_BEDROCK` / `CLAUDE_CODE_USE_FOUNDRY` take precedence.
 - Calling the Messages API directly against Bedrock / Vertex / Foundry is covered by the anthropic-api-core skill's platforms pages; this page covers routing the Claude Code CLI through these platforms.
-- Source: https://code.claude.com/docs/en/claude-platform-on-aws.md, fetched 2026-11-14
+- Changelog (v2.1.354): `sonnet` and `opusplan` moved to Sonnet 5.6 here (was 4.6), which turns the to-do list off; `CLAUDE_CODE_ENABLE_TODO_TOOLS=1` keeps it.
+- Sources: https://code.claude.com/docs/en/claude-platform-on-aws.md and https://code.claude.com/docs/en/model-config.md, fetched 2026-12-23
+- Source: https://code.claude.com/docs/en/changelog.md, fetched 2026-12-23
 
 ## Related
 
+- [claude-models-on-google-cloud-anthropic-managed.md](./claude-models-on-google-cloud-anthropic-managed.md)
 - [amazon-bedrock.md](./amazon-bedrock.md)
 - [google-vertex-ai.md](./google-vertex-ai.md)
 - [microsoft-foundry.md](./microsoft-foundry.md)

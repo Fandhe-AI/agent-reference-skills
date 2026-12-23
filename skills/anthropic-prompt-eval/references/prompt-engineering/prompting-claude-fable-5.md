@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5 / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5 / last verified: 2026-12-23 -->
 
 # Prompting Claude Fable 5
 
@@ -99,6 +99,8 @@ For long asynchronous agents, define a client-side `send_to_user` tool (input: `
 ## Notes
 
 - API-level parameter changes for Claude Fable 5 / Claude Mythos 5 (adaptive-thinking-only, summarized-only thinking output, no extended thinking budgets, the `refusal` stop reason) are covered in anthropic-api-core, not here.
+
+- Source: <https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5> (retrieved 2026-12-23).
 
 ## Related
 
