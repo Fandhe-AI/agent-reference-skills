@@ -3,6 +3,7 @@
 使い方: HELP=<help-text-dir> python3 -I gen_machine.py <skill> <skills_root> [--only gcloud,rest,iam] [--groups a,b] [--apis x,y] [--iam svc,svc] [--tag SUFFIX]
 出力: <skills_root>/<skill>/references/{gcloud,rest,rest-schemas,iam}/...（README 含む）。SKILL.md は触らない。
 --tag を付けると PR 分割用に出力ディレクトリ名のみ変えず、対象を絞る（--groups/--apis/--iam で絞る）。"""
+import collections
 import sys, os, re, json, glob, argparse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from product_map import P, skill_for_api
@@ -84,6 +85,50 @@ def esc(s, raw=True):
             if i: part = re.sub(r'^_', r'\\_', part)
         out.append(part)
     return re.sub(r'^(\s*)#', r'\1\\#', ''.join(out))
+
+SHARED_PARAM_APIS = ('compute',)
+SHARED_PARAM_NAMES = ('filter', 'orderBy')
+SHARED_PARAM_HEAD = '### Shared query parameter descriptions'
+
+
+def share_params(pages):
+    """[(path, text)] の各名前について、全ページで最も多い 1 つの文の表の行を短い行にし、文は各ページの `## Options / Props` の直下に原文のまま 1 回置く。
+    文の違う行は表に残す。"""
+    common = {}
+    for n in SHARED_PARAM_NAMES:
+        rows = collections.Counter(l for _, t in pages for l in t.split('\n') if l.startswith(f'| `{n}` | query | string | no | '))
+        if rows and rows.most_common(1)[0][1] > 1:
+            common[n] = rows.most_common(1)[0][0]
+    out = []
+    for path, t in pages:
+        L = t.split('\n')
+        used = [n for n in SHARED_PARAM_NAMES if common.get(n) in L]
+        if used:
+            short = {common[n]: f'| `{n}` | query | string | no | See `{n}` under [Shared query parameter descriptions](#shared-query-parameter-descriptions). |' for n in used}
+            L = [short.get(l, l) for l in L]
+            at = L.index('## Options / Props') + 1
+            L[at + 1:at + 1] = [SHARED_PARAM_HEAD, '', *[f'- `{n}`: ' + common[n].split(' | ', 4)[4][:-2] for n in used], '']
+        out.append((path, '\n'.join(L)))
+    return out
+
+
+def ro_desc(p):
+    """スキーマの表の説明欄。Discovery に説明が無く `readOnly: true` のフィールドは `Output only.` と書く（「—」だと要求に入れてよく見える）。"""
+    d = one_line(p.get("description"), 300)
+    return d or ('Output only.' if p.get('readOnly') else d)
+
+
+def ro_note(body, title):
+    """`ro_desc` の印があるページに足す Notes の行。"""
+    if not re.search(r'\| Output only\.(?: Values:[^|]*)? \|', body):
+        return []
+    pk, _tag, sha = DISC_PIN
+    return ['- `Output only.` marks a field that has `readOnly: true` in the pinned Discovery documents linked on the `Generated from` line (they give no '
+            'description for these fields). The Discovery API defines `readOnly` (`JsonSchema.readOnly` in discovery.v1.json, same commit, '
+            f'https://github.com/googleapis/{pk}/blob/{sha}/googleapiclient/discovery_cache/documents/discovery.v1.json) as: "The value is read-only, generated '
+            'by the service. The value cannot be modified by the client. If the value is included in a POST, PUT, or PATCH request, it is ignored by the '
+            f'service." This is the general definition; how the {title} handles such a field in a request was not tested.']
+
 
 def cell(s, raw=True):
     return esc(re.sub(r'\s+', ' ', (s or '—').replace('|', '\\|')).strip() or '—', raw)
@@ -854,7 +899,7 @@ def with_flat_form(m, pn, desc, meths=None, orig=None):
     # `An example name would be: `projects/123/...`` の例の名前は書式ではない。外すと「An example name would be.」の断片が残る
     # （収録済み main の gcp-foundation serviceusage は原文のまま）。直前の 60 字に "example" があるバッククォート付きの名前は対象外にする
     _fs = [x for x in re.findall(_rx, desc or '') if not re.search(r'(?i)\bexample (?:resource )?names?\b[^`]{0,40}`' + re.escape(x) + '`', desc or '')]
-    if _fs and all(_other(x) for x in _fs):
+    if _fs and all(_other(x) for x in _fs) and not any(re.search(re.escape(x) + r'/', desc) for x in _fs):
         cut = desc
         # 書式を外すときは導入句（`Format:` / `such as` / `of the form` 等）と書式の間の `or` / `,` も外し、
         # 文末の句点は残す（`such as If ...` や `Fully qualified name or.` を残さない。#1238 の Codex P1 / P2）
@@ -879,7 +924,7 @@ def with_flat_form(m, pn, desc, meths=None, orig=None):
     # 切らずに原文を残し、別ルートの書式を「In the text, ... name other routes」で名指す（下の _oth の規則。#2372〜#2420 でレビューが直した形）
     _scoped = [x for x in re.findall(r'(?<![\w/])((?:projects|folders|organizations)/\{[^}\s"\']+\}(?:/[A-Za-z]+/\{[^}\s"\']+\})*(?:/[A-Za-z]+(?![/\w{}]))?)', re.sub(r'`[^`]*`', '', desc or ''))]
     _multi = len({x.split('/')[0] for x in _scoped}) >= 2
-    if _plain and not _fs and not _multi and all(_cs(x) != _cs(f) for x in _plain):
+    if _plain and not _fs and not _multi and all(_cs(x) != _cs(f) for x in _plain) and not any(x + '/' in desc for x in _plain):
         cut = re.sub(r'[,:]?\s*(?:\b(?:in the format(?: of)?|Acceptable formats?|Examples?|Format|format is|such as|e\.g\.,?)\s*:?\s*)?' + _plain_rx, '', desc)
         cut = re.sub(r'\s+([.,;])', r'\1', re.sub(r'\.{2,}', '.', cut))
         cut = _drop_stub(re.sub(r'\s{2,}', ' ', cut).rstrip())
@@ -959,6 +1004,8 @@ def _scope_parent(m):
     if cols[-1] == 'locations' and re.search(r'location|region', desc, re.I):
         return None
     mo = _SCOPE_RX.search(desc)
+    if mo and re.match(r"\s*,\s*(?:location\b|folder\b|and\b)|\s+(?:and|or)\s|'s\b|\s+resource\b", desc[mo.end():]):
+        return None
     f = flat_form(m, 'parent') if mo else None
     return (mo, f) if f else None
 
@@ -3578,13 +3625,13 @@ def gen_rest():
                         _npt = (f' In REST JSON, `page_token` in the description is this `pageToken` field{_sz}; set it to the `nextPageToken` of the previous response.'
                                 if any((e['m'].get('request') or {}).get('$ref') == nm and 'nextPageToken' in (((e['d'].get('schemas') or {}).get((e['m'].get('response') or {}).get('$ref')) or {}).get('properties') or {})
                                        for e in meths.values()) else '')
-                    P.append(f'| `{pn}` | {tcell(p)}{_vr} | {cell(one_line(p.get("description"), 300))}{_npt}{oneof_mark(pn, oneofs_of(name, nm, svers.get(sn, [v])), p.get("description"))}{dep_mark(p, pp)}{enum_of(p)} |')
+                    P.append(f'| `{pn}` | {tcell(p)}{_vr} | {cell(ro_desc(p))}{_npt}{oneof_mark(pn, oneofs_of(name, nm, svers.get(sn, [v])), p.get("description"))}{dep_mark(p, pp)}{enum_of(p)} |')
             elif s.get('type') == 'array' and (s.get('items') or {}).get('properties'):
                 # 配列そのものの型（translate v2 の DetectionsResource）は、要素のフィールドを `[].name` の行で表に出す（#1416 の Codex P2）
                 L.append('- Type: array; each element is an object with the fields in the table below (`[]` stands for an element of the array)')
                 P += ['| Field | Type | Description |', '|---|---|---|']
                 for pn, p, pp in walk_props(s['items']['properties'], '[].'):
-                    P.append(f'| `{pn}` | {tcell(p)} | {cell(one_line(p.get("description"), 300))}{dep_mark(p, pp)}{enum_of(p)} |')
+                    P.append(f'| `{pn}` | {tcell(p)} | {cell(ro_desc(p))}{dep_mark(p, pp)}{enum_of(p)} |')
             elif s.get('type') == 'array' and ref_of(s.get('items') or {}):
                 L.append(f'- Type: array of `{ref_of(s["items"])}`')
             elif s.get('type') and s['type'] != 'object': L.append(f'- Type: {s["type"]}')
@@ -3645,7 +3692,10 @@ def gen_rest():
             if opts:
                 L += ['## Options / Props', '']
                 for oh, op in opts: L += [f'### {oh} fields', '', op, '']
+            _ro = ro_note('\n'.join(L), info.get('title', name))
+            _at = len(L)
             L += ['## Notes', '', f'- Generated from the Discovery document(s) {", ".join(used)} of `{name}` (retrieved {DATE}; ' + disc_pin(name, used, revs) + '); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version\'s heading has no suffix, the other versions\' headings have the suffix `(version)`), and each type\'s `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.'] + (['- Fields of an inline object (a field whose Discovery definition has its own `properties`) are listed as `parent.child` rows below the parent row; `[]` marks the elements of an array, for example `access[].role`.'] if any(inline_props(p)[0] for sn, _ in pb for p in (schemas[sn][1].get('properties') or {}).values()) else []) + page_notes('\n'.join(L), name) + ([BINDING_NOTE] if '### Example `Binding` value' in '\n'.join(L) else []) + ([BYTE_NOTE] if 'string (byte)' in '\n'.join(L) else []) + dep_schema_notes([(sn.split(' ')[0], schemas[sn][1].get('properties') or {}, ', '.join(svers.get(sn, [schemas[sn][0]])) if len(used) > 1 else '', schemas[sn][1].get('description') or '') for sn, _ in pb], {x.split(' ')[0] for x in schemas}) + oneof_notes(name, [(sn.split(' ')[0], svers.get(sn, [schemas[sn][0]])) for sn, _ in pb]) + [f'- Source: {srcs} (https://developers.google.com/discovery)', '', '## Related', '', '- [README.md](./README.md)']
+            L[_at + 3:_at + 3] = _ro
             _txt = re.sub('\x01([^\x01]+)\x01', lambda m: _vlink(m, fn), '\n'.join(L))
             _txt = re.sub('\x03([^\x03]+)\x03', lambda m: f'[`{m.group(1)}`](' + ('' if _file_of[m.group(1)] == fn else './' + _file_of[m.group(1)]) + '#' + m.group(1).lower() + ')', _txt)
             w(os.path.join(OUT, 'rest-schemas', name, fn), _txt)
@@ -3678,6 +3728,9 @@ def gen_rest():
             if k is None: return f'`{r}` ({", ".join(vs)})'
             anchor = re.sub(r'[^a-z0-9_ -]', '', f'{r} ({schemas[k][0]})'.lower() if ' ' in k else r.lower()).replace(' ', '-')
             return f'[`{r}` ({", ".join(vs)})](../../rest-schemas/{name}/{_file_of[k]}#{anchor})'
+        # 同じ長い説明が list 系の全メソッドの表に繰り返される API は、本文を 1 回だけ置いて行から指す（2026-12-24。版が変わったときの差分と重複を抑える）
+        if name in SHARED_PARAM_APIS:
+            _rest_pending = share_params(_rest_pending)
         for _rp, _rt in _rest_pending:
             _rt = re.sub('\x04[^\x04\x05]+\x05[^\x04]+\x04(?:, \x04[^\x04\x05]+\x05[^\x04]+\x04)+', _merge, _rt)
             w(_rp, re.sub('\x06([^\x06]+)\x06', _slink, re.sub('\x04([^\x04\x05]+)\x05([^\x04]+)\x04', _rlink_m, _rt)))
