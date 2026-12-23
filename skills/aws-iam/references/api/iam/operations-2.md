@@ -2,7 +2,7 @@
 source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/iam/service/2010-05-08/iam-2010-05-08.json
 ---
 
-# AWS Identity and Access Management operations (iam) (part 2/4)
+# AWS Identity and Access Management operations (iam) (part 2/5)
 
 ## Signature / Usage
 
@@ -195,7 +195,7 @@ Response (`EnableOrganizationsRootCredentialsManagementResponse`):
 
 Errors: [`AccountNotManagementOrDelegatedAdministratorException`](shapes-1.md#accountnotmanagementordelegatedadministratorexception), [`CallerIsNotManagementAccountException`](shapes-1.md#callerisnotmanagementaccountexception), [`OrganizationNotFoundException`](shapes-1.md#organizationnotfoundexception), [`OrganizationNotInAllFeaturesModeException`](shapes-1.md#organizationnotinallfeaturesmodeexception), [`ServiceAccessNotEnabledException`](shapes-1.md#serviceaccessnotenabledexception)
 
-Example from the model (`smithy.api#examples` of `EnableOrganizationsRootCredentialsManagement`, lines 8226-8235 of the model file, verbatim): To enable the RootCredentialsManagement feature in your organization
+Example from the model (`smithy.api#examples` of `EnableOrganizationsRootCredentialsManagement`, lines 9173-9182 of the model file, verbatim): To enable the RootCredentialsManagement feature in your organization
 
 ```json
           {
@@ -307,7 +307,7 @@ Response (`GenerateOrganizationsAccessReportResponse`):
 
 Errors: [`ReportGenerationLimitExceededException`](shapes-1.md#reportgenerationlimitexceededexception)
 
-Example from the model (`smithy.api#examples` of `GenerateOrganizationsAccessReport`, lines 8730-8739 of the model file, verbatim): To generate a service last accessed data report for an organizational unit
+Example from the model (`smithy.api#examples` of `GenerateOrganizationsAccessReport`, lines 9744-9753 of the model file, verbatim): To generate a service last accessed data report for an organizational unit
 
 ```json
           {
@@ -429,7 +429,7 @@ Response (`GetAccountPasswordPolicyResponse`):
 
 Errors: [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `GetAccountPasswordPolicy`, lines 9006-9023 of the model file, verbatim): To see the current account password policy
+Example from the model (`smithy.api#examples` of `GetAccountPasswordPolicy`, lines 10020-10037 of the model file, verbatim): To see the current account password policy
 
 ```json
           {
@@ -719,7 +719,7 @@ Response (`GetInstanceProfileResponse`):
 
 Errors: [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `GetInstanceProfile`, lines 9610-9635 of the model file, verbatim): To get information about an instance profile
+Example from the model (`smithy.api#examples` of `GetInstanceProfile`, lines 10624-10649 of the model file, verbatim): To get information about an instance profile
 
 ```json
           {
@@ -1042,7 +1042,7 @@ Response (`GetRoleResponse`):
 
 Errors: [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `GetRole`, lines 10299-10320 of the model file, verbatim): To get information about an IAM role
+Example from the model (`smithy.api#examples` of `GetRole`, lines 11313-11334 of the model file, verbatim): To get information about an IAM role
 
 ```json
           {
@@ -1472,6 +1472,7 @@ Errors: [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceF
 - Source inconsistency: the model documentation of `GetDelegationRequestResponse.PermissionCheckStatus` says "COMPLETED : The permission check process has completed."; the IAM API Reference (GetDelegationRequest, `PermissionCheckStatus`) (https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetDelegationRequest.html, retrieved 2026-12-02) states "Valid Values: `COMPLETE | IN_PROGRESS | FAILED`"; the enum `permissionCheckStatusType` has `COMPLETE`, not `COMPLETED`; the same page also lists `COMPLETED` in the description. The table keeps the model text.
 - Corrected from the official docs: the model documentation of `GetServiceLastAccessedDetailsRequest.JobId` says "GenerateServiceLastAccessedDetail must be used"; the operations are `GenerateServiceLastAccessedDetails` and `GetServiceLastAccessedDetails` (plural); the model has no operations `GenerateServiceLastAccessedDetail` or `GetServiceLastAccessedDetail`, and the API Reference page of `GenerateServiceLastAccessedDetails` repeats the model text. The IAM API Reference (GenerateServiceLastAccessedDetails) (https://docs.aws.amazon.com/IAM/latest/APIReference/API_GenerateServiceLastAccessedDetails.html, retrieved 2026-12-02) states "Generates a report that includes details about when an IAM resource (user, group, role, or policy) was last used in an attempt to access AWS services.". The table keeps the model text.
 - Source: https://docs.aws.amazon.com/cli/latest/reference/iam/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Interim update: the sections `EnableOrganizationsRootCredentialsManagement`, `GenerateOrganizationsAccessReport`, `GetAccountPasswordPolicy`, `GetInstanceProfile`, `GetRole` on this page are generated from api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, the Service Authorization Reference retrieved 2026-12-23, botocore 1.45.7 and AWS CLI 2.44.7; the rest of this page is as described by the Source lines above.
 
 ## Related
 

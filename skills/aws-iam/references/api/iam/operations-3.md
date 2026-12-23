@@ -2,7 +2,7 @@
 source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/iam/service/2010-05-08/iam-2010-05-08.json
 ---
 
-# AWS Identity and Access Management operations (iam) (part 3/4)
+# AWS Identity and Access Management operations (iam) (part 3/5)
 
 ## Signature / Usage
 
@@ -319,7 +319,7 @@ Response (`ListGroupsResponse`):
 
 Errors: [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `ListGroups`, lines 12383-12411 of the model file, verbatim): To list the IAM groups for the current account
+Example from the model (`smithy.api#examples` of `ListGroups`, lines 13807-13835 of the model file, verbatim): To list the IAM groups for the current account
 
 ```json
           {
@@ -592,7 +592,7 @@ Response (`ListOpenIDConnectProvidersResponse`):
 
 Errors: [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `ListOpenIDConnectProviders`, lines 13091-13106 of the model file, verbatim): To list the OIDC providers in an account
+Example from the model (`smithy.api#examples` of `ListOpenIDConnectProviders`, lines 14515-14530 of the model file, verbatim): To list the OIDC providers in an account
 
 ```json
           {
@@ -634,7 +634,7 @@ Response (`ListOrganizationsFeaturesResponse`):
 
 Errors: [`AccountNotManagementOrDelegatedAdministratorException`](shapes-1.md#accountnotmanagementordelegatedadministratorexception), [`OrganizationNotFoundException`](shapes-1.md#organizationnotfoundexception), [`OrganizationNotInAllFeaturesModeException`](shapes-1.md#organizationnotinallfeaturesmodeexception), [`ServiceAccessNotEnabledException`](shapes-1.md#serviceaccessnotenabledexception)
 
-Example from the model (`smithy.api#examples` of `ListOrganizationsFeatures`, lines 13157-13166 of the model file, verbatim): To list the centralized root access features enabled for your organization
+Example from the model (`smithy.api#examples` of `ListOrganizationsFeatures`, lines 14581-14590 of the model file, verbatim): To list the centralized root access features enabled for your organization
 
 ```json
           {
@@ -1120,7 +1120,7 @@ Response (`ListSigningCertificatesResponse`):
 
 Errors: [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `ListSigningCertificates`, lines 14349-14366 of the model file, verbatim): To list the signing certificates for an IAM user
+Example from the model (`smithy.api#examples` of `ListSigningCertificates`, lines 15773-15790 of the model file, verbatim): To list the signing certificates for an IAM user
 
 ```json
           {
@@ -1249,7 +1249,7 @@ Response (`ListUsersResponse`):
 
 Errors: [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `ListUsers`, lines 14632-14655 of the model file, verbatim): To list IAM users
+Example from the model (`smithy.api#examples` of `ListUsers`, lines 16056-16079 of the model file, verbatim): To list IAM users
 
 ```json
           {
@@ -1456,6 +1456,7 @@ Errors: [`InvalidInputException`](shapes-1.md#invalidinputexception), [`NoSuchEn
 - Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/iam/2010-05-08/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - Source: https://docs.aws.amazon.com/cli/latest/reference/iam/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Interim update: the sections `ListGroups`, `ListOpenIDConnectProviders`, `ListOrganizationsFeatures`, `ListSigningCertificates`, `ListUsers` on this page are generated from api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, the Service Authorization Reference retrieved 2026-12-23, botocore 1.45.7 and AWS CLI 2.44.7; the rest of this page is as described by the Source lines above.
 
 ## Related
 

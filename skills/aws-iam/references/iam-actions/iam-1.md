@@ -2,11 +2,11 @@
 source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_iam.html
 ---
 
-# AWS Identity and Access Management (IAM) IAM actions, resources and condition keys (`iam`)
+# AWS Identity and Access Management (IAM) IAM actions, resources and condition keys (`iam`) (part 1/2)
 
 ## Signature / Usage
 
-Use `iam:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `iam` from the Service Authorization Reference.
+Use `iam:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `iam` from the Service Authorization Reference. This prefix is split into 2 pages; each page continues the tables of the previous one.
 
 Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html (lines 49-56 of its Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.md, retrieved 2026-12-01, verbatim: a policy example from the IAM User Guide):
 
@@ -38,7 +38,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_polic
 | `iam:ChangePassword` | Grants permission to an IAM user to change their own password | Write | user\* | `aws:ResourceTag/${TagKey}`, `iam:ResourceTag/${TagKey}` |
 | `iam:CreateAccessKey` | Grants permission to create access key and secret access key for the specified IAM user | Write | user\* | `aws:ResourceTag/${TagKey}`, `iam:ResourceTag/${TagKey}` |
 | `iam:CreateAccountAlias` | Grants permission to create an alias for your AWS account | Write | not listed | not listed |
-| `iam:CreateDelegationRequest` | Creates an IAM delegation request resource for temporary access delegation | Write | delegation-request\* | `iam:DelegationDuration`, `iam:DelegationRequestOwner`, `iam:NotificationChannel`, `iam:TemplateArn` |
+| `iam:CreateDelegationRequest` | Creates an IAM delegation request resource for temporary access delegation | Write | delegation-request\* | `iam:DelegationDuration`, `iam:NotificationChannel`, `iam:TemplateArn` |
 | `iam:CreateGroup` | Grants permission to create a new group | Write | group\* | not listed |
 | `iam:CreateInstanceProfile` | Grants permission to create a new instance profile | Write | instance-profile\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `iam:CreateLoginProfile` | Grants permission to create a password for the specified IAM user | Write | user\* | `aws:ResourceTag/${TagKey}`, `iam:ResourceTag/${TagKey}` |
@@ -51,6 +51,9 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_polic
 | `iam:CreateServiceSpecificCredential` | Grants permission to create a new service-specific credential for an IAM user | Write | user\* | `aws:ResourceTag/${TagKey}`, `iam:ResourceTag/${TagKey}`, `iam:ServiceSpecificCredentialAgeDays`, `iam:ServiceSpecificCredentialServiceName` |
 | `iam:CreateUser` | Grants permission to create a new IAM user | Write | user\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `iam:PermissionsBoundary`, `iam:ResourceTag/${TagKey}` |
 | `iam:CreateVirtualMFADevice` | Grants permission to create a new virtual MFA device | Write | mfa\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
+| `iam:CreateWorkloadIdentityProvider` | Grants permission to create a workload identity provider | Write | workload-identity-provider\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `iam:WorkloadIdentityProviderDomain`, `iam:WorkloadIdentityProviderScope` |
+| `iam:CreateWorkloadIdentityProviderOutboundSigner` | Grants permission to create an outbound signer for a workload identity provider | Write | workload-identity-provider\* | `aws:ResourceTag/${TagKey}`, `iam:CertificateAuthorityAccount`, `iam:WorkloadIdentityProviderDomain`, `iam:WorkloadIdentityProviderScope` |
+| `iam:CreateWorkloadIdentityTemplate` | Grants permission to create a workload identity template | Write | workload-identity-template\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `iam:WorkloadIdentityPathPattern`, `iam:WorkloadIdentityPathPrefix`, `iam:WorkloadIdentityResourceScope` |
 | `iam:DeactivateMFADevice` | Grants permission to deactivate the specified MFA device and remove its association with the IAM user for which it was originally enabled | Write | user\* | `aws:ResourceTag/${TagKey}`, `iam:ResourceTag/${TagKey}` |
 | `iam:DeleteAccessKey` | Grants permission to delete the access key pair that is associated with the specified IAM user | Write | user\* | `aws:ResourceTag/${TagKey}`, `iam:ResourceTag/${TagKey}` |
 | `iam:DeleteAccountAlias` | Grants permission to delete the specified AWS account alias | Write | not listed | not listed |
@@ -60,13 +63,13 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_polic
 | `iam:DeleteGroupPolicy` | Grants permission to delete the specified inline policy from its group | Permissions management, Write | group\* | not listed |
 | `iam:DeleteInstanceProfile` | Grants permission to delete the specified instance profile | Write | instance-profile\* | `aws:ResourceTag/${TagKey}` |
 | `iam:DeleteLoginProfile` | Grants permission to delete the password for the specified IAM user | Write | user\* | `aws:ResourceTag/${TagKey}`, `iam:ResourceTag/${TagKey}` |
-| `iam:DeleteOpenIDConnectProvider` | Grants permission to delete an OpenID Connect identity provider (IdP) resource object in IAM | Write | oidc-provider\* | `aws:ResourceTag/${TagKey}` |
+| `iam:DeleteOpenIDConnectProvider` | Grants permission to delete an OpenID Connect identity provider (IdP) resource object in IAM | Write | oidc-provider\* | `aws:ResourceTag/${TagKey}`, `iam:ResourceIdentityCenterInstanceArn`, `iam:ResourceIdentityProviderIssuers` |
 | `iam:DeletePolicy` | Grants permission to delete the specified managed policy and remove it from any IAM entities (users, groups, or roles) to which it is attached | Permissions management, Write | policy\* | `aws:ResourceTag/${TagKey}` |
 | `iam:DeletePolicyVersion` | Grants permission to delete a version from the specified managed policy | Permissions management, Write | policy\* | `aws:ResourceTag/${TagKey}` |
 | `iam:DeleteRole` | Grants permission to delete the specified role | Write | role\* | `aws:ResourceTag/${TagKey}`, `iam:PermissionsBoundary`, `iam:ResourceTag/${TagKey}` |
 | `iam:DeleteRolePermissionsBoundary` | Grants permission to remove the permissions boundary from a role | Permissions management, Write | role\* | `aws:ResourceTag/${TagKey}`, `iam:PermissionsBoundary`, `iam:ResourceTag/${TagKey}` |
 | `iam:DeleteRolePolicy` | Grants permission to delete the specified inline policy from the specified role | Permissions management, Write | role\* | `aws:ResourceTag/${TagKey}`, `iam:PermissionsBoundary`, `iam:ResourceTag/${TagKey}` |
-| `iam:DeleteSAMLProvider` | Grants permission to delete a SAML provider resource in IAM | Write | saml-provider\* | `aws:ResourceTag/${TagKey}` |
+| `iam:DeleteSAMLProvider` | Grants permission to delete a SAML provider resource in IAM | Write | saml-provider\* | `aws:ResourceTag/${TagKey}`, `iam:ResourceIdentityCenterInstanceArn`, `iam:ResourceIdentityProviderIssuers` |
 | `iam:DeleteSSHPublicKey` | Grants permission to delete the specified SSH public key | Write | user\* | `aws:ResourceTag/${TagKey}`, `iam:ResourceTag/${TagKey}` |
 | `iam:DeleteServerCertificate` | Grants permission to delete the specified server certificate | Write | server-certificate\* | `aws:ResourceTag/${TagKey}` |
 | `iam:DeleteServiceLinkedRole` | Grants permission to delete an IAM role that is linked to a specific AWS service, if the service is no longer using it | Write | role\* | `aws:ResourceTag/${TagKey}`, `iam:ResourceTag/${TagKey}` |
@@ -76,16 +79,25 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_polic
 | `iam:DeleteUserPermissionsBoundary` | Grants permission to remove the permissions boundary from the specified IAM user | Permissions management, Write | user\* | `aws:ResourceTag/${TagKey}`, `iam:PermissionsBoundary`, `iam:ResourceTag/${TagKey}` |
 | `iam:DeleteUserPolicy` | Grants permission to delete the specified inline policy from an IAM user | Permissions management, Write | user\* | `aws:ResourceTag/${TagKey}`, `iam:PermissionsBoundary`, `iam:ResourceTag/${TagKey}` |
 | `iam:DeleteVirtualMFADevice` | Grants permission to delete a virtual MFA device | Write | mfa, sms-mfa | `aws:ResourceTag/${TagKey}` |
+| `iam:DeleteWorkloadIdentityProvider` | Grants permission to delete a workload identity provider | Write | workload-identity-provider\* | `aws:ResourceTag/${TagKey}`, `iam:WorkloadIdentityProviderDomain`, `iam:WorkloadIdentityProviderScope` |
+| `iam:DeleteWorkloadIdentityProviderOutboundSigner` | Grants permission to delete an outbound signer from a workload identity provider | Write | workload-identity-provider\* | `aws:ResourceTag/${TagKey}`, `iam:CertificateAuthorityAccount`, `iam:WorkloadIdentityProviderDomain`, `iam:WorkloadIdentityProviderScope` |
+| `iam:DeleteWorkloadIdentityProviderResourcePolicy` | Grants permission to delete the resource policy of an organization-scoped workload identity provider | Permissions management, Write | workload-identity-provider\* | `aws:ResourceTag/${TagKey}`, `iam:WorkloadIdentityProviderDomain`, `iam:WorkloadIdentityProviderScope` |
+| `iam:DeleteWorkloadIdentityTemplate` | Grants permission to delete a workload identity template | Write | workload-identity-template\* | `aws:ResourceTag/${TagKey}`, `iam:WorkloadIdentityPathPrefix`, `iam:WorkloadIdentityResourceScope` |
+| `iam:DeleteWorkloadIdentityTemplateAttestationPolicy` | Grants permission to delete the attestation policy of a workload identity template | Permissions management, Write | workload-identity-template\* | `aws:ResourceTag/${TagKey}`, `iam:WorkloadIdentityPathPrefix`, `iam:WorkloadIdentityResourceScope` |
 | `iam:DetachGroupPolicy` | Grants permission to detach a managed policy from the specified IAM group | Permissions management, Write | group\* | `iam:PolicyARN` |
 | `iam:DetachRolePolicy` | Grants permission to detach a managed policy from the specified role | Permissions management, Write | role\* | `aws:ResourceTag/${TagKey}`, `iam:PermissionsBoundary`, `iam:PolicyARN`, `iam:ResourceTag/${TagKey}` |
 | `iam:DetachUserPolicy` | Grants permission to detach a managed policy from the specified IAM user | Permissions management, Write | user\* | `aws:ResourceTag/${TagKey}`, `iam:PermissionsBoundary`, `iam:PolicyARN`, `iam:ResourceTag/${TagKey}` |
+| `iam:DisableOrganizationLevelResources` | Grants permission to disable organization-level workload identity resources | Write | not listed | not listed |
 | `iam:DisableOrganizationsRootCredentialsManagement` | Grants permission to disable the management of member account root user credentials for an organization managed under the current account | Write | not listed | not listed |
 | `iam:DisableOrganizationsRootSessions` | Grants permission to disable privileged root actions in member accounts for an organization managed under the current account | Write | not listed | not listed |
 | `iam:DisableOutboundWebIdentityFederation` | Disables the outbound identity federation feature for the callers account | Write | not listed | not listed |
+| `iam:DisableWorkloadIdentityProviderOutboundSigner` | Grants permission to disable an outbound signer for a workload identity provider | Write | workload-identity-provider\* | `aws:ResourceTag/${TagKey}`, `iam:WorkloadIdentityProviderDomain`, `iam:WorkloadIdentityProviderScope` |
 | `iam:EnableMFADevice` | Grants permission to enable an MFA device and associate it with the specified IAM user | Write | user\* | `aws:ResourceTag/${TagKey}`, `iam:FIDO-certification`, `iam:FIDO-FIPS-140-2-certification`, `iam:FIDO-FIPS-140-3-certification`, `iam:RegisterSecurityKey`, `iam:ResourceTag/${TagKey}` |
+| `iam:EnableOrganizationLevelResources` | Grants permission to enable organization-level workload identity resources | Write | not listed | not listed |
 | `iam:EnableOrganizationsRootCredentialsManagement` | Grants permission to enable the management of member account root user credentials for an organization managed under the current account | Write | not listed | not listed |
 | `iam:EnableOrganizationsRootSessions` | Grants permission to enable privileged root actions in member accounts for an organization managed under the current account | Write | not listed | not listed |
 | `iam:EnableOutboundWebIdentityFederation` | Enables the outbound identity federation feature for the callers account | Write | not listed | not listed |
+| `iam:EnableWorkloadIdentityProviderOutboundSigner` | Grants permission to enable an outbound signer for a workload identity provider | Write | workload-identity-provider\* | `aws:ResourceTag/${TagKey}`, `iam:WorkloadIdentityProviderDomain`, `iam:WorkloadIdentityProviderScope` |
 | `iam:GenerateCredentialReport` | Grants permission to generate a credential report for the AWS account | Read | not listed | not listed |
 | `iam:GenerateOrganizationsAccessReport` | Grants permission to generate an access report for an AWS Organizations entity | Read | access-report\* | `iam:OrganizationsPolicyId` |
 | `iam:GenerateServiceLastAccessedDetails` | Grants permission to generate a service last accessed data report for an IAM resource | Read | group\*, policy\*, role\*, user\* | `aws:ResourceTag/${TagKey}`, `iam:ResourceTag/${TagKey}` |
@@ -125,6 +137,11 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_polic
 | `iam:GetServiceLinkedRoleDeletionStatus` | Grants permission to retrieve an IAM service-linked role deletion status | Read | role\* | `aws:ResourceTag/${TagKey}`, `iam:ResourceTag/${TagKey}` |
 | `iam:GetUser` | Grants permission to retrieve information about the specified IAM user, including the user's creation date, path, unique ID, and ARN | Read | user\* | `aws:ResourceTag/${TagKey}`, `iam:ResourceTag/${TagKey}` |
 | `iam:GetUserPolicy` | Grants permission to retrieve an inline policy document that is embedded in the specified IAM user | Read | user\* | `aws:ResourceTag/${TagKey}`, `iam:ResourceTag/${TagKey}` |
+| `iam:GetWorkloadIdentityProvider` | Grants permission to retrieve a workload identity provider | Read | workload-identity-provider\* | `aws:ResourceTag/${TagKey}`, `iam:WorkloadIdentityProviderDomain`, `iam:WorkloadIdentityProviderScope` |
+| `iam:GetWorkloadIdentityProviderDeletionStatus` | Grants permission to retrieve the deletion status of a workload identity provider | Read | workload-identity-provider\* | `aws:ResourceTag/${TagKey}`, `iam:WorkloadIdentityProviderScope` |
+| `iam:GetWorkloadIdentityProviderResourcePolicy` | Grants permission to retrieve the resource policy of an organization-scoped workload identity provider | Read | workload-identity-provider\* | `aws:ResourceTag/${TagKey}`, `iam:WorkloadIdentityProviderDomain`, `iam:WorkloadIdentityProviderScope` |
+| `iam:GetWorkloadIdentityTemplate` | Grants permission to retrieve a workload identity template | Read | workload-identity-template\* | `aws:ResourceTag/${TagKey}`, `iam:WorkloadIdentityPathPrefix`, `iam:WorkloadIdentityResourceScope` |
+| `iam:GetWorkloadIdentityTemplateAttestationPolicy` | Grants permission to retrieve the attestation policy of a workload identity template | Read | workload-identity-template\* | `aws:ResourceTag/${TagKey}`, `iam:WorkloadIdentityPathPrefix`, `iam:WorkloadIdentityResourceScope` |
 | `iam:ListAccessKeys` | Grants permission to list information about the access key IDs that are associated with the specified IAM user | List | user\* | `aws:ResourceTag/${TagKey}`, `iam:ResourceTag/${TagKey}` |
 | `iam:ListAccountAliases` | Grants permission to list the account alias that is associated with the AWS account | List | not listed | not listed |
 | `iam:ListAttachedGroupPolicies` | Grants permission to list all managed policies that are attached to the specified IAM group | List | group\* | not listed |
@@ -163,12 +180,19 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_polic
 | `iam:ListUserTags` | Grants permission to list the tags that are attached to the specified IAM user | List | user\* | `aws:ResourceTag/${TagKey}`, `iam:ResourceTag/${TagKey}` |
 | `iam:ListUsers` | Grants permission to list the IAM users that have the specified path prefix | List | not listed | not listed |
 | `iam:ListVirtualMFADevices` | Grants permission to list virtual MFA devices by assignment status | List | not listed | not listed |
+| `iam:ListWorkloadIdentityProviderOutboundSigners` | Grants permission to list the outbound signers of a workload identity provider | List | workload-identity-provider\* | `aws:ResourceTag/${TagKey}`, `iam:WorkloadIdentityProviderDomain`, `iam:WorkloadIdentityProviderScope` |
+| `iam:ListWorkloadIdentityProviderTags` | Grants permission to list the tags attached to a workload identity provider | List | workload-identity-provider\* | `aws:ResourceTag/${TagKey}`, `iam:WorkloadIdentityProviderDomain`, `iam:WorkloadIdentityProviderScope` |
+| `iam:ListWorkloadIdentityProviders` | Grants permission to list workload identity providers | List | not listed | `iam:WorkloadIdentityProviderScope` |
+| `iam:ListWorkloadIdentityTemplateTags` | Grants permission to list the tags attached to a workload identity template | List | workload-identity-template\* | `aws:ResourceTag/${TagKey}`, `iam:WorkloadIdentityPathPrefix`, `iam:WorkloadIdentityResourceScope` |
+| `iam:ListWorkloadIdentityTemplates` | Grants permission to list the workload identity templates of a workload identity provider | List | workload-identity-provider\* | `aws:ResourceTag/${TagKey}`, `iam:WorkloadIdentityProviderScope`, `iam:WorkloadIdentityResourceScope` |
 | `iam:PutAccountProperties` | Grants permission to set account-level properties for IAM features | Write | not listed | `iam:AccountPropertyNamespaces` |
 | `iam:PutGroupPolicy` | Grants permission to create or update an inline policy document that is embedded in the specified IAM group | Permissions management, Write | group\* | not listed |
 | `iam:PutRolePermissionsBoundary` | Grants permission to set a managed policy as a permissions boundary for a role | Permissions management, Write | role\* | `aws:ResourceTag/${TagKey}`, `iam:PermissionsBoundary`, `iam:ResourceTag/${TagKey}`, `iam:RoleTemplateARN` |
 | `iam:PutRolePolicy` | Grants permission to create or update an inline policy document that is embedded in the specified IAM role | Permissions management, Write | role\* | `aws:ResourceTag/${TagKey}`, `iam:PermissionsBoundary`, `iam:ResourceTag/${TagKey}`, `iam:RoleTemplateARN` |
 | `iam:PutUserPermissionsBoundary` | Grants permission to set a managed policy as a permissions boundary for an IAM user | Permissions management, Write | user\* | `aws:ResourceTag/${TagKey}`, `iam:PermissionsBoundary`, `iam:ResourceTag/${TagKey}` |
 | `iam:PutUserPolicy` | Grants permission to create or update an inline policy document that is embedded in the specified IAM user | Permissions management, Write | user\* | `aws:ResourceTag/${TagKey}`, `iam:PermissionsBoundary`, `iam:ResourceTag/${TagKey}` |
+| `iam:PutWorkloadIdentityProviderResourcePolicy` | Grants permission to create or update the resource policy of an organization-scoped workload identity provider | Permissions management, Write | workload-identity-provider\* | `aws:ResourceTag/${TagKey}`, `iam:WorkloadIdentityProviderDomain`, `iam:WorkloadIdentityProviderScope` |
+| `iam:PutWorkloadIdentityTemplateAttestationPolicy` | Grants permission to create or update the attestation policy of a workload identity template | Permissions management, Write | workload-identity-template\* | `aws:ResourceTag/${TagKey}`, `iam:WorkloadIdentityPathPrefix`, `iam:WorkloadIdentityResourceScope` |
 | `iam:RejectDelegationRequest` | Rejects a delegation request, denying the requested temporary access | Write | delegation-request\* | `iam:DelegationRequestOwner` |
 | `iam:RemoveClientIDFromOpenIDConnectProvider` | Grants permission to remove the client ID (audience) from the list of client IDs in the specified IAM OpenID Connect (OIDC) provider resource | Write | oidc-provider\* | `aws:ResourceTag/${TagKey}` |
 | `iam:RemoveRoleFromInstanceProfile` | Grants permission to remove an IAM role from the specified EC2 instance profile | Write | instance-profile\* | `aws:ResourceTag/${TagKey}` |
@@ -189,6 +213,9 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_polic
 | `iam:TagSAMLProvider` | Grants permission to add tags to a SAML Provider | Tagging, Write | saml-provider\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `iam:TagServerCertificate` | Grants permission to add tags to a server certificate | Tagging, Write | server-certificate\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `iam:TagUser` | Grants permission to add tags to an IAM user | Tagging, Write | user\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `iam:ResourceTag/${TagKey}` |
+| `iam:TagWorkloadIdentityProvider` | Grants permission to add tags to a workload identity provider | Tagging, Write | workload-identity-provider\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `iam:WorkloadIdentityProviderDomain`, `iam:WorkloadIdentityProviderScope` |
+| `iam:TagWorkloadIdentityTemplate` | Grants permission to add tags to a workload identity template | Tagging, Write | workload-identity-template\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `iam:WorkloadIdentityPathPrefix`, `iam:WorkloadIdentityResourceScope` |
+| `iam:TestRequestAuthorizationPolicies` | Grants permission to test how replacement policies would affect the authorization outcome of a captured access denied request | Read | not listed | not listed |
 | `iam:UntagInstanceProfile` | Grants permission to remove the specified tags from the instance profile | Tagging, Write | instance-profile\* | `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `iam:UntagMFADevice` | Grants permission to remove the specified tags from the virtual mfa device | Tagging, Write | mfa\* | `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `iam:UntagOpenIDConnectProvider` | Grants permission to remove the specified tags from the OpenID Connect provider | Tagging, Write | oidc-provider\* | `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
@@ -197,12 +224,15 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_polic
 | `iam:UntagSAMLProvider` | Grants permission to remove the specified tags from the SAML Provider | Tagging, Write | saml-provider\* | `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `iam:UntagServerCertificate` | Grants permission to remove the specified tags from the server certificate | Tagging, Write | server-certificate\* | `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `iam:UntagUser` | Grants permission to remove the specified tags from the user | Tagging, Write | user\* | `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `iam:ResourceTag/${TagKey}` |
+| `iam:UntagWorkloadIdentityProvider` | Grants permission to remove tags from a workload identity provider | Tagging, Write | workload-identity-provider\* | `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `iam:WorkloadIdentityProviderDomain`, `iam:WorkloadIdentityProviderScope` |
+| `iam:UntagWorkloadIdentityTemplate` | Grants permission to remove tags from a workload identity template | Tagging, Write | workload-identity-template\* | `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `iam:WorkloadIdentityPathPrefix`, `iam:WorkloadIdentityResourceScope` |
 | `iam:UpdateAccessKey` | Grants permission to update the status of the specified access key as Active or Inactive | Write | user\* | `aws:ResourceTag/${TagKey}`, `iam:ResourceTag/${TagKey}` |
 | `iam:UpdateAccountEmailAddress` | Grants permission to update the email address that is associated with the account | Write | not listed | not listed |
 | `iam:UpdateAccountName` | Grants permission to update the account name that is associated with the account | Write | not listed | not listed |
 | `iam:UpdateAccountPasswordPolicy` | Grants permission to update the password policy settings for the AWS account | Write | not listed | not listed |
 | `iam:UpdateAssumeRolePolicy` | Grants permission to update the policy that grants an IAM entity permission to assume a role | Permissions management, Write | role\* | `aws:ResourceTag/${TagKey}`, `iam:PermissionsBoundary`, `iam:ResourceTag/${TagKey}` |
 | `iam:UpdateCloudFrontPublicKey` | Grants permission to update an existing CloudFront public key | Write | not listed | not listed |
+| `iam:UpdateDelegationRequest` | Updates an existing delegation request with additional information | Write | delegation-request\* | `iam:DelegationRequestOwner` |
 | `iam:UpdateGroup` | Grants permission to update the name or path of the specified IAM group | Write | group\* | not listed |
 | `iam:UpdateLoginProfile` | Grants permission to change the password for the specified IAM user | Write | user\* | `aws:ResourceTag/${TagKey}`, `iam:ResourceTag/${TagKey}` |
 | `iam:UpdateOpenIDConnectProvider` | Grants permission to update the context provider and IAM Identity Center configuration of an existing IAM OpenID Connect (OIDC) provider resource | Write | oidc-provider\* | `aws:ResourceTag/${TagKey}`, `iam:EnableIdentityCenterAssociation`, `iam:EnableIdentityPropagation`, `iam:RequestIdentityCenterInstanceArn`, `iam:ResourceIdentityCenterInstanceArn`, `iam:ResourceIdentityProviderIssuers` |
@@ -215,11 +245,15 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_polic
 | `iam:UpdateServiceSpecificCredential` | Grants permission to update the status of a service-specific credential to active or inactive for an IAM user | Write | user\* | `aws:ResourceTag/${TagKey}`, `iam:ResourceTag/${TagKey}`, `iam:ServiceSpecificCredentialServiceName` |
 | `iam:UpdateSigningCertificate` | Grants permission to update the status of the specified user signing certificate to active or disabled | Write | user\* | `aws:ResourceTag/${TagKey}`, `iam:ResourceTag/${TagKey}` |
 | `iam:UpdateUser` | Grants permission to update the name or the path of the specified IAM user | Write | user\* | `aws:ResourceTag/${TagKey}`, `iam:ResourceTag/${TagKey}` |
+| `iam:UpdateWorkloadIdentityProviderOutboundSigner` | Grants permission to update an outbound signer for a workload identity provider | Write | workload-identity-provider\* | `aws:ResourceTag/${TagKey}`, `iam:CertificateAuthorityAccount`, `iam:WorkloadIdentityProviderDomain`, `iam:WorkloadIdentityProviderScope` |
 | `iam:UploadCloudFrontPublicKey` | Grants permission to upload a CloudFront public key | Write | not listed | not listed |
 | `iam:UploadSSHPublicKey` | Grants permission to upload an SSH public key and associate it with the specified IAM user | Write | user\* | `aws:ResourceTag/${TagKey}`, `iam:ResourceTag/${TagKey}` |
 | `iam:UploadServerCertificate` | Grants permission to upload a server certificate entity for the AWS account | Write | server-certificate\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `iam:UploadSigningCertificate` | Grants permission to upload an X.509 signing certificate and associate it with the specified IAM user | Write | user\* | `aws:ResourceTag/${TagKey}`, `iam:ResourceTag/${TagKey}` |
+| `iam:AssociateWorkloadIdentityTemplate` | Grants permission to associate a workload identity template with an organization-scoped workload identity provider | Write | workload-identity-provider\* | `aws:ResourceTag/${TagKey}`, `iam:WorkloadIdentityPathPattern`, `iam:WorkloadIdentityPathPrefix`, `iam:WorkloadIdentityProviderScope`, `iam:WorkloadIdentityResourceScope` |
+| `iam:DisassociateWorkloadIdentityTemplate` | Grants permission to disassociate a workload identity template from an organization-scoped workload identity provider | Write | workload-identity-provider\* | `aws:ResourceTag/${TagKey}`, `iam:WorkloadIdentityPathPattern`, `iam:WorkloadIdentityPathPrefix`, `iam:WorkloadIdentityProviderScope`, `iam:WorkloadIdentityResourceScope` |
 | `iam:PassRole` | Grants permission to pass a role to a service | Write | role\* | `aws:ResourceTag/${TagKey}`, `iam:AssociatedResourceArn`, `iam:PassedToService`, `iam:ResourceTag/${TagKey}` |
+| `iam:PassWorkloadIdentityTemplate` | Grants permission to pass a workload identity template to a service | Write | workload-identity-template\* | `aws:ResourceTag/${TagKey}`, `iam:PassedToService` |
 
 ### Resource types
 
@@ -240,6 +274,8 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_polic
 | `server-certificate` | `arn:${Partition}:iam::${Account}:server-certificate/${CertificateNameWithPath}` | `aws:ResourceTag/${TagKey}` |
 | `sms-mfa` | `arn:${Partition}:iam::${Account}:sms-mfa/${MfaTokenIdWithPath}` | not listed |
 | `user` | `arn:${Partition}:iam::${Account}:user/${UserNameWithPath}` | `aws:ResourceTag/${TagKey}`, `iam:ResourceTag/${TagKey}` |
+| `workload-identity-provider` | `arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-provider/${WorkloadIdentityProviderName}` | `aws:ResourceTag/${TagKey}` |
+| `workload-identity-template` | `arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-template/${WorkloadIdentityTemplateName}` | `aws:ResourceTag/${TagKey}` |
 
 ### Condition keys
 
@@ -251,6 +287,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_polic
 | `iam:AWSServiceName` | Filters access by the AWS service to which this role is attached | String |
 | `iam:AccountPropertyNamespaces` | Filters access by the account property namespaces being read or modified | ArrayOfString |
 | `iam:AssociatedResourceArn` | Filters access by the resource that the role will be used on behalf of | ARN |
+| `iam:CertificateAuthorityAccount` | Filters access by the account that owns the certificate authority for the outbound signer | String |
 | `iam:DelegationDuration` | Filters access based on the requested delegation duration | String |
 | `iam:DelegationRequestOwner` | Filters access based on the delegation request owner | ARN |
 | `iam:EnableIdentityCenterAssociation` | Filters access by whether the request associates an IAM Identity Center instance with an IAM identity provider (true) or removes the association (false) | Bool |
@@ -266,6 +303,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_polic
 | `iam:RegisterSecurityKey` | Filters access by the current state of MFA device enablement | String |
 | `iam:RequestIdentityCenterInstanceArn` | Filters access by the ARN of the IAM Identity Center instance in the request | ARN |
 | `iam:RequestIdentityProviderIssuers` | Filters access by the issuer values in the request: the issuer URL without the https:// prefix for OIDC providers, or a lowercase hex SHA-384 hash of each signing certificate's DER SubjectPublicKeyInfo for SAML providers | ArrayOfString |
+| `iam:RequestSigninSessionDuration` | Filters access by the maximum sign-in session duration, in seconds, that the request sets on a role or login profile | Numeric |
 | `iam:ResourceIdentityCenterInstanceArn` | Filters access by the ARN of the IAM Identity Center instance associated with the existing IAM identity provider in the request | ARN |
 | `iam:ResourceIdentityProviderIssuers` | Filters access by the issuer values of the existing IAM identity provider in the request: the issuer URL without the https:// prefix for OIDC providers, or a lowercase hex SHA-384 hash of each signing certificate's DER SubjectPublicKeyInfo for SAML providers | ArrayOfString |
 | `iam:ResourceTag/${TagKey}` | Filters access by the tags attached to an IAM entity (user or role) | String |
@@ -273,6 +311,11 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_polic
 | `iam:ServiceSpecificCredentialAgeDays` | Filters access by the duration until the credential's expiration | Numeric |
 | `iam:ServiceSpecificCredentialServiceName` | Filters access by the service associated with the credential | String |
 | `iam:TemplateArn` | Filters access based on the requested template ARN | ARN |
+| `iam:WorkloadIdentityPathPattern` | Filters access by the path pattern of the workload identity template | String |
+| `iam:WorkloadIdentityPathPrefix` | Filters access by the path prefix of the workload identity resource | String |
+| `iam:WorkloadIdentityProviderDomain` | Filters access by the domain of the workload identity provider | String |
+| `iam:WorkloadIdentityProviderScope` | Filters access by whether the workload identity provider is scoped to an account or organization | String |
+| `iam:WorkloadIdentityResourceScope` | Filters access by whether the workload identity resource is scoped to an account or organization | String |
 
 ### API operations and the actions they authorize
 
@@ -303,6 +346,9 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_polic
 | `CreateServiceSpecificCredential` | `iam` | `iam:CreateServiceSpecificCredential` |
 | `CreateUser` | `iam` | `iam:CreateUser`, `iam:TagUser` |
 | `CreateVirtualMFADevice` | `iam` | `iam:CreateVirtualMFADevice`, `iam:TagMFADevice` |
+| `CreateWorkloadIdentityProvider` | `iam` | `iam:CreateWorkloadIdentityProvider`, `iam:TagWorkloadIdentityProvider` |
+| `CreateWorkloadIdentityProviderOutboundSigner` | `iam` | `iam:CreateWorkloadIdentityProviderOutboundSigner` |
+| `CreateWorkloadIdentityTemplate` | `iam` | `iam:AssociateWorkloadIdentityTemplate`, `iam:CreateWorkloadIdentityTemplate`, `iam:PutWorkloadIdentityTemplateAttestationPolicy`, `iam:TagWorkloadIdentityTemplate` |
 | `DeactivateMFADevice` | `iam` | `iam:DeactivateMFADevice` |
 | `DeleteAccessKey` | `iam` | `iam:DeleteAccessKey` |
 | `DeleteAccountAlias` | `iam` | `iam:DeleteAccountAlias` |
@@ -315,154 +361,16 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_polic
 | `DeletePolicy` | `iam` | `iam:DeletePolicy` |
 | `DeletePolicyVersion` | `iam` | `iam:DeletePolicyVersion` |
 | `DeleteRole` | `iam` | `iam:DeleteRole` |
-| `DeleteRolePermissionsBoundary` | `iam` | `iam:DeleteRolePermissionsBoundary` |
-| `DeleteRolePolicy` | `iam` | `iam:DeleteRolePolicy` |
-| `DeleteSAMLProvider` | `iam` | `iam:DeleteSAMLProvider` |
-| `DeleteSSHPublicKey` | `iam` | `iam:DeleteSSHPublicKey` |
-| `DeleteServerCertificate` | `iam` | `iam:DeleteServerCertificate` |
-| `DeleteServiceLinkedRole` | `iam` | `iam:DeleteServiceLinkedRole` |
-| `DeleteServiceSpecificCredential` | `iam` | `iam:DeleteServiceSpecificCredential` |
-| `DeleteSigningCertificate` | `iam` | `iam:DeleteSigningCertificate` |
-| `DeleteUser` | `iam` | `iam:DeleteUser` |
-| `DeleteUserPermissionsBoundary` | `iam` | `iam:DeleteUserPermissionsBoundary` |
-| `DeleteUserPolicy` | `iam` | `iam:DeleteUserPolicy` |
-| `DeleteVirtualMFADevice` | `iam` | `iam:DeleteVirtualMFADevice` |
-| `DetachGroupPolicy` | `iam` | `iam:DetachGroupPolicy` |
-| `DetachRolePolicy` | `iam` | `iam:DetachRolePolicy` |
-| `DetachUserPolicy` | `iam` | `iam:DetachUserPolicy` |
-| `DisableOutboundWebIdentityFederation` | `iam` | `iam:DisableOutboundWebIdentityFederation` |
-| `EnableMFADevice` | `iam` | `iam:EnableMFADevice` |
-| `EnableOutboundWebIdentityFederation` | `iam` | `iam:EnableOutboundWebIdentityFederation` |
-| `GenerateCredentialReport` | `iam` | `iam:GenerateCredentialReport` |
-| `GenerateOrganizationsAccessReport` | `iam` | `iam:GenerateOrganizationsAccessReport` |
-| `GenerateServiceLastAccessedDetails` | `iam` | `iam:GenerateServiceLastAccessedDetails` |
-| `GetAccessKeyLastUsed` | `iam` | `iam:GetAccessKeyLastUsed` |
-| `GetAccountAuthorizationDetails` | `iam` | `iam:GetAccountAuthorizationDetails` |
-| `GetAccountPasswordPolicy` | `iam` | `iam:GetAccountPasswordPolicy` |
-| `GetAccountProperties` | `iam` | `iam:GetAccountProperties` |
-| `GetAccountSummary` | `iam` | `iam:GetAccountSummary` |
-| `GetContextKeysForCustomPolicy` | `iam` | `iam:GetContextKeysForCustomPolicy` |
-| `GetContextKeysForPrincipalPolicy` | `iam` | `iam:GetContextKeysForPrincipalPolicy` |
-| `GetCredentialReport` | `iam` | `iam:GetCredentialReport` |
-| `GetDelegationRequest` | `iam` | `iam:GetDelegationRequest` |
-| `GetGroup` | `iam` | `iam:GetGroup` |
-| `GetGroupPolicy` | `iam` | `iam:GetGroupPolicy` |
-| `GetHumanReadableSummary` | `iam` | `iam:GetHumanReadableSummary` |
-| `GetInstanceProfile` | `iam` | `iam:GetInstanceProfile` |
-| `GetLoginProfile` | `iam` | `iam:GetLoginProfile` |
-| `GetMFADevice` | `iam` | `iam:GetMFADevice` |
-| `GetOpenIDConnectProvider` | `iam` | `iam:GetOpenIDConnectProvider` |
-| `GetOrganizationsAccessReport` | `iam` | `iam:GetOrganizationsAccessReport` |
-| `GetOutboundWebIdentityFederationInfo` | `iam` | `iam:GetOutboundWebIdentityFederationInfo` |
-| `GetPolicy` | `iam` | `iam:GetPolicy` |
-| `GetPolicyVersion` | `iam` | `iam:GetPolicyVersion` |
-| `GetRole` | `iam` | `iam:GetRole` |
-| `GetRolePolicy` | `iam` | `iam:GetRolePolicy` |
-| `GetRoleTemplateVersion` | `iam` | `iam:GetRoleTemplateVersion` |
-| `GetSAMLProvider` | `iam` | `iam:GetSAMLProvider` |
-| `GetSSHPublicKey` | `iam` | `iam:GetSSHPublicKey` |
-| `GetServerCertificate` | `iam` | `iam:GetServerCertificate` |
-| `GetServiceLastAccessedDetails` | `iam` | `iam:GetServiceLastAccessedDetails` |
-| `GetServiceLastAccessedDetailsWithEntities` | `iam` | `iam:GetServiceLastAccessedDetailsWithEntities` |
-| `GetServiceLinkedRoleDeletionStatus` | `iam` | `iam:GetServiceLinkedRoleDeletionStatus` |
-| `GetUser` | `iam` | `iam:GetUser` |
-| `GetUserPolicy` | `iam` | `iam:GetUserPolicy` |
-| `ListAccessKeys` | `iam` | `iam:ListAccessKeys` |
-| `ListAccountAliases` | `iam` | `iam:ListAccountAliases` |
-| `ListAttachedGroupPolicies` | `iam` | `iam:ListAttachedGroupPolicies` |
-| `ListAttachedRolePolicies` | `iam` | `iam:ListAttachedRolePolicies` |
-| `ListAttachedUserPolicies` | `iam` | `iam:ListAttachedUserPolicies` |
-| `ListDelegationRequests` | `iam` | `iam:ListDelegationRequests` |
-| `ListEntitiesForPolicy` | `iam` | `iam:ListEntitiesForPolicy` |
-| `ListGroupPolicies` | `iam` | `iam:ListGroupPolicies` |
-| `ListGroups` | `iam` | `iam:ListGroups` |
-| `ListGroupsForUser` | `iam` | `iam:ListGroupsForUser` |
-| `ListInstanceProfileTags` | `iam` | `iam:ListInstanceProfileTags` |
-| `ListInstanceProfiles` | `iam` | `iam:ListInstanceProfiles` |
-| `ListInstanceProfilesForRole` | `iam` | `iam:ListInstanceProfilesForRole` |
-| `ListMFADeviceTags` | `iam` | `iam:ListMFADeviceTags` |
-| `ListMFADevices` | `iam` | `iam:ListMFADevices` |
-| `ListOpenIDConnectProviderTags` | `iam` | `iam:ListOpenIDConnectProviderTags` |
-| `ListOpenIDConnectProviders` | `iam` | `iam:ListOpenIDConnectProviders` |
-| `ListPolicies` | `iam` | `iam:ListPolicies` |
-| `ListPoliciesGrantingServiceAccess` | `iam` | `iam:ListPoliciesGrantingServiceAccess` |
-| `ListPolicyTags` | `iam` | `iam:ListPolicyTags` |
-| `ListPolicyVersions` | `iam` | `iam:ListPolicyVersions` |
-| `ListRolePolicies` | `iam` | `iam:ListRolePolicies` |
-| `ListRoleTags` | `iam` | `iam:ListRoleTags` |
-| `ListRoles` | `iam` | `iam:ListRoles` |
-| `ListSAMLProviderTags` | `iam` | `iam:ListSAMLProviderTags` |
-| `ListSAMLProviders` | `iam` | `iam:ListSAMLProviders` |
-| `ListSSHPublicKeys` | `iam` | `iam:ListSSHPublicKeys` |
-| `ListServerCertificateTags` | `iam` | `iam:ListServerCertificateTags` |
-| `ListServerCertificates` | `iam` | `iam:ListServerCertificates` |
-| `ListServiceSpecificCredentials` | `iam` | `iam:ListServiceSpecificCredentials` |
-| `ListSigningCertificates` | `iam` | `iam:ListSigningCertificates` |
-| `ListUserPolicies` | `iam` | `iam:ListUserPolicies` |
-| `ListUserTags` | `iam` | `iam:ListUserTags` |
-| `ListUsers` | `iam` | `iam:ListUsers` |
-| `ListVirtualMFADevices` | `iam` | `iam:ListVirtualMFADevices` |
-| `PutAccountProperties` | `iam` | `iam:CreateServiceLinkedRole`, `iam:PutAccountProperties` |
-| `PutGroupPolicy` | `iam` | `iam:PutGroupPolicy` |
-| `PutRolePermissionsBoundary` | `iam` | `iam:PutRolePermissionsBoundary` |
-| `PutRolePolicy` | `iam` | `iam:PutRolePolicy` |
-| `PutUserPermissionsBoundary` | `iam` | `iam:PutUserPermissionsBoundary` |
-| `PutUserPolicy` | `iam` | `iam:PutUserPolicy` |
-| `RejectDelegationRequest` | `iam` | `iam:RejectDelegationRequest` |
-| `RemoveClientIDFromOpenIDConnectProvider` | `iam` | `iam:RemoveClientIDFromOpenIDConnectProvider` |
-| `RemoveRoleFromInstanceProfile` | `iam` | `iam:RemoveRoleFromInstanceProfile` |
-| `RemoveUserFromGroup` | `iam` | `iam:RemoveUserFromGroup` |
-| `ResetServiceSpecificCredential` | `iam` | `iam:ResetServiceSpecificCredential` |
-| `ResyncMFADevice` | `iam` | `iam:ResyncMFADevice` |
-| `SendDelegationToken` | `iam` | `iam:SendDelegationToken` |
-| `SetDefaultPolicyVersion` | `iam` | `iam:SetDefaultPolicyVersion` |
-| `SetSecurityTokenServicePreferences` | `iam` | `iam:SetSecurityTokenServicePreferences` |
-| `SimulateCustomPolicy` | `iam` | `iam:SimulateCustomPolicy` |
-| `SimulatePrincipalPolicy` | `iam` | `iam:SimulatePrincipalPolicy` |
-| `TagInstanceProfile` | `iam` | `iam:TagInstanceProfile` |
-| `TagMFADevice` | `iam` | `iam:TagMFADevice` |
-| `TagOpenIDConnectProvider` | `iam` | `iam:TagOpenIDConnectProvider` |
-| `TagPolicy` | `iam` | `iam:TagPolicy` |
-| `TagRole` | `iam` | `iam:TagRole` |
-| `TagSAMLProvider` | `iam` | `iam:TagSAMLProvider` |
-| `TagServerCertificate` | `iam` | `iam:TagServerCertificate` |
-| `TagUser` | `iam` | `iam:TagUser` |
-| `UntagInstanceProfile` | `iam` | `iam:UntagInstanceProfile` |
-| `UntagMFADevice` | `iam` | `iam:UntagMFADevice` |
-| `UntagOpenIDConnectProvider` | `iam` | `iam:UntagOpenIDConnectProvider` |
-| `UntagPolicy` | `iam` | `iam:UntagPolicy` |
-| `UntagRole` | `iam` | `iam:UntagRole` |
-| `UntagSAMLProvider` | `iam` | `iam:UntagSAMLProvider` |
-| `UntagServerCertificate` | `iam` | `iam:UntagServerCertificate` |
-| `UntagUser` | `iam` | `iam:UntagUser` |
-| `UpdateAccessKey` | `iam` | `iam:UpdateAccessKey` |
-| `UpdateAccountPasswordPolicy` | `iam` | `iam:UpdateAccountPasswordPolicy` |
-| `UpdateAssumeRolePolicy` | `iam` | `iam:UpdateAssumeRolePolicy` |
-| `UpdateGroup` | `iam` | `iam:UpdateGroup` |
-| `UpdateLoginProfile` | `iam` | `iam:UpdateLoginProfile` |
-| `UpdateOpenIDConnectProvider` | `iam` | `iam:UpdateOpenIDConnectProvider` |
-| `UpdateOpenIDConnectProviderThumbprint` | `iam` | `iam:UpdateOpenIDConnectProviderThumbprint` |
-| `UpdateRole` | `iam` | `iam:UpdateRole` |
-| `UpdateRoleDescription` | `iam` | `iam:UpdateRoleDescription` |
-| `UpdateSAMLProvider` | `iam` | `iam:UpdateSAMLProvider` |
-| `UpdateSSHPublicKey` | `iam` | `iam:UpdateSSHPublicKey` |
-| `UpdateServerCertificate` | `iam` | `iam:UpdateServerCertificate` |
-| `UpdateServiceSpecificCredential` | `iam` | `iam:UpdateServiceSpecificCredential` |
-| `UpdateSigningCertificate` | `iam` | `iam:UpdateSigningCertificate` |
-| `UpdateUser` | `iam` | `iam:UpdateUser` |
-| `UploadSSHPublicKey` | `iam` | `iam:UploadSSHPublicKey` |
-| `UploadServerCertificate` | `iam` | `iam:TagServerCertificate`, `iam:UploadServerCertificate` |
-| `UploadSigningCertificate` | `iam` | `iam:UploadSigningCertificate` |
-| `GetRequestAuthorizationDetails` | `iam-toolbox` | `iam:GetRequestAuthorizationDetails` |
-| `GetRequestAuthorizationPolicy` | `iam-toolbox` | `iam:GetRequestAuthorizationPolicy` |
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_iam.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there, except the correction under "Corrected from the source" below. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_iam.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there, except the correction under "Corrected from the source" below. "not listed" means the documentation has no value.
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.md). The policy example in Signature / Usage is copied from this page of the IAM User Guide (code in the AWS documentation: MIT-0).
 - Corrected from the source: the Service Authorization Reference writes the `assumed-role` and `federated-user` ARNs with the `iam` service segment. Session principals live in the `sts` namespace (see `arn:aws:sts::123456789012:assumed-role/demo/Bob` in the STS API examples and the `federated-user` resource type in `sts.md`), so both ARNs are shown with `sts`.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
-- API operations without an entry: the "API operations defined by" section of the reference has 177 entries for this prefix (the rows of "API operations and the actions they authorize"). For 5 further operations of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
+- API operations without an entry: the "API operations defined by" section of the reference has 208 entries for this prefix (the rows of "API operations and the actions they authorize"). For 5 further operations of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
+- Other parts of this prefix: [iam-2.md](iam-2.md).
+- Interim update: the rows for `iam:CreateLoginProfile`, `iam:CreateRole`, `iam:GetHumanReadableSummary`, `iam:UpdateLoginProfile`, `iam:UpdateRole`, `delegation-request` are still as retrieved 2026-12-01; all other rows are as retrieved 2026-12-23.
 
 ## Related
 
