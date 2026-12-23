@@ -9,5 +9,5 @@
 | NSLayoutDimension | Dimension anchor subclass; adds constant and multiplier constraint methods for width/height | [nslayoutdimension.md](./nslayoutdimension.md) |
 | UILayoutGuide | Lightweight rectangular region that participates in Auto Layout without adding a view | [uilayoutguide.md](./uilayoutguide.md) |
 | UILayoutPriority | Numeric priority value controlling which constraints yield when conflicts arise | [uilayoutpriority.md](./uilayoutpriority.md) |
-| UIView Auto Layout Properties | `safeAreaLayoutGuide`, `layoutMarginsGuide`, `intrinsicContentSize`, hugging/compression priorities, `translatesAutoresizingMaskIntoConstraints` | [uiview-layout.md](./uiview-layout.md) |
+| UIView Auto Layout Properties | `safeAreaLayoutGuide`, `layoutMarginsGuide`, `layoutMargins`, `intrinsicContentSize`, hugging/compression priorities, `translatesAutoresizingMaskIntoConstraints` | [uiview-layout.md](./uiview-layout.md) |
 | UIStackView (Auto Layout) | Manages arranged subview layout along an axis; `axis`, `distribution`, `alignment`, `spacing` | [uistackview-autolayout.md](./uistackview-autolayout.md) |

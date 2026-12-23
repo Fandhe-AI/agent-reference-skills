@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/interactive-mode.md / last verified: 2026-12-10 -->
+<!-- source: https://code.claude.com/docs/en/interactive-mode.md / last verified: 2026-12-23 -->
 
 # Interactive mode
 
@@ -45,11 +45,12 @@ Vim-mode `jj` remap example (`~/.claude/settings.json`):
 | `Tab` | Accept the selected autocomplete suggestion; on most permission prompts, with Yes or No focused, opens/closes a comment field on that option |
 | `Up` / `Down` or `Ctrl+P` / `Ctrl+N` | Move the cursor within a multi-row input first, then navigate command history. While messages are queued, `Up` from the first row takes them back |
 | `Ctrl+Enter` / `Ctrl+X Ctrl+S` | Send queued messages (and your draft) now (v2.1.275+). `Ctrl+X Ctrl+S` works in any terminal; `Ctrl+Enter` arrives as plain `Enter` where extended keys aren't reported. In shell mode the key only queues the command. Behavior changed at v2.1.281 (see Notes) |
-| `Shift+Tab` (or `Alt+M` on Windows when the Node or Bun runtime doesn't enable VT input mode) | Cycle permission modes: `default` (labeled Manual), `acceptEdits`, `plan`, then `bypassPermissions` and `auto` where available. On a file permission prompt it closes an open comment field, otherwise selects the allow-for-the-rest-of-the-session option when offered; at the plan approval prompt it approves the plan |
+| `Shift+Tab` (or `Alt+M` on Windows when the Node or Bun runtime doesn't enable VT input mode) | Cycle permission modes: `default` (labeled Manual) and `acceptEdits`, then `plan`, `bypassPermissions` and `auto` where available. On a file permission prompt it closes an open comment field, otherwise selects the allow-for-the-rest-of-the-session option when offered; at the plan approval prompt it approves the plan |
 | `Esc` | Interrupt Claude or close a dialog. Claude keeps work done so far; queued messages are sent next. On a permission prompt it declines the action. With a footer item selected (e.g. subagent panel row) it deselects instead |
 | `Esc Esc` | Clear the input draft (saved to history so `Up` recalls it), or with empty input open the rewind menu |
 | `Option+P` / `Alt+P` | Switch model without clearing the prompt |
-| `Option+T` / `Alt+T` | Toggle extended thinking. No effect on Opus 5.5, Sonnet 5.5, Haiku 5.5, or the Fable models, which always use extended thinking. Works on macOS without Option-as-Meta |
+| `Option+T` / `Alt+T` | Toggle extended thinking. Thinking stays on for models such as Opus 5.5. Works on macOS without Option-as-Meta |
+| `Shift+Up` / `Shift+Down`, or `Ctrl+X` then `=` / `-` | Raise / lower the effort level for the current session (release `Ctrl` before the second key). Claude subscription or API key: v2.1.311+ with feature-flag fetching (`Ctrl+X` form v2.1.323+); cloud providers: v2.1.354+ on Fable 5.1+ or Opus / Sonnet / Haiku 5.5+, not with `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS`; not in Claude apps gateway |
 | `Option+O` / `Alt+O` | Toggle fast mode |
 
 ### Text editing
@@ -102,9 +103,9 @@ Vim-mode `jj` remap example (`~/.claude/settings.json`):
 
 ### Background Bash and shell mode
 
-- Output is written to a file, auto-terminated if it exceeds 5GB. When a command hits its timeout it is moved to the background instead of stopped (unless it starts with `sleep`); `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` or bare mode turns this off and also removes `Ctrl+B`. Background commands in a local interactive session have no time limit; an unattended session (`-p`, cloud) stops them at its time limit. A command started by a foreground subagent ends when that subagent's run ends.
+- Output is written to a file, auto-terminated if it exceeds 5GB. When a command hits its timeout Claude Code can move it to the background; `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` or bare mode turns this off and also removes `Ctrl+B`. Background commands in a local interactive session have no time limit; an unattended session (`-p`, cloud) stops them at its time limit. A command started by a foreground subagent ends when that subagent's run ends.
 - Background tasks are cleaned up on exit; on macOS/Linux detached processes (e.g. under `setsid` or `timeout`) stop too. On macOS and Linux, running background tasks are stopped under critical OS memory pressure when the session has been idle at least 30 minutes with no turn or subagent running; set `CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP=1` to turn this off.
-- Shell mode (`!` prefix): adds command and output to context, supports `Ctrl+B`, history-based autocomplete with `Tab`, live file path autocomplete for tokens containing `/`, exit with `Escape`/`Backspace`/`Ctrl+U` on an empty prompt, and pasted text starting with `!` enters shell mode. It runs outside the sandbox (unless strict sandbox mode applies). Claude responds to the output automatically (same cost as a prompt); set `respondToBashCommands: false` to only add output to context.
+- Shell mode (`!` prefix): adds command and output to context, supports `Ctrl+B`, history-based autocomplete with `Tab`, live file path autocomplete for tokens containing `/`, exit with `Escape`/`Backspace`/`Ctrl+U` on an empty prompt, and pasted text starting with `!` enters shell mode. With sandboxing on, commands you type here run outside the sandbox in most sessions. Claude responds to the output automatically (same cost as a prompt); set `respondToBashCommands: false` to only add output to context.
 
 ### Queue messages
 
@@ -141,8 +142,8 @@ Vim-mode `jj` remap example (`~/.claude/settings.json`):
 
 ### /btw
 
-- Has full conversation visibility (the newest 20 earlier side exchanges are replayed with each ask) but no tools; runs while Claude is working without interrupting. Single response in an overlay: `Space`/`Enter`/`Escape` dismiss, `Up`/`Down` scroll, `Shift+Left`/`Shift+Right` step between answers (v2.1.257+; `[`/`]` and `Tab`/`Shift+Tab` also work; between v2.1.187 and v2.1.256 plain `Left`/`Right`), `c` copies as raw Markdown, `f` forks into a background subagent with full tools (local sessions only), `x` clears earlier exchanges. Run `/btw` with no question to reopen the overlay.
-- In the VS Code chat panel `/btw` opens a panel instead (extension v2.1.227+). In an attached background session `Left` detaches to agent view and the side question keeps running (before v2.1.257 it didn't detach).
+- Sees what's already in the conversation (in the terminal overlay of a local session also your newest 20 `/btw` exchanges) but no tools; runs while Claude is working without interrupting. Single response in an overlay: `Space`/`Enter`/`Escape` dismiss, `Up`/`Down` scroll, `Shift+Left`/`Shift+Right` step between answers (v2.1.257+; `[`/`]` and `Tab`/`Shift+Tab` also work; between v2.1.187 and v2.1.256 plain `Left`/`Right`), `c` copies as raw Markdown, `f` forks into a background subagent with full tools (local sessions only), `x` clears earlier exchanges. Run `/btw` with no question to reopen the overlay.
+- In the VS Code chat panel `/btw` opens a side question panel with follow-ups instead (extension v2.1.227+); its thread survives window reloads, keeps the newest 20 exchanges, and expires on the `cleanupPeriodDays` schedule. In an attached background session `Left` detaches to agent view and the side question keeps running (before v2.1.257 it didn't detach).
 - With a subagent's transcript open, `/btw` answers from that transcript (v2.1.314+); from an agent-team teammate's transcript it answers from the main conversation.
 
 ### Task list, recap, usage limit wait
@@ -155,8 +156,9 @@ Vim-mode `jj` remap example (`~/.claude/settings.json`):
 
 - PR status: a clickable footer link such as "PR #446" with a colored underline (green approved, yellow pending, red changes requested, gray draft); disappears when merged or closed; refreshes after `git push` or a state-changing `gh pr` command. `Cmd+click` / `Ctrl+click` opens it. Rendered as a hyperlink even when support isn't detected; `FORCE_HYPERLINK=0` renders plain text. `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` disables the status check. GitHub needs a token: github.com uses `GH_TOKEN`/`GITHUB_TOKEN` or `gh auth login` (footer hints `install gh for PR status` / `gh auth login for PR status`); a `GH_HOST` Enterprise host uses `GH_ENTERPRISE_TOKEN`/`GITHUB_ENTERPRISE_TOKEN` or `gh auth login --hostname <host>`.
 - GitLab: a `MR !N` badge (green mergeable, yellow other open state, gray draft) needs v2.1.234+, a GitLab remote, and `glab` on `PATH` authenticated with `glab auth login` (`GITLAB_TOKEN` is ignored; restart after installing or logging in).
-- `owner/repo#123` is clickable in terminals with hyperlink support (`FORCE_HYPERLINK` 1/0 overrides detection). Bare `#123`, nested GitLab paths, code spans, and replies over about 1,000 lines or 100,000 characters stay plain. The link targets the host of your git remote: `https://<host>/owner/repo/issues/123` (GitHub / unlisted hosts), `https://gitlab.com/owner/repo/-/issues/123`; bitbucket.org, codeberg.org, and gitea.com get no link.
-- Source: https://code.claude.com/docs/en/interactive-mode.md (fetched 2026-12-10)
+- `owner/repo#123` is clickable in terminals with hyperlink support (`FORCE_HYPERLINK` 1/0 overrides detection). Bare `#123`, nested GitLab paths, code spans, and replies over about 1,000 lines or 100,000 characters stay plain. The link targets the host of your git remote: `https://<host>/owner/repo/issues/123` (github.com / GitHub Enterprise), `https://gitlab.com/owner/repo/-/issues/123`; bitbucket.org, codeberg.org, and gitea.com get no link.
+- Source: https://code.claude.com/docs/en/model-config.md (effort shortcut requirements, fetched 2026-12-23)
+- Source: https://code.claude.com/docs/en/interactive-mode.md (fetched 2026-12-23)
 
 ## Related
 

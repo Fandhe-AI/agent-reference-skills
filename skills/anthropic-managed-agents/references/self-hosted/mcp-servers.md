@@ -50,6 +50,7 @@ On Docker Compose, put `ca.pem` beside `docker-compose.yml`, run `chmod go+r ca.
 - List a private IP address only if you trust your other allowed MCP servers, because they can redirect requests to it.
 - By default the server connects to an allowed hostname only at a public address. A name that resolves only to private addresses lets you save the agent, but its MCP tools are missing.
 - Responses over 8 MiB are refused (the model reads an error). The server stores up to 8 MiB, but the model might read only part of it.
+- `mcp_oauth` vault credentials work on a self-hosted server under the requirements above.
 - Source: https://platform.claude.com/docs/en/managed-agents/self-hosted/mcp-servers.md (fetched 2026-12-23).
 
 ## Related

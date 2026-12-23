@@ -71,6 +71,11 @@ jobs:
 - Manage costs with `--max-turns`, workflow-level timeouts, and GitHub's concurrency controls; runs consume both GitHub Actions minutes and API tokens (or subscription usage with an OAuth token).
 - Source: https://code.claude.com/docs/en/github-actions.md, fetched 2026-11-14.
 
+### Read-only Bash commands (v2.1.347, breaking)
+
+- From the changelog only: in Claude Code GitHub Actions and Agent SDK apps, read-only Bash commands with shell syntax, such as `$` or brackets, now need the app's permission or a `Bash` allow rule. Allow only the specific commands the workflow needs.
+- Source: https://code.claude.com/docs/en/changelog.md, fetched 2026-12-23
+
 ## Related
 
 - [Use Claude Code GitHub Actions with cloud providers](./github-actions-cloud-providers.md)

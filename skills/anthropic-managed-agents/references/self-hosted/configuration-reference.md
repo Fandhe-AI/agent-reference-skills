@@ -149,7 +149,7 @@ Issuer entry fields (each entry of `auth.issuers`):
 |-------|---------|-------------|
 | `name` | None | Required. Label in log lines; also recorded as part of each resource's creator. |
 | `issuer_url` | None | Required. Issuer URL exactly as in the `iss` claim. Signing keys are fetched from this host and the `jwks_uri` host of its discovery document; admit both if outbound is limited. |
-| `audiences` | None | Required. Values a token's `aud` claim can carry. If applications forward tokens they hold, list each application's client ID. |
+| `audiences` | None | Required. Values a token's `aud` claim can carry. To accept tokens that an application already holds, list its client ID, but only if its tokens go nowhere else: the server accepts them from anyone who holds one. |
 | `roles` | None | List of `group` and `role` pairs. A group matches exactly or as a pattern (`*` = any run of characters, `?` = one character). Role is `admin`, `developer`, or `user`; highest match wins. Set `roles`, `default_role`, or both. |
 | `default_role` | None | Role of a caller whose groups match no `roles` entry. Set only if everyone who can get a token for this audience should have access. |
 | `subject_claim` | `sub` | Claim identifying the caller. A name starting with `/` is a JSON Pointer into nested claims. |

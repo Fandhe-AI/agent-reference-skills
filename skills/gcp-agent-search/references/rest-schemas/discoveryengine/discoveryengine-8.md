@@ -5,7 +5,7 @@ source:
   - https://discoveryengine.googleapis.com/$discovery/rest?version=v1alpha
 ---
 
-# Discovery Engine API message schemas (discoveryengine) (part 8/13)
+# Discovery Engine API message schemas (discoveryengine) (part 8/12)
 
 ## Signature / Usage
 
@@ -603,6 +603,11 @@ Message types referenced by the methods listed under `references/rest/discoverye
 - Version: v1alpha
 - Fields: none in the Discovery document (REST JSON form: `{}`)
 
+### `GoogleCloudDiscoveryengineV1alphaTransferAgentOwnerRequestTransferToTargetPrincipal`
+
+- Transfers ownership to a specific user.
+- Version: v1alpha
+
 ### `GoogleCloudDiscoveryengineV1alphaTransferAgentOwnerResponse`
 
 - Response message for the AgentService.TransferAgentOwner method.
@@ -675,6 +680,17 @@ Message types referenced by the methods listed under `references/rest/discoverye
 
 - Configures metadata that is used for End User entities.
 - Version: v1alpha
+
+### `GoogleCloudDiscoveryengineV1alphaValidateUserAuthorizationRequest`
+
+- Request message for the AuthorizationService.ValidateUserAuthorization method.
+- Version: v1alpha
+
+### `GoogleCloudDiscoveryengineV1alphaValidateUserAuthorizationResponse`
+
+- Response message for the AuthorizationService.ValidateUserAuthorization method.
+- Version: v1alpha
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudDiscoveryengineV1alphaVideoCharacteristics`
 
@@ -1705,6 +1721,12 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `previousOwnerDisposition` | string enum | Optional. What happens to the previous owner after the transfer. If unspecified, the previous owner is removed and loses access. Values: `PREVIOUS_OWNER_DISPOSITION_UNSPECIFIED`, `REMOVE`, `KEEP_AS_AGENT_USER`. `PREVIOUS_OWNER_DISPOSITION_UNSPECIFIED` defaults to `REMOVE`. |
 | `targetPrincipal` | GoogleCloudDiscoveryengineV1alphaTransferAgentOwnerRequestTransferToTargetPrincipal | Optional. Transfers ownership to a specific principal. |
 
+### `GoogleCloudDiscoveryengineV1alphaTransferAgentOwnerRequestTransferToTargetPrincipal` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `principal` | string | Required. The new owner, as an IAM member string. Use `user:` for Google identities (e.g. `user:alice@example.com`); use `principal://` for workforce identity federation principals. The new owner must be an individual user who has signed in to the app and has a license that allows creating agents. Groups and service accounts are not supported. |
+
 ### `GoogleCloudDiscoveryengineV1alphaTuneEngineMetadata` fields
 
 | Field | Type | Description |
@@ -1812,6 +1834,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `enableExpiredLicenseAutoUpdate` | boolean | Optional. Whether to enable license auto update for users in this User Store. If true, users with expired licenses will automatically be updated to use the default license config as long as the default license config has seats left. |
 | `enableLicenseAutoRegister` | boolean | Optional. Whether to enable license auto register for users in this User Store. If true, new users will automatically register under the default license config as long as the default license config has seats left. |
 | `name` | string | Immutable. The full resource name of the User Store, in the format of `projects/{project}/locations/{location}/userStores/{user_store}`. This field must be a UTF-8 encoded string with a length limit of 1024 characters. |
+
+### `GoogleCloudDiscoveryengineV1alphaValidateUserAuthorizationRequest` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `downstreamConnector` | string | Required. The downstream connector (auth provider) resource name from the consent redirect (`auth_provider_name`). Named `downstream_connector` to disambiguate from the "connector" in the remote agent. |
+| `userIdValidationState` | string (byte) | Required. The opaque, encrypted validation state returned by Auth Manager in the consent redirect. Forwarded verbatim to FinalizeCredentials. |
 
 ### `GoogleCloudDiscoveryengineV1alphaVideoCharacteristics` fields
 

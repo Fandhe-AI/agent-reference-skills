@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider , https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider/feature-support / last verified: 2026-11-14 (feature support by provider: 2026-12-23) -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider , https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider/feature-support / last verified: 2026-11-14 (feature support by provider, short-lived token settings: 2026-12-23) -->
 
 # Inference provider
 
@@ -189,7 +189,7 @@ level=INFO msg="upstream credential resolved" provider=bedrock
 |---------|-------------|
 | `assertion.url` | HTTP callback you build; returns an assertion (usually a JWT) |
 | `assertion.auth` | How the server authenticates to the callback: `{ type: mtls, cert_file, key_file }` or `{ type: bearer_file, token_file: /etc/callback/token }` |
-| `exchange` | Your OAuth token endpoint; the server sends only `grant_type` and the assertion, with no client ID or secret. Leave it out if your endpoint needs more, and have the callback return the access token in `assertion` |
+| `exchange` | Your OAuth token endpoint. By default the server sends it only `grant_type` and the assertion. If it requires more, add `client_id`, `scope`, `params`, or `auth` (see "Short-lived gateway tokens" in [Configuration reference](./configuration-reference.md)). If those aren't enough, leave out `exchange` and have the callback return the access token itself in `assertion` |
 | callback `reuse` | `session` (default; only the requesting session) or `deployment` (shared; only for a token naming your organization and no person) |
 | callback `principal` | Caller that created the session; for single sign-on `issuer` is the caller's `issuer_url` and `subject` the caller's subject; for the server API key `{"issuer": "cma", "subject": "server"}` |
 | `azure.scope` | Application ID URI or application ID of the gateway's own app registration, followed by `/.default` |
@@ -216,12 +216,12 @@ With an unsupported provider, web tools are silently missing (the agent definiti
 - Cloud credentials: on Docker Compose, pass each variable and file to the server (configuration reference). On Kubernetes the server chart passes no AWS, Google Cloud, or Azure variables, so use workload identity: create a service account with your cloud's workload identity annotation (named in the chart's `values.yaml`) and set `server.serviceAccountName`; on AKS also set `server.azureWorkloadIdentity: true`.
 - Bedrock: the server reads Bedrock's model lists so agents can use a model newer than the server's release.
 - Foundry: a request names a deployment and the server sends the model ID as the deployment name; map differently named deployments with `model_id_overrides`. Both IDs in an override must name the same model.
-- Gateway on Kubernetes: the chart cannot pass a variable of your own but does pass `ANTHROPIC_AUTH_TOKEN` read from the `cma-server-upstream` Secret, so set `env: { var: ANTHROPIC_AUTH_TOKEN }` and put the key in that Secret under that name. With `earlierNames: true` the Secret has another name (see the upgrade page's object names table). For callback certificate files, put them in a Secret named in `server.extensionFiles.secretName` and point `cert_file` / `key_file` at `/run/cma-server/extension-files/`.
+- Gateway on Kubernetes: the chart cannot pass a variable of your own but does pass `ANTHROPIC_AUTH_TOKEN` read from the `cma-server-upstream` Secret, so set `env: { var: ANTHROPIC_AUTH_TOKEN }` and put the key in that Secret under that name. With `earlierNames: true` the Secret has another name (see the upgrade page's object names table). For short-lived tokens, put the certificate files and any client secret in a Secret, name it in `server.extensionFiles.secretName`, and point `cert_file`, `key_file`, and `secret_file` at their paths under `/run/cma-server/extension-files/`.
 - With `format: vertex-raw-predict` the `credentials` block stays as is; the server sends your gateway's own credential and no Google credential.
 - If the callback or token endpoint fails, the turn ends with a `session.error` of type `model_request_failed_error` and the session stays usable; the reason is in the server log on a line containing `credential supplier failed`. If the token endpoint reply has no `expires_in` and the token has no `exp` claim, the server sends the token but does not store it and asks again on every model call. Other settings such as `renew_before`, `ca_file`, and `streaming`, and `inference.headers`, are in the configuration reference.
 - `azure` supplier: name only the gateway's own registration (a token for another resource would let whoever runs the gateway act as the server there). The token is issued to the server's own Azure identity and names no person; a gateway that must know the caller needs `oauth_exchange`. Assign any required app role before starting the server (a later assignment takes effect only when the server gets another token). Run a turn through your gateway before relying on this supplier.
 - Check the provider: the `upstream credential resolved` log line says only that a credential was found, not that the account has a model enabled; a missing model shows up as a `session.error` on the first turn using it.
-- Source: https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider.md (fetched 2026-11-14)
+- Source: https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider.md (fetched 2026-11-14; short-lived token settings updated 2026-12-23)
 - Source: https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider/feature-support.md (fetched 2026-12-23).
 
 ## Related

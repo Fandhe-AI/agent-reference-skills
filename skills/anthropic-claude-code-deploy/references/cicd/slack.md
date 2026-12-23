@@ -27,6 +27,11 @@ In a workspace that isn't connected to Claude Tag, the mention above gets a repl
 - Claude Tag itself is documented on claude.com, not in this skill. Changelog entries for 2.1.334-2.1.341 add Claude Tag admin features (for example a read-only level for github.com repositories in 2.1.341).
 - Source: https://code.claude.com/docs/en/slack.md, fetched 2026-12-10
 
+### Claude Tag availability (v2.1.345)
+
+- From the changelog only: Claude Tag in Slack moved from beta to generally available on Team and Enterprise plans.
+- Source: https://code.claude.com/docs/en/changelog.md, fetched 2026-12-23
+
 ## Related
 
 - [Claude Code GitHub Actions](./github-actions.md)

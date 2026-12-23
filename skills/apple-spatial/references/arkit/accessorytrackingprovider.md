@@ -28,11 +28,17 @@ func updateAccessories([Accessory]) async throws
 
 ## Notes
 
-- visionOS 26.0+. Conforms to `DataProvider`.
+- visionOS 26.0+. Conforms to `CustomStringConvertible`, `DataProvider`, `Sendable`, `SendableMetatype`.
+- `updateAccessories(_:)` is visionOS 27.0+; the provider itself is visionOS 26.0+.
+- visionOS 27.3 release notes (Spatial Accessories, New Features): "Spatial accessory tracking can now track two accessories at the same time, including two of the same accessory." (195394953)
+- Same section: "Spatial accessory tracking quality improvements. To get these improvements, retrain your accessories and regenerate their reference accessory bundles using macOS 27.3 or later and Xcode 27.3 or later." (195357383)
+- Training steps are in the official article "Preparing spatial accessories for tracking in your visionOS app" (`xcrun createml accessorytracker`, which produces a `.referenceaccessory` file); it also states "Apple Vision Pro can track up to two reference spatial accessories simultaneously."
 - `Accessory` (struct): represents an accessory to be tracked.
 - `AccessoryAnchor` (struct): represents a tracked accessory.
 - Official articles: "Preparing spatial accessories for tracking in your visionOS app", "Working with generic spatial accessories", "Tracking accessories in volumetric windows", "Tracking a handheld accessory as a virtual sculpting tool".
-- Source: https://developer.apple.com/documentation/arkit/accessorytrackingprovider (fetched 2026-10 from the DocC JSON).
+- Source: https://developer.apple.com/documentation/arkit/accessorytrackingprovider (fetched 2026-12-23 from the DocC JSON).
+- Source: https://developer.apple.com/documentation/visionos-release-notes/visionos-27_3-release-notes (fetched 2026-12-23 from the DocC JSON).
+- Source: https://developer.apple.com/documentation/arkit/preparing-spatial-accessories-for-tracking-in-your-visionos-app (fetched 2026-12-23 from the DocC JSON).
 
 ## Related
 

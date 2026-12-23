@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/php / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/php / last verified: 2026-12-23 -->
 
 # PHP SDK
 
@@ -14,9 +14,9 @@ composer require "anthropic-ai/sdk" "guzzlehttp/guzzle:^7"
 $client = new Client();
 
 $message = $client->messages->create(
-  maxTokens: 1024,
-  messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-  model: 'claude-opus-5-5',
+    maxTokens: 1024,
+    messages: [['role' => 'user', 'content' => 'Hello, Claude']],
+    model: 'claude-opus-5-6',
 );
 
 $textBlock = array_find($message->content, static fn ($block): bool => $block->type === 'text');
@@ -27,13 +27,13 @@ Streaming:
 
 ```php
 $stream = $client->messages->createStream(
-  maxTokens: 1024,
-  messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-  model: 'claude-opus-5-5',
+    maxTokens: 1024,
+    messages: [['role' => 'user', 'content' => 'Hello, Claude']],
+    model: Model::CLAUDE_OPUS_5_6,
 );
 
 foreach ($stream as $event) {
-  echo $event->type . PHP_EOL;
+    echo $event->type . PHP_EOL;
 }
 ```
 
@@ -49,14 +49,15 @@ Error mapping: HTTP 400 `BadRequestException`, 401 `AuthenticationException`, 40
 
 ## Notes
 
-- Currently in beta; APIs might change between versions. Requires PHP 8.1.0+.
+- Requires PHP 8.1.0+.
 - Uses PSR-18 for HTTP and auto-discovers any installed PSR-18 client; Guzzle is recommended because the SDK configures it for streaming with no additional setup. Without a streaming-capable client, `createStream()` yields all events at once instead of incrementally.
 - Uses named parameters for optional arguments; value objects are constructed via static `with()` (recommended) or `with...` builder methods.
 - Pagination: `$page->getItems()` for the current page, `$page->pagingEachItem()` to auto-fetch subsequent pages.
-- Platform integrations: `Anthropic\Vertex\Client`, `Anthropic\Bedrock\MantleClient` (new projects) / `Anthropic\Bedrock\Client` (legacy), `Anthropic\Aws\Client` (beta, needs `aws/aws-sdk-php`), `Anthropic\Foundry\Client` (use `::withCredentials()`).
+- Platform integrations: `Anthropic\Vertex\Client`, `Anthropic\Bedrock\MantleClient` (new projects) / `Anthropic\Bedrock\Client` (legacy), `Anthropic\Aws\Client` (beta, needs `aws/aws-sdk-php`), `Anthropic\Foundry\Client` (use `::withCredentials()`). Claude Models on Google Cloud (Anthropic managed): `Anthropic\GoogleCloud\Client`, in beta (needs `google/auth`).
+- Source: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/php (retrieved 2026-12-23).
 
 ## Related
 
-- [CLI, SDKs, and libraries](./overview.md)
+- [SDKs, CLI, and libraries](./overview.md)
 - [Ruby SDK](./sdk-ruby.md)
 - [SDK middleware](./middleware.md)

@@ -54,6 +54,11 @@ const { payload } = await jwtVerify(raw.slice("sk-ant-cc-".length), JWKS, {
 - Scope anything you derive from the token to a single coding session, not the full user: limit capabilities, bound credential lifetime to `exp` or shorter, and audit by `ccr:session_id`/`jti`. There is no revocation feed — a verified token stays valid until `exp` regardless of what happens to the session.
 - `CCR_SESSION_ACCOUNT_EMAIL` (wrapper env var) and the `spawn-runner` hook's `CLAUDE_RUNNER_ACCOUNT_EMAIL`/`CLAUDE_RUNNER_ACCOUNT_ID` are unverified plain variables — fine for labelling, not for auth decisions.
 
+### Behind a self-hosted Agent Proxy
+
+- By default a session behind a self-hosted Agent Proxy gets a token that works only through the proxy, so your services can't verify it. To verify session tokens, register the runner directly (see [self-hosted-agent-proxy-deploy.md](./self-hosted-agent-proxy-deploy.md)).
+- Source: https://code.claude.com/docs/en/self-hosted-environments-identity.md, fetched 2026-12-23
+
 ## Related
 
 - [Self-hosted environments](./self-hosted-environments.md)

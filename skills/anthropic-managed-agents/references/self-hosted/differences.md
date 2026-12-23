@@ -53,6 +53,7 @@ These are off after you install your server. Set up the ones your application us
 
 ## Notes
 
+- Self-hosted Claude Managed Agents (this category) means you host the whole service. This differs from `self_hosted` environments / self-hosted sandboxes (workers, see `../environments/self-hosted-sandboxes*.md`), where Anthropic hosts the service and you host only the tool-execution worker.
 ### Features that behave differently
 
 - **Your server starts empty**: resources and past sessions can't be imported. Create agents, skills, vault credentials, and memory stores again and update the IDs. Resources appear in your server's console, not the Claude Console.
@@ -79,3 +80,9 @@ These are off after you install your server. Set up the ones your application us
 
 - [Call the API on a self-hosted server](./call-the-api.md)
 - [Configuration reference](./configuration-reference.md)
+- [Overview](./overview.md)
+- [Inference provider](./inference-provider.md)
+- [Agent identity](./agent-identity.md)
+- [Single sign-on](./single-sign-on.md)
+- [Console](./console.md)
+- [MCP servers](./mcp-servers.md)
