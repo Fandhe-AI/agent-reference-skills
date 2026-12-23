@@ -91,7 +91,7 @@ curl -X POST   -H "Authorization: Bearer $(gcloud auth print-access-token)"   -H
 | `--enable-connection-pooling` | Enable managed connection pooling. |
 | `--ssl-mode=ALLOW_UNENCRYPTED_AND_ENCRYPTED` | Allow non-SSL connections. See Notes. |
 
-Console vCPUs per series: C4A 1, 2, 4, 8, 16, 32, 48, 64, 72; N2 (default) 2, 4, 8, 16, 32, 64, 96, 128; C4 4, 8, 16, 24, 32, 48, 96, 144, 192, 288; Z3 8, 14, 16, 22, 32, 44, 88.
+Console vCPUs per series: C4A 1, 2, 4, 8, 16, 32, 48, 64, 72; N2 (default) 2, 4, 8, 16, 32, 64, 96, 128; C4 4, 8, 16, 24, 32, 48, 96, 144, 192, 288; Z3 8, 14, 16, 22, 32, 44, 88; Z4D 16.
 
 ## Notes
 
@@ -103,6 +103,7 @@ Console vCPUs per series: C4A 1, 2, 4, 8, 16, 32, 48, 64, 72; N2 (default) 2, 4,
 - The source also shows Console steps, Terraform and a Cloud Shell workflow for applying it.
 - Managed PostgreSQL on Google Cloud; distinct from Supabase Postgres (`supabase`), Cloudflare D1 / Hyperdrive (`cloudflare-storage`), and the Node.js client `mssql` / ORM `drizzle` skills.
 - Source: https://docs.cloud.google.com/alloydb/docs/instance-primary-create (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/alloydb/docs/instance-primary-create (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0; the Z4D machine series)
 
 ## Related
 

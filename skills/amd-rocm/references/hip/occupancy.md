@@ -4,9 +4,13 @@ Functions to compute the grid/block configuration that maximizes active warps pe
 
 ## Signature / Usage
 
+Snippet taken from https://github.com/ROCm/rocm-examples/blob/therock-10.2/HIP-Basic/occupancy/main.hip
+
 ```cpp
-int minGridSize, blockSize;
-hipOccupancyMaxPotentialBlockSize(&minGridSize, &blockSize, myKernel, /*dynSharedMem*/0, /*blockSizeLimit*/0);
+int min_grid_size = 0;
+int block_size = 0;
+HIP_CHECK(hipOccupancyMaxPotentialBlockSize(&min_grid_size, &block_size,
+                                            pairwise_product_kernel, 0, 0));
 ```
 
 ## Options / Props
@@ -18,13 +22,15 @@ hipOccupancyMaxPotentialBlockSize(&minGridSize, &blockSize, myKernel, /*dynShare
 | `hipOccupancyMaxActiveBlocksPerMultiprocessor(...)` | Returns how many blocks of a kernel can run concurrently on one compute unit |
 | `hipModuleOccupancyMaxActiveBlocksPerMultiprocessor(...)` | Module-based variant |
 | `hipOccupancyAvailableDynamicSMemPerBlock(...)` | Returns dynamic shared memory available per block when launching `numBlocks` blocks per compute unit |
-| `hipOccupancyMaxActiveClusters(...)` | Determines the concurrent thread-block-cluster capacity |
-| `hipOccupancyMaxPotentialClusterSize(...)` | Calculates the maximum cluster dimensions for a kernel |
+| `hipOccupancyMaxActiveClusters(...)` | Determines how many kernel clusters can co-exist on a device at the same time |
+| `hipOccupancyMaxPotentialClusterSize(...)` | Returns the maximum cluster size, in blocks, that can run on the device |
 
 ## Notes
 
-- HIP does not support launching a kernel whose total work-items (`gridDim x blockDim`) is `>= 2^32`.
+- Launch size limits: the header requires `gridDim x blockDim < 2^32` in each dimension (x, y, z). The hardware features table is stricter and also limits the total number of threads per grid to 2^32-1, so stay within both. Source: https://rocm.docs.amd.com/projects/HIP/en/docs-10.2.0/reference/hardware_features.html
 - Use these functions rather than hand-tuned block sizes when occupancy needs to adapt to the target GPU (see `performance-guidelines.md`).
+- Source: https://rocm.docs.amd.com/projects/HIP/en/docs-10.2.0/reference/hip_runtime_api/modules/occupancy.html
+- Source: https://github.com/ROCm/rocm-systems/blob/therock-10.2/projects/hip/include/hip/hip_runtime_api.h
 
 ## Related
 

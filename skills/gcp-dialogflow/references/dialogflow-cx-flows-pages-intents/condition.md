@@ -139,6 +139,12 @@ $request.sentiment.succeeded = false
 - System functions are listed at https://docs.cloud.google.com/dialogflow/cx/docs/reference/system-functions and parameter references in the parameters guide (not part of this category).
 - Source: https://docs.cloud.google.com/dialogflow/cx/docs/reference/condition (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 
+### System function limits
+
+- `$sys.func.SPLIT` and `$sys.func.SUBSTITUTE` use RE2 regular expression syntax (https://github.com/google/re2/wiki/Syntax) instead of Java regular expressions: lookarounds, backreferences and the `\Z` anchor aren't supported (use `\z`), and patterns that compile to more than 10,000 instructions fail with an error (release notes, December 2, 2026).
+- `$sys.func.SUBSTITUTE`, `$sys.func.JOIN` and `$sys.func.CONCATENATE` fail when the output would exceed 1,000,000 characters. `SUBSTITUTE` also fails if the replacement string's `$` character count multiplied by a match length exceeds 1,000,000 characters, even if the expanded output would fit (release notes, December 14, 2026).
+- Source: https://docs.cloud.google.com/dialogflow/docs/release-notes (release notes, December 2 and 14, 2026; retrieved 2026-12-24)
+
 ## Related
 
 - [handler.md](./handler.md)

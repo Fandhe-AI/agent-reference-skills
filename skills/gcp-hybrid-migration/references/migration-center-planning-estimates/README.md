@@ -8,5 +8,5 @@
 | Migration Center Cost Estimation and Report Exports | Calculators, on-premises / SAP / data warehouse / VMware Engine inputs, SAP sizing guidance, default assumptions, estimate results, inventory and performance data export | [cost-estimation-and-exports.md](./cost-estimation-and-exports.md) |
 | Assessment Rules and Database Migration Preferences | `mcdc` assessment rules (Containerize / Shift journeys), SQL Server / PostgreSQL / MySQL target preferences | [assessment-rules-and-database-preferences.md](./assessment-rules-and-database-preferences.md) |
 | Target Server Requirements for the Discovery Client | Windows, Linux and vCenter requirements for discovery | [target-assets-requirements.md](./target-assets-requirements.md) |
-| Troubleshoot the Discovery Client | Logs, service account permissions, MSI installation errors | [troubleshoot-discovery-client.md](./troubleshoot-discovery-client.md) |
+| Troubleshoot the Discovery Client | Logs, service account permissions, MSI installation errors, SSH host key mismatch | [troubleshoot-discovery-client.md](./troubleshoot-discovery-client.md) |
 | Troubleshoot Manual File Import Errors | vmInfo / diskInfo / perfInfo / tagInfo import errors and behavior | [file-import-errors.md](./file-import-errors.md) |

@@ -10,7 +10,7 @@ Lambda SnapStart can provide as low as sub-second startup performance, typically
 
 The largest contributor to startup latency (often referred to as cold start time) is the time that Lambda spends initializing the function, which includes loading the function's code, starting the runtime, and initializing the function code. With SnapStart, Lambda initializes your Event Function when you publish a function version. Lambda takes a [Firecracker MicroVM](https://aws.amazon.com/blogs/opensource/firecracker-open-source-secure-fast-microvm-serverless/) snapshot of the memory and disk state of the initialized [execution environment](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html), encrypts the snapshot, and intelligently caches it to optimize retrieval latency.
 
-To ensure resiliency, Lambda maintains several copies of each snapshot. Lambda automatically patches snapshots and their copies with the latest runtime and security updates. When you invoke the Event Function version for the first time, and as the invocations scale up, Lambda resumes new execution environments from the cached snapshot instead of initializing them from scratch, improving startup latency.
+To ensure resiliency, Lambda maintains several copies of each snapshot. Lambda automatically patches snapshots and their copies with the latest runtime and security updates. For information about how runtime updates apply to SnapStart function versions, see [Supported features and limitations](https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html#snapstart-runtimes). When you invoke the Event Function version for the first time, and as the invocations scale up, Lambda resumes new execution environments from the cached snapshot instead of initializing them from scratch, improving startup latency.
 
 > [!IMPORTANT]
 > If your applications depend on uniqueness of state, you must evaluate your function code and verify that it is resilient to snapshot operations. For more information, see [Handling uniqueness with Lambda SnapStart](https://docs.aws.amazon.com/lambda/latest/dg/snapstart-uniqueness.html).
@@ -49,9 +49,12 @@ aws lambda update-function-configuration \
   --snap-start ApplyOn=PublishedVersions
 ```
 
+> [!NOTE]
+> When you publish a function version with SnapStart turned on, the version takes its [runtime update mode](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-update.html#runtime-management-controls) from `$LATEST` at that time, and in **Manual** mode, its runtime version. You can't change these settings on the published version. To change them, change `$LATEST`, publish a new function version from `$LATEST`, and then shift traffic to the new version. To publish a new function version, you must change the function's code or configuration (such as an environment variable). A runtime-only change, such as changing the runtime update mode or runtime version, isn't enough. For more information, see [Two-phase runtime version rollout](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-update.html#runtime-management-two-phase) and [Roll back a runtime version using Manual runtime update mode](https://docs.aws.amazon.com/lambda/latest/dg/runtime-management-configure-settings.html#runtime-management-rollback-manual).
+
 ### Supported Regions
 
-Lambda SnapStart is available in all [commercial Regions](https://docs.aws.amazon.com/general/latest/gr/glos-chap.html#region) except Asia Pacific (New Zealand) and Asia Pacific (Taipei).
+Lambda SnapStart is available in all [commercial Regions](https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#region) except Asia Pacific (New Zealand) and Asia Pacific (Taipei).
 
 ### Compatibility considerations
 
@@ -83,7 +86,7 @@ For more information about the cost of using SnapStart, see [AWS Lambda Pricing]
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/snapstart.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/snapstart.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/snapstart-activate.html (retrieved 2026-12-02): the source page has no code, so the AWS CLI command that activates SnapStart on published versions is shown here, because the page states that SnapStart works only on published function versions and aliases that point to versions.
 - Scope: this page covers AWS Lambda SnapStart only; for startup-time features of other platforms, see the `cloudflare-workers`, `vercel` or `gcp-run` skill.
 

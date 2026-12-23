@@ -10,19 +10,7 @@ Storage preparation for virtual machines on Google Distributed Cloud connected c
 
 ### Configure Symcloud Storage for virtual machines
 
-Create the `robin-admin` namespace:
-
-```bash
-kubectl create ns robin-admin
-```
-
-Apply the Symcloud Storage license (`LICENSE_FILE` is the path to the license file):
-
-Adapted (not in the official docs): `-n robin-admin` is added, as in the license command on the storage page.
-
-```bash
-kubectl apply -f LICENSE_FILE -n robin-admin
-```
+Satisfy the prerequisites and enable Symcloud Storage on the target cluster as described in [storage.md](./storage.md) (release 1.14 or later, 3-machine zone). Enabling it **permanently erases the data on all unused local persistent volumes** and cannot be undone.
 
 Verify that Symcloud Storage is up and running:
 
@@ -192,16 +180,18 @@ spec:
 ## Notes
 
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
-- Symcloud Storage is a third-party solution deployed from Google Cloud Marketplace under its terms; Google provides limited support and might engage the third-party provider. Its updates are included in Distributed Cloud connected software updates. Cluster-level storage details: [storage.md](./storage.md).
+- Symcloud Storage is a third-party solution integrated into the Distributed Cloud connected software since release 1.14; its updates are included in Distributed Cloud connected software updates. Cluster-level storage details: [storage.md](./storage.md).
+- If you've configured artifact caching on the cluster (Preview), you can create a disk from a locally cached virtual disk image; see the artifact-caching source below.
 - If `storageClassName` is omitted, the default in the `VMRuntime` resource is used. For an empty disk the source describes `DISK_SIZE` in gibibytes.
 - Without IAM conditions, every cluster in the fleet that has the same Kubernetes ServiceAccount in the same namespace can read the bucket (identity sameness risk). The source recommends the fleet Workload Identity Federation best practices and also describes a legacy method that uses a secret generated from a Google service account's active key.
-- Adapted from the official docs: this page writes `kubectl apply -f LICENSE_FILE` (after creating the `robin-admin` namespace) and `kubectl describe robincluster` without a namespace; the commands above add `-n robin-admin` and `-n robinio` as the storage page (https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/storage, retrieved 2026-11-30) writes them (`kubectl apply -f LICENSE_FILE -n robin-admin`, `kubectl describe robinclusters -n robinio`). The source's sample output of `kubectl describe robincluster` shows `Namespace:` empty for the `RobinCluster` named `robin`; kubectl ignores `-n` for a resource that is not namespaced, so the added `-n robinio` does not change the result.
+- Adapted from the official docs: this page writes `kubectl describe robincluster` without a namespace; the command above adds `-n robinio` as the storage page (https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/storage, retrieved 2026-12-24) writes it (`kubectl describe robinclusters -n robinio`). The source's sample output of `kubectl describe robincluster` shows `Namespace:` empty for the `RobinCluster` named `robin`; kubectl ignores `-n` for a resource that is not namespaced, so the added `-n robinio` does not change the result.
 - Corrected from the official docs: the StorageProfile block is quoted as `-- accessModes:` / `-- ReadWriteMany` with `volumeMode: Block` at the level of `claimPropertySets` (directly under `spec`); in the CDI `StorageProfile` API (`cdi.kubevirt.io/v1beta1`) `volumeMode` belongs to each `claimPropertySets` item together with `accessModes`, and `spec` has no `volumeMode`; the IAM binding example is quoted as using both `--condition="IAM_CONDITION"` and `--condition-from-file="IAM_CONDITION_FILE"`; the heredoc example is quoted as `> expression: ...` and `> EOF`.
 - Corrected from the official docs: the source grants the role (with an optional `IAM_CONDITION_FILE`) before the section that writes `iam_condition.yaml`, and its heredoc expands `$IDENTITY_PROVIDER` although no step sets that variable (the `memberships describe` command only prints `authority.identityProvider`). The steps above set `IDENTITY_PROVIDER`, stop if it is empty, write `iam_condition.yaml`, and then grant the role with `--condition-from-file="iam_condition.yaml"`, as the source's second binding command in the IAM-conditions section does.
 - Corrected from the official docs: the `VirtualMachineDisk` manifest writes `url: gs://${BUCKET_PROJECT_ID}-vm-images/IMAGE_FILE_PATH`; `kubectl apply -f` does not expand shell variables in a manifest file, so the example writes the placeholder `BUCKET_PROJECT_ID`, as the Windows page writes `gs://BUCKET_PROJECT_ID-vm-images/windows.iso` (see [virtual-machines-windows-access.md](./virtual-machines-windows-access.md)).
 - The expected output of `kubectl describe robincluster -n robinio` shows `Phase: Ready`. The source also shows the Console steps; its second IAM-condition `gcloud` command is merged into the binding step above.
 - Distance lines: GKE fleet membership and Workload Identity Federation are covered by `gcp-gke` and `gcp-foundation`; Cloud Storage buckets and IAM bindings by `gcp-storage`.
-- Source: https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/virtual-machines (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/virtual-machines (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/artifact-caching (artifact caching; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the two `VirtualMachineDisk` manifests (from a Cloud Storage image, and empty) are indented by one space on every line in the source; the indentation is removed.
 
 ## Related

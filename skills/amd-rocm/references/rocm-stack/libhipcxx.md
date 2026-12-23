@@ -25,7 +25,7 @@ cuda::std::atomic<int> x;
 cuda::atomic<int, cuda::thread_scope_block> x;
 ```
 
-Without CMake: `hipcc -std=c++17 -I/opt/rocm/include/hipccl -c main.hip`
+Without CMake: `amdclang++ -std=c++17 --offload-arch=gfx942 -I/opt/rocm/include/hipccl -c main.hip`
 
 ## Options / Props
 
@@ -45,8 +45,8 @@ Extension categories:
 | Functional utilities | `maximum`, `minimum`, `proclaim_return_type`, `get_device_address` |
 | Math utilities | `ceil_div`, `round_up`, `round_down`, `ilog2`, `ilog10` |
 | Bit utilities | `bitmask`, `bit_reverse`, `bitfield_insert`, `bitfield_extract` |
-| Stream reference | `stream_ref` (type-safe wrapper around `hipStream_t`) |
-| Memory resources | `mr::resource`, `mr::resource_ref` (experimental; requires `LIBCUDACXX_ENABLE_EXPERIMENTAL_MEMORY_RESOURCE`) |
+| Stream reference | `stream_ref` (non-owning, type-safe wrapper around `hipStream_t`; `<cuda/stream>`) |
+| Memory resources | `mr::synchronous_resource`, `mr::resource`, `mr::synchronous_resource_ref`, `mr::resource_ref` (`<cuda/memory_resource>`) |
 
 Minimum dialect for some headers:
 
@@ -62,10 +62,10 @@ Minimum dialect for some headers:
 - Opt-in: does not replace the host Standard Library. Incremental: not a complete implementation. Heterogeneous: works in host and device code. libhipcxx does not document individual Standard Library features (defers to cppreference); it documents which headers are available
 - C++17 is tested; C++20 is supported but not yet tested
 - Available header groups: synchronization (`<atomic>`), containers (`<array>`, `<span>`, `<mdspan>`, `<inplace_vector>`), numerics (`<ratio>`, `<bit>`, `<complex>`, `<linalg>`, `<numbers>`, `<numeric>`), ranges (`<iterator>`, `<ranges>`: concepts and `subrange` only), time (`<chrono>`: no timezone, no `steady_clock`; host and device clocks not synchronized), concepts, utilities (`<type_traits>`, `<utility>`, `<tuple>`, `<optional>`, `<expected>`, `<variant>`, `<functional>`, `<bitset>`, `<memory>`, `<initializer_list>`, `<source_location>`, `<version>`), type support (`<limits>`, `<climits>`), C library compatibility (`<cassert>`, `<cfloat>`, `<climits>`, `<cmath>`, `<cstddef>`, `<cstdint>`, `<cstdlib>`, `<cstring>`, `<ctime>`)
-- Unsupported (depend on NVIDIA hardware / PTX): `<cuda/latch>`, `<cuda/barrier>`, `<cuda/semaphore>`, `<cuda/pipeline>` and their `cuda::std` equivalents; `cuda::memcpy_async`, `memcpy_async_tx`, `aligned_size_t`; `<cuda/annotated_ptr>`; `cuda::device::warp_shuffle_*`; `<cuda/ptx>`. `cuda::discard_memory` is available but has no effect on AMD GPUs. `cuda::for_each_canceled_block` invokes the function once for the current block on AMD GPUs
+- Unsupported (depend on NVIDIA hardware / PTX): `<cuda/latch>`, `<cuda/barrier>`, `<cuda/semaphore>`, `<cuda/pipeline>` and their `cuda::std` equivalents; `cuda::memcpy_async`, `memcpy_async_tx`, `aligned_size_t`; `<cuda/annotated_ptr>`; `cuda::device::warp_shuffle_*`, `cuda::device::warp_match_all`, `cuda::device::lane_mask`; `<cuda/tma>`; `<cuda/ptx>`. `cuda::discard_memory` is available but has no effect on AMD GPUs. `cuda::for_each_canceled_block` invokes the function once for the current block on AMD GPUs
 - Install: as of ROCm Core SDK 10.1, libhipcxx ships in the ROCm Core SDK (`amdrocm-core-sdk`). Standalone via the ROCm CCL dev package (`amdrocm-ccl<dev/devel><rocm_version>-<llvm_target>`, includes libhipcxx, rocThrust, hipCUB, rocPRIM): `sudo apt install amdrocm-ccl-dev`, `sudo dnf install amdrocm-ccl-devel`, `sudo zypper install amdrocm-ccl-devel`. Nightly builds come from TheRock
 - CMake does not configure the HIP compiler; enable it separately (e.g. `enable_language(HIP)` or `CMAKE_HIP_COMPILER`). `libhipcxx::libhipcxx` is an interface target that only adds include directories. For non-default installs set `CMAKE_PREFIX_PATH`
-- Source: `rocm.docs.amd.com/projects/libhipcxx/en/docs-10.1.0/` (index, install, conceptual pages; Sphinx sources). Standard API / Extended API per-API pages, limitations and conformance pages are not covered here
+- Source: https://rocm.docs.amd.com/projects/libhipcxx/en/docs-10.2.0/index.html (index, install and conceptual pages). Standard API / Extended API per-API pages, limitations and conformance pages are not covered here
 
 ## Related
 

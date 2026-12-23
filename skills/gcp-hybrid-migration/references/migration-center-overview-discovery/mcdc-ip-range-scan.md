@@ -70,6 +70,8 @@ Several credentials at a time:
 [{"username":"FIRST_USERNAME","password":"FIRST_PASSWORD"},{"username":"SECOND_USERNAME","password":"SECOND_PASSWORD"}]
 ```
 
+For Linux targets, `discover ips` uses the embedded SSH client to verify host keys using trust on first use and stores them in `~/.ssh/known_hosts` on a Linux workstation or `%USERPROFILE%\.ssh\known_hosts` on a Windows workstation. It records each target's host key on first connection and rejects changed host keys (reporting a credential verification failure and logging `knownhosts: key mismatch`). To resolve a host key change after a legitimate VM rebuild, see [troubleshoot-discovery-client-cli.md](../migration-center-import-assets/troubleshoot-discovery-client-cli.md).
+
 ## Options / Props
 
 | Flag | Command | Description |
@@ -82,7 +84,7 @@ Several credentials at a time:
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/migration-center/docs/run-ip-range-scan (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/migration-center/docs/run-ip-range-scan (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Use cases: environments without inventory discovery support (Azure VMs, on-premises machines); several machines in an IP range or an unfamiliar infrastructure; a complete scan of VMware or AWS VMs without access to the vCenter or AWS API (instead of guest discovery).
 - The CLI connects to Linux machines over SSH and to Windows machines over WMI, and collects the same data as a remote SSH or WMI guest discovery. To scan both, run the CLI from a Windows workstation, because WMI is supported only on Windows workstations.
 - Requirements: the `mcdc` CLI requirements and download steps, including ICMP access (see [mcdc-cli-overview-requirements-download.md](./mcdc-cli-overview-requirements-download.md)). After the scan, collected data and a CSV with scan results are saved in the directory where you installed the `mcdc` CLI.

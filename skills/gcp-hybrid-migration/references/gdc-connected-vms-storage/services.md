@@ -208,7 +208,8 @@ spec:
 - The source also shows sample trust bundle ConfigMap output.
 - Corrected from the official docs: the `dnsmasq` line `server=/${CLUSTER_FQDN?}/${DNS_EXT_IP?}` and the CoreDNS block `${CLUSTER_FQDN?}:53 { ... forward . ${DNS_EXT_IP?} ... }` are given as file content with shell parameter expansions (`${VAR?}`) that neither `dnsmasq` nor CoreDNS expands from your shell; the examples print them through `cat <<EOF` in the shell that set `CLUSTER_FQDN` and `DNS_EXT_IP`, and you add the printed text to the file.
 - Adapted from the official docs: `-n $(kubectl get clusters -A -o jsonpath="{.items[0].metadata.namespace}")` is written with the command substitution double-quoted.
-- Source: https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/services (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source inconsistency: the comparison table still says that for SDS such as Symcloud Storage "you must obtain your own licenses", while the storage and release notes pages say that since release 1.14 Symcloud Storage is integrated and no license has to be procured (see [storage.md](./storage.md)). The table is kept as written.
+- Source: https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/services (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the `get-credentials` block is indented by one leading space in the source; the space is removed.
 
 ## Related
