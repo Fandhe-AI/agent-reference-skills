@@ -29,12 +29,15 @@ let intent = definitions.intents["OrderCoffeeIntent"]
 | Entity annotation testing | `ViewAnnotation` |
 | Intermediate types | `AnyAppIntent`, `AnyAppEntity`, `AnyEntityQuery`, `AnyAppEnum`, `AnyTransientAppEntity` |
 | Supporting types | `AppIntentTypeDefinition`, `DynamicPropertyPath`, `DynamicPropertyPathCollection`, `IntentValuePropertiesCallable` |
+| Protocols (iOS 27.3+) | `AppEntityExpectationProviding`, `AppIntentExpectationProviding`, `IntentValueExpectation`, `ResolvableAppEntityExpectation`, `ResolvableIntentValueExpectation`, `TransientAppEntityExpectationProviding` |
+| Structures (iOS 27.3+) | `AppEntityExpectation`, `AppEntityIdentifierExpectation`, `AppIntentExpectation`, `IntentValueExpectationCallable`, `PredicateExpectation`, `PrimitiveExpectation`, `ResolvableTransientAppEntityExpectation`, `SkillDefinition`, `TransientAppEntityExpectation`, `TransientAppEntityExpectationCallable` |
 
 ## Notes
 
 - iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, tvOS 27.0+, visionOS 27.0+, watchOS 27.0+
 - The framework tests intents out-of-process and can also verify integration with system features like Siri or Spotlight.
-- The "Testing your App Intents code" article is not included in this reference set; its abstract is "Evaluate intents, entities, and queries, and verify your integration with system features like Spotlight and Siri."
+- For the "Testing your App Intents code" article, see [Test Your App Intents Code](../../samples/test-app-intents.md).
+- Source: https://developer.apple.com/documentation/appintentstesting (fetched 2026-12-23)
 
 ## Related
 

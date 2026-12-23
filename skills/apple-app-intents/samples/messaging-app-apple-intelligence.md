@@ -269,11 +269,75 @@ func sendMessage(
 
     // ...
 }
+
+// 10. Present a message as a card snippet
+extension MessageEntity: SnippetRepresentableEntity {
+    static var snippet: some Snippet {
+        CardSnippet(supportedFamilies: [.compact, .standard]) { message, context in
+            MessageSnippetCard(message: message, family: context.family)
+        }
+    }
+}
+
+// 11. Card view with a button that toggles the read status
+private struct MessageSnippetCard: View {
+    let message: MessageEntity
+    let family: CardSnippetFamily
+
+    private var isCompact: Bool { family == .compact }
+
+    private var toggleReadStatusIntent: SetMessageReadStatusIntent {
+        let intent = SetMessageReadStatusIntent()
+        intent.message = message
+        intent.isRead = !message.isRead
+        return intent
+    }
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline) {
+            Button(intent: toggleReadStatusIntent) {
+                Label(
+                    message.isRead ? "Mark as Unread" : "Mark as Read",
+                    systemImage: message.isRead ? "largecircle.fill.circle" : "circle"
+                )
+                .labelStyle(.iconOnly)
+                .imageScale(.large)
+                .foregroundStyle(message.isRead ? Color.accentColor : Color.secondary)
+                .contentTransition(.symbolEffect(.replace))
+                .contentShape(Rectangle().inset(by: -12))
+            }
+            .buttonStyle(.plain)
+
+            // The message content, shown next.
+        }
+    }
+}
+
+// 12. Card content that adapts to the compact family
+VStack(alignment: .leading) {
+    HStack(alignment: .firstTextBaseline) {
+        Text(message.author.person.displayName)
+            .bold()
+            .foregroundStyle(message.isRead ? .secondary : .primary)
+            .lineLimit(1)
+        Spacer()
+        if !isCompact {
+            Text(message.date, style: .time)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    Text(message.body ?? "")
+        .font(isCompact ? .footnote : .body)
+        .foregroundStyle(.secondary)
+        .lineLimit(isCompact ? 5 : nil)
+}
 ```
 
 ## Notes
 
 - Source article: "Integrating your messaging app with Apple Intelligence" (https://developer.apple.com/documentation/appintents/integrating-your-messaging-app-with-apple-intelligence), a sample code article (UnicornChat) tied to WWDC26 session 240. Listings are separate fragments in article order.
-- Target OS: iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, Xcode 27.0 (article metadata).
+- Target OS: iOS 27.3+, iPadOS 27.3+, Mac Catalyst 27.3+, macOS 27.3+, Xcode 27.3 (article metadata, fetched 2026-12-23).
 - `IndexedEntity` conformance is not part of the schema; it is a prerequisite for Spotlight indexing. A schema entity can require supporting entity and enum types that also conform to schemas (here `CustomAttachment`).
 - The messages domain requires several intents for a consistent experience; this sample shows only `sendMessage`. See references/app-schemas/domain-messages.md for the full list.
