@@ -57,19 +57,19 @@ Delivery target requirements:
 - Jobs fire from the gateway's ticker (every 60 s); a plain CLI chat session does not fire cron jobs. A local Desktop attaches to this machine's gateway, which ticks every local agent's cron store; an SSH-connected Desktop's remote backend runs its own ticker over every agent on that host.
 - `hermes cron tick` never starts a gateway: with none running it skips agent jobs (logged, shown in `hermes cron list`) until the next tick after `hermes gateway start`.
 - State `[completed]` may mean the repeat count is exhausted; one-shot schedules (`in 30m`, `in 1d`, ISO timestamps) disappear after firing.
-- The upstream guide (v0.22.2) lists bare `30m`/`1d` as one-shot (and says natural language is unsupported); the user-guide Cron page states bare durations are recurring and one-shots need the `in` prefix — this page follows the user guide.
+- The upstream guide (still at v1.0.8) lists bare `30m`/`1d` as one-shot; the user-guide Cron page states bare durations are recurring and one-shots need the `in` prefix — this page follows the user guide.
 - Jobs use the local timezone.
 - Delivery targets are case-sensitive; misconfigured targets silently drop output (job still runs). Bot needs permissions: Telegram admin in group/channel, Discord send permission, Slack `chat:write`.
 - A successful run with no output sends nothing. `[SILENT]` suppresses delivery when it is the whole reply, at its start, or on its own last line, not when it is mentioned mid-sentence; use prompts like "respond with only [SILENT] if nothing changed".
-- Relay-fronted platforms (Hermes Cloud / Team Gateway): the running gateway is the only sender. `hermes cron run <id>` forwards to the gateway via the api_server (`POST /api/jobs/{id}/run`), which needs `api_server` enabled with an `API_SERVER_KEY` (16+ characters). It is a real run that may send messages: check `hermes cron runs <id>` before retrying.
+- Relay-fronted platforms (Hermes Cloud / Team Gateway): the running gateway is the only sender. `hermes cron run <id>` forwards to the gateway via the api_server (`POST /api/jobs/{id}/run`), which needs `api_server` enabled with an `API_SERVER_KEY` (16+ characters). On every platform a manual run is a real run that may send messages: run it only if it is safe to repeat its effects, and check the CLI outcome and `hermes cron runs <id>` before retrying. The CLI `run` command has no `--prompt` (`edit --prompt` changes the stored job); for one-run context, ask the agent to use `cronjob_manage(action="run", job_id="…", prompt="…")`.
 - Cron runs with `cronjob`, `messaging`, and `clarify` toolsets disabled; skills relying on them will not work.
 - Skill names are case-sensitive and must match the folder name; skills must be installed on the scheduler machine.
 - Script paths must exist (`~/.hermes/scripts/...`).
 - Inactivity timeout default 600 s (`HERMES_CRON_TIMEOUT`, `0` for unlimited).
 - File-based locking: duplicate gateway processes cause delayed or skipped jobs. Jobs live in `~/.hermes/cron/jobs.json` (`chmod 600`, user-owned).
 - Logs: `~/.hermes/logs/agent.log`, `~/.hermes/logs/errors.log`.
-- Jobs due together can run concurrently (v1.0.8); stagger schedules or set `cron.max_parallel_jobs`. Filter large script output at the script level.
-- Source: https://hermesagent.com/docs/guides/cron-troubleshooting (v1.0.3, retrieved 2026-12-13; `[SILENT]` rule, `cron run` behavior and concurrent execution updated to v1.0.8, 2026-12-23)
+- Jobs due together can run concurrently (v1.0.8); stagger schedules or set `cron.max_parallel_jobs` to a positive limit for the agent (it limits concurrent work, not the number of jobs you can schedule). Filter large script output at the script level.
+- Source: https://hermesagent.com/docs/guides/cron-troubleshooting (v1.0.3, retrieved 2026-12-13; `[SILENT]` rule, `cron run` behavior and concurrent execution updated to v1.0.8, 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
 
 ## Related
 

@@ -103,7 +103,7 @@ Type `/` to open the autocomplete dropdown. Commands are case-insensitive.
 | `/model` | Show or change the current model |
 | `/tools` | List available tools |
 | `/skills browse` | Browse the skills hub |
-| `/bg <prompt>` (also `/background`) | Run a separate background session |
+| `/bg <prompt>` | Run a separate background session |
 | `/btw <question>` | Ask a side question without interrupting the current conversation |
 | `/status` | Session info followed by a local Session recap block (no LLM call) |
 | `/context [all]` | Context-usage breakdown by category (`all` adds per-skill and per-toolset costs) |
@@ -200,7 +200,7 @@ The first 3 turns and last 20 turns are preserved; middle content is summarized.
 Run isolated prompts as separate daemon threads without blocking the foreground session.
 
 ```
-/background Analyze the logs in /var/log and summarize any errors from today
+/bg Analyze the logs in /var/log and summarize any errors from today
 ```
 
 | Property | Behavior |
@@ -256,7 +256,7 @@ By default the CLI runs in quiet mode (suppresses verbose tool logging, kawaii-s
 - Status bar extras: `🗜️ N` (compression count), `▶ N` (active `/bg` tasks), `📌 N` (stashed drafts), session title badge, and `⚠ YOLO` when YOLO mode is on. A `~` marks a local estimate. Layout: full at 76+ columns, compact at 52–75, minimal below 52.
 - `hermes --tui --native` (alias `--tui-native`; `display.tui_native: true` makes it the default) keeps the TUI conversation in your terminal's native scrollback instead of the alternate screen, with mouse tracking turned off.
 - Opt-in vim keys in the prompt, a git-branch status-bar field, and a bell and desktop notification when waiting were introduced in v0.22.0 per the release notes; their exact config keys are not in the CLI page, so check `hermes --help` / configuration.
-- Background sessions: `/bg` is the short form; `display.bell_on_complete` rings the bell on completion.
+- Background sessions: the command is `/bg`. `/background`, listed here before, is not a command: it is absent from the registry (`hermes_cli/commands.py`) at v0.21.7, v1.0.3 and v1.0.8. `display.bell_on_complete` rings the bell on completion.
 - Layout styles: `display.cli_layout` picks how the classic CLI draws. The default `modern` prints plain scrollback rows (a 40-column bar opens each user message, answer and reasoning block; `❯` your message, `📖`/`💻` tool rows, `│` diffs, `☤` the answer), puts live activity on the composer's top rule and a status line under the composer; `display.cli_layout: classic` keeps the boxed panels and the status bar above the input.
 - Answer wrapping: in both layouts the answer's prose wraps between words at the window width. Code blocks, indented code, tables and links are printed whole, so mouse copy gives the original line; a copied wrapped paragraph includes its line breaks, and `/copy` copies the answer as written. With `display.final_response_markdown: render` (and for the classic boxed answer when streaming is off) the markdown renderer wraps the answer itself and may split a long link. Answers already on screen keep their wrapping when the window narrows. `display.answer_wrap: terminal` prints every answer line whole and lets the terminal wrap it (whole-line mouse copy, but breaks can land inside a word).
 - Inline images: `display.inline_images: auto | kitty | iterm | unicode | off` draws attached images and local images produced by tools (`vision_analyze`, `image_generate`, screenshots) in the transcript. `auto` uses kitty/Ghostty graphics, and in the classic CLI iTerm2, WezTerm and Konsole protocols; everything else gets truecolor half-blocks. Only local files are drawn. The same setting drives the TUI.
