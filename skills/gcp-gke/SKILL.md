@@ -22,7 +22,7 @@ skills/gcp-gke/
       container/
         README.md                 # gcloud container 1390 コマンド（clusters / node-pools / fleet / hub / backup-restore / binauthz / aws / azure / attached / vmware / bare-metal 等）
         <group>.md                # 例: container-ai.md / container-aws-clusters.md / container-attached-clusters.md
-        container-<group>-<cmd>.md  # GA は gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS（例: container-clusters-describe.md / container-fleet-create.md）
+        container-<group>-<cmd>.md  # GA は gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS が基本（例: container-clusters-describe.md / container-fleet-create.md）
       anthos/
         README.md                 # gcloud anthos 27 コマンド（apply / auth / config / create-login-config / export）
         anthos-<group>.md
