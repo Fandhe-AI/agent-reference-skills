@@ -7,8 +7,12 @@ Entry point for low-level, custom gesture handling. Installs a suspending corout
 ```kotlin
 fun Modifier.pointerInput(
     key1: Any?,
-    block: suspend PointerInputScope.() -> Unit,
+    block: PointerInputEventHandler,
 ): Modifier
+
+fun interface PointerInputEventHandler {
+    suspend operator fun PointerInputScope.invoke()
+}
 ```
 
 ```kotlin
@@ -33,7 +37,7 @@ Box(
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | `key1` (and `key2` / `keys` overloads) | `Any?` | — | Restarts the pointer input coroutine when the key(s) change; pass captured lambdas/state used inside the block. |
-| `block` | `suspend PointerInputScope.() -> Unit` | — | Coroutine body with access to raw and helper pointer APIs. |
+| `block` | `PointerInputEventHandler` | — | Coroutine body with access to raw and helper pointer APIs. |
 
 ## Notes
 
@@ -44,6 +48,8 @@ Box(
 - Events must be explicitly consumed via `change.consume()` to prevent ancestor/descendant gesture handlers from also reacting; check `event.changes.any { it.isConsumed }` to detect conflicts.
 - Prefer higher-level component APIs, then gesture modifiers (`clickable`, `draggable`, ...), and only fall back to `pointerInput` + detectors for fully custom gestures — the higher levels give better accessibility support for free.
 - Package: `androidx.compose.ui.input.pointer`.
+- A trailing lambda is converted to `PointerInputEventHandler`. In 1.13.1 the overloads that take `suspend PointerInputScope.() -> Unit` together with keys are `DeprecationLevel.HIDDEN`.
+- Source: https://dl.google.com/android/maven2/androidx/compose/ui/ui-android/1.13.1/ui-android-1.13.1-sources.jar (retrieved 2026-12-24)
 
 ## Related
 

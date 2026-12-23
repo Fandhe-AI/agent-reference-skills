@@ -17,6 +17,21 @@ fun <T> produceState(
     vararg keys: Any?,
     producer: suspend ProduceStateScope<T>.() -> Unit,
 ): State<T>
+
+@Composable
+fun <T> produceState(
+    initialValue: T,
+    mutationPolicy: SnapshotMutationPolicy<T>,
+    producer: suspend ProduceStateScope<T>.() -> Unit,
+): State<T>
+
+@Composable
+fun <T> produceState(
+    initialValue: T,
+    vararg keys: Any?,
+    mutationPolicy: SnapshotMutationPolicy<T>,
+    producer: suspend ProduceStateScope<T>.() -> Unit,
+): State<T>
 ```
 
 ```kotlin
@@ -38,7 +53,7 @@ fun loadNetworkImage(
 |------|------|---------|-------------|
 | `initialValue` | `T` | — | Value held by the returned `State` before `producer` first assigns to it. |
 | `key1`, `key2`, `key3`, `keys` | `Any?` | — | When any key changes, the running producer coroutine is cancelled and relaunched. |
-| `mutationPolicy` | `SnapshotMutationPolicy<T>` | `structuralEqualityPolicy()` | Controls when a write to `value` is considered a change. |
+| `mutationPolicy` | `SnapshotMutationPolicy<T>` | — | Controls when a write to `value` is considered a change. Only on the overloads that take it. |
 | `producer` | `suspend ProduceStateScope<T>.() -> Unit` | — | Suspend function that assigns to `value` over time; `ProduceStateScope<T>` is a `MutableState<T>` plus `CoroutineScope`, and exposes `awaitDispose { ... }` for cleanup. |
 
 ## Notes
@@ -46,6 +61,7 @@ fun loadNetworkImage(
 - The coroutine launched by `produceState` follows the Composition's lifecycle — it is started when the call enters the Composition and cancelled when it leaves (or when a key changes).
 - Use `awaitDispose { }` inside `producer` to release resources (e.g. unregister a callback) when the coroutine is cancelled.
 - Package: `androidx.compose.runtime`.
+- Source: https://dl.google.com/android/maven2/androidx/compose/runtime/runtime-android/1.13.1/runtime-android-1.13.1-sources.jar (retrieved 2026-12-24)
 
 ## Related
 

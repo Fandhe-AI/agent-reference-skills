@@ -121,6 +121,8 @@ tauri::Builder::default()
 - The trait is not dyn compatible.
 - Tauri capabilities / permissions (ACL) are documented in the security category; this page covers only the Rust method.
 - Tauri `Manager` (Rust core), not Electron; see the electron skill.
+- 2.13.1: fixes a deadlock when a background thread calls `get_focused_window` while the main thread accesses the window list.
+- Source: https://github.com/tauri-apps/tauri/blob/tauri-v2.13.1/crates/tauri/CHANGELOG.md (fetched 2026-12-23)
 
 ## Related
 

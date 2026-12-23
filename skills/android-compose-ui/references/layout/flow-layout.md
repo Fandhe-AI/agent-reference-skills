@@ -46,14 +46,16 @@ FlowRow(
 | `verticalArrangement` | `Arrangement.Vertical` | `Arrangement.Top` | Spacing between lines (FlowRow) or main axis (FlowColumn). |
 | `itemVerticalAlignment` / `itemHorizontalAlignment` | `Alignment.Vertical` / `Horizontal` | `Top` / `Start` | Cross-axis alignment of each item within its line. |
 | `maxItemsInEachRow` / `maxItemsInEachColumn` | `Int` | `Int.MAX_VALUE` | Caps how many items are placed per line before wrapping. |
-| `maxLines` | `Int` | `Int.MAX_VALUE` | Caps how many lines/rows-of-lines are laid out; overflow items are dropped unless an overflow handler is supplied. |
+| `maxLines` | `Int` | `Int.MAX_VALUE` | Caps how many lines/rows-of-lines are laid out; overflow items are dropped unless an overflow handler is supplied through the deprecated `overflow` overloads. |
 | `content` | `@Composable FlowRowScope.() -> Unit` / `FlowColumnScope.() -> Unit` | — | Items; both scopes expose `weight` similar to `RowScope`/`ColumnScope`. |
 
 ## Notes
 
 - Items fill left-to-right (or right-to-left in RTL) wrapping to the next row/column when space runs out, unlike `Row`/`Column` which never wrap.
 - `FlowRowScope`/`FlowColumnScope` support `weight()` for proportional sizing within a line, and per-item alignment overrides.
-- Package: `androidx.compose.foundation.layout` (marked `@ExperimentalLayoutApi` in some overloads).
+- Package: `androidx.compose.foundation.layout`.
+- Among the `FlowRow` / `FlowColumn` overloads, only the deprecated ones that take an `overflow` argument are marked `@ExperimentalLayoutApi`.
+- Source: https://dl.google.com/android/maven2/androidx/compose/foundation/foundation-layout-android/1.13.1/foundation-layout-android-1.13.1-sources.jar (retrieved 2026-12-24)
 
 ## Related
 

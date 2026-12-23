@@ -91,6 +91,8 @@ std::process::exit(exit_code);
 - `Manager::unmanage` is deprecated since 2.3.0 (unsafe, can cause dangling references).
 - `App` is `!Sync`, `!RefUnwindSafe`, `!UnwindSafe`.
 - Tauri app type (Rust core + system WebView), not Electron's `app` object; see the electron skill for Electron.
+- 2.13.1 (tauri-runtime-wry 2.14.0), breaking: the public API of `tauri_runtime_wry::Message` changed, and a `wry_plugin` plugin receives it in `Plugin::on_event`. The `WebviewMessage`, `ApplicationMessage` and `EventLoopWindowTargetMessage` enums, the `Message::Webview`, `Application`, `EventLoopWindowTarget`, `CreateWebview`, `CreateWindow`, `CreateRawWindow` and macOS-only `SetActivationPolicy` / `SetDockVisibility` variants, and the `CreateWebviewClosure`, `CreateWindowClosure` and `CreateWebviewOptions` types are removed. `Message::TaskWithEventLoop` is added, and webview notifications formerly wrapped in `Message::Webview` now use `Message::WebviewEvent(window_id, webview_id, event)` or `Message::SynthesizedWindowEvent(window_id, event)`; update direct message construction and pattern matches.
+- Source: https://github.com/tauri-apps/tauri/blob/tauri-v2.13.1/crates/tauri-runtime-wry/CHANGELOG.md and https://github.com/tauri-apps/tauri/blob/tauri-v2.13.1/crates/tauri-runtime-wry/src/lib.rs (fetched 2026-12-23)
 
 ## Related
 

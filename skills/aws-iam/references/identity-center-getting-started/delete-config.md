@@ -17,6 +17,8 @@ When an IAM Identity Center instance is deleted, all the data in that instance i
 
 If you replicated your IAM Identity Center instance to additional Regions, you must remove those Regions before deleting the instance.
 
+Deleting your organization in AWS Organizations also deletes an organization instance of IAM Identity Center, and the same data is deleted. For more information, see [Organization instance considerations](https://docs.aws.amazon.com/singlesignon/latest/userguide/organization-instances-identity-center.html#about-organization-instance).
+
 Use the following procedure to delete your IAM Identity Center instance.
 
 **To delete your IAM Identity Center instance**
@@ -43,7 +45,7 @@ aws sso-admin remove-region \
 
 <!-- markdownlint-disable MD045 -->
 
-- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/delete-config.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/delete-config.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
+- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/delete-config.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/delete-config.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-13)
 - Adapted (not in the official docs): the source says "| ![](https://docs.aws.amazon.com/singlesignon/latest/userguide/images/icon-yes.png) Yes | ![](https://docs.aws.amazon.com/singlesignon/latest/userguide/images/icon-yes.png) Yes |"; the decorative icon images in the table cells are not reproduced (the Yes / No text is kept).
 - Adapted (not in the official docs): the source says "| ![](https://docs.aws.amazon.com/singlesignon/latest/userguide/images/icon-yes.png) Yes |"; the decorative icon images in the table cells are not reproduced (the Yes / No text is kept).
 - Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/remove-region.html (retrieved 2026-12-02): the source page has no code, so the AWS CLI example from the IAM Identity Center User Guide page "Remove a Region from IAM Identity Center" is borrowed verbatim; this page states that replicated Regions must be removed before the instance is deleted, and the borrowed command removes an additional Region (the donor page checks the Region status with `aws sso-admin describe-region` and proceeds when the Region is removed).

@@ -92,7 +92,7 @@ const db = getDatabase();
 const recentPostsRef = query(ref(db, 'posts'), limitToLast(100));
 ```
 
-A query does nothing until a listener is attached to it.
+This only defines a query. Data is read when a listener is attached or `get()` is called.
 
 ## Options / Props
 
