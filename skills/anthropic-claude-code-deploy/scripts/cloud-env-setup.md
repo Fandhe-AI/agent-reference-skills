@@ -1,7 +1,7 @@
 <!-- source: https://code.claude.com/docs/en/amazon-bedrock.md / last verified: 2026-12-23 -->
 <!-- source: https://code.claude.com/docs/en/claude-platform-on-aws.md / last verified: 2026-11-14 -->
 <!-- source: https://code.claude.com/docs/en/google-vertex-ai.md / last verified: 2026-11-14 -->
-<!-- source: https://code.claude.com/docs/en/microsoft-foundry.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/microsoft-foundry.md / last verified: 2026-12-23 -->
 
 # cloud-env-setup
 
@@ -144,7 +144,7 @@ export ANTHROPIC_DEFAULT_SONNET_MODEL='claude-sonnet-5'
 export ANTHROPIC_DEFAULT_HAIKU_MODEL='claude-haiku-4-5'
 ```
 
-Microsoft Foundry has no startup model-availability check, so an unpinned/unavailable default fails requests outright.
+When the resource has no deployment for the default, Claude Code switches to an older model or the request fails. A switch shows a message that starts with `Switched to <fallback> because <model> is not available`.
 
 ## 設定の確認（全プラットフォーム共通）
 

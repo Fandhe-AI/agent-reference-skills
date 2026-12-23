@@ -6,7 +6,7 @@ Public beta, Linux. Data flow, request checks, API calls, and GitHub traffic.
 
 ## Signature / Usage
 
-Redact values from checks with proxy environment variables; a hook test command shows what a hook receives (snippet taken from https://code.claude.com/docs/en/self-hosted-agent-proxy-hooks.md):
+Command that tests a request hook with a sample request; check the exit code with `echo $?` (snippet taken from https://code.claude.com/docs/en/self-hosted-agent-proxy-hooks.md):
 
 ```sh
 printf '%s\r\n' 'GET https://git.example.com:443/ HTTP/1.1' 'Host: git.example.com' '' | env -i PATH=/usr/local/bin:/usr/bin:/bin CLAUDE_AGENT_PROXY_REQUEST_ID=0 CLAUDE_AGENT_PROXY_BODY_TRUNCATED=0 <hooks folder>/request

@@ -82,7 +82,7 @@ What a review reads for each branch setup:
 - Counts as protection: default branch — a classic branch protection rule or a ruleset; any other branch — a ruleset only. A ruleset counts when it restricts updates or requires PRs with at least one approval; if it requires PRs, it must also dismiss approval on a new push or require approval after the last push.
 - `REVIEW.md` contents reach the agents that find issues and the agents that verify them, alongside the default guidance; the step that writes the final review consults it before settling severity and the summary. It changes what a review finds and reports, not the format.
 - The managed service reads both `CLAUDE.md` and `REVIEW.md`; the local `/code-review` command reads `CLAUDE.md` and, from Claude Code v2.1.333 (root file) / v2.1.334 (subdirectory files), the `REVIEW.md` on the default branch as of your last fetch (see `code-review-local.md`).
-- To change thoroughness or when reviews run, an Owner changes the review level or the **Review runs** setting.
+- To change thoroughness or when reviews run, an Owner or Claude Ship admin changes the review level or the **Review runs** setting (see `code-review-setup.md`).
 - Source: https://code.claude.com/docs/en/code-review-customize.md, fetched 2026-12-10
 
 ### Subdirectory REVIEW.md exclusions
