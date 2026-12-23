@@ -98,6 +98,8 @@ tts:
 ## Notes
 
 - Source: https://hermesagent.com/docs/guides/use-voice-mode-with-hermes (unchanged between v1.0.3 and v1.0.8, checked 2026-12-24)
+- The subsections below group the guidance by topic.
+
 ### CLI Voice Workflow
 
 Press record hotkey (default `Ctrl+B`) → speak → silence auto-stops recording → transcription runs → agent responds with spoken output.
