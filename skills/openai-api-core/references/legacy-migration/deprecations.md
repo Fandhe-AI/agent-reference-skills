@@ -16,12 +16,6 @@ Schedule of retired/retiring OpenAI API models, endpoints, and products, with re
 
 | Shutdown date | Item | Recommended replacement |
 |----------------|------|---------------------------|
-| Dec 11, 2026 | `gpt-5`, `gpt-5-2025-08-07` | `gpt-6.2-sol` |
-| Dec 11, 2026 | `gpt-5-mini`, `gpt-5-mini-2025-08-07` | `gpt-6.1-terra` |
-| Dec 11, 2026 | `gpt-5-nano`, `gpt-5-nano-2025-08-07` | `gpt-6-luna` |
-| Dec 11, 2026 | `gpt-5-pro`, `gpt-5-pro-2025-10-06` | `gpt-6.2-sol` (`reasoning.mode: pro`) in the Responses API |
-| Dec 11, 2026 | `o3`, `o3-2025-04-16` | `gpt-6.2-sol` |
-| Dec 11, 2026 | `o3-pro`, `o3-pro-2025-06-10` | `gpt-6.2-sol` (`reasoning.mode: pro`) in the Responses API |
 | Jan 6, 2027 | `tts-1` | `gpt-realtime-2.1-mini` |
 | Jan 6, 2027 | `tts-1-hd` | `gpt-realtime-2.1-mini` |
 | Jan 6, 2027 | `gpt-4o-mini-tts`, `gpt-4o-mini-tts-2025-03-20`, `gpt-4o-mini-tts-2025-12-15` | `gpt-realtime-2.1-mini` |
@@ -54,16 +48,22 @@ Feature and endpoint deprecations:
 
 | Shutdown date | Item | Status | Recommended replacement |
 |---|---|---|---|
-| Dec 15, 2026 | Self-serve fine-tuning job creation | Restricted access | See the [fine-tuning timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning). |
 | Jan 11, 2027 | GPT-5.2, GPT-5.4, and GPT-5.4 mini with EU data residency and `service_tier: fast` or `priority` | Deprecated | The same models with EU data residency and Standard processing (`service_tier: default`), or the [GPT-6.2 model family](https://developers.openai.com/api/docs/guides/latest-model). |
 | Feb 26, 2027 | `/v1/audio/translations` | Deprecated | [`/v1/realtime/translations`](https://developers.openai.com/api/docs/guides/realtime-translation) |
 
-Fine-tuned versions of the models listed above follow the same shutdown schedule as their underlying base models. Self-serve fine-tuning: the cutoff for creating new jobs moved up from Jan 6, 2027 to Dec 15, 2026, after which no organization can create new self-serve fine-tuning jobs (organizations that never ran a fine-tuning job lost that ability May 7, 2026; those with no fine-tuned inference in the past 60 days lost it Jul 2, 2026) (inference on fine-tuned models is disabled only when the underlying base model is deprecated).
+Fine-tuned versions of the models listed above follow the same shutdown schedule as their underlying base models. Self-serve fine-tuning: the API and the dashboard **Fine-tuning** tab shut down on December 15, 2026, ahead of the original January 6, 2027 cutoff for new jobs (timeline and details below).
 
-### Past (as of 2026-12-10)
+### Past (as of 2026-12-23)
 
 | Shutdown date | Item | Recommended replacement |
 |----------------|------|---------------------------|
+| December 15, 2026 | Self-serve fine-tuning API and dashboard | Use existing fine-tuned models and manage checkpoint access ([details](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning)) |
+| December 11, 2026 | `gpt-5`, `gpt-5-2025-08-07` | `gpt-6.2-sol` |
+| December 11, 2026 | `gpt-5-mini`, `gpt-5-mini-2025-08-07` | `gpt-6.1-terra` |
+| December 11, 2026 | `gpt-5-nano`, `gpt-5-nano-2025-08-07` | `gpt-6-luna` |
+| December 11, 2026 | `gpt-5-pro`, `gpt-5-pro-2025-10-06` | `gpt-6.2-sol` (`reasoning.mode: pro`) in the Responses API |
+| December 11, 2026 | `o3`, `o3-2025-04-16` | `gpt-6.2-sol` |
+| December 11, 2026 | `o3-pro`, `o3-pro-2025-06-10` | `gpt-6.2-sol` (`reasoning.mode: pro`) in the Responses API |
 | December 1, 2026 | `gpt-image-1-mini`, `gpt-image-1.5`, `gpt-image-1.5-2025-12-16`, `chatgpt-image-latest` | `gpt-image-2.6-sunburst` or `gpt-image-2.6-flare` |
 | November 30, 2026 | `/v1/prompts` and reusable prompt objects | Move prompts into code ([migration guide](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object)) |
 | November 30, 2026 | Evals API and dashboard, Datasets, prompt optimizer, and graders for eval workflows | [Promptfoo](https://developers.openai.com/api/docs/guides/evals); for fine-tuning graders see the [fine-tuning timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning) |
@@ -79,12 +79,18 @@ Fine-tuned versions of the models listed above follow the same shutdown schedule
 | October 23, 2026 | `gpt-4.1-nano`, `gpt-4.1-nano-2025-04-14` | `gpt-5.6-luna` |
 | October 23, 2026 | `gpt-image-1` | `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` |
 
+### Self-serve fine-tuning after the shutdown
+
+- You can still list the models your project can access (`GET /v1/models`) and use each fine-tuned model for inference until its base model is deprecated.
+- Job history is no longer available. With saved file IDs you can still download training, validation, and result files you have permission to keep (Files API).
+- These endpoints under `/v1/fine_tuning` return HTTP 410: `/jobs` and subpaths (create, look up jobs, list events and checkpoints by job ID); `/checkpoints/{fine_tuned_model_checkpoint}/permissions` and subpaths (list / grant / revoke checkpoint access; existing permissions stay in place); `/alpha/graders/run` and `/alpha/graders/validate`; `/model_limits`.
+- To revoke a project's access to a checkpoint after the shutdown, an organization owner can contact Support.
+
 Earlier shutdowns: Codex models (`code-davinci-002`, `code-cushman-002`) retired March 2023; legacy endpoints `/v1/engines` and `/v1/search` shut down December 2022.
 
 ## Notes
 
-- Source: https://developers.openai.com/api/docs/deprecations (Markdown twin, retrieved 2026-12-10). The page lists these items as past: the Dec 1, 2026 image-model shutdowns, and the Nov 30, 2026 `/v1/prompts`, Evals, and Agent Builder shutdowns (a previous version of this page listed them as upcoming feature deprecations).
-- Dates and the model list above reflect the official deprecations page as retrieved on 2026-12-10 (the Dec 11, 2026 shutdowns are still listed as upcoming); always re-check the live page before relying on a specific shutdown date.
+- Source: https://developers.openai.com/api/docs/deprecations (Markdown twin, retrieved 2026-12-23). Always re-check the live page before relying on a specific shutdown date.
 - To monitor shutdowns programmatically, call `GET /v1/models` (List models) or Retrieve model and read each model's optional `shutdown_date` field: a `YYYY-MM-DD` string, or `null` if no shutdown date has been announced.
 - In some cases developers may be able to provision dedicated capacity for continued access after a model's shutdown date (contact sales).
 - Sora 2 / Videos API ended 2026-09-24, and the Assistants API ended 2026-08-26 — see the dedicated migration path for the latter.
