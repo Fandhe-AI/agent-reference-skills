@@ -2,9 +2,9 @@
 name: expo
 description: >
   Expo (React Native フレームワーク, Expo SDK 58 / EAS) のリファレンス。
-  Expo Router (file-based routing, expo-server, data loaders, +api.ts), app.json / app.config, config plugins,
-  Expo Modules API, expo-* SDK, Expo UI, EAS Build / Update / Submit / Workflows, eas.json, expo-updates (OTA),
-  CNG / prebuild, Expo CLI (npx expo), development build (dev-client), expo-notifications push。
+  Expo Observe / Simulators, Expo Router (file-based routing, expo-server, data loaders, +api.ts),
+  app.json / app.config, config plugins, Expo Modules API, expo-* SDK, Expo UI, EAS Build / Update / Submit / Workflows,
+  eas.json, expo-updates (OTA), CNG / prebuild, Expo CLI (npx expo), development build (dev-client), expo-notifications push。
 user-invocable: false
 ---
 
@@ -20,8 +20,9 @@ Expo SDK 58 と EAS のリファレンススキル。references は公式ドキ�
 - eas-cli 28.5.0（Expo SDK とは別バージョニング、npm latest 2026-12-16 公開。2026-12-23 に公開版の tarball と CHANGELOG で確認。28.0.0 の破壊的変更は `eas whoami` / `eas account:view` が `--json` / `--non-interactive` を持ち、未知のフラグと余分な引数を拒否すること。25.0.0 → 27.x の破壊的変更は 27.0.0 の「失敗理由を stderr へ出力」と 26.0.0 の内部 artifact 型の削除。コマンド一覧は 28.5.0 の公開物と照合し、28.2.0 に無かった `eas integrations:github:*` は収録済み）
 - GitHub 照合ソースは https://github.com/expo/expo/tree/6c77f1637604607146dc59a8d66f205afff6d116/docs/pages（`main` の commit pin、2026-12-23 取得。raw パスは `raw.githubusercontent.com/expo/expo/6c77f1637604607146dc59a8d66f205afff6d116/docs/pages/**.mdx`）。2026-12-23 の更新で再照合していないページと、SDK 59 前提の書き換えを取り込まなかった `samples/module-native-settings.md` の Source は旧 pin（`baaa7e6403dbaf70c57329d5afe3a91f4536fa8b` または `expo@58.0.25`、commit `4697afa4df85f0f908016c415c084fa667ad747a`）のまま。注意: タグ `expo@58.1.2`（commit `51c3769f`）の docs は release ブランチ由来で、当時の 58.0.25 タグ（main 由来）や live サイトより古かった（"EAS Build" 表記への巻き戻り、Expo UI ・ SDK ページの記述欠落）ため本文の根拠にしない。main は docs が公開パッケージより先行するため、型・同梱ファイル・CLI のオプションは公開 tarball で確認し、食い違いは各ページの Notes に記録した
 - npm 版: https://www.npmjs.com/package/expo/v/58.1.5
-- 監視対象（対象外）: npm `expo` の `next` dist-tag は 59.x（latest ではない）。`latest` が 59.x になった時点で `/update-skill expo check`。`eas-cli` の次の major（29.0.0）も同様。公式 docs の SDK 59 前提の記述（Expo Modules API 2.0 など）は今回の更新では未収録（別 issue で扱う）
-- 未収録（新設・移設された製品領域）: Expo Simulators（`eas/simulators/`、docs は main で `preview/` 配下へ移動中）・Expo Observe（`eas/observe/`、ワークフローの `on.observe.new_error` トリガーと `observe` コンテキストのみ workflows ページに記載）・Agentic workflows・Expo Hosting の個別ページ・AI エージェント向けプロンプト（`<AgentPrompt>`）。公式は EAS Build / Update / Hosting を Expo Build / Update / Hosting に改称済みで、更新したページは新名称に追従（`eas` コマンド名・`EAS_*` 環境変数は不変）
+- 監視対象（対象外）: npm `expo` の `next` dist-tag は 59.x（latest ではない）。`latest` が 59.x になった時点で `/update-skill expo check`。`eas-cli` の次の major（29.0.0）も同様。Expo Modules API 2.0（beta、SDK 59 以降）は `references/modules-api-v2/` と `samples/module-native-settings-v2.md` に収録（このスキルの対象は SDK 58 のまま）。その他の SDK 59 前提の記述は未収録
+- Modules API 2.0 / Observe / Simulators のページは `main` の commit `6c77f16`（2026-12-23 取得）が根拠。SDK 58 の公開版（`expo-observe` 58.1.2、`expo-modules-cli` 0.5.0）に無い機能は各ページの Notes に版を記した。Simulators は公式 docs が `preview/eas-simulator/` から `eas/simulators/` へ移設済み（`_redirects`）
+- 未収録: `preview/agent-sessions/`・Agentic workflows・Expo Hosting の個別ページ・AI エージェント向けプロンプト（`<AgentPrompt>`）・SDK ページ `versions/v58.0.0/sdk/observe`。公式は EAS Build / Update / Hosting を Expo Build / Update / Hosting に改称済みで、更新したページは新名称に追従（`eas` コマンド名・`EAS_*` 環境変数は不変）
 - canary / next dist-tag と v55〜v57 のバージョン別ドキュメントは対象外
 
 ## ディレクトリ構成
@@ -88,6 +89,12 @@ skills/expo/
       module-config.md
       autolinking.md
       ...
+    modules-api-v2/            # Expo Modules API 2.0（beta、SDK 59+）
+      README.md
+      overview.md
+      modules.md
+      migrate-from-v1.md
+      ...
     sdk-app/                   # アプリ基盤系 SDK（Constants・Linking・Font 等）
       README.md
       expo.md
@@ -140,12 +147,25 @@ skills/expo/
       workflows-syntax.md
       workflows-pre-packaged-jobs.md
       ...
+    eas-observe/               # Expo Observe（性能監視・エラー・トレース）
+      README.md
+      get-started.md
+      eas-cli.md
+      configuration.md
+      ...
+    eas-simulators/            # Expo Simulators（クラウドの Android / iOS シミュレーター）
+      README.md
+      get-started.md
+      cli.md
+      security.md
+      ...
   samples/
     README.md
     eas-development-build-setup.md
     eas-production-build-submit.md
     workflow-pr-preview-update.md
     module-native-settings.md
+    module-native-settings-v2.md
     jest-expo-unit-testing.md
     tutorial-image-picker.md
     ...
@@ -181,6 +201,7 @@ skills/expo/
 | 開発フロー・Expo CLI・CNG / prebuild・development build・SDK アップグレードを知りたい | workflow | [references/workflow/README.md](references/workflow/README.md) |
 | Swift / Kotlin でネイティブモジュールを書きたい (Expo Modules API) | modules-api | [references/modules-api/README.md](references/modules-api/README.md) |
 | 既存ライブラリへの Expo Modules API 統合・autolinking・モック化を知りたい | modules-api | [references/modules-api/README.md](references/modules-api/README.md) |
+| Modules API 2.0 (beta, SDK 59+) の `@ExpoModule` / `@JS`・型生成・1.0 からの移行を知りたい | modules-api-v2 | [references/modules-api-v2/README.md](references/modules-api-v2/README.md) |
 | Constants / Linking / Font / SecureStore / SplashScreen / StatusBar を使いたい | sdk-app | [references/sdk-app/README.md](references/sdk-app/README.md) |
 | deep link・Universal Links・App Links を設定したい | sdk-app | [references/sdk-app/README.md](references/sdk-app/README.md) |
 | FileSystem / SQLite / Location / Contacts / Calendar / Sensors を使いたい | sdk-device-data | [references/sdk-device-data/README.md](references/sdk-device-data/README.md) |
@@ -195,5 +216,7 @@ skills/expo/
 | コード署名・ロールアウト・bundle diffing・アップデートのデバッグをしたい | eas-update | [references/eas-update/README.md](references/eas-update/README.md) |
 | ストア提出 (EAS Submit)・TestFlight・EAS Metadata を設定したい | eas-submit-workflows | [references/eas-submit-workflows/README.md](references/eas-submit-workflows/README.md) |
 | EAS Workflows の YAML・pre-packaged jobs・EAS 環境変数・webhooks を使いたい | eas-submit-workflows | [references/eas-submit-workflows/README.md](references/eas-submit-workflows/README.md) |
+| Expo Observe で起動・描画性能、エラー、トレースを監視したい | eas-observe | [references/eas-observe/README.md](references/eas-observe/README.md) |
+| Expo Simulators（`eas simulator:*`、REST API、エージェント・CI からのクラウドシミュレーター操作）を使いたい | eas-simulators | [references/eas-simulators/README.md](references/eas-simulators/README.md) |
 | 典型的な使い方を知りたい | samples | [samples/README.md](samples/README.md) |
 | インストール・CLI コマンドを知りたい | scripts | [scripts/README.md](scripts/README.md) |

@@ -1,5 +1,5 @@
 ---
-source: https://github.com/TanStack/virtual/blob/@tanstack/react-virtual@3.14.26/examples/react/table/src/main.tsx
+source: https://github.com/TanStack/virtual/blob/@tanstack/react-virtual@3.15.4/examples/react/table/src/main.tsx
 ---
 
 # Virtualizing a `@tanstack/react-table` body
@@ -110,8 +110,10 @@ thead {
 - `count` is `rows.length` from `table.getRowModel()`, not the raw data length, so it stays correct through sorting/filtering.
 - Table rows cannot be absolutely positioned, so only the visible rows are rendered, with a spacer `<tr>` above (`paddingTop`, the first visible row's `start`) and below (`paddingBottom`, `getTotalSize()` minus the last visible row's `end`). The spacers keep the table as tall as all of its rows, so the sticky header stays in place while scrolling.
 - Changed since `@tanstack/react-virtual@3.14.21`: that version wrapped the table in a `getTotalSize()`-high `<div>` and offset each row with `translateY(virtualRow.start - index * virtualRow.size)`; the spacer-row approach replaces it.
-- The sample condenses the official example (sorting handlers and header sort indicators are omitted). Pinned to the `@tanstack/react-virtual@3.14.26` tag (fetched 2026-11-14).
-- Source: https://github.com/TanStack/virtual/blob/@tanstack/react-virtual@3.14.26/examples/react/table/src/main.tsx
-- Source: https://github.com/TanStack/virtual/blob/@tanstack/react-virtual@3.14.26/examples/react/table/src/index.css (fetched 2026-11-14)
+- The sample condenses the official example (sorting handlers and header sort indicators are omitted). Pinned to the `@tanstack/react-virtual@3.15.4` tag (fetched 2026-12-23).
+- Source: https://github.com/TanStack/virtual/blob/@tanstack/react-virtual@3.15.4/examples/react/table/src/main.tsx
+- Source: https://github.com/TanStack/virtual/blob/@tanstack/react-virtual@3.15.4/examples/react/table/src/index.css (fetched 2026-12-23)
 - The `.container` rule (fixed `height`, `overflow: auto`) is required for virtualization to work, and `thead { position: sticky }` keeps the header in place.
+- When rows are measured, give columns a fixed or minimum width (for example `table-layout: fixed`); content-sized columns can keep the layout from settling.
+- Source: https://github.com/TanStack/virtual/blob/@tanstack/react-virtual@3.15.4/docs/api/virtualizer.md (fetched 2026-12-23)
 - Sorting/column state (`useReactTable`'s `state`/`onSortingChange`) is independent of virtualization — wire it up as usual on the table instance.

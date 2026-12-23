@@ -1,0 +1,197 @@
+---
+source: https://github.com/TanStack/form/tree/@tanstack/react-form@1.33.6/examples/react/query-integration
+---
+
+# TanStack Query integration
+
+Initial values loaded with `useQuery` and submission through `useMutation`.
+
+## Signature / Usage
+
+`src/index.tsx`:
+
+Adapted (not in the official docs): `db.saveUser` is awaited, and the Reset button calls `preventDefault()`.
+
+```tsx
+import * as React from 'react'
+import { createRoot } from 'react-dom/client'
+
+import { TanStackDevtools } from '@tanstack/react-devtools'
+import { formDevtoolsPlugin } from '@tanstack/react-form-devtools'
+import { useForm } from '@tanstack/react-form'
+import {
+  QueryClient,
+  QueryClientProvider,
+  useMutation,
+  useQuery,
+} from '@tanstack/react-query'
+
+import type { AnyFieldApi } from '@tanstack/react-form'
+
+function FieldInfo({ field }: { field: AnyFieldApi }) {
+  return (
+    <>
+      {field.state.meta.isTouched && !field.state.meta.isValid ? (
+        <em>{field.state.meta.errors.join(',')}</em>
+      ) : null}
+      {field.state.meta.isValidating ? 'Validating...' : null}
+    </>
+  )
+}
+
+class DB {
+  private data: { firstName: string; lastName: string }
+
+  constructor() {
+    this.data = { firstName: 'FirstName', lastName: 'LastName' }
+  }
+
+  getData(): { firstName: string; lastName: string } {
+    return { ...this.data }
+  }
+
+  async saveUser(value: { firstName: string; lastName: string }) {
+    this.data = value
+    return value
+  }
+}
+
+// Dummy Database to emulate server-side actions
+const db = new DB()
+
+export default function App() {
+  const { data, isLoading, refetch } = useQuery({
+    queryKey: ['data'],
+    queryFn: async () => {
+      await new Promise((resolve) => setTimeout(resolve, 1000))
+      return db.getData()
+    },
+  })
+
+  const saveUserMutation = useMutation({
+    mutationFn: async (value: { firstName: string; lastName: string }) => {
+      await new Promise((resolve) => setTimeout(resolve, 1000))
+      await db.saveUser(value)
+    },
+  })
+
+  const form = useForm({
+    defaultValues: {
+      firstName: data?.firstName ?? '',
+      lastName: data?.lastName ?? '',
+    },
+    onSubmit: async ({ formApi, value }) => {
+      // Do something with form data
+      await saveUserMutation.mutateAsync(value)
+
+      // Invalidating query to recheck fresh data
+      await refetch()
+
+      // Reset the form to start-over with a clean state
+      formApi.reset()
+    },
+  })
+
+  if (isLoading) return <p>Loading..</p>
+
+  return (
+    <div>
+      <h1>Simple Form Example</h1>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault()
+          e.stopPropagation()
+          form.handleSubmit()
+        }}
+      >
+        <div>
+          {/* A type-safe field component*/}
+          <form.Field
+            name="firstName"
+            validators={{
+              onChange: ({ value }) =>
+                !value
+                  ? 'A first name is required'
+                  : value.length < 3
+                    ? 'First name must be at least 3 characters'
+                    : undefined,
+              onChangeAsyncDebounceMs: 500,
+              onChangeAsync: async ({ value }) => {
+                await new Promise((resolve) => setTimeout(resolve, 1000))
+                return (
+                  value.includes('error') && 'No "error" allowed in first name'
+                )
+              },
+            }}
+            children={(field) => {
+              // Avoid hasty abstractions. Render props are great!
+              return (
+                <>
+                  <label htmlFor={field.name}>First Name:</label>
+                  <input
+                    id={field.name}
+                    name={field.name}
+                    value={field.state.value}
+                    onBlur={field.handleBlur}
+                    onChange={(e) => field.handleChange(e.target.value)}
+                  />
+                  <FieldInfo field={field} />
+                </>
+              )
+            }}
+          />
+        </div>
+        <div>
+          <form.Field
+            name="lastName"
+            children={(field) => (
+              <>
+                <label htmlFor={field.name}>Last Name:</label>
+                <input
+                  id={field.name}
+                  name={field.name}
+                  value={field.state.value}
+                  onBlur={field.handleBlur}
+                  onChange={(e) => field.handleChange(e.target.value)}
+                />
+                <FieldInfo field={field} />
+              </>
+            )}
+          />
+        </div>
+        <form.Subscribe
+          selector={(state) => [state.canSubmit, state.isSubmitting]}
+          children={([canSubmit, isSubmitting]) => (
+            <>
+              <button type="submit" disabled={!canSubmit}>
+                {isSubmitting ? '...' : 'Submit'}
+              </button>
+              <button
+                type="reset"
+                onClick={(e) => {
+                  e.preventDefault()
+                  form.reset()
+                }}
+              >
+                Reset
+              </button>
+            </>
+          )}
+        />
+      </form>
+    </div>
+  )
+}
+```
+
+## Notes
+
+- Source: https://github.com/TanStack/form/tree/@tanstack/react-form@1.33.6/examples/react/query-integration (tag @tanstack/react-form@1.33.6, commit 9e4588b; retrieved 2026-12-23)
+- Without `await`, a failed save would not reach the mutation. Without `preventDefault()`, the native form reset also runs; the official `simple` example prevents it.
+- The omitted part mounts `App` inside a `QueryClientProvider`, which `useQuery` and `useMutation` require, together with the Devtools plugin.
+- Requires `@tanstack/react-query` (see the `tanstack-query` skill).
+
+## Related
+
+- [Async Initial Values](../references/guides/async-initial-values.md)
+- [Simple form](./simple.md)

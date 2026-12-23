@@ -30,12 +30,12 @@ convenience init(inspectorWithViewController: NSViewController)
 | `automaticMaximumThickness` | `CGFloat` | The maximum thickness when the item resizes due to automatic sizing |
 | `holdingPriority` | `NSLayoutConstraint.Priority` | The priority for the item to hold its size |
 | `allowsFullHeightLayout` | `Bool` | Whether full-height sidebars appear in the window after you set a style mask |
-| `automaticallyAdjustsSafeAreaInsets` | `Bool` | When true, the item's safe area insets are adjusted for overlaid content (sidebars / inspectors) |
+| `automaticallyAdjustsSafeAreaInsets` | `Bool` | When true, the item's safe area insets are adjusted for overlaid content (sidebars / inspectors) (macOS 26.0+) |
 | `titlebarSeparatorStyle` | `NSTitlebarSeparatorStyle` | The type of separator between the title bar and content of a window |
-| `topAlignedAccessoryViewControllers` | `[NSSplitViewItemAccessoryViewController]` | Accessory view controllers at the top of the item |
-| `bottomAlignedAccessoryViewControllers` | `[NSSplitViewItemAccessoryViewController]` | Accessory view controllers at the bottom of the item |
-| `addTopAlignedAccessoryViewController(_:)` / `insertTopAlignedAccessoryViewController(_:at:)` / `removeTopAlignedAccessoryViewController(at:)` | methods | Manage top accessories |
-| `addBottomAlignedAccessoryViewController(_:)` / `insertBottomAlignedAccessoryViewController(_:at:)` / `removeBottomAlignedAccessoryViewController(at:)` | methods | Manage bottom accessories |
+| `topAlignedAccessoryViewControllers` | `[NSSplitViewItemAccessoryViewController]` | Accessory view controllers at the top of the item (macOS 26.0+) |
+| `bottomAlignedAccessoryViewControllers` | `[NSSplitViewItemAccessoryViewController]` | Accessory view controllers at the bottom of the item (macOS 26.0+) |
+| `addTopAlignedAccessoryViewController(_:)` / `insertTopAlignedAccessoryViewController(_:at:)` / `removeTopAlignedAccessoryViewController(at:)` | methods | Manage top accessories (macOS 26.0+) |
+| `addBottomAlignedAccessoryViewController(_:)` / `insertBottomAlignedAccessoryViewController(_:at:)` / `removeBottomAlignedAccessoryViewController(at:)` | methods | Manage bottom accessories (macOS 26.0+) |
 | `unspecifiedDimension` (class) | `CGFloat` | A constant that resets a dimension's value (ObjC: `NSSplitViewItemUnspecifiedDimension`) |
 
 ## Notes

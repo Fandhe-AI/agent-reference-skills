@@ -22,8 +22,8 @@ func runModal() -> NSApplication.ModalResponse
 | `nameFieldLabel` | `String!` | Label text in front of the filename field |
 | `allowedContentTypes` | `[UTType]` | Content types to which you can save |
 | `allowsOtherFileTypes` | `Bool` | Whether the user may save with an extension not in the allowed types |
-| `currentContentType` | `UTType?` | Currently selected content type |
-| `showsContentTypes` | `Bool` | Whether to show a popup list for selecting the saved file type |
+| `currentContentType` | `UTType?` | Currently selected content type (macOS 15.0+) |
+| `showsContentTypes` | `Bool` | Whether to show a popup list for selecting the saved file type (macOS 15.0+) |
 | `canCreateDirectories` | `Bool` | Whether the panel displays UI for creating directories |
 | `canSelectHiddenExtension` | `Bool` | Whether the panel shows UI for hiding or showing filename extensions |
 | `isExtensionHidden` | `Bool` | Whether to display filename extensions |
