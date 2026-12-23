@@ -49,7 +49,7 @@ Profile {
 - `DynamicInstructions` describes the content and tools; a `LanguageModelSession.DynamicProfile` orchestrates transitions between session configurations.
 - `LanguageModelSession.Profile` conforms to `LanguageModelSession.DynamicProfile` and includes all the same modifiers used to configure a unit of work.
 - When a profile and a subprofile both register a life cycle callback, the framework calls both.
-- `onToolOutput(perform:)` has two overloads on separate DocC pages: a zero-argument closure and one that receives `Transcript.ToolCall` and `Transcript.ToolOutput` (see dynamic-profile.md). The example uses the latter.
+- `onToolOutput(perform:)` has two overloads on the same DocC page: a zero-argument closure and one that receives `Transcript.ToolCall` and `Transcript.ToolOutput` (see dynamic-profile.md). The example uses the latter.
 - Source fetched 2026-12-23 (DocC JSON; no version in URL).
 
 ## Related

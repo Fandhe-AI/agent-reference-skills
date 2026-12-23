@@ -1,5 +1,5 @@
 ---
-source: https://developer.apple.com/documentation/foundationmodels/languagemodel
+source: https://developer.apple.com/documentation/foundationmodels/languagemodel, https://developer.apple.com/documentation/foundationmodels/languagemodel/supportsdataattachmenttype(_:), https://developer.apple.com/documentation/foundationmodels/languagemodel/supportsdataentrytype(_:)
 ---
 
 # LanguageModel
