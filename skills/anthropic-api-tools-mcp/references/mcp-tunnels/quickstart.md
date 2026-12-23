@@ -38,6 +38,7 @@ services:
 
 ## Notes
 
+- This page covers MCP tunnels on Claude Platform (research preview). A tunnel for claude.ai in Claude Enterprise has its own setup, credentials and procedures: see [claude-enterprise-overview.md](./claude-enterprise-overview.md) (checked 2026-12-23).
 - Source: https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/quickstart (fetched 2026-11-14)
 - Each tunnel belongs to one workspace (pick it in the Console workspace picker; page `platform.claude.com/settings/workspaces/default/mcp-tunnels`). Leave "Set up programmatic access" off for this path. After registering `ca.crt` via Add certificate, the "Needs certificate" badge disappears.
 - Server cert SAN covers `${TUNNEL_DOMAIN}` and `*.${TUNNEL_DOMAIN}`, `extendedKeyUsage = serverAuth`, 90-day validity; the guide also has PowerShell variants of every step.

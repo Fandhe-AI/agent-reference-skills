@@ -57,7 +57,7 @@ MAX_IDLE_SECONDS = 1800
 def run_loop() -> None:
     while True:
         response = client.messages.create(
-            model="claude-opus-5-5",
+            model="claude-opus-5-6",
             max_tokens=1024,
             tools=tools,
             messages=messages,
@@ -156,7 +156,7 @@ What the loop does after each kind of response:
 - Store history with two helpers: if a Claude response follows the last results, add a new `user` message; otherwise put new results in that same message and let a newer result of a call replace the older one (empty or left-out responses).
 - Adapting it: replace the tools; give slow work a time limit and make sure the cleanup can stop it (child processes included); enforce risky steps per handle-async-tool-output-safely.md; answer failures with a `failed` result instead of letting an error end the loop (otherwise calls stay `running` and a later send can return the `unexpected tool_use_id` error); catch overload / connection errors and retry with delay and limit if work must outlast the SDK retries; set the post-turn wait longer than your slowest tool; repeat what identifies the work in errors; for progress updates change the result-collecting code and the add-results helper (see manage-async-tool-calls.md); stop waiting when the user sends a message; save `messages` right after the loop ends the calls.
 - The tool runner does not support async tools, so the loop calls the API itself.
-- Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tool-loop (fetched 2026-12-10)
+- Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tool-loop (fetched 2026-12-10) (model, platform or error-code details updated 2026-12-23)
 
 ## Related
 

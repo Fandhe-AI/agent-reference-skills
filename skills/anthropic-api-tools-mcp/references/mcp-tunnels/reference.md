@@ -48,6 +48,7 @@ routes:
 
 ## Notes
 
+- This page covers MCP tunnels on Claude Platform (research preview). A tunnel for claude.ai in Claude Enterprise has its own setup, credentials and procedures: see [claude-enterprise-overview.md](./claude-enterprise-overview.md) (checked 2026-12-23).
 - Source: https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/reference (fetched 2026-11-14)
 - Tunnels API required headers: `Authorization: Bearer <WIF-exchanged token>`, `anthropic-version: 2026-10-21` (the page previously showed `2023-06-01`), `anthropic-beta: mcp-tunnels-2026-06-22`. Endpoints cover create / list / archive tunnels, CA certificates (`POST /v1/tunnels/{tunnel_id}/certificates`), reveal / rotate token; see the `endpoints/tunnels-*` pages.
 - Routes: lookup is exact hostname first, then with the `tunnel_domain` suffix stripped; only the hostname matters (path and query are forwarded unchanged). Each value must be exactly `scheme://host:port` (port mandatory); a path is rejected at config load with `invalid upstream (must be scheme://host:port)`. `log_level`: `debug`, `info`, `warn`, `error`. When `tunnel_domain` is empty, `routes` keys must be full hostnames.
