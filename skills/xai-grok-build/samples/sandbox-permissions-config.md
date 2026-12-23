@@ -58,11 +58,12 @@ rules = [
 - The sandbox is off by default (Landlock on Linux, Seatbelt on macOS). Child-network blocking is enforced on Linux only; it is a no-op on macOS for `read-only` / `strict`.
 - Built-in profiles do not permanently protect paths such as `~/.ssh`; use a custom `deny` list. Built-in names cannot be redefined for selection.
 - `permission_mode = "always-approve"` skips tool-call approval; use it only in a disposable environment, ideally together with a sandbox profile.
+- A remembered "always allow" grant still prompts for dangerous patterns such as `rm` and `git push`, but an explicit config or CLI allow rule auto-approves them: the `git *` rule above also covers `git push` unless you add a deny. `deny` rules and PreToolUse hooks still apply under always-approve.
 - `deny` always wins over `allow`. `--allow` / `--deny` take the same patterns per invocation.
 - For untrusted trees, pair a strict profile with narrow permission allows (or headless `dontAsk`).
 - These are Grok Build settings, separate from Claude Code permissions and sandboxing, OpenAI Codex approvals and sandbox, and OpenCode permissions.
-- Source: https://docs.grok.com/build/features/sandbox (retrieved 2026-12-07)
-- Source: https://docs.grok.com/build/features/permissions (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/features/sandbox (retrieved 2026-12-24)
+- Source: https://docs.grok.com/build/features/permissions (retrieved 2026-12-24)
 
 ## Related
 
