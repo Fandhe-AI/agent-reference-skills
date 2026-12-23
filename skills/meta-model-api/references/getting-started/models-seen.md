@@ -4,7 +4,7 @@ source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab8103
 
 # Models seen in the cookbook
 
-Model IDs from three cookbook READMEs (the root, `08_muse_ember/`, and `09_muse_image_video/`); this is neither every ID in the cookbook nor the list of models the API serves.
+Model IDs from five cookbook READMEs (the root, `05_muse_image/01_image_api_fundamentals/`, `07_sam/01_api_basics/`, `08_muse_ember/`, and `09_muse_image_video/`); this is neither every ID in the cookbook nor the list of models the API serves.
 
 ## Signature / Usage
 
@@ -33,17 +33,21 @@ Parameters shown in the cookbook at a734562; not an exhaustive list.
 | `muse-spark-1.3` | Muse Spark, the default model of the cookbook |
 | `muse-ember-1.0` | Muse Ember, for high-volume, repeated work |
 | `muse-ember-1.1` | Muse Ember that can also plan and coordinate a job |
-| `muse-image-2.0` | Image model (`MUSE_IMAGE_MODEL` default) |
+| `muse-image-1.0` | Image model used through the Responses API |
+| `muse-image-2.0` | Image model used through `/v1/images/*` (`MUSE_IMAGE_MODEL` default) |
 | `muse-video-2.0` | Video model (`MUSE_VIDEO_MODEL` default) |
+| `sam-3.1` | Image and video segmentation through the Responses API |
 
 ## Notes
 
 - At the pinned commit the cookbook README states a 1,048,576-token context window for `muse-spark-1.3` and that the preview is free. Both can change.
 - No GA or preview status is assigned to individual models here.
-- The `body.json` in the cURL example is a request body you write yourself; see the image generation recipes for its fields.
+- The `body.json` in the cURL example is a request body you write yourself; see [Images generations endpoint](../images/generations.md) for its fields.
 - To check what a key can use, call [List models](./list-models.md).
 - Other recipe READMEs name further model IDs that are not in this table.
 - Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/README.md (commit a734562; retrieved 2026-12-23)
+- Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/05_muse_image/01_image_api_fundamentals/README.md (commit a734562; retrieved 2026-12-23)
+- Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/07_sam/01_api_basics/README.md (commit a734562; retrieved 2026-12-23)
 - Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/08_muse_ember/README.md (commit a734562; retrieved 2026-12-23)
 - Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/09_muse_image_video/README.md (commit a734562; retrieved 2026-12-23)
 
