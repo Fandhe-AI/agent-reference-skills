@@ -28,7 +28,7 @@ gcloud config set disable_prompts true
 Use a credential configuration file for Workload Identity Federation (preferred) or a service account key file.
 
 ```bash
-gcloud auth login --cred-file=CONFIGURATION_FILE
+gcloud auth login --cred-file=CONFIGURATION_PATH
 ```
 
 ### Read single values with `value(...)`
@@ -97,7 +97,7 @@ gcloud compute instances list --filter=name:instance-1 \
 - Run the project and service account loops only against projects you own; they list keys for every project the credentials can see.
 - Source: https://docs.cloud.google.com/sdk/docs/scripting-gcloud (retrieved 2026-11-14)
 - Source: https://docs.cloud.google.com/sdk/docs/properties (retrieved 2026-11-14)
-- Source: https://docs.cloud.google.com/sdk/docs/authorizing (retrieved 2026-11-14)
+- Source: https://docs.cloud.google.com/sdk/docs/authenticate (retrieved 2026-12-24)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference (Google Cloud CLI 593.0.0 help for `--quiet`, retrieved 2026-11-14)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/topic/configurations (Google Cloud CLI 593.0.0 help, retrieved 2026-11-14)
 
