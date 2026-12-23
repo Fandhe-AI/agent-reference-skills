@@ -16,10 +16,10 @@ KiCad — クロスプラットフォームのオープンソース EDA (Electro
 
 ## 対象バージョン
 
-- KiCad 10.0 系（docs.kicad.org/10.0/en/ は点リリースを区別しない。最新は 10.0.8、2026-10-29）
-- 出典: `kicad/services/kicad-doc` の `10.0` ブランチ commit `8acc7624`（2026-11-12、タグ `10.0.8` 以降）。2026-11-14 取得
-- 10.0.7 から 10.0.8 / 同 commit までの docs 差分は pcbnew の Board finish 記述のみで、反映済み
-- CLI オプション（`kicad-cli` マニュアルの全 `--` オプション 173 件）は references / samples / scripts に全件存在を確認済み
+- KiCad 10.0 系（docs.kicad.org/10.0/en/ は点リリースを区別しない。最新は 10.0.9、2026-12-12 公開）
+- 出典: `kicad/services/kicad-doc` のタグ `10.0.9`（commit `e3eb1f2f`、2026-12-11。`10.0` ブランチの HEAD と同じ）。2026-12-23 取得
+- 10.0.7 から 10.0.9 までの docs 差分は pcbnew の Board finish 記述（反映済み）と版数ファイルのみ。旧 pin `8acc7624` から 10.0.9 までは版数ファイルのみ
+- CLI オプション（`kicad-cli` マニュアルのオプション表にある `--` オプション 173 件）は references / samples / scripts に全件存在を確認済み
 
 ## ディレクトリ構成
 
