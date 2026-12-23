@@ -21,36 +21,18 @@ Source: https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/
 - TypeScript 7 uses the Language Server Protocol (LSP); other editors work through their LSP support (check your editor's documentation).
 - VS Code: a dedicated TypeScript 7 extension is available. Toggle it with the "Disable TypeScript 7 Language Server" and "Enable TypeScript 7 Language Server" commands from the command palette. The announcement says VS Code itself will ship TypeScript 7 support in the coming weeks.
 - Visual Studio: the latest version automatically enables TypeScript 7 based on your workspace.
-- TypeScript 7 does not yet expose a stable programmatic API. Tools that embed TypeScript (such as Volar) can only rely on TypeScript 6.0 for now.
+- TypeScript 7.0 exposed no stable programmatic API, so tools that embed TypeScript had to rely on TypeScript 6.0. TypeScript 7.1 ships a new API and content mappers (https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/, retrieved 2026-12-23); tools written against the 6.0 API still need TypeScript 6.0.
 
-## TypeScript 6.0 and earlier (JS implementation): editor setup
+## VS Code
 
-> The settings below are from the legacy Nightly Builds handbook page and describe the JavaScript implementation (`node_modules/typescript/lib`). They are not documented for the TypeScript 7 native build.
+Source: https://www.typescriptlang.org/docs/handbook/nightly-builds.html (retrieved 2026-12-23, TypeScript-Website `0f42ac7`)
 
-### VS Code: switch the workspace TypeScript
+To run the nightly editing experience for JavaScript and TypeScript, install the JavaScript and TypeScript Nightly Extension: https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.vscode-typescript-nightly
+
+For TypeScript 6.0 and earlier, you can also point VS Code at a workspace `typescript` package via `.vscode/settings.json`:
 
 ```json
 "typescript.tsdk": "<path to your folder>/node_modules/typescript/lib"
 ```
 
-Add to `.vscode/settings.json`. Requires a TypeScript 6.x (JavaScript implementation) in `node_modules/typescript`, e.g. `npm install -D typescript@6`. `typescript@next` now ships the TypeScript 7 native build, which does not provide this `lib` language service.
-
-### Sublime Text
-
-```json
-"typescript_tsdk": "<path to your folder>/node_modules/typescript/lib"
-```
-
-Add to the `Settings - User` file. Requires TypeScript 6.x in `node_modules/typescript` (see the VS Code note above).
-
-### IntelliJ IDEA
-
-```text
-# Mac (Preferences > Languages & Frameworks > TypeScript)
-/usr/local/lib/node_modules/typescript/lib
-
-# Windows (File > Settings > Languages & Frameworks > TypeScript)
-C:\Users\USERNAME\AppData\Roaming\npm\node_modules\typescript\lib
-```
-
-Path to set as the TypeScript Version when installed via npm. Requires TypeScript 6.x installed (see the VS Code note above).
+> Note: the official page does not limit this setting to a version. It is limited here because the published `typescript@7.1.2` package has no `lib/tsserver.js` (checked 2026-12-23). For TypeScript 7, use the extension described in "TypeScript 7 editor support" above.

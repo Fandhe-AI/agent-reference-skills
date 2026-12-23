@@ -60,7 +60,7 @@ source: https://www.typescriptlang.org/tsconfig/#Modules_6244
 - `types`: modules not in the `types` array add no globals (e.g. `process`, `expect`) and have no auto-import suggestions; it does not affect `import`ed `@types/*` modules. `typeRoots` instead selects whole folders; when set, only packages under `typeRoots` are included.
 - `resolvePackageJsonImports` applies to lookups starting with `#` (subpath imports) from a file whose ancestor directory contains a `package.json`.
 - `noUncheckedSideEffectImports`: errors when a side-effect import such as `import "oops-this-module-does-not-exist"` cannot be resolved; for CSS/asset imports add an ambient wildcard declaration such as `declare module "*.css" {}`.
-- Changed (7.0): the Go-based compiler is documented to keep the same types and errors as 6.0; options deprecated in 6.0 are not supported in 7.0 (see the 6.0 release notes above).
+- Changed (7.0): the Go-based compiler is documented to keep the same types and errors as 6.0, and intentional differences are listed in the [TypeScript 7.0](../versions/typescript-7-0.md) version notes; options deprecated in 6.0 are not supported in 7.0 (see the 6.0 release notes above).
 
 `paths` example from the official page:
 

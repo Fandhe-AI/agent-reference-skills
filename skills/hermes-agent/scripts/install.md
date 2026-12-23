@@ -1,6 +1,6 @@
 # Install
 
-Hermes Agent のインストールと依存パッケージ（PM 管理）の操作。対象は v1.0.2 の公式ドキュメント（インストーラーの手順そのものは v0.22.2 から変更なし）。
+Hermes Agent のインストールと依存パッケージ（PM 管理）の操作。対象は v1.0.8 の公式ドキュメント（インストーラーの手順そのものは v0.22.2 から変更なし）。
 
 ## クイックインストール（Linux / macOS / WSL2）
 
@@ -101,7 +101,11 @@ hermes pm status
 hermes pm repair
 ```
 
-`doctor` は固定済みツールの状態を lock と照合し（PM の uv キャッシュの破損エントリも検出し、`--repair` で除去して再取得させる）、`status` は直近の sync / update レシートを JSON で表示し、`repair` は記録済みの Python 依存セットを新しい世代として再構築する。
+`doctor` は固定済みツールの状態を lock と照合し（PM の uv キャッシュの破損エントリも検出し、`--repair` で除去して再取得させる）、`status` は直近の sync / update レシートを JSON で表示し、`repair` は記録済みの Python 依存セットを新しい世代として再構築する。アプリ内更新後の初回起動では、有効なプラグインの `python_dependencies` が同梱環境で満たせない場合に自動同期が走る。`security.allow_lazy_installs: false` ではこの自動同期が拒否されるため、`hermes pm repair` で明示的に環境を構築する。
+
+開発用チェックアウトでは `hermes pm install --test-environment[=EXTRAS]` で隔離テスト環境も最新化する（`EXTRAS` はカンマ区切り、省略時は `[all]`。`source ./activate` が自動で実行する）。
+
+PM は npm 製ツール（pnpm・npm）を設定済みの npm registry から取得し、`http://` の registry も許容する（SHA256 で検証）。これも拒否するには `hermes config set security.require_https_downloads true` を実行し、`registry=` を `https://` のミラーに向ける（平文 URL の取得は `refusing non-https url` で失敗する）。
 
 ## Android / Termux
 
@@ -110,7 +114,7 @@ pkg update
 pkg install hermes-agent
 ```
 
-> **警告**: 公式ドキュメント（v1.0.2）は「Termux パッケージは現在確実には動作しない」と明記している（修正作業中）。安定版（stable）の Termux リリースはまだ公開されておらず、手順は `canary` チャンネルを使う（`stable` の URL は 404）。事前に署名付き APT リポジトリの設定（公開鍵の取得とフィンガープリント検証、`hermes-agent.list` の作成）が必要で、手順は公式の Android / Termux ページを参照する。`install.sh` は Termux では使わない。
+> **警告**: 公式ドキュメント（v1.0.8）は「Termux パッケージは現在確実には動作しない」と明記している（修正作業中）。安定版（stable）の Termux リリースはまだ公開されておらず、手順は `canary` チャンネルを使う（`stable` の URL は 404）。事前に署名付き APT リポジトリの設定（公開鍵の取得とフィンガープリント検証、`hermes-agent.list` の作成）が必要で、手順は公式の Android / Termux ページを参照する。`install.sh` は Termux では使わない。
 
 ## アップデート
 
@@ -120,6 +124,10 @@ hermes update --set-channel main      # main の全コミットを追従
 hermes update --set-channel stable    # リリースのみに戻す
 hermes update --channel main          # 今回のみ main を対象（設定は保存されない）
 ```
+
+スクリプトや cron では `hermes update --yes`（`-y`）でプロンプトに止まらず実行する。設定の移行は適用されるが API キーの入力は省かれるため、後で `hermes config migrate` を実行する。ローカルのソース変更の扱い（復元か破棄か）は `updates.non_interactive_local_changes` に従う。
+
+Windows で更新を妨げるプロセスは `hermes update --list-venv-holders` で調べる（読み取り専用。`{pid, exe, argv, kind}` の JSON 一覧を出力し、空きなら終了コード `0`、保持プロセスがあれば `3`。Linux / macOS では常に空）。
 
 > **警告**: `--set-channel stable` はチェックアウトを最新リリースのコミットに pin する。現在のチェックアウトが新しくても古いリリースへ戻る場合がある。
 
@@ -140,6 +148,6 @@ v1.0.0 の変更: Termux の APT は `canary` チャンネル（`hermes-canary` 
 
 v0.23 の変更: PM のブラウザ用 optional package は `agent-browser` から `chromium` に改称。JavaScript ツールは npm から pnpm に移行（開発者向けコマンドは `pnpm install --frozen-lockfile` など）。`hermes pm doctor --repair`、`hermes pm install --without <EXTRA>` / `--extra <EXTRA>` が追加。インストーラーは新規インストールを最新 stable リリースに置き、main の先頭には `--channel main`（Windows は `-Channel main`）を渡す。Termux の `chromium` はシステムの `pkg install chromium` があれば使われる（無ければブラウザツールは使えない）。
 
-- Source: https://hermesagent.com/docs/reference/package-management (pinned to v1.0.3, retrieved 2026-12-13)
-- Source: https://hermesagent.com/docs/getting-started/updating (pinned to v1.0.3, retrieved 2026-12-13)
-- Source: https://hermesagent.com/docs/getting-started/termux (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/reference/package-management (pinned to v1.0.3, retrieved 2026-12-13; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
+- Source: https://hermesagent.com/docs/getting-started/updating (pinned to v1.0.3, retrieved 2026-12-13; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
+- Source: https://hermesagent.com/docs/getting-started/termux (pinned to v1.0.3, retrieved 2026-12-13; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
