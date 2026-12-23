@@ -4,7 +4,7 @@ Performance analysis and code debugging utilities for GPU applications running o
 
 ## Signature / Usage
 
-Source-level debugging of a HIP application:
+Source-level debugging of a HIP application (`./hipTexObjPitch` is the program name used by the official example; replace it with your own):
 
 ```bash
 rocgdb ./hipTexObjPitch

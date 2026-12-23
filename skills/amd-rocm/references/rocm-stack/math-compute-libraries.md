@@ -6,7 +6,7 @@ Deep-learning kernels, BLAS operations, kernel primitives, and mathematical func
 
 Link a library through its CMake package (rocBLAS shown).
 
-Snippet taken from https://github.com/ROCm/rocm-examples/blob/therock-10.2/Libraries/rocBLAS/level_1/dot/CMakeLists.txt
+Snippet taken from https://github.com/ROCm/rocm-examples/blob/therock-10.2/Libraries/rocBLAS/level_1/dot/CMakeLists.txt (abridged). The full file defines the target name earlier with `set(example_name rocblas_dot)`; set your own name before using these lines.
 
 ```cmake
 find_package(rocblas REQUIRED)

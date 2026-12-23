@@ -4,7 +4,7 @@ Tools and environment variables for diagnosing HIP application faults and tracin
 
 ## Signature / Usage
 
-Adapted (not in the official docs): the `PATH` value is quoted.
+Adapted (not in the official docs): the `PATH` value is quoted. `./hipTexObjPitch` is the program name used by the official example; replace it with your own application.
 
 ```bash
 export PATH="$PATH:/opt/rocm/bin"
