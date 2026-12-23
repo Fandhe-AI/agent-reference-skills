@@ -42,7 +42,6 @@ import {
 - `ObserveOffsetCallBack` is `(offset: number, isScrolling: boolean) => void` (not exported by name in the docs; defined in `virtual-core` source).
 - The standalone `measureElement` types its `instance` as `Virtualizer<any, TItemElement, any>` (as in the source); the `Virtualizer` option of the same name receives `Virtualizer<TScrollElement, TItemElement>` — see [Virtualizer](./virtualizer.md).
 - `elementScroll` and `windowScroll` both delegate to the same internal `scrollWithAdjustments` implementation.
-
 - `measureElement` order in virtual-core 3.22.2: (1) with `useCachedMeasurements`, the cached size or `estimateSize`; (2) the `ResizeObserverEntry`'s `borderBoxSize`; (3) only when there is no entry, the cached size; (4) `offsetWidth` / `offsetHeight`. The official Virtualizer docs still say `getBoundingClientRect()`.
 - `observeElementRect` reads the element's `clientWidth` / `clientHeight`; `observeWindowRect` reads `innerWidth` / `innerHeight`.
 - With `horizontal` and `isRtl`, the offset read by `observeElementOffset` / `observeWindowOffset` is negated (window virtualizers since virtual-core 3.19.18).

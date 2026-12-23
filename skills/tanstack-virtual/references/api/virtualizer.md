@@ -99,7 +99,7 @@ export class Virtualizer<TScrollElement = unknown, TItemElement = unknown> {
 - virtual-core 3.20.0: added `onSettled`; with `anchorTo: 'end'`, a `paddingStart`-only change keeps the reading position; the first report of a row rendered again after leaving the range counts as a first measurement.
 - virtual-core 3.21.0: added the `TKey` type parameter.
 - virtual-core 3.22.0: added `measure({ keepMeasured: true })`; `laneAssignmentMode: 'measured'` caches lanes by item key.
-- virtual-core 3.22.2: rows stay rendered while `useCachedMeasurements` is on and the list is hidden with `display: none`; without `initialOffset`, the existing scroll position is kept on mount.
+- virtual-core 3.22.2: rows stay rendered while `useCachedMeasurements` is on and the list is hidden with `display: none`; without `initialOffset`, the existing scroll position is kept on mount; with `initialOffset`, a virtualizer that reattaches to the same scroll element after something else scrolled it starts from the element's current position.
 - Source: https://github.com/TanStack/virtual/blob/@tanstack/react-virtual@3.15.4/docs/api/virtualizer.md (fetched 2026-12-23)
 - Source: https://github.com/TanStack/virtual/blob/@tanstack/virtual-core@3.22.2/packages/virtual-core/CHANGELOG.md (fetched 2026-12-23)
 - Source: https://github.com/TanStack/virtual/blob/@tanstack/virtual-core@3.22.2/packages/virtual-core/src/index.ts (type parameters) (fetched 2026-12-23)
