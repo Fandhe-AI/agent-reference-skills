@@ -67,7 +67,7 @@ skills/openai-images-video/
 | mask / reference images を使った画像編集、Responses API の `image_generation` ツール、モデレーション・エラー処理 | images | [references/images/README.md](references/images/README.md) |
 | GPT Image モデル選択（2.6 / 2.5 の Sunburst / Flare）・complexity・SVG / GIF 出力・markup 編集・プロンプト設計・既存 workflow の移行 | images | [references/images/README.md](references/images/README.md) |
 | 画像入力（vision）を Responses/Chat Completions に渡す、`detail` レベル指定 | vision | [references/vision/README.md](references/vision/README.md) |
-| image token の仕組み、vision の制約、vision fine-tuning | vision | [references/vision/README.md](references/vision/README.md) |
+| image token の仕組み、vision の制約、vision fine-tuning（2026-12-15 停止済み・履歴参照のみ） | vision | [references/vision/README.md](references/vision/README.md) |
 | 画像入力トークン・コストの見積もり（calculator、30,000-patch 上限） | vision | [references/vision/README.md](references/vision/README.md) |
 | Sora による動画生成、videos エンドポイントのジョブライフサイクル・ポーリング（2026-09-24 終了済み・履歴参照のみ） | video | [references/video/README.md](references/video/README.md) |
 | 動画の extend / edits、characters・reference frame、バッチレンダリングとライブラリ管理（2026-09-24 終了済み・履歴参照のみ） | video | [references/video/README.md](references/video/README.md) |
