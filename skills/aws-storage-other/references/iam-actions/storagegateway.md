@@ -272,6 +272,7 @@ Snippet taken from https://docs.aws.amazon.com/storagegateway/latest/vgw/Deletin
 
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_storagegateway.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - Source: https://docs.aws.amazon.com/storagegateway/latest/vgw/DeletingASnapshot.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/storagegateway/latest/vgw/DeletingASnapshot.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
+- Caution about the policy example above (https://docs.aws.amazon.com/storagegateway/latest/vgw/DeletingASnapshot.html): it allows `ec2:DeleteSnapshot` with `Resource` `"*"`, so it permits deleting any EBS snapshot that the other policies do not protect, not only snapshots of Storage Gateway volumes.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related

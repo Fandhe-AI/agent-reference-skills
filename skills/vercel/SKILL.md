@@ -10,7 +10,7 @@ description: >
 user-invocable: false
 ---
 
-対象バージョン: vercel.com/docs Markdown twins (取得日 2026-11-14、`references/cli/` は 2026-12-10 に再取得し 66.0.0〜68.9.0 のリリースノートを反映) / Vercel CLI 68.9.0 / @vercel/blob 2.9.0 / @vercel/global-config 1.5.1 / @vercel/functions 3.12.2
+対象バージョン: vercel.com/docs Markdown twins (取得日 2026-11-14、`references/cli/` は 2026-12-10 に再取得し 66.0.0〜68.9.0 のリリースノートを反映。`vercel.json`・`maxDuration`・Schedules・ランタイム版・SDK の差分は 2026-12-24 に再取得し、CLI 69.8.0 までのリリースノートを反映) / Vercel CLI 68.9.0（`references/cli/` は 68.9.0 が基準で、69 系の変更は未反映。`references/cli/` 以外でも、反映したのは前記の項目だけ） / @vercel/blob 3.0.1 / @vercel/global-config 1.5.1 / @vercel/functions 4.0.8
 
 ## ディレクトリ構成
 
@@ -249,6 +249,7 @@ skills/vercel/
 | CLI コマンドの使い方を知りたい（deploy, dev, env, rollback など） | cli | [references/cli/README.md](references/cli/README.md) |
 | CLI のグローバルオプション（--token, --scope, --debug）を確認したい | cli | [references/cli/README.md](references/cli/README.md) |
 | board・networking（PrivateLink）・page-integrity・oidc-policies・ai-gateway・security scans の CLI、66〜68 のリリースノート由来の変更（`--confirm-name`、ネイティブバイナリ化）を知りたい | cli | [references/cli/README.md](references/cli/README.md) |
+| Cron Jobs から Schedules（`vercel.json` の `schedules`、public beta）への移行を知りたい | configuration | [references/configuration/README.md](references/configuration/README.md) |
 | 請求・予算・請求書（billing / budgets / usage。contract は 66.6.0 で削除済み）、モニター・ドレイン・CI・テンプレート・Schedules の CLI を知りたい | cli | [references/cli/README.md](references/cli/README.md) |
 | Blob の TTL（ttlDays / setTtl）を知りたい | storage/vercel-blob | [references/storage/vercel-blob/README.md](references/storage/vercel-blob/README.md) |
 | vercel.json / vercel.ts の設定項目を確認したい | configuration | [references/configuration/README.md](references/configuration/README.md) |

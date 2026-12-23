@@ -18,7 +18,7 @@ Base URL: `https://websecurityscanner.googleapis.com`. Methods are listed by `id
 - Creates a new ScanConfig.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`ScanConfig` (v1, v1beta)](../../rest-schemas/websecurityscanner/websecurityscanner.md#scanconfig), [`ScanConfig` (v1alpha)](../../rest-schemas/websecurityscanner/websecurityscanner.md#scanconfig-v1alpha); Response: [`ScanConfig` (v1, v1beta)](../../rest-schemas/websecurityscanner/websecurityscanner.md#scanconfig), [`ScanConfig` (v1alpha)](../../rest-schemas/websecurityscanner/websecurityscanner.md#scanconfig-v1alpha)
-- Request body fields that not every version has (Discovery documents): `exportToSecurityCommandCenter`, `ignoreHttpStatusErrors`, `managedScan`, `riskLevel`, `staticIpScan` (v1, v1beta only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `exportToSecurityCommandCenter`, `ignoreHttpStatusErrors`, `riskLevel`, `staticIpScan` (v1, v1beta only). Send only the fields of the version you call. Output-only response field that not every version has (Discovery documents): `managedScan` (v1, v1beta only; described as "output only" in the v1, v1beta schema, so do not send it in a request body).
 
 ### `websecurityscanner.projects.scanConfigs.delete`
 
@@ -51,7 +51,7 @@ Base URL: `https://websecurityscanner.googleapis.com`. Methods are listed by `id
 - Updates a ScanConfig. This method supports partial update of a ScanConfig. Authorization requires the following IAM (https://cloud.google.com/iam/docs/) permission on the specified resource `scan_config.name`: - `cloudsecurityscanner.scans.update`
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`ScanConfig` (v1, v1beta)](../../rest-schemas/websecurityscanner/websecurityscanner.md#scanconfig), [`ScanConfig` (v1alpha)](../../rest-schemas/websecurityscanner/websecurityscanner.md#scanconfig-v1alpha); Response: [`ScanConfig` (v1, v1beta)](../../rest-schemas/websecurityscanner/websecurityscanner.md#scanconfig), [`ScanConfig` (v1alpha)](../../rest-schemas/websecurityscanner/websecurityscanner.md#scanconfig-v1alpha)
-- Request body fields that not every version has (Discovery documents): `exportToSecurityCommandCenter`, `ignoreHttpStatusErrors`, `managedScan`, `riskLevel`, `staticIpScan` (v1, v1beta only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `exportToSecurityCommandCenter`, `ignoreHttpStatusErrors`, `riskLevel`, `staticIpScan` (v1, v1beta only). Send only the fields of the version you call. Output-only response field that not every version has (Discovery documents): `managedScan` (v1, v1beta only; described as "output only" in the v1, v1beta schema, so do not send it in a request body).
 
 ### `websecurityscanner.projects.scanConfigs.scanRuns.crawledUrls.list`
 
