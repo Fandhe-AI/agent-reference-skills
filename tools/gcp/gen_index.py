@@ -78,7 +78,7 @@ OUT_REASON = {
 }
 # IAM のサービスページを持たない対象外の項目（gcloud グループ・docs のまとまり）。out-of-scope.md の Notes に出す（apimig の選定、2026-11-30）
 EXTRA_OUT = [
- ('Cloud API Registry, gcloud group `api-registry`', 'every command of the group in gcloud 593.0.0 is removed, and the error message points to `gcloud alpha agent-registry` (the successor, owned by `gcp-agent-platform`); it is not Apigee Registry (`apigeeregistry`, owned by `gcp-api-management`)'),
+ ('Cloud API Registry, gcloud group `api-registry` only (the IAM role page is in `gcp-api-management`)', 'every command of the group in gcloud 593.0.0 is removed, and the error message points to `gcloud alpha agent-registry` (the successor, owned by `gcp-agent-platform`); it is not Apigee Registry (`apigeeregistry`, owned by `gcp-api-management`)'),
  ('Google Distributed Cloud air-gapped', 'the docs under https://docs.cloud.google.com/distributed-cloud/hosted/docs/latest/ describe a product that uses its own `gdcloud` CLI and KRM API and has no matching IAM service page, gcloud group or Discovery document; it is out of scope in line with `gcp-gke`, which covers only Google Distributed Cloud (software only)'),
 ]
 # 理由だけが残らないよう、OUT_REASON の svc が product_map で OUT であることを検査する
