@@ -155,8 +155,8 @@ skills/gcp-gemini-enterprise-cx/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-21（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14（IAM roles-permissions の機械生成分）
-- REST ページは `google-api-python-client` 同梱の Discovery document から機械生成（v2.202.0、commit `ff24987`）
+- 取得日: 2026-11-21（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14（IAM roles-permissions の機械生成分）、2026-12-23（REST・スキーマの Discovery document の更新分）
+- REST ページは `google-api-python-client` 同梱の Discovery document から機械生成（v2.204.1、commit `e891d4c`）
 - 機械生成は `references/rest/` `references/rest-schemas/` `references/iam/`。他の 8 カテゴリは公式ガイド由来の手書き
 - 製品専用の gcloud グループは無いため gcloud の機械生成ページは持たない。共通コマンドの例の一部は他の公式ページから借りる。`get-started.md` は gcloud 593.0.0 の help から借り、Notes に `Snippet taken from` で出典を記す。`cx-agent-studio-deploy-evaluate-access/vpc-service-controls.md` はコマンドの形を CX Insights の export ガイドから借り（Notes の `Adapted from the official docs`）、`--condition=None` の根拠は gcloud 593.0.0 の help。`ccai-platform-overview-setup/vpc-service-controls.md` は `gcloud access-context-manager perimeters create` の gcloud 593.0.0 help と VPC Service Controls の context-aware access ガイドから借りる（Notes の `Snippet taken from`）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）

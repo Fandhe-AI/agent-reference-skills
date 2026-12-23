@@ -14,7 +14,7 @@ var params = MLImageClassifier.ModelParameters(
         classifier: .logisticRegressor
     )
 )
-let classifier = MLImageClassifier(
+let classifier = try MLImageClassifier(
     trainingData: .labeledDirectories(at: url),
     parameters: params
 )
@@ -34,6 +34,7 @@ let classifier = MLImageClassifier(
 
 - macOS 10.14+, iOS 15.0+, iPadOS 15.0+, Mac Catalyst 15.0+, visionOS 1.0+
 - `featureExtractor` and `validationData` properties are deprecated; use `algorithm` and `validation` respectively
+- Source: https://developer.apple.com/documentation/createml/mlimageclassifier/modelparameters-swift.struct (retrieved 2026-12-24)
 
 ## Related
 

@@ -312,7 +312,7 @@ Each helper function expects a version value from a corresponding enum-like clas
 - `AdotLambdaLayerJavaAutoInstrumentationSdkVersion`
 - `AdotLambdaLayerGenericSdkVersion`
 
-For more examples, see our [the integration test](https://github.com/aws/aws-cdk/blob/v2.278.0/packages/@aws-cdk-testing/framework-integ/test/aws-lambda/test/integ.lambda-adot.ts).
+For more examples, see our [the integration test](https://github.com/aws/aws-cdk/blob/v2.279.0/packages/@aws-cdk-testing/framework-integ/test/aws-lambda/test/integ.lambda-adot.ts).
 
 If you want to retrieve the ARN of a legacy ADOT Lambda layer without enabling ADOT in a Lambda function:
 
@@ -398,12 +398,63 @@ const fn = new lambda.Function(this, 'MyFunction', {
 });
 ```
 *Note:* If adding the `durableConfig` property to an existing lambda function, a resource replacement will be triggered.
-For the resource replacement to succeed, you cannot explicitly set the `functionName` parameter, or else it will
-result in CloudFormation deployment errors. Modifying the parameters within `durableConfig` will not trigger a resource replacement.
+For the resource replacement to succeed, you cannot keep the same explicitly set `functionName`. Use a new name or
+omit it, or else it will result in CloudFormation deployment errors. Modifying the parameters within `durableConfig` will not trigger a resource replacement.
 
 *Further Note:* Deletion for durable functions will wait for all running executions to complete. CloudFormation will wait up to 1 hour,
 after which the stack update or deletion will timeout. If you have functions that are stuck deleting, please check if there
 are any running executions for the function.
+
+Lambda encrypts durable execution data at rest by default. To use a
+customer managed key instead, pass it through `durableConfig.kmsKey`:
+
+```ts
+import * as kms from 'aws-cdk-lib/aws-kms';
+
+const kmsKey = new kms.Key(this, 'MyKey');
+const fn = new lambda.Function(this, 'MyFunction', {
+  functionName: 'my-durable-function',
+  runtime: lambda.Runtime.NODEJS_LATEST,
+  handler: 'index.handler',
+  code: lambda.Code.fromAsset(path.join(__dirname, 'lambda-handler')),
+  durableConfig: { executionTimeout: Duration.hours(1), retentionPeriod: Duration.days(30), kmsKey },
+});
+```
+
+The key must be a symmetric encryption key in the function's Region, not an alias. CDK grants the
+permissions from
+[Encrypting Lambda durable execution data](https://docs.aws.amazon.com/lambda/latest/dg/durable-encryption.html)
+in two places:
+
+- The execution role gets `kms:Decrypt` in its IAM policy, conditioned on `kms:ViaService` and the
+  function's encryption context. KMS applies this IAM policy only when the key policy has the default
+  root statement. A `kms.Key` has it unless you pass your own `policy` without it. CDK cannot add a
+  policy to a role imported with `mutable: false`, so grant that role `kms:Decrypt` yourself.
+- The key policy gets a statement for the Lambda service principal, with `kms:Decrypt` and
+  `kms:GenerateDataKey`, conditioned on `aws:SourceAccount`, `aws:SourceArn` and the encryption context.
+
+If the key is imported, or is a `kms.CfnKey` whose `keyPolicy` is not a JSON object, CDK cannot edit the
+key policy and emits the `durableConfigKmsKeyPolicyNotEditable` warning. Add the Lambda service principal
+statement to the key policy yourself.
+
+If the key is in another account, CDK emits the `durableConfigKmsKeyCrossAccount` warning. The key policy
+must then also allow the execution role, the identity that deploys the function, and durable execution
+operators. Add those statements yourself.
+
+CDK adds no statements for the function author or for durable execution operators. With the default root
+statement, the identity that deploys the function needs `kms:DescribeKey`, `kms:Decrypt` and
+`kms:GenerateDataKey` in its IAM policies, and operators need `kms:Decrypt` in theirs.
+
+Set `functionName` to a literal string to scope the statements to the function. Without it, they match
+every function in the account and Region, and CDK emits a warning. Adding `durableConfig` to an existing
+function replaces it, so you can set a new literal `functionName` in the same deployment. Don't keep an
+existing custom name, as the note above describes. If the function already has `durableConfig`, setting
+`functionName` replaces it.
+
+CDK adds these statements only for the key currently set in `durableConfig.kmsKey`. Removing or switching
+it removes them from the old key's policy and the role's policy on the next deployment, and running
+executions keep the key they started with. Before you do, grant the old key yourself, and keep the grant
+until running executions on it finish. Operators who read retained executions need their own `kms:Decrypt`.
 
 ### AutoScaling
 
@@ -1262,13 +1313,13 @@ has one global domain, so its requests are signed with SigV4a for the Region set
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_lambda-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
+- Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_lambda-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.279.0, tarball SHA-256 cf72720f30a837c4b0ab5ca59ca36ca7157dc6ecf9d8ad9c2d6c1538346559ca; https://github.com/aws/aws-cdk tag v2.279.0; retrieved 2026-12-24)
 - Adapted (not in the official docs): in the S3 Files example, the mount targets are kept in a `mountTargets` variable, and `fn.node.addDependency(mountTarget)` makes the function wait for each `CfnMountTarget`; the source example creates no dependency. No separate `allowFrom` is added because `FileSystem.fromS3FilesAccessPoint` already allows TCP 2049 to the mount target security group (a second rule would duplicate it).
 - Adapted (not in the official docs): in the "AutoScaling" integration test block, the CDK source tree imports `../../aws-applicationautoscaling`, `../../core`, `../../cx-api` and `../lib` were replaced with `aws-cdk-lib/aws-applicationautoscaling`, `aws-cdk-lib`, `aws-cdk-lib/cx-api` and `aws-cdk-lib/aws-lambda`.
 - Part 2 of 3 of https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_lambda-readme.html
-- Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); part 2 holds the source lines 1269-2515 (from "Defining event filter criteria" through the "Authentication" section of WebFunction); the "Event Sources" heading of the source is repeated at the top of this part so that the subsection keeps its parent; the mixed `__x__` and `**x**` strong markers of the source are kept and MD050 is disabled for the file by a comment; the in-page link to the `FunctionRuntimeConfig` mixin is written with the absolute URL of the source page (MD051), because that section is in part 3; the wording is unchanged.
+- Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); part 2 holds the source lines 1269-2566 (from "Defining event filter criteria" through the "Authentication" section of WebFunction); the "Event Sources" heading of the source is repeated at the top of this part so that the subsection keeps its parent; the mixed `__x__` and `**x**` strong markers of the source are kept and MD050 is disabled for the file by a comment; the in-page link to the `FunctionRuntimeConfig` mixin is written with the absolute URL of the source page (MD051), because that section is in part 3; the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnAlias ↔ AWS::Lambda::Alias, CfnCapacityProvider ↔ AWS::Lambda::CapacityProvider, CfnCodeSigningConfig ↔ AWS::Lambda::CodeSigningConfig, CfnEventInvokeConfig ↔ AWS::Lambda::EventInvokeConfig, CfnEventSourceMapping ↔ AWS::Lambda::EventSourceMapping, CfnFunction ↔ AWS::Lambda::Function, CfnLayerVersion ↔ AWS::Lambda::LayerVersion, CfnLayerVersionPermission ↔ AWS::Lambda::LayerVersionPermission, CfnMicrovmImage ↔ AWS::Lambda::MicrovmImage, CfnNetworkConnector ↔ AWS::Lambda::NetworkConnector, CfnPermission ↔ AWS::Lambda::Permission, CfnResourcePolicy ↔ AWS::Lambda::ResourcePolicy, CfnRuntime ↔ AWS::Lambda::Runtime, CfnRuntimeAlias ↔ AWS::Lambda::RuntimeAlias, CfnRuntimeVersion ↔ AWS::Lambda::RuntimeVersion, CfnUrl ↔ AWS::Lambda::Url, CfnVersion ↔ AWS::Lambda::Version, CfnWebFunction ↔ AWS::Lambda::WebFunction, CfnWebFunctionEndpoint ↔ AWS::Lambda::WebFunctionEndpoint, CfnWebFunctionRevision ↔ AWS::Lambda::WebFunctionRevision
-- Corrected from the official docs: the source says "test/integ.lambda-adot.ts"; it is the target of the link text "the integration test" and a relative link, which is not a page of this documentation, so it is written as https://github.com/aws/aws-cdk/blob/v2.278.0/packages/@aws-cdk-testing/framework-integ/test/aws-lambda/test/integ.lambda-adot.ts (tag v2.278.0, retrieved 2026-12-06).
+- Corrected from the official docs: the source says "test/integ.lambda-adot.ts"; it is the target of the link text "the integration test" and a relative link, which is not a page of this documentation, so it is written as https://github.com/aws/aws-cdk/blob/v2.279.0/packages/@aws-cdk-testing/framework-integ/test/aws-lambda/test/integ.lambda-adot.ts (tag v2.279.0, retrieved 2026-12-24).
 - Caution: the KMS key policy example uses `"Resource": "*"`, which in a key policy refers to the key itself, and `bucket.arnForObjects('*')` covers every object in the bucket; narrow both to what the function needs in real use.
 - Caution: the account IDs and ARNs in the examples (for example `123456789012`, `111122223333`) are placeholders. The bundling example runs `pip install -r requirements.txt` during `cdk synth`; review and pin the dependencies in that file.
 - Distance: Lambda functions are the aws-lambda skill; running code on Cloudflare Workers, Vercel or Google Cloud Run functions is the cloudflare-workers, vercel and gcp-run skills. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.

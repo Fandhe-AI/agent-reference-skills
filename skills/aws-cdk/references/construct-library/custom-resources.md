@@ -133,7 +133,9 @@ def is_complete(event, context):
 
 The user-defined `onEvent` AWS Lambda function is invoked whenever a resource
 lifecycle event occurs. The function is expected to handle the event and return
-a response to the framework that, at least, includes the physical resource ID.
+a response to the framework. Every field of that response is optional: the
+framework substitutes a default when the physical resource ID is omitted,
+although returning it explicitly is still recommended.
 
 If `onEvent` returns successfully, the framework will submit a "SUCCESS" response
 to AWS CloudFormation for this resource operation.  If the provider is
@@ -162,7 +164,7 @@ The return value from `onEvent` must be a JSON object with the following fields:
 
 | Field                | Type    | Required | Description                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | -------------------- | ------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `PhysicalResourceId` | String  | No       | The allocated/assigned physical ID of the resource. If omitted for `Create` events, the event's `RequestId` will be used. For `Update`, the current physical ID will be used. If a different value is returned, CloudFormation will follow with a subsequent `Delete` for the previous ID (resource replacement). For `Delete`, it will always return the current physical resource ID, and if the user returns a different one, an error will occur. |
+| `PhysicalResourceId` | String  | No       | The allocated/assigned physical ID of the resource. When omitted, the framework substitutes the event's `RequestId` for `Create`, and the current physical ID for `Update` and `Delete`. Returning a *different* ID from an `Update` means the resource was replaced, so CloudFormation follows with a `Delete` for the previous ID. Returning a different ID from a `Delete` is not allowed: the framework fails the operation with an error. |
 | `Data`               | JSON    | No       | Resource attributes, which can later be retrieved through `Fn::GetAtt` on the custom resource object.                                                                                                                                                                                                                                                                                                                                                 |
 | `NoEcho`             | Boolean | No       | Whether to mask the output of the custom resource when retrieved by using the `Fn::GetAtt` function and to mask the `Data` values.                                                                                                                                                                                                                                                                                                                                                 |
 | *any*                | *any*   | No       | Any other field included in the response will be passed through to `isComplete`. This can sometimes be useful to pass state between the handlers.                                                                                                                                                                                                                                                                                                     |
@@ -1043,7 +1045,7 @@ new s3deploy.BucketDeployment(stack, 's3deploy', {
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.custom_resources-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
+- Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.custom_resources-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.279.0, tarball SHA-256 cf72720f30a837c4b0ab5ca59ca36ca7157dc6ecf9d8ad9c2d6c1538346559ca; https://github.com/aws/aws-cdk tag v2.279.0; retrieved 2026-12-24)
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged except for the adaptations listed below.
 - Adapted from the official docs: in the "CustomResourceConfig" log retention example, `ReceiptRuleSet` is created with `stack` as its scope instead of `app`, because the `stack` is defined directly above and a construct that is not a `Stack` cannot be created in the `App` scope.
 - Caution: `AwsCustomResourcePolicy.ANY_RESOURCE` and the `PolicyStatement` with `resources: ['*']` in the examples are intentionally broad; for real use, restrict the IAM statements to the resources the custom resource needs.

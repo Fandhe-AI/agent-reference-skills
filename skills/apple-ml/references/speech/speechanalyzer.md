@@ -80,7 +80,7 @@ Declaration: `final actor SpeechAnalyzer`.
 |------|------|-------------|
 | `init(modules:options:)` | initializer | Creates an analyzer. |
 | `init(inputSequence:modules:options:analysisContext:volatileRangeChangedHandler:)` | initializer | Creates an analyzer that analyzes the given input sequence autonomously. |
-| `init(inputAudioFile:modules:options:analysisContext:finishAfterFile:volatileRangeChangedHandler:)` | initializer | Creates an analyzer that analyzes an audio file autonomously. |
+| `init(inputAudioFile:modules:options:analysisContext:finishAfterFile:volatileRangeChangedHandler:)` | initializer, `async throws` | Creates an analyzer that analyzes an audio file autonomously. |
 | `Options` | struct | Analysis processing options (`priority`, `ignoresResourceLimits`, `ModelRetention`). |
 | `modules` / `setModules(_:)` | property / method | Adds or removes modules. |
 | `analyzeSequence(_:)` | `async throws -> CMTime?` | Analyzes an input sequence, returning when the sequence terminates. |
@@ -89,14 +89,14 @@ Declaration: `final actor SpeechAnalyzer`.
 | `cancelAnalysis(before:)` | method | Stops analyzing audio predating the given time. |
 | `finalize(through:)` | `async throws` | Finalizes the modules' analyses. |
 | `cancelAndFinishNow()` | `async` | Finishes analysis immediately. |
-| `finalizeAndFinishThroughEndOfInput()` | method | Finalizes and finishes at the end of the input. |
-| `finalizeAndFinish(through:)` | method | Finishes analysis after finalizing results for a given time-code. |
-| `finish(after:)` | method | Finishes analysis after the given time. |
+| `finalizeAndFinishThroughEndOfInput()` | method, `async throws` | Finalizes and finishes at the end of the input. |
+| `finalizeAndFinish(through:)` | method, `async throws` | Finishes analysis after finalizing results for a given time-code. |
+| `finish(after:)` | method, `async throws` | Finishes analysis after the given time. |
 | `static bestAvailableAudioFormat(compatibleWith:)` | `async -> AVAudioFormat?` | Best-quality audio format the modules can work with, from assets installed on the device. |
 | `static bestAvailableAudioFormat(compatibleWith:considering:)` | `async -> AVAudioFormat?` | Same, taking the natural format of the audio into account. |
 | `prepareToAnalyze(in:)` / `prepareToAnalyze(in:withProgressReadyHandler:)` | methods | Proactively load system resources ("preheat") after setting modules. |
 | `setVolatileRangeChangedHandler(_:)` / `volatileRange` | method / property | Monitor analysis. |
-| `setContext(_:)` / `context` | method / property | Manage the `AnalysisContext`. |
+| `setContext(_:)` / `context` | method, `async throws` / property, `{ get async }` | Manage the `AnalysisContext`. |
 
 ## Notes
 
@@ -109,7 +109,7 @@ Declaration: `final actor SpeechAnalyzer`.
 - Select an `Options.ModelRetention` option to keep resources cached for later analyzers; `SpeechModels.endRetention()` releases them.
 - Distinct from `SFSpeechRecognizer` (callback / delegate based, older API).
 - Usage snippet adapted from the official overview: added `await` / adjusted `try` to match the declarations (`supportedLocale(equivalentTo:)` is `async`, `cancelAndFinishNow()` is `async` non-throwing); `bestAvailableAudioFormat(compatibleWith:)` returns an Optional, so it is unwrapped with `guard let`; the audio-supply `Task` calls `inputBuilder.finish()` via `defer` and wraps conversion in `do` / `catch` so a thrown conversion error does not leave `analyzeSequence` waiting forever.
-- Source: https://developer.apple.com/documentation/speech/speechanalyzer
+- Source: https://developer.apple.com/documentation/speech/speechanalyzer (retrieved 2026-12-24)
 
 ## Related
 

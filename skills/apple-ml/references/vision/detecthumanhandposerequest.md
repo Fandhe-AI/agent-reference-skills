@@ -16,7 +16,7 @@ Creating a request: `init(_ revision: DetectHumanHandPoseRequest.Revision?)`. Pe
 |------|------|-------------|
 | `maximumHandCount` | `Int` | The maximum number of hands to detect in an image |
 | `supportedJointNames` | `[HumanHandPoseObservation.JointName]` | The joint names the request supports |
-| `supportedJointsGroupNames` | `[HumanHandPoseObservation.JointsGroupName]` | The joint group names the request supports |
+| `supportedJointsGroupNames` | `[HumanHandPoseObservation.JointsGroupName] { get throws }` | The joint group names the request supports |
 | `revision` | `DetectHumanHandPoseRequest.Revision` | The algorithm or implementation the request uses |
 | `supportedRevisions` | `[DetectHumanHandPoseRequest.Revision]` | (static) The collection of revisions the request supports |
 
@@ -25,7 +25,7 @@ Creating a request: `init(_ revision: DetectHumanHandPoseRequest.Revision?)`. Pe
 - iOS 18.0+ / iPadOS 18.0+ / Mac Catalyst 18.0+ / macOS 15.0+ / tvOS 18.0+ / visionOS 2.0+
 - `struct` (value type) conforming to `ImageProcessingRequest`, `VisionRequest`, `Sendable`, `Equatable`, `Hashable`, `CustomStringConvertible`.
 - Hand joints of a body can alternatively be obtained with `DetectHumanBodyPoseRequest.detectsHands`.
-- Source: https://developer.apple.com/documentation/vision/detecthumanhandposerequest
+- Source: https://developer.apple.com/documentation/vision/detecthumanhandposerequest (retrieved 2026-12-24)
 
 ## Related
 

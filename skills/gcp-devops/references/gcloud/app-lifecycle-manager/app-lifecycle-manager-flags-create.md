@@ -27,10 +27,20 @@ SYNOPSIS
         [--variants=[booleanValue=BOOLEANVALUE],[description=DESCRIPTION],
           [doubleValue=DOUBLEVALUE],
           [id=ID],[integerValue=INTEGERVALUE],[stringValue=STRINGVALUE]]
-        [GCLOUD_WIDE_FLAG ...]
+        [--with-default-evaluation] [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To create a simple boolean flag with a default Disabled state, run:
+    To create a simple boolean flag with a default Disabled state using
+    --with-default-evaluation, run:
+
+        $ gcloud beta app-lifecycle-manager flags create my-feature-flag \
+          --key=enable_new_feature --flag-value-type=bool \
+          --unit-kind=my-service-unit --with-default-evaluation \
+          --location=global \
+          --project=PROJECT_ID
+
+    An equivalent command without the --with-default-evaluation shortcut
+    explicitly specifies the Enabled and Disabled variants and defaultVariant:
 
         $ gcloud beta app-lifecycle-manager flags create my-feature-flag \
           --key=enable_new_feature --flag-value-type=bool \
@@ -48,7 +58,7 @@ EXAMPLES
           --key=beta_rollout --flag-value-type=bool \
           --unit-kind=my-service-unit --flag-set=my-flag-set \
           --description="A beta feature flag" --state=in-development \
-          --location=global \
+          --with-default-evaluation --location=global \
           --project=PROJECT_ID
 
     To create a percentage rollout (10% Enabled) using a userID attribute, run:
@@ -128,14 +138,15 @@ EXAMPLES
 | `gcloud beta app-lifecycle-manager flags create` | `--location=LOCATION` | OPTIONAL FLAGS | For resources \[flag, unit-kind\], provides fallback value for resource location attribute. |
 | `gcloud beta app-lifecycle-manager flags create` | `--state=STATE` | OPTIONAL FLAGS | Current state of the flag. |
 | `gcloud beta app-lifecycle-manager flags create` | `--variants=[booleanValue=BOOLEANVALUE],[description=DESCRIPTION],[doubleValue=DOUBLEVALUE],[id=ID],[integerValue=INTEGERVALUE],[stringValue=STRINGVALUE]` | OPTIONAL FLAGS | A list of variants. |
+| `gcloud beta app-lifecycle-manager flags create` | `--with-default-evaluation` | OPTIONAL FLAGS | If set, populates the flag with default boolean variants (Enabled=true and Disabled=false) and sets the default variant in the evaluation spec to Disabled. |
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
-- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the examples marked Adapted (see the Corrected lines above).
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: beta.
+- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23), except the examples marked Adapted (see the Corrected lines above).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: beta.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/beta/app-lifecycle-manager/flags/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

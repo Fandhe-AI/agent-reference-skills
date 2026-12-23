@@ -8,8 +8,6 @@ source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-mounting-
 
 You can attach an S3 file system to an Amazon ECS task definition and then deploy the task to access your S3 data from your containers.
 
-In Amazon ECS, S3 Files volume support is available for AWS Fargate and ECS Managed Instances at General Availability. S3 Files volumes are not supported on the Amazon EC2 launch type. If you configure an S3 Files volume in a task definition and attempt to run it on the EC2 launch type, the task will fail.
-
 ### Prerequisites
 
 Before you attach an S3 file system to an ECS task, make sure that you have the following:
@@ -61,8 +59,8 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-file
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-mounting-ecs.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-mounting-ecs.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-prereq-policies.html (retrieved 2026-12-02): the IAM policy a compute resource needs to read the linked S3 bucket, which this page's prerequisites point to.
+- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-mounting-ecs.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-mounting-ecs.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-prereq-policies.html (retrieved 2026-12-24): the IAM policy a compute resource needs to read the linked S3 bucket, which this page's prerequisites point to.
 
 ## Related
 

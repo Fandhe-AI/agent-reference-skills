@@ -21,14 +21,15 @@ All members below are static and available when `Self` is `_MLTensorRange`.
 | `range(_:stride:)` | `static func range(Range<Int>, stride: Int) -> any MLTensorRangeExpression` | Slices the tensor at the specified dimension |
 | `closedRange(_:stride:)` | `static func closedRange(ClosedRange<Int>, stride: Int) -> any MLTensorRangeExpression` | Slices the tensor at the specified dimension |
 | `partialRangeFrom(_:stride:)` | `static func partialRangeFrom(PartialRangeFrom<Int>, stride: Int) -> any MLTensorRangeExpression` | Slices the tensor at the specified dimension |
-| `partialRangeUpTo(_:stride:)` | `static func partialRangeUpTo(_:stride:)` | Slices the tensor at the specified dimension (full parameter types not shown on the source page) |
+| `partialRangeUpTo(_:stride:)` | `static func partialRangeUpTo(PartialRangeThrough<Int>, stride: Int = 1) -> any MLTensorRangeExpression` | Slices the tensor at the specified dimension |
 
 ## Notes
 
 - iOS 18.0+, iPadOS 18.0+, Mac Catalyst 18.0+, macOS 15.0+, tvOS 18.0+, visionOS 2.0+, watchOS 11.0+
+- The iOS 27.3 SDK `CoreML.swiftinterface` also declares a `partialRangeUpTo(_:stride:)` overload that takes `PartialRangeUpTo<Int>`; the `partialRangeUpTo(_:stride:)` page shows only the `PartialRangeThrough<Int>` form (https://developer.apple.com/documentation/coreml/mltensorrangeexpression/partialrangeupto(_:stride:))
 - Inherits from `Sendable`, `SendableMetatype`
 - Official guidance: don't use this type directly
-- Source: https://developer.apple.com/documentation/coreml/mltensorrangeexpression
+- Source: https://developer.apple.com/documentation/coreml/mltensorrangeexpression (retrieved 2026-12-24)
 
 ## Related
 

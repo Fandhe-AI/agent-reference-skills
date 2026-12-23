@@ -211,7 +211,7 @@ const server = createTestServer({
 			projectDir: "./workers/web",
 			envOverrides: { BROWSER: bindings.worker({ worker: "mock-browser" }) },
 		},
-		// The test Worker (mock-browser) that replaces the Browser Rendering binding
+		// The test Worker (mock-browser) that replaces the Browser Run binding
 		{ projectDir: "./workers/mock-browser" },
 	],
 });
@@ -328,6 +328,8 @@ test("loads a user profile", async ({ expect }) => {
 | `workers[].name` | Name of another Worker in the same build; the default Worker is run otherwise |
 | `workers[].envOverrides` | Replace variables, secrets, and declared bindings (`bindings.text()` / `json()` for variables and secrets; another Durable Object binding for a Durable Object; a same-type binding or `bindings.worker()` for other bindings) |
 | `workers[].miniflareConfig` | Inline Worker: a Miniflare Worker configuration with `manifest` (`mainModule`, `modules`); bindings take values directly, such as `{ type: "text", value }` |
+| `containers` | Set to `false` to run without Docker, skipping image pulls; `ctx.container` is then `undefined` in Durable Objects (test server 0.2.0 or later) |
+| `remoteBindings` | Whether remote bindings connect to their remote resources. Defaults to `true`; set to `false` to test without Cloudflare credentials (local bindings such as KV, D1 and R2 use local storage; calls to remote-only bindings such as AI and Vectorize throw) (0.2.0 or later) |
 | `server.listen()` / `reset()` / `close()` / `update()` / `debug()` / `fetch()` / `getWorker()` / `getLogs()` / `clearLogs()` | Server lifecycle and interaction; `reset()` recreates local storage and restores Workers to the options used when the session started |
 | `worker.getEnv()` / `getExport()` | Environment bindings and the default export's RPC methods |
 | `worker.applyD1Migrations(binding, { dir, pattern, table })` | Applies `.sql` files from `migrations` by default; throws for a remote D1 database |
@@ -341,8 +343,9 @@ test("loads a user profile", async ({ expect }) => {
 - Remote bindings use the same credentials as `cf` (a Wrangler login does not carry over): run `cf auth login`, or set `CLOUDFLARE_API_TOKEN` in CI. A Worker whose only remote bindings always run remotely (such as AI) starts without credentials and needs them only when a test calls one.
 - Types: without a config type, a handle's environment and exports are `any`. Resource bindings such as D1 and KV use the global types from `@cloudflare/workers-types`; include them in the TypeScript configuration (`"types": ["@cloudflare/workers-types", "node"]`) or they are typed as `any`.
 - Outbound `fetch()` from Workers is proxied through `globalThis.fetch()` in the Node environment, so `vi.spyOn(globalThis, "fetch")` or MSW can intercept it (same as the Wrangler variant).
-- Verified against `@cloudflare/test-server` 0.1.6 (npm `latest`, depends on miniflare 5.20261207.1): the published `dist/index.d.mts` declares `createTestServer(options?: TestServerOptions)`, `TestServerOptions.root`, worker entries with `projectDir`, `name`, `envOverrides`, and `miniflareConfig`, and `WorkerHandle` methods `getEnv`, `getExport`, `applyD1Migrations`, `getDurableObjectStorage`, `introspectWorkflow`, and `introspectWorkflowInstance`.
-- Source: https://developers.cloudflare.com/workers/testing/test-server/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
+- Verified against `@cloudflare/test-server` 0.3.2 (npm `latest`): the published `dist/index.d.mts` declares `createTestServer(options?: TestServerOptions)`, `TestServerOptions.root`, worker entries with `projectDir`, `name`, `envOverrides`, and `miniflareConfig`, the `containers` and `remoteBindings` options, and `WorkerHandle` methods `getEnv`, `getExport`, `applyD1Migrations`, `getDurableObjectStorage`, `introspectWorkflow`, and `introspectWorkflowInstance`.
+- `containers` / `remoteBindings` come from the release notes: https://github.com/cloudflare/workers-sdk/releases/tag/%40cloudflare%2Ftest-server%400.2.0
+- Source: https://developers.cloudflare.com/workers/testing/test-server/ (cloudflare-docs production `71961e3`, fetched 2026-12-24)
 
 ## Related
 
