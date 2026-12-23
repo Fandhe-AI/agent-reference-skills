@@ -45,6 +45,7 @@ For a `NavigationView` layout, set `IsSettingsVisible="true"` to add a built-in 
 - Use descriptive one-word section labels (e.g. "Accounts", not "Account settings").
 - Place an **About** section (app name, icon, version, links, legal info) at the bottom using a `SettingsExpander`.
 - `SettingsCard`, `SettingsExpander`, `NavigationView`, `ToggleSwitch`, `ComboBox` referenced here are Windows Community Toolkit / `Microsoft.UI.Xaml.Controls` (WinUI 3) types, distinct from `System.Windows.Controls` (WPF), the JS `@ark-ui/react` / `@chakra-ui/react` APIs, and Jetpack Compose.
+- Source: https://learn.microsoft.com/en-us/windows/apps/design/app-settings/guidelines-for-app-settings (retrieved 2026-12-23, windows-dev-docs main 9faccce8e)
 
 ### Apply and verify the theme
 
@@ -53,7 +54,6 @@ For a `NavigationView` layout, set `IsSettingsVisible="true"` to add a built-in 
 - Use theme resources for foreground and background brushes, including the navigation pane background; inspect the entire XAML shell, not just the settings card.
 - Verify each option in the running app, navigate to another page and back, and check that the selected option and visible theme agree. Check contrast themes separately, because they override the requested light or dark theme.
 - If a feature requires a binary dark-mode switch rather than the recommended three choices, define whether **Off** means Light or the system preference, and verify that behavior.
-- Source: https://learn.microsoft.com/en-us/windows/apps/design/app-settings/guidelines-for-app-settings (retrieved 2026-12-23, windows-dev-docs main 9faccce8e)
 
 ## Related
 

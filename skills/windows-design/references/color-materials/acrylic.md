@@ -5,7 +5,7 @@ Acrylic is a translucent `Brush` that replicates frosted glass, adding depth and
 ## Signature / Usage
 
 ```xaml
-<Grid Background="{ThemeResource AcrylicInAppFillColorDefaultBrush}">
+<Grid Background="{ThemeResource AcrylicInAppFillColorDefaultBrush}" />
 ```
 
 ```xaml
@@ -37,6 +37,7 @@ Acrylic is a translucent `Brush` that replicates frosted glass, adding depth and
 - Rendering acrylic is GPU-intensive; it is automatically disabled in Battery Saver mode, and users can turn off *Transparency effects* in Settings > Personalization > Colors. In High Contrast mode it is replaced by a solid color. Background acrylic additionally becomes solid when the window deactivates or on Xbox or in tablet mode.
 - Don't place accent-colored text or hyperlinks over acrylic — see Accessible color contrast for the underlying contrast-ratio rule.
 - Prefer an opaque background over acrylic for large vertical panes that section off content; reserve in-app acrylic for panes that overlap content (e.g. `NavigationView` Compact/Minimal panes).
+- Adapted: the official in-app acrylic page shows only the opening `<Grid ...>` tag; it is self-closed here so the snippet is well-formed XAML.
 - Source: https://learn.microsoft.com/en-us/windows/apps/design/style/acrylic (retrieved 2026-12-23, windows-dev-docs main 9faccce8e)
 - Source: https://learn.microsoft.com/en-us/windows/apps/develop/ui/in-app-acrylic (retrieved 2026-12-23, windows-dev-docs main 9faccce8e)
 
