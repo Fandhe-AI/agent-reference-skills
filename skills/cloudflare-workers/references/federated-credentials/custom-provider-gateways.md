@@ -198,7 +198,17 @@ Microsoft Entra ID federated identity credentials require `RS256` and the audien
 }
 ```
 
-Deploy the gateway, then add a federated identity credential on the Entra app registration with the printed issuer (`https://oidc.cloudflare.com/accounts/<ACCOUNT_ID>`), subject (`worker:<WORKER_ID>`), and that audience. The handler allows only the storage account host, replaces any caller `Authorization` header, and blocks redirects:
+Deploy the gateway, then add a federated identity credential on the Entra app registration with the printed issuer (`https://oidc.cloudflare.com/accounts/<ACCOUNT_ID>`), subject (`worker:<WORKER_ID>`), and that audience.
+
+The federated identity credential only lets the gateway get a token; it grants no access to blob data. Also assign the app's service principal the Azure RBAC role `Storage Blob Data Reader`, scoped to the container the gateway reads (`reports` in this example), or the read request fails with `403`. The container scope has this form:
+
+```text
+/subscriptions/<subscription-id>/resourceGroups/<resource-group-name>/providers/Microsoft.Storage/storageAccounts/<storage-account-name>/blobServices/default/containers/<container-name>
+```
+
+The handler allows only `GET` and `HEAD` requests under `/reports/` on the storage account host, replaces any caller `Authorization` header, and blocks redirects:
+
+Adapted (not in the official docs): the official handler forwards any method and path on the storage account host; this one adds a `GET` / `HEAD` check and a `/reports/` path prefix check, and therefore forwards no request body.
 
 ```ts
 interface CachedToken {
@@ -278,6 +288,14 @@ export default {
 			return new Response("Host not allowed", { status: 403 });
 		}
 
+		if (request.method !== "GET" && request.method !== "HEAD") {
+			return new Response("Method not allowed", { status: 405 });
+		}
+
+		if (!url.pathname.startsWith("/reports/")) {
+			return new Response("Path not allowed", { status: 403 });
+		}
+
 		const token = await getAzureToken(env);
 		const headers = new Headers(request.headers);
 		headers.set("Authorization", `Bearer ${token}`);
@@ -288,10 +306,6 @@ export default {
 		const response = await fetch(url, {
 			method: request.method,
 			headers,
-			body:
-				request.method === "GET" || request.method === "HEAD"
-					? undefined
-					: request.body,
 			redirect: "manual",
 		});
 
@@ -351,6 +365,8 @@ export default {
 - Never return `env.<BINDING>` or a raw token string from an RPC method or HTTP response: the recipient could authenticate as the gateway Worker's subject.
 - The application Worker examples do not authenticate their callers. Before exposing them publicly, authenticate the caller and restrict which data they can reach.
 - Token caching in module scope is per isolate. The examples refresh with a margin and drop the cached token on `401` when it is at least 60 seconds old.
+- A host allowlist alone is not enough for a `fetch()` gateway: any caller with the Service binding could use every method and path the access token permits. Restrict methods and paths in the gateway, and keep the role scope as narrow as those paths.
+- The role assignment step is not on the Cloudflare page. It follows Microsoft Learn, which also states that role assignment changes can take up to 10 minutes to take effect: https://learn.microsoft.com/en-us/azure/storage/blobs/assign-azure-role-data-access (fetched 2026-12-24)
 - Source: https://developers.cloudflare.com/workers/configuration/federated-credentials/custom-provider-gateways/ (cloudflare-docs production 548ef49a0, fetched 2026-12-24)
 
 ## Related

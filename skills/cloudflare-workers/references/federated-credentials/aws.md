@@ -58,13 +58,15 @@ aws iam create-role \
 
 Attach only the permissions the Worker needs (`permissions-policy.json`). The S3 examples use `s3:GetObject` to read an object. Grant `s3:PutObject` only if your Worker also uploads objects:
 
+Adapted (not in the official docs): the official policy allows both `s3:GetObject` and `s3:PutObject`; this one allows only `s3:GetObject`. Add `s3:PutObject` to `Action` for a Worker that uploads.
+
 ```json
 {
 	"Version": "2012-10-17",
 	"Statement": [
 		{
 			"Effect": "Allow",
-			"Action": ["s3:GetObject", "s3:PutObject"],
+			"Action": ["s3:GetObject"],
 			"Resource": "arn:aws:s3:::orders-bucket/*"
 		}
 	]
@@ -275,6 +277,7 @@ Not supported: presigned URLs, SigV4a, bidirectional HTTP/2 event streams, AWS C
 
 - Public beta.
 - The official page also has a `fetch()` example that uses the request path as the S3 key for GET and PUT; it is omitted here because, as the page itself warns, anyone who can reach such a Worker can read and write any object in the bucket. Authenticate callers and restrict keys before forwarding requests. That example streams S3 uploads with `UNSIGNED-PAYLOAD`.
+- Adapted from the official docs: the example permissions policy is narrowed to `s3:GetObject` because the examples on this page only read objects.
 - `s3:ListBucket` (on the bucket ARN, not the object ARN) is required only for ListObjectsV2.
 - In the AWS console, add an OpenID Connect provider with the `/federated` URL and audience `sts.amazonaws.com`, then create a role with a custom trust policy. Older AWS CLI, Terraform, or CloudFormation versions may still ask for a thumbprint.
 - IAM and S3 themselves are covered by the aws-iam and aws-s3 skills.
