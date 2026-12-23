@@ -36,7 +36,7 @@ const response = await db.select().from(...);
 
 Connecting to a virtual tenant database by wrapping each query in a transaction that sets the tenant context:
 
-Adapted (not in the official docs): the tenant ID is validated and bound with `set_config()` instead of being interpolated with `sql.raw()` (see Notes).
+Adapted (not in the official docs): the tenant ID is validated and bound with `set_config()` instead of being interpolated with `sql.raw()` (see Notes). The unused `tenants` import, `import 'dotenv/config'`, one comment and the final `console.log(response)` are omitted, so load `NILEDB_URL` into the environment yourself.
 
 ```ts
 import { drizzle } from 'drizzle-orm/postgres';
