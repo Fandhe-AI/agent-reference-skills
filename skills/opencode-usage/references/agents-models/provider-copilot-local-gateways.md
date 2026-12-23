@@ -130,15 +130,12 @@ For a gateway that exposes an OpenAI-compatible API but has its own model invent
 
 ### LiteLLM
 
-Experimental warning (from the source): LiteLLM support is experimental and may change in any release. It's on in development builds; in releases, turn it on with `"experimental": { "litellm": true }` or `OPENCODE_FLAGS=litellm`.
-
 For a team, put the proxy's URL in the [system config](https://opencode.ai/docs/config/#locations) on every machine. Add
 [policies](https://opencode.ai/docs/policies/#providers) if LiteLLM should be the only provider:
 
 ```jsonc title="/Library/Application Support/opencode/opencode.json"
 {
   "$schema": "https://opencode.ai/config.json",
-  "experimental": { "litellm": true },
   "providers": {
     "litellm": { "settings": { "baseURL": "https://ai.company.example" } },
   },
@@ -153,6 +150,23 @@ Each developer then runs `/connect`, selects LiteLLM, and picks **Sign in with L
 sign-in page: your identity provider when LiteLLM has SSO set up, otherwise LiteLLM's username and password. After
 signing in, they pick a team and approve. OpenCode lists the models that user and team can use, and renews the
 sign-in by itself, so nobody pastes a key or signs in daily. Removing the connection signs it out on the proxy too.
+
+To use several proxies in the same session, enable `experimental.litellm_gateways`, give each proxy a provider ID, and set its `canonical` to `litellm`.
+
+```jsonc title="opencode.jsonc"
+{
+  "experimental": { "litellm_gateways": true },
+  "providers": {
+    "staging": { "canonical": "litellm", "settings": { "baseURL": "https://staging.example.com" } },
+    "production": { "canonical": "litellm", "settings": { "baseURL": "https://production.example.com" } },
+  },
+}
+```
+
+Connect to each provider separately in `/connect`. A model named `coder` on both proxies appears as `staging/coder` and `production/coder`. Signing out of either provider leaves the other connected.
+
+To have people sign in with your company's identity provider instead, through LiteLLM's JWT auth, see
+[AI gateways](https://opencode.ai/docs/enterprise/#litellm).
 
 Browser sign-in needs LiteLLM v1.99.0 or later. See LiteLLM's
 [CLI sign-in](https://docs.litellm.ai/docs/proxy/cli_sso#browser-sign-in-with-pkce) docs for the proxy side, including
@@ -169,7 +183,6 @@ set on the provider.
 ```jsonc title="opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
-  "experimental": { "litellm": true },
   "providers": {
     "litellm": {
       "settings": {
@@ -182,13 +195,30 @@ set on the provider.
 ```
 
 OpenCode reads the proxy's `/v1/model/info` and adds its chat models with their context and output limits, tool calling,
-image and PDF input, reasoning efforts, and prices. Embedding, image, audio and other non-chat models are left out. Tools
-and images stay off for a model unless LiteLLM reports them. Claude models get Anthropic prompt-cache breakpoints. When a
-model name has several deployments, OpenCode uses the smallest limits among them. A key that may not read model info
-falls back to `/v1/models`, which gives limits but no capabilities. Without a cache price, cached tokens are priced as
-input. The list refreshes every 10 minutes and when the key or config changes, and the last list stays during an outage.
+image and PDF input, reasoning efforts, and prices. Embedding, image, audio and other non-chat models are left out. What
+LiteLLM doesn't report comes from the same model on models.dev, looked up by the model's exposed or upstream ID, without
+copying models.dev's prices. Tools and images stay off only when neither describes the model. Claude models get Anthropic
+prompt-cache breakpoints. When a model name has several deployments, OpenCode uses the smallest limits among them. A key
+that may not read model info falls back to `/v1/models`, which gives limits but no capabilities, so models you list under
+`models` keep their own. Without a cache price, cached tokens are priced as input. The list refreshes every 10 minutes and
+when the key or config changes, and the last list stays during an outage.
 
-Override a discovered model under `models`; your values win and the rest comes from LiteLLM. LiteLLM reports no type
+Reasoning efforts come from the model's metadata. When the model's deployments declare `reasoning_effort_levels`,
+OpenCode offers exactly those, in order, and they win over models.dev, so a proxy advertising `off`, `low`, `high`,
+`xhigh` gets those four rather than a generic `low`, `medium` and `high`.
+
+- When the deployments of one model name disagree, only the levels all of them declare are offered. If only some
+  deployments declare levels, the model offers no effort variants at all, neither models.dev's nor the generic low,
+  medium and high.
+- An empty list offers no effort variants either. Without declared levels, models.dev's efforts apply when it knows
+  the model, and otherwise the generic low, medium and high remain.
+- The model takes `default_reasoning_effort` as its default effort only when every deployment names the same effort
+  among the offered variants, models.dev's and the generic ladder included. The per-deployment `reasoning_effort` in
+  `litellm_params` is not part of this endpoint's answer.
+- A selected variant, or `settings.reasoningEffort` under the model in config, overrides that default.
+- The separate `reasoning_modes` metadata is a different dimension and never becomes an effort choice.
+
+Override a discovered model under `models`; your values win and the rest comes from LiteLLM and models.dev. LiteLLM reports no type
 for some image models, so disable one that shows up as a chat model:
 
 ```jsonc title="opencode.jsonc"
@@ -206,10 +236,12 @@ for some image models, so disable one that shows up as a chat model:
 
 ## Notes
 
-- Source: https://opencode.ai/docs/providers/#copilot (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- LiteLLM support no longer needs `experimental.litellm`; the v2.5.1 docs described it as experimental.
+- Source: https://opencode.ai/docs/providers/#copilot (tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 
 ## Related
 
 - [Local models](./local-models.md)
+- [AI gateways and model discovery](./provider-ai-gateways.md)
 - [Providers](./providers.md)
 - [Provider errors](./provider-errors.md)

@@ -140,6 +140,14 @@ The legacy boolean `tabs.enabled` setting remains supported: `true` is `on` and 
 
 Number indicators retain status colors and background animations. Ctrl+number shortcuts switch tabs in either indicator mode.
 
+#### Terminal result badges
+
+To let a terminal that supports OSC 7501 show unread results, turn on **Terminal result badges** in Experiments
+or set `"experimental": { "terminal-results": true }` in `cli.json`.
+
+The full TUI reports `done` for a successful session and `error` for a failed one. Viewing the session in a focused
+terminal clears its result. Requests for input and ongoing work take priority. Interrupted sessions stay idle.
+
 ### Diffs
 
 Configure the initial diff scope and presentation:
@@ -180,7 +188,9 @@ Enable system notifications and attention sounds independently:
 
 An invalid or unreadable override falls back to the built-in sound for that event.
 
-After an update, the TUI shows the new release's highlights once on the home screen. Run `/highlights` to see them again, or turn the dialog off:
+Some stable releases embed release highlights, which the TUI shows once on the home screen after an update. Releases
+without them, preview builds, and default local builds omit `/highlights`. Set `"highlights": false` to turn off
+automatic opening; the command still works manually when available.
 
 ```json title="cli.json"
 {
@@ -196,7 +206,7 @@ Configure terminal integration:
 {
   "terminal": {
     "title": true,
-    "copy": "select"
+    "copy": "both"
   }
 }
 ```
@@ -365,10 +375,23 @@ Only use feature IDs currently listed by the TUI's **Experiments** dialog. Unkno
 
 ### Terminal
 
-| Setting          | Values               | Description                                                                                              |
-| ---------------- | -------------------- | -------------------------------------------------------------------------------------------------------- |
-| `terminal.title` | boolean              | Updates the terminal window title.                                                                       |
-| `terminal.copy`  | `manual` or `select` | Copies manually or immediately after selection. The platform default is `manual` on Windows and `select` elsewhere. |
+| Setting          | Values                                | Description                                                                                                             |
+| ---------------- | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `terminal.title` | boolean                               | Updates the terminal window title.                                                                                      |
+| `terminal.copy`  | `manual`, `select`, `primary`, `both` | Chooses where a mouse selection is copied. The default is `manual` on Windows, `both` on Linux, and `select` elsewhere. |
+
+`terminal.copy` decides where a finished mouse selection goes:
+
+| `copy`    | A finished mouse selection goes to               |
+| --------- | ------------------------------------------------ |
+| `manual`  | Nowhere until you press `Ctrl+C` or right-click  |
+| `select`  | The clipboard                                    |
+| `primary` | The primary selection used by middle-click paste |
+| `both`    | The clipboard and the primary selection          |
+
+In `manual` and `primary` modes, `Ctrl+C` and right-click copy a selection to the clipboard. Copy commands such as **Copy session ID** always use the clipboard, and paste reads the clipboard.
+
+Over SSH or on WSL, OpenCode sets the primary selection through the terminal. Terminals that ignore the selection type, such as Windows Terminal, put `primary` copies in the clipboard instead.
 
 ### Mini
 
@@ -416,7 +439,7 @@ Only use feature IDs currently listed by the TUI's **Experiments** dialog. Unkno
 
 ## Notes
 
-- Source: https://opencode.ai/docs/cli/config/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/cli/config/ (tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - `cli.json` applies to terminal clients only; server and project settings live in `opencode.json(c)`.
 - `session.permissions: "autoaccept"` accepts every permission request automatically; use only in disposable environments.
 
