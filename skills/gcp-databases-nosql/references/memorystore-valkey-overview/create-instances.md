@@ -127,7 +127,7 @@ Console options (same for both zone types): replicas default 1 (0-5); Security: 
 - Cluster mode cannot be changed after creation ("you can't change the instance to the other mode"); Google recommends Cluster Mode Enabled. The Valkey version can be upgraded after creation but not downgraded (see `memorystore-valkey-operations/upgrade-valkey-version.md`).
 - The source also shows Console steps (summarized above).
 - Memorystore for Valkey is managed Valkey / Redis / Memcached on Google Cloud, distinct from Upstash Redis (`upstash`) and Cloudflare Workers KV (`cloudflare-storage`). IAM and service accounts: `gcp-foundation`.
-- Source: https://docs.cloud.google.com/memorystore/docs/valkey/create-instances (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/memorystore/docs/valkey/create-instances (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0; the IPv6 (Preview) section and the `593.0.0` requirement are in the HTML version of the page, not in its `.md.txt` twin)
 
 ## Related
 

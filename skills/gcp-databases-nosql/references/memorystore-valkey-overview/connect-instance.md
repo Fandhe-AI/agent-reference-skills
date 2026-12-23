@@ -106,7 +106,7 @@ valkey-cli -h PRIMARY_ENDPOINT_ADDRESS -p PORT_NUMBER --tls --cacert /tmp/server
 - Source inconsistency: the source's Cluster Mode Disabled reader TLS example with credentials adds `-c` (cluster mode) while the other Cluster Mode Disabled commands do not; it is omitted here, and the manage-iam-auth page says not to use `-c` with a Cluster Mode Disabled instance.
 - The source also shows the full describe output (PSC forwarding rules, connection IDs, service attachments).
 - Memorystore pages cover managed Valkey / Redis / Memcached on Google Cloud, distinct from Upstash Redis (`upstash`) and Cloudflare Workers KV (`cloudflare-storage`).
-- Source: https://docs.cloud.google.com/memorystore/docs/valkey/connect-instance (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/memorystore/docs/valkey/connect-instance (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0; the IPv6 (Preview) paragraph is in the HTML version of the page, not in its `.md.txt` twin)
 
 ## Related
 
