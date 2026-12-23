@@ -63,7 +63,7 @@ final let historyToken: (any HistoryToken)?
 ```
 
 - The result of `save(_:)` can now carry the `HistoryToken` produced by the save; see History tracking for the matching `ModelContext.NotificationKey.historyTokens`
-- Source: https://developer.apple.com/documentation/swiftdata/datastoresavechangesresult/historytoken (fetched 2026-11-14, DocC JSON of the iOS & iPadOS 27.3 beta SDK)
+- Source: https://developer.apple.com/documentation/swiftdata/datastoresavechangesresult/historytoken (fetched 2026-12-23, DocC JSON, iOS 27.3 SDK)
 
 ## Related
 
