@@ -14,6 +14,11 @@ user-invocable: false
 Apple のデータ永続化・データフロー関連フレームワーク（SwiftData / Core Data / Foundation / Combine）を網羅したスキル。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
+## 対象バージョン
+
+- 出典は developer.apple.com の DocC JSON（URL に版が無いため取得日で pin）。最終照合日 2026-12-23、SDK は iOS / macOS 27.3（再取得したページのみ。各ページの取得日は `## Notes` の `Source:` を参照）
+- `URL` の旧メンバー、`URLSessionConfiguration` の TLS 旧プロパティ、`ModelContainer.deleteAllData()` などは DocC で 27.3 deprecated 表示だが、SDK では版未確定の予告（`deprecated: 100000.0`、`API_TO_BE_DEPRECATED`）。該当ページの `## Notes` に記載
+
 ## ディレクトリ構成
 
 ```text
