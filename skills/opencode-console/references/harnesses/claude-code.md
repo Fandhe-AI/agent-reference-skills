@@ -38,7 +38,7 @@ Claude Code appends `/v1/messages` to the base URL, so leave that path off. Run 
 
 ### Go
 
-Use the Go base URL and a key from a workspace with a [Go](../console/go-overview.md) subscription, and keep every alias on [Go's models](../console/go-endpoints.md#models). Claude Code runs background tasks on the `haiku` alias, so give it a Go model with a large allowance. Once a model's monthly Go allowance is spent, its requests are refused, or with [Use balance](../console/go-overview.md) on they bill your balance.
+Use the Go base URL and a key from a workspace with a [Go](../console/go-overview.md) subscription, and keep every alias on [Go's models](../console/go-endpoints.md#models). Claude Code runs background tasks on the `haiku` alias, so give it a Go model with a large allowance. Once a model's monthly Go allowance is spent, its requests are refused, or with [Use balance](../console/go-usage-limits.md#usage-beyond-limits) on they bill your balance.
 
 ```json title="~/.claude/settings.json"
 {
