@@ -227,7 +227,7 @@ function Flow() {
 - `ChangeLogger` intercepts the internal `onNodesChange` via `useReactFlowStoreApi` — use carefully and remove from production builds
 - `ViewportPortal` renders content inside the viewport coordinate space; content will pan and zoom with the canvas
 - This implementation is experimental; the React Flow team invites feedback for improvements
-- Migration (v12 → v13): `useStore` / `useStoreApi` are replaced by `useOptionsStore` / `useViewportStore` / `useReactFlowStoreApi`. Source: https://reactflow.dev/learn/advanced-use/devtools-and-debugging (fetched 2026-12-10), https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.0.3/examples/react/src/examples/DevTools/DevTools/ChangeLogger.tsx
+- Migration (v12 → v13): `useStore` / `useStoreApi` are replaced by `useOptionsStore` / `useViewportStore` / `useReactFlowStoreApi`. Source: https://reactflow.dev/learn/advanced-use/devtools-and-debugging (fetched 2026-12-10), https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.1.0/examples/react/src/examples/DevTools/DevTools/ChangeLogger.tsx
 - The ChangeLogger source above is the example from the tag; its handler iterates over the `NodeChangeset` (`changes.forEach`) and forwards the changeset to the user handler.
 
 ## 関連

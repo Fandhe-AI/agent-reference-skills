@@ -3,7 +3,7 @@ name: react-flow
 description: >
   React Flow (@xyflow/react v13、ノードベース UI / フロー図ライブラリ for React) リファレンス。
   ReactFlow コンポーネント、Node, Edge, Handle, Viewport、NodeChangeset、
-  useNodesStore 等ストアフック、useEdgesData、forceColorMode、v12→v13 移行、
+  useEdgesData、useNodesStore 等ストアフック、forceColorMode、v12→v13 移行、
   カスタムノード / エッジ、Controls / MiniMap / Background、
   レイアウトアルゴリズム (dagre, elkjs)、ドラッグ&ドロップ、エッジ接続。
 user-invocable: false
