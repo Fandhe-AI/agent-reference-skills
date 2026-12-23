@@ -32,7 +32,8 @@ log.Printf("report job %s waits for %d children", tree.Job.ID, len(tree.Children
 
 Every queue of a flow is reached through the producer's backend, so they
 share its connections and its namespace (the Redis prefix or the PostgreSQL
-schema). `FlowOpts.QueuesOptions` sets default job options per queue:
+schema). `FlowOpts.QueuesOptions` sets default job options per queue
+(`flow` is a `bullmq.FlowJob`, such as the tree above):
 
 ```go
 _, err := flows.Add(ctx, flow, &bullmq.FlowOpts{

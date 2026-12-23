@@ -432,6 +432,8 @@ its jobs with `GetNextJob` and finish them with `MoveToCompleted` or
 token you choose locks the job; pass it again to finish it. With
 `fetchNext`, finishing a job fetches the next one in the same call:
 
+Adapted (not in the official docs): a one-second wait when `GetNextJob` returns nil; see Notes.
+
 ```go
 worker, err := bullmq.NewWorker("emails", nil, &bullmq.WorkerOptions{Backend: backend})
 if err != nil {
@@ -450,6 +452,14 @@ for {
 	job, err := worker.GetNextJob(ctx, token, true)
 	if err != nil {
 		log.Fatal(err)
+	}
+	if job == nil {
+		// Also returned at once while paused or rate limited: don't spin.
+		select {
+		case <-ctx.Done():
+			return
+		case <-time.After(time.Second):
+		}
 	}
 	for job != nil {
 		result, procErr := handle(ctx, job)
@@ -498,6 +508,7 @@ for {
 ## Notes
 
 - Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/golang/workers.md (tag v6.9.1, fetched 2026-12-23). Official page: https://docs.bullmq.io/golang/workers .
+- Adapted from the official docs: the manual fetching loop waits one second when `GetNextJob` returns nil. While the worker or the queue is paused, or the queue is rate limited, nil comes back without waiting, so the official loop would call the datastore continuously. Choose a delay that suits your queue.
 - Corrected from the official docs: the progress snippet returns `nil, err`, because a processor has two results; the official snippet has `return err`.
 - Corrected from the official docs: `_, _ = job.Log(...)` in the cancellation snippet. `Job.Log` returns `(int64, error)` ([`golang/job.go`](https://github.com/taskforcesh/bullmq/blob/v6.9.1/golang/job.go)), so the official `_ = job.Log(...)` does not compile.
 
