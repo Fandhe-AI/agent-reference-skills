@@ -210,6 +210,8 @@ If both are enabled, every generated specification saved to the catalog is also 
 
 - Preview: subject to the "Pre-GA Offerings Terms"; features are available "as is" and might have limited support.
 - AI can make mistakes: review generated and boosted specifications before saving or using them in production.
+- When **Boost specifications** is enabled, all specification files are boosted asynchronously, and any new or updated specification file (including a generated specification saved to the catalog) is then boosted automatically.
+- View results on the API version details page (**Versions** tab, **Specification file** section): the **Boosted specification** column lists the boosted file; **View diff** in the row's more actions menu compares it with the original.
 - Only JSON values are scrubbed; JSON keys are kept as schema property names, so don't pass sensitive information in keys.
 - Generation never modifies your Apigee proxy configurations, policies or backend behavior.
 - Timing: enabling **Generate specifications** the first time can take 25-30 minutes (later changes about 2-3 minutes); enabling **Boost specifications** up to 10 minutes; disabling the whole add-on up to 5 minutes.
