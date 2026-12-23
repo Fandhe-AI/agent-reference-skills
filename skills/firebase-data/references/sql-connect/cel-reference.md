@@ -124,7 +124,7 @@ mutation UpdateMovieTitle2($movieId: UUID!, $newTitle: String!) @auth(level: USE
 - The one-line `mutation` examples show only the header. A complete operation needs a body in braces.
 - `CheckTodoPriority` and `CreateTodoListWithFirstItem` have no `@auth`, so only the Admin SDK can run them. Add a level and an ownership check before clients use them.
 - If a field appears several times below a list, `this` is tested for each occurrence.
-- `this` is never undefined: when an ancestor is `null` or `[]`, the expression is not evaluated, and `@check` fails unless `optional` is true.
+- `this` is never undefined: on a path where an ancestor is `null` or `[]`, the expression is not evaluated. If this happens on all paths, so that the field is nowhere in the response, `@check` fails unless `optional` is true. If other paths reach the field, only those are checked.
 - The official page also lists `alg`, `iss`, `aud`, `iat` and `exp`. Its values describe custom tokens, which are exchanged for an ID token at sign-in, so do not use them in expressions without a test.
 - Source: https://firebase.google.com/docs/reference/sql-connect/gql/directive (`@check` and `optional`, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/sql-connect/cel-reference (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
