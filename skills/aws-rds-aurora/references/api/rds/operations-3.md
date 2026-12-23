@@ -2,7 +2,7 @@
 source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json
 ---
 
-# Amazon Relational Database Service operations (rds) (part 3/8)
+# Amazon Relational Database Service operations (rds) (part 3/9)
 
 ## Signature / Usage
 
@@ -33,7 +33,7 @@ Response (`DeleteDBInstanceAutomatedBackupResult`):
 
 Errors: [`DBInstanceAutomatedBackupNotFoundFault`](shapes-1.md#dbinstanceautomatedbackupnotfoundfault), [`InvalidDBInstanceAutomatedBackupStateFault`](shapes-2.md#invaliddbinstanceautomatedbackupstatefault)
 
-Example from the model (`smithy.api#examples` of `DeleteDBInstanceAutomatedBackup`, lines 14645-14676 of the model file, verbatim): To delete a replicated automated backup from a Region
+Example from the model (`smithy.api#examples` of `DeleteDBInstanceAutomatedBackup`, lines 17443-17474 of the model file, verbatim): To delete a replicated automated backup from a Region
 
 ```json
           {
@@ -228,7 +228,7 @@ Response (`DeleteDBSnapshotResult`):
 
 Errors: [`DBSnapshotNotFoundFault`](shapes-1.md#dbsnapshotnotfoundfault), [`InvalidDBSnapshotStateFault`](shapes-2.md#invaliddbsnapshotstatefault)
 
-Example from the model (`smithy.api#examples` of `DeleteDBSnapshot`, lines 15008-15042 of the model file, verbatim): To delete a DB snapshot
+Example from the model (`smithy.api#examples` of `DeleteDBSnapshot`, lines 17806-17840 of the model file, verbatim): To delete a DB snapshot
 
 ```json
           {
@@ -424,14 +424,18 @@ Response (`Integration`):
 | `AdditionalEncryptionContext` | map<string, string> |  | The encryption context for the integration. For more information, see [Encryption context](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#encrypt_context) in the Amazon Web Services Key Management Service Developer Guide. |
 | `Status` | [IntegrationStatus](shapes-2.md#integrationstatus) |  | The current status of the integration. |
 | `Tags` | list<[Tag](shapes-3.md#tag)> |  |  |
+| `ErrorMessage` | string |  | A message describing any error that occurred for the integration. |
+| `IntegrationCreateTime` | timestamp |  | The time when the integration was created, in Universal Coordinated Time (UTC). |
 | `DataFilter` | string | length 1..25600; pattern `^[a-zA-Z0-9_ "\\\-$,*.:?+\/]*$` | Data filters for the integration. These filters determine which tables from the source database are sent to the target Amazon Redshift data warehouse. |
 | `Description` | string | length 0..1000; pattern `.*` | A description of the integration. |
+| `DataRules` | string | length 1..2097152 | Data rules for the integration, provided as a JSON string. |
 | `CreateTime` | timestamp |  | The time when the integration was created, in Universal Coordinated Time (UTC). |
 | `Errors` | list<[IntegrationError](shapes-2.md#integrationerror)> |  | Any errors associated with the integration. |
+| `Statistics` | [IntegrationStatistics](shapes-3.md#integrationstatistics) |  | Replication statistics for the integration. The service returns this field only for integrations with an Amazon S3 Tables target, and only when you describe a single integration. |
 
 Errors: [`IntegrationConflictOperationFault`](shapes-2.md#integrationconflictoperationfault), [`IntegrationNotFoundFault`](shapes-2.md#integrationnotfoundfault), [`InvalidIntegrationStateFault`](shapes-2.md#invalidintegrationstatefault)
 
-Example from the model (`smithy.api#examples` of `DeleteIntegration`, lines 15290-15306 of the model file, verbatim): To delete a zero-ETL integration
+Example from the model (`smithy.api#examples` of `DeleteIntegration`, lines 18168-18184 of the model file, verbatim): To delete a zero-ETL integration
 
 ```json
           {
@@ -471,7 +475,7 @@ Response: none
 
 Errors: [`InvalidOptionGroupStateFault`](shapes-2.md#invalidoptiongroupstatefault), [`OptionGroupNotFoundFault`](shapes-2.md#optiongroupnotfoundfault)
 
-Example from the model (`smithy.api#examples` of `DeleteOptionGroup`, lines 15345-15351 of the model file, verbatim): To delete an option group
+Example from the model (`smithy.api#examples` of `DeleteOptionGroup`, lines 18223-18229 of the model file, verbatim): To delete an option group
 
 ```json
           {
@@ -1435,6 +1439,7 @@ Example from the model (`smithy.api#examples` of `DescribeDBClusterSnapshotAttri
 - Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/rds/2014-10-31/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - Source: https://docs.aws.amazon.com/cli/latest/reference/rds/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Interim update: the sections `DeleteDBInstanceAutomatedBackup`, `DeleteDBSnapshot`, `DeleteIntegration`, `DeleteOptionGroup` on this page are generated from api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, the Service Authorization Reference retrieved 2026-12-23, botocore 1.45.7 and AWS CLI 2.44.7; the rest of this page is as described by the Source lines above.
 
 ## Related
 
