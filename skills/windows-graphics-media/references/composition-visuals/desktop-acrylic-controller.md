@@ -36,8 +36,8 @@ if (DesktopAcrylicController.IsSupported())
 - `DesktopAcrylicController` (and `DesktopAcrylicBackdrop`) creates external content: an `AcrylicBrush` in front of it cannot see the colors the backdrop draws and blurs transparent black instead, and compositor content cannot be placed behind it. See [Compositor](./compositor.md).
 - Sibling class: [MicaController](./mica-controller.md) for the Mica material.
 - Windows App SDK 2.0 added `Microsoft.UI.Xaml.Controls.SystemBackdropElement`, a `FrameworkElement` that places a system backdrop such as Mica or Acrylic anywhere in the XAML layout (with `CornerRadius`); it is a XAML control and is covered by the windows-winui-ui skill, not by this controller page.
-- Windows App SDK 2.6.5: the 2.6.4 change for system backdrops under the System Composition Engine was reverted, and system backdrops for content islands and XAML windows are not supported with the System Composition Engine in that release.
-- Source: https://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/release-notes/windows-app-sdk-2-0 (fetched 2026-11-14)
+- Windows App SDK 2.6.5: the 2.6.4 change for system backdrops under the System Composition Engine was reverted, and system backdrops for content islands and XAML windows are not supported with the System Composition Engine in that release. The stable 2.7.0 and 2.7.2 release notes list no item that changes this limitation.
+- Source: https://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/release-notes/windows-app-sdk-2-0 (fetched 2026-12-23)
 
 ## Related
 
