@@ -1,0 +1,148 @@
+---
+source: https://firebase.google.com/docs/functions/task-functions
+---
+
+# Enqueue functions with Cloud Tasks
+
+Task queue functions (`onTaskDispatched`) run long or rate-limited work asynchronously through Cloud Tasks, with per-queue retry and rate limits.
+
+## Signature / Usage
+The Firebase SDK for Cloud Functions for Firebase v3.20.1 and higher interoperates with Firebase Admin SDK v10.2.0 and higher to support task queue functions.
+### Write a task queue function
+```javascript
+// Dependencies for task queue functions.
+const {onTaskDispatched} = require("firebase-functions/tasks");
+const {onRequest, HttpsError} = require("firebase-functions/https");
+const {requiresRole} = require("firebase-functions");
+const {getFunctions} = require("firebase-admin/functions");
+const {logger} = require("firebase-functions");
+
+// Dependencies for image backup.
+const {URL, URLSearchParams} = require("node:url");
+const path = require("path");
+const {initializeApp} = require("firebase-admin/app");
+const {getStorage} = require("firebase-admin/storage");
+```
+Use [`onTaskDispatched`](https://firebase.google.com/docs/reference/functions/2nd-gen/node/firebase-functions.tasks#tasksontaskdispatched) or [`on_task_dispatched`](https://firebase.google.com/docs/reference/functions/2nd-gen/python/firebase_functions.tasks_fn) for task queue functions. When writing a task queue function you can set per-queue retry and rate- limiting configuration.
+```javascript
+exports.backupapod = onTaskDispatched(
+  {
+    retryConfig: {
+      maxAttempts: 5,
+      minBackoffSeconds: 60,
+    },
+    rateLimits: {
+      maxConcurrentDispatches: 6,
+    },
+  },
+  async (req) => {
+```
+### Test in the emulator
+Additionally, task queue functions are exposed as simple HTTP functions in the Firebase Local Emulator Suite. You can test an emulated task function by sending an HTTP POST request with a JSON data payload:
+
+Adapted (not in the official docs): the inline comments that broke the line continuations are removed and the missing `\` is added.
+```bash
+# start the Local Emulator Suite
+firebase emulators:start
+
+# trigger the emulated task queue function
+curl \
+  -X POST \
+  -H "content-type: application/json" \
+  http://localhost:$PORT/$PROJECT_ID/$REGION/$NAME \
+  -d '{"data": { ... some data .... }}'
+```
+### Deploy
+```bash
+$ firebase deploy --only functions:backupapod
+```
+When deploying a task queue function for the first time, the CLI creates a task queue in Cloud Tasks with options (rate limiting and retry) specified in your source code.
+
+If you encounter permissions errors when deploying functions, make sure that the appropriate [IAM roles](https://firebase.google.com/docs/projects/iam/permissions#functions) are assigned to the user running the deployment commands.
+### Enqueue with the Admin SDK
+Task queue functions can be enqueued in Cloud Tasks from a trusted server environment like Cloud Functions for Firebase using the Firebase Admin SDK for Node.js or Google Cloud libraries for Python. If you're new to the Admin SDKs, see [Add Firebase to a server](https://firebase.google.com/docs/admin/setup) to get started.
+
+A typical flow creates a new task, enqueues it in Cloud Tasks, and sets the configuration for the task:
+```javascript
+exports.enqueuebackuptasks = onRequest(async (_request, response) => {
+  const queue = getFunctions().taskQueue("backupapod");
+
+  const enqueues = [];
+  for (let i = 0; i <= BACKUP_COUNT; i += 1) {
+    const iteration = Math.floor(i / HOURLY_BATCH_SIZE);
+    // Delay each batch by N * hour
+    const scheduleDelaySeconds = iteration * (60 * 60);
+
+    const backupDate = new Date(BACKUP_START_DATE);
+    backupDate.setDate(BACKUP_START_DATE.getDate() + i);
+    // Extract just the date portion (YYYY-MM-DD) as string.
+    const date = backupDate.toISOString().substring(0, 10);
+    enqueues.push(
+      queue.enqueue(
+        {date},
+        {
+          scheduleDelaySeconds,
+          dispatchDeadlineSeconds: 60 * 5, // 5 minutes
+        },
+      ),
+    );
+  }
+  await Promise.all(enqueues);
+  response.sendStatus(200);
+});
+```
+- The sample code tries to spread out execution of tasks by associating a delay of Nth minutes for the Nth task. This translates to triggering \~ 1 task/minute. Note that you can also use `scheduleTime` (Node.js) or `schedule_time` (Python) if you want Cloud Tasks to trigger a task at a specific time.
+
+- The sample code sets the maximum amount of time Cloud Tasks will wait for a task to complete. Cloud Tasks will retry the task following the retry configuration of the queue or until this deadline is reached. In the sample, the queue is configured to retry the task up to 5 times, but the task is automatically cancelled if the whole process (including retry attempts) takes more than 5 minutes.
+
+## Options / Props
+### Retry and rate limits
+- `rateLimits.maxConcurrentDispatch=6`: At most 6 tasks are dispatched at a given time. This helps ensure a steady stream of requests to the underlying function and helps reduce the number of active instances and cold starts.
+#### Test task queue functions
+For most cases, the Cloud Functions emulator is the best way to test task queue functions. See the Emulator Suite documentation to learn how to [instrument your app for task queue functions emulation](./local-emulator.md).
+
+> **Important:** Note that this configuration set in the Admin SDK is applied on a per-task basis, unlike retry and rate limit configuration, which are applied per-queue. You can enqueue multiple tasks with the Admin SDK for the same function with different configurations (`scheduleTime`) and so on.
+### Logging
+Logs from Cloud Tasks contain useful diagnostic information like the status of the request associated with a task. By default, logs from Cloud Tasks are turned off due to the large volume of logs it can potentially generate on your project. We recommend you turn on the debug logs while you are actively developing and debugging your task queue functions. See [Turning on logging](https://cloud.google.com/tasks/docs/logging#turning_on_logging).
+### IAM permissions
+You may see `PERMISSION DENIED` errors when enqueueing tasks or when Cloud Tasks tries to invoke your task queue functions. Ensure that your project has the following IAM bindings:
+
+- The identity used to enqueue tasks to Cloud Tasks needs `cloudtasks.tasks.create` IAM permission.
+
+  In the sample, this is the [App Engine default service account](https://cloud.google.com/functions/docs/securing/function-identity#runtime_service_account)
+
+Adapted (not in the official docs): shell variables are quoted.
+```bash
+gcloud projects add-iam-policy-binding "${PROJECT_ID}" \
+  --member="serviceAccount:${PROJECT_ID}@appspot.gserviceaccount.com" \
+  --role=roles/cloudtasks.enqueuer
+```
+- The identity used to enqueue tasks to Cloud Tasks needs permission to use the service account associated with a task in Cloud Tasks.
+
+  In the sample, this is the [App Engine default service account](https://cloud.google.com/functions/docs/securing/function-identity#runtime_service_account).
+
+See [Google Cloud IAM documentation](https://cloud.google.com/iam/docs/impersonating-service-accounts#impersonate-sa-%0Alevel) for instructions on how to add the App Engine default service account as a user of the App Engine default service account.
+
+- The identity used to trigger the task queue function needs `cloudfunctions.functions.invoke` permission.
+
+  In the sample, this is the [App Engine default service account](https://cloud.google.com/functions/docs/securing/function-identity#runtime_service_account)
+
+Adapted (not in the official docs): shell variables are quoted.
+```bash
+gcloud functions add-iam-policy-binding "${FUNCTION_NAME}" \
+  --region=us-central1 \
+  --member="serviceAccount:${PROJECT_ID}@appspot.gserviceaccount.com" \
+  --role=roles/cloudfunctions.invoker
+```
+
+## Notes
+- The official IAM examples use the App Engine default service account. 2nd gen functions run as the Compute Engine default service account (`PROJECT_NUMBER-compute@developer.gserviceaccount.com`) unless you set `serviceAccount`, so grant the roles to the identity your functions actually use.
+- The text names `rateLimits.maxConcurrentDispatch`; the option in the code is `maxConcurrentDispatches`.
+- The sample code enqueuing function is a public `onRequest` handler. Protect it (for example with IAM or your own authorization check) before production use.
+- Task queue functions can have a timeout of up to 30 minutes.
+- Source: https://firebase.google.com/docs/functions/task-functions (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
+
+## Related
+- [Retry asynchronous functions](./retries.md)
+- [Manage functions](./manage-functions.md)
+- [Run functions locally](./local-emulator.md)
