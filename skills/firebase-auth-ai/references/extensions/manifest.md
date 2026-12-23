@@ -6,7 +6,7 @@ source: https://firebase.google.com/docs/extensions/manifest
 
 A list of extension instances and their configurations. Use it to share or copy a configuration between projects (such as staging to production), deploy all extensions at once, test them in the Local Emulator Suite, commit the configuration to source control, and include extensions in CI/CD.
 
-**Warning:** the Firebase Extensions service is deprecated and will shut down on **March 31, 2027**. Installed extensions keep running, but you can no longer update, reconfigure, or uninstall them with the console or the CLI, or download their configuration, after that date. Export the configuration of installed extensions before then, and see the [migration guide](https://firebase.google.com/docs/extensions/users/migrate).
+**Warning:** the Firebase Extensions service is deprecated and will shut down on **March 31, 2027**. Installed extensions keep running, but you can no longer update, reconfigure, or uninstall them with the console or the CLI, or download their configuration, after that date. Export the configuration of installed extensions before then, and see the [migration guide](./users-migrate.md).
 
 ## Signature / Usage
 

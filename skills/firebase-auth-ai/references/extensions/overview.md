@@ -6,7 +6,7 @@ source: https://firebase.google.com/docs/extensions
 
 Pre-packaged solutions that add functionality to an app. An installed extension performs tasks in response to HTTPS requests, Cloud Scheduler events, or events from Firebase products such as Cloud Firestore or Firebase Cloud Messaging. **Beta release.**
 
-**Warning:** the Firebase Extensions service is deprecated and will shut down on **March 31, 2027**. Installed extensions keep running, but you can no longer update, reconfigure, or uninstall them with the console or the CLI, or download their configuration, after that date. For new work, use Cloud Functions or a function kit. For installed extensions, see the [migration guide](https://firebase.google.com/docs/extensions/users/migrate).
+**Warning:** the Firebase Extensions service is deprecated and will shut down on **March 31, 2027**. Installed extensions keep running, but you can no longer update, reconfigure, or uninstall them with the console or the CLI, or download their configuration, after that date. For new work, use Cloud Functions or a function kit. For installed extensions, see the [migration guide](./users-migrate.md).
 
 ## Signature / Usage
 
@@ -29,6 +29,8 @@ Implementation path:
 - Source: https://firebase.google.com/docs/extensions (retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/extensions/faq-and-troubleshooting (retrieved 2026-12-23; the shutdown date and its effects)
 - Source: https://firebase.google.com/docs/extensions/manage-installed-extensions (retrieved 2026-12-23; the command above)
+- Source: https://firebase.google.com/docs/extensions/samples (retrieved 2026-12-23; the sample app)
+- Sample app: [Kara's Coffee](https://github.com/FirebaseExtended/karas-coffee), an e-commerce app built with Firebase.
 - **Caution:** Firebase Extensions is a **beta release**. Functionality might change in backward-incompatible ways or have limited support, and a beta release is not subject to any SLA or deprecation policy.
 
 ### How it works
@@ -36,8 +38,8 @@ Implementation path:
 An extension is code, written with [Cloud Functions for Firebase](https://firebase.google.com/docs/functions), that runs when a defined event occurs. Unlike plain functions, it relies on an `extension.yaml` file that defines:
 
 - The Google services (APIs) it uses
-- The [access roles](https://firebase.google.com/docs/extensions/permissions-granted-to-extension) it requires
-- The extension-specific [resources](https://firebase.google.com/docs/extensions/overview-use-extensions#resources) it requires
+- The [access roles](./permissions-granted-to-extension.md) it requires
+- The extension-specific [resources](./overview-use-extensions.md) it requires
 - Its configurable parameters
 
 Installing an instance does the following:
@@ -61,4 +63,4 @@ The extension directory also holds instructional files such as the `README`.
 - [Install extensions](./install-extensions.md)
 - [Manage installed extensions](./manage-installed-extensions.md)
 - [Extensions manifest](./manifest.md)
-- [Build your own extension](https://firebase.google.com/docs/extensions/publishers)
+- [Build your own extension](./publishers.md)
