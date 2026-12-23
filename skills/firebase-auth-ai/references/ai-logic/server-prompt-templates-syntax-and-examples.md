@@ -452,7 +452,7 @@ const text = response.text();
 ### Media
 
 - Adapted: the official page writes `{{media url="this"}}`, `{{media type="mimeType" data="imageData"}}`, `{{media type="mime_type" data="contents"}}`, and, in its syntax table, `{{media url}}`. The page says that templates use a Dotprompt-based syntax with Handlebars expressions. In [Handlebars](https://handlebarsjs.com/guide/expressions.html#literal-arguments), a quoted hash argument is a literal string, so the model would get the text `this` instead of the URL. The [Dotprompt `media` tests](https://github.com/google/dotprompt/blob/97751971e864662d67bc329911cce9f4dfab378c/spec/helpers/media.yaml) pass variables without quotes.
-- This was not run against Firebase. Test the template in the console before you use it.
+- Checked with Handlebars 4 only: `url="this"` passes the text `this` to the helper, and `url=this` passes the URL. Not verified on Firebase, so test the template in the console before you use it.
 
 ### Tools
 
