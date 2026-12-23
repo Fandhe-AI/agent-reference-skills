@@ -42,7 +42,7 @@ skills/aws-app-integration/
       scheduler/  # README.md・operations-1.md・shapes-1.md
       schemas/  # README.md・operations-1.md・shapes-1.md
       ses/  # README.md・operations-1.md・operations-2.md・shapes-1.md
-      sesv2/  # README.md・operations-1.md・operations-2.md・shapes-1.md・shapes-2.md
+      sesv2/  # README.md・operations-1.md〜operations-3.md・shapes-1.md・shapes-2.md
       sfn/  # README.md・operations-1.md・shapes-1.md
       sns/  # README.md・operations-1.md・shapes-1.md
       sqs/  # README.md・operations-1.md・shapes-1.md
