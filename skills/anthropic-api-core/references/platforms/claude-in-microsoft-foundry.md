@@ -7,21 +7,14 @@ Azure-native access to Claude, billed as Claude Consumption Units (CCUs) through
 ## Signature / Usage
 
 ```python
+import os
 from anthropic import AnthropicFoundry
-from azure.identity import DefaultAzureCredential, get_bearer_token_provider
 
-# Get Microsoft Entra ID token using token provider pattern
-token_provider = get_bearer_token_provider(
-    DefaultAzureCredential(), "https://ai.azure.com/.default"
-)
-
-# Create client with Entra ID authentication
 client = AnthropicFoundry(
+    api_key=os.environ.get("ANTHROPIC_FOUNDRY_API_KEY"),
     resource="example-resource",  # your resource name
-    azure_ad_token_provider=token_provider,  # Use token provider for Entra ID auth
 )
 
-# Make request
 message = client.messages.create(
     model="claude-opus-5-6",
     max_tokens=1024,
@@ -61,7 +54,7 @@ Env vars: `ANTHROPIC_FOUNDRY_API_KEY`, `ANTHROPIC_FOUNDRY_RESOURCE` (or `ANTHROP
 - Not supported (any hosting): Admin API, Advisor tool, Claude Managed Agents, Compliance API, Models API, Message Batches API, server-side fallback.
 - Additionally not supported when **hosted on Azure**: structured outputs, server-side tools (web search/fetch, code execution, tool search), MCP connector, Agent Skills, programmatic tool calling, Files API — these requests 400 by design; Claude Code auto-detects Azure hosting and adapts.
 - No standard `anthropic-ratelimit-*` headers; manage rate limits via Azure monitoring tools instead.
-- Context window: 1M tokens on Fable 5.2, Mythos 5.2, Fable 5.1, Fable 5, Opus 5.6/5.5/5/4.8/4.7/4.6, Sonnet 5.6/5.5/5/4.6, Haiku 5.5; 200k on other models (e.g. Sonnet 4.5, deprecated).
+- Context window: all available models have a 1M-token context window except Claude Opus 4.5 (deprecated) and Claude Haiku 4.5 (200k).
 - Claude Mythos Preview is a research preview available to invited customers on Foundry.
 - Claude Code からの Bedrock/Vertex/Foundry 利用は anthropic-claude-code-deploy スキルを参照。
 

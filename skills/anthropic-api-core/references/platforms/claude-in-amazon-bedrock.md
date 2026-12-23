@@ -1,8 +1,8 @@
 <!-- source: https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock / last verified: 2026-12-23 -->
 
-# Claude in Amazon Bedrock (Opus 4.7 and later)
+# Claude in Amazon Bedrock (bedrock-mantle)
 
-AWS-operated Messages API endpoint (`/anthropic/v1/messages`) for Claude, with AWS-native auth/billing/security and zero Anthropic operator access. Serves current models (Opus 4.7+); older Bedrock model access uses the legacy `InvokeModel`/`Converse` integration (see claude-on-amazon-bedrock-legacy.md).
+AWS-operated Messages API endpoint (`/anthropic/v1/messages`) for Claude, with AWS-native auth/billing/security and zero Anthropic operator access. Serves Opus 4.7 and later models, though not every one (see Notes); older Bedrock model access uses the legacy `InvokeModel`/`Converse` integration (see claude-on-amazon-bedrock-legacy.md).
 
 ## Signature / Usage
 

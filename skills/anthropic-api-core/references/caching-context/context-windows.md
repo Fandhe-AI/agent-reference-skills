@@ -25,7 +25,7 @@ Each model's context window and output limit are listed in the All models table.
 
 ## Notes
 
-- Source: https://platform.claude.com/docs/en/build-with-claude/context-windows, https://platform.claude.com/docs/en/models/overview (retrieved 2026-12-23)
+- Source: https://platform.claude.com/docs/en/build-with-claude/context-windows (retrieved 2026-12-23)
 - Everything in the request counts: system prompt, all of `messages` (tool results, images, documents), tool definitions, plus the output Claude generates (including thinking).
 - Cached prompt prefixes still occupy the context window — caching changes what you pay, not whether tokens count.
 - Thinking and the window: current-turn thinking always counts toward `max_tokens`/output tokens. Prior-turn thinking counts only on "keep-all" models (Opus 4.5 and later, Sonnet 4.6 and later, Haiku 5.5, Fable 5.1, Mythos 5.1, Fable 5, Mythos 5, Mythos Preview); on earlier Opus/Sonnet and all Haiku models through Haiku 4.5 the API strips prior thinking blocks automatically when you pass them back.

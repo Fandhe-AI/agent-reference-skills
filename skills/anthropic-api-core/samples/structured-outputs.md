@@ -1,6 +1,6 @@
 <!-- source: https://platform.claude.com/docs/en/build-with-claude/structured-outputs / last verified: 2026-12-23 -->
 
-# JSON Outputs with output_config.format
+# Structured JSON Outputs
 
 Constrain Claude's response to a JSON Schema (`output_config.format`, or the SDK's `parse()` helper with a typed model) and read the JSON from the response.
 
@@ -78,6 +78,7 @@ Response text block content:
 ## Notes
 
 - Check `stop_reason` before using the parsed output: a `refusal`, `max_tokens`, or (on models later than Claude 5.5) `schema_enforcement_failed` response does not necessarily match the schema.
+- `parse()` takes a typed model (Python `output_format=Model`, TypeScript `output_config.format` with `zodOutputFormat`) and returns `parsed_output`; the SDK sends the schema as `output_config.format`.
 - `output_config.format` with `type: "json_schema"` controls the shape of Claude's own text response; it is independent of tool calling — the response still arrives as a normal `text` content block, just guaranteed to match the schema.
 - Combining structured outputs with strict tool use (`tools[].strict: true`) is possible in the same request but is a tool-use topic; see the `anthropic-api-tools-mcp` skill for tool definitions and the agentic tool-call loop.
 - Example from the Claude API (platform.claude.com) `build-with-claude/structured-outputs` page.

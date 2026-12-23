@@ -50,7 +50,7 @@ Install: `pip install -U "anthropic[vertex]"` / `npm install @anthropic-ai/verte
 - Fast mode is available on [supported models](../messages/fast-mode.md).
 - Supported: Messages API, prompt caching, thinking, tool use (bash/computer use/memory/text editor), web search tool, citations, structured outputs.
 - Not supported: URL image/document sources, Files API, server-side code execution/web fetch/advisor, Agent Skills, MCP connector, programmatic tool calling, Message Batches/Models/Admin/Compliance/Usage APIs, Claude Managed Agents, server-side fallback.
-- Context window: 1M tokens on Fable 5.2, Mythos 5.2, Fable 5.1, Fable 5, Opus 5.6/5.5/5/4.8/4.7/4.6, Sonnet 5.6/5.5/5/4.6, Haiku 5.5; 200k on other models (e.g. Sonnet 4.5). Payload limit: 30 MB.
+- Context window: 1M tokens on Claude 4.6 and later models and Claude Mythos Preview; 200k on other models. Payload limit: 30 MB.
 - Claude Code からの Bedrock/Vertex/Foundry 利用は anthropic-claude-code-deploy スキルを参照。
 
 - For models earlier than Claude 4.6, the Agent Platform ID replaces the hyphen before the snapshot date with `@` (e.g. `claude-haiku-4-5@20251001`); Claude 4.6 and later use Claude API IDs.
