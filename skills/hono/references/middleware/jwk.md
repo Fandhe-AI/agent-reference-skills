@@ -42,6 +42,7 @@ app.get('/auth/page', (c) => {
 - `verification.typ` (`string | string[]`, v4.13.19+): the expected `typ` header, for example `at+jwt` for OAuth 2.0 access tokens (RFC 9068). If set, the token must have one of these values and a token without `typ` is rejected; if unset, only `JWT` or no `typ` is accepted.
 - Pass a second `RequestInit` argument to `jwk()` to configure the JWKS fetch request (e.g. custom headers).
 - Source: https://hono.dev/docs/middleware/builtin/jwk (honojs/website@b82c004, retrieved 2026-12-10)
+- Since v5.0.2 `jwk()` adds `jwtPayload` to `ContextVariableMap`, so `c.get('jwtPayload')` is typed. Source: https://github.com/honojs/hono/releases/tag/v5.0.2
 
 ## Related
 

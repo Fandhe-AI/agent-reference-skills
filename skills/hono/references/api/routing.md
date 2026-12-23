@@ -113,6 +113,10 @@ app.get('/www2.example.com/hello', (c) => c.text('hello www2'))
 - Fallback / catch-all handlers should be registered last
 - v5: a `*` at the end of a segment is a wildcard in every router (it may match nothing); a `*` in the middle of a segment (`/x*y`) is not; a segment that is only `*` matches one non-empty segment; an optional parameter right after a wildcard (`/files/*/:name?`) is no longer supported. See guides/migrating-to-v5.md.
 - Source: https://hono.dev/docs/api/routing (honojs/website@b82c004, retrieved 2026-12-10)
+- Since v5.0.1 these route shapes throw `UnsupportedPathError` when the route is added: a literal suffix after a regex parameter (`/:id{[0-9]+}.json`) in `LinearRouter`, and a regex parameter starting with `^` (`/:id{^[0-9]+$}`) in `RegExpRouter` and `PatternRouter`. Write `/:id{[0-9]+}`; a regex parameter always matches the whole segment. Source: https://github.com/honojs/hono/releases/tag/v5.0.1
+- Since v5.0.2 a regex parameter with a named group (`/:id{(?<n>[0-9]+)}`) is rejected by `RegExpRouter` and `PatternRouter`, `PatternRouter` also rejects a backreference (`/:id{(a)\1}`), and every router rejects a parameter named `__proto__`. Source: https://github.com/honojs/hono/releases/tag/v5.0.2
+- With `hono` and `hono/quick` a shape rejected by one router falls back to `TrieRouter` (except `__proto__`); with `hono/tiny` or a router used directly the route now throws at startup.
+- Security (GHSA-4g8q-x826-x59j): TrieRouter did not match a route ending with a slash-matching constrained parameter followed by a trailing slash, so middleware on that route did not run (the default router falls back to `TrieRouter` for such routes). Affected: `hono` >= 5.0.0, < 5.0.3 (fixed in 5.0.3) and < 4.13.27 (fixed in 4.13.27). Source: https://github.com/honojs/hono/security/advisories/GHSA-4g8q-x826-x59j
 
 ## Related
 

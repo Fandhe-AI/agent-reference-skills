@@ -32,3 +32,5 @@ app.delete('/posts', (c) => c.text('Deleted'))
 
 - Only one source (`form`, `header`, or `query`) should be configured at a time.
 - Source: https://hono.dev/docs/middleware/builtin/method-override (honojs/website@b82c004, retrieved 2026-12-10)
+- Since v5.0.1 the `Content-Type` media type is compared case-insensitively. Source: https://github.com/honojs/hono/releases/tag/v5.0.1
+- Since v5.0.5 `HEAD` and `OPTIONS` requests are not overridden, like `GET`. Source: https://github.com/honojs/hono/releases/tag/v5.0.5

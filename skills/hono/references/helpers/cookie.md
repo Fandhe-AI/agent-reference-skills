@@ -88,6 +88,7 @@ const signedStr = await generateSignedCookie('session', 'abc123', 'secret')
 - v5: `setSignedCookie()`, `getSignedCookie()`, `serializeSigned()` and `parseSigned()` sign the cookie name together with the value. A value signed for one cookie name no longer verifies under another name, and signed cookies issued by v4 fail verification in v5 (treated as missing, so set them again; the same secret can be kept). See guides/migrating-to-v5.md.
 - Since v4.13.20 a lone double quote is not accepted as a cookie value (https://github.com/honojs/hono/releases/tag/v4.13.20).
 - Source: https://hono.dev/docs/helpers/cookie (honojs/website@b82c004, retrieved 2026-12-10)
+- Since v5.0.5 signed cookies accept only the exact (canonical Base64) signature spelling that Hono writes. Source: https://github.com/honojs/hono/releases/tag/v5.0.5
 
 ## Related
 

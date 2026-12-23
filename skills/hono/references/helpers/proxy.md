@@ -35,6 +35,7 @@ app.get('/proxy/:path', (c) =>
 - Unnecessary response headers are removed automatically
 - The `Connection` header is ignored by default to prevent Hop-by-Hop Header Injection attacks
 - Use `strictConnectionProcessing: true` only in trusted environments
+- Since v5.0.4 `proxy()` also removes `Expect` and `Connection` from the final request headers. Source: https://github.com/honojs/hono/releases/tag/v5.0.4
 
 ## Related
 

@@ -125,6 +125,8 @@ const [transitionNameClass] = useState(() =>
 - The hook API is compatible with React's — same names and semantics.
 - Use `hono/jsx/dom` as `jsxImportSource` (not `hono/jsx`) for the smaller client runtime.
 - Source: https://hono.dev/docs/guides/jsx-dom (honojs/website@b82c004, retrieved 2026-12-10)
+- Security (GHSA-c3fr-c59r-vjqg): `renderToReadableStream()` from `hono/jsx/dom/server` did not escape a string resolved from a `Promise` passed as the root element (XSS). Affected: `hono` >= 5.0.0, < 5.0.5 (fixed in 5.0.5) and < 4.13.28 (fixed in 4.13.28). Source: https://github.com/honojs/hono/security/advisories/GHSA-c3fr-c59r-vjqg
+- Since v5.0.1 only a function returned by a `ref` callback is used as its cleanup. Source: https://github.com/honojs/hono/releases/tag/v5.0.1
 
 ## Related
 

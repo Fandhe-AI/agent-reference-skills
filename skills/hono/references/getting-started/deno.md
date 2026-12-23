@@ -26,6 +26,7 @@ Deno.serve({ port: 8787 }, app.fetch)
 - Testing: use `Deno.test` with `@std/assert`
 - Default dev command: `deno task start`
 - Source: https://hono.dev/docs/getting-started/deno (honojs/website@b82c004, retrieved 2026-12-10)
+- Since Hono v5.0.3 `serveStatic()` also checks the path returned by `rewriteRequestPath` for `..` segments and backslashes and treats it as not found (404 if nothing else handles it). Source: https://github.com/honojs/hono/releases/tag/v5.0.3
 
 ## Related
 

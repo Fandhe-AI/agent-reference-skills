@@ -37,9 +37,15 @@ Reference implementations and integration examples. All source code is in the [h
 | Remix | Frontend |
 | htmx | Frontend |
 | Prisma | Database |
+| Drizzle on Cloudflare | Database |
 | Pylon (GraphQL) | API |
 | Stripe webhooks | Payments |
 | Apitally | API monitoring |
+
+## Notes
+
+- The Drizzle on Cloudflare row was added on 2026-12-23; the other rows were not re-checked then.
+- Source: https://hono.dev/examples/drizzle (honojs/website@7b9e9a7, retrieved 2026-12-23)
 
 ## Related
 

@@ -57,6 +57,7 @@ app.get('/sse', (c) =>
 - Errors thrown inside the callback do **not** trigger Hono's `onError` hook because the response has already started
 - On Cloudflare Workers / Wrangler, set the `Content-Encoding` header to `'Identity'` for correct streaming behavior
 - The stream is automatically closed after the callback completes
+- Security (GHSA-mw99-gmf7-9h45): a `HEAD` request is answered by running the `GET` handler, and the streaming response body was dropped without being cancelled, so the handler kept running (`stream.onAbort()` was not called). Repeated `HEAD` requests could exhaust the server. Affected: `hono` >= 5.0.0, < 5.0.5 (fixed in 5.0.5) and < 4.13.28 (fixed in 4.13.28). Source: https://github.com/honojs/hono/security/advisories/GHSA-mw99-gmf7-9h45
 
 ## Related
 

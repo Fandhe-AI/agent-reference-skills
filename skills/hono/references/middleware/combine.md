@@ -35,6 +35,7 @@ app.use('/api/*', except('/api/public/*', bearerAuth({ token })))
 
 - `some` and `every` can be nested together for complex conditional access control.
 - `except` path patterns support wildcards (e.g. `'/api/public/*'`).
+- Security (GHSA-w7f3-43qv-6mx9): `except()` could skip its middleware when a path condition has a standalone `*` in the middle and the path has an empty segment there. Affected: `hono` >= 4.5.0, < 4.13.27 (fixed in 4.13.27); v5 is not affected. Source: https://github.com/honojs/hono/security/advisories/GHSA-w7f3-43qv-6mx9
 
 ## Related
 
