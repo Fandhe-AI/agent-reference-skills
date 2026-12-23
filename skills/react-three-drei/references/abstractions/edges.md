@@ -27,7 +27,7 @@ Abstracts [THREE.EdgesGeometry](https://threejs.org/docs/#api/en/geometries/Edge
 | --- | --- | --- | --- |
 | threshold | `number` | `15` | Display edges only when the angle between two faces exceeds this value (degrees) |
 | geometry | `THREE.BufferGeometry` | parent geometry | Explicit geometry to take the edges from |
-| color | `THREE.ColorRepresentation` | — | Line color |
+| color | `THREE.ColorRepresentation` | `0xffffff` | Line color (the default comes from `Line`) |
 | lineWidth | `number` | `1` | Line width (the `Line` / `LineMaterial` prop; `linewidth` is also accepted) |
 
 All props of `Line` are supported.

@@ -54,7 +54,7 @@ If declarative composition is not possible, use the `mesh` prop to define the su
 | debug | `boolean` | — | Makes the "bounding box" of the decal visible |
 | mesh | `React.RefObject<THREE.Mesh>` | parent mesh | Surface the decal attaches to |
 | position | `Vector3` | — | Position of the decal |
-| rotation | `Euler \| number` | — | Rotation of the decal; a number spins a decal oriented from the closest vertex normal |
+| rotation | `Euler \| number` | — | Rotation of the decal; if omitted, the decal is oriented from the closest vertex normal, and a number additionally spins it |
 | scale | `Vector3` | — | Scale of the decal |
 | map | `THREE.Texture` | — | Texture for the default material |
 | polygonOffsetFactor | `number` | `-10` | Polygon offset factor of the decal material |
@@ -64,6 +64,7 @@ Other `mesh` props are passed through.
 
 ## Notes
 
+- The prose says that a decal without a `rotation` looks at the center point of the parent. In v10.7.9 `Decal.tsx` instead finds the vertex of the surface geometry closest to `position` and orients the decal along the normal of that vertex. A numeric `rotation` is applied on top of that orientation.
 - The component throws if neither the parent nor the `mesh` ref is a `THREE.Mesh`.
 - The underlying three.js class API belongs to the `threejs` skill; `Canvas`, `useFrame` and `useThree` belong to the `react-three-fiber` skill.
 - Implementation checked against: <https://github.com/pmndrs/drei/blob/v10.7.9/src/core/Decal.tsx>
