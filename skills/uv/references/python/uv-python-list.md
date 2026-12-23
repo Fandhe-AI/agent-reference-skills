@@ -51,7 +51,7 @@ Options:
 
 ## Notes
 
-- Global options (`--allow-insecure-host`, `--cache-dir`, `--color`, `--config-file`, `--directory`, `--help`, `--managed-python`, `--no-managed-python`, `--no-cache`, `--no-config`, `--no-progress`, `--no-python-downloads`, `--offline`, `--project`, `--quiet`, `--system-certs`, `--verbose`) are listed in the project-commands uv.md page.
+- Global options (`--allow-insecure-host`, `--cache-dir`, `--color`, `--config-file`, `--directory`, `--help`, `--managed-python`, `--no-managed-python`, `--no-cache`, `--no-config`, `--no-progress`, `--no-python-downloads`, `--offline`, `--project`, `--quiet`, `--system-certs`, `--tls-ca-store`, `--verbose`) are listed in the project-commands uv.md page.
 - The `uv python` group: generally, uv first searches for Python in a virtual environment, either active or in a `.venv` directory in the current working directory or any parent directory. If a virtual environment is not required, uv will then search for a Python interpreter in the `PATH` (on Windows, the registry is also searched). By default, uv will download Python if a version cannot be found; this can be disabled with `--no-python-downloads` or the `python-downloads` setting.
 - When `--python` is used, normal discovery rules apply but discovered interpreters are checked for compatibility with the request. uv supports discovering CPython, PyPy, and GraalPy interpreters; unsupported interpreters are skipped during discovery, and requesting an unsupported implementation exits with an error.
 

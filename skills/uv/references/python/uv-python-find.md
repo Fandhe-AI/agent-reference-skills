@@ -31,7 +31,7 @@ Options:
 | `--resolve-links` | flag | Resolve symlinks in the output path. When enabled, the output path will be canonicalized, resolving any symlinks. |
 | `--script` | path | Find the environment for a Python script, rather than the current project. |
 | `--show-version` | flag | Show the Python version that would be used instead of the path to the interpreter. |
-| `--system` | flag | Only find system Python interpreters. By default, uv will report the first Python interpreter it would use, including those in an active virtual environment or a virtual environment in the current working directory or any parent directory. `--system` skips virtual environment interpreters and restricts the search to the system path. May also be set with the `UV_SYSTEM_PYTHON` environment variable. |
+| `--system` | flag | Only find system Python interpreters. By default, uv will report the first Python interpreter it would use, including those in an active virtual environment or a virtual environment in the current working directory or any parent directory. `--system` skips virtual environment interpreters and restricts the search to the system path. May also be set with the `UV_PIP_SYSTEM_PYTHON` environment variable. |
 
 ```console
 $ uv python find '>=3.11'
@@ -39,7 +39,7 @@ $ uv python find '>=3.11'
 
 ## Notes
 
-- Global options (`--allow-insecure-host`, `--cache-dir`, `--color`, `--config-file`, `--directory`, `--help`, `--managed-python`, `--no-managed-python`, `--no-cache`, `--no-config`, `--no-progress`, `--no-python-downloads`, `--offline`, `--project`, `--quiet`, `--system-certs`, `--verbose`) are listed in the project-commands uv.md page.
+- Global options (`--allow-insecure-host`, `--cache-dir`, `--color`, `--config-file`, `--directory`, `--help`, `--managed-python`, `--no-managed-python`, `--no-cache`, `--no-config`, `--no-progress`, `--no-python-downloads`, `--offline`, `--project`, `--quiet`, `--system-certs`, `--tls-ca-store`, `--verbose`) are listed in the project-commands uv.md page.
 
 ## Related
 

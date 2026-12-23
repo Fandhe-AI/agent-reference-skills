@@ -3,6 +3,7 @@
 | Name | Description | Path |
 |------|-------------|------|
 | Breaking changes in 0.13.0 | uv 0.13.0 makes Python 3.15 the default stable Python and includes breaking changes. | [breaking-changes-0-13.md](./breaking-changes-0-13.md) |
+| Breaking changes in 0.14.0 | uv 0.14.0 makes the cache content-addressed and uses system certificates by default on macOS and Windows, among other breaking changes. | [breaking-changes-0-14.md](./breaking-changes-0-14.md) |
 | Features | Overview of uv's interface: Python, scripts, projects, tools, pip, and utilities. | [features.md](./features.md) |
 | First steps with uv | After installing uv, check that it is available by running the `uv` command. | [first-steps.md](./first-steps.md) |
 | Getting help | Help menus, verbose output, version checks, and where to report issues. | [getting-help.md](./getting-help.md) |

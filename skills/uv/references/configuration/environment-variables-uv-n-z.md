@@ -4,7 +4,7 @@ source: https://docs.astral.sh/uv/reference/environment/
 
 # Environment variables (UV_N-UV_Z)
 
-uv defines and respects the following environment variables. This page covers `UV_NATIVE_TLS` through `UV_WORKING_DIR`.
+uv defines and respects the following environment variables. This page covers `UV_NO_BINARY` through `UV_WORKING_DIR`.
 
 ## Signature / Usage
 
@@ -17,7 +17,6 @@ $ UV_NO_CACHE=1 uv pip install ruff
 
 | Name | Added in | Description |
 | --- | --- | --- |
-| `UV_NATIVE_TLS` | 0.1.19 | Equivalent to `--native-tls`. If `true`, load TLS certificates from the platform's native certificate store instead of the bundled Mozilla root certificates. (Deprecated: use `UV_SYSTEM_CERTS` instead.) |
 | `UV_NO_BINARY` | 0.5.30 | Equivalent to `--no-binary`. Install all packages from source. The resolver still uses pre-built wheels to extract package metadata, if available. |
 | `UV_NO_BINARY_PACKAGE` | 0.5.30 | Equivalent to `--no-binary-package`. Do not use pre-built wheels for the given space-delimited list of packages. |
 | `UV_NO_BUILD` | 0.1.40 | Equivalent to `--no-build`. Do not build source distributions. First-party packages, such as projects in the workspace, are still built. |
@@ -48,6 +47,7 @@ $ UV_NO_CACHE=1 uv pip install ruff
 | `UV_NO_WRAP` | 0.0.5 | Disable line wrapping for diagnostics. |
 | `UV_OFFLINE` | 0.5.9 | Equivalent to `--offline`. Disable network access. |
 | `UV_OVERRIDE` | 0.2.22 | Equivalent to `--overrides`. Overrides file. Space-separated list of files. |
+| `UV_PIP_SYSTEM_PYTHON` | 0.14.0 | Equivalent to `--system`. If `true`, uv skips virtual environments when looking for a Python interpreter in `uv pip` and `uv python find`. WARNING: intended for CI or containerized environments; modifying the system Python can lead to unexpected behavior. |
 | `UV_PRERELEASE` | 0.1.16 | Equivalent to `--prerelease`. E.g., `allow` allows pre-release versions for all dependencies. |
 | `UV_PREVIEW` | 0.1.37 | Equivalent to `--preview`. Enables preview mode. |
 | `UV_PREVIEW_FEATURES` | 0.8.4 | Equivalent to `--preview-features`. Enables specific preview features. |
@@ -56,9 +56,10 @@ $ UV_NO_CACHE=1 uv pip install ruff
 | `UV_PROXY_INDEX` | 0.13.13 | A whitespace-separated list of named proxy indexes in the form `name=URL`. For each proxy, set `UV_PROXY_INDEX_{name}_PROXY_FOR` and `UV_PROXY_INDEX_{name}_ARTIFACT_BASE_URL`. |
 | `UV_PROXY_INDEX_{name}_ARTIFACT_BASE_URL` | 0.13.13 | The URL prefix for package downloads from a proxy declared in `UV_PROXY_INDEX`. For a proxy named `my-mirror`, set `UV_PROXY_INDEX_MY_MIRROR_ARTIFACT_BASE_URL`. |
 | `UV_PROXY_INDEX_{name}_PROXY_FOR` | 0.13.13 | The upstream index name or Simple API URL for a proxy declared in `UV_PROXY_INDEX`. For a proxy named `my-mirror`, set `UV_PROXY_INDEX_MY_MIRROR_PROXY_FOR`. |
+| `UV_PUBLISH_ATTESTATIONS` | 0.13.14 | Equivalent to `--attestations` in `uv publish`. Controls when uv generates PEP 740 publish attestations. |
 | `UV_PUBLISH_CHECK_URL` | 0.4.30 | Equivalent to `--check-url` in `uv publish`. Do not upload a file if it already exists on the index. The value is the URL of the index. |
 | `UV_PUBLISH_INDEX` | 0.5.8 | Equivalent to `--index` in `uv publish`. Use the index with this name in the configuration for publishing. |
-| `UV_PUBLISH_NO_ATTESTATIONS` | 0.9.12 | Equivalent to `--no-attestations` in `uv publish`. Skip uploading any collected attestations. |
+| `UV_PUBLISH_NO_ATTESTATIONS` | 0.9.12 | Equivalent to `--no-attestations` in `uv publish`. Skip generating and uploading attestations. |
 | `UV_PUBLISH_PASSWORD` | 0.4.16 | Equivalent to `--password` in `uv publish`. |
 | `UV_PUBLISH_TOKEN` | 0.4.16 | Equivalent to `--token` in `uv publish`. Token used with the username `__token__`. |
 | `UV_PUBLISH_URL` | 0.4.16 | Equivalent to `--publish-url`. URL of the upload endpoint of the index to use with `uv publish`. |
@@ -90,8 +91,9 @@ $ UV_NO_CACHE=1 uv pip install ruff
 | `UV_S3_ENDPOINT_URL` | 0.8.21 | The URL to treat as an S3-compatible storage endpoint. Requests are signed with AWS Signature Version 4 based on `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_PROFILE`, and `AWS_CONFIG_FILE`. |
 | `UV_SKIP_WHEEL_FILENAME_CHECK` | 0.8.23 | Avoid verifying that wheel filenames match their contents. Not recommended; only to work around invalid artifacts in rare cases. |
 | `UV_STACK_SIZE` | 0.0.5 | Stack size used by uv, in bytes. If both `UV_STACK_SIZE` and `RUST_MIN_STACK` are unset, uv uses a 4MB (4194304) stack. `UV_STACK_SIZE` takes precedence over `RUST_MIN_STACK`. Can affect main thread stack size (uv spawns its own thread of size `max(UV_STACK_SIZE, 1MB)`). |
-| `UV_SYSTEM_CERTS` | 0.11.0 | Equivalent to `--system-certs`. If `true`, load TLS certificates from the platform's native certificate store instead of the bundled Mozilla root certificates. |
-| `UV_SYSTEM_PYTHON` | 0.1.18 | Equivalent to `--system`. If `true`, use the first Python interpreter found in the system `PATH`. WARNING: intended for CI or containerized environments; modifying the system Python can lead to unexpected behavior. |
+| `UV_SYSTEM_CERTS` | 0.11.0 | Equivalent to `--system-certs`. Set to `1` to use the system certificate store or `0` to use the bundled Mozilla roots. |
+| `UV_SYSTEM_PYTHON` | 0.1.18 | Deprecated alias for `UV_PIP_SYSTEM_PYTHON`. Only used when `UV_PIP_SYSTEM_PYTHON` is unset. |
+| `UV_TLS_CA_STORE` | 0.13.17 | Equivalent to `--tls-ca-store`. `system` uses the system store, `bundled` (aliases `webpki`, `mozilla`) the Mozilla roots; `system,bundled` trusts both, which can restore trust in roots removed from the system store. Takes precedence over `UV_SYSTEM_CERTS`; `SSL_CERT_FILE` / `SSL_CERT_DIR` override the selected stores. Default: system store on macOS and Windows, bundled roots on Linux. |
 | `UV_TOOL_BIN_DIR` | 0.3.0 | The "bin" directory for installing tool executables. |
 | `UV_TOOL_DIR` | 0.2.16 | Directory where uv stores managed tools. |
 | `UV_TORCH_BACKEND` | 0.6.9 | Equivalent to `--torch-backend` (e.g., `cpu`, `cu126`, or `auto`). |
@@ -107,6 +109,9 @@ $ UV_NO_CACHE=1 uv pip install ruff
 - Changed in 0.13.0: `UV_REQUIRE_BUILD_HASHES` was added (build dependency hashes across project, build, tool, and pip commands).
 - Python mirror and pin variables (`UV_PYTHON_*`) apply to managed Python installations; see the python category pages for behavior.
 - `UV_PUBLISH_*` credentials are package-registry credentials for `uv publish`, not application authentication (see better-auth, supabase).
+- Changed in 0.14.0: `uv pip install`, `uv pip sync`, and `uv pip compile` honor `UV_NO_BUILD`, `UV_NO_BINARY`, `UV_NO_BUILD_PACKAGE`, and `UV_NO_BINARY_PACKAGE`. Package names from these variables are combined with those from the command line and configuration files; `:none:` before the names on the command line discards the others.
+- Changed in 0.14.0: `UV_NATIVE_TLS` was removed (uv ignores it); use `UV_TLS_CA_STORE`.
+- Source: https://docs.astral.sh/uv/reference/environment/ (uv 0.14.0; fetched 2026-12-23).
 
 ## Related
 
