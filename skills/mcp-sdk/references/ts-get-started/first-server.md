@@ -117,7 +117,7 @@ In the browser tab it opens, click **Connect**, open the **Tools** tab, select `
 
 ### Pick a transport
 
-Your server speaks stdio because a host launches it as a local process and owns its lifetime. To host one endpoint that many clients connect to, serve the same `createServer` factory over [HTTP](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/serving/http.md) instead.
+Your server speaks stdio because a host launches it as a local process and owns its lifetime. To host one endpoint that many clients connect to, serve the same `createServer` factory over [HTTP](../ts-serving/http.md) instead.
 
 Next on this path, [Plug into a real host](./real-host.md) registers this server in VS Code, Claude Code, and Cursor; [Tools](../ts-servers/tools.md) goes deeper on what a tool can return.
 
