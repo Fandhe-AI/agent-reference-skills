@@ -59,7 +59,7 @@ Events exported (via `OTEL_LOGS_EXPORTER`), each named `claude_code.<name>` and 
 | `api_request_body` | Each API request attempt when `OTEL_LOG_RAW_API_BODIES` is set |
 | `api_response_body` | Each successful API response when `OTEL_LOG_RAW_API_BODIES` is set (file mode also appends to `<dir>/index.jsonl`, v2.1.274+) |
 | `tool_decision` | A tool permission decision is made (accept/reject) |
-| `permission_mode_changed` | The permission mode changes (`trigger`: `shift_tab`, `exit_plan_mode`, `auto_gate_denied`, `auto_opt_in`) |
+| `permission_mode_changed` | The permission mode changes (`trigger`: `shift_tab`, `exit_plan_mode`, `auto_gate_denied`) |
 | `auth` | `/login` or `/logout` completes |
 | `mcp_server_connection` | An MCP server connects, disconnects, or fails to connect |
 | `internal_error` | Claude Code catches an unexpected internal error (class name and errno-style code only; not emitted on Bedrock / Agent Platform / Foundry or when `DISABLE_ERROR_REPORTING` is set) |
@@ -101,6 +101,13 @@ Repository attributes (v2.1.269+): `OTEL_METRICS_INCLUDE_REPOSITORY=true` tags m
 - v2.1.332: the default `service.name` of desktop Code tab sessions is `claude-code-desktop` (set `OTEL_SERVICE_NAME` to keep the old name; add it to collector filters keyed on `claude-code`); `tool_input` shows only the text length for SendUserMessage / Cowork's message tool unless response logging is on (`OTEL_LOG_ASSISTANT_RESPONSES=1`), which also emits the `assistant_response` event. v2.1.326: `OTEL_RESOURCE_INCLUDE_HOST` adds `host.name` and `host.id` (off by default); Cowork cloud sessions hold export until the first turn, so `claude_code.session.count` can fall.
 - v2.1.328: `/status` and `claude doctor` warn when an OpenTelemetry exporter has no endpoint; one malformed `OTEL_RESOURCE_ATTRIBUTES` entry no longer drops the other labels. v2.1.333: any mod can send its own records as `claude_code.plugin_event` and Code Mode works with OpenTelemetry tracing on, with spans per tool call (changelog only; `plugin_event` is not on the live monitoring page as of 2026-12-10). v2.1.336: managed settings' metric temporality and managed `OTEL_RESOURCE_INCLUDE_HOST=0` are honored in more cases (console-set collector, desktop-started sessions). v2.1.326: managed PreToolUse hooks that refuse a direct tool call now leave a `tool_decision` event.
 - Source: https://code.claude.com/docs/en/monitoring-usage.md (fetched 2026-12-10); https://code.claude.com/docs/en/changelog.md (2.1.326 / 2.1.328 / 2.1.332 / 2.1.333 / 2.1.336, fetched 2026-12-10)
+- v2.1.349+: Claude Code logs requests that earlier versions sent without logging, so request counts, token totals and costs can look higher after upgrading. Cancelled or failed responses carry `request_status` (`"cancelled"` or `"failed"`; `output_tokens` can be an estimate). To leave checks out of request or active-user counts, filter out `query_source` values `"model_validation"`, `"quota_check"` and `"verify_api_key"`.
+- v2.1.348+: names of third-party plugins and their skills can appear verbatim in `plugin.name` and `skill.name` when `OTEL_LOG_TOOL_DETAILS` is unset; set `OTEL_LOG_TOOL_DETAILS=0` to hide them.
+- v2.1.345+: `client.platform` shows where a self-hosted environment session was started from. Cloud and self-hosted sessions carry `ccr.session.id`, and `ccr.environment.id` / `ccr.runner.id` (v2.1.341+).
+- `gen_ai.response.id`: the live page says it has the same value as `request_id`; the v2.1.347 changelog says it is now the message ID and is absent on failed requests. The sources disagree. The same changelog entry says `gen_ai.request.model` drops the `[1m]` tag.
+- v2.1.346 (changelog): spans add `error.type`, request settings and tool names, and failed turns have the status error, so check dashboards and alerts that count it. `OTEL_LOG_TOOL_DETAILS` also puts offered tool names on trace spans.
+- Changelog only; not on the live page as of 2026-12-23: `OTEL_LOG_SYSTEM_PROMPTS` (v2.1.346; custom and appended system prompts on trace spans, off by default), `OTEL_LOG_TOOL_NAMES` (v2.1.352; MCP, skill and plugin names without tool inputs), and `canonical_model` (v2.1.345; names a model the same way on every provider).
+- Source: https://code.claude.com/docs/en/monitoring-usage.md, https://code.claude.com/docs/en/changelog.md (only the v2.1.345-2.1.356 items above; fetched 2026-12-23)
 
 ## Related
 

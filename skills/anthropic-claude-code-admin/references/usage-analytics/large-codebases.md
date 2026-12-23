@@ -65,6 +65,8 @@ Configure Claude Code for monorepos and large single-tree codebases with nested 
 - `worktree.sparsePaths`/`symlinkDirectories` are read from the starting directory before worktree creation; after creation, settings load from the worktree root's own `.claude/settings.json`.
 - Skill discoverability degrades when many per-directory skills accumulate, since names always load but descriptions are shortened; scope skills to specific file globs via the `paths` frontmatter field or centralize shared skills at the repo root.
 - Use OpenTelemetry (`OTEL_LOG_TOOL_DETAILS=1`) and the `skill_activated` event to find unused per-directory skills for consolidation.
+- v2.1.349+: skills, commands and subagents load from `permissions.additionalDirectories` entries listed in `.claude/settings.local.json`.
+- Source: https://code.claude.com/docs/en/large-codebases.md (only the v2.1.345-2.1.356 items above; fetched 2026-12-23)
 
 ## Related
 
