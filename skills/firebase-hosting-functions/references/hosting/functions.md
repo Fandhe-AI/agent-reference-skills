@@ -154,18 +154,24 @@ Static files in the `public` directory take precedence over rewrites.
 npm install --save cors
 ```
 
-Express runs middleware and routes in registration order, so add `cors` after `const app = express();` and before the `app.get` routes of the previous example.
+Express runs middleware and routes in registration order, so `app.use(cors)` must come before the routes. The file below shows the order with the `/api` route.
 
-Adapted (not in the official docs): the lines are shown before the routes, and CORS allows only your own origin instead of every origin (`origin: true`).
+Adapted (not in the official docs): the lines are shown as a complete `/functions/index.js` with the `/api` route of the previous example (add the `/` route after `app.use(cors)` in the same way), and CORS allows only your own origin instead of every origin (`origin: true`).
 ```javascript
+const {onRequest} = require('firebase-functions/https');
+const express = require('express');
+const cors = require('cors')({origin: ['https://example.com']});
 const app = express();
 
-const cors = require('cors')({origin: ['https://example.com']});
 app.use(cors);
 
 app.get('/api', (req, res) => {
-  // ...
+  const date = new Date();
+  const hours = (date.getHours() % 12) + 1;  // London is UTC + 1hr;
+  res.json({bongs: 'BONG '.repeat(hours)});
 });
+
+exports.app = onRequest(app);
 ```
 
 ## Notes
