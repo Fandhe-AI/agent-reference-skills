@@ -103,7 +103,7 @@ function CreateTaskForm({ successAction }) {
 - Step 8 (caching reusable reads + `prefetch={true}` per-link prefetching) requires Cache Components (`cacheComponents: true`), introduced in Next.js 16; without it, see Caching without Cache Components.
 - These patterns improve Core Web Vitals: streaming lowers FCP/LCP, optimistic UI/transitions lower INP, and prefetching makes destination-page metrics near-instant — but don't replace shipping less client JS.
 - Form lifecycle (v16.5.3 guide; replaces the earlier `key`-based reset): validate in the Server Function and return `{ success: false, values, errors }`; each input reads `state.values` through `defaultValue` because React resets uncontrolled fields after the action completes. Render the form in its own component inside the dialog so that closing the dialog discards the action state, and pass a `successAction` prop that runs inside `startTransition` (close the dialog, show the toast).
-- The example above expects a `Dialog` component with `open` / `onOpenChange` that unmounts its content on close, and a `createTask` Server Function that returns the shape above.
+- The example above expects a `Dialog` component with `open` / `onOpenChange` that unmounts its content on close, a `createTask` Server Function that returns the shape above, and the `sonner` package for `toast` (install it, or substitute your own notification).
 - Source: https://nextjs.org/docs/app/guides/interactive-apps (v16.5.3)
 
 ## Related

@@ -21,13 +21,13 @@ module.exports = {
 | Name | Type | Description |
 | --- | --- | --- |
 | turbopack.rules | object | Additional webpack-loader-based file transformation rules. |
-| experimental.turbopackSeedCacheFromWorktree | boolean | Seed a new git worktree's filesystem cache from another checkout. Default `false`. |
 | turbopack.resolveAlias | object | Manual module aliases (like webpack's `resolve.alias`). |
 | turbopack.resolveExtensions | `string[]` | Custom/extended file extensions for module resolution. |
 | turbopack.ignoreIssue | — | Suppresses specific Turbopack errors/warnings from CLI output and the error overlay. |
 | turbopack.root | string | Filesystem root directory Turbopack uses to resolve modules (needed for `npm link`/monorepo setups). |
 | experimental.turbopackFileSystemCacheForDev | boolean | Enable filesystem cache for the dev server. Default `true` (dev). |
 | experimental.turbopackFileSystemCacheForBuild | boolean | Enable filesystem cache for builds. Default `true` (build); set `false` when the build environment does not preserve `.next/cache` between builds. |
+| experimental.turbopackSeedCacheFromWorktree | boolean | Seed a new git worktree's filesystem cache from another checkout. Default `false`. |
 | experimental.turbopackGc | boolean \| object | Remove unreachable work from memory and the persistent cache. Default `true` (since `v16.5.0`; `false` before). |
 | experimental.turbopackLazyDynamicImports | boolean | Compile client-side dynamic import targets when the browser first requests them. Default `false` (dev only). |
 | experimental.turbopackLazyDynamicImportsSSR | boolean | Compile dynamic import targets when server rendering first reaches them. Default `false` (dev only). |

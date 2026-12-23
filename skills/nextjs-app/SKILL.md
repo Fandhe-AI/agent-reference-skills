@@ -16,18 +16,18 @@ user-invocable: false
 
 ### 16.5.2 のセキュリティ修正
 
-`next` 16.0.0〜16.5.1 が対象、16.5.2 で修正（15 系の修正版は 15.5.31）。16 系は 16.5.2 以上へ更新する。詳細は `https://github.com/vercel/next.js/security/advisories/<GHSA>`。
+`next` 16.0.0〜16.5.1 が対象、16.5.2 で修正（15 系の修正版は 15.5.31）。16 系は 16.5.2 以上へ更新する。各 ID は advisory へのリンク。
 
 | GHSA | 深刻度 | 影響 |
 | --- | --- | --- |
-| GHSA-4f2j-f7g9-g3gf | High | Vercel 上で、Server Action の redirect 連鎖によるプラットフォーム認証ヘッダーの漏えい |
-| GHSA-rq6j-fh97-5944 | High | 静的配信ディレクトリと重なる `distDir` でビルド成果物と Server Action 暗号鍵が公開（self-host） |
-| GHSA-88fg-wmqf-r2vf | High | streaming する Route Handler への `HEAD` で DoS（self-host） |
-| GHSA-8887-pcm3-cj28 | High | 細工した TIFF による画像最適化の DoS（self-host） |
-| GHSA-7v27-pfr2-q832 | High | `images.remotePatterns` で許可した攻撃者管理ホストの PNG による DoS（self-host） |
-| GHSA-v7pf-f7p7-pj9g | Moderate | 攻撃者が影響できる `<Link href>` の prefetch による XSS |
-| GHSA-v3w4-h9c5-whmh | Moderate | query 条件付き matcher の proxy 認可が query パラメーターの重複で回避 |
-| GHSA-ccxq-p9j9-rxm5 | Moderate | Turbopack の `next/font/google` が侵害された CA を信頼し続ける |
+| [GHSA-4f2j-f7g9-g3gf](https://github.com/vercel/next.js/security/advisories/GHSA-4f2j-f7g9-g3gf) | High | Vercel 上で、Server Action の redirect 連鎖によるプラットフォーム認証ヘッダーの漏えい |
+| [GHSA-rq6j-fh97-5944](https://github.com/vercel/next.js/security/advisories/GHSA-rq6j-fh97-5944) | High | 静的配信ディレクトリと重なる `distDir` でビルド成果物と Server Action 暗号鍵が公開（self-host） |
+| [GHSA-88fg-wmqf-r2vf](https://github.com/vercel/next.js/security/advisories/GHSA-88fg-wmqf-r2vf) | High | streaming する Route Handler への `HEAD` で DoS（self-host） |
+| [GHSA-8887-pcm3-cj28](https://github.com/vercel/next.js/security/advisories/GHSA-8887-pcm3-cj28) | High | 細工した TIFF による画像最適化の DoS（self-host） |
+| [GHSA-7v27-pfr2-q832](https://github.com/vercel/next.js/security/advisories/GHSA-7v27-pfr2-q832) | High | `images.remotePatterns` で許可した攻撃者管理ホストの PNG による DoS（self-host） |
+| [GHSA-v7pf-f7p7-pj9g](https://github.com/vercel/next.js/security/advisories/GHSA-v7pf-f7p7-pj9g) | Moderate | 攻撃者が影響できる `<Link href>` の prefetch による XSS |
+| [GHSA-v3w4-h9c5-whmh](https://github.com/vercel/next.js/security/advisories/GHSA-v3w4-h9c5-whmh) | Moderate | query 条件付き matcher の proxy 認可が query パラメーターの重複で回避 |
+| [GHSA-ccxq-p9j9-rxm5](https://github.com/vercel/next.js/security/advisories/GHSA-ccxq-p9j9-rxm5) | Moderate | Turbopack の `next/font/google` が侵害された CA を信頼し続ける |
 
 15 系の影響下限は advisory ごとに異なる（13.0.0 以降、15.0.0 以降、15.2.1 以降、15.5.0 以降）。
 
