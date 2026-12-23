@@ -137,6 +137,8 @@ fi
 
 - A script that uses it can run again in each new session, so new sessions can start more slowly.
 
+Source: https://code.claude.com/docs/en/cloud-environments.md, fetched 2026-12-23
+
 ### Turn off personal environments
 
 - On Team and Enterprise plans an Owner can turn off personal (Anthropic-hosted, one-person) environments: set a shared default in **Organization settings > Claude Code**, then turn off **Allow members to create personal environments** in **Organization settings > Cloud environments**. New sessions, scheduled tasks, and project threads then can't start in a personal environment; a running session continues until idle and then can't run commands or reach its files, so ask members to push first.
