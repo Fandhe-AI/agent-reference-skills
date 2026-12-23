@@ -163,7 +163,7 @@ Message types referenced by the methods listed under `references/rest/ces/`.
 
 ### `ArtifactChunk`
 
-- A streamed fragment of a document artifact (e.g. a markdown TDD) that the assistant is generating. Content deltas stream while the document is being written so clients can render a live preview; the FINALIZED chunk carries the GCS URI once the file has been persisted.
+- A streamed fragment of a document artifact (e.g. a markdown TDD) that the assistant is generating. Content deltas stream while the document is being written so clients can render a live preview; the FINALIZED chunk carries the Cloud Storage URI once the file has been persisted.
 - Version: v1 (same fields in v1beta)
 
 ### `AssistantChunk`
@@ -174,6 +174,11 @@ Message types referenced by the methods listed under `references/rest/ces/`.
 ### `AssistantConfirmationRequest`
 
 - A blocking question or confirmation the assistant needs answered before an agent action can proceed. The requesting agent is paused and resumes only when the answer arrives on a later StreamChatAiAssistantRequest.confirmation_response.
+- Version: v1 (same fields in v1beta)
+
+### `AssistantConfirmationRequestTarget`
+
+- One resource the confirmed action will change.
 - Version: v1 (same fields in v1beta)
 
 ### `AssistantConfirmationResponse`
@@ -809,7 +814,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `inputVariableMapping` | `map<string, string>` | Optional. The mapping of the app variables names to the Dialogflow session parameters names to be sent to the Dialogflow agent as input. |
 | `languageCodeVariable` | string | Optional. The name of the variable that contains the language code to be used for the Dialogflow session. If unspecified, the default language code of the Dialogflow agent will be used. |
 | `outputVariableMapping` | `map<string, string>` | Optional. The mapping of the Dialogflow session parameters names to the app variables names to be sent back to the CES agent after the Dialogflow agent execution ends. |
-| `respectResponseInterruptionSettings` | boolean | Optional. Indicates whether to respect the message-level interruption settings configured in the Dialogflow agent. \* If false: all response messages from the Dialogflow agent follow the app-level barge-in settings. \* If true: only response messages with `allow_playback_interruption` (https://docs.cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.v3#text) set to true will be interruptable, all other messages follow the app-level barge-in settings. |
+| `respectResponseInterruptionSettings` | boolean | Optional. Indicates whether to respect the message-level interruption settings configured in the Dialogflow agent. \* If false: all response messages from the Dialogflow agent follow the app-level barge-in settings. \* If true: response messages with `allow_playback_interruption` (https://docs.cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.v3#text) set to false will not be interruptable regardless of the app-level barge-in settings, all other messages follow the app-level barge-in settings. |
 
 ### `AgentSkill` fields
 
@@ -1038,9 +1043,10 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `artifactId` | string | Identifier of the artifact, stable across all chunks of one artifact within the stream. |
 | `contentDelta` | string | Incremental artifact content. Set on DELTA chunks. |
 | `displayName` | string | The file name shown to the user, e.g. "hotel_booking_tdd.md". Set on STARTED (and repeated on FINALIZED). |
-| `gcsUri` | string | The GCS object the artifact was persisted to. Set on FINALIZED chunks. |
+| `gcsUri` | string | The Cloud Storage object the artifact was persisted to. Set on FINALIZED chunks. |
 | `mimeType` | string | The IANA media type of the artifact content, e.g. "text/markdown". |
 | `state` | string enum | Lifecycle position of this chunk. Values: `STATE_UNSPECIFIED`, `STARTED`, `DELTA`, `FINALIZED`, `FAILED`, `CLOSED`. |
+| `targetApp` | string | Output only. The app this artifact was produced for, when it was produced for one. Format: `projects/{project}/locations/{location}/apps/{app}` |
 
 ### `AssistantChunk` fields
 
@@ -1063,7 +1069,17 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `negativeLabel` | string | Label for the declining action of a binary confirmation (e.g. "Not yet"). Unset when `questions` is populated. |
 | `positiveLabel` | string | Label for the approving action of a binary confirmation (e.g. "Publish"). Unset when `questions` is populated. |
 | `questions` | `array<OptionQuestionsChunkQuestion>` | Multi-choice form of the confirmation. When populated, the card renders a selectable option list and the chosen option's submit_text (or free-form user text) is returned as AssistantConfirmationResponse.answer_text. |
+| `targets` | `array<AssistantConfirmationRequestTarget>` | Everything the confirmed action will change, so the console can render "Update 2 apps" and one badge per app. Empty for legacy single-target cards. |
 | `tool` | string | Name of the tool call the agent paused on (e.g. "update_app"), for the card header. Unset for pure questions. |
+
+### `AssistantConfirmationRequestTarget` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `action` | string | The action, e.g. `CREATE`, `UPDATE`, `DELETE`, `COPY`, `LINK`. |
+| `displayName` | string | Display name of the resource or app, for the card. |
+| `resource` | string | The resource that will change, as a full resource name. |
+| `targetApp` | string | The app the resource belongs to, or empty for a location-scoped action such as creating an app. Format: `projects/{project}/locations/{location}/apps/{app}` |
 
 ### `AssistantConfirmationResponse` fields
 
@@ -1102,6 +1118,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `requestor` | string | Output only. The user who initiated the session. |
 | `sessionCheckpoint` | SessionCheckpoint | Output only. Session checkpoint containing user intent and rolling history summary. |
 | `state` | string enum | Output only. The status of the assistant session. Values: `ASSISTANT_SESSION_STATE_UNSPECIFIED`, `PROCESSING`, `IDLE`, `PENDING_REVIEW`. |
+| `touchedApps` | `array<string>` | Output only. Apps this session has targeted or changed (project-scoped sessions only), for history tags. Format: `projects/{project}/locations/{location}/apps/{app}` |
 | `updateTime` | string (google-datetime) | Output only. The time the assistant session was last updated. |
 | `userResponseSuggestions` | UserResponseSuggestions | Output only. Suggested user responses from the assistant agent. |
 
@@ -1930,7 +1947,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta of `ces` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/ces.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261016) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/ces.v1.json, v1beta (revision 20261016) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/ces.v1beta.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1beta of `ces` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/ces.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261114) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/ces.v1.json, v1beta (revision 20261114) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/ces.v1beta.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - REST JSON name of the replacement of `BargeInConfig.disableBargeIn`: `ChannelProfile.disableBargeInControl` (`disable_barge_in_control` in the description).
 - Corrected from the Discovery document: the `<name_of_variable>` placeholder of the context-variable format, which the Discovery text drops, is restored from the [ces protos at commit `2ebce05`](https://github.com/googleapis/googleapis/tree/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces).
 - Corrected from the Discovery document: the `<PROJECT-NUMBER>` placeholder of the CES service agent address, which the Discovery text drops, is restored from the [ces protos at commit `2ebce05`](https://github.com/googleapis/googleapis/tree/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces).

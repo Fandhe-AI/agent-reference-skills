@@ -7,7 +7,7 @@ A view that combines multiple Liquid Glass shapes (from `glassEffect(_:in:)`) in
 ```swift
 @MainActor @preconcurrency struct GlassEffectContainer<Content> where Content : View
 
-init(spacing: CGFloat? = nil, content: () -> Content)
+init(spacing: CGFloat? = nil, @ContentBuilder content: () -> Content)
 ```
 
 ```swift
@@ -49,6 +49,8 @@ nonisolated func glassEffectID(_ id: (some Hashable & Sendable)?, in namespace: 
 ## Notes
 
 Requires iOS 26.0+ / iPadOS 26.0+ / macOS 26.0+ / tvOS 26.0+ / watchOS 26.0+. Each view with a `glassEffect(_:in:)` inside the container contributes a shape to a shared rendering pass, improving performance versus per-view rendering and letting shapes interact and blend. Use `glassEffectID(_:in:)` together with a shared `Namespace.ID` so SwiftUI can animate a shape morphing to/from another shape's identity when views appear, disappear, or reorder — mirrors the pattern of `matchedGeometryEffect` but scoped to Liquid Glass shapes.
+
+- Source: https://developer.apple.com/documentation/swiftui/glasseffectcontainer/init(spacing:content:) (DocC JSON fetched 2026-12-24)
 
 ## Related
 

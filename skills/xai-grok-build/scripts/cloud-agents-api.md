@@ -72,6 +72,8 @@ curl --request GET \
 
 ### Send a follow-up prompt
 
+`mcpServers` on a follow-up replaces the create-time inline MCP servers for that run; omit it to keep the current MCP configuration.
+
 ```bash
 curl --request POST \
   --url https://api.cursor.com/v1/agents/bc-00000000-0000-0000-0000-000000000001/runs \
@@ -175,7 +177,7 @@ curl --request POST \
 
 ### Delete an agent
 
-> **Warning**: `DELETE` removes the agent. Confirm the agent ID before running it.
+> **Warning**: `DELETE` permanently deletes the agent and can't be undone. Use archive for reversible removal. Confirm the agent ID before running it.
 
 ```bash
 curl --request DELETE \

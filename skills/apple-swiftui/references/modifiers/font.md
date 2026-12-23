@@ -57,7 +57,10 @@ Text("Semibold body")
 
 ## Notes
 
-`font(_:)` is available on iOS 13.0+ / macOS 10.15+. `fontWeight(_:)` and `fontDesign(_:)` require iOS 16.0+ / macOS 13.0+. Font values flow down the view hierarchy as environment values; lower views can override.
+`font(_:)` is available on iOS 13.0+ / macOS 10.15+. `fontWeight(_:)` requires iOS 16.0+ / macOS 13.0+. `fontDesign(_:)` requires iOS 16.1+ / macOS 13.0+ (tvOS 16.1+, watchOS 9.1+, visionOS 1.0+). Font values flow down the view hierarchy as environment values; lower views can override.
+
+- Source: https://developer.apple.com/documentation/swiftui/view/fontweight(_:) (DocC JSON fetched 2026-12-24)
+- Source: https://developer.apple.com/documentation/swiftui/view/fontdesign(_:) (DocC JSON fetched 2026-12-24)
 
 ## Related
 

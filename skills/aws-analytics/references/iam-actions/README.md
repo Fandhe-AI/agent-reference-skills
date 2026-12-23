@@ -15,7 +15,7 @@
 | `datapipeline` | IAM actions of AWS Data Pipeline (21 actions, 1 resource types, 6 condition keys) | [datapipeline.md](datapipeline.md) |
 | `datazone` | IAM actions of Amazon DataZone (278 actions, 1 resource types, 6 condition keys) | [datazone.md](datazone.md) |
 | `dbqms` | IAM actions of Database Query Metadata Service (13 actions, 0 resource types, 0 condition keys) | [dbqms.md](dbqms.md) |
-| `elasticmapreduce` | IAM actions of Amazon Elastic MapReduce (88 actions, 5 resource types, 6 condition keys) | [elasticmapreduce.md](elasticmapreduce.md) |
+| `elasticmapreduce` | IAM actions of Amazon Elastic MapReduce (90 actions, 5 resource types, 6 condition keys) | [elasticmapreduce.md](elasticmapreduce.md) |
 | `emr-containers` | IAM actions of Amazon EMR on EKS (EMR Containers) (25 actions, 5 resource types, 5 condition keys) | [emr-containers.md](emr-containers.md) |
 | `emr-serverless` | IAM actions of Amazon EMR Serverless (25 actions, 3 resource types, 3 condition keys) | [emr-serverless.md](emr-serverless.md) |
 | `entityresolution` | IAM actions of AWS Entity Resolution (40 actions, 5 resource types, 3 condition keys) | [entityresolution.md](entityresolution.md) |

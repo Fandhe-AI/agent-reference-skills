@@ -2,24 +2,26 @@
 source: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/proactive-controls-hooks.html
 ---
 
-# AWS-managed proactive controls
+# AWS Control Tower proactive controls as Hooks
 
 ## Signature / Usage
 
-AWS-managed proactive controls check CloudFormation stack operations before any resource changes. They help you meet security and compliance requirements and prevent common deployment mistakes. AWS provides them in two groups:
-- **Data protection and business continuity controls** check whether a stack operation deletes or replaces a resource that stores data your applications use or that your applications depend on. You enable or disable each control and set its mode in CloudFormation. For more information, see [Data protection and business continuity controls](https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/aws-managed-proactive-controls.html).
-- **Security and compliance controls from the Control Catalog** check resource settings against security and compliance requirements. You select the controls and enable them in AWS Control Tower or in CloudFormation. For more information, see [Security and compliance controls from the Control Catalog](https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/proactive-controls-control-catalog.html).
+The AWS Control Tower Control Catalog provides pre-built compliance rules (proactive controls) that you can implement as Hooks. This approach saves setup time and helps you validate resource configurations against AWS best practices across your organization without writing code.
 
-### Compare the two groups of AWS-managed proactive controls
+Proactive controls evaluate AWS resources before deployment, preventing non-compliant resources from being created rather than detecting issues later. They check configurations against established security, operational, and governance standards.
 
-The following table compares the two groups of AWS-managed proactive controls.
+To get started, simply activate proactive control-based Hooks in your desired account and Region. These Hooks will then evaluate specific target types to ensure compliance with your selected controls.
 
-| Feature | Data protection and business continuity controls | Security and compliance controls from the Control Catalog |
-| --- | --- | --- |
-| How you enable them | Enable or disable each control. | Select the controls and enable them together, in AWS Control Tower or in CloudFormation. |
-| Mode | Set for each control. | One mode for the controls that you enable together. |
-| Enabled by default | Data protection controls that check for resources still in use. | None. |
-| Where you manage them | The proactive controls table on the Hooks page of the CloudFormation console, or the AWS CLI. | AWS Control Tower or CloudFormation. |
+For more information about available proactive controls, see the [AWS Control Tower Control Catalog](https://docs.aws.amazon.com/controltower/latest/controlreference/controls-reference.html).
+
+### AWS CLI commands for working with Hooks
+
+The AWS CLI commands for working with proactive control-based Hooks include:
+- [activate-type](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/activate-type.html) to start the activation process for a proactive control-based Hook.
+- [set-type-configuration](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/set-type-configuration.html) to specify the controls to apply to a proactive control-based Hook in your account.
+- [list-types](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/list-types.html) to list the Hooks in your account.
+- [batch-describe-type-configurations](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/batch-describe-type-configurations.html) to return the current configuration data of a Hook.
+- [deactivate-type](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/deactivate-type.html) to remove a previously activated Hook from your account.
 
 Snippet taken from https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/proactive-controls-hooks-activate-hooks.html
 
@@ -33,10 +35,13 @@ aws cloudformation activate-type --type HOOK \
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/proactive-controls-hooks.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/proactive-controls-hooks.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Snippet taken from https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/proactive-controls-hooks-activate-hooks.html (retrieved 2026-12-02): activating a proactive control-based Hook.
+- Source: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/proactive-controls-hooks.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/proactive-controls-hooks.md; retrieved 2026-12-24; guide Document history latest entry 2025-11-13)
+- Snippet taken from https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/proactive-controls-hooks-activate-hooks.html (retrieved 2026-12-24): activating a proactive control-based Hook.
 - Omitted: the Topics link list (page navigation).
 - The `{{...}}` markers in the code blocks are placeholders from the source (values to replace), so the blocks are not valid as written until the markers are replaced.
+- Corrected from the official docs: the source lists `describe-type` as returning current configuration data, but the DescribeType response does not contain it; `batch-describe-type-configurations` is listed instead.
+- As of 2026-12-24, the newest entry in the guide's doc-history.md is dated November 13, 2025, although the 2026-12-02 retrieval of this page recorded 2026-11-29. This page follows the Markdown twin retrieved on 2026-12-24.
+- The former page https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/proactive-controls-control-catalog.html (Security and compliance controls from the Control Catalog) is covered by this page: its Markdown twin returns 404 and the .html URL redirects (302) to the start page of the guide (checked 2026-12-24). The current source has no `#proactive-controls-comparison` section.
 
 ## Related
 
@@ -52,7 +57,6 @@ aws cloudformation activate-type --type HOOK \
 - [Override controls for an operation](./aws-managed-proactive-controls-proceed.md)
 - [Use controls with AI agents](./aws-managed-proactive-controls-ai-agents.md)
 - [Enable controls across an organization](./aws-managed-proactive-controls-organization.md)
-- [Security and compliance controls from the Control Catalog](./proactive-controls-control-catalog.md)
 - [Activate a proactive control-based Hook in your account](./proactive-controls-hooks-activate-hooks.md)
 - [Delete proactive control-based Hooks in your account](./proactive-controls-hooks-delete-hooks.md)
 - [Guard Hooks](./guard-hooks.md)

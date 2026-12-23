@@ -23,7 +23,7 @@
 | gcloud spanner databases set-iam-policy | 3 commands (alpha, beta, ga); spanner databases set-iam-policy … | [spanner-databases-set-iam-policy.md](./spanner-databases-set-iam-policy.md) |
 | gcloud spanner databases splits | 6 commands (alpha, beta, ga); spanner databases splits add … | [spanner-databases-splits.md](./spanner-databases-splits.md) |
 | gcloud spanner databases update | 3 commands (alpha, beta, ga); spanner databases update … | [spanner-databases-update.md](./spanner-databases-update.md) |
-| gcloud spanner databases wait-for-reencryption | alpha spanner databases wait-for-reencryption | [spanner-databases-wait-for-reencryption.md](./spanner-databases-wait-for-reencryption.md) |
+| gcloud spanner databases wait-for-reencryption | 2 commands (alpha, beta); beta spanner databases wait-for-reencryption … | [spanner-databases-wait-for-reencryption.md](./spanner-databases-wait-for-reencryption.md) |
 | gcloud spanner instance-configs | 15 commands (alpha, beta, ga); spanner instance-configs create … | [spanner-instance-configs.md](./spanner-instance-configs.md) |
 | gcloud spanner instance-partitions | 15 commands (alpha, beta, ga); spanner instance-partitions create … | [spanner-instance-partitions.md](./spanner-instance-partitions.md) |
 | gcloud spanner instances add-iam-policy-binding | 3 commands (alpha, beta, ga); spanner instances add-iam-policy-binding … | [spanner-instances-add-iam-policy-binding.md](./spanner-instances-add-iam-policy-binding.md) |

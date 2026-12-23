@@ -31,7 +31,7 @@ gcloud bigtable app-profiles update my-app-profile-id \
 
 | Policy | Behavior | Single-row transactions | Failover |
 |--------|----------|-------------------------|----------|
-| Single-cluster | All requests to one cluster. Used by Data Boost and in-memory tier (Preview) profiles | Only policy that allows them | Manual |
+| Single-cluster | All requests to one cluster. Used by Data Boost and in-memory tier profiles | Only policy that allows them | Manual |
 | Multi-cluster, any cluster | Nearest cluster; every cluster available for failover | Not allowed | Automatic (speed depends on request deadline) |
 | Multi-cluster, cluster group | Restricts to a subset of clusters; reserves a cluster for another workload | Not allowed | Automatic within the group |
 | Multi-cluster, row-affinity (sticky) | Single-row reads and writes routed by row key; mapping not configurable | Not allowed | Next cluster in failover order |
@@ -47,7 +47,7 @@ Row-affinity supported requests: `ReadRows` with one key, `MutateRow`, `MutateRo
 - Single-row transactions (read-modify-write incl. increments/appends, check-and-mutate) are atomic only at row level. Bigtable does not support atomic multi-row transactions. Bigtable requires each app profile to say whether it allows them, prevents enabling them with multi-cluster routing, and warns when enabled in two single-cluster profiles pointing at different clusters; in that case avoid conflicting writes (data loss).
 - Aggregates (https://docs.cloud.google.com/bigtable/docs/aggregates) can avoid counter conflicts: an add to an aggregate field merges with the existing value.
 - Wide-column NoSQL database; not a relational database (see `gcp-databases-relational`).
-- Source: https://docs.cloud.google.com/bigtable/docs/routing (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/bigtable/docs/routing (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/bigtable/app-profiles/create (the routing page has no code block). Cluster groups use `--route-any --restrict-to=CLUSTER_ID,...`.
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/bigtable/app-profiles/update
 

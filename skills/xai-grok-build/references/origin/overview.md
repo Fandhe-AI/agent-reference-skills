@@ -21,6 +21,8 @@ What you can do in early beta:
 - Mirror a GitHub repository into Origin
 - Open, review, and merge pull requests, with Code Tours to walk reviewers through each one
 - Browse and search code at cursor.com/codebase
+- Run checks on pull requests and pushes with Origin CI
+- Review pull requests with Bugbot
 - Manage repository settings and codebase settings
 - Install Origin Apps from codebase settings; create private Origin Apps that build integrations through the Public API
 - Connect automations and cloud agents to Origin repos
@@ -47,12 +49,12 @@ After Origin is enabled, cursor.com/codebase shows your team's repositories. Sea
 ## Notes
 
 - Origin is currently released in early beta.
-- During the beta, you can't change or update your namespace after it's claimed. Choose your codebase name carefully.
+- You can rename the codebase after it's claimed (see [Settings](./settings.md) and https://docs.grok.com/build/agents-window/origin/settings#rename-the-codebase); old repository links and clones keep redirecting, and the old name stays reserved for it.
 - Origin follows the Privacy Mode of the namespace owner: the team or the individual who owns the repo.
 - Origin isn't limited to Grok Build agents. Coding agents such as Claude Code and Codex can clone, push, and pull with standard git, and open, review, and merge pull requests with the Origin CLI. This is a git forge, not the Claude Code (anthropic-claude-code-* skills) or OpenAI Codex (openai-codex skill) products themselves.
 - The remote name `origin` in git and the `origin` CLI binary are unrelated concepts; the CLI is documented in `cli-install.md`.
 - Source docs keep Cursor-branded URLs (`cursor.com`, `origin.cursor.com`) verbatim; the docs do not state the relationship further.
-- Source: https://docs.grok.com/build/agents-window/origin (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/origin (retrieved 2026-12-24)
 
 ## Related
 

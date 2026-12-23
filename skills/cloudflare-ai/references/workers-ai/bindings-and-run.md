@@ -59,7 +59,7 @@ export default {
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| model | string | — | Required. The model to run, for example `@cf/meta/llama-3.1-8b-instruct`. |
+| model | string | — | Required. The model to run, for example `@cf/zai-org/glm-4.7-flash`. |
 | input | object | — | Model-specific input object (second parameter). |
 | options | object | — | Optional third argument (see "Third-argument options"). |
 

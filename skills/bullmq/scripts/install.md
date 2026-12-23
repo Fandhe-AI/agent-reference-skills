@@ -86,6 +86,14 @@ cargo add bullmq-official --rename bullmq
 
 The crate is published as `bullmq-official` and imported in code as `bullmq` (the `bullmq` name on crates.io belongs to an unrelated third-party crate).
 
+## Installing Go (Go modules)
+
+```sh
+go get github.com/taskforcesh/bullmq-go
+```
+
+Requires Go 1.26 or newer (v6.9.1 Go introduction). The module contains both the Redis (`redisbackend`) and the PostgreSQL (`postgresbackend`) backends.
+
 ## BullMQ Pro のインストール（npm）
 
 > **警告**: BullMQ Pro は有償ライセンスが必要。taskforce.sh からトークンを取得し、`.npmrc` を設定してからインストールすること。

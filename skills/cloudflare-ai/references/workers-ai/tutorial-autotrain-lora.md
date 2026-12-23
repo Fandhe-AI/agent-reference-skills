@@ -49,6 +49,7 @@ Line to add to the downloaded `adapter_config.json`:
 - An out-of-memory kill (`SIGKILL`) means a bigger GPU runtime is needed.
 - Pushing to the Hugging Face Hub is optional.
 - The tutorial belongs to the Hugging Face tooling; only the Workers AI upload and inference are Workers AI features.
+- Of the four base models the official page lists, only `mistralai/Mistral-7B-Instruct-v0.2` still has a LoRA model in the model catalog (`@cf/mistral/mistral-7b-instruct-v0.2-lora`, pin 41582ade). `@cf/google/gemma-2b-it-lora`, `@cf/google/gemma-7b-it-lora` and `@cf/meta-llama/llama-2-7b-chat-hf-lora` were retired on 2026-11-20 (HTTP `410` / error `5028`), so do not train adapters on those bases for Workers AI. Source: https://developers.cloudflare.com/changelog/post/2026-11-05-planned-model-deprecations/ (fetched 2026-12-24).
 - The page now points to the CLI or REST API for uploading the adapter (previously REST API or Wrangler). Source: https://developers.cloudflare.com/workers-ai/guides/tutorials/fine-tune-models-with-autotrain/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
 
 ## Related
