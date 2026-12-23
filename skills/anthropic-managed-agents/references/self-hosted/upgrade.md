@@ -6,64 +6,17 @@ How to upgrade a self-hosted deployment on Kubernetes or Docker Compose to 0.20.
 
 ## Signature / Usage
 
-Create an age key pair once (keep the private key away from backups; the dump holds every conversation in plain text):
+Follow the steps in this order: prepare the new release, make the changes for your release (see Options below), stop running work, back up the database, start the new release, and check the result. A patch release (only the third number changes) has no migration: you can skip the "From" changes and the backup, and on Kubernetes you can leave your servers running.
 
-```bash
-age-keygen -o cma-backup.agekey
-age-keygen -y cma-backup.agekey > cma-backup.agepub
-```
+You need the new release's archive, `age` 1.4.0 or later, and, on Kubernetes, `pg_dump` of the same major version as your database server (16 or later).
 
-### Kubernetes
+### Prepare the new release
 
-Set the server Deployment name variable in each terminal:
+Do this before the maintenance window, and keep the old archive, images, and settings for a rollback.
 
-```bash
-server=$(kubectl -n cma-server get deployment -l anthropic.com/role=server -o jsonpath='{.items[*].metadata.name}')
-echo "$server"
-```
+Kubernetes: extract the new archive; build and push the images, tagged with its release number (leave the old sandbox image in your registry, because some existing sessions keep using it); copy `cma-server-values.yaml` and each sandbox values file to the new archive's top directory; set `release: 0.20.0` at the top level of every copy, or `helm upgrade` fails; and point any `image.tag`, `image.reference`, or `image.references` at the new images, or the old images keep running even if Helm reports success.
 
-Stop every server (only if the upgrade needs it):
-
-```bash
-kubectl -n cma-server scale deployment/$server --replicas=0
-kubectl -n cma-server wait --for=delete pod -l anthropic.com/role=server --timeout=90s
-```
-
-Back up the database:
-
-```bash
-set -o pipefail
-PGSSLMODE=require pg_dump -h <database-host> -U <role> -d <database> -Fc \
-  | age -r "$(cat cma-backup.agepub)" -o cma_server-<old-version>.dump.age
-```
-
-Upgrade the server, then the sandboxes (from the new archive's top directory):
-
-```bash
-helm upgrade cma-server kubernetes/server/chart --namespace cma-server -f cma-server-values.yaml --wait
-helm upgrade cma kubernetes/chart --namespace cma -f cma-values.yaml --wait
-```
-
-### Docker Compose
-
-Back up (from the old release's Compose directory):
-
-```bash
-set -o pipefail
-docker compose exec -T postgres sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc' \
-  | age -r "$(cat cma-backup.agepub)" -o cma_server-<old-version>.dump.age
-```
-
-Stop the old stack and start the new one:
-
-```bash
-ls "$releases/<archive>/compose/.env" && docker compose down
-cd "$releases/<archive>/compose" && docker compose up --build -d
-```
-
-### Release 0.20.0
-
-Set `release: 0.20.0` at the top level of every values file, or `helm upgrade` fails. On Docker Compose, run the archive's `keep-names.sh` when you copy your settings, which records your database and volume names in `.env`:
+Docker Compose: run `unset ANTHROPIC_BASE_URL ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN` (Compose passes them to your server), export `COMPOSE_FILE` (listing every file) and `COMPOSE_PROJECT_NAME` if your stack uses them, put the new archive in a permanent directory, and run `umask 022` if your umask is stricter. With the old stack running, run this in its Compose directory:
 
 ```bash
 releases="<directory>"
@@ -71,19 +24,102 @@ tar -xzf "$releases/<archive>.tar.gz" -C "$releases" &&
 sh "$releases/<archive>/compose/keep-names.sh" && cp .env compose.config.yaml "$releases/<archive>/compose/"
 ```
 
+`keep-names.sh` records your database and volume names in `.env` so that the new stack finds your data. Also copy any files you added to the old Compose directory, and repeat your edits to shipped files in the new ones.
+
 **Dynamic workflows are on by default in 0.20.0.** After the first workflow run, you can roll back only by restoring a backup, which loses later writes. Set `workflows.enabled` to `false` until you're sure that you'll keep 0.20.0.
 
+### Stop running work
+
+The maintenance window starts here. Stop sandboxes while the server is still running, or they lose any memory store files that they haven't saved.
+
+1. Stop your clients from sending messages. In a second terminal that points to your server, run `ant beta:sessions list --status running` until no session is running; interrupt the agent if a session doesn't finish.
+2. Gracefully stop each session of any worker that you run outside the sandbox chart or stack, sending the requests to your server, and wait until no work item is `stopping`.
+
+Kubernetes (with Argo CD or a similar tool, turn off automated sync first and leave it off until everything runs again and its source matches what you deployed):
+
+3. Stop the dispatcher and end the sandbox pods, for each environment with its namespace after `-n`:
+
+```bash
+kubectl -n cma scale deployment cma-dispatcher --replicas=0
+kubectl -n cma wait --for=delete pod -l anthropic.com/role=dispatcher \
+  --field-selector=status.phase=Running --timeout=2m
+kubectl -n cma delete pod -l anthropic.com/role=sandbox
+```
+
+4. Stop your servers:
+
+```bash
+server=$(kubectl -n cma-server get deployment -l anthropic.com/role=server -o jsonpath='{.items[*].metadata.name}')
+echo "$server"
+```
+
+```bash
+kubectl -n cma-server scale deployment/$server --replicas=0
+kubectl -n cma-server wait --for=delete pod -l anthropic.com/role=server --timeout=90s
+```
+
+Docker Compose (in a terminal set up as above):
+
+3. Let idle sandboxes save their memory store files: wait 1 minute longer than `CMA_SANDBOX_MAX_IDLE` in the old `.env` (by default, 2 minutes).
+4. In the old Compose directory, stop the sandboxes (add `cma-egress` if you use the egress gateway). Leave the rest of the stack running, because the backup needs its database.
+
+```bash
+docker compose stop sandbox
+```
+
+### Back up the database
+
+Create an age key pair once (keep the private key away from backups; the dump holds every conversation in plain text):
+
+```bash
+age-keygen -o cma-backup.agekey
+age-keygen -y cma-backup.agekey > cma-backup.agepub
+```
+
+Use an unused file name, because `age` overwrites existing files. If either command prints an error, the file left behind is not a backup.
+
+Kubernetes (take the connection string from `migrate.database.url`, or `database.url`, in the server values file, without any password):
+
+```bash
+set -o pipefail
+PGSSLMODE=require pg_dump -d '<connection-string>' -Fc \
+  | age -r "$(cat cma-backup.agepub)" -o cma_server-<old-version>.dump.age
+```
+
+Docker Compose (in the old Compose directory):
+
+```bash
+set -o pipefail
+docker compose exec -T postgres sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc' \
+  | age -r "$(cat cma-backup.agepub)" -o cma_server-<old-version>.dump.age
+```
+
+### Start the new release
+
+The new release migrates the database and then starts the server.
+
+Kubernetes: check that `pg_stat_activity` shows no long-running query or transaction, then, from the new archive's top directory, upgrade the server chart (add `--timeout 30m` for a database larger than a few gigabytes) and, after it succeeds, the sandbox chart for each environment, which starts the dispatcher again. With autoscaling, the usual `helm upgrade` doesn't start stopped servers (see "Autoscaled servers" on the official special cases page).
+
+```bash
+helm upgrade cma-server kubernetes/server/chart --namespace cma-server -f cma-server-values.yaml --wait
+helm upgrade cma kubernetes/chart --namespace cma -f cma-values.yaml --wait
+```
+
+Docker Compose: from the old Compose directory, check that the new `.env` exists and stop the old stack, then start the new one. `<new-directory>` is the full path of the new archive's `compose` directory. Never add `-v` to `docker compose down`, because it deletes your database.
+
+```bash
+ls "<new-directory>/.env" && docker compose down
+```
+
+```bash
+cd "<new-directory>" && docker compose up --build -d
+```
+
+### Check the result
+
+Start a session and ask the agent to run a command. If the command runs, your clients can send messages again. If the new release doesn't start, see [Troubleshooting](./troubleshooting.md); if you can't fix the cause, [roll back](./roll-back.md).
+
 ## Options / Props
-
-### Upgrade kinds
-
-| Upgrade | Back up first | Downtime on Kubernetes |
-|---------|---------------|------------------------|
-| Patch: only the third number changes | No (same schema) | None |
-| Minor: second number up by one, such as `1.2.0` to `1.3.0` | Yes (schema changes) | None, unless a `CHANGELOG.md` section says the servers must stop |
-| Skips a minor release (`1.1.0` to `1.3.0`) or changes the first number | Yes (schema changes) | From stopping the old servers until the new ones are ready |
-
-A Docker Compose stack is down while it restarts, for every kind of upgrade.
 
 ### Changes from 0.18.0
 
@@ -130,9 +166,9 @@ Older releases need more changes (for example, an `issuer_url` or secret manager
 
 - This is the self-hosted Claude Managed Agents server (you host the whole service). It is not a `self_hosted` environment / self-hosted sandbox (see `../environments/self-hosted-sandboxes.md` and the `../environments/self-hosted-sandboxes*.md` pages): there Anthropic hosts the service and you host only the tool-execution worker.
 - Access to self-hosted Claude Managed Agents requires contacting your Anthropic account team.
-- Before upgrading, read the new release's section of `CHANGELOG.md` at the top of the extracted archive; if you skip releases, follow every newer section, oldest first. Minor or major upgrades include an encrypted database backup (use `pg_dump` of the same PostgreSQL major version; if either command prints an error the file left behind is not a backup).
-- Kubernetes steps: build and push the three new images under the new version (plus the egress gateway image if used, and rebuild any custom sandbox image, comparing with `kubernetes/sandbox/Dockerfile`); set `image.tag` in values files if used; stop every server only if a server is more than one minor release behind, the major version goes up, or a newer `CHANGELOG.md` section requires it (plan a maintenance window); back up; then upgrade the server chart and each sandbox release (for several environments run the second command per release). Helm starts each new server before stopping an old one; an open event stream on a replaced server ends cleanly, so clients following a stream must reconnect.
-- Docker Compose: run from a release's `compose` directory with `ANTHROPIC_BASE_URL`, `ANTHROPIC_API_KEY`, and `ANTHROPIC_AUTH_TOKEN` unset in the shell (Compose passes them to the server). Only `.env` and `compose.config.yaml` carry over; repeat other changes (added files, edits to shipped files, copy `agent-identity` with `cp -a`, own Compose files). `docker compose down` keeps the database; never add `-v`. The `migrate` container updates the schema before the server starts. Run `umask 022` first if your umask is stricter.
+- For less common changes, read each later release's entry in the new archive's `CHANGELOG.md`, and look for security fixes that call for replacing keys. Use the upgrade procedure on this page in place of the changelog's.
+- Kubernetes: if you use the egress gateway, your own sandbox image, the Files API, or a separate database role for migrations, follow "Customized deployments" on the official special cases page. Clients following an event stream on a replaced server must reconnect.
+- Docker Compose: `docker compose down` keeps the database. The `migrate` container updates the schema before the server starts. The old and new directories control the same stack, so `docker compose down -v` in either one deletes your database.
 - Diagnosis: Kubernetes migration failure: `helm upgrade` waits a few minutes while the Job retries; read `kubectl -n cma-server logs job/$server-migrate` in a second terminal (the log is deleted when the Job stops retrying). Compose: `docker compose logs`. If migration succeeds but servers do not become ready: `kubectl -n cma-server logs -l anthropic.com/role=server --prefix --tail=20` or `docker compose logs cma-server`; a line containing `has invalid keys` names a setting under `server.config` the new release rejects. Fix and rerun before considering a restore.
 - Settings and paths to check before upgrading: (1) if the settings file has no `web_tools` section or sets no keys, `web_search` and `web_fetch` are off after upgrade (an agent whose toolset turns either on cannot start a session); (2) on Kubernetes each sandbox values file must set `egress.mode` (add `mode: publicInternet` under `egress` to keep public internet access; without it the chart default `closed` makes `helm upgrade` fail with `egress.mode is closed and egress.closed.hosts is empty`); (3) `sandbox.idleTimeout`: unset, a session's pod goes away about 5 minutes after the turn ends (files in `/workspace` stay by default); add `idleTimeout: 30m` under `sandbox` for 30 minutes; (4) delete `inference.attribution` and `CMA_INFERENCE__ATTRIBUTION` if present, because the new release's server does not start if either is set; (5) with the Claude API as inference provider, each model call carries the IDs of its session, agent, and environment.
 - `earlierNames` must be in `cma-server-values.yaml` (find the Deployment name with `kubectl -n cma-server get deployment -l anthropic.com/role=server`); keep it for every later upgrade, otherwise the server chart's `helm upgrade` errors naming `earlierNames` and changes nothing. The namespace is always `cma-server` and the image `cma-server-image`. Sandbox values files with `egress.mode: gateway` must name the server's two Services under `egress.gateway`.

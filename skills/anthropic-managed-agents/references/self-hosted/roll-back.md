@@ -38,12 +38,21 @@ helm upgrade cma-server kubernetes/server/chart --namespace cma-server -f cma-se
 helm upgrade cma kubernetes/chart --namespace cma -f cma-values.yaml --wait
 ```
 
-Docker Compose: in the new Compose directory, then in the old one:
+Docker Compose: in the terminal where you run Compose commands, unset the variables that Compose would pass to your server (export `COMPOSE_FILE` and `COMPOSE_PROJECT_NAME` if your stack uses them), and unset `CMA_SANDBOX_WORKSPACE_KEEP`, because a value in your terminal overrides the `0` in `.env`:
+
+```bash
+unset ANTHROPIC_BASE_URL ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN
+unset CMA_SANDBOX_WORKSPACE_KEEP
+```
+
+Let idle sandboxes save their memory store files: wait 1 minute longer than `CMA_SANDBOX_MAX_IDLE` in the new `.env` (by default, 2 minutes). Then, in the new Compose directory, stop the sandboxes and the rest of the stack:
 
 ```bash
 docker compose stop sandbox
 docker compose down
 ```
+
+In the old Compose directory, start the stack:
 
 ```bash
 docker compose up --build -d
