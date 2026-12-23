@@ -1,6 +1,6 @@
-<!-- source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use / last verified: 2026-12-23 -->
-<!-- source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use / last verified: 2026-12-23 -->
-<!-- source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling / last verified: 2026-12-23 -->
+<!-- source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling / last verified: 2026-11-14 -->
 
 # Strict, Parallel, and Programmatic Tool Use
 

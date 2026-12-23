@@ -1,6 +1,6 @@
-<!-- source: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/quickstart / last verified: 2026-12-23 -->
-<!-- source: https://platform.claude.com/docs/en/api/skills/create / last verified: 2026-12-23 -->
-<!-- source: https://platform.claude.com/docs/en/build-with-claude/skills-guide / last verified: 2026-12-23 -->
+<!-- source: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/quickstart / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/api/skills/create / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/build-with-claude/skills-guide / last verified: 2026-11-14 -->
 
 # Agent Skills: Package, Upload, and Use via the API
 

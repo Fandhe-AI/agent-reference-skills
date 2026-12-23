@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner / last verified: 2026-12-23 -->
+<!-- source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner / last verified: 2026-11-14 -->
 
 # Tool Runner (SDK) Agentic Loop
 
@@ -88,6 +88,6 @@ for (const block of finalMessage.content) {
 - The Python `@beta_tool` decorator derives the JSON Schema from function type hints and the docstring's `Args:` section.
 - TypeScript's `betaZodTool()` (Zod-validated) and `betaTool()` (JSON Schema, unvalidated) are the two ways to define runner tools; use `client.beta.messages.toolRunner()` with either.
 - `runner.until_done()` (Python) / `await runner` (TypeScript) returns the final message after all tool calls resolve; iterate the runner directly (`for message in runner`) to observe each turn.
-- Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner (fetched 2026-12-23); the official examples use `claude-opus-5-6`.
+- Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner (fetched 2026-11-14) (model, platform or error-code details updated 2026-12-23); the official examples use `claude-opus-5-6`.
 - On models later than Claude 5.5 the runner exits the loop at `stop_reason: "schema_enforcement_failed"`; check the final message for it and retry with a new runner without that turn.
 - Tool exceptions are caught automatically and returned to Claude as `is_error: true` results; use the manual loop (`handle-tool-calls`) instead when you need human-in-the-loop approval or custom logging.
